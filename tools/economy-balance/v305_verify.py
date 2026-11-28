@@ -419,8 +419,11 @@ class RoadLedger:
             self.handoffs[ident]=row
         elif kind=='road_reverse':
             check(row['work']+row['opposite_work']==row['road_length'],row)
+        elif kind=='road_redirect':
+            check(row['work']==row['opposite_work'],row)
         elif kind=='road_sender_return':
-            check(row['mission'] not in self.returns and row['city']==self.orders[row['mission']]['source']
+            order=self.orders[row['mission']]
+            check(row['mission'] not in self.returns and row['city'] in (order['source'],order['origin'])
                   and row['reusable_turn']>=row['event_turn'],row)
             self.returns[row['mission']]=row
         elif kind=='road_receiver_end':

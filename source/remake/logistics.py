@@ -2473,12 +2473,19 @@ def validate(game, state):
             validate_departures(supply,quote,returning=index>0,game=game)
             if 'road_start' in supply:
                 previous = journeys[index-1] if index else None
-                if ('road_relief' not in row or index!=1 or len(quote['routes'])!=1
-                        or previous['quote']['path']!=quote['path'][::-1]
+                if ('road_relief' not in row or previous is None or len(quote['routes'])!=1
+                        or len(previous['quote']['routes'])!=1
                         or previous['quote']['routes'][0]['id']!=quote['routes'][0]['id']
-                        or previous['quote']['days']!=quote['days']
-                        or winter_travel.work(previous['supply'])+supply['road_start']!=quote['days']*winter_travel.QUANTA):
-                    raise ValueError('Logistics road reversal must preserve its physical position')
+                        or previous['quote']['days']!=quote['days']):
+                    raise ValueError('Logistics road return must stay on its physical link')
+                old=previous['quote']['path']
+                position=winter_travel.work(previous['supply'])
+                if old==quote['path'][::-1]:
+                    position=quote['days']*winter_travel.QUANTA-position
+                elif old!=quote['path']:
+                    raise ValueError('Logistics road return changed endpoints')
+                if position!=supply['road_start']:
+                    raise ValueError('Logistics road return must preserve its physical position')
             manifest=journey['departure_troops']
             if (not isinstance(manifest,dict) or not set(manifest)<={str(i) for i in row['original_officers']}
                     or any(not _int(n,0,OFFICER_TROOP_CAP) for n in manifest.values())

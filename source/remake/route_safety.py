@@ -445,13 +445,13 @@ class Frame:
                 if task['returned'] is None:
                     task['returned'] = dict(tick=tick,city=None,reason='sender_missing')
                 continue
-            pair = self.routes(task)
             book = emergency.book(sender)
             if task['phase']=='return':
-                if pair is None:
+                if not _return_legal(game,state,sender,self.roads.get(task['road'])):
                     self.moves['convoy',sender['id']] = Motion(winter_travel.work(book))
                 continue
             if task['phase']=='approach':
+                pair = self.routes(task)
                 status=self.approach_status(task,sender,target,pair)
                 if status:
                     self.cancel(task,sender,target,status)
@@ -589,12 +589,13 @@ class Frame:
 
 
 def reconcile(game,state):
-    if mode(state)!='full' or not any(task['phase']=='approach' for task in _pool(state)['missions'].values()):
+    if mode(state)!='full' or not _pool(state)['missions']:
         return
     # A standalone diplomacy, arrival or succession command may invalidate
     # an order without advancing the movement clock.
     current=emergency.tick_now(state)
     Frame(game,state,_marches(state),_convoys(state),current+1)
+    settle(game,state)
 
 
 def can_review(state):
@@ -633,39 +634,48 @@ def docked(state,row,city,tick):
                     reusable_turn=state.turn+logistics.RULES['receipt_turns'],**task['receiver_end'])
 
 
+def _return_legal(game,state,sender,raw):
+    journey=sender['journeys'][-1]
+    return (raw is not None and state.cities[journey['target']].owner==sender['owner']
+            and _direction(game,state,raw,journey['source'],journey['target'])==journey['quote'])
+
+
 def _finish_sender(game,state,sender,task,roads):
-    home=state.cities.get(task['source'])
-    if home is None or home.owner!=sender['owner']:
-        return
     journey=sender['journeys'][-1]
     book=journey['supply']
     tick=book['clock_tick']
+    here=march_supply.current_city(journey)
+    if here is not None and emergency.can_receive(game,state,sender,state.cities[here]):
+        logistics._dock(game,state,sender,state.cities[here],terminal_tick=tick)
+        return
+    raw=roads.get(task['road'])
+    if task['phase']=='return' and _return_legal(game,state,sender,raw):
+        return
+    routes=_road_quotes(game,state,raw,task['origin'],task['source'])
+    if routes is None or len(sender['journeys'])>=logistics.RULES['max_journeys']:
+        return
     position=winter_travel.work(book)
-    if march_supply.current_city(journey)==home.id:
-        logistics._dock(game,state,sender,home,terminal_tick=tick)
-        return
-    if task['phase']=='return':
-        return
-    routes=_road_quotes(game,state,roads.get(task['road']),task['origin'],home.id)
-    if routes is None:
-        return
-    reverse=routes[0]
-    length=reverse['days']*WORK
-    start=length-position
-    if not 0<position<=task['sender_stop'] or length!=2*task['sender_stop']:
-        return
-    returning=_scope(game,state,reverse,start,length,'winter' in book)
-    if returning is None:
-        return
-    need=_amount(state,emergency.convoy_units(state,sender),returning[1],book['credit_units'])
-    if need>emergency.available(sender) or not transport_capacity.fits(game,state,sender,reverse,minimum=need):
-        return
-    _close_check(book,task['id'],tick)
-    if logistics._begin_journey(game,state,sender,task['origin'],home.id,'land',reverse,
-            status='returning',reason='escort_return',prepaid=need,road_start=start):
-        task['phase']='return'
-        _report(state,'reverse',mission=task['id'],tick=tick,road=task['road'],work=position,
-                opposite_work=start,road_length=length,necessary_rations=need)
+    for quote in routes:
+        origin,city=quote['path']
+        if not emergency.can_receive(game,state,sender,state.cities[city]):
+            continue
+        length=quote['days']*WORK
+        reversed_route=quote['path']!=journey['quote']['path']
+        start=length-position if reversed_route else position
+        returning=_scope(game,state,quote,start,length,'winter' in book)
+        if returning is None:
+            continue
+        need=_amount(state,emergency.convoy_units(state,sender),returning[1],book['credit_units'])
+        if need>emergency.available(sender) or not transport_capacity.fits(game,state,sender,quote,minimum=need):
+            continue
+        _close_check(book,task['id'],tick)
+        if logistics._begin_journey(game,state,sender,origin,city,'land',quote,status='returning',
+                reason='escort_return',prepaid=need,road_start=start):
+            task['phase']='return'
+            _report(state,'reverse' if reversed_route else 'redirect',mission=task['id'],tick=tick,
+                    road=task['road'],work=position,opposite_work=start,road_length=length,
+                    necessary_rations=need,receiving_city=city)
+            return
 
 
 def settle(game,state):

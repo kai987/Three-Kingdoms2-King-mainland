@@ -197,6 +197,40 @@ class RoadSafetyTests(unittest.TestCase):
         departure=next(row for kind,row in observed if kind=='road_order')
         self.assertEqual(departure['before']-departure['after'],departure['cargo']+departure['sender_provisions'])
 
+    def test_escort_uses_the_other_lawful_end_if_the_original_donor_changes_owner(self):
+        game,target=start('convoy',weather=23)
+        offer=find_offer(game,'convoy',target)
+        game.command(route_safety.ORDER,route_safety._inputs(offer),game.revision)
+        advance(game)
+        state=game.state
+        [duty]=state.extension[route_safety.POOL]['missions'].values()
+        self.assertGreater(duty['received'],0)
+        sender=next(row for row in logistics._pool(state)['convoys'] if row['id']==duty['sender'])
+        old=sender['journeys'][-1]
+        position=winter_travel.work(old['supply'])
+        with grain_units.using(state):
+            home=state.cities[DONOR]
+            refuge=state.cities[FIRST_ORIGIN]
+            refuge.roster.officer_ids.extend(home.roster.officer_ids)
+            home.roster.officer_ids.clear()
+            home.owner='wei'
+            state.cities[ORIGIN].owner=OWNER
+            civil_staff.synchronize(game,state,checks=False)
+            facilities.synchronize(game,state)
+            city_development.synchronize(game,state)
+            logistics.synchronize(game,state)
+            domestic.synchronize(game,state)
+            treasures.synchronize(game,state)
+            route_safety.reconcile(game,state)
+            game.validate(state)
+        current=sender['journeys'][-1]
+        self.assertEqual(current['quote']['path'],[DONOR,ORIGIN])
+        self.assertEqual(position+winter_travel.work(current['supply']),current['quote']['days']*route_safety.WORK)
+        advance(game)
+        [receipt]=game.state.extension[route_safety.POOL]['history']
+        self.assertEqual(receipt['returned']['city'],ORIGIN)
+        self.assertEqual(receipt['receiver_end']['city'],DONOR)
+
     def test_recalled_escort_releases_bookings_after_legal_return(self):
         game,target=start('march',weather=23)
         offer=find_offer(game,'march',target)
