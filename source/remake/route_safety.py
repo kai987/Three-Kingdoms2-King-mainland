@@ -13,7 +13,9 @@ from .route_hazards import evaluate_leg, route_allowed
 FIELD = 'route_safety_rules_version'
 MODE = 'route_safety_mode'
 POOL = 'route_safety'
-VERSION = 305
+LEGACY_VERSION = 305
+VERSION = 3051
+VERSIONS = (LEGACY_VERSION, VERSION)
 MODES = ('off', 'safety', 'full')
 ORDER = 'dispatch_road_relief'
 MAX_CORRIDORS = 4
@@ -25,12 +27,12 @@ WORK = winter_travel.QUANTA
 
 
 def configure(state, requested, mode):
-    if (type(requested) is not int or requested not in (0, VERSION) or mode not in MODES
+    if (type(requested) is not int or requested not in (0, *VERSIONS) or mode not in MODES
             or (requested == 0) != (mode == 'off')
             or requested and rules.version(state) != rules.CURRENT):
         raise GameError('糧道安全規則版本或模式無效。')
     if requested:
-        state.extension.update({FIELD: VERSION, MODE: mode, POOL: dict(next_id=1, episodes={}, missions={}, history=[])})
+        state.extension.update({FIELD: requested, MODE: mode, POOL: dict(next_id=1, episodes={}, missions={}, history=[])})
 
 
 def mode(state):
@@ -248,8 +250,14 @@ class Planner:
             gap = need-current
             self.requests[key] = min(gap,self.requests.get(key,gap))
             blocked = army_relief.source_blocker(game,state,home,policy,self.active)
-            if automatic and (not policy['enabled'] or historical_campaigns.hold_longyou_garrison(game,state,home)):
-                blocked = 'donor_policy'
+            if automatic:
+                restriction = ('transport_disabled' if not policy['enabled'] else
+                               'protected_garrison' if historical_campaigns.hold_longyou_garrison(game,state,home)
+                               else None)
+                if restriction:
+                    blocked = 'donor_policy'
+                    if logistics_strategy.observed():
+                        _report(state,'donor_filter',episode=key,donor=home.id,road=road.road,reason=restriction)
             if blocked:
                 self.blockers[blocked] += 1
                 continue
@@ -397,16 +405,19 @@ def open_ai(game,state,owner):
     planner = Planner(game,state)
     options=[]
     opportunities=0
+    observing=logistics_strategy.observed()
     for kind,row in planner.targets:
         if row['owner']==owner:
             opportunities += 1
+            prior=planner.blockers.copy() if observing else None
             choices = planner.offers(kind,row,automatic=True)
             key = _key(kind,row)
             need = planner.requests.get(key)
             if need is not None:
                 episode=_request(state,kind,row,choices[0]['net'] if choices else need)
                 _report(state,'assessment',episode=key,owner=owner,required_now=need,original=episode['required'],
-                        deadline=episode['deadline'],attempts=episode['attempts'])
+                        deadline=episode['deadline'],attempts=episode['attempts'],
+                        blockers=dict(planner.blockers-prior) if observing else None)
             _report(state,'opportunity',episode=key,unit_kind=kind,unit_id=row['id'],owner=owner,
                     viable=len(choices),position=winter_travel.work(_book(kind,row)))
             if choices:
@@ -622,12 +633,21 @@ def docked(state,row,city,tick):
         if row['id']==task['sender']:
             task['returned']=dict(city=city,tick=tick,reason='received')
             task['reusable_turn']=state.turn+logistics.RULES['receipt_turns']
-            book=emergency.book(row)
+            journey=row['journeys'][-1]
+            book=journey['supply']
+            officers=list(row['officers'])
+            route=journey['quote']
+            distance=sum(leg['days'] for leg in route['routes'][:route['path'].index(city)])
+            physical=march_supply._completion_tick(book,distance)
+            if physical is None:
+                physical=tick
+            if state.extension[FIELD]==VERSION:
+                task['returned'].update(officers=officers,physical_tick=physical)
             _report(state,'sender_return',mission=task['id'],officers=list(row['officers']),
                     cargo=row['cargo']['grain'],bag=book['remaining'],
                     shortage=sum(j['supply']['shortage_days'] for j in row['journeys']),
                     losses=sum(j['supply']['lost'] for j in row['journeys']),
-                    reusable_turn=task['reusable_turn'],**task['returned'])
+                    reusable_turn=task['reusable_turn'],city=city,tick=tick,physical_tick=physical,reason='received')
         if task['kind']=='convoy' and row['id']==task['target']:
             task['receiver_end']=dict(city=city,tick=tick,reason='received')
             _report(state,'receiver_end',mission=task['id'],officers=list(row['officers']),
@@ -717,7 +737,46 @@ def settle(game,state):
         del pool['episodes'][key]
 
 
-def _escape(game,state,row,review=None):
+def _custody_options(game,state,row,review,here,checked):
+    """Keep an undelivered load in the original supply area if its own escort can return."""
+    home=state.cities[row['source']]
+    if row['delivery_done'] or here==home.id or not any(row['cargo'].values()):
+        return []
+    if len(row['journeys'])>=logistics.RULES['max_journeys'] or not emergency.can_receive(game,state,row,home):
+        return []
+    # Free stock here already excludes committed supply and the next civilian,
+    # garrison and wage payments. Do not move cargo away from a node that needs it.
+    if not emergency.stock(game,state,state.cities[here]):
+        if checked is not None:
+            checked['custody_rejected']='local_protected_stock'
+        return []
+    attacks=[march for march in _marches(state) if march['kind']=='attack'
+             and march['owner']!=row['owner']
+             and not historical_campaigns.allied(state,row['owner'],march['owner'])]
+    options=[]
+    for option in review.options(row,here,[home.id]):
+        quote=option.quote
+        if option.budget.total>emergency.book(row)['remaining']:
+            rejection='own_rations'
+        elif quote.risk or any(march['target'] in quote.route['path'][1:]
+                               and march['arrival_turn']<=state.turn+(quote.days+9)//10 for march in attacks):
+            rejection='return_threat'
+        elif winter_travel.seasonal_forecast(game,state,quote.route)['reaches']:
+            rejection='return_weather'
+        else:
+            rejection=None
+            options.append(option)
+        if checked is not None:
+            checked['alternatives'].append(_exit_evidence(option,rejection))
+    return options
+
+
+def _exit_evidence(option,rejection):
+    return dict(city=option.target,days=option.quote.days,required=option.budget.total,
+                risk=option.quote.risk,roads=[leg['id'] for leg in option.quote.route['routes']],rejection=rejection)
+
+
+def _escape(game,state,row,review=None,*,automatic=False,checked=None):
     if not _eligible_target('convoy',row) or managed(state,row):
         return None, None
     book=emergency.book(row)
@@ -725,13 +784,25 @@ def _escape(game,state,row,review=None):
     if here is None or not (book['waiting'] or book['retreat_requested'] or state.cities[here].owner!=row['owner']):
         return None,None
     review=review or emergency.Review(game,state)
-    if emergency.can_receive(game,state,row,state.cities[here]):
+    city=state.cities[here]
+    blocker=logistics._receiving_blocker(game,state,row,city,returning=True) if city.owner==row['owner'] else 'wrong_owner'
+    if checked is not None:
+        checked['local_receive']=blocker or 'legal'
+    if blocker is None:
+        if automatic and state.extension[FIELD]==VERSION:
+            options=_custody_options(game,state,row,review,here,checked)
+            if options:
+                return here,min(options,key=emergency.option_rank)
         return here,None
     if len(row['journeys'])>=logistics.RULES['max_journeys']:
         return None,None
     receiving=[key for key,city in state.cities.items() if emergency.can_receive(game,state,row,city)]
     options=review.options(row,here,sorted(receiving))
     feasible=[option for option in options if option.budget.total<=emergency.available(row)]
+    if checked is not None:
+        checked.update(considered=len(options),receiving=len(receiving))
+        checked['alternatives'].extend(_exit_evidence(o,None if o.budget.total<=emergency.available(row) else 'rations')
+                                       for o in sorted(options,key=emergency.option_rank)[:3])
     return (here,min(feasible,key=emergency.option_rank)) if feasible else (None,None)
 
 
@@ -740,6 +811,8 @@ def _evacuate(game,state,row,here,option):
         return logistics._dock(game,state,row,state.cities[here])
     route=option.quote.route
     if logistics._keep_return_journey(row,here,option.target,route):
+        if state.extension[FIELD]==VERSION:
+            emergency.book(row)['waiting']=False
         return True
     if logistics._begin_journey(game,state,row,here,option.target,option.quote.mode,route,
             status='returning',reason='unsafe_return',prepaid=option.budget.total):
@@ -751,15 +824,38 @@ def _evacuate(game,state,row,here,option):
     return False
 
 
+def _resolve_exit(game,state,row,review=None,*,automatic):
+    # Diagnostics observe the existing assessment and execution, never a second
+    # call to planning or a second inventory posting.
+    checked=dict(alternatives=[],local_receive='not_evaluated') if logistics_strategy.observed() else None
+    here,option=_escape(game,state,row,review,automatic=automatic,checked=checked)
+    if checked is None:
+        return here is not None and _evacuate(game,state,row,here,option)
+    journey=row['journeys'][-1]
+    before=dict(rule=state.extension[FIELD],unit_kind='convoy',unit_id=row['id'],owner=row['owner'],
+                tick=emergency.tick_now(state),officers=list(row['officers']),original_target=row['original_target'],
+                original_eta=row.get('original_eta'),source=row['source'],position=march_supply.current_city(journey),
+                work=winter_travel.work(journey['supply']),cargo=dict(row['cargo']),bag=journey['supply']['remaining'],
+                cause=row['reason'],original_delivered=row['delivery_done'],automatic=automatic,
+                **checked)
+    executed=here is not None and _evacuate(game,state,row,here,option)
+    action=('delegate' if here is None else 'receive_here' if option is None else
+            'keep_return' if journey is row['journeys'][-1] else 'start_return')
+    _report(state,'safety_decision',**before,action=action,executed=executed,
+            receiving_city=option.target if option is not None else here,
+            selected=_exit_evidence(option,None) if option is not None else None,
+            reason=('no_funded_safe_exit' if here is None else 'receive_at_owned_node' if option is None else
+                    'preserve_undelivered_cargo' if checked['local_receive']=='legal' else 'funded_accessible_refuge'))
+    return executed
+
+
 def review_returns(game,state):
     review=None
     for row in list(_convoys(state)):
         if not _eligible_target('convoy',row) or not emergency.book(row)['waiting']:
             continue
         review=review or emergency.Review(game,state)
-        here,option=_escape(game,state,row,review)
-        if here is not None:
-            _evacuate(game,state,row,here,option)
+        _resolve_exit(game,state,row,review,automatic=True)
 
 
 def execute_exit(game,state,payload,owner):
@@ -767,10 +863,8 @@ def execute_exit(game,state,payload,owner):
             or type(payload['target']) is not int):
         raise GameError('道路撤離參數無效。')
     row=next((row for row in _convoys(state) if row['id']==payload['target'] and row['owner']==owner),None)
-    if row is not None:
-        here,option=_escape(game,state,row)
-        if here is not None and _evacuate(game,state,row,here,option):
-            return True
+    if row is not None and _resolve_exit(game,state,row,automatic=False):
+        return True
     raise GameError('道路撤離條件已改變，請重新查詢。')
 
 
@@ -786,11 +880,40 @@ def _stop_on_road(journey,task,*,recipient):
     return False
 
 
+def _released_escorts(game,state,task,cache):
+    returned=task['returned']
+    if not returned or not returned.get('officers'):
+        return []
+    city=state.cities[returned['city']]
+    pool=logistics._pool(state)
+    if city.id not in cache:
+        cache[city.id]=set(logistics._eligible(game,state,city)) if state.phase in ('city','ai') else set()
+    result=[]
+    for ident in returned['officers']:
+        until=pool['receipts'].get(str(ident),0)
+        if until>state.turn:
+            status='escort_cooling'
+        elif city.owner!=task['owner'] or ident not in city.roster.officer_ids:
+            status='escort_not_present'
+        elif ident not in cache[city.id]:
+            status='escort_other_duty'
+        elif not command_books.can_spend(state,task['owner'],'dispatch_transport'):
+            status='command_books'
+        else:
+            status=transport_capacity.dispatch_blocker(state,city) or 'escort_eligible'
+        result.append(dict(officer=ident,status=status,reusable_turn=until if status=='escort_cooling' else None))
+    return result
+
+
 def view(game,state,owner):
     pool=_pool(state)
     tasks=[dict(task) for task in pool['missions'].values() if owner in (task['owner'],'observer')]
-    history=[dict(task) for task in reversed(pool['history']) if owner in (task['owner'],'observer')]
-    result=dict(mode=mode(state),tasks=tasks,history=history[:5],options=[],exits=[],risks=[])
+    history=[dict(task) for task in reversed(pool['history']) if owner in (task['owner'],'observer')][:5]
+    roster_cache={}
+    for task in (*tasks,*history):
+        if state.extension[FIELD]==VERSION:
+            task['escort_status']=_released_escorts(game,state,task,roster_cache)
+    result=dict(mode=mode(state),version=state.extension[FIELD],tasks=tasks,history=history,options=[],exits=[],risks=[])
     if state.phase!='city' or owner not in game.catalog.factions:
         return result
     planner=Planner(game,state) if mode(state)=='full' else None
@@ -837,7 +960,7 @@ def validate(state):
     keys={FIELD,MODE,POOL}&extension.keys()
     if not keys:
         return
-    if keys!={FIELD,MODE,POOL} or type(extension[FIELD]) is not int or extension[FIELD]!=VERSION or (
+    if keys!={FIELD,MODE,POOL} or type(extension[FIELD]) is not int or extension[FIELD] not in VERSIONS or (
             extension[MODE] not in ('safety','full') or rules.version(state)!=rules.CURRENT):
         raise ValueError('Road safety rules version')
     pool=_pool(state)
@@ -870,6 +993,14 @@ def validate(state):
                 or bool(task['received'])!=(task['handoff'] is not None)):
             raise ValueError('Road safety mission')
         identities.add(task['id'])
+        returned=task['returned']
+        if extension[FIELD]==VERSION and returned and returned['city'] is not None and (
+                set(returned)!={'city','tick','reason','physical_tick','officers'}
+                or returned['city'] not in state.cities
+                or type(returned['physical_tick']) is not int or not task['created']<=returned['physical_tick']<=returned['tick']
+                or not isinstance(returned['officers'],list) or any(type(i) not in (int,str) for i in returned['officers'])
+                or len(set(returned['officers']))!=len(returned['officers'])):
+            raise ValueError('Road safety receiving manifest')
         if task['phase']=='closed':
             if task not in pool['history'] or task['returned'] is None:
                 raise ValueError('Road safety terminal receipt')

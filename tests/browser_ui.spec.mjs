@@ -3813,7 +3813,7 @@ test('road relief is opt-in and settles a real aid delivery and return',async({p
 import json, sys
 sys.path[:0]=['source','tests']
 from test_remake_transport_safety import start
-game, target=start('convoy',weather=23)
+game, target=start('convoy',weather=23,version=3051)
 print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
 `],{cwd:new URL('../',import.meta.url),maxBuffer:32*1024*1024,timeout:30_000});
  await page.locator('#load').click();
@@ -3850,10 +3850,14 @@ print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
  }
  await activate(entry);
  await expect(panel.locator('[data-road-received]')).toHaveText(/^[1-9]\d*$/);
- await expect(panel.locator('[data-road-mission]')).toContainText(touch?'救援隊が帰還':'援糧隊已返抵',{useInnerText:true});
+ await expect(panel.locator('[data-road-mission]')).toContainText(touch?'救援隊を受入済み':'援糧隊已接收',{useInnerText:true});
+ await expect(panel.locator('[data-escort-status="escort_cooling"]')).toBeVisible();
  const final=await tacticalSave(page);
- expect(final.state.extension.route_safety.history[0].returned.city).toBe(duty.source);
- expect(final.state.extension.route_safety.history[0].reusable_turn).toBeGreaterThan(0);
+ const receipt=final.state.extension.route_safety.history[0].returned;
+ expect(receipt.city).toBe(duty.source);
+ expect(receipt.physical_tick).toBeLessThan(receipt.tick);
+ expect(receipt.officers).toEqual([580]);
+ expect(final.state.extension.logistics.receipts['580']).toBeGreaterThan(final.state.turn);
  await historyScreenshot(page,testInfo,'road-relief-returned');
  expect(errors.get(page)).toEqual([]);
 });

@@ -35,7 +35,8 @@ def build(case):
         return prepare(case)[0]
     sys.path.insert(0,str(TOOL_ROOT/'tests'))
     from test_remake_transport_safety import MARCH_DONOR, MARCH_ORIGIN, OWNER, start
-    game,_=start('march','observer',mode=protocol()['arms'][case['group']],weather=23)
+    game,_=start('march','observer',mode=protocol()['arms'][case['group']],weather=23,
+                 version=case.get('road_rules',305))
     state=game.state
     home=state.cities[MARCH_DONOR]
     source=state.cities[MARCH_ORIGIN]
@@ -79,8 +80,11 @@ def sample(case):
             audit.update(objects=row['opportunities'],route_searches=row['searches'],
                          candidates=row['candidates'],feasible=row['viable'])
             audit.update({f'reject_{key}':val for key,val in row['rejected'].items()})
-        elif kind in ('road_order','road_cancel','road_handoff','road_evacuation'):
+        elif kind in ('road_order','road_cancel','road_handoff','road_evacuation','road_safety_decision'):
             audit[kind]+=1
+            if kind=='road_safety_decision':
+                audit['reception_candidates']+=row.get('considered',len(row['alternatives']))
+                audit[row['action']]+=1
     with strategy(case['strategy']):
         warm=build(case)
         for _ in range(plan['warmup_turns']):
@@ -103,12 +107,12 @@ def sample(case):
             terminal_checksum=state['checksum'])
 
 
-def measure(path,archive,*,repeats=None):
+def measure(path,archive,*,repeats=None,road_rules=None):
     report=protocol()['performance']
     repeats=report['repeats'] if repeats is None else repeats
     source=identity()
     path.mkdir(parents=True,exist_ok=True)
-    to_json(path/'plan.json',dict(source=source,settings=report,repeats=repeats))
+    to_json(path/'plan.json',dict(source=source,settings=report,repeats=repeats,road_rules=road_rules))
     names=report['fixed']+report['active']
     groups=list(protocol()['arms'])
     results=[]
@@ -117,6 +121,8 @@ def measure(path,archive,*,repeats=None):
         for name in names:
             for group in order:
                 case=probe_spec(archive,name,group)
+                if road_rules is not None:
+                    case['road_rules']=road_rules
                 spec=path/f'{name}-{group}-{i+1:02d}.json'
                 if spec.exists():
                     item=json.loads(spec.read_bytes())
@@ -167,12 +173,13 @@ def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path,nargs='?')
     parser.add_argument('--archive',type=Path)
+    parser.add_argument('--road-rules',type=int,choices=(305,3051))
     parser.add_argument('--one')
     args=parser.parse_args()
     if args.one:
         print(json.dumps(sample(json.loads(args.one)),separators=(',',':')))
     elif args.output is not None and args.archive is not None:
-        measure(args.output,args.archive)
+        measure(args.output,args.archive,road_rules=args.road_rules)
     else:
         parser.error('Output and original archive are required')
 

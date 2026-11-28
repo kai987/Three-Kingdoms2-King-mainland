@@ -36,7 +36,10 @@ def identity():
     for name, value in frozen['game_input_sha256'].items():
         if sha(ROOT/name)!=value:
             raise ValueError(f'Frozen game input changed: {name}')
-    paths=sorted(Path(__file__).parent.glob('v305_*.py'))+[PROTOCOL]
+    paths=sorted(Path(__file__).parent.glob('v305*.py'))+[PROTOCOL]
+    next_protocol=TOOL_ROOT/'docs/transport-safety-v3051/protocol.json'
+    if next_protocol.exists():
+        paths.append(next_protocol)
     return dict(source=git('rev-parse','HEAD').decode().strip(),
                 source_tree=git('rev-parse','HEAD:source').decode().strip(),
                 game_tree=git('rev-parse','HEAD:game').decode().strip(),
@@ -181,6 +184,7 @@ class Recorder(CampaignObservation):
         self.pending=[]
         try:
             with self.audit.command(game,action):
+                self.write('issued_command',dict(action=action,payload=payload,revision=game.revision))
                 result=game.command(action,payload,game.revision)
             self.after_command(game,previous,None)
             self.completed_command(game,action,previous,self.audit)
@@ -197,7 +201,7 @@ class Recorder(CampaignObservation):
 def settings(case):
     frozen=protocol()
     mode=frozen['arms'][case['group']]
-    return {} if mode=='off' else dict(route_safety_rules_version=305,route_safety_mode=mode)
+    return {} if mode=='off' else dict(route_safety_rules_version=case.get('road_rules',305),route_safety_mode=mode)
 
 
 @contextmanager
@@ -229,7 +233,7 @@ def prepare(case):
             raise ValueError('Original checkpoint turn differs from frozen window')
         if mode:
             from remake import route_safety
-            route_safety.configure(game.state,305,mode[route_safety.MODE])
+            route_safety.configure(game.state,mode[route_safety.FIELD],mode[route_safety.MODE])
         focus=tuple(case['focus']) if 'focus' in case else None
         return game,focus
     frozen=protocol()

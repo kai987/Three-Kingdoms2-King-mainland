@@ -38,9 +38,9 @@ def advance(game):
         game.validate(state)
 
 
-def start(kind, player=OWNER, *, mode='full', weather=0, engine=Headless, funded_exit=False):
+def start(kind, player=OWNER, *, mode='full', weather=0, engine=Headless, funded_exit=False, version=305):
     game=engine(catalog(),record_journal=False)
-    flags={route_safety.FIELD:305, route_safety.MODE:mode} if mode!='off' else {}
+    flags={route_safety.FIELD:version, route_safety.MODE:mode} if mode!='off' else {}
     game.command('new',dict(faction=player,seed=2026,weather_rules_version=weather,
                            transport_emergency_rules_version=222,**flags),0)
     state=game.state
@@ -121,12 +121,15 @@ class RoadSafetyTests(unittest.TestCase):
         with self.assertRaises((GameError,ValueError)):
             plain.command('new',dict(faction=OWNER,seed=2026,route_safety_rules_version=306,
                 route_safety_mode='full'),plain.revision)
-        game=Headless(plain.catalog,record_journal=False)
-        game.command('new',dict(faction=OWNER,seed=2026,route_safety_rules_version=305,
-            route_safety_mode='safety'),0)
-        clone=Headless(game.catalog,record_journal=False)
-        clone.load_save(game.export_save(compact=True),0)
-        self.assertEqual(game.to_dict(),clone.to_dict())
+        for version in (305,3051):
+            with self.subTest(version=version):
+                game=Headless(plain.catalog,record_journal=False)
+                game.command('new',dict(faction=OWNER,seed=2026,route_safety_rules_version=version,
+                    route_safety_mode='safety'),0)
+                clone=Headless(game.catalog,record_journal=False)
+                clone.load_save(game.export_save(compact=True),0)
+                self.assertEqual(game.to_dict(),clone.to_dict())
+                self.assertEqual(clone.state.extension[route_safety.FIELD],version)
 
     def test_real_road_recovery_and_sender_return(self):
         for kind in ('convoy','march'):
@@ -232,26 +235,33 @@ class RoadSafetyTests(unittest.TestCase):
         self.assertEqual(receipt['receiver_end']['city'],DONOR)
 
     def test_recalled_escort_releases_bookings_after_legal_return(self):
-        game,target=start('march',weather=23)
+        game,target=start('march',weather=23,version=3051)
         offer=find_offer(game,'march',target)
         game.command(route_safety.ORDER,route_safety._inputs(offer),game.revision)
-        state=game.state
-        expected=command_books.remaining(state,OWNER)
-        march_supply_request=state.extension['travel']['marches'][0]['supply']
-        march_supply_request['retreat_requested']=True
-        with grain_units.using(state):
-            route_safety.reconcile(game,state)
         clone=Headless(game.catalog,record_journal=False)
         clone.load_save(game.export_save(compact=True),0)
-        self.assertEqual(expected,command_books.remaining(state,OWNER))
-        for candidate in (game,clone):
+        expected=command_books.remaining(game.state,OWNER)
+        def interrupt(candidate):
+            state=candidate.state
+            state.extension['travel']['marches'][0]['supply']['retreat_requested']=True
+            with grain_units.using(state):
+                route_safety.reconcile(candidate,state)
+            self.assertEqual(expected,command_books.remaining(state,OWNER))
             advance(candidate)
+
+        recorded=[]
+        with logistics_strategy.observing(lambda kind,row:recorded.append(kind)):
+            interrupt(game)
+        interrupt(clone)
         self.assertEqual(game.to_dict(),clone.to_dict())
+        self.assertIn('road_cancel',recorded)
         [result]=game.state.extension[route_safety.POOL]['history']
         self.assertEqual(result['received'],0)
         self.assertEqual(result['reason'],'movement_interrupted')
         self.assertEqual(result['returned']['city'],MARCH_DONOR)
+        self.assertEqual(result['returned']['officers'],[offer['officer']])
         self.assertGreater(result['reusable_turn'],game.state.turn)
+        self.assertFalse(result['returned']['officers'][0] in logistics._eligible(game,game.state,game.state.cities[MARCH_DONOR]))
 
 
 if __name__=='__main__':

@@ -73,7 +73,7 @@
       "cooldown_turn": 6,
       "target": "poyang"
     },
-    "limit": "Advance by normal commands to the recorded release turn; at most three further turns to dispatch and one further turn of movement. No clock, receipt, personnel, faction or stock edits. New legitimate dispatch carries 15 grain with existing paid own-bag budget. If target unavailable, choose the first legal one-leg friendly alternative ordered by days then city id. Test rejection one turn early and pair precise save/load boundaries. In the observer-only tail, use the real AI decision entry as fallback for a single controlled legal choice."
+    "limit": "Advance by normal commands to the recorded release turn and allow at most three further turns to dispatch plus one turn of movement. Resolve unrelated pending player combat through placement, voluntary withdrawal or declining allied support and actual settlement. The archived donor cities have reserves below their ordinary dispatch floor. For the player, use the public city command to remove the separate reserve-cargo floor for this grain-only shipment before the early rejection, then carry 15 grain and zero reserves. At the normal observer AI entry, select a single grain-only paid shipment by 291 for the actual Poyang shortage against its stored reserve policy. Use the existing internal AI dispatch contract with the genuinely quoted outbound and return rations. Ordinary automated dispatch policy remains in place. Test the same grain-only executor before release and require it to reject the escort. Neither tail edits the clock, receipts, roster, faction, inventory, eligibility or command budget."
   },
   "natural": {
     "arm_versions": {
