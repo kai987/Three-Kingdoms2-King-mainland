@@ -1,0 +1,143 @@
+{
+  "technical": "pass",
+  "fixed": "pass",
+  "ledger_preflight": "pass",
+  "tests": {
+    "wharf-unit-python": true,
+    "wharf-unit-rust": true,
+    "catalogs": true,
+    "rulers": true,
+    "web-build": true,
+    "node": true,
+    "wasm": true,
+    "pyodide": true,
+    "desktop_touch": true,
+    "rust_crate": true
+  },
+  "source": {
+    "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+    "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+    "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+    "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+    "implementation": {
+      "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+      "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+      "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+      "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+      "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+      "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+      "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+    },
+    "host": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "python": "3.13.16"
+    }
+  },
+  "historical_coverage": {
+    "status": "pass",
+    "completed": {
+      "fixed": 30,
+      "south": 48,
+      "historical": 48,
+      "dangerous": 6
+    },
+    "blocked": [
+      "126",
+      "1685",
+      "1706",
+      "1723",
+      "1902",
+      "2095",
+      "3634-concurrency-only"
+    ],
+    "reason": "Six missing original saves and historically incompatible D2 for convoy 3634"
+  },
+  "preflight_identity": {
+    "head": "7435baf46f81b4b7e2d36d0588693e9e57e2833d",
+    "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+    "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+    "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+    "implementation": {
+      "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+      "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+      "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+      "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+      "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+      "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+      "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+    },
+    "host": {
+      "os": "Darwin",
+      "arch": "arm64",
+      "python": "3.13.16"
+    }
+  },
+  "controlled": {
+    "status": "pass",
+    "accounts": [
+      {
+        "group": "S0",
+        "postings": {
+          "grain": 714,
+          "gold": 142
+        },
+        "cities": 148,
+        "grain_and_gold_closed": true
+      },
+      {
+        "group": "S1",
+        "postings": {
+          "grain": 856,
+          "gold": 142
+        },
+        "cities": 148,
+        "grain_and_gold_closed": true
+      },
+      {
+        "group": "S2",
+        "postings": {
+          "grain": 856,
+          "gold": 142
+        },
+        "cities": 148,
+        "grain_and_gold_closed": true
+      }
+    ]
+  },
+  "build": {
+    "output": "build/web",
+    "files": 5132,
+    "bytes": 648661590,
+    "commit": "550c2157cfb2a0f8c39a87efc6d8c1607163f9bb",
+    "content_sha256": "7987ca25ddf464de6b9e9d04d02d003cc429b56930a53eb8819f1bc48ccaeb1a"
+  },
+  "local_full": {
+    "python": {
+      "status": "pass",
+      "tests": 2025,
+      "seconds": 2136.866,
+      "unittest_conditions": "skipped=1",
+      "file": "python-full.log"
+    },
+    "rust": {
+      "status": "pass",
+      "tests": 2025,
+      "seconds": 2863.768,
+      "unittest_conditions": null,
+      "file": "rust-full.log"
+    }
+  },
+  "artifact_logs": "local-logs/",
+  "github_verification": {
+    "headSha": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46160750570",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "job_outcomes": {
+      "success": 33,
+      "skipped": 2
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "status": "pass",
+  "files": 146,
+  "bundles": 15,
+  "verified_zip_members": 1833,
+  "matched_openings": [
+    {
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "catalog_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "domain_sha256": "348e33e30db5aa15e2dfacea2f92f9d1639f81f08de3c596b9a6d5f6e159b130",
+      "groups": [
+        "C0",
+        "C1",
+        "C2",
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "catalog_sha256": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+      "domain_sha256": "39aec60bf6fd5e2f59f298b7941911fcdf0929b62004fa3005d61cbc732d8be5",
+      "groups": [
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "catalog_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "domain_sha256": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+      "groups": [
+        "C0",
+        "C1",
+        "C2",
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "catalog_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "domain_sha256": "3a9080d8eea3ada7066f5935731e3439cb3e52bc972d8a8d83f1763638905ec6",
+      "groups": [
+        "C0",
+        "C1",
+        "C2",
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "catalog_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "domain_sha256": "ac1ec5d81c59539e79098bd2b2b30498293fc642bc6ce60dfac48702091b0993",
+      "groups": [
+        "C0",
+        "C1",
+        "C2",
+        "S0",
+        "S1",
+        "S2"
+      ]
+    }
+  ],
+  "matrix": {
+    "status": "pass",
+    "mode": "matrix",
+    "planned": 27,
+    "recorded": 27,
+    "full_horizon": 27,
+    "source": {
+      "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+      "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+      "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+      "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+      "implementation": {
+        "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+        "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+        "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+        "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+        "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+        "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+        "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+      },
+      "host": {
+        "os": "Darwin",
+        "arch": "arm64",
+        "python": "3.13.16"
+      }
+    },
+    "city_grain_rows": 752775,
+    "city_gold_rows": 507795,
+    "ownership_rows": 2286,
+    "city_accounts": 3798,
+    "pairs": 31,
+    "facility_arrived": 0,
+    "alerts": 19,
+    "episode_rows": 4242,
+    "receipt_rows": 4230,
+    "boundary": "city grain and gold, facility custody, paid meals, original and updated winter deadlines"
+  },
+  "tables": {
+    "military-grain-receipt-ledger.csv": "b858cab48652d2d9b5bc2763f64aba5cacf437d8e08ae0743245bf4681bff12a",
+    "military-grain-request-ledger.csv": "f6f0d78ac4ae6a6e64b3bc498318dd75bd7af5ff3ce68e115250f0c96b925c55",
+    "pairwise.csv": "44a346f75a67c6873b447fed9b2a03720ab0b348777e6d9a1f3a57641ba5ec0e",
+    "balance-alerts.csv": "902e78b0a6e2e2f7423f196a9571b0eace1f010602577aec9b765347f005e100",
+    "winter-order-ledger.csv": "023fd67036de9ce1f048afc9dfc521d7a4ddde1b18003de291393d0ca86f799f",
+    "scenario-scores.csv": "6390c72b2e27586f3360ee03494d8f004138044f63fbd542126a2e3bce5687f6"
+  },
+  "controlled": {
+    "status": "pass",
+    "direct_and_relay": [
+      {
+        "group": "S0",
+        "city_postings": 856,
+        "delivery": 12603,
+        "waiting_and_travel_rations": 672,
+        "route_loss": 397,
+        "books": 1,
+        "officer_days": 40,
+        "reusable_tick": 70
+      },
+      {
+        "group": "S1",
+        "city_postings": 998,
+        "delivery": 12603,
+        "waiting_and_travel_rations": 1008,
+        "route_loss": 397,
+        "books": 3,
+        "officer_days": 49,
+        "reusable_tick": 70
+      },
+      {
+        "group": "S2",
+        "city_postings": 998,
+        "delivery": 12603,
+        "waiting_and_travel_rations": 1008,
+        "route_loss": 397,
+        "books": 3,
+        "officer_days": 49,
+        "reusable_tick": 70
+      }
+    ],
+    "emergency_relay": {
+      "input": 1594,
+      "delivery": 786,
+      "timely_grain": 786,
+      "delivery_tick": 17,
+      "command_books": 3,
+      "escort_days": 37,
+      "wharf_throughput": 1596,
+      "open": false,
+      "posting_count": 54,
+      "accounts": {
+        "input": 1594,
+        "cargo": 0,
+        "rations": 0,
+        "meals": 784,
+        "route_loss": 24,
+        "bank0": 0,
+        "bank1": 0,
+        "delivery": 786
+      }
+    }
+  }
+}

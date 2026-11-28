@@ -1,0 +1,95 @@
+{
+  "browser": "156.0.8078.4",
+  "measurements": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "before": {
+        "turn": 2,
+        "jobs": [
+          {
+            "id": 1,
+            "phase": "loading",
+            "at": "wharf-fuling",
+            "bank": 839
+          }
+        ]
+      },
+      "after": {
+        "turn": 3,
+        "jobs": [
+          {
+            "id": 1,
+            "phase": "unloading",
+            "at": "wharf-badong",
+            "bank": 8000
+          }
+        ]
+      },
+      "openingHeap": {
+        "usedSize": 8110620,
+        "totalSize": 9306112,
+        "embedderHeapUsedSize": 39880,
+        "backingStorageSize": 23045059
+      },
+      "closingHeap": {
+        "usedSize": 8153608,
+        "totalSize": 9568256,
+        "embedderHeapUsedSize": 39880,
+        "backingStorageSize": 23045185
+      },
+      "turnMs": 2022.9246670000011,
+      "saveMs": 22.90000009536743,
+      "saveBytes": 87966,
+      "build": "550c2157cfb2a0f8c39a87efc6d8c1607163f9bb"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "before": {
+        "turn": 2,
+        "jobs": [
+          {
+            "id": 1,
+            "phase": "loading",
+            "at": "wharf-fuling",
+            "bank": 839
+          }
+        ]
+      },
+      "after": {
+        "turn": 3,
+        "jobs": [
+          {
+            "id": 1,
+            "phase": "unloading",
+            "at": "wharf-badong",
+            "bank": 8000
+          }
+        ]
+      },
+      "openingHeap": {
+        "usedSize": 8110608,
+        "totalSize": 9306112,
+        "embedderHeapUsedSize": 39880,
+        "backingStorageSize": 23045059
+      },
+      "closingHeap": {
+        "usedSize": 8153584,
+        "totalSize": 8781824,
+        "embedderHeapUsedSize": 39880,
+        "backingStorageSize": 23045185
+      },
+      "turnMs": 2000.6059170000008,
+      "saveMs": 22.40000009536743,
+      "saveBytes": 87966,
+      "build": "550c2157cfb2a0f8c39a87efc6d8c1607163f9bb"
+    }
+  ],
+  "unit": "bytes and milliseconds",
+  "api": "Chrome Runtime.getHeapUsage after explicit garbage collection"
+}

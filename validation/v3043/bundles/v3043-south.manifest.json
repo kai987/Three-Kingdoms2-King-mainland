@@ -1,0 +1,970 @@
+{
+  "zip": "v3043-south.zip",
+  "sha256": "130253759c45f8098197917dfa24979a2776d6d5a85ecc8a617c1cd5c4951fae",
+  "files": {
+    "raw/checkpoints/south/C0/N2/actual/0047-jiangxia.json.gz-L2.jsonl.gz": {
+      "bytes": 38877,
+      "sha256": "19240b841f6b68db2e65269d751f2e10690b7ae42cd0e572433bfce44a6017df"
+    },
+    "raw/checkpoints/south/C0/N2/actual/0071-luling.json.gz-L2.jsonl.gz": {
+      "bytes": 46439,
+      "sha256": "25a8397b7a2757f2a1f3c87946b936df684acc5413a67c203595682d831f7b7d"
+    },
+    "raw/checkpoints/south/C0/N2/actual/0158-badong.json.gz-L2.jsonl.gz": {
+      "bytes": 69365,
+      "sha256": "a46a77e3e4153944f7597ed56a966931b2f739093011ba1b5588e90a5313b69e"
+    },
+    "raw/checkpoints/south/C0/N2/actual/0191-yidu.json.gz-L2.jsonl.gz": {
+      "bytes": 95967,
+      "sha256": "ec203902eef49066df9f8343f24d79a59974b6cea8c5397b82b2be2bbc607415"
+    },
+    "raw/checkpoints/south/C0/N2/actual/0257-jianan.json.gz-L2.jsonl.gz": {
+      "bytes": 80920,
+      "sha256": "414e78cbf4090c444c32438fd1e9360ef6f37b7623c83a4d5c8068854c1d9711"
+    },
+    "raw/checkpoints/south/C0/N2/actual/0266-changsha.json.gz-L2.jsonl.gz": {
+      "bytes": 120877,
+      "sha256": "4ba9549ef06e7e2525164b3c21ab04920a5e4b36bd8f2752b4be13f99813ea95"
+    },
+    "raw/checkpoints/south/C0/N2/actual/0268-baxi.json.gz-L2.jsonl.gz": {
+      "bytes": 142075,
+      "sha256": "d3cf137d1d5b831a7ead27b1a35b387a8e52aac56b4176a9fa66f7dab3596ad6"
+    },
+    "raw/checkpoints/south/C0/N2/actual/0269-wuling.json.gz-L2.jsonl.gz": {
+      "bytes": 79026,
+      "sha256": "0ec9f3522383d5b4fb6ba222ff1a7af63413c4b97e7def3ec2049e81b826555a"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0047-jiangxia.json.gz-L2.jsonl.gz": {
+      "bytes": 4670,
+      "sha256": "7e281a4583308797ef8c43b62911ebb8e22c7c969d701b71f3dac5fa2e14a775"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0071-luling.json.gz-L2.jsonl.gz": {
+      "bytes": 6559,
+      "sha256": "18cfde41e92e6c2127c332dd1eb05beb461860b6f5a56bc48342ede401db3fc8"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0158-badong.json.gz-L2.jsonl.gz": {
+      "bytes": 10431,
+      "sha256": "2533127e240ecf49f42755a2e16b3208ab89fc49ad0fe5531cce3852b10724bd"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0191-yidu.json.gz-L2.jsonl.gz": {
+      "bytes": 8331,
+      "sha256": "4dfa5a6deab348b1aa475917cdfe600f43b285db2827994a0d939d6a3781d4a9"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0257-jianan.json.gz-L2.jsonl.gz": {
+      "bytes": 4643,
+      "sha256": "de188f574f64f1c11309fbe3f370740032334dd94bbe18dcef820c498169edb1"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0266-changsha.json.gz-L2.jsonl.gz": {
+      "bytes": 10049,
+      "sha256": "4b0bf698a9a58ff4a42404205a6fb3eb1eb089c7abc22d74545751fd6ba33c7c"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0268-baxi.json.gz-L2.jsonl.gz": {
+      "bytes": 5197,
+      "sha256": "21e287d7d2150cfc94e4011053faa85e8d36e05313bcb4415606a8ffa8ba388b"
+    },
+    "raw/checkpoints/south/C0/N2/decisions/0269-wuling.json.gz-L2.jsonl.gz": {
+      "bytes": 10848,
+      "sha256": "94da3c1d64271b95f44d795112d4aa2e0aa8c08a834f545784ffac835f556abb"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0047-jiangxia.json.gz-L2-0.json": {
+      "bytes": 33871,
+      "sha256": "71d59d1cb46c254ce045410238b0034763575bd7ccf67a4265e910b38fc30b30"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0071-luling.json.gz-L2-0.json": {
+      "bytes": 43871,
+      "sha256": "aa3ffd2e5e5010c03070803cc4a4eea6fb67475fc668de69274919d2b412348c"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0158-badong.json.gz-L2-0.json": {
+      "bytes": 82661,
+      "sha256": "fa37cdf29072b57a6948d26029359722f8b8ecad333f0a3ab7cc1772ff89505d"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0191-yidu.json.gz-L2-0.json": {
+      "bytes": 90521,
+      "sha256": "c09ad9cde55ef051e54e5df3c272d91bcde61eef48aabd51c03d2852c4eb206b"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0257-jianan.json.gz-L2-0.json": {
+      "bytes": 27979,
+      "sha256": "e08e87b0205319fe91e7f8c90379d8e0265fb3386d5a79b72ddb5d1fb45f26de"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0266-changsha.json.gz-L2-0.json": {
+      "bytes": 90405,
+      "sha256": "a2b626778ff2011a6112acf0da3b7a415a8ac7ffac95d144c3392f28cda08135"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0268-baxi.json.gz-L2-0.json": {
+      "bytes": 43813,
+      "sha256": "50b93ca1705a05584857f6e3732cb073747127f8b4d32aa764a7150d4077e741"
+    },
+    "raw/checkpoints/south/C0/N2/runs/0269-wuling.json.gz-L2-0.json": {
+      "bytes": 75732,
+      "sha256": "f4f853251419c71d1fa3bae944d93e4772df78c7584170c6fc9ea78dc638e2ec"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0047-jiangxia.json.gz-0.jsonl.gz": {
+      "bytes": 484,
+      "sha256": "8146f15c7d8ce58456d60cee38711656bea04c68e54adb9d5cd73e1b09a05e28"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0071-luling.json.gz-0.jsonl.gz": {
+      "bytes": 461,
+      "sha256": "56eae231a9b4870663f8aff4894b7ee1168bb004c161c2afc47bfe9597d11ec5"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0158-badong.json.gz-0.jsonl.gz": {
+      "bytes": 431,
+      "sha256": "14da6d5eee8acf9d5fd04a7d14ba6162e879a84ccaa4a54d6023025f5749156d"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0191-yidu.json.gz-0.jsonl.gz": {
+      "bytes": 447,
+      "sha256": "e46b8fca275527ce43b8ecfd89e1bca5b14a1f6af45d49da71688ea7c06930b1"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0257-jianan.json.gz-0.jsonl.gz": {
+      "bytes": 433,
+      "sha256": "37dc849f8f8fe19315b58dd4670cb563739760d30e0e9d5ca49b6afb0a94a99c"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0266-changsha.json.gz-0.jsonl.gz": {
+      "bytes": 434,
+      "sha256": "cacc7e5573fea140f17e5b74552816e78ba3251ffa6e9df5dd305cc8d9391e28"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0268-baxi.json.gz-0.jsonl.gz": {
+      "bytes": 431,
+      "sha256": "d7444246afaf6145b63d603d70d943ff107ff9165663a1fa902b0a256f730cf9"
+    },
+    "raw/checkpoints/south/C0/N2/wharf/0269-wuling.json.gz-0.jsonl.gz": {
+      "bytes": 438,
+      "sha256": "c7c08e6a99851beb1d8a1dab575759087f4e4b622becf62ccf6fcd2bf78f2503"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0047-jiangxia.json.gz-0.json": {
+      "bytes": 36105,
+      "sha256": "d3a2db2279f467440846aa59cffcf2bdb550a5ea4f397e48642c70fcee317553"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0071-luling.json.gz-0.json": {
+      "bytes": 46300,
+      "sha256": "0ebd2ba0b8751dcb505e1eb17ccc9ffaadcf8fa5813bb28db793ba9485ef54d9"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0158-badong.json.gz-0.json": {
+      "bytes": 84885,
+      "sha256": "6716fd263484214d2657a3ed8d64c294d834ee4b85c122a19dea1c79e1ca14e8"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0191-yidu.json.gz-0.json": {
+      "bytes": 92802,
+      "sha256": "52bdbc2ec6738b2cd8541c91c8e2a230c864b0597c73bdb30b91405846090347"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0257-jianan.json.gz-0.json": {
+      "bytes": 30532,
+      "sha256": "3987a02c276cd8bfc6b8600947faf2d24214210080e640ba7c3dd61e1ec050cd"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0266-changsha.json.gz-0.json": {
+      "bytes": 92696,
+      "sha256": "c2154957e08ba679e649fcc2e9235d0cb32459dfb022dd050505f20c8c670e9f"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0268-baxi.json.gz-0.json": {
+      "bytes": 46261,
+      "sha256": "b0b210e6564386bdae6747e4cf7c1e65699a8053385cbd797fcb4c6f4e8635b6"
+    },
+    "raw/checkpoints/south/C0/N2/windows/0269-wuling.json.gz-0.json": {
+      "bytes": 78054,
+      "sha256": "83a3bf2c095a72e256124e95b71de6a39947fcc70883f2bea0edaac865b07437"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0047-jiangxia.json.gz-L2.jsonl.gz": {
+      "bytes": 38877,
+      "sha256": "9bd63f5e2c4fad4746aeba4079d12cf1d720d08bd63e7afdc638f5b01749667b"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0071-luling.json.gz-L2.jsonl.gz": {
+      "bytes": 46439,
+      "sha256": "529716e7e73b34b0c261a73eafb8bc81e2aab79ee3f610930eb58244db26a474"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0158-badong.json.gz-L2.jsonl.gz": {
+      "bytes": 69365,
+      "sha256": "7c03fd67b9f6ab648f373f986adbfc6d336d9e01d8b7ee29d492d1159132addb"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0191-yidu.json.gz-L2.jsonl.gz": {
+      "bytes": 95967,
+      "sha256": "70126ca1019a9b80cf6935d27085f8fcbf693d8cf88b3cf2f11dfb1d2a24dc32"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0257-jianan.json.gz-L2.jsonl.gz": {
+      "bytes": 80920,
+      "sha256": "c5db059bec7a6a92ab2054315b2d897e4ebc4048a773abc933459a620ec92e5c"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0266-changsha.json.gz-L2.jsonl.gz": {
+      "bytes": 120877,
+      "sha256": "3086dc7efa9849309049c00db61ee3a99a45861f0a8e0d3655c3021b3ea0f87f"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0268-baxi.json.gz-L2.jsonl.gz": {
+      "bytes": 142075,
+      "sha256": "77bd0cee8eabf3e3c86eb29ceb97b648e84c3931df3cbc4a295c906ca125aa65"
+    },
+    "raw/checkpoints/south/C1/N3/actual/0269-wuling.json.gz-L2.jsonl.gz": {
+      "bytes": 79026,
+      "sha256": "529d56031109a112599b9d2057ea347aae02cf51f9ea62f170bc381106428643"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0047-jiangxia.json.gz-L2.jsonl.gz": {
+      "bytes": 4664,
+      "sha256": "b53b2106a9c88367def9a88f5d31bf40d381403bd788cb5e4c1a57d8bc571686"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0071-luling.json.gz-L2.jsonl.gz": {
+      "bytes": 6585,
+      "sha256": "69997f77fff8d0866f6c6acace3a5e8b9c2936b42154ee75886bc8e830e52e15"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0158-badong.json.gz-L2.jsonl.gz": {
+      "bytes": 10454,
+      "sha256": "2a46ff71bbdc95b633cfc4334c6ad0da5e3042e99142b2b07a4fa1658bb0f497"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0191-yidu.json.gz-L2.jsonl.gz": {
+      "bytes": 8309,
+      "sha256": "d6d6ae533ca1c4b4a378205532c3e2b820cd7541dae3426c8c5a436ecb6d83ba"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0257-jianan.json.gz-L2.jsonl.gz": {
+      "bytes": 4641,
+      "sha256": "94d028862f4c50cfc72f7e6e468efc1ca79f15c3d13a7e5775c733b80f5595ad"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0266-changsha.json.gz-L2.jsonl.gz": {
+      "bytes": 10013,
+      "sha256": "97d1127b8eafb034198a5edbb7b40c0dcf26d7019c8eae063d4f2399b56df849"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0268-baxi.json.gz-L2.jsonl.gz": {
+      "bytes": 5191,
+      "sha256": "ccf6e5e1de59533a72daee007649231deced5c6a6f734c4519522d38d7ecc246"
+    },
+    "raw/checkpoints/south/C1/N3/decisions/0269-wuling.json.gz-L2.jsonl.gz": {
+      "bytes": 10848,
+      "sha256": "4aabea41a3af1362f8aef102fb599c1a9b42d2bc58144cd9e5372ab75837856e"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0047-jiangxia.json.gz-L2-0.json": {
+      "bytes": 33874,
+      "sha256": "e9c063a80a78cd7922b167f74c934b38000573e3afa47fbcf09e3619e27e6d72"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0071-luling.json.gz-L2-0.json": {
+      "bytes": 43875,
+      "sha256": "026ff723d306afe8ae551fcb3fbf0f6d8f623920da518f658c88b4a4db61e88b"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0158-badong.json.gz-L2-0.json": {
+      "bytes": 82664,
+      "sha256": "84a46c2ee9ef5e810e912801ad918547972632c5af3294adff3f79a2cd49212c"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0191-yidu.json.gz-L2-0.json": {
+      "bytes": 90526,
+      "sha256": "b3a913e20147229f9f287a5dd9772f5b5a9a1fc02a7f1e15fde7559cad6d4362"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0257-jianan.json.gz-L2-0.json": {
+      "bytes": 27987,
+      "sha256": "306fec0dc7be1ed2aadfde2a849bd3651a491fbbf683a76250e95aa9ad408cd8"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0266-changsha.json.gz-L2-0.json": {
+      "bytes": 90410,
+      "sha256": "0e47ae68b2ceef348f71b0f2aa5972fc4102fc5e626a084eb7338fccd2985615"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0268-baxi.json.gz-L2-0.json": {
+      "bytes": 43810,
+      "sha256": "682575c40f603333b775a4d8fb2f07b6d409372c378aefe37d09fc98a9c8d177"
+    },
+    "raw/checkpoints/south/C1/N3/runs/0269-wuling.json.gz-L2-0.json": {
+      "bytes": 75721,
+      "sha256": "8841871b64cc23a1c884d641cc62c228a6f0ed1016e9a6dc61196ced4d2b49b6"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0047-jiangxia.json.gz-0.jsonl.gz": {
+      "bytes": 1039,
+      "sha256": "86b4ce129cdd02df2b2617941fa47ae4cc9f05bc87c058bd9ddcc9ebfaac1ff3"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0071-luling.json.gz-0.jsonl.gz": {
+      "bytes": 951,
+      "sha256": "b0b93c60aa6d3826d1c64cb0e1c2bec6da8fe0778844ee014cab65e88fba9791"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0158-badong.json.gz-0.jsonl.gz": {
+      "bytes": 976,
+      "sha256": "0d409cdb8143a827a5c5c2ef7a382aa0ce3ec08ca1596e4c5c601849c8d171cb"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0191-yidu.json.gz-0.jsonl.gz": {
+      "bytes": 1007,
+      "sha256": "fbe84c1b78d75e22862049ce92a03ab025b86a76d0a0f91bfcf35d21008c938f"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0257-jianan.json.gz-0.jsonl.gz": {
+      "bytes": 979,
+      "sha256": "885530f0af0b79cadcbe58f3637a7376ebde1c9c92f9d25bb8cca2d23ceeb917"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0266-changsha.json.gz-0.jsonl.gz": {
+      "bytes": 980,
+      "sha256": "1ab86b64361db4c348e00bc8c30a54879b7bc57cdd1d1c179356517129bd6b1f"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0268-baxi.json.gz-0.jsonl.gz": {
+      "bytes": 977,
+      "sha256": "b46c8575277f61dc1b7003cd2e40c308174c4b7d5744d4ca35822ee3528b691e"
+    },
+    "raw/checkpoints/south/C1/N3/wharf/0269-wuling.json.gz-0.jsonl.gz": {
+      "bytes": 964,
+      "sha256": "3570b55807d3542ef9e4425ff087e8745e4663d907567c9bb04ceb5abd7d8dfc"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0047-jiangxia.json.gz-0.json": {
+      "bytes": 36128,
+      "sha256": "be4ebd97fc8ab12134e72aea9266deeb6b19192c800d0ab2d26e3983e484fa32"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0071-luling.json.gz-0.json": {
+      "bytes": 46324,
+      "sha256": "6dcec5cfdc8898614b6eacfd150401dd59f4738157f2519fd555b00f6548a3ab"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0158-badong.json.gz-0.json": {
+      "bytes": 84908,
+      "sha256": "84b3422f8e63a01e2cc54ca618f2c1af35a541bdad251e6150310cb2ef38d77c"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0191-yidu.json.gz-0.json": {
+      "bytes": 92827,
+      "sha256": "677acd56fd76152dca97b1466db56a998309e08f3ffd47f6ab941c309040a311"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0257-jianan.json.gz-0.json": {
+      "bytes": 30560,
+      "sha256": "5f033cb4189398e7a7c360af1f6c0ff2609ec75e74d62069b9ba4c66a86708c8"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0266-changsha.json.gz-0.json": {
+      "bytes": 92721,
+      "sha256": "6c0f42f9ed5b10d86759f80ab7f78aecf143e7416d2f0e2dfbf40cadee865835"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0268-baxi.json.gz-0.json": {
+      "bytes": 46278,
+      "sha256": "a933498098abcf810c8f007f22581401cca76b386a8a1d92800a51c771e12bcf"
+    },
+    "raw/checkpoints/south/C1/N3/windows/0269-wuling.json.gz-0.json": {
+      "bytes": 78063,
+      "sha256": "edcf51727f177fd117d145d0c4fab38959c0f65d15be910b3909413c0a5187b9"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0047-jiangxia.json.gz-L2.jsonl.gz": {
+      "bytes": 38877,
+      "sha256": "aa87821a9d68e06ac2fa2c467d14620c5559ee0f336442aef3507d529fcc2a11"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0071-luling.json.gz-L2.jsonl.gz": {
+      "bytes": 46439,
+      "sha256": "6b19bbac6762ae58630fb7e9b64c0ef75afc3f8240718ff7694bbbd389555b24"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0158-badong.json.gz-L2.jsonl.gz": {
+      "bytes": 69365,
+      "sha256": "ff6ca7fe4073e6d55b60f0b295b02fff37fe7725c1d18500ac68d1edce2eadf1"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0191-yidu.json.gz-L2.jsonl.gz": {
+      "bytes": 95967,
+      "sha256": "1e590051ac193d910f89c105db2eaef3ddaca67c4c1f6b314fb24574a59048d6"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0257-jianan.json.gz-L2.jsonl.gz": {
+      "bytes": 80920,
+      "sha256": "fdafc4b3b9b66a986de73922967e32ef9a76b0e0ad706410c229fa018f3b1f40"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0266-changsha.json.gz-L2.jsonl.gz": {
+      "bytes": 120877,
+      "sha256": "f194708f8ec51debae1386d44cae99c366539ee5fe0b65efaaa141c655b4cea2"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0268-baxi.json.gz-L2.jsonl.gz": {
+      "bytes": 142075,
+      "sha256": "478a795fab10f5f2d2cab0fbb9da302ce8fcd2d338d53fdf37f6c9814bd06006"
+    },
+    "raw/checkpoints/south/C2/N3/actual/0269-wuling.json.gz-L2.jsonl.gz": {
+      "bytes": 79026,
+      "sha256": "60a26fc97d5ff2f937eabbababc6c77dfd2b695177b408e7cce724b81dd59b3f"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0047-jiangxia.json.gz-L2.jsonl.gz": {
+      "bytes": 4658,
+      "sha256": "6172e935e2320d76e553396bcf784063b47f4a98f67006967bb5ab0c465f0826"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0071-luling.json.gz-L2.jsonl.gz": {
+      "bytes": 6583,
+      "sha256": "03abb9ad368b8029ed3e7efa9271d419c50688ec10f2e6528817a0605f5664bb"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0158-badong.json.gz-L2.jsonl.gz": {
+      "bytes": 10457,
+      "sha256": "69704d0b9c4e2966656d33b853dc6ab41fa0fd0d445ada0651cbde6c8f86569b"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0191-yidu.json.gz-L2.jsonl.gz": {
+      "bytes": 8337,
+      "sha256": "e57bf89d8ef07396f89d9d44dcb8566a4f785516ff33c098a3750d331b65b4b6"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0257-jianan.json.gz-L2.jsonl.gz": {
+      "bytes": 4645,
+      "sha256": "17eac71e3b4794c14886f81060218b5308eec08587f7679dbcc523bd4c925be2"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0266-changsha.json.gz-L2.jsonl.gz": {
+      "bytes": 10037,
+      "sha256": "bbaddfdb98a7e87c6367d3106dda980d6437f35c41c6095d6d6a6ec5e83c6348"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0268-baxi.json.gz-L2.jsonl.gz": {
+      "bytes": 5246,
+      "sha256": "8bb8cf6540a926ce5d3a3acf3411ad4911605a84fc1af8dee9ce0c3464b23d87"
+    },
+    "raw/checkpoints/south/C2/N3/decisions/0269-wuling.json.gz-L2.jsonl.gz": {
+      "bytes": 10890,
+      "sha256": "29e7e2b10e416cc6ed1b39bdab71dd6e1629e8e0050cc3c1ef82c422a3bd8427"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0047-jiangxia.json.gz-L2-0.json": {
+      "bytes": 33873,
+      "sha256": "8da4c344bff0b43951c02f85e74ad0583c3a5af63cabef4a2699688bcaa10038"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0071-luling.json.gz-L2-0.json": {
+      "bytes": 43867,
+      "sha256": "8a946d104204def5ab208fc28d9d2bc11c1f18711310d5d8125c56e303a5bcd8"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0158-badong.json.gz-L2-0.json": {
+      "bytes": 82664,
+      "sha256": "e2ececfedca017d8f9f10f4ca7823d01f3b7a174efb823719505c854d2bd5dd2"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0191-yidu.json.gz-L2-0.json": {
+      "bytes": 90533,
+      "sha256": "1212e0df8972fafbe15419ba20880afc72e217d5d8e57b02e70dfc13195c489f"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0257-jianan.json.gz-L2-0.json": {
+      "bytes": 27984,
+      "sha256": "0edef000bc4495e55b06c8ca99052f96efbfb9e39d1777cda5d83e6ce8d9de0b"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0266-changsha.json.gz-L2-0.json": {
+      "bytes": 90406,
+      "sha256": "2d85d2f54a357e81d0e81f315352f6c35fa16db964c83ea59bcb0c902f73a704"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0268-baxi.json.gz-L2-0.json": {
+      "bytes": 43814,
+      "sha256": "d6854adc17bdeed14027bfe801519f82fb0f9a50d8136e8447007514157ac0c1"
+    },
+    "raw/checkpoints/south/C2/N3/runs/0269-wuling.json.gz-L2-0.json": {
+      "bytes": 75731,
+      "sha256": "699c436595fd8f89d426dc66993bc95dd056363236b4c6210d3b8610e1062f83"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0047-jiangxia.json.gz-0.jsonl.gz": {
+      "bytes": 1038,
+      "sha256": "a42b16ab639c23915d9931f662bad70bd81f383cc2db66fea6e25a55453a7bde"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0071-luling.json.gz-0.jsonl.gz": {
+      "bytes": 952,
+      "sha256": "6247430441b323a4539655d5831e3cdff62edb67daffccb6d56273bbe5bf6bce"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0158-badong.json.gz-0.jsonl.gz": {
+      "bytes": 977,
+      "sha256": "35ea226135bdd6903039344c73e1397b4cb9db00b6723581e41f6b0c1e8faa64"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0191-yidu.json.gz-0.jsonl.gz": {
+      "bytes": 1007,
+      "sha256": "98d967037d5d02b154f1d891608ab3228cadf4ffa75ca183e9d624c52a5695dc"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0257-jianan.json.gz-0.jsonl.gz": {
+      "bytes": 979,
+      "sha256": "d14a1bacc1dd18e68039f9cd73f46c6e551d228f57881c6575a417aaf60bf55e"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0266-changsha.json.gz-0.jsonl.gz": {
+      "bytes": 980,
+      "sha256": "041f645ccfe71de61a6cca09a94c2f4fd5d55143508760bee70e64291335371c"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0268-baxi.json.gz-0.jsonl.gz": {
+      "bytes": 978,
+      "sha256": "d8b3670bb3b5cd272b8527bdc163626cc8f148b702175c4d2c5bacc98b8b6405"
+    },
+    "raw/checkpoints/south/C2/N3/wharf/0269-wuling.json.gz-0.jsonl.gz": {
+      "bytes": 964,
+      "sha256": "941f44eff8106673633aac96fd4855a977674aa08358d3401b37c4a5567a7c4d"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0047-jiangxia.json.gz-0.json": {
+      "bytes": 36127,
+      "sha256": "0ad63b215e2566b0f51a87e2ddc329a49a3f5c19b872062d0ce1458eaee9f25e"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0071-luling.json.gz-0.json": {
+      "bytes": 46316,
+      "sha256": "78c7718e60581fac2785b995a1d34ae6a57d34d7272137fbf302369d159529ba"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0158-badong.json.gz-0.json": {
+      "bytes": 84908,
+      "sha256": "fc4d4e0942e44bad33618098938ddadd470ff7f88fc9674bf2edc3e5e7d3d765"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0191-yidu.json.gz-0.json": {
+      "bytes": 92834,
+      "sha256": "eece31f7fe1e731e2ff14fa31090428b2f796f6f7103c7d50b30aaf0aa7e9925"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0257-jianan.json.gz-0.json": {
+      "bytes": 30557,
+      "sha256": "fde64ef3e9eb1a27d8aca89e87ce9b41429563e9b6ecc612b5c1a54437b38e1b"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0266-changsha.json.gz-0.json": {
+      "bytes": 92717,
+      "sha256": "ed0616cfa0314aa17f4596b2e2dcb2e1595ce5655005d79bcf4a6995990f878d"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0268-baxi.json.gz-0.json": {
+      "bytes": 46282,
+      "sha256": "191af6531d326bdcd67885854c578a4cce8d13ea9ce312a585d2d0cbf379304c"
+    },
+    "raw/checkpoints/south/C2/N3/windows/0269-wuling.json.gz-0.json": {
+      "bytes": 78073,
+      "sha256": "138c8dbaf39e26ae5dc97bae68d7fc6b863deaf58d77e5d14f431a8e53a71163"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0047-jiangxia.json.gz-K0.jsonl.gz": {
+      "bytes": 50429,
+      "sha256": "f19fa847bfa1ac449e8484d6b53a99896e27ee29d00b86d93eb994d0e2d6ae62"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0071-luling.json.gz-K0.jsonl.gz": {
+      "bytes": 63523,
+      "sha256": "d8218ce356e41226d3c1fb121c27a8b745377d2aca7900ee4c109097ed9c7688"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0158-badong.json.gz-K0.jsonl.gz": {
+      "bytes": 53375,
+      "sha256": "8568fc008c25d4592a73045c2533c55b7cec75b98cf6e2f8cab8fc916c27a916"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0191-yidu.json.gz-K0.jsonl.gz": {
+      "bytes": 61709,
+      "sha256": "79fd235e0aa9856b67540bf3b6fefc174a384f0e6c21a11f6cee22207df01359"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0257-jianan.json.gz-K0.jsonl.gz": {
+      "bytes": 61730,
+      "sha256": "839b80cd24543fae98b5f582954d8cb65bec6022634d1f8cc838d7b0c1d32e88"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0266-changsha.json.gz-K0.jsonl.gz": {
+      "bytes": 101299,
+      "sha256": "987095808ad33c7d506cbf26533ebebb3ebd235c418a3fcc415bf73f007d871b"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0268-baxi.json.gz-K0.jsonl.gz": {
+      "bytes": 99586,
+      "sha256": "a06d68512eab477f84155f58b5bd8f78cf6cd2483151b2117e428764cddd2727"
+    },
+    "raw/checkpoints/south/S0/N0/actual/0269-wuling.json.gz-K0.jsonl.gz": {
+      "bytes": 98668,
+      "sha256": "d1777798c2c492c249c3ea05f24ed2ae38e9360bc49bb90cd5c09151e491095d"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0047-jiangxia.json.gz-K0.jsonl.gz": {
+      "bytes": 56,
+      "sha256": "4d9d1ff61a04a191f3ff51cc78553190b62c16955aef61df5b99732c85af01aa"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0071-luling.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "9bf30e4b6bd9cc216e1bbbe9f552f485d106a22f2db989201665627b322eba03"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0158-badong.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "af1ca8033f573741112c9de94f4dbc86e7b17b8b5c69aa2ad8dd5b1c456ee636"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0191-yidu.json.gz-K0.jsonl.gz": {
+      "bytes": 52,
+      "sha256": "488658714aad7b569963e4587692052a9c19fd205766ba9d7f479cd65ccc0f21"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0257-jianan.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "3d2eb99697c042c795b120493a39b112a8f741a6222ce5678629a23abcece56d"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0266-changsha.json.gz-K0.jsonl.gz": {
+      "bytes": 56,
+      "sha256": "ce1cf085a35ff87e773ded0c787067eb8a08b083aca042930e5c5ec186071103"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0268-baxi.json.gz-K0.jsonl.gz": {
+      "bytes": 52,
+      "sha256": "e5f57f2256b0888a159b14d39bc42402dd86fddbce99b3c400466254d3cdee07"
+    },
+    "raw/checkpoints/south/S0/N0/decisions/0269-wuling.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "362019d716beac4c90782f9df0c72d7bb3ad81a57852211f0f1e26721d07fb4f"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0047-jiangxia.json.gz-K0-0.json": {
+      "bytes": 23031,
+      "sha256": "b8b506ccaa2ef8000bc715dd635bd16973f31e07b270dbdf1598bebddf7f3021"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0071-luling.json.gz-K0-0.json": {
+      "bytes": 42157,
+      "sha256": "f37becae413834c83f67f9647f40fc641330f85e84685a9143379a73ab031810"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0158-badong.json.gz-K0-0.json": {
+      "bytes": 37250,
+      "sha256": "ef4e6037da00c560e3ca4496ae65c48db62d06dee592a94217c83efaf350bf2d"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0191-yidu.json.gz-K0-0.json": {
+      "bytes": 33658,
+      "sha256": "450a664c4e03dc0dabe86b9c35dad6b2614409feb358fafaa26525c4b18bd740"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0257-jianan.json.gz-K0-0.json": {
+      "bytes": 22266,
+      "sha256": "d65b54409962de9490249abab9800328f8ce408dee5fb829f2d265e4b6139892"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0266-changsha.json.gz-K0-0.json": {
+      "bytes": 31797,
+      "sha256": "8f63280f714ada8618dd42d79d3ff0131715eacb610fb1fd704245f2e03e8d9c"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0268-baxi.json.gz-K0-0.json": {
+      "bytes": 23407,
+      "sha256": "e26c3a21f7356abea8b711ac1f20a2114df22ffcd8b02718a0695c66ccb7b27e"
+    },
+    "raw/checkpoints/south/S0/N0/runs/0269-wuling.json.gz-K0-0.json": {
+      "bytes": 27039,
+      "sha256": "17b393f6c7d55e989538998c08ba780bb84766aa4468192611f984f9a8587d11"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0047-jiangxia.json.gz-0.jsonl.gz": {
+      "bytes": 484,
+      "sha256": "688c9f2421461b39208ea249388f2bde457b1f1ec9580180b0073d5fa10f0d65"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0071-luling.json.gz-0.jsonl.gz": {
+      "bytes": 475,
+      "sha256": "69c077c1fd28fc245671c4de4b286da7b9678b0e4f5db53e427db5e6f669ce9e"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0158-badong.json.gz-0.jsonl.gz": {
+      "bytes": 431,
+      "sha256": "efbc2cf362846713980c921a255ac01cdab402933338ff99e23105bf75b41d7d"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0191-yidu.json.gz-0.jsonl.gz": {
+      "bytes": 426,
+      "sha256": "c0f7b68fa3f527b9b484dcee499c0f5a04daf4ccb6208925ef9513ddaf11e962"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0257-jianan.json.gz-0.jsonl.gz": {
+      "bytes": 433,
+      "sha256": "07f6091fdce5be169b012043b5cd449870c942dcc153906eeb7fda0f2a686ccf"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0266-changsha.json.gz-0.jsonl.gz": {
+      "bytes": 449,
+      "sha256": "67e7e75e663ed66520af5269ed5cdccdd76197040ef7807bca5eba9f786bcd6e"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0268-baxi.json.gz-0.jsonl.gz": {
+      "bytes": 441,
+      "sha256": "8bcfd746101a90b253d4a5c030b14d2a8063f7cf08d5d158cc4a38c16eb87154"
+    },
+    "raw/checkpoints/south/S0/N0/wharf/0269-wuling.json.gz-0.jsonl.gz": {
+      "bytes": 442,
+      "sha256": "347d8e21b45a03dbd49b192b4cf9c54531858c010569056d8e6d2452dcb6cc5f"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0047-jiangxia.json.gz-0.json": {
+      "bytes": 25136,
+      "sha256": "1389e91b674b92ecde42d39efc23375c33c1e7ade5784ef8b2afda6f953ff5ba"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0071-luling.json.gz-0.json": {
+      "bytes": 44389,
+      "sha256": "0af686ccba2c9d8e3fa705c0e1ed5252eb1de911b9627f56487363c07de75db2"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0158-badong.json.gz-0.json": {
+      "bytes": 39454,
+      "sha256": "d51a2fd591cbaf7ac76c899d3f8b917be8712e579ad60d7bda0400938130f387"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0191-yidu.json.gz-0.json": {
+      "bytes": 35872,
+      "sha256": "94c2a04ce47ba52be12f812d21641e6251076a60ddb775446862c78bd6f4ed7d"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0257-jianan.json.gz-0.json": {
+      "bytes": 24637,
+      "sha256": "3ed4f2d88604838cd38ca94f0abd8fe385ac486cdf667baaa63c1fc94098fbeb"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0266-changsha.json.gz-0.json": {
+      "bytes": 34087,
+      "sha256": "c629c150ab466839cc29301466553c6fecf4bae142faacedf286cfbb2a1bbe1d"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0268-baxi.json.gz-0.json": {
+      "bytes": 25673,
+      "sha256": "a686e766427bb3e84b85ff2ee5e48c05e3fe78e66b3e66f4d37aeba2a5c7c2da"
+    },
+    "raw/checkpoints/south/S0/N0/windows/0269-wuling.json.gz-0.json": {
+      "bytes": 29321,
+      "sha256": "d80d100fb911a7c2e0090ddbe62303f4dda74597201d8cb79d693aa0f7495af6"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0047-jiangxia.json.gz-K0.jsonl.gz": {
+      "bytes": 50429,
+      "sha256": "d0406b5db02e6c9e2d98787662260e70fe037dc7a0d52cfb1ee6d342ddc6cbdc"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0071-luling.json.gz-K0.jsonl.gz": {
+      "bytes": 63523,
+      "sha256": "5ec9add744a6eb6f58f30d59d85d054e313b541196e3c278243bed09d92b3161"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0158-badong.json.gz-K0.jsonl.gz": {
+      "bytes": 53375,
+      "sha256": "b50bfb767f07f632a8f60f42091e62cd2950f1572800289fd7f2b98b75636301"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0191-yidu.json.gz-K0.jsonl.gz": {
+      "bytes": 61709,
+      "sha256": "dd93b0479a0f99f97de6d67d133af16d5cbc9fb8bef5de3e158ecdf45150222e"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0257-jianan.json.gz-K0.jsonl.gz": {
+      "bytes": 61730,
+      "sha256": "67a26dd04f1bbe5f9ff34c7caff49ef983691ae98a96b66b7879629d723f519d"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0266-changsha.json.gz-K0.jsonl.gz": {
+      "bytes": 101299,
+      "sha256": "ae19a3600af3c954a95fbadd34992d16579b0578c61acd729bb1f2ce822faebb"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0268-baxi.json.gz-K0.jsonl.gz": {
+      "bytes": 99586,
+      "sha256": "d8692b0e10c448a8671ec4b9ab23a3563f8d5a503a2c6331ca69ceeff5eb82e9"
+    },
+    "raw/checkpoints/south/S1/N1/actual/0269-wuling.json.gz-K0.jsonl.gz": {
+      "bytes": 98668,
+      "sha256": "3d86a694a7e6e50f85348b9e73019b758a43658fc9fcc4bd9610d3537fc6f20a"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0047-jiangxia.json.gz-K0.jsonl.gz": {
+      "bytes": 56,
+      "sha256": "d8564ad487941594f2300deebd028dbf9f7f2908acc6d6978446a2018d4650df"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0071-luling.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "f4f4a063a32d68628b5af786cdc6287efe3ef4ab66422d4832f6fd4f21caa758"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0158-badong.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "27c4bcf9f26cd8693ed8cc5b129070862d7ccc799d22231b7aa2e6d81ebac63c"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0191-yidu.json.gz-K0.jsonl.gz": {
+      "bytes": 52,
+      "sha256": "9c6207399cadfe2f7f9d7c228e9afa07e3f1b27ae4423f8f5ee78def349636aa"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0257-jianan.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "2c8ee405b28ef58e18f2104bd9114d3d39e7dcb375e9eee7bde133906ec939b3"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0266-changsha.json.gz-K0.jsonl.gz": {
+      "bytes": 56,
+      "sha256": "fd5a4c2330e4b7a8ea816cf9e6139a5a902465da533d7ff8c175a3a6d78c55c4"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0268-baxi.json.gz-K0.jsonl.gz": {
+      "bytes": 52,
+      "sha256": "958aa6087cda8bd580078b395fa548d39b1c7d82240ab6babbfdc2e1f6e11aad"
+    },
+    "raw/checkpoints/south/S1/N1/decisions/0269-wuling.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "260b55fcb6d3bf6f037398b37fb38377650870522d6a12a9f88d710383c43de9"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0047-jiangxia.json.gz-K0-0.json": {
+      "bytes": 23033,
+      "sha256": "5391f88e0d46242c8c557449fb68377161308a763904d674d404ddcc4b0fbc96"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0071-luling.json.gz-K0-0.json": {
+      "bytes": 42189,
+      "sha256": "8ea8dd773d43d7724a6183fe71b7b99fd7990c18810ab93920592dd0810612e1"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0158-badong.json.gz-K0-0.json": {
+      "bytes": 37283,
+      "sha256": "eec2bcada616616728248b6a8b394159777a08b221e5a16de6e4432f546099ef"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0191-yidu.json.gz-K0-0.json": {
+      "bytes": 33649,
+      "sha256": "ba73691308b0b2753bb9fb323edf5354e04f1d46773862c9fee25152a5415283"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0257-jianan.json.gz-K0-0.json": {
+      "bytes": 22247,
+      "sha256": "f72b09c5ff372a642a26245c145f6ff84206c7a8ae632b39fd33fed9df9029b2"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0266-changsha.json.gz-K0-0.json": {
+      "bytes": 31804,
+      "sha256": "8d7513c36213d04ea8f0562e847d015b0bd3dba236e6ffe77b170d934189d313"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0268-baxi.json.gz-K0-0.json": {
+      "bytes": 23396,
+      "sha256": "6187fce80ee054b75ba113ae91f232d352248a9abfb5024ca58f60577474f297"
+    },
+    "raw/checkpoints/south/S1/N1/runs/0269-wuling.json.gz-K0-0.json": {
+      "bytes": 27048,
+      "sha256": "3774fcd81a404f87e997a9fcfc10ca13f54250ce84ea6ec3f20da4c840d6a402"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0047-jiangxia.json.gz-0.jsonl.gz": {
+      "bytes": 1039,
+      "sha256": "0a05cb4d24b3be460a7593105a65dfc66ab09468d5164045145757bea94e3261"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0071-luling.json.gz-0.jsonl.gz": {
+      "bytes": 1082,
+      "sha256": "b772637f5563ed446a088267d8173124dcb7648a72a4d184a22f6ae624d5901e"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0158-badong.json.gz-0.jsonl.gz": {
+      "bytes": 976,
+      "sha256": "be63290d99aacf18f737853693b1214e42e27b02492f94f60cd53e591e5e0432"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0191-yidu.json.gz-0.jsonl.gz": {
+      "bytes": 968,
+      "sha256": "2f68369dc930a2fcf1e6f60f5b1f68813fb180ac6d55916847d85f0419244987"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0257-jianan.json.gz-0.jsonl.gz": {
+      "bytes": 979,
+      "sha256": "cbab32987f3889182cd9b4396be91e3d7280d64378cb337df2edb9a5247f88ad"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0266-changsha.json.gz-0.jsonl.gz": {
+      "bytes": 1086,
+      "sha256": "109dd6dd218786e3fb7d4f9fb411512fb807001a84c8cd5abb615fd268e34e18"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0268-baxi.json.gz-0.jsonl.gz": {
+      "bytes": 1052,
+      "sha256": "f90ee4db203f84b83234bfb9357cabf9e4736470da0ae8e161bdf1db0d2218d2"
+    },
+    "raw/checkpoints/south/S1/N1/wharf/0269-wuling.json.gz-0.jsonl.gz": {
+      "bytes": 971,
+      "sha256": "b882e426c5077dc87819b385466e0297cd993ee22b2a9b4651a9c4495641f87c"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0047-jiangxia.json.gz-0.json": {
+      "bytes": 25158,
+      "sha256": "fd173a3af407710acb6380562c00e4af9480b67ef4aaa189f9f9cd8fab926910"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0071-luling.json.gz-0.json": {
+      "bytes": 44461,
+      "sha256": "1a9b65b9f0ba9afd4ec992e431d92bf8839e5e3e0192a63d685e373458af9214"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0158-badong.json.gz-0.json": {
+      "bytes": 39507,
+      "sha256": "cf0c91c8747790368d61c909f61d8dfd98e96723005a50941381bc3a1921a1f3"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0191-yidu.json.gz-0.json": {
+      "bytes": 35883,
+      "sha256": "9fd28dcc8f0d76a32822f183bbf41d3cfd9bc0b1c88540ce0cda2c3ff07e737b"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0257-jianan.json.gz-0.json": {
+      "bytes": 24638,
+      "sha256": "e6e58daf7bcce4602672881ecbfeeedc039aed107a35e17b329b39f51f7bdf02"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0266-changsha.json.gz-0.json": {
+      "bytes": 34134,
+      "sha256": "36fe56a8ed475d6250e2360e2f7db9442e22e5d5eec2bf40dab065bb9b9f700a"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0268-baxi.json.gz-0.json": {
+      "bytes": 25702,
+      "sha256": "159971215a30b0f5bc38cb7923fede2c7b65a064d74d5d9684806dfbd2963888"
+    },
+    "raw/checkpoints/south/S1/N1/windows/0269-wuling.json.gz-0.json": {
+      "bytes": 29350,
+      "sha256": "96c6f0f5bf3667dc9bfd267238a081e61f4c5daf9fab0ce778f5c5fa55f4b08c"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0047-jiangxia.json.gz-K0.jsonl.gz": {
+      "bytes": 50429,
+      "sha256": "2432ed882da7c9edd62633b5a8f8efa1c96fa095c9500149aaae5dad0cc14349"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0071-luling.json.gz-K0.jsonl.gz": {
+      "bytes": 63523,
+      "sha256": "ca73daff49af34f93c36423840b268186924a0509ec585d3e41040989113c692"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0158-badong.json.gz-K0.jsonl.gz": {
+      "bytes": 53375,
+      "sha256": "fef2e46e452aa81dbe707e6b03e2c4c0f73896716687cc9e9a2e560ddf1fe9a2"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0191-yidu.json.gz-K0.jsonl.gz": {
+      "bytes": 61709,
+      "sha256": "61c9b61842376a76ecd7c7e0f974bc7fd9d86c8bc548e45b2a85ba6ef3c2b4d9"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0257-jianan.json.gz-K0.jsonl.gz": {
+      "bytes": 61730,
+      "sha256": "e112f1c70615373c6fc1d160648b7a7acafe3d847fe3be6b081389059000bae1"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0266-changsha.json.gz-K0.jsonl.gz": {
+      "bytes": 101299,
+      "sha256": "15b208a13f893034e91328915ede67b2a82d92964c07d5ef8bfc8454ce97d2a4"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0268-baxi.json.gz-K0.jsonl.gz": {
+      "bytes": 99586,
+      "sha256": "0c814523a2d810e7de3fe2de1d8930fd915653e16c686c55f52dd3baee9e1378"
+    },
+    "raw/checkpoints/south/S2/N1/actual/0269-wuling.json.gz-K0.jsonl.gz": {
+      "bytes": 98668,
+      "sha256": "25f5636898251307e4a80db0b82ba1fda71c644897b22a2abf20ca27ba63aa96"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0047-jiangxia.json.gz-K0.jsonl.gz": {
+      "bytes": 56,
+      "sha256": "f819165a5a9b575ba98535d64e00e10c591e016cb8c214ea540630d9c6a2bd4b"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0071-luling.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "6b92b626f5e3d93a143aba38ae3e24e54262cb162c924165d1177e5febc20dff"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0158-badong.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "78aed997937277146196f5a5bc4ecf6a5231075fdfe31dc79654b5613eca9aaa"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0191-yidu.json.gz-K0.jsonl.gz": {
+      "bytes": 52,
+      "sha256": "75a5bc4f20ce5e6ef36538747a1986f0367b589286070118b7b63203d771639a"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0257-jianan.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "4fe88d39b2641e3e8724b862b6d71ca4ed9fb3e5940b5f94461b7e1e7302d1c9"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0266-changsha.json.gz-K0.jsonl.gz": {
+      "bytes": 56,
+      "sha256": "cd505fc2ca45c73e44f28a505bf76b5944c343e379d515104f0c8c27d40b23e5"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0268-baxi.json.gz-K0.jsonl.gz": {
+      "bytes": 52,
+      "sha256": "d32af798ba7f628e7d8ab27efe439282c9c2dfc53d24a9327dfb94f3afc2bdac"
+    },
+    "raw/checkpoints/south/S2/N1/decisions/0269-wuling.json.gz-K0.jsonl.gz": {
+      "bytes": 54,
+      "sha256": "0f79fcc88e308a90a20600bebff9a70f1be8afadef117eeea6412b02bd935462"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0047-jiangxia.json.gz-K0-0.json": {
+      "bytes": 23041,
+      "sha256": "f99eecc32c6b0c59e9a96d5c8a433da8ed9b0e304c1038e1cd1234df40725c28"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0071-luling.json.gz-K0-0.json": {
+      "bytes": 42188,
+      "sha256": "9894419f4cfba1f6b2987c385692185860ec5bb49e8724a82ba4234c81e50dee"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0158-badong.json.gz-K0-0.json": {
+      "bytes": 37279,
+      "sha256": "2802453b482a01da650739194dab1c82b8e2d149ab8924be08b9a6c6ca11099e"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0191-yidu.json.gz-K0-0.json": {
+      "bytes": 33633,
+      "sha256": "d5e6d4a36c6ada3b64bc91a9dda584255bc0f7c50622a8c6d266e94a1bf71a7c"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0257-jianan.json.gz-K0-0.json": {
+      "bytes": 22264,
+      "sha256": "296bdc097803caaa55a526d1c104af4e35a42726d8c57d842772dfff0eb4dbb3"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0266-changsha.json.gz-K0-0.json": {
+      "bytes": 31788,
+      "sha256": "080daf30ceb7e96bb0b7bdb4cf5318ded11b0c9f3c91252a5663ae1476cac273"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0268-baxi.json.gz-K0-0.json": {
+      "bytes": 23416,
+      "sha256": "64e1181c5cf1baab165584c2c93137cb3bccb82fdb667f899fc5b31248cce818"
+    },
+    "raw/checkpoints/south/S2/N1/runs/0269-wuling.json.gz-K0-0.json": {
+      "bytes": 27049,
+      "sha256": "9540f3d3b8ad170000751d497a0d85ef9c6efc3b22b40bb71a2fd55d2014aa38"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0047-jiangxia.json.gz-0.jsonl.gz": {
+      "bytes": 1038,
+      "sha256": "ee948d2cdb9e35ba428d67829c2ab31a13334abf6fc75ced65df9f81b4e93f13"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0071-luling.json.gz-0.jsonl.gz": {
+      "bytes": 1082,
+      "sha256": "7b518b141f08ca8cd3adeaf8e08172a20861a8a4e81bbc3be2db8fbeacab568a"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0158-badong.json.gz-0.jsonl.gz": {
+      "bytes": 977,
+      "sha256": "9b353f3cbdb821a36be73a964d0ed00d7de9c0042cc616461c4fbcb731e41573"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0191-yidu.json.gz-0.jsonl.gz": {
+      "bytes": 970,
+      "sha256": "8bde551414447adcd0a53fc089884e2090b6d8e5fa96e06ed8414f266520935f"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0257-jianan.json.gz-0.jsonl.gz": {
+      "bytes": 979,
+      "sha256": "e1bdf4cb5701364f332f3a588ce1f5479feaf7fb4bd9591caa0f182f6234d949"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0266-changsha.json.gz-0.jsonl.gz": {
+      "bytes": 1086,
+      "sha256": "5863bdf468186dd83431437e56e8de08fb723b7dbde2da2e6d7c1c5521d640de"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0268-baxi.json.gz-0.jsonl.gz": {
+      "bytes": 1052,
+      "sha256": "4e63c29789bd6d1a6779eb264c6f371a7edf1371ffe26c102d16f56b608cef4c"
+    },
+    "raw/checkpoints/south/S2/N1/wharf/0269-wuling.json.gz-0.jsonl.gz": {
+      "bytes": 971,
+      "sha256": "2f23df175368e9d7bb7d9f9bdbef6c6e183d95e46787dcce028cb156dea7abd5"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0047-jiangxia.json.gz-0.json": {
+      "bytes": 25166,
+      "sha256": "ae83a2330de5c9f624bf10bcc04401f5fbecc4b931a91ddce5e716b8d9300f51"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0071-luling.json.gz-0.json": {
+      "bytes": 44460,
+      "sha256": "566a2798f53ca7d27ee9bfa7c29cda8eb300c34a8e4aea9d227628b449e596b4"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0158-badong.json.gz-0.json": {
+      "bytes": 39503,
+      "sha256": "547189d96fd5a7f44d4d347c2c9f4c2aa5a5b6a16b6131ea959788e3741b767e"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0191-yidu.json.gz-0.json": {
+      "bytes": 35867,
+      "sha256": "2aca4b84323c4f88e0fed3eef69714d4a98660b1f74da4eb42776208842fd139"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0257-jianan.json.gz-0.json": {
+      "bytes": 24655,
+      "sha256": "6c1d61edfee23b3d171cb1752748aa388445baf705a9db0aae0cf7b34ee6d25e"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0266-changsha.json.gz-0.json": {
+      "bytes": 34118,
+      "sha256": "d8c22312dfdc35dcc6f1aeef135699a45109889f1d864f3b9d2041932e5ae6d0"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0268-baxi.json.gz-0.json": {
+      "bytes": 25722,
+      "sha256": "b59df08a6c2667866ec2faafefef166232e91a106f4d20bdc31fd67e0944b959"
+    },
+    "raw/checkpoints/south/S2/N1/windows/0269-wuling.json.gz-0.json": {
+      "bytes": 29351,
+      "sha256": "eeaa1f63889523e1a6103445c205f8df1af6052bfee2cbb0a5e12a49ab346f17"
+    },
+    "raw/checkpoints/south/results.json": {
+      "bytes": 2512185,
+      "sha256": "2f9199865878f7e039d2b1076965367949dda3d3ffa900c01ca68125f3c9b83d"
+    }
+  }
+}

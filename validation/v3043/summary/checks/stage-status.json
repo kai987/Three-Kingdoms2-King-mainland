@@ -1,0 +1,94 @@
+{
+  "G0": {
+    "status": "pass",
+    "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+    "run_engine": "5b66d01e7715dc12813a55421a70eb0bc487d01b"
+  },
+  "G1": {
+    "status": "pass",
+    "checks": "technical-checks.json",
+    "verified_commit": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+    "github_ci": "success"
+  },
+  "G2": {
+    "status": "pass",
+    "windows": "fixed-windows.json",
+    "historical_blocked": [
+      "126",
+      "1685",
+      "1706",
+      "1723",
+      "1902",
+      "2095",
+      "3634-concurrency-only"
+    ],
+    "same_state_3634": "../../raw/checkpoints/3634-same-state/same-state-replay.json"
+  },
+  "G3": {
+    "run_status": "pass",
+    "evidence_status": "pass",
+    "economic_admission": {
+      "S1-S2": {
+        "status": "fail",
+        "landed": 0,
+        "blocking_warning_rows": 0,
+        "complete": true,
+        "requires_real_landing": true
+      },
+      "C1-C2": {
+        "status": "fail",
+        "landed": 0,
+        "blocking_warning_rows": 0,
+        "complete": true,
+        "requires_real_landing": true
+      },
+      "S0-S2": {
+        "status": "fail",
+        "landed": 0,
+        "blocking_warning_rows": 0,
+        "complete": true,
+        "requires_real_landing": true
+      },
+      "C0-C2": {
+        "status": "fail",
+        "landed": 0,
+        "blocking_warning_rows": 0,
+        "complete": true,
+        "requires_real_landing": true
+      },
+      "S0-C2": {
+        "status": "fail",
+        "landed": 0,
+        "blocking_warning_rows": 19,
+        "complete": true,
+        "requires_real_landing": true
+      }
+    },
+    "node_admission": "fail",
+    "combination_admission": "fail",
+    "warning_rows": 19,
+    "impact_attribution": "Old and new choice match within both backgrounds with zero natural quotes",
+    "performance_status": "performance-status.json"
+  },
+  "G4": {
+    "status": "not_run",
+    "reason": "V3043 scope ends at 24 months"
+  },
+  "G5": {
+    "status": "not_run",
+    "seeds": [
+      2047,
+      2048
+    ],
+    "reason": "No long-run freeze or seed testing in this scope"
+  },
+  "defaults": {
+    "facility": 0,
+    "coordination": 0,
+    "D2": false
+  },
+  "follow_up": {
+    "V305_base": "stable main",
+    "freeze": false
+  }
+}

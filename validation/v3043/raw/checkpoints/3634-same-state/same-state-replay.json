@@ -1,0 +1,2015 @@
+{
+  "status": "pass",
+  "scope": "historical physical capacity, retain original failure",
+  "source": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+  "input_sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85",
+  "control_concurrency_only": "blocked",
+  "results": [
+    {
+      "version": 0,
+      "same_state": {
+        "owner": "liu_zhang",
+        "source": "wudu",
+        "target": "xincheng",
+        "node": "wudu",
+        "status": "waiting",
+        "reason": "unsafe_return",
+        "delivered": 3052,
+        "initial_grain": 3598,
+        "original_bag": 19877,
+        "bag": 2818,
+        "cargo": 0,
+        "tick": 7140,
+        "path": [
+          "xincheng",
+          "hanzhong",
+          "wudu"
+        ],
+        "original_ids": [
+          "clerk-000085"
+        ],
+        "troops": 10000,
+        "hunger": 0,
+        "occupants": [
+          "clerk-000085"
+        ],
+        "reserved_until_turn": 715,
+        "turn": 715,
+        "city_owner": "ma_teng",
+        "city_stock": 145034,
+        "local_grain_legal": null,
+        "source_owner": "ma_teng",
+        "receives_here": false,
+        "relief_eligible": false,
+        "legal_relief_meeting": null,
+        "relief_grain_required": null,
+        "best_receiving_options": [
+          {
+            "city": "hanzhong",
+            "needed": 5000,
+            "days": 15,
+            "path": [
+              "wudu",
+              "hanzhong"
+            ],
+            "stock": 40429
+          },
+          {
+            "city": "yinping",
+            "needed": 5000,
+            "days": 15,
+            "path": [
+              "wudu",
+              "yinping"
+            ],
+            "stock": 101725
+          },
+          {
+            "city": "xicheng",
+            "needed": 6455,
+            "days": 21,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xicheng"
+            ],
+            "stock": 222791
+          },
+          {
+            "city": "xincheng",
+            "needed": 7622,
+            "days": 26,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xincheng"
+            ],
+            "stock": 5595
+          },
+          {
+            "city": "shangyong",
+            "needed": 8511,
+            "days": 29,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xicheng",
+              "shangyong"
+            ],
+            "stock": 10641
+          }
+        ]
+      },
+      "quote_attempts": [
+        {
+          "city": "anding",
+          "coordinated": false,
+          "available_grain": 0,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiyang",
+          "coordinated": false,
+          "available_grain": 18662,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiaozhi",
+          "coordinated": false,
+          "available_grain": 14248,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangxia",
+          "coordinated": false,
+          "available_grain": 26814,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanjun",
+          "coordinated": false,
+          "available_grain": 32659,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "changsha",
+          "coordinated": false,
+          "available_grain": 27929,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanzhong",
+          "coordinated": false,
+          "available_grain": 40429,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shujun",
+          "coordinated": false,
+          "available_grain": 4511606,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "bajun",
+          "coordinated": false,
+          "available_grain": 817797,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yunnan",
+          "coordinated": false,
+          "available_grain": 15451,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yongchang",
+          "coordinated": false,
+          "available_grain": 128353,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xincheng",
+          "coordinated": false,
+          "available_grain": 5595,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "badong",
+          "coordinated": false,
+          "available_grain": 207,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wuling",
+          "coordinated": false,
+          "available_grain": 18285,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zitong",
+          "coordinated": false,
+          "available_grain": 15164,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "guanghan",
+          "coordinated": false,
+          "available_grain": 37,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wenshan",
+          "coordinated": false,
+          "available_grain": 108146,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "baxi",
+          "coordinated": false,
+          "available_grain": 45964,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "qianwei",
+          "coordinated": false,
+          "available_grain": 496931,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangyang",
+          "coordinated": false,
+          "available_grain": 482973,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanjia",
+          "coordinated": false,
+          "available_grain": 220246,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zhuti",
+          "coordinated": false,
+          "available_grain": 54747,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yuexi",
+          "coordinated": false,
+          "available_grain": 85917,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zangke",
+          "coordinated": false,
+          "available_grain": 7240,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jianning",
+          "coordinated": false,
+          "available_grain": 15153,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinggu",
+          "coordinated": false,
+          "available_grain": 4847,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yinping",
+          "coordinated": false,
+          "available_grain": 101725,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuling",
+          "coordinated": false,
+          "available_grain": 11,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yidu",
+          "coordinated": false,
+          "available_grain": 87612,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiuzhen",
+          "coordinated": false,
+          "available_grain": 199868,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "rinan",
+          "coordinated": false,
+          "available_grain": 165646,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fufeng",
+          "coordinated": false,
+          "available_grain": 494,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiameng",
+          "coordinated": false,
+          "available_grain": 165,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuxian",
+          "coordinated": false,
+          "available_grain": 393404,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "dangqu",
+          "coordinated": false,
+          "available_grain": 234298,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanguang",
+          "coordinated": false,
+          "available_grain": 114373,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xicheng",
+          "coordinated": false,
+          "available_grain": 222791,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shangyong",
+          "coordinated": false,
+          "available_grain": 10641,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiling",
+          "coordinated": false,
+          "available_grain": 112503,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinping",
+          "coordinated": false,
+          "available_grain": 8107,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "anding",
+          "coordinated": true,
+          "available_grain": 0,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiyang",
+          "coordinated": true,
+          "available_grain": 18662,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiaozhi",
+          "coordinated": true,
+          "available_grain": 14248,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangxia",
+          "coordinated": true,
+          "available_grain": 26814,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanjun",
+          "coordinated": true,
+          "available_grain": 32659,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "changsha",
+          "coordinated": true,
+          "available_grain": 27929,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanzhong",
+          "coordinated": true,
+          "available_grain": 40429,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shujun",
+          "coordinated": true,
+          "available_grain": 4511606,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "bajun",
+          "coordinated": true,
+          "available_grain": 817797,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yunnan",
+          "coordinated": true,
+          "available_grain": 15451,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yongchang",
+          "coordinated": true,
+          "available_grain": 128353,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xincheng",
+          "coordinated": true,
+          "available_grain": 5595,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "badong",
+          "coordinated": true,
+          "available_grain": 207,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wuling",
+          "coordinated": true,
+          "available_grain": 18285,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zitong",
+          "coordinated": true,
+          "available_grain": 15164,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "guanghan",
+          "coordinated": true,
+          "available_grain": 37,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wenshan",
+          "coordinated": true,
+          "available_grain": 108146,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "baxi",
+          "coordinated": true,
+          "available_grain": 45964,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "qianwei",
+          "coordinated": true,
+          "available_grain": 496931,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangyang",
+          "coordinated": true,
+          "available_grain": 482973,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanjia",
+          "coordinated": true,
+          "available_grain": 220246,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zhuti",
+          "coordinated": true,
+          "available_grain": 54747,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yuexi",
+          "coordinated": true,
+          "available_grain": 85917,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zangke",
+          "coordinated": true,
+          "available_grain": 7240,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jianning",
+          "coordinated": true,
+          "available_grain": 15153,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinggu",
+          "coordinated": true,
+          "available_grain": 4847,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yinping",
+          "coordinated": true,
+          "available_grain": 101725,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuling",
+          "coordinated": true,
+          "available_grain": 11,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yidu",
+          "coordinated": true,
+          "available_grain": 87612,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiuzhen",
+          "coordinated": true,
+          "available_grain": 199868,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "rinan",
+          "coordinated": true,
+          "available_grain": 165646,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fufeng",
+          "coordinated": true,
+          "available_grain": 494,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiameng",
+          "coordinated": true,
+          "available_grain": 165,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuxian",
+          "coordinated": true,
+          "available_grain": 393404,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "dangqu",
+          "coordinated": true,
+          "available_grain": 234298,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanguang",
+          "coordinated": true,
+          "available_grain": 114373,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xicheng",
+          "coordinated": true,
+          "available_grain": 222791,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shangyong",
+          "coordinated": true,
+          "available_grain": 10641,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiling",
+          "coordinated": true,
+          "available_grain": 112503,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinping",
+          "coordinated": true,
+          "available_grain": 8107,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        }
+      ],
+      "former_home_rejected": true,
+      "initial_engine_digest": "4d3c11f4d886f148b1abaa745b61f24f9dc41c38891e88de472edebecf6d4c02",
+      "capacity": {
+        "concurrency": true,
+        "physical_capacity": true,
+        "mode_aware_ai_policy": true,
+        "throughput_ranking": true,
+        "double_dispatch": false
+      }
+    },
+    {
+      "version": 3042,
+      "same_state": {
+        "owner": "liu_zhang",
+        "source": "wudu",
+        "target": "xincheng",
+        "node": "wudu",
+        "status": "waiting",
+        "reason": "unsafe_return",
+        "delivered": 3052,
+        "initial_grain": 3598,
+        "original_bag": 19877,
+        "bag": 2818,
+        "cargo": 0,
+        "tick": 7140,
+        "path": [
+          "xincheng",
+          "hanzhong",
+          "wudu"
+        ],
+        "original_ids": [
+          "clerk-000085"
+        ],
+        "troops": 10000,
+        "hunger": 0,
+        "occupants": [
+          "clerk-000085"
+        ],
+        "reserved_until_turn": 715,
+        "turn": 715,
+        "city_owner": "ma_teng",
+        "city_stock": 145034,
+        "local_grain_legal": null,
+        "source_owner": "ma_teng",
+        "receives_here": false,
+        "relief_eligible": false,
+        "legal_relief_meeting": null,
+        "relief_grain_required": null,
+        "best_receiving_options": [
+          {
+            "city": "hanzhong",
+            "needed": 5000,
+            "days": 15,
+            "path": [
+              "wudu",
+              "hanzhong"
+            ],
+            "stock": 40429
+          },
+          {
+            "city": "yinping",
+            "needed": 5000,
+            "days": 15,
+            "path": [
+              "wudu",
+              "yinping"
+            ],
+            "stock": 101725
+          },
+          {
+            "city": "xicheng",
+            "needed": 6455,
+            "days": 21,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xicheng"
+            ],
+            "stock": 222791
+          },
+          {
+            "city": "xincheng",
+            "needed": 7622,
+            "days": 26,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xincheng"
+            ],
+            "stock": 5595
+          },
+          {
+            "city": "shangyong",
+            "needed": 8511,
+            "days": 29,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xicheng",
+              "shangyong"
+            ],
+            "stock": 10641
+          }
+        ]
+      },
+      "quote_attempts": [
+        {
+          "city": "anding",
+          "coordinated": false,
+          "available_grain": 0,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiyang",
+          "coordinated": false,
+          "available_grain": 18662,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiaozhi",
+          "coordinated": false,
+          "available_grain": 14248,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangxia",
+          "coordinated": false,
+          "available_grain": 26814,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanjun",
+          "coordinated": false,
+          "available_grain": 32659,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "changsha",
+          "coordinated": false,
+          "available_grain": 27929,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanzhong",
+          "coordinated": false,
+          "available_grain": 40429,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shujun",
+          "coordinated": false,
+          "available_grain": 4511606,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "bajun",
+          "coordinated": false,
+          "available_grain": 817797,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yunnan",
+          "coordinated": false,
+          "available_grain": 15451,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yongchang",
+          "coordinated": false,
+          "available_grain": 128353,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xincheng",
+          "coordinated": false,
+          "available_grain": 5595,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "badong",
+          "coordinated": false,
+          "available_grain": 207,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wuling",
+          "coordinated": false,
+          "available_grain": 18285,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zitong",
+          "coordinated": false,
+          "available_grain": 15164,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "guanghan",
+          "coordinated": false,
+          "available_grain": 37,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wenshan",
+          "coordinated": false,
+          "available_grain": 108146,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "baxi",
+          "coordinated": false,
+          "available_grain": 45964,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "qianwei",
+          "coordinated": false,
+          "available_grain": 496931,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangyang",
+          "coordinated": false,
+          "available_grain": 482973,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanjia",
+          "coordinated": false,
+          "available_grain": 220246,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zhuti",
+          "coordinated": false,
+          "available_grain": 54747,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yuexi",
+          "coordinated": false,
+          "available_grain": 85917,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zangke",
+          "coordinated": false,
+          "available_grain": 7240,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jianning",
+          "coordinated": false,
+          "available_grain": 15153,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinggu",
+          "coordinated": false,
+          "available_grain": 4847,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yinping",
+          "coordinated": false,
+          "available_grain": 101725,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuling",
+          "coordinated": false,
+          "available_grain": 11,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yidu",
+          "coordinated": false,
+          "available_grain": 87612,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiuzhen",
+          "coordinated": false,
+          "available_grain": 199868,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "rinan",
+          "coordinated": false,
+          "available_grain": 165646,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fufeng",
+          "coordinated": false,
+          "available_grain": 494,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiameng",
+          "coordinated": false,
+          "available_grain": 165,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuxian",
+          "coordinated": false,
+          "available_grain": 393404,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "dangqu",
+          "coordinated": false,
+          "available_grain": 234298,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanguang",
+          "coordinated": false,
+          "available_grain": 114373,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xicheng",
+          "coordinated": false,
+          "available_grain": 222791,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shangyong",
+          "coordinated": false,
+          "available_grain": 10641,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiling",
+          "coordinated": false,
+          "available_grain": 112503,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinping",
+          "coordinated": false,
+          "available_grain": 8107,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "anding",
+          "coordinated": true,
+          "available_grain": 0,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiyang",
+          "coordinated": true,
+          "available_grain": 18662,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiaozhi",
+          "coordinated": true,
+          "available_grain": 14248,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangxia",
+          "coordinated": true,
+          "available_grain": 26814,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanjun",
+          "coordinated": true,
+          "available_grain": 32659,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "changsha",
+          "coordinated": true,
+          "available_grain": 27929,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanzhong",
+          "coordinated": true,
+          "available_grain": 40429,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shujun",
+          "coordinated": true,
+          "available_grain": 4511606,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "bajun",
+          "coordinated": true,
+          "available_grain": 817797,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yunnan",
+          "coordinated": true,
+          "available_grain": 15451,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yongchang",
+          "coordinated": true,
+          "available_grain": 128353,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xincheng",
+          "coordinated": true,
+          "available_grain": 5595,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "badong",
+          "coordinated": true,
+          "available_grain": 207,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wuling",
+          "coordinated": true,
+          "available_grain": 18285,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zitong",
+          "coordinated": true,
+          "available_grain": 15164,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "guanghan",
+          "coordinated": true,
+          "available_grain": 37,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wenshan",
+          "coordinated": true,
+          "available_grain": 108146,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "baxi",
+          "coordinated": true,
+          "available_grain": 45964,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "qianwei",
+          "coordinated": true,
+          "available_grain": 496931,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangyang",
+          "coordinated": true,
+          "available_grain": 482973,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanjia",
+          "coordinated": true,
+          "available_grain": 220246,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zhuti",
+          "coordinated": true,
+          "available_grain": 54747,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yuexi",
+          "coordinated": true,
+          "available_grain": 85917,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zangke",
+          "coordinated": true,
+          "available_grain": 7240,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jianning",
+          "coordinated": true,
+          "available_grain": 15153,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinggu",
+          "coordinated": true,
+          "available_grain": 4847,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yinping",
+          "coordinated": true,
+          "available_grain": 101725,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuling",
+          "coordinated": true,
+          "available_grain": 11,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yidu",
+          "coordinated": true,
+          "available_grain": 87612,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiuzhen",
+          "coordinated": true,
+          "available_grain": 199868,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "rinan",
+          "coordinated": true,
+          "available_grain": 165646,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fufeng",
+          "coordinated": true,
+          "available_grain": 494,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiameng",
+          "coordinated": true,
+          "available_grain": 165,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuxian",
+          "coordinated": true,
+          "available_grain": 393404,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "dangqu",
+          "coordinated": true,
+          "available_grain": 234298,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanguang",
+          "coordinated": true,
+          "available_grain": 114373,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xicheng",
+          "coordinated": true,
+          "available_grain": 222791,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shangyong",
+          "coordinated": true,
+          "available_grain": 10641,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiling",
+          "coordinated": true,
+          "available_grain": 112503,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinping",
+          "coordinated": true,
+          "available_grain": 8107,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        }
+      ],
+      "former_home_rejected": true,
+      "initial_engine_digest": "687b92df3db29faecdb8762445fbcc17705f131e2bd6c1bb4e505ba471b7a68e",
+      "capacity": {
+        "concurrency": true,
+        "physical_capacity": true,
+        "mode_aware_ai_policy": true,
+        "throughput_ranking": true,
+        "double_dispatch": false
+      }
+    },
+    {
+      "version": 3043,
+      "same_state": {
+        "owner": "liu_zhang",
+        "source": "wudu",
+        "target": "xincheng",
+        "node": "wudu",
+        "status": "waiting",
+        "reason": "unsafe_return",
+        "delivered": 3052,
+        "initial_grain": 3598,
+        "original_bag": 19877,
+        "bag": 2818,
+        "cargo": 0,
+        "tick": 7140,
+        "path": [
+          "xincheng",
+          "hanzhong",
+          "wudu"
+        ],
+        "original_ids": [
+          "clerk-000085"
+        ],
+        "troops": 10000,
+        "hunger": 0,
+        "occupants": [
+          "clerk-000085"
+        ],
+        "reserved_until_turn": 715,
+        "turn": 715,
+        "city_owner": "ma_teng",
+        "city_stock": 145034,
+        "local_grain_legal": null,
+        "source_owner": "ma_teng",
+        "receives_here": false,
+        "relief_eligible": false,
+        "legal_relief_meeting": null,
+        "relief_grain_required": null,
+        "best_receiving_options": [
+          {
+            "city": "hanzhong",
+            "needed": 5000,
+            "days": 15,
+            "path": [
+              "wudu",
+              "hanzhong"
+            ],
+            "stock": 40429
+          },
+          {
+            "city": "yinping",
+            "needed": 5000,
+            "days": 15,
+            "path": [
+              "wudu",
+              "yinping"
+            ],
+            "stock": 101725
+          },
+          {
+            "city": "xicheng",
+            "needed": 6455,
+            "days": 21,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xicheng"
+            ],
+            "stock": 222791
+          },
+          {
+            "city": "xincheng",
+            "needed": 7622,
+            "days": 26,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xincheng"
+            ],
+            "stock": 5595
+          },
+          {
+            "city": "shangyong",
+            "needed": 8511,
+            "days": 29,
+            "path": [
+              "wudu",
+              "hanzhong",
+              "xicheng",
+              "shangyong"
+            ],
+            "stock": 10641
+          }
+        ]
+      },
+      "quote_attempts": [
+        {
+          "city": "anding",
+          "coordinated": false,
+          "available_grain": 0,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiyang",
+          "coordinated": false,
+          "available_grain": 18662,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiaozhi",
+          "coordinated": false,
+          "available_grain": 14248,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangxia",
+          "coordinated": false,
+          "available_grain": 26814,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanjun",
+          "coordinated": false,
+          "available_grain": 32659,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "changsha",
+          "coordinated": false,
+          "available_grain": 27929,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanzhong",
+          "coordinated": false,
+          "available_grain": 40429,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shujun",
+          "coordinated": false,
+          "available_grain": 4511606,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "bajun",
+          "coordinated": false,
+          "available_grain": 817797,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yunnan",
+          "coordinated": false,
+          "available_grain": 15451,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yongchang",
+          "coordinated": false,
+          "available_grain": 128353,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xincheng",
+          "coordinated": false,
+          "available_grain": 5595,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "badong",
+          "coordinated": false,
+          "available_grain": 207,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wuling",
+          "coordinated": false,
+          "available_grain": 18285,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zitong",
+          "coordinated": false,
+          "available_grain": 15164,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "guanghan",
+          "coordinated": false,
+          "available_grain": 37,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wenshan",
+          "coordinated": false,
+          "available_grain": 108146,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "baxi",
+          "coordinated": false,
+          "available_grain": 45964,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "qianwei",
+          "coordinated": false,
+          "available_grain": 496931,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangyang",
+          "coordinated": false,
+          "available_grain": 482973,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanjia",
+          "coordinated": false,
+          "available_grain": 220246,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zhuti",
+          "coordinated": false,
+          "available_grain": 54747,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yuexi",
+          "coordinated": false,
+          "available_grain": 85917,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zangke",
+          "coordinated": false,
+          "available_grain": 7240,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jianning",
+          "coordinated": false,
+          "available_grain": 15153,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinggu",
+          "coordinated": false,
+          "available_grain": 4847,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yinping",
+          "coordinated": false,
+          "available_grain": 101725,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuling",
+          "coordinated": false,
+          "available_grain": 11,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yidu",
+          "coordinated": false,
+          "available_grain": 87612,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiuzhen",
+          "coordinated": false,
+          "available_grain": 199868,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "rinan",
+          "coordinated": false,
+          "available_grain": 165646,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fufeng",
+          "coordinated": false,
+          "available_grain": 494,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiameng",
+          "coordinated": false,
+          "available_grain": 165,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuxian",
+          "coordinated": false,
+          "available_grain": 393404,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "dangqu",
+          "coordinated": false,
+          "available_grain": 234298,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanguang",
+          "coordinated": false,
+          "available_grain": 114373,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xicheng",
+          "coordinated": false,
+          "available_grain": 222791,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shangyong",
+          "coordinated": false,
+          "available_grain": 10641,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiling",
+          "coordinated": false,
+          "available_grain": 112503,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinping",
+          "coordinated": false,
+          "available_grain": 8107,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "anding",
+          "coordinated": true,
+          "available_grain": 0,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiyang",
+          "coordinated": true,
+          "available_grain": 18662,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiaozhi",
+          "coordinated": true,
+          "available_grain": 14248,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangxia",
+          "coordinated": true,
+          "available_grain": 26814,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanjun",
+          "coordinated": true,
+          "available_grain": 32659,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "changsha",
+          "coordinated": true,
+          "available_grain": 27929,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanzhong",
+          "coordinated": true,
+          "available_grain": 40429,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shujun",
+          "coordinated": true,
+          "available_grain": 4511606,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "bajun",
+          "coordinated": true,
+          "available_grain": 817797,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yunnan",
+          "coordinated": true,
+          "available_grain": 15451,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yongchang",
+          "coordinated": true,
+          "available_grain": 128353,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xincheng",
+          "coordinated": true,
+          "available_grain": 5595,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "badong",
+          "coordinated": true,
+          "available_grain": 207,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wuling",
+          "coordinated": true,
+          "available_grain": 18285,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zitong",
+          "coordinated": true,
+          "available_grain": 15164,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "guanghan",
+          "coordinated": true,
+          "available_grain": 37,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "wenshan",
+          "coordinated": true,
+          "available_grain": 108146,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "baxi",
+          "coordinated": true,
+          "available_grain": 45964,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "qianwei",
+          "coordinated": true,
+          "available_grain": 496931,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiangyang",
+          "coordinated": true,
+          "available_grain": 482973,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "hanjia",
+          "coordinated": true,
+          "available_grain": 220246,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zhuti",
+          "coordinated": true,
+          "available_grain": 54747,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yuexi",
+          "coordinated": true,
+          "available_grain": 85917,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "zangke",
+          "coordinated": true,
+          "available_grain": 7240,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jianning",
+          "coordinated": true,
+          "available_grain": 15153,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinggu",
+          "coordinated": true,
+          "available_grain": 4847,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yinping",
+          "coordinated": true,
+          "available_grain": 101725,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuling",
+          "coordinated": true,
+          "available_grain": 11,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yidu",
+          "coordinated": true,
+          "available_grain": 87612,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiuzhen",
+          "coordinated": true,
+          "available_grain": 199868,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "rinan",
+          "coordinated": true,
+          "available_grain": 165646,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fufeng",
+          "coordinated": true,
+          "available_grain": 494,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "jiameng",
+          "coordinated": true,
+          "available_grain": 165,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "fuxian",
+          "coordinated": true,
+          "available_grain": 393404,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "dangqu",
+          "coordinated": true,
+          "available_grain": 234298,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "nanguang",
+          "coordinated": true,
+          "available_grain": 114373,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xicheng",
+          "coordinated": true,
+          "available_grain": 222791,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "shangyong",
+          "coordinated": true,
+          "available_grain": 10641,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "yiling",
+          "coordinated": true,
+          "available_grain": 112503,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        },
+        {
+          "city": "xinping",
+          "coordinated": true,
+          "available_grain": 8107,
+          "reason": "no_vacant_meeting",
+          "quote": null
+        }
+      ],
+      "former_home_rejected": true,
+      "initial_engine_digest": "0945356b15369e55319bb62b4e22527e73bc62f6a83b9a670238d392a4428074",
+      "capacity": {
+        "concurrency": true,
+        "physical_capacity": true,
+        "mode_aware_ai_policy": true,
+        "throughput_ranking": true,
+        "double_dispatch": false
+      }
+    }
+  ],
+  "reference": {
+    "archive_sha": "d7fb838a59646c593cf49ab54dfae196c2bef58b",
+    "zip_path": "validation/v30412/packages/v30412-historical-3634-danger-01.zip",
+    "zip_sha256": "7f436ce9018e5b377148d5b2cc93c539febe28827fcbf4c9b435bed3227e4730"
+  }
+}

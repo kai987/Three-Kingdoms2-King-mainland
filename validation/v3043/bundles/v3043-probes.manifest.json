@@ -1,0 +1,34 @@
+{
+  "zip": "v3043-probes.zip",
+  "sha256": "4d10683ce522d8579e7b7a166fb2cee55a94c2dc69b1bc5d24345f7396e75507",
+  "files": {
+    "raw/checkpoints/probes/results.json": {
+      "bytes": 114063,
+      "sha256": "8cb4119c86b5e15a669d1dba87342da9019bcf422fb75eaa2cdadd00f8da8543"
+    },
+    "raw/checkpoints/probes/weimieshu-control.jsonl.gz": {
+      "bytes": 5546,
+      "sha256": "45c5f5867162ff87e39e8165468bb7354f5dc5e3a826d1f2382d4cf43b428d98"
+    },
+    "raw/checkpoints/probes/weimieshu-with-wharves-3043.jsonl.gz": {
+      "bytes": 6243,
+      "sha256": "fd6c5afce8748d17c3d48de1ea093b114556664ca39831db100dd0e28e12659f"
+    },
+    "raw/checkpoints/probes/weimieshu-with-wharves.jsonl.gz": {
+      "bytes": 6237,
+      "sha256": "40b5c0063100d3ed8cde84ff35e0d39d5ffaf4a98729b1402fdab903a3b16590"
+    },
+    "raw/checkpoints/probes/xuantu-control.jsonl.gz": {
+      "bytes": 1411,
+      "sha256": "bbe56327bc44f9ca5cc76bf805177fc8f8ea1ad6a9bfd3622e8ae3f9370f8d7f"
+    },
+    "raw/checkpoints/probes/xuantu-with-wharves-3043.jsonl.gz": {
+      "bytes": 1748,
+      "sha256": "88bd0fa44ad30316191f4aefd9f78a43bb08f4f7fb3109ca25e2f44fa44386f4"
+    },
+    "raw/checkpoints/probes/xuantu-with-wharves.jsonl.gz": {
+      "bytes": 1743,
+      "sha256": "4843a8c3ecb8cc145171b6c4bb0ec3869f8b983d5c7362d2b87648e8c9da603a"
+    }
+  }
+}

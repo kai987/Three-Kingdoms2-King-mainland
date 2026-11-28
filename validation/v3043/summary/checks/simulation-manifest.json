@@ -1,0 +1,3632 @@
+{
+  "plan": {
+    "mode": "matrix",
+    "source": {
+      "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+      "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+      "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+      "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+      "implementation": {
+        "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+        "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+        "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+        "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+        "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+        "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+        "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+      },
+      "host": {
+        "os": "Darwin",
+        "arch": "arm64",
+        "python": "3.13.16"
+      }
+    },
+    "cases": [
+      {
+        "group": "S0",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S0",
+        "scenario": "207-09",
+        "seed": 2034,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S0",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S1",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S1",
+        "scenario": "207-09",
+        "seed": 2034,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S1",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S2",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S2",
+        "scenario": "207-09",
+        "seed": 2034,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "S2",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C0",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C0",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C1",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C1",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C2",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      {
+        "group": "C2",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "C0-184-02-2026-211",
+      "case": {
+        "group": "C0",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "path": "C0-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "167c74eb8ece846981011fe4b327196d1842dca1e72dadf66316b0d4ce9e82a8",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "3e95870c677e633d38ff7a0c069648afdfbe3646c4e27578673bb1449963501d",
+        "rng": {
+          "state": 1226903147,
+          "draws": 2384
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 5621,
+        "ai_sortie": 140,
+        "ai_entry": 607,
+        "unit_meal_settled": 4495,
+        "city_meal_settled": 5279,
+        "battle_settled": 137,
+        "forecast_requote": 28
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "db8876d03d1e1ed0da4c14835f3cee99fefa32197307a0ef126b6fe457068428",
+      "sha256": {
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/capture-recovery.csv": "a99f601d29a14661bdfab837e22070543a47c422c1eccc97d292667b91e22037",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/cities.csv": "02b18524ae9557753e868320928da922027470d80cc1019094156c05c380d6d4",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/factions.csv": "9799d026de945bc32d21a7a3f8f66fe8f3572f882f1f5e77bf69e876ce2a7ef3",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/monthly.csv": "eb6daf8334153b16bb350a6d916410fa8c4abdbae39b16100f6833de92073dd9",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/run.json": "c800e7a2fe1eac0d69bb055925e4208e2dc621804de49ad62864ac16a11f2417",
+        "L2/campaigns/quick/F4/184-02-2026-211/actual-consumption-by-month.json.gz": "2cc164462498ff090e4b44be6d4802a04f6a774037eaf3fd31bc00ffc2606c0a",
+        "L2/campaigns/quick/F4/184-02-2026-211/capacity.jsonl.gz": "9c0008bf974a014cb66ba7e716cfc06b72b4ea9120c73eac8941b2bd66d1d64c",
+        "L2/campaigns/quick/F4/184-02-2026-211/coordination.jsonl.gz": "5612c0e6f575960b70eb73e8e206ccd3647857dca1bab764093a2d2c58f533fb",
+        "L2/campaigns/quick/F4/184-02-2026-211/events.jsonl.gz": "6b4081eeb08cee572f49fb583fdfe1bf81712996d7b02929d574237b71b87658",
+        "L2/campaigns/quick/F4/184-02-2026-211/opening-save.json.gz": "1b8752ca8d4cdc7203282fb723f82543d62579ae0690f82af627fb246ee90862",
+        "L2/campaigns/quick/F4/184-02-2026-211/run-v231.json": "c38830da6ebf69b7ac10cc3c7c1dcbd05ba49f6d6036b3244b127396f9c993b5",
+        "L2/campaigns/quick/F4/184-02-2026-211/run-v3041.json": "ae28b320644d7303fd48676ced045d370c1d2db9fb3217e93c4a0db7d06697f8",
+        "L2/campaigns/quick/F4/184-02-2026-211/supply-episodes-weather-aware.csv": "6d51292d0d69ef7f8f6681125bbbf098d25914866bba87cd97f7df3745b3e2d2",
+        "L2/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz": "e7e30e0ab7bc5fce6668e093d0f7dbcbcd5c0271d60c767b31738e276dfd21cb",
+        "actual.jsonl.gz": "99617faee708a33b1d393a8b57104822f877119f8e1bf70239ae17ec3a202761",
+        "books.jsonl.gz": "361a1ea247e8a0bf299227c32ba4d4d39a9aaa1077820e7f81d856d3acec84cc",
+        "facility.jsonl.gz": "3b602b684b9166b46c094b79a1501b8f094074caed30295473183f7673aa2265"
+      }
+    },
+    {
+      "id": "C0-208-10-2026-211",
+      "case": {
+        "group": "C0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "C0-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "ed5e27138def88f3992e1d873d4b911c25f385f1b6f254e49cc31101efa5a9ea",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "58a317cebad2a6feb330dcd714195a86be610311308b8a60fc71f9ff603d1089",
+        "rng": {
+          "state": 1118078000,
+          "draws": 4475
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7668,
+        "ai_sortie": 84,
+        "ai_entry": 585,
+        "unit_meal_settled": 9051,
+        "city_meal_settled": 9750,
+        "battle_settled": 82,
+        "relief_cancelled": 1,
+        "relief_handoff": 6,
+        "forecast_requote": 91
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "5fd6822361c7aa2c89acf694306075c40764a606a34505cbcf911309adc473c4",
+      "sha256": {
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/capture-recovery.csv": "2980c36823f42431d37e602795df726b15d3e794463099c8137c9d63e1a33f77",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/cities.csv": "8fa45aeb396b2fd98f06b09af6330d78f3f3e8ea062a590c7a74a27f236fd901",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/factions.csv": "91da7c930f634202a13b68dc9dac084da7ae23e6e7e091b8d3aa94277f210cd2",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/monthly.csv": "592f205be896aed080810df34e2c3919aaed8d8fdd0477b1a532cf6e810c1eca",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/run.json": "2f96c66fdad5ccfdb7b1408df323233843b6cbce95fdacefb4e41872f730ff83",
+        "L2/campaigns/quick/F4/208-10-2026-211/actual-consumption-by-month.json.gz": "6a2f8fccfc97970df22ae2b7e0f9896e0d43766014b9032f579eb537874a5dd0",
+        "L2/campaigns/quick/F4/208-10-2026-211/capacity.jsonl.gz": "fb136a5212d013838f4e0e6986f5692f166ce0b193145dec8320a598e9f8165e",
+        "L2/campaigns/quick/F4/208-10-2026-211/coordination.jsonl.gz": "ed62539b1df6081735ae2d48aee0490962f85639a750b138a664617df498df7e",
+        "L2/campaigns/quick/F4/208-10-2026-211/events.jsonl.gz": "f2d436982ed53178273e5e2f221a9efd038eea507b499113bdc26e087ee25a51",
+        "L2/campaigns/quick/F4/208-10-2026-211/opening-save.json.gz": "21cadfbb3476afe3db2ffbe2c3a6c2945c67e65fbb197f879e1f8857e111f09b",
+        "L2/campaigns/quick/F4/208-10-2026-211/run-v231.json": "98049620d827d0aed49b18ef107a81ce496fc843a5f5cc9e7f3b1823b6e2562b",
+        "L2/campaigns/quick/F4/208-10-2026-211/run-v3041.json": "1a1f2207c42c7e79c7a7dc8872e52a48bdbb35990bba10f8ffc8a001028961f0",
+        "L2/campaigns/quick/F4/208-10-2026-211/supply-episodes-weather-aware.csv": "887f0f35cf0e3e7695a4e10f773d942047da558d228b3b86ef909c03cbef9223",
+        "L2/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz": "91392ddaef62219c37b77f325ec7c4ffe80b0e9c461eaf6f9d881a57cdf90a22",
+        "actual.jsonl.gz": "c4b3a25e1185068bd560a0ae928d3ca24f6d434449063f1543a3829cf283ddd7",
+        "books.jsonl.gz": "f40fcabfd072e839951490cfa58e1e0ac724abbb821e41b69e6ee365d4778c99",
+        "facility.jsonl.gz": "b746b891d67d580f303042e0adf8c469527837dd404eb18201920470a418c397"
+      }
+    },
+    {
+      "id": "C0-208-10-2026-212",
+      "case": {
+        "group": "C0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "C0-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "b91c6feb3ddae8a88d3172a2550653b3bbccb830b0ef375ed081a22412e07e5f",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "79b2bead5ba1164e403d5356a4dc23e05cbc74e201ea6c3873c7bc2d4e646a41",
+        "rng": {
+          "state": 399526852,
+          "draws": 4285
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7639,
+        "ai_sortie": 101,
+        "ai_entry": 557,
+        "unit_meal_settled": 7931,
+        "city_meal_settled": 9704,
+        "battle_settled": 91,
+        "relief_cancelled": 1,
+        "relief_handoff": 3,
+        "forecast_requote": 100
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "b571d59bfff556bb198d299e43538e5fa55b52a01536a434b0be2ef5812dd169",
+      "sha256": {
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/capture-recovery.csv": "9fb352fb093aed2efab53f8bfe37416127dc6da417fe19019f9d3df9e54d3675",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/cities.csv": "ec7a14b6c2be99c0d1bb2684c511a3de35801e189c2fc872c5e214d8ec58b334",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/factions.csv": "834bb777b08a84977b5ba8794de0f17ec04c74a99ac7e89f42705262d1a54cb0",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/monthly.csv": "a1a5a5a98f43dec4b095acec3ee97186e25526d29baeab4b55065e84e3676713",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/run.json": "97fbaab0ae726864362755ce70924e580466119df7a1eed9e2fbddc19029dd22",
+        "L2/campaigns/quick/F4/208-10-2026-212/actual-consumption-by-month.json.gz": "57489646c610c0ceca197904de20e0fcf078dc7fa2d53a1477265169ec1063b4",
+        "L2/campaigns/quick/F4/208-10-2026-212/capacity.jsonl.gz": "19ca12eb319c76b8ee4911a0c514b7ee9ef49c0531d10f10413aab07b6059355",
+        "L2/campaigns/quick/F4/208-10-2026-212/coordination.jsonl.gz": "05e15ee548916aa142494ed78e9617e6ee202c4ca0f79bef94137f6a612a95d1",
+        "L2/campaigns/quick/F4/208-10-2026-212/events.jsonl.gz": "2f7ff8eaae22d0926bd6bc60c0c30cca6276737f617843d82cb7b1da9b03c54e",
+        "L2/campaigns/quick/F4/208-10-2026-212/opening-save.json.gz": "ff226a3ac83819fd4d1baa9014c65f8d2716001d88b7d69b57495f71a3f5b54c",
+        "L2/campaigns/quick/F4/208-10-2026-212/run-v231.json": "dfa320a073e7f7b8bdf0d051bee90fdeb06735662d1897f1e1dedfc833375435",
+        "L2/campaigns/quick/F4/208-10-2026-212/run-v3041.json": "722601e0bc1957e0c85f35edab3e4daddbbdaaa97911dd16a155f3a176f1946c",
+        "L2/campaigns/quick/F4/208-10-2026-212/supply-episodes-weather-aware.csv": "a95aa582d0061ec3970e7e1c120aa75ce0eb0d6ef55da2a66e420d761a9b83c5",
+        "L2/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz": "a29c9779f922b209110dfdad51d45064e83f6940f89eca67ab2452d654c747fb",
+        "actual.jsonl.gz": "02b374737e34b4ec2055777fd9fd5ba2bcbeb86fd5e9d1fc46a131d2441fce39",
+        "books.jsonl.gz": "e8f118bef7d9f3c132e9027ad756617867583b6241e063d266bfe3ef2565c943",
+        "facility.jsonl.gz": "dafce8e88e330885360073a5ad8a114f6c4b9cab816215d458015139b6ef792b"
+      }
+    },
+    {
+      "id": "C0-263-05-2026-211",
+      "case": {
+        "group": "C0",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "path": "C0-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "2996a1be1d1769235f615ea6e499aa617a516b5d9cb9cb5936c2c225aeb89885",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "d063fb82f23f3003455ceed3d5b873d7b10013360b6e7257f13323470d7b6e00",
+        "rng": {
+          "state": 4171218084,
+          "draws": 4121
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7260,
+        "ai_sortie": 100,
+        "ai_entry": 291,
+        "unit_meal_settled": 7714,
+        "city_meal_settled": 10625,
+        "battle_settled": 93,
+        "relief_handoff": 3,
+        "relief_replanned": 1,
+        "forecast_requote": 108
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "3106923a3b60c9eeb3d3f931749af1bbc5687600d0cdb170c9a330d468d7c821",
+      "sha256": {
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/capture-recovery.csv": "4bb712e804e4e4aa8bf3bbddd284249a73442965d2e3b25870d4a5ef005938df",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/cities.csv": "b324a2eb76152261dd053fdadf6dcd611fd560ca24a74c7a5639746c762d9590",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/factions.csv": "e9f0d38d0673f57e0f33d5a6be5fbc2c89363f7e36cf44f498a0dcd15671f875",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/monthly.csv": "86ffdde9b2d0a49758aeba24adfd6d238ba23b5fe82c04fa868936b9cbcccd1c",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/run.json": "37a697d26941a41bad97bb0d6d6f1c83e79d41965b227cc4100ebeae4560723d",
+        "L2/campaigns/quick/F4/263-05-2026-211/actual-consumption-by-month.json.gz": "f69d2875f739fa2b35cee95684a0b7773e4efec91d7af134223ed112bd64bd07",
+        "L2/campaigns/quick/F4/263-05-2026-211/capacity.jsonl.gz": "ff8952455833d99895d2f22b074fdf3ad831a031ee12387385cf78655f4d9f8e",
+        "L2/campaigns/quick/F4/263-05-2026-211/coordination.jsonl.gz": "edb4b2b7562a6f9ae3cbb6be8121b96708a9bb6219808127d7bc9130a76cc937",
+        "L2/campaigns/quick/F4/263-05-2026-211/events.jsonl.gz": "b457da0cd4a34a556f0993e09f53a22da6069b6c1edbae9966d3914b79a4f2bd",
+        "L2/campaigns/quick/F4/263-05-2026-211/opening-save.json.gz": "038d2e2a2d1cba0979a458d6ae3881ac1d879369dbafa270a7b01ee35274c449",
+        "L2/campaigns/quick/F4/263-05-2026-211/run-v231.json": "80cb69d40acec32e9c107951667a12e8916757ea9e39162e83dd01a0ccb623ad",
+        "L2/campaigns/quick/F4/263-05-2026-211/run-v3041.json": "20869c94829dce0a9a655285dc5dac46e27b81a733fa7a202bf6e01562c5d6d4",
+        "L2/campaigns/quick/F4/263-05-2026-211/supply-episodes-weather-aware.csv": "a649c6fd4d0e6b876869970ff2e917071600cdd134331b4c5e795a81d10fb8b9",
+        "L2/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz": "f62a521f70160771d329c7c29ba5970de53e4e3f17cc34735915bfef3409c3e0",
+        "actual.jsonl.gz": "299323a7c3dda47951734dd46bcd60e39830d1447b6d020d7d84ffba7cd102c4",
+        "books.jsonl.gz": "e8c55d1a8a3624b60ffdb76d9044089324c35724d6a29b5ddc384c34c5c6c592",
+        "facility.jsonl.gz": "236d48bb6e6a4b45c292b4e5f8c8680ad7190415b65668ba7343c8eda1a912ec"
+      }
+    },
+    {
+      "id": "C1-184-02-2026-211",
+      "case": {
+        "group": "C1",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "path": "C1-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "167c74eb8ece846981011fe4b327196d1842dca1e72dadf66316b0d4ce9e82a8",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "3e95870c677e633d38ff7a0c069648afdfbe3646c4e27578673bb1449963501d",
+        "rng": {
+          "state": 1226903147,
+          "draws": 2384
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 5621,
+        "ai_sortie": 140,
+        "ai_entry": 607,
+        "ai_route": 202,
+        "unit_meal_settled": 4495,
+        "city_meal_settled": 5279,
+        "battle_settled": 137,
+        "forecast_requote": 28,
+        "ownership": 3
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "0cd3686a6150200d01346e69db978d4506caf7a0d1f308b61d0a33048f4fa68a",
+      "sha256": {
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/capture-recovery.csv": "a99f601d29a14661bdfab837e22070543a47c422c1eccc97d292667b91e22037",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/cities.csv": "02b18524ae9557753e868320928da922027470d80cc1019094156c05c380d6d4",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/factions.csv": "9799d026de945bc32d21a7a3f8f66fe8f3572f882f1f5e77bf69e876ce2a7ef3",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/monthly.csv": "eb6daf8334153b16bb350a6d916410fa8c4abdbae39b16100f6833de92073dd9",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/run.json": "4ec68b179af493fdd9fcd943c57b5136c36fbf98fd4626e127b40ac34e08515e",
+        "L2/campaigns/quick/F4/184-02-2026-211/actual-consumption-by-month.json.gz": "eea5be9172b93cde1c43e010d5d3037cef174a39116e7e769f22f56ac06ead50",
+        "L2/campaigns/quick/F4/184-02-2026-211/capacity.jsonl.gz": "ba47a938b5bed065a07b81daa17b336478e07c925aff9f788cfd84ac64b762b9",
+        "L2/campaigns/quick/F4/184-02-2026-211/coordination.jsonl.gz": "5c95943ad84471579ff696980ed0830cfff0afd0c8592534f11a468d7167c29a",
+        "L2/campaigns/quick/F4/184-02-2026-211/events.jsonl.gz": "a4b6c624c3b7777633e1fdf752fb85b646452dd6f1e89722a4a475c5e3e790fa",
+        "L2/campaigns/quick/F4/184-02-2026-211/opening-save.json.gz": "ffd7691ed7adf23daf8b9fc7a2cb27f96aceae40bf49a9cc42f8784c1748eb25",
+        "L2/campaigns/quick/F4/184-02-2026-211/run-v231.json": "847ff3c82d89b5fbfc294fe91abdb36b44edbd9e82bd84234538a3f6153478bf",
+        "L2/campaigns/quick/F4/184-02-2026-211/run-v3041.json": "ff771428ad21e9686f55a99168ccc7b59792b87bc3522f8d2b20c0af983b49eb",
+        "L2/campaigns/quick/F4/184-02-2026-211/supply-episodes-weather-aware.csv": "6d51292d0d69ef7f8f6681125bbbf098d25914866bba87cd97f7df3745b3e2d2",
+        "L2/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz": "1bbb2055834fb754e4c20745e6f1b06ca81e5301c6fea2447636d90234007970",
+        "actual.jsonl.gz": "e6d0f27858f3793ffd157beff877c60391a2ea9721edcd1f05828dfaa1ca9704",
+        "books.jsonl.gz": "597812d3458bfac9875da8448877282a079dadfbe83d50e70703093ae9303f15",
+        "facility.jsonl.gz": "d9525ca19e977408e9b2c3d060a29c83a2166e74e046c2ba263d637bc1dbb3c6"
+      }
+    },
+    {
+      "id": "C1-208-10-2026-211",
+      "case": {
+        "group": "C1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "C1-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "ed5e27138def88f3992e1d873d4b911c25f385f1b6f254e49cc31101efa5a9ea",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "58a317cebad2a6feb330dcd714195a86be610311308b8a60fc71f9ff603d1089",
+        "rng": {
+          "state": 1118078000,
+          "draws": 4475
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7668,
+        "ai_sortie": 84,
+        "ai_entry": 585,
+        "ai_route": 432,
+        "unit_meal_settled": 9051,
+        "city_meal_settled": 9750,
+        "battle_settled": 82,
+        "relief_cancelled": 1,
+        "relief_handoff": 6,
+        "forecast_requote": 91,
+        "ownership": 4
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "adf7947bb44aee200d548dfc181d7ab054c812a93ca98addaed29874808dbf3e",
+      "sha256": {
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/capture-recovery.csv": "2980c36823f42431d37e602795df726b15d3e794463099c8137c9d63e1a33f77",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/cities.csv": "8fa45aeb396b2fd98f06b09af6330d78f3f3e8ea062a590c7a74a27f236fd901",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/factions.csv": "91da7c930f634202a13b68dc9dac084da7ae23e6e7e091b8d3aa94277f210cd2",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/monthly.csv": "592f205be896aed080810df34e2c3919aaed8d8fdd0477b1a532cf6e810c1eca",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/run.json": "9dbe8147e4e9328544d826c66496ad63d2bd96020b374f9933d985f57344b95c",
+        "L2/campaigns/quick/F4/208-10-2026-211/actual-consumption-by-month.json.gz": "343b9ed169a3c25c556f36b15311a473b4a8556e68f84b69621167fa98623f8d",
+        "L2/campaigns/quick/F4/208-10-2026-211/capacity.jsonl.gz": "92d350542cc93fa3d3954da60b52b69b90f00c531bd3a2217ab1ee23bb20eab8",
+        "L2/campaigns/quick/F4/208-10-2026-211/coordination.jsonl.gz": "f24052fd9f01071cec2ff3aaec8e887078ce3d459577cd458a202b54b5c5c49e",
+        "L2/campaigns/quick/F4/208-10-2026-211/events.jsonl.gz": "7980fbb2696a3175f65e59a1d91936bd476a0636cdfd8a09503ea8a44304ed60",
+        "L2/campaigns/quick/F4/208-10-2026-211/opening-save.json.gz": "8670555908aaf1b6f14de81b4bd6a319f1405b406429cdf627d006789b75d646",
+        "L2/campaigns/quick/F4/208-10-2026-211/run-v231.json": "68ed2130c9a904ef9227ffa1ad61f8987c0d2ad25d751e82b3aeeafadb2b0e15",
+        "L2/campaigns/quick/F4/208-10-2026-211/run-v3041.json": "fd1ffb2d7dc8cf2ca603a627ea0613762248df696e9ab79bb27f8aa11807853b",
+        "L2/campaigns/quick/F4/208-10-2026-211/supply-episodes-weather-aware.csv": "887f0f35cf0e3e7695a4e10f773d942047da558d228b3b86ef909c03cbef9223",
+        "L2/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz": "1eeaa1cea46407e98ca224f24b458a8ce919cb1d0afa3cbbd0da75a4c227eba2",
+        "actual.jsonl.gz": "f88079ff0826237b1a7a245d9acb98ba70d365112a82e1cfab5a827a6d5b1f85",
+        "books.jsonl.gz": "89c92c4dbd6b6949e6c1082e2c8aebdcb413b47778e1235e4bfdd1a9a2969b36",
+        "facility.jsonl.gz": "1edb29f173b7e3e488c967e3944ba31f610c68559e1ad420e7cc8ccf92f2e3cf"
+      }
+    },
+    {
+      "id": "C1-208-10-2026-212",
+      "case": {
+        "group": "C1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "C1-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "b91c6feb3ddae8a88d3172a2550653b3bbccb830b0ef375ed081a22412e07e5f",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "79b2bead5ba1164e403d5356a4dc23e05cbc74e201ea6c3873c7bc2d4e646a41",
+        "rng": {
+          "state": 399526852,
+          "draws": 4285
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7639,
+        "ai_sortie": 101,
+        "ai_entry": 557,
+        "ai_route": 432,
+        "unit_meal_settled": 7931,
+        "city_meal_settled": 9704,
+        "battle_settled": 91,
+        "relief_cancelled": 1,
+        "relief_handoff": 3,
+        "ownership": 4,
+        "forecast_requote": 100
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "ae30c30d6357bcadb8c9e8513d19b42cc3fe17f2cf3ebc23d79e3c65c8dbf684",
+      "sha256": {
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/capture-recovery.csv": "9fb352fb093aed2efab53f8bfe37416127dc6da417fe19019f9d3df9e54d3675",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/cities.csv": "ec7a14b6c2be99c0d1bb2684c511a3de35801e189c2fc872c5e214d8ec58b334",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/factions.csv": "834bb777b08a84977b5ba8794de0f17ec04c74a99ac7e89f42705262d1a54cb0",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/monthly.csv": "a1a5a5a98f43dec4b095acec3ee97186e25526d29baeab4b55065e84e3676713",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/run.json": "06b479bba1b5472baa528af3215e46e01ce11d06e246d211f42c48906b852f81",
+        "L2/campaigns/quick/F4/208-10-2026-212/actual-consumption-by-month.json.gz": "e258e1193685b52eecfd601fcc85d38f3604d002d06d493529a2399840c7ec32",
+        "L2/campaigns/quick/F4/208-10-2026-212/capacity.jsonl.gz": "6d3bb44f210572aa502a70cad997299105431af5e3b518a6a0e313ea474d3d66",
+        "L2/campaigns/quick/F4/208-10-2026-212/coordination.jsonl.gz": "dd8425bb9f024217e3a2a21337f42b6378ccefa88735674523f773150b0d06a8",
+        "L2/campaigns/quick/F4/208-10-2026-212/events.jsonl.gz": "b5a6f466f3d417e695788a6a1fa453c7932ec2057a64d533dbc4de67fa7dbd18",
+        "L2/campaigns/quick/F4/208-10-2026-212/opening-save.json.gz": "ff6c1bc1d76b1650c90a6b1073a23a248b11fc4c40a8aab7eb9438f1375f84f3",
+        "L2/campaigns/quick/F4/208-10-2026-212/run-v231.json": "a2110300d1913b4d46f11d3b9e451cc1d303a0361458bd8a624801dd3a150dea",
+        "L2/campaigns/quick/F4/208-10-2026-212/run-v3041.json": "ac8040ab67df7d282f1da9a1bc1d82103aaca56ade847ddc4ad50941bd840aed",
+        "L2/campaigns/quick/F4/208-10-2026-212/supply-episodes-weather-aware.csv": "a95aa582d0061ec3970e7e1c120aa75ce0eb0d6ef55da2a66e420d761a9b83c5",
+        "L2/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz": "8fa428c8611ced6efc464022e6fd839bd220343b9a67fd392e05633e4a1e758a",
+        "actual.jsonl.gz": "5dc3248e8cac527800d6e673cc0106b45071675931c5660eebd37c3a5c62063a",
+        "books.jsonl.gz": "85e34115403e53fd7f5a96a13d6ecb5b241b6c0f3c5237a67bf5bf090643bc96",
+        "facility.jsonl.gz": "a32ad3ae10418dc90b01452ae4dc7a2be93a963f2c262b77384c2ad249b63414"
+      }
+    },
+    {
+      "id": "C1-263-05-2026-211",
+      "case": {
+        "group": "C1",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "path": "C1-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "2996a1be1d1769235f615ea6e499aa617a516b5d9cb9cb5936c2c225aeb89885",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "d063fb82f23f3003455ceed3d5b873d7b10013360b6e7257f13323470d7b6e00",
+        "rng": {
+          "state": 4171218084,
+          "draws": 4121
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7260,
+        "ai_sortie": 100,
+        "ai_entry": 291,
+        "ai_route": 432,
+        "unit_meal_settled": 7714,
+        "city_meal_settled": 10625,
+        "battle_settled": 93,
+        "ownership": 3,
+        "relief_handoff": 3,
+        "relief_replanned": 1,
+        "forecast_requote": 108
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "062a198e428bd841bc3228afb3bfa1a0d0418689b0cd68ac042cfb06d3bcc246",
+      "sha256": {
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/capture-recovery.csv": "4bb712e804e4e4aa8bf3bbddd284249a73442965d2e3b25870d4a5ef005938df",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/cities.csv": "b324a2eb76152261dd053fdadf6dcd611fd560ca24a74c7a5639746c762d9590",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/factions.csv": "e9f0d38d0673f57e0f33d5a6be5fbc2c89363f7e36cf44f498a0dcd15671f875",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/monthly.csv": "86ffdde9b2d0a49758aeba24adfd6d238ba23b5fe82c04fa868936b9cbcccd1c",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/run.json": "c5b3104da5ba01ed906db76b98d9ffb37ef1e82aab2fd24f3151ea9864960b52",
+        "L2/campaigns/quick/F4/263-05-2026-211/actual-consumption-by-month.json.gz": "3e4a3e23cf75dc865b5d9c81ed30b29e6955310b73011f46ad102cf89e9b3b8f",
+        "L2/campaigns/quick/F4/263-05-2026-211/capacity.jsonl.gz": "0f153c6490393519a1dc0fbbfce5b8d997b45a9f354b7865ad55dc4dab675ed5",
+        "L2/campaigns/quick/F4/263-05-2026-211/coordination.jsonl.gz": "d0987e8fc1601aca1534fe5734053a2f489f6c31e8aaf4c407e82756be0f6b5b",
+        "L2/campaigns/quick/F4/263-05-2026-211/events.jsonl.gz": "4f7a6d14e1cb0a9b247686b0370022a60c2646367dab40f19ba6e4d7e9de0379",
+        "L2/campaigns/quick/F4/263-05-2026-211/opening-save.json.gz": "73f6c44d45378fe3ea8a10cb3593cfb48cc09be61ca7b75dbbadba65440c7620",
+        "L2/campaigns/quick/F4/263-05-2026-211/run-v231.json": "9f6cba5bf9c2af905ce8b4ff325f22197e39411f7fba08796d8106d08c65da57",
+        "L2/campaigns/quick/F4/263-05-2026-211/run-v3041.json": "2afc1a95a77124bf1b62d3ad7b33ad276fa5a124de11b6b9bd6e027b8f1dacfd",
+        "L2/campaigns/quick/F4/263-05-2026-211/supply-episodes-weather-aware.csv": "a649c6fd4d0e6b876869970ff2e917071600cdd134331b4c5e795a81d10fb8b9",
+        "L2/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz": "baeaffd2c744842f59ef3f71a5c1002df199a1a332d75bb42b3e9dc267721471",
+        "actual.jsonl.gz": "73d3fedce222898ec714b8094f9ee47e5758bd82cbd25451d7917c2036cc97d1",
+        "books.jsonl.gz": "decced423dff1d84b1d78aaa0367875b7607e3f78c0debbffd97eae8c41b11f7",
+        "facility.jsonl.gz": "f1a7500f980f7de25f37ce774fdaac3de9ef578bfa8a09298bca702743041ebc"
+      }
+    },
+    {
+      "id": "C2-184-02-2026-211",
+      "case": {
+        "group": "C2",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "path": "C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "167c74eb8ece846981011fe4b327196d1842dca1e72dadf66316b0d4ce9e82a8",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "3e95870c677e633d38ff7a0c069648afdfbe3646c4e27578673bb1449963501d",
+        "rng": {
+          "state": 1226903147,
+          "draws": 2384
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 5621,
+        "ai_sortie": 140,
+        "ai_entry": 607,
+        "ai_route": 202,
+        "unit_meal_settled": 4495,
+        "city_meal_settled": 5279,
+        "battle_settled": 137,
+        "forecast_requote": 28,
+        "ownership": 3
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "ac3466d269d078644719e97ed54d45e5219fa5df93371e7bac51808efa76f7a1",
+      "sha256": {
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/capture-recovery.csv": "a99f601d29a14661bdfab837e22070543a47c422c1eccc97d292667b91e22037",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/cities.csv": "02b18524ae9557753e868320928da922027470d80cc1019094156c05c380d6d4",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/factions.csv": "9799d026de945bc32d21a7a3f8f66fe8f3572f882f1f5e77bf69e876ce2a7ef3",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/monthly.csv": "eb6daf8334153b16bb350a6d916410fa8c4abdbae39b16100f6833de92073dd9",
+        "L2/campaigns/quick/F4/184-02-2026-211/184-02/run.json": "4e9ca4a153686d6b152df3050999bf1a0337de6bd0c9726284413d18538b19a0",
+        "L2/campaigns/quick/F4/184-02-2026-211/actual-consumption-by-month.json.gz": "25caf06321e41a0468c86287a8f96a56df904ca84b962b89c5db00e085e96841",
+        "L2/campaigns/quick/F4/184-02-2026-211/capacity.jsonl.gz": "53dad088bc940545cf21f11391a8343145393072ce86ba264db1cd10c66a13ed",
+        "L2/campaigns/quick/F4/184-02-2026-211/coordination.jsonl.gz": "17dc93fc2ee7c137b760155e47bbbda1c7a54a5726fa8497ac6b300fbe0108ae",
+        "L2/campaigns/quick/F4/184-02-2026-211/events.jsonl.gz": "6f4f4f897b6157491f56005360f503b9c447bb15e64cec7fe7959986d1c120f7",
+        "L2/campaigns/quick/F4/184-02-2026-211/opening-save.json.gz": "cec735132adc458bccbe862d46b1878d92679021904081ad4b20a1d11d6fb312",
+        "L2/campaigns/quick/F4/184-02-2026-211/run-v231.json": "004174c63ef3358f706fbe0f3f0b3a6dbd3457f51aa4c93e3ec68c72f299b6da",
+        "L2/campaigns/quick/F4/184-02-2026-211/run-v3041.json": "ea6191f5bc2973c499e9d7c86861698104c58ee1c9ff949407bb5fa5e7f5f5ad",
+        "L2/campaigns/quick/F4/184-02-2026-211/supply-episodes-weather-aware.csv": "6d51292d0d69ef7f8f6681125bbbf098d25914866bba87cd97f7df3745b3e2d2",
+        "L2/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz": "c584a9c4b53151e7b79a1858bd9bc84558a95709d0ca5653411bff95db430731",
+        "actual.jsonl.gz": "468eba0efa9e132b91acbc6d89f6234564e3e186ed909466a48fcd14b5d948b8",
+        "books.jsonl.gz": "36b6462371eaf825a576c603b973674c0c644c4a9a3d573ac09a4d8ca14be94c",
+        "facility.jsonl.gz": "b311101b542adf2d95c0ffa1fae94cd6ff11251e877a57e3ed4a1e182c02a207"
+      }
+    },
+    {
+      "id": "C2-208-10-2026-211",
+      "case": {
+        "group": "C2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "ed5e27138def88f3992e1d873d4b911c25f385f1b6f254e49cc31101efa5a9ea",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "58a317cebad2a6feb330dcd714195a86be610311308b8a60fc71f9ff603d1089",
+        "rng": {
+          "state": 1118078000,
+          "draws": 4475
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7668,
+        "ai_sortie": 84,
+        "ai_entry": 585,
+        "ai_route": 432,
+        "unit_meal_settled": 9051,
+        "city_meal_settled": 9750,
+        "battle_settled": 82,
+        "relief_cancelled": 1,
+        "relief_handoff": 6,
+        "forecast_requote": 91,
+        "ownership": 4
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "1f7baa6bf6f386e25b2d46aa1543b699b46217fe07062b929133229b0004a2cf",
+      "sha256": {
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/capture-recovery.csv": "2980c36823f42431d37e602795df726b15d3e794463099c8137c9d63e1a33f77",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/cities.csv": "8fa45aeb396b2fd98f06b09af6330d78f3f3e8ea062a590c7a74a27f236fd901",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/factions.csv": "91da7c930f634202a13b68dc9dac084da7ae23e6e7e091b8d3aa94277f210cd2",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/monthly.csv": "592f205be896aed080810df34e2c3919aaed8d8fdd0477b1a532cf6e810c1eca",
+        "L2/campaigns/quick/F4/208-10-2026-211/208-10/run.json": "5033f68d42590733d9c3822656ca28f1b5a5c6f529be66acae0f268e41b53079",
+        "L2/campaigns/quick/F4/208-10-2026-211/actual-consumption-by-month.json.gz": "4736da37e1b60d37f9197590a4d7387cd39d31a47565fbfa8e39ff55fa0f268a",
+        "L2/campaigns/quick/F4/208-10-2026-211/capacity.jsonl.gz": "96110996b28c2fc3ddb9859af683dfb7830e4a9ed03da8d3262225ef559bbf1a",
+        "L2/campaigns/quick/F4/208-10-2026-211/coordination.jsonl.gz": "e9467b9cdc8dc00277ebff96b6af0a60e040a874ea7b3beda10c3634f30f0f16",
+        "L2/campaigns/quick/F4/208-10-2026-211/events.jsonl.gz": "171f96b06604709cb2df84266380b8af4f8915812b9011d8be81dd0e730e4d29",
+        "L2/campaigns/quick/F4/208-10-2026-211/opening-save.json.gz": "b34cf00d80eeb420f62b9da64b4c7fb6dea49d431cf5f23331b2b282cdceeb6b",
+        "L2/campaigns/quick/F4/208-10-2026-211/run-v231.json": "6cda3539d85cf43ff4a26f258aeb83d9ae2bd39dbedde1315afe66e237cb2987",
+        "L2/campaigns/quick/F4/208-10-2026-211/run-v3041.json": "0d93117711b6f1c61fbb6a3954e1a0cdba8181a50fe7950137f835dcc82e506a",
+        "L2/campaigns/quick/F4/208-10-2026-211/supply-episodes-weather-aware.csv": "887f0f35cf0e3e7695a4e10f773d942047da558d228b3b86ef909c03cbef9223",
+        "L2/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz": "525916a331623a5d204be4e43192094b8551dec7f6153b8d2726e7cedd9760d3",
+        "actual.jsonl.gz": "24f6527d39f4a61395e920f5cf8381923e02c771a3f4bce1fa80d80741386de9",
+        "books.jsonl.gz": "b19e05dbcabb0088fcfc0f9f9746d6727a64c3b472283be10858c45b13bd9937",
+        "facility.jsonl.gz": "ac4e8de289d1bda5afd3385121eb9a842c0c297b6a05076191e16039acb16ca8"
+      }
+    },
+    {
+      "id": "C2-208-10-2026-212",
+      "case": {
+        "group": "C2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "b91c6feb3ddae8a88d3172a2550653b3bbccb830b0ef375ed081a22412e07e5f",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "79b2bead5ba1164e403d5356a4dc23e05cbc74e201ea6c3873c7bc2d4e646a41",
+        "rng": {
+          "state": 399526852,
+          "draws": 4285
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7639,
+        "ai_sortie": 101,
+        "ai_entry": 557,
+        "ai_route": 432,
+        "unit_meal_settled": 7931,
+        "city_meal_settled": 9704,
+        "battle_settled": 91,
+        "relief_cancelled": 1,
+        "relief_handoff": 3,
+        "ownership": 4,
+        "forecast_requote": 100
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "9ea3a012c613cbf9f1d8324d82f1dae42615a82f71ac468925d22abe1898aa12",
+      "sha256": {
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/capture-recovery.csv": "9fb352fb093aed2efab53f8bfe37416127dc6da417fe19019f9d3df9e54d3675",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/cities.csv": "ec7a14b6c2be99c0d1bb2684c511a3de35801e189c2fc872c5e214d8ec58b334",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/factions.csv": "834bb777b08a84977b5ba8794de0f17ec04c74a99ac7e89f42705262d1a54cb0",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/monthly.csv": "a1a5a5a98f43dec4b095acec3ee97186e25526d29baeab4b55065e84e3676713",
+        "L2/campaigns/quick/F4/208-10-2026-212/208-10/run.json": "7f79ecb5824a0240c878e9a60707b935750393ddf4dce247e163b0d5c4077f90",
+        "L2/campaigns/quick/F4/208-10-2026-212/actual-consumption-by-month.json.gz": "be09a50aee1165a212dfe118950168f9fedd5fd6d9dcf76652de791bd7985256",
+        "L2/campaigns/quick/F4/208-10-2026-212/capacity.jsonl.gz": "20efc476c69555ae7cf9aba7ff544b965402973a215bf0f51beeda28c1937123",
+        "L2/campaigns/quick/F4/208-10-2026-212/coordination.jsonl.gz": "9c7199c8e98ad22899eceefea52099a5442db2f0d05c523d3117f00428465c0e",
+        "L2/campaigns/quick/F4/208-10-2026-212/events.jsonl.gz": "61f193d980263d172e2366e25135de8ad03b60c64da46910e0921e75495f19cb",
+        "L2/campaigns/quick/F4/208-10-2026-212/opening-save.json.gz": "c004d2cc7223968bc9af8d7d1969f5ec44c2d0825a0b4ad87ec004784ea7faaa",
+        "L2/campaigns/quick/F4/208-10-2026-212/run-v231.json": "c9fa52bc6d6c3b32f40613cf0355aa5386d539f79aace7e7e6e10a470a04eca7",
+        "L2/campaigns/quick/F4/208-10-2026-212/run-v3041.json": "364c417231a0b881421b327c9f4fd8add99af1ef6ea8c2ecbfa2fc836f84747b",
+        "L2/campaigns/quick/F4/208-10-2026-212/supply-episodes-weather-aware.csv": "a95aa582d0061ec3970e7e1c120aa75ce0eb0d6ef55da2a66e420d761a9b83c5",
+        "L2/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz": "3ae87e57abb5246dbffc0a67486b5c7a2f9f8438494d76a542567cdad8b978d4",
+        "actual.jsonl.gz": "8bc57995c56b0230c65664ed7b29b62327e645b332b9dfafb71ade343b77db4a",
+        "books.jsonl.gz": "c73750052ec590e8b0a8c554adc4616362cfb16130fda90c92d62c22e86f9a50",
+        "facility.jsonl.gz": "f6c63b198ebfe68f2c67659fcb845318f35f25ff8c686dec27c0f839c94c395c"
+      }
+    },
+    {
+      "id": "C2-263-05-2026-211",
+      "case": {
+        "group": "C2",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "path": "C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211",
+      "options": {
+        "transport_capacity_rules_version": 303,
+        "transport_capacity_options": {
+          "concurrency": true,
+          "physical_capacity": false,
+          "mode_aware_ai_policy": false,
+          "throughput_ranking": false,
+          "double_dispatch": false
+        },
+        "transport_coordination_rules_version": 30412,
+        "transport_coordination_options": {
+          "features": {
+            "diversity": true,
+            "economics": true,
+            "incremental": true,
+            "meal_priority": true,
+            "pagination": true,
+            "preparation": true,
+            "requote": true,
+            "reserve": true,
+            "route_reuse": true,
+            "transit": true
+          }
+        },
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "2996a1be1d1769235f615ea6e499aa617a516b5d9cb9cb5936c2c225aeb89885",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 303,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 30412,
+          "effective_capacity_options": {
+            "concurrency": true,
+            "physical_capacity": false,
+            "mode_aware_ai_policy": false,
+            "throughput_ranking": false,
+            "double_dispatch": false
+          },
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "d063fb82f23f3003455ceed3d5b873d7b10013360b6e7257f13323470d7b6e00",
+        "rng": {
+          "state": 4171218084,
+          "draws": 4121
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7260,
+        "ai_sortie": 100,
+        "ai_entry": 291,
+        "ai_route": 432,
+        "unit_meal_settled": 7714,
+        "city_meal_settled": 10625,
+        "battle_settled": 93,
+        "ownership": 3,
+        "relief_handoff": 3,
+        "relief_replanned": 1,
+        "forecast_requote": 108
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "b274404a217b803e74951c2925736090370a290d5a1a34c1c968631d3acaefe8",
+      "sha256": {
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/capture-recovery.csv": "4bb712e804e4e4aa8bf3bbddd284249a73442965d2e3b25870d4a5ef005938df",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/cities.csv": "b324a2eb76152261dd053fdadf6dcd611fd560ca24a74c7a5639746c762d9590",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/factions.csv": "e9f0d38d0673f57e0f33d5a6be5fbc2c89363f7e36cf44f498a0dcd15671f875",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/monthly.csv": "86ffdde9b2d0a49758aeba24adfd6d238ba23b5fe82c04fa868936b9cbcccd1c",
+        "L2/campaigns/quick/F4/263-05-2026-211/263-05/run.json": "325b061d528facaa0897ff965279197d5216945ca7e3ee9a7b7cfbe98a730952",
+        "L2/campaigns/quick/F4/263-05-2026-211/actual-consumption-by-month.json.gz": "8b1322f38020e860eefe51cb83c0ae6c29d9f648ff039a2096502da99b18424c",
+        "L2/campaigns/quick/F4/263-05-2026-211/capacity.jsonl.gz": "33f0a5c2b23a2afb5964225b3655d241baacc69703b2f7e41de2ce6aad986607",
+        "L2/campaigns/quick/F4/263-05-2026-211/coordination.jsonl.gz": "6e815b961b26febc615bf0271db1b6a4397d45df6351ed60cc42689a75a905da",
+        "L2/campaigns/quick/F4/263-05-2026-211/events.jsonl.gz": "d1603d7ae3892ac140046ea363b58b0a5df4f90293930ab7681a8496c53d4586",
+        "L2/campaigns/quick/F4/263-05-2026-211/opening-save.json.gz": "a9dd401280395c8eb4d199f08a02d49acbff1594ef354c6fffdec501a2806020",
+        "L2/campaigns/quick/F4/263-05-2026-211/run-v231.json": "1ad38ff74d2af711167f673844f6891bf0814a296b1725f79b4624728dfa5f59",
+        "L2/campaigns/quick/F4/263-05-2026-211/run-v3041.json": "e600ef682d78fe00ac22908f32ce130374f2471e4534d5f92570dfc84a975fab",
+        "L2/campaigns/quick/F4/263-05-2026-211/supply-episodes-weather-aware.csv": "a649c6fd4d0e6b876869970ff2e917071600cdd134331b4c5e795a81d10fb8b9",
+        "L2/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz": "168f1b5316d09b675499d0eafe313e5f3e761fdb3b81094a6a8e9d3b9aa60915",
+        "actual.jsonl.gz": "7c6675d40f87b8645d73910c34ee3d87a39027eabce6d069a2cb9bf1e7ad1ceb",
+        "books.jsonl.gz": "fda05d4402080f2af65fc77a91f1766aa75ac1aa044661a87f2f4c0f926b39a4",
+        "facility.jsonl.gz": "9a71d2d7569b373a2214b4284e187121b31b1824f9e93297944a4f01e86b7319"
+      }
+    },
+    {
+      "id": "S0-184-02-2026-211",
+      "case": {
+        "group": "S0",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "path": "S0-184-02-2026-211/K0/campaigns/quick/F4/184-02-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "348e33e30db5aa15e2dfacea2f92f9d1639f81f08de3c596b9a6d5f6e159b130",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "6c9bb043590bf63ebd0e1edd0939715253e43885ec60263ff6abb824d6dee1d8",
+        "rng": {
+          "state": 1567963248,
+          "draws": 2198
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 5352,
+        "ai_sortie": 109,
+        "ai_entry": 585,
+        "unit_meal_settled": 4830,
+        "city_meal_settled": 5059,
+        "battle_settled": 103
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "ee62ef9b32409bd3dbc7e3387465673b79297a5e406bfedc27b60cf543efb045",
+      "sha256": {
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/capture-recovery.csv": "d68db7afa93d87552dbc87b08ed6188f42f8e56237c2c9a4a68fb13c908db320",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/cities.csv": "3100d0abf00b1166203a6e89254f4875dc1711ba0e4106c8e52560e83e09c4d2",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/factions.csv": "ce2a8be6da125b7bac67892bfa7625e62071191c42836f1cfe994a75be8bb35c",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/monthly.csv": "b61361ade64c22c3d9249d46be8800bb2ec30068887b3be190112f0aa5fb228a",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/run.json": "96b2017128d129baf1515cc6115a327ab0c656bb067e87624abf178333ce6fb2",
+        "K0/campaigns/quick/F4/184-02-2026-211/actual-consumption-by-month.json.gz": "aaeaa66565d28b9c95178735855059d0340484699825a3905292db33fe79349c",
+        "K0/campaigns/quick/F4/184-02-2026-211/capacity.jsonl.gz": "0462d5cb36de42339a423697bdb8cb5d2d00657fb0f6e2c4eb6738f741b85e38",
+        "K0/campaigns/quick/F4/184-02-2026-211/coordination.jsonl.gz": "5859396e9c9fffb2835b8f9cdcd8920550c58dfbbdc472aec4c621571a8845fc",
+        "K0/campaigns/quick/F4/184-02-2026-211/events.jsonl.gz": "dda481402b00c67143207c4d49fd60aaf6cba1b24d11d1ca214dd065d8c1c594",
+        "K0/campaigns/quick/F4/184-02-2026-211/opening-save.json.gz": "4e46a0500acf7151cd7997fd72f2cf50c1542cb7965add2bed676c84646fb3f9",
+        "K0/campaigns/quick/F4/184-02-2026-211/run-v231.json": "4532407e8fdf0f782fbf6dd1a84d5628f6ba6166b76ef06db9ecb85025319f46",
+        "K0/campaigns/quick/F4/184-02-2026-211/run-v3041.json": "1caafbb90c0dd6dbf80d78758081b639c1a0673d1c8bbf70341e7febea9f24d8",
+        "K0/campaigns/quick/F4/184-02-2026-211/supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+        "K0/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz": "e54b051ab832cc244986f1757510ea8a6454cc4e7d20fcf9bb981b321e721e87",
+        "actual.jsonl.gz": "f78475a78d43b9dfe520e4ed40611a34db0bf10659b5199f4a475bbc6347f23c",
+        "books.jsonl.gz": "c023d95700f49688b183b9d93f9b0637d23e4d9dacf4b6e471d76bfb45ad18b3",
+        "facility.jsonl.gz": "0b50e78d6c908e23d5e0990a3a061bd0b4ca3fe9042bd6a750ec0e02f468eeaa"
+      }
+    },
+    {
+      "id": "S0-207-09-2034-211",
+      "case": {
+        "group": "S0",
+        "scenario": "207-09",
+        "seed": 2034,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+      "path": "S0-207-09-2034-211/K0/campaigns/quick/F4/207-09-2034-211",
+      "options": {
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "39aec60bf6fd5e2f59f298b7941911fcdf0929b62004fa3005d61cbc732d8be5",
+        "rng": {
+          "state": 2034,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "1084234ecaebb3e227bab606414d4948679d0d3311e1fa6ea7885ff6cd90d5f5",
+        "rng": {
+          "state": 3202678639,
+          "draws": 4137
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 8164,
+        "ai_sortie": 82,
+        "ai_entry": 669,
+        "unit_meal_settled": 8441,
+        "city_meal_settled": 9635,
+        "battle_settled": 77
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "a227297c5251e6e4ceacce29e9ac77f82630a97aa5cae61833425bae082124a4",
+      "sha256": {
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/capture-recovery.csv": "b7799fb23e0f3faf2117b9a5ef693ed0543cd2728baf026e17a5de7c1fab17d9",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/cities.csv": "a92aa283ddb769c9e8caae892e28b3e4790fbf6e1f66a16f5658053efcb6a337",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/factions.csv": "54c3a75e1fd15f1122031b83cda6a54b3d3ae40076376eccdc81fabad567283a",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/monthly.csv": "0aa2b5424dfaca9450d522526bdcfc50ce42ea26486952a0f1a4fa10ae294573",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/run.json": "257fa105a709a1f7af9c8cd6079271fd36401664ecc418100295eb634d171ed0",
+        "K0/campaigns/quick/F4/207-09-2034-211/actual-consumption-by-month.json.gz": "aef0f081c79fe6b0409e9ef678fc26629504a97d4e6a6f2782126bc0f760f6cb",
+        "K0/campaigns/quick/F4/207-09-2034-211/capacity.jsonl.gz": "8617b065130d87e4b2a7fcacad5f034901c7e9579c2a921c6ebe403c1bac90d4",
+        "K0/campaigns/quick/F4/207-09-2034-211/coordination.jsonl.gz": "5859396e9c9fffb2835b8f9cdcd8920550c58dfbbdc472aec4c621571a8845fc",
+        "K0/campaigns/quick/F4/207-09-2034-211/events.jsonl.gz": "18b7148f601264f2c99dd486b44bbccfcbcc2b089500368a2e0b030a5af88d3b",
+        "K0/campaigns/quick/F4/207-09-2034-211/opening-save.json.gz": "9489ec0a9385e7dc64025d043afe1a277bbd908df59cfa062cf5470af0cba4d3",
+        "K0/campaigns/quick/F4/207-09-2034-211/run-v231.json": "8a93971119d3e92b353a5f11187508cd002fd5927a9472f888a917a54505d45a",
+        "K0/campaigns/quick/F4/207-09-2034-211/run-v3041.json": "6fa047acf82b539fbd23dd727acdac2c105077f62d341981fa406f6b66bee036",
+        "K0/campaigns/quick/F4/207-09-2034-211/supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+        "K0/campaigns/quick/F4/207-09-2034-211/terminal-save.json.gz": "ab1aba880c772d0f5cd60768761805427978519a0a6fb06f63f2a80b0b00e3e4",
+        "actual.jsonl.gz": "0cf492683a066a14f43f4c7c3b11ab83c78560271a2acf57eca08f84f5366ee6",
+        "books.jsonl.gz": "aa923972b8ed0c7588d38da3bd5cc7b4a42e96725fd9911975f2054fdb998deb",
+        "facility.jsonl.gz": "f8df009ce548c769083e670ae131279314061519e6f1760a3ce54c10df79157c"
+      }
+    },
+    {
+      "id": "S0-208-10-2026-211",
+      "case": {
+        "group": "S0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "S0-208-10-2026-211/K0/campaigns/quick/F4/208-10-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "e0c15d88b355c8ed52db1a557c12a7208f3f081e67a7411e7e1b7ad4d962bc1c",
+        "rng": {
+          "state": 3237318497,
+          "draws": 4440
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7775,
+        "ai_sortie": 90,
+        "ai_entry": 688,
+        "unit_meal_settled": 9392,
+        "city_meal_settled": 9702,
+        "battle_settled": 84,
+        "relief_handoff": 1
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "25fc4abc618df712c1a3e1d1771073dd549454e232569649b0998d680e2bd75e",
+      "sha256": {
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/capture-recovery.csv": "b6e4493f7ebb054b7fa15053d208a5312e9b59b2042aa617a6561951eace77b4",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/cities.csv": "e5ab24546b9f57497a62c0668e553513f4d326a402ea05be29b25cce383fabb4",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/factions.csv": "320db2a8d06a16b411d7cc25ac19da6656edcfe2f82e4c842ed4f6472ac4b78a",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/monthly.csv": "e1f0b074a337eb3fe056a5eee5df57114a51eb967707dcffc0e26e06ae843726",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/run.json": "72b744b746798581176032864c2d1eadb6f97577957692d3cd7a25217e0161f8",
+        "K0/campaigns/quick/F4/208-10-2026-211/actual-consumption-by-month.json.gz": "1c9edf840d9a2b5d42ae330e6a4c6147b6e0589dfadb89f03cf9577d19c60f7f",
+        "K0/campaigns/quick/F4/208-10-2026-211/capacity.jsonl.gz": "e29365e47438c01fd7e89509f1e8f84af976a0d5ff0c655a95a76832bc77e626",
+        "K0/campaigns/quick/F4/208-10-2026-211/coordination.jsonl.gz": "5859396e9c9fffb2835b8f9cdcd8920550c58dfbbdc472aec4c621571a8845fc",
+        "K0/campaigns/quick/F4/208-10-2026-211/events.jsonl.gz": "b56170a1a3c8e90a0ca32cc910643389b2626223562676e70402238dcb4c1850",
+        "K0/campaigns/quick/F4/208-10-2026-211/opening-save.json.gz": "81f9046f3a002b348dc8d8186e7d9e6aea55e6615e9f338da2d248478eb0af49",
+        "K0/campaigns/quick/F4/208-10-2026-211/run-v231.json": "6962e9237eff9bfe751a13fca5fabe77467673e20ded9da51da7569a412636bc",
+        "K0/campaigns/quick/F4/208-10-2026-211/run-v3041.json": "38befb2896d02c9fbf504320344feaf4c63b54384d4ea6c697cdc97ec793cc9e",
+        "K0/campaigns/quick/F4/208-10-2026-211/supply-episodes-weather-aware.csv": "1d97965f03c57f211e74e63c5bc33da249192746a5bfe78fc6f16e64ae1f7c35",
+        "K0/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz": "e99d76937169811b82ff6280c6432db57445985676850780c6706c66f7c9e7fc",
+        "actual.jsonl.gz": "bec750a27fb48edcb532f24d9103cc336096d23f88dfcf48c945ba5b0992c7b7",
+        "books.jsonl.gz": "1a2bc81fa08d0ca0e59086661f9c72d0d96f3b16d8735e7c34dc4fa0a8d667f3",
+        "facility.jsonl.gz": "aa9c9f1f30d41960a23aaa9319e75dc493ec4badf1c85dee185a26f03a0476e9"
+      }
+    },
+    {
+      "id": "S0-208-10-2026-212",
+      "case": {
+        "group": "S0",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "S0-208-10-2026-212/K0/campaigns/quick/F4/208-10-2026-212",
+      "options": {
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "3a9080d8eea3ada7066f5935731e3439cb3e52bc972d8a8d83f1763638905ec6",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "d61bcd4ce3da1b4ee5ed8520dba09588e17dc4117e3c819bac2a43b74affd0f0",
+        "rng": {
+          "state": 718290270,
+          "draws": 5145
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 8171,
+        "ai_sortie": 130,
+        "ai_entry": 569,
+        "unit_meal_settled": 8880,
+        "city_meal_settled": 9766,
+        "battle_settled": 125
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "6d070b42e1887099d995230666d143a73ffcfefd15591f2aa0608b479fc88a93",
+      "sha256": {
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/capture-recovery.csv": "ef001b5a4095e11d4ff264de76f89b1ad691c1b2487ea6178ce869f1aa9eaf18",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/cities.csv": "17cdc67a7a5ef5003009e058ba84c18486338b9f95b9f4aedc7643608decec3e",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/factions.csv": "fa34336b4819cf0201e3426577527e5ec2c563c5682971492fd74106e197b882",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/monthly.csv": "d86c3916aecea313d855bcb3e11fd71eb13f6c74c2c8e59716866fddec3829ce",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/run.json": "06b1550caa235951097e4a1d5fe1abeedebd45b190317fbf6357771d3d171e35",
+        "K0/campaigns/quick/F4/208-10-2026-212/actual-consumption-by-month.json.gz": "ea5cdce426f723604e808be3b7c5fe6d7a3b02b676535cd39e47da6586043f85",
+        "K0/campaigns/quick/F4/208-10-2026-212/capacity.jsonl.gz": "f106398729780ae74df0d3c728d95b35364dbc18ad1b77ae0113cbded88215bc",
+        "K0/campaigns/quick/F4/208-10-2026-212/coordination.jsonl.gz": "5859396e9c9fffb2835b8f9cdcd8920550c58dfbbdc472aec4c621571a8845fc",
+        "K0/campaigns/quick/F4/208-10-2026-212/events.jsonl.gz": "87580241f69b00ea2b28cd5e4ac503ff951198f65b8df748d81e631d4b494d9f",
+        "K0/campaigns/quick/F4/208-10-2026-212/opening-save.json.gz": "029098d0d968ee2d35f42867259ac8ba72cebfb859a5c85d26627df281655403",
+        "K0/campaigns/quick/F4/208-10-2026-212/run-v231.json": "4c2703e2d5c65b4aeb3763f072176dbcf401e8c3bdf7ea00bf1ba7ce085ecfbc",
+        "K0/campaigns/quick/F4/208-10-2026-212/run-v3041.json": "e11ae5793ea8207e36c6db6841a7e8bf4d079147aaa6bf02586dc88395b02510",
+        "K0/campaigns/quick/F4/208-10-2026-212/supply-episodes-weather-aware.csv": "228b2db33378f111fd004871f85e73aee068ded1a7a5d57d1126df3fde1b2ed4",
+        "K0/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz": "77ec0d9302ac569b348420620c587b5cce713c4231a979d7f423cc5d7775d2d4",
+        "actual.jsonl.gz": "c20aa4d1e21ef83226bdfe6c7940b79e72d083d40e5b326c4e4a1bdfc175c5de",
+        "books.jsonl.gz": "bef03f7a03ff45f614424f155c6d1f160e9d399f547466b365caaa28fd21bbb0",
+        "facility.jsonl.gz": "bfddee8ad225cac086a6de4b272a0dca7ba5c558760ee0f584ee8e3aeefd9e5c"
+      }
+    },
+    {
+      "id": "S0-263-05-2026-211",
+      "case": {
+        "group": "S0",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "path": "S0-263-05-2026-211/K0/campaigns/quick/F4/263-05-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 0
+      },
+      "opening": {
+        "domain_sha256": "ac1ec5d81c59539e79098bd2b2b30498293fc642bc6ce60dfac48702091b0993",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 0
+        }
+      },
+      "closing": {
+        "domain_sha256": "577630774afbbc5f2d27c16f70123838347d7415cfa6715df5c8fc6ad83d0257",
+        "rng": {
+          "state": 2197207659,
+          "draws": 4047
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7291,
+        "ai_sortie": 72,
+        "ai_entry": 291,
+        "unit_meal_settled": 8600,
+        "city_meal_settled": 10623,
+        "battle_settled": 68
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "f0463f02e81f842c61637ede471ca1bf14d96c064542bfc62d4fede4b7a337ff",
+      "sha256": {
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/capture-recovery.csv": "c48cc60c3a8efbc241064a616b28abed51242f5ae68b2e038d7d28f5de800591",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/cities.csv": "6fbf3d5d5dd205a17c315405dc239522ec8af8760788267841a8b00469d1c554",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/factions.csv": "e37e1d3ffabd45cbeb6c4c42bc844e0adc6a0619b1ec9278d920dd083901c253",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/monthly.csv": "5ade585411a0da8e078d62861ffc6037ba3e8738127551b4bf3d958f9e5a4f35",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/run.json": "35c593fab2e38941b8996efdcbe476d9ac3afacec6053c749b7cf0703be48b66",
+        "K0/campaigns/quick/F4/263-05-2026-211/actual-consumption-by-month.json.gz": "10b68790493a2b8018cb6f8a74090fa28f9005f9535799629acf133384324315",
+        "K0/campaigns/quick/F4/263-05-2026-211/capacity.jsonl.gz": "f1017cdbe02de1b1d941892131e28a0f491f1e60c3eb17267727205858c357df",
+        "K0/campaigns/quick/F4/263-05-2026-211/coordination.jsonl.gz": "d4e8a97983a2d8d9999f00a9caa2575d87d085e6bdc8d8bf5c6d4db2ee6d59d0",
+        "K0/campaigns/quick/F4/263-05-2026-211/events.jsonl.gz": "4014dcef1e3d5023c2d58b814967949b60bb2137f1b3a84fe6ca78322b61d923",
+        "K0/campaigns/quick/F4/263-05-2026-211/opening-save.json.gz": "e8ff1529a8ac9e8215fe9ca16ca7474f7181639d52a2b17f8443cd649141a74d",
+        "K0/campaigns/quick/F4/263-05-2026-211/run-v231.json": "e772555d0d33e66b54e9f069ea73d48b66ce8ead8aec05ca5840b04aeebd7143",
+        "K0/campaigns/quick/F4/263-05-2026-211/run-v3041.json": "ccb4021a633a0f07302ec9957f5c76042bd09d44288184ffa13ebca0394df4ce",
+        "K0/campaigns/quick/F4/263-05-2026-211/supply-episodes-weather-aware.csv": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a",
+        "K0/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz": "88fe62e37380cb14d16d548bbd4eba7b44e272f7c70d9fe6e85c233432227723",
+        "actual.jsonl.gz": "d8777d7aae83447296487452c7de26502716e0f8c37fc15b45ed1c6d456834c7",
+        "books.jsonl.gz": "d11628c49ae83e38e1918881aaee427db449745d37d1a755ddbb72c039175b5b",
+        "facility.jsonl.gz": "c885c5a3b04e9272b4a9dfc13fe4669204c7cc770f957f608c4b728a0e8e6700"
+      }
+    },
+    {
+      "id": "S1-184-02-2026-211",
+      "case": {
+        "group": "S1",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "path": "S1-184-02-2026-211/K0/campaigns/quick/F4/184-02-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "348e33e30db5aa15e2dfacea2f92f9d1639f81f08de3c596b9a6d5f6e159b130",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "6c9bb043590bf63ebd0e1edd0939715253e43885ec60263ff6abb824d6dee1d8",
+        "rng": {
+          "state": 1567963248,
+          "draws": 2198
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 5352,
+        "ai_sortie": 109,
+        "ai_entry": 585,
+        "ai_route": 198,
+        "unit_meal_settled": 4830,
+        "city_meal_settled": 5059,
+        "battle_settled": 103,
+        "ownership": 3
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "6cf22458659d09c7605a826fc118fcf94e51935ce814702e7a75ea25b7c3aff8",
+      "sha256": {
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/capture-recovery.csv": "d68db7afa93d87552dbc87b08ed6188f42f8e56237c2c9a4a68fb13c908db320",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/cities.csv": "3100d0abf00b1166203a6e89254f4875dc1711ba0e4106c8e52560e83e09c4d2",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/factions.csv": "ce2a8be6da125b7bac67892bfa7625e62071191c42836f1cfe994a75be8bb35c",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/monthly.csv": "b61361ade64c22c3d9249d46be8800bb2ec30068887b3be190112f0aa5fb228a",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/run.json": "dab4014c857fbbd84bde0b8e3db57292a46684b4a4501fe348de0baaa8a7c5e5",
+        "K0/campaigns/quick/F4/184-02-2026-211/actual-consumption-by-month.json.gz": "afca65d6a3e33ee8e1be87d184442e396052780b2e49891fada820ca267b13c8",
+        "K0/campaigns/quick/F4/184-02-2026-211/capacity.jsonl.gz": "187332d70a89903f2ef954f9f3cda50013644c3f40bcd15a0b1187241d782ad3",
+        "K0/campaigns/quick/F4/184-02-2026-211/coordination.jsonl.gz": "45e767273991ae7d3db7d562bfe40010f8f176ce0944250659e019677bcc2a3f",
+        "K0/campaigns/quick/F4/184-02-2026-211/events.jsonl.gz": "96691bb53df238905292afe1241274c6a51656678b6261d3a89981c043663d8e",
+        "K0/campaigns/quick/F4/184-02-2026-211/opening-save.json.gz": "2fa406e54c015f06f632e39f1b1af6e6f51c238d917e36ef6bd06dd3dc97c604",
+        "K0/campaigns/quick/F4/184-02-2026-211/run-v231.json": "2cfc15337482d58601b17119ad6b27493d04695af96dc14d418e830a0a803c15",
+        "K0/campaigns/quick/F4/184-02-2026-211/run-v3041.json": "9ce867e1a5e3882ed8df93c2ab8972e9bc17ab1c27c25cab3d4b152568168a69",
+        "K0/campaigns/quick/F4/184-02-2026-211/supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+        "K0/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz": "27c73b32af5b80f2486c0a7e503db93214439cf5424c36f86cd9996399c24254",
+        "actual.jsonl.gz": "b9dc34888819edf937d7b645374aae0d40ca1295f29bf096f11e11fab95a28f8",
+        "books.jsonl.gz": "0bbfd45c057502128f97dfc93fe6c903d92a2c8ea41211c5e8ee585914f177ca",
+        "facility.jsonl.gz": "6060af07d9bf943a819ad7ca06e13cc842ebf4024a975c1f5254ca99c2a01151"
+      }
+    },
+    {
+      "id": "S1-207-09-2034-211",
+      "case": {
+        "group": "S1",
+        "scenario": "207-09",
+        "seed": 2034,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+      "path": "S1-207-09-2034-211/K0/campaigns/quick/F4/207-09-2034-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "39aec60bf6fd5e2f59f298b7941911fcdf0929b62004fa3005d61cbc732d8be5",
+        "rng": {
+          "state": 2034,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "1084234ecaebb3e227bab606414d4948679d0d3311e1fa6ea7885ff6cd90d5f5",
+        "rng": {
+          "state": 3202678639,
+          "draws": 4137
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 8164,
+        "ai_sortie": 82,
+        "ai_entry": 669,
+        "ai_route": 432,
+        "unit_meal_settled": 8441,
+        "city_meal_settled": 9635,
+        "battle_settled": 77,
+        "ownership": 5
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "d3e26356441fddf73305eb1014acb3f782016b6f906567e3a8f0554eb1abe078",
+      "sha256": {
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/capture-recovery.csv": "b7799fb23e0f3faf2117b9a5ef693ed0543cd2728baf026e17a5de7c1fab17d9",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/cities.csv": "a92aa283ddb769c9e8caae892e28b3e4790fbf6e1f66a16f5658053efcb6a337",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/factions.csv": "54c3a75e1fd15f1122031b83cda6a54b3d3ae40076376eccdc81fabad567283a",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/monthly.csv": "0aa2b5424dfaca9450d522526bdcfc50ce42ea26486952a0f1a4fa10ae294573",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/run.json": "b6551405b3d0155f64c53228aa9ea7d9338fc5ec82c82b5167dac5e282544eb8",
+        "K0/campaigns/quick/F4/207-09-2034-211/actual-consumption-by-month.json.gz": "a4ac21528f0b26581377e2a6d41e8b06e9223a948f094b0b22a25c800d4d37ab",
+        "K0/campaigns/quick/F4/207-09-2034-211/capacity.jsonl.gz": "3c0639c2847a3e56efd85a729ba73937d4d3ef581e3351f30dc9a79060a717b6",
+        "K0/campaigns/quick/F4/207-09-2034-211/coordination.jsonl.gz": "e0d9ecc7a0ed480f2edf2d04bd1d746dcc2bcf26a336df8003a335588c3b9434",
+        "K0/campaigns/quick/F4/207-09-2034-211/events.jsonl.gz": "ea4ef0fdfe98e3f35148b1b59afa841d2669e8b5ec91bfdbcc5857cfaa007b55",
+        "K0/campaigns/quick/F4/207-09-2034-211/opening-save.json.gz": "191d93b76f4ed03f5fd7a2e6daddea9689bb187fa567c26b8041fbd2a09ccf66",
+        "K0/campaigns/quick/F4/207-09-2034-211/run-v231.json": "14fb0856726df9f5b8500606f53b588e77c9ff1c7df97498e7d9d246465bf3c2",
+        "K0/campaigns/quick/F4/207-09-2034-211/run-v3041.json": "5d6c1eb642a56e28bee9b3d9d073154f44f4d99f8cb8c199062696eb447a641f",
+        "K0/campaigns/quick/F4/207-09-2034-211/supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+        "K0/campaigns/quick/F4/207-09-2034-211/terminal-save.json.gz": "a7076e43bb1634ea0e828e22933f2921b5956c4a54d25e13402fac596372f133",
+        "actual.jsonl.gz": "cde171e8c08bf447ebe7ab690b34a9fa7a3bdda16a19c3f9c152c78cab9c86d7",
+        "books.jsonl.gz": "5386ce1a80bbbba85789f9c0d0b957b923a356178d536f525b37ba5e577c7a77",
+        "facility.jsonl.gz": "61bb54763cb09c6c360a1e5a9d9536714fcdff38dde81e08e7fa1855dd43cec5"
+      }
+    },
+    {
+      "id": "S1-208-10-2026-211",
+      "case": {
+        "group": "S1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "S1-208-10-2026-211/K0/campaigns/quick/F4/208-10-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "e0c15d88b355c8ed52db1a557c12a7208f3f081e67a7411e7e1b7ad4d962bc1c",
+        "rng": {
+          "state": 3237318497,
+          "draws": 4440
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7775,
+        "ai_sortie": 90,
+        "ai_entry": 688,
+        "ai_route": 432,
+        "unit_meal_settled": 9392,
+        "city_meal_settled": 9702,
+        "battle_settled": 84,
+        "ownership": 1,
+        "relief_handoff": 1
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "48aeb9e444b26e1f71afe42f55c6d54f65721c828728d82e8503a738da52dc68",
+      "sha256": {
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/capture-recovery.csv": "b6e4493f7ebb054b7fa15053d208a5312e9b59b2042aa617a6561951eace77b4",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/cities.csv": "e5ab24546b9f57497a62c0668e553513f4d326a402ea05be29b25cce383fabb4",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/factions.csv": "320db2a8d06a16b411d7cc25ac19da6656edcfe2f82e4c842ed4f6472ac4b78a",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/monthly.csv": "e1f0b074a337eb3fe056a5eee5df57114a51eb967707dcffc0e26e06ae843726",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/run.json": "04f7a4765a96d44c3ac6fd256bc28bfd2328cd4675610dcbac96db1fdb6b9dfb",
+        "K0/campaigns/quick/F4/208-10-2026-211/actual-consumption-by-month.json.gz": "b27dcdec6eed83cca7b08d8d08cef474a46ef66d191b43dfd2a073ad795cba4c",
+        "K0/campaigns/quick/F4/208-10-2026-211/capacity.jsonl.gz": "76359787265e274abf75b8bf711f086e9f1de2980642be3b9cd3ec74d38479e8",
+        "K0/campaigns/quick/F4/208-10-2026-211/coordination.jsonl.gz": "9b2e4c86c98cd3d500f5e28c19e8a5e6696665049a78bcddfdc2a18a2684bde5",
+        "K0/campaigns/quick/F4/208-10-2026-211/events.jsonl.gz": "ec894fef5d78a03cfb216bf15f436f0bd1318b76808f8b4ffa0233177a048e6a",
+        "K0/campaigns/quick/F4/208-10-2026-211/opening-save.json.gz": "27a7d3346f2f5d07dce132c68e2f1d30941b43bd6044e3b75eea2f9f3d246db6",
+        "K0/campaigns/quick/F4/208-10-2026-211/run-v231.json": "069895e9dc714807dba5297ab7ad3c3927a2c0d107780199f8fb73078a3626ca",
+        "K0/campaigns/quick/F4/208-10-2026-211/run-v3041.json": "25a98e3450a2c6c2a47ba9bf392219fe3d3284f298d446e23567f826a8514b5d",
+        "K0/campaigns/quick/F4/208-10-2026-211/supply-episodes-weather-aware.csv": "1d97965f03c57f211e74e63c5bc33da249192746a5bfe78fc6f16e64ae1f7c35",
+        "K0/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz": "d466fae502e3c2ef532ba2de0720b34515079ad4a26c9e4cf612b2ad5e41ec99",
+        "actual.jsonl.gz": "52ac1937673690be54df864e91582ba8cda9aed50b172e078005f420d3f89802",
+        "books.jsonl.gz": "916c06b1425e204d032981bc76178a5560b4b752ccd2ca0801935bdbb48c425a",
+        "facility.jsonl.gz": "0823650a42a0dfce8064af32f4148f9f71a855b4dfd964db83525f084ca7d9c8"
+      }
+    },
+    {
+      "id": "S1-208-10-2026-212",
+      "case": {
+        "group": "S1",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "S1-208-10-2026-212/K0/campaigns/quick/F4/208-10-2026-212",
+      "options": {
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "3a9080d8eea3ada7066f5935731e3439cb3e52bc972d8a8d83f1763638905ec6",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "d61bcd4ce3da1b4ee5ed8520dba09588e17dc4117e3c819bac2a43b74affd0f0",
+        "rng": {
+          "state": 718290270,
+          "draws": 5145
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 8171,
+        "ai_sortie": 130,
+        "ai_entry": 569,
+        "ai_route": 432,
+        "unit_meal_settled": 8880,
+        "city_meal_settled": 9766,
+        "battle_settled": 125,
+        "ownership": 3
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "e836387f50cdae0bd4dfbe2ededaed489487e3c2475b34a4ed752c747e6f5484",
+      "sha256": {
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/capture-recovery.csv": "ef001b5a4095e11d4ff264de76f89b1ad691c1b2487ea6178ce869f1aa9eaf18",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/cities.csv": "17cdc67a7a5ef5003009e058ba84c18486338b9f95b9f4aedc7643608decec3e",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/factions.csv": "fa34336b4819cf0201e3426577527e5ec2c563c5682971492fd74106e197b882",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/monthly.csv": "d86c3916aecea313d855bcb3e11fd71eb13f6c74c2c8e59716866fddec3829ce",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/run.json": "9aed56bc09694b73e5bd052c9fe771152049b7b6112598837fce2670ac2e34c1",
+        "K0/campaigns/quick/F4/208-10-2026-212/actual-consumption-by-month.json.gz": "189292bc64b4f7812b22416f37be512bef79177b880e6c7c3acb0b7a41409cfa",
+        "K0/campaigns/quick/F4/208-10-2026-212/capacity.jsonl.gz": "3a40c6790bec0cf2862d6acfdec72a2264a207cd418f79ea2b1cebbac25e5ec3",
+        "K0/campaigns/quick/F4/208-10-2026-212/coordination.jsonl.gz": "8277caa6c089004840e688bcb1992b13918c18064aeb6f9e68d62eef90a89d2d",
+        "K0/campaigns/quick/F4/208-10-2026-212/events.jsonl.gz": "d679f2ac71171b6ea9908bad889c79936e5f58b7ff3979d88d4202cb743b53ac",
+        "K0/campaigns/quick/F4/208-10-2026-212/opening-save.json.gz": "a86ea89175022ccf659c1b98345f94ddb992f075b7dad29ddb25049e220bf319",
+        "K0/campaigns/quick/F4/208-10-2026-212/run-v231.json": "c7ee8793481f10cc1c9e2dc6e1af56e89087c652f5ea4beed5f963dca040eaba",
+        "K0/campaigns/quick/F4/208-10-2026-212/run-v3041.json": "0773ef68a8938b643bc49d936f91e02ffa4c4900034bfa4e0f214e58a1c4f77a",
+        "K0/campaigns/quick/F4/208-10-2026-212/supply-episodes-weather-aware.csv": "228b2db33378f111fd004871f85e73aee068ded1a7a5d57d1126df3fde1b2ed4",
+        "K0/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz": "ce70539969565d80267c55b8cf9009b27fc5634142647d4a1839fdc48b2bffbd",
+        "actual.jsonl.gz": "f90b50eb466313b2448c26f63a0167c9839574f85ff2d4dafd4cab6ac21f624f",
+        "books.jsonl.gz": "1364cefa0d42616775a0123d21c952c1fcf9f1dcbee44ff1d315e1500a473b33",
+        "facility.jsonl.gz": "053de0c10febce0c0f72475d0b65cf15dd7e2d29c276d98acce232a398cb2de1"
+      }
+    },
+    {
+      "id": "S1-263-05-2026-211",
+      "case": {
+        "group": "S1",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "path": "S1-263-05-2026-211/K0/campaigns/quick/F4/263-05-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3042
+      },
+      "opening": {
+        "domain_sha256": "ac1ec5d81c59539e79098bd2b2b30498293fc642bc6ce60dfac48702091b0993",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3042
+        }
+      },
+      "closing": {
+        "domain_sha256": "577630774afbbc5f2d27c16f70123838347d7415cfa6715df5c8fc6ad83d0257",
+        "rng": {
+          "state": 2197207659,
+          "draws": 4047
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7291,
+        "ai_sortie": 72,
+        "ai_entry": 291,
+        "ai_route": 432,
+        "unit_meal_settled": 8600,
+        "city_meal_settled": 10623,
+        "battle_settled": 68,
+        "ownership": 2
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "60bf6b1840c51594ef5d875e260538b2883f2ea4c62b11ee840be406b07b8702",
+      "sha256": {
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/capture-recovery.csv": "c48cc60c3a8efbc241064a616b28abed51242f5ae68b2e038d7d28f5de800591",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/cities.csv": "6fbf3d5d5dd205a17c315405dc239522ec8af8760788267841a8b00469d1c554",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/factions.csv": "e37e1d3ffabd45cbeb6c4c42bc844e0adc6a0619b1ec9278d920dd083901c253",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/monthly.csv": "5ade585411a0da8e078d62861ffc6037ba3e8738127551b4bf3d958f9e5a4f35",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/run.json": "6b5cb1150c50e2f43f661d39976419d1eac1a28dcd305ccfbe792cc5d9ccfa89",
+        "K0/campaigns/quick/F4/263-05-2026-211/actual-consumption-by-month.json.gz": "3625111d2a57bc639a6366839d026d7a9c23710c97853f50c77523ccfdd13a1a",
+        "K0/campaigns/quick/F4/263-05-2026-211/capacity.jsonl.gz": "ae7ca8347454cf2aeb8baee37fb0a303d4c1d54752105001d90b9f230e340f27",
+        "K0/campaigns/quick/F4/263-05-2026-211/coordination.jsonl.gz": "d603379481aa9862f7553ad0fea47c08b6628a1b7071a2a8927e51c622a239cc",
+        "K0/campaigns/quick/F4/263-05-2026-211/events.jsonl.gz": "7fb1ae93739ae9264f6fcc7f1c7156c3d6f5db8ec21718596e3cf3a4be9ed888",
+        "K0/campaigns/quick/F4/263-05-2026-211/opening-save.json.gz": "4f2d84009ed7a6aeb98065b6b9e0a71d9415fe6a206d8f79913ecc6956392b4e",
+        "K0/campaigns/quick/F4/263-05-2026-211/run-v231.json": "b72372af50aa1a4d389e8fa7f48cdfc6c77b7964b001b9baffc0b8273b3dbe50",
+        "K0/campaigns/quick/F4/263-05-2026-211/run-v3041.json": "fdac12461e81fb1b598f27f317c0e3c99b15c3af0d2feb40ba904df485d6f474",
+        "K0/campaigns/quick/F4/263-05-2026-211/supply-episodes-weather-aware.csv": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a",
+        "K0/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz": "7d1008c23f0036c3e2411426e2d67f63c0efa524ae3ce1ffaaa1069d290bd772",
+        "actual.jsonl.gz": "b754704bcd9796d370bcd1f4bf0b93292feb205fb1a850c676e632d6bac9abd1",
+        "books.jsonl.gz": "3999e26a39e9d6b64397c89e8635bfcb89412c98fb1eaad57929c1d32319d22e",
+        "facility.jsonl.gz": "f84322af601d2906bf29366d8f4fc7a2a422aa6f3c5c0c364adc5343e99dfbdb"
+      }
+    },
+    {
+      "id": "S2-184-02-2026-211",
+      "case": {
+        "group": "S2",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "path": "S2-184-02-2026-211/K0/campaigns/quick/F4/184-02-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "348e33e30db5aa15e2dfacea2f92f9d1639f81f08de3c596b9a6d5f6e159b130",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "6c9bb043590bf63ebd0e1edd0939715253e43885ec60263ff6abb824d6dee1d8",
+        "rng": {
+          "state": 1567963248,
+          "draws": 2198
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 5352,
+        "ai_sortie": 109,
+        "ai_entry": 585,
+        "ai_route": 198,
+        "unit_meal_settled": 4830,
+        "city_meal_settled": 5059,
+        "battle_settled": 103,
+        "ownership": 3
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "c4253ff3344cde647c7a0deb8c0d8ee3b2da5e04a87d827b6c5e82e6eb540e29",
+      "sha256": {
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/capture-recovery.csv": "d68db7afa93d87552dbc87b08ed6188f42f8e56237c2c9a4a68fb13c908db320",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/cities.csv": "3100d0abf00b1166203a6e89254f4875dc1711ba0e4106c8e52560e83e09c4d2",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/factions.csv": "ce2a8be6da125b7bac67892bfa7625e62071191c42836f1cfe994a75be8bb35c",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/monthly.csv": "b61361ade64c22c3d9249d46be8800bb2ec30068887b3be190112f0aa5fb228a",
+        "K0/campaigns/quick/F4/184-02-2026-211/184-02/run.json": "d8cbce1ece2946ae9889be4527e627e10bd175fb5076427f49f975384b35ea95",
+        "K0/campaigns/quick/F4/184-02-2026-211/actual-consumption-by-month.json.gz": "3c0b9c87a931cc4865e9bb9cd5f9fa75467b55cd84144cd949893359066fa88d",
+        "K0/campaigns/quick/F4/184-02-2026-211/capacity.jsonl.gz": "d37f073663e1537eca7cc1c0e5f85c867e243175da5768bcd409b11ab95a8f9f",
+        "K0/campaigns/quick/F4/184-02-2026-211/coordination.jsonl.gz": "2f3dd4002f05f6ed17ed2bf2576218148862516e4008b4e3335cf0ec9cc6a3d9",
+        "K0/campaigns/quick/F4/184-02-2026-211/events.jsonl.gz": "3b9d11856593961f1f28a540e97df7214484aaf739b27035d2297dec24005da4",
+        "K0/campaigns/quick/F4/184-02-2026-211/opening-save.json.gz": "587469965b0faa483c22a5ef8808b3c012bd5073a11cac25984c57ae37e65e37",
+        "K0/campaigns/quick/F4/184-02-2026-211/run-v231.json": "31ea390e33737b4e8a9b4b373ed6a0de0f1a8d3a8da5a44bd26578ca8db2947b",
+        "K0/campaigns/quick/F4/184-02-2026-211/run-v3041.json": "ba2a39573a1fbc613388676e17fa50b6e1d31809feb99793149fb352b947d847",
+        "K0/campaigns/quick/F4/184-02-2026-211/supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+        "K0/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz": "245a3bb85e31a2db1428acfbe92b88c8d7c328b498461c0c19937adc687b6de5",
+        "actual.jsonl.gz": "1d58334987bd7b68b6be79403cb56bfa10d8452d1474f783173459ea82a43c2d",
+        "books.jsonl.gz": "6d54e86affec5762b12607054adee48bf6c57553de03cfa794262566d27c1f33",
+        "facility.jsonl.gz": "715667c1245902f536a00f50f737b5e6dbd6ba0d81d5b47483f297f8439a6daf"
+      }
+    },
+    {
+      "id": "S2-207-09-2034-211",
+      "case": {
+        "group": "S2",
+        "scenario": "207-09",
+        "seed": 2034,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+      "path": "S2-207-09-2034-211/K0/campaigns/quick/F4/207-09-2034-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "39aec60bf6fd5e2f59f298b7941911fcdf0929b62004fa3005d61cbc732d8be5",
+        "rng": {
+          "state": 2034,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "1084234ecaebb3e227bab606414d4948679d0d3311e1fa6ea7885ff6cd90d5f5",
+        "rng": {
+          "state": 3202678639,
+          "draws": 4137
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 8164,
+        "ai_sortie": 82,
+        "ai_entry": 669,
+        "ai_route": 432,
+        "unit_meal_settled": 8441,
+        "city_meal_settled": 9635,
+        "battle_settled": 77,
+        "ownership": 5
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "0f9d8298a0a2d303b4a487be3c881df81942f18b707fe44cd4ecbe4ff766ceaa",
+      "sha256": {
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/capture-recovery.csv": "b7799fb23e0f3faf2117b9a5ef693ed0543cd2728baf026e17a5de7c1fab17d9",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/cities.csv": "a92aa283ddb769c9e8caae892e28b3e4790fbf6e1f66a16f5658053efcb6a337",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/factions.csv": "54c3a75e1fd15f1122031b83cda6a54b3d3ae40076376eccdc81fabad567283a",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/monthly.csv": "0aa2b5424dfaca9450d522526bdcfc50ce42ea26486952a0f1a4fa10ae294573",
+        "K0/campaigns/quick/F4/207-09-2034-211/207-09/run.json": "d65c645413c9e0db2b7e9cdd5e47c156fb2a6ad3835f0371db00e3ba18ebc021",
+        "K0/campaigns/quick/F4/207-09-2034-211/actual-consumption-by-month.json.gz": "712f469c3c078d352aad11d51ed420500bf4e59d576cfc188cb979f2b52069bd",
+        "K0/campaigns/quick/F4/207-09-2034-211/capacity.jsonl.gz": "5904dba16c96f5f72e298a70cc6c28e934039fe238ec783b1333c29d95643ef9",
+        "K0/campaigns/quick/F4/207-09-2034-211/coordination.jsonl.gz": "f86c0352c790a884b1cca19fe748714dd88a93a26d541a0b880de15a666f20e3",
+        "K0/campaigns/quick/F4/207-09-2034-211/events.jsonl.gz": "444d8e7a486aa7cc7068876d4c658d7a555e4053eee6e7157a5e38e3afbb0bd2",
+        "K0/campaigns/quick/F4/207-09-2034-211/opening-save.json.gz": "ed08d460b6d379d5fde0ca624c83de76ee367f0e1ae7a50e1bb2ec28dc59ca00",
+        "K0/campaigns/quick/F4/207-09-2034-211/run-v231.json": "6e824d85d77d484736ce9783ce01951f125da2b08647013af845bc6f12f9a3be",
+        "K0/campaigns/quick/F4/207-09-2034-211/run-v3041.json": "0673581a4c762ffe1c26f6ed36def49311fc6992b14018b481795f745042b429",
+        "K0/campaigns/quick/F4/207-09-2034-211/supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+        "K0/campaigns/quick/F4/207-09-2034-211/terminal-save.json.gz": "9697dd2fb6bd9d30d67c73ee96ef677242d39f7816afc32dbce05980a88a7191",
+        "actual.jsonl.gz": "618256a107151538e408db5a78896ace73b24e4edd2e8dae64bab7299daf5488",
+        "books.jsonl.gz": "1f22a137ff9140b4475d1dfcd1e42e660e747019361f6011d08bedc533f4d5f3",
+        "facility.jsonl.gz": "3086ecd27b6c3e2eee0ff76790bf914c09374693846c221afa17c345dbd4c5de"
+      }
+    },
+    {
+      "id": "S2-208-10-2026-211",
+      "case": {
+        "group": "S2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "S2-208-10-2026-211/K0/campaigns/quick/F4/208-10-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "e0c15d88b355c8ed52db1a557c12a7208f3f081e67a7411e7e1b7ad4d962bc1c",
+        "rng": {
+          "state": 3237318497,
+          "draws": 4440
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7775,
+        "ai_sortie": 90,
+        "ai_entry": 688,
+        "ai_route": 432,
+        "unit_meal_settled": 9392,
+        "city_meal_settled": 9702,
+        "battle_settled": 84,
+        "ownership": 1,
+        "relief_handoff": 1
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "3ae669310fd09f8aa054db7e1b695bd493dbe184eca84705b9b535df66dccbc2",
+      "sha256": {
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/capture-recovery.csv": "b6e4493f7ebb054b7fa15053d208a5312e9b59b2042aa617a6561951eace77b4",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/cities.csv": "e5ab24546b9f57497a62c0668e553513f4d326a402ea05be29b25cce383fabb4",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/factions.csv": "320db2a8d06a16b411d7cc25ac19da6656edcfe2f82e4c842ed4f6472ac4b78a",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/monthly.csv": "e1f0b074a337eb3fe056a5eee5df57114a51eb967707dcffc0e26e06ae843726",
+        "K0/campaigns/quick/F4/208-10-2026-211/208-10/run.json": "9af5b30d1384d4fdabc23f3279bcbee04681b6a27a004747002a45aa9746e55a",
+        "K0/campaigns/quick/F4/208-10-2026-211/actual-consumption-by-month.json.gz": "a5001817583369ad1c68c3b9db1e00c52c8656bb08c7a83513fc86addefbc72a",
+        "K0/campaigns/quick/F4/208-10-2026-211/capacity.jsonl.gz": "26aca10e798aa4354b086263c78ffce43edfcecab01ba91c9c69c238d7a53947",
+        "K0/campaigns/quick/F4/208-10-2026-211/coordination.jsonl.gz": "ceed7bfa64085259c938e7604636cdecd9245080c707384cda8f781b0c9d5169",
+        "K0/campaigns/quick/F4/208-10-2026-211/events.jsonl.gz": "975b41b1bab52308efab1bdd53ffc39c4ea8f37d2a86c193119b650723ceef33",
+        "K0/campaigns/quick/F4/208-10-2026-211/opening-save.json.gz": "73579c3993e1a950a4baa0b7af1443020aa6ccbedeca0bdd861e33bedbfb9d1e",
+        "K0/campaigns/quick/F4/208-10-2026-211/run-v231.json": "f8257b4dcc7f0a99952cbab358e981581b82188b0bf08de72373d0c6251998e4",
+        "K0/campaigns/quick/F4/208-10-2026-211/run-v3041.json": "4809dce62e20f8126393f7ae8bf9c818e6668a7dae608287331b818b62c4c2de",
+        "K0/campaigns/quick/F4/208-10-2026-211/supply-episodes-weather-aware.csv": "1d97965f03c57f211e74e63c5bc33da249192746a5bfe78fc6f16e64ae1f7c35",
+        "K0/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz": "2af1ba0fe88442c86580f815a7bd6d014b0e1aa0dfa225a9de3821b6bdbdab9e",
+        "actual.jsonl.gz": "8e27aedcf7a77b4cf21dd0490c169c2c76730d0bfbf12b8d93a46fbedcb6cfc2",
+        "books.jsonl.gz": "77f8919b08fbaf9f3328e0ac4f4bb0c8ef6940dd27f27ef13e37eb98681be51a",
+        "facility.jsonl.gz": "32c30c6223bf72bc1c4032de6f6b07bdb32017050f06a1812325fb9815d7532d"
+      }
+    },
+    {
+      "id": "S2-208-10-2026-212",
+      "case": {
+        "group": "S2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 212,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "path": "S2-208-10-2026-212/K0/campaigns/quick/F4/208-10-2026-212",
+      "options": {
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "3a9080d8eea3ada7066f5935731e3439cb3e52bc972d8a8d83f1763638905ec6",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "d61bcd4ce3da1b4ee5ed8520dba09588e17dc4117e3c819bac2a43b74affd0f0",
+        "rng": {
+          "state": 718290270,
+          "draws": 5145
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 8171,
+        "ai_sortie": 130,
+        "ai_entry": 569,
+        "ai_route": 432,
+        "unit_meal_settled": 8880,
+        "city_meal_settled": 9766,
+        "battle_settled": 125,
+        "ownership": 3
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "7b66d058e757e90d3d3ce133d3bfa5024e1285dd9cc5279d4428cb7a1da6b15f",
+      "sha256": {
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/capture-recovery.csv": "ef001b5a4095e11d4ff264de76f89b1ad691c1b2487ea6178ce869f1aa9eaf18",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/cities.csv": "17cdc67a7a5ef5003009e058ba84c18486338b9f95b9f4aedc7643608decec3e",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/factions.csv": "fa34336b4819cf0201e3426577527e5ec2c563c5682971492fd74106e197b882",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/monthly.csv": "d86c3916aecea313d855bcb3e11fd71eb13f6c74c2c8e59716866fddec3829ce",
+        "K0/campaigns/quick/F4/208-10-2026-212/208-10/run.json": "ac74612155f221d8692828a08c7e9d5598ec692b056d1338ab03b38cd333b86e",
+        "K0/campaigns/quick/F4/208-10-2026-212/actual-consumption-by-month.json.gz": "d3603cf36b294d89b2228ecd5b53e5004d0f37d2391197ef5f241f4bebb9ec9a",
+        "K0/campaigns/quick/F4/208-10-2026-212/capacity.jsonl.gz": "3e54ae3e8cfceb75e5409c3f11676428b844c1c434ec7d3c0486f19423da0f2c",
+        "K0/campaigns/quick/F4/208-10-2026-212/coordination.jsonl.gz": "a71f45a0a6c3f8e2f6837ae118082e39396f5f636762434ece739f9836fe3b4c",
+        "K0/campaigns/quick/F4/208-10-2026-212/events.jsonl.gz": "9b51e240e68365aa4da3c09a1302b760352bd4a0e7f37e8b273240e7abb2b7f9",
+        "K0/campaigns/quick/F4/208-10-2026-212/opening-save.json.gz": "6b8059b3805e868d776277309310a4cd1aa56f2e4bca895fbdd1d2e5ad5adb56",
+        "K0/campaigns/quick/F4/208-10-2026-212/run-v231.json": "1261095616a74a942277e2f749a737fb8f0ef8ae56c128a7bf4d67708bfbf6db",
+        "K0/campaigns/quick/F4/208-10-2026-212/run-v3041.json": "0b60654938276ce202872a37efcc5c45847241527b39d7dd40dbdc2449ae1c02",
+        "K0/campaigns/quick/F4/208-10-2026-212/supply-episodes-weather-aware.csv": "228b2db33378f111fd004871f85e73aee068ded1a7a5d57d1126df3fde1b2ed4",
+        "K0/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz": "ef58513447ddd7ff39f1695a6ccefee660a9c83f6af201c564467983879940de",
+        "actual.jsonl.gz": "d50d836ec8a04312c1fa1f60d0a7dd2b43f2cba506c5efe5bf264fc96a49678c",
+        "books.jsonl.gz": "7462eefb0ffc0d8e005794ef8c77c9d88889538c299a521a23f051c516eb06be",
+        "facility.jsonl.gz": "ee85d913835283b96bbec3cf3db50891ae330ca83aabf58e1f3f083cae66fa52"
+      }
+    },
+    {
+      "id": "S2-263-05-2026-211",
+      "case": {
+        "group": "S2",
+        "scenario": "263-05",
+        "seed": 2026,
+        "strategy": 211,
+        "months": 24,
+        "turns": 72
+      },
+      "source": {
+        "head": "5b66d01e7715dc12813a55421a70eb0bc487d01b",
+        "source_tree": "979b13b2114d8ea633ec1fd6c847c4758dc58d7a",
+        "game_tree": "0f27f1caa43db79d326361503f2d46a5257058ea",
+        "protocol_sha256": "4750f018fdd73be6e1b7f9d8f532ca16648876bb7e7c919c3f2a3a38712fa8f9",
+        "implementation": {
+          "v3043_observe.py": "cddcabd7c64c7e67cf3cd616c3180a66f0b130e56f3a715657a0347f8469bd74",
+          "v30412_campaigns.py": "222fdeed9b39ecb29a1368165aca84b7cb5c45191a3d5285ac24a7ac204198d5",
+          "v231_observe.py": "67b7c70a0b09e5cf8d07e28439e5ac22645ac196d595ac9074ab761a982b885b",
+          "v23_observe.py": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a",
+          "v302_audit.py": "f66a04195505434f1b257b16ae0111225478036d26c9a9db78dbc827306ae6cb",
+          "observer_v212.py": "2967ebc007a4d3d061596d05773a7adf0d660a9b2e0c7db2409ddd77f249e679",
+          "observe.py": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+        },
+        "host": {
+          "os": "Darwin",
+          "arch": "arm64",
+          "python": "3.13.16"
+        }
+      },
+      "scenario_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "path": "S2-263-05-2026-211/K0/campaigns/quick/F4/263-05-2026-211",
+      "options": {
+        "transport_infrastructure_rules_version": 3043
+      },
+      "opening": {
+        "domain_sha256": "ac1ec5d81c59539e79098bd2b2b30498293fc642bc6ce60dfac48702091b0993",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "turn": 1,
+        "active_options": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "weather_rules_version": 23,
+          "winter_weather": {
+            "monthly_snow_probability": true,
+            "regional_snow_severity": true,
+            "regional_snow_depth": true,
+            "revised_cold_profile": true,
+            "exceptional_cold_wave": false,
+            "spring_cold_exposure": true,
+            "agricultural_climate": true,
+            "agricultural_risk_planning": true
+          },
+          "winter_forecast_version": 0,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302,
+          "transport_capacity_rules_version": 0,
+          "transport_capacity_options": 0,
+          "transshipment_rules_version": 0,
+          "transport_coordination_rules_version": 0,
+          "effective_capacity_options": null,
+          "transport_infrastructure_rules_version": 3043
+        }
+      },
+      "closing": {
+        "domain_sha256": "577630774afbbc5f2d27c16f70123838347d7415cfa6715df5c8fc6ad83d0257",
+        "rng": {
+          "state": 2197207659,
+          "draws": 4047
+        },
+        "turn": 73
+      },
+      "events": {
+        "spend": 7291,
+        "ai_sortie": 72,
+        "ai_entry": 291,
+        "ai_route": 432,
+        "unit_meal_settled": 8600,
+        "city_meal_settled": 10623,
+        "battle_settled": 68,
+        "ownership": 2
+      },
+      "full_ledger": true,
+      "completed_turns": 72,
+      "outcome": "complete",
+      "failure": null,
+      "terminal_checksum": "c5df2a9482ed134c3ef8339a9ba929196f5258d442b291c784ead22c2a3d5df0",
+      "sha256": {
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/capture-recovery.csv": "c48cc60c3a8efbc241064a616b28abed51242f5ae68b2e038d7d28f5de800591",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/cities.csv": "6fbf3d5d5dd205a17c315405dc239522ec8af8760788267841a8b00469d1c554",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/factions.csv": "e37e1d3ffabd45cbeb6c4c42bc844e0adc6a0619b1ec9278d920dd083901c253",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/monthly.csv": "5ade585411a0da8e078d62861ffc6037ba3e8738127551b4bf3d958f9e5a4f35",
+        "K0/campaigns/quick/F4/263-05-2026-211/263-05/run.json": "8e6296e0a7d73695bff7fadbc722095b0fb86cbaaccf559dd837841dc449fffc",
+        "K0/campaigns/quick/F4/263-05-2026-211/actual-consumption-by-month.json.gz": "ca4c3dea3e0cc6ef07c8ca3488ac99d1bc35989e228457575f61533cb858ac7c",
+        "K0/campaigns/quick/F4/263-05-2026-211/capacity.jsonl.gz": "92c1650a7fe23570d0b631bcac0b88acea17b7f70fa513d26432957df33a097e",
+        "K0/campaigns/quick/F4/263-05-2026-211/coordination.jsonl.gz": "5155351999d0e88071d18205f43083323c12bc5200e4394d14f2d5eee4fbd508",
+        "K0/campaigns/quick/F4/263-05-2026-211/events.jsonl.gz": "74bdeabd3169f0e6d956fb87d51043a9cbf447a589940b01896e77a5fcc0bdaf",
+        "K0/campaigns/quick/F4/263-05-2026-211/opening-save.json.gz": "0901071373f7615f7399751fe73349fbae1c8b2ccd371de29b73b5ba030a24db",
+        "K0/campaigns/quick/F4/263-05-2026-211/run-v231.json": "374206fcaaa081fa1ff262f9ad953ce3a42c102770a0bfb4fa347b2a26903bae",
+        "K0/campaigns/quick/F4/263-05-2026-211/run-v3041.json": "b17b6b55e799d88c477cbdef12db5583631fb93fdffaf19c400bce416df919d1",
+        "K0/campaigns/quick/F4/263-05-2026-211/supply-episodes-weather-aware.csv": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a",
+        "K0/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz": "988e80b1f2af674187161fb305937e3f9999bec492f9fff9db9b4f084803d78b",
+        "actual.jsonl.gz": "a2011348aac382dfba8e2cbad7a0d04b3396ebfba586a3e69a45c876def31f4c",
+        "books.jsonl.gz": "df09550b337336dbbfb86c85a62e3c3376e071a459428f900fc43473f78196e6",
+        "facility.jsonl.gz": "5ce3dcdd71dc079d3a581368c784c55430f9ce0ce7b741c5603ea387b0bed466"
+      }
+    }
+  ]
+}

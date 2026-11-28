@@ -1,0 +1,104 @@
+{
+  "status": "pass",
+  "counts": [
+    {
+      "group": "S0",
+      "expected_targets": 89,
+      "observed_original_targets": 88,
+      "return_slots": 23
+    },
+    {
+      "group": "S1",
+      "expected_targets": 89,
+      "observed_original_targets": 88,
+      "return_slots": 23
+    },
+    {
+      "group": "S2",
+      "expected_targets": 89,
+      "observed_original_targets": 88,
+      "return_slots": 23
+    },
+    {
+      "group": "C0",
+      "expected_targets": 89,
+      "observed_original_targets": 89,
+      "return_slots": 23
+    },
+    {
+      "group": "C1",
+      "expected_targets": 89,
+      "observed_original_targets": 89,
+      "return_slots": 23
+    },
+    {
+      "group": "C2",
+      "expected_targets": 89,
+      "observed_original_targets": 89,
+      "return_slots": 23
+    }
+  ],
+  "windows": 5,
+  "unobserved": [
+    {
+      "group": "S0",
+      "checkpoint": "chibi-long.json.gz",
+      "owner": "wei",
+      "city": "fufeng",
+      "original_deadline": 402
+    },
+    {
+      "group": "S1",
+      "checkpoint": "chibi-long.json.gz",
+      "owner": "wei",
+      "city": "fufeng",
+      "original_deadline": 402
+    },
+    {
+      "group": "S2",
+      "checkpoint": "chibi-long.json.gz",
+      "owner": "wei",
+      "city": "fufeng",
+      "original_deadline": 402
+    }
+  ],
+  "original_repairs": [
+    {
+      "group": "C0",
+      "city": "anding",
+      "deadline": 401,
+      "missing": 0
+    },
+    {
+      "group": "C0",
+      "city": "donglai",
+      "deadline": 401,
+      "missing": 0
+    },
+    {
+      "group": "C1",
+      "city": "anding",
+      "deadline": 401,
+      "missing": 0
+    },
+    {
+      "group": "C1",
+      "city": "donglai",
+      "deadline": 401,
+      "missing": 0
+    },
+    {
+      "group": "C2",
+      "city": "anding",
+      "deadline": 401,
+      "missing": 0
+    },
+    {
+      "group": "C2",
+      "city": "donglai",
+      "deadline": 401,
+      "missing": 0
+    }
+  ],
+  "legacy_same_state": true
+}

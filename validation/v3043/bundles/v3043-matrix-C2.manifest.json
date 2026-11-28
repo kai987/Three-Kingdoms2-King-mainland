@@ -1,0 +1,294 @@
+{
+  "zip": "v3043-matrix-C2.zip",
+  "sha256": "6b5b05e3d721507f7e048b5cea806e212f16c868af456003bbdacbcc05d6f61f",
+  "files": {
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/184-02/capture-recovery.csv": {
+      "bytes": 7091,
+      "sha256": "a99f601d29a14661bdfab837e22070543a47c422c1eccc97d292667b91e22037"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/184-02/cities.csv": {
+      "bytes": 310674,
+      "sha256": "02b18524ae9557753e868320928da922027470d80cc1019094156c05c380d6d4"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/184-02/factions.csv": {
+      "bytes": 83202,
+      "sha256": "9799d026de945bc32d21a7a3f8f66fe8f3572f882f1f5e77bf69e876ce2a7ef3"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/184-02/monthly.csv": {
+      "bytes": 10632,
+      "sha256": "eb6daf8334153b16bb350a6d916410fa8c4abdbae39b16100f6833de92073dd9"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/184-02/run.json": {
+      "bytes": 1944,
+      "sha256": "4e9ca4a153686d6b152df3050999bf1a0337de6bd0c9726284413d18538b19a0"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/actual-consumption-by-month.json.gz": {
+      "bytes": 1435,
+      "sha256": "25caf06321e41a0468c86287a8f96a56df904ca84b962b89c5db00e085e96841"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/capacity.jsonl.gz": {
+      "bytes": 58653,
+      "sha256": "53dad088bc940545cf21f11391a8343145393072ce86ba264db1cd10c66a13ed"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/coordination.jsonl.gz": {
+      "bytes": 258969,
+      "sha256": "17dc93fc2ee7c137b760155e47bbbda1c7a54a5726fa8497ac6b300fbe0108ae"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/events.jsonl.gz": {
+      "bytes": 939046,
+      "sha256": "6f4f4f897b6157491f56005360f503b9c447bb15e64cec7fe7959986d1c120f7"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/opening-save.json.gz": {
+      "bytes": 38395,
+      "sha256": "cec735132adc458bccbe862d46b1878d92679021904081ad4b20a1d11d6fb312"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/run-v231.json": {
+      "bytes": 12944,
+      "sha256": "004174c63ef3358f706fbe0f3f0b3a6dbd3457f51aa4c93e3ec68c72f299b6da"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/run-v3041.json": {
+      "bytes": 17565,
+      "sha256": "ea6191f5bc2973c499e9d7c86861698104c58ee1c9ff949407bb5fa5e7f5f5ad"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 14440,
+      "sha256": "6d51292d0d69ef7f8f6681125bbbf098d25914866bba87cd97f7df3745b3e2d2"
+    },
+    "raw/matrix/C2-184-02-2026-211/L2/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz": {
+      "bytes": 92439,
+      "sha256": "c584a9c4b53151e7b79a1858bd9bc84558a95709d0ca5653411bff95db430731"
+    },
+    "raw/matrix/C2-184-02-2026-211/actual.jsonl.gz": {
+      "bytes": 407549,
+      "sha256": "468eba0efa9e132b91acbc6d89f6234564e3e186ed909466a48fcd14b5d948b8"
+    },
+    "raw/matrix/C2-184-02-2026-211/books.jsonl.gz": {
+      "bytes": 49043,
+      "sha256": "36b6462371eaf825a576c603b973674c0c644c4a9a3d573ac09a4d8ca14be94c"
+    },
+    "raw/matrix/C2-184-02-2026-211/facility.jsonl.gz": {
+      "bytes": 5541,
+      "sha256": "b311101b542adf2d95c0ffa1fae94cd6ff11251e877a57e3ed4a1e182c02a207"
+    },
+    "raw/matrix/C2-184-02-2026-211/identity.json": {
+      "bytes": 6229,
+      "sha256": "97906322d499f7d4781d7228694b6c9d627f23f8015d1735a54e18cc145d99af"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/208-10/capture-recovery.csv": {
+      "bytes": 3409,
+      "sha256": "2980c36823f42431d37e602795df726b15d3e794463099c8137c9d63e1a33f77"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/208-10/cities.csv": {
+      "bytes": 340279,
+      "sha256": "8fa45aeb396b2fd98f06b09af6330d78f3f3e8ea062a590c7a74a27f236fd901"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/208-10/factions.csv": {
+      "bytes": 104776,
+      "sha256": "91da7c930f634202a13b68dc9dac084da7ae23e6e7e091b8d3aa94277f210cd2"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/208-10/monthly.csv": {
+      "bytes": 10802,
+      "sha256": "592f205be896aed080810df34e2c3919aaed8d8fdd0477b1a532cf6e810c1eca"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/208-10/run.json": {
+      "bytes": 5387,
+      "sha256": "5033f68d42590733d9c3822656ca28f1b5a5c6f529be66acae0f268e41b53079"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/actual-consumption-by-month.json.gz": {
+      "bytes": 1563,
+      "sha256": "4736da37e1b60d37f9197590a4d7387cd39d31a47565fbfa8e39ff55fa0f268a"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/capacity.jsonl.gz": {
+      "bytes": 180684,
+      "sha256": "96110996b28c2fc3ddb9859af683dfb7830e4a9ed03da8d3262225ef559bbf1a"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/coordination.jsonl.gz": {
+      "bytes": 419351,
+      "sha256": "e9467b9cdc8dc00277ebff96b6af0a60e040a874ea7b3beda10c3634f30f0f16"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/events.jsonl.gz": {
+      "bytes": 2146851,
+      "sha256": "171f96b06604709cb2df84266380b8af4f8915812b9011d8be81dd0e730e4d29"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/opening-save.json.gz": {
+      "bytes": 56169,
+      "sha256": "b34cf00d80eeb420f62b9da64b4c7fb6dea49d431cf5f23331b2b282cdceeb6b"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/run-v231.json": {
+      "bytes": 17291,
+      "sha256": "6cda3539d85cf43ff4a26f258aeb83d9ae2bd39dbedde1315afe66e237cb2987"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/run-v3041.json": {
+      "bytes": 22294,
+      "sha256": "0d93117711b6f1c61fbb6a3954e1a0cdba8181a50fe7950137f835dcc82e506a"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 47668,
+      "sha256": "887f0f35cf0e3e7695a4e10f773d942047da558d228b3b86ef909c03cbef9223"
+    },
+    "raw/matrix/C2-208-10-2026-211/L2/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz": {
+      "bytes": 152864,
+      "sha256": "525916a331623a5d204be4e43192094b8551dec7f6153b8d2726e7cedd9760d3"
+    },
+    "raw/matrix/C2-208-10-2026-211/actual.jsonl.gz": {
+      "bytes": 723618,
+      "sha256": "24f6527d39f4a61395e920f5cf8381923e02c771a3f4bce1fa80d80741386de9"
+    },
+    "raw/matrix/C2-208-10-2026-211/books.jsonl.gz": {
+      "bytes": 72020,
+      "sha256": "b19e05dbcabb0088fcfc0f9f9746d6727a64c3b472283be10858c45b13bd9937"
+    },
+    "raw/matrix/C2-208-10-2026-211/facility.jsonl.gz": {
+      "bytes": 6838,
+      "sha256": "ac4e8de289d1bda5afd3385121eb9a842c0c297b6a05076191e16039acb16ca8"
+    },
+    "raw/matrix/C2-208-10-2026-211/identity.json": {
+      "bytes": 6279,
+      "sha256": "65077b1831402916c9a16c7d9cf5ab0278778e89d6f493d041c7fbacdecc4421"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/208-10/capture-recovery.csv": {
+      "bytes": 3824,
+      "sha256": "9fb352fb093aed2efab53f8bfe37416127dc6da417fe19019f9d3df9e54d3675"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/208-10/cities.csv": {
+      "bytes": 341170,
+      "sha256": "ec7a14b6c2be99c0d1bb2684c511a3de35801e189c2fc872c5e214d8ec58b334"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/208-10/factions.csv": {
+      "bytes": 102906,
+      "sha256": "834bb777b08a84977b5ba8794de0f17ec04c74a99ac7e89f42705262d1a54cb0"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/208-10/monthly.csv": {
+      "bytes": 10584,
+      "sha256": "a1a5a5a98f43dec4b095acec3ee97186e25526d29baeab4b55065e84e3676713"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/208-10/run.json": {
+      "bytes": 4950,
+      "sha256": "7f79ecb5824a0240c878e9a60707b935750393ddf4dce247e163b0d5c4077f90"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/actual-consumption-by-month.json.gz": {
+      "bytes": 1430,
+      "sha256": "be09a50aee1165a212dfe118950168f9fedd5fd6d9dcf76652de791bd7985256"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/capacity.jsonl.gz": {
+      "bytes": 139032,
+      "sha256": "20efc476c69555ae7cf9aba7ff544b965402973a215bf0f51beeda28c1937123"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/coordination.jsonl.gz": {
+      "bytes": 332181,
+      "sha256": "9c7199c8e98ad22899eceefea52099a5442db2f0d05c523d3117f00428465c0e"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/events.jsonl.gz": {
+      "bytes": 1636562,
+      "sha256": "61f193d980263d172e2366e25135de8ad03b60c64da46910e0921e75495f19cb"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/opening-save.json.gz": {
+      "bytes": 56252,
+      "sha256": "c004d2cc7223968bc9af8d7d1969f5ec44c2d0825a0b4ad87ec004784ea7faaa"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/run-v231.json": {
+      "bytes": 16966,
+      "sha256": "c9fa52bc6d6c3b32f40613cf0355aa5386d539f79aace7e7e6e10a470a04eca7"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/run-v3041.json": {
+      "bytes": 21966,
+      "sha256": "364c417231a0b881421b327c9f4fd8add99af1ef6ea8c2ecbfa2fc836f84747b"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/supply-episodes-weather-aware.csv": {
+      "bytes": 30588,
+      "sha256": "a95aa582d0061ec3970e7e1c120aa75ce0eb0d6ef55da2a66e420d761a9b83c5"
+    },
+    "raw/matrix/C2-208-10-2026-212/L2/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz": {
+      "bytes": 149775,
+      "sha256": "3ae87e57abb5246dbffc0a67486b5c7a2f9f8438494d76a542567cdad8b978d4"
+    },
+    "raw/matrix/C2-208-10-2026-212/actual.jsonl.gz": {
+      "bytes": 699327,
+      "sha256": "8bc57995c56b0230c65664ed7b29b62327e645b332b9dfafb71ade343b77db4a"
+    },
+    "raw/matrix/C2-208-10-2026-212/books.jsonl.gz": {
+      "bytes": 71329,
+      "sha256": "c73750052ec590e8b0a8c554adc4616362cfb16130fda90c92d62c22e86f9a50"
+    },
+    "raw/matrix/C2-208-10-2026-212/facility.jsonl.gz": {
+      "bytes": 6399,
+      "sha256": "f6c63b198ebfe68f2c67659fcb845318f35f25ff8c686dec27c0f839c94c395c"
+    },
+    "raw/matrix/C2-208-10-2026-212/identity.json": {
+      "bytes": 6280,
+      "sha256": "6874166834a0fcf33d9e5f9326b8476f47e24eee86d7ae3b4556f4405b8f61e1"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/263-05/capture-recovery.csv": {
+      "bytes": 3798,
+      "sha256": "4bb712e804e4e4aa8bf3bbddd284249a73442965d2e3b25870d4a5ef005938df"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/263-05/cities.csv": {
+      "bytes": 366993,
+      "sha256": "b324a2eb76152261dd053fdadf6dcd611fd560ca24a74c7a5639746c762d9590"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/263-05/factions.csv": {
+      "bytes": 43249,
+      "sha256": "e9f0d38d0673f57e0f33d5a6be5fbc2c89363f7e36cf44f498a0dcd15671f875"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/263-05/monthly.csv": {
+      "bytes": 10800,
+      "sha256": "86ffdde9b2d0a49758aeba24adfd6d238ba23b5fe82c04fa868936b9cbcccd1c"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/263-05/run.json": {
+      "bytes": 2156,
+      "sha256": "325b061d528facaa0897ff965279197d5216945ca7e3ee9a7b7cfbe98a730952"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/actual-consumption-by-month.json.gz": {
+      "bytes": 1489,
+      "sha256": "8b1322f38020e860eefe51cb83c0ae6c29d9f648ff039a2096502da99b18424c"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/capacity.jsonl.gz": {
+      "bytes": 90202,
+      "sha256": "33f0a5c2b23a2afb5964225b3655d241baacc69703b2f7e41de2ce6aad986607"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/coordination.jsonl.gz": {
+      "bytes": 252044,
+      "sha256": "6e815b961b26febc615bf0271db1b6a4397d45df6351ed60cc42689a75a905da"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/events.jsonl.gz": {
+      "bytes": 1557413,
+      "sha256": "d1603d7ae3892ac140046ea363b58b0a5df4f90293930ab7681a8496c53d4586"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/opening-save.json.gz": {
+      "bytes": 39659,
+      "sha256": "a9dd401280395c8eb4d199f08a02d49acbff1594ef354c6fffdec501a2806020"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/run-v231.json": {
+      "bytes": 13221,
+      "sha256": "1ad38ff74d2af711167f673844f6891bf0814a296b1725f79b4624728dfa5f59"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/run-v3041.json": {
+      "bytes": 17885,
+      "sha256": "e600ef682d78fe00ac22908f32ce130374f2471e4534d5f92570dfc84a975fab"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 36972,
+      "sha256": "a649c6fd4d0e6b876869970ff2e917071600cdd134331b4c5e795a81d10fb8b9"
+    },
+    "raw/matrix/C2-263-05-2026-211/L2/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz": {
+      "bytes": 103513,
+      "sha256": "168f1b5316d09b675499d0eafe313e5f3e761fdb3b81094a6a8e9d3b9aa60915"
+    },
+    "raw/matrix/C2-263-05-2026-211/actual.jsonl.gz": {
+      "bytes": 732606,
+      "sha256": "7c6675d40f87b8645d73910c34ee3d87a39027eabce6d069a2cb9bf1e7ad1ceb"
+    },
+    "raw/matrix/C2-263-05-2026-211/books.jsonl.gz": {
+      "bytes": 67693,
+      "sha256": "fda05d4402080f2af65fc77a91f1766aa75ac1aa044661a87f2f4c0f926b39a4"
+    },
+    "raw/matrix/C2-263-05-2026-211/facility.jsonl.gz": {
+      "bytes": 5323,
+      "sha256": "9a71d2d7569b373a2214b4284e187121b31b1824f9e93297944a4f01e86b7319"
+    },
+    "raw/matrix/C2-263-05-2026-211/identity.json": {
+      "bytes": 6282,
+      "sha256": "017fdad630a10e7abbfe6f22c3252ca5d5c801c46e746bbbf827b00902fdae18"
+    }
+  }
+}

@@ -1,0 +1,407 @@
+audio: shared page mixer and cover/title scene hold, original music and one-shots, bounded loading, alias caching, fallback, mute/disposal and diagnostics passed
+✔ tests/test_remake_audio.cjs (71.684708ms)
+command audio: 16 original tactic families, duel acceptance/moves, result priority, one turn cue and rejected-command feedback passed
+✔ tests/test_remake_audio_commands.cjs (71.694208ms)
+Autosave: exact JSON bytes, campaign-scoped rotation, legacy migration, UTF-8 budget, prioritized quota fallback, atomic failure, serialized exports, stale request/restore protection, manual-save isolation and bilingual recovery UI passed
+App autosave integration: new/turn/result/settlement/load checkpoints, noncritical commands, rejected operations, busy/stale guards and in-flight retry passed
+✔ tests/test_remake_autosave.cjs (269.706292ms)
+battle controls: authoritative positions/targets/costs, repeated same-officer commands, preview-only selection, roster-focused four-key navigation/Enter, modal/editable/busy/native-control guards, bounded cursor and zero local state/RNG writes passed
+✔ tests/test_remake_battle_controls.cjs (55.818ms)
+battle enhanced art: 1310720 exact original formation pixels, 18 preserved v1 poses, 90 v1 coats; 1248 independently painted action frames, 14750034 protected coat pixels, 39668525 preserved rider/weapon pixels and 484432 untouched red detail pixels
+✔ tests/test_remake_battle_enhancement.cjs (10449.202584ms)
+battle fit: full tactical/close-up aspects, fractional sizing,4x cap, wide roster, mobile collapse and idempotent observer passed
+✔ tests/test_remake_battle_fit.cjs (51.878417ms)
+original markers:132 native frames, exact atlas bounds, separate commander/palette tiles, effective original types and immutable baseline profiles passed
+✔ tests/test_remake_battle_markers.cjs (52.748ms)
+battle scenes: 30 real current command receipts plus 6 explicit aggregate display-schema compatibility samples; all16effects, troop/team flags, strict schema/assets, read-only playback, revision/baseline lifecycle, skip/cancel/hidden/reduced-motion and RAF cleanup passed
+✔ tests/test_remake_battle_scene.cjs (19962.817041ms)
+battle view: live canvas/roster/control reuse, keyed ordering, focus/scroll/details, mode/new-battle reset, neutral missing-receipt fallback and shared read-only semantic feedback passed
+✔ tests/test_remake_battle_view.cjs (53.192125ms)
+battlefield bindings: 158 explicit city choices, honest source labels, full-grid/path validation, immutable deterministic selection, two metadata reads/no image preload, bilingual labels and bounded failure passed
+✔ tests/test_remake_battlefields.cjs (198.039459ms)
+Browser worker boot: fresh manifest, reusable SHA URLs, actual running version, canonical boundaries, verified parallel startup, bounded retries/streams/LRU and unchanged dispatch passed
+✔ tests/test_remake_browser_boot.cjs (493.563541ms)
+Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and one safe observer recovery passed
+✔ tests/test_remake_browser_client.cjs (129.20675ms)
+browser scopes: all 58 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+✔ tests/test_remake_browser_scope.cjs (285.9245ms)
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+✔ tests/test_remake_browser_timings.cjs (348.491459ms)
+Calendar UI: ten-day periods, monthly/yearly rollover, arrival dates and invalid inputs passed
+✔ tests/test_remake_calendar_ui.cjs (49.437042ms)
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+✔ tests/test_remake_capacity_ui.cjs (141.066959ms)
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed
+✔ tests/test_remake_civil_portraits.cjs (126.340083ms)
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+✔ tests/test_remake_civil_staff.cjs (62.290625ms)
+Password recovery: real SDK PKCE, separate session, email cooldown, verified identity, update/logout, invalid callbacks and URL cleanup passed.
+✔ tests/test_remake_cloud_recovery.cjs (101.524083ms)
+Cloud saves: raw JSON, 5-slot CAS/ABA, cross-device reads, Auth isolation, stale-session and failure checks passed.
+✔ tests/test_remake_cloud_save.cjs (117.909791ms)
+cloud UI: login/registration, native languages and input preservation, explicit raw-text save/load/delete, revision+UUID conflicts, disabled local-game save, Auth-ready and stale-account/modal responses passed
+✔ tests/test_remake_cloud_ui.cjs (137.259208ms)
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+✔ tests/test_remake_command_books.cjs (52.277875ms)
+delegation UI: mixed refs, fictional portraits, loyalty, faction-wide offices, authoritative reserve allocation totals/ordered details/reports, zero and inactive previews, bilingual drafts, bounded budgets, task ordering, support payloads, phase/action guards and read-only review passed
+✔ tests/test_remake_delegation_ui.cjs (80.9575ms)
+development and battle supply UI: segmented quotes, clamp/max, pure reads, bilingual stats, escaped labels, actor quotes, stale and pending guards passed
+✔ tests/test_remake_development_supply_ui.cjs (54.432709ms)
+dialogue: all 105 events, 58 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+✔ tests/test_remake_dialogue.cjs (86.007958ms)
+diplomacy UI: bilingual stage and alliance, all six canonical payloads, live eligibility and command-book guards passed
+✔ tests/test_remake_diplomacy_ui.cjs (48.471417ms)
+actual duel equipment: Lü Bu’s real halberd, purchased sword replacement, independent famous horses, inert legacy weapon choices and immutable projection passed
+duel appearance:27 stable-ID profiles,12 weapon/13 horse keys, per-person cosmetic variants, bilingual labels, generic determinism, no RNG/state writes, strict registry and bounded missing-asset fallback passed
+✔ tests/test_remake_duel_appearance.cjs (69.365209ms)
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
+✔ tests/test_remake_economy_supply_events.cjs (63.985833ms)
+equipment UI: icon/name-only lists, accessible hover/touch/keyboard tooltip lifecycle, shared dialog portal, scroll dismissal, language and identity invalidation, viewport positioning, immutable engine projections and escaping passed
+✔ tests/test_remake_equipment.cjs (53.751041ms)
+events: 105 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+✔ tests/test_remake_events.cjs (93.5755ms)
+facilities UI: four accessible service tabs, isolated civic controls, fixed confirmation footer, source-derived costs and effects, command parity, numeric bounds, localized drafts, asset fallbacks, escaping and stale/async context guards passed
+✔ tests/test_remake_facilities.cjs (202.133542ms)
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+✔ tests/test_remake_i18n_runtime.cjs (3290.381792ms)
+library entry: disjoint actual-roster counts, chronology/pending filters, planned-placement exclusion, locale refresh, and 3 real campaigns passed
+✔ tests/test_remake_library_status.cjs (2197.78525ms)
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+✔ tests/test_remake_loading_cover.cjs (69.291834ms)
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+✔ tests/test_remake_map_actions.cjs (46.214209ms)
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+✔ tests/test_remake_map_bridges.cjs (49.977708ms)
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+✔ tests/test_remake_map_navigation.cjs (43.899042ms)
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+✔ tests/test_remake_map_render_cache.cjs (123.702375ms)
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+✔ tests/test_remake_map_terrain.cjs (45.547917ms)
+march supply: 270 real Python/JS budgets, positions, forecasts against engine refills, allied transit, reserve consumption, and read-only bilingual shortage notices passed
+✔ tests/test_remake_march_supply.cjs (999.212792ms)
+march Worker: road-input quote caching, in-flight batch reuse, read-only snapshots, month/ownership/active-city/discovery/player/geometry invalidation, bounded LRU/context disposal, pending eviction, stale batches/previews, empty routes, unsupported/error/timeout fallbacks passed
+✔ tests/test_remake_march_worker.cjs (70.323166ms)
+officer choices: name/troops-first labels, full core-stat tie order before troops, virtue recruitment, stable IDs, battle overrides and pure browser/Node interface passed
+✔ tests/test_remake_officer_choices.cjs (65.896166ms)
+officer controls: comparable attributes, deterministic purpose sort, numeric bounds, exact conservation and persistent allocation passed
+✔ tests/test_remake_officer_controls.cjs (72.374834ms)
+officer selection: ten-member limit, checked uncheck, permanent blockers, destination shrink, latest-pick trimming, zero capacity, estimates and browser/Node interface passed
+✔ tests/test_remake_officer_selection.cjs (55.139333ms)
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+✔ tests/test_remake_order_confirm.cjs (69.043041ms)
+original UI: original capture mappings, individual remake equipment identities, truthful provenance, bilingual escaping, subpath URLs and image failure fallback passed
+✔ tests/test_remake_original_ui.cjs (82.951834ms)
+placement and biography UI: current TC/JP evidence, first-appearance dates/city, read-only biographies, safe sources, and historical caveats passed
+✔ tests/test_remake_placement_ui.cjs (79.778375ms)
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+✔ tests/test_remake_portraits.cjs (189.323958ms)
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+✔ tests/test_remake_preview_factions.cjs (399.509167ms)
+resupply UI: actual first-stage budget, authoritative rescue choices, numeric clamps, bilingual drafts, rendezvous payload, escort return, shortage status and stale/phase guards passed
+✔ tests/test_remake_resupply_ui.cjs (94.0555ms)
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+✔ tests/test_remake_road_paths.cjs (92.537875ms)
+route controls: actual app helpers, one-route aliases, real alternatives, explicit exploration, target reset, Worker hydration, source references and immutable saves/RNG passed
+✔ tests/test_remake_route_controls.cjs (55.675541ms)
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+✔ tests/test_remake_route_geometry.cjs (252.13425ms)
+route choices: physical-path aliases, independent alternatives, directed identity, route kinds, stable sorting, explicit exploration, fallback and immutable browser/Node interface passed
+✔ tests/test_remake_route_options.cjs (50.064084ms)
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed
+✔ tests/test_remake_save_transfer.cjs (52.494833ms)
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed
+✔ tests/test_remake_siege_ui.cjs (67.950041ms)
+node:assert:128
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Soldier metadata/source hashes must rebuild exactly
++ actual - expected
+... Skipped lines
+
+  {
+    actions: [
+      'idle',
+      'march',
+      'ready',
+...
+          pixel_sha256: '4c423156b0a60141da1a3afac8ff77434d648ff19ac262a01394336b11a5711b',
++         sha256: '94b4f9e191b387375f07c59047b9a0f29de5794c42064bf66cb8434c31fe29ef',
+-         sha256: 'eacf30d157e575d80585a8e77c5d818ece9c2b203abe3b6d7250aa2ff6ba4c09',
+          study_key: 'archer',
+          uniform_pixels: [
+            185,
+            169,
+            190,
+...
+          pixel_sha256: 'a64dda19b969cea5fb742d3fa7716700b93734907117b92287228c991dc01f6f',
++         sha256: 'd74fe794d024fdb16dc9e59111a24534b03062e62e70c8fa668409927a46089f',
+-         sha256: '2c5e172f2090585672eb468285c0e919ba79b94b4901ceca204cdf58e0ba64ef',
+          study_key: 'archer',
+          uniform_pixels: [
+            185,
+            169,
+            190,
+...
+          pixel_sha256: 'e0d17164225682081dadffdf99e9be9e8c4684e6fd15e08599364a9a8c80c243',
++         sha256: '272a1a3331680a071faf2fdf1fdc0227114350c2e2fb9a5fb1277276358116cb',
+-         sha256: 'eb7ace05e15b122fbbdc4dd8f19347db28eeaa9a3ca1dce8f847a09ac026d8c7',
+          study_key: 'cavalry',
+          uniform_pixels: [
+            253,
+            250,
+            272,
+...
+          pixel_sha256: '29760c938a60b468e420523578b3e2f4fdc7d3c505abcdef6b3e090dbaacb69b',
++         sha256: '264b5c81b565f93b3f816d70b1168e18ec7220c2f869143495a9e96bbb772d73',
+-         sha256: '30b822f6749bc90a4b1e4a8d89f2d124c246b4a3c094b318f8c0d6f0d4850d4e',
+          study_key: 'cavalry',
+          uniform_pixels: [
+            253,
+            250,
+            272,
+...
+          pixel_sha256: '1ede431eb66c9805678ad7b16a18fec65746710f12f1350a23997697bf2e91e3',
++         sha256: 'c503b837937596d9e5e2b87c11e4f5b9545282602ddc0986d62885a3e71a56c1',
+-         sha256: '326f4ca6e85cf46f9e932441a55d7bf660c884731728f33bb92e7b87e0a8d26d',
+          study_key: 'infantry',
+          uniform_pixels: [
+            101,
+            115,
+            135,
+...
+          pixel_sha256: '3e4f02df9e53f66e958fdf8a203b73eda4e0cf683b0a07b6e0cf61ccd51e84f2',
++         sha256: 'a2e1815f2f431ce55f7e0bfc9a972eb857280c7c87041b6e309caa644eb187a7',
+-         sha256: '630646a90c69bdd4afbc859c5b2f90134eaf89e45724bd03142bf65f02fdf7b3',
+          study_key: 'infantry',
+          uniform_pixels: [
+            101,
+            115,
+            135,
+
+    at Object.check ([source-worktree]/tools/soldier-enhancement/build.cjs:88:42)
+    at Object.<anonymous> ([source-worktree]/tests/test_remake_soldier_assets.cjs:9:22)
+    at Module._compile (node:internal/modules/cjs/loader:1723:14)
+    at Object..js (node:internal/modules/cjs/loader:1888:10)
+    at Module.load (node:internal/modules/cjs/loader:1458:32)
+    at Function._load (node:internal/modules/cjs/loader:1275:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:234:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:151:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    schema: 'tk2-soldier-actions-v1',
+    scale: 4,
+    actions: [
+      'idle',    'march',
+      'ready',   'attack',
+      'guard',   'hit',
+      'retreat', 'defeat'
+    ],
+    types: {
+      infantry: {
+        friendly: {
+          path: '/assets/battle-enhanced/soldiers-infantry-friendly.png',
+          width: 512,
+          height: 64,
+          logical_width: 16,
+          logical_height: 16,
+          anchor: { x: 8, y: 16 },
+          facing: 'right',
+          frames: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          sha256: 'a2e1815f2f431ce55f7e0bfc9a972eb857280c7c87041b6e309caa644eb187a7',
+          pixel_sha256: '3e4f02df9e53f66e958fdf8a203b73eda4e0cf683b0a07b6e0cf61ccd51e84f2',
+          uniform_pixels: [
+            101, 115, 135,
+            128, 112, 119,
+            148,  85
+          ],
+          method: 'imagegen_soldier_action_atlas_uniform_mask',
+          study_key: 'infantry'
+        },
+        enemy: {
+          path: '/assets/battle-enhanced/soldiers-infantry-enemy.png',
+          width: 512,
+          height: 64,
+          logical_width: 16,
+          logical_height: 16,
+          anchor: { x: 8, y: 16 },
+          facing: 'right',
+          frames: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          sha256: 'c503b837937596d9e5e2b87c11e4f5b9545282602ddc0986d62885a3e71a56c1',
+          pixel_sha256: '1ede431eb66c9805678ad7b16a18fec65746710f12f1350a23997697bf2e91e3',
+          uniform_pixels: [
+            101, 115, 135,
+            128, 112, 119,
+            148,  85
+          ],
+          method: 'imagegen_soldier_action_atlas_uniform_mask',
+          study_key: 'infantry'
+        }
+      },
+      archer: {
+        friendly: {
+          path: '/assets/battle-enhanced/soldiers-archer-friendly.png',
+          width: 512,
+          height: 64,
+          logical_width: 16,
+          logical_height: 16,
+          anchor: { x: 8, y: 16 },
+          facing: 'right',
+          frames: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          sha256: 'd74fe794d024fdb16dc9e59111a24534b03062e62e70c8fa668409927a46089f',
+          pixel_sha256: 'a64dda19b969cea5fb742d3fa7716700b93734907117b92287228c991dc01f6f',
+          uniform_pixels: [
+            185, 169, 190,
+            196, 189, 235,
+            149, 173
+          ],
+          method: 'imagegen_soldier_action_atlas_uniform_mask',
+          study_key: 'archer'
+        },
+        enemy: {
+          path: '/assets/battle-enhanced/soldiers-archer-enemy.png',
+          width: 512,
+          height: 64,
+          logical_width: 16,
+          logical_height: 16,
+          anchor: { x: 8, y: 16 },
+          facing: 'right',
+          frames: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          sha256: '94b4f9e191b387375f07c59047b9a0f29de5794c42064bf66cb8434c31fe29ef',
+          pixel_sha256: '4c423156b0a60141da1a3afac8ff77434d648ff19ac262a01394336b11a5711b',
+          uniform_pixels: [
+            185, 169, 190,
+            196, 189, 235,
+            149, 173
+          ],
+          method: 'imagegen_soldier_action_atlas_uniform_mask',
+          study_key: 'archer'
+        }
+      },
+      cavalry: {
+        friendly: {
+          path: '/assets/battle-enhanced/soldiers-cavalry-friendly.png',
+          width: 768,
+          height: 96,
+          logical_width: 24,
+          logical_height: 24,
+          anchor: { x: 12, y: 24 },
+          facing: 'right',
+          frames: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          sha256: '264b5c81b565f93b3f816d70b1168e18ec7220c2f869143495a9e96bbb772d73',
+          pixel_sha256: '29760c938a60b468e420523578b3e2f4fdc7d3c505abcdef6b3e090dbaacb69b',
+          uniform_pixels: [
+            253, 250, 272,
+            253, 251, 273,
+            223, 189
+          ],
+          method: 'imagegen_soldier_action_atlas_uniform_mask',
+          study_key: 'cavalry'
+        },
+        enemy: {
+          path: '/assets/battle-enhanced/soldiers-cavalry-enemy.png',
+          width: 768,
+          height: 96,
+          logical_width: 24,
+          logical_height: 24,
+          anchor: { x: 12, y: 24 },
+          facing: 'right',
+          frames: [
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object],
+            [Object], [Object]
+          ],
+          sha2
+✖ tests/test_remake_soldier_assets.cjs (1227.266458ms)
+Soldier combat actions: 40 actual canvas pose selections across all 4 classes/both palettes, strict 4× atlases, four phases, facing, release/contact timing, native fallbacks and immutable state/RNG passed
+Soldier labels: one-line kind/count modes for both armies, button/V parity, bilingual/ARIA hints, native/modifier/repeat/IME/modal guards, replay/skip persistence and controller reset passed
+✔ tests/test_remake_soldier_combat_actions.cjs (261.949917ms)
+node:internal/assert/utils:281
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: /assets/soldier-combat-actions-v1/infantry-melee-friendly.png must rebuild exactly
+    at Object.check ([source-worktree]/tools/soldier-combat-actions/build.cjs:210:56)
+    at Object.<anonymous> ([source-worktree]/tests/test_remake_soldier_combat_assets.cjs:56:20)
+    at Module._compile (node:internal/modules/cjs/loader:1723:14)
+    at Object..js (node:internal/modules/cjs/loader:1888:10)
+    at Module.load (node:internal/modules/cjs/loader:1458:32)
+    at Function._load (node:internal/modules/cjs/loader:1275:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:234:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:151:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v23.7.0
+✖ tests/test_remake_soldier_combat_assets.cjs (1865.628584ms)
+soldier scene:1000-person marker counts, immutable current-revision receipts, per-piece event bounds, safe surrender side changes and finite playback passed
+✔ tests/test_remake_soldier_scene.cjs (65.355083ms)
+tactic boundaries: 240 current-backend comparisons across all16 tactics, strategic terrain labels, shared AP, stun, troop minimum and existing ambush passed
+✔ tests/test_remake_tactic_boundaries.cjs (8772.316167ms)
+tactic forecasts: original conversion threshold, carried-grain intervals, bilingual cost disclosure, invalid-data rejection, strict committed snapshots and pure reads passed
+chain forecasts: BFS target order, independent side ranges, mixed state clears and strict bilingual event snapshots passed
+Qimen: bilingual enemy forecasts, source pause, high count clears and strict cast/daily receipts passed
+general tactic forecasts: all14 real gates, original signed-byte5% edge, native/legacy source boundaries, range0..30, bilingual shared rules and read-only/no-random rendering passed
+✔ tests/test_remake_tactic_effects_ui.cjs (61.617667ms)
+treasure transport UI: real cargo, numeric maxima, stale stock/campaign/turn, async response, language, ownership, route and phase boundaries passed
+✔ tests/test_remake_treasure_transport_ui.cjs (83.053708ms)
+treasury UI: pure bilingual inventory, server-derived reward intervals, contextual rulers/governors, actor/target sorting, numeric caps, policy drafts, canonical payloads, resource/phase guards, escaped labels and async dialog ownership passed
+✔ tests/test_remake_treasury.cjs (73.746334ms)
+Tutorial: opt-in, committed-action steps, faction-wide posts, preview-only march, three-turn boundary, expiry, load isolation, bilingual IDs and immutable game state passed
+✔ tests/test_remake_tutorial.cjs (50.790459ms)
+View cache: full hydration, immutable metadata/LRU, quote-context reuse, scenario switching, atomic malformed/missing-cache rejection and full recovery passed
+✔ tests/test_remake_view_cache.cjs (52.851208ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 64
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19981.019166
+
+✖ failing tests:
+
+test at tests/test_remake_soldier_assets.cjs:1:1
+✖ tests/test_remake_soldier_assets.cjs (1227.266458ms)
+  'test failed'
+
+test at tests/test_remake_soldier_combat_assets.cjs:1:1
+✖ tests/test_remake_soldier_combat_assets.cjs (1865.628584ms)
+  'test failed'

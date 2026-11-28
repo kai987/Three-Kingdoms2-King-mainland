@@ -1,0 +1,107 @@
+[
+  {
+    "zip": "bundles/v3043-matrix-S0.zip",
+    "manifest": "bundles/v3043-matrix-S0.manifest.json",
+    "sha256": "007d7d24631dfe97bc59fbff5a9e895116a94c236ced49748cf2da7a87832d09",
+    "bytes": 13576161,
+    "files": 90
+  },
+  {
+    "zip": "bundles/v3043-matrix-S1.zip",
+    "manifest": "bundles/v3043-matrix-S1.manifest.json",
+    "sha256": "8b1271ffb668339d2f4b649c704b75b5c621ff41a2be8a6595da2833118a288a",
+    "bytes": 13594495,
+    "files": 90
+  },
+  {
+    "zip": "bundles/v3043-matrix-S2.zip",
+    "manifest": "bundles/v3043-matrix-S2.manifest.json",
+    "sha256": "6d4da1814cc7723ed0e285bc69fae948e0064bb0b3feaf97242cd8af5477b1bb",
+    "bytes": 13594435,
+    "files": 90
+  },
+  {
+    "zip": "bundles/v3043-matrix-C0.zip",
+    "manifest": "bundles/v3043-matrix-C0.manifest.json",
+    "sha256": "10371335565b1c815697f63103874ad7869ea560ce5777b6ae1198f7fd5ac692",
+    "bytes": 11978557,
+    "files": 72
+  },
+  {
+    "zip": "bundles/v3043-matrix-C1.zip",
+    "manifest": "bundles/v3043-matrix-C1.manifest.json",
+    "sha256": "cbee87dcfe0579c90b5c08c621df3555209c621476d424752f5f752c1a816c5b",
+    "bytes": 11993575,
+    "files": 72
+  },
+  {
+    "zip": "bundles/v3043-matrix-C2.zip",
+    "manifest": "bundles/v3043-matrix-C2.manifest.json",
+    "sha256": "6b5b05e3d721507f7e048b5cea806e212f16c868af456003bbdacbcc05d6f61f",
+    "bytes": 11994071,
+    "files": 72
+  },
+  {
+    "zip": "bundles/v3043-fixed.zip",
+    "manifest": "bundles/v3043-fixed.manifest.json",
+    "sha256": "db19980e41cb433b0d9f81fe54266f51c0e5318407e131a1effa72666533c360",
+    "bytes": 6760637,
+    "files": 121
+  },
+  {
+    "zip": "bundles/v3043-south.zip",
+    "manifest": "bundles/v3043-south.manifest.json",
+    "sha256": "130253759c45f8098197917dfa24979a2776d6d5a85ecc8a617c1cd5c4951fae",
+    "bytes": 4777971,
+    "files": 241
+  },
+  {
+    "zip": "bundles/v3043-historical.zip",
+    "manifest": "bundles/v3043-historical.manifest.json",
+    "sha256": "cdc81ea84cbdb5277771885014fdc7df128281e19950e17598bbb2fc15de09c2",
+    "bytes": 512331,
+    "files": 193
+  },
+  {
+    "zip": "bundles/v3043-probes.zip",
+    "manifest": "bundles/v3043-probes.manifest.json",
+    "sha256": "4d10683ce522d8579e7b7a166fb2cee55a94c2dc69b1bc5d24345f7396e75507",
+    "bytes": 30076,
+    "files": 7
+  },
+  {
+    "zip": "bundles/v3043-performance.zip",
+    "manifest": "bundles/v3043-performance.manifest.json",
+    "sha256": "a4c0fabe6d48c3d955f3916e2742b7f763b81ca8ea2634d96a8d58915d09aa9d",
+    "bytes": 2122769,
+    "files": 345
+  },
+  {
+    "zip": "bundles/v3043-preflight.zip",
+    "manifest": "bundles/v3043-preflight.manifest.json",
+    "sha256": "ff4c7abb9ad26782af986a88bef892ff2fe5c98f556a2c991f20ffc3fef3e968",
+    "bytes": 1535900,
+    "files": 110
+  },
+  {
+    "zip": "bundles/v3043-preflight-ordered.zip",
+    "manifest": "bundles/v3043-preflight-ordered.manifest.json",
+    "sha256": "fe84b6b2890f0c26fb8a67bf74cd4f0005b8323b504c2bc128ef3ffaa806ea5c",
+    "bytes": 1526363,
+    "files": 110
+  },
+  {
+    "zip": "bundles/v3043-preflight-linked.zip",
+    "manifest": "bundles/v3043-preflight-linked.manifest.json",
+    "sha256": "c7cebe2535be3bc30990f9991f818deecb19e8168ebb1d8d34095b63a3bee135",
+    "bytes": 1711551,
+    "files": 110
+  },
+  {
+    "zip": "bundles/v3043-preflight-final.zip",
+    "manifest": "bundles/v3043-preflight-final.manifest.json",
+    "sha256": "779b676e6831759abbec8815f4cd110a601d4165ce9fc81cafcdc3c56092cd06",
+    "bytes": 1711313,
+    "files": 110
+  }
+]

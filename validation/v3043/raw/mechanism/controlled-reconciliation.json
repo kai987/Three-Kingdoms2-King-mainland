@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "accounts": [
+    {
+      "group": "S0",
+      "postings": {
+        "grain": 714,
+        "gold": 142
+      },
+      "cities": 148,
+      "grain_and_gold_closed": true
+    },
+    {
+      "group": "S1",
+      "postings": {
+        "grain": 856,
+        "gold": 142
+      },
+      "cities": 148,
+      "grain_and_gold_closed": true
+    },
+    {
+      "group": "S2",
+      "postings": {
+        "grain": 856,
+        "gold": 142
+      },
+      "cities": 148,
+      "grain_and_gold_closed": true
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "proof": "R03",
+  "scenario": "227-02",
+  "seed": 2026,
+  "fixture_changes": "Existing stock moved between Badong and Fuling; Fuling transport explicitly authorized",
+  "opening_sha256": "34c7c2b7760c3489a8808d1e4c83c7d14c50968d689d1b884d7904a9ef688d4b",
+  "opening_rng": {
+    "state": 2026,
+    "draws": 0
+  },
+  "showing": [
+    {
+      "event": "choice",
+      "turn": 1,
+      "tick": 0,
+      "owner": "shu",
+      "source": "fuling",
+      "target": "badong",
+      "route": "fuling:badong:river",
+      "demand_id": [
+        "shu",
+        "badong",
+        20
+      ],
+      "required": 810,
+      "original_deadline": 20,
+      "baseline": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          810
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          47
+        ],
+        [
+          5,
+          856
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          49
+        ],
+        [
+          8,
+          857
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "reliable": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          810
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          47
+        ],
+        [
+          5,
+          856
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          49
+        ],
+        [
+          8,
+          857
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "remaining": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          810
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          47
+        ],
+        [
+          5,
+          856
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          49
+        ],
+        [
+          8,
+          857
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "held": 0,
+      "conditional": {},
+      "source_grain": 82600,
+      "exportable": 79053,
+      "books_available": 22,
+      "books_unpaid": 0,
+      "selected": true,
+      "relay": {
+        "blocked": null,
+        "escort": 632,
+        "escorts": [
+          632,
+          963,
+          135,
+          531,
+          354,
+          776,
+          683,
+          855,
+          248,
+          903
+        ],
+        "route": "fuling:badong:river",
+        "source": "fuling",
+        "target": "badong",
+        "banks": [
+          "wharf-fuling",
+          "wharf-badong"
+        ],
+        "sections": [
+          {
+            "start": "fuling",
+            "end": "wharf-fuling",
+            "mode": "land",
+            "work": 1610000,
+            "work_ticks": 2500,
+            "days": 3,
+            "capacity": 50000
+          },
+          {
+            "start": "wharf-fuling",
+            "end": "wharf-badong",
+            "mode": "river",
+            "work": 4508000,
+            "work_ticks": 7000,
+            "days": 7,
+            "capacity": 50000
+          },
+          {
+            "start": "wharf-badong",
+            "end": "badong",
+            "mode": "land",
+            "work": 1610000,
+            "work_ticks": 2500,
+            "days": 3,
+            "capacity": 50000
+          }
+        ],
+        "queue_days": 0,
+        "handling_days": 4,
+        "eta": 17,
+        "return_eta": 37,
+        "original_deadline": 20,
+        "requested": 810,
+        "net": 787,
+        "rations": 784,
+        "command_books": 3,
+        "officer_days": 37,
+        "slot_days": 37,
+        "gold": 0,
+        "net_low": 786,
+        "net_high": 787,
+        "daily_net": 786,
+        "source_grain": 1594,
+        "route_loss": 24,
+        "travel_days": 33,
+        "return_city": "fuling",
+        "reuse_eta": 60,
+        "books_due": 2
+      },
+      "direct": {
+        "mode": "fastest",
+        "path": [
+          "fuling",
+          "badong"
+        ],
+        "return_path": [
+          "badong",
+          "fuling"
+        ],
+        "requested": 810,
+        "net": 786,
+        "net_low": 786,
+        "net_high": 786,
+        "eta": 20,
+        "return_eta": 40,
+        "return_city": "fuling",
+        "books": 1,
+        "rations": 672,
+        "prepaid_rations": 255,
+        "source_grain": 1065,
+        "route_loss": 24,
+        "travel_days": 31,
+        "handling_days": 0,
+        "queue_days": 0,
+        "officer_days": 40,
+        "slot_days": 40,
+        "reuse_eta": 70
+      },
+      "comparison": {
+        "selected": true,
+        "reason": "timely_emergency",
+        "need": 810,
+        "original_deadline": 20,
+        "relay": {
+          "source_grain": 1594,
+          "route_loss": 24,
+          "rations": 784,
+          "books": 3,
+          "eta": 17,
+          "return_eta": 37,
+          "officer_days": 37,
+          "slot_days": 37,
+          "reuse_eta": 60,
+          "net_low": 786,
+          "net_high": 787,
+          "effective_low": 786,
+          "effective_high": 787,
+          "late_grain": 0,
+          "excess_grain": 0,
+          "return_city": "fuling"
+        },
+        "direct": {
+          "source_grain": 1065,
+          "route_loss": 24,
+          "rations": 672,
+          "books": 1,
+          "eta": 20,
+          "return_eta": 40,
+          "officer_days": 40,
+          "slot_days": 40,
+          "reuse_eta": 70,
+          "net_low": 786,
+          "net_high": 786,
+          "effective_low": 0,
+          "effective_high": 0,
+          "late_grain": 786,
+          "excess_grain": 0,
+          "return_city": "fuling"
+        },
+        "direct_blocker": null
+      },
+      "reason": "timely_emergency"
+    },
+    {
+      "event": "delivery",
+      "turn": 2,
+      "tick": 17,
+      "chain": 1,
+      "owner": "shu",
+      "city": "badong",
+      "grain": 786,
+      "original_deadline": 20,
+      "timely": true,
+      "receipt_serial": 34
+    },
+    {
+      "event": "terminal",
+      "turn": 4,
+      "tick": 37,
+      "chain": 1,
+      "owner": "shu",
+      "receipt": {
+        "tick": 37,
+        "city": "fuling",
+        "reason": "returned"
+      },
+      "balances": {
+        "input": 1594,
+        "cargo": 0,
+        "bank0": 0,
+        "bank1": 0,
+        "rations": 0,
+        "delivery": 786,
+        "meals": 784,
+        "route_loss": 24,
+        "weather_loss": 0,
+        "returned": 0,
+        "captured": 0,
+        "warehoused": 0,
+        "abandoned": 0
+      },
+      "books": 3,
+      "metrics": {
+        "travel": 33,
+        "handling": 4,
+        "waiting": 0,
+        "return_days": 20,
+        "hunger_days": 0,
+        "hunger_losses": 0
+      },
+      "original_deadline": 20,
+      "actual_arrival": 17,
+      "quoted_net": 787,
+      "quoted_arrival": 17,
+      "person": 632,
+      "reusable_turn": 7
+    }
+  ],
+  "evidence": "R03-wharf.jsonl.gz",
+  "evidence_sha256": "e356afc9b87f5adb9d8d66aa5c2cde90c25d7e99ac58a0faf0fd7b928081c809"
+}

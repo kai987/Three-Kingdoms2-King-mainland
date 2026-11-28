@@ -1,0 +1,490 @@
+{
+  "zip": "v3043-fixed.zip",
+  "sha256": "db19980e41cb433b0d9f81fe54266f51c0e5318407e131a1effa72666533c360",
+  "files": {
+    "raw/checkpoints/fixed/C0/N2/decision-traces/chibi-long.json-L2.jsonl.gz": {
+      "bytes": 67722,
+      "sha256": "57c7a37c7a0a3599323d56826239b46cb7e231c01a723f5e38b07d89e0345683"
+    },
+    "raw/checkpoints/fixed/C0/N2/decision-traces/convoy-1228.json-L2.jsonl.gz": {
+      "bytes": 89625,
+      "sha256": "9a45d2e0ef914d27d40eee5be623325513fc7a7ac3466c3ee08c06365315af55"
+    },
+    "raw/checkpoints/fixed/C0/N2/decision-traces/convoy-219.json-L2.jsonl.gz": {
+      "bytes": 66307,
+      "sha256": "a7678b0062cec9e25d6ae7ac56ac460475609dc9eb9c26449fae50a01db32540"
+    },
+    "raw/checkpoints/fixed/C0/N2/decision-traces/yellow-212-winter.json-L2.jsonl.gz": {
+      "bytes": 6879,
+      "sha256": "472078ec17962e1000364b80ee6a922ac4de74db15b1bea34c2559a5d6e111ee"
+    },
+    "raw/checkpoints/fixed/C0/N2/decision-traces/yellow-long.json-L2.jsonl.gz": {
+      "bytes": 127568,
+      "sha256": "304a9eee43095fa01a4d11bfdfcc98ae763831a0c22ce50e2d8fa0abdfbb6daf"
+    },
+    "raw/checkpoints/fixed/C0/N2/runs/chibi-long.json.gz-L2-0.json": {
+      "bytes": 1220701,
+      "sha256": "b85352e7e2870e5c2de8c2b8f7f366079ccb2cbe4487b8929d6abbe92e813d89"
+    },
+    "raw/checkpoints/fixed/C0/N2/runs/convoy-1228.json.gz-L2-0.json": {
+      "bytes": 1335945,
+      "sha256": "cd4e87edbb4de4ce73086d87f5566c929d6c2678d2b7df248afec94a52efac13"
+    },
+    "raw/checkpoints/fixed/C0/N2/runs/convoy-219.json.gz-L2-0.json": {
+      "bytes": 745474,
+      "sha256": "2a70d40478f858df12d816eaf068f804345b20f996e70968cb7347ac4379ff4b"
+    },
+    "raw/checkpoints/fixed/C0/N2/runs/yellow-212-winter.json.gz-L2-0.json": {
+      "bytes": 141189,
+      "sha256": "c280b46e8f07293fa9a5284815b1a269052c15ce9397d5161abc59eae34cf08a"
+    },
+    "raw/checkpoints/fixed/C0/N2/runs/yellow-long.json.gz-L2-0.json": {
+      "bytes": 1229285,
+      "sha256": "8166e822e888655ca76d85229bf3009f66526a0f9be0a78be48e538999df32a7"
+    },
+    "raw/checkpoints/fixed/C0/N2/wharf/chibi-long.json.gz.jsonl.gz": {
+      "bytes": 452,
+      "sha256": "d57c6c75d625c6915ce64f001036dec044bbcedb0d4be2bbf289478ea793a9fb"
+    },
+    "raw/checkpoints/fixed/C0/N2/wharf/convoy-1228.json.gz.jsonl.gz": {
+      "bytes": 453,
+      "sha256": "120c8fdc5a9e10416ab8418c8600123276889a9105f75728df00274b8955d058"
+    },
+    "raw/checkpoints/fixed/C0/N2/wharf/convoy-219.json.gz.jsonl.gz": {
+      "bytes": 518,
+      "sha256": "28481448fd9300062825bc91d39b87d9281b559f31e900f0dc00c98d481f8a54"
+    },
+    "raw/checkpoints/fixed/C0/N2/wharf/yellow-212-winter.json.gz.jsonl.gz": {
+      "bytes": 487,
+      "sha256": "5347e11e06b9c8f102b3ce045171ac7554bf504cabe8f512564230ff53513614"
+    },
+    "raw/checkpoints/fixed/C0/N2/wharf/yellow-long.json.gz.jsonl.gz": {
+      "bytes": 394,
+      "sha256": "5c9a4d1eb15ec236925a29889d7951f92900a1bf05a636980beec318d440eb5e"
+    },
+    "raw/checkpoints/fixed/C0/N2/windows/chibi-long.json.gz.json": {
+      "bytes": 1223666,
+      "sha256": "49512a7ff0663d2fa5d959e77796ed8471e83f86276b33f4785e659709288375"
+    },
+    "raw/checkpoints/fixed/C0/N2/windows/convoy-1228.json.gz.json": {
+      "bytes": 1338911,
+      "sha256": "c977d4d4289244009b65c1e2e988169717f605f129224516c87d40c6a8881e94"
+    },
+    "raw/checkpoints/fixed/C0/N2/windows/convoy-219.json.gz.json": {
+      "bytes": 748426,
+      "sha256": "db47d4c72e0aafab9314b39ea08bfc3ff3dc83b772ccd2e494826094798e3df3"
+    },
+    "raw/checkpoints/fixed/C0/N2/windows/yellow-212-winter.json.gz.json": {
+      "bytes": 144134,
+      "sha256": "5dbdd470007ae3d332f0aeb4087a09f616c42096a90261f48ff4fc049272648f"
+    },
+    "raw/checkpoints/fixed/C0/N2/windows/yellow-long.json.gz.json": {
+      "bytes": 1232252,
+      "sha256": "e41e2c04a5c25e2d7d455fa91182a47f02e7e72b9682d535189cd7471090d2f5"
+    },
+    "raw/checkpoints/fixed/C1/N3/decision-traces/chibi-long.json-L2.jsonl.gz": {
+      "bytes": 67817,
+      "sha256": "89aab133b0157c3a9d189bb28c433cd4b0b4492db61df262ea82ad43c3e8e2fc"
+    },
+    "raw/checkpoints/fixed/C1/N3/decision-traces/convoy-1228.json-L2.jsonl.gz": {
+      "bytes": 89699,
+      "sha256": "926e28bbc317c8831c18838fcdd9029f72c0cb6b0316863786b54d3086722f17"
+    },
+    "raw/checkpoints/fixed/C1/N3/decision-traces/convoy-219.json-L2.jsonl.gz": {
+      "bytes": 66359,
+      "sha256": "583867128e569484b475a5c2b81f0d929db5267c456898f97e782881c43efee5"
+    },
+    "raw/checkpoints/fixed/C1/N3/decision-traces/yellow-212-winter.json-L2.jsonl.gz": {
+      "bytes": 6867,
+      "sha256": "09823c8b4b44c00a2062368a2f705048515acbfe8d50521ca22657a25af7ad8c"
+    },
+    "raw/checkpoints/fixed/C1/N3/decision-traces/yellow-long.json-L2.jsonl.gz": {
+      "bytes": 127359,
+      "sha256": "90bedcfb55b0ff73d31fa399296ce1924fc613ef4e134f4e87f3eb9949c37454"
+    },
+    "raw/checkpoints/fixed/C1/N3/runs/chibi-long.json.gz-L2-0.json": {
+      "bytes": 1220698,
+      "sha256": "b120055cac78b45fb9d71ce5e25eb0c6c2a2986ba1655d0e6853565a0d84f9d9"
+    },
+    "raw/checkpoints/fixed/C1/N3/runs/convoy-1228.json.gz-L2-0.json": {
+      "bytes": 1335949,
+      "sha256": "a50536c3a8ddf3a518c5eaa506e3cb3a21d2b51bf65fbe7062b927bf4847911a"
+    },
+    "raw/checkpoints/fixed/C1/N3/runs/convoy-219.json.gz-L2-0.json": {
+      "bytes": 745470,
+      "sha256": "085fe761bee77b02227e65b9e5f8e8d6c743a7c389d2eea7f10eb9382939f554"
+    },
+    "raw/checkpoints/fixed/C1/N3/runs/yellow-212-winter.json.gz-L2-0.json": {
+      "bytes": 141187,
+      "sha256": "974eddd34e2b71694f1fe2c2a30ed160ecf5b2f7738a7ad02f8098c380975ccc"
+    },
+    "raw/checkpoints/fixed/C1/N3/runs/yellow-long.json.gz-L2-0.json": {
+      "bytes": 1229286,
+      "sha256": "298364271acbebcb851ccfe9b6a21c1882b1484ac016a8a33e7ae36cf59ea9cd"
+    },
+    "raw/checkpoints/fixed/C1/N3/wharf/chibi-long.json.gz.jsonl.gz": {
+      "bytes": 967,
+      "sha256": "389c9fe5474937955804c9072e141a89d57dd567e679018677e060f45a48fc32"
+    },
+    "raw/checkpoints/fixed/C1/N3/wharf/convoy-1228.json.gz.jsonl.gz": {
+      "bytes": 915,
+      "sha256": "87d812032b9292e7ccaf9572dd08b3c0b49d693cf13d58e014bea54b7d802d89"
+    },
+    "raw/checkpoints/fixed/C1/N3/wharf/convoy-219.json.gz.jsonl.gz": {
+      "bytes": 1104,
+      "sha256": "ca0ad3e39723adb5245a2ef0d10deaa1d7137224517f9a26895ba4767f4d6253"
+    },
+    "raw/checkpoints/fixed/C1/N3/wharf/yellow-212-winter.json.gz.jsonl.gz": {
+      "bytes": 856,
+      "sha256": "c7791b9f76624b9fb0140dcabbd0b522ed62182b2a9b312913f1a0bb2d9ab8c4"
+    },
+    "raw/checkpoints/fixed/C1/N3/wharf/yellow-long.json.gz.jsonl.gz": {
+      "bytes": 913,
+      "sha256": "40994ee1f813f24b357ec24159e5c0b747357640972bfcd6e06f75b9479ddf19"
+    },
+    "raw/checkpoints/fixed/C1/N3/windows/chibi-long.json.gz.json": {
+      "bytes": 1223683,
+      "sha256": "628779a9fbdb40274be8c17e6286d4218b60a793bb772de3dacf90607e0e0fd5"
+    },
+    "raw/checkpoints/fixed/C1/N3/windows/convoy-1228.json.gz.json": {
+      "bytes": 1338935,
+      "sha256": "a053c8dfba0476ac4eeefe711730caa63a41c8fd040ba54030d48d697e436396"
+    },
+    "raw/checkpoints/fixed/C1/N3/windows/convoy-219.json.gz.json": {
+      "bytes": 748442,
+      "sha256": "57cbe60ef7ca6e70f3ffc7f25c0c4b9e5662d7fe0de5f5a06b73cc08f44cdffc"
+    },
+    "raw/checkpoints/fixed/C1/N3/windows/yellow-212-winter.json.gz.json": {
+      "bytes": 144172,
+      "sha256": "5014fcf3e5d85aa883022462a1fa2f3c9784e510b17806c64c312c2250d4de0c"
+    },
+    "raw/checkpoints/fixed/C1/N3/windows/yellow-long.json.gz.json": {
+      "bytes": 1232273,
+      "sha256": "43a3520bfe603ed44abd57b8499c639f7f7d097f99c205be76b53946092bec13"
+    },
+    "raw/checkpoints/fixed/C2/N3/decision-traces/chibi-long.json-L2.jsonl.gz": {
+      "bytes": 67981,
+      "sha256": "d4031ab13d6dc93b0ed7e9c6bd1987aae539cbff62da39407f69bb29c0f4cbc0"
+    },
+    "raw/checkpoints/fixed/C2/N3/decision-traces/convoy-1228.json-L2.jsonl.gz": {
+      "bytes": 89666,
+      "sha256": "7cf39477adde97e3f3e43103fa9297ccec60858681541324ef8c57283247c8f6"
+    },
+    "raw/checkpoints/fixed/C2/N3/decision-traces/convoy-219.json-L2.jsonl.gz": {
+      "bytes": 66422,
+      "sha256": "50f2d09b8a50d0039848a35e5bb981eef3e91f651e87c81ded5956d889a4f7e8"
+    },
+    "raw/checkpoints/fixed/C2/N3/decision-traces/yellow-212-winter.json-L2.jsonl.gz": {
+      "bytes": 6929,
+      "sha256": "d843b50da77d9c0a803d75cf07aa8b60dc7366a5a27e9b389db58017762ef49f"
+    },
+    "raw/checkpoints/fixed/C2/N3/decision-traces/yellow-long.json-L2.jsonl.gz": {
+      "bytes": 127488,
+      "sha256": "fb0cc6eb4bb8fd5c2cc12ea1ce2d8009e52e123e810e790acb8d2453712115c9"
+    },
+    "raw/checkpoints/fixed/C2/N3/runs/chibi-long.json.gz-L2-0.json": {
+      "bytes": 1220696,
+      "sha256": "2e09c6a5f3d3e5d80f83b7be14c3061351fb77fd011918153af850d2d2d218ad"
+    },
+    "raw/checkpoints/fixed/C2/N3/runs/convoy-1228.json.gz-L2-0.json": {
+      "bytes": 1335946,
+      "sha256": "e48d3514ee08fa9f2ea3ca92121615a0ca0a9d251584a1111ec7a8a9eb9a7c16"
+    },
+    "raw/checkpoints/fixed/C2/N3/runs/convoy-219.json.gz-L2-0.json": {
+      "bytes": 745472,
+      "sha256": "1a1cd1ac52a577da86e6a1b9bfa1861266c18b7118209bc286541d796d620eef"
+    },
+    "raw/checkpoints/fixed/C2/N3/runs/yellow-212-winter.json.gz-L2-0.json": {
+      "bytes": 141186,
+      "sha256": "4b2e8625f2d5b70150f62d50a00991352495bdec5e6fd9ca94ee6cf8ab162caa"
+    },
+    "raw/checkpoints/fixed/C2/N3/runs/yellow-long.json.gz-L2-0.json": {
+      "bytes": 1229289,
+      "sha256": "22f567dc0411f05ca245f6382c15c7e18b0513acdf8c1c1f79005687efffbb26"
+    },
+    "raw/checkpoints/fixed/C2/N3/wharf/chibi-long.json.gz.jsonl.gz": {
+      "bytes": 967,
+      "sha256": "edd2843469fc800c10620c9323d267c81fa13e90545ec9cbb4cd62c2797e445a"
+    },
+    "raw/checkpoints/fixed/C2/N3/wharf/convoy-1228.json.gz.jsonl.gz": {
+      "bytes": 918,
+      "sha256": "8576aefbfb2300e5570099c4db4da51274aa376a870cc9707963ea6bd396aab6"
+    },
+    "raw/checkpoints/fixed/C2/N3/wharf/convoy-219.json.gz.jsonl.gz": {
+      "bytes": 1104,
+      "sha256": "bf449fec8b0bfbee7eafe76f282b1d07ff3c459bc8ae43699a938845d04d728f"
+    },
+    "raw/checkpoints/fixed/C2/N3/wharf/yellow-212-winter.json.gz.jsonl.gz": {
+      "bytes": 856,
+      "sha256": "629f00a66fc690c9e9e2e3d826dd446e8e61d35831d5c10a189fc5b4cbaf4788"
+    },
+    "raw/checkpoints/fixed/C2/N3/wharf/yellow-long.json.gz.jsonl.gz": {
+      "bytes": 914,
+      "sha256": "9e715dc3f12cd81895f1aeec370e8bc39269ea4addfaac551652860312e34c68"
+    },
+    "raw/checkpoints/fixed/C2/N3/windows/chibi-long.json.gz.json": {
+      "bytes": 1223681,
+      "sha256": "9dd26579518672c72c018642812c9368a557249997fdbe8afebc3f80da8a08ee"
+    },
+    "raw/checkpoints/fixed/C2/N3/windows/convoy-1228.json.gz.json": {
+      "bytes": 1338932,
+      "sha256": "58508ee57f9de1dfcebc92fcdfabee929cbb2b9b1fac8db26921c49d6ec3f536"
+    },
+    "raw/checkpoints/fixed/C2/N3/windows/convoy-219.json.gz.json": {
+      "bytes": 748444,
+      "sha256": "aec61e1b9722bc138f8b943d1b5d14eadde11dcb756ed2b7c53befdb8406ebde"
+    },
+    "raw/checkpoints/fixed/C2/N3/windows/yellow-212-winter.json.gz.json": {
+      "bytes": 144171,
+      "sha256": "20fccd05a7259eac95467af890a56e62c04628a5180aa6f4fbe698a3ef609d75"
+    },
+    "raw/checkpoints/fixed/C2/N3/windows/yellow-long.json.gz.json": {
+      "bytes": 1232276,
+      "sha256": "41258173e6ed3ed6f914730264f40fb4ae36f2f885423699123d326eda66cd34"
+    },
+    "raw/checkpoints/fixed/S0/N0/decision-traces/chibi-long.json-K0.jsonl.gz": {
+      "bytes": 50,
+      "sha256": "021e546ea2ee506b26903feeea878efefc2ba6858985b392e29dd5e6303613ec"
+    },
+    "raw/checkpoints/fixed/S0/N0/decision-traces/convoy-1228.json-K0.jsonl.gz": {
+      "bytes": 51,
+      "sha256": "82771ee54856727ea689a191f678f4a4c1edcfba965f3c20ac5c1b54621527b4"
+    },
+    "raw/checkpoints/fixed/S0/N0/decision-traces/convoy-219.json-K0.jsonl.gz": {
+      "bytes": 50,
+      "sha256": "4f41e51d33de613d2c553fd0e895cb29d9ade4686294b3e85398d0c80764758f"
+    },
+    "raw/checkpoints/fixed/S0/N0/decision-traces/yellow-212-winter.json-K0.jsonl.gz": {
+      "bytes": 57,
+      "sha256": "0751efc186011513ce460de0a39b05ecdd90570429f071e7d422ff18c1813514"
+    },
+    "raw/checkpoints/fixed/S0/N0/decision-traces/yellow-long.json-K0.jsonl.gz": {
+      "bytes": 51,
+      "sha256": "9c430451bbfa4a515553a84549ba8ac3f5ef21390107718ab420dfe8380ed70d"
+    },
+    "raw/checkpoints/fixed/S0/N0/runs/chibi-long.json.gz-K0-0.json": {
+      "bytes": 1492382,
+      "sha256": "d7778d894b50b7e75de5bf11d2b5f7a0d2490699b4a7e963efd0e6228018fae9"
+    },
+    "raw/checkpoints/fixed/S0/N0/runs/convoy-1228.json.gz-K0-0.json": {
+      "bytes": 1086923,
+      "sha256": "2b9f8f292a1a52bc4e209b660ccaec2151d3c8e9ac9a6e0efae0fd3dd971bfbe"
+    },
+    "raw/checkpoints/fixed/S0/N0/runs/convoy-219.json.gz-K0-0.json": {
+      "bytes": 708554,
+      "sha256": "3294e0913adeb034625993cfe2e629364f171c32ca68f7efcf4e384fff7ff745"
+    },
+    "raw/checkpoints/fixed/S0/N0/runs/yellow-212-winter.json.gz-K0-0.json": {
+      "bytes": 152695,
+      "sha256": "bb461f938fecf07cee2bc83f110abd53f514fdb57fbce600259c46fad44a0560"
+    },
+    "raw/checkpoints/fixed/S0/N0/runs/yellow-long.json.gz-K0-0.json": {
+      "bytes": 1076174,
+      "sha256": "bef447143d06192af64c071715a0c0518f38b7ec7981eb0f1dca7345e16f39db"
+    },
+    "raw/checkpoints/fixed/S0/N0/wharf/chibi-long.json.gz.jsonl.gz": {
+      "bytes": 462,
+      "sha256": "d95500403cadb73bf0e56e5e64f0f51a8d7432f8bdaade6a2e0e0275c4536d2a"
+    },
+    "raw/checkpoints/fixed/S0/N0/wharf/convoy-1228.json.gz.jsonl.gz": {
+      "bytes": 453,
+      "sha256": "38d8a7abfc8974871742b915da23d03c8be174518985f8ed961abb704da4ef9e"
+    },
+    "raw/checkpoints/fixed/S0/N0/wharf/convoy-219.json.gz.jsonl.gz": {
+      "bytes": 530,
+      "sha256": "06e03ecc5e50dcd7e46e4955c7d30dc809cc617ffc6e0986950be641b40d20a1"
+    },
+    "raw/checkpoints/fixed/S0/N0/wharf/yellow-212-winter.json.gz.jsonl.gz": {
+      "bytes": 487,
+      "sha256": "6394c0912a33a59529a5913d2d570e5dfe532965e3fa9db294521d61885990e5"
+    },
+    "raw/checkpoints/fixed/S0/N0/wharf/yellow-long.json.gz.jsonl.gz": {
+      "bytes": 394,
+      "sha256": "12b9ecd6b00a44948f861937766ccb19e4b136b0ce91d907756997045e152d9a"
+    },
+    "raw/checkpoints/fixed/S0/N0/windows/chibi-long.json.gz.json": {
+      "bytes": 1495165,
+      "sha256": "380e240d98bd6529f198040a90d12003da81a4490a384f561691ddd3d07519f0"
+    },
+    "raw/checkpoints/fixed/S0/N0/windows/convoy-1228.json.gz.json": {
+      "bytes": 1089704,
+      "sha256": "232ee007195404b08f4ff9a66d864e8e0a154b4e0c39a3c44d83184fe39a6a98"
+    },
+    "raw/checkpoints/fixed/S0/N0/windows/convoy-219.json.gz.json": {
+      "bytes": 711324,
+      "sha256": "8d20e3d5c308471974390c5e337b566d9b1468a76bb8026b358edb4925ab83e2"
+    },
+    "raw/checkpoints/fixed/S0/N0/windows/yellow-212-winter.json.gz.json": {
+      "bytes": 155454,
+      "sha256": "6c9068103a4cd69b296709a168cdea5153bde57792620a8141009f210f116b3c"
+    },
+    "raw/checkpoints/fixed/S0/N0/windows/yellow-long.json.gz.json": {
+      "bytes": 1078956,
+      "sha256": "70e0f6f599a11b6d6f671177278dd5a0b255c3f908060800c87ae5d4d587316f"
+    },
+    "raw/checkpoints/fixed/S1/N1/decision-traces/chibi-long.json-K0.jsonl.gz": {
+      "bytes": 50,
+      "sha256": "926904270d366a7fb88a1c3ebe1915b857e83a5ef23494a3abb8df69e89e9457"
+    },
+    "raw/checkpoints/fixed/S1/N1/decision-traces/convoy-1228.json-K0.jsonl.gz": {
+      "bytes": 51,
+      "sha256": "69a3ff0bdcfea10ac04e7589f9fc79cd8451ed5ebfa2053faccbe757fa00ef30"
+    },
+    "raw/checkpoints/fixed/S1/N1/decision-traces/convoy-219.json-K0.jsonl.gz": {
+      "bytes": 50,
+      "sha256": "a3cf662852095febf658689c6fd6c9e4ecd257059544463e3ab1ccfa0394328d"
+    },
+    "raw/checkpoints/fixed/S1/N1/decision-traces/yellow-212-winter.json-K0.jsonl.gz": {
+      "bytes": 57,
+      "sha256": "a8e39fcd3407ba7a4a6a8e375c0705b925b330216409ac392bfbb8ca4910b09e"
+    },
+    "raw/checkpoints/fixed/S1/N1/decision-traces/yellow-long.json-K0.jsonl.gz": {
+      "bytes": 51,
+      "sha256": "f1aeb131bf9b0f21dee7b93ec9167bbe2ea1e8c5edcc486ca12f1ca51420a841"
+    },
+    "raw/checkpoints/fixed/S1/N1/runs/chibi-long.json.gz-K0-0.json": {
+      "bytes": 1492402,
+      "sha256": "4a04f70f584286e15495949524ef4e4909b795337ed27a03264e878b3d172058"
+    },
+    "raw/checkpoints/fixed/S1/N1/runs/convoy-1228.json.gz-K0-0.json": {
+      "bytes": 1086931,
+      "sha256": "76dad67b547e339a7917ed0a90118597fb4bd04f4f2fd307dc84ea26de89bb35"
+    },
+    "raw/checkpoints/fixed/S1/N1/runs/convoy-219.json.gz-K0-0.json": {
+      "bytes": 708571,
+      "sha256": "6076b3c713addefbf76f9c5624ba7b85198c054f75a3848e1636a2a6821c7c2b"
+    },
+    "raw/checkpoints/fixed/S1/N1/runs/yellow-212-winter.json.gz-K0-0.json": {
+      "bytes": 152694,
+      "sha256": "f3d83fd7031328f2ff8f3ea672a39fc4a1f5551bcde3bb195a690ad32f9144fe"
+    },
+    "raw/checkpoints/fixed/S1/N1/runs/yellow-long.json.gz-K0-0.json": {
+      "bytes": 1076191,
+      "sha256": "3581a818a2478579f41e6b65f1cb24cf1cfb93578cc1e158a613ffb95487f91d"
+    },
+    "raw/checkpoints/fixed/S1/N1/wharf/chibi-long.json.gz.jsonl.gz": {
+      "bytes": 966,
+      "sha256": "8c749a623a8044f0608b5490f0afd3026a655899128b16f027acee56c22baba5"
+    },
+    "raw/checkpoints/fixed/S1/N1/wharf/convoy-1228.json.gz.jsonl.gz": {
+      "bytes": 915,
+      "sha256": "df5b6a7cc9139398da0adcc10085452ea877c8951a0dffba4f44caae755ab83d"
+    },
+    "raw/checkpoints/fixed/S1/N1/wharf/convoy-219.json.gz.jsonl.gz": {
+      "bytes": 1251,
+      "sha256": "62465e85d0185a853dde57053e4dd67420a5115876d4ea17d7c26ab132a46f80"
+    },
+    "raw/checkpoints/fixed/S1/N1/wharf/yellow-212-winter.json.gz.jsonl.gz": {
+      "bytes": 856,
+      "sha256": "c8f8eafead888d48bde17783ce0c6b6cf00cd5cb668653adbfc246b613abfa45"
+    },
+    "raw/checkpoints/fixed/S1/N1/wharf/yellow-long.json.gz.jsonl.gz": {
+      "bytes": 913,
+      "sha256": "b29eaadc7e39f77c7b6ba48c74e068753cbfcf90d297de7043655e7dc57afb1d"
+    },
+    "raw/checkpoints/fixed/S1/N1/windows/chibi-long.json.gz.json": {
+      "bytes": 1495205,
+      "sha256": "042e4c79d2a10bbadb2b8ecc9ba9929cec3dd25a2a58c859530bfcceee7dc019"
+    },
+    "raw/checkpoints/fixed/S1/N1/windows/convoy-1228.json.gz.json": {
+      "bytes": 1089732,
+      "sha256": "0892d8ba5fa8d993c41d41815e8c31651b1a988711cf9d4f21ff14944b72d4c5"
+    },
+    "raw/checkpoints/fixed/S1/N1/windows/convoy-219.json.gz.json": {
+      "bytes": 711381,
+      "sha256": "b6690966421de2c250a5211619870f3f1d63af5e8514865a83f294d3f0214884"
+    },
+    "raw/checkpoints/fixed/S1/N1/windows/yellow-212-winter.json.gz.json": {
+      "bytes": 155493,
+      "sha256": "35b5743bc08236a443957c06f149cd187348eec7db4623b58d0efd29e45f0fec"
+    },
+    "raw/checkpoints/fixed/S1/N1/windows/yellow-long.json.gz.json": {
+      "bytes": 1078993,
+      "sha256": "62a9aad939b9db57f41fd5e8ebd508936853221cc689d14ed154f85ba7cd8650"
+    },
+    "raw/checkpoints/fixed/S2/N1/decision-traces/chibi-long.json-K0.jsonl.gz": {
+      "bytes": 50,
+      "sha256": "29b4d8eb5804064a63030c4ce3252c87e1bcc27e455aa69af5550b037adcafc0"
+    },
+    "raw/checkpoints/fixed/S2/N1/decision-traces/convoy-1228.json-K0.jsonl.gz": {
+      "bytes": 51,
+      "sha256": "b5c79b167c5d0d98458f6e5ad5b73d29d7eae6af8d85452ebc75f0f35c01910e"
+    },
+    "raw/checkpoints/fixed/S2/N1/decision-traces/convoy-219.json-K0.jsonl.gz": {
+      "bytes": 50,
+      "sha256": "37feb2abda5aee1793643b8d6043e0505022553c046c47700a1218570894e51d"
+    },
+    "raw/checkpoints/fixed/S2/N1/decision-traces/yellow-212-winter.json-K0.jsonl.gz": {
+      "bytes": 57,
+      "sha256": "98b45101e9222d3ffe7c3a959f60a8c81f9af8e0f331c5a1387cfea234b1e1c4"
+    },
+    "raw/checkpoints/fixed/S2/N1/decision-traces/yellow-long.json-K0.jsonl.gz": {
+      "bytes": 51,
+      "sha256": "37bf525e708b2919dcaade63de756690edebfc4be0d855fcb914a6a77972da2d"
+    },
+    "raw/checkpoints/fixed/S2/N1/runs/chibi-long.json.gz-K0-0.json": {
+      "bytes": 1492394,
+      "sha256": "0d9c122d78e16004cd129af3bfad9385910db774bd49432013d3955c132cd5e2"
+    },
+    "raw/checkpoints/fixed/S2/N1/runs/convoy-1228.json.gz-K0-0.json": {
+      "bytes": 1086930,
+      "sha256": "f7488675fb9aee06c7a2c6a0048fab7c78d36533590ece0b8a937aed1c7a06b8"
+    },
+    "raw/checkpoints/fixed/S2/N1/runs/convoy-219.json.gz-K0-0.json": {
+      "bytes": 708576,
+      "sha256": "873ddaca7d91fc9811da661ad0b0c1422213185aa649fc74959de56edf5efb81"
+    },
+    "raw/checkpoints/fixed/S2/N1/runs/yellow-212-winter.json.gz-K0-0.json": {
+      "bytes": 152695,
+      "sha256": "d3607d2c1fcf712b685c2c46601d96774cdd5eeb5d9afffb151690114067f6d2"
+    },
+    "raw/checkpoints/fixed/S2/N1/runs/yellow-long.json.gz-K0-0.json": {
+      "bytes": 1076194,
+      "sha256": "70c7344122758a11c4ea259c5faaf8131de588c1d36708a7bc847091e6521293"
+    },
+    "raw/checkpoints/fixed/S2/N1/wharf/chibi-long.json.gz.jsonl.gz": {
+      "bytes": 966,
+      "sha256": "37a40089e8eb6b8bef709f129947120e76486a6509ffc9d741765239f8339b9d"
+    },
+    "raw/checkpoints/fixed/S2/N1/wharf/convoy-1228.json.gz.jsonl.gz": {
+      "bytes": 918,
+      "sha256": "081676261eb46f0c5c911082e434810241160264f399b50f11660148b9187624"
+    },
+    "raw/checkpoints/fixed/S2/N1/wharf/convoy-219.json.gz.jsonl.gz": {
+      "bytes": 1250,
+      "sha256": "31eecfb9e9a2abe6ac3a9fc901310aed1e8a7a829d461e224cdc8e8464d23e1c"
+    },
+    "raw/checkpoints/fixed/S2/N1/wharf/yellow-212-winter.json.gz.jsonl.gz": {
+      "bytes": 856,
+      "sha256": "81a47fb0e43f35e69a5e62b33506c05228d0187a0008aee38fb450c3d166b022"
+    },
+    "raw/checkpoints/fixed/S2/N1/wharf/yellow-long.json.gz.jsonl.gz": {
+      "bytes": 914,
+      "sha256": "a236b56be8d058cfebb7f4de6fbaf41aefa7b9622600b54a9406bec5faa30671"
+    },
+    "raw/checkpoints/fixed/S2/N1/windows/chibi-long.json.gz.json": {
+      "bytes": 1495197,
+      "sha256": "7a3f3312760e961526c7c73a0833faa44f8b23cbe0b06ef84b61794438277dc1"
+    },
+    "raw/checkpoints/fixed/S2/N1/windows/convoy-1228.json.gz.json": {
+      "bytes": 1089731,
+      "sha256": "171932f3d49f68839c5a0e874b2e061e04e1065ad253d444f59747bf4e3845fb"
+    },
+    "raw/checkpoints/fixed/S2/N1/windows/convoy-219.json.gz.json": {
+      "bytes": 711386,
+      "sha256": "774bde5f8b916aefd8bc7ccce97e59f0cc9fa7586efb16b075f791189cf7039c"
+    },
+    "raw/checkpoints/fixed/S2/N1/windows/yellow-212-winter.json.gz.json": {
+      "bytes": 155494,
+      "sha256": "effb1b005efce1d8640bb27a476bd6f58c7528985df9725faed8f549a30d3358"
+    },
+    "raw/checkpoints/fixed/S2/N1/windows/yellow-long.json.gz.json": {
+      "bytes": 1078996,
+      "sha256": "a2dde013237612fbf70a0f9b911d5bc45d1a752f0671389d03c0309e3dad704a"
+    },
+    "raw/checkpoints/fixed/results.json": {
+      "bytes": 30023356,
+      "sha256": "6f249ba7b8b383e457285a92fcc0ee6b6d3326efde6159545e8925657a58abaf"
+    }
+  }
+}

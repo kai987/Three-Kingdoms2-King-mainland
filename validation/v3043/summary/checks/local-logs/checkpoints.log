@@ -1,0 +1,73 @@
+yellow-212-winter.json.gz K0: 1 targets, 9 turns
+yellow-212-winter.json.gz K0 0 completed
+chibi-long.json.gz K0: 18 targets, 9 turns
+chibi-long.json.gz K0 0 completed
+convoy-219.json.gz K0: 14 targets, 9 turns
+convoy-219.json.gz K0 0 completed
+yellow-long.json.gz K0: 31 targets, 9 turns
+yellow-long.json.gz K0 0 completed
+chibi-long.json.gz K0: 18 targets, 9 turns
+chibi-long.json.gz K0 0 completed
+yellow-212-winter.json.gz K0: 1 targets, 9 turns
+yellow-212-winter.json.gz K0 0 completed
+convoy-1228.json.gz K0: 25 targets, 9 turns
+convoy-1228.json.gz K0 0 completed
+convoy-219.json.gz K0: 14 targets, 9 turns
+convoy-219.json.gz K0 0 completed
+yellow-long.json.gz K0: 31 targets, 9 turns
+yellow-long.json.gz K0 0 completed
+chibi-long.json.gz K0: 18 targets, 9 turns
+chibi-long.json.gz K0 0 completed
+yellow-212-winter.json.gz K0: 1 targets, 9 turns
+yellow-212-winter.json.gz K0 0 completed
+convoy-1228.json.gz K0: 25 targets, 9 turns
+convoy-1228.json.gz K0 0 completed
+convoy-219.json.gz K0: 14 targets, 9 turns
+convoy-219.json.gz K0 0 completed
+chibi-long.json.gz L2: 18 targets, 9 turns
+chibi-long.json.gz L2 0 completed
+yellow-long.json.gz K0: 31 targets, 9 turns
+yellow-long.json.gz K0 0 completed
+yellow-212-winter.json.gz L2: 1 targets, 9 turns
+yellow-212-winter.json.gz L2 0 completed
+convoy-1228.json.gz K0: 25 targets, 9 turns
+convoy-1228.json.gz K0 0 completed
+convoy-219.json.gz L2: 14 targets, 9 turns
+convoy-219.json.gz L2 0 completed
+convoy-1228.json.gz L2: 25 targets, 9 turns
+convoy-1228.json.gz L2 0 completed
+chibi-long.json.gz L2: 18 targets, 9 turns
+chibi-long.json.gz L2 0 completed
+yellow-212-winter.json.gz L2: 1 targets, 9 turns
+yellow-212-winter.json.gz L2 0 completed
+yellow-long.json.gz L2: 31 targets, 9 turns
+yellow-long.json.gz L2 0 completed
+convoy-219.json.gz L2: 14 targets, 9 turns
+convoy-219.json.gz L2 0 completed
+convoy-1228.json.gz L2: 25 targets, 9 turns
+convoy-1228.json.gz L2 0 completed
+chibi-long.json.gz L2: 18 targets, 9 turns
+chibi-long.json.gz L2 0 completed
+yellow-212-winter.json.gz L2: 1 targets, 9 turns
+yellow-212-winter.json.gz L2 0 completed
+yellow-long.json.gz L2: 31 targets, 9 turns
+yellow-long.json.gz L2 0 completed
+convoy-219.json.gz L2: 14 targets, 9 turns
+convoy-219.json.gz L2 0 completed
+convoy-1228.json.gz L2: 25 targets, 9 turns
+convoy-1228.json.gz L2 0 completed
+yellow-long.json.gz L2: 31 targets, 9 turns
+yellow-long.json.gz L2 0 completed
+Traceback (most recent call last):
+  File "[source-worktree]/tools/economy-balance/v3043_fixed.py", line 154, in <module>
+    main()
+    ~~~~^^
+  File "[source-worktree]/tools/economy-balance/v3043_fixed.py", line 138, in main
+    grade(args,results)
+    ~~~~~^^^^^^^^^^^^^^
+  File "[source-worktree]/tools/economy-balance/v3043_fixed.py", line 111, in grade
+    check(measured and not any(x['actual_missing'] for x in measured),(key,name,measured))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[source-worktree]/tools/economy-balance/v3043_verify.py", line 23, in check
+    raise ValueError(str(detail))
+ValueError: ('C2', 'anding', [{'group': 'L2', 'checkpoint': '76457d77d4e7487f96f28e88aa90ac3e7d5e857e2a95beedf3a6ce87dd2f41c9', 'owner': 'wei', 'city': 'anding', 'deadline': 401, 'first_gap': 231, 'due_meal_observed': True, 'required': 235, 'paid': 235, 'actual_missing': 0, 'physical_receipts': 783, 'local_grain_bought': 0, 'local_grain_consumed_minimum': 0, 'rations_through_deadline': [{'turn': 393, 'year': 219, 'month': 9, 'day': 1, 'city': 'anding', 'owner': 'wei', 'stock': 1134, 'required': 236, 'paid': 236, 'missing': 0, 'resident_due': 6, 'garrison_due': 230, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 394}, {'turn': 394, 'year': 219, 'month': 9, 'day': 11, 'city': 'anding', 'owner': 'wei', 'stock': 798, 'required': 235, 'paid': 235, 'missing': 0, 'resident_due': 5, 'garrison_due': 230, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 395}, {'turn': 395, 'year': 219, 'month': 9, 'day': 21, 'city': 'anding', 'owner': 'wei', 'stock': 1029, 'required': 235, 'paid': 235, 'missing': 0, 'resident_due': 6, 'garrison_due': 229, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 396}, {'turn': 396, 'year': 219, 'month': 10, 'day': 1, 'city': 'anding', 'owner': 'wei', 'stock': 1599, 'required': 236, 'paid': 236, 'missing': 0, 'resident_due': 6, 'garrison_due': 230, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 397}, {'turn': 397, 'year': 219, 'month': 10, 'day': 11, 'city': 'anding', 'owner': 'wei', 'stock': 1263, 'required': 235, 'paid': 235, 'missing': 0, 'resident_due': 5, 'garrison_due': 230, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 398}, {'turn': 398, 'year': 219, 'month': 10, 'day': 21, 'city': 'anding', 'owner': 'wei', 'stock': 1345, 'required': 235, 'paid': 235, 'missing': 0, 'resident_due': 6, 'garrison_due': 229, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 399}, {'turn': 399, 'year': 219, 'month': 11, 'day': 1, 'city': 'anding', 'owner': 'wei', 'stock': 1132, 'required': 236, 'paid': 236, 'missing': 0, 'resident_due': 6, 'garrison_due': 230, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 400}, {'turn': 400, 'year': 219, 'month': 11, 'day': 11, 'city': 'anding', 'owner': 'wei', 'stock': 796, 'required': 235, 'paid': 235, 'missing': 0, 'resident_due': 5, 'garrison_due': 230, 'population': 900, 'active': 3820, 'reserves': 10, 'market_stock': 3021, 'settlement_turn': 401}]}, {'group': 'L2', 'checkpoint': '96a1a8301dca45a1fcf946623ba2a86a9c094b5a53e057a2063824495cf2ad50', 'owner': 'wei', 'city': 'anding', 'deadline': 407, 'first_gap': 1331, 'due_meal_observed': True, 'required': 1331, 'paid': 0, 'actual_missing': 1331, 'physical_receipts': 0, 'local_grain_bought': 0, 'local_grain_consumed_minimum': 0, 'rations_through_deadline': [{'turn': 406, 'year': 220, 'month': 1, 'day': 11, 'city': 'anding', 'owner': 'wei', 'stock': 0, 'required': 1331, 'paid': 0, 'missing': 1331, 'resident_due': 5, 'garrison_due': 1326, 'population': 900, 'active': 22091, 'reserves': 9, 'market_stock': 3021, 'settlement_turn': 407}]}])

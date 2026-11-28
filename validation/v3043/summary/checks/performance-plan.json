@@ -1,0 +1,49 @@
+{
+  "settings": {
+    "host": "same ARM64 macOS and Rust backend",
+    "old_samples": [
+      "north-snow",
+      "chibi-late"
+    ],
+    "active_samples": [
+      "moving_and_partly_stored",
+      "two_chains_one_berth",
+      "warehouse_reserved_near_limit",
+      "waiting_cancel_return"
+    ],
+    "repeats": 10,
+    "turns": 3,
+    "warmup": 1,
+    "independent_process": true,
+    "interleave": "rotate arms each repeat; no other locally heavy jobs",
+    "quantile": "nearest rank P95/P99; with 30 samples P99 is max",
+    "p95_warning_pct": 30,
+    "p95_applicability": "compare with V3042, assess node, active-policy and combined arms separately",
+    "cpu_timing": "seconds process_time and perf_counter, evidence I/O included only in observed arm",
+    "worker": "same browser/build fixture where applicable; CDP heap and backing store"
+  },
+  "host": {
+    "system": "Darwin",
+    "node": null,
+    "release": "27.2.0",
+    "version": "Darwin Kernel Version 27.2.0: Thu Oct 15 00:02:46 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6000",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "inputs": {
+    "moving_and_partly_stored": "0a9e26ab365e505794a7a899d5ba568cf7b2f15c93d979c83ab6708c1f239dc8",
+    "two_chains_one_berth": "d25054d6a91820d96d3e76f1316d4f2dddfaebb86657cc4cb63383f98d03ce4a",
+    "warehouse_reserved_near_limit": "198838225ab39d9036d54b780ff966f3ab5b48c3d3ff99d61427c20a484c26c2",
+    "waiting_cancel_return": "352cc5496a53d5743c438f097c1b7138f6de534397c2727c78f8b2fefa7e18b5",
+    "north-snow": "c0b4aab4f16744e9110e2d1a87ea2d36f31510964bbdff0d68c0a3723618639c",
+    "chibi-late": "e4512c6d59b4c927cf65f4183cfe6f1e31b6cf3ebdc928fb5ddcfb747eb3f264"
+  },
+  "generated": {
+    "berth-contention.save.json.gz": "d25054d6a91820d96d3e76f1316d4f2dddfaebb86657cc4cb63383f98d03ce4a",
+    "cancel-at-bank.save.json.gz": "352cc5496a53d5743c438f097c1b7138f6de534397c2727c78f8b2fefa7e18b5",
+    "first-moving.save.json.gz": "79f7d65328b731a78ec1e753c0bc4e26abe42882dd91131139e7d866a6b19a62",
+    "partly-stored.save.json.gz": "0a9e26ab365e505794a7a899d5ba568cf7b2f15c93d979c83ab6708c1f239dc8",
+    "reservation-limit.save.json.gz": "198838225ab39d9036d54b780ff966f3ab5b48c3d3ff99d61427c20a484c26c2"
+  },
+  "warmup_detail": "An isolated pass of one turn for physical cases and one full replay for old checkpoints"
+}

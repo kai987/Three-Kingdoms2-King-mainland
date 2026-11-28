@@ -1,0 +1,200 @@
+[
+  {
+    "run": "S0-184-02-2026-211",
+    "reference_bundle": "v3042-quick-N0.zip",
+    "reference_bundle_sha256": "79bcfa8d751b9fda2ab295f1d8a3925b30f642409166fe87fcb23d3d5f736506",
+    "reference_member": "raw/quick/N0/K0/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 137309,
+    "actual_nbytes": 137309,
+    "reference_sha256": "d7decaa2f1e5ea93fe4ac9302c9904de13ec5d7c2db1b12308a9e885068da155",
+    "actual_sha256": "d7decaa2f1e5ea93fe4ac9302c9904de13ec5d7c2db1b12308a9e885068da155"
+  },
+  {
+    "run": "S0-207-09-2034-211",
+    "reference_bundle": "v3042-quick-N0.zip",
+    "reference_bundle_sha256": "79bcfa8d751b9fda2ab295f1d8a3925b30f642409166fe87fcb23d3d5f736506",
+    "reference_member": "raw/quick/N0/K0/campaigns/quick/F4/207-09-2034-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 169357,
+    "actual_nbytes": 169357,
+    "reference_sha256": "fec76b294240c4423d116aeef5a9844fbe88d5f83651e95f6b57096959dca283",
+    "actual_sha256": "fec76b294240c4423d116aeef5a9844fbe88d5f83651e95f6b57096959dca283"
+  },
+  {
+    "run": "S0-208-10-2026-211",
+    "reference_bundle": "v3042-quick-N0.zip",
+    "reference_bundle_sha256": "79bcfa8d751b9fda2ab295f1d8a3925b30f642409166fe87fcb23d3d5f736506",
+    "reference_member": "raw/quick/N0/K0/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 179790,
+    "actual_nbytes": 179790,
+    "reference_sha256": "33e9abf6e4dabc9cc0f1c1bcf2d1e441dac28184371f1916525f9deaf6a44484",
+    "actual_sha256": "33e9abf6e4dabc9cc0f1c1bcf2d1e441dac28184371f1916525f9deaf6a44484"
+  },
+  {
+    "run": "S0-208-10-2026-212",
+    "reference_bundle": "v3042-quick-N0.zip",
+    "reference_bundle_sha256": "79bcfa8d751b9fda2ab295f1d8a3925b30f642409166fe87fcb23d3d5f736506",
+    "reference_member": "raw/quick/N0/K0/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 173665,
+    "actual_nbytes": 173665,
+    "reference_sha256": "e23091d644c1757df3f58e263fd00bd9e190fb1d5b81200d3e91fcfbfc94d364",
+    "actual_sha256": "e23091d644c1757df3f58e263fd00bd9e190fb1d5b81200d3e91fcfbfc94d364"
+  },
+  {
+    "run": "S0-263-05-2026-211",
+    "reference_bundle": "v3042-quick-N0.zip",
+    "reference_bundle_sha256": "79bcfa8d751b9fda2ab295f1d8a3925b30f642409166fe87fcb23d3d5f736506",
+    "reference_member": "raw/quick/N0/K0/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 161521,
+    "actual_nbytes": 161521,
+    "reference_sha256": "33b95b72d7c8949f4a7bd755bdcc30a783928196af685dec64435ccc86b0e370",
+    "actual_sha256": "33b95b72d7c8949f4a7bd755bdcc30a783928196af685dec64435ccc86b0e370"
+  },
+  {
+    "run": "S1-184-02-2026-211",
+    "reference_bundle": "v3042-quick-N1.zip",
+    "reference_bundle_sha256": "1ade07bcdb8b8d997c2b57ee17c5c619b208184e69946dac927ea53c2fd1cff6",
+    "reference_member": "raw/quick/N1/K0/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 137553,
+    "actual_nbytes": 137553,
+    "reference_sha256": "984a387d544746733d26340824384c75ea22d4acb1822a0d68a94c266f12bbf8",
+    "actual_sha256": "984a387d544746733d26340824384c75ea22d4acb1822a0d68a94c266f12bbf8"
+  },
+  {
+    "run": "S1-207-09-2034-211",
+    "reference_bundle": "v3042-quick-N1.zip",
+    "reference_bundle_sha256": "1ade07bcdb8b8d997c2b57ee17c5c619b208184e69946dac927ea53c2fd1cff6",
+    "reference_member": "raw/quick/N1/K0/campaigns/quick/F4/207-09-2034-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 169577,
+    "actual_nbytes": 169577,
+    "reference_sha256": "7eb8531d393c50f7424731d618c1e4c7ce80fbdefb60c58008dc9206b4659bc4",
+    "actual_sha256": "7eb8531d393c50f7424731d618c1e4c7ce80fbdefb60c58008dc9206b4659bc4"
+  },
+  {
+    "run": "S1-208-10-2026-211",
+    "reference_bundle": "v3042-quick-N1.zip",
+    "reference_bundle_sha256": "1ade07bcdb8b8d997c2b57ee17c5c619b208184e69946dac927ea53c2fd1cff6",
+    "reference_member": "raw/quick/N1/K0/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 180038,
+    "actual_nbytes": 180038,
+    "reference_sha256": "b38f5037d1ace736cf080db0fae86dddaa82a75b9a99543d97f4a395831a99d6",
+    "actual_sha256": "b38f5037d1ace736cf080db0fae86dddaa82a75b9a99543d97f4a395831a99d6"
+  },
+  {
+    "run": "S1-208-10-2026-212",
+    "reference_bundle": "v3042-quick-N1.zip",
+    "reference_bundle_sha256": "1ade07bcdb8b8d997c2b57ee17c5c619b208184e69946dac927ea53c2fd1cff6",
+    "reference_member": "raw/quick/N1/K0/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 173937,
+    "actual_nbytes": 173937,
+    "reference_sha256": "ef4fd564c522028fed74d3645ba6abe52861bc18c7d773e42273e1ed7b85fdac",
+    "actual_sha256": "ef4fd564c522028fed74d3645ba6abe52861bc18c7d773e42273e1ed7b85fdac"
+  },
+  {
+    "run": "S1-263-05-2026-211",
+    "reference_bundle": "v3042-quick-N1.zip",
+    "reference_bundle_sha256": "1ade07bcdb8b8d997c2b57ee17c5c619b208184e69946dac927ea53c2fd1cff6",
+    "reference_member": "raw/quick/N1/K0/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 161765,
+    "actual_nbytes": 161765,
+    "reference_sha256": "7cfb03f650af36c93fa9cb599cf2fd039c620e69ad045e1f1af00d9ba61280cf",
+    "actual_sha256": "7cfb03f650af36c93fa9cb599cf2fd039c620e69ad045e1f1af00d9ba61280cf"
+  },
+  {
+    "run": "C0-184-02-2026-211",
+    "reference_bundle": "v3042-quick-N2.zip",
+    "reference_bundle_sha256": "4e8d134b87b5e6044df4d8b61fee3477cc5ccc95ccdbb2df9adf38832d6bc06c",
+    "reference_member": "raw/quick/N2/L2/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 119732,
+    "actual_nbytes": 119732,
+    "reference_sha256": "4561cbaee76e4bc1a7ddf85b31c8b670e4556b29300b0cfb3252fb3f071bb7d2",
+    "actual_sha256": "4561cbaee76e4bc1a7ddf85b31c8b670e4556b29300b0cfb3252fb3f071bb7d2"
+  },
+  {
+    "run": "C0-208-10-2026-211",
+    "reference_bundle": "v3042-quick-N2.zip",
+    "reference_bundle_sha256": "4e8d134b87b5e6044df4d8b61fee3477cc5ccc95ccdbb2df9adf38832d6bc06c",
+    "reference_member": "raw/quick/N2/L2/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 198709,
+    "actual_nbytes": 198709,
+    "reference_sha256": "f9a1bcc5d4a69feeafbe1531de2b437888af6a10293321f76edfff557ee70bc3",
+    "actual_sha256": "f9a1bcc5d4a69feeafbe1531de2b437888af6a10293321f76edfff557ee70bc3"
+  },
+  {
+    "run": "C0-208-10-2026-212",
+    "reference_bundle": "v3042-quick-N2.zip",
+    "reference_bundle_sha256": "4e8d134b87b5e6044df4d8b61fee3477cc5ccc95ccdbb2df9adf38832d6bc06c",
+    "reference_member": "raw/quick/N2/L2/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 194288,
+    "actual_nbytes": 194288,
+    "reference_sha256": "62ad965c615bbab2e5fcc30c4646c6857a4f07353829f66e8ce3cc7c9d888ed1",
+    "actual_sha256": "62ad965c615bbab2e5fcc30c4646c6857a4f07353829f66e8ce3cc7c9d888ed1"
+  },
+  {
+    "run": "C0-263-05-2026-211",
+    "reference_bundle": "v3042-quick-N2.zip",
+    "reference_bundle_sha256": "4e8d134b87b5e6044df4d8b61fee3477cc5ccc95ccdbb2df9adf38832d6bc06c",
+    "reference_member": "raw/quick/N2/L2/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 134184,
+    "actual_nbytes": 134184,
+    "reference_sha256": "f0ea21410d067dd008481f1cd526f419413f63540bdc32d57ee5d227b6256f59",
+    "actual_sha256": "f0ea21410d067dd008481f1cd526f419413f63540bdc32d57ee5d227b6256f59"
+  },
+  {
+    "run": "C1-184-02-2026-211",
+    "reference_bundle": "v3042-quick-N3.zip",
+    "reference_bundle_sha256": "8b3d2953adc6f581790adeee9a1b54d005b9890ca176ccb59c4a27c3e06e3f15",
+    "reference_member": "raw/quick/N3/L2/campaigns/quick/F4/184-02-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 119972,
+    "actual_nbytes": 119972,
+    "reference_sha256": "35e856047b340e47aa824d26882b13b9b45744b8cd906549a6dca4373121971a",
+    "actual_sha256": "35e856047b340e47aa824d26882b13b9b45744b8cd906549a6dca4373121971a"
+  },
+  {
+    "run": "C1-208-10-2026-211",
+    "reference_bundle": "v3042-quick-N3.zip",
+    "reference_bundle_sha256": "8b3d2953adc6f581790adeee9a1b54d005b9890ca176ccb59c4a27c3e06e3f15",
+    "reference_member": "raw/quick/N3/L2/campaigns/quick/F4/208-10-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 198945,
+    "actual_nbytes": 198945,
+    "reference_sha256": "9dcbafdd804261318aa5ab310a7b46a8f8b4c92a056dbe7332133778d24f5c3b",
+    "actual_sha256": "9dcbafdd804261318aa5ab310a7b46a8f8b4c92a056dbe7332133778d24f5c3b"
+  },
+  {
+    "run": "C1-208-10-2026-212",
+    "reference_bundle": "v3042-quick-N3.zip",
+    "reference_bundle_sha256": "8b3d2953adc6f581790adeee9a1b54d005b9890ca176ccb59c4a27c3e06e3f15",
+    "reference_member": "raw/quick/N3/L2/campaigns/quick/F4/208-10-2026-212/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 194524,
+    "actual_nbytes": 194524,
+    "reference_sha256": "8288e405e775dea8ad36f2edbef2426f92579e7d962e05a1e6e5de9cda8cea70",
+    "actual_sha256": "8288e405e775dea8ad36f2edbef2426f92579e7d962e05a1e6e5de9cda8cea70"
+  },
+  {
+    "run": "C1-263-05-2026-211",
+    "reference_bundle": "v3042-quick-N3.zip",
+    "reference_bundle_sha256": "8b3d2953adc6f581790adeee9a1b54d005b9890ca176ccb59c4a27c3e06e3f15",
+    "reference_member": "raw/quick/N3/L2/campaigns/quick/F4/263-05-2026-211/terminal-save.json.gz",
+    "decompressed_bytes_equal": true,
+    "reference_nbytes": 134420,
+    "actual_nbytes": 134420,
+    "reference_sha256": "1c34d3db96d5e9d5e76fc5bb903d30b209652823fdbba884d4239194502a8be4",
+    "actual_sha256": "1c34d3db96d5e9d5e76fc5bb903d30b209652823fdbba884d4239194502a8be4"
+  }
+]
