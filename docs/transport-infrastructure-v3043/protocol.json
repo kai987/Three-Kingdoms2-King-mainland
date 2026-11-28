@@ -368,7 +368,9 @@
       "slot_days",
       "earliest_reuse_day"
     ],
-    "logistics": "unchanged custody, dispatch limit, speed, cargo rules and default settings"
+    "logistics": "unchanged custody, dispatch limit, speed, cargo rules and default settings",
+    "direct_uncertainty": "Current frozen route is not a proof of missed deadline. Retain direct when comparison is uncertain.",
+    "opening_sources": "Keep post-domestic eligibility, source policies and all existing priority channels; only compare affordable same-source dispatch with the same cargo ceiling and escort."
   },
   "audit": {
     "complete_city_postings": [
@@ -412,7 +414,15 @@
       "1902",
       "2095",
       "3634-concurrency-only"
-    ]
+    ],
+    "minimum_verified": {
+      "S0": 88,
+      "S1": 88,
+      "S2": 88,
+      "C0": 89,
+      "C1": 89,
+      "C2": 89
+    }
   },
   "economics": {
     "absolute_negative_from_zero": true,
@@ -427,7 +437,30 @@
       1,
       2,
       3
-    ]
+    ],
+    "warning_metrics": {
+      "20_percent": [
+        "shortage_city_turns",
+        "city_food_missing",
+        "march_food_missing",
+        "march_hunger_days",
+        "march_hunger_losses",
+        "convoy_hunger_losses",
+        "unresolved_grain"
+      ],
+      "5_percentage_points": [
+        "timely_grain_rate",
+        "original_deadline_grain_rate",
+        "timely_order_rate"
+      ],
+      "10_percentage_points": [
+        "small_faction_survival_rate"
+      ],
+      "30_percent_mean_cpu": [
+        "mean_turn_cpu"
+      ]
+    },
+    "p95_natural": "Report separately; use frozen 30% P95 warning for paired host performance probes."
   },
   "performance": {
     "host": "same ARM64 macOS and Rust backend",

@@ -31,6 +31,9 @@ CATEGORIES = {
     ('city_economy', 'frontier_maintenance'): 'outpost_maintenance',
     ('facilities', '_execute_trade'): 'market_exchange',
     ('battle_services', 'execute'): 'battle_services',
+    ('transport_infrastructure', '_dispatch'): 'wharf_load',
+    ('transport_infrastructure', '_deliver'): 'wharf_delivery',
+    ('transport_infrastructure', '_finish'): 'wharf_return',
 }
 
 
@@ -40,9 +43,11 @@ def _totals(state):
 
 
 class Audit:
-    def __init__(self, writes, *, channels=False):
+    def __init__(self, writes, *, channels=False, ordered=False):
         self.writes = writes
         self.channels = channels
+        self.ordered = ordered
+        self.posting_sequence = self.command_sequence = 0
         self.summary = Counter()
         self.errors = 0
         self.writes_seen = self.writes_verified = 0
@@ -81,6 +86,28 @@ class Audit:
                         else:
                             extra['supply_channel'] = ('production' if category in
                                 ('regular_income', 'harvest_bonus', 'civil_bonus') else 'other_credit')
+                    if observed.ordered:
+                        # Capture the candidate calendar at the resource write.
+                        # Some helpers only have a city; their enclosing phase
+                        # supplies the state, otherwise use the command stamp.
+                        while frame is not None and 'state' not in frame.f_locals:
+                            frame = frame.f_back
+                        if frame is not None:
+                            local = frame.f_locals
+                            state = local['state']
+                            if state is not None and hasattr(state,'turn'):
+                                extra.update(event_turn=state.turn,event_year=state.year,event_month=state.month,
+                                    event_day=state.day,phase=state.phase)
+                                tick=local.get('tick')
+                                if type(tick) is int and module in ('transport_infrastructure','march_supply',
+                                                                     'logistics','transport_emergency'):
+                                    extra['event_tick']=tick
+                                elif category=='city_consumption':
+                                    extra['event_tick']=state.turn*10
+                            if module=='transport_infrastructure':
+                                job=local.get('row')
+                                if job is not None:
+                                    extra.update(chain=job['id'],chain_posting=job['serial']+1)
                     watch.append((city.id, getattr(city, 'owner', None), field, previous, value,
                                   category, f'{module}.{function}', extra))
             original(city, field, value)
@@ -103,13 +130,20 @@ class Audit:
             return
         stamp = dict(command=action, turn=(previous or state).turn,
                      year=(previous or state).year, month=(previous or state).month, day=(previous or state).day)
+        if self.ordered:
+            self.command_sequence += 1
+            stamp.update(command_seq=self.command_sequence)
         after, posted = _totals(state), Counter()
         for city, owner, field, balance_before, balance_after, category, site, extra in pending:
+            if self.ordered:
+                self.posting_sequence += 1
+                extra['posting_seq'] = self.posting_sequence
             if field == 'owner':
-                if balance_before is not None:
+                if balance_before is not None or self.ordered:
                     self.writes.writerow(dict(stamp, city=city, owner=owner, resource='ownership',
                         balance_before=balance_before, balance_after=balance_after, delta=None,
-                        category='ownership_transfer', site=site))
+                        category='city_created' if balance_before is None else 'ownership_transfer',
+                        site=site, **extra))
                 continue
             delta = balance_after - balance_before
             posted[city, field] += delta
@@ -130,6 +164,8 @@ class Audit:
 
     def metrics(self):
         return dict(city_resource_mismatches=self.errors, city_postings=self.writes_seen,
+                    **(dict(posting_rows=self.posting_sequence, audited_commands=self.command_sequence)
+                       if self.ordered else {}),
                     city_resource_accounts_checked=self.writes_verified,
                     categories=[dict(category=category, resource=resource, direction=direction, amount=amount)
                                 for (category, resource, direction), amount in sorted(self.summary.items())])

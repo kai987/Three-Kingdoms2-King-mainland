@@ -27,10 +27,10 @@ class Headless(Campaign):
         return {}
 
 
-def world(*, enabled=True, scenario='227-02', faction='shu', **settings):
+def world(*, enabled=True, version=wharf.VERSION, scenario='227-02', faction='shu', **settings):
     game = Headless(Catalog(ROOT/'game/data/campaigns'/f'{scenario}.json'), record_journal=False)
     game.command('new', dict(faction=faction, seed=2026, lifespan='none',
-                             transport_infrastructure_rules_version=wharf.VERSION if enabled else 0,
+                             transport_infrastructure_rules_version=version if enabled else 0,
                              **settings), 0)
     return game
 
@@ -72,8 +72,8 @@ def restore(game, compact):
     return restored
 
 
-def automatic_opening():
-    game=world(faction='observer')
+def automatic_opening(version=wharf.VERSION, *, player='observer'):
+    game=world(faction=player,version=version)
     state=game.state
     origin,target=state.cities[SOURCE],state.cities[TARGET]
     # Deliberately reserve the opening surplus at origin to create a known
@@ -237,12 +237,89 @@ class InfrastructureTests(unittest.TestCase):
             self.assertEqual(demand.remaining[:2],[(1,0),(2,810)])
             self.assertTrue(wharf.consider_ai(game,state,'shu'))
             self.assertEqual(current(game)['deadline'],20)
-            self.assertTrue(events[0][1]['selected'])
-            self.assertEqual(events[0][1]['direct']['eta'],20)
+            choice=next(row for kind,row in events if kind=='choice')
+            self.assertTrue(choice['selected'])
+            self.assertEqual(choice['direct']['eta'],20)
             advance(game,4)
         paid=[row for kind,row in events if kind=='delivery']
         self.assertEqual([(row['tick'],row['grain'],row['timely']) for row in paid],[(17,786,True)])
         self.assertEqual(game.state.extension[wharf.POOL]['history'][0]['terminal']['city'],SOURCE)
+
+    def test_cost_comparison_requires_an_explainable_gain(self):
+        # Fixture for the quoted V3042 counterexample. It does not simulate a campaign.
+        direct=dict(net=786, net_low=786, net_high=787, eta=20, return_eta=40,
+                    books=1, source_grain=1482, route_loss=24, rations=672,
+                    return_city=SOURCE, officer_days=40, slot_days=40,reuse_eta=70)
+        relay=dict(direct, net=787, net_low=786, net_high=787, eta=29,
+                   return_eta=49, command_books=3, source_grain=1818, rations=1008,
+                   officer_days=49, slot_days=49)
+        compare=wharf.compare_costs
+        same=compare(relay,direct,786,40,funded=True)
+        self.assertEqual(same['reason'],'cost_tradeoff')
+        self.assertEqual(same['relay']['effective_low'],same['direct']['effective_high'])
+        self.assertFalse(compare(relay,direct,810,40,funded=True)['selected'])
+        self.assertFalse(compare(dict(relay,net_low=801,net_high=810),direct,810,40,funded=True)['selected'])
+        self.assertFalse(compare(relay,direct,810,20,funded=True)['selected'])
+        later_direct=dict(direct,eta=35)
+        self.assertEqual(compare(relay,later_direct,810,35,funded=True)['reason'],'timely_emergency')
+        self.assertFalse(compare(relay,later_direct,810,35,funded=False)['selected'])
+        self.assertFalse(compare(relay,dict(blocked='direct_weather_uncertain'),810,35,funded=True)['selected'])
+        fast=dict(direct,net=800,net_high=800,net_low=800,eta=19,command_books=1)
+        self.assertTrue(compare(fast,direct,810,40,funded=True)['selected'])
+
+    def test_current_version_real_emergency_and_read_only_trace(self):
+        with_trace=automatic_opening(wharf.COST_VERSION)
+        with_trace.state.phase='city'
+        control=restore(with_trace,False)
+        seen=[]
+        for game,capture in ((control,wharf.observing(None)),
+                             (with_trace,wharf.observing(lambda kind,row:seen.append((kind,row))))):
+            game.state.phase='ai'
+            with capture, grain_units.using(game.state):
+                self.assertTrue(wharf.consider_ai(game,game.state,'shu'))
+            advance(game,2)
+        self.assertEqual(with_trace.to_dict(),control.to_dict())
+        choice=next(row for kind,row in seen if kind=='choice' and row['selected'])
+        self.assertEqual(choice['comparison']['reason'],'timely_emergency')
+        self.assertEqual(choice['comparison']['direct']['effective_high'],0)
+        self.assertEqual(choice['original_deadline'],20)
+        self.assertEqual(current(with_trace)['balances']['delivery'],786)
+        resumed=restore(with_trace,True)
+        advance(with_trace,3)
+        advance(resumed,3)
+        self.assertEqual(with_trace.to_dict(),resumed.to_dict())
+        self.assertEqual(with_trace.state.extension[wharf.FIELD],3043)
+
+    def test_observer_reports_earlier_restrictions_without_running_a_quote(self):
+        game=world(faction='observer',version=wharf.COST_VERSION)
+        before=game.to_dict()
+        rows=[]
+        with grain_units.using(game.state), wharf.observing(lambda kind,row:rows.append((kind,row))), (
+                patch.object(wharf,'quote',side_effect=AssertionError('ineligible source'))):
+            self.assertFalse(wharf.consider_ai(game,game.state,'shu'))
+        self.assertEqual(game.to_dict(),before)
+        self.assertTrue(any(row['outcome']=='source_policy' and not row['demand_evaluated']
+                            for kind,row in rows if kind=='ai_route'))
+
+    def test_no_full_chain_budget_blocks_automatic_only(self):
+        game=automatic_opening(wharf.COST_VERSION)
+        state=game.state
+        while command_books.remaining(state,'shu')>2:
+            command_books.spend(state,state.cities[SOURCE],'dispatch_transport')
+        before=game.to_dict()
+        rows=[]
+        with grain_units.using(state),wharf.observing(lambda kind,row: rows.append((kind,row))):
+            self.assertFalse(wharf.consider_ai(game,state,'shu'))
+        self.assertEqual(game.to_dict(),before)
+        self.assertTrue(any(row['reason']=='chain_book_budget' for kind,row in rows if kind=='choice'))
+        # A manual dispatch still pays the active stage, subject to the same actual legal checks.
+        manual=automatic_opening(wharf.COST_VERSION,player='shu')
+        manual.state.phase='city'
+        while command_books.remaining(manual.state,'shu')>2:
+            command_books.spend(manual.state,manual.state.cities[SOURCE],'dispatch_transport')
+        payload,_=order(manual,[810],deadline=20)
+        manual.command(wharf.COMMAND,payload,manual.revision)
+        self.assertEqual(current(manual)['paid'],[0])
 
     def test_parallel_chains_share_bank_reservations_and_real_escorts(self):
         game=world(transport_capacity_rules_version=303,transport_capacity_options=D2)

@@ -20,7 +20,7 @@ CASES = (
 )
 
 
-def replay(source, archived, output, case, enabled):
+def replay(source, archived, output, case, enabled, *, version=wharf.VERSION):
     label, scenario, city, start, turns, army, background = case
     original = json.loads((archived/f'{label}-same-state-comparison.json').read_bytes())
     supplied = source/f'{label}-control'/f'{label}-before-{start}.save.json.gz'
@@ -31,7 +31,7 @@ def replay(source, archived, output, case, enabled):
     save_hash = digest(verified_save_content(save))
     assert save_hash == original.get('exact_pre_debit_state', original.get('original_state_checksum'))
     game = campaign(scenario)
-    mode = 'with-wharves' if enabled else 'control'
+    mode = f'with-wharves-{version}' if enabled and version!=wharf.VERSION else 'with-wharves' if enabled else 'control'
     file = output/f'{label}-{mode}.jsonl.gz'
     meals, courier = Counter(), []
     turns_state = []
@@ -66,7 +66,7 @@ def replay(source, archived, output, case, enabled):
         rng = game.to_dict()['rng']
         with grain_units.using(state):
             if enabled:
-                wharf.initialize(game, state, wharf.VERSION)
+                wharf.initialize(game, state, version)
             owner = state.cities[city].owner
             plan = faction_economy.plan(game, state, owner, granary=True, coordinated=True)
             market = facilities.emergency_quote(game, state, state.cities[city], plan.cities[city].monthly*2)

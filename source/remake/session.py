@@ -468,9 +468,13 @@ class CampaignSession:
                 raise GameError('进度已更新，请重新选择操作。',409)
             offer=infrastructure.quote(self.game,state,state.player,payload['route'],payload['source'],
                                        payload['batches'],payload['deadline'])
-            if not offer['blocked']:
+            if not offer['blocked'] or (infrastructure.cost_choice(state) and offer['blocked']=='deadline'):
                 offer['direct']=infrastructure._direct_offer(self.game,state,offer['source'],offer['target'],
                                                             offer['requested'],offer['escort'])
+                if infrastructure.cost_choice(state):
+                    offer['comparison']=infrastructure.compare_costs(
+                        offer,offer['direct'],offer['requested'],payload['deadline'],
+                        funded=infrastructure.books_available(state,state.player))
             return offer
 
     def load_save(self, save, revision):

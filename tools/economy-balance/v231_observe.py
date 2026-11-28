@@ -54,10 +54,13 @@ def cases(wave,source):
 
 class CampaignObservation(Record):
     """All evidence is emitted from the committed command or a real ledger callback."""
-    def __init__(self,stream,*,flows):
+    def __init__(self,stream,*,flows,full_ledger=False):
         super().__init__(stream)
         self.flows=flows
+        self.full_ledger=full_ledger
         self.armies=PublishedMeasurements()
+        if full_ledger:
+            self.armies.observer=self.military_event
         self.weather_costs={}
         self.actual_cargo=0
         self.extra_cargo=0
@@ -67,10 +70,17 @@ class CampaignObservation(Record):
         self.planning_seen=set()
 
     def writerow(self,row):
-        if self.flows and row['resource'] in ('grain','ownership'):
+        if self.full_ledger or self.flows and row['resource'] in ('grain','ownership'):
+            if row['category']=='audit_mismatch':
+                self.write('warehouse_error',row)
+                return
             self.write('warehouse_posting',row)
         else:
             super().writerow(row)
+
+    def military_event(self, kind, episode, tick, **fields):
+        self.write(kind,dict(episode=f'{episode.army_id}:{episode.sequence}',army=episode.army_id,
+                             owner=episode.owner,tick=tick,**fields))
 
     def weather(self,kind,row):
         if kind=='travel' and row['unit_kind']=='convoy':
@@ -193,6 +203,21 @@ class CampaignObservation(Record):
             if missing and missing*4>=total:
                 self.turn_shortages.append((key,missing))
 
+    def completed_command(self,game,action,old,audit):
+        state=game.state
+        ext=state.extension
+        convoys=ext.get('logistics',{}).get('convoys',())
+        wharves=ext.get('transport_infrastructure',{})
+        self.write('committed_command',dict(command=action,seq=audit.command_sequence,postings=audit.posting_sequence,
+            from_turn=old.turn,turn=state.turn,phase=state.phase,
+            convoys=[dict(id=row['id'],owner=row['owner'],source=row['source'],officers=row['officers'])
+                     for row in convoys],
+            wharves=[dict(id=row['id'],owner=row['owner'],source=row['source'],
+                         officers=[row['escort']],at=row['at'],stage=row['stage'],phase=row['phase'])
+                     for row in wharves.get('jobs',{}).values()],
+            marches=[dict(id=row['id'],owner=row['owner'],officers=row['officers'])
+                     for row in ext['travel']['marches']]))
+
     def after_command(self,game,old_state,checkpoint_dir):
         state=game.state
         self.armies.turn(state)
@@ -215,7 +240,7 @@ class CampaignObservation(Record):
         self.turn_shortages.clear()
 
 
-def run(output,case,*,observe=True):
+def run(output,case,*,observe=True,full_ledger=False):
     group=case['group']
     result_path=(output/'campaigns'/case['wave']/group/
                  f"{case['scenario']}-{case['seed']}-{case['strategy']}")
@@ -223,7 +248,8 @@ def run(output,case,*,observe=True):
     if final.is_file():
         existing=json.loads(final.read_text())
         if (existing['outcome'] in ('complete','natural_end') and existing['source']==case['source']
-                and existing['runner_sha256']==RUNNER_HASH):
+                and existing['runner_sha256']==RUNNER_HASH and
+                bool(existing.get('full_ledger'))==full_ledger):
             return existing
     result_path.mkdir(parents=True,exist_ok=True)
     initial=dict(weather_rules_version=0 if group=='dry' else 221 if group=='F0' else 23,
@@ -239,8 +265,8 @@ def run(output,case,*,observe=True):
     assert git('rev-parse','HEAD').decode().strip()==case['source']
     original=RecordedCampaign.command
     with gzip.open(result_path/'events.jsonl.gz','wt',compresslevel=2,encoding='utf-8') as stream, ExitStack() as stack:
-        record=CampaignObservation(stream,flows=flows)
-        audit=Audit(record)
+        record=CampaignObservation(stream,flows=flows,full_ledger=full_ledger)
+        audit=Audit(record,ordered=full_ledger,channels=full_ledger)
         game_ref=[]
 
         def capture(game,action,payload,revision):
@@ -250,8 +276,15 @@ def run(output,case,*,observe=True):
             if action=='new':
                 payload=dict(payload,**initial)
             if observe:
-                with audit.command(game,action):
+                if full_ledger and action=='new':
                     result=original(game,action,payload,revision)
+                    with gzip.open(result_path/'opening-save.json.gz','wt',compresslevel=2,encoding='utf-8') as saved:
+                        json.dump(game.export_save(compact=True),saved,ensure_ascii=False,separators=(',',':'))
+                else:
+                    with audit.command(game,action):
+                        result=original(game,action,payload,revision)
+                if full_ledger and action!='new':
+                    record.completed_command(game,action,old,audit)
                 record.after_command(game,old,result_path/'checkpoints' if focus else None)
             else:
                 result=original(game,action,payload,revision)
@@ -268,7 +301,7 @@ def run(output,case,*,observe=True):
             stack.enter_context(audit.install())
         result=run_scenario(case['scenario'],case['seed'],case['months'],result_path,STRATEGY[case['strategy']])
         game=game_ref[0]
-        if result['outcome'] in ('complete','natural_end'):
+        if full_ledger or result['outcome'] in ('complete','natural_end'):
             checkpoint=game.export_save(compact=True)
             with gzip.open(result_path/'terminal-save.json.gz','wt',compresslevel=2,encoding='utf-8') as saved:
                 json.dump(checkpoint,saved,ensure_ascii=False)
@@ -277,7 +310,7 @@ def run(output,case,*,observe=True):
     if audit.errors:
         raise ValueError(f'Warehouse reconciliation mismatches: {audit.errors}')
     result.update(case,options=initial,output=str(result_path.relative_to(output)),
-                  observed=observe,warehouse_audit=audit.metrics(), measurements=record.finish(),
+                  observed=observe,full_ledger=full_ledger,warehouse_audit=audit.metrics(), measurements=record.finish(),
                   cargo_audit=dict(route_weather_inclusive=record.actual_cargo,route_weather_increment=record.extra_cargo,
                                   incident_weather=record.incident_cargo) if activate and observe else None,
                   runner_sha256=RUNNER_HASH,

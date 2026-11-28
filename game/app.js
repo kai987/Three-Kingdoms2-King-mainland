@@ -11,7 +11,7 @@ let campaignGranary=false,campaignGranaryCandidate=false,campaignGranaryDispatch
 let campaignTransportCapacity=false;
 let campaignTransportCoordination=0;
 let campaignTransshipment=false;
-let campaignInfrastructure=false;
+let campaignInfrastructure=0;
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
 let allocationDialogContext=null,allocationCloseEpoch=0;
 let battleDestination=null,battleViewKey='';
@@ -550,7 +550,12 @@ function selectFaction(){
   <label class="setup-winter"><input id="strategic-granary-option" type="checkbox" ${campaignGranary?'checked':''}> ${battleText('啟用戰略糧倉 V3.0.2（實驗）','戦略備蓄 V3.0.2 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="strategic-granary-candidate-option" type="checkbox" ${campaignGranaryCandidate?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('使用 V3.0.2.1 候選調糧規則','V3.0.2.1 の候補ルールを使用する')}</label>
   <label class="setup-winter"><input id="transport-capacity-option" type="checkbox" ${campaignTransportCapacity?'checked':''}> ${battleText('啟用水陸運輸容量 V3.0.3（實驗）','水陸輸送容量 V3.0.3 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="infrastructure-option" type="checkbox" ${campaignInfrastructure?'checked':''}> ${battleText('啟用河埠接駁 V3.0.4.2（實驗）','河港での積み替え V3.0.4.2 を有効にする（実験）')}</label>
+  <label class="field setup-winter">${battleText('河埠接駁（實驗）','河港での積み替え（実験）')}
+   <select id="infrastructure-option">${[
+    [0,'關閉','無効'],[3042,'V3.0.4.2 舊選路','V3.0.4.2 従来の経路選択'],
+    [3043,'V3.0.4.3 比較往返成本','V3.0.4.3 往復費用で比較'],
+   ].map(([value,zh,ja])=>'<option value="'+value+'" '+(campaignInfrastructure===value?'selected':'')+'>'+battleText(zh,ja)+'</option>').join('')}</select>
+  </label>
   <label class="setup-winter"><input id="transshipment-option" type="checkbox" ${campaignTransshipment?'checked':''}> ${battleText('啟用城池中轉 V3.0.4（實驗）','都市間の積み替え V3.0.4 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="transport-coordination-option" type="checkbox" ${campaignTransportCoordination===3041?'checked':''}> ${battleText('啟用 AI 輸送統籌 V3.0.4.1（實驗）','AIの輸送調整 V3.0.4.1 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="transport-coordination-recovery-option" type="checkbox" ${campaignTransportCoordination===30411?'checked':''}> ${battleText('啟用 AI 輸送統籌 V3.0.4.1.1（實驗）','AIの輸送調整 V3.0.4.1.1 を有効にする（実験）')}</label>
@@ -621,7 +626,7 @@ function selectFaction(){
   $('#strategic-granary-candidate-option').onchange=event=>{campaignGranaryCandidate=event.target.checked;};
   $('#transport-capacity-option').onchange=event=>{campaignTransportCapacity=event.target.checked;};
   $('#transshipment-option').onchange=event=>{campaignTransshipment=event.target.checked;};
-  $('#infrastructure-option').onchange=event=>{campaignInfrastructure=event.target.checked;};
+  $('#infrastructure-option').onchange=event=>{campaignInfrastructure=Number(event.target.value);};
   const coordinationOptions={3041:$('#transport-coordination-option'),30411:$('#transport-coordination-recovery-option'),
    30412:$('#transport-coordination-consumption-option')};
   for(const [version,control] of Object.entries(coordinationOptions))control.onchange=()=>{
@@ -645,7 +650,7 @@ function selectFaction(){
        ...(campaignRegional?{regional_market_rules_version:301}:{}),
        ...(campaignTransportCapacity?{transport_capacity_rules_version:303}:{}),
        ...(campaignTransshipment?{transshipment_rules_version:304}:{}),
-       ...(campaignInfrastructure?{transport_infrastructure_rules_version:3042}:{}),
+       ...(campaignInfrastructure?{transport_infrastructure_rules_version:campaignInfrastructure}:{}),
        ...(campaignTransportCoordination?{transport_coordination_rules_version:campaignTransportCoordination}:{}),
        ...(campaignRegionalTrade?{regional_trade_automation:true}:{}),
        ...(campaignGranary?{strategic_granary_rules_version:campaignGranaryCandidate?3021:302,
@@ -657,7 +662,7 @@ function selectFaction(){
     campaignGranary=campaignGranaryCandidate=campaignGranaryDispatch=campaignGranaryWinter=campaignGranaryRelay=false;
     campaignTransportCapacity=false;
     campaignTransshipment=false;
-    campaignInfrastructure=false;
+    campaignInfrastructure=0;
     campaignTransportCoordination=0;
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
@@ -1190,6 +1195,7 @@ const WHARF_STATUS={
  in_transit:['來源城運位已滿','出発都市の輸送枠が満員'],already_dispatched:['來源城本旬已發運','出発都市は今旬発送済み'],
  books:['等待命令書','命令書を待機'],staff:['沒有合資格押運武將','護送できる武将がいません'],
  grain_or_capacity:['可供糧、庫容或載重不足','搬出可能な兵糧・保管枠・積載量が不足'],
+ capacity:['下一段載重不足','次の区間の積載量が不足'],
  deadline:['原定期限前無法送達','当初期限に間に合いません'],plan_limit:['已達接駁計畫上限','積み替え計画が上限'],
  load:['請輸入有效貨糧','荷糧を正しく入力してください'],route:['等待合法退路','合法な帰路を待機'],queue:['等待裝卸作業位','荷役枠を待機'],
  moving:['運輸中','輸送中'],unloading:['卸貨中','荷下ろし中'],loading:['裝貨中','積み込み中'],
@@ -1210,6 +1216,37 @@ function wharfRoutePreview(host,route,source){
  const banks=(view.catalog.transport_infrastructure?.nodes||[]).filter(n=>n.anchor===row.from||n.anchor===row.to);
  host.innerHTML='<svg class="wharf-route-preview" aria-hidden="true" viewBox="'+[left,top,width,height].join(' ')+'">'+
   paths+banks.map(({position:[x,y]})=>'<circle cx="'+x+'" cy="'+y+'" r="4"/>').join('')+'</svg>';
+}
+
+const WHARF_CHOICE={
+ no_timely_grain:['接駁無法在原期限前補糧','積み替えは当初期限に間に合いません'],
+ chain_book_budget:['現有命令書不足以支應各段','全区間に必要な命令書が足りません'],
+ timely_emergency:['建議接駁，可在原期限前補糧','当初期限に間に合う積み替えを推奨'],
+ smaller_or_uncertain_gain:['建議直運，接駁的送達糧量優勢不明確','直送を推奨。積み替えによる受取量の改善が不確かです'],
+ cost_tradeoff:['建議直運，接駁增加部分往返成本','直送を推奨。積み替えで往復費用の一部が増えます'],
+ demonstrable_gain:['建議接駁，可改善送達量或成本','受取量または費用を改善できる積み替えを推奨'],
+ prefer_direct:['建議直運，預計效果相同','見込みが同等のため直送を推奨'],
+ direct_weather_uncertain:['直運受天候影響，無法可靠比較','天候により直送との比較が不確かです'],
+};
+
+function wharfCostComparison(comparison,day,fmt){
+ const t=battleText;
+ const rows=[[t('直運','直送'),comparison.direct],[t('接駁','積み替え'),comparison.relay]];
+ const detail=(offer)=>[
+  t('期限前可補','期限前の補給')+' '+fmt(offer.effective_low)+
+    (offer.effective_high===offer.effective_low?'':'–'+fmt(offer.effective_high)),
+  t('來源投入','出発地の支出')+' '+fmt(offer.source_grain),
+  t('口糧／途耗','食糧／輸送損失')+' '+fmt(offer.rations)+' / '+fmt(offer.route_loss),
+  offer.books+' '+t('命令書','命令書'),
+  t('武將日／運位日','武将日／輸送枠日')+' '+offer.officer_days+' / '+offer.slot_days,
+  t('到達／返抵／可再押運','到着／帰還／再出発')+' '+[offer.eta,offer.return_eta,offer.reuse_eta].map(value=>value-day).join(' / ')+' '+t('日','日'),
+  t('歸隊','帰隊先')+' '+escapeHtml(cityName(offer.return_city)),
+  ...(offer.late_grain?[t('期限後預計到糧','期限後の受取見込み')+' '+fmt(offer.late_grain)]:[]),
+ ].join(' · ');
+ return '<section data-wharf-comparison><p>'+t('原期限剩餘','当初期限まで')+' '+(comparison.original_deadline-day)+' '+t('日','日')+'</p>'+
+  rows.map(([name,offer])=>'<p><strong>'+name+'</strong> · '+
+    (offer?detail(offer):t('目前無有效報價','有効な見積りなし'))+'</p>').join('')+
+  '<p>'+t(...WHARF_CHOICE[comparison.reason])+'</p></section>';
 }
 
 function openInfrastructure(nodeId,back){
@@ -1267,7 +1304,10 @@ function openInfrastructure(nodeId,back){
   try{
    const reply=await request('/api/infrastructure-preview',{route:offer.route,source:offer.source,batches,deadline,revision});
    if(number!==serial||revision!==view.revision||dialogGeneration!==generation)return;
-   if(reply.blocked){details.innerHTML=wharfStatus(reply.blocked);return;}
+   if(reply.blocked){
+    details.innerHTML=wharfStatus(reply.blocked)+(reply.comparison?wharfCostComparison(reply.comparison,ledger.day,fmt):'');
+    return;
+   }
    const direct=reply.direct;
    details.innerHTML='<div data-wharf-route-map></div><p>'+reply.sections.map(section=>title(section.start)+' → '+title(section.end)+
     ' '+(section.mode==='land'?t('陸路','陸路'):t('河運','河川輸送'))+' '+section.days+t('日','日')).join(' · ')+'</p><p>'+
@@ -1275,8 +1315,9 @@ function openInfrastructure(nodeId,back){
     ' · '+t('預計最終實收','最終受取見込み')+' '+fmt(reply.net)+' · '+t('到達／返抵距今','到着／帰還まで')+' '+
     (reply.eta-ledger.day)+' / '+(reply.return_eta-ledger.day)+' '+t('日','日')+' · '+t('押運武將日','護送武将日')+' '+reply.officer_days+
     ' · '+t('備糧','携行食糧')+' '+fmt(reply.rations)+' · '+t('各段命令書合計','区間合計の命令書')+' '+reply.command_books+'</p><p>'+
-    t('直運','直送')+' '+(direct?fmt(direct.net)+' · '+(direct.eta-ledger.day)+' '+t('日','日')+' · '+direct.books+' '+t('命令書','命令書'):
+    t('直運','直送')+' '+(direct&&!direct.blocked?fmt(direct.net)+' · '+(direct.eta-ledger.day)+' '+t('日','日')+' · '+direct.books+' '+t('命令書','命令書'):
      t('目前無有效報價','有効な見積りなし'))+'</p>';
+   if(reply.comparison)details.insertAdjacentHTML('beforeend',wharfCostComparison(reply.comparison,ledger.day,fmt));
    wharfRoutePreview(details.querySelector('[data-wharf-route-map]'),offer.route,offer.source);
    dispatch.disabled=false;
    dispatch.onclick=()=>send({action:'dispatch',id:ledger.next_id,route:offer.route,source:offer.source,batches,deadline,escort:reply.escort});

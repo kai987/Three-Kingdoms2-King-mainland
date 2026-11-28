@@ -57,8 +57,10 @@ def open_stream(stack, path):
     return stack.enter_context(gzip.open(path,'wt',encoding='utf-8',compresslevel=3))
 
 
-def fixed_side(task):
+def fixed_side(task, *, facility_version=None):
     phase, raw, variant, output = task
+    if facility_version is None:
+        facility_version=wharf.VERSION if variant in WITH_WHARVES else 0
     engine_enable=replays.enable
     variant_dir=output/variant
     marks=[]
@@ -78,9 +80,9 @@ def fixed_side(task):
             engine_enable(stack,game,group,callback)
         state=game.to_dict()
         snapshot.append(dict(checkpoint=digest(state),rng=state['rng'],rules=replays.rule_snapshot(game)))
-        if variant in WITH_WHARVES:
+        if facility_version:
             with grain_units.using(game.state):
-                wharf.initialize(game,game.state,wharf.VERSION)
+                wharf.initialize(game,game.state,facility_version)
 
     def command(game, action, payload, revision):
         reply=original_command(game,action,payload,revision)

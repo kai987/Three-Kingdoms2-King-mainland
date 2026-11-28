@@ -3810,15 +3810,16 @@ test('wharf facilities stay opt-in and dispatch a real river relay in both langu
  await expect(page.locator('[data-map-wharf]')).toHaveCount(0);
  await page.locator('#scenario').selectOption('mainland227-02');
  const option=page.locator('#infrastructure-option');
- await expect(option).not.toBeChecked();
- await option.check();
+ await expect(option).toHaveValue('0');
+ await expect(option.locator('option')).toHaveCount(3);
+ await option.selectOption('3043');
  await page.locator('input[name=faction][value=shu]').check();
  await expect(page.locator('#seed')).toHaveValue('2026');
  await page.locator('#begin').click();
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('[data-map-wharf]')).toHaveCount(6,{timeout:90_000});
  const original=await tacticalSave(page);
- expect(original.state.extension.transport_infrastructure_rules_version).toBe(3042);
+ expect(original.state.extension.transport_infrastructure_rules_version).toBe(3043);
  expect(original.state.extension.transport_capacity_rules_version).toBeUndefined();
  // Keyboard interaction uses the same map marker on desktop and touch layouts.
  await page.locator('[data-map-wharf="wharf-fuling"]').press('Enter');
@@ -3835,6 +3836,8 @@ test('wharf facilities stay opt-in and dispatch a real river relay in both langu
  await page.locator('#dialog').screenshot({path:testInfo.outputPath('wharf-zh-Hant.png')});
  await page.locator('#dialog-language').selectOption('ja');
  await expect(panel).toContainText('最終受取見込み');
+ await expect(panel.locator('[data-wharf-comparison]')).toContainText('当初期限まで');
+ await expect(panel.locator('[data-wharf-comparison]')).toContainText('直送を推奨');
  const before=await tacticalSave(page);
  expect(before).toEqual(original);
  expect(await page.locator('#dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+3)).toBe(true);

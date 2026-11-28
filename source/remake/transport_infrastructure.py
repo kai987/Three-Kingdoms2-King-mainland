@@ -16,6 +16,7 @@ from .officers import ref_sort_key
 FIELD = 'transport_infrastructure_rules_version'
 POOL = 'transport_infrastructure'
 VERSION = 3042
+COST_VERSION = 3043
 COMMAND = 'infrastructure_order'
 MAX_PLANS = 12
 PER_OWNER = 2
@@ -84,15 +85,23 @@ def enabled(state):
     return state is not None and POOL in state.extension
 
 
+def is_observed():
+    return _observer.get() is not None
+
+
+def cost_choice(state):
+    return state.extension.get(FIELD) == COST_VERSION
+
+
 def initialize(game, state, version):
-    if type(version) is not int or version not in (0, VERSION) or (
+    if type(version) is not int or version not in (0, VERSION, COST_VERSION) or (
             version and (rules.version(state) != rules.CURRENT or enabled(state))):
         raise GameError(INVALID)
     if not version:
         return
     nodes = {key: dict(owner=_site_owner(state,key),seized=0,unclaimed=0,lots={})
              for ident in game.catalog.infrastructure_routes for key in CORRIDORS[ident]}
-    state.extension.update({FIELD: VERSION, POOL: dict(nodes=nodes, jobs={}, history=[],
+    state.extension.update({FIELD: version, POOL: dict(nodes=nodes, jobs={}, history=[],
                             next_id=1, clock=(state.turn-1)*10)})
 
 
@@ -261,19 +270,6 @@ def _rates(state, parts):
     return tuple((*winter_travel._medium(p.mode,0,0,0,False),None) for p in parts)
 
 
-def _estimate(state, section):
-    return winter_travel._forecast(tuple(p.work for p in section.parts), _rates(state,section.parts),
-                                  _wait_rate(state,section.region))
-
-
-def _estimate_clear(state, section, cargo):
-    days, ration, exposure, frozen = _estimate(state,section)
-    if frozen:
-        return days,ration,0,frozen
-    # Current-weather bound. The actual balance uses daily compounded losses.
-    return days,ration,cargo-rules.cargo_loss(cargo,exposure,0)[0],None
-
-
 def _city_budget(state, city, policy):
     reserved = min(staging_supply.available(state,city),strategic_granary.available(state,city))
     booked = transport_capacity.current_grain(state,city)
@@ -345,7 +341,9 @@ def quote(game, state, owner, route, source, batches, deadline, *, escort=None, 
         return dict(blocked='staff')
     outward=sections(game,route,source,state.month)
     backward=sections(game,route,target,state.month)
-    stages=[_estimate(state,s) for s in (*outward,*backward)]
+    spans=[(tuple(part.work for part in section.parts), _rates(state,section.parts),
+            _wait_rate(state,section.region)) for section in (*outward,*backward)]
+    stages=[winter_travel._forecast(*span) for span in spans]
     if any(row[-1] for row in stages):
         return dict(blocked='frozen')
     units=state.officers[escort].troops+100
@@ -359,21 +357,42 @@ def quote(game, state, owner, route, source, batches, deadline, *, escort=None, 
     divisor=grain_units.denominator()*rules.RATION_SCALE
     rations=rules.ceil_div(units*(sum(row[1] for row in stages)+stationary),divisor)
     planned_capacity=[_cap(state,(s,),policy) for s in outward]
-    if (amount+rations > min(planned_capacity) or amount+rations > _city_budget(state,start,policy)
-            or end.grain+amount>logistics.LIMIT):
+    needed=amount+rations
+    capacity=min(planned_capacity)
+    budget=_city_budget(state,start,policy) if needed<=capacity else None
+    room=logistics.LIMIT-end.grain if budget is not None and needed<=budget else None
+    if room is None or amount>room:
+        if is_observed():
+            _observe('quote_limits',state,(state.turn-1)*10,owner=owner,route=route,source=source,
+                     target=target,required=needed,capacity=capacity,source_budget=budget,
+                     origin_stock=start.grain,policy_reserve=policy['reserve_grain'],target_room=room,
+                     reason='section_capacity' if budget is None else
+                            'source_grain' if room is None else 'target_room')
         return dict(blocked='grain_or_capacity')
     now=(state.turn-1)*10
     eta=now+sum(row[0] for row in stages[:3])+wait
     end_at=eta+sum(row[0] for row in stages[3:])
     net=amount
-    for s in outward:
-        _,_,net,_=_estimate_clear(state,s,net)
+    for estimate in stages[:len(outward)]:
+        net -= rules.cargo_loss(net,estimate[2],0)[0]
     result.update(escort=escort, escorts=people, route=route, source=source,target=target, banks=list(banks),
                   sections=[dict(_shape(s),days=v[0],capacity=cap) for s,v,cap
                             in zip(outward,stages,planned_capacity)],
                   queue_days=queue,handling_days=4*loads,eta=eta,return_eta=end_at,
                   original_deadline=deadline,requested=amount,net=net,rations=rations,
                   command_books=3,officer_days=end_at-now,slot_days=end_at-now, gold=0)
+    if cost_choice(state):
+        # Bound the difference between the aggregate quotation and the actual
+        # daily integer calculation at the same weather, carrying the loss
+        # remainder across all segments. Neither predicts a future storm.
+        daily_net, remainder = amount, 0
+        for workloads,rates,_ in spans[:len(outward)]:
+            weights = winter_travel._cargo_rates(workloads,rates)
+            daily_net, remainder = winter_travel._apply_cargo(daily_net,remainder,weights)
+        result.update(net_low=min(net,daily_net),net_high=max(net,daily_net),daily_net=daily_net,
+                      source_grain=amount+rations,route_loss=amount-min(net,daily_net),
+                      travel_days=sum(row[0] for row in stages),return_city=source,
+                      reuse_eta=_reuse_day(end_at),books_due=2)
     if eta>=deadline:
         result['blocked']='deadline'
     return result
@@ -403,8 +422,17 @@ def _dispatch(game, state, owner, offer, batches):
         before = city.grain
         city.grain -= quantity
         _post(state,row,tick,kind,'input',account,quantity,city_delta=[city.id,before,city.grain])
-    _observe('departure',state,tick,chain=ident,owner=owner,quote=offer,books=1,
-             person=row['escort'],source_grain=city.grain)
+    if is_observed():
+        _observe('departure',state,tick,chain=ident,owner=owner,quote=offer,books=1,
+                 book_ordinal=len(state.extension['command_books']['factions'][owner]['orders']),
+                 person=row['escort'],source_grain=city.grain,location=city.id,
+                 troops=state.officers[row['escort']].troops,
+                 active_slots=transport_capacity.active_count(state,city),
+                 dispatch_count=transport_capacity.dispatch_count(state,city.id),
+                 storage_capacity=grain_units.amount(STORAGE),
+                 banks={key:dict(stock=_stock(ledger['nodes'][key]),reserved=_reserved(state,key),
+                                 unclaimed=ledger['nodes'][key]['unclaimed'],
+                                 seized=ledger['nodes'][key]['seized']) for key in row['banks']})
 
 
 def execute(game, state, payload, owner):
@@ -519,7 +547,8 @@ def _finish(game,state,row,tick,city=None,reason='returned'):
     _observe('terminal',state,tick,chain=row['id'],owner=row['owner'],receipt=row['terminal'],
              balances=row['balances'],books=len(row['paid']),metrics=row['metrics'],
              original_deadline=row['deadline'],actual_arrival=row['arrival'],quoted_net=row['predicted_net'],
-             quoted_arrival=row['predicted'])
+             quoted_arrival=row['predicted'],person=row['escort'],
+             reusable_turn=logistics._pool(state)['receipts'].get(str(row['escort'])) if city is not None else None)
 
 
 def _begin_return(game,state,row,tick,backward):
@@ -572,6 +601,12 @@ def _handle(game,state,row,tick,berths,outward,backward):
         if reason or any(r[3] for r in _rates(state,onward.parts)):
             row['blocked']=reason or 'frozen'
             return False
+        if transport_capacity.enabled(state,'physical_capacity'):
+            policy=logistics._pool(state)['cities'][row['source']]['policy']
+            balances=row['balances']
+            if balances['cargo']+balances[account]+balances['rations']>_cap(state,(onward,),policy):
+                row.update(cancel=True,blocked='capacity')
+                return False
     if moving_on and row['stage']+1 not in row['paid']:
         city=state.cities[row['source']]
         if city.owner!=row['owner'] or not command_books.can_spend(state,city.owner,ORDER):
@@ -579,8 +614,10 @@ def _handle(game,state,row,tick,berths,outward,backward):
             return False
         command_books.spend(state,city,ORDER)
         row['paid'].append(row['stage']+1)
-        _observe('book',state,tick,chain=row['id'],owner=row['owner'],city=city.id,
-                 stage=row['stage']+1,amount=1)
+        if is_observed():
+            _observe('book',state,tick,chain=row['id'],owner=row['owner'],city=city.id,
+                     stage=row['stage']+1,amount=1,
+                     book_ordinal=len(state.extension['command_books']['factions'][row['owner']]['orders']))
     available=row['balances'][account]
     amount=min(available,grain_units.amount(HANDLING))
     _post(state,row,tick,'load',account,'cargo',amount)
@@ -602,7 +639,7 @@ def _deliver(state,row,tick):
     _post(state,row,tick,'delivery','cargo','delivery',amount,city_delta=[city.id,before,city.grain])
     row['arrival']=tick
     _observe('delivery',state,tick,chain=row['id'],owner=row['owner'],city=city.id,grain=amount,
-             original_deadline=row['deadline'],timely=tick<row['deadline'])
+             original_deadline=row['deadline'],timely=tick<row['deadline'],receipt_serial=row['serial'] if amount else None)
 
 
 def _move(game,state,row,tick,outward,backward):
@@ -668,8 +705,9 @@ def advance_day(game,state,tick,prepared):
     berths=set()
     for row in list(jobs(state)):
         outward,backward=prepared[row['id']]
-        if tick>=row['deadline'] and row['at']!=row['target'] and not row['returning']:
+        if tick>=row['deadline'] and row['at']!=row['target'] and not row['returning'] and not row['cancel']:
             row['cancel']=True
+            _observe('deadline_cancel',state,tick,chain=row['id'],owner=row['owner'],at=row['at'])
         if row['phase'] in ('moving','returning') and _move(game,state,row,tick,outward,backward):
             continue
         if str(row['id']) not in ledger['jobs']:
@@ -709,7 +747,8 @@ def synchronize(game,state):
                 _post(state,row,tick,'seizure',account,'captured',seized)
                 node['seized']+=seized
                 row.update(cancel=True,blocked='permission')
-            _observe('ownership',state,tick,site=site,old_owner=node['owner'],owner=owner,seized=node['seized'])
+            _observe('ownership',state,tick,site=site,old_owner=node['owner'],owner=owner,
+                     seized=node['seized'],unclaimed_to_seized=node['unclaimed'])
             node['seized']+=node['unclaimed']
             node['unclaimed']=0
             node['owner']=owner
@@ -723,66 +762,237 @@ def synchronize(game,state):
         ledger['clock']=tick
 
 
-def _direct_offer(game,state,source,target,amount,escort):
+def _reuse_day(return_day):
+    # Wharves dock during the open turn, before the next turn's book grant.
+    return (rules.ceil_div(return_day,10)-1+logistics.RULES['receipt_turns'])*10
+
+
+def _direct_offer(game,state,source,target,amount,escort,*,exportable=None):
     city,destination=state.cities[source],state.cities[target]
+    versioned=cost_choice(state)
+    automatic=transport_capacity.automation(state,city.owner)
     policy=logistics._pool(state)['cities'][source]['policy']
+    if versioned:
+        policy=transport_capacity.ai_policy(state,city.owner,policy,automatic=automatic)
+        if (logistics._pool(state)['next_id']>1_000_000 or city.gold<policy['reserve_gold']
+                or city.reserves<policy['reserve_reserves']):
+            return dict(blocked='direct_origin_reserves')
     found=logistics._safe_quote(game,state,city,destination,policy)
     reverse=logistics.convoy_return(game,state,city,destination,policy)
     if found is None or reverse is None:
-        return None
+        return dict(blocked='direct_route') if versioned else None
     mode,path=found
-    rations=logistics.escort_rations(game,state,[escort],path,reverse[1])
-    room=_city_budget(state,city,policy)-rations
-    if transport_capacity.enabled(state,'physical_capacity'):
+    backward=reverse[1]
+    rations=logistics.escort_rations(game,state,[escort],path,backward)
+    available=_city_budget(state,city,policy)
+    room=available-rations
+    physical=transport_capacity.enabled(state,'physical_capacity')
+    if physical:
         profile=transport_capacity.physical(game,state,path)
         room=min(room,profile['physical_capacity']-rations)
     cargo=min(amount,room,policy['max_grain'])
+    if not versioned:
+        # Preserve the original estimate used by the V3042 AI.
+        if cargo<=0:
+            return None
+        days=winter_travel.quote_days(game,state,path)
+        eta=(state.turn-1)*10+rules.ceil_div(days,10)*10
+        return dict(mode=mode,path=path['path'],net=logistics.projected_grain(game,path,cargo,state=state),
+                    eta=eta,books=1,rations=rations,
+                    officer_days=rules.ceil_div(days,10)*10+winter_travel.quote_days(game,state,backward))
+
+    from . import transport_emergency
+    prepaid=(rations if physical or winter_weather.corrected(state,winter_weather.TRANSPORT)
+             or transport_emergency.stage(state) else logistics._rations(game,state,path,[escort],dict(reserves=0)))
+    if exportable is not None:
+        available=min(available,exportable)
+    receiving=logistics.LIMIT-destination.grain
+    if transport_capacity.enabled(state):
+        receiving-=logistics._inbound(state,target)['grain']
+    cargo=min(amount,available-prepaid,receiving,
+              transport_capacity.policy_limit(state,city.owner,policy,profile if physical else {'mode':'legacy'},
+                                              automatic=automatic))
+    if physical:
+        cargo=min(cargo,profile['physical_capacity']-prepaid)
     if cargo<=0:
+        return dict(blocked='direct_grain_or_capacity')
+
+    days,back_days=path['days'],backward['days']
+    net=logistics.projected_grain(game,path,cargo,state=state)
+    checkpoint_net=net
+    if winter_weather.movement(state):
+        days,_,ice=winter_travel.checkpoint_forecast(game,state,path)
+        back_days,_,back_ice=winter_travel.checkpoint_forecast(game,state,backward)
+        if ice or back_ice:
+            # A frozen ordinary convoy may be allowed to depart, but its
+            # timely delivery and return are unproven. Do not use that
+            # uncertainty as evidence to approve an expensive alternative.
+            return dict(blocked='direct_weather_uncertain')
+        checkpoint_net,remainder=cargo,0
+        for leg in path['routes']:
+            checkpoint_net,remainder=winter_travel.leg_cargo(game,state,leg,checkpoint_net,remainder)
+
+    now=(state.turn-1)*10
+    eta=now+rules.ceil_div(days,10)*10
+    return_eta=eta+rules.ceil_div(back_days,10)*10
+    return dict(mode=mode,path=path['path'],return_path=backward['path'],requested=cargo,
+                net=net,net_low=min(net,checkpoint_net),net_high=max(net,checkpoint_net),
+                eta=eta,return_eta=return_eta,return_city=source,books=command_books.cost(ORDER),
+                rations=rations,prepaid_rations=prepaid,source_grain=cargo+prepaid,
+                route_loss=cargo-min(net,checkpoint_net),travel_days=days+back_days,
+                handling_days=0,queue_days=0,officer_days=return_eta-now,slot_days=return_eta-now,
+                reuse_eta=return_eta+10*logistics.RULES['receipt_turns'])
+
+
+_COSTS = ('source_grain','route_loss','rations','books','eta','return_eta',
+          'officer_days','slot_days','reuse_eta')
+
+
+def _costs(offer, need, deadline, *, books_key):
+    if not offer or offer.get('blocked') not in (None,'deadline'):
         return None
-    days=winter_travel.quote_days(game,state,path)
-    return dict(mode=mode,path=path['path'],net=logistics.projected_grain(game,path,cargo,state=state),
-                eta=(state.turn-1)*10+rules.ceil_div(days,10)*10,books=1,rations=rations,
-                officer_days=rules.ceil_div(days,10)*10+winter_travel.quote_days(game,state,reverse[1]))
+    costs={key:offer[books_key if key=='books' else key] for key in _COSTS}
+    timely=offer['eta']<deadline
+    low,high=offer['net_low'],offer['net_high']
+    return dict(costs,net_low=low,net_high=high,
+                effective_low=min(need,low) if timely else 0,
+                effective_high=min(need,high) if timely else 0,
+                late_grain=0 if timely else offer['net'],
+                excess_grain=max(0,low-need) if timely else 0,
+                return_city=offer['return_city'])
+
+
+def compare_costs(relay,direct,need,deadline,*,funded):
+    """Compare physical units independently; prefer direct on unresolved tradeoffs."""
+    transfer=_costs(relay,need,deadline,books_key='command_books')
+    road=_costs(direct,need,deadline,books_key='books')
+    selected=False
+    if not transfer or not transfer['effective_low']:
+        reason='no_timely_grain'
+    elif not funded:
+        reason='chain_book_budget'
+    elif direct and direct.get('blocked')=='direct_weather_uncertain':
+        reason='direct_weather_uncertain'
+    elif not road or road['effective_high']==0:
+        reason,selected='timely_emergency',True
+    elif transfer['effective_low']<road['effective_high']:
+        reason='smaller_or_uncertain_gain'
+    elif any(transfer[key]>road[key] for key in _COSTS):
+        reason='cost_tradeoff'
+    elif transfer['effective_low']>road['effective_high'] or any(
+            transfer[key]<road[key] for key in _COSTS):
+        reason,selected='demonstrable_gain',True
+    else:
+        reason='prefer_direct'
+    return dict(selected=selected,reason=reason,need=need,original_deadline=deadline,
+                relay=transfer,direct=road,direct_blocker=direct.get('blocked') if direct else None)
+
+
+def outstanding_books(state,owner):
+    return sum(3-len(row['paid']) for row in jobs(state)
+               if row['owner']==owner and not row['cancel'] and not row['returning'])
+
+
+def books_available(state,owner):
+    return command_books.remaining(state,owner)>=3*command_books.cost(ORDER)+outstanding_books(state,owner)
 
 
 def consider_ai(game,state,owner):
-    """Use spare orders after current military, market and relief policies.
-
-    A more expensive service must cover timely grain that no normal direct
-    quote can cover. A reservation is not recognized as a final delivery.
-    """
-    owned=[(route,origin,target) for route,raw in game.catalog.infrastructure_routes.items()
-           for origin,target in ((raw['from'],raw['to']),(raw['to'],raw['from']))
-           if origin in state.cities and target in state.cities
-           and state.cities[origin].owner==state.cities[target].owner==owner
-           and logistics._pool(state)['cities'][origin]['policy']['enabled']]
-    if not owned or not command_books.can_spend(state,owner,ORDER):
+    """Evaluate spare orders after existing military, market and relief actions."""
+    traced=is_observed()
+    now=(state.turn-1)*10
+    holdings=tuple(key for key,city in state.cities.items() if city.owner==owner) if traced else ()
+    if not enabled(state):
+        if traced:
+            _observe('ai_entry',state,now,owner=owner,version=0,holdings=len(holdings),
+                     owned=0,outcome='disabled',books=None)
+        return False
+    version=state.extension[FIELD]
+    owned=[]
+    endpoints=set()
+    # Record eligibility for owned targets. The remaining map cities have no
+    # facility endpoint; no demand search is performed solely for reporting.
+    for route,raw in game.catalog.infrastructure_routes.items():
+        for source,target in ((raw['from'],raw['to']),(raw['to'],raw['from'])):
+            end=state.cities.get(target)
+            if end is None or end.owner!=owner:
+                continue
+            endpoints.add(target)
+            start=state.cities.get(source)
+            policy=logistics._pool(state)['cities'][source]['policy'] if start else None
+            reason=('inactive_endpoint' if start is None else 'permission' if start.owner!=owner
+                    else 'source_policy' if not policy['enabled'] or
+                    (version==COST_VERSION and policy['target_city'] not in (None,target)) else None)
+            if reason:
+                if traced:
+                    _observe('ai_route',state,now,owner=owner,source=source,target=target,route=route,
+                             outcome=reason,demand_evaluated=False)
+            else:
+                owned.append((route,source,target))
+    has_books=bool(owned) and command_books.can_spend(state,owner,ORDER)
+    if traced:
+        _observe('ai_entry',state,now,owner=owner,version=version,owned=len(owned),
+                 holdings=len(holdings),covered_targets=sorted(endpoints),
+                 books=command_books.remaining(state,owner) if owned else None,
+                 outcome='evaluate' if has_books else 'no_books' if owned else 'no_eligible_corridor')
+    if not has_books:
+        if traced:
+            for route,source,target in owned:
+                _observe('ai_route',state,now,owner=owner,source=source,target=target,route=route,
+                         outcome='no_books',demand_evaluated=False)
         return False
     from . import faction_economy, granary_demand
     plan=faction_economy.plan(game,state,owner,granary=True)
     absent=game._march_ids(state)
-    now=(state.turn-1)*10
-    for route,source,target in owned:
+    for index,(route,source,target) in enumerate(owned):
         demand=granary_demand.for_city(game,state,plan,target)
         first_gap=next(((ahead,need) for ahead,need in demand.remaining if need>0),None)
         if first_gap is None:
+            if traced:
+                _observe('ai_route',state,now,owner=owner,source=source,target=target,route=route,
+                         outcome='no_uncovered_gap',demand_evaluated=True,
+                         baseline=demand.baseline,reliable=demand.reliable,remaining=demand.remaining,held=demand.held,
+                         conditional=plan.cities[target].conditional_receipts)
             continue
         first,need=first_gap
         amount=min(need,grain_units.amount(STORAGE))
         deadline=now+10*first
         offer=quote(game,state,owner,route,source,[amount],deadline,absent=absent,automatic=True)
-        direct=None if offer['blocked'] else _direct_offer(game,state,source,target,amount,offer['escort'])
-        safe_stock=(not offer['blocked'] and offer['requested']+offer['rations']<=plan.budgets[source]['exportable'])
-        selected=safe_stock and offer['net']>0 and (
-            direct is None or direct['eta']>=deadline or direct['net']<offer['net'])
-        _observe('choice',state,now,owner=owner,source=source,target=target,route=route,
-                 selected=bool(selected),relay=offer,direct=direct,
-                 reason=offer['blocked'] or ('source_safety' if not safe_stock else
-                                               'timely_additional_grain' if selected else 'prefer_direct'))
+        exportable=plan.budgets[source]['exportable']
+        safe_stock=(not offer['blocked'] and offer['requested']+offer['rations']<=exportable)
+        comparison=None
+        if version==VERSION:
+            direct=None if offer['blocked'] else _direct_offer(game,state,source,target,amount,offer['escort'])
+            selected=safe_stock and offer['net']>0 and (
+                direct is None or direct['eta']>=deadline or direct['net']<offer['net'])
+            reason='timely_additional_grain' if selected else 'prefer_direct'
+        else:
+            direct=(_direct_offer(game,state,source,target,amount,offer['escort'],exportable=exportable)
+                    if safe_stock else None)
+            funded=safe_stock and books_available(state,owner)
+            comparison=compare_costs(offer,direct,need,deadline,funded=funded)
+            selected=safe_stock and comparison['selected']
+            reason=comparison['reason']
+        reason=offer['blocked'] or ('source_safety' if not safe_stock else reason)
+        if traced:
+            _observe('choice',state,now,owner=owner,source=source,target=target,route=route,
+                     demand_id=[owner,target,deadline],required=need,original_deadline=deadline,
+                     baseline=demand.baseline,reliable=demand.reliable,remaining=demand.remaining,held=demand.held,
+                     conditional=plan.cities[target].conditional_receipts,
+                     source_grain=state.cities[source].grain,exportable=exportable,
+                     books_available=command_books.remaining(state,owner),books_unpaid=outstanding_books(state,owner),
+                     selected=bool(selected),relay=offer,direct=direct,comparison=comparison,reason=reason)
         if selected:
-            execute(game,state,dict(action='dispatch',id=_pool(state)['next_id'],route=route,
+            ident=_pool(state)['next_id']
+            execute(game,state,dict(action='dispatch',id=ident,route=route,
                                     source=source,batches=[amount],deadline=deadline,
                                     escort=offer['escort']),owner)
+            if traced:
+                _observe('ai_committed',state,now,chain=ident,owner=owner,source=source,target=target,
+                         route=route,demand_id=[owner,target,deadline])
+                for other, origin, destination in owned[index+1:]:
+                    _observe('ai_route',state,now,owner=owner,source=origin,target=destination,route=other,
+                             outcome='prior_dispatch_selected',demand_evaluated=False)
             return True
     return False
 
@@ -831,7 +1041,7 @@ def view(game,state,owner):
     for row in orders:
         del row['prefix']
         row['events']=row['events'][-12:]
-    return dict(version=VERSION,nodes=nodes,offers=offers,jobs=orders,next_id=ledger['next_id'],day=now,
+    return dict(version=state.extension[FIELD],nodes=nodes,offers=offers,jobs=orders,next_id=ledger['next_id'],day=now,
                 capacity=grain_units.amount(STORAGE),marching_officers=[row['escort'] for row in active],
                 order_costs=dict(dispatch=command_books.cost(ORDER),cancel=0))
 
@@ -842,7 +1052,7 @@ _JOB_FIELDS = {'id','route','source','target','banks','owner','escort','created'
                'arrival','prefix','balances','metrics','hunger_streak'}
 _EVENT_FIELDS = {'serial','tick','kind','source','target','grain','before','after','parents','city_delta'}
 _METRICS = {'travel','handling','waiting','return_days','hunger_days','hunger_losses'}
-_BLOCKERS = {None,'storage','books','direction','route','queue','frozen','permission','road_closed'}
+_BLOCKERS = {None,'storage','books','capacity','direction','route','queue','frozen','permission','road_closed'}
 
 
 def _bounded(value, low=0, high=logistics.LIMIT):
@@ -936,8 +1146,8 @@ def _validate_events(job,now):
 def validate(game,state):
     if FIELD not in state.extension and POOL not in state.extension:
         return
-    if (type(state.extension.get(FIELD)) is not int or state.extension[FIELD]!=VERSION
-            or rules.version(state)!=rules.CURRENT):
+    if (type(state.extension.get(FIELD)) is not int or state.extension[FIELD] not in (VERSION,COST_VERSION)
+            or POOL not in state.extension or rules.version(state)!=rules.CURRENT):
         raise ValueError('Wharf version')
     ledger=state.extension[POOL]
     now=(state.turn-1)*10

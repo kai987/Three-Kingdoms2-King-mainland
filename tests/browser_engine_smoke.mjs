@@ -454,12 +454,15 @@ json.dumps({'maps':len(_battle_library()[0]),'cities':len(_battle_library()[1]),
  }
 
  let wharf=command(state(seat),'new',{scenario:'mainland227-02',faction:'shu',seed:2026,
-  transport_infrastructure_rules_version:3042},seat);
+  transport_infrastructure_rules_version:3043},seat);
  const relay={source:'fuling',route:'fuling:badong:river',batches:[6500,6500],deadline:90};
  const beforeRelay=request('/api/save',{instance:seat});
  const relayOffer=JSON.parse(request('/api/infrastructure-preview',{instance:seat,method:'POST',
   body:JSON.stringify({...relay,revision:wharf.revision})}));
  assert.equal(relayOffer.blocked,null);
+ assert.equal(relayOffer.comparison.selected,false);
+ assert.equal(relayOffer.comparison.relay.books,3);
+ assert.equal(relayOffer.comparison.relay.return_city,'fuling');
  assert.deepEqual(relayOffer.sections.map(row=>row.mode),['land','river','land']);
  assert.equal(request('/api/save',{instance:seat}),beforeRelay);
  wharf=command(wharf,'infrastructure_order',{action:'dispatch',id:1,...relay,escort:relayOffer.escort},seat);
