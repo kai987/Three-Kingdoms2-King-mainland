@@ -4,55 +4,287 @@
   "fetched_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
   "baseline_selection": "The only intervening change on main is the V3043 facility merge. Branch from its first parent to keep this research independent of that facility system.",
   "reference_archive": "52b3bce52c987ff2bbd91b87d5965ed3ed498e3c",
-  "arms": {"B0": "off", "B1": "safety", "B2": "full"},
+  "arms": {
+    "B0": "off",
+    "B1": "safety",
+    "B2": "full"
+  },
   "cases": [
-    ["184-02", 2026, 211], ["207-09", 2034, 211], ["208-10", 2026, 211],
-    ["208-10", 2026, 212], ["263-05", 2026, 211]
+    [
+      "184-02",
+      2026,
+      211
+    ],
+    [
+      "207-09",
+      2034,
+      211
+    ],
+    [
+      "208-10",
+      2026,
+      211
+    ],
+    [
+      "208-10",
+      2026,
+      212
+    ],
+    [
+      "263-05",
+      2026,
+      211
+    ]
   ],
   "turns_per_case": 72,
-  "paired_comparisons": [["B0", "B1"], ["B1", "B2"], ["B0", "B2"]],
+  "paired_comparisons": [
+    [
+      "B0",
+      "B1"
+    ],
+    [
+      "B1",
+      "B2"
+    ],
+    [
+      "B0",
+      "B2"
+    ]
+  ],
   "matrix": {
-    "starts": 15, "planned_turns": 1080, "workers_max": 4,
-    "base_options": {"economy_rules_version": 2, "regional_market_rules_version": 301, "strategic_granary_rules_version": 302, "weather_rules_version": 23, "weather_forecast_version": 231, "transport_emergency_rules_version": 222},
-    "disabled": ["transport_coordination_rules_version", "transport_capacity_rules_version", "transshipment_rules_version", "transport_infrastructure_rules_version", "exceptional_cold_wave"],
+    "starts": 15,
+    "planned_turns": 1080,
+    "workers_max": 4,
+    "base_options": {
+      "economy_rules_version": 2,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "weather_rules_version": 23,
+      "weather_forecast_version": 231,
+      "transport_emergency_rules_version": 222
+    },
+    "disabled": [
+      "transport_coordination_rules_version",
+      "transport_capacity_rules_version",
+      "transshipment_rules_version",
+      "transport_infrastructure_rules_version",
+      "exceptional_cold_wave"
+    ],
     "short_case": "Report separately, only equal exposure and complete 72-turn arms qualify for 24-month admission. Technical or raw evidence failure stops the affected set."
   },
   "history": {
-    "3634": {"file": "raw/checkpoints/3634-same-state/danger-state-3634.save.json.gz", "sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85", "turn": 715, "stop": 727, "scenario": "208-10", "owner": "liu_zhang", "kind": "convoy", "id": 3634},
-    "1860": {"file": "inputs/original-v3042/historical/1860.json.gz", "sha256": "1b96cbb042a1e6c3a5f6ca9b88a3f90be58b52a35cdd054a286df14dee3e07f4", "turn": 621, "stop": 633, "extended_stop": 639, "scenario": "208-10", "owner": "liu_zhang", "kind": "convoy", "id": 1860},
-    "111": {"file": "inputs/original-v3042/weimieshu-control/weimieshu-before-60.save.json.gz", "sha256": "7dbdbdc2286583b30a52208ce424c8c70e102a035ed9e7c6726e5196057c8472", "turn": 60, "stop": 67, "scenario": "263-05", "owner": "shu", "kind": "march", "id": 111},
-    "fixed_expected": 89, "return_expected": 23,
-    "unavailable_history": ["126", "1685", "1706", "1723", "1902", "2095", "3634-concurrency-only"]
+    "3634": {
+      "file": "raw/checkpoints/3634-same-state/danger-state-3634.save.json.gz",
+      "sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85",
+      "turn": 715,
+      "stop": 727,
+      "scenario": "208-10",
+      "owner": "liu_zhang",
+      "kind": "convoy",
+      "id": 3634
+    },
+    "1860": {
+      "file": "inputs/original-v3042/historical/1860.json.gz",
+      "sha256": "1b96cbb042a1e6c3a5f6ca9b88a3f90be58b52a35cdd054a286df14dee3e07f4",
+      "turn": 621,
+      "stop": 633,
+      "extended_stop": 639,
+      "scenario": "208-10",
+      "owner": "liu_zhang",
+      "kind": "convoy",
+      "id": 1860
+    },
+    "111": {
+      "file": "inputs/original-v3042/weimieshu-control/weimieshu-before-60.save.json.gz",
+      "sha256": "7dbdbdc2286583b30a52208ce424c8c70e102a035ed9e7c6726e5196057c8472",
+      "turn": 60,
+      "stop": 67,
+      "scenario": "263-05",
+      "owner": "shu",
+      "kind": "march",
+      "id": 111
+    },
+    "fixed_expected": 89,
+    "return_expected": 23,
+    "unavailable_history": [
+      "126",
+      "1685",
+      "1706",
+      "1723",
+      "1902",
+      "2095",
+      "3634-concurrency-only"
+    ]
   },
   "road_model": {
-    "checkpoint_fractions": [[1, 2]], "max_corridors_per_target": 4, "max_donors_per_corridor": 1,
-    "max_escorts_per_donor": 3, "max_new_orders_per_faction_turn": 1, "max_attempts_per_episode": 2,
+    "checkpoint_fractions": [
+      [
+        1,
+        2
+      ]
+    ],
+    "max_corridors_per_target": 4,
+    "max_donors_per_corridor": 1,
+    "max_escorts_per_donor": 3,
+    "max_new_orders_per_faction_turn": 1,
+    "max_attempts_per_episode": 2,
     "eligibility": "Known active, non-hazardous bidirectional land road. The donor is the friendly end city. The recipient may start at the actual foreign node from which it can depart or be on the same road before the midpoint. Both directions must have the same physical work length and both movers must represent the midpoint exactly. Partial entry never grants right to enter or take grain from the foreign endpoint.",
     "identity": "Road id and midpoint fraction, measured in each direction from its true endpoint. Both books must actually be at that location after the same day's movement and meals.",
     "handoff": "No credit until actual intersection at the stop and after both meals. Each party independently funds travel and any wait. Reverse movement starts from the same midpoint at the turn boundary. Reserve waiting costs through that boundary and the lawful return before transferring.",
     "episode": "Owner, receiver kind and unit id. The first request, qty and deadline are immutable; updates are separate. Wait expires at the earlier of the 30-day horizon and the first unfunded meal, constrained by actual route budget. No more than two committed orders per episode. Actual route/policy, law, budget, occupation and available books are checked again on submission."
   },
-  "controlled": {"scenario": "208-10", "seed": 2026, "case_limit": 2, "maximum_turns": 8,
-    "preparation": "Choose an existing quiet bidirectional land corridor between real cities. Set documented ownership and reassign actual roster, troops and grain from existing cities to establish the isolated initial balance. Issue legal new/dispatch/transfer commands first, consume or debit the original grain via documented matching transfers only, and run real daily advance and arrival settlement. One controlled target is a convoy stranded by a genuine change in endpoint ownership within the fixture. One target is an ordinary march. At least one complete mission is issued by the strategic AI. The fixture is not a scenario balance result."},
+  "controlled": {
+    "scenario": "208-10",
+    "seed": 2026,
+    "case_limit": 2,
+    "maximum_turns": 8,
+    "preparation": "Choose an existing quiet bidirectional land corridor between real cities. Set documented ownership and reassign actual roster, troops and grain from existing cities to establish the isolated initial balance. Issue legal new/dispatch/transfer commands first, consume or debit the original grain via documented matching transfers only, and run real daily advance and arrival settlement. One controlled target is a convoy stranded by a genuine change in endpoint ownership within the fixture. One target is an ordinary march. At least one complete mission is issued by the strategic AI. The fixture is not a scenario balance result."
+  },
   "performance": {
-    "fixed": ["north-snow", "chibi-late"], "active": ["legal_dispatch", "rejected_candidates", "shared_resource", "changed_same_turn", "routine"],
-    "repeats": 10, "turns_per_probe": 3, "warmup_turns": 1,
+    "fixed": [
+      "north-snow",
+      "chibi-late"
+    ],
+    "active": [
+      "legal_dispatch",
+      "rejected_candidates",
+      "shared_resource",
+      "changed_same_turn",
+      "routine"
+    ],
+    "repeats": 10,
+    "turns_per_probe": 3,
+    "warmup_turns": 1,
     "order": "Rotate B0/B1/B2 each repeat, isolated process per probe, no other local heavy job; real strategic AI or observer command.",
     "statistic": "Median and nearest-rank P95, maximum; measure process CPU and wall; report archive serialization and flush separately.",
     "backend": "Rust native, same local ARM64 Mac; browser measured separately on built Worker",
-    "baseline_reference_seconds": {"north-snow": 0.557, "chibi-late": 0.976, "largest_prior_supply_pressure": 6.346},
-    "p95_budget_seconds": {"fixed": 3, "active": 10}, "peak_mib": 512, "browser_case_seconds": 240,
-    "probe_p95_warning": 30, "turn_mean_warning": 30
+    "baseline_reference_seconds": {
+      "north-snow": 0.557,
+      "chibi-late": 0.976,
+      "largest_prior_supply_pressure": 6.346
+    },
+    "p95_budget_seconds": {
+      "fixed": 3,
+      "active": 10
+    },
+    "peak_mib": 512,
+    "browser_case_seconds": 240,
+    "probe_p95_warning": 30,
+    "turn_mean_warning": 30,
+    "fixed_inputs": {
+      "north-snow": {
+        "file": "inputs/original-v3042/performance/north-snow.json.gz",
+        "sha256": "c0b4aab4f16744e9110e2d1a87ea2d36f31510964bbdff0d68c0a3723618639c"
+      },
+      "chibi-late": {
+        "file": "inputs/original-v3042/performance/chibi-late.json.gz",
+        "sha256": "e4512c6d59b4c927cf65f4183cfe6f1e31b6cf3ebdc928fb5ddcfb747eb3f264"
+      }
+    },
+    "active_inputs": {
+      "legal_dispatch": "208-10 / 2026 / 211, the Poyang\u2013Xindu AI fixture with its real order.",
+      "rejected_candidates": "Same rescue receiver; preserve city grain by moving donor grain to Wujun before the test.",
+      "shared_resource": "Add a second real officer transfer on the same road. Both requests compete for the same origins and books.",
+      "changed_same_turn": "On the same opening turn issue a legal ordinary convoy before planning; keep the existing route and queue.",
+      "routine": "Unmodified 208-10 / 2026 / 211 natural opening with no marching units at the start."
+    }
   },
   "economics": {
-    "count_relative_warning": 20, "zero_to_positive_warning": true,
-    "negative_counts": ["shortage_city_turns", "city_food_missing", "march_food_missing", "march_hunger_days", "march_hunger_losses", "convoy_hunger_losses", "unresolved_grain"],
-    "timely_fields": ["timely_grain_rate", "original_deadline_grain_rate", "timely_order_rate"],
-    "timely_point_drop": 5, "small_faction_point_drop": 10,
-    "winter_request_months": [11, 12, 1, 2, 3], "zero_denominator": null,
+    "count_relative_warning": 20,
+    "zero_to_positive_warning": true,
+    "negative_counts": [
+      "shortage_city_turns",
+      "city_food_missing",
+      "march_food_missing",
+      "march_hunger_days",
+      "march_hunger_losses",
+      "convoy_hunger_losses",
+      "unresolved_grain"
+    ],
+    "timely_fields": [
+      "timely_grain_rate",
+      "original_deadline_grain_rate",
+      "timely_order_rate"
+    ],
+    "timely_point_drop": 5,
+    "small_faction_point_drop": 10,
+    "winter_request_months": [
+      11,
+      12,
+      1,
+      2,
+      3
+    ],
+    "zero_denominator": null,
     "admission": "Per-arm pairings are independent. No warning and actual covered risk improvement is required for economic admission; no natural episode coverage means not established. A new handoff counts once from its actual receipt. Full safety requires both receiver action and sender legal return; record each open duty separately."
   },
-  "evidence": {"event_order": "Commit, posting sequence, absolute day; start and terminal full saves", "rows_sampled": false,
+  "evidence": {
+    "event_order": "Commit, posting sequence, absolute day; start and terminal full saves",
+    "rows_sampled": false,
     "raw_logs": "gzip streams with content hashes; each delivery raw bundle < 90 MiB",
-    "five_year_20_year_holdout": "not_run", "reserved_seeds": [2047, 2048]}
+    "five_year_20_year_holdout": "not_run",
+    "reserved_seeds": [
+      2047,
+      2048
+    ]
+  },
+  "game_input_sha256": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "fixed_inputs": {
+    "chibi-long": {
+      "file": "inputs/original-v3042/fixed/chibi-long.json.gz",
+      "sha256": "76457d77d4e7487f96f28e88aa90ac3e7d5e857e2a95beedf3a6ce87dd2f41c9",
+      "turn": 393,
+      "stop": 402,
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026
+    },
+    "convoy-1228": {
+      "file": "inputs/original-v3042/fixed/convoy-1228.json.gz",
+      "sha256": "96a1a8301dca45a1fcf946623ba2a86a9c094b5a53e057a2063824495cf2ad50",
+      "turn": 406,
+      "stop": 415,
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026
+    },
+    "convoy-219": {
+      "file": "inputs/original-v3042/fixed/convoy-219.json.gz",
+      "sha256": "b42c78f15b337fc62ad9c78d5ab73e9a5b99a5a7c89a4269b10937597667f960",
+      "turn": 122,
+      "stop": 131,
+      "scenario": "207-09",
+      "strategy": 211,
+      "seed": 2034
+    },
+    "yellow-212-winter": {
+      "file": "inputs/original-v3042/fixed/yellow-212-winter.json.gz",
+      "sha256": "7a23d58373770c32fb021ddc25bf734e6847598ac6694192342d39edffa33a85",
+      "turn": 33,
+      "stop": 42,
+      "scenario": "184-02",
+      "strategy": 212,
+      "seed": 2026
+    },
+    "yellow-long": {
+      "file": "inputs/original-v3042/fixed/yellow-long.json.gz",
+      "sha256": "90a26b2663246c03d7bc413c3c12bed5f8e0d19dee739f2fb3e85c3dd6a41837",
+      "turn": 401,
+      "stop": 410,
+      "scenario": "184-02",
+      "strategy": 211,
+      "seed": 2026
+    }
+  },
+  "fixed_reference_sha256": {
+    "inputs/original-v3042/reference/spatial-grain-capability-funnel.csv": "58cf3574addebc812700ac6fa167452c8337002beb88b54662b344c78a4875cf",
+    "inputs/original-v3042/reference/source-task-blockers.csv": "ad5bd62d87be4e7fe59c64841a606dacaa4e9fdc4b70eec144085c342789942e"
+  }
 }

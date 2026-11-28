@@ -203,8 +203,11 @@ def _record(supply,tick,meal):
 def _completion_tick(supply,days):
     """The physical arrival day, independent of a mutable waiting flag."""
     if days==0:return supply['start_tick']
-    progress=0
-    if 'winter' in supply:days*=winter_travel.QUANTA
+    initial = supply.get('road_start', 0)
+    progress = initial // winter_travel.QUANTA
+    if 'winter' in supply:
+        progress = initial
+        days *= winter_travel.QUANTA
     for index,period in enumerate(supply['periods']):
         for offset,meal in enumerate(period['days']):
             if meal is not None:progress+=meal[2]
@@ -228,7 +231,7 @@ def _next_legal_refill(state, quote, owner, progress):
 
 def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',cargo=None,
                  on_cargo_change=None,on_cargo_day=None,absolute_tick=None,parts=None,self_funded=False,
-                 weather_parts=None):
+                 weather_parts=None,road_motion=None):
     supply=journey['supply'];quote=journey['quote']
     target=absolute_tick if absolute_tick is not None else ((through_turn or state.turn)-1)*10
     if supply['closed_tick'] is not None:return 0
@@ -275,6 +278,8 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         progress=supply['route_days']
         distance=next_supply_days(state,quote,unit['owner'],supply['route_days'])
         position=winter_travel.work(supply)
+        if road_motion is not None:
+            distance=min(distance,rules.ceil_div(max(0,road_motion.stop-position),winter_travel.QUANTA))
         upcoming = next_city(journey) if city_id is not None else None
         blocked=(upcoming is not None and upcoming!=quote['path'][-1]
                  and not transit_allowed(state,unit['owner'],state.cities[upcoming].owner))
@@ -282,7 +287,8 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         if unit_kind=='convoy' and upcoming is not None:
             from .logistics import safe_execution
             changed_target=(safe_execution(state) and (position or convoy_safety)
-                            and state.cities[quote['path'][-1]].owner!=unit['owner'])
+                            and state.cities[quote['path'][-1]].owner!=unit['owner']
+                            and not (road_motion is not None and road_motion.interior))
         if blocked or changed_target:
             supply['retreat_requested']=True
             unit['reason']='target_changed' if changed_target else 'route_blocked'
@@ -290,8 +296,10 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         if dynamic is not None:
             # When already on a leg, only today's meal needs a quote.
             # Full upcoming provisions are checked at real departure nodes.
-            if city_id is not None and distance:
+            if (city_id is not None or road_motion is not None) and distance:
                 end=(progress+distance)*winter_travel.QUANTA
+                if road_motion is not None:
+                    end=min(end,road_motion.stop)
                 if convoy_safety:
                     _,leg_budget,_=winter_travel.checkpoint_forecast(game,state,quote,position=position,stop=end)
                 else:
@@ -363,10 +371,14 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
                 and (city_id is None or enough or unit.get('status')=='returning' and not convoy_safety))
         if emergency and self_funded and city_id is not None and not enough:
             moving=False
+        if road_motion is not None:
+            moving=moving and position<road_motion.stop and enough
         moving_or_on_leg=moving or city_id is None
         cargo_weight=0
         if dynamic is not None:
             stop=winter_travel.next_checkpoint(quote,position)
+            if road_motion is not None:
+                stop=min(stop,road_motion.stop) if stop is not None else road_motion.stop
             rest_region=game.catalog.climate.cities[next_city(journey) or city_id or quote['path'][-1]]['climate_region_id'] if moving else region
             today=winter_travel.day(state,weather_parts,position,rest_region=rest_region,
                 moving=moving,on_leg=city_id is None,stop=stop)
@@ -460,7 +472,8 @@ def process_march_supply(game,state,through_turn=None):
         clocks.append(pool['tick'])
     if not clocks or min(clocks)>=target:return 0
     used=0
-    from . import battle_reinforcements, logistics
+    from . import battle_reinforcements, logistics, route_safety
+    road_enabled=state.extension.get(route_safety.MODE)=='full'
     plans={};weather_plans={}
     def plan_for(journey):
         if book_version(journey['supply'])!=rules.CURRENT:
@@ -483,15 +496,21 @@ def process_march_supply(game,state,through_turn=None):
                 battle_reinforcements.advance_returns_day(game,state,tick)
         if not rows and not convoys:
             continue
+        road_frame=route_safety.frame(game,state,rows,convoys,tick) if road_enabled else None
         for row in list(rows):
             if row['supply']['clock_tick']<tick:
                 used+=advance_unit(game,state,row,row,through_turn,absolute_tick=tick,parts=plan_for(row),
-                    weather_parts=weather_plan(row))
+                    weather_parts=weather_plan(row),road_motion=road_frame.motion('march',row) if road_frame else None)
         for row in list(convoys):
             if row['journeys'][-1]['supply']['clock_tick']<tick:
                 used+=logistics.advance_supply(game,state,row,through_turn,absolute_tick=tick,
-                                              parts=plan_for(row['journeys'][-1]),weather_parts=weather_plan(row['journeys'][-1]))
+                    parts=plan_for(row['journeys'][-1]),weather_parts=weather_plan(row['journeys'][-1]),
+                    road_motion=road_frame.motion('convoy',row) if road_frame else None)
         logistics.rendezvous(game,state,tick=tick)
+        if road_frame:
+            road_frame.handoffs()
+            road_frame.receiver_progress()
+            road_frame.observe()
     for row in rows:
         remaining=row['quote']['days']-row['supply']['route_days']
         eta=winter_travel.eta_turn(game,state,row,through_turn)
@@ -505,7 +524,7 @@ def process_march_supply(game,state,through_turn=None):
     return used
 
 
-def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None):
+def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,allow_road=False):
     if not isinstance(supply,dict) or supply.get('schema') not in (SCHEMA,WEIGHTED_SCHEMA):
         raise ValueError('Segment supply fields')
     actual_version=book_version(supply)
@@ -519,10 +538,18 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None):
                 or dynamic['blocked'] is not None and (not isinstance(dynamic['blocked'],str)
                     or game is not None and dynamic['blocked'] not in game.catalog.climate.frozen_reaches)):
             raise ValueError('Winter route position')
+    road_fields={'road_checks','road_start'}&supply.keys()
+    if allow_road and weighted:
+        fields=fields|road_fields
     if set(supply)!=fields or version is not None and actual_version!=version:
         raise ValueError('Segment supply fields or rules')
     scale=winter_travel.QUANTA if dynamic is not None else 1
     total_work=quote['days']*scale
+    initial=supply.get('road_start',0)
+    if (type(initial) is not int or not 0<=initial<max(1,quote['days']*winter_travel.QUANTA)
+            or dynamic is None and initial%winter_travel.QUANTA):
+        raise ValueError('Road reversal start')
+    offset=initial if dynamic else initial//winter_travel.QUANTA
     divisor=book_denominator(supply)
     max_missing=MAX_DAILY_UNITS * (max(rules.MARCH_SUPPLY_PERCENT.values())*rules.DAY_TICKS if weighted else 1)
     if dynamic is not None:max_missing=MAX_DAILY_UNITS*winter_travel.MAX_RATION_WEIGHT
@@ -533,7 +560,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None):
         distance=0
         for index,leg in enumerate(quote['routes']):
             distance+=leg['days']*scale;nodes[distance]=quote['path'][index+1]
-    numbers=fields-{'schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter'}
+    numbers=fields-{'schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter','road_checks'}
     if any(type(supply[k])is not int or not 0<=supply[k]<=
            (MAX_TRAVELLING_SOLDIERS if k=='lost' else LIMIT) for k in numbers):
         raise ValueError('Segment supply integers')
@@ -549,6 +576,16 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None):
         or supply['route_days']>quote['days'] or supply['officers']>99
         or supply['troops']>supply['officers']*OFFICER_TROOP_CAP or supply['from_cargo']>supply['loaded']):
         raise ValueError('Segment supply clock or manifest')
+    road_checks=supply.get('road_checks',[])
+    if not isinstance(road_checks,list) or len(road_checks)>64 or any(
+            not isinstance(check,dict) or set(check)!={'id','stop','issued','closed'}
+            or any(type(check[k]) is not int for k in ('id','stop','issued'))
+            or check['id']<=0 or not 0<check['stop']<quote['days']*winter_travel.QUANTA
+            or check['stop']%winter_travel.QUANTA or not supply['start_tick']<=check['issued']<=end
+            or check['closed'] is not None and (type(check['closed']) is not int
+                or not check['issued']<=check['closed']<=end)
+            for check in road_checks):
+        raise ValueError('Road checkpoint receipt')
     refills=supply['refills']
     if not isinstance(refills,list) or len(refills)>100000:raise ValueError('Segment supply refill list')
     for row in refills:
@@ -575,11 +612,12 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None):
         previous_tick=manifest['tick']
     if manifests[0]['tick']!=supply['start_tick']+1:
         raise ValueError('Segment initial ration clock')
-    elapsed=progress=paid=base_paid=shortage=streak=manifest_index=0;hungry_ticks=[]
+    elapsed=paid=base_paid=shortage=streak=manifest_index=0;hungry_ticks=[]
+    progress=offset
     credit=supply.get('initial_credit',0)
     inventory=supply['loaded'];receipt_index=0
     ordered=sorted(refills,key=lambda r:r['tick'])
-    positions={supply['start_tick']:0}
+    positions={supply['start_tick']:offset}
     completed=supply['start_tick'] if quote['days']==0 else None
     for index,period in enumerate(periods):
         if (not isinstance(period,dict) or set(period)!={'turn','days'}
@@ -626,6 +664,11 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None):
             credit=balance;elapsed+=1;progress+=moved;paid+=used
             positions[tick]=progress
             if progress>total_work:raise ValueError('Daily movement passed the destination')
+            for check in road_checks:
+                if check['issued']<tick and (check['closed'] is None or tick<=check['closed']):
+                    cap=check['stop'] if dynamic else check['stop']//winter_travel.QUANTA
+                    if progress>cap:
+                        raise ValueError('Daily movement passed the active road stop')
             if progress==total_work and completed is None:completed=tick
             if missing:shortage+=1;streak+=1;hungry_ticks.append(tick)
             else:streak=0
@@ -678,14 +721,23 @@ def validate_departures(supply,quote,*,returning=False,game=None):
     receipts={}
     for row in supply['refills']:
         receipts[row['tick']]=receipts.get(row['tick'],0)+row['grain']
-    inventory=supply['loaded'];credit=supply.get('initial_credit',0);progress=0;tick=supply['start_tick']
+    initial=supply.get('road_start',0)
+    progress=initial if dynamic else initial//winter_travel.QUANTA
+    inventory=supply['loaded'];credit=supply.get('initial_credit',0);tick=supply['start_tick']
     for period in supply['periods']:
         for meal in period['days']:
             inventory+=receipts.get(tick,0);tick+=1
             if meal is None:continue
             units,used,moved,missing=meal[:4]
-            if moved and progress in starts and inventory*divisor+credit<units*starts[progress] and not dynamic:
-                raise ValueError('Outbound departure cannot fund its next physical leg')
+            if moved and progress in starts and not dynamic:
+                cost=starts[progress]
+                for check in supply.get('road_checks',()):
+                    stop=check['stop']//winter_travel.QUANTA
+                    if check['issued']<tick and (check['closed'] is None or tick<=check['closed']) and stop>progress:
+                        cap=rules.weight(parts,progress,stop-progress)
+                        cost=min(cost,cap)
+                if inventory*divisor+credit<units*cost:
+                    raise ValueError('Outbound departure cannot fund its next physical leg')
             inventory-=used
             charge=units
             if weighted:

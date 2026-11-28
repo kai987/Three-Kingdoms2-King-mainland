@@ -984,6 +984,7 @@ def run(campaign, state, payload):
     relief_done = {state.cities[key].owner for key in x['ai_queue'][:x['ai_cursor']] if key in state.cities}
     shadow = transport_coordination.shadowing(state)
     shadow_done = set(relief_done)
+    road_done = set(relief_done) if x.get('route_safety_mode')=='full' else None
     if has_domestic:
         from .domestic import prepare_ai, prioritize_grain
         for owner in sorted(campaign.catalog.factions):
@@ -1017,6 +1018,13 @@ def run(campaign, state, payload):
             if not ai.coordinated_transport and winter_weather.stage(state)>=5:
                 from . import winter_strategy
                 winter_strategy.prepare(ai,city.owner)
+        if road_done is not None and city.owner not in road_done:
+            from . import route_safety
+            road_done.add(city.owner)
+            if route_safety.open_ai(campaign,state,city.owner):
+                ai.economy_plans.pop(city.owner,None)
+                ai.grain_outlooks.pop(city.owner,None)
+                outlook=ai.grain_outlook(city.owner)
         if outlook[0] is not None and not ai.military_budget:
             if has_domestic and city.owner not in relief_done:
                 prioritize_grain(campaign, state, city.owner, outlook)

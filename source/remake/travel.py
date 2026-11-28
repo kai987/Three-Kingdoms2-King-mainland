@@ -984,7 +984,10 @@ class TravelCampaign:
             if old['mode'] in ('river','sea') and (len(legs)!=1 or legs[0]['mode']!=old['mode']):
                 raise ValueError('March history direct water mode')
             if quote!=self._quote(path,legs):raise ValueError('March history quote')
-            validate(old['supply'],quote,old['departure_turn'],state.turn,game=self,version=logistics_rules.version(state))
+            if 'road_start' in old['supply']:
+                raise ValueError('March cannot start inside a road')
+            validate(old['supply'],quote,old['departure_turn'],state.turn,game=self,version=logistics_rules.version(state),
+                     allow_road=state.extension.get('route_safety_mode')=='full')
             validate_departures(old['supply'],quote,returning=index>0 or 'battle_return' in row,game=self)
             if (old['supply']['closed_tick']!=(following['departure_turn']-1)*10
                     or current_city(old)!=following['journey_source']
@@ -1192,7 +1195,10 @@ class TravelCampaign:
                 if ident not in ids and state.officers[ident].alive:
                     raise ValueError('live manifest officer omitted')
             from .march_supply import validate as validate_supply,validate_departures
-            validate_supply(row['supply'],quote,row['departure_turn'],state.turn,game=self,version=logistics_rules.version(state))
+            if 'road_start' in row['supply']:
+                raise ValueError('March cannot start inside a road')
+            validate_supply(row['supply'],quote,row['departure_turn'],state.turn,game=self,version=logistics_rules.version(state),
+                            allow_road=state.extension.get('route_safety_mode')=='full')
             validate_departures(row['supply'],quote,returning=bool(row['history']) or row['status']=='returning',game=self)
             if (row['supply']['troops'] != sum(manifest.values())
                     or row['supply']['officers'] != len(manifest) or row['supply']['reserves']

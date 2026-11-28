@@ -1117,6 +1117,17 @@
         "save"
       ]
     },
+    "tests/test_remake_transport_safety.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save",
+        "map"
+      ],
+      "scenario_ids": [
+        "mainland208-10"
+      ]
+    },
     "tests/test_remake_transshipment.py": {
       "tier": "related",
       "groups": [

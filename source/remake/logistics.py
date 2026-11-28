@@ -39,7 +39,7 @@ _REASONS.add('route_capacity')
 _REASONS.update({'army_missing','army_changed','rendezvous_wait','rendezvous_missed',
                  'delivered','escort_return','retreat','army_supplied','unsafe_return',
                  'rendezvous_expired','rendezvous_replanned'})
-_CARGO_KINDS = {'weather','rations','starvation','delivered','army_supply','convoy_supply','bag_return'}
+_CARGO_KINDS = {'weather','rations','starvation','delivered','army_supply','convoy_supply','bag_return','road_supply'}
 _WAYPOINT_UNLOAD = 'waypoint_unload'
 LOSS_FIELD = 'cargo_loss_remainder'
 RECEIPT_FIELDS = {'cargo_dispatched','cargo_received','cargo_rations','cargo_route_loss',
@@ -130,7 +130,7 @@ def _cargo_change(row, kind, new_cargo, day, reference=None):
                               kind_of_change=kind,before=before.copy(),after=new_cargo.copy(),reference=reference)
 
 
-def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, parts=None, weather_parts=None):
+def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, parts=None, weather_parts=None, road_motion=None):
     from .march_supply import advance_unit,current_city
     from . import winter_travel, winter_weather
     if winter_weather.detailed():
@@ -170,13 +170,14 @@ def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, p
         from . import convoy_relief
         if convoy_relief.hold(state,row,absolute_tick):
             unit=dict(row,hold=True)
-    if row['journeys'][-1]['supply'].get('retreat_requested') and current_city(row['journeys'][-1]) is not None:
+    if row['journeys'][-1]['supply'].get('retreat_requested') and current_city(row['journeys'][-1]) is not None and road_motion is None:
         unit=dict(row,hold=True)
         row['journeys'][-1]['supply']['waiting']=True
     spent=advance_unit(game,state,unit,row['journeys'][-1],through_turn,
                         unit_kind='convoy',cargo=cargo,on_cargo_change=changed,
                         on_cargo_day=apply_loss if LOSS_FIELD in row else None,
-                        absolute_tick=absolute_tick,parts=parts,self_funded=managed or 'convoy_relief' in row,weather_parts=weather_parts)
+                        absolute_tick=absolute_tick,parts=parts,self_funded=managed or 'convoy_relief' in row or 'road_relief' in row,
+                        weather_parts=weather_parts,road_motion=road_motion)
     journey=row['journeys'][-1]
     if 'regional' in row:
         from . import regional_market
@@ -941,7 +942,7 @@ def _journey(game, state, source, target, mode, quote, ids, reserves, *, from_ca
 
 def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planner=None, donor_budget=None, allocation=None,
              convoy_relief_quote=None, regional_order=None, strategic_order=None, strategic_path=None,
-             strategic_floor=None, transshipment_quote=None, coordination_offer=None):
+             strategic_floor=None, transshipment_quote=None, coordination_offer=None, road_order=None):
     from . import transport_emergency, transshipment
     if (not isinstance(payload, dict) or set(payload) - {'source', 'target', 'officers', 'cargo', 'route_mode','target_march','target_convoy'}
             or not isinstance(payload.get('source'), str) or not isinstance(payload.get('target'), str)
@@ -961,7 +962,8 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     army=_army(state,target_march,owner) if target_march is not None else None
     if target_march is not None and army is None:
         raise GameError('请选择仍在本方行军队列中的部队。')
-    if owner == 'neutral' or source.owner != owner or target.owner != owner or source.id == target.id and army is None:
+    if (owner == 'neutral' or source.owner != owner or target.owner != owner and road_order is None
+            or source.id == target.id and army is None):
         raise GameError('运输起点与目的地必须是不同的本方城池。')
     if state.phase not in {'city', 'ai'}:
         raise GameError('本城当前不能派出运输队。')
@@ -1024,7 +1026,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
         selected=_meeting_quote(game,state,source,army,policy)
         if selected is None or selected[0]!=target.id:
             raise GameError('部队已移动，请重新选择实际会合城池。')
-    quote = transshipment_quote['quote'] if transshipment_quote is not None else special['quote'] if special else relief['quote'] if relief else (game._quote([source.id],[]) if source.id==target.id else
+    quote = road_order['out'] if road_order is not None else transshipment_quote['quote'] if transshipment_quote is not None else special['quote'] if special else relief['quote'] if relief else (game._quote([source.id],[]) if source.id==target.id else
              _safe_path(game,state,source.id,target.id,owner,mode,policy,
                         officers=ids,cargo=cargo['grain'],reserves=cargo['reserves']))
     if quote is None or _dangerous(quote, policy) or not safe_capacity_route(game,state,quote):
@@ -1047,12 +1049,12 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     if (cargo['grain']>policy_grain or any(cargo[field]>policy['max_'+field] for field in ('gold','reserves'))
             or len(ids)>policy['max_officers']):
         raise GameError('运输队超过本城的单次运输上限。')
-    checked_fields = {'grain'} if army is not None or rescue is not None or emergency_grain is not None else _CITY_FIELDS
+    checked_fields = {'grain'} if army is not None or rescue is not None or road_order is not None or emergency_grain is not None else _CITY_FIELDS
     if any(getattr(source, field) - cargo[field] < policy['reserve_' + field] for field in checked_fields):
         raise GameError('运输后未达到本城保留物资数量。')
-    grain = (transshipment_quote['rations'] if transshipment_quote is not None else special['rations'] if special else relief['cost_grain'] if relief else _rations(game, state, quote, ids, cargo)
+    grain = (road_order['rations'] if road_order is not None else transshipment_quote['rations'] if transshipment_quote is not None else special['rations'] if special else relief['cost_grain'] if relief else _rations(game, state, quote, ids, cargo)
              if emergency_grain is None else emergency_grain)
-    if (emergency_grain is None and special is None and relief is None
+    if (road_order is None and emergency_grain is None and special is None and relief is None
             and transshipment_quote is None
             and (physical_enabled or army is None and rescue is None and
                  (winter_weather.corrected(state,winter_weather.TRANSPORT) or transport_emergency.stage(state)))):
@@ -1063,7 +1065,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
     if physical_enabled and profile['physical_capacity'] is not None and cargo['grain']+grain>profile['physical_capacity']:
         raise GameError('貨糧與獨立口糧超過實際路線的裝載容量。')
     if ((transport_capacity.enabled(state) or transshipment_quote is not None) and army is None and rescue is None
-            and cargo['grain']>LIMIT-target.grain-_inbound(state,target.id)['grain']):
+            and road_order is None and cargo['grain']>LIMIT-target.grain-_inbound(state,target.id)['grain']):
         raise GameError('目的城不足以接收本次貨糧。')
     if source.grain - cargo['grain'] - grain < policy['reserve_grain']:
         raise GameError('运输队粮食不足，或低于本城保留量。')
@@ -1081,7 +1083,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
             and cargo['grain']+grain > transport_capacity.current_grain(state,source)-policy['reserve_grain']):
         raise GameError(transshipment.BLOCKED)
     if strategic_granary.enabled(state):
-        priority = (army is not None or rescue is not None
+        priority = (army is not None or rescue is not None or road_order is not None
                     or emergency_grain is not None and strategic_order is None and regional_order is None)
         if priority:
             strategic_granary.spending(state,source,cargo['grain']+grain,'military_or_urgent')
@@ -1147,7 +1149,8 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
             estimated_net=projected_grain(game,quote,cargo['grain'],state=state),
             command_books=command_books.cost('dispatch_transport'),
             purpose='transshipment' if transshipment_quote is not None else 'strategic' if strategic_order is not None else 'regional' if regional_order is not None else
-                    'army' if army is not None else 'convoy_relief' if rescue is not None else 'ordinary')
+                    'army' if army is not None else 'convoy_relief' if rescue is not None else
+                    'road_relief' if road_order is not None else 'ordinary')
     return row
 
 
@@ -1595,6 +1598,9 @@ def _dock(game, state, row, target, *, surrender=False, terminal_tick=None):
         from . import treasures
         treasures.credit(state,target.id,row['cargo']['treasure'])
     _pool(state)['receipts']['city:' + target.id] = state.turn + RULES['receipt_turns']
+    if state.extension.get('route_safety_mode')=='full':
+        from . import route_safety
+        route_safety.docked(state,row,target.id,terminal_tick if terminal_tick is not None else (state.turn-1)*10)
     _event(game,state,'transport_returned',row,reason='returned')
     return True
 
@@ -1749,7 +1755,7 @@ def rendezvous(game, state, *, tick=None):
         convoy_relief.rendezvous(game,state,tick)
 
 
-def _begin_journey(game,state,row,here,target,mode,quote,*,status,reason,prepaid=None):
+def _begin_journey(game,state,row,here,target,mode,quote,*,status,reason,prepaid=None,road_start=0):
     from .march_supply import close,receive
     if len(row['journeys'])>=RULES['max_journeys']:
         row.update(status='waiting',reason='journey_limit')
@@ -1778,6 +1784,15 @@ def _begin_journey(game,state,row,here,target,mode,quote,*,status,reason,prepaid
             (state.turn-1)*10,dict(journey=len(row['journeys'])-1))
     close(previous['supply'],state.turn)
     journey=_journey(game,state,here,target,mode,quote,row['officers'],row['cargo']['reserves'],initial_grain=0,previous=previous['supply'])
+    if road_start:
+        supply=journey['supply']
+        supply['road_start']=road_start
+        supply['route_days']=road_start//winter_travel.QUANTA
+        if 'winter' in supply:
+            supply['winter']['work']=road_start
+            winter_travel.set_eta(game,state,journey)
+        else:
+            journey['arrival_turn']=state.turn+logistics_rules.ceil_div(quote['days']-supply['route_days'],10)
     row['journeys'].append(journey)
     row.update(status=status,target=target,reason=reason)
     if safe_execution(state) and status=='returning':
@@ -1940,10 +1955,12 @@ def _return(game, state, row, reason):
 
 def resolve_supply_retreats(game,state):
     from .march_supply import current_city
-    from . import transport_emergency
+    from . import route_safety, transport_emergency
     emergency = transport_emergency.stage(state)
     review = None
     for row in list(_pool(state)['convoys']):
+        if route_safety.managed(state,row):
+            continue
         journey=row['journeys'][-1]
         book=journey['supply']
         here=current_city(journey)
@@ -2011,9 +2028,12 @@ def process_arrivals(game, state):
     from .march_supply import process_march_supply
     process_march_supply(game,state)
     synchronize(game, state)
-    from . import transport_emergency
+    from . import route_safety, transport_emergency
+    route_safety.settle(game,state)
     review = None
     for row in sorted(list(_pool(state)['convoys']), key=lambda x: (x['journeys'][-1]['arrival_turn'], x['id'])):
+        if route_safety.managed(state,row):
+            continue
         journey = row['journeys'][-1]
         if 'convoy_relief' in row and row.get('return_leg')!=len(row['journeys'])-1:
             from . import convoy_relief
@@ -2129,7 +2149,8 @@ def _daily_cargo_rates(game,row):
         for leg in quote['routes']:
             node+=leg['days']
             boundaries.add(node)
-        progress=0
+        from .winter_travel import QUANTA
+        progress=journey['supply'].get('road_start',0)//QUANTA
         tick=journey['supply']['start_tick']
         for period in journey['supply']['periods']:
             for meal in period['days']:
@@ -2222,6 +2243,14 @@ def _validate_cargo(row,state,game):
             if set(reference)!={'city'} or reference['city'] not in state.cities or any(after.values()):
                 raise ValueError('Logistics unloading reference')
             for field in _CARGO_FIELDS:delivered[field]+=cargo[field]
+        elif kind=='road_supply':
+            amount=cargo['grain']-after['grain']
+            if ('road_relief' not in row or set(reference)!={'mission','road','kind','target'}
+                    or reference['mission']!=row['road_relief'] or reference['kind'] not in ('convoy','march')
+                    or type(reference['target']) is not int or amount<=0 or after!=dict(cargo,grain=cargo['grain']-amount)
+                    or reference['road']!=row['journeys'][0]['quote']['routes'][0]['id']):
+                raise ValueError('Logistics road delivery')
+            delivered['grain']+=amount
         elif kind==_WAYPOINT_UNLOAD:
             index=reference.get('journey')
             amount=cargo['grain']-after['grain']
@@ -2320,7 +2349,7 @@ def validate(game, state):
     row_fields=_ROW_FIELDS | {LOSS_FIELD} if weighted else _ROW_FIELDS
     from . import transport_emergency
     for row in pool['convoys']:
-        if (not isinstance(row, dict) or set(row)-{'relief','return_leg','original_eta','emergency','convoy_relief','regional','strategic'} != row_fields
+        if (not isinstance(row, dict) or set(row)-{'relief','return_leg','original_eta','emergency','convoy_relief','regional','strategic','road_relief'} != row_fields
                 or not _int(row['id'], 1, pool['next_id'] - 1)
                 or weighted and not _int(row[LOSS_FIELD],0,logistics_rules.LOSS_SCALE-1)
                 or row['id'] in seen or row['owner'] not in game.catalog.factions
@@ -2328,6 +2357,9 @@ def validate(game, state):
                 or row['status'] not in {'outbound', 'returning', 'waiting'} or row['reason'] not in _REASONS
                 or not _int(row['morale'], 0, 100) or not _int(row['checked_turn'], 0, state.turn)):
             raise ValueError('Logistics convoy identity')
+        if 'road_relief' in row and (state.extension.get('route_safety_mode')!='full' or
+                                   not _int(row['road_relief'],1,1000000)):
+            raise ValueError('Road relief convoy reference')
         if 'relief' in row:
             from . import army_relief
             if state.extension.get(logistics_strategy.FIELD)not in logistics_strategy.VERSIONS_WITH_RELIEF:
@@ -2404,7 +2436,6 @@ def validate(game, state):
             if index==len(journeys)-1:
                 expected_eta=(journey['supply']['clock_tick']+quote['days']-journey['supply']['route_days']+9)//10+1
                 if 'winter' in journey['supply']:
-                    from . import winter_travel
                     expected_eta=winter_travel.eta_turn(game,state,journey,state.turn)
                 if journey['arrival_turn']!=expected_eta and not (journey['supply']['clock_tick']==journey['supply']['start_tick']
                         and journey['arrival_turn']==journey['departure_turn']+quote['turns']):
@@ -2436,9 +2467,18 @@ def validate(game, state):
                         or index>0 and load['policy_grain'] is not None):
                     raise ValueError('Logistics physical load')
             from .march_supply import validate as validate_supply,validate_departures
-            validate_supply(journey['supply'],quote,journey['departure_turn'],state.turn,game=game,version=logistics_rules.version(state))
-            validate_departures(journey['supply'],quote,returning=index>0,game=game)
+            validate_supply(journey['supply'],quote,journey['departure_turn'],state.turn,game=game,
+                            version=logistics_rules.version(state),allow_road=state.extension.get('route_safety_mode')=='full')
             supply = journey['supply']
+            validate_departures(supply,quote,returning=index>0,game=game)
+            if 'road_start' in supply:
+                previous = journeys[index-1] if index else None
+                if ('road_relief' not in row or index!=1 or len(quote['routes'])!=1
+                        or previous['quote']['path']!=quote['path'][::-1]
+                        or previous['quote']['routes'][0]['id']!=quote['routes'][0]['id']
+                        or previous['quote']['days']!=quote['days']
+                        or winter_travel.work(previous['supply'])+supply['road_start']!=quote['days']*winter_travel.QUANTA):
+                    raise ValueError('Logistics road reversal must preserve its physical position')
             manifest=journey['departure_troops']
             if (not isinstance(manifest,dict) or not set(manifest)<={str(i) for i in row['original_officers']}
                     or any(not _int(n,0,OFFICER_TROOP_CAP) for n in manifest.values())

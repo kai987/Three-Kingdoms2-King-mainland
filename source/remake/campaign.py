@@ -21,7 +21,7 @@ from . import civil_staff, domestic, logistics, presentation, treasures, facilit
 from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
-from . import granary_planning, market_pricing, regional_market, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
+from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
 from . import transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
@@ -453,6 +453,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                 'southern_mission': southern_mission.view(self, state),
                                 'domestic':domestic.view(self,state),
                                 'logistics':logistics.view(self,state,travel_quotes=travel.get('travel_quotes',{})),
+                                **({'route_safety':route_safety.view(self,state,state.player)}
+                                   if state and route_safety.can_review(state) else {}),
                                 'treasury':treasures.view(self,state),
                                 'facilities':facilities.view(self,state),
                                 **({'strategic_granary':granary_planning.view(self,state)}
@@ -547,6 +549,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if transport_coordination.FIELD in payload or transport_coordination.OPTIONS in payload:
                         transport_coordination.initialize(candidate,payload.get(transport_coordination.FIELD,0),
                                                           payload.get(transport_coordination.OPTIONS))
+                    if route_safety.FIELD in payload or route_safety.MODE in payload:
+                        route_safety.configure(candidate,payload.get(route_safety.FIELD),payload.get(route_safety.MODE))
                     if transshipment.FIELD in payload:
                         transshipment.initialize(candidate,payload[transshipment.FIELD])
                     if campaign_id is not None:
@@ -577,6 +581,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                'staff_recruit': self._staff_recruit, 'choose_successor': self._choose_successor,
                                'set_domestic':self._set_domestic,'set_logistics':self._set_logistics,
                                'dispatch_transport':self._dispatch_transport,
+                               route_safety.ORDER:lambda state,payload:route_safety.execute(self,state,payload,state.player),
+                               'road_safety_exit':lambda state,payload:route_safety.execute_exit(self,state,payload,state.player),
                                strategic_granary.COMMAND:lambda state,payload:strategic_granary.execute(self,state,payload,state.player),
                                transshipment.COMMAND:lambda state,payload:transshipment.execute(self,state,payload,state.player),
                                regional_market.COMMAND:lambda state,payload:regional_market.execute(self,state,payload,state.player),
@@ -627,6 +633,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 strategic_granary.synchronize(candidate)
                 transshipment.synchronize(self,candidate,settle_demand=kind != 'new' and candidate.turn != self.state.turn)
                 occupation_budget.prune(candidate)
+                route_safety.reconcile(self,candidate)
                 self.validate(candidate)
                 if candidate.phase == 'result':
                     from . import battle_experience
@@ -923,6 +930,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         self._prune_marches(state)
         self._resolve_supply_retreats(state)
         logistics.synchronize(self,state)
+        if route_safety.can_review(state):
+            route_safety.settle(self,state)
+            route_safety.review_returns(self,state)
         logistics.resolve_supply_retreats(self,state)
         regional_market.maintain(state)
         for city in state.cities.values():
@@ -1057,6 +1067,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     or not winter_climate.enabled(state)):
                 raise ValueError('Winter forecast version')
         transport_emergency.validate_version(state)
+        route_safety.validate(state)
         grain_market.validate(state)
         market_pricing.validate(state)
         command_books.validate(self, state)

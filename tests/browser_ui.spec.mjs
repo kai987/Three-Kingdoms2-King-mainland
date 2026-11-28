@@ -3804,3 +3804,56 @@ test('original development commands keep pure quotes, real costs and portable sa
  expect(errors.get(page)).toEqual([]);
  await historyScreenshot(page,testInfo,'development-ledger-and-city-controls',{fullPage:false});
 });
+
+test('road relief is opt-in and settles a real aid delivery and return',async({page},testInfo)=>{
+ const touch=testInfo.project.name==='touch-chromium';
+ await opening(page);
+ await expect(page.locator('#road-safety-option')).toHaveValue('off');
+ const fixture=execFileSync(process.env.PYTHON||'python3',['-B','-c',`
+import json, sys
+sys.path[:0]=['source','tests']
+from test_remake_transport_safety import start
+game, target=start('convoy',weather=23)
+print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
+`],{cwd:new URL('../',import.meta.url),maxBuffer:32*1024*1024,timeout:30_000});
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'road-relief.tk2.json',mimeType:'application/json',buffer:fixture});
+ await waitIdle(page);await tacticalDismiss(page);
+ const entry=page.locator('#open-road-safety');
+ const panel=page.locator('[data-road-safety]');
+ const activate=async target=>{
+  await target.scrollIntoViewIfNeeded();
+  if(touch)await target.tap();else await target.click();
+ };
+ await activate(entry);await expect(panel).toBeVisible();
+ await page.locator('#dialog-language').selectOption(touch?'ja':'zh-Hant');
+ await expect(panel.locator('[data-road-offer]').first()).toContainText(
+  touch?'道路の中間地点で合流':'在道路中點會合',{useInnerText:true});
+ const before=await tacticalSave(page);
+ await activate(panel.locator('[data-road-relief]').first());
+ await expect(panel.locator('[data-road-mission]')).toContainText(touch?'合流地点へ移動中':'前往會合點',{useInnerText:true});
+ const sent=await tacticalSave(page);
+ const duty=sent.state.extension.route_safety.missions['1'];
+ expect(duty.created).toBe((sent.state.turn-1)*10);
+ expect(duty.received).toBe(0);
+ const donorBefore=before.state.cities[duty.source].grain;
+ expect(sent.state.cities[duty.source].grain).toBeLessThan(donorBefore);
+ await historyScreenshot(page,testInfo,'road-relief-dispatched');
+ await activate(page.locator('#dialog [data-cancel]'));
+ await tacticalDismiss(page);
+ for(let step=0;step<12;step++){
+  const state=await tacticalSave(page);
+  if(state.state.extension.route_safety.history.some(task=>task.id===duty.id))break;
+  const next={city:'end-turn',ai:'run-ai',arrivals:'process-arrivals'}[state.state.phase];
+  expect(next).toBeTruthy();
+  await activate(page.locator('#'+next));await waitIdle(page);await tacticalDismiss(page);
+ }
+ await activate(entry);
+ await expect(panel.locator('[data-road-received]')).toHaveText(/^[1-9]\d*$/);
+ await expect(panel.locator('[data-road-mission]')).toContainText(touch?'救援隊が帰還':'援糧隊已返抵',{useInnerText:true});
+ const final=await tacticalSave(page);
+ expect(final.state.extension.route_safety.history[0].returned.city).toBe(duty.source);
+ expect(final.state.extension.route_safety.history[0].reusable_turn).toBeGreaterThan(0);
+ await historyScreenshot(page,testInfo,'road-relief-returned');
+ expect(errors.get(page)).toEqual([]);
+});

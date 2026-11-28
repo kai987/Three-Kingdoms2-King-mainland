@@ -31,7 +31,7 @@
   if(kind==='transshipment_order'){
    const amount=view?.catalog?.transshipment?.order_costs?.[options.action];return integer(amount)?amount:null;
   }
-  const value=data(view)?.costs?.[kind];if(!integer(value))return null;
+  const value=data(view)?.costs?.[kind==='dispatch_road_relief'?'dispatch_transport':kind];if(!integer(value))return null;
   if(kind==='allocate'&&!allocationSupported(view))return null;
   const flow=kind==='allocate'?activeAllocation(view,options.city,options.owner):null;
   return flow&&typeof options.flow==='string'&&options.flow===flow.id?0:value;
