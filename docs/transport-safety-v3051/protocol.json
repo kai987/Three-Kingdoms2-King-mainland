@@ -1,0 +1,194 @@
+{
+  "product": "V3.0.5.1",
+  "legacy_version": 305,
+  "experiment_version": 3051,
+  "development_source": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+  "stable_source": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "reference_archive": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+  "fetched_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "classifications": {
+    "decision": "business, 3051 safety and full only",
+    "dispatch_cooldown": "existing logistics receipts shared unchanged unless traced defect",
+    "observations": "read-only callbacks in committed commands",
+    "ui": "derived current eligibility and physical/receiving date",
+    "replay": "proof through real command transaction"
+  },
+  "actions": {
+    "bound": "Use current node and original unit, no invented movement or funds. At most three explored actions per prefix and one candidate policy.",
+    "candidate": "At an owned receiving node away from origin, retain custody of undelivered cargo by selecting an unthreatened, weather-legal existing route home funded from the ration bag, provided local protected requirements are covered. Otherwise use the ordinary lawful reception or evacuation. At a node that cannot receive, preserve funded alternatives. Prefer the existing return journey when the same route is still legal. Fallback remains emergency 222 if V305 has no action.",
+    "choices": {
+      "shu": [
+        "legacy_local",
+        "candidate_home"
+      ],
+      "chibi": [
+        "legacy_nearest",
+        "funded_home"
+      ]
+    },
+    "decision_point": "Hook the genuine review call during the original observe_turn, preserving command boundary. For the diagnostic contrast only, select one already evaluated executable option at that entry. Subsequent progress uses the ordinary unchanged policy.",
+    "followup_turns": 12
+  },
+  "entries": [
+    {
+      "scenario": "263-05",
+      "ai": 211,
+      "id": 3,
+      "officer": 923,
+      "owner": "shu",
+      "tick": 50,
+      "sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49"
+    },
+    {
+      "scenario": "208-10",
+      "ai": 211,
+      "id": 2,
+      "officer": 769,
+      "owner": "wei",
+      "tick": 120,
+      "sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1"
+    },
+    {
+      "scenario": "208-10",
+      "ai": 212,
+      "id": 2,
+      "officer": 769,
+      "owner": "wei",
+      "tick": 70,
+      "sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7"
+    }
+  ],
+  "controlled": {
+    "convoy": {
+      "officer": 580,
+      "opening": "e40910213625091a8382cacfbdbb9479627bdd811d197eb374c3fcfb4ac8f138",
+      "terminal": "2ffb6acfde49f73105facf3cf6929f80f74b841d4b35b8c1c4059e58e09e4bf3",
+      "cooldown_turn": 8,
+      "target": "shanyin"
+    },
+    "march": {
+      "officer": 291,
+      "opening": "d0ec703f970251b4f6385ba8ff3412378e0c0d727443969c2e1748a646030dc1",
+      "terminal": "79cf532efaa45e2d27819f9a178eb076908e96d23544c1d54d2be7266225d61b",
+      "cooldown_turn": 6,
+      "target": "poyang"
+    },
+    "limit": "Advance by normal commands to the recorded release turn; at most three further turns to dispatch and one further turn of movement. No clock, receipt, personnel, faction or stock edits. New legitimate dispatch carries 15 grain with existing paid own-bag budget. If target unavailable, choose the first legal one-leg friendly alternative ordered by days then city id. Test rejection one turn early and pair precise save/load boundaries. In the observer-only tail, use the real AI decision entry as fallback for a single controlled legal choice."
+  },
+  "natural": {
+    "arm_versions": {
+      "B0": "off",
+      "B1": "3051 safety",
+      "B2": "3051 full"
+    },
+    "cases": [
+      [
+        "184-02",
+        2026,
+        211
+      ],
+      [
+        "207-09",
+        2034,
+        211
+      ],
+      [
+        "208-10",
+        2026,
+        211
+      ],
+      [
+        "208-10",
+        2026,
+        212
+      ],
+      [
+        "263-05",
+        2026,
+        211
+      ]
+    ],
+    "turns": 72,
+    "planned_new": 10,
+    "reuse": 5,
+    "windows": "Same original options, inputs and seeds as V305. Ordinary existing cooldown and shared settlement are unchanged; require exact off preflight against 5061e80e. If off isolation is violated, fix it and rerun all five off equivalence arms.",
+    "comparisons": [
+      "B1-B0",
+      "B2-B1",
+      "B2-B0",
+      "B1-oldB1",
+      "B2-oldB2"
+    ],
+    "recovery": {
+      "chibi211": [
+        "city_food_missing",
+        "march_food_missing",
+        "march_hunger_days",
+        "march_hunger_losses",
+        "unresolved_grain",
+        "small_faction_survival_rate"
+      ],
+      "chibi212": [
+        "shortage_city_turns",
+        "city_food_missing",
+        "march_food_missing",
+        "march_hunger_days",
+        "march_hunger_losses",
+        "unresolved_grain",
+        "small_faction_survival_rate"
+      ],
+      "weimieshu211": [
+        "shortage_city_turns",
+        "city_food_missing",
+        "unresolved_grain"
+      ]
+    }
+  },
+  "inherited": "docs/transport-safety-v305/protocol.json binds unchanged catalog, five fixed states (89 intended, 23 slots), three historical checkpoints and dates, same macro options and strict economic thresholds. Reverify exact SHA-256 against the reference archive.",
+  "evidence": {
+    "observer": "Off/on compare each committed state and RNG plus selected actions/postings. Keep legacy road_open as active mission count. Serialize demand, receiver, mission and personnel as separate dimensions. Current obligation remains open through real return/cooldown, never infer delivery from disappearance.",
+    "source": "Reference ZIP and each read member verified. New raw runs retain original command boundary, identity.json, before/after immutable compact saves, exact commands and transaction logs. Independent v305 verifier plus updated diagnostics and occupancy reconciliation. Unavailable checks remain blocked.",
+    "expiry": "Keep first deadline (30 days), at most 2 attempts, no automatic reopening; deadline at/before final tick is mature. Quote previews excluded from transaction evidence. Actor and unit lifecycle keyed by owner + type + ID; collect only branch from actual predecision state."
+  },
+  "performance": {
+    "machine": "Apple M1 Pro ARM64, native Rust, current host reported with exact build",
+    "repeats": 10,
+    "warmup_turns": 1,
+    "turns_per_probe": 3,
+    "probes": [
+      "north-snow",
+      "chibi-late",
+      "legal_dispatch",
+      "rejected_candidates",
+      "shared_resource",
+      "changed_same_turn",
+      "routine",
+      "safety_jiameng",
+      "safety_guangling",
+      "reuse_escort"
+    ],
+    "order": "rotate options per repeat; same machine, isolated process, no other large local workload",
+    "statistic": "P50, nearest-rank P95 and max CPU/Wall, peak RSS; serialize separately",
+    "absolute_cpu": {
+      "fixed": 3,
+      "active": 10
+    },
+    "rss_mib": 512,
+    "p95_warning_percent": 30,
+    "mean_warning_percent": 30
+  },
+  "gates": {
+    "G0": "Commit before outcome experiments",
+    "G1": "Mechanism, exact rule and compatibility, local checks and full GitHub verification without publishing",
+    "G2": "Original cases, no disruption, complete transactional raw receipts",
+    "G3": "Scoped matched trials, independent recomputation, economic and performance separate",
+    "G4": "not_run",
+    "G5": "not_run"
+  },
+  "publication": {
+    "commit": true,
+    "push": true,
+    "ci_verification": true,
+    "release": false
+  }
+}
