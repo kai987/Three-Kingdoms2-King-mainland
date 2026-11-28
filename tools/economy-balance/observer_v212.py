@@ -90,20 +90,29 @@ class Episode:
     blockers: Counter = field(default_factory=Counter)
     planned: bool = False
     lost: int = 0
+    observer: object = None
 
     @property
     def remaining(self):
         return self.original_need+self.additional_need-sum(r['credited'] for r in self.supply)
 
-    def update(self, required, deadline, *, revised=False):
+    def update(self, required, deadline, *, revised=False, tick=None):
         # Repeated forecasts are the unfilled balance of one episode. A larger
         # real balance increases the requirement once, independent of quote fan-out.
-        self.additional_need+=max(0, required-self.remaining)
+        additional=max(0,required-self.remaining)
+        changed=revised and self.deadline!=deadline
+        self.additional_need+=additional
         if revised:
             self.deadline=deadline
+        if self.observer and (additional or changed):
+            self.observer('military_request_updated',self,tick,required=required,
+                          additional=additional,deadline=self.deadline)
 
     def deliver(self, grain, tick, kind, source):
         credited=min(grain,self.remaining)
+        if self.observer:
+            self.observer('military_receipt',self,tick,channel=kind,source=source,
+                          actual=grain,credited=credited)
         if credited:
             self.supply.append(dict(day=tick,kind=kind,source=source,actual=grain,credited=credited,
                                     timely=tick<=self.deadline))
@@ -142,6 +151,14 @@ class Measurements:
         self.extra=defaultdict(list)
         self.departures={}
         self.cpu_counts=Counter()
+        self.observer=None
+
+    def open_episode(self, ident, owner, tick, deadline, required):
+        self.serial[ident]+=1
+        entry=Episode(ident,owner,self.serial[ident],tick,deadline,deadline,required,observer=self.observer)
+        self.open[ident]=entry
+        if self.observer:
+            self.observer('military_request_opened',entry,tick,required=required,deadline=deadline)
 
     def attach(self, hooks):
         real=army_relief.Planner.candidates
@@ -207,10 +224,9 @@ class Measurements:
             entry=self.open.get(ident)
             fingerprint=(book['start_tick'],tuple(route['path']))
             if not entry:
-                self.serial[ident]+=1
-                self.open[ident]=Episode(ident,army['owner'],self.serial[ident],tick,deadline,deadline,need)
+                self.open_episode(ident,army['owner'],tick,deadline,need)
             elif entry.owner==army['owner']:
-                entry.update(need,deadline,revised=self.fingerprints.get(ident)!=fingerprint)
+                entry.update(need,deadline,revised=self.fingerprints.get(ident)!=fingerprint,tick=tick)
             self.fingerprints[ident]=fingerprint
         return ident,tick,len(book['refills']),book['lost']
 
@@ -243,7 +259,11 @@ class Measurements:
                 self.finish(ident,tick)
 
     def finish(self, ident,tick,**kwargs):
-        self.episodes.append(self.open.pop(ident).row(tick,**kwargs))
+        entry=self.open.pop(ident)
+        row=entry.row(tick,**kwargs)
+        self.episodes.append(row)
+        if self.observer:
+            self.observer('military_request_closed',entry,tick,status=row['terminal_status'],unmet=entry.remaining)
         self.fingerprints.pop(ident,None)
 
     def turn(self,state):
@@ -298,12 +318,11 @@ class PublishedMeasurements(Measurements):
             deadline=max(tick,need.deadline+1)
             entry=self.open.get(ident)
             if entry is None:
-                self.serial[ident]+=1
-                self.open[ident]=Episode(ident,army['owner'],self.serial[ident],tick,deadline,deadline,need.required)
+                self.open_episode(ident,army['owner'],tick,deadline,need.required)
             elif entry.owner==army['owner']:
                 # A realized unfunded meal bounds subsequent forecasts.
                 end=min(deadline,self.actual_shortages.get(ident,deadline))
-                entry.update(need.required,end,revised=True)
+                entry.update(need.required,end,revised=True,tick=tick)
         return token
 
     def after_meal(self,token,journey):
@@ -312,7 +331,12 @@ class PublishedMeasurements(Measurements):
             book=journey['supply']
             if ident in self.open and book['clock_tick']==tick and book['shortage_streak']:
                 actual=self.actual_shortages.setdefault(ident,tick)
-                self.open[ident].deadline=min(self.open[ident].deadline,actual)
+                entry=self.open[ident]
+                if actual<entry.deadline:
+                    entry.deadline=actual
+                    if entry.observer:
+                        entry.observer('military_request_updated',entry,tick,required=None,
+                                       additional=0,deadline=entry.deadline)
         return super().after_meal(token,journey)
 
     def finish(self,ident,tick,**kwargs):

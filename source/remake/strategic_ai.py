@@ -1048,6 +1048,7 @@ def run(campaign, state, payload):
                 break
     x['ai_queue'] = [];x['ai_cursor'] = 0;x['ai_attacks'] = 0
     if 'domestic' in x:
+        from . import transport_infrastructure
         from .domestic import finish_faction_turn
         owners = (sorted({city.owner for city in state.cities.values()} - {state.player,'neutral'})
                   if ai.v21 else sorted(campaign.catalog.factions))
@@ -1055,6 +1056,8 @@ def run(campaign, state, payload):
             if owner != state.player:
                 finish_faction_turn(campaign, state, owner,
                                     outlook=None if ai.coordinated_transport else ai.grain_outlook(owner))
+                if 'transport_infrastructure' in x or transport_infrastructure.is_observed():
+                    transport_infrastructure.consider_ai(campaign,state,owner)
                 if ai.adaptive:
                     ai.record_pressure(owner)
     campaign._complete_turn(state)
