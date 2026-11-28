@@ -223,7 +223,7 @@ def archive(build,prior,destination):
         shutil.copy2(build/'mechanism'/file,summary/'data'/file)
     for name in ('github-ci.json','browser-worker-performance.json'):
         source=build/name
-        if source.is_file():
+        if source.is_file() and source.stat().st_size:
             shutil.copy2(source,checks/name)
     shutil.copy2(PROTOCOL,checks/'protocol.json')
     raw=destination/'raw'
@@ -252,7 +252,9 @@ def archive(build,prior,destination):
         for name in ('v3043_verify.py','v3042_verify.py','v3043_observe.py','v3043_fixed.py',
                      'v3043_mechanism.py','v3043_performance.py','v3043_archive.py'):
             shutil.copy2(TOOLS/name,sources/name)
-        shutil.copy2(ROOT/'docs/transport-infrastructure-v3043/README.md',summary/'docs/rules.md')
+        for name in ('README','evidence'):
+            shutil.copy2(ROOT/f'docs/transport-infrastructure-v3043/{name}.md',summary/'docs'/
+                         ('rules.md' if name=='README' else 'evidence.md'))
         (destination/'README.md').write_text("""# V3.0.4.3 验收文件
 
 [实际验收报告](summary/docs/v3043-review.md) · [数据表](summary/data/) · [阶段状态](summary/checks/stage-status.json) · [分包索引](bundle-index.json)

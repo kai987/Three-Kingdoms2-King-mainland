@@ -60,7 +60,8 @@ async function sample(viewport){
   const openingHeap=await inspect('Runtime.getHeapUsage');
   const played=performance.now();
   await page.locator('#end-turn').click();
-  await page.waitForFunction(turn=>view.game.turn===turn+1,before.turn);
+  await page.locator('#run-ai').click({timeout:90_000});
+  await page.waitForFunction(turn=>view.game.turn===turn+1,before.turn,{timeout:90_000});
   await expect(page.locator('body')).not.toHaveClass(/\bbusy\b/);
   const turnMs=performance.now()-played;
   const after=await snapshot();
