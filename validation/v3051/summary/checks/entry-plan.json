@@ -1,0 +1,190 @@
+{
+  "phase": "entry",
+  "source": {
+    "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+    "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "cases": [
+    {
+      "id": "B1-263-05-2026-211-ordinary",
+      "group": "B1",
+      "scenario": "263-05",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 17,
+      "input": "raw/matrix/B1-263-05-2026-211/opening.save.json.gz",
+      "input_sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49",
+      "entry": {
+        "scenario": "263-05",
+        "ai": 211,
+        "id": 3,
+        "officer": 923,
+        "owner": "shu",
+        "tick": 50,
+        "sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49"
+      },
+      "variant": "ordinary",
+      "focus": [
+        "convoy",
+        3,
+        "shu"
+      ]
+    },
+    {
+      "id": "B1-263-05-2026-211-force_local",
+      "group": "B1",
+      "scenario": "263-05",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 17,
+      "input": "raw/matrix/B1-263-05-2026-211/opening.save.json.gz",
+      "input_sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49",
+      "entry": {
+        "scenario": "263-05",
+        "ai": 211,
+        "id": 3,
+        "officer": 923,
+        "owner": "shu",
+        "tick": 50,
+        "sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49"
+      },
+      "variant": "force_local",
+      "focus": [
+        "convoy",
+        3,
+        "shu"
+      ]
+    },
+    {
+      "id": "B1-208-10-2026-211-ordinary",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 24,
+      "input": "raw/matrix/B1-208-10-2026-211/opening.save.json.gz",
+      "input_sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 211,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 120,
+        "sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1"
+      },
+      "variant": "ordinary",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    },
+    {
+      "id": "B1-208-10-2026-211-force_home",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 24,
+      "input": "raw/matrix/B1-208-10-2026-211/opening.save.json.gz",
+      "input_sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 211,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 120,
+        "sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1"
+      },
+      "variant": "force_home",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    },
+    {
+      "id": "B1-208-10-2026-212-ordinary",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 212,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 19,
+      "input": "raw/matrix/B1-208-10-2026-212/opening.save.json.gz",
+      "input_sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 212,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 70,
+        "sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7"
+      },
+      "variant": "ordinary",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    },
+    {
+      "id": "B1-208-10-2026-212-force_home",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 212,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 19,
+      "input": "raw/matrix/B1-208-10-2026-212/opening.save.json.gz",
+      "input_sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 212,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 70,
+        "sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7"
+      },
+      "variant": "force_home",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    }
+  ]
+}

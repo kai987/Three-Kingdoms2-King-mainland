@@ -1,0 +1,82 @@
+[
+  {
+    "run": "old-tail-convoy",
+    "officer": 580,
+    "source": "wujun",
+    "target": "kuaiji",
+    "old_convoy": 2,
+    "new_convoy": 7,
+    "departure": 8,
+    "carry": 15,
+    "rations": 44,
+    "first_movement": 71,
+    "turn_end": 9,
+    "result": {
+      "unit_kind": "convoy",
+      "unit_id": 7,
+      "owner": "wu",
+      "officers": [
+        580
+      ],
+      "state": "returning",
+      "city": "kuaiji",
+      "source": "kuaiji",
+      "target": "wujun",
+      "roads": [
+        "kuaiji:wujun:land"
+      ],
+      "work": 0,
+      "clock": 80,
+      "bag": 24,
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "required_missing_days": 0,
+      "losses": 0,
+      "consumed": 0
+    }
+  },
+  {
+    "run": "old-tail-march",
+    "officer": 291,
+    "source": "xindu",
+    "target": "poyang",
+    "old_convoy": 4,
+    "new_convoy": 8,
+    "departure": 6,
+    "carry": 2995,
+    "rations": 55,
+    "first_movement": 51,
+    "turn_end": 7,
+    "result": {
+      "unit_kind": "convoy",
+      "unit_id": 8,
+      "owner": "wu",
+      "officers": [
+        291
+      ],
+      "state": "returning",
+      "city": "poyang",
+      "source": "poyang",
+      "target": "xindu",
+      "roads": [
+        "poyang:xindu:land"
+      ],
+      "work": 0,
+      "clock": 60,
+      "bag": 30,
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "required_missing_days": 0,
+      "losses": 0,
+      "consumed": 0
+    }
+  }
+]

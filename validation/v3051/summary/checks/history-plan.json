@@ -1,0 +1,190 @@
+{
+  "phase": "history",
+  "source": {
+    "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+    "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "cases": [
+    {
+      "id": "B0-3634",
+      "group": "B0",
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026,
+      "start": 715,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/raw/checkpoints/3634-same-state/danger-state-3634.save.json.gz",
+      "input_sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85",
+      "raw_window_stop": 727,
+      "turns": 12,
+      "focus": [
+        "convoy",
+        3634,
+        "liu_zhang"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B0-1860",
+      "group": "B0",
+      "scenario": "208-10",
+      "strategy": 212,
+      "seed": 2026,
+      "start": 621,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/1860.json.gz",
+      "input_sha256": "1b96cbb042a1e6c3a5f6ca9b88a3f90be58b52a35cdd054a286df14dee3e07f4",
+      "raw_window_stop": 633,
+      "turns": 18,
+      "focus": [
+        "convoy",
+        1860,
+        "liu_zhang"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B0-111",
+      "group": "B0",
+      "scenario": "263-05",
+      "strategy": 211,
+      "seed": 2026,
+      "start": 60,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/weimieshu-control/weimieshu-before-60.save.json.gz",
+      "input_sha256": "7dbdbdc2286583b30a52208ce424c8c70e102a035ed9e7c6726e5196057c8472",
+      "raw_window_stop": 67,
+      "turns": 7,
+      "focus": [
+        "march",
+        111,
+        "shu"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B1-3634",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026,
+      "start": 715,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/raw/checkpoints/3634-same-state/danger-state-3634.save.json.gz",
+      "input_sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85",
+      "raw_window_stop": 727,
+      "turns": 12,
+      "focus": [
+        "convoy",
+        3634,
+        "liu_zhang"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B1-1860",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 212,
+      "seed": 2026,
+      "start": 621,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/1860.json.gz",
+      "input_sha256": "1b96cbb042a1e6c3a5f6ca9b88a3f90be58b52a35cdd054a286df14dee3e07f4",
+      "raw_window_stop": 633,
+      "turns": 18,
+      "focus": [
+        "convoy",
+        1860,
+        "liu_zhang"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B1-111",
+      "group": "B1",
+      "scenario": "263-05",
+      "strategy": 211,
+      "seed": 2026,
+      "start": 60,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/weimieshu-control/weimieshu-before-60.save.json.gz",
+      "input_sha256": "7dbdbdc2286583b30a52208ce424c8c70e102a035ed9e7c6726e5196057c8472",
+      "raw_window_stop": 67,
+      "turns": 7,
+      "focus": [
+        "march",
+        111,
+        "shu"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B2-3634",
+      "group": "B2",
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026,
+      "start": 715,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/raw/checkpoints/3634-same-state/danger-state-3634.save.json.gz",
+      "input_sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85",
+      "raw_window_stop": 727,
+      "turns": 12,
+      "focus": [
+        "convoy",
+        3634,
+        "liu_zhang"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B2-1860",
+      "group": "B2",
+      "scenario": "208-10",
+      "strategy": 212,
+      "seed": 2026,
+      "start": 621,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/1860.json.gz",
+      "input_sha256": "1b96cbb042a1e6c3a5f6ca9b88a3f90be58b52a35cdd054a286df14dee3e07f4",
+      "raw_window_stop": 633,
+      "turns": 18,
+      "focus": [
+        "convoy",
+        1860,
+        "liu_zhang"
+      ],
+      "road_rules": 3051
+    },
+    {
+      "id": "B2-111",
+      "group": "B2",
+      "scenario": "263-05",
+      "strategy": 211,
+      "seed": 2026,
+      "start": 60,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/weimieshu-control/weimieshu-before-60.save.json.gz",
+      "input_sha256": "7dbdbdc2286583b30a52208ce424c8c70e102a035ed9e7c6726e5196057c8472",
+      "raw_window_stop": 67,
+      "turns": 7,
+      "focus": [
+        "march",
+        111,
+        "shu"
+      ],
+      "road_rules": 3051
+    }
+  ]
+}

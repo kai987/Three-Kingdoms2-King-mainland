@@ -1,0 +1,76 @@
+{
+  "source": {
+    "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+    "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "settings": {
+    "fixed": [
+      "north-snow",
+      "chibi-late"
+    ],
+    "active": [
+      "legal_dispatch",
+      "rejected_candidates",
+      "shared_resource",
+      "changed_same_turn",
+      "routine"
+    ],
+    "repeats": 10,
+    "turns_per_probe": 3,
+    "warmup_turns": 1,
+    "order": "Rotate B0/B1/B2 each repeat, isolated process per probe, no other local heavy job; real strategic AI or observer command.",
+    "statistic": "Median and nearest-rank P95, maximum; measure process CPU and wall; report archive serialization and flush separately.",
+    "backend": "Rust native, same local ARM64 Mac; browser measured separately on built Worker",
+    "baseline_reference_seconds": {
+      "north-snow": 0.557,
+      "chibi-late": 0.976,
+      "largest_prior_supply_pressure": 6.346
+    },
+    "p95_budget_seconds": {
+      "fixed": 3,
+      "active": 10
+    },
+    "peak_mib": 512,
+    "browser_case_seconds": 240,
+    "probe_p95_warning": 30,
+    "turn_mean_warning": 30,
+    "fixed_inputs": {
+      "north-snow": {
+        "file": "inputs/original-v3042/performance/north-snow.json.gz",
+        "sha256": "c0b4aab4f16744e9110e2d1a87ea2d36f31510964bbdff0d68c0a3723618639c"
+      },
+      "chibi-late": {
+        "file": "inputs/original-v3042/performance/chibi-late.json.gz",
+        "sha256": "e4512c6d59b4c927cf65f4183cfe6f1e31b6cf3ebdc928fb5ddcfb747eb3f264"
+      }
+    },
+    "active_inputs": {
+      "legal_dispatch": "208-10 / 2026 / 211, the Poyang–Xindu AI fixture with its real order.",
+      "rejected_candidates": "Same rescue receiver; preserve city grain by moving donor grain to Wujun before the test.",
+      "shared_resource": "Add a second real officer transfer on the same road. Both requests compete for the same origins and books.",
+      "changed_same_turn": "On the same opening turn issue a legal ordinary convoy before planning; keep the existing route and queue.",
+      "routine": "Unmodified 208-10 / 2026 / 211 natural opening with no marching units at the start."
+    }
+  },
+  "repeats": 10,
+  "road_rules": 3051
+}

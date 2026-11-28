@@ -1,0 +1,428 @@
+[
+  {
+    "case": {
+      "id": "B1-263-05-2026-211-ordinary",
+      "group": "B1",
+      "scenario": "263-05",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 17,
+      "input": "raw/matrix/B1-263-05-2026-211/opening.save.json.gz",
+      "input_sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49",
+      "entry": {
+        "scenario": "263-05",
+        "ai": 211,
+        "id": 3,
+        "officer": 923,
+        "owner": "shu",
+        "tick": 50,
+        "sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49"
+      },
+      "variant": "ordinary",
+      "focus": [
+        "convoy",
+        3,
+        "shu"
+      ]
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": false,
+    "completed_turns": 17,
+    "outcome": "complete",
+    "opening": "ac1ec5d81c59539e79098bd2b2b30498293fc642bc6ce60dfac48702091b0993",
+    "closing": "2f12d77bd70504b19e16eb93d83d302db0fa9b9e96670d07b2af3c8d5b1078b2",
+    "rng": {
+      "state": 3691304313,
+      "draws": 1022
+    },
+    "cpu_turns": [],
+    "flush_wall": 0,
+    "wall_including_evidence": 11.492454207967967,
+    "peak_mib": 423.1875,
+    "sha256": {
+      "command-hashes.json": "78a6a4339898392036a904de31d79d54ec1cc2cf9b95f0dad5273d1972173caf",
+      "decision.json": "2d2e20a8c9e8a26b50f3bbd45d4e3c7d2ac3a24de8cca3d6bfa13a32077e411b",
+      "opening.save.json.gz": "a14bccae0628aa13c3747050ccb12448c21d411a5d2242f55cdc00cdf5ac589e",
+      "terminal.save.json.gz": "ef75999c3030e3e91b4095ed6d53ef9ca4a1e5a1ec97e0d1d74ee75619f70fd0"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-263-05-2026-211-force_local",
+      "group": "B1",
+      "scenario": "263-05",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 17,
+      "input": "raw/matrix/B1-263-05-2026-211/opening.save.json.gz",
+      "input_sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49",
+      "entry": {
+        "scenario": "263-05",
+        "ai": 211,
+        "id": 3,
+        "officer": 923,
+        "owner": "shu",
+        "tick": 50,
+        "sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49"
+      },
+      "variant": "force_local",
+      "focus": [
+        "convoy",
+        3,
+        "shu"
+      ]
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": false,
+    "completed_turns": 17,
+    "outcome": "complete",
+    "opening": "ac1ec5d81c59539e79098bd2b2b30498293fc642bc6ce60dfac48702091b0993",
+    "closing": "049ebd1dba4553a86b8d2946f56b23aa269d043e0cf6a2d41592f6e7fea5f313",
+    "rng": {
+      "state": 1952758812,
+      "draws": 943
+    },
+    "cpu_turns": [],
+    "flush_wall": 0,
+    "wall_including_evidence": 9.8567018751055,
+    "peak_mib": 428.09375,
+    "sha256": {
+      "command-hashes.json": "9696de97f711865f6ab8c51acca5c601f61948a23d7e945000e61a49be9f175c",
+      "decision.json": "f0e1e8e40c3f6946b40930e9d237a3fe0232d539edf8dded225a44646d80c0a0",
+      "opening.save.json.gz": "a14bccae0628aa13c3747050ccb12448c21d411a5d2242f55cdc00cdf5ac589e",
+      "terminal.save.json.gz": "837d063bbbeb7911c38f0fa682b226a098643da2694bb7fc26958fa7f8804f95"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-208-10-2026-211-ordinary",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 24,
+      "input": "raw/matrix/B1-208-10-2026-211/opening.save.json.gz",
+      "input_sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 211,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 120,
+        "sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1"
+      },
+      "variant": "ordinary",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": false,
+    "completed_turns": 24,
+    "outcome": "complete",
+    "opening": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+    "closing": "030072341260bcfe928e2dae469489028f1ad25d0bebad135d18a22e5ee46c2f",
+    "rng": {
+      "state": 402621488,
+      "draws": 1293
+    },
+    "cpu_turns": [],
+    "flush_wall": 0,
+    "wall_including_evidence": 20.844831333030015,
+    "peak_mib": 236.40625,
+    "sha256": {
+      "command-hashes.json": "81d2ef23aab338a7e4b5852bb0f289ea4ddefaa801552813a70d01806eb9879a",
+      "decision.json": "a8e60f5a536b2240f5d55b6de4505471a3c2aa747b7b9839cfb70f4d6a2861d6",
+      "opening.save.json.gz": "c8bec4ef93ce9e4971e42b8323f206f0511e6f60ea7da48a5185f33e7b107aae",
+      "terminal.save.json.gz": "242207c7819abf85e97a0418c7e4acbe2de9e39c1f68a2cd21e8cbecc6234cae"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-208-10-2026-211-force_home",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 211,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 24,
+      "input": "raw/matrix/B1-208-10-2026-211/opening.save.json.gz",
+      "input_sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 211,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 120,
+        "sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1"
+      },
+      "variant": "force_home",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": false,
+    "completed_turns": 24,
+    "outcome": "complete",
+    "opening": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+    "closing": "0500d2db1d8d4d844509dcc221d98ca08f77cb102c6f91db3cc1052b122e0bd5",
+    "rng": {
+      "state": 217891584,
+      "draws": 1268
+    },
+    "cpu_turns": [],
+    "flush_wall": 0,
+    "wall_including_evidence": 22.776639082934707,
+    "peak_mib": 483.03125,
+    "sha256": {
+      "command-hashes.json": "e6f5dc92b337612f7a29d16a28ea10a741e32f9cccfbd831b45e7b51082111a5",
+      "decision.json": "669d6474e3eb96e61a164fce8d1121733065509508e41189760e504421399c71",
+      "opening.save.json.gz": "4708097dcc950bf0ca0c452e729b5554c75887942b25e419a6b4fe105ac909c0",
+      "terminal.save.json.gz": "6bd055edf75633d5dbfe247dacb333fb1211ebf5412361666f0977230d8f6be6"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-208-10-2026-212-ordinary",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 212,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 19,
+      "input": "raw/matrix/B1-208-10-2026-212/opening.save.json.gz",
+      "input_sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 212,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 70,
+        "sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7"
+      },
+      "variant": "ordinary",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": false,
+    "completed_turns": 19,
+    "outcome": "complete",
+    "opening": "3a9080d8eea3ada7066f5935731e3439cb3e52bc972d8a8d83f1763638905ec6",
+    "closing": "61975ddf9e80a0cd4a136cd8a6d91cc140988e7d8a8f72bbe92c9e6e6a596b20",
+    "rng": {
+      "state": 1000090673,
+      "draws": 728
+    },
+    "cpu_turns": [],
+    "flush_wall": 0,
+    "wall_including_evidence": 14.568093708017841,
+    "peak_mib": 476.21875,
+    "sha256": {
+      "command-hashes.json": "1a574ab6943c667bed2038f486bf079a1e3db00add0568fdc8a03ade644077f2",
+      "decision.json": "b11965ccdd94ab0ff42b5ef6b28614e77b6b926183f86461f97382c9ac93e1ed",
+      "opening.save.json.gz": "c7ba11de75d2d0556b75399de46cdfbc248781f3256a9fcfc66b48c5b6768181",
+      "terminal.save.json.gz": "6e194c739f3b3a30015be3919eaded2f23b3e698d0e099b027ec76688f67d1bf"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-208-10-2026-212-force_home",
+      "group": "B1",
+      "scenario": "208-10",
+      "strategy": 212,
+      "seed": 2026,
+      "road_rules": 3051,
+      "start": 1,
+      "turns": 19,
+      "input": "raw/matrix/B1-208-10-2026-212/opening.save.json.gz",
+      "input_sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+      "entry": {
+        "scenario": "208-10",
+        "ai": 212,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 70,
+        "sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7"
+      },
+      "variant": "force_home",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ]
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": false,
+    "completed_turns": 19,
+    "outcome": "complete",
+    "opening": "3a9080d8eea3ada7066f5935731e3439cb3e52bc972d8a8d83f1763638905ec6",
+    "closing": "6d3c50ee56df973782c5b28f865de9709bc34b184ef14a48514f5f7f9e21d7b8",
+    "rng": {
+      "state": 1000090673,
+      "draws": 728
+    },
+    "cpu_turns": [],
+    "flush_wall": 0,
+    "wall_including_evidence": 15.908024667063728,
+    "peak_mib": 305.359375,
+    "sha256": {
+      "command-hashes.json": "81c80c00718081b1954b30c99fce40d885bf4f071a7bd2ff2acdac42f85bdc53",
+      "decision.json": "b11965ccdd94ab0ff42b5ef6b28614e77b6b926183f86461f97382c9ac93e1ed",
+      "opening.save.json.gz": "0ca34865314b94efaf21137580027120cb8e1fb614640801db040ae2e375676e",
+      "terminal.save.json.gz": "6deab7bf72a29776dd2f8bbe02974b65305339982abf2cf3dfc92298f63b344a"
+    }
+  }
+]

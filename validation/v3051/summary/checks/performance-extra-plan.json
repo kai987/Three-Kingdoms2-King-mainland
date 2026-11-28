@@ -1,0 +1,140 @@
+{
+  "source": {
+    "source": "9f4ca1fc8c1a88dd7e51c081aaa7c9c2e54a8aaf",
+    "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+    "game_tree": "00029ad0d3c82c8e5eb5c6e024addc878a307c01",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "policy": {
+    "machine": "Apple M1 Pro ARM64, native Rust, current host reported with exact build",
+    "repeats": 10,
+    "warmup_turns": 1,
+    "turns_per_probe": 3,
+    "probes": [
+      "north-snow",
+      "chibi-late",
+      "legal_dispatch",
+      "rejected_candidates",
+      "shared_resource",
+      "changed_same_turn",
+      "routine",
+      "safety_jiameng",
+      "safety_guangling",
+      "reuse_escort"
+    ],
+    "order": "rotate options per repeat; same machine, isolated process, no other large local workload",
+    "statistic": "P50, nearest-rank P95 and max CPU/Wall, peak RSS; serialize separately",
+    "absolute_cpu": {
+      "fixed": 3,
+      "active": 10
+    },
+    "rss_mib": 512,
+    "p95_warning_percent": 30,
+    "mean_warning_percent": 30
+  },
+  "captures": [
+    {
+      "probe": "safety_jiameng",
+      "group": "B0",
+      "scenario": "263-05",
+      "ai": 211,
+      "first_turn": 5,
+      "input": "build/v3051/evidence/performance-extra/checkpoints/safety_jiameng-B0.save.json.gz",
+      "input_sha256": "f0151e66face318a6e422130ed913a80c543202c404466617af95a2bf2ac37a1",
+      "source_sha256": "5caaeb49a25c995b812b7aeae57dec2d583886f4c7510102b9e6113e9b1971c9",
+      "capture": "counts"
+    },
+    {
+      "probe": "safety_jiameng",
+      "group": "B1",
+      "scenario": "263-05",
+      "ai": 211,
+      "first_turn": 5,
+      "input": "build/v3051/evidence/performance-extra/checkpoints/safety_jiameng-B1.save.json.gz",
+      "input_sha256": "35ebf40b32a9b350a8ea83f7e8ce940a40f6934840b48b52e638395cf07815b6",
+      "source_sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49",
+      "capture": "counts"
+    },
+    {
+      "probe": "safety_jiameng",
+      "group": "B2",
+      "scenario": "263-05",
+      "ai": 211,
+      "first_turn": 5,
+      "input": "build/v3051/evidence/performance-extra/checkpoints/safety_jiameng-B2.save.json.gz",
+      "input_sha256": "20ab31283f7f4c1550981ed27492adb8c9b7fcf096d46e942bc0721910e7b292",
+      "source_sha256": "624f6f0d52172bb4eb1663d6099a19ababc4f818d57130cb963df17af79126c4",
+      "capture": "counts"
+    },
+    {
+      "probe": "safety_guangling",
+      "group": "B0",
+      "scenario": "208-10",
+      "ai": 212,
+      "first_turn": 7,
+      "input": "build/v3051/evidence/performance-extra/checkpoints/safety_guangling-B0.save.json.gz",
+      "input_sha256": "b5f359597f2b70783b676028d34665932779a5d9682d2af8d27619281939490d",
+      "source_sha256": "596b96ea00fedb50d1d6f0d37a451c9a46119f730a0c6c2149a82d0059a7c2e2",
+      "capture": "counts"
+    },
+    {
+      "probe": "safety_guangling",
+      "group": "B1",
+      "scenario": "208-10",
+      "ai": 212,
+      "first_turn": 7,
+      "input": "build/v3051/evidence/performance-extra/checkpoints/safety_guangling-B1.save.json.gz",
+      "input_sha256": "0919f2b696489692e6a210e9c8035880164b1a27824bab86408b2246d4a49490",
+      "source_sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+      "capture": "counts"
+    },
+    {
+      "probe": "safety_guangling",
+      "group": "B2",
+      "scenario": "208-10",
+      "ai": 212,
+      "first_turn": 7,
+      "input": "build/v3051/evidence/performance-extra/checkpoints/safety_guangling-B2.save.json.gz",
+      "input_sha256": "c6ec376bfd3c755837064ebdfb85491592bd29ca3584c48b3eca6f1cd137c309",
+      "source_sha256": "540088d57b28751618cbedc34ba1a33b204536c191990b36e412d04fe4b00e03",
+      "capture": "counts"
+    },
+    {
+      "probe": "reuse_escort",
+      "group": "basic",
+      "scenario": "208-10",
+      "ai": 211,
+      "first_turn": 6,
+      "input": "build/v3051/evidence/new-tail-rust/new-tail-march/release.save.json.gz",
+      "input_sha256": "c75de78f87f73ef23dcd806be7d1cbb7a43fb622783359ddc05c9151922ea23f",
+      "capture": "counts"
+    },
+    {
+      "probe": "reuse_escort",
+      "group": "full_observer",
+      "scenario": "208-10",
+      "ai": 211,
+      "first_turn": 6,
+      "input": "build/v3051/evidence/new-tail-rust/new-tail-march/release.save.json.gz",
+      "input_sha256": "c75de78f87f73ef23dcd806be7d1cbb7a43fb622783359ddc05c9151922ea23f",
+      "capture": "full"
+    }
+  ]
+}

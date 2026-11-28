@@ -1,0 +1,96 @@
+{
+  "B1": {
+    "city_food_missing": {
+      "stable": 12266,
+      "previous": 39160,
+      "new": 15124
+    },
+    "march_food_missing": {
+      "stable": 141668,
+      "previous": 208154,
+      "new": 211399
+    },
+    "march_hunger_losses": {
+      "stable": 61184,
+      "previous": 86812,
+      "new": 86474
+    },
+    "convoy_hunger_losses": {
+      "stable": 27,
+      "previous": 0,
+      "new": 0
+    },
+    "unresolved_grain": {
+      "stable": 197202,
+      "previous": 199671,
+      "new": 197733
+    },
+    "road_orders": {
+      "stable": 0,
+      "previous": 0,
+      "new": 0
+    },
+    "road_handoffs": {
+      "stable": 0,
+      "previous": 0,
+      "new": 0
+    },
+    "ai_sorties": {
+      "stable": 483,
+      "previous": 514,
+      "new": 514
+    },
+    "battles": {
+      "stable": 457,
+      "previous": 487,
+      "new": 485
+    }
+  },
+  "B2": {
+    "city_food_missing": {
+      "stable": 12266,
+      "previous": 39160,
+      "new": 15124
+    },
+    "march_food_missing": {
+      "stable": 141668,
+      "previous": 208154,
+      "new": 211399
+    },
+    "march_hunger_losses": {
+      "stable": 61184,
+      "previous": 86812,
+      "new": 86474
+    },
+    "convoy_hunger_losses": {
+      "stable": 27,
+      "previous": 0,
+      "new": 0
+    },
+    "unresolved_grain": {
+      "stable": 197202,
+      "previous": 199671,
+      "new": 197733
+    },
+    "road_orders": {
+      "stable": 0,
+      "previous": 0,
+      "new": 0
+    },
+    "road_handoffs": {
+      "stable": 0,
+      "previous": 0,
+      "new": 0
+    },
+    "ai_sorties": {
+      "stable": 483,
+      "previous": 514,
+      "new": 514
+    },
+    "battles": {
+      "stable": 457,
+      "previous": 487,
+      "new": 485
+    }
+  }
+}

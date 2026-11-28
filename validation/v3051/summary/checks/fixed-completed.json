@@ -1,0 +1,1717 @@
+[
+  {
+    "case": {
+      "id": "B0-chibi-long",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 393,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/chibi-long.json.gz",
+      "input_sha256": "76457d77d4e7487f96f28e88aa90ac3e7d5e857e2a95beedf3a6ce87dd2f41c9",
+      "fixture_id": "chibi-long",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "85486375c49b9704f20748ac6d0f7bdf109abbe4776b73984a9ec9a622e6729e",
+    "closing": "179d775d39092e167d99272007dac50c1a5d6541e26265bf17eb21ceb7b61d2d",
+    "rng": {
+      "state": 4239716843,
+      "draws": 47136
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302
+    },
+    "cpu_turns": [
+      {
+        "turn": 394,
+        "cpu": 1.286695,
+        "wall": 2.6436481659766287
+      },
+      {
+        "turn": 395,
+        "cpu": 1.0639889999999999,
+        "wall": 1.9827264579944313
+      },
+      {
+        "turn": 396,
+        "cpu": 1.322225,
+        "wall": 1.9581623340491205
+      },
+      {
+        "turn": 397,
+        "cpu": 1.3357929999999998,
+        "wall": 2.1408140419516712
+      },
+      {
+        "turn": 398,
+        "cpu": 1.1805240000000001,
+        "wall": 1.9012154580559582
+      },
+      {
+        "turn": 399,
+        "cpu": 1.5752799999999993,
+        "wall": 2.0613236660137773
+      },
+      {
+        "turn": 400,
+        "cpu": 1.4222420000000007,
+        "wall": 1.9411285421811044
+      },
+      {
+        "turn": 401,
+        "cpu": 2.0236730000000005,
+        "wall": 2.6659926250576973
+      },
+      {
+        "turn": 402,
+        "cpu": 4.396077,
+        "wall": 5.873527249787003
+      }
+    ],
+    "wall_including_evidence": 23.930384624982253,
+    "flush_wall": 0.03255850006826222,
+    "peak_mib": 432.6875,
+    "sha256": {
+      "command-hashes.json": "ffaf4a149bae7dc86548d9eac96fb44463b8bbb7c71796540f326b6ed216f251",
+      "events.jsonl.gz": "49a4b7ca5beb5b381e70c1661422cd63c91e52f72c5f385419cc4a66c9dea5c0",
+      "opening.save.json.gz": "f204a1ea75531977f8bae7b687ee2d9545004e055283198992db031bd62acec8",
+      "supply-episodes-weather-aware.csv": "19f6819f6abc02d7a1dea5ece8ce5cc1d95f87594117cfade2983e0a309c58b0",
+      "terminal.save.json.gz": "1eb04d2c7c57f1deea1aa466dc2b496b8cb2c7a138135261ff8cf1aeee4bd4b2"
+    }
+  },
+  {
+    "case": {
+      "id": "B0-convoy-1228",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 406,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/convoy-1228.json.gz",
+      "input_sha256": "96a1a8301dca45a1fcf946623ba2a86a9c094b5a53e057a2063824495cf2ad50",
+      "fixture_id": "convoy-1228",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "47ee11b9efddcef533d18a9b87bd320407af230f01f9101515bcd17b18403ead",
+    "closing": "0dcfec0ae16a9e7c3fd07546cd3a3d5b4bc768f489fcddcc0b5418464f8e2848",
+    "rng": {
+      "state": 1745829755,
+      "draws": 48373
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302
+    },
+    "cpu_turns": [
+      {
+        "turn": 407,
+        "cpu": 5.074997,
+        "wall": 8.920295166084543
+      },
+      {
+        "turn": 408,
+        "cpu": 4.676870000000001,
+        "wall": 6.550109083997086
+      },
+      {
+        "turn": 409,
+        "cpu": 3.7818630000000013,
+        "wall": 5.039753332966939
+      },
+      {
+        "turn": 410,
+        "cpu": 4.910836,
+        "wall": 6.449388750130311
+      },
+      {
+        "turn": 411,
+        "cpu": 5.367083999999998,
+        "wall": 7.206465041032061
+      },
+      {
+        "turn": 412,
+        "cpu": 5.861646999999998,
+        "wall": 6.714693333022296
+      },
+      {
+        "turn": 413,
+        "cpu": 6.399204000000001,
+        "wall": 7.5487352500204
+      },
+      {
+        "turn": 414,
+        "cpu": 5.261763999999999,
+        "wall": 7.182217749999836
+      },
+      {
+        "turn": 415,
+        "cpu": 5.2358759999999975,
+        "wall": 5.850883333012462
+      }
+    ],
+    "wall_including_evidence": 62.23083429085091,
+    "flush_wall": 0.032517499988898635,
+    "peak_mib": 137.359375,
+    "sha256": {
+      "command-hashes.json": "ae90dc14bb56cad53c69578a3fe84ba930bded3e061b86302d3699ae4aeafcea",
+      "events.jsonl.gz": "4649f127b5341c303fd997e76687ac182d7886492b15c0d13d93fc88bde9afb9",
+      "opening.save.json.gz": "d3b0008084ba59889fa6889a40fb921deda4a81945703461b6705b4b8573c532",
+      "supply-episodes-weather-aware.csv": "f4689ebf9dc4592645b3828db2aaf44202b1580ef7277bd1a55cf8430d7b61ac",
+      "terminal.save.json.gz": "18efa414d752a8e96dcd47c2dc00885ebd8f5c833b64167d37b149dfa18bfe17"
+    }
+  },
+  {
+    "case": {
+      "id": "B0-convoy-219",
+      "group": "B0",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 9,
+      "start": 122,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/convoy-219.json.gz",
+      "input_sha256": "b42c78f15b337fc62ad9c78d5ab73e9a5b99a5a7c89a4269b10937597667f960",
+      "fixture_id": "convoy-219",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "2bca85a4a337b404978bf86ead8bc634bdf8430696788e3cf5e1fda3f222f615",
+    "closing": "9cac0299d764f5b553038600b30b793ff65f354cb813f59b67d9cedfdb5a2f98",
+    "rng": {
+      "state": 1577644096,
+      "draws": 8457
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302
+    },
+    "cpu_turns": [
+      {
+        "turn": 123,
+        "cpu": 2.39164,
+        "wall": 4.661805999930948
+      },
+      {
+        "turn": 124,
+        "cpu": 2.2494419999999997,
+        "wall": 3.608197582885623
+      },
+      {
+        "turn": 125,
+        "cpu": 1.9547239999999997,
+        "wall": 3.0582747091539204
+      },
+      {
+        "turn": 126,
+        "cpu": 1.9670879999999995,
+        "wall": 2.650165874976665
+      },
+      {
+        "turn": 127,
+        "cpu": 2.093109,
+        "wall": 2.73856870806776
+      },
+      {
+        "turn": 128,
+        "cpu": 2.3784430000000008,
+        "wall": 3.2546512079425156
+      },
+      {
+        "turn": 129,
+        "cpu": 1.8568619999999996,
+        "wall": 2.450021875090897
+      },
+      {
+        "turn": 130,
+        "cpu": 2.7004009999999994,
+        "wall": 3.4730814578942955
+      },
+      {
+        "turn": 131,
+        "cpu": 2.4828810000000026,
+        "wall": 3.5425202078185976
+      }
+    ],
+    "wall_including_evidence": 30.15913200005889,
+    "flush_wall": 0.030621416866779327,
+    "peak_mib": 154.46875,
+    "sha256": {
+      "command-hashes.json": "1a92c419831db052461aee2783225c947c4b78e20257f8be365ce31166fe831a",
+      "events.jsonl.gz": "c48c742f3c12526e2a90fe3ff73234487fe5aea6e7ca815bc2821d5c16ce45c9",
+      "opening.save.json.gz": "c45972082ce260bda1cc9eb2fb24b98401bd07068e52202dbc2ec8aa4276b08d",
+      "supply-episodes-weather-aware.csv": "1b38743d48693b83ceec4353309778e9d36abd3c016f677485062e06f7feb9c0",
+      "terminal.save.json.gz": "cbf79d890934351a4832c04320619215a011202e070885354a756d3d7009071c"
+    }
+  },
+  {
+    "case": {
+      "id": "B0-yellow-212-winter",
+      "group": "B0",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 9,
+      "start": 33,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/yellow-212-winter.json.gz",
+      "input_sha256": "7a23d58373770c32fb021ddc25bf734e6847598ac6694192342d39edffa33a85",
+      "fixture_id": "yellow-212-winter",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "11952a1de4c971b0063a815de4c88d196fbade23ed5d75c78479415f08389365",
+    "closing": "6cbb0cf88bb917d95df03f532b8110e399e1e7a236b2e0c35726f63d458587e2",
+    "rng": {
+      "state": 1644262251,
+      "draws": 1157
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 212,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302
+    },
+    "cpu_turns": [
+      {
+        "turn": 34,
+        "cpu": 0.636704,
+        "wall": 1.4202897499781102
+      },
+      {
+        "turn": 35,
+        "cpu": 0.468842,
+        "wall": 0.8965325830504298
+      },
+      {
+        "turn": 36,
+        "cpu": 0.4484600000000003,
+        "wall": 0.8417080000508577
+      },
+      {
+        "turn": 37,
+        "cpu": 0.6593280000000004,
+        "wall": 1.2217614999972284
+      },
+      {
+        "turn": 38,
+        "cpu": 0.3617750000000002,
+        "wall": 0.5886710830964148
+      },
+      {
+        "turn": 39,
+        "cpu": 0.41344000000000003,
+        "wall": 0.710451542166993
+      },
+      {
+        "turn": 40,
+        "cpu": 0.4207749999999999,
+        "wall": 0.6300520419608802
+      },
+      {
+        "turn": 41,
+        "cpu": 0.2954699999999999,
+        "wall": 0.510626999894157
+      },
+      {
+        "turn": 42,
+        "cpu": 0.46747599999999956,
+        "wall": 0.6885218329261988
+      }
+    ],
+    "wall_including_evidence": 7.876411875011399,
+    "flush_wall": 0.012653624871745706,
+    "peak_mib": 125.46875,
+    "sha256": {
+      "command-hashes.json": "d627fc36ea84e4fa140e6bb03d834cd6058206f02d167b296993e64b68613f52",
+      "events.jsonl.gz": "610d4d68b281ddd97b1935378070e8ba9c386807a3504ba70fd9c78eb3b33b34",
+      "opening.save.json.gz": "772591ec59d1703debabe461914e841af2527a9888f179ff847bab28baaccecc",
+      "supply-episodes-weather-aware.csv": "b62a0fd01f22402410db84454dddffebb5f605f5889f46a4e640cbeac2dbec03",
+      "terminal.save.json.gz": "ca61c371ef19bcdd6d96fec5029da7f50989e1731d7ecfa4c3d378abc2f86bce"
+    }
+  },
+  {
+    "case": {
+      "id": "B0-yellow-long",
+      "group": "B0",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 401,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/yellow-long.json.gz",
+      "input_sha256": "90a26b2663246c03d7bc413c3c12bed5f8e0d19dee739f2fb3e85c3dd6a41837",
+      "fixture_id": "yellow-long",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "c042fac2ebdf60f69834e8ea23eabbca929938b3445b32c900a821ad6fa1c7f6",
+    "closing": "8e948a6917a39efb862fa8bf6c00a11072e58761a1d57f53e62989c298d37e45",
+    "rng": {
+      "state": 1906968008,
+      "draws": 33699
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302
+    },
+    "cpu_turns": [
+      {
+        "turn": 402,
+        "cpu": 4.175958,
+        "wall": 6.08652358292602
+      },
+      {
+        "turn": 403,
+        "cpu": 4.354700000000001,
+        "wall": 5.826171915978193
+      },
+      {
+        "turn": 404,
+        "cpu": 4.192812999999999,
+        "wall": 5.369261041050777
+      },
+      {
+        "turn": 405,
+        "cpu": 4.055987999999999,
+        "wall": 5.458166999975219
+      },
+      {
+        "turn": 406,
+        "cpu": 1.1857059999999997,
+        "wall": 1.6630310828331858
+      },
+      {
+        "turn": 407,
+        "cpu": 1.2817720000000001,
+        "wall": 1.5727698751725256
+      },
+      {
+        "turn": 408,
+        "cpu": 1.1827950000000023,
+        "wall": 1.3749087501782924
+      },
+      {
+        "turn": 409,
+        "cpu": 1.2404389999999985,
+        "wall": 1.4825825840234756
+      },
+      {
+        "turn": 410,
+        "cpu": 1.1491420000000012,
+        "wall": 1.3314980419818312
+      }
+    ],
+    "wall_including_evidence": 30.853432374773547,
+    "flush_wall": 0.03491474990732968,
+    "peak_mib": 438.84375,
+    "sha256": {
+      "command-hashes.json": "ea6b7446be3cc3a65b7bcec67fb879bf6bbdad4e65ec88ff362fa08d198632ce",
+      "events.jsonl.gz": "cce22cb05616a0d38b073c94c77de5d0ee1e64dab3e34c4b08a31fec0fd33834",
+      "opening.save.json.gz": "68586cdd500ff041c3a6e12b4d7e7fde1b77bfa53908d0dd88758aa751bdea6d",
+      "supply-episodes-weather-aware.csv": "eea2cf687640efc08b7ae30eef41555e0ed6fdd6b17824511e837630edb43ecd",
+      "terminal.save.json.gz": "7f2c7e15d61df99eb5b6cc257b42cafb6bc28823366f7efa2940fb5a66b4132d"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-chibi-long",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 393,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/chibi-long.json.gz",
+      "input_sha256": "76457d77d4e7487f96f28e88aa90ac3e7d5e857e2a95beedf3a6ce87dd2f41c9",
+      "fixture_id": "chibi-long",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "85486375c49b9704f20748ac6d0f7bdf109abbe4776b73984a9ec9a622e6729e",
+    "closing": "8c6adceb6710ef4a6ac62eaf94502135bc96ac1d6db9f5ffcd57397f712d837f",
+    "rng": {
+      "state": 4239716843,
+      "draws": 47136
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "safety"
+    },
+    "cpu_turns": [
+      {
+        "turn": 394,
+        "cpu": 1.1779099999999971,
+        "wall": 1.5031566659454256
+      },
+      {
+        "turn": 395,
+        "cpu": 1.0471010000000014,
+        "wall": 1.3473781659267843
+      },
+      {
+        "turn": 396,
+        "cpu": 1.4536509999999971,
+        "wall": 2.2650415420066565
+      },
+      {
+        "turn": 397,
+        "cpu": 1.3771889999999978,
+        "wall": 1.6532232919707894
+      },
+      {
+        "turn": 398,
+        "cpu": 1.1565089999999998,
+        "wall": 1.4361325001809746
+      },
+      {
+        "turn": 399,
+        "cpu": 1.5746339999999996,
+        "wall": 2.1126563341822475
+      },
+      {
+        "turn": 400,
+        "cpu": 1.4710819999999991,
+        "wall": 1.7186996249947697
+      },
+      {
+        "turn": 401,
+        "cpu": 2.0921030000000016,
+        "wall": 2.46588462498039
+      },
+      {
+        "turn": 402,
+        "cpu": 4.5196049999999985,
+        "wall": 4.9715807910542935
+      }
+    ],
+    "wall_including_evidence": 19.98384091607295,
+    "flush_wall": 0.05920224986039102,
+    "peak_mib": 480.390625,
+    "sha256": {
+      "command-hashes.json": "8d034d8db212a438a6354df0edd4c8609058e6acee6f6332d33b8265fbe6262e",
+      "events.jsonl.gz": "6e7f09d06d4a9aadde376a23b0eeb9b434ed86c65d80dd2b48a029b6087c7a83",
+      "opening.save.json.gz": "05f503dab131426cb9fc23fcf39eb521e3b89f6ddc0337cb1be5435ef5a92f50",
+      "supply-episodes-weather-aware.csv": "19f6819f6abc02d7a1dea5ece8ce5cc1d95f87594117cfade2983e0a309c58b0",
+      "terminal.save.json.gz": "133b58e8d384ec647e04909b99115c0ed79bfefed72b181da9e845e206c93f62"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-convoy-1228",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 406,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/convoy-1228.json.gz",
+      "input_sha256": "96a1a8301dca45a1fcf946623ba2a86a9c094b5a53e057a2063824495cf2ad50",
+      "fixture_id": "convoy-1228",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "47ee11b9efddcef533d18a9b87bd320407af230f01f9101515bcd17b18403ead",
+    "closing": "0dcfec0ae16a9e7c3fd07546cd3a3d5b4bc768f489fcddcc0b5418464f8e2848",
+    "rng": {
+      "state": 1745829755,
+      "draws": 48373
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "safety"
+    },
+    "cpu_turns": [
+      {
+        "turn": 407,
+        "cpu": 5.018901000000003,
+        "wall": 6.2164370832033455
+      },
+      {
+        "turn": 408,
+        "cpu": 4.532617999999999,
+        "wall": 5.175758958095685
+      },
+      {
+        "turn": 409,
+        "cpu": 3.9627779999999966,
+        "wall": 4.651816208148375
+      },
+      {
+        "turn": 410,
+        "cpu": 4.914878000000002,
+        "wall": 6.152259042020887
+      },
+      {
+        "turn": 411,
+        "cpu": 5.363405999999998,
+        "wall": 6.8272229169961065
+      },
+      {
+        "turn": 412,
+        "cpu": 5.928158000000003,
+        "wall": 6.401487165829167
+      },
+      {
+        "turn": 413,
+        "cpu": 6.5623469999999955,
+        "wall": 9.40564104099758
+      },
+      {
+        "turn": 414,
+        "cpu": 5.314934000000001,
+        "wall": 6.11300029209815
+      },
+      {
+        "turn": 415,
+        "cpu": 5.343053000000005,
+        "wall": 6.140132667031139
+      }
+    ],
+    "wall_including_evidence": 57.570236542029306,
+    "flush_wall": 0.09153366694226861,
+    "peak_mib": 203.984375,
+    "sha256": {
+      "command-hashes.json": "4095ce0e7f99152ff74804b1c6e734c8eccaa68582d6d194e9ba5e2537752ddd",
+      "events.jsonl.gz": "697e1671a15f174c220460c5f169edeb3f1aee663e5718c5f96d019418e55773",
+      "opening.save.json.gz": "bae4e557387585593b6c42a588920396a3a677e8fb2cec7493d9e1b307f41ef4",
+      "supply-episodes-weather-aware.csv": "f4689ebf9dc4592645b3828db2aaf44202b1580ef7277bd1a55cf8430d7b61ac",
+      "terminal.save.json.gz": "e46d91a14a20e6902e3069eea2fcee6cce2c0ead3e96c77a1d9be9f428ba4ec1"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-convoy-219",
+      "group": "B1",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 9,
+      "start": 122,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/convoy-219.json.gz",
+      "input_sha256": "b42c78f15b337fc62ad9c78d5ab73e9a5b99a5a7c89a4269b10937597667f960",
+      "fixture_id": "convoy-219",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "2bca85a4a337b404978bf86ead8bc634bdf8430696788e3cf5e1fda3f222f615",
+    "closing": "5e065f2e1be580d5a35551b62bfe8919f47402b278db174f8b4cc0e79333012b",
+    "rng": {
+      "state": 1577644096,
+      "draws": 8457
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "safety"
+    },
+    "cpu_turns": [
+      {
+        "turn": 123,
+        "cpu": 2.285848999999999,
+        "wall": 2.5513682919554412
+      },
+      {
+        "turn": 124,
+        "cpu": 2.241178999999999,
+        "wall": 2.4527785000391304
+      },
+      {
+        "turn": 125,
+        "cpu": 2.0336110000000005,
+        "wall": 2.4401407500263304
+      },
+      {
+        "turn": 126,
+        "cpu": 1.9765639999999962,
+        "wall": 2.4208019578363746
+      },
+      {
+        "turn": 127,
+        "cpu": 2.1634340000000023,
+        "wall": 2.7133638749364763
+      },
+      {
+        "turn": 128,
+        "cpu": 2.433748999999999,
+        "wall": 3.4916751668788493
+      },
+      {
+        "turn": 129,
+        "cpu": 1.9644169999999974,
+        "wall": 2.449285584036261
+      },
+      {
+        "turn": 130,
+        "cpu": 2.668711000000002,
+        "wall": 2.8519458749797195
+      },
+      {
+        "turn": 131,
+        "cpu": 2.620666,
+        "wall": 2.8583029590081424
+      }
+    ],
+    "wall_including_evidence": 24.572656499920413,
+    "flush_wall": 0.03505166689865291,
+    "peak_mib": 478.71875,
+    "sha256": {
+      "command-hashes.json": "1b7e07cf0ed47eaff6cd0448e10719a17a9e1d71ff54103cc266d5308d23e8ba",
+      "events.jsonl.gz": "e0b676a4010ad3c578fb4e020d34fbd51ce25fcd87f96dda44fd0631364dd3e1",
+      "opening.save.json.gz": "0918b64ada4b66aeafb1698d6cf6dfe56905c9acaf1d04a1ee4e7a0898ed03a9",
+      "supply-episodes-weather-aware.csv": "d05fb79a23a02f0c7f0b9fef68e9bd41622ee5e2e9373b82616e6abec662155f",
+      "terminal.save.json.gz": "38f111cc56fbf290939da6edf3406b94852c4547d71850c8ec6196a53a0aecf8"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-yellow-212-winter",
+      "group": "B1",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 9,
+      "start": 33,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/yellow-212-winter.json.gz",
+      "input_sha256": "7a23d58373770c32fb021ddc25bf734e6847598ac6694192342d39edffa33a85",
+      "fixture_id": "yellow-212-winter",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "11952a1de4c971b0063a815de4c88d196fbade23ed5d75c78479415f08389365",
+    "closing": "6cbb0cf88bb917d95df03f532b8110e399e1e7a236b2e0c35726f63d458587e2",
+    "rng": {
+      "state": 1644262251,
+      "draws": 1157
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 212,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "safety"
+    },
+    "cpu_turns": [
+      {
+        "turn": 34,
+        "cpu": 0.5381700000000009,
+        "wall": 0.57568325009197
+      },
+      {
+        "turn": 35,
+        "cpu": 0.43269200000000296,
+        "wall": 0.5399574590846896
+      },
+      {
+        "turn": 36,
+        "cpu": 0.43733200000000494,
+        "wall": 0.556438707979396
+      },
+      {
+        "turn": 37,
+        "cpu": 0.6346379999999954,
+        "wall": 0.8573551250156015
+      },
+      {
+        "turn": 38,
+        "cpu": 0.3739399999999975,
+        "wall": 0.45904741692356765
+      },
+      {
+        "turn": 39,
+        "cpu": 0.4212429999999969,
+        "wall": 0.5247311249841005
+      },
+      {
+        "turn": 40,
+        "cpu": 0.42617000000000616,
+        "wall": 0.5081270418595523
+      },
+      {
+        "turn": 41,
+        "cpu": 0.29113799999999657,
+        "wall": 0.3335846660193056
+      },
+      {
+        "turn": 42,
+        "cpu": 0.5077039999999968,
+        "wall": 0.6270265839993954
+      }
+    ],
+    "wall_including_evidence": 5.258515582885593,
+    "flush_wall": 0.021650667069479823,
+    "peak_mib": 480.390625,
+    "sha256": {
+      "command-hashes.json": "24a878e07e182b4eadc0626e33e0e023bd396d75008499b8eaf64b2d4d5670b4",
+      "events.jsonl.gz": "88981127cc8021a0b69958dd9c3e78aee7de58c6492f2fffe950c2611d4fa49e",
+      "opening.save.json.gz": "061faaf19e5c71e55aaf228840507ee5f5409255a3788436715b6c18cbc2093e",
+      "supply-episodes-weather-aware.csv": "b62a0fd01f22402410db84454dddffebb5f605f5889f46a4e640cbeac2dbec03",
+      "terminal.save.json.gz": "024ada4d4831efaaa16e279b924c058b93d6015b116a71ea9b85e8986e478275"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-yellow-long",
+      "group": "B1",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 401,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/yellow-long.json.gz",
+      "input_sha256": "90a26b2663246c03d7bc413c3c12bed5f8e0d19dee739f2fb3e85c3dd6a41837",
+      "fixture_id": "yellow-long",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "c042fac2ebdf60f69834e8ea23eabbca929938b3445b32c900a821ad6fa1c7f6",
+    "closing": "8e948a6917a39efb862fa8bf6c00a11072e58761a1d57f53e62989c298d37e45",
+    "rng": {
+      "state": 1906968008,
+      "draws": 33699
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "safety"
+    },
+    "cpu_turns": [
+      {
+        "turn": 402,
+        "cpu": 4.323527000000006,
+        "wall": 5.963764917105436
+      },
+      {
+        "turn": 403,
+        "cpu": 4.465291999999998,
+        "wall": 5.062339874915779
+      },
+      {
+        "turn": 404,
+        "cpu": 4.482094000000004,
+        "wall": 4.880844124825671
+      },
+      {
+        "turn": 405,
+        "cpu": 4.200814999999999,
+        "wall": 6.237250040983781
+      },
+      {
+        "turn": 406,
+        "cpu": 1.1850719999999981,
+        "wall": 1.66999745904468
+      },
+      {
+        "turn": 407,
+        "cpu": 1.3202390000000008,
+        "wall": 1.5651943341363221
+      },
+      {
+        "turn": 408,
+        "cpu": 1.1974949999999964,
+        "wall": 1.3941202498972416
+      },
+      {
+        "turn": 409,
+        "cpu": 1.2338989999999939,
+        "wall": 1.4917849169578403
+      },
+      {
+        "turn": 410,
+        "cpu": 1.1267500000000013,
+        "wall": 1.2579780421219766
+      }
+    ],
+    "wall_including_evidence": 30.011439833091572,
+    "flush_wall": 0.0411739582195878,
+    "peak_mib": 480.390625,
+    "sha256": {
+      "command-hashes.json": "45b10cbf9d433867dd48a6838c80e5b3e5a008c6afb78f9d836f12a12605aa61",
+      "events.jsonl.gz": "81784b4f2d7b3b9edcd2100e87168be3cc1829e7926a59ea8ca51f466f052782",
+      "opening.save.json.gz": "ef971377d0dd24519fb3ec47266a15ff3fda3330acce6aa69c7552ebeebb298b",
+      "supply-episodes-weather-aware.csv": "eea2cf687640efc08b7ae30eef41555e0ed6fdd6b17824511e837630edb43ecd",
+      "terminal.save.json.gz": "64a4116a1198726bd07874894c25543af154af6d090b00c407ecfa69a680c357"
+    }
+  },
+  {
+    "case": {
+      "id": "B2-chibi-long",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 393,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/chibi-long.json.gz",
+      "input_sha256": "76457d77d4e7487f96f28e88aa90ac3e7d5e857e2a95beedf3a6ce87dd2f41c9",
+      "fixture_id": "chibi-long",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "85486375c49b9704f20748ac6d0f7bdf109abbe4776b73984a9ec9a622e6729e",
+    "closing": "8c6adceb6710ef4a6ac62eaf94502135bc96ac1d6db9f5ffcd57397f712d837f",
+    "rng": {
+      "state": 4239716843,
+      "draws": 47136
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "full"
+    },
+    "cpu_turns": [
+      {
+        "turn": 394,
+        "cpu": 1.1836470000000006,
+        "wall": 1.2616988338995725
+      },
+      {
+        "turn": 395,
+        "cpu": 1.0447980000000001,
+        "wall": 1.1635489161126316
+      },
+      {
+        "turn": 396,
+        "cpu": 1.3741839999999996,
+        "wall": 1.5183964581228793
+      },
+      {
+        "turn": 397,
+        "cpu": 1.4185289999999995,
+        "wall": 2.1874194578267634
+      },
+      {
+        "turn": 398,
+        "cpu": 1.206546000000003,
+        "wall": 1.9951186659745872
+      },
+      {
+        "turn": 399,
+        "cpu": 1.6226969999999952,
+        "wall": 2.412955209147185
+      },
+      {
+        "turn": 400,
+        "cpu": 1.446598999999999,
+        "wall": 1.8065735830459744
+      },
+      {
+        "turn": 401,
+        "cpu": 2.052856999999996,
+        "wall": 2.471168583026156
+      },
+      {
+        "turn": 402,
+        "cpu": 4.581287999999994,
+        "wall": 5.220501291099936
+      }
+    ],
+    "wall_including_evidence": 20.528676041867584,
+    "flush_wall": 0.05761787504889071,
+    "peak_mib": 395.640625,
+    "sha256": {
+      "command-hashes.json": "1e0e422c2711037e4f7b2f8806359845a8e25052f0109a11893476b03ac7b15e",
+      "events.jsonl.gz": "893a982ab7109b8891a2aa18a827a03e53b861248bad43593e2d566f74cc22fd",
+      "opening.save.json.gz": "77aa5b96a233e54871e761d2d20b9337ecb030b069590c705ad19621a4d93dcb",
+      "supply-episodes-weather-aware.csv": "19f6819f6abc02d7a1dea5ece8ce5cc1d95f87594117cfade2983e0a309c58b0",
+      "terminal.save.json.gz": "f6195c5f9225323965da12e49e5aece4206ba099e23bb165d0bbf047bf842b51"
+    }
+  },
+  {
+    "case": {
+      "id": "B2-convoy-1228",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 406,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/convoy-1228.json.gz",
+      "input_sha256": "96a1a8301dca45a1fcf946623ba2a86a9c094b5a53e057a2063824495cf2ad50",
+      "fixture_id": "convoy-1228",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "47ee11b9efddcef533d18a9b87bd320407af230f01f9101515bcd17b18403ead",
+    "closing": "0dcfec0ae16a9e7c3fd07546cd3a3d5b4bc768f489fcddcc0b5418464f8e2848",
+    "rng": {
+      "state": 1745829755,
+      "draws": 48373
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "full"
+    },
+    "cpu_turns": [
+      {
+        "turn": 407,
+        "cpu": 5.129045000000005,
+        "wall": 7.009328000014648
+      },
+      {
+        "turn": 408,
+        "cpu": 4.608180999999995,
+        "wall": 6.058305707992986
+      },
+      {
+        "turn": 409,
+        "cpu": 3.9920279999999977,
+        "wall": 4.443980874959379
+      },
+      {
+        "turn": 410,
+        "cpu": 4.831047999999996,
+        "wall": 5.55412174994126
+      },
+      {
+        "turn": 411,
+        "cpu": 5.104123999999999,
+        "wall": 5.435397458029911
+      },
+      {
+        "turn": 412,
+        "cpu": 5.708249000000009,
+        "wall": 6.341625583125278
+      },
+      {
+        "turn": 413,
+        "cpu": 6.257238000000001,
+        "wall": 6.940788958920166
+      },
+      {
+        "turn": 414,
+        "cpu": 5.034819999999996,
+        "wall": 5.825245167128742
+      },
+      {
+        "turn": 415,
+        "cpu": 5.166802999999987,
+        "wall": 5.426634333096445
+      }
+    ],
+    "wall_including_evidence": 53.49974262481555,
+    "flush_wall": 0.03356699994765222,
+    "peak_mib": 478.71875,
+    "sha256": {
+      "command-hashes.json": "38efb76db2748a716242ce60222a56b96788f40b224e27920cccc95bf1c8e39e",
+      "events.jsonl.gz": "41ca2c450032ab67af26dae76ae1fe96ffa063bd75ffeea903f67b525b2b8f2b",
+      "opening.save.json.gz": "dca3b2db1905978f2cd125d20907495bfd62f1d3fcc4974d230aa9491dd1594e",
+      "supply-episodes-weather-aware.csv": "f4689ebf9dc4592645b3828db2aaf44202b1580ef7277bd1a55cf8430d7b61ac",
+      "terminal.save.json.gz": "d704eace072304725e7c810554b7bbd66dfab01717cb5b9b15a198590b3ca487"
+    }
+  },
+  {
+    "case": {
+      "id": "B2-convoy-219",
+      "group": "B2",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 9,
+      "start": 122,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/convoy-219.json.gz",
+      "input_sha256": "b42c78f15b337fc62ad9c78d5ab73e9a5b99a5a7c89a4269b10937597667f960",
+      "fixture_id": "convoy-219",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "2bca85a4a337b404978bf86ead8bc634bdf8430696788e3cf5e1fda3f222f615",
+    "closing": "5e065f2e1be580d5a35551b62bfe8919f47402b278db174f8b4cc0e79333012b",
+    "rng": {
+      "state": 1577644096,
+      "draws": 8457
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "full"
+    },
+    "cpu_turns": [
+      {
+        "turn": 123,
+        "cpu": 2.3569320000000005,
+        "wall": 2.6986235841177404
+      },
+      {
+        "turn": 124,
+        "cpu": 2.258209000000008,
+        "wall": 2.514311334118247
+      },
+      {
+        "turn": 125,
+        "cpu": 1.964258000000001,
+        "wall": 2.243588750017807
+      },
+      {
+        "turn": 126,
+        "cpu": 1.947451000000001,
+        "wall": 2.201418167212978
+      },
+      {
+        "turn": 127,
+        "cpu": 1.9465410000000105,
+        "wall": 1.9706737091764808
+      },
+      {
+        "turn": 128,
+        "cpu": 2.198309000000009,
+        "wall": 2.255310249980539
+      },
+      {
+        "turn": 129,
+        "cpu": 1.8242460000000023,
+        "wall": 1.8595261659938842
+      },
+      {
+        "turn": 130,
+        "cpu": 2.616070999999991,
+        "wall": 3.0970285839866847
+      },
+      {
+        "turn": 131,
+        "cpu": 2.635902999999999,
+        "wall": 3.032456124899909
+      }
+    ],
+    "wall_including_evidence": 22.239458249881864,
+    "flush_wall": 0.032381166936829686,
+    "peak_mib": 491.140625,
+    "sha256": {
+      "command-hashes.json": "8b718ac1ed7abc70ba13e35ed7c405d13f7b64577fc090d010a65828a41ada9c",
+      "events.jsonl.gz": "9b3b5f3ee604b1dbb7abc0ceee7c6cb6c28913748c03cbbc878b1ee4e80f0d4a",
+      "opening.save.json.gz": "3512ab3c3e67ba4e81c3789e70c6c12814d60a16dbaec9004ba44f60dcf47fd5",
+      "supply-episodes-weather-aware.csv": "d05fb79a23a02f0c7f0b9fef68e9bd41622ee5e2e9373b82616e6abec662155f",
+      "terminal.save.json.gz": "804f947a66914df522aca8d837a87755fef1d59abb2dcc6bc0b9ffa787e534bd"
+    }
+  },
+  {
+    "case": {
+      "id": "B2-yellow-212-winter",
+      "group": "B2",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 9,
+      "start": 33,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/yellow-212-winter.json.gz",
+      "input_sha256": "7a23d58373770c32fb021ddc25bf734e6847598ac6694192342d39edffa33a85",
+      "fixture_id": "yellow-212-winter",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "11952a1de4c971b0063a815de4c88d196fbade23ed5d75c78479415f08389365",
+    "closing": "6cbb0cf88bb917d95df03f532b8110e399e1e7a236b2e0c35726f63d458587e2",
+    "rng": {
+      "state": 1644262251,
+      "draws": 1157
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 212,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "full"
+    },
+    "cpu_turns": [
+      {
+        "turn": 34,
+        "cpu": 0.5359119999999962,
+        "wall": 0.5756550000514835
+      },
+      {
+        "turn": 35,
+        "cpu": 0.4049799999999948,
+        "wall": 0.4254084581043571
+      },
+      {
+        "turn": 36,
+        "cpu": 0.3946599999999876,
+        "wall": 0.40797025011852384
+      },
+      {
+        "turn": 37,
+        "cpu": 0.5768520000000024,
+        "wall": 0.6037674171384424
+      },
+      {
+        "turn": 38,
+        "cpu": 0.3544030000000049,
+        "wall": 0.37200516602024436
+      },
+      {
+        "turn": 39,
+        "cpu": 0.3969929999999948,
+        "wall": 0.6344870419707149
+      },
+      {
+        "turn": 40,
+        "cpu": 0.4713419999999928,
+        "wall": 0.6808696251828223
+      },
+      {
+        "turn": 41,
+        "cpu": 0.3044479999999936,
+        "wall": 0.3311090408824384
+      },
+      {
+        "turn": 42,
+        "cpu": 0.4513769999999937,
+        "wall": 0.5145117500796914
+      }
+    ],
+    "wall_including_evidence": 4.804731750162318,
+    "flush_wall": 0.013117583002895117,
+    "peak_mib": 395.640625,
+    "sha256": {
+      "command-hashes.json": "e25cd4fc8cfc8fdea2c3653d8cd0b084e84926339d53faf13bb6d209f228d82c",
+      "events.jsonl.gz": "7a360b8ed9e221d6d494df1234d593032632dbcff3bdebffdb1d96af8a223e22",
+      "opening.save.json.gz": "355646bcf0044e35f9df6770e19a6b4755ed41edeab37b7509915a01aa31d799",
+      "supply-episodes-weather-aware.csv": "b62a0fd01f22402410db84454dddffebb5f605f5889f46a4e640cbeac2dbec03",
+      "terminal.save.json.gz": "4c5d105cf75008da34e0df9b472884ff2e002d3032d47a640f447704dd8cd2b8"
+    }
+  },
+  {
+    "case": {
+      "id": "B2-yellow-long",
+      "group": "B2",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 9,
+      "start": 401,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/fixed/yellow-long.json.gz",
+      "input_sha256": "90a26b2663246c03d7bc413c3c12bed5f8e0d19dee739f2fb3e85c3dd6a41837",
+      "fixture_id": "yellow-long",
+      "road_rules": 3051
+    },
+    "source": {
+      "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+      "source_tree": "925ba98db1c358a796661e2f0372b6ca7c5320b1",
+      "game_tree": "b1f522f81b827b4d1b676f25b65f233d12cb9993",
+      "files": {
+        "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+        "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+        "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+        "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+        "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 9,
+    "outcome": "complete",
+    "opening": "c042fac2ebdf60f69834e8ea23eabbca929938b3445b32c900a821ad6fa1c7f6",
+    "closing": "8e948a6917a39efb862fa8bf6c00a11072e58761a1d57f53e62989c298d37e45",
+    "rng": {
+      "state": 1906968008,
+      "draws": 33699
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 221,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 3051,
+      "route_safety_mode": "full"
+    },
+    "cpu_turns": [
+      {
+        "turn": 402,
+        "cpu": 4.0211359999999985,
+        "wall": 4.209081791108474
+      },
+      {
+        "turn": 403,
+        "cpu": 4.263854999999992,
+        "wall": 4.6744811669923365
+      },
+      {
+        "turn": 404,
+        "cpu": 4.361616999999995,
+        "wall": 4.867204375099391
+      },
+      {
+        "turn": 405,
+        "cpu": 3.8906589999999994,
+        "wall": 4.239659291924909
+      },
+      {
+        "turn": 406,
+        "cpu": 1.20715899999999,
+        "wall": 1.6986161670647562
+      },
+      {
+        "turn": 407,
+        "cpu": 1.236378000000002,
+        "wall": 1.3525980419944972
+      },
+      {
+        "turn": 408,
+        "cpu": 1.2430549999999982,
+        "wall": 1.3285642908886075
+      },
+      {
+        "turn": 409,
+        "cpu": 1.2199689999999919,
+        "wall": 1.2932885000482202
+      },
+      {
+        "turn": 410,
+        "cpu": 1.0773580000000038,
+        "wall": 1.1679119579494
+      }
+    ],
+    "wall_including_evidence": 25.385459708981216,
+    "flush_wall": 0.035006624879315495,
+    "peak_mib": 444.171875,
+    "sha256": {
+      "command-hashes.json": "0ac5637f4de4ef906df6870b909076c45b11d79e267b4bc9ea0ab6f202cb0192",
+      "events.jsonl.gz": "5f02ce2f4ef5dd66414aa39456e3f5d5605ab4cda37514ea7a0bf58ddc6dbfe6",
+      "opening.save.json.gz": "d06c1dd165d394478912d3ac1bcf1cc64164d2d972e551436bfd7b8eab50ffde",
+      "supply-episodes-weather-aware.csv": "eea2cf687640efc08b7ae30eef41555e0ed6fdd6b17824511e837630edb43ecd",
+      "terminal.save.json.gz": "8cb2cd3e1fed1f3917a7448841e0878f03eae579b1115d9ce680b15563a066a8"
+    }
+  }
+]

@@ -1,0 +1,1091 @@
+{
+  "open_original_demands": {
+    "wu:march:165": {
+      "v305": {
+        "actual_last_tick": 720,
+        "first": {
+          "kind": "road_request",
+          "event_turn": 72,
+          "event_year": 186,
+          "event_month": 1,
+          "event_day": 21,
+          "episode": "wu:march:165",
+          "unit_kind": "march",
+          "unit_id": 165,
+          "owner": "wu",
+          "issued": 710,
+          "deadline": 740,
+          "required": 466,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0,
+          "sequence": 51387,
+          "commit": 72
+        },
+        "persistent_episode": {
+          "issued": 710,
+          "deadline": 740,
+          "required": 466,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0
+        },
+        "by_status_actual_losses": {
+          "outbound": 75
+        },
+        "current_bag": 0,
+        "status": "outbound",
+        "route": [
+          "wujun",
+          "danyang",
+          "xiapi",
+          "donghai",
+          "beihai"
+        ],
+        "current_journey_losses": 75,
+        "refill_receipts": [
+          {
+            "tick": 691,
+            "requested_refill": 1051,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 1051,
+            "warehouse_before": 116396,
+            "warehouse_after": 115345,
+            "actual_received_grain": 1051
+          },
+          {
+            "tick": 702,
+            "requested_refill": 382,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 382,
+            "warehouse_before": 56041,
+            "warehouse_after": 55659,
+            "actual_received_grain": 382
+          },
+          {
+            "tick": 706,
+            "requested_refill": 1337,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 1337,
+            "warehouse_before": 37260,
+            "warehouse_after": 35923,
+            "actual_received_grain": 1337
+          }
+        ]
+      },
+      "v3051": {
+        "actual_last_tick": 720,
+        "first": {
+          "kind": "road_request",
+          "event_turn": 72,
+          "event_year": 186,
+          "event_month": 1,
+          "event_day": 21,
+          "episode": "wu:march:165",
+          "unit_kind": "march",
+          "unit_id": 165,
+          "owner": "wu",
+          "issued": 710,
+          "deadline": 740,
+          "required": 466,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0,
+          "sequence": 51463,
+          "commit": 72
+        },
+        "persistent_episode": {
+          "issued": 710,
+          "deadline": 740,
+          "required": 466,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0
+        },
+        "by_status_actual_losses": {
+          "outbound": 75
+        },
+        "current_bag": 0,
+        "status": "outbound",
+        "route": [
+          "wujun",
+          "danyang",
+          "xiapi",
+          "donghai",
+          "beihai"
+        ],
+        "current_journey_losses": 75,
+        "refill_receipts": [
+          {
+            "tick": 691,
+            "requested_refill": 1051,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 1051,
+            "warehouse_before": 116396,
+            "warehouse_after": 115345,
+            "actual_received_grain": 1051
+          },
+          {
+            "tick": 702,
+            "requested_refill": 382,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 382,
+            "warehouse_before": 56041,
+            "warehouse_after": 55659,
+            "actual_received_grain": 382
+          },
+          {
+            "tick": 706,
+            "requested_refill": 1337,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 1337,
+            "warehouse_before": 37260,
+            "warehouse_after": 35923,
+            "actual_received_grain": 1337
+          }
+        ]
+      }
+    },
+    "wei:march:213": {
+      "v305": {
+        "actual_last_tick": 720,
+        "first": {
+          "kind": "road_request",
+          "event_turn": 70,
+          "event_year": 209,
+          "event_month": 8,
+          "event_day": 1,
+          "episode": "wei:march:213",
+          "unit_kind": "march",
+          "unit_id": 213,
+          "owner": "wei",
+          "issued": 690,
+          "deadline": 720,
+          "required": 1512,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0,
+          "sequence": 92132,
+          "commit": 70
+        },
+        "persistent_episode": {
+          "issued": 690,
+          "deadline": 720,
+          "required": 1512,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0
+        },
+        "by_status_actual_losses": {
+          "outbound": 2614
+        },
+        "current_bag": 0,
+        "status": "returning",
+        "route": [
+          "jiyin",
+          "dongjun",
+          "wei",
+          "shangdang",
+          "xihe"
+        ],
+        "current_journey_losses": 0,
+        "refill_receipts": [
+          {
+            "tick": 679,
+            "requested_refill": 5445,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 5445,
+            "warehouse_before": 28105,
+            "warehouse_after": 22660,
+            "actual_received_grain": 5445
+          },
+          {
+            "tick": 691,
+            "requested_refill": 1512,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 1512,
+            "warehouse_before": 482371,
+            "warehouse_after": 480859,
+            "actual_received_grain": 1512
+          },
+          {
+            "tick": 695,
+            "requested_refill": 2647,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 2647,
+            "warehouse_before": 7116,
+            "warehouse_after": 4469,
+            "actual_received_grain": 2647
+          }
+        ]
+      },
+      "v3051": {
+        "actual_last_tick": 720,
+        "first": {
+          "kind": "road_request",
+          "event_turn": 70,
+          "event_year": 209,
+          "event_month": 8,
+          "event_day": 1,
+          "episode": "wei:march:213",
+          "unit_kind": "march",
+          "unit_id": 213,
+          "owner": "wei",
+          "issued": 690,
+          "deadline": 720,
+          "required": 1512,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0,
+          "sequence": 92205,
+          "commit": 70
+        },
+        "persistent_episode": {
+          "issued": 690,
+          "deadline": 720,
+          "required": 1512,
+          "attempts": 0,
+          "delivered": 0,
+          "timely": 0
+        },
+        "by_status_actual_losses": {
+          "outbound": 2614
+        },
+        "current_bag": 0,
+        "status": "returning",
+        "route": [
+          "jiyin",
+          "dongjun",
+          "wei",
+          "shangdang",
+          "xihe"
+        ],
+        "current_journey_losses": 0,
+        "refill_receipts": [
+          {
+            "tick": 679,
+            "requested_refill": 5445,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 5445,
+            "warehouse_before": 28105,
+            "warehouse_after": 22660,
+            "actual_received_grain": 5445
+          },
+          {
+            "tick": 691,
+            "requested_refill": 1512,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 1512,
+            "warehouse_before": 482371,
+            "warehouse_after": 480859,
+            "actual_received_grain": 1512
+          },
+          {
+            "tick": 695,
+            "requested_refill": 2647,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 2647,
+            "warehouse_before": 7116,
+            "warehouse_after": 4469,
+            "actual_received_grain": 2647
+          }
+        ]
+      }
+    }
+  },
+  "arm_equivalence": [
+    {
+      "scenario": "184-02",
+      "seed": 2026,
+      "ai": 211,
+      "common_state": "630aa89ce90027c1efe78986b647ededcc196953d79664a14e9ed41ffd8899d5",
+      "common_rng": {
+        "state": 1567963248,
+        "draws": 2198
+      },
+      "B1": {
+        "mode": "safety",
+        "account": {
+          "next_id": 1,
+          "episodes": {},
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "85ceeddf1f4fb01456b2b1756e8faf9a0993fd981a1334b45fdd0dcdbef2760b"
+      },
+      "B2": {
+        "mode": "full",
+        "account": {
+          "next_id": 1,
+          "episodes": {
+            "wu:march:165": {
+              "issued": 710,
+              "deadline": 740,
+              "required": 466,
+              "attempts": 0,
+              "delivered": 0,
+              "timely": 0
+            }
+          },
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "cdb29d55414299f82adbeaa16bf8f958fdffcb763581a3793409b3e33d14f4ee"
+      }
+    },
+    {
+      "scenario": "207-09",
+      "seed": 2034,
+      "ai": 211,
+      "common_state": "0978a9d7170be6990747cfc0329ed66991a5cc89133bb799d10d5e75171123c2",
+      "common_rng": {
+        "state": 3202678639,
+        "draws": 4137
+      },
+      "B1": {
+        "mode": "safety",
+        "account": {
+          "next_id": 1,
+          "episodes": {},
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "d35ef90031e4bd98fe74307c1d879a9f141c15f67060e978904d698a51f54f61"
+      },
+      "B2": {
+        "mode": "full",
+        "account": {
+          "next_id": 1,
+          "episodes": {
+            "wei:march:213": {
+              "issued": 690,
+              "deadline": 720,
+              "required": 1512,
+              "attempts": 0,
+              "delivered": 0,
+              "timely": 0
+            }
+          },
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "1c5a1a0bfd811e3043531e1b971944f14030d445d3dbd2f3c44efb65f58de55d"
+      }
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "ai": 211,
+      "common_state": "213ca9ed91f1dcdae47096a5237d28dcff526d3ba15d1b625438625215862e42",
+      "common_rng": {
+        "state": 2288264006,
+        "draws": 4448
+      },
+      "B1": {
+        "mode": "safety",
+        "account": {
+          "next_id": 1,
+          "episodes": {},
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "a401d3b89710e0cdaa81dfcc592581e83e676f019507986d0f7f8a45bc102bd6"
+      },
+      "B2": {
+        "mode": "full",
+        "account": {
+          "next_id": 1,
+          "episodes": {
+            "liu_zhang:march:227": {
+              "issued": 660,
+              "deadline": 690,
+              "required": 6177,
+              "attempts": 0,
+              "delivered": 0,
+              "timely": 0
+            }
+          },
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "c955c2165678e3ee4c5c14dee6a4d071887765bec5ed538a20274a8d15aad8e5"
+      }
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "ai": 212,
+      "common_state": "e43adb4b1b23a3eff2c66000b541beacfaf1b59c67748b9d8e2c0de12fae76d7",
+      "common_rng": {
+        "state": 831822373,
+        "draws": 4606
+      },
+      "B1": {
+        "mode": "safety",
+        "account": {
+          "next_id": 1,
+          "episodes": {},
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "fd075fd5acf2d495ee610dfbab4c06d8c637486d632de9e149e00a9beac7f8e3"
+      },
+      "B2": {
+        "mode": "full",
+        "account": {
+          "next_id": 1,
+          "episodes": {},
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "a64a0b944e134fdf0849c5e4c41de7a12ae5e2ef15ac3f929ab0ec80c7cb2372"
+      }
+    },
+    {
+      "scenario": "263-05",
+      "seed": 2026,
+      "ai": 211,
+      "common_state": "b8d29b72f5868ad1fcf1417b690c988345b4587f19c747b6f90a3bc69249771b",
+      "common_rng": {
+        "state": 2197207659,
+        "draws": 4047
+      },
+      "B1": {
+        "mode": "safety",
+        "account": {
+          "next_id": 1,
+          "episodes": {},
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "f93aeb8332adde94b65da14e14104439167b5106b649c7d4667adf3215819f1e"
+      },
+      "B2": {
+        "mode": "full",
+        "account": {
+          "next_id": 1,
+          "episodes": {
+            "wei:march:127": {
+              "issued": 560,
+              "deadline": 590,
+              "required": 88,
+              "attempts": 0,
+              "delivered": 0,
+              "timely": 0
+            }
+          },
+          "missions": {},
+          "history": []
+        },
+        "terminal_sha256": "00dc7df5ed27772c62f46362dfe9232b4ca1d5668614ea6e617e0b9de56101c8"
+      }
+    }
+  ],
+  "existing_office_load_changes_1860": [
+    {
+      "scope": "cities",
+      "unit": "taiyuan",
+      "field": "governor",
+      "before": 140,
+      "after": 478
+    },
+    {
+      "scope": "cities",
+      "unit": "wei",
+      "field": "governor",
+      "before": 500,
+      "after": 460
+    },
+    {
+      "scope": "cities",
+      "unit": "xihe",
+      "field": "governor",
+      "before": 60,
+      "after": 37
+    },
+    {
+      "scope": "cities",
+      "unit": "jingzhao",
+      "field": "governor",
+      "before": 516,
+      "after": 876
+    },
+    {
+      "scope": "cities",
+      "unit": "jincheng",
+      "field": "governor",
+      "before": 58,
+      "after": 456
+    },
+    {
+      "scope": "cities",
+      "unit": "donghai",
+      "field": "governor",
+      "before": 437,
+      "after": "clerk-000605"
+    },
+    {
+      "scope": "cities",
+      "unit": "henan",
+      "field": "governor",
+      "before": 347,
+      "after": 874
+    },
+    {
+      "scope": "cities",
+      "unit": "yingchuan",
+      "field": "governor",
+      "before": 127,
+      "after": "clerk-000146"
+    },
+    {
+      "scope": "cities",
+      "unit": "yuzhang",
+      "field": "governor",
+      "before": 152,
+      "after": "clerk-000552"
+    },
+    {
+      "scope": "cities",
+      "unit": "jiaozhi",
+      "field": "governor",
+      "before": "clerk-000401",
+      "after": "clerk-000246"
+    },
+    {
+      "scope": "cities",
+      "unit": "yulin",
+      "field": "governor",
+      "before": "clerk-000270",
+      "after": "clerk-000129"
+    },
+    {
+      "scope": "cities",
+      "unit": "jiangxia",
+      "field": "governor",
+      "before": "clerk-000639",
+      "after": "clerk-000325"
+    },
+    {
+      "scope": "cities",
+      "unit": "nanjun",
+      "field": "governor",
+      "before": 404,
+      "after": "clerk-000724"
+    },
+    {
+      "scope": "cities",
+      "unit": "hanzhong",
+      "field": "governor",
+      "before": 249,
+      "after": 527
+    },
+    {
+      "scope": "cities",
+      "unit": "shujun",
+      "field": "governor",
+      "before": 430,
+      "after": "clerk-000331"
+    },
+    {
+      "scope": "cities",
+      "unit": "yunnan",
+      "field": "governor",
+      "before": 844,
+      "after": "clerk-000040"
+    },
+    {
+      "scope": "cities",
+      "unit": "xincheng",
+      "field": "governor",
+      "before": 499,
+      "after": 71
+    },
+    {
+      "scope": "cities",
+      "unit": "nanyang",
+      "field": "governor",
+      "before": 999,
+      "after": "clerk-000569"
+    },
+    {
+      "scope": "cities",
+      "unit": "bohai",
+      "field": "governor",
+      "before": 110,
+      "after": "clerk-000136"
+    },
+    {
+      "scope": "cities",
+      "unit": "tianshui",
+      "field": "governor",
+      "before": 765,
+      "after": 40
+    },
+    {
+      "scope": "cities",
+      "unit": "beihai",
+      "field": "governor",
+      "before": 524,
+      "after": 377
+    },
+    {
+      "scope": "cities",
+      "unit": "chenliu",
+      "field": "governor",
+      "before": "clerk-000263",
+      "after": 237
+    },
+    {
+      "scope": "cities",
+      "unit": "runan",
+      "field": "governor",
+      "before": "clerk-000726",
+      "after": 610
+    },
+    {
+      "scope": "cities",
+      "unit": "qiao",
+      "field": "governor",
+      "before": 699,
+      "after": 179
+    },
+    {
+      "scope": "cities",
+      "unit": "wuling",
+      "field": "governor",
+      "before": 786,
+      "after": "clerk-000001"
+    },
+    {
+      "scope": "cities",
+      "unit": "daifang",
+      "field": "governor",
+      "before": 44,
+      "after": "clerk-000304"
+    },
+    {
+      "scope": "cities",
+      "unit": "guanghan",
+      "field": "governor",
+      "before": 788,
+      "after": 848
+    },
+    {
+      "scope": "cities",
+      "unit": "baxi",
+      "field": "governor",
+      "before": 512,
+      "after": "clerk-000682"
+    },
+    {
+      "scope": "cities",
+      "unit": "qianwei",
+      "field": "governor",
+      "before": "clerk-000789",
+      "after": "clerk-000179"
+    },
+    {
+      "scope": "cities",
+      "unit": "jiangyang",
+      "field": "governor",
+      "before": "clerk-000772",
+      "after": "clerk-000013"
+    },
+    {
+      "scope": "cities",
+      "unit": "fuling",
+      "field": "governor",
+      "before": 715,
+      "after": 228
+    },
+    {
+      "scope": "cities",
+      "unit": "xindu",
+      "field": "governor",
+      "before": 552,
+      "after": 124
+    },
+    {
+      "scope": "cities",
+      "unit": "poyang",
+      "field": "governor",
+      "before": 840,
+      "after": 429
+    },
+    {
+      "scope": "cities",
+      "unit": "qichun",
+      "field": "governor",
+      "before": 561,
+      "after": 938
+    },
+    {
+      "scope": "cities",
+      "unit": "yuyang",
+      "field": "governor",
+      "before": "clerk-000676",
+      "after": "clerk-000521"
+    },
+    {
+      "scope": "cities",
+      "unit": "shanggu",
+      "field": "governor",
+      "before": 671,
+      "after": "clerk-000152"
+    },
+    {
+      "scope": "cities",
+      "unit": "liaoxi",
+      "field": "governor",
+      "before": 67,
+      "after": 21
+    },
+    {
+      "scope": "cities",
+      "unit": "changshan",
+      "field": "governor",
+      "before": 501,
+      "after": "clerk-000294"
+    },
+    {
+      "scope": "cities",
+      "unit": "pingyuan",
+      "field": "governor",
+      "before": 48,
+      "after": "clerk-000729"
+    },
+    {
+      "scope": "cities",
+      "unit": "jinan",
+      "field": "governor",
+      "before": "clerk-000540",
+      "after": "clerk-000386"
+    },
+    {
+      "scope": "cities",
+      "unit": "jiyin",
+      "field": "governor",
+      "before": "clerk-000142",
+      "after": "clerk-000640"
+    },
+    {
+      "scope": "cities",
+      "unit": "hongnong",
+      "field": "governor",
+      "before": "clerk-000417",
+      "after": "clerk-000343"
+    },
+    {
+      "scope": "cities",
+      "unit": "fengyi",
+      "field": "governor",
+      "before": "clerk-000516",
+      "after": 625
+    },
+    {
+      "scope": "cities",
+      "unit": "fufeng",
+      "field": "governor",
+      "before": 760,
+      "after": 809
+    },
+    {
+      "scope": "cities",
+      "unit": "zhuya",
+      "field": "governor",
+      "before": "clerk-000384",
+      "after": "clerk-000154"
+    },
+    {
+      "scope": "cities",
+      "unit": "zhao",
+      "field": "governor",
+      "before": "clerk-000287",
+      "after": "clerk-000262"
+    },
+    {
+      "scope": "cities",
+      "unit": "hejian",
+      "field": "governor",
+      "before": 815,
+      "after": "clerk-000517"
+    },
+    {
+      "scope": "cities",
+      "unit": "nanguang",
+      "field": "governor",
+      "before": "clerk-000023",
+      "after": "clerk-000780"
+    },
+    {
+      "scope": "cities",
+      "unit": "hefei",
+      "field": "governor",
+      "before": 30,
+      "after": 716
+    },
+    {
+      "scope": "cities",
+      "unit": "donglai",
+      "field": "governor",
+      "before": 1043,
+      "after": 679
+    },
+    {
+      "scope": "cities",
+      "unit": "langya",
+      "field": "governor",
+      "before": "clerk-000637",
+      "after": "clerk-000388"
+    },
+    {
+      "scope": "cities",
+      "unit": "liang",
+      "field": "governor",
+      "before": "clerk-000505",
+      "after": "clerk-000248"
+    },
+    {
+      "scope": "cities",
+      "unit": "pengcheng",
+      "field": "governor",
+      "before": "clerk-000634",
+      "after": "clerk-000614"
+    },
+    {
+      "scope": "cities",
+      "unit": "xihai",
+      "field": "governor",
+      "before": "clerk-000718",
+      "after": "clerk-000728"
+    },
+    {
+      "scope": "cities",
+      "unit": "nanxiang",
+      "field": "governor",
+      "before": 264,
+      "after": 214
+    },
+    {
+      "scope": "cities",
+      "unit": "youbeiping",
+      "field": "governor",
+      "before": "clerk-000286",
+      "after": "clerk-000260"
+    },
+    {
+      "scope": "cities",
+      "unit": "guangwei",
+      "field": "governor",
+      "before": 65,
+      "after": 855
+    },
+    {
+      "scope": "cities",
+      "unit": "leling",
+      "field": "governor",
+      "before": "clerk-000435",
+      "after": "clerk-000490"
+    },
+    {
+      "scope": "cities",
+      "unit": "leping",
+      "field": "governor",
+      "before": "clerk-000535",
+      "after": "clerk-000563"
+    },
+    {
+      "scope": "cities",
+      "unit": "beidi",
+      "field": "governor",
+      "before": "clerk-000674",
+      "after": "clerk-000670"
+    },
+    {
+      "scope": "cities",
+      "unit": "guangping",
+      "field": "governor",
+      "before": "clerk-000712",
+      "after": "clerk-000671"
+    },
+    {
+      "scope": "cities",
+      "unit": "ruyin",
+      "field": "governor",
+      "before": "clerk-000713",
+      "after": "clerk-000695"
+    },
+    {
+      "scope": "factions",
+      "unit": "wei",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "shu",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "wu",
+      "field": "civil",
+      "before": 445,
+      "after": 901
+    },
+    {
+      "scope": "factions",
+      "unit": "wu",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "liu_zhang",
+      "field": "military",
+      "before": 206,
+      "after": 844
+    },
+    {
+      "scope": "factions",
+      "unit": "liu_zhang",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "ma_teng",
+      "field": "civil",
+      "before": "clerk-000196",
+      "after": 202
+    },
+    {
+      "scope": "factions",
+      "unit": "ma_teng",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "zhang_lu",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "shi_xie",
+      "field": "civil",
+      "before": 340,
+      "after": 439
+    },
+    {
+      "scope": "factions",
+      "unit": "shi_xie",
+      "field": "military",
+      "before": 380,
+      "after": 595
+    },
+    {
+      "scope": "factions",
+      "unit": "shi_xie",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "gongsun",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "han_xuan",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "jin_xuan",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "zhao_fan",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "liu_du",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "han_sui",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "wu_ju",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "song_jian",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    },
+    {
+      "scope": "factions",
+      "unit": "goguryeo",
+      "field": "manual_offices",
+      "before": null,
+      "after": []
+    }
+  ]
+}

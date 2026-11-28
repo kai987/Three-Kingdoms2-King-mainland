@@ -1,0 +1,87 @@
+{
+  "B0-184-02-2026-211": {
+    "state": "348e33e30db5aa15e2dfacea2f92f9d1639f81f08de3c596b9a6d5f6e159b130",
+    "initial_rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "catalog_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "measured_source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "settings": {
+      "id": "B0-184-02-2026-211",
+      "group": "B0",
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72
+    }
+  },
+  "B0-207-09-2034-211": {
+    "state": "39aec60bf6fd5e2f59f298b7941911fcdf0929b62004fa3005d61cbc732d8be5",
+    "initial_rng": {
+      "state": 2034,
+      "draws": 0
+    },
+    "catalog_sha256": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "measured_source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "settings": {
+      "id": "B0-207-09-2034-211",
+      "group": "B0",
+      "scenario": "207-09",
+      "seed": 2034,
+      "strategy": 211,
+      "turns": 72
+    }
+  },
+  "B0-208-10-2026-211": {
+    "state": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+    "initial_rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "catalog_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "measured_source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "settings": {
+      "id": "B0-208-10-2026-211",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72
+    }
+  },
+  "B0-208-10-2026-212": {
+    "state": "3a9080d8eea3ada7066f5935731e3439cb3e52bc972d8a8d83f1763638905ec6",
+    "initial_rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "catalog_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "measured_source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "settings": {
+      "id": "B0-208-10-2026-212",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "turns": 72
+    }
+  },
+  "B0-263-05-2026-211": {
+    "state": "ac1ec5d81c59539e79098bd2b2b30498293fc642bc6ce60dfac48702091b0993",
+    "initial_rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "catalog_sha256": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "measured_source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "settings": {
+      "id": "B0-263-05-2026-211",
+      "group": "B0",
+      "scenario": "263-05",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 72
+    }
+  }
+}

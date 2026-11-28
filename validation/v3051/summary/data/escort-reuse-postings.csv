@@ -1,0 +1,11 @@
+run,case,escort,convoy,source,destination,turn,paid_grain,paid_cargo,paid_bag,commit,meal_days,actual_meals,open_return,open_bag
+new-tail-continuous,new-tail-convoy,580,7,wujun,kuaiji,8,59,15,44,32,8,20,returning,24
+new-tail-continuous,new-tail-march,291,8,xindu,poyang,6,3050,2995,55,6,10,25,returning,30
+new-tail-python,new-tail-convoy,580,7,wujun,kuaiji,8,59,15,44,32,8,20,returning,24
+new-tail-python,new-tail-march,291,8,xindu,poyang,6,3050,2995,55,6,10,25,returning,30
+new-tail-rust,new-tail-convoy,580,7,wujun,kuaiji,8,59,15,44,32,8,20,returning,24
+new-tail-rust,new-tail-march,291,8,xindu,poyang,6,3050,2995,55,6,10,25,returning,30
+old-tail-compat,old-tail-convoy,580,7,wujun,kuaiji,8,59,15,44,25,8,20,returning,24
+old-tail-compat,old-tail-march,291,8,xindu,poyang,6,3050,2995,55,4,10,25,returning,30
+old-tail-exact,old-tail-convoy,580,7,wujun,kuaiji,8,59,15,44,25,8,20,returning,24
+old-tail-exact,old-tail-march,291,8,xindu,poyang,6,3050,2995,55,4,10,25,returning,30

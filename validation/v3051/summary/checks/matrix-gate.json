@@ -1,0 +1,185 @@
+{
+  "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+  "pairwise_commands": {
+    "preflight_observer_on_off": 9,
+    "stable_off": 3,
+    "entry_observer_on_off": 120,
+    "tail_python": 41,
+    "tail_unobserved": 41,
+    "tail_continuous": 41,
+    "305_exact_vs_compat": 32
+  },
+  "fixed": {
+    "B0": {
+      "targets": 89,
+      "observed": 88,
+      "slots": 23
+    },
+    "B1": {
+      "targets": 89,
+      "observed": 88,
+      "slots": 23
+    },
+    "B2": {
+      "targets": 89,
+      "observed": 88,
+      "slots": 23
+    }
+  },
+  "original_V305_B0": [
+    {
+      "id": "B0-184-02-2026-211",
+      "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "seed": 2026,
+      "initial_rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "starting_catalog": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "files": {
+        "command-hashes.json": "22ff30acb6813e9a6fc9f00ec476a707a8e98e1b2bfff72b7e9d475d7cdb09e1",
+        "events.jsonl.gz": "3e607250caf02712b6e5bd3989a6f26f2e590f89597e8f8f06991734ee565cef",
+        "opening.save.json.gz": "e07249b5e36e623ae99d60d1cc1b363edf675f9a7ccf434ba100f42379cf8860",
+        "supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+        "terminal.save.json.gz": "70a3646c39690a168bed09f91d339f64b43645c151ac8c36503ca904a60b684a"
+      },
+      "manifest_sha256": "82283917ccd393eef19533a63737cdb5493b972be08a0e9cc87de73d36f17d84",
+      "initialization": {
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "ai_logistics_strategy_version": 211,
+        "weather_rules_version": 23,
+        "weather_forecast_version": 231,
+        "transport_emergency_rules_version": 222,
+        "regional_market_rules_version": 301,
+        "strategic_granary_rules_version": 302
+      },
+      "mode": "reused",
+      "turns": 72
+    },
+    {
+      "id": "B0-207-09-2034-211",
+      "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "seed": 2034,
+      "initial_rng": {
+        "state": 2034,
+        "draws": 0
+      },
+      "starting_catalog": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+      "files": {
+        "command-hashes.json": "3d15fee71afe6997edcde9567f780bca9635ae804191c78ab1bf31bd2bb4d228",
+        "events.jsonl.gz": "47cf66977a088c3ca814c885b74d6834b3693475df14be3d526b91ff1f204b23",
+        "opening.save.json.gz": "f133263c0ebf5cafdb72f924157d7cc5518552b9ba67effa191b98d001fa5e81",
+        "supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+        "terminal.save.json.gz": "743e334155eeef2c8b50c0daf39df8c1ac5d6ed514f5b89c088b3085a233b339"
+      },
+      "manifest_sha256": "d815750729f46788244939ddaa387e596d8ce6c59767048096d82b6382565da7",
+      "initialization": {
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "ai_logistics_strategy_version": 211,
+        "weather_rules_version": 23,
+        "weather_forecast_version": 231,
+        "transport_emergency_rules_version": 222,
+        "regional_market_rules_version": 301,
+        "strategic_granary_rules_version": 302
+      },
+      "mode": "reused",
+      "turns": 72
+    },
+    {
+      "id": "B0-208-10-2026-211",
+      "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "seed": 2026,
+      "initial_rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "starting_catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "files": {
+        "command-hashes.json": "f419aaf4888d52e93b0c060f7ee5832ec378b53ca9dd9d39ecf47f8bc0a797bd",
+        "events.jsonl.gz": "90854b11ba64561ed2e0dafdcfafd208f3590b79690f859ef7e9e648f40da7e6",
+        "opening.save.json.gz": "d7f7da8ea439d780d8b2097aa1ef4cb4564c0fc51dca4c178ff685d939077b01",
+        "supply-episodes-weather-aware.csv": "1d97965f03c57f211e74e63c5bc33da249192746a5bfe78fc6f16e64ae1f7c35",
+        "terminal.save.json.gz": "de809688a0abccc183de3be8fa25733d41f0a6e436b8ab7509b9429100a7814c"
+      },
+      "manifest_sha256": "b3d5c9e2cfabc33aff00e079467669268835e39c9773282476256d0e20365bf2",
+      "initialization": {
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "ai_logistics_strategy_version": 211,
+        "weather_rules_version": 23,
+        "weather_forecast_version": 231,
+        "transport_emergency_rules_version": 222,
+        "regional_market_rules_version": 301,
+        "strategic_granary_rules_version": 302
+      },
+      "mode": "reused",
+      "turns": 72
+    },
+    {
+      "id": "B0-208-10-2026-212",
+      "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "seed": 2026,
+      "initial_rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "starting_catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "files": {
+        "command-hashes.json": "14f429ef0159a9c8b17232871559d974bec628e587c511b46a3d01c3269cb70e",
+        "events.jsonl.gz": "49f8f10124f907f4fbf5ca0520c2058f78021584cee735cea2b228bbef894195",
+        "opening.save.json.gz": "596b96ea00fedb50d1d6f0d37a451c9a46119f730a0c6c2149a82d0059a7c2e2",
+        "supply-episodes-weather-aware.csv": "228b2db33378f111fd004871f85e73aee068ded1a7a5d57d1126df3fde1b2ed4",
+        "terminal.save.json.gz": "7f23d55405587db951fab7cc6640f5aaabeb84763288153e89cd6a03aeb6a0a1"
+      },
+      "manifest_sha256": "79bf6a9dfb7d09a4ac03d2105554c420807f71308960b2e4c37a36b5fcab20e7",
+      "initialization": {
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "ai_logistics_strategy_version": 212,
+        "weather_rules_version": 23,
+        "weather_forecast_version": 231,
+        "transport_emergency_rules_version": 222,
+        "regional_market_rules_version": 301,
+        "strategic_granary_rules_version": 302
+      },
+      "mode": "reused",
+      "turns": 72
+    },
+    {
+      "id": "B0-263-05-2026-211",
+      "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "seed": 2026,
+      "initial_rng": {
+        "state": 2026,
+        "draws": 0
+      },
+      "starting_catalog": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+      "files": {
+        "command-hashes.json": "b1db5e0c0473976b933a541360a006481e799a26772cd262f1c07ce8cfa2764d",
+        "events.jsonl.gz": "8aca427b3f8fb6d6f2015dd1306dab59e320789b2367b8fae544d861a9d0be59",
+        "opening.save.json.gz": "5caaeb49a25c995b812b7aeae57dec2d583886f4c7510102b9e6113e9b1971c9",
+        "supply-episodes-weather-aware.csv": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a",
+        "terminal.save.json.gz": "be07a7537f1883dbe7113f184da8a6b56704e27adaffde0ba1efe44c726dd7f6"
+      },
+      "manifest_sha256": "0716ba47c3c87b9fc9efa6d3ec52de001da8e64a1a116790f19b360371ee84d3",
+      "initialization": {
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "ai_logistics_strategy_version": 211,
+        "weather_rules_version": 23,
+        "weather_forecast_version": 231,
+        "transport_emergency_rules_version": 222,
+        "regional_market_rules_version": 301,
+        "strategic_granary_rules_version": 302
+      },
+      "mode": "reused",
+      "turns": 72
+    }
+  ],
+  "local": "pass",
+  "fixed_phase": "pass",
+  "native_and_python": "pass",
+  "claim": "Consecutive off replay against actual stable commands"
+}

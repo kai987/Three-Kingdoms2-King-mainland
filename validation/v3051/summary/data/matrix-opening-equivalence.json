@@ -1,0 +1,242 @@
+[
+  {
+    "id": "B1-184-02-2026-211",
+    "catalog": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "81642cdc2dd6c82c0d421c20f0357327ceac79d02f3cdd3754496f2f61f93a68",
+      "events.jsonl.gz": "ad9bae2571493e7d3101d0afd1d9efb6548de572bdec9b9eafc4bd6df59a3247",
+      "opening.save.json.gz": "71338772b20a3a372b8f2e63ada003785b760f1436895783008dc8b042a84163",
+      "supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+      "terminal.save.json.gz": "85ceeddf1f4fb01456b2b1756e8faf9a0993fd981a1334b45fdd0dcdbef2760b"
+    },
+    "reference_files": {
+      "command-hashes.json": "398eeef2a94d543de12d8b3c0722735f2b97c607a373d7e2b7f993d342221f0b",
+      "events.jsonl.gz": "b4d92fc6fb420c137c1c45a6d7e9d755f3393d7b92091b7a5bc04397bdecb09e",
+      "opening.save.json.gz": "c267add7b154947c9448ef0fc1dc108911e9f3579ccfe6890866ad434e0f111b",
+      "supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+      "terminal.save.json.gz": "344af2b7b503069172501077daca754e1b074610deda296d8540877a444f272a"
+    }
+  },
+  {
+    "id": "B1-207-09-2034-211",
+    "catalog": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "rng": {
+      "state": 2034,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "529422495e1d8f55ff0c58e267637624cdd2c07ac03f9a53291862f74b3af070",
+      "events.jsonl.gz": "3046ca561458150807dda1f7bd9a538d659dcc44e9df61b520b98590f9880f20",
+      "opening.save.json.gz": "be427c9c1cdcbb6ae3d795ca2d4b5e2b3e978ecad9f353dd442cc26b3a7e3a5c",
+      "supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+      "terminal.save.json.gz": "d35ef90031e4bd98fe74307c1d879a9f141c15f67060e978904d698a51f54f61"
+    },
+    "reference_files": {
+      "command-hashes.json": "46ddcebacd98068c43e0b81649cefb2ff5def200f4af6a0cb707847dc1e977f7",
+      "events.jsonl.gz": "008e4a3b12a634a1d7f8d1f9af7b5918d5b7485be744f2f8e145be52cd48a415",
+      "opening.save.json.gz": "a6c71557d5f89e2f0a3a7044f7e844b5fbb851892a9616928ab27bb3b6bffb99",
+      "supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+      "terminal.save.json.gz": "31975c70054c760a58c26feebbeaa9549551315bb60b87edd6a1760ae4c34427"
+    }
+  },
+  {
+    "id": "B1-208-10-2026-211",
+    "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "50fb749e116a4fed19180e415b2a019d6bd3dd4670c8d0b34731b267634ffa28",
+      "events.jsonl.gz": "e64cb390c596d60484a86308cb8a56c5cdc802948f723e31fb8477f1b7c093b5",
+      "opening.save.json.gz": "a815da26b3b76c27450c2ff8da44168acb8b883b0051f87989234e0655e1d3d4",
+      "supply-episodes-weather-aware.csv": "07cddcb68c30f5e9d0ef137451fdd428fc847b9c1ec763f0b70c7324bbb393ab",
+      "terminal.save.json.gz": "a401d3b89710e0cdaa81dfcc592581e83e676f019507986d0f7f8a45bc102bd6"
+    },
+    "reference_files": {
+      "command-hashes.json": "5b9e6adc9197772592bfb5a7dc538cbbd4387641258c541886ca9eb92010875e",
+      "events.jsonl.gz": "af5f2b508b9226e9b962bb06232b93e576aa3233d96da9b9b69c97003cb082b7",
+      "opening.save.json.gz": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+      "supply-episodes-weather-aware.csv": "b5a97ad7b2a43b970b3628ae3d25cace6ce742e4ca68974665f85ac3d63f3104",
+      "terminal.save.json.gz": "56a186dea17172f8fa78fd1ac816227acf8cf7f859511129ad5664b8721e1242"
+    }
+  },
+  {
+    "id": "B1-208-10-2026-212",
+    "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "60d8edf07934df1fdb17755be61ee2c962242414c05368570673a8d4fd3d88f2",
+      "events.jsonl.gz": "dfd5e72bd02e4028f63ffde761e76c26d7913a308c48308f0f7dae535f373e92",
+      "opening.save.json.gz": "7b173c463ac58c7edee70d1678ef20d8396505fa823eb1a967a6d2bfa9df3b75",
+      "supply-episodes-weather-aware.csv": "8106b88fb10df1534ce3d32c666444aa2a1d505556b06947f62de1dd9f4bfb33",
+      "terminal.save.json.gz": "fd075fd5acf2d495ee610dfbab4c06d8c637486d632de9e149e00a9beac7f8e3"
+    },
+    "reference_files": {
+      "command-hashes.json": "34286f2c6506100c4bf7822497a2f3e109ad023c8ffd40937950f333d7eb34f9",
+      "events.jsonl.gz": "e9cedf72d58be35ce98135179406852289a14d11ef29f1d6b3d098383073a656",
+      "opening.save.json.gz": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+      "supply-episodes-weather-aware.csv": "8106b88fb10df1534ce3d32c666444aa2a1d505556b06947f62de1dd9f4bfb33",
+      "terminal.save.json.gz": "112f9d2e512c0958b725f9486b1bed89cf647cd311c4c32edc36b7dafde3ace2"
+    }
+  },
+  {
+    "id": "B1-263-05-2026-211",
+    "catalog": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "052e085a34e49704ba440a107cd66a20dcd3ec06d7b78ce18948e2507004a91c",
+      "events.jsonl.gz": "831bb060289b62c80701941c4563b28f4db397249626a7a2a0d3c9a96378b9af",
+      "opening.save.json.gz": "37c496ba33eaff4a37f1f297c90af0ddd08a952f06062f171f6d20724955bff5",
+      "supply-episodes-weather-aware.csv": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a",
+      "terminal.save.json.gz": "f93aeb8332adde94b65da14e14104439167b5106b649c7d4667adf3215819f1e"
+    },
+    "reference_files": {
+      "command-hashes.json": "2864b15fb1bb47b866e1ec521b37659f9657aa407c9be0536463a5fd8ecae5ad",
+      "events.jsonl.gz": "6fe805c25fc58d46bf7e80781a0b540da68beafbd5099a4ba391ea9c80a6bb57",
+      "opening.save.json.gz": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49",
+      "supply-episodes-weather-aware.csv": "647b6982e499bc9089a5f30bead925913b0643ef83c4acc49ffa3b9a5e675b91",
+      "terminal.save.json.gz": "cffc9471f4a6f685315778f9bebbe155df3d0ccc14831ef334e030312ae4cd81"
+    }
+  },
+  {
+    "id": "B2-184-02-2026-211",
+    "catalog": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "65db13546700d1d915313199e707196a04234f7147f44e7ec1e1e2b2929ad72c",
+      "events.jsonl.gz": "f46c7498b319404f038a4a237af3adb07f7e9e1708f8cbf52d3246cd33795518",
+      "opening.save.json.gz": "8d61f6a3fe45f85adc436b6cd94151afbc15dae8578df320152c35a7e5d3caf6",
+      "supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+      "terminal.save.json.gz": "cdb29d55414299f82adbeaa16bf8f958fdffcb763581a3793409b3e33d14f4ee"
+    },
+    "reference_files": {
+      "command-hashes.json": "fc56e955c4e2fcb8220d65732d16de5aef4e473d9c123e96cd96a200d0e73cb2",
+      "events.jsonl.gz": "5b667c0bbf19286eaf939696aac38a4cf49c521f3e7cc2531799362a7fc9932f",
+      "opening.save.json.gz": "9374d8fddd1af99279143d3716306e710630555656bbf9f639f3beed829fe9ed",
+      "supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+      "terminal.save.json.gz": "9640323ccd6d1346239e879a0040ba98f4a27d88dea8656dc74ddff4981a2eed"
+    }
+  },
+  {
+    "id": "B2-207-09-2034-211",
+    "catalog": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "rng": {
+      "state": 2034,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "8eb7290d6f4e2b82c981acb26d14bb6c6ea1b8e92c64a29632a748a8d831de50",
+      "events.jsonl.gz": "d7aa6a7e03e4d87fe1980edab0f13f70244b7ab4a6eb44d04d76302531b1236c",
+      "opening.save.json.gz": "069013a370f14d37ddc5e449349027ff0be79abd5fd51d40d95ff2d2f972d584",
+      "supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+      "terminal.save.json.gz": "1c5a1a0bfd811e3043531e1b971944f14030d445d3dbd2f3c44efb65f58de55d"
+    },
+    "reference_files": {
+      "command-hashes.json": "5fdacd8296d02288dcbacd22c19453f7d1bd22b1c4a0254a82340e84ba9581d5",
+      "events.jsonl.gz": "5e300f2e084b8756cd8d6b4188c7ed7d010944e2cef488d0de3786a78df2d9f5",
+      "opening.save.json.gz": "1d1ed4d230142614137f0cac168a260e15cdc08143d9c83fdba4767930f6b4c4",
+      "supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+      "terminal.save.json.gz": "9f501662852761cdcb761398203fc9f41537843a67958bf94b57cf06126e4844"
+    }
+  },
+  {
+    "id": "B2-208-10-2026-211",
+    "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "864d5220dc1292819ba8edd3dbf13bd9eb7a4d5df5273009dc5f551d970db072",
+      "events.jsonl.gz": "9888fc5f708497ce261db57f9cb787f2659e97724a51337bf0a7eb1ecccd5b31",
+      "opening.save.json.gz": "4bad8cf9fa244d49a5722deae246390ac5ae190c6aaecd730ce708a23b88aa5f",
+      "supply-episodes-weather-aware.csv": "07cddcb68c30f5e9d0ef137451fdd428fc847b9c1ec763f0b70c7324bbb393ab",
+      "terminal.save.json.gz": "c955c2165678e3ee4c5c14dee6a4d071887765bec5ed538a20274a8d15aad8e5"
+    },
+    "reference_files": {
+      "command-hashes.json": "d1f9a6b01d933b35f50d64de04365e2bfd0bd682e24020a9342d1a8a25cade0a",
+      "events.jsonl.gz": "97d0d7a0ee151c1d38afd6e119ca601cae70ce52e70a1167d2b6c4d2c5ceabca",
+      "opening.save.json.gz": "3a383988bd3cea2ddf0aaf57840e064e070a9e5d5178c34edd74b374463dccad",
+      "supply-episodes-weather-aware.csv": "b5a97ad7b2a43b970b3628ae3d25cace6ce742e4ca68974665f85ac3d63f3104",
+      "terminal.save.json.gz": "34bc783c88fa0a6c1169694e37fefcf27958c388ffda44321eb80e99db3234b6"
+    }
+  },
+  {
+    "id": "B2-208-10-2026-212",
+    "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "d0249221d1559369de050e922a8e4460db454cf168753794e9700624b4c685ae",
+      "events.jsonl.gz": "acaf7c801baaf630fb422fcfb2d217848a0c1705f7a052c3f3635e794904ef78",
+      "opening.save.json.gz": "bedbb07d98ae9cbd7c839d46160db6cea3b208eb1bebd1cefa05bc40e181991e",
+      "supply-episodes-weather-aware.csv": "8106b88fb10df1534ce3d32c666444aa2a1d505556b06947f62de1dd9f4bfb33",
+      "terminal.save.json.gz": "a64a0b944e134fdf0849c5e4c41de7a12ae5e2ef15ac3f929ab0ec80c7cb2372"
+    },
+    "reference_files": {
+      "command-hashes.json": "92341134b9107e3a9bd8189e1679e59e2811940a9bacaf639a3ed1e672bebcdf",
+      "events.jsonl.gz": "b10f47b81fffdba8019142c1fa3012201c1dae767fd1f07f2d54de96f530dd7a",
+      "opening.save.json.gz": "540088d57b28751618cbedc34ba1a33b204536c191990b36e412d04fe4b00e03",
+      "supply-episodes-weather-aware.csv": "8106b88fb10df1534ce3d32c666444aa2a1d505556b06947f62de1dd9f4bfb33",
+      "terminal.save.json.gz": "aa828b638a523cc55796653c2713737fb83d21a22998f683ac4b7436fca4228a"
+    }
+  },
+  {
+    "id": "B2-263-05-2026-211",
+    "catalog": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    },
+    "sha": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "reference": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "new": {
+      "command-hashes.json": "9220f279dbf480e838813c76543144d156a878020cc052a78671d6a8c699fd10",
+      "events.jsonl.gz": "c31c0ed75eebdda7eee2bc39f38bcffd47a6996f9101578a989a40bd423dd033",
+      "opening.save.json.gz": "1179d4523014ca0b60aae2433149124dd38415fb25dc23b59222619daa445ff1",
+      "supply-episodes-weather-aware.csv": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a",
+      "terminal.save.json.gz": "00dc7df5ed27772c62f46362dfe9232b4ca1d5668614ea6e617e0b9de56101c8"
+    },
+    "reference_files": {
+      "command-hashes.json": "183928b9984909f8637841b8c047185f1eec41906d52751f63123cfb0b4a3d36",
+      "events.jsonl.gz": "21e32ea1e35a704ff55c2f996004a9900842d761c5ef0df5521b36434a3d52a7",
+      "opening.save.json.gz": "624f6f0d52172bb4eb1663d6099a19ababc4f818d57130cb963df17af79126c4",
+      "supply-episodes-weather-aware.csv": "647b6982e499bc9089a5f30bead925913b0643ef83c4acc49ffa3b9a5e675b91",
+      "terminal.save.json.gz": "73802d213437c743ba9b040b9891b3ca07a6689644536dba7c27c0078d0f8cba"
+    }
+  }
+]

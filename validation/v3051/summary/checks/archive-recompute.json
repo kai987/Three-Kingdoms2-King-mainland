@@ -1,0 +1,16 @@
+{
+  "member_checks": 744,
+  "reference_member_checks": 96,
+  "raw_recomputations": {
+    "matrix": 10,
+    "entry": 6,
+    "new-tail-rust": 2,
+    "new-tail-python": 2,
+    "old-tail-exact": 2,
+    "old-tail-compat": 2,
+    "history": 9,
+    "preflight": 3
+  },
+  "recomputed_reference_runs": 15,
+  "matrix_data_byte_exact": true
+}

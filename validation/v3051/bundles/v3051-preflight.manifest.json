@@ -1,0 +1,143 @@
+{
+  "path": "bundles/v3051-preflight.zip",
+  "bytes": 1282846,
+  "sha256": "a20e1dfd9ac51bb6e3d8518642e5b697cf595d4fad086bef422a0b9f2cd5601a",
+  "members": {
+    "raw/preflight/B0-208-10-2026-211/command-hashes.json": {
+      "bytes": 601,
+      "sha256": "d25814b1fbb8ad36cd6fe0f7d8365d8afe3e855d4188fe52234dbd8063ddfe98"
+    },
+    "raw/preflight/B0-208-10-2026-211/events.jsonl.gz": {
+      "bytes": 132483,
+      "sha256": "fadd908fe5847db68fcb096339cdbbd200a0c09f126aa8b1ee3147acc55755ce"
+    },
+    "raw/preflight/B0-208-10-2026-211/identity.json": {
+      "bytes": 3175,
+      "sha256": "f8fb9dbbce059f9088fc4e73dadc991002ff3ef644ce694ec063b0a11d3b3022"
+    },
+    "raw/preflight/B0-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55822,
+      "sha256": "052c3d44d4dd1a1b55830fbc3d8d1ec729ae77172bb1b7f8af257e73d2e523e0"
+    },
+    "raw/preflight/B0-208-10-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 6676,
+      "sha256": "ff3646c51592de725072e6a10993026309c19fda860eaa9882aba859b48c4f29"
+    },
+    "raw/preflight/B0-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 79402,
+      "sha256": "6a22c59bd8244fb81a46845af42dfd5465935371f3c7485735d7994e7c22f2fb"
+    },
+    "raw/preflight/B1-208-10-2026-211/command-hashes.json": {
+      "bytes": 601,
+      "sha256": "829926da03935bd0b8f7c35e31cf3920344b4938a76a8557463b30bde4f78e6f"
+    },
+    "raw/preflight/B1-208-10-2026-211/events.jsonl.gz": {
+      "bytes": 132483,
+      "sha256": "fadd908fe5847db68fcb096339cdbbd200a0c09f126aa8b1ee3147acc55755ce"
+    },
+    "raw/preflight/B1-208-10-2026-211/identity.json": {
+      "bytes": 3250,
+      "sha256": "43445605af91fbd8a1ca0a011b65a33648b307f6b66a16b2ca05bb137a66f2b4"
+    },
+    "raw/preflight/B1-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55881,
+      "sha256": "382bfe7f79fc861f1492b5fd717f38b01e3c00a00e3cddaa97fadb704978bee2"
+    },
+    "raw/preflight/B1-208-10-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 6676,
+      "sha256": "ff3646c51592de725072e6a10993026309c19fda860eaa9882aba859b48c4f29"
+    },
+    "raw/preflight/B1-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 79458,
+      "sha256": "e4cad3ca7d2d3e37fefe03734219c5368de039ed26be2df944f5b7c3e4d6b2f7"
+    },
+    "raw/preflight/B2-208-10-2026-211/command-hashes.json": {
+      "bytes": 601,
+      "sha256": "66228bb32d860e2c11a4a914141e70a1a39c81e74a2acdf8c0b97ca3bbd81b4e"
+    },
+    "raw/preflight/B2-208-10-2026-211/events.jsonl.gz": {
+      "bytes": 133446,
+      "sha256": "3ba73b384ec1af4e018752e45e1eb4bcb8c0a2c5918ea8fe84f795c3b3fa5d3c"
+    },
+    "raw/preflight/B2-208-10-2026-211/identity.json": {
+      "bytes": 3259,
+      "sha256": "6b72c85698ea1ffb0c00562b8c5c5568d7b6d11442a27f201cb6b983a9b0ddb3"
+    },
+    "raw/preflight/B2-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55881,
+      "sha256": "becc2a2ea18949cb4ea3c1b76589491ea3968811c2751e4d0ce6a394d4b244e0"
+    },
+    "raw/preflight/B2-208-10-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 6676,
+      "sha256": "ff3646c51592de725072e6a10993026309c19fda860eaa9882aba859b48c4f29"
+    },
+    "raw/preflight/B2-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 79525,
+      "sha256": "9ae73862b9b6d284f368a981b180bf63cdc01d1b38ff72979f226c98484b3517"
+    },
+    "raw/preflight/completed.json": {
+      "bytes": 10178,
+      "sha256": "53da2440d19357d435f377d5dfe8ed862396863da0bf05734c8fd023647659fa"
+    },
+    "raw/preflight/plan.json": {
+      "bytes": 2047,
+      "sha256": "c3a7ae289b0ed0a8125919fcb73444047efb442b029e9a2fcae5e9fa4eabd24b"
+    },
+    "raw/preflight-unobserved/B0-208-10-2026-211/command-hashes.json": {
+      "bytes": 601,
+      "sha256": "d25814b1fbb8ad36cd6fe0f7d8365d8afe3e855d4188fe52234dbd8063ddfe98"
+    },
+    "raw/preflight-unobserved/B0-208-10-2026-211/identity.json": {
+      "bytes": 2974,
+      "sha256": "9ca7ea7c7c887702965603e692827c225d505145c6ef317c54aacc830df3db8f"
+    },
+    "raw/preflight-unobserved/B0-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55822,
+      "sha256": "fb78939af618596b9f3192eaf2a75043486de4e9b52f7f48b498e1aac24ba8d3"
+    },
+    "raw/preflight-unobserved/B0-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 79402,
+      "sha256": "749ad5f0dfea42d19b2c537fdd3dd0eeddaa1c3de69d7045a1ecfbd98d47a14d"
+    },
+    "raw/preflight-unobserved/B1-208-10-2026-211/command-hashes.json": {
+      "bytes": 601,
+      "sha256": "829926da03935bd0b8f7c35e31cf3920344b4938a76a8557463b30bde4f78e6f"
+    },
+    "raw/preflight-unobserved/B1-208-10-2026-211/identity.json": {
+      "bytes": 3061,
+      "sha256": "0dce0cd858d4d45c84947d28f81d834fec6a76c9455a100e7f8d6ed576df19aa"
+    },
+    "raw/preflight-unobserved/B1-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55881,
+      "sha256": "332d67d639c30f1dc1dfccefcec64a234c4ca47ddf360e7709d023faebcb6f20"
+    },
+    "raw/preflight-unobserved/B1-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 79458,
+      "sha256": "7274f2a6d470b0bcce4fdb51b7a18712bc496487e5fda58d458b435e8020f775"
+    },
+    "raw/preflight-unobserved/B2-208-10-2026-211/command-hashes.json": {
+      "bytes": 601,
+      "sha256": "66228bb32d860e2c11a4a914141e70a1a39c81e74a2acdf8c0b97ca3bbd81b4e"
+    },
+    "raw/preflight-unobserved/B2-208-10-2026-211/identity.json": {
+      "bytes": 3046,
+      "sha256": "ab78c549c6ef36e773203847c66d81b4bb1bfa2605826051c671bb9ac5ca5a5e"
+    },
+    "raw/preflight-unobserved/B2-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55881,
+      "sha256": "9311783af6a82597a5f02a38ed9653bc6fb71019cac01bc81e16c4c6daee61ae"
+    },
+    "raw/preflight-unobserved/B2-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 79525,
+      "sha256": "cbd7eac2b216d07349b25b7c1d1b9a72136a35d9a01c0d88a66c566b7d01818e"
+    },
+    "raw/preflight-unobserved/completed.json": {
+      "bytes": 9563,
+      "sha256": "1e1529843c7e4828de6dc8f1516b91661b625dd08b11d74060d6fe499113a0a7"
+    },
+    "raw/preflight-unobserved/plan.json": {
+      "bytes": 2047,
+      "sha256": "c3a7ae289b0ed0a8125919fcb73444047efb442b029e9a2fcae5e9fa4eabd24b"
+    }
+  }
+}

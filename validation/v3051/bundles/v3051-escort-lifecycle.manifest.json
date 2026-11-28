@@ -1,0 +1,455 @@
+{
+  "path": "bundles/v3051-escort-lifecycle.zip",
+  "bytes": 6300278,
+  "sha256": "37911ca576007600817a3691fb1e3a7eb027276a8dae88c7cec97a794e44be22",
+  "members": {
+    "raw/new-tail-continuous/completed.json": {
+      "bytes": 6396,
+      "sha256": "1306defd1ac58eb243660b7d3edc02899c4a85930d54887ba29270eaed216337"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/command-hashes.json": {
+      "bytes": 11896,
+      "sha256": "2de1dbd64c38411e1a7bdabf0c5147412414da6b7b5b994850436f2ab8f73251"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/events.jsonl.gz": {
+      "bytes": 260669,
+      "sha256": "ee1766416e51acc0254a50e41ac1d8412d071de44e45eb751e6ab2fdbb405110"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/first-receipt.save.json.gz": {
+      "bytes": 74895,
+      "sha256": "e9982968886f7643d519ee57d39218ad99691b41697ab86fac26ed72e504abe6"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/identity.json": {
+      "bytes": 3067,
+      "sha256": "0b7059727c160377d76956fa50928c0594dfe96f3c9816c5e73a565b14b80332"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/opening.save.json.gz": {
+      "bytes": 56373,
+      "sha256": "58f0c06ce721305d049925e94c12a29a08c4d41497707b33821ba6dc968733b7"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/release.save.json.gz": {
+      "bytes": 90672,
+      "sha256": "466f7bec29c9045e7408a1ac1c0adb7df28f69be4faa06429ece40d9d36dc0bc"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/reuse.json": {
+      "bytes": 1950,
+      "sha256": "98d427038816d98f848cd8f5a83bf30ae81cbffa2bf04008a39d01e5f7f30f18"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/supply-episodes-weather-aware.csv": {
+      "bytes": 8874,
+      "sha256": "cbcc1af61641e99bc8424ec219b6ccaf7019e45c5873c63a3935b64549acaaa7"
+    },
+    "raw/new-tail-continuous/new-tail-convoy/terminal.save.json.gz": {
+      "bytes": 87502,
+      "sha256": "0620536279920c78b8dd05197cfb57a4f3c627b217ed1abaf43cc7c7f2132865"
+    },
+    "raw/new-tail-continuous/new-tail-march/command-hashes.json": {
+      "bytes": 1807,
+      "sha256": "ec4bfe6d283d6553b9c940e6a10943d2a920454e41a0ad9bd439c919917936bc"
+    },
+    "raw/new-tail-continuous/new-tail-march/events.jsonl.gz": {
+      "bytes": 284383,
+      "sha256": "5e142c6231af492ba8d64f86ea14527e05b3be0385e89be2f1860995b96e6639"
+    },
+    "raw/new-tail-continuous/new-tail-march/first-receipt.save.json.gz": {
+      "bytes": 78488,
+      "sha256": "d8c5ef53789f883b1860d81055b67d9e5ee0fda9bd2f3c3f6f6139c5b553472b"
+    },
+    "raw/new-tail-continuous/new-tail-march/identity.json": {
+      "bytes": 3064,
+      "sha256": "754ebfdad81939408e436ec678d9ed30397ede7a7a1935de99abb7b87a002721"
+    },
+    "raw/new-tail-continuous/new-tail-march/opening.save.json.gz": {
+      "bytes": 55155,
+      "sha256": "e616a27247ed1085b9bbc98200f7f472bf1f2b3cac8defe9247ba212bf271c11"
+    },
+    "raw/new-tail-continuous/new-tail-march/release.save.json.gz": {
+      "bytes": 96061,
+      "sha256": "624b7309967f56a03b6451db4675aba9bfbe1a27a034b9d7c2e7b78e523899e5"
+    },
+    "raw/new-tail-continuous/new-tail-march/reuse.json": {
+      "bytes": 2983,
+      "sha256": "9fc818e48cc548ce153b214d39233a8230098b0b7c1f859d7a6a2bde2452c349"
+    },
+    "raw/new-tail-continuous/new-tail-march/supply-episodes-weather-aware.csv": {
+      "bytes": 11550,
+      "sha256": "1a5953c5924bef20273e19dd8a62efd03bdcfeee6de0c3313e5242cbbb048ced"
+    },
+    "raw/new-tail-continuous/new-tail-march/terminal.save.json.gz": {
+      "bytes": 100458,
+      "sha256": "e5eb3bbabd6cf7dd1f3c56129f3fa3af9ae0822962828990308122a3071b70a7"
+    },
+    "raw/new-tail-continuous/plan.json": {
+      "bytes": 2383,
+      "sha256": "e27251394f899d4b42b5199a61ab32425f137cb53f98477635c3d950ff4c9a64"
+    },
+    "raw/new-tail-python/completed.json": {
+      "bytes": 6349,
+      "sha256": "517c4af3b4f227c8aeaeaee2d1970524a72576cf3859612c99162f2ebc8f87fc"
+    },
+    "raw/new-tail-python/new-tail-convoy/command-hashes.json": {
+      "bytes": 11896,
+      "sha256": "2de1dbd64c38411e1a7bdabf0c5147412414da6b7b5b994850436f2ab8f73251"
+    },
+    "raw/new-tail-python/new-tail-convoy/events.jsonl.gz": {
+      "bytes": 260679,
+      "sha256": "3fef5d64050302a9757588316b25e9300d8b52ac3ae381b2c456c83c5625f53c"
+    },
+    "raw/new-tail-python/new-tail-convoy/first-receipt.save.json.gz": {
+      "bytes": 74878,
+      "sha256": "94f72b74f590a6213edfddc51cbfc6369ad19efcb74ab9914308fbf95c21a56e"
+    },
+    "raw/new-tail-python/new-tail-convoy/identity.json": {
+      "bytes": 3045,
+      "sha256": "51aa2b00d712ce3dbbb374363ae40bb64d7781eb34f84c85a85bc8f25a3cb093"
+    },
+    "raw/new-tail-python/new-tail-convoy/opening.save.json.gz": {
+      "bytes": 56373,
+      "sha256": "cd65601186e103912131da5582a76aa587be28be831a08f179d64295143084f8"
+    },
+    "raw/new-tail-python/new-tail-convoy/release.save.json.gz": {
+      "bytes": 90386,
+      "sha256": "feefa4f0f10ab66876cbe2ea0c2484dad9268a35527b479f5b603baca8c1e12e"
+    },
+    "raw/new-tail-python/new-tail-convoy/reuse.json": {
+      "bytes": 1950,
+      "sha256": "98d427038816d98f848cd8f5a83bf30ae81cbffa2bf04008a39d01e5f7f30f18"
+    },
+    "raw/new-tail-python/new-tail-convoy/supply-episodes-weather-aware.csv": {
+      "bytes": 8874,
+      "sha256": "cbcc1af61641e99bc8424ec219b6ccaf7019e45c5873c63a3935b64549acaaa7"
+    },
+    "raw/new-tail-python/new-tail-convoy/terminal.save.json.gz": {
+      "bytes": 87789,
+      "sha256": "eefc5a01f08c9d6f57d2b6bcf27042eebca46f31b1c494c345abd3bceb849550"
+    },
+    "raw/new-tail-python/new-tail-march/command-hashes.json": {
+      "bytes": 1807,
+      "sha256": "ec4bfe6d283d6553b9c940e6a10943d2a920454e41a0ad9bd439c919917936bc"
+    },
+    "raw/new-tail-python/new-tail-march/events.jsonl.gz": {
+      "bytes": 284383,
+      "sha256": "9ab606bc512eeac33eb0b9bdf07f10c06915a94d8bed21e1a5027602f5aa8d67"
+    },
+    "raw/new-tail-python/new-tail-march/first-receipt.save.json.gz": {
+      "bytes": 78309,
+      "sha256": "556f6c634abdc02d39b7abc98461df42fff6716af6eab45357d759de022947a5"
+    },
+    "raw/new-tail-python/new-tail-march/identity.json": {
+      "bytes": 3043,
+      "sha256": "45945c1bac71289e2899152ae9cd8c45cb3388cb4e3ea86057bd0faf3a7e472b"
+    },
+    "raw/new-tail-python/new-tail-march/opening.save.json.gz": {
+      "bytes": 55155,
+      "sha256": "b45ac1f27a8bcfed686a8a44c37111d8a161ad60a84f323a7386b646ee2eb432"
+    },
+    "raw/new-tail-python/new-tail-march/release.save.json.gz": {
+      "bytes": 95567,
+      "sha256": "4a5943839bfc67709199a4f0afdc0578cac5f7a303ecf4017816d8243006fc32"
+    },
+    "raw/new-tail-python/new-tail-march/reuse.json": {
+      "bytes": 2983,
+      "sha256": "9fc818e48cc548ce153b214d39233a8230098b0b7c1f859d7a6a2bde2452c349"
+    },
+    "raw/new-tail-python/new-tail-march/supply-episodes-weather-aware.csv": {
+      "bytes": 11550,
+      "sha256": "1a5953c5924bef20273e19dd8a62efd03bdcfeee6de0c3313e5242cbbb048ced"
+    },
+    "raw/new-tail-python/new-tail-march/terminal.save.json.gz": {
+      "bytes": 100079,
+      "sha256": "d3a0988b9776dfb7230b31afc4bcb6b73e426d08f97178016c6eabfa0c8bd676"
+    },
+    "raw/new-tail-python/plan.json": {
+      "bytes": 2333,
+      "sha256": "f403a93dfd71049c655a4321d9c5a78b57970575c18304a192fdf4d48407067a"
+    },
+    "raw/new-tail-rust/completed.json": {
+      "bytes": 6344,
+      "sha256": "e69fb524f9dd237236f79043860e156eda3f8ddc76a72ae9248c0f56e01bfb60"
+    },
+    "raw/new-tail-rust/new-tail-convoy/command-hashes.json": {
+      "bytes": 11896,
+      "sha256": "2de1dbd64c38411e1a7bdabf0c5147412414da6b7b5b994850436f2ab8f73251"
+    },
+    "raw/new-tail-rust/new-tail-convoy/events.jsonl.gz": {
+      "bytes": 260679,
+      "sha256": "9b9885a090641de6032905d0e46a0665ca248d1253508084cffb4080caac698b"
+    },
+    "raw/new-tail-rust/new-tail-convoy/first-receipt.save.json.gz": {
+      "bytes": 74895,
+      "sha256": "729697ba5bd216371491176e9ddb3bf8ded001931091f37f81147444191a3ff1"
+    },
+    "raw/new-tail-rust/new-tail-convoy/identity.json": {
+      "bytes": 3043,
+      "sha256": "712aa3f1110f152566a66e2de3fc521c68ef7a2a33e877844353d99f3bb08c0a"
+    },
+    "raw/new-tail-rust/new-tail-convoy/opening.save.json.gz": {
+      "bytes": 56373,
+      "sha256": "143e8f21cb2e8c73030cc80a48f0eb66fa934cd467c2ce6b50c12e77db4fce66"
+    },
+    "raw/new-tail-rust/new-tail-convoy/release.save.json.gz": {
+      "bytes": 90672,
+      "sha256": "b95d01a1cfbdf549aa8a881b538bff8b326a972b2d8156419491b78d3abea44d"
+    },
+    "raw/new-tail-rust/new-tail-convoy/reuse.json": {
+      "bytes": 1950,
+      "sha256": "98d427038816d98f848cd8f5a83bf30ae81cbffa2bf04008a39d01e5f7f30f18"
+    },
+    "raw/new-tail-rust/new-tail-convoy/supply-episodes-weather-aware.csv": {
+      "bytes": 8874,
+      "sha256": "cbcc1af61641e99bc8424ec219b6ccaf7019e45c5873c63a3935b64549acaaa7"
+    },
+    "raw/new-tail-rust/new-tail-convoy/terminal.save.json.gz": {
+      "bytes": 87502,
+      "sha256": "48b69b0e7a8b8edd92310f0005a144b41cb7ed6e3951ddb8bdda1f9ffa8e181e"
+    },
+    "raw/new-tail-rust/new-tail-march/command-hashes.json": {
+      "bytes": 1807,
+      "sha256": "ec4bfe6d283d6553b9c940e6a10943d2a920454e41a0ad9bd439c919917936bc"
+    },
+    "raw/new-tail-rust/new-tail-march/events.jsonl.gz": {
+      "bytes": 284378,
+      "sha256": "b21e234d932a97efaa7ce112cc0c099dca071d59a2c7426137f6a900bf36c976"
+    },
+    "raw/new-tail-rust/new-tail-march/first-receipt.save.json.gz": {
+      "bytes": 78488,
+      "sha256": "67ba9aec246f000664fdb8721dca69d98e1e3707803d70215396c4af75b1823e"
+    },
+    "raw/new-tail-rust/new-tail-march/identity.json": {
+      "bytes": 3040,
+      "sha256": "92fcfc8f03572ad41803a85f4807afeb028a6623507b3c31d2e53c0ba2cf85b2"
+    },
+    "raw/new-tail-rust/new-tail-march/opening.save.json.gz": {
+      "bytes": 55155,
+      "sha256": "51d4d713151b12dbbdac823f11ec4c6de4371f9b7c04e154ee58a0d3780f8035"
+    },
+    "raw/new-tail-rust/new-tail-march/release.save.json.gz": {
+      "bytes": 96061,
+      "sha256": "c75de78f87f73ef23dcd806be7d1cbb7a43fb622783359ddc05c9151922ea23f"
+    },
+    "raw/new-tail-rust/new-tail-march/reuse.json": {
+      "bytes": 2983,
+      "sha256": "9fc818e48cc548ce153b214d39233a8230098b0b7c1f859d7a6a2bde2452c349"
+    },
+    "raw/new-tail-rust/new-tail-march/supply-episodes-weather-aware.csv": {
+      "bytes": 11550,
+      "sha256": "1a5953c5924bef20273e19dd8a62efd03bdcfeee6de0c3313e5242cbbb048ced"
+    },
+    "raw/new-tail-rust/new-tail-march/terminal.save.json.gz": {
+      "bytes": 100458,
+      "sha256": "bd54661963c21f7fc7c6c33329968c757daa8d89f1fc11fb6dba0c3c820a3aaf"
+    },
+    "raw/new-tail-rust/plan.json": {
+      "bytes": 2331,
+      "sha256": "eaea2214b1312237099955194ff821a34221a5f81b6f3be20ed27b79a41f6444"
+    },
+    "raw/new-tail-unobserved/completed.json": {
+      "bytes": 5937,
+      "sha256": "9ee3da67693d4ef318bafba5a9b4b13a544e335bb452eb5d0155df58341513d7"
+    },
+    "raw/new-tail-unobserved/new-tail-convoy/command-hashes.json": {
+      "bytes": 11896,
+      "sha256": "2de1dbd64c38411e1a7bdabf0c5147412414da6b7b5b994850436f2ab8f73251"
+    },
+    "raw/new-tail-unobserved/new-tail-convoy/first-receipt.save.json.gz": {
+      "bytes": 74895,
+      "sha256": "177238824bf4ee1dab0bc2cfda47adb604e326dfda74cf81a704b684ccf4ac6c"
+    },
+    "raw/new-tail-unobserved/new-tail-convoy/identity.json": {
+      "bytes": 2843,
+      "sha256": "18200164fb9c8e1a1ec6ca8a9ac0816b9dce31d1e0daed94dd48c432b980d1c8"
+    },
+    "raw/new-tail-unobserved/new-tail-convoy/opening.save.json.gz": {
+      "bytes": 56373,
+      "sha256": "362a9781bd21d8472f69f011c523b023fbdfcb8c81e47f8ee1a0220dea88338e"
+    },
+    "raw/new-tail-unobserved/new-tail-convoy/release.save.json.gz": {
+      "bytes": 90672,
+      "sha256": "7b2781a5a64438d088f7e72c8b4bd76fc89a2f30553e6fb52aae0fcf5c7541f4"
+    },
+    "raw/new-tail-unobserved/new-tail-convoy/reuse.json": {
+      "bytes": 1950,
+      "sha256": "98d427038816d98f848cd8f5a83bf30ae81cbffa2bf04008a39d01e5f7f30f18"
+    },
+    "raw/new-tail-unobserved/new-tail-convoy/terminal.save.json.gz": {
+      "bytes": 87502,
+      "sha256": "eed412438372ce35ac460b4d15a42e7ad42053195658eb87d1a9e17fbf047aa0"
+    },
+    "raw/new-tail-unobserved/new-tail-march/command-hashes.json": {
+      "bytes": 1807,
+      "sha256": "ec4bfe6d283d6553b9c940e6a10943d2a920454e41a0ad9bd439c919917936bc"
+    },
+    "raw/new-tail-unobserved/new-tail-march/first-receipt.save.json.gz": {
+      "bytes": 78488,
+      "sha256": "fdb79a08fc38b3efc868442c503f9a9408caf7f8e04246175a4a8972a76ace80"
+    },
+    "raw/new-tail-unobserved/new-tail-march/identity.json": {
+      "bytes": 2841,
+      "sha256": "e8ada2d0dade40a9dded4a79e4ae43289637fc1811f2a39061b3fd974d42fb90"
+    },
+    "raw/new-tail-unobserved/new-tail-march/opening.save.json.gz": {
+      "bytes": 55155,
+      "sha256": "7c1dac5b75bf05bba3aa7d95cca538e1bd9081f030a222c4c8c165458f499803"
+    },
+    "raw/new-tail-unobserved/new-tail-march/release.save.json.gz": {
+      "bytes": 96061,
+      "sha256": "5d39551045bfee307062b4f5084dd4e30f9192d8ceda492c4839be35ca805d3d"
+    },
+    "raw/new-tail-unobserved/new-tail-march/reuse.json": {
+      "bytes": 2983,
+      "sha256": "9fc818e48cc548ce153b214d39233a8230098b0b7c1f859d7a6a2bde2452c349"
+    },
+    "raw/new-tail-unobserved/new-tail-march/terminal.save.json.gz": {
+      "bytes": 100458,
+      "sha256": "b491b47bcb10279928610a04964c97ff08847a16c3abcc430b070251dcf95eed"
+    },
+    "raw/new-tail-unobserved/plan.json": {
+      "bytes": 2331,
+      "sha256": "eaea2214b1312237099955194ff821a34221a5f81b6f3be20ed27b79a41f6444"
+    },
+    "raw/old-tail-compat/completed.json": {
+      "bytes": 6090,
+      "sha256": "24516c0f626f220c046e2ed318a7db86651fddec1a68c70b0aaa2623a0e79061"
+    },
+    "raw/old-tail-compat/old-tail-convoy/command-hashes.json": {
+      "bytes": 9662,
+      "sha256": "fb5224b725641a5a9f5a7209ca3d56105cd395564f2ffacde7ae70c920e52a0a"
+    },
+    "raw/old-tail-compat/old-tail-convoy/events.jsonl.gz": {
+      "bytes": 169963,
+      "sha256": "da1159fd7cfc4613ef8185f2b50d0e338ce198616ef65a5283e2769ee46e6577"
+    },
+    "raw/old-tail-compat/old-tail-convoy/identity.json": {
+      "bytes": 2920,
+      "sha256": "91d5c12ed8cb7e384eeb95d4fcd1fb54852d30062fb36b4db610a70802dacff9"
+    },
+    "raw/old-tail-compat/old-tail-convoy/opening.save.json.gz": {
+      "bytes": 74867,
+      "sha256": "f5e9e2079291e0e600782525b1385ad0508e19ec04dbb7a11aa05ee2b9a36a15"
+    },
+    "raw/old-tail-compat/old-tail-convoy/release.save.json.gz": {
+      "bytes": 90644,
+      "sha256": "ceb638ec7235a620f25c657fbdb2b825937d8b5be4b9355403a5519e629032ef"
+    },
+    "raw/old-tail-compat/old-tail-convoy/reuse.json": {
+      "bytes": 1950,
+      "sha256": "98d427038816d98f848cd8f5a83bf30ae81cbffa2bf04008a39d01e5f7f30f18"
+    },
+    "raw/old-tail-compat/old-tail-convoy/supply-episodes-weather-aware.csv": {
+      "bytes": 6971,
+      "sha256": "1ce310ec27c9ea5bbd1c619e7a460697d4730619cd434035ed63335a76b0d618"
+    },
+    "raw/old-tail-compat/old-tail-convoy/terminal.save.json.gz": {
+      "bytes": 87469,
+      "sha256": "a62598e63ef3c5dd9dcd2863feb682679f5b55184c175cb68fe95ba02f080391"
+    },
+    "raw/old-tail-compat/old-tail-march/command-hashes.json": {
+      "bytes": 1207,
+      "sha256": "ff67f4ca94874a5cbd18fcb39b0fd219dad564337132de23dfd15283ad9139d6"
+    },
+    "raw/old-tail-compat/old-tail-march/events.jsonl.gz": {
+      "bytes": 203686,
+      "sha256": "c4c45fb3a94e7eca0367093da57201a16fa40d837fca96303c9b120ed3274e5c"
+    },
+    "raw/old-tail-compat/old-tail-march/identity.json": {
+      "bytes": 2917,
+      "sha256": "235f8b9ab7a410a28d7d339075a687978c901de6a6c78fc82b7f41c535352407"
+    },
+    "raw/old-tail-compat/old-tail-march/opening.save.json.gz": {
+      "bytes": 78462,
+      "sha256": "8d8f3ac7627de068dd2652c18ebd231f1eeb36814a85e3b7453600834c59521f"
+    },
+    "raw/old-tail-compat/old-tail-march/release.save.json.gz": {
+      "bytes": 96060,
+      "sha256": "7d465ccc1796c46a2166c22547d09c2a37ccadda1ce518b609dddbf3f06884aa"
+    },
+    "raw/old-tail-compat/old-tail-march/reuse.json": {
+      "bytes": 2983,
+      "sha256": "9fc818e48cc548ce153b214d39233a8230098b0b7c1f859d7a6a2bde2452c349"
+    },
+    "raw/old-tail-compat/old-tail-march/supply-episodes-weather-aware.csv": {
+      "bytes": 8217,
+      "sha256": "8e4c47f9ab8b4552d8c3b8dacf20e07d42261a688e8a03eb4b86a7a780f7add3"
+    },
+    "raw/old-tail-compat/old-tail-march/terminal.save.json.gz": {
+      "bytes": 100437,
+      "sha256": "1f444ea4ed22517e757814133b73f5a1c46ab3c22e0db981987f1753c0ad8d6d"
+    },
+    "raw/old-tail-compat/plan.json": {
+      "bytes": 2283,
+      "sha256": "b4ee1c0e3eba3af494a76e54aea418de1ebb0c2c21dba87aff56fab04e2979a9"
+    },
+    "raw/old-tail-exact/completed.json": {
+      "bytes": 6085,
+      "sha256": "908005386ed609c73705ccaf0a9fe10129c630b7e179cb6c30b54b6f65925249"
+    },
+    "raw/old-tail-exact/old-tail-convoy/command-hashes.json": {
+      "bytes": 9662,
+      "sha256": "fb5224b725641a5a9f5a7209ca3d56105cd395564f2ffacde7ae70c920e52a0a"
+    },
+    "raw/old-tail-exact/old-tail-convoy/events.jsonl.gz": {
+      "bytes": 169954,
+      "sha256": "8599ce6025c6f89870b64d1b425fb2a6624884828bb99cd5087e79857c5ef9cf"
+    },
+    "raw/old-tail-exact/old-tail-convoy/identity.json": {
+      "bytes": 2917,
+      "sha256": "5c2f1527cae038db80318569de738f8af68cd2f49b599befcb242db7f43293b8"
+    },
+    "raw/old-tail-exact/old-tail-convoy/opening.save.json.gz": {
+      "bytes": 74867,
+      "sha256": "9c0b35b4869289ec63b4522e4f44bbdd75c4783581bac63f97542e2f5d152dd1"
+    },
+    "raw/old-tail-exact/old-tail-convoy/release.save.json.gz": {
+      "bytes": 90644,
+      "sha256": "96616cf5a37abab72242854ec92d2932db11a8e2a9a43c13cb91944f4c51489d"
+    },
+    "raw/old-tail-exact/old-tail-convoy/reuse.json": {
+      "bytes": 1950,
+      "sha256": "98d427038816d98f848cd8f5a83bf30ae81cbffa2bf04008a39d01e5f7f30f18"
+    },
+    "raw/old-tail-exact/old-tail-convoy/supply-episodes-weather-aware.csv": {
+      "bytes": 6971,
+      "sha256": "1ce310ec27c9ea5bbd1c619e7a460697d4730619cd434035ed63335a76b0d618"
+    },
+    "raw/old-tail-exact/old-tail-convoy/terminal.save.json.gz": {
+      "bytes": 87469,
+      "sha256": "a735bff5a57354464c271f9a5b426e693f783db1a2e2cdefd83ad1a220dbaf20"
+    },
+    "raw/old-tail-exact/old-tail-march/command-hashes.json": {
+      "bytes": 1207,
+      "sha256": "ff67f4ca94874a5cbd18fcb39b0fd219dad564337132de23dfd15283ad9139d6"
+    },
+    "raw/old-tail-exact/old-tail-march/events.jsonl.gz": {
+      "bytes": 203272,
+      "sha256": "f1def514116a1df30d2faedbd7bf95644d8ead3ee33506444d70a39b8bd4732c"
+    },
+    "raw/old-tail-exact/old-tail-march/identity.json": {
+      "bytes": 2915,
+      "sha256": "3996b0eaca1cf2b723d3031db01de4151c6e9b9949ad479eed971bb61acf9d20"
+    },
+    "raw/old-tail-exact/old-tail-march/opening.save.json.gz": {
+      "bytes": 78462,
+      "sha256": "2997f9a01ccc81cd8bc1d9f70dffcdf2055e31a9a685ba26457009e9562d8f71"
+    },
+    "raw/old-tail-exact/old-tail-march/release.save.json.gz": {
+      "bytes": 96060,
+      "sha256": "2c7f81b49d8a1d318438c9d280d4ee38e1b4fe6ede8c1459bf0dde8b86a47bbe"
+    },
+    "raw/old-tail-exact/old-tail-march/reuse.json": {
+      "bytes": 2983,
+      "sha256": "9fc818e48cc548ce153b214d39233a8230098b0b7c1f859d7a6a2bde2452c349"
+    },
+    "raw/old-tail-exact/old-tail-march/supply-episodes-weather-aware.csv": {
+      "bytes": 8217,
+      "sha256": "8e4c47f9ab8b4552d8c3b8dacf20e07d42261a688e8a03eb4b86a7a780f7add3"
+    },
+    "raw/old-tail-exact/old-tail-march/terminal.save.json.gz": {
+      "bytes": 100437,
+      "sha256": "fb2f2e78e4a10f47c78483668d731196a0f23c9184e5d986a76b0484094faf68"
+    },
+    "raw/old-tail-exact/plan.json": {
+      "bytes": 2283,
+      "sha256": "8511bde5442783c9d25dd1229397af33ae7a31445ee4a45b5cbb70f9c20db61e"
+    }
+  }
+}

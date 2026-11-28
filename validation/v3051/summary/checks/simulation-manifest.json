@@ -1,0 +1,820 @@
+{
+  "stage": {
+    "G0": {
+      "status": "pass",
+      "protocol_commit": "f80c0678e659846ab7c735a8c2f9b103d9fe70cd"
+    },
+    "G1": {
+      "status": "pass",
+      "exact_sha": "9f4ca1fc8c1a88dd7e51c081aaa7c9c2e54a8aaf",
+      "ci": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46186912399",
+      "jobs": {
+        "success": 33,
+        "skipped": 2
+      },
+      "publish": false
+    },
+    "G2": {
+      "status": "pass",
+      "fixed": {
+        "B0": {
+          "targets": 89,
+          "observed": 88,
+          "slots": 23
+        },
+        "B1": {
+          "targets": 89,
+          "observed": 88,
+          "slots": 23
+        },
+        "B2": {
+          "targets": 89,
+          "observed": 88,
+          "slots": 23
+        }
+      },
+      "held_out_missing_inputs": [
+        "126",
+        "1685",
+        "1706",
+        "1723",
+        "1902",
+        "2095",
+        "3634-concurrency-only"
+      ],
+      "history_cases": 9,
+      "same_state_branches": 6,
+      "escort_lifecycle": 2,
+      "paired_command_counts": {
+        "preflight_observer_on_off": 9,
+        "stable_off": 3,
+        "entry_observer_on_off": 120,
+        "tail_python": 41,
+        "tail_unobserved": 41,
+        "tail_continuous": 41,
+        "305_exact_vs_compat": 32
+      }
+    },
+    "G3": {
+      "execution": "pass",
+      "independent_recompute": "pass",
+      "observations": 15,
+      "turn_coverage": 1080,
+      "new_candidate_runs": 10,
+      "new_candidate_turns": 720,
+      "reused_B0_runs": 5,
+      "reused_B0_turns": 360,
+      "safety_decision": "targeted_improvement",
+      "road_natural_increment": "not_established",
+      "economic_admission": "fail",
+      "performance": {
+        "absolute_ok": true,
+        "normal_performance_alerts": [],
+        "aggregate_status": "pass",
+        "measured_turns": 870,
+        "max_RSS_MiB": 466.546875,
+        "real_planning": true,
+        "observer_overhead": {
+          "probe": "reuse_escort",
+          "group": "full_observer",
+          "samples": 30,
+          "P95": 0.9388009999999998,
+          "RSS": 170.78125,
+          "mean_change_percent": 4.557093668292023,
+          "p95_change_percent": 3.7322808370615856,
+          "absolute_ok": true
+        },
+        "probes": [
+          {
+            "probe": "north-snow",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.5419830000000001,
+            "RSS": 167.453125,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "north-snow",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.5604910000000001,
+            "RSS": 167.484375,
+            "mean_change_percent": 2.182732222712791,
+            "p95_change_percent": 3.415,
+            "absolute_ok": true
+          },
+          {
+            "probe": "north-snow",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.543796,
+            "RSS": 167.125,
+            "mean_change_percent": 0.3665132722612263,
+            "p95_change_percent": 0.335,
+            "absolute_ok": true
+          },
+          {
+            "probe": "chibi-late",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.9107370000000001,
+            "RSS": 449.78125,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "chibi-late",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.9095330000000001,
+            "RSS": 466.546875,
+            "mean_change_percent": 0.3943281318474101,
+            "p95_change_percent": -0.132,
+            "absolute_ok": true
+          },
+          {
+            "probe": "chibi-late",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.8870320000000005,
+            "RSS": 452.21875,
+            "mean_change_percent": -0.41953128002819584,
+            "p95_change_percent": -2.603,
+            "absolute_ok": true
+          },
+          {
+            "probe": "legal_dispatch",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.501452,
+            "RSS": 246.21875,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "legal_dispatch",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.4981089999999999,
+            "RSS": 246.078125,
+            "mean_change_percent": 0.2298493738161378,
+            "p95_change_percent": -0.667,
+            "absolute_ok": true
+          },
+          {
+            "probe": "legal_dispatch",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.5024009999999999,
+            "RSS": 239.875,
+            "mean_change_percent": 1.2505976593605306,
+            "p95_change_percent": 0.189,
+            "absolute_ok": true
+          },
+          {
+            "probe": "rejected_candidates",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.519021,
+            "RSS": 285.28125,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "rejected_candidates",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.5133920000000001,
+            "RSS": 278.078125,
+            "mean_change_percent": -0.34386956757146425,
+            "p95_change_percent": -1.085,
+            "absolute_ok": true
+          },
+          {
+            "probe": "rejected_candidates",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.5390160000000002,
+            "RSS": 285.921875,
+            "mean_change_percent": 1.5105064363449383,
+            "p95_change_percent": 3.852,
+            "absolute_ok": true
+          },
+          {
+            "probe": "shared_resource",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.493541,
+            "RSS": 245.890625,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "shared_resource",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.493595,
+            "RSS": 240.390625,
+            "mean_change_percent": 0.06622978863488616,
+            "p95_change_percent": 0.011,
+            "absolute_ok": true
+          },
+          {
+            "probe": "shared_resource",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.5028469999999998,
+            "RSS": 239.0625,
+            "mean_change_percent": 1.65301851465387,
+            "p95_change_percent": 1.886,
+            "absolute_ok": true
+          },
+          {
+            "probe": "changed_same_turn",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.5263529999999998,
+            "RSS": 274.453125,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "changed_same_turn",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.507749,
+            "RSS": 268.734375,
+            "mean_change_percent": -1.190104810065551,
+            "p95_change_percent": -3.535,
+            "absolute_ok": true
+          },
+          {
+            "probe": "changed_same_turn",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.5180159999999998,
+            "RSS": 274.390625,
+            "mean_change_percent": -0.2376420580564087,
+            "p95_change_percent": -1.584,
+            "absolute_ok": true
+          },
+          {
+            "probe": "routine",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.518786,
+            "RSS": 226.34375,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "routine",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.515744,
+            "RSS": 235.46875,
+            "mean_change_percent": -0.5537709252879108,
+            "p95_change_percent": -0.586,
+            "absolute_ok": true
+          },
+          {
+            "probe": "routine",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.49806700000000004,
+            "RSS": 237.234375,
+            "mean_change_percent": -0.05710542632935134,
+            "p95_change_percent": -3.994,
+            "absolute_ok": true
+          },
+          {
+            "probe": "safety_jiameng",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.44980700000000007,
+            "RSS": 213.0,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "safety_jiameng",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.4459449999999998,
+            "RSS": 212.234375,
+            "mean_change_percent": -0.44625340433878113,
+            "p95_change_percent": -0.8585904621315921,
+            "absolute_ok": true
+          },
+          {
+            "probe": "safety_jiameng",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.45274599999999987,
+            "RSS": 211.8125,
+            "mean_change_percent": 0.2705144810030369,
+            "p95_change_percent": 0.6533913433983463,
+            "absolute_ok": true
+          },
+          {
+            "probe": "safety_guangling",
+            "group": "B0",
+            "samples": 30,
+            "P95": 0.575915,
+            "RSS": 170.28125,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "safety_guangling",
+            "group": "B1",
+            "samples": 30,
+            "P95": 0.577202,
+            "RSS": 170.265625,
+            "mean_change_percent": -0.5164545468518411,
+            "p95_change_percent": 0.22347047741420045,
+            "absolute_ok": true
+          },
+          {
+            "probe": "safety_guangling",
+            "group": "B2",
+            "samples": 30,
+            "P95": 0.5796270000000001,
+            "RSS": 170.953125,
+            "mean_change_percent": 0.5561622002604016,
+            "p95_change_percent": 0.6445395587890923,
+            "absolute_ok": true
+          },
+          {
+            "probe": "reuse_escort",
+            "group": "basic",
+            "samples": 30,
+            "P95": 0.9050229999999999,
+            "RSS": 171.71875,
+            "mean_change_percent": 0.0,
+            "p95_change_percent": 0.0,
+            "absolute_ok": true
+          },
+          {
+            "probe": "reuse_escort",
+            "group": "full_observer",
+            "samples": 30,
+            "P95": 0.9388009999999998,
+            "RSS": 170.78125,
+            "mean_change_percent": 4.557093668292023,
+            "p95_change_percent": 3.7322808370615856,
+            "absolute_ok": true
+          }
+        ]
+      }
+    },
+    "G4": "not_run",
+    "G5": "not_run",
+    "default_mode": "off"
+  },
+  "archives": [
+    {
+      "path": "bundles/v3051-fixed-and-history.zip",
+      "bytes": 28850190,
+      "sha256": "052789fed0947f90b8746080261d6e141a84cdd79e71a9af87424fe0385d6b9f",
+      "files": 157
+    },
+    {
+      "path": "bundles/v3051-local-branches.zip",
+      "bytes": 7109257,
+      "sha256": "08d368a5a204079b34be46394802ec0f5c2bdddd0daa50ce43e94f27e691f313",
+      "files": 76
+    },
+    {
+      "path": "bundles/v3051-escort-lifecycle.zip",
+      "bytes": 6300278,
+      "sha256": "37911ca576007600817a3691fb1e3a7eb027276a8dae88c7cec97a794e44be22",
+      "files": 112
+    },
+    {
+      "path": "bundles/v3051-preflight.zip",
+      "bytes": 1282846,
+      "sha256": "a20e1dfd9ac51bb6e3d8518642e5b697cf595d4fad086bef422a0b9f2cd5601a",
+      "files": 34
+    },
+    {
+      "path": "bundles/v3051-performance.zip",
+      "bytes": 1195348,
+      "sha256": "ea00fc4cdd21003e1bc41b635949c9098bf2982f3f9089e026b3ac1cc4b32077",
+      "files": 301
+    },
+    {
+      "path": "bundles/v3051-matrix-B1.zip",
+      "bytes": 15818679,
+      "sha256": "7a5a65220a0c7daa6abe82c6046f429d60d71df9d8ad888eb2a8cb523f68ae28",
+      "files": 32
+    },
+    {
+      "path": "bundles/v3051-matrix-B2.zip",
+      "bytes": 15899440,
+      "sha256": "edba7ee277fdc51391b1b54827ec0492452ada9849657911899a0d069c338214",
+      "files": 32
+    }
+  ],
+  "frozen": {
+    "product": "V3.0.5.1",
+    "legacy_version": 305,
+    "experiment_version": 3051,
+    "development_source": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+    "stable_source": "5061e80e7bb1fdca584ac459101f9243a184dada",
+    "reference_archive": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+    "fetched_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+    "classifications": {
+      "decision": "business, 3051 safety and full only",
+      "dispatch_cooldown": "existing logistics receipts shared unchanged unless traced defect",
+      "observations": "read-only callbacks in committed commands",
+      "ui": "derived current eligibility and physical/receiving date",
+      "replay": "proof through real command transaction"
+    },
+    "actions": {
+      "bound": "Use current node and original unit, no invented movement or funds. At most three explored actions per prefix and one candidate policy.",
+      "candidate": "At an owned receiving node away from origin, retain custody of undelivered cargo by selecting an unthreatened, weather-legal existing route home funded from the ration bag, provided local protected requirements are covered. Otherwise use the ordinary lawful reception or evacuation. At a node that cannot receive, preserve funded alternatives. Prefer the existing return journey when the same route is still legal. Fallback remains emergency 222 if V305 has no action.",
+      "choices": {
+        "shu": [
+          "legacy_local",
+          "candidate_home"
+        ],
+        "chibi": [
+          "legacy_nearest",
+          "funded_home"
+        ]
+      },
+      "decision_point": "Hook the genuine review call during the original observe_turn, preserving command boundary. For the diagnostic contrast only, select one already evaluated executable option at that entry. Subsequent progress uses the ordinary unchanged policy.",
+      "followup_turns": 12
+    },
+    "entries": [
+      {
+        "scenario": "263-05",
+        "ai": 211,
+        "id": 3,
+        "officer": 923,
+        "owner": "shu",
+        "tick": 50,
+        "sha256": "fab18ecd66cc32c5b9a8f5da62ba22d0248e460e4d6eb06b9bfeebc896f3bf49"
+      },
+      {
+        "scenario": "208-10",
+        "ai": 211,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 120,
+        "sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1"
+      },
+      {
+        "scenario": "208-10",
+        "ai": 212,
+        "id": 2,
+        "officer": 769,
+        "owner": "wei",
+        "tick": 70,
+        "sha256": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7"
+      }
+    ],
+    "controlled": {
+      "convoy": {
+        "officer": 580,
+        "opening": "e40910213625091a8382cacfbdbb9479627bdd811d197eb374c3fcfb4ac8f138",
+        "terminal": "2ffb6acfde49f73105facf3cf6929f80f74b841d4b35b8c1c4059e58e09e4bf3",
+        "cooldown_turn": 8,
+        "target": "shanyin"
+      },
+      "march": {
+        "officer": 291,
+        "opening": "d0ec703f970251b4f6385ba8ff3412378e0c0d727443969c2e1748a646030dc1",
+        "terminal": "79cf532efaa45e2d27819f9a178eb076908e96d23544c1d54d2be7266225d61b",
+        "cooldown_turn": 6,
+        "target": "poyang"
+      },
+      "limit": "Advance by normal commands to the recorded release turn and allow at most three further turns to dispatch plus one turn of movement. Resolve unrelated pending player combat through placement, voluntary withdrawal or declining allied support and actual settlement. The archived donor cities have reserves below their ordinary dispatch floor. For the player, use the public city command to remove the separate reserve-cargo floor for this grain-only shipment before the early rejection, then carry 15 grain and zero reserves. At the normal observer AI entry, select a single grain-only paid shipment by 291 for the actual Poyang shortage against its stored reserve policy. Use the existing internal AI dispatch contract with the genuinely quoted outbound and return rations. Ordinary automated dispatch policy remains in place. Test the same grain-only executor before release and require it to reject the escort. Neither tail edits the clock, receipts, roster, faction, inventory, eligibility or command budget."
+    },
+    "natural": {
+      "arm_versions": {
+        "B0": "off",
+        "B1": "3051 safety",
+        "B2": "3051 full"
+      },
+      "cases": [
+        [
+          "184-02",
+          2026,
+          211
+        ],
+        [
+          "207-09",
+          2034,
+          211
+        ],
+        [
+          "208-10",
+          2026,
+          211
+        ],
+        [
+          "208-10",
+          2026,
+          212
+        ],
+        [
+          "263-05",
+          2026,
+          211
+        ]
+      ],
+      "turns": 72,
+      "planned_new": 10,
+      "reuse": 5,
+      "windows": "Same original options, inputs and seeds as V305. Ordinary existing cooldown and shared settlement are unchanged; require exact off preflight against 5061e80e. If off isolation is violated, fix it and rerun all five off equivalence arms.",
+      "comparisons": [
+        "B1-B0",
+        "B2-B1",
+        "B2-B0",
+        "B1-oldB1",
+        "B2-oldB2"
+      ],
+      "recovery": {
+        "chibi211": [
+          "city_food_missing",
+          "march_food_missing",
+          "march_hunger_days",
+          "march_hunger_losses",
+          "unresolved_grain",
+          "small_faction_survival_rate"
+        ],
+        "chibi212": [
+          "shortage_city_turns",
+          "city_food_missing",
+          "march_food_missing",
+          "march_hunger_days",
+          "march_hunger_losses",
+          "unresolved_grain",
+          "small_faction_survival_rate"
+        ],
+        "weimieshu211": [
+          "shortage_city_turns",
+          "city_food_missing",
+          "unresolved_grain"
+        ]
+      }
+    },
+    "inherited": "docs/transport-safety-v305/protocol.json binds unchanged catalog, five fixed states (89 intended, 23 slots), three historical checkpoints and dates, same macro options and strict economic thresholds. Reverify exact SHA-256 against the reference archive.",
+    "evidence": {
+      "observer": "Off/on compare each committed state and RNG plus selected actions/postings. Keep legacy road_open as active mission count. Serialize demand, receiver, mission and personnel as separate dimensions. Current obligation remains open through real return/cooldown, never infer delivery from disappearance.",
+      "source": "Reference ZIP and each read member verified. New raw runs retain original command boundary, identity.json, before/after immutable compact saves, exact commands and transaction logs. Independent v305 verifier plus updated diagnostics and occupancy reconciliation. Unavailable checks remain blocked.",
+      "expiry": "Keep first deadline (30 days), at most 2 attempts, no automatic reopening; deadline at/before final tick is mature. Quote previews excluded from transaction evidence. Actor and unit lifecycle keyed by owner + type + ID; collect only branch from actual predecision state."
+    },
+    "performance": {
+      "machine": "Apple M1 Pro ARM64, native Rust, current host reported with exact build",
+      "repeats": 10,
+      "warmup_turns": 1,
+      "turns_per_probe": 3,
+      "probes": [
+        "north-snow",
+        "chibi-late",
+        "legal_dispatch",
+        "rejected_candidates",
+        "shared_resource",
+        "changed_same_turn",
+        "routine",
+        "safety_jiameng",
+        "safety_guangling",
+        "reuse_escort"
+      ],
+      "order": "rotate options per repeat; same machine, isolated process, no other large local workload",
+      "statistic": "P50, nearest-rank P95 and max CPU/Wall, peak RSS; serialize separately",
+      "absolute_cpu": {
+        "fixed": 3,
+        "active": 10
+      },
+      "rss_mib": 512,
+      "p95_warning_percent": 30,
+      "mean_warning_percent": 30
+    },
+    "gates": {
+      "G0": "Commit before outcome experiments",
+      "G1": "Mechanism, exact rule and compatibility, local checks and full GitHub verification without publishing",
+      "G2": "Original cases, no disruption, complete transactional raw receipts",
+      "G3": "Scoped matched trials, independent recomputation, economic and performance separate",
+      "G4": "not_run",
+      "G5": "not_run"
+    },
+    "publication": {
+      "commit": true,
+      "push": true,
+      "ci_verification": true,
+      "release": false
+    }
+  },
+  "source": {
+    "source": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "pairwise_commands": {
+      "preflight_observer_on_off": 9,
+      "stable_off": 3,
+      "entry_observer_on_off": 120,
+      "tail_python": 41,
+      "tail_unobserved": 41,
+      "tail_continuous": 41,
+      "305_exact_vs_compat": 32
+    },
+    "fixed": {
+      "B0": {
+        "targets": 89,
+        "observed": 88,
+        "slots": 23
+      },
+      "B1": {
+        "targets": 89,
+        "observed": 88,
+        "slots": 23
+      },
+      "B2": {
+        "targets": 89,
+        "observed": 88,
+        "slots": 23
+      }
+    },
+    "original_V305_B0": [
+      {
+        "id": "B0-184-02-2026-211",
+        "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+        "seed": 2026,
+        "initial_rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "starting_catalog": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+        "files": {
+          "command-hashes.json": "22ff30acb6813e9a6fc9f00ec476a707a8e98e1b2bfff72b7e9d475d7cdb09e1",
+          "events.jsonl.gz": "3e607250caf02712b6e5bd3989a6f26f2e590f89597e8f8f06991734ee565cef",
+          "opening.save.json.gz": "e07249b5e36e623ae99d60d1cc1b363edf675f9a7ccf434ba100f42379cf8860",
+          "supply-episodes-weather-aware.csv": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48",
+          "terminal.save.json.gz": "70a3646c39690a168bed09f91d339f64b43645c151ac8c36503ca904a60b684a"
+        },
+        "manifest_sha256": "82283917ccd393eef19533a63737cdb5493b972be08a0e9cc87de73d36f17d84",
+        "initialization": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "ai_logistics_strategy_version": 211,
+          "weather_rules_version": 23,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302
+        },
+        "mode": "reused",
+        "turns": 72
+      },
+      {
+        "id": "B0-207-09-2034-211",
+        "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+        "seed": 2034,
+        "initial_rng": {
+          "state": 2034,
+          "draws": 0
+        },
+        "starting_catalog": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+        "files": {
+          "command-hashes.json": "3d15fee71afe6997edcde9567f780bca9635ae804191c78ab1bf31bd2bb4d228",
+          "events.jsonl.gz": "47cf66977a088c3ca814c885b74d6834b3693475df14be3d526b91ff1f204b23",
+          "opening.save.json.gz": "f133263c0ebf5cafdb72f924157d7cc5518552b9ba67effa191b98d001fa5e81",
+          "supply-episodes-weather-aware.csv": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93",
+          "terminal.save.json.gz": "743e334155eeef2c8b50c0daf39df8c1ac5d6ed514f5b89c088b3085a233b339"
+        },
+        "manifest_sha256": "d815750729f46788244939ddaa387e596d8ce6c59767048096d82b6382565da7",
+        "initialization": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "ai_logistics_strategy_version": 211,
+          "weather_rules_version": 23,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302
+        },
+        "mode": "reused",
+        "turns": 72
+      },
+      {
+        "id": "B0-208-10-2026-211",
+        "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+        "seed": 2026,
+        "initial_rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "starting_catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+        "files": {
+          "command-hashes.json": "f419aaf4888d52e93b0c060f7ee5832ec378b53ca9dd9d39ecf47f8bc0a797bd",
+          "events.jsonl.gz": "90854b11ba64561ed2e0dafdcfafd208f3590b79690f859ef7e9e648f40da7e6",
+          "opening.save.json.gz": "d7f7da8ea439d780d8b2097aa1ef4cb4564c0fc51dca4c178ff685d939077b01",
+          "supply-episodes-weather-aware.csv": "1d97965f03c57f211e74e63c5bc33da249192746a5bfe78fc6f16e64ae1f7c35",
+          "terminal.save.json.gz": "de809688a0abccc183de3be8fa25733d41f0a6e436b8ab7509b9429100a7814c"
+        },
+        "manifest_sha256": "b3d5c9e2cfabc33aff00e079467669268835e39c9773282476256d0e20365bf2",
+        "initialization": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "ai_logistics_strategy_version": 211,
+          "weather_rules_version": 23,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302
+        },
+        "mode": "reused",
+        "turns": 72
+      },
+      {
+        "id": "B0-208-10-2026-212",
+        "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+        "seed": 2026,
+        "initial_rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "starting_catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+        "files": {
+          "command-hashes.json": "14f429ef0159a9c8b17232871559d974bec628e587c511b46a3d01c3269cb70e",
+          "events.jsonl.gz": "49f8f10124f907f4fbf5ca0520c2058f78021584cee735cea2b228bbef894195",
+          "opening.save.json.gz": "596b96ea00fedb50d1d6f0d37a451c9a46119f730a0c6c2149a82d0059a7c2e2",
+          "supply-episodes-weather-aware.csv": "228b2db33378f111fd004871f85e73aee068ded1a7a5d57d1126df3fde1b2ed4",
+          "terminal.save.json.gz": "7f23d55405587db951fab7cc6640f5aaabeb84763288153e89cd6a03aeb6a0a1"
+        },
+        "manifest_sha256": "79bf6a9dfb7d09a4ac03d2105554c420807f71308960b2e4c37a36b5fcab20e7",
+        "initialization": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "ai_logistics_strategy_version": 212,
+          "weather_rules_version": 23,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302
+        },
+        "mode": "reused",
+        "turns": 72
+      },
+      {
+        "id": "B0-263-05-2026-211",
+        "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+        "seed": 2026,
+        "initial_rng": {
+          "state": 2026,
+          "draws": 0
+        },
+        "starting_catalog": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+        "files": {
+          "command-hashes.json": "b1db5e0c0473976b933a541360a006481e799a26772cd262f1c07ce8cfa2764d",
+          "events.jsonl.gz": "8aca427b3f8fb6d6f2015dd1306dab59e320789b2367b8fae544d861a9d0be59",
+          "opening.save.json.gz": "5caaeb49a25c995b812b7aeae57dec2d583886f4c7510102b9e6113e9b1971c9",
+          "supply-episodes-weather-aware.csv": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a",
+          "terminal.save.json.gz": "be07a7537f1883dbe7113f184da8a6b56704e27adaffde0ba1efe44c726dd7f6"
+        },
+        "manifest_sha256": "0716ba47c3c87b9fc9efa6d3ec52de001da8e64a1a116790f19b360371ee84d3",
+        "initialization": {
+          "economy_rules_version": 2,
+          "logistics_rules_version": 2,
+          "ai_logistics_strategy_version": 211,
+          "weather_rules_version": 23,
+          "weather_forecast_version": 231,
+          "transport_emergency_rules_version": 222,
+          "regional_market_rules_version": 301,
+          "strategic_granary_rules_version": 302
+        },
+        "mode": "reused",
+        "turns": 72
+      }
+    ],
+    "local": "pass",
+    "fixed_phase": "pass",
+    "native_and_python": "pass",
+    "claim": "Consecutive off replay against actual stable commands"
+  },
+  "legacy_archive": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+  "runtime_titles_changed": [
+    "game/app.js",
+    "tests/browser_ui.spec.mjs"
+  ],
+  "original_performance": {
+    "measured": true,
+    "real_planning": true,
+    "absolute": true,
+    "relative_warnings": []
+  },
+  "run": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46186912399"
+}
