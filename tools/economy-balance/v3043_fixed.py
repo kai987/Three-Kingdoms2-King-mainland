@@ -6,7 +6,7 @@ import gzip
 from pathlib import Path
 from zipfile import ZipFile
 
-from common import to_json
+from common import git, to_json
 from v3042_experiments import fixed_side
 from v3042_checkpoint_probes import CASES, replay
 import v30412_replays as replays
@@ -106,15 +106,19 @@ def grade(args,results):
                 trial_grain_due=sum(right[k]['required'] for k in shared),
                 control_paid=sum(left[k]['paid'] for k in shared),trial_paid=sum(right[k]['paid'] for k in shared),
                 control_gap=sum(left[k]['actual_missing'] for k in shared),trial_gap=sum(right[k]['actual_missing'] for k in shared)))
-    for key,name in [('C2','anding'),('C2','donglai')]:
-        measured=[r for label in windows for r in identities(rows[key,label],True).values() if r['city']==name]
-        check(measured and not any(x['actual_missing'] for x in measured),(key,name,measured))
+    original_repairs=[]
+    for group in ('C0','C1','C2'):
+        window=identities(rows[group,'chibi-long.json.gz'],True)
+        for city in ('anding','donglai'):
+            row=window['wei',city,401]
+            check(row['actual_missing']==0,(group,city,401,row['actual_missing']))
+            original_repairs.append(dict(group=group,city=city,deadline=401,missing=row['actual_missing']))
     out=args.output/'summary'
     csv_file(out/'data/fixed-coverage.csv',coverage)
     csv_file(out/'data/fixed-unobserved.csv',missing)
     csv_file(out/'data/fixed-pairs.csv',comparisons)
     csv_file(out/'data/legacy-fixed-equivalence.csv',matches)
-    result=dict(status='pass',counts=coverage,windows=len(windows),unobserved=missing,
+    result=dict(status='pass',counts=coverage,windows=len(windows),unobserved=missing,original_repairs=original_repairs,
                 legacy_same_state=all(r['same_source_and_rng'] for r in matches if r['group'] in ('S0','S1','C0','C1')))
     to_json(out/'checks/fixed.json',result)
     return result
@@ -126,14 +130,22 @@ def main():
     parser.add_argument('output',type=Path)
     parser.add_argument('--historical-checks',type=Path,required=True)
     parser.add_argument('--workers',type=int,default=4)
+    parser.add_argument('--reuse-fixed',action='store_true')
     args=parser.parse_args()
     manifest=sources(args.archive)
+    to_json(args.output/'source.json',dict(head=git('rev-parse','HEAD').decode().strip(),
+            runtime_source=git('rev-parse','HEAD:source').decode().strip(),inputs=manifest))
     all_results={}
     for phase in ('fixed','south','historical'):
         run=tasks(args,phase,manifest)
-        with ProcessPoolExecutor(max_workers=args.workers) as pool:
-            results=list(pool.map(run_task,run))
-        to_json(args.output/phase/'results.json',results)
+        target=args.output/phase/'results.json'
+        if phase=='fixed' and args.reuse_fixed:
+            results=read_json(target)
+            check(len(results)==len(run),('verified fixed evidence is incomplete',len(results),len(run)))
+        else:
+            with ProcessPoolExecutor(max_workers=args.workers) as pool:
+                results=list(pool.map(run_task,run))
+            to_json(target,results)
         if phase=='fixed':
             grade(args,results)
         all_results[phase]=len(results)

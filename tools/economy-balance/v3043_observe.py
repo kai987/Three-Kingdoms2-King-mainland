@@ -10,7 +10,7 @@ import platform
 import sys
 from unittest.mock import patch
 
-from common import ROOT, git, sha256, to_json
+from common import ROOT, TOOL_ROOT, git, sha256, to_json
 from remake import command_books, logistics_strategy
 from remake import transport_infrastructure as wharf
 from remake.campaign import digest
@@ -18,8 +18,9 @@ import v30412_campaigns as campaigns
 import v30412_replays as replays
 from v3042_experiments import log, open_stream
 from v231_observe import run as run_observed
+from v3043_verify import sha, verify_run
 
-PROTOCOL = ROOT/'docs/transport-infrastructure-v3043/protocol.json'
+PROTOCOL = TOOL_ROOT/'docs/transport-infrastructure-v3043/protocol.json'
 
 
 def protocol():
@@ -161,7 +162,7 @@ def run_side(task):
              outcome=result['result']['outcome'],failure=result['result']['failure'],
              terminal_checksum=result['terminal_checksum'])
     if full:
-        row['sha256']={str(p.relative_to(work)):sha256(p.read_bytes()) for p in sorted(work.rglob('*')) if p.is_file()}
+        row['sha256']={str(p.relative_to(work)):sha(p) for p in sorted(work.rglob('*')) if p.is_file()}
     to_json(manifest,row)
     print(label,row['completed_turns'],row['outcome'],flush=True)
     return row
@@ -206,6 +207,8 @@ def main():
         for job in as_completed(jobs):
             try:
                 item=job.result()
+                if args.mode=='matrix' and item['outcome']!='error':
+                    verify_run(args.output,item)
             except Exception as error:
                 for other in jobs:
                     other.cancel()

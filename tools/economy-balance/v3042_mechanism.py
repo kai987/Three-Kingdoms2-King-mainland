@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT/'tests'))
 from test_remake_transport_infrastructure import advance, automatic_opening, restore, world, D2
 
 
-def maps(output):
+def maps(output, *, version=wharf.VERSION):
     rows, openings = [], []
     source = json.loads((ROOT/'game/config/river-network.json').read_bytes())
     for node,(city,marker,position,*_) in wharf.SITES.items():
@@ -25,7 +25,7 @@ def maps(output):
             raise ValueError(f'Wharf is disconnected from the authored map: {node}')
     for path in catalog_paths():
         base = world(enabled=False,scenario=path.stem,faction='observer')
-        candidate = world(scenario=path.stem,faction='observer')
+        candidate = world(version=version,scenario=path.stem,faction='observer')
         initial = candidate.to_dict()
         initial['extension'].pop(wharf.FIELD)
         initial['extension'].pop(wharf.POOL)
@@ -58,9 +58,11 @@ class PostingRows(list):
     writerow = list.append
 
 
-def line(output, group, proof, origin, dest, faction, amount, *, options):
-    relay=group in ('N1','N3')
-    g=world(enabled=relay,faction=faction,**options)
+def line(output, group, proof, origin, dest, faction, amount, *, options, version=None, complete=False):
+    if version is None:
+        version=wharf.VERSION if group in ('N1','N3') else 0
+    relay=bool(version)
+    g=world(enabled=relay,version=version,faction=faction,**options)
     route=f'{origin}:{dest}:river'
     state=g.state
     opening=g.to_dict()
@@ -73,6 +75,12 @@ def line(output, group, proof, origin, dest, faction, amount, *, options):
     convoy=[]
     identity=dict(proof=proof,group=group,scenario=g.catalog.data['id'],seed=2026,from_city=origin,to_city=dest,
                   physical_route=route,requested=amount,opening_sha256=digest(opening),opening_rng=opening['rng'])
+    if complete:
+        identity['facility_version']=version
+        name=f'{proof}-{group}-opening.save.json.gz'
+        with gzip.open(output/name,'wt',encoding='utf-8') as saved:
+            json.dump(g.export_save(compact=True),saved,ensure_ascii=False,separators=(',',':'))
+        identity.update(opening_save=name,opening_file_sha256=sha256((output/name).read_bytes()))
     with grain_units.using(state):
         if relay:
             forecast=wharf.quote(g,state,faction,route,origin,cargo,90)
@@ -97,7 +105,7 @@ def line(output, group, proof, origin, dest, faction, amount, *, options):
         return dict(row,evidence_sha256=sha256(evidence.read_bytes()))
 
     postings=PostingRows()
-    audit=Audit(postings)
+    audit=Audit(postings,ordered=complete)
     with (wharf.observing(lambda kind,row:stream.append((kind,row))),
           transport_capacity.observing(lambda kind,row:convoy.append((kind,row))),audit.install()):
         with audit.command(g,'dispatch'):
@@ -110,11 +118,16 @@ def line(output, group, proof, origin, dest, faction, amount, *, options):
                 g.state=deepcopy(g.state)
                 advance(g)
     assert audit.errors==0
+    if complete:
+        name=f'{proof}-{group}-terminal.save.json.gz'
+        with gzip.open(output/name,'wt',encoding='utf-8') as saved:
+            json.dump(g.export_save(compact=True),saved,ensure_ascii=False,separators=(',',':'))
+        identity.update(terminal_save=name,terminal_file_sha256=sha256((output/name).read_bytes()))
     with gzip.open(evidence,'wt',encoding='utf-8',compresslevel=4) as f:
         for kind,row in stream if relay else convoy:
             append(kind,row,f)
         for row in postings:
-            if row['city'] in (origin,dest):
+            if complete or row['city'] in (origin,dest):
                 append('city_posting',row,f)
     if relay:
         done=g.state.extension[wharf.POOL]['history'][-1]
@@ -169,8 +182,8 @@ def direct_metrics(events):
                 hunger_losses=end.get('hunger_losses',0))
 
 
-def automatic(output):
-    game=automatic_opening()
+def automatic(output, *, version=wharf.VERSION):
+    game=automatic_opening(version)
     opening=game.to_dict()
     received=[]
     path=output/'R03-wharf.jsonl.gz'
@@ -182,7 +195,7 @@ def automatic(output):
         with grain_units.using(game.state),wharf.observing(record):
             assert wharf.consider_ai(game,game.state,'shu')
             advance(game,4)
-    to_json(output/'automatic-gate.json',dict(proof='R03',scenario='227-02',seed=2026,
+    to_json(output/'automatic-gate.json',dict(proof='R03',scenario='227-02',seed=2026,facility_version=version,
             fixture_changes='Existing stock moved between Badong and Fuling; Fuling transport explicitly authorized',
             opening_sha256=digest(opening),opening_rng=opening['rng'],showing=received,
             evidence=path.name,evidence_sha256=sha256(path.read_bytes())))
