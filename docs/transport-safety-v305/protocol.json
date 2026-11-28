@@ -1,0 +1,58 @@
+{
+  "version": 305,
+  "stable_source": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "fetched_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "baseline_selection": "The only intervening change on main is the V3043 facility merge. Branch from its first parent to keep this research independent of that facility system.",
+  "reference_archive": "52b3bce52c987ff2bbd91b87d5965ed3ed498e3c",
+  "arms": {"B0": "off", "B1": "safety", "B2": "full"},
+  "cases": [
+    ["184-02", 2026, 211], ["207-09", 2034, 211], ["208-10", 2026, 211],
+    ["208-10", 2026, 212], ["263-05", 2026, 211]
+  ],
+  "turns_per_case": 72,
+  "paired_comparisons": [["B0", "B1"], ["B1", "B2"], ["B0", "B2"]],
+  "matrix": {
+    "starts": 15, "planned_turns": 1080, "workers_max": 4,
+    "base_options": {"economy_rules_version": 2, "regional_market_rules_version": 301, "strategic_granary_rules_version": 302, "weather_rules_version": 23, "weather_forecast_version": 231, "transport_emergency_rules_version": 222},
+    "disabled": ["transport_coordination_rules_version", "transport_capacity_rules_version", "transshipment_rules_version", "transport_infrastructure_rules_version", "exceptional_cold_wave"],
+    "short_case": "Report separately, only equal exposure and complete 72-turn arms qualify for 24-month admission. Technical or raw evidence failure stops the affected set."
+  },
+  "history": {
+    "3634": {"file": "raw/checkpoints/3634-same-state/danger-state-3634.save.json.gz", "sha256": "2371324e9a1d25631d5e80244ddeef8fa628b4d434a3fc4299268b18a2cc3d85", "turn": 715, "stop": 727, "scenario": "208-10", "owner": "liu_zhang", "kind": "convoy", "id": 3634},
+    "1860": {"file": "inputs/original-v3042/historical/1860.json.gz", "sha256": "1b96cbb042a1e6c3a5f6ca9b88a3f90be58b52a35cdd054a286df14dee3e07f4", "turn": 621, "stop": 633, "extended_stop": 639, "scenario": "208-10", "owner": "liu_zhang", "kind": "convoy", "id": 1860},
+    "111": {"file": "inputs/original-v3042/weimieshu-control/weimieshu-before-60.save.json.gz", "sha256": "7dbdbdc2286583b30a52208ce424c8c70e102a035ed9e7c6726e5196057c8472", "turn": 60, "stop": 67, "scenario": "263-05", "owner": "shu", "kind": "march", "id": 111},
+    "fixed_expected": 89, "return_expected": 23,
+    "unavailable_history": ["126", "1685", "1706", "1723", "1902", "2095", "3634-concurrency-only"]
+  },
+  "road_model": {
+    "checkpoint_fractions": [[1, 2]], "max_corridors_per_target": 4, "max_donors_per_corridor": 1,
+    "max_escorts_per_donor": 3, "max_new_orders_per_faction_turn": 1, "max_attempts_per_episode": 2,
+    "eligibility": "Known active, non-hazardous bidirectional land road. The donor is the friendly end city. The recipient may start at the actual foreign node from which it can depart or be on the same road before the midpoint. Both directions must have the same physical work length and both movers must represent the midpoint exactly. Partial entry never grants right to enter or take grain from the foreign endpoint.",
+    "identity": "Road id and midpoint fraction, measured in each direction from its true endpoint. Both books must actually be at that location after the same day's movement and meals.",
+    "handoff": "No credit until actual intersection at the stop and after both meals. Each party independently funds travel and any wait. Reverse movement starts from the same midpoint at the turn boundary. Reserve waiting costs through that boundary and the lawful return before transferring.",
+    "episode": "Owner, receiver kind and unit id. The first request, qty and deadline are immutable; updates are separate. Wait expires at the earlier of the 30-day horizon and the first unfunded meal, constrained by actual route budget. No more than two committed orders per episode. Actual route/policy, law, budget, occupation and available books are checked again on submission."
+  },
+  "controlled": {"scenario": "208-10", "seed": 2026, "case_limit": 2, "maximum_turns": 8,
+    "preparation": "Choose an existing quiet bidirectional land corridor between real cities. Set documented ownership and reassign actual roster, troops and grain from existing cities to establish the isolated initial balance. Issue legal new/dispatch/transfer commands first, consume or debit the original grain via documented matching transfers only, and run real daily advance and arrival settlement. One controlled target is a convoy stranded by a genuine change in endpoint ownership within the fixture. One target is an ordinary march. At least one complete mission is issued by the strategic AI. The fixture is not a scenario balance result."},
+  "performance": {
+    "fixed": ["north-snow", "chibi-late"], "active": ["legal_dispatch", "rejected_candidates", "shared_resource", "changed_same_turn", "routine"],
+    "repeats": 10, "turns_per_probe": 3, "warmup_turns": 1,
+    "order": "Rotate B0/B1/B2 each repeat, isolated process per probe, no other local heavy job; real strategic AI or observer command.",
+    "statistic": "Median and nearest-rank P95, maximum; measure process CPU and wall; report archive serialization and flush separately.",
+    "backend": "Rust native, same local ARM64 Mac; browser measured separately on built Worker",
+    "baseline_reference_seconds": {"north-snow": 0.557, "chibi-late": 0.976, "largest_prior_supply_pressure": 6.346},
+    "p95_budget_seconds": {"fixed": 3, "active": 10}, "peak_mib": 512, "browser_case_seconds": 240,
+    "probe_p95_warning": 30, "turn_mean_warning": 30
+  },
+  "economics": {
+    "count_relative_warning": 20, "zero_to_positive_warning": true,
+    "negative_counts": ["shortage_city_turns", "city_food_missing", "march_food_missing", "march_hunger_days", "march_hunger_losses", "convoy_hunger_losses", "unresolved_grain"],
+    "timely_fields": ["timely_grain_rate", "original_deadline_grain_rate", "timely_order_rate"],
+    "timely_point_drop": 5, "small_faction_point_drop": 10,
+    "winter_request_months": [11, 12, 1, 2, 3], "zero_denominator": null,
+    "admission": "Per-arm pairings are independent. No warning and actual covered risk improvement is required for economic admission; no natural episode coverage means not established. A new handoff counts once from its actual receipt. Full safety requires both receiver action and sender legal return; record each open duty separately."
+  },
+  "evidence": {"event_order": "Commit, posting sequence, absolute day; start and terminal full saves", "rows_sampled": false,
+    "raw_logs": "gzip streams with content hashes; each delivery raw bundle < 90 MiB",
+    "five_year_20_year_holdout": "not_run", "reserved_seeds": [2047, 2048]}
+}
