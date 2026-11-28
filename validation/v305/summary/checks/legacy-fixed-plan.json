@@ -1,0 +1,240 @@
+{
+  "source": {
+    "source": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+    "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+    "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+    "files": {
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+      "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "cases": [
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "start": 5,
+      "turns": 34,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/2.json.gz",
+      "input_sha256": "8140a2448baa2890588412e70d47ab73eeb859244606d638e0123026e20de8dc",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ],
+      "id": "B0-2",
+      "group": "B0"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 212,
+      "start": 5,
+      "turns": 34,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/2.json.gz",
+      "input_sha256": "8140a2448baa2890588412e70d47ab73eeb859244606d638e0123026e20de8dc",
+      "focus": [
+        "convoy",
+        2,
+        "wei"
+      ],
+      "id": "B2-2",
+      "group": "B2"
+    },
+    {
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 212,
+      "start": 98,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/45.json.gz",
+      "input_sha256": "71dded8925c589d3a8a313c3a1be6e36a1e4aee9bd50bc1d2c9c7fa33e3feee8",
+      "focus": [
+        "convoy",
+        45,
+        "ma_teng"
+      ],
+      "id": "B0-45",
+      "group": "B0"
+    },
+    {
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 212,
+      "start": 98,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/45.json.gz",
+      "input_sha256": "71dded8925c589d3a8a313c3a1be6e36a1e4aee9bd50bc1d2c9c7fa33e3feee8",
+      "focus": [
+        "convoy",
+        45,
+        "ma_teng"
+      ],
+      "id": "B2-45",
+      "group": "B2"
+    },
+    {
+      "scenario": "207-09",
+      "seed": 2028,
+      "strategy": 212,
+      "start": 92,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/77.json.gz",
+      "input_sha256": "0fc3ac2d3ec1d9cd2eac57d73f620fca177b615aab7e9e907334a0ce7c75ff7e",
+      "focus": [
+        "convoy",
+        77,
+        "liu_zhang"
+      ],
+      "id": "B0-77",
+      "group": "B0"
+    },
+    {
+      "scenario": "207-09",
+      "seed": 2028,
+      "strategy": 212,
+      "start": 92,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/77.json.gz",
+      "input_sha256": "0fc3ac2d3ec1d9cd2eac57d73f620fca177b615aab7e9e907334a0ce7c75ff7e",
+      "focus": [
+        "convoy",
+        77,
+        "liu_zhang"
+      ],
+      "id": "B2-77",
+      "group": "B2"
+    },
+    {
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 568,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/2170.json.gz",
+      "input_sha256": "c58315282ba2dff76da32b2a0715d13167b97894304b7ba5bec9364e3131f063",
+      "focus": [
+        "convoy",
+        2170,
+        "han"
+      ],
+      "id": "B0-2170",
+      "group": "B0"
+    },
+    {
+      "scenario": "184-02",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 568,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/historical/2170.json.gz",
+      "input_sha256": "c58315282ba2dff76da32b2a0715d13167b97894304b7ba5bec9364e3131f063",
+      "focus": [
+        "convoy",
+        2170,
+        "han"
+      ],
+      "id": "B2-2170",
+      "group": "B2"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 158,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0158-badong.json.gz",
+      "input_sha256": "9cd2f5f7c5f3bf64472a51bb5b36c9f64476b65b572272f8f4b1139adaee3e06",
+      "id": "B0-0158-badong",
+      "group": "B0"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 158,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0158-badong.json.gz",
+      "input_sha256": "9cd2f5f7c5f3bf64472a51bb5b36c9f64476b65b572272f8f4b1139adaee3e06",
+      "id": "B2-0158-badong",
+      "group": "B2"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 257,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0257-jianan.json.gz",
+      "input_sha256": "dba590f2b7576ba64b0a01806c9fc3e602f3005a38b3aa93b2130d6a28701ffd",
+      "id": "B0-0257-jianan",
+      "group": "B0"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 257,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0257-jianan.json.gz",
+      "input_sha256": "dba590f2b7576ba64b0a01806c9fc3e602f3005a38b3aa93b2130d6a28701ffd",
+      "id": "B2-0257-jianan",
+      "group": "B2"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 266,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0266-changsha.json.gz",
+      "input_sha256": "2ea2dda69dbcb9a481960bea1653f86902255ced6b7b20269d1a2aa4f89f11f7",
+      "id": "B0-0266-changsha",
+      "group": "B0"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 266,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0266-changsha.json.gz",
+      "input_sha256": "2ea2dda69dbcb9a481960bea1653f86902255ced6b7b20269d1a2aa4f89f11f7",
+      "id": "B2-0266-changsha",
+      "group": "B2"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 269,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0269-wuling.json.gz",
+      "input_sha256": "305feb2cc84a689906a0e190be830c62d348bc28d4ceca0454aa42e2323b0f70",
+      "id": "B0-0269-wuling",
+      "group": "B0"
+    },
+    {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "start": 269,
+      "turns": 9,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/south/0269-wuling.json.gz",
+      "input_sha256": "305feb2cc84a689906a0e190be830c62d348bc28d4ceca0454aa42e2323b0f70",
+      "id": "B2-0269-wuling",
+      "group": "B2"
+    }
+  ],
+  "phase": "legacy-fixed"
+}

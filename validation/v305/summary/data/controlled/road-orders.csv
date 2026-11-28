@@ -1,0 +1,3 @@
+run,kind,event_turn,event_year,event_month,event_day,id,episode,target,sender,owner,source,origin,road,created,eta,wait_until,target_stop,sender_stop,planned_grain,received,phase,reason,handoff,returned,receiver_end,receiver_moved,reusable_turn,officers,target_provisions,sender_provisions,cargo,before,after,order_cost,deadline,required,unit_kind,sequence,commit
+controlled-convoy,road_order,3,208,10,21,1,wu:convoy:1,1,2,wu,wujun,danyang,danyang:wujun:land@0-2,20,25,25,3220000,3220000,96,0,approach,,,,,,,[580],101,300,99,93357,92958,1,50,96,convoy,10,1
+controlled-march,road_order,1,208,10,1,1,wu:march:1,1,4,wu,xindu,poyang,poyang:xindu:land,0,5,5,3220000,3220000,98,0,approach,,,,,,,[291],103,305,101,96147,95741,1,30,98,march,86,1

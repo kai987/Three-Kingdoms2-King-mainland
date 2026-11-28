@@ -1,0 +1,188 @@
+{
+  "stage_evidence": {
+    "G0": {
+      "status": "pass",
+      "independent_base": "5061e80e7bb1fdca584ac459101f9243a184dada"
+    },
+    "G1": {
+      "status": "pass",
+      "local": "pass",
+      "github": "success",
+      "user_interface_profiles": [
+        "zh-Hant 1280x800 Chromium",
+        "ja 390x844 touch Chromium"
+      ],
+      "successful_jobs": 33,
+      "skipped_jobs": [
+        "verify / docs-check",
+        "verify / scoped-tests"
+      ],
+      "publishing": false,
+      "ci": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46175861360",
+      "exact_sha": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2"
+    },
+    "G2": {
+      "status": "pass",
+      "coverage": {
+        "B0": {
+          "targets": 89,
+          "observed": 88,
+          "slots": 23
+        },
+        "B1": {
+          "targets": 89,
+          "observed": 88,
+          "slots": 23
+        },
+        "B2": {
+          "targets": 89,
+          "observed": 88,
+          "slots": 23
+        }
+      },
+      "history_replay_count": 9,
+      "controlled_mechanisms": 2,
+      "unavailable": [
+        "126",
+        "1685",
+        "1706",
+        "1723",
+        "1902",
+        "2095",
+        "3634-concurrency-only"
+      ]
+    },
+    "G3": {
+      "execution": "pass",
+      "completed": 15,
+      "turns": 1080,
+      "independent_ledger": "pass",
+      "city_postings": {
+        "grain": 423519,
+        "gold": 284855,
+        "ownership": 1294
+      },
+      "raw_event_rows": 1328471,
+      "economic_admission": "fail",
+      "balance_alert_rows": 28,
+      "natural_rescue_orders": 0,
+      "safety_evacuations": "documented case-level receipts; population and military harm worsened in matched arms",
+      "road_increment": "not_established",
+      "performance": {
+        "measured": true,
+        "real_planning": true,
+        "absolute": true,
+        "relative_warnings": []
+      }
+    },
+    "G4": "not_run",
+    "G5": "not_run",
+    "default_mode": "off"
+  },
+  "engine": {
+    "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+    "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+    "files": {
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+      "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "technical_engine": {
+    "source": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+    "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+    "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+    "files": {
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+      "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "final_ci_head": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+  "ci_link": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46175861360",
+  "package_count": 8,
+  "archives": [
+    {
+      "path": "bundles/v305-matrix-B0.zip",
+      "bytes": 15975202,
+      "sha256": "f90accdc03d6aede96d14ef9423ff77e7078dca12ad9e5fae84e06bb30602d11",
+      "files": 32
+    },
+    {
+      "path": "bundles/v305-matrix-B1.zip",
+      "bytes": 16042342,
+      "sha256": "d0126cf86269e725a744cb08960ffd4937e86c6ca5b0dedd3672f39746555808",
+      "files": 32
+    },
+    {
+      "path": "bundles/v305-matrix-B2.zip",
+      "bytes": 16128129,
+      "sha256": "48de678ae65ee962ada4d67988ad214daf26794ab799add8fe640f783c8348c5",
+      "files": 32
+    },
+    {
+      "path": "bundles/v305-preflight.zip",
+      "bytes": 1697865,
+      "sha256": "d3f6f7c3f357c0d3ac75a13d951b8861c52a80df85a1cb08a0114fad6d0afb75",
+      "files": 50
+    },
+    {
+      "path": "bundles/v305-fixed.zip",
+      "bytes": 14404858,
+      "sha256": "a8e02e1f01f0c63ce878edab5f9a7dfa381f2cffa907cd2d0e62511700c317da",
+      "files": 106
+    },
+    {
+      "path": "bundles/v305-historical.zip",
+      "bytes": 14796821,
+      "sha256": "b19ed4ea9afd325550406d787478b7756e14375f43f0934280114b40f2f36b5b",
+      "files": 65
+    },
+    {
+      "path": "bundles/v305-legacy.zip",
+      "bytes": 17573983,
+      "sha256": "96ff9b349fad3180373712980f3d85e22aa3e3a2a20a1c1b7a23ad5eaa45ac31",
+      "files": 98
+    },
+    {
+      "path": "bundles/v305-performance.zip",
+      "bytes": 433637,
+      "sha256": "567ca4fe1aff4ebc47ae9d2070414a996d1674f7f31a1f8d86af5ab29a692634",
+      "files": 213
+    }
+  ],
+  "source_map": {
+    "numerical_matrix": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "fixed_and_mechanisms": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+    "browser_worker": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+    "rule_bundle": "source and frozen scenario inputs share identical content"
+  },
+  "plans": {
+    "controlled": "920677b4327a92eb1718019fba5a62b29b65cad94d4d36cc802642bcc7579ba6",
+    "history": "156bf8eccece4c7f4778c835ccca7a72900c8473125a098dc8a79580c2ea3835",
+    "fixed": "732030ddab4f7d2606ba11832b36febf357142fd62b36a7c09447e8919e95ca7",
+    "legacy-fixed": "1f6f13a197c6e95ac9bb27eb815de70b3615cddd06766350ed651dfb7d5261e9",
+    "matrix": "1600fb399c0271896ee955e5af993484d887983a0ea1b66015545b9157c71292",
+    "preflight": "2a9b08e97e0be92212a5955e0580029cb2273e60e96b612e938ad866d61abf32",
+    "performance": "06d5b747e09442cfb2a41c026dc7a676d6618cd8735a1cd968e615436c400b53"
+  }
+}

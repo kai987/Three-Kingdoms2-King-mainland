@@ -1,0 +1,233 @@
+[
+  {
+    "case": "B2-3634",
+    "owner": "liu_zhang",
+    "kind": "convoy",
+    "id": 3634,
+    "location": "wudu",
+    "route": [
+      "xincheng",
+      "hanzhong",
+      "wudu"
+    ],
+    "officers": [
+      "clerk-000085"
+    ],
+    "troops": 10000,
+    "reserves": 0,
+    "rations": 2818,
+    "cargo": 0,
+    "frozen_corridors": 0,
+    "legal_proposed_orders": 0,
+    "evaluated_route_candidates": 4,
+    "blockers": {
+      "no_corridor": 1
+    },
+    "legal_city_choices": 35,
+    "legal_funded_city_choices": 0,
+    "nearest_city_choices": [
+      {
+        "target": "hanzhong",
+        "days": 15,
+        "budget": 5000,
+        "route": [
+          "wudu",
+          "hanzhong"
+        ]
+      },
+      {
+        "target": "yinping",
+        "days": 15,
+        "budget": 5000,
+        "route": [
+          "wudu",
+          "yinping"
+        ]
+      },
+      {
+        "target": "xicheng",
+        "days": 21,
+        "budget": 6455,
+        "route": [
+          "wudu",
+          "hanzhong",
+          "xicheng"
+        ]
+      },
+      {
+        "target": "xincheng",
+        "days": 26,
+        "budget": 7622,
+        "route": [
+          "wudu",
+          "hanzhong",
+          "xincheng"
+        ]
+      },
+      {
+        "target": "shangyong",
+        "days": 29,
+        "budget": 8511,
+        "route": [
+          "wudu",
+          "hanzhong",
+          "xicheng",
+          "shangyong"
+        ]
+      }
+    ],
+    "known_local_routes": [
+      {
+        "id": "hanzhong:wudu:land",
+        "from_city": "hanzhong",
+        "to_city": "wudu",
+        "mode": "land",
+        "owners": [
+          "liu_zhang",
+          "ma_teng"
+        ]
+      },
+      {
+        "id": "longxi:wudu:land@1-2",
+        "from_city": "nanan",
+        "to_city": "wudu",
+        "mode": "land",
+        "owners": [
+          "ma_teng",
+          "ma_teng"
+        ]
+      },
+      {
+        "id": "tianshui:wudu:land@1-2",
+        "from_city": "nanan",
+        "to_city": "wudu",
+        "mode": "land",
+        "owners": [
+          "ma_teng",
+          "ma_teng"
+        ]
+      },
+      {
+        "id": "wudu:yinping:land",
+        "from_city": "wudu",
+        "to_city": "yinping",
+        "mode": "land",
+        "owners": [
+          "ma_teng",
+          "liu_zhang"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "B2-1860",
+    "owner": "liu_zhang",
+    "kind": "convoy",
+    "id": 1860,
+    "location": null,
+    "route": [
+      "hanzhong",
+      "wudu",
+      "yinping"
+    ],
+    "officers": [
+      "clerk-000512"
+    ],
+    "troops": 10000,
+    "reserves": 0,
+    "rations": 10199,
+    "cargo": 0,
+    "frozen_corridors": 0,
+    "legal_proposed_orders": 0,
+    "evaluated_route_candidates": 0,
+    "blockers": {
+      "no_corridor": 1
+    },
+    "legal_city_choices": 0,
+    "legal_funded_city_choices": 0,
+    "nearest_city_choices": [],
+    "known_local_routes": []
+  },
+  {
+    "case": "B2-111",
+    "owner": "shu",
+    "kind": "march",
+    "id": 111,
+    "location": "jiameng",
+    "route": [
+      "bajun",
+      "baxi",
+      "jiameng",
+      "hanzhong"
+    ],
+    "officers": [
+      "clerk-000228",
+      "clerk-000262"
+    ],
+    "troops": 20000,
+    "reserves": 0,
+    "rations": 9678,
+    "cargo": 0,
+    "frozen_corridors": 0,
+    "legal_proposed_orders": 0,
+    "evaluated_route_candidates": 0,
+    "blockers": {
+      "no_corridor": 1
+    },
+    "legal_city_choices": 0,
+    "legal_funded_city_choices": 0,
+    "nearest_city_choices": [],
+    "known_local_routes": [
+      {
+        "id": "hanzhong:zitong:land@0-1",
+        "from_city": "hanzhong",
+        "to_city": "jiameng",
+        "mode": "land",
+        "owners": [
+          "wei",
+          "shu"
+        ]
+      },
+      {
+        "id": "hanzhong:zitong:land@1-2",
+        "from_city": "jiameng",
+        "to_city": "zitong",
+        "mode": "land",
+        "owners": [
+          "shu",
+          "shu"
+        ]
+      },
+      {
+        "id": "jiameng:hanzhong:land",
+        "from_city": "jiameng",
+        "to_city": "hanzhong",
+        "mode": "land",
+        "owners": [
+          "shu",
+          "wei"
+        ]
+      },
+      {
+        "id": "jiameng:zitong:land",
+        "from_city": "jiameng",
+        "to_city": "zitong",
+        "mode": "land",
+        "owners": [
+          "shu",
+          "shu"
+        ]
+      },
+      {
+        "id": "jiameng:baxi:river",
+        "from_city": "jiameng",
+        "to_city": "baxi",
+        "mode": "river",
+        "owners": [
+          "shu",
+          "shu"
+        ]
+      }
+    ]
+  }
+]

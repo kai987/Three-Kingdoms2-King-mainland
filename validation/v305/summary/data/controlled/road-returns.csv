@@ -1,0 +1,3 @@
+run,kind,event_turn,event_year,event_month,event_day,mission,officers,cargo,bag,shortage,losses,reusable_turn,city,tick,reason,sequence,commit
+controlled-convoy,road_sender_return,5,208,11,11,1,[580],1,28,0,0,8,wujun,40,received,2841,6
+controlled-march,road_sender_return,3,208,10,21,1,[291],1,28,0,0,6,xindu,20,received,2377,2

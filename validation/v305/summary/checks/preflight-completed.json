@@ -1,0 +1,231 @@
+[
+  {
+    "case": {
+      "id": "B0-208-10-2026-211",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 3
+    },
+    "source": {
+      "source": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+      "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+      "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+      "files": {
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+        "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 3,
+    "outcome": "complete",
+    "opening": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+    "closing": "f2eb2242dad325e167c354e0bb6e325d97abf813aedd84887c9501db5a55d975",
+    "rng": {
+      "state": 4242609871,
+      "draws": 102
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 23,
+      "weather_forecast_version": 231,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302
+    },
+    "cpu_turns": [
+      {
+        "turn": 2,
+        "cpu": 0.581804,
+        "wall": 0.5861405830364674
+      },
+      {
+        "turn": 3,
+        "cpu": 0.4613990000000001,
+        "wall": 0.4634151249192655
+      },
+      {
+        "turn": 4,
+        "cpu": 0.5843719999999999,
+        "wall": 0.590364082949236
+      }
+    ],
+    "wall_including_evidence": 1.8050886250566691,
+    "flush_wall": 0.012607791926711798,
+    "peak_mib": 177.828125,
+    "sha256": {
+      "command-hashes.json": "d25814b1fbb8ad36cd6fe0f7d8365d8afe3e855d4188fe52234dbd8063ddfe98",
+      "events.jsonl.gz": "0539ad7a6885da474c51886e1577d2e989dd6c8c94912ef6cd6aec34202c5db7",
+      "opening.save.json.gz": "4ed99228084ef92dcee9fe9755c169abf15020a3dc8c48b733d0dd94eb6de84b",
+      "supply-episodes-weather-aware.csv": "ff3646c51592de725072e6a10993026309c19fda860eaa9882aba859b48c4f29",
+      "terminal.save.json.gz": "a02eab5896702c1eb571c76073dbcee1df99dcbea981d7b1eb8f36411b1e884e"
+    }
+  },
+  {
+    "case": {
+      "id": "B1-208-10-2026-211",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 3
+    },
+    "source": {
+      "source": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+      "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+      "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+      "files": {
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+        "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 3,
+    "outcome": "complete",
+    "opening": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+    "closing": "f2eb2242dad325e167c354e0bb6e325d97abf813aedd84887c9501db5a55d975",
+    "rng": {
+      "state": 4242609871,
+      "draws": 102
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 23,
+      "weather_forecast_version": 231,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 305,
+      "route_safety_mode": "safety"
+    },
+    "cpu_turns": [
+      {
+        "turn": 2,
+        "cpu": 0.584306,
+        "wall": 0.5878294580616057
+      },
+      {
+        "turn": 3,
+        "cpu": 0.46819200000000016,
+        "wall": 0.4708668750245124
+      },
+      {
+        "turn": 4,
+        "cpu": 0.5743100000000001,
+        "wall": 0.578291374957189
+      }
+    ],
+    "wall_including_evidence": 1.8027215001638979,
+    "flush_wall": 0.012340791057795286,
+    "peak_mib": 177.640625,
+    "sha256": {
+      "command-hashes.json": "e32bc3c85694bed47bbe5bd5fe8bd47d00bfad790defd3cd464a53bcd28f03b4",
+      "events.jsonl.gz": "43351af1b9c0bcf3618d852f7b005f86efb1e52357e819c31737b12ea167a82c",
+      "opening.save.json.gz": "6053eb27d66a4b89b68abb0b8a650ec516db2f15d1dd722385125e8b7c5caa91",
+      "supply-episodes-weather-aware.csv": "ff3646c51592de725072e6a10993026309c19fda860eaa9882aba859b48c4f29",
+      "terminal.save.json.gz": "2f3ea7f1cf25746b764995aa9f63568265e2ea6b2e9ba9deddb4f9e1353de569"
+    }
+  },
+  {
+    "case": {
+      "id": "B2-208-10-2026-211",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 3
+    },
+    "source": {
+      "source": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+      "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+      "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+      "files": {
+        "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+        "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+        "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+        "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+        "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+      },
+      "host": {
+        "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "python": "3.13.16",
+        "machine": "arm64",
+        "cpu": "Apple M1 Pro",
+        "backend": "rust"
+      }
+    },
+    "measured": true,
+    "completed_turns": 3,
+    "outcome": "complete",
+    "opening": "7b5cb45ee4372c22e39b44f46da9e90e47b63fac8ac1605f1fad45b3e0745cf3",
+    "closing": "f2eb2242dad325e167c354e0bb6e325d97abf813aedd84887c9501db5a55d975",
+    "rng": {
+      "state": 4242609871,
+      "draws": 102
+    },
+    "initial_versions": {
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "ai_logistics_strategy_version": 211,
+      "weather_rules_version": 23,
+      "weather_forecast_version": 231,
+      "transport_emergency_rules_version": 222,
+      "regional_market_rules_version": 301,
+      "strategic_granary_rules_version": 302,
+      "route_safety_rules_version": 305,
+      "route_safety_mode": "full"
+    },
+    "cpu_turns": [
+      {
+        "turn": 2,
+        "cpu": 0.586877,
+        "wall": 0.5905346660874784
+      },
+      {
+        "turn": 3,
+        "cpu": 0.471576,
+        "wall": 0.4740515409503132
+      },
+      {
+        "turn": 4,
+        "cpu": 0.582497,
+        "wall": 0.5861390840727836
+      }
+    ],
+    "wall_including_evidence": 1.815718499943614,
+    "flush_wall": 0.012604957912117243,
+    "peak_mib": 178.890625,
+    "sha256": {
+      "command-hashes.json": "40132d2258a78eb2d427b6fb53b8857a09da123d17ecc73ae5e281e3ff120644",
+      "events.jsonl.gz": "d37e39c17ac60bf7a01e933d1ff4a3c1a646b2fdf7cf846602fa464b5e5c4b70",
+      "opening.save.json.gz": "7f0a7748a8e17a28d3230eb49b110f72d643cb2de3472c249a6a2bb7103f92ac",
+      "supply-episodes-weather-aware.csv": "ff3646c51592de725072e6a10993026309c19fda860eaa9882aba859b48c4f29",
+      "terminal.save.json.gz": "63bc9aa6beb208a0344a191715efbc8c437ef00ad6234361ee9422a113cc9985"
+    }
+  }
+]

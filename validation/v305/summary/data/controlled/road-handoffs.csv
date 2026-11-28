@@ -1,0 +1,3 @@
+run,kind,event_turn,event_year,event_month,event_day,mission,episode,tick,road,receiver,sender,need,room,protected,sender_rations,cargo_before,cargo_after,receiver_before,receiver_after,grain,timely,sequence,commit
+controlled-convoy,road_handoff,3,208,10,21,1,wu:convoy:1,25,danyang:wujun:land@0-2,1,2,96,99999998,175,203,97,1,2,98,96,96,665,3
+controlled-march,road_handoff,1,208,10,1,1,wu:march:1,5,poyang:xindu:land,1,4,98,99999998,178,206,99,1,2,100,98,98,767,1

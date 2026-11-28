@@ -1,0 +1,48 @@
+{
+  "source": {
+    "source": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+    "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+    "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+    "files": {
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+      "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "cases": [
+    {
+      "id": "B0-208-10-2026-211",
+      "group": "B0",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 3
+    },
+    {
+      "id": "B1-208-10-2026-211",
+      "group": "B1",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 3
+    },
+    {
+      "id": "B2-208-10-2026-211",
+      "group": "B2",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "turns": 3
+    }
+  ],
+  "phase": "preflight"
+}

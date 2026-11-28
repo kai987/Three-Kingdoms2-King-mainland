@@ -1,0 +1,80 @@
+{
+  "G0": {
+    "status": "pass",
+    "independent_base": "5061e80e7bb1fdca584ac459101f9243a184dada"
+  },
+  "G1": {
+    "status": "pass",
+    "local": "pass",
+    "github": "success",
+    "user_interface_profiles": [
+      "zh-Hant 1280x800 Chromium",
+      "ja 390x844 touch Chromium"
+    ],
+    "successful_jobs": 33,
+    "skipped_jobs": [
+      "verify / docs-check",
+      "verify / scoped-tests"
+    ],
+    "publishing": false,
+    "ci": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46175861360",
+    "exact_sha": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2"
+  },
+  "G2": {
+    "status": "pass",
+    "coverage": {
+      "B0": {
+        "targets": 89,
+        "observed": 88,
+        "slots": 23
+      },
+      "B1": {
+        "targets": 89,
+        "observed": 88,
+        "slots": 23
+      },
+      "B2": {
+        "targets": 89,
+        "observed": 88,
+        "slots": 23
+      }
+    },
+    "history_replay_count": 9,
+    "controlled_mechanisms": 2,
+    "unavailable": [
+      "126",
+      "1685",
+      "1706",
+      "1723",
+      "1902",
+      "2095",
+      "3634-concurrency-only"
+    ]
+  },
+  "G3": {
+    "execution": "pass",
+    "completed": 15,
+    "turns": 1080,
+    "independent_ledger": "pass",
+    "city_postings": {
+      "grain": 423519,
+      "gold": 284855,
+      "ownership": 1294
+    },
+    "raw_event_rows": 1328471,
+    "economic_admission": "fail",
+    "balance_alert_rows": 28,
+    "natural_rescue_orders": 0,
+    "safety_evacuations": "documented case-level receipts; population and military harm worsened in matched arms",
+    "road_increment": "not_established",
+    "performance": {
+      "measured": true,
+      "real_planning": true,
+      "absolute": true,
+      "relative_warnings": []
+    }
+  },
+  "G4": "not_run",
+  "G5": "not_run",
+  "default_mode": "off"
+}

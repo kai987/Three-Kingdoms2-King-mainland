@@ -1,0 +1,124 @@
+{
+  "chromium": "156.0.8078.4",
+  "scope": "Worker turn + rendered response, page heap via Chromium CDP",
+  "measurements": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "bootMs": 3854.2455830000004,
+      "turnAndRenderMs": [
+        1322.941167,
+        1227.9574999999995
+      ],
+      "saveWorkerRequestMs": 33.799999952316284,
+      "saveBytes": 101787,
+      "initialPageHeap": {
+        "usedSize": 65028312,
+        "totalSize": 96681984,
+        "embedderHeapUsedSize": 70153808,
+        "backingStorageSize": 1368778
+      },
+      "finalPageHeap": {
+        "usedSize": 104101316,
+        "totalSize": 155729920,
+        "embedderHeapUsedSize": 108148904,
+        "backingStorageSize": 6374805
+      },
+      "browserWorkerTargets": 1,
+      "finalReceipt": {
+        "id": 1,
+        "episode": "wu:march:1",
+        "kind": "march",
+        "target": 1,
+        "sender": 4,
+        "owner": "wu",
+        "source": "xindu",
+        "origin": "poyang",
+        "road": "poyang:xindu:land",
+        "created": 0,
+        "eta": 5,
+        "wait_until": 5,
+        "target_stop": 3220000,
+        "sender_stop": 3220000,
+        "planned_grain": 98,
+        "received": 98,
+        "phase": "closed",
+        "reason": null,
+        "handoff": 5,
+        "returned": {
+          "city": "xindu",
+          "tick": 20,
+          "reason": "received"
+        },
+        "receiver_end": {
+          "tick": 10,
+          "city": "xindu",
+          "reason": "reached_supply"
+        },
+        "receiver_moved": 6,
+        "reusable_turn": 6
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bootMs": 3842.3739160000005,
+      "turnAndRenderMs": [
+        1377.3149580000008,
+        1278.6004589999993
+      ],
+      "saveWorkerRequestMs": 34.09999990463257,
+      "saveBytes": 101787,
+      "initialPageHeap": {
+        "usedSize": 62890540,
+        "totalSize": 97353728,
+        "embedderHeapUsedSize": 48377448,
+        "backingStorageSize": 1368595
+      },
+      "finalPageHeap": {
+        "usedSize": 102759328,
+        "totalSize": 153845760,
+        "embedderHeapUsedSize": 85108136,
+        "backingStorageSize": 6374491
+      },
+      "browserWorkerTargets": 1,
+      "finalReceipt": {
+        "id": 1,
+        "episode": "wu:march:1",
+        "kind": "march",
+        "target": 1,
+        "sender": 4,
+        "owner": "wu",
+        "source": "xindu",
+        "origin": "poyang",
+        "road": "poyang:xindu:land",
+        "created": 0,
+        "eta": 5,
+        "wait_until": 5,
+        "target_stop": 3220000,
+        "sender_stop": 3220000,
+        "planned_grain": 98,
+        "received": 98,
+        "phase": "closed",
+        "reason": null,
+        "handoff": 5,
+        "returned": {
+          "city": "xindu",
+          "tick": 20,
+          "reason": "received"
+        },
+        "receiver_end": {
+          "tick": 10,
+          "city": "xindu",
+          "reason": "reached_supply"
+        },
+        "receiver_moved": 6,
+        "reusable_turn": 6
+      }
+    }
+  ]
+}

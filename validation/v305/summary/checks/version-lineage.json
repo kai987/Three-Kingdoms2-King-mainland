@@ -1,0 +1,69 @@
+{
+  "commits": {
+    "independent_base": "5061e80e7bb1fdca584ac459101f9243a184dada",
+    "technical_replays": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+    "numerical_matrix": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "ci_and_browser": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2"
+  },
+  "verified": [
+    {
+      "label": "technical_replays",
+      "commit": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+      "roots": {
+        "source": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+        "game/data": "4fb5964aea351ce35317bfeafc22a532cca89c36",
+        "crates": "776389ecb9fbe69acfb83dbfb494c1505932b6a9",
+        "tools/economy-balance": "3c9008fdb9e8826ce99176fd16818f4852d4458f",
+        "game/locales": "49c28653a096f099957f8361633b4dfc10e3c168",
+        "docs/transport-safety-v305": "9b6551370357849c5608964a20acb0ba916e3448"
+      }
+    },
+    {
+      "label": "numerical_matrix",
+      "commit": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "roots": {
+        "source": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+        "game/data": "4fb5964aea351ce35317bfeafc22a532cca89c36",
+        "crates": "776389ecb9fbe69acfb83dbfb494c1505932b6a9",
+        "tools/economy-balance": "3c9008fdb9e8826ce99176fd16818f4852d4458f",
+        "game/locales": "49c28653a096f099957f8361633b4dfc10e3c168",
+        "docs/transport-safety-v305": "9b6551370357849c5608964a20acb0ba916e3448"
+      }
+    },
+    {
+      "label": "ci_and_browser",
+      "commit": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+      "roots": {
+        "source": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+        "game/data": "4fb5964aea351ce35317bfeafc22a532cca89c36",
+        "crates": "776389ecb9fbe69acfb83dbfb494c1505932b6a9",
+        "tools/economy-balance": "3c9008fdb9e8826ce99176fd16818f4852d4458f",
+        "game/locales": "3a8c3c152534f3efc153dd61719ae168593e840f",
+        "docs/transport-safety-v305": "9b6551370357849c5608964a20acb0ba916e3448"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "before": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+      "after": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "reason": "Refresh the generated Japanese locale digest in the ruler documentation"
+    },
+    {
+      "before": "57939de908562d7a0f6e3ae06f24100642755dc9",
+      "after": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+      "reason": "Regenerate the Traditional Chinese display-only dictionary and its ruler audit digest"
+    }
+  ],
+  "prior_ci": [
+    {
+      "run": 46175044792,
+      "reason": "Japanese display dictionary fingerprint in the ruler audit"
+    },
+    {
+      "run": 46175491843,
+      "reason": "Generated Traditional Chinese display dictionary"
+    }
+  ],
+  "current_ci": 46175861360
+}

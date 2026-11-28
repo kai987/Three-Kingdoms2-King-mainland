@@ -1,0 +1,12 @@
+run,convoy,army,owner,winter,deadline,matured,timely,received,cancelled
+B0-111,38,119,wei,True,62,True,True,100,False
+B0-111,42,119,wei,True,65,True,False,0,True
+B0-111,44,136,wu,True,67,True,True,1126,False
+B1-111,38,119,wei,True,62,True,True,100,False
+B1-111,42,119,wei,True,65,True,False,0,True
+B1-111,44,136,wu,True,67,True,True,1126,False
+B1-1860,1921,981,wei,False,633,True,False,0,True
+B2-111,38,119,wei,True,62,True,True,100,False
+B2-111,42,119,wei,True,65,True,False,0,True
+B2-111,44,136,wu,True,67,True,True,1126,False
+B2-1860,1921,981,wei,False,633,True,False,0,True

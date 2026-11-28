@@ -1,0 +1,50 @@
+[
+  {
+    "path": "bundles/v305-matrix-B0.zip",
+    "bytes": 15975202,
+    "sha256": "f90accdc03d6aede96d14ef9423ff77e7078dca12ad9e5fae84e06bb30602d11",
+    "files": 32
+  },
+  {
+    "path": "bundles/v305-matrix-B1.zip",
+    "bytes": 16042342,
+    "sha256": "d0126cf86269e725a744cb08960ffd4937e86c6ca5b0dedd3672f39746555808",
+    "files": 32
+  },
+  {
+    "path": "bundles/v305-matrix-B2.zip",
+    "bytes": 16128129,
+    "sha256": "48de678ae65ee962ada4d67988ad214daf26794ab799add8fe640f783c8348c5",
+    "files": 32
+  },
+  {
+    "path": "bundles/v305-preflight.zip",
+    "bytes": 1697865,
+    "sha256": "d3f6f7c3f357c0d3ac75a13d951b8861c52a80df85a1cb08a0114fad6d0afb75",
+    "files": 50
+  },
+  {
+    "path": "bundles/v305-fixed.zip",
+    "bytes": 14404858,
+    "sha256": "a8e02e1f01f0c63ce878edab5f9a7dfa381f2cffa907cd2d0e62511700c317da",
+    "files": 106
+  },
+  {
+    "path": "bundles/v305-historical.zip",
+    "bytes": 14796821,
+    "sha256": "b19ed4ea9afd325550406d787478b7756e14375f43f0934280114b40f2f36b5b",
+    "files": 65
+  },
+  {
+    "path": "bundles/v305-legacy.zip",
+    "bytes": 17573983,
+    "sha256": "96ff9b349fad3180373712980f3d85e22aa3e3a2a20a1c1b7a23ad5eaa45ac31",
+    "files": 98
+  },
+  {
+    "path": "bundles/v305-performance.zip",
+    "bytes": 433637,
+    "sha256": "567ca4fe1aff4ebc47ae9d2070414a996d1674f7f31a1f8d86af5ab29a692634",
+    "files": 213
+  }
+]

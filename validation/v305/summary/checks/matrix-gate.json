@@ -1,0 +1,76 @@
+{
+  "source": {
+    "source": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+    "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+    "files": {
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+      "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "G1": "pass",
+  "G2": "pass",
+  "ledger_preflight": "pass",
+  "history": "three scopes, 9 matched runs",
+  "comparisons": {
+    "observer_on_off_commands": 9,
+    "stable_vs_B0_commands": 3,
+    "controlled_python_vs_rust": true
+  },
+  "fixed_coverage": {
+    "B0": {
+      "targets": 89,
+      "observed": 88,
+      "slots": 23
+    },
+    "B1": {
+      "targets": 89,
+      "observed": 88,
+      "slots": 23
+    },
+    "B2": {
+      "targets": 89,
+      "observed": 88,
+      "slots": 23
+    }
+  },
+  "local_technical_runs": [
+    "python",
+    "rust-python",
+    "node",
+    "wasm",
+    "pyodide",
+    "browser"
+  ],
+  "external_full_ci": "Tracked independently on the same source",
+  "verified_engine_source": {
+    "source": "9bea91b2d2fdb8f6d4ed442973487ddc0b20255d",
+    "source_tree": "c02f7959e8c27d2784120faf1b739c2d17f31368",
+    "game_tree": "f4271a40e6074cc555daf05268b7b909238ec47a",
+    "files": {
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "7d266ff97777f88ae57af60938e9a3ddbd7e2c65a912d71d1a93a0e87da632c8",
+      "tools/economy-balance/v305_performance.py": "e7ba4a125d7f527c2666278fc39f7d5c40789f38241c982e9ddc824b37a883dc",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "source_equivalence": "Generated ruler audit locale fingerprint only"
+}

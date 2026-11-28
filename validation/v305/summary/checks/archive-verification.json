@@ -1,0 +1,11 @@
+{
+  "bundles": 8,
+  "bundle_members": 628,
+  "matrix_runs": 15,
+  "controlled_runs": 2,
+  "original_history_runs": 9,
+  "fixed_runs": 15,
+  "supplementary_legacy_runs": 16,
+  "scope": "Extracted archive files, independent reproduction without runtime engine",
+  "method": "Compressed-member SHA-256; complete dataset tables byte-for-byte"
+}
