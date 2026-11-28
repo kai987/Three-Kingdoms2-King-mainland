@@ -48,6 +48,7 @@ class Audit:
         self.channels = channels
         self.ordered = ordered
         self.posting_sequence = self.command_sequence = 0
+        self.non_accounts = Counter()
         self.summary = Counter()
         self.errors = 0
         self.writes_seen = self.writes_verified = 0
@@ -66,7 +67,8 @@ class Audit:
                     frame = sys._getframe(1)
                     module = frame.f_globals.get('__name__', '').rsplit('.', 1)[-1]
                     function = frame.f_code.co_name
-                    if function == '__init__':
+                    creating = function == '__init__'
+                    if creating:
                         parent = frame.f_back
                         if parent:
                             module = parent.f_globals.get('__name__', '').rsplit('.', 1)[-1]
@@ -95,7 +97,14 @@ class Audit:
                         if frame is not None:
                             local = frame.f_locals
                             state = local['state']
-                            if state is not None and hasattr(state,'turn'):
+                            if state is not None and hasattr(state,'cities'):
+                                # Route quotations assign a hypothetical owner
+                                # to copies of cities. They never post to a city
+                                # in the candidate's actual account table.
+                                if not creating and state.cities.get(city.id) is not city:
+                                    observed.non_accounts[f'{module}.{function}:{field}'] += 1
+                                    original(city, field, value)
+                                    return
                                 extra.update(event_turn=state.turn,event_year=state.year,event_month=state.month,
                                     event_day=state.day,phase=state.phase)
                                 tick=local.get('tick')
@@ -164,8 +173,8 @@ class Audit:
 
     def metrics(self):
         return dict(city_resource_mismatches=self.errors, city_postings=self.writes_seen,
-                    **(dict(posting_rows=self.posting_sequence, audited_commands=self.command_sequence)
-                       if self.ordered else {}),
+                    **(dict(posting_rows=self.posting_sequence, audited_commands=self.command_sequence,
+                            non_account_writes=dict(self.non_accounts)) if self.ordered else {}),
                     city_resource_accounts_checked=self.writes_verified,
                     categories=[dict(category=category, resource=resource, direction=direction, amount=amount)
                                 for (category, resource, direction), amount in sorted(self.summary.items())])
