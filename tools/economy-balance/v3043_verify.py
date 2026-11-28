@@ -292,6 +292,8 @@ def actual_consumption(path,warehouse):
             totals.update(battles=1,battle_troops_lost=row['record']['details']['lost'])
         elif kind=='ai_sortie':
             totals.update(ai_sorties=1)
+        elif kind=='forecast_requote':
+            totals.update(requotes_observed=1)
     check(not warehouse.consumption,('unmatched city debits',len(warehouse.consumption)))
     return totals
 

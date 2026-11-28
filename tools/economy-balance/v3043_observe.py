@@ -78,6 +78,7 @@ def run_side(task):
     flow=Counter()
     original=campaigns.RecordedCampaign.command
     original_spend=command_books.spend
+    original_observer=logistics_strategy.observing
     report=campaigns.RecordedCampaign._report_ai
     emit=campaigns.RecordedCampaign._emit_event
 
@@ -140,9 +141,14 @@ def run_side(task):
             stack.enter_context(patch.object(campaigns.RecordedCampaign,'_report_ai',sortie))
             stack.enter_context(patch.object(campaigns.RecordedCampaign,'_emit_event',battle))
             stack.enter_context(wharf.observing(lambda kind,row:event(facility,kind,row)))
-            stack.enter_context(logistics_strategy.observing(
-                lambda kind,row:event(actual,kind,row) if kind in ('city_meal_settled','unit_meal_settled',
-                     'relief_handoff','relief_cancelled','relief_replanned') else None))
+            def observing(callback):
+                def observe(kind,row):
+                    callback(kind,row)
+                    if kind in ('city_meal_settled','unit_meal_settled','relief_handoff',
+                                'relief_cancelled','relief_replanned','forecast_requote'):
+                        event(actual,kind,row)
+                return original_observer(observe)
+            stack.enter_context(patch.object(logistics_strategy,'observing',observing))
         # Reuse the existing published observation and business entry. The
         # complete city and actual consumption streams are opt-in test outputs.
         stack.enter_context(patch.object(campaigns,'run',partial(run_observed,full_ledger=full)))
