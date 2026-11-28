@@ -593,7 +593,7 @@ function openRoadSafety(){
  const version=ledger.version===3051?'V3.0.5.1':'V3.0.5';
  const generation=openDialog(`糧道安全 ${version}`,body,`<button type="button" data-cancel>${t('關閉','閉じる')}</button>`);
  if(!generation)return;
- $('#dialog-title').textContent=`${t('糧道安全','補給路の安全')} ${version}`;
+ $('#dialog-title').innerHTML=`${t('糧道安全','補給路の安全')} ${version}`;
  async function send(action,payload){
   if(await command(action,payload)&&dialog.open&&generation===dialogGeneration)openRoadSafety();
  }

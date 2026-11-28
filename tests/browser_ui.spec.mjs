@@ -3827,6 +3827,7 @@ print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
  };
  await activate(entry);await expect(panel).toBeVisible();
  await page.locator('#dialog-language').selectOption(touch?'ja':'zh-Hant');
+ await expect(page.locator('#dialog-title')).toHaveText(touch?'補給路の安全 V3.0.5.1':'糧道安全 V3.0.5.1',{useInnerText:true});
  await expect(panel.locator('[data-road-offer]').first()).toContainText(
   touch?'道路の中間地点で合流':'在道路中點會合',{useInnerText:true});
  const before=await tacticalSave(page);
