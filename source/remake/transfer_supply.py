@@ -5,16 +5,16 @@ from math import gcd
 
 from .historical_campaigns import transit_allowed
 from . import logistics_rules as rules
-from . import winter_travel, winter_weather
+from . import node_refill, winter_travel, winter_weather
 from .march_supply import denominator, OFFICER_UNITS, estimate, travel_rules
 from .route_hazards import evaluate_leg, route_allowed
 
 
-def _remaining(state, owner, city, balance, units, weight, divisor):
+def _remaining(state, owner, city, balance, units, weight, divisor, stock):
     """Carry fractional meal credit across our resupply checkpoints."""
     remaining = balance - units * weight
     if remaining >= 0 and state.cities[city].owner == owner:
-        return state.cities[city].grain * divisor + remaining % divisor
+        return stock(city) * divisor + remaining % divisor
     return remaining
 
 
@@ -36,7 +36,7 @@ def _routes(game, state, owner, mode):
     return outbound, incoming
 
 
-def _next_depot_weight(state, owner, target, units, incoming, weight, divisor, weighted):
+def _next_depot_weight(state, owner, target, units, incoming, weight, divisor, weighted, stock):
     """Prune dead ends using the largest possible fractional ration credit."""
     queue = [(0, target)]
     max_credit = divisor - (1 if weighted else gcd(divisor, units))
@@ -45,7 +45,7 @@ def _next_depot_weight(state, owner, target, units, incoming, weight, divisor, w
         days, here = heappop(queue)
         city = state.cities[here]
         if city.owner == owner:
-            if days * units > city.grain * divisor + max_credit:
+            if days * units > stock(here) * divisor + max_credit:
                 continue
             days = 0
         if here in distance and days >= distance[here]:
@@ -76,6 +76,13 @@ def detour(game, state, source, target, ids, mode, primary):
     if not primary or mode not in ('fastest', 'land') or len(primary['routes']) < 2:
         return None
     owner = state.cities[source].owner
+    protection = node_refill.Protection(game,state) if node_refill.supported(state) else None
+
+    def stock(key):
+        city = state.cities[key]
+        return (protection.allowance(city).free if protection is not None and key not in (source,target)
+                else city.grain)
+
     units = sum(state.officers[ident].troops + OFFICER_UNITS for ident in ids)
     # The ordinary forecast starts with exactly the initial leg budget. Only
     # a downstream shortage calls for this alternate route search.
@@ -93,14 +100,14 @@ def detour(game, state, source, target, ids, mode, primary):
         return metrics(leg)[1]
     balance = estimate(state, ids, primary, game=game) * divisor
     for leg in primary['routes']:
-        balance = _remaining(state, owner, leg['to'], balance, units, weight(leg), divisor)
+        balance = _remaining(state, owner, leg['to'], balance, units, weight(leg), divisor, stock)
         if balance < 0:
             break
     else:
         return None
 
     outbound, incoming = _routes(game, state, owner, mode)
-    next_depot = _next_depot_weight(state, owner, target, units, incoming, weight, divisor, weighted)
+    next_depot = _next_depot_weight(state, owner, target, units, incoming, weight, divisor, weighted, stock)
     if source not in next_depot:
         return None
     lower_bound = _distance_to_target(target, incoming, next_depot, lambda leg:metrics(leg)[0])
@@ -124,7 +131,7 @@ def detour(game, state, source, target, ids, mode, primary):
             if (city in visited or city not in next_depot
                     or units * (weight(leg) + next_depot[city]) > balance):
                 continue
-            remaining = _remaining(state, owner, city, balance, units, weight(leg), divisor)
+            remaining = _remaining(state, owner, city, balance, units, weight(leg), divisor, stock)
             travel_days = days + metrics(leg)[0]
             heappush(queue, (travel_days + lower_bound[city], travel_days, distance + leg['distance_km'],
                              next(serial), city, remaining, path + [city], legs + [leg]))

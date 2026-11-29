@@ -1,6 +1,6 @@
 """Deterministic daily food, real checkpoints and auditable starvation."""
 from copy import deepcopy
-from . import army_ration_budget, logistics_rules as rules
+from . import army_ration_budget, logistics_rules as rules, node_refill
 from . import transport_capacity, winter_travel, winter_weather
 from .grain_units import denominator
 from .historical_campaigns import transit_allowed
@@ -238,7 +238,7 @@ def _next_legal_refill(state, quote, owner, progress):
 
 def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',cargo=None,
                  on_cargo_change=None,on_cargo_day=None,absolute_tick=None,parts=None,self_funded=False,
-                 weather_parts=None,road_motion=None):
+                 weather_parts=None,road_motion=None,node_meals=None):
     supply=journey['supply'];quote=journey['quote']
     target=absolute_tick if absolute_tick is not None else ((through_turn or state.turn)-1)*10
     if supply['closed_tick'] is not None:return 0
@@ -260,6 +260,9 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
     meal_floors = {}
     ordinary = (unit_kind == 'march' and cargo is None and not self_funded and road_motion is None
                 and dynamic is not None and army_ration_budget.ordinary(state, unit))
+    protect_nodes = (unit_kind == 'march' and cargo is None and not self_funded and road_motion is None
+                     and dynamic is not None and weighted and node_refill.outbound(unit)
+                     and (node_meals is not None or node_refill.supported(state)))
     spent=0
     for tick in range(supply['clock_tick']+1,target+1):
         if supply['route_days']>=quote['days'] and not supply['waiting']:
@@ -338,7 +341,34 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
                 budget = max(budget, projected.weight)
         wanted=max(0,rules.ceil_div(units*budget-supply['credit_units'],divisor)-supply['remaining'])
         refill = None
-        if wanted and not self_funded and city_id and state.cities[city_id].owner==unit['owner']:
+        node_decision = None
+        if protect_nodes and node_refill.at_relay(state, unit, city_id, progress, quote, distance):
+            city = state.cities[city_id]
+            protection = node_meals if node_meals is not None else node_refill.Protection(game, state)
+            pool = protection.allowance(city, army=unit['id'], route_day=progress)
+            funds = supply['remaining'] * divisor + supply['credit_units']
+            stop_rate = winter_travel.wait_rate(state, region)
+            basic = node_refill.deficit(units, leg_budget, funds, divisor)
+            meal_need = node_refill.deficit(units, stop_rate, funds, divisor)
+            cap = min(pool.total, LIMIT - supply['remaining'])
+            blocker = ('route_blocked' if blocked else 'ice' if frost else 'hold' if unit.get('hold')
+                       else 'retreat' if supply['retreat_requested'] else None)
+            amount = node_refill.pickup(cap, basic, meal_need, wanted, blocker)
+            if measured:
+                refill = dict(requested_refill=wanted, own_reserved_grain=pool.own, other_reserved_grain=pool.other,
+                              city_essential_rations=pool.meal.grain, actual_allowed_refill=amount,
+                              warehouse_before=city.grain, warehouse_after=city.grain-amount,
+                              actual_received_grain=amount)
+                node_decision = (pool, cap, basic, meal_need, blocker, stop_rate)
+            if amount:
+                if pool.own:
+                    staging_supply.settle(state,unit,city_id,amount,tick,keep_undrawn=True,marches=protection.marches)
+                city.grain-=amount
+                receive(supply,amount,'city',city_id,state.turn)
+                game._supply_event(state,'march_resupplied',unit_kind=unit_kind,unit_id=unit['id'],
+                    city=city_id,owner=unit['owner'],grain=amount,lost=0,
+                    shortage_days=supply['shortage_streak'],reason='city')
+        elif wanted and not self_funded and city_id and state.cities[city_id].owner==unit['owner']:
             city=state.cities[city_id]
             army=unit['id'] if unit_kind=='march' else None
             stock=staging_supply.available(state,city,army=army) if has_staging else city.grain
@@ -411,6 +441,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
             if on_cargo_day is not None and weighted and moving_or_on_leg:
                 cargo_weight=rules.weight(parts,progress,1,rates=rules.CARGO_GRAIN_LOSS_BPS)
         previous_credit=supply['credit_units']
+        retreat_before_meal = supply['retreat_requested'] if measured else None
         used,missing=_meal(supply,units,rate);spent+=used
         supply['waiting']=(not moved and supply['route_days']<quote['days']) or (
             supply['waiting'] and supply['route_days']>=quote['days'])
@@ -506,6 +537,7 @@ def process_march_supply(game,state,through_turn=None):
         if key not in weather_plans:
             weather_plans[key]=winter_travel.plan(game,journey['quote'])
         return weather_plans[key]
+    protect_nodes = node_refill.supported(state)
     for tick in range(min(clocks)+1,target+1):
         if pool is not None:
             winter_weather.advance(game,state,tick)
@@ -514,10 +546,12 @@ def process_march_supply(game,state,through_turn=None):
         if not rows and not convoys:
             continue
         road_frame=route_safety.frame(game,state,rows,convoys,tick) if road_enabled else None
+        node_meals = node_refill.Protection(game, state) if protect_nodes and rows else None
         for row in list(rows):
             if row['supply']['clock_tick']<tick:
                 used+=advance_unit(game,state,row,row,through_turn,absolute_tick=tick,parts=plan_for(row),
-                    weather_parts=weather_plan(row),road_motion=road_frame.motion('march',row) if road_frame else None)
+                    weather_parts=weather_plan(row),road_motion=road_frame.motion('march',row) if road_frame else None,
+                    node_meals=node_meals)
         for row in list(convoys):
             if row['journeys'][-1]['supply']['clock_tick']<tick:
                 used+=logistics.advance_supply(game,state,row,through_turn,absolute_tick=tick,

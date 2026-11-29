@@ -11,7 +11,7 @@ let campaignGranary=false,campaignGranaryCandidate=false,campaignGranaryDispatch
 let campaignTransportCapacity=false;
 let campaignTransportCoordination=0;
 let campaignTransshipment=false;
-let campaignRoadSafety='off', campaignArmyRations=false;
+let campaignRoadSafety='off', campaignArmyRations=false, campaignNodeRefill=false;
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
 let allocationDialogContext=null,allocationCloseEpoch=0;
 let battleDestination=null,battleViewKey='';
@@ -653,6 +653,7 @@ function selectFaction(){
   <label class="field" for="road-safety-option">${battleText('糧道安全 V3.0.5（實驗）','補給路の安全 V3.0.5（実験）')}
   <select id="road-safety-option">${Object.entries(roadSafetyModes).map(([key,labels])=>`<option value="${key}" data-l10n-native="${GameI18n.locale}" ${campaignRoadSafety===key?'selected':''}>${escapeHtml(labels[GameI18n.locale==='ja'?1:0])}</option>`).join('')}</select></label>
   <label><input id="army-ration-budget-option" type="checkbox" ${campaignArmyRations?'checked':''}> ${battleText('實驗：行軍備糧預測','試験機能：行軍の携行糧予測')}</label>
+  <label><input id="node-refill-option" type="checkbox" ${campaignNodeRefill?'checked':''}> ${battleText('實驗：途中補糧保留城糧（需啟用冬季天候）','試験機能：中継補給と都市の食糧確保（冬季天候が必要）')}</label>
   <label class="setup-winter"><input id="regional-market-option" type="checkbox" ${campaignRegional?'checked':''}> ${battleText('啟用區域市場 V3.0.1（實驗）','地域市場 V3.0.1 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="regional-auto-trade-option" type="checkbox" ${campaignRegionalTrade?'checked':''} ${campaignRegional?'':'disabled'}> ${battleText('啟用 AI 自動商業貿易（實驗）','AIの自動商業取引を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="strategic-granary-option" type="checkbox" ${campaignGranary?'checked':''}> ${battleText('啟用戰略糧倉 V3.0.2（實驗）','戦略備蓄 V3.0.2 を有効にする（実験）')}</label>
@@ -716,6 +717,7 @@ function selectFaction(){
   forecastOption.onchange=event=>{campaignForecast=event.target.checked;};
   $('#road-safety-option').onchange=event=>{campaignRoadSafety=event.target.value;};
   $('#army-ration-budget-option').onchange=event=>{campaignArmyRations=event.target.checked;};
+  $('#node-refill-option').onchange=event=>{campaignNodeRefill=event.target.checked;};
   $('#transport-emergency-option').onchange=event=>{campaignEmergency=event.target.checked;};
   $('#regional-market-option').onchange=event=>{
    campaignRegional=event.target.checked;
@@ -750,6 +752,7 @@ function selectFaction(){
           ...(campaignForecast?{weather_forecast_version:231}:{})}:
           campaignWinter?{weather_rules_version:221}:{}),
        ...(campaignArmyRations?{army_ration_budget_rules_version:306}:{}),
+       ...(campaignNodeRefill?{node_refill_rules_version:3062}:{}),
        ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3053,route_safety_mode:campaignRoadSafety}:{}),
        ...(campaignEmergency?{transport_emergency_rules_version:222}:{}),
        ...(campaignRegional?{regional_market_rules_version:301}:{}),
@@ -763,7 +766,7 @@ function selectFaction(){
     campaignWinter=campaignClimate=campaignForecast=campaignColdWave=false;
     campaignEmergency=false;
     campaignRoadSafety='off';
-    campaignArmyRations=false;
+    campaignArmyRations=false;campaignNodeRefill=false;
     campaignRegional=campaignRegionalTrade=false;
     campaignGranary=campaignGranaryCandidate=campaignGranaryDispatch=campaignGranaryWinter=campaignGranaryRelay=false;
     campaignTransportCapacity=false;
@@ -2260,10 +2263,13 @@ function marchRefillForecastHtml(quote,ids,loaded,owner,rows){
  rows??=GameMarchSupply.refillForecast(view.game.officers,ids,quote,loaded,view.game.cities,owner,view.catalog.grain_people_per_day);
  const title=battleText('途中補給預估','途中の補給見通し');
  if(!rows.length)return `<p class="small" data-march-refill-preview><strong>${title}</strong><br>${battleText('這條路線沒有途中的本方補給城池。','この経路に途中の補給都市はありません。')}</p>`;
- const stops=rows.map(({city,next,days,stock,required,shortfall,conditional})=>{
+ const stops=rows.map(({city,next,days,stock,required,shortfall,conditional,protected:protectedRations})=>{
   const name=cityName(city),destination=cityName(next);
   const route=locale=>`${GameI18n.t(name,locale)} → ${GameI18n.t(destination,locale)}（${days}日）`;
-  const summary=battleText(`${route('zh-Hant')}：現有兵糧${stock}，需補給${required}。`,`${route('ja')}・現在庫 ${stock}・必要な補給 ${required}`);
+  const summary=protectedRations?battleText(
+   `${route('zh-Hant')}：保留城糧後估計可領 ${stock}，需補給 ${required}。`,
+   `${route('ja')}・都市の食糧を確保した後の補給見込み ${stock}・必要な補給 ${required}`):battleText(
+   `${route('zh-Hant')}：現有兵糧${stock}，需補給${required}。`,`${route('ja')}・現在庫 ${stock}・必要な補給 ${required}`);
   const gap=shortfall?`<br><strong>${battleText(`目前缺${shortfall}糧，部隊可能在此等待補給。`,`現在の在庫では ${shortfall} 不足し、ここで補給待ちになる可能性があります。`)}</strong>`:'';
   const after=conditional?`<br>${battleText('以上一站能補足兵糧為前提。','手前の不足を補えた場合の見通しです。')}`:'';
   return `<li data-march-refill-stop="${escapeHtml(city)}" data-current-grain="${stock}" data-required-grain="${required}" data-grain-shortfall="${shortfall}">${summary}${gap}${after}</li>`;

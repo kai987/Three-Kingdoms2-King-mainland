@@ -121,6 +121,49 @@ def windows(state, army, *, stopped=False, game=None, funded_wait_until=None):
     return tuple(places)
 
 
+def _protected_requirement(game, state, army, protection):
+    from . import army_ration_budget, node_refill
+
+    book, quote = army['supply'], army['quote']
+    if not node_refill.outbound(army) or 'winter' not in book or book['closed_tick'] is not None:
+        return None
+    if march_supply.book_version(book) != rules.CURRENT or book['retreat_requested'] or army.get('hold'):
+        return None
+    progress, position = book['route_days'], winter_travel.work(book)
+    city_id = march_supply.current_city(army)
+    distance = march_supply.next_supply_days(state, quote, army['owner'], progress)
+    if (not node_refill.at_relay(state, army, city_id, progress, quote, distance)
+            or protection.on_road_order(army['id'])):
+        return None
+    next_city = march_supply.next_city(army)
+    if (next_city != quote['path'][-1] and not historical_campaigns.transit_allowed(
+            state, army['owner'], state.cities[next_city].owner)) or winter_travel.closed_at_node(state,quote,position):
+        return None
+    weight = winter_travel.ration_weight(game,state,quote,position=position,
+                                         stop=(progress+distance)*winter_travel.QUANTA)
+    live = [key for key in army['officers'] if key in state.officers and state.officers[key].alive
+            and state.officers[key].faction_id == army['owner']]
+    units = march_supply.ration_units(state,live)
+    divisor = march_supply.book_denominator(book)
+    funds = book['remaining']*divisor+book['credit_units']
+    basic = node_refill.deficit(units,weight,funds,divisor)
+    city = state.cities[city_id]
+    available = protection.allowance(city,army=army['id'],route_day=progress).total
+    available = min(available,march_supply.LIMIT-book['remaining'])
+    now = book['clock_tick']
+    segment = army_ration_budget.segment(game,state,quote,army['owner'],position=position,first_meal=now+1)
+    required = max(basic,segment.need(units,divisor,funds) if segment else 0)
+    if available >= basic:
+        if segment is not None and required:
+            due = segment.deadline(game,state,quote,units,funds)
+            return Need(army['id'],due,required,bool(book['shortage_streak'] or book['waiting']))
+        return Need(army['id'],now,0,False)
+    region = game.catalog.climate.cities[city_id]['climate_region_id']
+    wait = units*winter_travel.wait_rate(state,region)
+    due = now + 1 + min(MAX_LATE_DAYS - 1, funds//wait)
+    return Need(army['id'],due,required,True,True,due)
+
+
 def _ordinary_requirement(game, state, army, meal_floors):
     from . import army_ration_budget, staging_supply, transport_coordination
 
@@ -162,7 +205,13 @@ def _ordinary_requirement(game, state, army, meal_floors):
     return Need(army['id'], due, required, bool(book['shortage_streak'] or book['waiting']), stopped)
 
 
-def requirement(game, state, army, *, published=None, meal_floors=None, candidate=True):
+def requirement(game, state, army, *, published=None, meal_floors=None, candidate=True, protection=None):
+    from . import node_refill
+
+    if candidate and (protection is not None or node_refill.supported(state)):
+        budget = _protected_requirement(game,state,army,protection or node_refill.Protection(game,state))
+        if budget is not None:
+            return budget
     if candidate and state.extension.get('army_ration_budget_rules_version'):
         budget = _ordinary_requirement(game, state, army, meal_floors)
         if budget is not None:
@@ -366,8 +415,11 @@ class Planner:
         self.coordinated = coordinated
         self.armies = {row['id']:row for row in state.extension['travel']['marches']
                        if row['owner']==owner and row['officers']}
+        from . import node_refill
+
         meal_floors = {}
-        self.demands = {ident: requirement(game, state, row, meal_floors=meal_floors)
+        protection = node_refill.Protection(game,state) if node_refill.supported(state) else None
+        self.demands = {ident: requirement(game,state,row,meal_floors=meal_floors,protection=protection)
                         for ident, row in self.armies.items()}
         self.windows = {ident: windows(state, row, stopped=need.stopped,
                                        game=game, funded_wait_until=need.funded_wait_until)

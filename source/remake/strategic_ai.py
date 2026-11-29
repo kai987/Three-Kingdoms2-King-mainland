@@ -14,7 +14,7 @@ from . import command_books, diplomacy, diplomacy_ai, historical_campaigns, offi
 from .officers import integer, recruitment_loyalty, ref_sort_key
 from . import civil_staff
 from . import grain_relief, grain_units
-from . import army_ration_budget
+from . import army_ration_budget, node_refill
 from .march_supply import denominator, OFFICER_UNITS, estimate as march_grain, next_supply_days, required_grain, travel_rules
 from . import city_economy, faction_economy, logistics_rules, logistics_strategy, military_budget, war_recovery
 from .route_hazards import allocate_survivors
@@ -254,12 +254,19 @@ class StrategicAI:
             loaded, stops = staging_supply.assess(self.game,self.state,city,ids,quote,self.economy_plan(city.owner).budgets)
             return staging_supply.available(self.state,city) >= loaded and all(
                 row['required']==row['reserved'] for row in stops)
+        protection = (node_refill.Protection(self.game, self.state)
+                      if len(quote['routes']) > 1 and node_refill.supported(self.state) else None)
         if army_ration_budget.supported(self.state):
             from . import staging_supply
+
+            def stock(key):
+                node = self.state.cities[key]
+                return (protection.allowance(node).free if protection is not None and key != city.id
+                        else staging_supply.available(self.state, node))
+
             segments = army_ration_budget.plan(self.game, self.state, quote, city.owner,
                 sum(self.state.officers[i].troops + OFFICER_UNITS for i in ids),
-                denominator() * logistics_rules.RATION_SCALE,
-                lambda node: staging_supply.available(self.state, self.state.cities[node]))
+                denominator() * logistics_rules.RATION_SCALE, stock)
             if segments:
                 return all(load == paid for _, _, _, load, paid in segments)
         loaded = march_grain(self.state, ids, quote, game=self.game)
@@ -281,7 +288,7 @@ class StrategicAI:
                 days = next_supply_days(self.state, quote, city.owner, progress)
                 weight = logistics_rules.weight(parts, progress, days) if weighted else days
                 needed = max(0, (units * weight - credit + divisor - 1) // divisor)
-                if checkpoint.grain < needed:
+                if (protection.allowance(checkpoint).free if protection else checkpoint.grain) < needed:
                     return False
                 credit += needed * divisor
         return True
