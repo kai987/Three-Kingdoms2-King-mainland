@@ -1,0 +1,73 @@
+{
+  "dependent_actions": {
+    "sortie": {
+      "zero_based_index": 44,
+      "old": {
+        "turn": 23,
+        "source": "badong",
+        "target": "yidu",
+        "owner": "liu_zhang"
+      },
+      "v3051": {
+        "turn": 23,
+        "source": "badong",
+        "target": "nanjun",
+        "owner": "liu_zhang"
+      },
+      "v3052": {
+        "turn": 23,
+        "source": "badong",
+        "target": "yidu",
+        "owner": "liu_zhang"
+      },
+      "candidate_equals_old_actions": true
+    },
+    "battle": {
+      "zero_based_index": 43,
+      "old": {
+        "turn": 24,
+        "city_ids": [
+          "badong",
+          "yidu"
+        ],
+        "factions": [
+          "liu_zhang",
+          "wei"
+        ]
+      },
+      "v3051": {
+        "turn": 24,
+        "city_ids": [
+          "badong",
+          "nanjun"
+        ],
+        "factions": [
+          "liu_zhang",
+          "wei"
+        ]
+      },
+      "v3052": {
+        "turn": 24,
+        "city_ids": [
+          "badong",
+          "yidu"
+        ],
+        "factions": [
+          "liu_zhang",
+          "wei"
+        ]
+      },
+      "candidate_equals_old_actions": true
+    }
+  },
+  "core_terminal_equal": true,
+  "terminal_keys": [
+    "logistics",
+    "route_safety",
+    "route_safety_mode",
+    "route_safety_rules_version"
+  ],
+  "logistics_terminal_keys": [
+    "reports"
+  ]
+}

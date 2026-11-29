@@ -1,0 +1,2 @@
+verify / native-rules	UNKNOWN STEP	2026-11-29T06:31:17.8958747Z Rust/WASM parity: 24689Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+verify / gate	UNKNOWN STEP	2026-11-29T06:49:47.0965684Z Verified candidate 15298898717, content SHA-256 b6cba9fbc47c7a7736f8096e7c53fb3055240fe6e4a2c0e313f57a5a7125e073

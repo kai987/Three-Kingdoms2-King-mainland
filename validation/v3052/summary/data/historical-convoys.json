@@ -1,0 +1,248 @@
+[
+  {
+    "case": "B1-111",
+    "window": 7,
+    "focus": [
+      "march",
+      111,
+      "shu"
+    ],
+    "score": {
+      "convoy_hunger_losses": 0,
+      "road_orders": 0,
+      "road_handoffs": 0
+    },
+    "term": {
+      "unit_kind": "march",
+      "unit_id": 111,
+      "owner": "shu",
+      "officers": [
+        "clerk-000228",
+        "clerk-000262"
+      ],
+      "state": "returning",
+      "city": null,
+      "source": "jiameng",
+      "target": "bajun",
+      "roads": [
+        "hanzhong:zitong:land@1-2",
+        "guanghan:zitong:land@1-2",
+        "fuxian:bajun:land"
+      ],
+      "work": 4700000,
+      "clock": 660,
+      "bag": 0,
+      "cargo": null,
+      "required_missing_days": 10,
+      "losses": 1408,
+      "consumed": 0
+    }
+  },
+  {
+    "case": "B1-1860",
+    "window": 18,
+    "focus": [
+      "convoy",
+      1860,
+      "liu_zhang"
+    ],
+    "score": {
+      "convoy_hunger_losses": 7515,
+      "road_orders": 0,
+      "road_handoffs": 0
+    },
+    "term": {
+      "unit_kind": "convoy",
+      "unit_id": 1860,
+      "owner": "liu_zhang",
+      "officers": [
+        "clerk-000512"
+      ],
+      "state": "waiting",
+      "city": "wudu",
+      "source": "hanzhong",
+      "target": "yinping",
+      "roads": [
+        "hanzhong:wudu:land",
+        "wudu:yinping:land"
+      ],
+      "work": 9660000,
+      "clock": 6380,
+      "bag": 0,
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "required_missing_days": 137,
+      "losses": 7515,
+      "consumed": 13229
+    }
+  },
+  {
+    "case": "B1-3634",
+    "window": 12,
+    "focus": [
+      "convoy",
+      3634,
+      "liu_zhang"
+    ],
+    "score": {
+      "convoy_hunger_losses": 6623,
+      "road_orders": 0,
+      "road_handoffs": 0
+    },
+    "term": {
+      "unit_kind": "convoy",
+      "unit_id": 3634,
+      "owner": "liu_zhang",
+      "officers": [
+        "clerk-000085"
+      ],
+      "state": "waiting",
+      "city": "wudu",
+      "source": "xincheng",
+      "target": "wudu",
+      "roads": [
+        "hanzhong:xincheng:river",
+        "hanzhong:wudu:land"
+      ],
+      "work": 25116000,
+      "clock": 7260,
+      "bag": 0,
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "required_missing_days": 107,
+      "losses": 6623,
+      "consumed": 12948
+    }
+  },
+  {
+    "case": "B2-111",
+    "window": 7,
+    "focus": [
+      "march",
+      111,
+      "shu"
+    ],
+    "score": {
+      "convoy_hunger_losses": 0,
+      "road_orders": 0,
+      "road_handoffs": 0
+    },
+    "term": {
+      "unit_kind": "march",
+      "unit_id": 111,
+      "owner": "shu",
+      "officers": [
+        "clerk-000228",
+        "clerk-000262"
+      ],
+      "state": "returning",
+      "city": null,
+      "source": "jiameng",
+      "target": "bajun",
+      "roads": [
+        "hanzhong:zitong:land@1-2",
+        "guanghan:zitong:land@1-2",
+        "fuxian:bajun:land"
+      ],
+      "work": 4700000,
+      "clock": 660,
+      "bag": 0,
+      "cargo": null,
+      "required_missing_days": 10,
+      "losses": 1408,
+      "consumed": 0
+    }
+  },
+  {
+    "case": "B2-1860",
+    "window": 18,
+    "focus": [
+      "convoy",
+      1860,
+      "liu_zhang"
+    ],
+    "score": {
+      "convoy_hunger_losses": 7515,
+      "road_orders": 0,
+      "road_handoffs": 0
+    },
+    "term": {
+      "unit_kind": "convoy",
+      "unit_id": 1860,
+      "owner": "liu_zhang",
+      "officers": [
+        "clerk-000512"
+      ],
+      "state": "waiting",
+      "city": "wudu",
+      "source": "hanzhong",
+      "target": "yinping",
+      "roads": [
+        "hanzhong:wudu:land",
+        "wudu:yinping:land"
+      ],
+      "work": 9660000,
+      "clock": 6380,
+      "bag": 0,
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "required_missing_days": 137,
+      "losses": 7515,
+      "consumed": 13229
+    }
+  },
+  {
+    "case": "B2-3634",
+    "window": 12,
+    "focus": [
+      "convoy",
+      3634,
+      "liu_zhang"
+    ],
+    "score": {
+      "convoy_hunger_losses": 6623,
+      "road_orders": 0,
+      "road_handoffs": 0
+    },
+    "term": {
+      "unit_kind": "convoy",
+      "unit_id": 3634,
+      "owner": "liu_zhang",
+      "officers": [
+        "clerk-000085"
+      ],
+      "state": "waiting",
+      "city": "wudu",
+      "source": "xincheng",
+      "target": "wudu",
+      "roads": [
+        "hanzhong:xincheng:river",
+        "hanzhong:wudu:land"
+      ],
+      "work": 25116000,
+      "clock": 7260,
+      "bag": 0,
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "required_missing_days": 107,
+      "losses": 6623,
+      "consumed": 12948
+    }
+  }
+]

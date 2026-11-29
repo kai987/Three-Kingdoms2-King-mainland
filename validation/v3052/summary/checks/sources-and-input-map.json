@@ -1,0 +1,22 @@
+{
+  "engine": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "development_start": "9f4ca1fc8c1a88dd7e51c081aaa7c9c2e54a8aaf",
+  "numerical_3051": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+  "archive_3051": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+  "engine_305": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+  "archive_305": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+  "stable_anchor": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "historical_B0_actual": "57939de908562d7a0f6e3ae06f24100642755dc9",
+  "historical_input_archive": "52b3bce52c987ff2bbd91b87d5965ed3ed498e3c",
+  "main_at_start": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "merge_base_at_start": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "raw_path_map": {
+    "matrix": "bundles/v3052-matrix-{B1,B2}.zip",
+    "supplement": "bundles/v3052-original-lifecycle.zip",
+    "fixed,history": "bundles/v3052-fixed-and-history.zip",
+    "exploratory,boundaries,legacy-305,custody-*": "bundles/v3052-decision-and-escort.zip",
+    "performance": "bundles/v3052-performance.zip",
+    "references/v305, references/v3051": "previous tracked validation bundles",
+    "fixed and historical save inputs": "V3043 archive immutable SHA and relative input names in the inherited protocol"
+  }
+}

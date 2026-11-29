@@ -1,0 +1,120 @@
+{
+  "run": 46233713237,
+  "attempt": 1,
+  "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46233713237",
+  "head": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "job_counts": {
+    "success": 33,
+    "skipped": 2
+  },
+  "policy_skips": {
+    "docs-check": "full non-documentation check",
+    "scoped-tests": "full matrix replaces scoped tests"
+  },
+  "full": true,
+  "publish": false,
+  "required_runtime_steps": {
+    "Actual WASM campaign and CPU replay parity": "success",
+    "Rust rules and reproducible native/WASM build": "success"
+  },
+  "browser_total": 116,
+  "browser_distinct": 58,
+  "browser_shards": 6,
+  "viewports": {
+    "desktop-chromium": "1280×800 zh-Hant",
+    "touch-chromium": "390×844 ja Chromium"
+  },
+  "specific_road_flow": {
+    "desktop-chromium": {
+      "project": "desktop-chromium",
+      "id": "road-relief",
+      "title": "road relief is opt-in and settles a real aid delivery and return",
+      "duration_ms": 29213,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 29213
+        }
+      ],
+      "shard": 3
+    },
+    "touch-chromium": {
+      "project": "touch-chromium",
+      "id": "road-relief",
+      "title": "road relief is opt-in and settles a real aid delivery and return",
+      "duration_ms": 22514,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 22514
+        }
+      ],
+      "shard": 1
+    }
+  },
+  "soak_144_dual_backend_reconciled": true,
+  "middle_seeds": [
+    3,
+    2026
+  ],
+  "python_rust_test_counts": {
+    "python": 2016,
+    "rust": 2016
+  },
+  "unit_test_counts_by_shard": {
+    "python,1": 191,
+    "python,2": 433,
+    "python,3": 420,
+    "python,4": 335,
+    "python,5": 295,
+    "python,6": 342,
+    "rust,1": 118,
+    "rust,2": 407,
+    "rust,3": 426,
+    "rust,4": 323,
+    "rust,5": 351,
+    "rust,6": 391
+  },
+  "build_artifact": {
+    "verified": {
+      "schema": "tk2-verified-candidate-v1",
+      "commit": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+      "run_id": 46233713237,
+      "attempt": 1,
+      "artifact_id": 15298898717,
+      "archive_sha256": "d741f7f7914ffa23b3739ac86967e6466ceba7eb61efd1a46ba2e811e6ffaf16",
+      "content_sha256": "b6cba9fbc47c7a7736f8096e7c53fb3055240fe6e4a2c0e313f57a5a7125e073"
+    },
+    "remote": {
+      "id": 15298898717,
+      "node_id": "MDg6QXJ0aWZhY3QxNTI5ODg5ODcxNw==",
+      "name": "candidate-web-9b8237bd9d4a892cb4368712c7c99911362e59a7",
+      "size_in_bytes": 633236059,
+      "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15298898717",
+      "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15298898717/zip",
+      "expired": false,
+      "digest": "sha256:d741f7f7914ffa23b3739ac86967e6466ceba7eb61efd1a46ba2e811e6ffaf16",
+      "created_at": "2026-11-29T06:31:44Z",
+      "updated_at": "2026-11-29T06:31:44Z",
+      "expires_at": "2026-12-06T06:31:30Z",
+      "workflow_run": {
+        "id": 46233713237,
+        "repository_id": 1427458451,
+        "head_repository_id": 1427458451,
+        "head_branch": "codex/transport-safety-v3052",
+        "head_sha": "9b8237bd9d4a892cb4368712c7c99911362e59a7"
+      }
+    }
+  },
+  "python_rust_registry_files": {
+    "rust": 183,
+    "python": 183
+  },
+  "count_exact_by_backend": 4032,
+  "browser_cases": {
+    "desktop-chromium": 58,
+    "touch-chromium": 58
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "policy": {
+    "backends": [
+      "rust"
+    ],
+    "repeats": 10,
+    "fresh_process_per_sample": true,
+    "warmup_turns": 1,
+    "measured_turns": 3,
+    "absolute_p95_cpu_seconds": {
+      "fixed": 3,
+      "active": 10
+    },
+    "peak_mib": 512,
+    "relative_cpu_alert_strict": 0.3,
+    "scopes": [
+      "Badong lawfully receive",
+      "Guangling start/keep return",
+      "Jiameng custody protection",
+      "real active planner/candidates and committed transitions observer on/off",
+      "north snow and late-Chibi unaffected reference with same-machine current workload where applicable"
+    ],
+    "natural_peak_note": "Independent high water per fresh process. RSS probe budget applies only to the probes."
+  },
+  "source": {
+    "source": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+    "source_tree": "bb8ca33ed4fdad6c3130d7b52f1096ff8e9e1d38",
+    "game_tree": "42061f76ecbcda334f50b203425ac3f4842cd0f7",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v3052_probe.py": "8f29bdae96badcfee60b2b54867ef36374c1b53e6a86deb634705a53bcc5a0af",
+      "tools/economy-balance/v3052_run.py": "e5d327b3f69b9c7e541ca54d70983013662bf23d08768c5a095590ad1ff20a0f",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "protocol": {
+    "sha256": "e198cb80f11f9d3dd0e846b6579e6dbcfd5316153574e1df798425308b164a80",
+    "blob": "f63a4f44f00f869bbd96ecfde5b18a2ae70fd48f",
+    "commit": "9b8237bd9d4a892cb4368712c7c99911362e59a7"
+  },
+  "sampler_sha256": "dcc85f28c3dd82c9feeb0103a7611b1b5670742d218c3ec947cb62f26589d8d9",
+  "cases": [
+    {
+      "probe": "north-snow",
+      "version": 3051,
+      "capture": "counts",
+      "case": {
+        "id": "north-snow",
+        "group": "B2",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "start": 36,
+        "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/performance/north-snow.json.gz",
+        "input_sha256": "c0b4aab4f16744e9110e2d1a87ea2d36f31510964bbdff0d68c0a3723618639c",
+        "road_rules": 3051
+      },
+      "probe_class": "fixed"
+    },
+    {
+      "probe": "north-snow",
+      "version": 3052,
+      "capture": "counts",
+      "case": {
+        "id": "north-snow",
+        "group": "B2",
+        "scenario": "184-02",
+        "seed": 2026,
+        "strategy": 211,
+        "start": 36,
+        "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/performance/north-snow.json.gz",
+        "input_sha256": "c0b4aab4f16744e9110e2d1a87ea2d36f31510964bbdff0d68c0a3723618639c",
+        "road_rules": 3052
+      },
+      "probe_class": "fixed"
+    },
+    {
+      "probe": "chibi-late",
+      "version": 3051,
+      "capture": "counts",
+      "case": {
+        "id": "chibi-late",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "start": 721,
+        "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/performance/chibi-late.json.gz",
+        "input_sha256": "e4512c6d59b4c927cf65f4183cfe6f1e31b6cf3ebdc928fb5ddcfb747eb3f264",
+        "road_rules": 3051
+      },
+      "probe_class": "fixed"
+    },
+    {
+      "probe": "chibi-late",
+      "version": 3052,
+      "capture": "counts",
+      "case": {
+        "id": "chibi-late",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "start": 721,
+        "input": "/Users/paulasmith/.codex/worktrees/transport-infrastructure-v3043-validation-archives/Three-Kingdoms2-King-mainland/validation/v3043/inputs/original-v3042/performance/chibi-late.json.gz",
+        "input_sha256": "e4512c6d59b4c927cf65f4183cfe6f1e31b6cf3ebdc928fb5ddcfb747eb3f264",
+        "road_rules": 3052
+      },
+      "probe_class": "fixed"
+    },
+    {
+      "probe": "legal_dispatch",
+      "version": 3051,
+      "capture": "counts",
+      "case": {
+        "id": "legal_dispatch",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3051
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "legal_dispatch",
+      "version": 3052,
+      "capture": "counts",
+      "case": {
+        "id": "legal_dispatch",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3052
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "rejected_candidates",
+      "version": 3051,
+      "capture": "counts",
+      "case": {
+        "id": "rejected_candidates",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3051
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "rejected_candidates",
+      "version": 3052,
+      "capture": "counts",
+      "case": {
+        "id": "rejected_candidates",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3052
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "shared_resource",
+      "version": 3051,
+      "capture": "counts",
+      "case": {
+        "id": "shared_resource",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3051
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "shared_resource",
+      "version": 3052,
+      "capture": "counts",
+      "case": {
+        "id": "shared_resource",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3052
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "changed_same_turn",
+      "version": 3051,
+      "capture": "counts",
+      "case": {
+        "id": "changed_same_turn",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3051
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "changed_same_turn",
+      "version": 3052,
+      "capture": "counts",
+      "case": {
+        "id": "changed_same_turn",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3052
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "routine",
+      "version": 3051,
+      "capture": "counts",
+      "case": {
+        "id": "routine",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3051
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "routine",
+      "version": 3052,
+      "capture": "counts",
+      "case": {
+        "id": "routine",
+        "group": "B2",
+        "scenario": "208-10",
+        "seed": 2026,
+        "strategy": 211,
+        "road_rules": 3052
+      },
+      "probe_class": "active"
+    },
+    {
+      "probe": "badong",
+      "version": 3051,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/badong/opening.save.json.gz",
+      "input_sha256": "bceb5de2156866f034d2ef491426d63e996de7fe7a59d29ad6c1bca5e808e525",
+      "probe_class": "active"
+    },
+    {
+      "probe": "badong",
+      "version": 3052,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/badong/opening.save.json.gz",
+      "input_sha256": "bceb5de2156866f034d2ef491426d63e996de7fe7a59d29ad6c1bca5e808e525",
+      "probe_class": "active"
+    },
+    {
+      "probe": "guangling-211",
+      "version": 3051,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/guangling-211/opening.save.json.gz",
+      "input_sha256": "44df0e1b21686771622d7de72a1a49abee15a413be8ddae51479ddce0be3faca",
+      "probe_class": "active"
+    },
+    {
+      "probe": "guangling-211",
+      "version": 3052,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/guangling-211/opening.save.json.gz",
+      "input_sha256": "44df0e1b21686771622d7de72a1a49abee15a413be8ddae51479ddce0be3faca",
+      "probe_class": "active"
+    },
+    {
+      "probe": "guangling-212",
+      "version": 3051,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 212,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/guangling-212/opening.save.json.gz",
+      "input_sha256": "cfd765e05e2ff0a00d6d3fcd794e9409f2f8c14e1dab6690f205527b8e70aca4",
+      "probe_class": "active"
+    },
+    {
+      "probe": "guangling-212",
+      "version": 3052,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 212,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/guangling-212/opening.save.json.gz",
+      "input_sha256": "cfd765e05e2ff0a00d6d3fcd794e9409f2f8c14e1dab6690f205527b8e70aca4",
+      "probe_class": "active"
+    },
+    {
+      "probe": "jiameng",
+      "version": 3051,
+      "capture": "counts",
+      "scenario": "263-05",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/jiameng/opening.save.json.gz",
+      "input_sha256": "7668b6100b162e3fe380ae0c927ece2a2de3a474d4fda69f7a8093c389c7e631",
+      "probe_class": "active"
+    },
+    {
+      "probe": "jiameng",
+      "version": 3052,
+      "capture": "counts",
+      "scenario": "263-05",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/jiameng/opening.save.json.gz",
+      "input_sha256": "7668b6100b162e3fe380ae0c927ece2a2de3a474d4fda69f7a8093c389c7e631",
+      "probe_class": "active"
+    },
+    {
+      "probe": "observer-transitions",
+      "version": 3052,
+      "capture": "none",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/badong/opening.save.json.gz",
+      "input_sha256": "bceb5de2156866f034d2ef491426d63e996de7fe7a59d29ad6c1bca5e808e525",
+      "probe_class": "active"
+    },
+    {
+      "probe": "observer-transitions",
+      "version": 3052,
+      "capture": "full",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/boundaries/badong/opening.save.json.gz",
+      "input_sha256": "bceb5de2156866f034d2ef491426d63e996de7fe7a59d29ad6c1bca5e808e525",
+      "probe_class": "active"
+    },
+    {
+      "probe": "escort-reuse",
+      "version": 3051,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/references/v3051/raw/new-tail-rust/new-tail-march/release.save.json.gz",
+      "input_sha256": "c75de78f87f73ef23dcd806be7d1cbb7a43fb622783359ddc05c9151922ea23f",
+      "probe_class": "active"
+    },
+    {
+      "probe": "escort-reuse",
+      "version": 3052,
+      "capture": "counts",
+      "scenario": "208-10",
+      "strategy": 211,
+      "input": "/Users/paulasmith/.codex/worktrees/transport-safety-v3052/Three-Kingdoms2-King-mainland/build/v3052/custody-rust/new-tail-march/release.save.json.gz",
+      "input_sha256": "abf4eda8b3b08f7021888a3825d885fa8711bcf7cc97caf5076231fd98081f12",
+      "probe_class": "active"
+    }
+  ],
+  "baseline": "same machine 3051, same stored boundary, same counts capture; observer pair both 3052"
+}

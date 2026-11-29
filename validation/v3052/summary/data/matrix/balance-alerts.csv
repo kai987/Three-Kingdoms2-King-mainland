@@ -1,0 +1,19 @@
+scenario,seed,strategy,old,new,metric,before,after,delta,relative_percent,paired,exact_recovery,threshold,alert
+208-10,2026,211,B0 B0,V3052 B1,city_food_missing,467,593,126,26.980728051391864,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B1,march_food_missing,15998,44761,28763,179.79122390298787,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B1,march_hunger_days,112,246,134,119.64285714285714,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B1,march_hunger_losses,6777,16161,9384,138.46834882691456,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B1,unresolved_grain,66,81,15,22.727272727272727,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B1,V3052 B1,march_food_missing,37191,44761,7570,20.354386814014145,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B1,V3052 B1,march_hunger_days,195,246,51,26.153846153846153,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B2,city_food_missing,467,593,126,26.980728051391864,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B2,march_food_missing,15998,44761,28763,179.79122390298787,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B2,march_hunger_days,112,246,134,119.64285714285714,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B2,march_hunger_losses,6777,16161,9384,138.46834882691456,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3052 B2,unresolved_grain,66,81,15,22.727272727272727,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B2,V3052 B2,march_food_missing,37191,44761,7570,20.354386814014145,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B2,V3052 B2,march_hunger_days,195,246,51,26.153846153846153,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B1,V3052 B1,march_food_missing,30789,41604,10815,35.12618142843223,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B1,V3052 B1,march_hunger_days,199,246,47,23.618090452261306,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B2,V3052 B2,march_food_missing,30789,41604,10815,35.12618142843223,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B2,V3052 B2,march_hunger_days,199,246,47,23.618090452261306,True,False,"strict relative increase >20%, or zero to positive",True

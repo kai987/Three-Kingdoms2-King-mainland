@@ -1,0 +1,219 @@
+{
+  "job": "guangling-212",
+  "identity": {
+    "source": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+    "source_tree": "bb8ca33ed4fdad6c3130d7b52f1096ff8e9e1d38",
+    "game_tree": "42061f76ecbcda334f50b203425ac3f4842cd0f7",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v3052_probe.py": "8f29bdae96badcfee60b2b54867ef36374c1b53e6a86deb634705a53bcc5a0af",
+      "tools/economy-balance/v3052_run.py": "e5d327b3f69b9c7e541ca54d70983013662bf23d08768c5a095590ad1ff20a0f",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "protocol": {
+    "sha256": "e198cb80f11f9d3dd0e846b6579e6dbcfd5316153574e1df798425308b164a80",
+    "blob": "f63a4f44f00f869bbd96ecfde5b18a2ae70fd48f",
+    "commit": "9b8237bd9d4a892cb4368712c7c99911362e59a7"
+  },
+  "prefix": [
+    {
+      "action": "observe_turn",
+      "turn": 2,
+      "state": "042f2e931b3c25364d4a525f06bfa7fdccd889ef1438c6288e248e5c1841345b",
+      "rng": {
+        "state": 2009483652,
+        "draws": 10
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 3,
+      "state": "def9cc7ff3d86c08e579327cd8af063090c800c0fccd352c7c7f0a26f1e7dc8a",
+      "rng": {
+        "state": 2690274249,
+        "draws": 26
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 4,
+      "state": "3311963be884cdac4e2caf6d60b7cdf3fe2706981b20a81be5390491b55304be",
+      "rng": {
+        "state": 4242609871,
+        "draws": 102
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 5,
+      "state": "7f8af970186459523760b05741b0a13266a93775bd3d7a92d1200b4636de2953",
+      "rng": {
+        "state": 3300868586,
+        "draws": 181
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 6,
+      "state": "00322bde0eba9595af84d37635bd7d3ac35ef2623ac2260f9e3d4207fb298f54",
+      "rng": {
+        "state": 359801624,
+        "draws": 192
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 7,
+      "state": "88c0b4765364d2d248ff83cc93a23cafa09be2aacd47a4071631720cb28a1d96",
+      "rng": {
+        "state": 1776789327,
+        "draws": 276
+      }
+    }
+  ],
+  "decision": {
+    "kind": "road_safety_decision",
+    "event_turn": 8,
+    "event_year": 208,
+    "event_month": 12,
+    "event_day": 11,
+    "event_schema": 2,
+    "rule": 3052,
+    "mode": "safety",
+    "unit_kind": "convoy",
+    "unit_id": 2,
+    "owner": "wei",
+    "birth_turn": 1,
+    "journey_index": 1,
+    "tick": 70,
+    "officers": [
+      769
+    ],
+    "original_target": "guangling",
+    "original_eta": 5,
+    "source": "henan",
+    "position": "guangling",
+    "work": 0,
+    "cargo": {
+      "gold": 930,
+      "grain": 6352,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 837,
+    "cause": "no_return_route",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [
+      {
+        "city": "xiapi",
+        "days": 10,
+        "required": 388,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land"
+        ],
+        "rejection": null
+      },
+      {
+        "city": "pengcheng",
+        "days": 13,
+        "required": 503,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land",
+          "pengcheng:xiapi:land"
+        ],
+        "rejection": null
+      },
+      {
+        "city": "donghai",
+        "days": 14,
+        "required": 543,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land",
+          "donghai:xiapi:land"
+        ],
+        "rejection": null
+      }
+    ],
+    "local_receive": "wrong_owner",
+    "custody_rejected": "not_evaluated",
+    "escape_rejected": "not_evaluated",
+    "home_preference": "funded_home_on_exit",
+    "considered": 72,
+    "receiving": 69,
+    "action": "keep_return",
+    "executed": true,
+    "receiving_city": "henan",
+    "selected": {
+      "city": "henan",
+      "days": 36,
+      "required": 1394,
+      "risk": 0,
+      "roads": [
+        "guangling:xiapi:land",
+        "qiao:xiapi:land",
+        "chenliu:qiao:land",
+        "chenliu:henei:land",
+        "henan:henei:land"
+      ],
+      "rejection": null
+    },
+    "reason": "funded_home_on_exit",
+    "sequence": 1127,
+    "commit": 1
+  },
+  "commands": [
+    {
+      "action": "observe_turn",
+      "turn": 8,
+      "state": "17f655b7264bbda3ca7759fa9556d459fc37c8a03f0f7503aafd4c079fcd760d",
+      "rng": {
+        "state": 3889300646,
+        "draws": 331
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 9,
+      "state": "9e74f060ddb93ad4673f3dffaf2a0f8ab1e2a071249f74c809f9b455892b5957",
+      "rng": {
+        "state": 2555666671,
+        "draws": 346
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 10,
+      "state": "e964416231fd5faab19b974ba3784e463f68b5094567b88c12a4dfb8780bbf09",
+      "rng": {
+        "state": 4294274623,
+        "draws": 354
+      }
+    }
+  ],
+  "save_parity": true,
+  "observer_parity": true,
+  "files": {
+    "events.jsonl.gz": "ba7cfe23cc7eb77fb670de5fa110462c180376337f688335395a1da98c81c2a1",
+    "terminal.save.json.gz": "b881d6e6ef4f2cb6e122b7996263a05f607239bb1f09001671a258fc6efcd7ec",
+    "opening.save.json.gz": "cfd765e05e2ff0a00d6d3fcd794e9409f2f8c14e1dab6690f205527b8e70aca4"
+  }
+}

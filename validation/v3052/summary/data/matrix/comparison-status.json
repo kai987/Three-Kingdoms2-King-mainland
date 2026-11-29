@@ -1,0 +1,15 @@
+{
+  "b0_reused": 5,
+  "new_runs": 10,
+  "pairs": 2159,
+  "alerts": {
+    "B0 B0 → V3052 B1": 5,
+    "V3051 B1 → V3052 B1": 2,
+    "B0 B0 → V3052 B2": 5,
+    "V3051 B2 → V3052 B2": 2,
+    "V305 B1 → V3052 B1": 2,
+    "V305 B2 → V3052 B2": 2
+  },
+  "natural_road_handoffs": 0,
+  "full_comparability": true
+}

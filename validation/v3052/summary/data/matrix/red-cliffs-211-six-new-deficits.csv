@@ -1,0 +1,8 @@
+city,tick,classification,v305_owner,v305_resident_due,v305_garrison_due,v305_population,v305_active_garrison,v305_reserve_troops,v305_required_grain,v305_paid_grain,v305_grain_before_settlement,v305_grain_after_settlement,v305_missing_grain,v305_sequence,v3051_owner,v3051_resident_due,v3051_garrison_due,v3051_population,v3051_active_garrison,v3051_reserve_troops,v3051_required_grain,v3051_paid_grain,v3051_grain_before_settlement,v3051_grain_after_settlement,v3051_missing_grain,v3051_sequence
+nanjun,650,new_v3051,liu_zhang,671,483,83900,8048,0,1154,1154,3040,1886,0,83922,liu_zhang,671,833,83900,13881,0,1504,1495,1495,0,9,83714
+wuling,670,new_v3051,liu_zhang,179,101,29800,1365,635,280,280,17151,16871,0,87210,liu_zhang,179,171,29800,2135,1439,350,0,0,0,350,86965
+wuling,680,new_v3051,liu_zhang,179,101,29800,1365,635,280,280,16871,16591,0,88339,liu_zhang,162,154,26900,1922,1296,316,0,0,0,316,88150
+jiujiang,680,new_v3051,wei,519,934,64900,15068,983,1453,1453,8297,6844,0,88281,wei,519,774,64900,12896,0,1293,324,324,0,969,88093
+wuling,700,new_v3051,liu_zhang,179,141,29800,1365,1979,320,320,13305,12985,0,91663,liu_zhang,146,137,24300,1730,1114,283,0,0,0,283,91450
+wuling,710,new_v3051,liu_zhang,179,141,29800,1365,1979,320,320,12905,12585,0,92759,liu_zhang,132,30,21900,0,1003,162,0,0,0,162,92506
+xinggu,400,preexisting,liu_zhang,76,1865,12700,30000,2153,1941,1348,1348,0,593,51793,liu_zhang,76,1865,12700,30000,2153,1941,1348,1348,0,593,51841

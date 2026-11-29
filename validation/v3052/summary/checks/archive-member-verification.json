@@ -1,0 +1,38 @@
+{
+  "bundles/v3052-decision-and-escort.zip": {
+    "members": 123,
+    "bytes": 8167872,
+    "sha256": "02322b2f242626540b2ab257c4eb505c001963b79711c94166430a05c5239c33",
+    "member_hashes_verified": true
+  },
+  "bundles/v3052-fixed-and-history.zip": {
+    "members": 134,
+    "bytes": 19158302,
+    "sha256": "b59eaf9227cf961d03b3ac27424b3964c4e8bfed2b6c55c8a9783bdb3aa799bd",
+    "member_hashes_verified": true
+  },
+  "bundles/v3052-matrix-B1.zip": {
+    "members": 40,
+    "bytes": 15888618,
+    "sha256": "db9320d5eaaa141844635ce91974116c260cb5a28685e832c95807e1ad3c82c3",
+    "member_hashes_verified": true
+  },
+  "bundles/v3052-matrix-B2.zip": {
+    "members": 40,
+    "bytes": 15988036,
+    "sha256": "4b12aebc90f35f66634174703b4f3f057d323db3e9cf011a457835f059dada3a",
+    "member_hashes_verified": true
+  },
+  "bundles/v3052-original-lifecycle.zip": {
+    "members": 40,
+    "bytes": 15915350,
+    "sha256": "c29b2782fad31d16a695a02b5a9e4184056f42bee9eee687f4663bff923e1721",
+    "member_hashes_verified": true
+  },
+  "bundles/v3052-performance.zip": {
+    "members": 261,
+    "bytes": 239066,
+    "sha256": "4d55f4ac57a75b0a4235bae5888648c1f75599fad23dd67c12bc6969d7127254",
+    "member_hashes_verified": true
+  }
+}

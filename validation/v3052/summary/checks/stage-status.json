@@ -1,0 +1,11 @@
+{
+  "product": "V3.0.5.2",
+  "engine": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "G0": {"status": "pass", "diagnosis_plan_commit": "ad0e1f72", "formal_candidate_count": 1, "protocol": "protocol.json"},
+  "G1": {"status": "pass", "version_history": ["off", 305, 3051, 3052], "default": "off", "conversion": "explicit new opt-in only", "ci_run": 46233713237},
+  "G2": {"status": "pass", "original_demand_count": 19, "resolved_previous_unknown": 14, "preserved_convoy_return": 1, "open_at_cutoff": 4, "old_exact_pipeline_commands": 360, "fixed_expected_per_arm": 89, "fixed_observed_per_arm": 88, "return_slots_per_arm": 23, "previous_missing_inputs": ["126", "1685", "1706", "1723", "1902", "2095", "3634 pure D2"], "recomputed": "independent-recompute.json"},
+  "G3": {"status": "complete", "mechanism": "pass", "economic_admission": "fail", "natural_road_increment": "not_established", "lifecycle": "pass", "performance": "pass", "new_formal_cases": 10, "stable_B0_reused": 5, "old_B2_supplement": 5, "formal_exposed_turns": 1080, "supplement_exposed_turns": 360, "candidate_natural_orders": 0, "candidate_natural_handoffs": 0, "reason": "Red Cliffs 211 field grain shortfall and hunger warnings remain even though the city regressions cleared."},
+  "G4": {"status": "not_run", "planned_scope": "five-year and twenty-year"},
+  "G5": {"status": "not_run", "frozen_unused_seeds": [2047, 2048]},
+  "deployment": "not_run"
+}

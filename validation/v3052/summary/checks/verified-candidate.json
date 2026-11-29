@@ -1,0 +1,9 @@
+{
+  "schema": "tk2-verified-candidate-v1",
+  "commit": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "run_id": 46233713237,
+  "attempt": 1,
+  "artifact_id": 15298898717,
+  "archive_sha256": "d741f7f7914ffa23b3739ac86967e6466ceba7eb61efd1a46ba2e811e6ffaf16",
+  "content_sha256": "b6cba9fbc47c7a7736f8096e7c53fb3055240fe6e4a2c0e313f57a5a7125e073"
+}

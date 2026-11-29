@@ -1,0 +1,1793 @@
+[
+  {
+    "layer": "B0",
+    "strategy": 211,
+    "kind": "convoy_departure",
+    "turn": 45,
+    "year": 209,
+    "month": 12,
+    "day": 21,
+    "id": 34,
+    "source": "jianning",
+    "target": "xinggu",
+    "owner": "liu_zhang",
+    "officers": [
+      390
+    ],
+    "escort_troops": 0,
+    "cargo": {
+      "gold": 0,
+      "grain": 461,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 159,
+    "profile": {
+      "mode": "land",
+      "physical_capacity": 40000,
+      "bottleneck": {
+        "route": "jianning:xinggu:land",
+        "source": "jianning",
+        "target": "xinggu",
+        "mode": "mountain",
+        "stage": "road",
+        "percent": 80
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "land",
+    "path": [
+      "jianning",
+      "xinggu"
+    ],
+    "route_ids": [
+      "jianning:xinggu:land"
+    ],
+    "legs": [
+      {
+        "id": "jianning:xinggu:land",
+        "from": "jianning",
+        "to": "xinggu",
+        "mode": "land",
+        "terrain": "mountain",
+        "days": 23
+      }
+    ],
+    "outbound_days": 23,
+    "estimated_net": 366,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 57180,
+    "commit": 45
+  },
+  {
+    "layer": "B0",
+    "strategy": 211,
+    "kind": "convoy_terminal",
+    "turn": 51,
+    "year": 210,
+    "month": 2,
+    "day": 21,
+    "id": 34,
+    "outcome": "returned_home",
+    "owner": "liu_zhang",
+    "source": "jianning",
+    "target": "xinggu",
+    "city": "jianning",
+    "end_tick": 500,
+    "reusable_turn": 54,
+    "original_officers": [
+      390
+    ],
+    "received_officers": [
+      390
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 366,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 461,
+      "cargo_received": 90,
+      "cargo_rations": 90,
+      "cargo_route_loss": 95,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 366,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 2300000,
+      "escort_base_grain": 92,
+      "escort_extra_grain": 46
+    },
+    "waiting_days": 0,
+    "ration_spent": 138,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 159,
+      "received": 90,
+      "consumed": 138,
+      "to_cargo": 90,
+      "remaining": 21
+    },
+    "troops_received": 0,
+    "sequence": 64757,
+    "commit": 50
+  },
+  {
+    "layer": "V305",
+    "strategy": 211,
+    "kind": "convoy_departure",
+    "turn": 43,
+    "year": 209,
+    "month": 12,
+    "day": 1,
+    "id": 34,
+    "source": "shujun",
+    "target": "yiling",
+    "owner": "liu_zhang",
+    "officers": [
+      612
+    ],
+    "escort_troops": 10000,
+    "cargo": {
+      "gold": 535,
+      "grain": 19748,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 31864,
+    "profile": {
+      "mode": "mixed",
+      "physical_capacity": 40000,
+      "bottleneck": {
+        "route": "guanghan:zitong:land@0-1",
+        "source": "guanghan",
+        "target": "fuxian",
+        "mode": "mountain",
+        "stage": "road",
+        "percent": 80
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "fastest",
+    "path": [
+      "shujun",
+      "guanghan",
+      "fuxian",
+      "bajun",
+      "fuling",
+      "badong",
+      "yidu",
+      "yiling"
+    ],
+    "route_ids": [
+      "guanghan:shujun:land",
+      "guanghan:zitong:land@0-1",
+      "fuxian:bajun:river",
+      "bajun:fuling:river",
+      "fuling:badong:river",
+      "badong:yidu:river",
+      "yiling:yidu:river"
+    ],
+    "legs": [
+      {
+        "id": "guanghan:shujun:land",
+        "from": "shujun",
+        "to": "guanghan",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 2
+      },
+      {
+        "id": "guanghan:zitong:land@0-1",
+        "from": "guanghan",
+        "to": "fuxian",
+        "mode": "land",
+        "terrain": "mountain",
+        "days": 7
+      },
+      {
+        "id": "fuxian:bajun:river",
+        "from": "fuxian",
+        "to": "bajun",
+        "mode": "river",
+        "terrain": "river",
+        "days": 8
+      },
+      {
+        "id": "bajun:fuling:river",
+        "from": "bajun",
+        "to": "fuling",
+        "mode": "river",
+        "terrain": "river",
+        "days": 8
+      },
+      {
+        "id": "fuling:badong:river",
+        "from": "fuling",
+        "to": "badong",
+        "mode": "river",
+        "terrain": "river",
+        "days": 12
+      },
+      {
+        "id": "badong:yidu:river",
+        "from": "badong",
+        "to": "yidu",
+        "mode": "river",
+        "terrain": "river",
+        "days": 7
+      },
+      {
+        "id": "yiling:yidu:river",
+        "from": "yidu",
+        "to": "yiling",
+        "mode": "river",
+        "terrain": "river",
+        "days": 4
+      }
+    ],
+    "outbound_days": 48,
+    "estimated_net": 16686,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 54676,
+    "commit": 43
+  },
+  {
+    "layer": "V305",
+    "strategy": 211,
+    "kind": "convoy_terminal",
+    "turn": 47,
+    "year": 210,
+    "month": 1,
+    "day": 11,
+    "id": 34,
+    "outcome": "received_elsewhere",
+    "owner": "liu_zhang",
+    "source": "shujun",
+    "target": "yiling",
+    "city": "badong",
+    "end_tick": 460,
+    "reusable_turn": 50,
+    "original_officers": [
+      612
+    ],
+    "received_officers": [
+      612
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 19748,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 2742,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 17006,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 4575720,
+      "escort_base_grain": 8080,
+      "escort_extra_grain": 1566
+    },
+    "waiting_days": 3,
+    "ration_spent": 9646,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 31864,
+      "received": 0,
+      "consumed": 9646,
+      "to_cargo": 0,
+      "remaining": 22218
+    },
+    "troops_received": 10000,
+    "sequence": 59556,
+    "commit": 46
+  },
+  {
+    "layer": "V3051",
+    "strategy": 211,
+    "kind": "convoy_departure",
+    "turn": 43,
+    "year": 209,
+    "month": 12,
+    "day": 1,
+    "id": 34,
+    "source": "shujun",
+    "target": "yiling",
+    "owner": "liu_zhang",
+    "officers": [
+      612
+    ],
+    "escort_troops": 10000,
+    "cargo": {
+      "gold": 535,
+      "grain": 19748,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 31864,
+    "profile": {
+      "mode": "mixed",
+      "physical_capacity": 40000,
+      "bottleneck": {
+        "route": "guanghan:zitong:land@0-1",
+        "source": "guanghan",
+        "target": "fuxian",
+        "mode": "mountain",
+        "stage": "road",
+        "percent": 80
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "fastest",
+    "path": [
+      "shujun",
+      "guanghan",
+      "fuxian",
+      "bajun",
+      "fuling",
+      "badong",
+      "yidu",
+      "yiling"
+    ],
+    "route_ids": [
+      "guanghan:shujun:land",
+      "guanghan:zitong:land@0-1",
+      "fuxian:bajun:river",
+      "bajun:fuling:river",
+      "fuling:badong:river",
+      "badong:yidu:river",
+      "yiling:yidu:river"
+    ],
+    "legs": [
+      {
+        "id": "guanghan:shujun:land",
+        "from": "shujun",
+        "to": "guanghan",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 2
+      },
+      {
+        "id": "guanghan:zitong:land@0-1",
+        "from": "guanghan",
+        "to": "fuxian",
+        "mode": "land",
+        "terrain": "mountain",
+        "days": 7
+      },
+      {
+        "id": "fuxian:bajun:river",
+        "from": "fuxian",
+        "to": "bajun",
+        "mode": "river",
+        "terrain": "river",
+        "days": 8
+      },
+      {
+        "id": "bajun:fuling:river",
+        "from": "bajun",
+        "to": "fuling",
+        "mode": "river",
+        "terrain": "river",
+        "days": 8
+      },
+      {
+        "id": "fuling:badong:river",
+        "from": "fuling",
+        "to": "badong",
+        "mode": "river",
+        "terrain": "river",
+        "days": 12
+      },
+      {
+        "id": "badong:yidu:river",
+        "from": "badong",
+        "to": "yidu",
+        "mode": "river",
+        "terrain": "river",
+        "days": 7
+      },
+      {
+        "id": "yiling:yidu:river",
+        "from": "yidu",
+        "to": "yiling",
+        "mode": "river",
+        "terrain": "river",
+        "days": 4
+      }
+    ],
+    "outbound_days": 48,
+    "estimated_net": 16686,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 54727,
+    "commit": 43
+  },
+  {
+    "layer": "V3051",
+    "strategy": 211,
+    "kind": "road_safety_decision",
+    "event_turn": 47,
+    "event_year": 210,
+    "event_month": 1,
+    "event_day": 11,
+    "rule": 3051,
+    "unit_kind": "convoy",
+    "unit_id": 34,
+    "owner": "liu_zhang",
+    "tick": 460,
+    "officers": [
+      612
+    ],
+    "original_target": "yiling",
+    "original_eta": 48,
+    "source": "shujun",
+    "position": "badong",
+    "work": 23828000,
+    "cargo": {
+      "gold": 535,
+      "grain": 17006,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 22218,
+    "cause": "route_blocked",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [
+      {
+        "city": "shujun",
+        "days": 56,
+        "required": 15110,
+        "risk": 0,
+        "roads": [
+          "fuling:badong:river",
+          "bajun:fuling:river",
+          "fuxian:bajun:river",
+          "guanghan:zitong:land@0-1",
+          "guanghan:shujun:land"
+        ],
+        "rejection": null
+      }
+    ],
+    "local_receive": "legal",
+    "action": "start_return",
+    "executed": true,
+    "receiving_city": "shujun",
+    "selected": {
+      "city": "shujun",
+      "days": 56,
+      "required": 15110,
+      "risk": 0,
+      "roads": [
+        "fuling:badong:river",
+        "bajun:fuling:river",
+        "fuxian:bajun:river",
+        "guanghan:zitong:land@0-1",
+        "guanghan:shujun:land"
+      ],
+      "rejection": null
+    },
+    "reason": "preserve_undelivered_cargo",
+    "sequence": 59614,
+    "commit": 46
+  },
+  {
+    "layer": "V3051",
+    "strategy": 211,
+    "kind": "convoy_terminal",
+    "turn": 53,
+    "year": 210,
+    "month": 3,
+    "day": 11,
+    "id": 34,
+    "outcome": "returned_home",
+    "owner": "liu_zhang",
+    "source": "shujun",
+    "target": "yiling",
+    "city": "shujun",
+    "end_tick": 520,
+    "reusable_turn": 56,
+    "original_officers": [
+      612
+    ],
+    "received_officers": [
+      612
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 19748,
+      "cargo_received": 22218,
+      "cargo_rations": 22218,
+      "cargo_route_loss": 5846,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 13902,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 9485910,
+      "escort_base_grain": 19392,
+      "escort_extra_grain": 3990
+    },
+    "waiting_days": 3,
+    "ration_spent": 23382,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 31864,
+      "received": 22218,
+      "consumed": 23382,
+      "to_cargo": 22218,
+      "remaining": 8482
+    },
+    "troops_received": 10000,
+    "sequence": 67075,
+    "commit": 52
+  },
+  {
+    "layer": "V3052",
+    "strategy": 211,
+    "kind": "convoy_departure",
+    "turn": 43,
+    "year": 209,
+    "month": 12,
+    "day": 1,
+    "id": 34,
+    "source": "shujun",
+    "target": "yiling",
+    "owner": "liu_zhang",
+    "officers": [
+      612
+    ],
+    "escort_troops": 10000,
+    "cargo": {
+      "gold": 535,
+      "grain": 19748,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 31864,
+    "profile": {
+      "mode": "mixed",
+      "physical_capacity": 40000,
+      "bottleneck": {
+        "route": "guanghan:zitong:land@0-1",
+        "source": "guanghan",
+        "target": "fuxian",
+        "mode": "mountain",
+        "stage": "road",
+        "percent": 80
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "fastest",
+    "path": [
+      "shujun",
+      "guanghan",
+      "fuxian",
+      "bajun",
+      "fuling",
+      "badong",
+      "yidu",
+      "yiling"
+    ],
+    "route_ids": [
+      "guanghan:shujun:land",
+      "guanghan:zitong:land@0-1",
+      "fuxian:bajun:river",
+      "bajun:fuling:river",
+      "fuling:badong:river",
+      "badong:yidu:river",
+      "yiling:yidu:river"
+    ],
+    "legs": [
+      {
+        "id": "guanghan:shujun:land",
+        "from": "shujun",
+        "to": "guanghan",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 2
+      },
+      {
+        "id": "guanghan:zitong:land@0-1",
+        "from": "guanghan",
+        "to": "fuxian",
+        "mode": "land",
+        "terrain": "mountain",
+        "days": 7
+      },
+      {
+        "id": "fuxian:bajun:river",
+        "from": "fuxian",
+        "to": "bajun",
+        "mode": "river",
+        "terrain": "river",
+        "days": 8
+      },
+      {
+        "id": "bajun:fuling:river",
+        "from": "bajun",
+        "to": "fuling",
+        "mode": "river",
+        "terrain": "river",
+        "days": 8
+      },
+      {
+        "id": "fuling:badong:river",
+        "from": "fuling",
+        "to": "badong",
+        "mode": "river",
+        "terrain": "river",
+        "days": 12
+      },
+      {
+        "id": "badong:yidu:river",
+        "from": "badong",
+        "to": "yidu",
+        "mode": "river",
+        "terrain": "river",
+        "days": 7
+      },
+      {
+        "id": "yiling:yidu:river",
+        "from": "yidu",
+        "to": "yiling",
+        "mode": "river",
+        "terrain": "river",
+        "days": 4
+      }
+    ],
+    "outbound_days": 48,
+    "estimated_net": 16686,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 55134,
+    "commit": 43
+  },
+  {
+    "layer": "V3052",
+    "strategy": 211,
+    "kind": "convoy_terminal",
+    "turn": 47,
+    "year": 210,
+    "month": 1,
+    "day": 11,
+    "id": 34,
+    "outcome": "received_elsewhere",
+    "owner": "liu_zhang",
+    "source": "shujun",
+    "target": "yiling",
+    "city": "badong",
+    "end_tick": 460,
+    "reusable_turn": 50,
+    "original_officers": [
+      612
+    ],
+    "received_officers": [
+      612
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 19748,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 2742,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 17006,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 4575720,
+      "escort_base_grain": 8080,
+      "escort_extra_grain": 1566
+    },
+    "waiting_days": 3,
+    "ration_spent": 9646,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 31864,
+      "received": 0,
+      "consumed": 9646,
+      "to_cargo": 0,
+      "remaining": 22218
+    },
+    "troops_received": 10000,
+    "sequence": 60039,
+    "commit": 46
+  },
+  {
+    "layer": "V3052",
+    "strategy": 211,
+    "kind": "road_safety_decision",
+    "event_turn": 47,
+    "event_year": 210,
+    "event_month": 1,
+    "event_day": 11,
+    "event_schema": 2,
+    "rule": 3052,
+    "mode": "safety",
+    "unit_kind": "convoy",
+    "unit_id": 34,
+    "owner": "liu_zhang",
+    "birth_turn": 43,
+    "journey_index": 0,
+    "tick": 460,
+    "officers": [
+      612
+    ],
+    "original_target": "yiling",
+    "original_eta": 48,
+    "source": "shujun",
+    "position": "badong",
+    "work": 23828000,
+    "cargo": {
+      "gold": 535,
+      "grain": 17006,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 22218,
+    "cause": "route_blocked",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [
+      {
+        "city": "shujun",
+        "days": 56,
+        "required": 15110,
+        "risk": 0,
+        "roads": [
+          "fuling:badong:river",
+          "bajun:fuling:river",
+          "fuxian:bajun:river",
+          "guanghan:zitong:land@0-1",
+          "guanghan:shujun:land"
+        ],
+        "rejection": "return_rations_outweigh_cargo"
+      }
+    ],
+    "local_receive": "legal",
+    "custody_rejected": "return_rations_outweigh_cargo",
+    "escape_rejected": "not_evaluated",
+    "home_preference": "not_evaluated",
+    "action": "receive_here",
+    "executed": true,
+    "receiving_city": "badong",
+    "selected": null,
+    "reason": "receive_at_owned_node",
+    "sequence": 60044,
+    "commit": 46
+  },
+  {
+    "layer": "B0",
+    "strategy": 212,
+    "kind": "convoy_departure",
+    "turn": 1,
+    "year": 208,
+    "month": 10,
+    "day": 1,
+    "id": 2,
+    "source": "henan",
+    "target": "guangling",
+    "owner": "wei",
+    "officers": [
+      769
+    ],
+    "escort_troops": 1307,
+    "cargo": {
+      "gold": 930,
+      "grain": 7608,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 2952,
+    "profile": {
+      "mode": "land",
+      "physical_capacity": 50000,
+      "bottleneck": {
+        "route": "henan:henei:land",
+        "source": "henan",
+        "target": "henei",
+        "mode": "plain",
+        "stage": "road",
+        "percent": 100
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "land",
+    "path": [
+      "henan",
+      "henei",
+      "chenliu",
+      "qiao",
+      "xiapi",
+      "guangling"
+    ],
+    "route_ids": [
+      "henan:henei:land",
+      "chenliu:henei:land",
+      "chenliu:qiao:land",
+      "qiao:xiapi:land",
+      "guangling:xiapi:land"
+    ],
+    "legs": [
+      {
+        "id": "henan:henei:land",
+        "from": "henan",
+        "to": "henei",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 3
+      },
+      {
+        "id": "chenliu:henei:land",
+        "from": "henei",
+        "to": "chenliu",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 5
+      },
+      {
+        "id": "chenliu:qiao:land",
+        "from": "chenliu",
+        "to": "qiao",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      },
+      {
+        "id": "qiao:xiapi:land",
+        "from": "qiao",
+        "to": "xiapi",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 8
+      },
+      {
+        "id": "guangling:xiapi:land",
+        "from": "xiapi",
+        "to": "guangling",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      }
+    ],
+    "outbound_days": 36,
+    "estimated_net": 6352,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 64,
+    "commit": 1
+  },
+  {
+    "layer": "B0",
+    "strategy": 212,
+    "kind": "convoy_terminal",
+    "turn": 12,
+    "year": 209,
+    "month": 1,
+    "day": 21,
+    "id": 2,
+    "outcome": "returned_home",
+    "owner": "wei",
+    "source": "henan",
+    "target": "guangling",
+    "city": "henan",
+    "end_tick": 110,
+    "reusable_turn": 15,
+    "original_officers": [
+      769
+    ],
+    "received_officers": [
+      769
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 7608,
+      "cargo_received": 1685,
+      "cargo_rations": 1685,
+      "cargo_route_loss": 2305,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 5303,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 2871,
+      "escort_extra_grain": 511
+    },
+    "waiting_days": 30,
+    "ration_spent": 3382,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 2952,
+      "received": 2115,
+      "consumed": 3382,
+      "to_cargo": 1685,
+      "remaining": 0
+    },
+    "troops_received": 1307,
+    "sequence": 14234,
+    "commit": 11
+  },
+  {
+    "layer": "V305",
+    "strategy": 212,
+    "kind": "convoy_departure",
+    "turn": 1,
+    "year": 208,
+    "month": 10,
+    "day": 1,
+    "id": 2,
+    "source": "henan",
+    "target": "guangling",
+    "owner": "wei",
+    "officers": [
+      769
+    ],
+    "escort_troops": 1307,
+    "cargo": {
+      "gold": 930,
+      "grain": 7608,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 2952,
+    "profile": {
+      "mode": "land",
+      "physical_capacity": 50000,
+      "bottleneck": {
+        "route": "henan:henei:land",
+        "source": "henan",
+        "target": "henei",
+        "mode": "plain",
+        "stage": "road",
+        "percent": 100
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "land",
+    "path": [
+      "henan",
+      "henei",
+      "chenliu",
+      "qiao",
+      "xiapi",
+      "guangling"
+    ],
+    "route_ids": [
+      "henan:henei:land",
+      "chenliu:henei:land",
+      "chenliu:qiao:land",
+      "qiao:xiapi:land",
+      "guangling:xiapi:land"
+    ],
+    "legs": [
+      {
+        "id": "henan:henei:land",
+        "from": "henan",
+        "to": "henei",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 3
+      },
+      {
+        "id": "chenliu:henei:land",
+        "from": "henei",
+        "to": "chenliu",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 5
+      },
+      {
+        "id": "chenliu:qiao:land",
+        "from": "chenliu",
+        "to": "qiao",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      },
+      {
+        "id": "qiao:xiapi:land",
+        "from": "qiao",
+        "to": "xiapi",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 8
+      },
+      {
+        "id": "guangling:xiapi:land",
+        "from": "xiapi",
+        "to": "guangling",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      }
+    ],
+    "outbound_days": 36,
+    "estimated_net": 6352,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 64,
+    "commit": 1
+  },
+  {
+    "layer": "V305",
+    "strategy": 212,
+    "kind": "convoy_terminal",
+    "turn": 9,
+    "year": 208,
+    "month": 12,
+    "day": 21,
+    "id": 2,
+    "outcome": "received_elsewhere",
+    "owner": "wei",
+    "source": "henan",
+    "target": "guangling",
+    "city": "xiapi",
+    "end_tick": 80,
+    "reusable_turn": 12,
+    "original_officers": [
+      769
+    ],
+    "received_officers": [
+      769
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 7608,
+      "cargo_received": 2522,
+      "cargo_rations": 2522,
+      "cargo_route_loss": 1566,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 6042,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7600000,
+      "escort_base_grain": 2139,
+      "escort_extra_grain": 328
+    },
+    "waiting_days": 30,
+    "ration_spent": 2467,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 2952,
+      "received": 2522,
+      "consumed": 2467,
+      "to_cargo": 2522,
+      "remaining": 485
+    },
+    "troops_received": 1307,
+    "sequence": 10442,
+    "commit": 8
+  },
+  {
+    "layer": "V3051",
+    "strategy": 212,
+    "kind": "convoy_departure",
+    "turn": 1,
+    "year": 208,
+    "month": 10,
+    "day": 1,
+    "id": 2,
+    "source": "henan",
+    "target": "guangling",
+    "owner": "wei",
+    "officers": [
+      769
+    ],
+    "escort_troops": 1307,
+    "cargo": {
+      "gold": 930,
+      "grain": 7608,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 2952,
+    "profile": {
+      "mode": "land",
+      "physical_capacity": 50000,
+      "bottleneck": {
+        "route": "henan:henei:land",
+        "source": "henan",
+        "target": "henei",
+        "mode": "plain",
+        "stage": "road",
+        "percent": 100
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "land",
+    "path": [
+      "henan",
+      "henei",
+      "chenliu",
+      "qiao",
+      "xiapi",
+      "guangling"
+    ],
+    "route_ids": [
+      "henan:henei:land",
+      "chenliu:henei:land",
+      "chenliu:qiao:land",
+      "qiao:xiapi:land",
+      "guangling:xiapi:land"
+    ],
+    "legs": [
+      {
+        "id": "henan:henei:land",
+        "from": "henan",
+        "to": "henei",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 3
+      },
+      {
+        "id": "chenliu:henei:land",
+        "from": "henei",
+        "to": "chenliu",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 5
+      },
+      {
+        "id": "chenliu:qiao:land",
+        "from": "chenliu",
+        "to": "qiao",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      },
+      {
+        "id": "qiao:xiapi:land",
+        "from": "qiao",
+        "to": "xiapi",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 8
+      },
+      {
+        "id": "guangling:xiapi:land",
+        "from": "xiapi",
+        "to": "guangling",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      }
+    ],
+    "outbound_days": 36,
+    "estimated_net": 6352,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 65,
+    "commit": 1
+  },
+  {
+    "layer": "V3051",
+    "strategy": 212,
+    "kind": "road_safety_decision",
+    "event_turn": 6,
+    "event_year": 208,
+    "event_month": 11,
+    "event_day": 21,
+    "rule": 3051,
+    "unit_kind": "convoy",
+    "unit_id": 2,
+    "owner": "wei",
+    "tick": 50,
+    "officers": [
+      769
+    ],
+    "original_target": "guangling",
+    "original_eta": 5,
+    "source": "henan",
+    "position": "guangling",
+    "work": 0,
+    "cargo": {
+      "gold": 930,
+      "grain": 6352,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 1404,
+    "cause": "route_blocked",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [],
+    "local_receive": "wrong_owner",
+    "considered": 0,
+    "receiving": 67,
+    "action": "delegate",
+    "executed": false,
+    "receiving_city": null,
+    "selected": null,
+    "reason": "no_funded_safe_exit",
+    "sequence": 6330,
+    "commit": 5
+  },
+  {
+    "layer": "V3051",
+    "strategy": 212,
+    "kind": "road_safety_decision",
+    "event_turn": 7,
+    "event_year": 208,
+    "event_month": 12,
+    "event_day": 1,
+    "rule": 3051,
+    "unit_kind": "convoy",
+    "unit_id": 2,
+    "owner": "wei",
+    "tick": 60,
+    "officers": [
+      769
+    ],
+    "original_target": "guangling",
+    "original_eta": 5,
+    "source": "henan",
+    "position": "guangling",
+    "work": 0,
+    "cargo": {
+      "gold": 930,
+      "grain": 6352,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 1122,
+    "cause": "no_return_route",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [],
+    "local_receive": "wrong_owner",
+    "considered": 0,
+    "receiving": 68,
+    "action": "delegate",
+    "executed": false,
+    "receiving_city": null,
+    "selected": null,
+    "reason": "no_funded_safe_exit",
+    "sequence": 8048,
+    "commit": 6
+  },
+  {
+    "layer": "V3051",
+    "strategy": 212,
+    "kind": "road_safety_decision",
+    "event_turn": 8,
+    "event_year": 208,
+    "event_month": 12,
+    "event_day": 11,
+    "rule": 3051,
+    "unit_kind": "convoy",
+    "unit_id": 2,
+    "owner": "wei",
+    "tick": 70,
+    "officers": [
+      769
+    ],
+    "original_target": "guangling",
+    "original_eta": 5,
+    "source": "henan",
+    "position": "guangling",
+    "work": 0,
+    "cargo": {
+      "gold": 930,
+      "grain": 6352,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 837,
+    "cause": "no_return_route",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [
+      {
+        "city": "xiapi",
+        "days": 10,
+        "required": 388,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land"
+        ],
+        "rejection": null
+      },
+      {
+        "city": "pengcheng",
+        "days": 13,
+        "required": 503,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land",
+          "pengcheng:xiapi:land"
+        ],
+        "rejection": null
+      },
+      {
+        "city": "donghai",
+        "days": 14,
+        "required": 543,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land",
+          "donghai:xiapi:land"
+        ],
+        "rejection": null
+      }
+    ],
+    "local_receive": "wrong_owner",
+    "considered": 72,
+    "receiving": 69,
+    "action": "start_return",
+    "executed": true,
+    "receiving_city": "xiapi",
+    "selected": {
+      "city": "xiapi",
+      "days": 10,
+      "required": 388,
+      "risk": 0,
+      "roads": [
+        "guangling:xiapi:land"
+      ],
+      "rejection": null
+    },
+    "reason": "funded_accessible_refuge",
+    "sequence": 9349,
+    "commit": 7
+  },
+  {
+    "layer": "V3051",
+    "strategy": 212,
+    "kind": "convoy_terminal",
+    "turn": 9,
+    "year": 208,
+    "month": 12,
+    "day": 21,
+    "id": 2,
+    "outcome": "received_elsewhere",
+    "owner": "wei",
+    "source": "henan",
+    "target": "guangling",
+    "city": "xiapi",
+    "end_tick": 80,
+    "reusable_turn": 12,
+    "original_officers": [
+      769
+    ],
+    "received_officers": [
+      769
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 7608,
+      "cargo_received": 2522,
+      "cargo_rations": 2522,
+      "cargo_route_loss": 1566,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 6042,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7600000,
+      "escort_base_grain": 2139,
+      "escort_extra_grain": 328
+    },
+    "waiting_days": 30,
+    "ration_spent": 2467,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 2952,
+      "received": 2522,
+      "consumed": 2467,
+      "to_cargo": 2522,
+      "remaining": 485
+    },
+    "troops_received": 1307,
+    "sequence": 10453,
+    "commit": 8
+  },
+  {
+    "layer": "V3052",
+    "strategy": 212,
+    "kind": "convoy_departure",
+    "turn": 1,
+    "year": 208,
+    "month": 10,
+    "day": 1,
+    "id": 2,
+    "source": "henan",
+    "target": "guangling",
+    "owner": "wei",
+    "officers": [
+      769
+    ],
+    "escort_troops": 1307,
+    "cargo": {
+      "gold": 930,
+      "grain": 7608,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "rations": 2952,
+    "profile": {
+      "mode": "land",
+      "physical_capacity": 50000,
+      "bottleneck": {
+        "route": "henan:henei:land",
+        "source": "henan",
+        "target": "henei",
+        "mode": "plain",
+        "stage": "road",
+        "percent": 100
+      }
+    },
+    "policy_grain": 50000,
+    "active": 1,
+    "dispatch_count": 1,
+    "route_mode": "land",
+    "path": [
+      "henan",
+      "henei",
+      "chenliu",
+      "qiao",
+      "xiapi",
+      "guangling"
+    ],
+    "route_ids": [
+      "henan:henei:land",
+      "chenliu:henei:land",
+      "chenliu:qiao:land",
+      "qiao:xiapi:land",
+      "guangling:xiapi:land"
+    ],
+    "legs": [
+      {
+        "id": "henan:henei:land",
+        "from": "henan",
+        "to": "henei",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 3
+      },
+      {
+        "id": "chenliu:henei:land",
+        "from": "henei",
+        "to": "chenliu",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 5
+      },
+      {
+        "id": "chenliu:qiao:land",
+        "from": "chenliu",
+        "to": "qiao",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      },
+      {
+        "id": "qiao:xiapi:land",
+        "from": "qiao",
+        "to": "xiapi",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 8
+      },
+      {
+        "id": "guangling:xiapi:land",
+        "from": "xiapi",
+        "to": "guangling",
+        "mode": "land",
+        "terrain": "plain",
+        "days": 10
+      }
+    ],
+    "outbound_days": 36,
+    "estimated_net": 6352,
+    "command_books": 1,
+    "purpose": "ordinary",
+    "sequence": 73,
+    "commit": 1
+  },
+  {
+    "layer": "V3052",
+    "strategy": 212,
+    "kind": "road_safety_decision",
+    "event_turn": 6,
+    "event_year": 208,
+    "event_month": 11,
+    "event_day": 21,
+    "event_schema": 2,
+    "rule": 3052,
+    "mode": "safety",
+    "unit_kind": "convoy",
+    "unit_id": 2,
+    "owner": "wei",
+    "birth_turn": 1,
+    "journey_index": 1,
+    "tick": 50,
+    "officers": [
+      769
+    ],
+    "original_target": "guangling",
+    "original_eta": 5,
+    "source": "henan",
+    "position": "guangling",
+    "work": 0,
+    "cargo": {
+      "gold": 930,
+      "grain": 6352,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 1404,
+    "cause": "route_blocked",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [],
+    "local_receive": "wrong_owner",
+    "custody_rejected": "not_evaluated",
+    "escape_rejected": "no_legal_receiving_quote",
+    "home_preference": "not_evaluated",
+    "considered": 0,
+    "receiving": 67,
+    "action": "delegate",
+    "executed": false,
+    "receiving_city": null,
+    "selected": null,
+    "reason": "no_funded_safe_exit",
+    "sequence": 6431,
+    "commit": 5
+  },
+  {
+    "layer": "V3052",
+    "strategy": 212,
+    "kind": "road_safety_decision",
+    "event_turn": 7,
+    "event_year": 208,
+    "event_month": 12,
+    "event_day": 1,
+    "event_schema": 2,
+    "rule": 3052,
+    "mode": "safety",
+    "unit_kind": "convoy",
+    "unit_id": 2,
+    "owner": "wei",
+    "birth_turn": 1,
+    "journey_index": 1,
+    "tick": 60,
+    "officers": [
+      769
+    ],
+    "original_target": "guangling",
+    "original_eta": 5,
+    "source": "henan",
+    "position": "guangling",
+    "work": 0,
+    "cargo": {
+      "gold": 930,
+      "grain": 6352,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 1122,
+    "cause": "no_return_route",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [],
+    "local_receive": "wrong_owner",
+    "custody_rejected": "not_evaluated",
+    "escape_rejected": "no_legal_receiving_quote",
+    "home_preference": "not_evaluated",
+    "considered": 0,
+    "receiving": 68,
+    "action": "delegate",
+    "executed": false,
+    "receiving_city": null,
+    "selected": null,
+    "reason": "no_funded_safe_exit",
+    "sequence": 8164,
+    "commit": 6
+  },
+  {
+    "layer": "V3052",
+    "strategy": 212,
+    "kind": "road_safety_decision",
+    "event_turn": 8,
+    "event_year": 208,
+    "event_month": 12,
+    "event_day": 11,
+    "event_schema": 2,
+    "rule": 3052,
+    "mode": "safety",
+    "unit_kind": "convoy",
+    "unit_id": 2,
+    "owner": "wei",
+    "birth_turn": 1,
+    "journey_index": 1,
+    "tick": 70,
+    "officers": [
+      769
+    ],
+    "original_target": "guangling",
+    "original_eta": 5,
+    "source": "henan",
+    "position": "guangling",
+    "work": 0,
+    "cargo": {
+      "gold": 930,
+      "grain": 6352,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 837,
+    "cause": "no_return_route",
+    "original_delivered": false,
+    "automatic": true,
+    "alternatives": [
+      {
+        "city": "xiapi",
+        "days": 10,
+        "required": 388,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land"
+        ],
+        "rejection": null
+      },
+      {
+        "city": "pengcheng",
+        "days": 13,
+        "required": 503,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land",
+          "pengcheng:xiapi:land"
+        ],
+        "rejection": null
+      },
+      {
+        "city": "donghai",
+        "days": 14,
+        "required": 543,
+        "risk": 0,
+        "roads": [
+          "guangling:xiapi:land",
+          "donghai:xiapi:land"
+        ],
+        "rejection": null
+      }
+    ],
+    "local_receive": "wrong_owner",
+    "custody_rejected": "not_evaluated",
+    "escape_rejected": "not_evaluated",
+    "home_preference": "funded_home_on_exit",
+    "considered": 72,
+    "receiving": 69,
+    "action": "keep_return",
+    "executed": true,
+    "receiving_city": "henan",
+    "selected": {
+      "city": "henan",
+      "days": 36,
+      "required": 1394,
+      "risk": 0,
+      "roads": [
+        "guangling:xiapi:land",
+        "qiao:xiapi:land",
+        "chenliu:qiao:land",
+        "chenliu:henei:land",
+        "henan:henei:land"
+      ],
+      "rejection": null
+    },
+    "reason": "funded_home_on_exit",
+    "sequence": 9477,
+    "commit": 7
+  },
+  {
+    "layer": "V3052",
+    "strategy": 212,
+    "kind": "convoy_terminal",
+    "turn": 12,
+    "year": 209,
+    "month": 1,
+    "day": 21,
+    "id": 2,
+    "outcome": "returned_home",
+    "owner": "wei",
+    "source": "henan",
+    "target": "guangling",
+    "city": "henan",
+    "end_tick": 110,
+    "reusable_turn": 15,
+    "original_officers": [
+      769
+    ],
+    "received_officers": [
+      769
+    ],
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_receipt": {
+      "cargo_dispatched": 7608,
+      "cargo_received": 1685,
+      "cargo_rations": 1685,
+      "cargo_route_loss": 2305,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 5303,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 2871,
+      "escort_extra_grain": 511
+    },
+    "waiting_days": 30,
+    "ration_spent": 3382,
+    "hunger_losses": 0,
+    "rations": {
+      "loaded": 2952,
+      "received": 2115,
+      "consumed": 3382,
+      "to_cargo": 1685,
+      "remaining": 0
+    },
+    "troops_received": 1307,
+    "sequence": 14429,
+    "commit": 11
+  }
+]

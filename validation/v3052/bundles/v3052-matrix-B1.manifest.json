@@ -1,0 +1,167 @@
+{
+  "path": "bundles/v3052-matrix-B1.zip",
+  "bytes": 15888618,
+  "sha256": "db9320d5eaaa141844635ce91974116c260cb5a28685e832c95807e1ad3c82c3",
+  "members": {
+    "matrix/B1-184-02-2026-211/command-hashes.json": {
+      "bytes": 14475,
+      "sha256": "67358454e6bd767377fe791fb27a2032f53c8d4bed3ea193fd63d92d1a73f3ab"
+    },
+    "matrix/B1-184-02-2026-211/events.jsonl.gz": {
+      "bytes": 1861361,
+      "sha256": "52fc5db70bfe3ce08a98fdea9b7431ccf27d942fe2d5d1c95b40534cb9c5b4cf"
+    },
+    "matrix/B1-184-02-2026-211/execution.json": {
+      "bytes": 2657,
+      "sha256": "9679c31e9547beb000500688d915613e4bb083543911c2bb3e5b54320f10bb0a"
+    },
+    "matrix/B1-184-02-2026-211/identity.json": {
+      "bytes": 10257,
+      "sha256": "224f1097f57c9d15b508d59fe4c7838c52c68e8da53bd825958568ec7044e995"
+    },
+    "matrix/B1-184-02-2026-211/independent-score.json": {
+      "bytes": 2259,
+      "sha256": "0a4168ec464dba5772ba6df0d4b976c70940a87eaeb79f5a2e22248a00664acc"
+    },
+    "matrix/B1-184-02-2026-211/opening.save.json.gz": {
+      "bytes": 38076,
+      "sha256": "869b323c023d4525985d0dd5f7325f46823ca417b0ad3c665450b89f6f43081f"
+    },
+    "matrix/B1-184-02-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 14078,
+      "sha256": "270129d2e99e2985ce4df960a87e66090b5d5a6b8a4497ef553941ff1d6d3a48"
+    },
+    "matrix/B1-184-02-2026-211/terminal.save.json.gz": {
+      "bytes": 106054,
+      "sha256": "394ca101d612c8f6d5c813eff9d93765c736a595acd6968fb991783e25a21750"
+    },
+    "matrix/B1-207-09-2034-211/command-hashes.json": {
+      "bytes": 14494,
+      "sha256": "89c4592d3370b13f46361102656e9385c9d9bacb4d41274a2ba560d112d6a3c5"
+    },
+    "matrix/B1-207-09-2034-211/events.jsonl.gz": {
+      "bytes": 3240163,
+      "sha256": "08f6f8d1b734f9ce58e6928a8750d6812ae4cb23a30bbd5520a08f5b04efd824"
+    },
+    "matrix/B1-207-09-2034-211/execution.json": {
+      "bytes": 2656,
+      "sha256": "ee698ea0cc1ff803f7a9d79fe5250d9198c16971ecc71c8d556200a95641bdfb"
+    },
+    "matrix/B1-207-09-2034-211/identity.json": {
+      "bytes": 10211,
+      "sha256": "6b0c94fe50b37b841ec5c5b6b975ee5aaafe0f3696f0b6ae81cc7668718d80b1"
+    },
+    "matrix/B1-207-09-2034-211/independent-score.json": {
+      "bytes": 2235,
+      "sha256": "7a6ad5d4154ff6fe3b990a0a0bffab8723c74d753dfd87726d4df273b81ba140"
+    },
+    "matrix/B1-207-09-2034-211/opening.save.json.gz": {
+      "bytes": 55067,
+      "sha256": "b25536f0a4689639ff2cdbf27a8dd2e9170102bc5d9644d568365c18944dc9aa"
+    },
+    "matrix/B1-207-09-2034-211/supply-episodes-weather-aware.csv": {
+      "bytes": 36213,
+      "sha256": "bc96f8dbf8ca0da6ad9bab1dc4e38b3dc4a4265c94d661db55c469ded3070f93"
+    },
+    "matrix/B1-207-09-2034-211/terminal.save.json.gz": {
+      "bytes": 130540,
+      "sha256": "830f86dc0f6ddb45e9468923be6d40e19b48743ec1f2cf75f54955eb2fb29580"
+    },
+    "matrix/B1-208-10-2026-211/command-hashes.json": {
+      "bytes": 14493,
+      "sha256": "4b317a2b8d10881918463ff8da65ddaf14da9a46f851b1d92acc84727dd8bcb1"
+    },
+    "matrix/B1-208-10-2026-211/events.jsonl.gz": {
+      "bytes": 3256279,
+      "sha256": "f39b87aec4dd26810efe4639fa1f93c9d449d7ce8787235d9c25929cc4c0b3ce"
+    },
+    "matrix/B1-208-10-2026-211/execution.json": {
+      "bytes": 2654,
+      "sha256": "9c5f34a4778aa49d482c5901dd52f1c323092961236a867ce495bc665898154d"
+    },
+    "matrix/B1-208-10-2026-211/identity.json": {
+      "bytes": 10190,
+      "sha256": "62b9a836a8a6a4ca91e986c080a6d940c3d82e8acd23e1cb8b279bced2bc670f"
+    },
+    "matrix/B1-208-10-2026-211/independent-score.json": {
+      "bytes": 2235,
+      "sha256": "8003f316ea151c2ca71003816122591877c9b33ba86636406c8d431f44fb149d"
+    },
+    "matrix/B1-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55880,
+      "sha256": "e877fc9413cae0f460b6d8e03c7f1d1ed437c4b0e8346fce8dd1d26798ab0685"
+    },
+    "matrix/B1-208-10-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 41639,
+      "sha256": "b5a97ad7b2a43b970b3628ae3d25cace6ce742e4ca68974665f85ac3d63f3104"
+    },
+    "matrix/B1-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 159364,
+      "sha256": "7c37de4a24b647486cb56179ab66df80fa0a933780bbe9e83c8cad21261cd008"
+    },
+    "matrix/B1-208-10-2026-212/command-hashes.json": {
+      "bytes": 14498,
+      "sha256": "fc3b553c9d0126ed3d4a0bb8fd17b3fa993df35abf9fc92e0434dca096e2fa36"
+    },
+    "matrix/B1-208-10-2026-212/events.jsonl.gz": {
+      "bytes": 3285520,
+      "sha256": "407c7c028f9ed4e08ac3eb608c25afbf0021a72036a1e06bd4d28ceffb5fa61f"
+    },
+    "matrix/B1-208-10-2026-212/execution.json": {
+      "bytes": 2656,
+      "sha256": "839af471e021b90f3d491f3ffe84f44244b19809a5febd3bac8adac925acf214"
+    },
+    "matrix/B1-208-10-2026-212/identity.json": {
+      "bytes": 10178,
+      "sha256": "b9042dc19383535fc69ce56d03135a76c640757f34050f0bc67a88143909d6c4"
+    },
+    "matrix/B1-208-10-2026-212/independent-score.json": {
+      "bytes": 2229,
+      "sha256": "7e5e69a551f457f03a1bcea9653a0bf2876022f37b0dd0ac81b268e64282bc06"
+    },
+    "matrix/B1-208-10-2026-212/opening.save.json.gz": {
+      "bytes": 55979,
+      "sha256": "5eb603ab266364b3a9519f2aee4e99b558c9ab182303a7805f51e9e1173511ae"
+    },
+    "matrix/B1-208-10-2026-212/supply-episodes-weather-aware.csv": {
+      "bytes": 34828,
+      "sha256": "228b2db33378f111fd004871f85e73aee068ded1a7a5d57d1126df3fde1b2ed4"
+    },
+    "matrix/B1-208-10-2026-212/terminal.save.json.gz": {
+      "bytes": 133999,
+      "sha256": "cfbe63c6564836a52dc82bf64714af4b1ba42cd92c04019ae4488c643cb28f53"
+    },
+    "matrix/B1-263-05-2026-211/command-hashes.json": {
+      "bytes": 14500,
+      "sha256": "25728c9c91db81ab14932b57daf9edd8ebd5a082b0dd7603419d8f661ec9c1fb"
+    },
+    "matrix/B1-263-05-2026-211/events.jsonl.gz": {
+      "bytes": 3282693,
+      "sha256": "d6ad5402a6c471a66d7c713bbebc25c09c0dd1e60fed2d907260ffa97d8055e0"
+    },
+    "matrix/B1-263-05-2026-211/execution.json": {
+      "bytes": 2657,
+      "sha256": "ce852f7c98b8e0f59bc25a0bbc31c27df4a197e17d29065bf44b1ee6c38c9c22"
+    },
+    "matrix/B1-263-05-2026-211/identity.json": {
+      "bytes": 10189,
+      "sha256": "44723cf5f5ab653ce3f0b3f4a003f72fc3467fca61c3481e7e708272f7f534b9"
+    },
+    "matrix/B1-263-05-2026-211/independent-score.json": {
+      "bytes": 2237,
+      "sha256": "38d6982d8dfce974588fa8253b53b91966678155fbff0ca1f4c6860d3db36738"
+    },
+    "matrix/B1-263-05-2026-211/opening.save.json.gz": {
+      "bytes": 39348,
+      "sha256": "9b58b5cef00396c8bacf532803112d93018e352ecbb8ac1668b3a26072cbc242"
+    },
+    "matrix/B1-263-05-2026-211/supply-episodes-weather-aware.csv": {
+      "bytes": 41983,
+      "sha256": "8878c418e81a56d862a77d06ab63cdf0b81a0ae88b3600b1d5e2f1553e619b9a"
+    },
+    "matrix/B1-263-05-2026-211/terminal.save.json.gz": {
+      "bytes": 124352,
+      "sha256": "ae7ac2ba968783af176bfb3892b10103fa86eeedbd0c58e38da7561965f59a27"
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "job": "off",
+  "identity": {
+    "source": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+    "source_tree": "bb8ca33ed4fdad6c3130d7b52f1096ff8e9e1d38",
+    "game_tree": "42061f76ecbcda334f50b203425ac3f4842cd0f7",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v3052_probe.py": "8f29bdae96badcfee60b2b54867ef36374c1b53e6a86deb634705a53bcc5a0af",
+      "tools/economy-balance/v3052_run.py": "e5d327b3f69b9c7e541ca54d70983013662bf23d08768c5a095590ad1ff20a0f",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "rust"
+    }
+  },
+  "protocol": {
+    "sha256": "e198cb80f11f9d3dd0e846b6579e6dbcfd5316153574e1df798425308b164a80",
+    "blob": "f63a4f44f00f869bbd96ecfde5b18a2ae70fd48f",
+    "commit": "9b8237bd9d4a892cb4368712c7c99911362e59a7"
+  },
+  "cases": [
+    {
+      "case": "B0-184-02-2026-211",
+      "rules": 0,
+      "old_checks": {
+        "identity_sha256": "82283917ccd393eef19533a63737cdb5493b972be08a0e9cc87de73d36f17d84",
+        "opening_sha256": "e07249b5e36e623ae99d60d1cc1b363edf675f9a7ccf434ba100f42379cf8860",
+        "commands_sha256": "22ff30acb6813e9a6fc9f00ec476a707a8e98e1b2bfff72b7e9d475d7cdb09e1"
+      },
+      "commands": [
+        {
+          "action": "observe_turn",
+          "turn": 2,
+          "state": "1b7c91a7a18e2fb30886475b279509649082fe21ce5f5132d38162029e3a93ee",
+          "rng": {
+            "state": 2690274249,
+            "draws": 26
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 3,
+          "state": "f186a0e4c1c513da94f088cd30030b2331149d46abbb7a88ce36a7e5565d285c",
+          "rng": {
+            "state": 4187211712,
+            "draws": 49
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 4,
+          "state": "6d0514276dffd1b5093d179fc4d60e1f08fada68ce47be02d6ec7043451ed18f",
+          "rng": {
+            "state": 2609645539,
+            "draws": 79
+          }
+        }
+      ]
+    },
+    {
+      "case": "B0-207-09-2034-211",
+      "rules": 0,
+      "old_checks": {
+        "identity_sha256": "d815750729f46788244939ddaa387e596d8ce6c59767048096d82b6382565da7",
+        "opening_sha256": "f133263c0ebf5cafdb72f924157d7cc5518552b9ba67effa191b98d001fa5e81",
+        "commands_sha256": "3d15fee71afe6997edcde9567f780bca9635ae804191c78ab1bf31bd2bb4d228"
+      },
+      "commands": [
+        {
+          "action": "observe_turn",
+          "turn": 2,
+          "state": "e8a4298c3e529746c5ba1741a55bffe45744845280013de58d25c8b8234de35b",
+          "rng": {
+            "state": 1618177902,
+            "draws": 6
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 3,
+          "state": "da8f923849b0799d3b31e4867e51f1de6a76d6e3ebc535be1d707956ed0ebdf3",
+          "rng": {
+            "state": 2170251845,
+            "draws": 10
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 4,
+          "state": "22c1255b8c31f987e9819430b44020c722dcc3dc3e79962b7c3f463b1b55b54b",
+          "rng": {
+            "state": 2981997927,
+            "draws": 26
+          }
+        }
+      ]
+    },
+    {
+      "case": "B0-208-10-2026-211",
+      "rules": 0,
+      "old_checks": {
+        "identity_sha256": "b3d5c9e2cfabc33aff00e079467669268835e39c9773282476256d0e20365bf2",
+        "opening_sha256": "d7f7da8ea439d780d8b2097aa1ef4cb4564c0fc51dca4c178ff685d939077b01",
+        "commands_sha256": "f419aaf4888d52e93b0c060f7ee5832ec378b53ca9dd9d39ecf47f8bc0a797bd"
+      },
+      "commands": [
+        {
+          "action": "observe_turn",
+          "turn": 2,
+          "state": "4eb284a756a39b7eefe6146ddc35e871361e456f002c84d4f9655283648a75a9",
+          "rng": {
+            "state": 2009483652,
+            "draws": 10
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 3,
+          "state": "08be6991cf0204d25824fa9f50d35cd435df0b51d8656ac5ddb922ae9ecddd50",
+          "rng": {
+            "state": 2690274249,
+            "draws": 26
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 4,
+          "state": "f2eb2242dad325e167c354e0bb6e325d97abf813aedd84887c9501db5a55d975",
+          "rng": {
+            "state": 4242609871,
+            "draws": 102
+          }
+        }
+      ]
+    },
+    {
+      "case": "B0-208-10-2026-212",
+      "rules": 0,
+      "old_checks": {
+        "identity_sha256": "79bf6a9dfb7d09a4ac03d2105554c420807f71308960b2e4c37a36b5fcab20e7",
+        "opening_sha256": "596b96ea00fedb50d1d6f0d37a451c9a46119f730a0c6c2149a82d0059a7c2e2",
+        "commands_sha256": "14f429ef0159a9c8b17232871559d974bec628e587c511b46a3d01c3269cb70e"
+      },
+      "commands": [
+        {
+          "action": "observe_turn",
+          "turn": 2,
+          "state": "b406ea7513fb3838342819f763153b176eb0d0f995fff92601b1c267b0aecd90",
+          "rng": {
+            "state": 2009483652,
+            "draws": 10
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 3,
+          "state": "7b02b74a72543e6c93db964c0256424b0064574120dfcf3ed06410abeb2cbe33",
+          "rng": {
+            "state": 2690274249,
+            "draws": 26
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 4,
+          "state": "9f0cdf56aafc27ad7c2ff894d364f4889501a0ec92a8a515b8f45ca279d0ac47",
+          "rng": {
+            "state": 4242609871,
+            "draws": 102
+          }
+        }
+      ]
+    },
+    {
+      "case": "B0-263-05-2026-211",
+      "rules": 0,
+      "old_checks": {
+        "identity_sha256": "0716ba47c3c87b9fc9efa6d3ec52de001da8e64a1a116790f19b360371ee84d3",
+        "opening_sha256": "5caaeb49a25c995b812b7aeae57dec2d583886f4c7510102b9e6113e9b1971c9",
+        "commands_sha256": "b1db5e0c0473976b933a541360a006481e799a26772cd262f1c07ce8cfa2764d"
+      },
+      "commands": [
+        {
+          "action": "observe_turn",
+          "turn": 2,
+          "state": "f908d688229be1d4f8c1b866776d7a61690ec9d08b5525b815b371d634987b09",
+          "rng": {
+            "state": 2026,
+            "draws": 0
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 3,
+          "state": "de91b704d5bb95aa0e56446f51440ac308682846218df12ac862149241bde74b",
+          "rng": {
+            "state": 2535152655,
+            "draws": 2
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 4,
+          "state": "abca7f30c49854b604f6f79f3e9dbb89a2ddae9e469f58cc181d4c9faf397349",
+          "rng": {
+            "state": 952200627,
+            "draws": 189
+          }
+        }
+      ]
+    }
+  ]
+}

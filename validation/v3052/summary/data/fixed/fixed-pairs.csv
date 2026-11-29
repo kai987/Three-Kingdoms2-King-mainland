@@ -1,0 +1,4 @@
+control,candidate,expected,paired,control_missing,candidate_missing
+B0,B1,89,88,5142,5142
+B1,B2,89,88,5142,5142
+B0,B2,89,88,5142,5142

@@ -1,0 +1,173 @@
+{
+  "source": {
+    "source": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+    "source_tree": "bb8ca33ed4fdad6c3130d7b52f1096ff8e9e1d38",
+    "game_tree": "42061f76ecbcda334f50b203425ac3f4842cd0f7",
+    "files": {
+      "tools/economy-balance/v3051_performance.py": "1141a610e797aeb16e6d8ee3970b5b4c4de81d5f9a63b1f353d9110695bd66eb",
+      "tools/economy-balance/v3051_validation.py": "c28cb055d32585217d4acf958ff46903e6a682ee04bf0fd63556aefa1eae7fcc",
+      "tools/economy-balance/v3051_verify.py": "59727cb0ebce393a948298429c3f08222139cb30105c28dc0fa067a96b2af856",
+      "tools/economy-balance/v3052_probe.py": "8f29bdae96badcfee60b2b54867ef36374c1b53e6a86deb634705a53bcc5a0af",
+      "tools/economy-balance/v3052_run.py": "e5d327b3f69b9c7e541ca54d70983013662bf23d08768c5a095590ad1ff20a0f",
+      "tools/economy-balance/v305_fixed.py": "aaf3e99d32f6462211180f43d3dcb5fbe98e7ad87d581fb3f9e6fee75cbb0e04",
+      "tools/economy-balance/v305_observe.py": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+      "tools/economy-balance/v305_performance.py": "193cd76ae861b4321f78faddf16af1965684fed56d7f5f1ffd2ad29a7080c1d8",
+      "tools/economy-balance/v305_verify.py": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308",
+      "docs/transport-safety-v305/protocol.json": "ff872d7ced69c60930c996eadeac475f148cde3eb47fd2efd97a83b9ad54f4ad",
+      "docs/transport-safety-v3051/protocol.json": "c8dfbe6ddfe58155f44872ec39c1402ea6be7a6f86af4f5f2a52876dbf9838bd"
+    },
+    "host": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "python": "3.13.16",
+      "machine": "arm64",
+      "cpu": "Apple M1 Pro",
+      "backend": "python"
+    }
+  },
+  "bounds": {
+    "badong": {
+      "backend": "python",
+      "full_state_rng_and_commands_equal": true,
+      "rows": [
+        {
+          "action": "observe_turn",
+          "turn": 47,
+          "state": "ab38b2d8996571f0efc9cbe47ac8fb945ba1a4ccd395355671b2f05e507ad4dd",
+          "rng": {
+            "state": 3827131704,
+            "draws": 2395
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 48,
+          "state": "c16dca0e29bc88fab6e3aa12026f4f8eac84ca9ef7b9df7232a20dfda3994ad9",
+          "rng": {
+            "state": 129248458,
+            "draws": 2453
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 49,
+          "state": "909b659d73dfaa728cc49ccb3aceb5b51cbe95a3d8ddcf886d3a1df62be277ad",
+          "rng": {
+            "state": 1592327680,
+            "draws": 2508
+          }
+        }
+      ],
+      "input_sha256": "bceb5de2156866f034d2ef491426d63e996de7fe7a59d29ad6c1bca5e808e525"
+    },
+    "guangling-211": {
+      "backend": "python",
+      "full_state_rng_and_commands_equal": true,
+      "rows": [
+        {
+          "action": "observe_turn",
+          "turn": 13,
+          "state": "8283ca3c114da45d6caed33cd1c686171c1e67c396f374080f7dc18f4df83fb7",
+          "rng": {
+            "state": 791627278,
+            "draws": 584
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 14,
+          "state": "f6d4dd300e7d5ace734aa46e4617b2a112e219aa0a2483642f59273f726d0f15",
+          "rng": {
+            "state": 4105581580,
+            "draws": 606
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 15,
+          "state": "1e1b59e2aa3b3c54a412b04f8d5631b3088119011e0b1244a4850560f3b8b79a",
+          "rng": {
+            "state": 1515099868,
+            "draws": 634
+          }
+        }
+      ],
+      "input_sha256": "44df0e1b21686771622d7de72a1a49abee15a413be8ddae51479ddce0be3faca"
+    },
+    "guangling-212": {
+      "backend": "python",
+      "full_state_rng_and_commands_equal": true,
+      "rows": [
+        {
+          "action": "observe_turn",
+          "turn": 8,
+          "state": "17f655b7264bbda3ca7759fa9556d459fc37c8a03f0f7503aafd4c079fcd760d",
+          "rng": {
+            "state": 3889300646,
+            "draws": 331
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 9,
+          "state": "9e74f060ddb93ad4673f3dffaf2a0f8ab1e2a071249f74c809f9b455892b5957",
+          "rng": {
+            "state": 2555666671,
+            "draws": 346
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 10,
+          "state": "e964416231fd5faab19b974ba3784e463f68b5094567b88c12a4dfb8780bbf09",
+          "rng": {
+            "state": 4294274623,
+            "draws": 354
+          }
+        }
+      ],
+      "input_sha256": "cfd765e05e2ff0a00d6d3fcd794e9409f2f8c14e1dab6690f205527b8e70aca4"
+    },
+    "jiameng": {
+      "backend": "python",
+      "full_state_rng_and_commands_equal": true,
+      "rows": [
+        {
+          "action": "observe_turn",
+          "turn": 6,
+          "state": "39935380f52307e80b2fbde3dba5b4e1e50b7bdd8537409f7bbd8ad8a5c1d102",
+          "rng": {
+            "state": 1587107928,
+            "draws": 204
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 7,
+          "state": "22b4f530a9d6284be3ff79af6d6bc9707a2c29760e07766d2116b7f680615ffe",
+          "rng": {
+            "state": 3171210382,
+            "draws": 384
+          }
+        },
+        {
+          "action": "observe_turn",
+          "turn": 8,
+          "state": "73443ae2527ca71a120acaf747df13c862a2188cc6877c324e7ce3a0e0d84c5c",
+          "rng": {
+            "state": 1120410641,
+            "draws": 406
+          }
+        }
+      ],
+      "input_sha256": "7668b6100b162e3fe380ae0c927ece2a2de3a474d4fda69f7a8093c389c7e631"
+    }
+  },
+  "rollback": {
+    "input_sha256": "849e8ee04fad1fe45302e8eef44e7939c52cadde141f081933ebf50c560e0a20",
+    "events_sha256": "ad6196f8733fcdf7ce0fba49073da7d0c461dd0faeaa9fc7325d090db7933d12",
+    "error": "道路接濟條件已改變，請重新查詢。",
+    "accepted_orders": 1,
+    "failed_receipts": 0,
+    "domain_and_rng_unchanged": true
+  }
+}
