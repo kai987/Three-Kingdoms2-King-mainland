@@ -542,10 +542,11 @@ const roadSafetyReasons={
  return_unavailable:['目前沒有合法返程','現在は合法な帰路がありません'],
  protected_return_or_capacity:['必須保留回程口糧或接收容量不足','帰還用兵糧の確保が必要、または積載上限']
 };
+const roadSafetyVersions={305:"V3.0.5",3051:"V3.0.5.1",3052:"V3.0.5.2"};
 function roadSafetyPanel(){
  const ledger=view.catalog.route_safety;
  if(!ledger)return '';
- return `<p><button type="button" id="open-road-safety">${battleText('糧道安全','補給路の安全')} V3.0.5${ledger.version===3051?'.1':''}</button></p>`;
+ return `<p><button type="button" id="open-road-safety">${battleText('糧道安全','補給路の安全')} ${roadSafetyVersions[ledger.version]}</button></p>`;
 }
 function openRoadSafety(){
  const ledger=view.catalog.route_safety,t=battleText;
@@ -590,7 +591,7 @@ function openRoadSafety(){
  ${ledger.history.length?`<h3>${t('近期結算','最近の精算')}</h3><ul>${ledger.history.map(status).join('')}</ul>`:''}
  ${!ledger.risks.length&&!ledger.exits.length&&!ledger.options.length&&!ledger.tasks.length&&!ledger.history.length?
  `<p>${t('目前沒有待處理的道路接濟。','対応を待つ道路上の救援はありません。')}</p>`:''}</section>`;
- const version=ledger.version===3051?'V3.0.5.1':'V3.0.5';
+ const version=roadSafetyVersions[ledger.version];
  const generation=openDialog(`糧道安全 ${version}`,body,`<button type="button" data-cancel>${t('關閉','閉じる')}</button>`);
  if(!generation)return;
  $('#dialog-title').innerHTML=`${t('糧道安全','補給路の安全')} ${version}`;
@@ -746,7 +747,7 @@ function selectFaction(){
        ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},
           ...(campaignForecast?{weather_forecast_version:231}:{})}:
           campaignWinter?{weather_rules_version:221}:{}),
-       ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3051,route_safety_mode:campaignRoadSafety}:{}),
+       ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3052,route_safety_mode:campaignRoadSafety}:{}),
        ...(campaignEmergency?{transport_emergency_rules_version:222}:{}),
        ...(campaignRegional?{regional_market_rules_version:301}:{}),
        ...(campaignTransportCapacity?{transport_capacity_rules_version:303}:{}),

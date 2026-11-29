@@ -5,7 +5,7 @@ formula is an author adaptation: reuse the campaign's daily march formula,
 including its fractional ration credit, rather than introduce a second rate.
 Reading/quoting a battle never loads provisions or advances randomness.
 """
-from . import logistics_rules
+from . import logistics_rules, route_observation
 from .errors import GameError
 from .march_supply import denominator, OFFICER_UNITS, LIMIT, estimate, WEIGHTED_SCHEMA as MARCH_SCHEMA
 from .officers import BATTLE_OFFICERS_PER_SIDE, MAX_BATTLE_PARTICIPANTS, OFFICER_TROOP_CAP
@@ -336,6 +336,7 @@ def settle(game, state, battle, *, coalition_returns=None, refuge_members=None):
                            credit_units=row['credit_units']))
         row['remaining'] = row['credit_units'] = 0
     supply['settlement'] = report
+    route_observation.battle_settlement(state,battle,report)
     game._note(state, '戰鬥餘糧結算：' + '；'.join(
         (game.faction_name(state, row['owner']) if 'owner' in row else
          ('攻方' if row['side'] == 'attackers' else '守方')) +

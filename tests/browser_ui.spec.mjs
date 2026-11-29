@@ -3813,7 +3813,7 @@ test('road relief is opt-in and settles a real aid delivery and return',async({p
 import json, sys
 sys.path[:0]=['source','tests']
 from test_remake_transport_safety import start
-game, target=start('convoy',weather=23,version=3051)
+game, target=start('convoy',weather=23,version=3052)
 print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
 `],{cwd:new URL('../',import.meta.url),maxBuffer:32*1024*1024,timeout:30_000});
  await page.locator('#load').click();
@@ -3827,13 +3827,14 @@ print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
  };
  await activate(entry);await expect(panel).toBeVisible();
  await page.locator('#dialog-language').selectOption(touch?'ja':'zh-Hant');
- await expect(page.locator('#dialog-title')).toHaveText(touch?'補給路の安全 V3.0.5.1':'糧道安全 V3.0.5.1',{useInnerText:true});
+ await expect(page.locator('#dialog-title')).toHaveText(touch?'補給路の安全 V3.0.5.2':'糧道安全 V3.0.5.2',{useInnerText:true});
  await expect(panel.locator('[data-road-offer]').first()).toContainText(
   touch?'道路の中間地点で合流':'在道路中點會合',{useInnerText:true});
  const before=await tacticalSave(page);
  await activate(panel.locator('[data-road-relief]').first());
  await expect(panel.locator('[data-road-mission]')).toContainText(touch?'合流地点へ移動中':'前往會合點',{useInnerText:true});
  const sent=await tacticalSave(page);
+ expect(sent.state.extension.route_safety_rules_version).toBe(3052);
  const duty=sent.state.extension.route_safety.missions['1'];
  expect(duty.created).toBe((sent.state.turn-1)*10);
  expect(duty.received).toBe(0);

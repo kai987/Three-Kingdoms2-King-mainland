@@ -10,7 +10,7 @@ from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
 from .errors import GameError
 from . import command_books, historical_campaigns, logistics_rules, observer, runan_campaign, southern_mission
-from . import winter_travel, winter_weather
+from . import route_observation, winter_travel, winter_weather
 from .officers import (OFFICER_TROOP_CAP, integer, select_deployment, transfer_officers,
                        ref_sort_key, deserialize_officer_ref)
 
@@ -403,6 +403,7 @@ class TravelCampaign:
         row.update(status='outbound',reason='outbound',history=[],journey_source=source.id,
             mission={key:row[key] for key in ('source','target','kind','mode','departure_turn','arrival_turn')})
         travel['marches'].append(row)
+        route_observation.march(state,row,'departed')
         winter_weather.action(self,state,f'{kind}_departed',source.id,owner=source.owner,
             target=target.id,unit_id=row['id'],rations=grain,mode=mode,days=winter_travel.quote_days(self,state,quote),
             normal_days=quote['days'])
@@ -470,6 +471,7 @@ class TravelCampaign:
                 target.grain+=row['supply']['remaining']
                 state.extension['travel']['marches'].remove(row)
                 state.extension['officer_actions'].update({str(i):state.turn for i in ids})
+                route_observation.march(state,row,'retreat_received',city=destination,stored=row['supply']['remaining'])
                 continue
             close(row['supply'],state.turn)
             fields=('source','journey_source','target','officers','kind','mode','departure_turn','arrival_turn',
@@ -486,6 +488,11 @@ class TravelCampaign:
                 departure_troops={str(i):state.officers[i].troops for i in ids},risks=self._march_risks(quote,state.rng),
                 supply=create(state,ids,quote,game=self,initial_grain=remaining,previous=row['supply']))
             winter_travel.set_eta(self,state,row)
+            if route_observation.observing():
+                old=row['history'][-1]
+                route_observation.march(state,row,'return_successor',city=here,predecessor=dict(
+                    unit_id=row['id'],journey_index=len(row['history'])-1,kind=old['kind'],target=old['target'],
+                    bag=remaining,hunger_losses=old['supply']['lost'],departure_turn=old['departure_turn']))
 
     def _queue_runan_refuge(self, state, battle, members, grain, credit):
         from .march_supply import create
@@ -507,6 +514,7 @@ class TravelCampaign:
         winter_travel.set_eta(self,state,row)
         row['mission'] = {key:row[key] for key in ('source','target','kind','mode','departure_turn','arrival_turn')}
         travel['marches'].append(row)
+        route_observation.march(state,row,'battle_return_departed',battle=battle['id'])
 
     def _battle_withdrawal(self,state,battle,side,grain,credit,*,owner=None):
         """Keep roster slots, then move surviving field troops on legal roads."""
@@ -557,6 +565,7 @@ class TravelCampaign:
             winter_travel.set_eta(self,state,row)
             row['mission']={k:row[k] for k in ('source','target','kind','mode','departure_turn','arrival_turn')}
             travel['marches'].append(row)
+            route_observation.march(state,row,'battle_return_departed',battle=battle['id'])
             left-=carried
         return dict(side=side,city=None,grain=grain,stored=0,lost=0,credit_units=credit,in_transit=grain)
 
@@ -564,6 +573,7 @@ class TravelCampaign:
         travel = state.extension['travel']
         for row in list(travel['marches']):
             source = state.cities[row['source']]
+            previous=row['officers']
             row['officers'] = [i for i in row['officers'] if i in source.roster.officer_ids
                                and state.officers[i].alive and state.officers[i].faction_id == row['owner']]
             if not row['officers'] or source.owner != row['owner']:
@@ -571,6 +581,8 @@ class TravelCampaign:
                 if source.owner == row['owner']:
                     source.grain += refund
                 travel['marches'].remove(row)
+                route_observation.march(state,row,'origin_lost' if source.owner!=row['owner'] else 'crew_left',
+                    city=source.id,people=previous,stored=refund,lost=row['supply']['remaining']-refund)
                 self._note(state, f'行军{row["id"]}因出发城失陷或人员退场取消。')
                 if refund:
                     self._note(state,f'行军{row["id"]}退回未耗随军粮{refund}。')
@@ -584,6 +596,7 @@ class TravelCampaign:
         if not row['risks'] or self._apply_march_risks(state, row):
             return True
         state.extension['travel']['marches'].remove(row)
+        route_observation.march(state,row,'weather_army_lost',city=row['source'],lost=row['supply']['remaining'])
         self._note(state,f'行军{row["id"]}遭遇灾害后带兵全损，航行或进军失败；武将返回出发城编制，未发现新航路。')
         if row['owner'] == state.player:
             self._emit_event(state,'march_returned',city_ids=[row['source'],row['target']],
@@ -633,6 +646,7 @@ class TravelCampaign:
         ids = self._attack_members(state, row)
         if not ids:
             marches.remove(row)
+            route_observation.march(state,row,'no_attack_members',lost=row['supply']['remaining'])
             return False
 
         # Select whole columns, prioritizing a real allied participant. An old
@@ -704,6 +718,10 @@ class TravelCampaign:
         self._start_expanded_battle(state, state.cities[primary['source']], target, ids, paid=True,
             march_supply=supply, arrival_city=primary['quote']['path'][-2], manual_deployment=True,
             coalition=coalition, empty_capture_actor=empty_capture_actor)
+        if route_observation.observing():
+            for column in columns:
+                route_observation.march(state,column,'entered_battle',city=target.id,
+                                        battle=state.battle['id'],people=self._attack_members(state,column))
         return True
 
     def _found_arrived_settlement(self, state, row, source, target):
@@ -711,6 +729,7 @@ class TravelCampaign:
         marches = state.extension['travel']['marches']
         if not ids:
             marches.remove(row)
+            route_observation.march(state,row,'no_settlement_members',lost=row['supply']['remaining'])
             return
         provision = row['supply']['remaining']
         if target.grain + provision > 100000000:
@@ -724,6 +743,7 @@ class TravelCampaign:
         target.action_used = True
         self._discover_march_route(state, row)
         marches.remove(row)
+        route_observation.march(state,row,'settlement_founded',city=target.id,people=ids,stored=provision)
         state.extension['officer_actions'].update({str(ident): state.turn for ident in ids})
         self._note(state, f'{self.faction_name(state, target.owner)}渡海抵达{self.catalog.map_cities[target.id]["name"]}并设城。')
         self._emit_event(state, 'city_founded', person_ids=[state.officers[ids[0]].person_id],
@@ -783,6 +803,7 @@ class TravelCampaign:
                 target.grain += row['supply']['remaining']
                 self._discover_march_route(state,row)
                 travel['marches'].remove(row)
+                route_observation.march(state,row,'city_received',city=target.id,stored=row['supply']['remaining'])
                 state.extension['officer_actions'].update({str(i): state.turn for i in ids})
                 runan_campaign.join_on_arrival(self, state, target, [row])
                 self._note(state, f'行军{row["id"]}到达{self.catalog.map_cities[target.id]["name"]}，{len(ids)}将入城。')

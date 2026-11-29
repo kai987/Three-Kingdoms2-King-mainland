@@ -121,7 +121,7 @@ class RoadSafetyTests(unittest.TestCase):
         with self.assertRaises((GameError,ValueError)):
             plain.command('new',dict(faction=OWNER,seed=2026,route_safety_rules_version=306,
                 route_safety_mode='full'),plain.revision)
-        for version in (305,3051):
+        for version in route_safety.VERSIONS:
             with self.subTest(version=version):
                 game=Headless(plain.catalog,record_journal=False)
                 game.command('new',dict(faction=OWNER,seed=2026,route_safety_rules_version=version,
