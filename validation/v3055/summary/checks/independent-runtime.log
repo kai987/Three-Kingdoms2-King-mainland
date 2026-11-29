@@ -1,0 +1,22 @@
+{"B1": {"verified_commands": 72, "legacy_rows": 100051, "new_rows": 10404, "state_rng_actions_and_actual_calls_equal": true, "mapping_encoding_differences": {"on": 0, "off": 0}}, "B2": {"verified_commands": 72, "legacy_rows": 100691, "new_rows": 10464, "state_rng_actions_and_actual_calls_equal": true, "mapping_encoding_differences": {"on": 5, "off": 5}}}
+364 actual meals independently reconciled
+real 2.58
+user 2.48
+sys 0.06
+           247218176  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               16077  page reclaims
+                  24  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  26  voluntary context switches
+                 915  involuntary context switches
+         35561725249  instructions retired
+          8079524062  cycles elapsed
+           236225136  peak memory footprint

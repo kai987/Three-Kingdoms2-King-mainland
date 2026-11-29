@@ -1,0 +1,283 @@
+{
+  "schema": "tk2-v3055-source-map-v1",
+  "developer_head": "179413927553ff50e8d2e0d30ee6fc099066dae8",
+  "ci_head": "179413927553ff50e8d2e0d30ee6fc099066dae8",
+  "ci_run": 46262339056,
+  "protocol_content_commit": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+  "archive_parent": "dc8e4f9bba38d550857a0f431e056b0c1d66c279",
+  "historical_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "historical_artifact_sources": {
+    "v305": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+    "v3051": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+    "v3052": "13ec4575b889b80990c90e33de07b573274cac5a",
+    "v3053": "0902c617af153064f42807541933fd8b7a1fdac8"
+  },
+  "stable_anchor": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "engine_trees": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106"
+  },
+  "maps_and_scenario_pins": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "old_legacy_observer_at_development_sha256": "5933cb34d3a5ed6958351c9e19a14987115bebf6daeae86f3d8b8490af455932",
+  "historical_input_packs": {
+    "B1": {
+      "path": "v3053/bundles/v3053-matrix-B1.zip",
+      "sha256": "ad336c864f72997ff573a084268b73a13721045492954f66d96f1e2b3702d62c",
+      "manifest": "v3053/bundles/v3053-matrix-B1.manifest.json",
+      "manifest_sha256": "8237844cd20e3f2f9b9367c4b4c7bc70b74377bc8eec31782b5a5098fe81499b",
+      "members_verified": 40,
+      "replay_case": "B1-208-10-2026-211",
+      "correction_case": null
+    },
+    "B2": {
+      "path": "v3053/bundles/v3053-matrix-B2.zip",
+      "sha256": "52d7ed799183cda91d3e9a00fffc9539133bff402df9173b6cc18101b2f36478",
+      "manifest": "v3053/bundles/v3053-matrix-B2.manifest.json",
+      "manifest_sha256": "7fc45c3971dac5cd8ae6f147c3be85aa5729ba5dafcfdb2e1e071febd51c24ce",
+      "members_verified": 40,
+      "replay_case": "B2-208-10-2026-211",
+      "correction_case": "B2-208-10-2026-212"
+    }
+  },
+  "historical_protocol": {
+    "file": "v3053/summary/checks/protocol.json",
+    "sha256": "0a6467ea4431f55ea5bec2bd5b4d0dfa9e7e08b2172180de68c71b655a81b860"
+  },
+  "replay_source_identity": {
+    "B1-off": {
+      "receipt": "summary/replays/B1-off.json",
+      "actual_engine_git_head_at_time": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "original_business_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+      "exact_recipe_files": {
+        "tools/economy-balance/v3055_capture.py": "f67cd6d0dd642b8a602b81c013884e83ee0e6f01ccd5c0d0aa8a0d0f273dc305",
+        "tools/economy-balance/v3055_replay.py": "d120d1ddc8c5a7dd2b8d244138ec1a348f0841f5ded245d7028494d7231add01",
+        "tools/economy-balance/v3055_road_counts.py": "d437900d28fff8f1887278dfab3f182233e1e6b4394565f0c3264d4652620d6b",
+        "tools/economy-balance/v3055_verify.py": "52a2e3ad3a5a0e3f4d81dcb3bf696e2f9e9ef8178113dd49b840b1a221ec86a8"
+      },
+      "native_library_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+      "archived_native_library_sha256": null,
+      "protocol_commit": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "input": {
+        "opening.save.json.gz": {
+          "bytes": 55880,
+          "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 152539,
+          "sha256": "28a43ead80ae940445249ead85ad353ea988f121fccfebcd100728114abfca4a"
+        },
+        "command-hashes.json": {
+          "bytes": 14496,
+          "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+        },
+        "identity.json": {
+          "bytes": 10619,
+          "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+        },
+        "execution.json": {
+          "bytes": 2969,
+          "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3408625,
+          "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+        }
+      },
+      "proof_commands": 72,
+      "proof_turns": 72,
+      "old_events_against_archive": 100051,
+      "new_rows": 0,
+      "python_hash_seed": 0
+    },
+    "B1-on": {
+      "receipt": "summary/replays/B1-on.json",
+      "actual_engine_git_head_at_time": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "original_business_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+      "exact_recipe_files": {
+        "tools/economy-balance/v3055_capture.py": "f67cd6d0dd642b8a602b81c013884e83ee0e6f01ccd5c0d0aa8a0d0f273dc305",
+        "tools/economy-balance/v3055_replay.py": "d120d1ddc8c5a7dd2b8d244138ec1a348f0841f5ded245d7028494d7231add01",
+        "tools/economy-balance/v3055_road_counts.py": "d437900d28fff8f1887278dfab3f182233e1e6b4394565f0c3264d4652620d6b",
+        "tools/economy-balance/v3055_verify.py": "52a2e3ad3a5a0e3f4d81dcb3bf696e2f9e9ef8178113dd49b840b1a221ec86a8"
+      },
+      "native_library_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+      "archived_native_library_sha256": null,
+      "protocol_commit": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "input": {
+        "opening.save.json.gz": {
+          "bytes": 55880,
+          "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 152539,
+          "sha256": "28a43ead80ae940445249ead85ad353ea988f121fccfebcd100728114abfca4a"
+        },
+        "command-hashes.json": {
+          "bytes": 14496,
+          "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+        },
+        "identity.json": {
+          "bytes": 10619,
+          "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+        },
+        "execution.json": {
+          "bytes": 2969,
+          "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3408625,
+          "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+        }
+      },
+      "proof_commands": 72,
+      "proof_turns": 72,
+      "old_events_against_archive": 100051,
+      "new_rows": 10404,
+      "python_hash_seed": 0,
+      "boundaries": {
+        "42": "45a926580685eae7b88b5f24e7370298e88d668998d62c32e94c963ac39223dd",
+        "51": "8df9cd92c397ccf991d090cc895073a592afd2f95c39689691c1ceac50986ac0",
+        "61": "9ab62f98583ef645998b4717cf080d45bfe8924a61078a5eb0068d571bf36979"
+      }
+    },
+    "B2-off": {
+      "receipt": "summary/replays/B2-off.json",
+      "actual_engine_git_head_at_time": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "original_business_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+      "exact_recipe_files": {
+        "tools/economy-balance/v3055_capture.py": "f67cd6d0dd642b8a602b81c013884e83ee0e6f01ccd5c0d0aa8a0d0f273dc305",
+        "tools/economy-balance/v3055_replay.py": "d120d1ddc8c5a7dd2b8d244138ec1a348f0841f5ded245d7028494d7231add01",
+        "tools/economy-balance/v3055_road_counts.py": "d437900d28fff8f1887278dfab3f182233e1e6b4394565f0c3264d4652620d6b",
+        "tools/economy-balance/v3055_verify.py": "37fb28bad6c707f3c7fa5bad1d9d7c447b16bd3e79287ea6fcd0eab822443dbd"
+      },
+      "native_library_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+      "archived_native_library_sha256": null,
+      "protocol_commit": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "input": {
+        "opening.save.json.gz": {
+          "bytes": 55882,
+          "sha256": "8c2ae6350186fd2849bf3c9235ef6c5fc0c3de296c0bcf8961125aa83b5b83a2"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 152595,
+          "sha256": "7fe24f8726f548262563e598bea6e947ef008be2c8cb8550d83d744edd5d88e1"
+        },
+        "command-hashes.json": {
+          "bytes": 14496,
+          "sha256": "bd19a6027bae3170185b2400865fb805bd1c164241b0c0a49eda8a2106e02e6e"
+        },
+        "identity.json": {
+          "bytes": 10661,
+          "sha256": "5b211b8945bb38889011fe8cbdbb5df48d2879f1aa202f18378224aa0b6fd2b0"
+        },
+        "execution.json": {
+          "bytes": 2971,
+          "sha256": "7165ec612fa06ff52f47e376cbed4ce85e8d353b16db6ae4d8f8a6430e3b2900"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3435953,
+          "sha256": "cb58ad65a706a69d125ea4b018bcf364aef3ac59b1032e7d29f3b5e38fad151b"
+        }
+      },
+      "proof_commands": 72,
+      "proof_turns": 72,
+      "old_events_against_archive": 100691,
+      "new_rows": 0,
+      "python_hash_seed": 0
+    },
+    "B2-on": {
+      "receipt": "summary/replays/B2-on.json",
+      "actual_engine_git_head_at_time": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "original_business_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+      "exact_recipe_files": {
+        "tools/economy-balance/v3055_capture.py": "f67cd6d0dd642b8a602b81c013884e83ee0e6f01ccd5c0d0aa8a0d0f273dc305",
+        "tools/economy-balance/v3055_replay.py": "d120d1ddc8c5a7dd2b8d244138ec1a348f0841f5ded245d7028494d7231add01",
+        "tools/economy-balance/v3055_road_counts.py": "d437900d28fff8f1887278dfab3f182233e1e6b4394565f0c3264d4652620d6b",
+        "tools/economy-balance/v3055_verify.py": "632a7253068c544221b913aadec707f68eae01fa36f36226e69dd929e09aedcd"
+      },
+      "native_library_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+      "archived_native_library_sha256": null,
+      "protocol_commit": "28523b646a88ed0c2673ade1b6e4f5fb958f5185",
+      "input": {
+        "opening.save.json.gz": {
+          "bytes": 55882,
+          "sha256": "8c2ae6350186fd2849bf3c9235ef6c5fc0c3de296c0bcf8961125aa83b5b83a2"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 152595,
+          "sha256": "7fe24f8726f548262563e598bea6e947ef008be2c8cb8550d83d744edd5d88e1"
+        },
+        "command-hashes.json": {
+          "bytes": 14496,
+          "sha256": "bd19a6027bae3170185b2400865fb805bd1c164241b0c0a49eda8a2106e02e6e"
+        },
+        "identity.json": {
+          "bytes": 10661,
+          "sha256": "5b211b8945bb38889011fe8cbdbb5df48d2879f1aa202f18378224aa0b6fd2b0"
+        },
+        "execution.json": {
+          "bytes": 2971,
+          "sha256": "7165ec612fa06ff52f47e376cbed4ce85e8d353b16db6ae4d8f8a6430e3b2900"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3435953,
+          "sha256": "cb58ad65a706a69d125ea4b018bcf364aef3ac59b1032e7d29f3b5e38fad151b"
+        }
+      },
+      "proof_commands": 72,
+      "proof_turns": 72,
+      "old_events_against_archive": 100691,
+      "new_rows": 10464,
+      "python_hash_seed": 0,
+      "boundaries": {
+        "42": "1cc2d3b121f4f669daf14aa37e4606f7140ceac7a12c0166c5438a0faf41dbcc",
+        "51": "ffc83da26d2dfa9241d1dcca91d6296f8fb92250cc0e27c1ec9777d87bbc0aee",
+        "61": "d4a69770f09066f51b95a7f656453c0267df1d7e3a81e2e0cbccafeca69c73f3"
+      }
+    }
+  },
+  "git_source_snapshots": {
+    "tools/economy-balance/run_v3055_evidence_tests.py": {
+      "file": "summary/sources/run_v3055_evidence_tests.py",
+      "sha256": "06fd5d727606f60dda8b58f6e3273ca1a4869ec66b2d806be2f2bf56fd353213"
+    },
+    "tools/economy-balance/test_v3055_evidence.py": {
+      "file": "summary/sources/test_v3055_evidence.py",
+      "sha256": "e54e01d113e67976b5ff01020814f199fefd212f4a973f470d42d4ab44766ec9"
+    },
+    "tools/economy-balance/v3055_capture.py": {
+      "file": "summary/sources/v3055_capture.py",
+      "sha256": "f67cd6d0dd642b8a602b81c013884e83ee0e6f01ccd5c0d0aa8a0d0f273dc305"
+    },
+    "tools/economy-balance/v3055_replay.py": {
+      "file": "summary/sources/v3055_replay.py",
+      "sha256": "d120d1ddc8c5a7dd2b8d244138ec1a348f0841f5ded245d7028494d7231add01"
+    },
+    "tools/economy-balance/v3055_road_counts.py": {
+      "file": "summary/sources/v3055_road_counts.py",
+      "sha256": "d437900d28fff8f1887278dfab3f182233e1e6b4394565f0c3264d4652620d6b"
+    },
+    "tools/economy-balance/v3055_verify.py": {
+      "file": "summary/sources/v3055_verify.py",
+      "sha256": "b54a0941bd231a97876949b572279204f14b20ea54445e259e397a04bead69ed"
+    },
+    "tools/economy-balance/fixtures/v3055-historical-slices.json": {
+      "file": "summary/sources/fixtures/v3055-historical-slices.json",
+      "sha256": "0ecc625ff224a6fe8d9226a8b6f71df8ee127458812aedacd6dc95c9113192a6"
+    },
+    "docs/transport-safety-v3055/diagnostic-plan.json": {
+      "file": "summary/checks/diagnostic-plan.json",
+      "sha256": "09bd934890aa9c5950f4a2aab0098658c81161585f13b862232fdfdc07faf3fc"
+    }
+  },
+  "local_main_anchor_at_start": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "merge_base": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "archived_history_names_based_on_v3054": "Previous execution identity and configurations retained. No V3054 economic layer.",
+  "authoritative_event_files": "v3053 archive ZIP members and prior v3054 immutable references; both new decision streams separate"
+}

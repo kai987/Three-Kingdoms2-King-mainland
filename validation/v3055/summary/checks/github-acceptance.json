@@ -1,0 +1,312 @@
+{
+  "rule_execution": {
+    "by_backend": {
+      "rust": {
+        "reported": 2017,
+        "executed": 2017,
+        "passed": 2017,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python": {
+        "reported": 2017,
+        "executed": 2016,
+        "passed": 2016,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "by_job": {
+      "rust,3": {
+        "job": 141345219415,
+        "log_sha256": "13d35b6573ea052ff326ee80404df885b1980cb6b7269f07e211a83f344f38b0",
+        "skip_details": [],
+        "reported": 426,
+        "executed": 426,
+        "passed": 426,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,1": {
+        "job": 141345219442,
+        "log_sha256": "a02bb2f1e581b92b432f74e9af00100d26b8e2cd885d9a819933566106a214a1",
+        "skip_details": [],
+        "reported": 191,
+        "executed": 191,
+        "passed": 191,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,5": {
+        "job": 141345219473,
+        "log_sha256": "7c00fb89e3e869615071ef730551a761e25e39757511c689bac5d0c03b3e4058",
+        "skip_details": [],
+        "reported": 295,
+        "executed": 295,
+        "passed": 295,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,6": {
+        "job": 141345219475,
+        "log_sha256": "3d2f1cc1a6a8b73362b72c4bd704ffd35abcd84ed34bebc45eebc431180cdc98",
+        "skip_details": [],
+        "reported": 391,
+        "executed": 391,
+        "passed": 391,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,1": {
+        "job": 141345219478,
+        "log_sha256": "d256f1ba70f11cd7b6202db8135655102713df4f0e5e6ff967c380ce311d4533",
+        "skip_details": [],
+        "reported": 118,
+        "executed": 118,
+        "passed": 118,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,4": {
+        "job": 141345219509,
+        "log_sha256": "6a784c6151fb0892f6f2744ef9b74114ceed29f3b2bd316d54bcc9c7e99e17b6",
+        "skip_details": [],
+        "reported": 324,
+        "executed": 324,
+        "passed": 324,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,2": {
+        "job": 141345219533,
+        "log_sha256": "8de6ae1172e334fad2de5a9357355187e4d0a63dd34eee296b8684d29204b916",
+        "skip_details": [],
+        "reported": 433,
+        "executed": 433,
+        "passed": 433,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,4": {
+        "job": 141345219537,
+        "log_sha256": "0dda0e7fca716046e38e5a8bbd110f8735fce6a0389f6647962b6073bf388db8",
+        "skip_details": [],
+        "reported": 335,
+        "executed": 335,
+        "passed": 335,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,3": {
+        "job": 141345219539,
+        "log_sha256": "d06bb52ab6ee9ca928cfb9ce7a9ead6952892d47e6d4db4c0c2fa29c5021062c",
+        "skip_details": [
+          "test_restore_with_older_native_library_keeps_scalar_checks (test_remake_hazard_marches.HazardMarchTests.test_restore_with_older_native_library_keeps_scalar_checks) ... skipped 'Native fallback is exercised by the Rust regression job'"
+        ],
+        "reported": 420,
+        "executed": 419,
+        "passed": 419,
+        "failed": 0,
+        "skipped": 1
+      },
+      "rust,2": {
+        "job": 141345219558,
+        "log_sha256": "df2e27921e8a42f4abbe093b64b78ea181abd80b9339dd301987dc15b23bae25",
+        "skip_details": [],
+        "reported": 407,
+        "executed": 407,
+        "passed": 407,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,5": {
+        "job": 141345219569,
+        "log_sha256": "ec0fc0b24b3a53442a62179835ea75319bc901dd20b86cb9444ff3de659b73e5",
+        "skip_details": [],
+        "reported": 351,
+        "executed": 351,
+        "passed": 351,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,6": {
+        "job": 141345219643,
+        "log_sha256": "20f094ada1c508a3c4bffc11ea950152ba5c23765df74c08c1d2eb6ce19d072d",
+        "skip_details": [],
+        "reported": 343,
+        "executed": 343,
+        "passed": 343,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "offline_evidence_step": {
+    "status": "passed",
+    "tests": [
+      "test_v3054_journeys.JourneyEvidenceTests.test_actual_multi_withdrawals_and_city_defender_with_no_own_entrance",
+      "test_v3054_journeys.JourneyEvidenceTests.test_cycle_is_detected_and_signature_ambiguity_has_no_fallback",
+      "test_v3054_journeys.JourneyEvidenceTests.test_duplicates_and_invalid_explicit_reference_fail",
+      "test_v3054_journeys.JourneyEvidenceTests.test_genuine_inheritance_chain_policy_preserves_explicit_journey_order",
+      "test_v3054_journeys.JourneyEvidenceTests.test_missing_real_predecessor_and_missing_settlement_have_distinct_reasons",
+      "test_v3054_journeys.JourneyEvidenceTests.test_real_delayed_battle_settlement_and_no_field_shortage",
+      "test_v3054_journeys.JourneyEvidenceTests.test_wrong_scope_commit_tick_and_conflicting_actor_fail",
+      "test_v3055_evidence.DecisionEvidenceTests.test_actual_refill_with_protection_off_and_later_nonzero_city_meal",
+      "test_v3055_evidence.DecisionEvidenceTests.test_capture_snapshot_survives_same_command_resource_changes",
+      "test_v3055_evidence.DecisionEvidenceTests.test_observer_request_is_not_an_ai_plan_or_road_offer",
+      "test_v3055_evidence.DecisionEvidenceTests.test_original_record_receipts_detect_serialization_or_order_mismatch",
+      "test_v3055_evidence.DecisionEvidenceTests.test_real_failed_transaction_rolls_back_buffer_and_call_counts",
+      "test_v3055_evidence.DecisionEvidenceTests.test_road_target_can_hit_same_condition_twice"
+    ]
+  },
+  "native_tests_passed": 16,
+  "actual_build_runtime": {
+    "wasm_vectors": 24689,
+    "pyodide": {
+      "ok": true,
+      "pyodide": "314.0.7",
+      "previews": 29,
+      "catalogs": 3,
+      "requests": 69,
+      "ai_turns": 1,
+      "battle_settlements": 0,
+      "logistics_route_parity": true,
+      "save_sha256": "a069bc55d8a6edbc6f81220a27f79a16e48c1ee17142c6a4606f79c393e4531e",
+      "rng": {
+        "state": 1161157403,
+        "draws": 69
+      },
+      "cpu_save_bytes_equal": true,
+      "v212_observer_turns": 0,
+      "weather_observer_turns": 3,
+      "weather_save_sha256": "3fba830537eed22f5ac7ba3107b93d80d669908c2cc7e39f57b8fede2e4764cf",
+      "regional_market_roundtrip": null,
+      "granary_convoy_roundtrip": null,
+      "transport_capacity_roundtrip": 0,
+      "transshipment_batch_roundtrip": null
+    }
+  },
+  "node_test_scripts": 66,
+  "browser_earlier_failed_attempts": 0,
+  "run": 46262339056,
+  "attempt": 1,
+  "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46262339056",
+  "head": "179413927553ff50e8d2e0d30ee6fc099066dae8",
+  "job_counts": {
+    "success": 33,
+    "skipped": 2
+  },
+  "policy_skips": {
+    "docs-check": "full non-documentation check",
+    "scoped-tests": "full matrix replaces scoped tests"
+  },
+  "full": true,
+  "publish": false,
+  "required_runtime_steps": {
+    "Rust rules and reproducible native/WASM build": "success",
+    "Offline journey identity and transport decision evidence": "success",
+    "Browser scripts and interaction checks": "success",
+    "Actual WASM campaign and CPU replay parity": "success",
+    "Require every execution and exact Python/Rust state, save and RNG parity": "success"
+  },
+  "browser_total": 116,
+  "browser_distinct": 58,
+  "browser_shards": 6,
+  "viewports": {
+    "desktop-chromium": "1280×800 zh-Hant",
+    "touch-chromium": "390×844 ja Chromium"
+  },
+  "specific_road_flow": {
+    "desktop-chromium": {
+      "project": "desktop-chromium",
+      "id": "road-relief",
+      "title": "road relief is opt-in and settles a real aid delivery and return",
+      "duration_ms": 30296,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 30296
+        }
+      ],
+      "shard": 3
+    },
+    "touch-chromium": {
+      "project": "touch-chromium",
+      "id": "road-relief",
+      "title": "road relief is opt-in and settles a real aid delivery and return",
+      "duration_ms": 31575,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 31575
+        }
+      ],
+      "shard": 1
+    }
+  },
+  "soak_144_dual_backend_reconciled": true,
+  "middle_seeds": [
+    3,
+    2026
+  ],
+  "python_rust_test_counts": {
+    "python": 2017,
+    "rust": 2017
+  },
+  "unit_test_counts_by_shard": {
+    "python,1": 191,
+    "python,2": 433,
+    "python,3": 420,
+    "python,4": 335,
+    "python,5": 295,
+    "python,6": 343,
+    "rust,1": 118,
+    "rust,2": 407,
+    "rust,3": 426,
+    "rust,4": 324,
+    "rust,5": 351,
+    "rust,6": 391
+  },
+  "build_artifact": {
+    "verified": {
+      "schema": "tk2-verified-candidate-v1",
+      "commit": "179413927553ff50e8d2e0d30ee6fc099066dae8",
+      "run_id": 46262339056,
+      "attempt": 1,
+      "artifact_id": 15310936468,
+      "archive_sha256": "d906d6d39a8030eb3f9d86eec84315cbb01fed4459f684d90ffe59423cd01ecf",
+      "content_sha256": "fd226f5bed8b06797f6d845e2f7ba81f5c56f86a3c06148a87470a9c1d9a9d20"
+    },
+    "remote": {
+      "id": 15310936468,
+      "node_id": "MDg6QXJ0aWZhY3QxNTMxMDkzNjQ2OA==",
+      "name": "candidate-web-179413927553ff50e8d2e0d30ee6fc099066dae8",
+      "size_in_bytes": 633236866,
+      "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15310936468",
+      "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15310936468/zip",
+      "expired": false,
+      "digest": "sha256:d906d6d39a8030eb3f9d86eec84315cbb01fed4459f684d90ffe59423cd01ecf",
+      "created_at": "2026-11-29T12:30:40Z",
+      "updated_at": "2026-11-29T12:30:40Z",
+      "expires_at": "2026-12-06T12:30:22Z",
+      "workflow_run": {
+        "id": 46262339056,
+        "repository_id": 1427458451,
+        "head_repository_id": 1427458451,
+        "head_branch": "codex/transport-safety-v3055",
+        "head_sha": "179413927553ff50e8d2e0d30ee6fc099066dae8"
+      }
+    }
+  },
+  "python_rust_registry_files": {
+    "python": 183,
+    "rust": 183
+  },
+  "count_exact_by_backend": 4034,
+  "browser_cases": {
+    "desktop-chromium": 58,
+    "touch-chromium": 58
+  }
+}

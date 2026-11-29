@@ -1,0 +1,157 @@
+{
+  "scope": "Four serial independent processes, one full replay each. Per-command CPU/wall statistics include archive comparison, logging/serialization and state digest as specified by each field. Diagnostic scope is commands 43\u201372. Process peak includes input verification, load/restore, advance, hashing, output compression/close; independent offline verification is separate.",
+  "batch_order": [
+    "B1-on",
+    "B1-off",
+    "B2-off",
+    "B2-on"
+  ],
+  "throughput_notes": "Durations from one process per arm and switch; the off arm retains the call-only counter and old evidence comparisons in both. These are observer costs, not the 10-process gameplay performance suite. No common game-source hook was added.",
+  "playback": {
+    "B1": {
+      "off": {
+        "active_commands": 30,
+        "seconds": {
+          "included_serialization_cpu": {
+            "mean": 0.9966872666666674,
+            "P50_nearest_rank": 0.9123620000000017,
+            "P95_nearest_rank": 1.5585960000000014,
+            "max": 1.7567220000000034
+          },
+          "included_serialization_wall": {
+            "mean": 1.027117979216079,
+            "P50_nearest_rank": 0.9156154999509454,
+            "P95_nearest_rank": 1.5792791659478098,
+            "max": 1.7679500409867615
+          },
+          "command_cpu": {
+            "mean": 0.9732166333333342,
+            "P50_nearest_rank": 0.8897329999999997,
+            "P95_nearest_rank": 1.5363590000000045,
+            "max": 1.7334170000000029
+          },
+          "command_wall": {
+            "mean": 1.0033204389192785,
+            "P50_nearest_rank": 0.8929609579499811,
+            "P95_nearest_rank": 1.5572160410229117,
+            "max": 1.744561083149165
+          }
+        },
+        "process_peak_rss_mib": 538.53125,
+        "end_flush_seconds": 0.001470124814659357,
+        "run_seconds": 63.49399958294816,
+        "terminal_compact_gzip_bytes": 152539
+      },
+      "on": {
+        "active_commands": 30,
+        "seconds": {
+          "included_serialization_cpu": {
+            "mean": 1.293630466666666,
+            "P50_nearest_rank": 1.143188000000002,
+            "P95_nearest_rank": 2.186669000000002,
+            "max": 2.585886000000002
+          },
+          "included_serialization_wall": {
+            "mean": 1.4153750902895506,
+            "P50_nearest_rank": 1.2544838332105428,
+            "P95_nearest_rank": 3.0766438331920654,
+            "max": 3.0915302499197423
+          },
+          "command_cpu": {
+            "mean": 1.2578067333333318,
+            "P50_nearest_rank": 1.1076630000000023,
+            "P95_nearest_rank": 2.158338999999998,
+            "max": 2.5303499999999985
+          },
+          "command_wall": {
+            "mean": 1.3721218611113728,
+            "P50_nearest_rank": 1.219524292042479,
+            "P95_nearest_rank": 3.020396291045472,
+            "max": 3.060921708121896
+          }
+        },
+        "process_peak_rss_mib": 384.90625,
+        "end_flush_seconds": 0.002073707990348339,
+        "run_seconds": 73.47091474989429,
+        "terminal_compact_gzip_bytes": 152539
+      },
+      "overhead_percent_observed": {
+        "included_serialization_cpu": 29.79301631825788,
+        "included_serialization_wall": 37.800634292255175
+      }
+    },
+    "B2": {
+      "off": {
+        "active_commands": 30,
+        "seconds": {
+          "included_serialization_cpu": {
+            "mean": 0.9342442666666667,
+            "P50_nearest_rank": 0.8184109999999976,
+            "P95_nearest_rank": 1.4586260000000024,
+            "max": 1.616425999999997
+          },
+          "included_serialization_wall": {
+            "mean": 0.9360698389199873,
+            "P50_nearest_rank": 0.8194723341148347,
+            "P95_nearest_rank": 1.461042582988739,
+            "max": 1.620122958905995
+          },
+          "command_cpu": {
+            "mean": 0.9122816000000005,
+            "P50_nearest_rank": 0.7965119999999999,
+            "P95_nearest_rank": 1.4365710000000007,
+            "max": 1.5958159999999992
+          },
+          "command_wall": {
+            "mean": 0.9140803222544491,
+            "P50_nearest_rank": 0.7975623342208564,
+            "P95_nearest_rank": 1.4389372919686139,
+            "max": 1.5994412919972092
+          }
+        },
+        "process_peak_rss_mib": 556.546875,
+        "end_flush_seconds": 0.0009158749599009752,
+        "run_seconds": 56.22488854196854,
+        "terminal_compact_gzip_bytes": 152595
+      },
+      "on": {
+        "active_commands": 30,
+        "seconds": {
+          "included_serialization_cpu": {
+            "mean": 1.1698582333333334,
+            "P50_nearest_rank": 1.0698009999999982,
+            "P95_nearest_rank": 1.9445660000000018,
+            "max": 1.9991679999999974
+          },
+          "included_serialization_wall": {
+            "mean": 1.181965558269682,
+            "P50_nearest_rank": 1.0716491248458624,
+            "P95_nearest_rank": 2.008796124951914,
+            "max": 2.0168034171219915
+          },
+          "command_cpu": {
+            "mean": 1.1369695666666666,
+            "P50_nearest_rank": 1.0469429999999988,
+            "P95_nearest_rank": 1.880550999999997,
+            "max": 1.9466159999999988
+          },
+          "command_wall": {
+            "mean": 1.1488772846913586,
+            "P50_nearest_rank": 1.0494827090296894,
+            "P95_nearest_rank": 1.951896500075236,
+            "max": 1.9561218328308314
+          }
+        },
+        "process_peak_rss_mib": 562.421875,
+        "end_flush_seconds": 0.0018003340810537338,
+        "run_seconds": 63.60272029112093,
+        "terminal_compact_gzip_bytes": 152595
+      },
+      "overhead_percent_observed": {
+        "included_serialization_cpu": 25.219739106061056,
+        "included_serialization_wall": 26.26895014942503
+      }
+    }
+  },
+  "gameplay_probe": "not_applicable"
+}

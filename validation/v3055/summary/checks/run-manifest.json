@@ -1,0 +1,22 @@
+{
+  "certified_read_only_historical_replays": 4,
+  "certified_read_only_historical_commands": 288,
+  "certified_read_only_historical_turns": 288,
+  "observed_enabled_legs": 2,
+  "matching_count_only_legs": 2,
+  "new_diagnostic_events": 20868,
+  "technically_failed_retries": 4,
+  "retry_commands_actually_advanced": 72,
+  "retry_verified_before_stop": 70,
+  "old_economic_reference_games": 45,
+  "old_economic_reference_commands": 3240,
+  "old_economic_reference_turns": 3240,
+  "formal_new_economic_games": 0,
+  "formal_new_economic_commands": 0,
+  "formal_new_economic_turns": 0,
+  "active_interventions": 0,
+  "rule_prototypes": 0,
+  "formal_candidates": 0,
+  "ci_replay_is_separate": true,
+  "in_scope_originals": "Two distinct original B1/B2 72-command trajectories, each reproduced with new observations off/on (144 + 144). Prefix included in each process. No prefix duplicated in count as a separate arm."
+}

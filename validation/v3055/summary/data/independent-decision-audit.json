@@ -1,0 +1,2900 @@
+{
+  "schema": "tk2-v3055-independent-decision-audit-v1",
+  "purity": {
+    "B1": {
+      "verified_commands": 72,
+      "legacy_rows": 100051,
+      "new_rows": 10404,
+      "state_rng_actions_and_actual_calls_equal": true,
+      "mapping_encoding_differences": {
+        "on": 0,
+        "off": 0
+      },
+      "native_library": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+      "boundaries": [
+        {
+          "command": 42,
+          "world": "6215042259069155e6fabff87730f1e58fe3b4230925cdf1afe07ba668b884d7",
+          "rng": {
+            "state": 605358324,
+            "draws": 2300
+          },
+          "saved": {
+            "normal": "27792fe6c41688729437b2ba29ea94ab5d281cb6b9296164f311f2a9130d70c7",
+            "compact": "e4657cfa6b195924a8ad5f47b0e82a8feda873651d5a808bc792971c2729f93d"
+          }
+        },
+        {
+          "command": 51,
+          "world": "693256d00fb38c1bcb1cb68b48a6a6863d27ad8b7ef33c0d7b1bf98bea854d00",
+          "rng": {
+            "state": 486754721,
+            "draws": 2578
+          },
+          "saved": {
+            "normal": "7944cc59cee6c08d759e5904d0fd65bcc4e2aade6ed10419a66bf47e01165678",
+            "compact": "134d92dd282e3b3c550f86d0d5ad8bb3d74865f52c75e4868551cfc037429b70"
+          }
+        },
+        {
+          "command": 61,
+          "world": "76b69c57b7c4a31f33f5fa1a1ae4e26bd2d68256662c397f5718826d32440fc4",
+          "rng": {
+            "state": 319139809,
+            "draws": 3340
+          },
+          "saved": {
+            "normal": "7a5e9be395ffb54627f2923c0859cf74c8893dac5042a0ff5bc661b4c743a51d",
+            "compact": "d28b74bb1a81381d155ca50bcd649fddb695f12474918ec48eb61e85db663f45"
+          }
+        }
+      ]
+    },
+    "B2": {
+      "verified_commands": 72,
+      "legacy_rows": 100691,
+      "new_rows": 10464,
+      "state_rng_actions_and_actual_calls_equal": true,
+      "mapping_encoding_differences": {
+        "on": 5,
+        "off": 5
+      },
+      "native_library": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+      "boundaries": [
+        {
+          "command": 42,
+          "world": "bfd149106eccf4a777b6ab2776296e95eff1a4c681f76a26db8c3fdb45b77b23",
+          "rng": {
+            "state": 605358324,
+            "draws": 2300
+          },
+          "saved": {
+            "normal": "b4600a47197fe42814524b9c2ce9174572a3b1bcfff3354d312d32790e1ab4d4",
+            "compact": "05f0d3df4e7555983ae38f0a3e06a82df9eabd459e673ff2e019880667912867"
+          }
+        },
+        {
+          "command": 51,
+          "world": "c49411e4f36c693e164e0ead79a1a59fe8384a6f854896aa7d72225890ac0de0",
+          "rng": {
+            "state": 486754721,
+            "draws": 2578
+          },
+          "saved": {
+            "normal": "7d185bb85d756ef8478b8080f381b5059e7f78d2272354ca45344645d0f2875c",
+            "compact": "81efc5fc7149a7b28ff4740a949685ad9c127203bfdf0edc10f4801728f03117"
+          }
+        },
+        {
+          "command": 61,
+          "world": "7509f0d7428e6c3a7cc015291028aa8b02977eac644b1a4cdd057897908e08f0",
+          "rng": {
+            "state": 319139809,
+            "draws": 3340
+          },
+          "saved": {
+            "normal": "fd125b5287e574e656d42c6dd97893d5c041fa9fb201f057f03d0693aa8d6171",
+            "compact": "9b479d7b6023e5f56f7db2d13142a7ae5e8a85090e733d9365aaad2c503eeabc"
+          }
+        }
+      ]
+    }
+  },
+  "decisions": {
+    "B1": {
+      "190": {
+        "arm": "B1",
+        "march": 190,
+        "departure": {
+          "kind": "road_march_transition",
+          "event_turn": 43,
+          "event_year": 209,
+          "event_month": 12,
+          "event_day": 1,
+          "event_schema": 2,
+          "rule": 3053,
+          "mode": "safety",
+          "action": "departed",
+          "unit_kind": "march",
+          "unit_id": 190,
+          "owner": "liu_zhang",
+          "birth_turn": 43,
+          "source": "nanjun",
+          "original_target": "henan",
+          "journey_index": 0,
+          "departure_turn": 43,
+          "journey_source": "nanjun",
+          "target": "henan",
+          "path": [
+            "nanjun",
+            "yiyang",
+            "nanyang",
+            "henan"
+          ],
+          "city": null,
+          "battle_id": null,
+          "location": "nanjun",
+          "work": 0,
+          "clock": 420,
+          "tick": 420,
+          "bag": 226,
+          "credit_units": 0,
+          "hunger_losses": 0,
+          "stored_grain": 0,
+          "discarded_grain": 0,
+          "predecessor": null,
+          "people": [
+            {
+              "id": 600,
+              "owner": "liu_zhang",
+              "alive": true,
+              "troops": 594
+            }
+          ],
+          "sequence": 56451,
+          "commit": 43
+        },
+        "ordinary_planner": [
+          {
+            "command": 43,
+            "capture": 133,
+            "cursor": 56564,
+            "need": {
+              "army_id": 190,
+              "deadline": 433,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              187,
+              189,
+              190
+            ]
+          },
+          {
+            "command": 44,
+            "capture": 502,
+            "cursor": 57689,
+            "need": {
+              "army_id": 190,
+              "deadline": 433,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              190,
+              194
+            ]
+          },
+          {
+            "command": 45,
+            "capture": 903,
+            "cursor": 58628,
+            "need": {
+              "army_id": 190,
+              "deadline": 447,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              190,
+              199
+            ]
+          },
+          {
+            "command": 46,
+            "capture": 1211,
+            "cursor": 60471,
+            "need": {
+              "army_id": 190,
+              "deadline": 450,
+              "required": 137,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [
+              {
+                "city": "nanyang",
+                "start": 459,
+                "end": 459
+              },
+              {
+                "city": "yiyang",
+                "start": 466,
+                "end": 466
+              },
+              {
+                "city": "nanjun",
+                "start": 480,
+                "end": 480
+              }
+            ],
+            "visible": [
+              190,
+              199,
+              203
+            ]
+          },
+          {
+            "command": 47,
+            "capture": 2591,
+            "cursor": 61681,
+            "need": {
+              "army_id": 190,
+              "deadline": 464,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              190,
+              199,
+              207,
+              208
+            ]
+          }
+        ],
+        "ordinary_option_sets": 26,
+        "ordinary_viable_options": [],
+        "road_planner": [],
+        "road_target_reviews": [],
+        "requirement_call_namespaces": {
+          "actual_ordinary_relief": 5,
+          "observer_calculation": 28
+        },
+        "original_request_events": [
+          {
+            "kind": "military_request_opened",
+            "episode": "190:3",
+            "army": 190,
+            "owner": "liu_zhang",
+            "tick": 447,
+            "required": 23,
+            "deadline": 447,
+            "sequence": 59037,
+            "commit": 45
+          },
+          {
+            "kind": "military_request_closed",
+            "episode": "190:3",
+            "army": 190,
+            "owner": "liu_zhang",
+            "tick": 450,
+            "status": "failed",
+            "unmet": 23,
+            "sequence": 60335,
+            "commit": 45
+          }
+        ],
+        "original_open": {
+          "kind": "military_request_opened",
+          "episode": "190:3",
+          "army": 190,
+          "owner": "liu_zhang",
+          "tick": 447,
+          "required": 23,
+          "deadline": 447,
+          "sequence": 59037,
+          "commit": 45
+        },
+        "original_close": {
+          "kind": "military_request_closed",
+          "episode": "190:3",
+          "army": 190,
+          "owner": "liu_zhang",
+          "tick": 450,
+          "status": "failed",
+          "unmet": 23,
+          "sequence": 60335,
+          "commit": 45
+        },
+        "full_previous_refill": {
+          "tick": 440,
+          "commit": 44,
+          "node": "nanyang",
+          "legacy_sequence": 58175,
+          "debit_sequence": 58174,
+          "quote_sequence": 710,
+          "wanted": 139,
+          "allowed": 139,
+          "received": 139,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 45281,
+          "warehouse_after": 45142,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 1000000,
+          "scaled_divisor": 5000000,
+          "units": 694,
+          "work": 12236000,
+          "route_days": 19,
+          "budget_span": 8,
+          "credit_before": 1750000,
+          "bag_before": 0
+        },
+        "after_refill_required": 163,
+        "after_refill_paid": 139,
+        "after_refill_missing": 24,
+        "after_refill_losses": 12,
+        "actual_units_days": 9,
+        "actual_weight": 1165375,
+        "original_refill_forecast": {
+          "sequence": 706,
+          "days": 8,
+          "weight": 1000000,
+          "start_work": 12236000,
+          "stop_work": 17388000
+        },
+        "departure_window_closes_before_next_ai": true,
+        "next_journey_return": {
+          "kind": "road_march_transition",
+          "event_turn": 46,
+          "event_year": 210,
+          "event_month": 1,
+          "event_day": 1,
+          "event_schema": 2,
+          "rule": 3053,
+          "mode": "safety",
+          "action": "return_successor",
+          "unit_kind": "march",
+          "unit_id": 190,
+          "owner": "liu_zhang",
+          "birth_turn": 43,
+          "source": "nanjun",
+          "original_target": "henan",
+          "journey_index": 1,
+          "departure_turn": 46,
+          "journey_source": "henan",
+          "target": "nanjun",
+          "path": [
+            "henan",
+            "nanyang",
+            "yiyang",
+            "nanjun"
+          ],
+          "city": "henan",
+          "battle_id": null,
+          "location": "henan",
+          "work": 0,
+          "clock": 450,
+          "tick": 450,
+          "bag": 0,
+          "credit_units": 0,
+          "hunger_losses": 0,
+          "stored_grain": 0,
+          "discarded_grain": 0,
+          "predecessor": {
+            "unit_id": 190,
+            "journey_index": 0,
+            "kind": "transfer",
+            "target": "henan",
+            "bag": 0,
+            "hunger_losses": 12,
+            "departure_turn": 43
+          },
+          "people": [
+            {
+              "id": 600,
+              "owner": "liu_zhang",
+              "alive": true,
+              "troops": 582
+            }
+          ],
+          "sequence": 60100,
+          "commit": 45
+        },
+        "next_journey_refill": {
+          "tick": 459,
+          "commit": 46,
+          "node": "nanyang",
+          "legacy_sequence": 61169,
+          "debit_sequence": 61168,
+          "quote_sequence": 2386,
+          "wanted": 96,
+          "allowed": 96,
+          "received": 96,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 46652,
+          "warehouse_after": 46556,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 750000,
+          "scaled_divisor": 5000000,
+          "units": 634,
+          "work": 5152000,
+          "route_days": 8,
+          "budget_span": 6,
+          "credit_before": 0,
+          "bag_before": 0
+        },
+        "weather_execution": [
+          {
+            "tick": 440,
+            "capture": 703,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 440,
+            "capture": 705,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 440,
+            "capture": 713,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 441,
+            "capture": 921,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 442,
+            "capture": 942,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 443,
+            "capture": 961,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 444,
+            "capture": 980,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 445,
+            "capture": 999,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 446,
+            "capture": 1018,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 447,
+            "capture": 1037,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 2,
+            "snow": 2,
+            "speed": 460,
+            "ration": 158125
+          },
+          {
+            "tick": 448,
+            "capture": 1056,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 2,
+            "snow": 2,
+            "speed": 460,
+            "ration": 158125
+          }
+        ]
+      },
+      "219": {
+        "arm": "B1",
+        "march": 219,
+        "departure": {
+          "kind": "road_march_transition",
+          "event_turn": 52,
+          "event_year": 210,
+          "event_month": 3,
+          "event_day": 1,
+          "event_schema": 2,
+          "rule": 3053,
+          "mode": "safety",
+          "action": "departed",
+          "unit_kind": "march",
+          "unit_id": 219,
+          "owner": "liu_zhang",
+          "birth_turn": 52,
+          "source": "xincheng",
+          "original_target": "yingchuan",
+          "journey_index": 0,
+          "departure_turn": 52,
+          "journey_source": "xincheng",
+          "target": "yingchuan",
+          "path": [
+            "xincheng",
+            "xiangyang",
+            "yingchuan"
+          ],
+          "city": null,
+          "battle_id": null,
+          "location": "xincheng",
+          "work": 0,
+          "clock": 510,
+          "tick": 510,
+          "bag": 1341,
+          "credit_units": 0,
+          "hunger_losses": 0,
+          "stored_grain": 0,
+          "discarded_grain": 0,
+          "predecessor": null,
+          "people": [
+            {
+              "id": 991,
+              "owner": "liu_zhang",
+              "alive": true,
+              "troops": 10000
+            }
+          ],
+          "sequence": 68377,
+          "commit": 52
+        },
+        "ordinary_planner": [
+          {
+            "command": 51,
+            "capture": 3206,
+            "cursor": 66606,
+            "need": null,
+            "windows": [],
+            "visible": [
+              207,
+              209,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          {
+            "command": 52,
+            "capture": 4626,
+            "cursor": 68502,
+            "need": {
+              "army_id": 219,
+              "deadline": 516,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              207,
+              209,
+              211,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220
+            ]
+          },
+          {
+            "command": 53,
+            "capture": 5303,
+            "cursor": 69767,
+            "need": {
+              "army_id": 219,
+              "deadline": 527,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              209,
+              217,
+              219,
+              224
+            ]
+          },
+          {
+            "command": 54,
+            "capture": 5615,
+            "cursor": 70868,
+            "need": null,
+            "windows": [],
+            "visible": [
+              209,
+              224
+            ]
+          }
+        ],
+        "ordinary_option_sets": 0,
+        "ordinary_viable_options": [],
+        "road_planner": [],
+        "road_target_reviews": [],
+        "requirement_call_namespaces": {
+          "actual_ordinary_relief": 2,
+          "observer_calculation": 18
+        },
+        "original_request_events": [
+          {
+            "kind": "military_request_opened",
+            "episode": "219:2",
+            "army": 219,
+            "owner": "liu_zhang",
+            "tick": 522,
+            "required": 373,
+            "deadline": 527,
+            "sequence": 70026,
+            "commit": 53
+          },
+          {
+            "kind": "military_request_closed",
+            "episode": "219:2",
+            "army": 219,
+            "owner": "liu_zhang",
+            "tick": 530,
+            "status": "failed",
+            "unmet": 373,
+            "sequence": 70623,
+            "commit": 53
+          }
+        ],
+        "original_open": {
+          "kind": "military_request_opened",
+          "episode": "219:2",
+          "army": 219,
+          "owner": "liu_zhang",
+          "tick": 522,
+          "required": 373,
+          "deadline": 527,
+          "sequence": 70026,
+          "commit": 53
+        },
+        "original_close": {
+          "kind": "military_request_closed",
+          "episode": "219:2",
+          "army": 219,
+          "owner": "liu_zhang",
+          "tick": 530,
+          "status": "failed",
+          "unmet": 373,
+          "sequence": 70623,
+          "commit": 53
+        },
+        "full_previous_refill": {
+          "tick": 517,
+          "commit": 52,
+          "node": "xiangyang",
+          "legacy_sequence": 69108,
+          "debit_sequence": 69107,
+          "quote_sequence": 4951,
+          "wanted": 2777,
+          "allowed": 2777,
+          "received": 2777,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 18643,
+          "warehouse_after": 15866,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 1375000,
+          "scaled_divisor": 5000000,
+          "units": 10100,
+          "work": 3220000,
+          "route_days": 5,
+          "budget_span": 11,
+          "credit_before": 2518800,
+          "bag_before": 0
+        },
+        "after_refill_required": 2984,
+        "after_refill_paid": 2777,
+        "after_refill_missing": 207,
+        "after_refill_losses": 199,
+        "actual_units_days": 12,
+        "actual_weight": 1478097,
+        "original_refill_forecast": {
+          "sequence": 4947,
+          "days": 11,
+          "weight": 1375000,
+          "start_work": 3220000,
+          "stop_work": 10304000
+        },
+        "departure_window_closes_before_next_ai": true,
+        "next_journey_return": null,
+        "next_journey_refill": null,
+        "weather_execution": [
+          {
+            "tick": 517,
+            "capture": 4944,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 517,
+            "capture": 4946,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 517,
+            "capture": 4954,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 518,
+            "capture": 4994,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 519,
+            "capture": 5034,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 520,
+            "capture": 5074,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 521,
+            "capture": 5321,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 522,
+            "capture": 5342,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 523,
+            "capture": 5363,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 524,
+            "capture": 5384,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 525,
+            "capture": 5405,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 526,
+            "capture": 5426,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 526,
+            "capture": 5428,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 1,
+            "snow": 0,
+            "speed": 560,
+            "ration": 130000
+          },
+          {
+            "tick": 527,
+            "capture": 5447,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 528,
+            "capture": 5466,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          }
+        ]
+      },
+      "B": {
+        "refill": {
+          "tick": 620,
+          "commit": 62,
+          "node": "danyang",
+          "legacy_sequence": 83777,
+          "debit_sequence": 83776,
+          "quote_sequence": 7566,
+          "wanted": 1828,
+          "allowed": 1828,
+          "received": 1828,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 1992,
+          "warehouse_after": 164,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 905000,
+          "scaled_divisor": 5000000,
+          "units": 10100,
+          "work": 5796000,
+          "route_days": 9,
+          "budget_span": 8,
+          "credit_before": 2500000,
+          "bag_before": 0
+        },
+        "actual_city_meal": {
+          "kind": "city_meal_settled",
+          "event_turn": 62,
+          "event_year": 210,
+          "event_month": 6,
+          "event_day": 21,
+          "owner": "wei",
+          "city": "danyang",
+          "settlement_tick": 620,
+          "population": 35600,
+          "active_garrison": 8901,
+          "reserve_troops": 0,
+          "resident_due": 285,
+          "garrison_due": 534,
+          "required_grain": 819,
+          "paid_grain": 164,
+          "missing_grain": 655,
+          "grain_before_settlement": 164,
+          "grain_after_settlement": 0,
+          "sequence": 83844,
+          "commit": 62
+        },
+        "city_known_inputs": {
+          "command": 62,
+          "ledger_cursor": 83842,
+          "event": "before_city_meal",
+          "call": 983,
+          "site": "city_economy.settle_turn_grain",
+          "source_file": "city_economy.py",
+          "line": 283,
+          "stack": [
+            "v231_observe.CampaignObservation.attach.<locals>.city_meal",
+            "campaign.Campaign._complete_turn",
+            "strategic_ai.run",
+            "campaign_expansion.ExpandedCampaign._expanded_ai",
+            "campaign.Campaign._ai",
+            "campaign.Campaign._observe_turn",
+            "campaign.Campaign.command",
+            "v305_observe.Recorder.command",
+            "v3055_replay.run.<locals>.<lambda>"
+          ],
+          "phase": "ai",
+          "calendar": [
+            210,
+            6,
+            21
+          ],
+          "turn": 62,
+          "city": {
+            "id": "danyang",
+            "owner": "wei",
+            "roster": {
+              "city_id": "danyang",
+              "officer_ids": [
+                813,
+                789,
+                535,
+                851,
+                600,
+                488
+              ],
+              "rules": {
+                "city_officer_capacity": 99,
+                "battle_officers_per_side": 10,
+                "runtime_capacity": 1200
+              }
+            },
+            "gold": 1839,
+            "grain": 164,
+            "reserves": 0,
+            "action_used": false
+          },
+          "tick": 620,
+          "garrison": 1603,
+          "active": 8901,
+          "population": 35600,
+          "residents": 855,
+          "installment": 2,
+          "required": 819,
+          "paid": 5977,
+          "missing": 0,
+          "sequence": 7577,
+          "arm": "B1"
+        },
+        "city_at_refill": {
+          "id": "danyang",
+          "owner": "wei",
+          "roster": {
+            "city_id": "danyang",
+            "officer_ids": [
+              813,
+              789,
+              535,
+              851,
+              600,
+              488
+            ],
+            "rules": {
+              "city_officer_capacity": 99,
+              "battle_officers_per_side": 10,
+              "runtime_capacity": 1200
+            }
+          },
+          "gold": 1839,
+          "grain": 1992,
+          "reserves": 0,
+          "action_used": false,
+          "development": {
+            "owner": "wei",
+            "land": 290,
+            "industry": 228,
+            "population": 35600,
+            "governance": 75,
+            "baseline": {
+              "land": 308,
+              "industry": 242,
+              "population": 35600,
+              "governance": 75
+            },
+            "cooldown": 0
+          }
+        },
+        "owner_policy": "no_transit_protection",
+        "protection_was_called": false,
+        "city_duty": 819
+      },
+      "A": {
+        "arm": "B1",
+        "dispatch_capture": 4019,
+        "actual_dispatch": 68408,
+        "original_delivery": {
+          "kind": "convoy_delivery",
+          "turn": 55,
+          "year": 210,
+          "month": 4,
+          "day": 1,
+          "id": 42,
+          "owner": "wei",
+          "source": "jiujiang",
+          "target": "xindu",
+          "cargo": {
+            "gold": 188,
+            "grain": 14649,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "sequence": 72391,
+          "commit": 54
+        },
+        "original_sortie": {
+          "kind": "road_march_transition",
+          "event_turn": 52,
+          "event_year": 210,
+          "event_month": 3,
+          "event_day": 1,
+          "event_schema": 2,
+          "rule": 3053,
+          "mode": "safety",
+          "action": "departed",
+          "unit_kind": "march",
+          "unit_id": 222,
+          "owner": "wei",
+          "birth_turn": 52,
+          "source": "xindu",
+          "original_target": "poyang",
+          "journey_index": 0,
+          "departure_turn": 52,
+          "journey_source": "xindu",
+          "target": "poyang",
+          "path": [
+            "xindu",
+            "poyang"
+          ],
+          "city": null,
+          "battle_id": null,
+          "location": "xindu",
+          "work": 0,
+          "clock": 510,
+          "tick": 510,
+          "bag": 7111,
+          "credit_units": 0,
+          "hunger_losses": 0,
+          "stored_grain": 0,
+          "discarded_grain": 0,
+          "predecessor": null,
+          "people": [
+            {
+              "id": 514,
+              "owner": "wei",
+              "alive": true,
+              "troops": 10000
+            }
+          ],
+          "sequence": 68414,
+          "commit": 52
+        },
+        "actual_book": {
+          "kind": "book_spend",
+          "turn": 52,
+          "city": "jiujiang",
+          "owner": "wei",
+          "action": "dispatch_transport",
+          "ordinal": 4,
+          "amount": 1,
+          "before": 37,
+          "after": 36,
+          "sequence": 68405,
+          "commit": 52
+        },
+        "source_budget": {
+          "active": 21916,
+          "residents": 1558,
+          "wage_grain": 110,
+          "wage_gold": 55,
+          "garrison": 4125,
+          "stock": 43913,
+          "regular": 5746,
+          "earned": 0,
+          "regular_gold": 69,
+          "front": false,
+          "fixed": 5793,
+          "net": -47,
+          "months": 3,
+          "target": 17379,
+          "deficit": 0,
+          "stock_months": 7.58,
+          "depletion_months": 934.32,
+          "convoy_grain": 0,
+          "march_grain": 0,
+          "inbound": 0,
+          "timely": 0,
+          "market_stock": 14619,
+          "market_affordable": 5793,
+          "additional_reserve_rations_100": 9,
+          "threatened": false,
+          "next_installment": 1931,
+          "gold": 1260,
+          "reserves": 2000,
+          "minimum_reserve": 5793,
+          "safety_reserve": 11586,
+          "reserved_grain": 0,
+          "next_natural_reserves": 58,
+          "current_shortfall": 0,
+          "zero_in": null,
+          "timely_grain": 0,
+          "minimum_export_floor": 5793,
+          "above_minimum": 38120,
+          "above_safety": 32327,
+          "above_strategy": 26534,
+          "exportable": 38120,
+          "sustainable_local": 21655,
+          "sustainable_combined": 21655,
+          "sustainable_wartime": 233433,
+          "excess_troops": 261,
+          "sustainable_allocation": 0,
+          "active_rate": 18,
+          "reserve_rate": 9
+        },
+        "target_budget": {
+          "active": 20794,
+          "residents": 218,
+          "wage_grain": 33,
+          "wage_gold": 16,
+          "garrison": 3932,
+          "stock": 15394,
+          "regular": 976,
+          "earned": 0,
+          "regular_gold": 37,
+          "front": true,
+          "fixed": 4183,
+          "net": -3207,
+          "months": 6,
+          "target": 25098,
+          "deficit": 9704,
+          "stock_months": 3.68,
+          "depletion_months": 4.8,
+          "convoy_grain": 0,
+          "march_grain": 0,
+          "inbound": 0,
+          "timely": 0,
+          "market_stock": 4170,
+          "market_affordable": 4170,
+          "additional_reserve_rations_100": 9,
+          "threatened": false,
+          "next_installment": 1394,
+          "gold": 1312,
+          "reserves": 2099,
+          "minimum_reserve": 4183,
+          "safety_reserve": 12549,
+          "reserved_grain": 7111,
+          "next_natural_reserves": 33,
+          "current_shortfall": 0,
+          "zero_in": 8,
+          "timely_grain": 0,
+          "minimum_export_floor": 9633,
+          "above_minimum": 4100,
+          "above_safety": 0,
+          "above_strategy": 0,
+          "exportable": 0,
+          "sustainable_local": 2978,
+          "sustainable_combined": 2978,
+          "sustainable_wartime": 65261,
+          "excess_troops": 17816,
+          "sustainable_allocation": 0,
+          "active_rate": 18,
+          "reserve_rate": 9
+        },
+        "plan_sequence": 3597,
+        "reused_plan": 5,
+        "forecast_turns": 9,
+        "donor_forecast": {
+          "monthly": 5793,
+          "zero_in": null,
+          "gaps": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              9,
+              0
+            ]
+          ],
+          "reserve": 3899,
+          "late_gap": 0,
+          "balances": [
+            42019,
+            40125,
+            43864,
+            41968,
+            40072,
+            43810,
+            41912,
+            40014,
+            43750
+          ],
+          "receipts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "timeline": [
+            [
+              0,
+              1894,
+              0
+            ],
+            [
+              0,
+              1894,
+              0
+            ],
+            [
+              5746,
+              2007,
+              0
+            ],
+            [
+              0,
+              1896,
+              0
+            ],
+            [
+              0,
+              1896,
+              0
+            ],
+            [
+              5746,
+              2008,
+              0
+            ],
+            [
+              0,
+              1898,
+              0
+            ],
+            [
+              0,
+              1898,
+              0
+            ],
+            [
+              5746,
+              2010,
+              0
+            ]
+          ],
+          "room": 99956087,
+          "first_missing": 0,
+          "risky_receipts": {},
+          "conditional_receipts": {},
+          "convoy_receipts": [],
+          "agricultural_risk": null
+        },
+        "target_forecast": {
+          "monthly": 4183,
+          "zero_in": 8,
+          "gaps": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              7,
+              0
+            ],
+            [
+              8,
+              906
+            ],
+            [
+              9,
+              444
+            ]
+          ],
+          "reserve": 9633,
+          "late_gap": 12549,
+          "balances": [
+            6900,
+            5517,
+            5075,
+            3691,
+            2307,
+            1864,
+            479,
+            0,
+            0
+          ],
+          "receipts": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0
+          },
+          "timeline": [
+            [
+              0,
+              1383,
+              0
+            ],
+            [
+              0,
+              1383,
+              0
+            ],
+            [
+              976,
+              1418,
+              0
+            ],
+            [
+              0,
+              1384,
+              0
+            ],
+            [
+              0,
+              1384,
+              0
+            ],
+            [
+              976,
+              1419,
+              0
+            ],
+            [
+              0,
+              1385,
+              0
+            ],
+            [
+              0,
+              1385,
+              0
+            ],
+            [
+              976,
+              1420,
+              0
+            ]
+          ],
+          "room": 99991717,
+          "first_missing": 0,
+          "risky_receipts": {},
+          "conditional_receipts": {},
+          "convoy_receipts": [],
+          "agricultural_risk": null
+        },
+        "source_export_floor": 11586,
+        "source_export_ceiling": 32175,
+        "supply_need": {
+          "gold": 188,
+          "grain": 14606
+        },
+        "escort_selected": 27,
+        "eligible_ranked": [
+          [
+            -6666,
+            26,
+            -200,
+            -14606,
+            "jiujiang",
+            "land",
+            27,
+            188,
+            32304
+          ]
+        ],
+        "evaluated_filter_lines": {
+          "1336": 59,
+          "1329": 80
+        },
+        "received_grain_at_selection": 0,
+        "preselected_plan_stock_matched": true,
+        "protected_officers": [
+          514,
+          520
+        ],
+        "outbound": {
+          "path": [
+            "jiujiang",
+            "danyang",
+            "xindu"
+          ],
+          "routes": [
+            {
+              "base_days": 9,
+              "days": 9,
+              "distance_km": 251.7,
+              "from": "jiujiang",
+              "hazard": null,
+              "id": "danyang:jiujiang:land",
+              "land_km": 251.7,
+              "mode": "land",
+              "sea_km": 0,
+              "terrain": "plain",
+              "timing_geometry": {
+                "parts": [
+                  {
+                    "chord_px": 107.07941,
+                    "length_px": 115.110474,
+                    "mode": "land",
+                    "shape_ratio": 1.075001011
+                  }
+                ],
+                "schema": "tk2-route-timing-v1"
+              },
+              "to": "danyang"
+            },
+            {
+              "base_days": 17,
+              "days": 17,
+              "distance_km": 493.1,
+              "from": "danyang",
+              "hazard": null,
+              "id": "danyang:xindu:land",
+              "land_km": 493.1,
+              "mode": "land",
+              "sea_km": 0,
+              "terrain": "plain",
+              "timing_geometry": {
+                "parts": [
+                  {
+                    "chord_px": 95.336247,
+                    "length_px": 146.136391,
+                    "mode": "land",
+                    "shape_ratio": 1.532852358
+                  }
+                ],
+                "schema": "tk2-route-timing-v1"
+              },
+              "to": "xindu"
+            }
+          ],
+          "days": 26,
+          "months": 1,
+          "turns": 3,
+          "distance_km": 744.8,
+          "grain_per_officer": 10,
+          "modes": [
+            "land"
+          ]
+        },
+        "returning": {
+          "path": [
+            "xindu",
+            "danyang",
+            "jiujiang"
+          ],
+          "routes": [
+            {
+              "base_days": 17,
+              "days": 17,
+              "distance_km": 493.1,
+              "from": "xindu",
+              "hazard": null,
+              "id": "danyang:xindu:land",
+              "land_km": 493.1,
+              "mode": "land",
+              "sea_km": 0,
+              "terrain": "plain",
+              "timing_geometry": {
+                "parts": [
+                  {
+                    "chord_px": 95.336247,
+                    "length_px": 146.136391,
+                    "mode": "land",
+                    "shape_ratio": 1.532852358
+                  }
+                ],
+                "schema": "tk2-route-timing-v1"
+              },
+              "to": "danyang"
+            },
+            {
+              "base_days": 9,
+              "days": 9,
+              "distance_km": 251.7,
+              "from": "danyang",
+              "hazard": null,
+              "id": "danyang:jiujiang:land",
+              "land_km": 251.7,
+              "mode": "land",
+              "sea_km": 0,
+              "terrain": "plain",
+              "timing_geometry": {
+                "parts": [
+                  {
+                    "chord_px": 107.07941,
+                    "length_px": 115.110474,
+                    "mode": "land",
+                    "shape_ratio": 1.075001011
+                  }
+                ],
+                "schema": "tk2-route-timing-v1"
+              },
+              "to": "jiujiang"
+            }
+          ],
+          "days": 26,
+          "months": 1,
+          "turns": 3,
+          "distance_km": 744.8,
+          "grain_per_officer": 10,
+          "modes": [
+            "land"
+          ]
+        },
+        "selection_sequence": 3987,
+        "commitment": [
+          {
+            "plan_id": "wei:51:poyang",
+            "faction_id": "wei",
+            "source_city_id": "xindu",
+            "target_city_id": "poyang",
+            "amount": 7111,
+            "priority": 4,
+            "created_turn": 51,
+            "expiration_turn": 52,
+            "resource_type": "grain"
+          }
+        ],
+        "prepaid_bag": 152,
+        "estimated_net": 14649,
+        "resource_postings": [
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "gold",
+            "balance_before": 1260,
+            "balance_after": 1072,
+            "delta": -188,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38079,
+            "sequence": 68403,
+            "commit": 52
+          },
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "grain",
+            "balance_before": 43913,
+            "balance_after": 27225,
+            "delta": -16688,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38080,
+            "sequence": 68404,
+            "commit": 52
+          },
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "grain",
+            "balance_before": 27225,
+            "balance_after": 27073,
+            "delta": -152,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38081,
+            "sequence": 68406,
+            "commit": 52
+          },
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "xindu",
+            "owner": "wei",
+            "resource": "grain",
+            "balance_before": 15394,
+            "balance_after": 8283,
+            "delta": -7111,
+            "category": "travel._queue_march",
+            "site": "travel._queue_march",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "posting_seq": 38083,
+            "sequence": 68413,
+            "commit": 52
+          }
+        ],
+        "target_uses_original_stock_before_arrival": true
+      }
+    },
+    "B2": {
+      "190": {
+        "arm": "B2",
+        "march": 190,
+        "departure": {
+          "kind": "road_march_transition",
+          "event_turn": 43,
+          "event_year": 209,
+          "event_month": 12,
+          "event_day": 1,
+          "event_schema": 2,
+          "rule": 3053,
+          "mode": "full",
+          "action": "departed",
+          "unit_kind": "march",
+          "unit_id": 190,
+          "owner": "liu_zhang",
+          "birth_turn": 43,
+          "source": "nanjun",
+          "original_target": "henan",
+          "journey_index": 0,
+          "departure_turn": 43,
+          "journey_source": "nanjun",
+          "target": "henan",
+          "path": [
+            "nanjun",
+            "yiyang",
+            "nanyang",
+            "henan"
+          ],
+          "city": null,
+          "battle_id": null,
+          "location": "nanjun",
+          "work": 0,
+          "clock": 420,
+          "tick": 420,
+          "bag": 226,
+          "credit_units": 0,
+          "hunger_losses": 0,
+          "stored_grain": 0,
+          "discarded_grain": 0,
+          "predecessor": null,
+          "people": [
+            {
+              "id": 600,
+              "owner": "liu_zhang",
+              "alive": true,
+              "troops": 594
+            }
+          ],
+          "sequence": 56832,
+          "commit": 43
+        },
+        "ordinary_planner": [
+          {
+            "command": 43,
+            "capture": 135,
+            "cursor": 56945,
+            "need": {
+              "army_id": 190,
+              "deadline": 433,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              187,
+              189,
+              190
+            ]
+          },
+          {
+            "command": 44,
+            "capture": 508,
+            "cursor": 58076,
+            "need": {
+              "army_id": 190,
+              "deadline": 433,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              190,
+              194
+            ]
+          },
+          {
+            "command": 45,
+            "capture": 913,
+            "cursor": 59023,
+            "need": {
+              "army_id": 190,
+              "deadline": 447,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              190,
+              199
+            ]
+          },
+          {
+            "command": 46,
+            "capture": 1223,
+            "cursor": 60874,
+            "need": {
+              "army_id": 190,
+              "deadline": 450,
+              "required": 137,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [
+              {
+                "city": "nanyang",
+                "start": 459,
+                "end": 459
+              },
+              {
+                "city": "yiyang",
+                "start": 466,
+                "end": 466
+              },
+              {
+                "city": "nanjun",
+                "start": 480,
+                "end": 480
+              }
+            ],
+            "visible": [
+              190,
+              199,
+              203
+            ]
+          },
+          {
+            "command": 47,
+            "capture": 2605,
+            "cursor": 62091,
+            "need": {
+              "army_id": 190,
+              "deadline": 464,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              190,
+              199,
+              207,
+              208
+            ]
+          }
+        ],
+        "ordinary_option_sets": 26,
+        "ordinary_viable_options": [],
+        "road_planner": [
+          {
+            "command": 43,
+            "capture": 8,
+            "cursor": 56815,
+            "column_visible": false
+          },
+          {
+            "command": 44,
+            "capture": 381,
+            "cursor": 57958,
+            "column_visible": true
+          },
+          {
+            "command": 45,
+            "capture": 746,
+            "cursor": 58920,
+            "column_visible": true
+          },
+          {
+            "command": 46,
+            "capture": 1101,
+            "cursor": 60767,
+            "column_visible": true
+          },
+          {
+            "command": 47,
+            "capture": 2439,
+            "cursor": 61969,
+            "column_visible": true
+          }
+        ],
+        "road_target_reviews": [
+          {
+            "sequence": 383,
+            "command": 44,
+            "evidence": {
+              "corridor_entries": [
+                {
+                  "result": "outside_outbound_first_half"
+                }
+              ],
+              "donors": [],
+              "corridors_capped": false,
+              "short_circuit": null
+            },
+            "result": [],
+            "condition_counts_before": {
+              "no_corridor": 2
+            },
+            "condition_counts_after": {
+              "no_corridor": 3
+            },
+            "searches_before": 0,
+            "searches_after": 0
+          },
+          {
+            "sequence": 748,
+            "command": 45,
+            "evidence": {
+              "corridor_entries": [
+                {
+                  "home": "henan",
+                  "road": "henan:nanyang:land",
+                  "origin": "nanyang",
+                  "result": "no_friendly_far_node"
+                }
+              ],
+              "donors": [],
+              "corridors_capped": false,
+              "short_circuit": null
+            },
+            "result": [],
+            "condition_counts_before": {
+              "no_corridor": 2
+            },
+            "condition_counts_after": {
+              "no_corridor": 3
+            },
+            "searches_before": 0,
+            "searches_after": 0
+          }
+        ],
+        "requirement_call_namespaces": {
+          "actual_ordinary_relief": 5,
+          "observer_calculation": 28
+        },
+        "original_request_events": [
+          {
+            "kind": "military_request_opened",
+            "episode": "190:3",
+            "army": 190,
+            "owner": "liu_zhang",
+            "tick": 447,
+            "required": 23,
+            "deadline": 447,
+            "sequence": 59432,
+            "commit": 45
+          },
+          {
+            "kind": "military_request_closed",
+            "episode": "190:3",
+            "army": 190,
+            "owner": "liu_zhang",
+            "tick": 450,
+            "status": "failed",
+            "unmet": 23,
+            "sequence": 60730,
+            "commit": 45
+          }
+        ],
+        "original_open": {
+          "kind": "military_request_opened",
+          "episode": "190:3",
+          "army": 190,
+          "owner": "liu_zhang",
+          "tick": 447,
+          "required": 23,
+          "deadline": 447,
+          "sequence": 59432,
+          "commit": 45
+        },
+        "original_close": {
+          "kind": "military_request_closed",
+          "episode": "190:3",
+          "army": 190,
+          "owner": "liu_zhang",
+          "tick": 450,
+          "status": "failed",
+          "unmet": 23,
+          "sequence": 60730,
+          "commit": 45
+        },
+        "full_previous_refill": {
+          "tick": 440,
+          "commit": 44,
+          "node": "nanyang",
+          "legacy_sequence": 58562,
+          "debit_sequence": 58561,
+          "quote_sequence": 716,
+          "wanted": 139,
+          "allowed": 139,
+          "received": 139,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 45281,
+          "warehouse_after": 45142,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 1000000,
+          "scaled_divisor": 5000000,
+          "units": 694,
+          "work": 12236000,
+          "route_days": 19,
+          "budget_span": 8,
+          "credit_before": 1750000,
+          "bag_before": 0
+        },
+        "after_refill_required": 163,
+        "after_refill_paid": 139,
+        "after_refill_missing": 24,
+        "after_refill_losses": 12,
+        "actual_units_days": 9,
+        "actual_weight": 1165375,
+        "original_refill_forecast": {
+          "sequence": 712,
+          "days": 8,
+          "weight": 1000000,
+          "start_work": 12236000,
+          "stop_work": 17388000
+        },
+        "departure_window_closes_before_next_ai": true,
+        "next_journey_return": {
+          "kind": "road_march_transition",
+          "event_turn": 46,
+          "event_year": 210,
+          "event_month": 1,
+          "event_day": 1,
+          "event_schema": 2,
+          "rule": 3053,
+          "mode": "full",
+          "action": "return_successor",
+          "unit_kind": "march",
+          "unit_id": 190,
+          "owner": "liu_zhang",
+          "birth_turn": 43,
+          "source": "nanjun",
+          "original_target": "henan",
+          "journey_index": 1,
+          "departure_turn": 46,
+          "journey_source": "henan",
+          "target": "nanjun",
+          "path": [
+            "henan",
+            "nanyang",
+            "yiyang",
+            "nanjun"
+          ],
+          "city": "henan",
+          "battle_id": null,
+          "location": "henan",
+          "work": 0,
+          "clock": 450,
+          "tick": 450,
+          "bag": 0,
+          "credit_units": 0,
+          "hunger_losses": 0,
+          "stored_grain": 0,
+          "discarded_grain": 0,
+          "predecessor": {
+            "unit_id": 190,
+            "journey_index": 0,
+            "kind": "transfer",
+            "target": "henan",
+            "bag": 0,
+            "hunger_losses": 12,
+            "departure_turn": 43
+          },
+          "people": [
+            {
+              "id": 600,
+              "owner": "liu_zhang",
+              "alive": true,
+              "troops": 582
+            }
+          ],
+          "sequence": 60495,
+          "commit": 45
+        },
+        "next_journey_refill": {
+          "tick": 459,
+          "commit": 46,
+          "node": "nanyang",
+          "legacy_sequence": 61572,
+          "debit_sequence": 61571,
+          "quote_sequence": 2398,
+          "wanted": 96,
+          "allowed": 96,
+          "received": 96,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 46652,
+          "warehouse_after": 46556,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 750000,
+          "scaled_divisor": 5000000,
+          "units": 634,
+          "work": 5152000,
+          "route_days": 8,
+          "budget_span": 6,
+          "credit_before": 0,
+          "bag_before": 0
+        },
+        "weather_execution": [
+          {
+            "tick": 440,
+            "capture": 709,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 440,
+            "capture": 711,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 440,
+            "capture": 719,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 441,
+            "capture": 931,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 442,
+            "capture": 952,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 443,
+            "capture": 971,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 444,
+            "capture": 990,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 445,
+            "capture": 1009,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 446,
+            "capture": 1028,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 447,
+            "capture": 1047,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 2,
+            "snow": 2,
+            "speed": 460,
+            "ration": 158125
+          },
+          {
+            "tick": 448,
+            "capture": 1066,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 2,
+            "snow": 2,
+            "speed": 460,
+            "ration": 158125
+          }
+        ]
+      },
+      "219": {
+        "arm": "B2",
+        "march": 219,
+        "departure": {
+          "kind": "road_march_transition",
+          "event_turn": 52,
+          "event_year": 210,
+          "event_month": 3,
+          "event_day": 1,
+          "event_schema": 2,
+          "rule": 3053,
+          "mode": "full",
+          "action": "departed",
+          "unit_kind": "march",
+          "unit_id": 219,
+          "owner": "liu_zhang",
+          "birth_turn": 52,
+          "source": "xincheng",
+          "original_target": "yingchuan",
+          "journey_index": 0,
+          "departure_turn": 52,
+          "journey_source": "xincheng",
+          "target": "yingchuan",
+          "path": [
+            "xincheng",
+            "xiangyang",
+            "yingchuan"
+          ],
+          "city": null,
+          "battle_id": null,
+          "location": "xincheng",
+          "work": 0,
+          "clock": 510,
+          "tick": 510,
+          "bag": 1341,
+          "credit_units": 0,
+          "hunger_losses": 0,
+          "stored_grain": 0,
+          "discarded_grain": 0,
+          "predecessor": null,
+          "people": [
+            {
+              "id": 991,
+              "owner": "liu_zhang",
+              "alive": true,
+              "troops": 10000
+            }
+          ],
+          "sequence": 68828,
+          "commit": 52
+        },
+        "ordinary_planner": [
+          {
+            "command": 51,
+            "capture": 3222,
+            "cursor": 67050,
+            "need": null,
+            "windows": [],
+            "visible": [
+              207,
+              209,
+              210,
+              211,
+              212,
+              213
+            ]
+          },
+          {
+            "command": 52,
+            "capture": 4644,
+            "cursor": 68953,
+            "need": {
+              "army_id": 219,
+              "deadline": 516,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              207,
+              209,
+              211,
+              215,
+              216,
+              217,
+              218,
+              219,
+              220
+            ]
+          },
+          {
+            "command": 53,
+            "capture": 5325,
+            "cursor": 70230,
+            "need": {
+              "army_id": 219,
+              "deadline": 527,
+              "required": 0,
+              "urgent": false,
+              "stopped": false,
+              "funded_wait_until": null
+            },
+            "windows": [],
+            "visible": [
+              209,
+              217,
+              219,
+              224
+            ]
+          },
+          {
+            "command": 54,
+            "capture": 5639,
+            "cursor": 71341,
+            "need": null,
+            "windows": [],
+            "visible": [
+              209,
+              224
+            ]
+          }
+        ],
+        "ordinary_option_sets": 0,
+        "ordinary_viable_options": [],
+        "road_planner": [
+          {
+            "command": 51,
+            "capture": 3109,
+            "cursor": 66850,
+            "column_visible": false
+          },
+          {
+            "command": 52,
+            "capture": 3258,
+            "cursor": 68806,
+            "column_visible": false
+          },
+          {
+            "command": 53,
+            "capture": 5138,
+            "cursor": 70022,
+            "column_visible": true
+          },
+          {
+            "command": 54,
+            "capture": 5521,
+            "cursor": 71131,
+            "column_visible": false
+          }
+        ],
+        "road_target_reviews": [
+          {
+            "sequence": 5140,
+            "command": 53,
+            "evidence": {
+              "corridor_entries": [
+                {
+                  "home": "yingchuan",
+                  "road": "yingchuan:xiangyang:land",
+                  "origin": "xiangyang",
+                  "result": "not_legal_symmetric_road"
+                }
+              ],
+              "donors": [],
+              "corridors_capped": false,
+              "short_circuit": null
+            },
+            "result": [],
+            "condition_counts_before": {
+              "no_corridor": 5
+            },
+            "condition_counts_after": {
+              "no_corridor": 6
+            },
+            "searches_before": 0,
+            "searches_after": 1
+          }
+        ],
+        "requirement_call_namespaces": {
+          "actual_ordinary_relief": 2,
+          "observer_calculation": 18
+        },
+        "original_request_events": [
+          {
+            "kind": "military_request_opened",
+            "episode": "219:2",
+            "army": 219,
+            "owner": "liu_zhang",
+            "tick": 522,
+            "required": 373,
+            "deadline": 527,
+            "sequence": 70489,
+            "commit": 53
+          },
+          {
+            "kind": "military_request_closed",
+            "episode": "219:2",
+            "army": 219,
+            "owner": "liu_zhang",
+            "tick": 530,
+            "status": "failed",
+            "unmet": 373,
+            "sequence": 71086,
+            "commit": 53
+          }
+        ],
+        "original_open": {
+          "kind": "military_request_opened",
+          "episode": "219:2",
+          "army": 219,
+          "owner": "liu_zhang",
+          "tick": 522,
+          "required": 373,
+          "deadline": 527,
+          "sequence": 70489,
+          "commit": 53
+        },
+        "original_close": {
+          "kind": "military_request_closed",
+          "episode": "219:2",
+          "army": 219,
+          "owner": "liu_zhang",
+          "tick": 530,
+          "status": "failed",
+          "unmet": 373,
+          "sequence": 71086,
+          "commit": 53
+        },
+        "full_previous_refill": {
+          "tick": 517,
+          "commit": 52,
+          "node": "xiangyang",
+          "legacy_sequence": 69559,
+          "debit_sequence": 69558,
+          "quote_sequence": 4969,
+          "wanted": 2777,
+          "allowed": 2777,
+          "received": 2777,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 18643,
+          "warehouse_after": 15866,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 1375000,
+          "scaled_divisor": 5000000,
+          "units": 10100,
+          "work": 3220000,
+          "route_days": 5,
+          "budget_span": 11,
+          "credit_before": 2518800,
+          "bag_before": 0
+        },
+        "after_refill_required": 2984,
+        "after_refill_paid": 2777,
+        "after_refill_missing": 207,
+        "after_refill_losses": 199,
+        "actual_units_days": 12,
+        "actual_weight": 1478097,
+        "original_refill_forecast": {
+          "sequence": 4965,
+          "days": 11,
+          "weight": 1375000,
+          "start_work": 3220000,
+          "stop_work": 10304000
+        },
+        "departure_window_closes_before_next_ai": true,
+        "next_journey_return": null,
+        "next_journey_refill": null,
+        "weather_execution": [
+          {
+            "tick": 517,
+            "capture": 4962,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 517,
+            "capture": 4964,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 517,
+            "capture": 4972,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 518,
+            "capture": 5012,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 519,
+            "capture": 5052,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 520,
+            "capture": 5092,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 521,
+            "capture": 5343,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 522,
+            "capture": 5364,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 523,
+            "capture": 5385,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 524,
+            "capture": 5406,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 525,
+            "capture": 5427,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 526,
+            "capture": 5448,
+            "mode": "plain",
+            "region": "huai_north_jing",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 526,
+            "capture": 5450,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 1,
+            "snow": 0,
+            "speed": 560,
+            "ration": 130000
+          },
+          {
+            "tick": 527,
+            "capture": 5469,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          },
+          {
+            "tick": 528,
+            "capture": 5488,
+            "mode": "plain",
+            "region": "central_plains",
+            "road": 0,
+            "snow": 0,
+            "speed": 644,
+            "ration": 125000
+          }
+        ]
+      },
+      "B": {
+        "refill": {
+          "tick": 620,
+          "commit": 62,
+          "node": "danyang",
+          "legacy_sequence": 84343,
+          "debit_sequence": 84342,
+          "quote_sequence": 7608,
+          "wanted": 1828,
+          "allowed": 1828,
+          "received": 1828,
+          "own_booking": 0,
+          "other_booking": 0,
+          "warehouse_before": 1992,
+          "warehouse_after": 164,
+          "city_meals_protected": false,
+          "booking_service_active": false,
+          "effective_leg_weight": 905000,
+          "scaled_divisor": 5000000,
+          "units": 10100,
+          "work": 5796000,
+          "route_days": 9,
+          "budget_span": 8,
+          "credit_before": 2500000,
+          "bag_before": 0
+        },
+        "actual_city_meal": {
+          "kind": "city_meal_settled",
+          "event_turn": 62,
+          "event_year": 210,
+          "event_month": 6,
+          "event_day": 21,
+          "owner": "wei",
+          "city": "danyang",
+          "settlement_tick": 620,
+          "population": 35600,
+          "active_garrison": 8901,
+          "reserve_troops": 0,
+          "resident_due": 285,
+          "garrison_due": 534,
+          "required_grain": 819,
+          "paid_grain": 164,
+          "missing_grain": 655,
+          "grain_before_settlement": 164,
+          "grain_after_settlement": 0,
+          "sequence": 84410,
+          "commit": 62
+        },
+        "city_known_inputs": {
+          "command": 62,
+          "ledger_cursor": 84408,
+          "event": "before_city_meal",
+          "call": 987,
+          "site": "city_economy.settle_turn_grain",
+          "source_file": "city_economy.py",
+          "line": 283,
+          "stack": [
+            "v231_observe.CampaignObservation.attach.<locals>.city_meal",
+            "campaign.Campaign._complete_turn",
+            "strategic_ai.run",
+            "campaign_expansion.ExpandedCampaign._expanded_ai",
+            "campaign.Campaign._ai",
+            "campaign.Campaign._observe_turn",
+            "campaign.Campaign.command",
+            "v305_observe.Recorder.command",
+            "v3055_replay.run.<locals>.<lambda>"
+          ],
+          "phase": "ai",
+          "calendar": [
+            210,
+            6,
+            21
+          ],
+          "turn": 62,
+          "city": {
+            "id": "danyang",
+            "owner": "wei",
+            "roster": {
+              "city_id": "danyang",
+              "officer_ids": [
+                813,
+                789,
+                535,
+                851,
+                600,
+                488
+              ],
+              "rules": {
+                "city_officer_capacity": 99,
+                "battle_officers_per_side": 10,
+                "runtime_capacity": 1200
+              }
+            },
+            "gold": 1839,
+            "grain": 164,
+            "reserves": 0,
+            "action_used": false
+          },
+          "tick": 620,
+          "garrison": 1603,
+          "active": 8901,
+          "population": 35600,
+          "residents": 855,
+          "installment": 2,
+          "required": 819,
+          "paid": 5977,
+          "missing": 0,
+          "sequence": 7619,
+          "arm": "B2"
+        },
+        "city_at_refill": {
+          "id": "danyang",
+          "owner": "wei",
+          "roster": {
+            "city_id": "danyang",
+            "officer_ids": [
+              813,
+              789,
+              535,
+              851,
+              600,
+              488
+            ],
+            "rules": {
+              "city_officer_capacity": 99,
+              "battle_officers_per_side": 10,
+              "runtime_capacity": 1200
+            }
+          },
+          "gold": 1839,
+          "grain": 1992,
+          "reserves": 0,
+          "action_used": false,
+          "development": {
+            "owner": "wei",
+            "land": 290,
+            "industry": 228,
+            "population": 35600,
+            "governance": 75,
+            "baseline": {
+              "land": 308,
+              "industry": 242,
+              "population": 35600,
+              "governance": 75
+            },
+            "cooldown": 0
+          }
+        },
+        "owner_policy": "no_transit_protection",
+        "protection_was_called": false,
+        "city_duty": 819
+      },
+      "A": "see B1 active target; independent B2 evidence retained"
+    }
+  }
+}

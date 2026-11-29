@@ -1,0 +1,59 @@
+{
+  "head": "179413927553ff50e8d2e0d30ee6fc099066dae8",
+  "source_and_browser_required": true,
+  "all_success_control_passed": true,
+  "cases": {
+    "missing_fixture": {
+      "exit_code": 1,
+      "gate_refused": "Required job source-and-browser did not succeed: failure",
+      "excerpt": [
+        "                        ~~~~~~~~~~~~~~~~~~^^",
+        "  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_abc.py\", line 625, in read_bytes",
+        "    with self.open(mode='rb') as f:",
+        "         ~~~~~~~~~^^^^^^^^^^^",
+        "  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py\", line 537, in open",
+        "    return io.open(self, mode, buffering, encoding, errors, newline)",
+        "           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "FileNotFoundError: [Errno 2] No such file or directory: '/private<isolated-copy>/fixtures/v3054-chibi-return-slices.json'"
+      ]
+    },
+    "import_error": {
+      "exit_code": 1,
+      "gate_refused": "Required job source-and-browser did not succeed: failure",
+      "excerpt": [
+        "Traceback (most recent call last):",
+        "  File \"<isolated-copy>/run_v3055_evidence_tests.py\", line 6, in <module>",
+        "    from test_v3055_evidence import DecisionEvidenceTests",
+        "  File \"/private<isolated-copy>/test_v3055_evidence.py\", line 1, in <module>",
+        "    import nonexistent_transport_evidence_module",
+        "ModuleNotFoundError: No module named 'nonexistent_transport_evidence_module'"
+      ]
+    },
+    "missing_registered_test": {
+      "exit_code": 1,
+      "gate_refused": "Required job source-and-browser did not succeed: failure",
+      "excerpt": [
+        "DecisionEvidenceTests: expected ['test_actual_refill_with_protection_off_and_later_nonzero_city_meal', 'test_capture_snapshot_survives_same_command_resource_changes', 'test_observer_request_is_not_an_ai_plan_or_road_offer', 'test_original_record_receipts_detect_serialization_or_order_mismatch', 'test_real_failed_transaction_rolls_back_buffer_and_call_counts', 'test_road_target_can_hit_same_condition_twice'], discovered ['test_actual_refill_with_protection_off_and_later_nonzero_city_meal', 'test_capture_snapshot_survives_same_command_resource_changes', 'test_observer_request_is_not_an_ai_plan_or_road_offer', 'test_original_record_receipts_detect_serialization_or_order_mismatch', 'test_real_failed_transaction_rolls_back_buffer_and_call_counts']"
+      ]
+    },
+    "assertion_failure": {
+      "exit_code": 1,
+      "gate_refused": "Required job source-and-browser did not succeed: failure",
+      "excerpt": [
+        "Traceback (most recent call last):",
+        "  File \"/private<isolated-copy>/test_v3055_evidence.py\", line 35, in test_original_record_receipts_detect_serialization_or_order_mismatch",
+        "    self.assertEqual(proof[-1],5)",
+        "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+        "AssertionError: 4 != 5",
+        "----------------------------------------------------------------------",
+        "Ran 13 tests in 1.968s",
+        "FAILED (failures=1)"
+      ]
+    },
+    "abnormal_exit": {
+      "exit_code": 17,
+      "gate_refused": "Required job source-and-browser did not succeed: failure",
+      "excerpt": []
+    }
+  }
+}

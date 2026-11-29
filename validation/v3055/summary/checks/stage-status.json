@@ -1,0 +1,150 @@
+{
+  "schema": "tk2-v3055-stage-status-v1",
+  "head": "179413927553ff50e8d2e0d30ee6fc099066dae8",
+  "historical_decision_capture": {
+    "A": {
+      "status": "passed",
+      "matched_executed_convoy": 42,
+      "sole_complete_ranked_quote": true,
+      "forecast_horizon_turns": 9
+    },
+    "B": {
+      "status": "passed",
+      "withdrawal": 1828,
+      "city_meal_due": 819,
+      "city_meal_unpaid": 655,
+      "transit_protection_active": false
+    },
+    "C": {
+      "status": "passed",
+      "matched_marches": [
+        190,
+        219
+      ],
+      "weather_and_daily_meal_mismatch": true,
+      "existing_executable_ordinary_or_road_offer_confirmed": false,
+      "post_close_190_normal_return_need_is_distinct": true
+    }
+  },
+  "purity": {
+    "status": "passed",
+    "successful_full_replays": 4,
+    "completed_commands": 288,
+    "completed_turns": 288,
+    "retry_commands_that_executed": 72,
+    "new_records": 20868,
+    "ordered_original_state_rng_and_events": true,
+    "failed_transaction_rollback": "passed",
+    "old_rule_semantics": "reused; same production trees",
+    "distinct_ordinary_compact_boundaries": 6,
+    "actual_boundary_reload_operations": 24
+  },
+  "offline_cross_checks": {
+    "status": "passed",
+    "verified_unit_meals": 364,
+    "timeline_rows": 327,
+    "road_opportunities": 1629,
+    "road_searches": 299,
+    "road_condition_evaluations": 1631
+  },
+  "behavior_trials": {
+    "status": "not_run",
+    "done": 0,
+    "prototypes": 0,
+    "frozen_candidates": 0,
+    "reason": "No existing qualified missed offer, failed dispatch, or legal alternate decision proved in the frozen windows."
+  },
+  "technical": {
+    "local": "passed",
+    "focused_tests": 13,
+    "failed_step_propagation": 5,
+    "full_ci": "passed",
+    "publish": false,
+    "run": 46262339056,
+    "mode": "full",
+    "attempt": 1,
+    "job_counts": {
+      "success": 33,
+      "skipped": 2
+    },
+    "verified_artifact_id": 15310936468,
+    "browser_cases": {
+      "desktop-chromium": 58,
+      "touch-chromium": 58
+    },
+    "browser_earlier_failed_attempts": 0,
+    "actual_rule_tests": {
+      "rust": {
+        "reported": 2017,
+        "executed": 2017,
+        "passed": 2017,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python": {
+        "reported": 2017,
+        "executed": 2016,
+        "passed": 2016,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "offline_ci_cases": [
+      "test_v3054_journeys.JourneyEvidenceTests.test_actual_multi_withdrawals_and_city_defender_with_no_own_entrance",
+      "test_v3054_journeys.JourneyEvidenceTests.test_cycle_is_detected_and_signature_ambiguity_has_no_fallback",
+      "test_v3054_journeys.JourneyEvidenceTests.test_duplicates_and_invalid_explicit_reference_fail",
+      "test_v3054_journeys.JourneyEvidenceTests.test_genuine_inheritance_chain_policy_preserves_explicit_journey_order",
+      "test_v3054_journeys.JourneyEvidenceTests.test_missing_real_predecessor_and_missing_settlement_have_distinct_reasons",
+      "test_v3054_journeys.JourneyEvidenceTests.test_real_delayed_battle_settlement_and_no_field_shortage",
+      "test_v3054_journeys.JourneyEvidenceTests.test_wrong_scope_commit_tick_and_conflicting_actor_fail",
+      "test_v3055_evidence.DecisionEvidenceTests.test_actual_refill_with_protection_off_and_later_nonzero_city_meal",
+      "test_v3055_evidence.DecisionEvidenceTests.test_capture_snapshot_survives_same_command_resource_changes",
+      "test_v3055_evidence.DecisionEvidenceTests.test_observer_request_is_not_an_ai_plan_or_road_offer",
+      "test_v3055_evidence.DecisionEvidenceTests.test_original_record_receipts_detect_serialization_or_order_mismatch",
+      "test_v3055_evidence.DecisionEvidenceTests.test_real_failed_transaction_rolls_back_buffer_and_call_counts",
+      "test_v3055_evidence.DecisionEvidenceTests.test_road_target_can_hit_same_condition_twice"
+    ],
+    "node_scripts": 66,
+    "native_tests": 16,
+    "wasm_reference_vectors": 24689,
+    "pyodide": "314.0.7",
+    "parity_seeds": [
+      3,
+      2026
+    ],
+    "parity_per_seed_turn_count": 144
+  },
+  "performance": {
+    "offline_recompute": "passed",
+    "actual_recorders_on_off": "measured",
+    "new_game_probe": "not_applicable"
+  },
+  "economy": {
+    "status": "reused",
+    "prior_3053_economic_admission": "failed",
+    "original_games": 45,
+    "original_turns": 3240,
+    "new_games": 0,
+    "new_commands": 0,
+    "new_turns": 0,
+    "prior_alarm_rows_multibaseline": 38
+  },
+  "natural_road": {
+    "status": "reused",
+    "original_episodes": 27,
+    "original_required": 29194,
+    "matured_within_window": 24,
+    "actual_orders": 0,
+    "actual_handoffs": 0
+  },
+  "long_term_and_holdouts": {
+    "status": "not_run",
+    "scopes": [
+      "five years",
+      "twenty years",
+      2047,
+      2048
+    ]
+  },
+  "boundary": "Observed weather-dependent budget gaps and genuine clock/candidate constraints support no claim about a modified long-term strategy."
+}

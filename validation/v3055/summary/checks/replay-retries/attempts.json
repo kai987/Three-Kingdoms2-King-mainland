@@ -1,0 +1,32 @@
+[
+  {
+    "attempt": "registry-patch-order",
+    "arm": "B1",
+    "executed_commands": 0,
+    "certified_commands": 0,
+    "cause": "Spec registration initially inspected legacy monkeypatch wrappers instead of actual code objects. Register specs before installing the legacy recorder."
+  },
+  {
+    "attempt": "byte-only-key-order",
+    "arm": "B1",
+    "executed_commands": 71,
+    "certified_commands": 70,
+    "cause": "At commit 71 sequence 96713 a convoy event had identical values and key/list content in a different serialized mapping-key order. Kept exact event-order and value comparisons and separately preserved raw archive bytes.",
+    "capture_file": "B1-partial-to-command70.jsonl.gz",
+    "sha256": "4f19554cf1881c99d9e5fdf1913a84ae7d0573b01551fcfb198536eab34bd839"
+  },
+  {
+    "attempt": "missing-archive-argument",
+    "arm": "B1",
+    "executed_commands": 0,
+    "certified_commands": 0,
+    "cause": "A local shell argument pointed to /validation before loading any campaign; corrected to the intended immutable archive."
+  },
+  {
+    "attempt": "process-hash-order",
+    "arm": "B1",
+    "executed_commands": 1,
+    "certified_commands": 0,
+    "cause": "An uncontrolled process order did not reproduce the original inter-account posting at sequence 68. Stopped exact validation. Fixed the independent replay environment to PYTHONHASHSEED=0. No event reordering was applied."
+  }
+]
