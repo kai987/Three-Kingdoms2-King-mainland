@@ -26,6 +26,7 @@ from v305_verify import check, read_json, sha
 PROTOCOL = TOOL_ROOT/'docs/army-ration-budget-v306/protocol.json'
 TOOL_ID = 4
 CORE = 'build/march-core/libmarch_core.dylib'
+ADVANCE_CODE = march_supply.advance_unit.__code__
 
 
 def canonical(row):
@@ -106,7 +107,7 @@ class Probe:
         d = frame.f_locals
         parent = frame.f_back
         row = None
-        if name == 'daily_ration' and parent.f_code is march_supply.advance_unit.__code__:
+        if name == 'daily_ration' and parent.f_code is ADVANCE_CODE:
             motion = parent.f_locals
             unit = motion['unit']
             supply = d['supply']
@@ -166,6 +167,8 @@ def run(plan, protocol, archive, case, output, active):
     manifest = dict(status='failed', case=case, enabled=active, protocol=protocol, runtime=runtime(),
                     run_hours_limit=plan['run_hours_limit'], prefix={}, commands=[])
     attempt = None
+    started = monotonic()
+    limit = plan['run_hours_limit'][case['family']+'_per_arm'] * 3600
     try:
         with strategy(case['strategy']), ExitStack() as stack:
             original, inputs = check_input(plan, archive, case, output, stack)
@@ -226,6 +229,7 @@ def run(plan, protocol, archive, case, output, active):
                 return actual
 
             for number in range(1, case['end']+1):
+                check(monotonic()-started <= limit, 'Frozen per-arm running time exceeded')
                 if number==start+1 and start:
                     boundary = check_boundary(game, case['id'], output, start)
                     manifest['prefix'] = dict(boundary=boundary, events=comparison.events,
@@ -251,7 +255,7 @@ def run(plan, protocol, archive, case, output, active):
                 check(game.to_dict()==open_game(case['scenario'],original/'terminal.save.json.gz').to_dict(),
                       'Historical terminal save differs')
             manifest.update(first_world=first_world,first_rng=first_rng,complete=attempt.completed,
-                            original_events=comparison.events if comparison else 0,
+                            original_events=comparison.events if comparison else 0, duration=monotonic()-started,
                             final=check_boundary(game,case['id'],None,case['end']),
                             surviving_factions=sorted({city.owner for city in game.state.cities.values()}-{'neutral'}))
             save(game,output/'terminal.save.json.gz')

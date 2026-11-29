@@ -36,7 +36,7 @@
     "source/remake/travel.py": "be0e7ce41bcbf8b16274ea07a65414ffcc38fa84b80ebfc08e02cc215b9d746b",
     "source/remake/winter_forecast.py": "abc3c0f2e9c75954039cff8964deed592b3b6934ae6f5acebd5825703a033b4d",
     "tools/economy-balance/observer_v212.py": "f1dcee42d97b28674b2f35972e6359bacaa036e300515a73f80fc6f7587a9c26",
-    "tools/economy-balance/v306_run.py": "4f6508fd6d47ac6d1ab9256d62ea89d127ccb605e30a6cbd21564cf9d3f17f88"
+    "tools/economy-balance/v306_run.py": "3aa41d8d69b66b062de7e83e8c933279a003a663ad33aab35edd626a43be9e58"
   },
   "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
   "environment": {
@@ -280,5 +280,9 @@
     "effects_are_frozen": true,
     "full_economy_admission": "not_evaluated_in_this_round",
     "publish": false
+  },
+  "evidence_tool_repair": {
+    "prior_commit": "8b51709d5285bb6117d7b919d25a7051179012d5",
+    "reason": "The recorder wraps advance_unit. Compare against the underlying function code to capture real meal frames. Prior legacy histories were complete; their new daily evidence was incomplete. Replay both arms from trusted origins. Frozen gameplay and gates unchanged."
   }
 }
