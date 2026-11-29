@@ -4,6 +4,8 @@ import unittest
 
 from test_v3054_journeys import JourneyEvidenceTests
 from test_v3055_evidence import DecisionEvidenceTests
+from test_v3056_observation import ObservationEvidenceTests
+from test_v3056_quotes import QuoteEvidenceTests
 
 
 EXPECTED = {
@@ -23,6 +25,17 @@ EXPECTED = {
         'test_original_record_receipts_detect_serialization_or_order_mismatch',
         'test_real_failed_transaction_rolls_back_buffer_and_call_counts',
         'test_road_target_can_hit_same_condition_twice',
+    },
+    ObservationEvidenceTests: {
+        'test_existing_episode_mutation_can_only_recover_from_clean_prefix',
+        'test_new_request_rejection_invalidates_complete_composition',
+        'test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit',
+        'test_real_hook_lifetime_on_success_and_failure',
+    },
+    QuoteEvidenceTests: {
+        'test_both_observed_arms_reconcile_route_and_food',
+        'test_incomplete_attempt_cannot_be_used_as_success',
+        'test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail',
     },
 }
 
