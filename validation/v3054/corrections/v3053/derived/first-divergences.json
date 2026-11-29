@@ -1,0 +1,4117 @@
+[
+  {
+    "comparison": "B0 to V3052",
+    "first_changed_postings": {
+      "13:xiapi:gold": {
+        "matching_prefix": 2,
+        "before": [
+          null,
+          null
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 1145,
+            "balance_after": 2075,
+            "delta": 930,
+            "category": "convoy_receipt",
+            "event_turn": 14
+          },
+          [
+            13,
+            17371
+          ]
+        ]
+      },
+      "13:xiapi:grain": {
+        "matching_prefix": 3,
+        "before": [
+          null,
+          null
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 50695,
+            "balance_after": 55777,
+            "delta": 5082,
+            "category": "convoy_receipt",
+            "event_turn": 14
+          },
+          [
+            13,
+            17372
+          ]
+        ]
+      }
+    },
+    "first_field_tick": {
+      "meal_days": {
+        "tick": 141,
+        "prior": 9,
+        "later": 10
+      },
+      "required": {
+        "tick": 131,
+        "prior": 1012,
+        "later": 1045
+      },
+      "paid": {
+        "tick": 131,
+        "prior": 1012,
+        "later": 1045
+      },
+      "missing": {
+        "tick": 229,
+        "prior": 0,
+        "later": 19
+      },
+      "hunger_days": {
+        "tick": 229,
+        "prior": 0,
+        "later": 1
+      },
+      "losses": {
+        "tick": 229,
+        "prior": 0,
+        "later": 19
+      },
+      "refill_requested": {
+        "tick": 203,
+        "prior": 2121,
+        "later": 0
+      },
+      "refill_received": {
+        "tick": 203,
+        "prior": 2121,
+        "later": 0
+      }
+    },
+    "first_activity": {
+      "ai_sortie": {
+        "matching_prefix": 33,
+        "before": [
+          {
+            "kind": "ai_sortie",
+            "turn": 15,
+            "owner": "wei",
+            "source": "guangling",
+            "target": "wujun"
+          },
+          [
+            15,
+            18289
+          ]
+        ],
+        "after": [
+          {
+            "kind": "ai_sortie",
+            "turn": 15,
+            "owner": "wei",
+            "source": "hefei",
+            "target": "lujiang"
+          },
+          [
+            15,
+            18262
+          ]
+        ]
+      },
+      "battle_settled": {
+        "matching_prefix": 31,
+        "before": [
+          {
+            "kind": "battle_settled",
+            "turn": 16,
+            "record": {
+              "id": 276,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 3,
+              "day": 1,
+              "turn": 16,
+              "person_ids": [
+                "san14-candidate-0446",
+                "san14-candidate-0176"
+              ],
+              "city_ids": [
+                "guangling",
+                "wujun"
+              ],
+              "factions": [
+                "wei",
+                "wu"
+              ],
+              "details": {
+                "battle_id": "battle-32",
+                "outcome": "defeat",
+                "lost": 10695,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 19879,
+                  "experience": 99,
+                  "participants": 3,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 7850,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "2845.0",
+                      "basis_points": 3128,
+                      "experience": 31,
+                      "effective_weight": "75.0",
+                      "officers": [
+                        {
+                          "id": 445,
+                          "eligible": true,
+                          "troops": 7850,
+                          "kills": 2845,
+                          "losses": 7850,
+                          "ordinary": 3842,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "7850.0",
+                            "2845.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5491.784773641443"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "31.0",
+                          "basis_points": 10000,
+                          "experience": 31
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 4,
+                      "losses": 2845,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "7850.0",
+                      "basis_points": 6872,
+                      "experience": 68,
+                      "effective_weight": "80.0",
+                      "officers": [
+                        {
+                          "id": 175,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        },
+                        {
+                          "id": 178,
+                          "eligible": true,
+                          "troops": 2029,
+                          "kills": 490,
+                          "losses": 2029,
+                          "ordinary": 1171,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "2029.0",
+                            "490.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1541.414610025479"
+                          ],
+                          "normalized": [
+                            "0.5",
+                            "0.1686757003907224",
+                            "0.062420382165605096",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "0.3504819288941588"
+                          ],
+                          "weighted": [
+                            "5.0",
+                            "1.6867570039072242",
+                            "2.4968152866242037",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5.257228933412382"
+                          ],
+                          "share": "0.1805100152992976",
+                          "exact": "12.274681040352238",
+                          "basis_points": 1805,
+                          "experience": 12
+                        },
+                        {
+                          "id": 372,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        },
+                        {
+                          "id": 685,
+                          "eligible": true,
+                          "troops": 10000,
+                          "kills": 7360,
+                          "losses": 816,
+                          "ordinary": 816,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "10000.0",
+                            "7360.0",
+                            "0.0",
+                            "0.0",
+                            "0.9184",
+                            "2856.57137141714"
+                          ],
+                          "normalized": [
+                            "0.5",
+                            "0.8313242996092776",
+                            "0.9375796178343949",
+                            "0.0",
+                            "0.0",
+                            "1.0",
+                            "0.6495180711058413"
+                          ],
+                          "weighted": [
+                            "5.0",
+                            "8.313242996092775",
+                            "37.503184713375795",
+                            "0.0",
+                            "0.0",
+                            "5.0",
+                            "9.742771066587618"
+                          ],
+                          "share": "0.8194899847007023",
+                          "exact": "55.72531895964776",
+                          "basis_points": 8195,
+                          "experience": 56
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-32",
+                  "status": "settled",
+                  "applied": {
+                    "445": 31,
+                    "178": 12,
+                    "685": 56
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            15,
+            19874
+          ]
+        ],
+        "after": [
+          {
+            "kind": "battle_settled",
+            "turn": 16,
+            "record": {
+              "id": 276,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 3,
+              "day": 1,
+              "turn": 16,
+              "person_ids": [
+                "san14-candidate-0016",
+                "san14-candidate-0586"
+              ],
+              "city_ids": [
+                "hefei",
+                "lujiang"
+              ],
+              "factions": [
+                "wei",
+                "wu"
+              ],
+              "details": {
+                "battle_id": "battle-32",
+                "outcome": "defeat",
+                "lost": 7959,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 16380,
+                  "experience": 82,
+                  "participants": 2,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 6591,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "1368.0",
+                      "basis_points": 2375,
+                      "experience": 19,
+                      "effective_weight": "75.0",
+                      "officers": [
+                        {
+                          "id": 15,
+                          "eligible": true,
+                          "troops": 6591,
+                          "kills": 1368,
+                          "losses": 6591,
+                          "ordinary": 4408,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "6591.0",
+                            "1368.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5390.095360937504"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "19.0",
+                          "basis_points": 10000,
+                          "experience": 19
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 1,
+                      "losses": 1368,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "6591.0",
+                      "basis_points": 7625,
+                      "experience": 63,
+                      "effective_weight": "80.0",
+                      "officers": [
+                        {
+                          "id": 585,
+                          "eligible": true,
+                          "troops": 9789,
+                          "kills": 6591,
+                          "losses": 1368,
+                          "ordinary": 1368,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "9789.0",
+                            "6591.0",
+                            "0.0",
+                            "0.0",
+                            "0.8602513024823781",
+                            "3659.419626115595"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "1.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "5.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "63.0",
+                          "basis_points": 10000,
+                          "experience": 63
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-32",
+                  "status": "settled",
+                  "applied": {
+                    "15": 19,
+                    "585": 63
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            15,
+            19807
+          ]
+        ]
+      },
+      "book_spend": {
+        "matching_prefix": 1528,
+        "before": [
+          {
+            "kind": "book_spend",
+            "turn": 15,
+            "city": "guangling",
+            "owner": "wei",
+            "action": "depart",
+            "ordinal": 2,
+            "amount": 1,
+            "before": 39,
+            "after": 38
+          },
+          [
+            15,
+            18286
+          ]
+        ],
+        "after": [
+          {
+            "kind": "book_spend",
+            "turn": 15,
+            "city": "hefei",
+            "owner": "wei",
+            "action": "depart",
+            "ordinal": 2,
+            "amount": 1,
+            "before": 39,
+            "after": 38
+          },
+          [
+            15,
+            18259
+          ]
+        ]
+      },
+      "city_meal_settled": {
+        "matching_prefix": 1735,
+        "before": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "qiao",
+            "settlement_tick": 140,
+            "population": 25600,
+            "active_garrison": 1050,
+            "reserve_troops": 0,
+            "resident_due": 154,
+            "garrison_due": 63,
+            "required_grain": 217,
+            "paid_grain": 217,
+            "missing_grain": 0,
+            "grain_before_settlement": 50314,
+            "grain_after_settlement": 50097
+          },
+          [
+            14,
+            18076
+          ]
+        ],
+        "after": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "qiao",
+            "settlement_tick": 140,
+            "population": 25600,
+            "active_garrison": 1050,
+            "reserve_troops": 0,
+            "resident_due": 154,
+            "garrison_due": 63,
+            "required_grain": 217,
+            "paid_grain": 217,
+            "missing_grain": 0,
+            "grain_before_settlement": 50666,
+            "grain_after_settlement": 50449
+          },
+          [
+            14,
+            18049
+          ]
+        ]
+      },
+      "convoy_reroute": {
+        "matching_prefix": 6,
+        "before": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 15,
+            "year": 209,
+            "month": 2,
+            "day": 21,
+            "id": 7,
+            "city": "badong",
+            "target": "yinping",
+            "reason": "escort_return",
+            "from_route": [
+              "baxi:yinping:land@1-2",
+              "guanghan:zitong:land@1-2",
+              "fuxian:bajun:river",
+              "bajun:fuling:river",
+              "fuling:badong:river"
+            ],
+            "route": [
+              "fuling:badong:river",
+              "bajun:fuling:river",
+              "fuxian:bajun:river",
+              "guanghan:zitong:land@1-2",
+              "baxi:yinping:land@1-2"
+            ],
+            "days": 71,
+            "total": 237,
+            "capacity": null
+          },
+          [
+            14,
+            18269
+          ]
+        ],
+        "after": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 13,
+            "year": 209,
+            "month": 2,
+            "day": 1,
+            "id": 2,
+            "city": "guangling",
+            "target": "xiapi",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guangling:xiapi:land",
+              "qiao:xiapi:land",
+              "chenliu:qiao:land",
+              "chenliu:henei:land",
+              "henan:henei:land"
+            ],
+            "route": [
+              "guangling:xiapi:land"
+            ],
+            "days": 11,
+            "total": 5782,
+            "capacity": null
+          },
+          [
+            12,
+            16204
+          ]
+        ]
+      },
+      "military_receipt": {
+        "matching_prefix": 96,
+        "before": [
+          {
+            "kind": "military_receipt",
+            "episode": "94:1",
+            "army": 94,
+            "owner": "wei",
+            "tick": 151,
+            "channel": "city",
+            "source": "xihe",
+            "actual": 364,
+            "credited": 364
+          },
+          [
+            16,
+            20618
+          ]
+        ],
+        "after": [
+          {
+            "kind": "military_receipt",
+            "episode": "96:1",
+            "army": 96,
+            "owner": "wei",
+            "tick": 151,
+            "channel": "city",
+            "source": "xihe",
+            "actual": 364,
+            "credited": 364
+          },
+          [
+            16,
+            20560
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "comparison": "V305 to V3052",
+    "first_changed_postings": {},
+    "first_field_tick": {},
+    "first_activity": {
+      "ai_sortie": null,
+      "battle_settled": null,
+      "book_spend": null,
+      "city_meal_settled": null,
+      "convoy_reroute": null,
+      "military_receipt": null
+    }
+  },
+  {
+    "comparison": "V3051 to V3052",
+    "first_changed_postings": {
+      "46:badong:gold": {
+        "matching_prefix": 9,
+        "before": [
+          null,
+          null
+        ],
+        "after": [
+          {
+            "owner": "liu_zhang",
+            "balance_before": 112,
+            "balance_after": 647,
+            "delta": 535,
+            "category": "convoy_receipt",
+            "event_turn": 47
+          },
+          [
+            46,
+            60040
+          ]
+        ]
+      },
+      "46:badong:grain": {
+        "matching_prefix": 11,
+        "before": [
+          {
+            "owner": "liu_zhang",
+            "balance_before": 23982,
+            "balance_after": 24732,
+            "delta": 750,
+            "category": "travel._arrivals",
+            "event_turn": 47
+          },
+          [
+            46,
+            59618
+          ]
+        ],
+        "after": [
+          {
+            "owner": "liu_zhang",
+            "balance_before": 23982,
+            "balance_after": 40988,
+            "delta": 17006,
+            "category": "convoy_receipt",
+            "event_turn": 47
+          },
+          [
+            46,
+            60041
+          ]
+        ]
+      }
+    },
+    "first_field_tick": {
+      "meal_days": {
+        "tick": 461,
+        "prior": 5,
+        "later": 6
+      },
+      "required": {
+        "tick": 461,
+        "prior": 634,
+        "later": 873
+      },
+      "paid": {
+        "tick": 461,
+        "prior": 634,
+        "later": 873
+      },
+      "missing": {
+        "tick": 524,
+        "prior": 201,
+        "later": 0
+      },
+      "hunger_days": {
+        "tick": 524,
+        "prior": 1,
+        "later": 0
+      },
+      "losses": {
+        "tick": 524,
+        "prior": 100,
+        "later": 0
+      },
+      "refill_requested": {
+        "tick": 497,
+        "prior": 217,
+        "later": 0
+      },
+      "refill_received": {
+        "tick": 497,
+        "prior": 217,
+        "later": 0
+      }
+    },
+    "first_activity": {
+      "ai_sortie": {
+        "matching_prefix": 75,
+        "before": [
+          {
+            "kind": "ai_sortie",
+            "turn": 49,
+            "owner": "liu_zhang",
+            "source": "yiling",
+            "target": "yidu"
+          },
+          [
+            49,
+            62386
+          ]
+        ],
+        "after": [
+          {
+            "kind": "ai_sortie",
+            "turn": 47,
+            "owner": "liu_zhang",
+            "source": "badong",
+            "target": "yidu"
+          },
+          [
+            47,
+            60117
+          ]
+        ]
+      },
+      "battle_settled": {
+        "matching_prefix": 70,
+        "before": [
+          {
+            "kind": "battle_settled",
+            "turn": 48,
+            "record": {
+              "id": 1000,
+              "kind": "battle_result",
+              "year": 210,
+              "month": 1,
+              "day": 21,
+              "turn": 48,
+              "person_ids": [
+                "san14-candidate-0597",
+                "san14-candidate-0082"
+              ],
+              "city_ids": [
+                "hanzhong",
+                "xincheng"
+              ],
+              "factions": [
+                "zhang_lu",
+                "wei"
+              ],
+              "details": {
+                "battle_id": "battle-71",
+                "outcome": "victory",
+                "lost": 10800,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 20000,
+                  "experience": 100,
+                  "participants": 2,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 800,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "10875.0",
+                      "basis_points": 8396,
+                      "experience": 84,
+                      "effective_weight": "90.0",
+                      "officers": [
+                        {
+                          "id": 596,
+                          "eligible": true,
+                          "troops": 10000,
+                          "kills": 10000,
+                          "losses": 800,
+                          "ordinary": 800,
+                          "duel_hp": 70,
+                          "received_hp": 7,
+                          "duel_ratio": "0.875",
+                          "received_ratio": "0.0875",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "10000.0",
+                            "10000.0",
+                            "0.875",
+                            "0.0",
+                            "0.92",
+                            "2915.92712474619"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "1.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "10.0",
+                            "0.0",
+                            "5.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "84.0",
+                          "basis_points": 10000,
+                          "experience": 84
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 2,
+                      "losses": 10000,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "887.5",
+                      "basis_points": 1604,
+                      "experience": 16,
+                      "effective_weight": "85.0",
+                      "officers": [
+                        {
+                          "id": 81,
+                          "eligible": true,
+                          "troops": 10000,
+                          "kills": 800,
+                          "losses": 10000,
+                          "ordinary": 4442,
+                          "duel_hp": 7,
+                          "received_hp": 70,
+                          "duel_ratio": "0.0875",
+                          "received_ratio": "0.875",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "10000.0",
+                            "800.0",
+                            "0.0875",
+                            "0.0",
+                            "0.0",
+                            "7539.833081180654"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "10.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "16.0",
+                          "basis_points": 10000,
+                          "experience": 16
+                        },
+                        {
+                          "id": 941,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-71",
+                  "status": "settled",
+                  "applied": {
+                    "596": 84,
+                    "81": 16
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            47,
+            60638
+          ]
+        ],
+        "after": [
+          {
+            "kind": "battle_settled",
+            "turn": 48,
+            "record": {
+              "id": 1001,
+              "kind": "battle_result",
+              "year": 210,
+              "month": 1,
+              "day": 21,
+              "turn": 48,
+              "person_ids": [
+                "san14-candidate-0597",
+                "san14-candidate-0082"
+              ],
+              "city_ids": [
+                "hanzhong",
+                "xincheng"
+              ],
+              "factions": [
+                "zhang_lu",
+                "wei"
+              ],
+              "details": {
+                "battle_id": "battle-71",
+                "outcome": "victory",
+                "lost": 10693,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 20000,
+                  "experience": 100,
+                  "participants": 2,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 693,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "5473.5",
+                      "basis_points": 7864,
+                      "experience": 79,
+                      "effective_weight": "90.0",
+                      "officers": [
+                        {
+                          "id": 596,
+                          "eligible": true,
+                          "troops": 10000,
+                          "kills": 4636,
+                          "losses": 693,
+                          "ordinary": 693,
+                          "duel_hp": 67,
+                          "received_hp": 17,
+                          "duel_ratio": "0.8375",
+                          "received_ratio": "0.2125",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "10000.0",
+                            "4636.0",
+                            "0.8375",
+                            "0.0",
+                            "0.9307",
+                            "2844.9893162176368"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "1.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "10.0",
+                            "0.0",
+                            "5.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "79.0",
+                          "basis_points": 10000,
+                          "experience": 79
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 2,
+                      "losses": 10000,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "905.5",
+                      "basis_points": 2136,
+                      "experience": 21,
+                      "effective_weight": "85.0",
+                      "officers": [
+                        {
+                          "id": 81,
+                          "eligible": true,
+                          "troops": 10000,
+                          "kills": 693,
+                          "losses": 10000,
+                          "ordinary": 4636,
+                          "duel_hp": 17,
+                          "received_hp": 67,
+                          "duel_ratio": "0.2125",
+                          "received_ratio": "0.8375",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "10000.0",
+                            "693.0",
+                            "0.2125",
+                            "0.0",
+                            "0.0",
+                            "7646.3178122196805"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "10.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "21.0",
+                          "basis_points": 10000,
+                          "experience": 21
+                        },
+                        {
+                          "id": 941,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-71",
+                  "status": "settled",
+                  "applied": {
+                    "596": 79,
+                    "81": 21
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            47,
+            61049
+          ]
+        ]
+      },
+      "book_spend": {
+        "matching_prefix": 4793,
+        "before": [
+          {
+            "kind": "book_spend",
+            "turn": 47,
+            "city": "zangke",
+            "owner": "liu_zhang",
+            "action": "diplomacy",
+            "ordinal": 3,
+            "amount": 1,
+            "before": 22,
+            "after": 21
+          },
+          [
+            47,
+            59639
+          ]
+        ],
+        "after": [
+          {
+            "kind": "book_spend",
+            "turn": 47,
+            "city": "tianshui",
+            "owner": "ma_teng",
+            "action": "diplomacy",
+            "ordinal": 1,
+            "amount": 1,
+            "before": 12,
+            "after": 11
+          },
+          [
+            47,
+            60076
+          ]
+        ]
+      },
+      "city_meal_settled": {
+        "matching_prefix": 6184,
+        "before": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 47,
+            "event_year": 210,
+            "event_month": 1,
+            "event_day": 21,
+            "owner": "wu_ju",
+            "city": "jiaozhi",
+            "settlement_tick": 470,
+            "population": 52200,
+            "active_garrison": 2702,
+            "reserve_troops": 0,
+            "resident_due": 313,
+            "garrison_due": 163,
+            "required_grain": 476,
+            "paid_grain": 476,
+            "missing_grain": 0,
+            "grain_before_settlement": 89232,
+            "grain_after_settlement": 88756
+          },
+          [
+            47,
+            60386
+          ]
+        ],
+        "after": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 47,
+            "event_year": 210,
+            "event_month": 1,
+            "event_day": 21,
+            "owner": "wu_ju",
+            "city": "jiaozhi",
+            "settlement_tick": 470,
+            "population": 52200,
+            "active_garrison": 12404,
+            "reserve_troops": 120,
+            "resident_due": 313,
+            "garrison_due": 748,
+            "required_grain": 1061,
+            "paid_grain": 1061,
+            "missing_grain": 0,
+            "grain_before_settlement": 89766,
+            "grain_after_settlement": 88705
+          },
+          [
+            47,
+            60794
+          ]
+        ]
+      },
+      "convoy_reroute": {
+        "matching_prefix": 34,
+        "before": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 47,
+            "year": 210,
+            "month": 1,
+            "day": 11,
+            "id": 34,
+            "city": "badong",
+            "target": "shujun",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guanghan:shujun:land",
+              "guanghan:zitong:land@0-1",
+              "fuxian:bajun:river",
+              "bajun:fuling:river",
+              "fuling:badong:river",
+              "badong:yidu:river",
+              "yiling:yidu:river"
+            ],
+            "route": [
+              "fuling:badong:river",
+              "bajun:fuling:river",
+              "fuxian:bajun:river",
+              "guanghan:zitong:land@0-1",
+              "guanghan:shujun:land"
+            ],
+            "days": 56,
+            "total": 39224,
+            "capacity": null
+          },
+          [
+            46,
+            59612
+          ]
+        ],
+        "after": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 49,
+            "year": 210,
+            "month": 2,
+            "day": 1,
+            "id": 38,
+            "city": "yiling",
+            "target": "badong",
+            "reason": "escort_return",
+            "from_route": [
+              "badong:nanjun:river",
+              "yiling:nanjun:land"
+            ],
+            "route": [
+              "yiling:yidu:river",
+              "badong:yidu:river"
+            ],
+            "days": 16,
+            "total": 58,
+            "capacity": null
+          },
+          [
+            48,
+            62515
+          ]
+        ]
+      },
+      "military_receipt": {
+        "matching_prefix": 163,
+        "before": [
+          {
+            "kind": "military_receipt",
+            "episode": "186:1",
+            "army": 186,
+            "owner": "liu_zhang",
+            "tick": 497,
+            "channel": "city",
+            "source": "shujun",
+            "actual": 217,
+            "credited": 217
+          },
+          [
+            50,
+            63870
+          ]
+        ],
+        "after": [
+          {
+            "kind": "military_receipt",
+            "episode": "185:1",
+            "army": 185,
+            "owner": "liu_zhang",
+            "tick": 507,
+            "channel": "city",
+            "source": "shujun",
+            "actual": 217,
+            "credited": 217
+          },
+          [
+            51,
+            64918
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "comparison": "B0 to V3053-B1",
+    "first_changed_postings": {
+      "14:pengcheng:gold": {
+        "matching_prefix": 0,
+        "before": [
+          null,
+          null
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 679,
+            "balance_after": 1609,
+            "delta": 930,
+            "category": "convoy_receipt",
+            "event_turn": 15
+          },
+          [
+            14,
+            18251
+          ]
+        ]
+      },
+      "14:pengcheng:grain": {
+        "matching_prefix": 1,
+        "before": [
+          null,
+          null
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 23215,
+            "balance_after": 28030,
+            "delta": 4815,
+            "category": "convoy_receipt",
+            "event_turn": 15
+          },
+          [
+            14,
+            18252
+          ]
+        ]
+      },
+      "14:qiao:grain": {
+        "matching_prefix": 2,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 50666,
+            "balance_after": 50314,
+            "delta": -352,
+            "category": "march_supply.advance_unit",
+            "event_turn": 14
+          },
+          [
+            14,
+            17965
+          ]
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 50666,
+            "balance_after": 50449,
+            "delta": -217,
+            "category": "city_consumption",
+            "event_turn": 14
+          },
+          [
+            14,
+            18062
+          ]
+        ]
+      },
+      "14:xiapi:grain": {
+        "matching_prefix": 3,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 44489,
+            "balance_after": 44243,
+            "delta": -246,
+            "category": "march_supply.advance_unit",
+            "event_turn": 14
+          },
+          [
+            14,
+            17814
+          ]
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 44489,
+            "balance_after": 44277,
+            "delta": -212,
+            "category": "city_consumption",
+            "event_turn": 14
+          },
+          [
+            14,
+            18064
+          ]
+        ]
+      }
+    },
+    "first_field_tick": {
+      "meal_days": {
+        "tick": 234,
+        "prior": 7,
+        "later": 9
+      },
+      "required": {
+        "tick": 231,
+        "prior": 1220,
+        "later": 1502
+      },
+      "paid": {
+        "tick": 231,
+        "prior": 1220,
+        "later": 1502
+      },
+      "missing": {
+        "tick": 259,
+        "prior": 256,
+        "later": 227
+      },
+      "hunger_days": {
+        "tick": 259,
+        "prior": 2,
+        "later": 1
+      },
+      "losses": {
+        "tick": 259,
+        "prior": 118,
+        "later": 90
+      },
+      "refill_requested": {
+        "tick": 244,
+        "prior": 1262,
+        "later": 0
+      },
+      "refill_received": {
+        "tick": 244,
+        "prior": 1262,
+        "later": 0
+      }
+    },
+    "first_activity": {
+      "ai_sortie": {
+        "matching_prefix": 51,
+        "before": [
+          {
+            "kind": "ai_sortie",
+            "turn": 24,
+            "owner": "liu_zhang",
+            "source": "nanjun",
+            "target": "jiangxia"
+          },
+          [
+            24,
+            29923
+          ]
+        ],
+        "after": [
+          {
+            "kind": "ai_sortie",
+            "turn": 24,
+            "owner": "wei",
+            "source": "lujiang",
+            "target": "danyang"
+          },
+          [
+            24,
+            29870
+          ]
+        ]
+      },
+      "battle_settled": {
+        "matching_prefix": 45,
+        "before": [
+          {
+            "kind": "battle_settled",
+            "turn": 23,
+            "record": {
+              "id": 430,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 5,
+              "day": 11,
+              "turn": 23,
+              "person_ids": [
+                "san14-candidate-0656",
+                "san14-candidate-0442"
+              ],
+              "city_ids": [
+                "yidu",
+                "yiling"
+              ],
+              "factions": [
+                "liu_zhang",
+                "wei"
+              ],
+              "details": {
+                "battle_id": "battle-46",
+                "outcome": "victory",
+                "lost": 0,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 0,
+                  "experience": 0,
+                  "participants": 0,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 655,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 441,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-46",
+                  "status": "settled",
+                  "applied": {}
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            22,
+            28970
+          ]
+        ],
+        "after": [
+          {
+            "kind": "battle_settled",
+            "turn": 23,
+            "record": {
+              "id": 431,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 5,
+              "day": 11,
+              "turn": 23,
+              "person_ids": [
+                "san14-candidate-0656",
+                "san14-candidate-0442"
+              ],
+              "city_ids": [
+                "yidu",
+                "yiling"
+              ],
+              "factions": [
+                "liu_zhang",
+                "wei"
+              ],
+              "details": {
+                "battle_id": "battle-46",
+                "outcome": "victory",
+                "lost": 0,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 0,
+                  "experience": 0,
+                  "participants": 0,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 655,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 441,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-46",
+                  "status": "settled",
+                  "applied": {}
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            22,
+            28893
+          ]
+        ]
+      },
+      "book_spend": {
+        "matching_prefix": 1702,
+        "before": [
+          {
+            "kind": "book_spend",
+            "turn": 16,
+            "city": "pingyuan",
+            "owner": "wei",
+            "action": "recruit",
+            "ordinal": 31,
+            "amount": 1,
+            "before": 10,
+            "after": 9
+          },
+          [
+            16,
+            20352
+          ]
+        ],
+        "after": [
+          {
+            "kind": "book_spend",
+            "turn": 16,
+            "city": "pengcheng",
+            "owner": "wei",
+            "action": "recruit",
+            "ordinal": 31,
+            "amount": 1,
+            "before": 10,
+            "after": 9
+          },
+          [
+            16,
+            20306
+          ]
+        ]
+      },
+      "city_meal_settled": {
+        "matching_prefix": 1735,
+        "before": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "qiao",
+            "settlement_tick": 140,
+            "population": 25600,
+            "active_garrison": 1050,
+            "reserve_troops": 0,
+            "resident_due": 154,
+            "garrison_due": 63,
+            "required_grain": 217,
+            "paid_grain": 217,
+            "missing_grain": 0,
+            "grain_before_settlement": 50314,
+            "grain_after_settlement": 50097
+          },
+          [
+            14,
+            18076
+          ]
+        ],
+        "after": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "qiao",
+            "settlement_tick": 140,
+            "population": 25600,
+            "active_garrison": 1050,
+            "reserve_troops": 0,
+            "resident_due": 154,
+            "garrison_due": 63,
+            "required_grain": 217,
+            "paid_grain": 217,
+            "missing_grain": 0,
+            "grain_before_settlement": 50666,
+            "grain_after_settlement": 50449
+          },
+          [
+            14,
+            18063
+          ]
+        ]
+      },
+      "convoy_reroute": {
+        "matching_prefix": 6,
+        "before": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 15,
+            "year": 209,
+            "month": 2,
+            "day": 21,
+            "id": 7,
+            "city": "badong",
+            "target": "yinping",
+            "reason": "escort_return",
+            "from_route": [
+              "baxi:yinping:land@1-2",
+              "guanghan:zitong:land@1-2",
+              "fuxian:bajun:river",
+              "bajun:fuling:river",
+              "fuling:badong:river"
+            ],
+            "route": [
+              "fuling:badong:river",
+              "bajun:fuling:river",
+              "fuxian:bajun:river",
+              "guanghan:zitong:land@1-2",
+              "baxi:yinping:land@1-2"
+            ],
+            "days": 71,
+            "total": 237,
+            "capacity": null
+          },
+          [
+            14,
+            18269
+          ]
+        ],
+        "after": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 13,
+            "year": 209,
+            "month": 2,
+            "day": 1,
+            "id": 2,
+            "city": "guangling",
+            "target": "pengcheng",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guangling:xiapi:land",
+              "qiao:xiapi:land",
+              "chenliu:qiao:land",
+              "chenliu:henei:land",
+              "henan:henei:land"
+            ],
+            "route": [
+              "guangling:xiapi:land",
+              "pengcheng:xiapi:land"
+            ],
+            "days": 16,
+            "total": 5782,
+            "capacity": null
+          },
+          [
+            12,
+            16204
+          ]
+        ]
+      },
+      "military_receipt": {
+        "matching_prefix": 147,
+        "before": [
+          {
+            "kind": "military_receipt",
+            "episode": "134:1",
+            "army": 134,
+            "owner": "wei",
+            "tick": 244,
+            "channel": "city",
+            "source": "henei",
+            "actual": 1262,
+            "credited": 1262
+          },
+          [
+            25,
+            32518
+          ]
+        ],
+        "after": [
+          {
+            "kind": "military_receipt",
+            "episode": "140:1",
+            "army": 140,
+            "owner": "liu_zhang",
+            "tick": 268,
+            "channel": "city",
+            "source": "fuxian",
+            "actual": 1748,
+            "credited": 1748
+          },
+          [
+            27,
+            34610
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "comparison": "B0 to V3053-B2",
+    "first_changed_postings": {
+      "14:pengcheng:gold": {
+        "matching_prefix": 0,
+        "before": [
+          null,
+          null
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 679,
+            "balance_after": 1609,
+            "delta": 930,
+            "category": "convoy_receipt",
+            "event_turn": 15
+          },
+          [
+            14,
+            18414
+          ]
+        ]
+      },
+      "14:pengcheng:grain": {
+        "matching_prefix": 1,
+        "before": [
+          null,
+          null
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 23215,
+            "balance_after": 28030,
+            "delta": 4815,
+            "category": "convoy_receipt",
+            "event_turn": 15
+          },
+          [
+            14,
+            18415
+          ]
+        ]
+      },
+      "14:qiao:grain": {
+        "matching_prefix": 2,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 50666,
+            "balance_after": 50314,
+            "delta": -352,
+            "category": "march_supply.advance_unit",
+            "event_turn": 14
+          },
+          [
+            14,
+            17965
+          ]
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 50666,
+            "balance_after": 50449,
+            "delta": -217,
+            "category": "city_consumption",
+            "event_turn": 14
+          },
+          [
+            14,
+            18225
+          ]
+        ]
+      },
+      "14:xiapi:grain": {
+        "matching_prefix": 3,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 44489,
+            "balance_after": 44243,
+            "delta": -246,
+            "category": "march_supply.advance_unit",
+            "event_turn": 14
+          },
+          [
+            14,
+            17814
+          ]
+        ],
+        "after": [
+          {
+            "owner": "wei",
+            "balance_before": 44489,
+            "balance_after": 44277,
+            "delta": -212,
+            "category": "city_consumption",
+            "event_turn": 14
+          },
+          [
+            14,
+            18227
+          ]
+        ]
+      }
+    },
+    "first_field_tick": {
+      "meal_days": {
+        "tick": 234,
+        "prior": 7,
+        "later": 9
+      },
+      "required": {
+        "tick": 231,
+        "prior": 1220,
+        "later": 1502
+      },
+      "paid": {
+        "tick": 231,
+        "prior": 1220,
+        "later": 1502
+      },
+      "missing": {
+        "tick": 259,
+        "prior": 256,
+        "later": 227
+      },
+      "hunger_days": {
+        "tick": 259,
+        "prior": 2,
+        "later": 1
+      },
+      "losses": {
+        "tick": 259,
+        "prior": 118,
+        "later": 90
+      },
+      "refill_requested": {
+        "tick": 244,
+        "prior": 1262,
+        "later": 0
+      },
+      "refill_received": {
+        "tick": 244,
+        "prior": 1262,
+        "later": 0
+      }
+    },
+    "first_activity": {
+      "ai_sortie": {
+        "matching_prefix": 51,
+        "before": [
+          {
+            "kind": "ai_sortie",
+            "turn": 24,
+            "owner": "liu_zhang",
+            "source": "nanjun",
+            "target": "jiangxia"
+          },
+          [
+            24,
+            29923
+          ]
+        ],
+        "after": [
+          {
+            "kind": "ai_sortie",
+            "turn": 24,
+            "owner": "wei",
+            "source": "lujiang",
+            "target": "danyang"
+          },
+          [
+            24,
+            30134
+          ]
+        ]
+      },
+      "battle_settled": {
+        "matching_prefix": 45,
+        "before": [
+          {
+            "kind": "battle_settled",
+            "turn": 23,
+            "record": {
+              "id": 430,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 5,
+              "day": 11,
+              "turn": 23,
+              "person_ids": [
+                "san14-candidate-0656",
+                "san14-candidate-0442"
+              ],
+              "city_ids": [
+                "yidu",
+                "yiling"
+              ],
+              "factions": [
+                "liu_zhang",
+                "wei"
+              ],
+              "details": {
+                "battle_id": "battle-46",
+                "outcome": "victory",
+                "lost": 0,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 0,
+                  "experience": 0,
+                  "participants": 0,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 655,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 441,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-46",
+                  "status": "settled",
+                  "applied": {}
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            22,
+            28970
+          ]
+        ],
+        "after": [
+          {
+            "kind": "battle_settled",
+            "turn": 23,
+            "record": {
+              "id": 431,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 5,
+              "day": 11,
+              "turn": 23,
+              "person_ids": [
+                "san14-candidate-0656",
+                "san14-candidate-0442"
+              ],
+              "city_ids": [
+                "yidu",
+                "yiling"
+              ],
+              "factions": [
+                "liu_zhang",
+                "wei"
+              ],
+              "details": {
+                "battle_id": "battle-46",
+                "outcome": "victory",
+                "lost": 0,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 0,
+                  "experience": 0,
+                  "participants": 0,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 655,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 1,
+                      "losses": 0,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "0.0",
+                      "basis_points": 0,
+                      "experience": 0,
+                      "effective_weight": 0,
+                      "officers": [
+                        {
+                          "id": 441,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-46",
+                  "status": "settled",
+                  "applied": {}
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            22,
+            29144
+          ]
+        ]
+      },
+      "book_spend": {
+        "matching_prefix": 1702,
+        "before": [
+          {
+            "kind": "book_spend",
+            "turn": 16,
+            "city": "pingyuan",
+            "owner": "wei",
+            "action": "recruit",
+            "ordinal": 31,
+            "amount": 1,
+            "before": 10,
+            "after": 9
+          },
+          [
+            16,
+            20352
+          ]
+        ],
+        "after": [
+          {
+            "kind": "book_spend",
+            "turn": 16,
+            "city": "pengcheng",
+            "owner": "wei",
+            "action": "recruit",
+            "ordinal": 31,
+            "amount": 1,
+            "before": 10,
+            "after": 9
+          },
+          [
+            16,
+            20482
+          ]
+        ]
+      },
+      "city_meal_settled": {
+        "matching_prefix": 1735,
+        "before": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "qiao",
+            "settlement_tick": 140,
+            "population": 25600,
+            "active_garrison": 1050,
+            "reserve_troops": 0,
+            "resident_due": 154,
+            "garrison_due": 63,
+            "required_grain": 217,
+            "paid_grain": 217,
+            "missing_grain": 0,
+            "grain_before_settlement": 50314,
+            "grain_after_settlement": 50097
+          },
+          [
+            14,
+            18076
+          ]
+        ],
+        "after": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "qiao",
+            "settlement_tick": 140,
+            "population": 25600,
+            "active_garrison": 1050,
+            "reserve_troops": 0,
+            "resident_due": 154,
+            "garrison_due": 63,
+            "required_grain": 217,
+            "paid_grain": 217,
+            "missing_grain": 0,
+            "grain_before_settlement": 50666,
+            "grain_after_settlement": 50449
+          },
+          [
+            14,
+            18226
+          ]
+        ]
+      },
+      "convoy_reroute": {
+        "matching_prefix": 6,
+        "before": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 15,
+            "year": 209,
+            "month": 2,
+            "day": 21,
+            "id": 7,
+            "city": "badong",
+            "target": "yinping",
+            "reason": "escort_return",
+            "from_route": [
+              "baxi:yinping:land@1-2",
+              "guanghan:zitong:land@1-2",
+              "fuxian:bajun:river",
+              "bajun:fuling:river",
+              "fuling:badong:river"
+            ],
+            "route": [
+              "fuling:badong:river",
+              "bajun:fuling:river",
+              "fuxian:bajun:river",
+              "guanghan:zitong:land@1-2",
+              "baxi:yinping:land@1-2"
+            ],
+            "days": 71,
+            "total": 237,
+            "capacity": null
+          },
+          [
+            14,
+            18269
+          ]
+        ],
+        "after": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 13,
+            "year": 209,
+            "month": 2,
+            "day": 1,
+            "id": 2,
+            "city": "guangling",
+            "target": "pengcheng",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guangling:xiapi:land",
+              "qiao:xiapi:land",
+              "chenliu:qiao:land",
+              "chenliu:henei:land",
+              "henan:henei:land"
+            ],
+            "route": [
+              "guangling:xiapi:land",
+              "pengcheng:xiapi:land"
+            ],
+            "days": 16,
+            "total": 5782,
+            "capacity": null
+          },
+          [
+            12,
+            16355
+          ]
+        ]
+      },
+      "military_receipt": {
+        "matching_prefix": 147,
+        "before": [
+          {
+            "kind": "military_receipt",
+            "episode": "134:1",
+            "army": 134,
+            "owner": "wei",
+            "tick": 244,
+            "channel": "city",
+            "source": "henei",
+            "actual": 1262,
+            "credited": 1262
+          },
+          [
+            25,
+            32518
+          ]
+        ],
+        "after": [
+          {
+            "kind": "military_receipt",
+            "episode": "140:1",
+            "army": 140,
+            "owner": "liu_zhang",
+            "tick": 268,
+            "channel": "city",
+            "source": "fuxian",
+            "actual": 1748,
+            "credited": 1748
+          },
+          [
+            27,
+            34888
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "comparison": "V3052 to V3053-B1",
+    "first_changed_postings": {
+      "13:xiapi:gold": {
+        "matching_prefix": 2,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 1145,
+            "balance_after": 2075,
+            "delta": 930,
+            "category": "convoy_receipt",
+            "event_turn": 14
+          },
+          [
+            13,
+            17371
+          ]
+        ],
+        "after": [
+          null,
+          null
+        ]
+      },
+      "13:xiapi:grain": {
+        "matching_prefix": 3,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 50695,
+            "balance_after": 55777,
+            "delta": 5082,
+            "category": "convoy_receipt",
+            "event_turn": 14
+          },
+          [
+            13,
+            17372
+          ]
+        ],
+        "after": [
+          null,
+          null
+        ]
+      }
+    },
+    "first_field_tick": {
+      "meal_days": {
+        "tick": 141,
+        "prior": 10,
+        "later": 9
+      },
+      "required": {
+        "tick": 131,
+        "prior": 1045,
+        "later": 1012
+      },
+      "paid": {
+        "tick": 131,
+        "prior": 1045,
+        "later": 1012
+      },
+      "missing": {
+        "tick": 229,
+        "prior": 19,
+        "later": 0
+      },
+      "hunger_days": {
+        "tick": 229,
+        "prior": 1,
+        "later": 0
+      },
+      "losses": {
+        "tick": 229,
+        "prior": 19,
+        "later": 0
+      },
+      "refill_requested": {
+        "tick": 203,
+        "prior": 0,
+        "later": 2121
+      },
+      "refill_received": {
+        "tick": 203,
+        "prior": 0,
+        "later": 2121
+      }
+    },
+    "first_activity": {
+      "ai_sortie": {
+        "matching_prefix": 33,
+        "before": [
+          {
+            "kind": "ai_sortie",
+            "turn": 15,
+            "owner": "wei",
+            "source": "hefei",
+            "target": "lujiang"
+          },
+          [
+            15,
+            18262
+          ]
+        ],
+        "after": [
+          {
+            "kind": "ai_sortie",
+            "turn": 15,
+            "owner": "wei",
+            "source": "guangling",
+            "target": "wujun"
+          },
+          [
+            15,
+            18281
+          ]
+        ]
+      },
+      "battle_settled": {
+        "matching_prefix": 31,
+        "before": [
+          {
+            "kind": "battle_settled",
+            "turn": 16,
+            "record": {
+              "id": 276,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 3,
+              "day": 1,
+              "turn": 16,
+              "person_ids": [
+                "san14-candidate-0016",
+                "san14-candidate-0586"
+              ],
+              "city_ids": [
+                "hefei",
+                "lujiang"
+              ],
+              "factions": [
+                "wei",
+                "wu"
+              ],
+              "details": {
+                "battle_id": "battle-32",
+                "outcome": "defeat",
+                "lost": 7959,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 16380,
+                  "experience": 82,
+                  "participants": 2,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 6591,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "1368.0",
+                      "basis_points": 2375,
+                      "experience": 19,
+                      "effective_weight": "75.0",
+                      "officers": [
+                        {
+                          "id": 15,
+                          "eligible": true,
+                          "troops": 6591,
+                          "kills": 1368,
+                          "losses": 6591,
+                          "ordinary": 4408,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "6591.0",
+                            "1368.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5390.095360937504"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "19.0",
+                          "basis_points": 10000,
+                          "experience": 19
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 1,
+                      "losses": 1368,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "6591.0",
+                      "basis_points": 7625,
+                      "experience": 63,
+                      "effective_weight": "80.0",
+                      "officers": [
+                        {
+                          "id": 585,
+                          "eligible": true,
+                          "troops": 9789,
+                          "kills": 6591,
+                          "losses": 1368,
+                          "ordinary": 1368,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "9789.0",
+                            "6591.0",
+                            "0.0",
+                            "0.0",
+                            "0.8602513024823781",
+                            "3659.419626115595"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "1.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "5.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "63.0",
+                          "basis_points": 10000,
+                          "experience": 63
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-32",
+                  "status": "settled",
+                  "applied": {
+                    "15": 19,
+                    "585": 63
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            15,
+            19807
+          ]
+        ],
+        "after": [
+          {
+            "kind": "battle_settled",
+            "turn": 16,
+            "record": {
+              "id": 276,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 3,
+              "day": 1,
+              "turn": 16,
+              "person_ids": [
+                "san14-candidate-0446",
+                "san14-candidate-0176"
+              ],
+              "city_ids": [
+                "guangling",
+                "wujun"
+              ],
+              "factions": [
+                "wei",
+                "wu"
+              ],
+              "details": {
+                "battle_id": "battle-32",
+                "outcome": "defeat",
+                "lost": 10695,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 19879,
+                  "experience": 99,
+                  "participants": 3,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 7850,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "2845.0",
+                      "basis_points": 3128,
+                      "experience": 31,
+                      "effective_weight": "75.0",
+                      "officers": [
+                        {
+                          "id": 445,
+                          "eligible": true,
+                          "troops": 7850,
+                          "kills": 2845,
+                          "losses": 7850,
+                          "ordinary": 3842,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "7850.0",
+                            "2845.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5491.784773641443"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "31.0",
+                          "basis_points": 10000,
+                          "experience": 31
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 4,
+                      "losses": 2845,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "7850.0",
+                      "basis_points": 6872,
+                      "experience": 68,
+                      "effective_weight": "80.0",
+                      "officers": [
+                        {
+                          "id": 175,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        },
+                        {
+                          "id": 178,
+                          "eligible": true,
+                          "troops": 2029,
+                          "kills": 490,
+                          "losses": 2029,
+                          "ordinary": 1171,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "2029.0",
+                            "490.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1541.414610025479"
+                          ],
+                          "normalized": [
+                            "0.5",
+                            "0.1686757003907224",
+                            "0.062420382165605096",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "0.3504819288941588"
+                          ],
+                          "weighted": [
+                            "5.0",
+                            "1.6867570039072242",
+                            "2.4968152866242037",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5.257228933412382"
+                          ],
+                          "share": "0.1805100152992976",
+                          "exact": "12.274681040352238",
+                          "basis_points": 1805,
+                          "experience": 12
+                        },
+                        {
+                          "id": 372,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        },
+                        {
+                          "id": 685,
+                          "eligible": true,
+                          "troops": 10000,
+                          "kills": 7360,
+                          "losses": 816,
+                          "ordinary": 816,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "10000.0",
+                            "7360.0",
+                            "0.0",
+                            "0.0",
+                            "0.9184",
+                            "2856.57137141714"
+                          ],
+                          "normalized": [
+                            "0.5",
+                            "0.8313242996092776",
+                            "0.9375796178343949",
+                            "0.0",
+                            "0.0",
+                            "1.0",
+                            "0.6495180711058413"
+                          ],
+                          "weighted": [
+                            "5.0",
+                            "8.313242996092775",
+                            "37.503184713375795",
+                            "0.0",
+                            "0.0",
+                            "5.0",
+                            "9.742771066587618"
+                          ],
+                          "share": "0.8194899847007023",
+                          "exact": "55.72531895964776",
+                          "basis_points": 8195,
+                          "experience": 56
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-32",
+                  "status": "settled",
+                  "applied": {
+                    "445": 31,
+                    "178": 12,
+                    "685": 56
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            15,
+            19826
+          ]
+        ]
+      },
+      "book_spend": {
+        "matching_prefix": 1528,
+        "before": [
+          {
+            "kind": "book_spend",
+            "turn": 15,
+            "city": "hefei",
+            "owner": "wei",
+            "action": "depart",
+            "ordinal": 2,
+            "amount": 1,
+            "before": 39,
+            "after": 38
+          },
+          [
+            15,
+            18259
+          ]
+        ],
+        "after": [
+          {
+            "kind": "book_spend",
+            "turn": 15,
+            "city": "guangling",
+            "owner": "wei",
+            "action": "depart",
+            "ordinal": 2,
+            "amount": 1,
+            "before": 39,
+            "after": 38
+          },
+          [
+            15,
+            18278
+          ]
+        ]
+      },
+      "city_meal_settled": {
+        "matching_prefix": 1736,
+        "before": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "xiapi",
+            "settlement_tick": 140,
+            "population": 34300,
+            "active_garrison": 196,
+            "reserve_troops": 0,
+            "resident_due": 206,
+            "garrison_due": 12,
+            "required_grain": 218,
+            "paid_grain": 218,
+            "missing_grain": 0,
+            "grain_before_settlement": 48737,
+            "grain_after_settlement": 48519
+          },
+          [
+            14,
+            18051
+          ]
+        ],
+        "after": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "xiapi",
+            "settlement_tick": 140,
+            "population": 34300,
+            "active_garrison": 0,
+            "reserve_troops": 196,
+            "resident_due": 206,
+            "garrison_due": 6,
+            "required_grain": 212,
+            "paid_grain": 212,
+            "missing_grain": 0,
+            "grain_before_settlement": 44489,
+            "grain_after_settlement": 44277
+          },
+          [
+            14,
+            18065
+          ]
+        ]
+      },
+      "convoy_reroute": {
+        "matching_prefix": 6,
+        "before": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 13,
+            "year": 209,
+            "month": 2,
+            "day": 1,
+            "id": 2,
+            "city": "guangling",
+            "target": "xiapi",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guangling:xiapi:land",
+              "qiao:xiapi:land",
+              "chenliu:qiao:land",
+              "chenliu:henei:land",
+              "henan:henei:land"
+            ],
+            "route": [
+              "guangling:xiapi:land"
+            ],
+            "days": 11,
+            "total": 5782,
+            "capacity": null
+          },
+          [
+            12,
+            16204
+          ]
+        ],
+        "after": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 13,
+            "year": 209,
+            "month": 2,
+            "day": 1,
+            "id": 2,
+            "city": "guangling",
+            "target": "pengcheng",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guangling:xiapi:land",
+              "qiao:xiapi:land",
+              "chenliu:qiao:land",
+              "chenliu:henei:land",
+              "henan:henei:land"
+            ],
+            "route": [
+              "guangling:xiapi:land",
+              "pengcheng:xiapi:land"
+            ],
+            "days": 16,
+            "total": 5782,
+            "capacity": null
+          },
+          [
+            12,
+            16204
+          ]
+        ]
+      },
+      "military_receipt": {
+        "matching_prefix": 96,
+        "before": [
+          {
+            "kind": "military_receipt",
+            "episode": "96:1",
+            "army": 96,
+            "owner": "wei",
+            "tick": 151,
+            "channel": "city",
+            "source": "xihe",
+            "actual": 364,
+            "credited": 364
+          },
+          [
+            16,
+            20560
+          ]
+        ],
+        "after": [
+          {
+            "kind": "military_receipt",
+            "episode": "94:1",
+            "army": 94,
+            "owner": "wei",
+            "tick": 151,
+            "channel": "city",
+            "source": "xihe",
+            "actual": 364,
+            "credited": 364
+          },
+          [
+            16,
+            20572
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "comparison": "V3052 to V3053-B2",
+    "first_changed_postings": {
+      "13:xiapi:gold": {
+        "matching_prefix": 2,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 1145,
+            "balance_after": 2075,
+            "delta": 930,
+            "category": "convoy_receipt",
+            "event_turn": 14
+          },
+          [
+            13,
+            17371
+          ]
+        ],
+        "after": [
+          null,
+          null
+        ]
+      },
+      "13:xiapi:grain": {
+        "matching_prefix": 3,
+        "before": [
+          {
+            "owner": "wei",
+            "balance_before": 50695,
+            "balance_after": 55777,
+            "delta": 5082,
+            "category": "convoy_receipt",
+            "event_turn": 14
+          },
+          [
+            13,
+            17372
+          ]
+        ],
+        "after": [
+          null,
+          null
+        ]
+      }
+    },
+    "first_field_tick": {
+      "meal_days": {
+        "tick": 141,
+        "prior": 10,
+        "later": 9
+      },
+      "required": {
+        "tick": 131,
+        "prior": 1045,
+        "later": 1012
+      },
+      "paid": {
+        "tick": 131,
+        "prior": 1045,
+        "later": 1012
+      },
+      "missing": {
+        "tick": 229,
+        "prior": 19,
+        "later": 0
+      },
+      "hunger_days": {
+        "tick": 229,
+        "prior": 1,
+        "later": 0
+      },
+      "losses": {
+        "tick": 229,
+        "prior": 19,
+        "later": 0
+      },
+      "refill_requested": {
+        "tick": 203,
+        "prior": 0,
+        "later": 2121
+      },
+      "refill_received": {
+        "tick": 203,
+        "prior": 0,
+        "later": 2121
+      }
+    },
+    "first_activity": {
+      "ai_sortie": {
+        "matching_prefix": 33,
+        "before": [
+          {
+            "kind": "ai_sortie",
+            "turn": 15,
+            "owner": "wei",
+            "source": "hefei",
+            "target": "lujiang"
+          },
+          [
+            15,
+            18262
+          ]
+        ],
+        "after": [
+          {
+            "kind": "ai_sortie",
+            "turn": 15,
+            "owner": "wei",
+            "source": "guangling",
+            "target": "wujun"
+          },
+          [
+            15,
+            18449
+          ]
+        ]
+      },
+      "battle_settled": {
+        "matching_prefix": 31,
+        "before": [
+          {
+            "kind": "battle_settled",
+            "turn": 16,
+            "record": {
+              "id": 276,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 3,
+              "day": 1,
+              "turn": 16,
+              "person_ids": [
+                "san14-candidate-0016",
+                "san14-candidate-0586"
+              ],
+              "city_ids": [
+                "hefei",
+                "lujiang"
+              ],
+              "factions": [
+                "wei",
+                "wu"
+              ],
+              "details": {
+                "battle_id": "battle-32",
+                "outcome": "defeat",
+                "lost": 7959,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 16380,
+                  "experience": 82,
+                  "participants": 2,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 6591,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "1368.0",
+                      "basis_points": 2375,
+                      "experience": 19,
+                      "effective_weight": "75.0",
+                      "officers": [
+                        {
+                          "id": 15,
+                          "eligible": true,
+                          "troops": 6591,
+                          "kills": 1368,
+                          "losses": 6591,
+                          "ordinary": 4408,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "6591.0",
+                            "1368.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5390.095360937504"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "19.0",
+                          "basis_points": 10000,
+                          "experience": 19
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 1,
+                      "losses": 1368,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "6591.0",
+                      "basis_points": 7625,
+                      "experience": 63,
+                      "effective_weight": "80.0",
+                      "officers": [
+                        {
+                          "id": 585,
+                          "eligible": true,
+                          "troops": 9789,
+                          "kills": 6591,
+                          "losses": 1368,
+                          "ordinary": 1368,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "9789.0",
+                            "6591.0",
+                            "0.0",
+                            "0.0",
+                            "0.8602513024823781",
+                            "3659.419626115595"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "1.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "5.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "63.0",
+                          "basis_points": 10000,
+                          "experience": 63
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-32",
+                  "status": "settled",
+                  "applied": {
+                    "15": 19,
+                    "585": 63
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            15,
+            19807
+          ]
+        ],
+        "after": [
+          {
+            "kind": "battle_settled",
+            "turn": 16,
+            "record": {
+              "id": 276,
+              "kind": "battle_result",
+              "year": 209,
+              "month": 3,
+              "day": 1,
+              "turn": 16,
+              "person_ids": [
+                "san14-candidate-0446",
+                "san14-candidate-0176"
+              ],
+              "city_ids": [
+                "guangling",
+                "wujun"
+              ],
+              "factions": [
+                "wei",
+                "wu"
+              ],
+              "details": {
+                "battle_id": "battle-32",
+                "outcome": "defeat",
+                "lost": 10695,
+                "surrendered": 0,
+                "experience": {
+                  "version": 1,
+                  "total_troops": 19879,
+                  "experience": 99,
+                  "participants": 3,
+                  "dimensions": [
+                    "participation",
+                    "troopCommitment",
+                    "kills",
+                    "duelDamage",
+                    "defection",
+                    "troopPreservation",
+                    "damageTaken"
+                  ],
+                  "weights": [
+                    "10.0",
+                    "10.0",
+                    "40.0",
+                    "10.0",
+                    "10.0",
+                    "5.0",
+                    "15.0"
+                  ],
+                  "sides": {
+                    "attackers": {
+                      "opening": 1,
+                      "losses": 7850,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "2845.0",
+                      "basis_points": 3128,
+                      "experience": 31,
+                      "effective_weight": "75.0",
+                      "officers": [
+                        {
+                          "id": 445,
+                          "eligible": true,
+                          "troops": 7850,
+                          "kills": 2845,
+                          "losses": 7850,
+                          "ordinary": 3842,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "7850.0",
+                            "2845.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5491.784773641443"
+                          ],
+                          "normalized": [
+                            "1.0",
+                            "1.0",
+                            "1.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1.0"
+                          ],
+                          "weighted": [
+                            "10.0",
+                            "10.0",
+                            "40.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "15.0"
+                          ],
+                          "share": "1.0",
+                          "exact": "31.0",
+                          "basis_points": 10000,
+                          "experience": 31
+                        }
+                      ]
+                    },
+                    "defenders": {
+                      "opening": 4,
+                      "losses": 2845,
+                      "converts": 0,
+                      "converted_troops": 0,
+                      "score": "7850.0",
+                      "basis_points": 6872,
+                      "experience": 68,
+                      "effective_weight": "80.0",
+                      "officers": [
+                        {
+                          "id": 175,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        },
+                        {
+                          "id": 178,
+                          "eligible": true,
+                          "troops": 2029,
+                          "kills": 490,
+                          "losses": 2029,
+                          "ordinary": 1171,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "2029.0",
+                            "490.0",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "1541.414610025479"
+                          ],
+                          "normalized": [
+                            "0.5",
+                            "0.1686757003907224",
+                            "0.062420382165605096",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "0.3504819288941588"
+                          ],
+                          "weighted": [
+                            "5.0",
+                            "1.6867570039072242",
+                            "2.4968152866242037",
+                            "0.0",
+                            "0.0",
+                            "0.0",
+                            "5.257228933412382"
+                          ],
+                          "share": "0.1805100152992976",
+                          "exact": "12.274681040352238",
+                          "basis_points": 1805,
+                          "experience": 12
+                        },
+                        {
+                          "id": 372,
+                          "eligible": false,
+                          "experience": 0,
+                          "basis_points": 0
+                        },
+                        {
+                          "id": 685,
+                          "eligible": true,
+                          "troops": 10000,
+                          "kills": 7360,
+                          "losses": 816,
+                          "ordinary": 816,
+                          "duel_hp": 0,
+                          "received_hp": 0,
+                          "duel_ratio": "0.0",
+                          "received_ratio": "0.0",
+                          "converts": 0,
+                          "converted_troops": 0,
+                          "raw": [
+                            "1.0",
+                            "10000.0",
+                            "7360.0",
+                            "0.0",
+                            "0.0",
+                            "0.9184",
+                            "2856.57137141714"
+                          ],
+                          "normalized": [
+                            "0.5",
+                            "0.8313242996092776",
+                            "0.9375796178343949",
+                            "0.0",
+                            "0.0",
+                            "1.0",
+                            "0.6495180711058413"
+                          ],
+                          "weighted": [
+                            "5.0",
+                            "8.313242996092775",
+                            "37.503184713375795",
+                            "0.0",
+                            "0.0",
+                            "5.0",
+                            "9.742771066587618"
+                          ],
+                          "share": "0.8194899847007023",
+                          "exact": "55.72531895964776",
+                          "basis_points": 8195,
+                          "experience": 56
+                        }
+                      ]
+                    }
+                  },
+                  "battle_id": "battle-32",
+                  "status": "settled",
+                  "applied": {
+                    "445": 31,
+                    "178": 12,
+                    "685": 56
+                  }
+                }
+              },
+              "audience": "world"
+            }
+          },
+          [
+            15,
+            19996
+          ]
+        ]
+      },
+      "book_spend": {
+        "matching_prefix": 1528,
+        "before": [
+          {
+            "kind": "book_spend",
+            "turn": 15,
+            "city": "hefei",
+            "owner": "wei",
+            "action": "depart",
+            "ordinal": 2,
+            "amount": 1,
+            "before": 39,
+            "after": 38
+          },
+          [
+            15,
+            18259
+          ]
+        ],
+        "after": [
+          {
+            "kind": "book_spend",
+            "turn": 15,
+            "city": "guangling",
+            "owner": "wei",
+            "action": "depart",
+            "ordinal": 2,
+            "amount": 1,
+            "before": 39,
+            "after": 38
+          },
+          [
+            15,
+            18446
+          ]
+        ]
+      },
+      "city_meal_settled": {
+        "matching_prefix": 1736,
+        "before": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "xiapi",
+            "settlement_tick": 140,
+            "population": 34300,
+            "active_garrison": 196,
+            "reserve_troops": 0,
+            "resident_due": 206,
+            "garrison_due": 12,
+            "required_grain": 218,
+            "paid_grain": 218,
+            "missing_grain": 0,
+            "grain_before_settlement": 48737,
+            "grain_after_settlement": 48519
+          },
+          [
+            14,
+            18051
+          ]
+        ],
+        "after": [
+          {
+            "kind": "city_meal_settled",
+            "event_turn": 14,
+            "event_year": 209,
+            "event_month": 2,
+            "event_day": 21,
+            "owner": "wei",
+            "city": "xiapi",
+            "settlement_tick": 140,
+            "population": 34300,
+            "active_garrison": 0,
+            "reserve_troops": 196,
+            "resident_due": 206,
+            "garrison_due": 6,
+            "required_grain": 212,
+            "paid_grain": 212,
+            "missing_grain": 0,
+            "grain_before_settlement": 44489,
+            "grain_after_settlement": 44277
+          },
+          [
+            14,
+            18228
+          ]
+        ]
+      },
+      "convoy_reroute": {
+        "matching_prefix": 6,
+        "before": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 13,
+            "year": 209,
+            "month": 2,
+            "day": 1,
+            "id": 2,
+            "city": "guangling",
+            "target": "xiapi",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guangling:xiapi:land",
+              "qiao:xiapi:land",
+              "chenliu:qiao:land",
+              "chenliu:henei:land",
+              "henan:henei:land"
+            ],
+            "route": [
+              "guangling:xiapi:land"
+            ],
+            "days": 11,
+            "total": 5782,
+            "capacity": null
+          },
+          [
+            12,
+            16204
+          ]
+        ],
+        "after": [
+          {
+            "kind": "convoy_reroute",
+            "turn": 13,
+            "year": 209,
+            "month": 2,
+            "day": 1,
+            "id": 2,
+            "city": "guangling",
+            "target": "pengcheng",
+            "reason": "unsafe_return",
+            "from_route": [
+              "guangling:xiapi:land",
+              "qiao:xiapi:land",
+              "chenliu:qiao:land",
+              "chenliu:henei:land",
+              "henan:henei:land"
+            ],
+            "route": [
+              "guangling:xiapi:land",
+              "pengcheng:xiapi:land"
+            ],
+            "days": 16,
+            "total": 5782,
+            "capacity": null
+          },
+          [
+            12,
+            16355
+          ]
+        ]
+      },
+      "military_receipt": {
+        "matching_prefix": 96,
+        "before": [
+          {
+            "kind": "military_receipt",
+            "episode": "96:1",
+            "army": 96,
+            "owner": "wei",
+            "tick": 151,
+            "channel": "city",
+            "source": "xihe",
+            "actual": 364,
+            "credited": 364
+          },
+          [
+            16,
+            20560
+          ]
+        ],
+        "after": [
+          {
+            "kind": "military_receipt",
+            "episode": "94:1",
+            "army": 94,
+            "owner": "wei",
+            "tick": 151,
+            "channel": "city",
+            "source": "xihe",
+            "actual": 364,
+            "credited": 364
+          },
+          [
+            16,
+            20748
+          ]
+        ]
+      }
+    }
+  }
+]

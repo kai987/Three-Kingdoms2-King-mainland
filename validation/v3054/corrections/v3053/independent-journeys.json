@@ -1,0 +1,80 @@
+{
+  "pairings": {
+    "B0 to V3052": {
+      "left": 226,
+      "right": 244,
+      "paired": 102,
+      "rows": 368,
+      "classification": {
+        "same_departure": 102,
+        "prior_no_equal_exposure": 124,
+        "candidate_no_equal_exposure": 142
+      },
+      "prior_missing": 15998,
+      "later_missing": 44761
+    },
+    "B0 to V3053-B1": {
+      "left": 226,
+      "right": 268,
+      "paired": 128,
+      "rows": 366,
+      "classification": {
+        "same_departure": 128,
+        "prior_no_equal_exposure": 98,
+        "candidate_no_equal_exposure": 140
+      },
+      "prior_missing": 15998,
+      "later_missing": 27684
+    },
+    "B0 to V3053-B2": {
+      "left": 226,
+      "right": 268,
+      "paired": 128,
+      "rows": 366,
+      "classification": {
+        "same_departure": 128,
+        "prior_no_equal_exposure": 98,
+        "candidate_no_equal_exposure": 140
+      },
+      "prior_missing": 15998,
+      "later_missing": 27684
+    },
+    "V3052 to V3053-B1": {
+      "left": 244,
+      "right": 268,
+      "paired": 102,
+      "rows": 410,
+      "classification": {
+        "same_departure": 102,
+        "prior_no_equal_exposure": 142,
+        "candidate_no_equal_exposure": 166
+      },
+      "prior_missing": 44761,
+      "later_missing": 27684
+    },
+    "V3052 to V3053-B2": {
+      "left": 244,
+      "right": 268,
+      "paired": 102,
+      "rows": 410,
+      "classification": {
+        "same_departure": 102,
+        "prior_no_equal_exposure": 142,
+        "candidate_no_equal_exposure": 166
+      },
+      "prior_missing": 44761,
+      "later_missing": 27684
+    }
+  },
+  "unchanged": {
+    "march-journey-phase-meals.csv": "6226a479ecce1602eb6c4dd53c8916f936ff4bdb1ff5a4c84724fd9f641ae1b5",
+    "daily-actual-field-meals.csv": "641f475977b8997096763ed88fe86c1481c766dc78153874b0ec508c4b3ae65e",
+    "battle-grain-and-return-ledger.csv": "6464392d7488e5c6fea29a88aa4cb9cebcbdc78be01549de47faa5253eb3ddee",
+    "related-warehouse-postings.csv": "91de476f32208665acf14c2ec2c1ce5a275557ae7d673879be710053384e66ca",
+    "linked-ai-sorties.csv": "ee27aca89f0c1067ca01f5025bba6b0f5e8a22984fc7f0dc5f68f8b3d4a752b3",
+    "first-divergences.json": "5fb858cc5ece83cb1b812c8ddf658d06cc1982691f6895ffd29c91c9d34617a7",
+    "early-convoy-commitments.json": "08b4eac0d2e4817e81b393970640c23faf52e6b613444ff97d2ea23d6f9e3aa7",
+    "field-exposure.json": "3db384205a706c32a0d53a0177fdc96f5980b0c6547fea6feb72604fe28b092e"
+  },
+  "semantics": "Independent raw event joins and integer equivalence classes; whole raw meals and all five partitions checked."
+}

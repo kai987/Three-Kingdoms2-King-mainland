@@ -1,0 +1,53 @@
+{
+  "reused_matrix_runs": 45,
+  "reused_matrix_turns": 3240,
+  "newly_simulated_runs": 0,
+  "new_game_commands": 0,
+  "archive_bundles": {
+    "matrix-B1": {
+      "path": "bundles/v3053-matrix-B1.zip",
+      "bytes": 16043192,
+      "sha256": "ad336c864f72997ff573a084268b73a13721045492954f66d96f1e2b3702d62c",
+      "members": 40
+    },
+    "matrix-B2": {
+      "path": "bundles/v3053-matrix-B2.zip",
+      "bytes": 16149164,
+      "sha256": "52d7ed799183cda91d3e9a00fffc9539133bff402df9173b6cc18101b2f36478",
+      "members": 40
+    },
+    "fixed-history-escorts": {
+      "path": "bundles/v3053-fixed-history-escorts.zip",
+      "bytes": 20393858,
+      "sha256": "bddec4f3a27f476f594cae588f9aba9821f3a2182c431ef8d46f97c22ac52c2f",
+      "members": 156
+    },
+    "diagnostic": {
+      "path": "bundles/v3053-diagnostic.zip",
+      "bytes": 6529086,
+      "sha256": "f954b80d6bf1a154ddafbd5aa08f514748720dfd9b5701195705cffc67153353",
+      "members": 35
+    },
+    "performance": {
+      "path": "bundles/v3053-performance.zip",
+      "bytes": 60333,
+      "sha256": "0943b5f4f51e1f218ba39d018cc0cb072971ed21b75d19b0b810f2dfdb72830e",
+      "members": 61
+    }
+  },
+  "verified_raw_slices": {
+    "B0": 27,
+    "V3052": 30
+  },
+  "journey_event_records": 584370,
+  "unchanged_economic_matrix_outputs": 10,
+  "journey_derived_outputs": 11,
+  "reconciled_city_and_military_outputs": 15,
+  "independent_journey_oracle": "passed",
+  "independent_accounts": {
+    "city_checkpoints": 8,
+    "military_receipts": 744,
+    "city_category_differences": 98,
+    "independent": "Retained prior MilitaryRequests fold and post-debit reversal from ordered raw records."
+  }
+}

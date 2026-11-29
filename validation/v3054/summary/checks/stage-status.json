@@ -1,0 +1,153 @@
+{
+  "developer_head": "cec0fe6416e9b6dd6925071e5c8f4c6e61a2e71e",
+  "sources_and_protocol": {
+    "status": "passed",
+    "historical_archive_only": true,
+    "historical_packs_verified": 26
+  },
+  "derivation": {
+    "status": "passed",
+    "layers": 6,
+    "pairwise_comparisons": 5,
+    "fixed_matched": 102,
+    "fixed_rows": 368,
+    "original_ledger_retained": true,
+    "independent_oracle": true,
+    "field_grain_delta": 28763
+  },
+  "city_accounting": {
+    "status": "passed",
+    "matched_actual_due_snapshots": 4,
+    "full_postings": 3155,
+    "grain_shortage": 2439,
+    "delta_vs_3052": 1846,
+    "scope": "Direct postings and chronology accounted; unlogged alternative allocations remain unresolved."
+  },
+  "military_accounting": {
+    "status": "passed",
+    "scope": "Actual receipts matched to warehouse debits and live cutoff",
+    "winter_unmet": 462,
+    "common_unmet": 66,
+    "new_unmet_entries": [
+      23,
+      373
+    ],
+    "prior_unmatched_unmet": 15,
+    "same_requests": 87,
+    "same_requested_grain": 38845,
+    "current_timely_percentage_points": -7.842087238710631
+  },
+  "behavior_candidate": {
+    "status": "not_run",
+    "gameplay_versions": [
+      0,
+      305,
+      3051,
+      3052,
+      3053
+    ],
+    "reason": "No actionable missed lawful offer or general fix confirmed by the original event contracts.",
+    "new_cases": 0,
+    "new_game_commands": 0,
+    "new_game_turns": 0,
+    "formal_economic_V3054_layer": false
+  },
+  "technical": {
+    "local_focused_tests": 7,
+    "tree_equivalence": "passed",
+    "full_CI": "passed",
+    "publish": false,
+    "run": 46251529206,
+    "run_attempt": 1,
+    "job_counts": {
+      "success": 33,
+      "skipped": 2
+    },
+    "rule_execution": {
+      "rust": {
+        "reported": 2017,
+        "executed": 2017,
+        "passed": 2017,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python": {
+        "reported": 2017,
+        "executed": 2016,
+        "passed": 2016,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "browser_cases": {
+      "desktop-chromium": 58,
+      "touch-chromium": 58
+    },
+    "soak_144_dual_backend_reconciled": true,
+    "soak_seeds": [
+      3,
+      2026
+    ],
+    "wasm_python_reference_vectors_passed": 24689,
+    "pyodide": {
+      "version": "314.0.7",
+      "status": "passed"
+    },
+    "candidate_artifact_id": 15306546293
+  },
+  "performance": {
+    "offline_full_reconcile": "passed",
+    "new_game_probe": "not_applicable",
+    "old_probe_reference_preserved": true
+  },
+  "economy": {
+    "status": "reused",
+    "eligibility": "failed",
+    "reference": "V3053",
+    "reused_games": 45,
+    "reused_turns": 3240,
+    "reused_commands": 3240,
+    "verified_original_arms": [
+      5,
+      10,
+      10,
+      10,
+      10
+    ],
+    "stable_alarm_metrics": 6,
+    "stable_two_arm_alarm_rows": 12,
+    "multi_baseline_alarm_rows": 38
+  },
+  "natural_road_rescue": {
+    "status": "reused",
+    "requests": 27,
+    "original_need": 29194,
+    "matured": 24,
+    "orders": 0,
+    "handed_over": 0,
+    "controlled_post_receipt_escort_commands": 41,
+    "controlled_escort_simulated_turns": 12
+  },
+  "long_run_and_holdouts": {
+    "status": "not_run",
+    "scopes": [
+      "five_year",
+      "twenty_year",
+      "2047",
+      "2048"
+    ]
+  },
+  "remaining_reasons": {
+    "ordinary_provider_candidates": "not_recorded",
+    "post_request_replanning_within_closed_command": "not_evaluated",
+    "explicit_historical_missing_inputs": [
+      126,
+      1685,
+      1706,
+      1723,
+      1902,
+      2095,
+      "3634 pure D2"
+    ]
+  }
+}

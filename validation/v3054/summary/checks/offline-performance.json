@@ -1,0 +1,23 @@
+{
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.16",
+  "scope": "Darwin time -l reported RSS. Full cycle includes extraction, source and symmetry checking, analyzer, oracle, responsibilities and matrix verification.",
+  "samples": {
+    "field_analyser": {
+      "raw_event_records": 584370,
+      "maximum_resident_bytes": 476594176,
+      "maximum_resident_mib": 454.515625,
+      "real_seconds": 4.53,
+      "user_seconds": 4.23,
+      "sys_seconds": 0.18
+    },
+    "whole_offline_recompute": {
+      "reused_historical_runs": 45,
+      "maximum_resident_bytes": 476069888,
+      "maximum_resident_mib": 454.015625,
+      "real_seconds": 49.31,
+      "user_seconds": 46.62,
+      "sys_seconds": 1.34
+    }
+  }
+}

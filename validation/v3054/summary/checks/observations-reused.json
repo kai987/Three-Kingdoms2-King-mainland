@@ -1,0 +1,48 @@
+{
+  "lifecycle": {
+    "V3053": {
+      "requests": 27,
+      "original_grain": 29194,
+      "matured": 24
+    },
+    "original": {
+      "requests": 19,
+      "original_grain": 22084,
+      "matured": 18
+    },
+    "V3052 candidate": {
+      "requests": 19,
+      "original_grain": 24344,
+      "matured": 17
+    }
+  },
+  "road_orders": 0,
+  "road_handoffs": 0,
+  "lifecycle_source_sha256": "a56a8eb48754d2c1a33cfb64dc6f1e3c6755a146dbc07ef80a5062aa26a40153",
+  "road_review_source_sha256": "0b41ea6c1e47727f5326e14e96cc64351bc3707eefd390b1a7409d8b23aa911a",
+  "real_escort_proof_sha256": "566e8df199227a0523ee0277259e0e4fd47b1454bc15bcd74ee70a51743a6381",
+  "receipt_proof_sha256": "6b232701d3c7abdf7fcf5e006f4dec0618b01e0c318fc5ab1e4092081e42d21f",
+  "expected_stable_alarms": 6,
+  "stable_two_arm_alarm_rows": 12,
+  "multi_baseline_alarm_rows": 38,
+  "fixed": {
+    "expected": 89,
+    "observed": 88,
+    "returns": 23,
+    "unobserved": [
+      "fufeng:402"
+    ]
+  },
+  "prior_road_planner_observed_counters": {
+    "opportunities": 1629,
+    "searches": 299,
+    "candidates": 0,
+    "viable": 0,
+    "no_corridor": 1460,
+    "receiver_funded": 129,
+    "donor_policy": 17,
+    "no_spare_officer": 12,
+    "active_or_exhausted": 13
+  },
+  "scope_of_planner_counters": "Trace counters from the historical full arms. They describe actual evaluation at recorded times."
+}

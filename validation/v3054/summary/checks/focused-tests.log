@@ -1,0 +1,12 @@
+test_actual_multi_withdrawals_and_city_defender_with_no_own_entrance (test_v3054_journeys.JourneyEvidenceTests.test_actual_multi_withdrawals_and_city_defender_with_no_own_entrance) ... ok
+test_cycle_is_detected_and_signature_ambiguity_has_no_fallback (test_v3054_journeys.JourneyEvidenceTests.test_cycle_is_detected_and_signature_ambiguity_has_no_fallback) ... ok
+test_duplicates_and_invalid_explicit_reference_fail (test_v3054_journeys.JourneyEvidenceTests.test_duplicates_and_invalid_explicit_reference_fail) ... ok
+test_genuine_inheritance_chain_policy_preserves_explicit_journey_order (test_v3054_journeys.JourneyEvidenceTests.test_genuine_inheritance_chain_policy_preserves_explicit_journey_order) ... ok
+test_missing_real_predecessor_and_missing_settlement_have_distinct_reasons (test_v3054_journeys.JourneyEvidenceTests.test_missing_real_predecessor_and_missing_settlement_have_distinct_reasons) ... ok
+test_real_delayed_battle_settlement_and_no_field_shortage (test_v3054_journeys.JourneyEvidenceTests.test_real_delayed_battle_settlement_and_no_field_shortage) ... ok
+test_wrong_scope_commit_tick_and_conflicting_actor_fail (test_v3054_journeys.JourneyEvidenceTests.test_wrong_scope_commit_tick_and_conflicting_actor_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK

@@ -1,0 +1,591 @@
+layer,kind,turn,owner,source,target,sequence,commit,birth_sequence,officers,bag
+B0,ai_sortie,1,goguryeo,guonei,xuantu,39,1,38,"((1058, 'goguryeo', True, 1430), (1067, 'goguryeo', True, 601), (1062, 'goguryeo', True, 385))",4724
+B0,ai_sortie,1,han_xuan,changsha,jiangxia,43,1,42,"((270, 'han_xuan', True, 4444),)",3776
+B0,ai_sortie,1,liu_zhang,zitong,yinping,67,1,66,"((314, 'liu_zhang', True, 824), (631, 'liu_zhang', True, 822), (885, 'liu_zhang', True, 818), (135, 'liu_zhang', True, 747), (790, 'liu_zhang', True, 739))",6267
+B0,ai_sortie,2,song_jian,longxi,nanan,1209,2,1208,"((29, 'song_jian', True, 5109),)",1492
+B0,ai_sortie,2,wu,wujun,guangling,1216,2,1215,"((987, 'wu', True, 2593), (901, 'wu', True, 2191), (564, 'wu', True, 773), (616, 'wu', True, 763), (552, 'wu', True, 748), (410, 'wu', True, 732), (888, 'wu', True, 730), (389, 'wu', True, 727), (341, 'wu', True, 720), (704, 'wu', True, 719))",8596
+B0,ai_sortie,2,wu_ju,cangwu,hepu,1220,2,1219,"((1048, 'wu_ju', True, 638), (284, 'wu_ju', True, 392), (1049, 'wu_ju', True, 387), (1050, 'wu_ju', True, 384))",1674
+B0,ai_sortie,3,jin_xuan,wuling,changsha,2364,3,2363,"((655, 'jin_xuan', True, 10000),)",6556
+B0,ai_sortie,3,liu_zhang,yinping,wudu,2368,3,2367,"((314, 'liu_zhang', True, 3950),)",4635
+B0,ai_sortie,3,ma_teng,wuwei,xijun,2372,3,2371,"((768, 'ma_teng', True, 3968),)",2418
+B0,ai_sortie,4,ma_teng,tianshui,nanan,4269,4,4268,"((829, 'ma_teng', True, 10000),)",5555
+B0,ai_sortie,4,wei,jiujiang,lujiang,4285,4,4284,"((15, 'wei', True, 4010), (392, 'wei', True, 3530), (504, 'wei', True, 1204), (525, 'wei', True, 1204), (878, 'wei', True, 1201), (126, 'wei', True, 1180), (317, 'wei', True, 1180), (92, 'wei', True, 1159), (614, 'wei', True, 1159), (215, 'wei', True, 1148))",8898
+B0,ai_sortie,4,wu,guangling,xiapi,4310,4,4309,"((987, 'wu', True, 5749),)",4763
+B0,ai_sortie,5,ma_teng,nanan,wudu,5424,5,5423,"((829, 'ma_teng', True, 7915),)",9171
+B0,ai_sortie,5,wei,nanjun,wuling,5437,5,5436,"((662, 'wei', True, 3086), (401, 'wei', True, 2028), (510, 'wei', True, 1191), (912, 'wei', True, 1180), (235, 'wei', True, 1159), (100, 'wei', True, 1135), (620, 'wei', True, 1135), (449, 'wei', True, 1133), (806, 'wei', True, 1133), (974, 'wei', True, 1125))",9261
+B0,ai_sortie,5,wu,luling,guiyang,5459,5,5458,"((411, 'wu', True, 2260), (378, 'wu', True, 1442), (357, 'wu', True, 724), (934, 'wu', True, 724), (495, 'wu', True, 714), (571, 'wu', True, 704), (85, 'wu', True, 702))",15431
+B0,ai_sortie,6,liu_zhang,badong,nanjun,6621,6,6620,"((636, 'liu_zhang', True, 2878),)",2967
+B0,ai_sortie,6,wei,lujiang,danyang,6631,6,6630,"((15, 'wei', True, 10000),)",8523
+B0,ai_sortie,7,wei,nanjun,jiangxia,8567,7,8566,"((121, 'wei', True, 10000),)",6533
+B0,ai_sortie,7,ma_teng,xijun,zhangye,8571,7,8570,"((768, 'ma_teng', True, 3968),)",2194
+B0,ai_sortie,7,wu,chaisang,lujiang,8575,7,8574,"((585, 'wu', True, 10000), (246, 'wu', True, 743))",9403
+B0,ai_sortie,8,ma_teng,zhangye,xihai,9743,8,9742,"((768, 'ma_teng', True, 3968),)",3760
+B0,ai_sortie,8,wei,jiujiang,xiapi,9747,8,9746,"((813, 'wei', True, 10000),)",6556
+B0,ai_sortie,9,wei,donghai,xiapi,10813,9,10812,"((415, 'wei', True, 8377),)",3172
+B0,ai_sortie,9,wu_ju,hepu,yulin,10817,9,10816,"((284, 'wu_ju', True, 351),)",245
+B0,ai_sortie,10,liu_du,lingling,changsha,12633,10,12632,"((411, 'liu_du', True, 10000), (655, 'liu_du', True, 10000))",18022
+B0,ai_sortie,10,wei,qiao,xiapi,12637,10,12636,"((464, 'wei', True, 4294),)",2612
+B0,ai_sortie,10,wu,guiyang,changsha,12641,10,12640,"((934, 'wu', True, 1141),)",1149
+B0,ai_sortie,11,wei,donghai,xiapi,13690,11,13689,"((445, 'wei', True, 8603),)",3258
+B0,ai_sortie,12,liu_zhang,fuling,wuling,14639,12,14638,"((662, 'liu_zhang', True, 10000),)",24887
+B0,ai_sortie,12,wei,jiujiang,danyang,14646,12,14645,"((101, 'wei', True, 10000),)",7667
+B0,ai_sortie,13,wei,lingling,guiyang,16411,13,16410,"((950, 'wei', True, 5506),)",3641
+B0,ai_sortie,13,zhang_lu,hanzhong,fufeng,16415,13,16414,"((596, 'zhang_lu', True, 8609),)",23818
+B0,ai_sortie,14,wei,xiapi,guangling,17390,14,17389,"((445, 'wei', True, 7850),)",5598
+B0,ai_sortie,15,wei,guangling,wujun,18289,15,18288,"((445, 'wei', True, 7850),)",6192
+B0,ai_sortie,15,wu,xindu,danyang,18293,15,18292,"((291, 'wu', True, 3754),)",4198
+B0,ai_sortie,16,liu_zhang,zangke,lingling,20077,16,20076,"((184, 'liu_zhang', True, 3811),)",12737
+B0,ai_sortie,16,ma_teng,zhangye,jiuquan,20081,16,20080,"(('clerk-000094', 'ma_teng', True, 1500),)",1620
+B0,ai_sortie,16,zhang_lu,fufeng,jingzhao,20100,16,20099,"((596, 'zhang_lu', True, 8609),)",4224
+B0,ai_sortie,18,liu_zhang,wuling,nanjun,22092,18,22091,"((655, 'liu_zhang', True, 10000),)",6556
+B0,ai_sortie,18,ma_teng,jiuquan,dunhuang,22112,18,22111,"(('clerk-000094', 'ma_teng', True, 1500),)",2676
+B0,ai_sortie,18,wu,wujun,guangling,22116,18,22115,"((372, 'wu', True, 10000),)",6757
+B0,ai_sortie,19,shi_xie,nanhai,kuaiji,23948,19,23947,"(('clerk-000024', 'shi_xie', True, 6186),)",9889
+B0,ai_sortie,19,wu_ju,hepu,zhuya,23955,19,23954,"((1050, 'wu_ju', True, 2187),)",1412
+B0,ai_sortie,20,wu,xindu,danyang,25078,20,25077,"((291, 'wu', True, 1034),)",1361
+B0,ai_sortie,21,liu_zhang,nanjun,yidu,26042,21,26041,"((655, 'liu_zhang', True, 10000),)",3223
+B0,ai_sortie,21,wei,hefei,lujiang,26049,21,26048,"((15, 'wei', True, 7300),)",3582
+B0,ai_sortie,21,wei,jiujiang,lujiang,26053,21,26052,"((813, 'wei', True, 7533),)",4117
+B0,ai_sortie,22,liu_zhang,yidu,yiling,27942,22,27941,"((655, 'liu_zhang', True, 10000),)",3346
+B0,ai_sortie,22,wei,danyang,lujiang,27951,22,27950,"((113, 'wei', True, 10000), (514, 'wei', True, 10000), (101, 'wei', True, 8215))",28168
+B0,ai_sortie,22,wu_ju,yulin,jiaozhi,27955,22,27954,"((284, 'wu_ju', True, 3844),)",5642
+B0,ai_sortie,23,wu,guangling,danyang,28988,23,28987,"((372, 'wu', True, 9808),)",3164
+B0,ai_sortie,24,liu_zhang,nanjun,jiangxia,29923,24,29922,"((617, 'liu_zhang', True, 10000),)",6533
+B0,ai_sortie,24,wei,jingzhao,fufeng,29944,24,29943,"((214, 'wei', True, 10000),)",3223
+B0,ai_sortie,24,wu,wuchang,jiangxia,29948,24,29947,"((302, 'wu', True, 5103),)",1663
+B0,ai_sortie,25,shi_xie,gaoliang,cangwu,31903,25,31902,"((1048, 'shi_xie', True, 5922),)",4574
+B0,ai_sortie,25,wei,lujiang,danyang,31910,25,31909,"((113, 'wei', True, 10000), (514, 'wei', True, 10000))",16155
+B0,ai_sortie,26,wu,chaisang,lujiang,33000,26,32999,"((585, 'wu', True, 6039),)",5547
+B0,ai_sortie,27,liu_zhang,nanjun,yiyang,33973,27,33972,"((121, 'liu_zhang', True, 10000), (383, 'liu_zhang', True, 10000), (203, 'liu_zhang', True, 297))",19261
+B0,ai_sortie,27,wei,danyang,guangling,33995,27,33994,"((113, 'wei', True, 10000),)",4334
+B0,ai_sortie,27,wu,qichun,lujiang,34002,27,34001,"((840, 'wu', True, 4391),)",3410
+B0,ai_sortie,28,wei,jiujiang,lujiang,35901,28,35900,"((544, 'wei', True, 10000), (713, 'wei', True, 392))",5244
+B0,ai_sortie,29,wei,jiujiang,lujiang,36989,29,36988,"((841, 'wei', True, 454),)",301
+B0,ai_sortie,29,wei,runan,lujiang,36993,29,36992,"((70, 'wei', True, 7557),)",5813
+B0,ai_sortie,33,wei,danyang,lujiang,41832,33,41831,"((514, 'wei', True, 10000),)",9312
+B0,ai_sortie,37,wu_ju,jiaozhi,jiuzhen,47814,37,47813,"((284, 'wu_ju', True, 10000), (331, 'wu_ju', True, 2394))",6929
+B0,ai_sortie,38,wu_ju,jiuzhen,rinan,48983,38,48982,"((284, 'wu_ju', True, 10000), (331, 'wu_ju', True, 1629))",14315
+B0,ai_sortie,39,shi_xie,cangwu,hepu,49948,39,49947,"((950, 'shi_xie', True, 10000),)",7667
+B0,ai_sortie,40,wu,poyang,lujiang,51810,40,51809,"((447, 'wu', True, 7555),)",8566
+B0,ai_sortie,40,wu,yuzhang,lujiang,51814,40,51813,"((369, 'wu', True, 9263),)",10714
+B0,ai_sortie,41,shi_xie,nanhai,linhe,52917,41,52916,"((133, 'shi_xie', True, 10000),)",6556
+B0,ai_sortie,41,wei,danyang,wujun,52921,41,52920,"((372, 'wei', True, 10000), (441, 'wei', True, 10000))",14022
+B0,ai_sortie,42,shi_xie,linhe,guiyang,53850,42,53849,"((133, 'shi_xie', True, 10000),)",16888
+B0,ai_sortie,42,wei,wujun,xindu,53863,42,53862,"((372, 'wei', True, 8924),)",6851
+B0,ai_sortie,43,wu,kuaiji,wujun,55672,43,55671,"((178, 'wu', True, 1418),)",1071
+B0,ai_sortie,44,wei,nanyang,yiyang,56823,44,56822,"((88, 'wei', True, 10000), (294, 'wei', True, 7557))",11722
+B0,ai_sortie,44,wei,xiangyang,yiyang,56830,44,56829,"((517, 'wei', True, 10000),)",4334
+B0,ai_sortie,45,shi_xie,linhe,lingling,57714,45,57713,"((801, 'shi_xie', True, 3610),)",8265
+B0,ai_sortie,45,wei,guangling,wujun,57718,45,57717,"((113, 'wei', True, 10000),)",6757
+B0,ai_sortie,46,wei,xindu,poyang,59489,46,59488,"((372, 'wei', True, 8924),)",6354
+B0,ai_sortie,46,zhang_lu,hanzhong,xincheng,59493,46,59492,"((875, 'zhang_lu', True, 10000),)",12667
+B0,ai_sortie,47,wei,wujun,kuaiji,60688,47,60687,"((113, 'wei', True, 10000), (685, 'wei', True, 10000))",13332
+B0,ai_sortie,47,zhang_lu,shangyong,xincheng,60695,47,60694,"((861, 'zhang_lu', True, 3696),)",3226
+B0,ai_sortie,48,wei,xihe,anding,61651,48,61650,"((416, 'wei', True, 1122),)",4626
+B0,ai_sortie,54,shi_xie,lingling,changsha,69134,54,69133,"((336, 'shi_xie', True, 1459),)",1290
+B0,ai_sortie,54,wu,luling,changsha,69218,54,69217,"((270, 'wu', True, 10000),)",20887
+B0,ai_sortie,56,shi_xie,guiyang,changsha,72162,56,72161,"((133, 'shi_xie', True, 10000),)",9333
+B0,ai_sortie,58,wu,jianan,poyang,75282,58,75281,"((372, 'wu', True, 10000),)",21554
+B0,ai_sortie,60,wu,yuzhang,lujiang,77840,60,77839,"((369, 'wu', True, 9006),)",9418
+B0,ai_sortie,67,wu,poyang,xindu,88664,67,88663,"((372, 'wu', True, 10000),)",7111
+B0,ai_sortie,72,wei,wujun,xindu,95774,72,95773,"((101, 'wei', True, 10000), (996, 'wei', True, 10000), (583, 'wei', True, 2530))",18837
+V305,ai_sortie,1,goguryeo,guonei,xuantu,37,1,,,
+V305,ai_sortie,1,han_xuan,changsha,jiangxia,40,1,,,
+V305,ai_sortie,1,liu_zhang,zitong,yinping,58,1,,,
+V305,ai_sortie,2,song_jian,longxi,nanan,1181,2,,,
+V305,ai_sortie,2,wu,wujun,guangling,1187,2,,,
+V305,ai_sortie,2,wu_ju,cangwu,hepu,1190,2,,,
+V305,ai_sortie,3,jin_xuan,wuling,changsha,2319,3,,,
+V305,ai_sortie,3,liu_zhang,yinping,wudu,2322,3,,,
+V305,ai_sortie,3,ma_teng,wuwei,xijun,2325,3,,,
+V305,ai_sortie,4,ma_teng,tianshui,nanan,4200,4,,,
+V305,ai_sortie,4,wei,jiujiang,lujiang,4214,4,,,
+V305,ai_sortie,4,wu,guangling,xiapi,4231,4,,,
+V305,ai_sortie,5,ma_teng,nanan,wudu,5327,5,,,
+V305,ai_sortie,5,wei,nanjun,wuling,5339,5,,,
+V305,ai_sortie,5,wu,luling,guiyang,5354,5,,,
+V305,ai_sortie,6,liu_zhang,badong,nanjun,6502,6,,,
+V305,ai_sortie,6,wei,lujiang,danyang,6511,6,,,
+V305,ai_sortie,7,wei,nanjun,jiangxia,8436,7,,,
+V305,ai_sortie,7,ma_teng,xijun,zhangye,8439,7,,,
+V305,ai_sortie,7,wu,chaisang,lujiang,8442,7,,,
+V305,ai_sortie,8,ma_teng,zhangye,xihai,9598,8,,,
+V305,ai_sortie,8,wei,jiujiang,xiapi,9601,8,,,
+V305,ai_sortie,9,wei,donghai,xiapi,10656,9,,,
+V305,ai_sortie,9,wu_ju,hepu,yulin,10659,9,,,
+V305,ai_sortie,10,liu_du,lingling,changsha,12460,10,,,
+V305,ai_sortie,10,wei,qiao,xiapi,12463,10,,,
+V305,ai_sortie,10,wu,guiyang,changsha,12466,10,,,
+V305,ai_sortie,11,wei,donghai,xiapi,13509,11,,,
+V305,ai_sortie,12,liu_zhang,fuling,wuling,14446,12,,,
+V305,ai_sortie,12,wei,jiujiang,danyang,14452,12,,,
+V305,ai_sortie,13,wei,lingling,guiyang,16214,13,,,
+V305,ai_sortie,13,zhang_lu,hanzhong,fufeng,16217,13,,,
+V305,ai_sortie,14,wei,xiapi,guangling,17188,14,,,
+V305,ai_sortie,15,wei,hefei,lujiang,18040,15,,,
+V305,ai_sortie,15,wei,jiujiang,lujiang,18043,15,,,
+V305,ai_sortie,15,wu,xindu,danyang,18046,15,,,
+V305,ai_sortie,16,liu_zhang,zangke,lingling,19782,16,,,
+V305,ai_sortie,16,ma_teng,zhangye,jiuquan,19785,16,,,
+V305,ai_sortie,16,zhang_lu,fufeng,jingzhao,19798,16,,,
+V305,ai_sortie,18,ma_teng,jiuquan,dunhuang,21742,18,,,
+V305,ai_sortie,19,shi_xie,nanhai,kuaiji,23560,19,,,
+V305,ai_sortie,19,wu_ju,hepu,zhuya,23566,19,,,
+V305,ai_sortie,21,wei,jingzhao,fufeng,25620,21,,,
+V305,ai_sortie,21,wu,qichun,jiangxia,25623,21,,,
+V305,ai_sortie,21,wu,wuchang,jiangxia,25626,21,,,
+V305,ai_sortie,22,wei,jiangxia,wuling,27475,22,,,
+V305,ai_sortie,22,wu_ju,yulin,jiaozhi,27480,22,,,
+V305,ai_sortie,23,wei,changsha,wuling,28476,23,,,
+V305,ai_sortie,24,wei,danyang,lujiang,29411,24,,,
+V305,ai_sortie,24,wu,qichun,jiangxia,29416,24,,,
+V305,ai_sortie,24,wu,wuchang,jiangxia,29419,24,,,
+V305,ai_sortie,25,shi_xie,gaoliang,cangwu,31402,25,,,
+V305,ai_sortie,25,wei,runan,lujiang,31410,25,,,
+V305,ai_sortie,25,wu_ju,jiaozhi,jiuzhen,31413,25,,,
+V305,ai_sortie,26,wei,lujiang,yuzhang,32509,26,,,
+V305,ai_sortie,27,shi_xie,jiuzhen,jiaozhi,33472,27,,,
+V305,ai_sortie,28,wei,nanjun,badong,35331,28,,,
+V305,ai_sortie,30,wei,yiyang,jiangxia,37329,30,,,
+V305,ai_sortie,31,wei,jiangxia,qichun,39217,31,,,
+V305,ai_sortie,32,wei,danyang,xindu,40345,32,,,
+V305,ai_sortie,37,wu,wujun,xindu,46919,37,,,
+V305,ai_sortie,38,wu,kuaiji,xindu,48109,38,,,
+V305,ai_sortie,39,liu_zhang,fuling,badong,49012,39,,,
+V305,ai_sortie,40,liu_zhang,fuling,wuling,50847,40,,,
+V305,ai_sortie,40,wei,jiangxia,wuchang,50873,40,,,
+V305,ai_sortie,41,liu_zhang,badong,yidu,52000,41,,,
+V305,ai_sortie,41,wei,danyang,wujun,52018,41,,,
+V305,ai_sortie,41,wei,guangling,wujun,52021,41,,,
+V305,ai_sortie,42,liu_zhang,yidu,yiling,52884,42,,,
+V305,ai_sortie,43,wei,danyang,wujun,54696,43,,,
+V305,ai_sortie,44,wei,nanjun,yidu,55790,44,,,
+V305,ai_sortie,45,shi_xie,cangwu,yulin,56644,45,,,
+V305,ai_sortie,46,liu_zhang,badong,nanjun,58507,46,,,
+V305,ai_sortie,46,liu_zhang,yiling,nanjun,58510,46,,,
+V305,ai_sortie,46,zhang_lu,hanzhong,xincheng,58528,46,,,
+V305,ai_sortie,47,liu_zhang,badong,yidu,59622,47,,,
+V305,ai_sortie,51,wei,nanyang,xincheng,64059,51,,,
+V305,ai_sortie,54,wei,xiangyang,xincheng,67490,54,,,
+V305,ai_sortie,55,wei,qichun,chaisang,69201,55,,,
+V305,ai_sortie,55,wu,kuaiji,nanhai,69204,55,,,
+V305,ai_sortie,56,liu_zhang,nanjun,jiangxia,70281,56,,,
+V305,ai_sortie,56,wei,yuzhang,luling,70312,56,,,
+V305,ai_sortie,57,liu_zhang,jiangxia,xiangyang,71273,57,,,
+V305,ai_sortie,58,wei,wujun,xindu,73241,58,,,
+V305,ai_sortie,60,liu_zhang,xiangyang,xincheng,75251,60,,,
+V305,ai_sortie,60,wei,wuchang,jiangxia,75358,60,,,
+V305,ai_sortie,60,zhang_lu,shangyong,xincheng,75361,60,,,
+V305,ai_sortie,62,liu_zhang,nanjun,yiyang,78662,62,,,
+V305,ai_sortie,62,wei,guiyang,linhe,78688,62,,,
+V305,ai_sortie,64,liu_zhang,nanjun,jiangxia,81717,64,,,
+V305,ai_sortie,65,liu_zhang,xiangyang,nanyang,83121,65,,,
+V305,ai_sortie,65,wei,linhe,cangwu,83224,65,,,
+V305,ai_sortie,66,wei,wujun,kuaiji,84335,66,,,
+V305,ai_sortie,68,liu_zhang,xiangyang,runan,87468,68,,,
+V305,ai_sortie,68,wei,jingzhao,anding,87566,68,,,
+V305,ai_sortie,70,liu_zhang,xiangyang,yingchuan,90508,70,,,
+V305,ai_sortie,70,shi_xie,jiuzhen,jiaozhi,90527,70,,,
+V305,ai_sortie,71,liu_zhang,nanyang,nanxiang,91911,71,,,
+V305,ai_sortie,71,ma_teng,wuwei,xiping,91930,71,,,
+V305,ai_sortie,71,wei,wuchang,jiangxia,91944,71,,,
+V305,ai_sortie,72,wei,qiao,runan,93049,72,,,
+V3051,ai_sortie,1,goguryeo,guonei,xuantu,38,1,,,
+V3051,ai_sortie,1,han_xuan,changsha,jiangxia,41,1,,,
+V3051,ai_sortie,1,liu_zhang,zitong,yinping,59,1,,,
+V3051,ai_sortie,2,song_jian,longxi,nanan,1183,2,,,
+V3051,ai_sortie,2,wu,wujun,guangling,1189,2,,,
+V3051,ai_sortie,2,wu_ju,cangwu,hepu,1192,2,,,
+V3051,ai_sortie,3,jin_xuan,wuling,changsha,2322,3,,,
+V3051,ai_sortie,3,liu_zhang,yinping,wudu,2325,3,,,
+V3051,ai_sortie,3,ma_teng,wuwei,xijun,2328,3,,,
+V3051,ai_sortie,4,ma_teng,tianshui,nanan,4204,4,,,
+V3051,ai_sortie,4,wei,jiujiang,lujiang,4218,4,,,
+V3051,ai_sortie,4,wu,guangling,xiapi,4235,4,,,
+V3051,ai_sortie,5,ma_teng,nanan,wudu,5332,5,,,
+V3051,ai_sortie,5,wei,nanjun,wuling,5344,5,,,
+V3051,ai_sortie,5,wu,luling,guiyang,5359,5,,,
+V3051,ai_sortie,6,liu_zhang,badong,nanjun,6509,6,,,
+V3051,ai_sortie,6,wei,lujiang,danyang,6518,6,,,
+V3051,ai_sortie,7,wei,nanjun,jiangxia,8445,7,,,
+V3051,ai_sortie,7,ma_teng,xijun,zhangye,8448,7,,,
+V3051,ai_sortie,7,wu,chaisang,lujiang,8451,7,,,
+V3051,ai_sortie,8,ma_teng,zhangye,xihai,9609,8,,,
+V3051,ai_sortie,8,wei,jiujiang,xiapi,9612,8,,,
+V3051,ai_sortie,9,wei,donghai,xiapi,10669,9,,,
+V3051,ai_sortie,9,wu_ju,hepu,yulin,10672,9,,,
+V3051,ai_sortie,10,liu_du,lingling,changsha,12475,10,,,
+V3051,ai_sortie,10,wei,qiao,xiapi,12478,10,,,
+V3051,ai_sortie,10,wu,guiyang,changsha,12481,10,,,
+V3051,ai_sortie,11,wei,donghai,xiapi,13526,11,,,
+V3051,ai_sortie,12,liu_zhang,fuling,wuling,14465,12,,,
+V3051,ai_sortie,12,wei,jiujiang,danyang,14471,12,,,
+V3051,ai_sortie,13,wei,lingling,guiyang,16235,13,,,
+V3051,ai_sortie,13,zhang_lu,hanzhong,fufeng,16238,13,,,
+V3051,ai_sortie,14,wei,xiapi,guangling,17210,14,,,
+V3051,ai_sortie,15,wei,hefei,lujiang,18063,15,,,
+V3051,ai_sortie,15,wei,jiujiang,lujiang,18066,15,,,
+V3051,ai_sortie,15,wu,xindu,danyang,18069,15,,,
+V3051,ai_sortie,16,liu_zhang,zangke,lingling,19806,16,,,
+V3051,ai_sortie,16,ma_teng,zhangye,jiuquan,19809,16,,,
+V3051,ai_sortie,16,zhang_lu,fufeng,jingzhao,19822,16,,,
+V3051,ai_sortie,18,ma_teng,jiuquan,dunhuang,21768,18,,,
+V3051,ai_sortie,19,shi_xie,nanhai,kuaiji,23587,19,,,
+V3051,ai_sortie,19,wu_ju,hepu,zhuya,23593,19,,,
+V3051,ai_sortie,21,wei,jingzhao,fufeng,25649,21,,,
+V3051,ai_sortie,21,wu,qichun,jiangxia,25652,21,,,
+V3051,ai_sortie,21,wu,wuchang,jiangxia,25655,21,,,
+V3051,ai_sortie,22,wei,jiangxia,wuling,27505,22,,,
+V3051,ai_sortie,22,wu_ju,yulin,jiaozhi,27510,22,,,
+V3051,ai_sortie,23,wei,changsha,wuling,28507,23,,,
+V3051,ai_sortie,24,wei,danyang,lujiang,29443,24,,,
+V3051,ai_sortie,24,wu,qichun,jiangxia,29448,24,,,
+V3051,ai_sortie,24,wu,wuchang,jiangxia,29451,24,,,
+V3051,ai_sortie,25,shi_xie,gaoliang,cangwu,31435,25,,,
+V3051,ai_sortie,25,wei,runan,lujiang,31443,25,,,
+V3051,ai_sortie,25,wu_ju,jiaozhi,jiuzhen,31446,25,,,
+V3051,ai_sortie,26,wei,lujiang,yuzhang,32543,26,,,
+V3051,ai_sortie,27,shi_xie,jiuzhen,jiaozhi,33507,27,,,
+V3051,ai_sortie,28,wei,nanjun,badong,35367,28,,,
+V3051,ai_sortie,30,wei,yiyang,jiangxia,37367,30,,,
+V3051,ai_sortie,31,wei,jiangxia,qichun,39256,31,,,
+V3051,ai_sortie,32,wei,danyang,xindu,40385,32,,,
+V3051,ai_sortie,37,wu,wujun,xindu,46964,37,,,
+V3051,ai_sortie,38,wu,kuaiji,xindu,48155,38,,,
+V3051,ai_sortie,39,liu_zhang,fuling,badong,49059,39,,,
+V3051,ai_sortie,40,liu_zhang,fuling,wuling,50895,40,,,
+V3051,ai_sortie,40,wei,jiangxia,wuchang,50921,40,,,
+V3051,ai_sortie,41,liu_zhang,badong,yidu,52049,41,,,
+V3051,ai_sortie,41,wei,danyang,wujun,52067,41,,,
+V3051,ai_sortie,41,wei,guangling,wujun,52070,41,,,
+V3051,ai_sortie,42,liu_zhang,yidu,yiling,52934,42,,,
+V3051,ai_sortie,43,wei,danyang,wujun,54747,43,,,
+V3051,ai_sortie,44,wei,nanjun,yidu,55842,44,,,
+V3051,ai_sortie,45,shi_xie,cangwu,yulin,56697,45,,,
+V3051,ai_sortie,46,liu_zhang,badong,nanjun,58561,46,,,
+V3051,ai_sortie,46,liu_zhang,yiling,nanjun,58564,46,,,
+V3051,ai_sortie,46,zhang_lu,hanzhong,xincheng,58582,46,,,
+V3051,ai_sortie,49,liu_zhang,yiling,yidu,62386,49,,,
+V3051,ai_sortie,51,wei,nanyang,xincheng,64283,51,,,
+V3051,ai_sortie,54,wei,xiangyang,xincheng,67945,54,,,
+V3051,ai_sortie,55,shi_xie,cangwu,linhe,69632,55,,,
+V3051,ai_sortie,55,wei,qichun,chaisang,69732,55,,,
+V3051,ai_sortie,56,shi_xie,gaoliang,hepu,70838,56,,,
+V3051,ai_sortie,56,wei,yuzhang,luling,70852,56,,,
+V3051,ai_sortie,56,wu,kuaiji,nanhai,70855,56,,,
+V3051,ai_sortie,57,wei,wujun,kuaiji,71855,57,,,
+V3051,ai_sortie,58,wei,xihe,anding,73778,58,,,
+V3051,ai_sortie,61,wu,poyang,qichun,77689,61,,,
+V3051,ai_sortie,61,zhang_lu,shangyong,xincheng,77692,61,,,
+V3051,ai_sortie,62,liu_zhang,nanjun,yiyang,78920,62,,,
+V3051,ai_sortie,64,liu_zhang,nanjun,jiangxia,82013,64,,,
+V3051,ai_sortie,64,wei,wujun,xindu,82030,64,,,
+V3051,ai_sortie,65,liu_zhang,yiyang,xiangyang,83135,65,,,
+V3051,ai_sortie,65,wei,kuaiji,xindu,83158,65,,,
+V3051,ai_sortie,66,liu_zhang,xiangyang,runan,84023,66,,,
+V3051,ai_sortie,66,wei,nanxiang,xincheng,84053,66,,,
+V3051,ai_sortie,67,liu_zhang,xiangyang,yingchuan,85955,67,,,
+V3051,ai_sortie,68,wei,wuchang,jiangxia,87340,68,,,
+V3051,ai_sortie,70,liu_zhang,xiangyang,xincheng,90466,70,,,
+V3051,ai_sortie,70,wei,xihe,anding,90494,70,,,
+V3051,ai_sortie,70,zhang_lu,shangyong,xincheng,90497,70,,,
+V3051,ai_sortie,71,liu_zhang,yingchuan,chenliu,91728,71,,,
+V3052,ai_sortie,1,goguryeo,guonei,xuantu,39,1,38,"((1058, 'goguryeo', True, 1430), (1067, 'goguryeo', True, 601), (1062, 'goguryeo', True, 385))",4724
+V3052,ai_sortie,1,han_xuan,changsha,jiangxia,43,1,42,"((270, 'han_xuan', True, 4444),)",3776
+V3052,ai_sortie,1,liu_zhang,zitong,yinping,67,1,66,"((314, 'liu_zhang', True, 824), (631, 'liu_zhang', True, 822), (885, 'liu_zhang', True, 818), (135, 'liu_zhang', True, 747), (790, 'liu_zhang', True, 739))",6267
+V3052,ai_sortie,2,song_jian,longxi,nanan,1209,2,1208,"((29, 'song_jian', True, 5109),)",1492
+V3052,ai_sortie,2,wu,wujun,guangling,1216,2,1215,"((987, 'wu', True, 2593), (901, 'wu', True, 2191), (564, 'wu', True, 773), (616, 'wu', True, 763), (552, 'wu', True, 748), (410, 'wu', True, 732), (888, 'wu', True, 730), (389, 'wu', True, 727), (341, 'wu', True, 720), (704, 'wu', True, 719))",8596
+V3052,ai_sortie,2,wu_ju,cangwu,hepu,1220,2,1219,"((1048, 'wu_ju', True, 638), (284, 'wu_ju', True, 392), (1049, 'wu_ju', True, 387), (1050, 'wu_ju', True, 384))",1674
+V3052,ai_sortie,3,jin_xuan,wuling,changsha,2364,3,2363,"((655, 'jin_xuan', True, 10000),)",6556
+V3052,ai_sortie,3,liu_zhang,yinping,wudu,2368,3,2367,"((314, 'liu_zhang', True, 3950),)",4635
+V3052,ai_sortie,3,ma_teng,wuwei,xijun,2372,3,2371,"((768, 'ma_teng', True, 3968),)",2418
+V3052,ai_sortie,4,ma_teng,tianshui,nanan,4269,4,4268,"((829, 'ma_teng', True, 10000),)",5555
+V3052,ai_sortie,4,wei,jiujiang,lujiang,4285,4,4284,"((15, 'wei', True, 4010), (392, 'wei', True, 3530), (504, 'wei', True, 1204), (525, 'wei', True, 1204), (878, 'wei', True, 1201), (126, 'wei', True, 1180), (317, 'wei', True, 1180), (92, 'wei', True, 1159), (614, 'wei', True, 1159), (215, 'wei', True, 1148))",8898
+V3052,ai_sortie,4,wu,guangling,xiapi,4310,4,4309,"((987, 'wu', True, 5749),)",4763
+V3052,ai_sortie,5,ma_teng,nanan,wudu,5424,5,5423,"((829, 'ma_teng', True, 7915),)",9171
+V3052,ai_sortie,5,wei,nanjun,wuling,5437,5,5436,"((662, 'wei', True, 3086), (401, 'wei', True, 2028), (510, 'wei', True, 1191), (912, 'wei', True, 1180), (235, 'wei', True, 1159), (100, 'wei', True, 1135), (620, 'wei', True, 1135), (449, 'wei', True, 1133), (806, 'wei', True, 1133), (974, 'wei', True, 1125))",9261
+V3052,ai_sortie,5,wu,luling,guiyang,5459,5,5458,"((411, 'wu', True, 2260), (378, 'wu', True, 1442), (357, 'wu', True, 724), (934, 'wu', True, 724), (495, 'wu', True, 714), (571, 'wu', True, 704), (85, 'wu', True, 702))",15431
+V3052,ai_sortie,6,liu_zhang,badong,nanjun,6622,6,6621,"((636, 'liu_zhang', True, 2878),)",2967
+V3052,ai_sortie,6,wei,lujiang,danyang,6632,6,6631,"((15, 'wei', True, 10000),)",8523
+V3052,ai_sortie,7,wei,nanjun,jiangxia,8569,7,8568,"((121, 'wei', True, 10000),)",6533
+V3052,ai_sortie,7,ma_teng,xijun,zhangye,8573,7,8572,"((768, 'ma_teng', True, 3968),)",2194
+V3052,ai_sortie,7,wu,chaisang,lujiang,8577,7,8576,"((585, 'wu', True, 10000), (246, 'wu', True, 743))",9403
+V3052,ai_sortie,8,ma_teng,zhangye,xihai,9746,8,9745,"((768, 'ma_teng', True, 3968),)",3760
+V3052,ai_sortie,8,wei,jiujiang,xiapi,9750,8,9749,"((813, 'wei', True, 10000),)",6556
+V3052,ai_sortie,9,wei,donghai,xiapi,10817,9,10816,"((415, 'wei', True, 8377),)",3172
+V3052,ai_sortie,9,wu_ju,hepu,yulin,10821,9,10820,"((284, 'wu_ju', True, 351),)",245
+V3052,ai_sortie,10,liu_du,lingling,changsha,12638,10,12637,"((411, 'liu_du', True, 10000), (655, 'liu_du', True, 10000))",18022
+V3052,ai_sortie,10,wei,qiao,xiapi,12642,10,12641,"((464, 'wei', True, 4294),)",2612
+V3052,ai_sortie,10,wu,guiyang,changsha,12646,10,12645,"((934, 'wu', True, 1141),)",1149
+V3052,ai_sortie,11,wei,donghai,xiapi,13696,11,13695,"((445, 'wei', True, 8603),)",3258
+V3052,ai_sortie,12,liu_zhang,fuling,wuling,14646,12,14645,"((662, 'liu_zhang', True, 10000),)",24887
+V3052,ai_sortie,12,wei,jiujiang,danyang,14653,12,14652,"((101, 'wei', True, 10000),)",7667
+V3052,ai_sortie,13,wei,lingling,guiyang,16422,13,16421,"((950, 'wei', True, 5506),)",3641
+V3052,ai_sortie,13,zhang_lu,hanzhong,fufeng,16426,13,16425,"((596, 'zhang_lu', True, 8609),)",23818
+V3052,ai_sortie,14,wei,xiapi,guangling,17405,14,17404,"((445, 'wei', True, 9157),)",6519
+V3052,ai_sortie,15,wei,hefei,lujiang,18262,15,18261,"((15, 'wei', True, 6591),)",3241
+V3052,ai_sortie,15,wei,jiujiang,lujiang,18266,15,18265,"((813, 'wei', True, 6221),)",3410
+V3052,ai_sortie,15,wu,xindu,danyang,18270,15,18269,"((291, 'wu', True, 3754),)",4198
+V3052,ai_sortie,16,liu_zhang,zangke,lingling,20021,16,20020,"((184, 'liu_zhang', True, 3811),)",12737
+V3052,ai_sortie,16,ma_teng,zhangye,jiuquan,20025,16,20024,"(('clerk-000094', 'ma_teng', True, 1500),)",1620
+V3052,ai_sortie,16,zhang_lu,fufeng,jingzhao,20044,16,20043,"((596, 'zhang_lu', True, 8609),)",4224
+V3052,ai_sortie,18,ma_teng,jiuquan,dunhuang,22009,18,22008,"(('clerk-000094', 'ma_teng', True, 1500),)",2676
+V3052,ai_sortie,19,shi_xie,nanhai,kuaiji,23830,19,23829,"(('clerk-000024', 'shi_xie', True, 6198),)",9909
+V3052,ai_sortie,19,wu_ju,hepu,zhuya,23837,19,23836,"((1050, 'wu_ju', True, 2187),)",1412
+V3052,ai_sortie,21,wei,jingzhao,fufeng,25901,21,25900,"((214, 'wei', True, 10000),)",3223
+V3052,ai_sortie,21,wu,qichun,jiangxia,25905,21,25904,"((840, 'wu', True, 4391),)",2423
+V3052,ai_sortie,21,wu,wuchang,jiangxia,25909,21,25908,"((302, 'wu', True, 5103),)",2235
+V3052,ai_sortie,22,wei,jiangxia,wuling,27777,22,27776,"((121, 'wei', True, 5727),)",5764
+V3052,ai_sortie,22,wu_ju,yulin,jiaozhi,27784,22,27783,"((284, 'wu_ju', True, 4006),)",5874
+V3052,ai_sortie,23,wei,changsha,wuling,28786,23,28785,"((655, 'wei', True, 10000),)",7667
+V3052,ai_sortie,24,wei,danyang,lujiang,29729,24,29728,"((514, 'wei', True, 10000),)",10423
+V3052,ai_sortie,24,wu,qichun,jiangxia,29736,24,29735,"((840, 'wu', True, 694),)",517
+V3052,ai_sortie,24,wu,wuchang,jiangxia,29740,24,29739,"((302, 'wu', True, 655),)",409
+V3052,ai_sortie,25,shi_xie,gaoliang,cangwu,31736,25,31735,"((1048, 'shi_xie', True, 5922),)",4574
+V3052,ai_sortie,25,wei,runan,lujiang,31746,25,31745,"((70, 'wei', True, 6530),)",5034
+V3052,ai_sortie,25,wu_ju,jiaozhi,jiuzhen,31750,25,31749,"((284, 'wu_ju', True, 4006),)",2440
+V3052,ai_sortie,26,wei,lujiang,yuzhang,32861,26,32860,"((514, 'wei', True, 10000),)",10444
+V3052,ai_sortie,27,shi_xie,jiuzhen,jiaozhi,33831,27,33830,"((333, 'shi_xie', True, 1461),)",758
+V3052,ai_sortie,28,wei,nanjun,badong,35702,28,35701,"((813, 'wei', True, 10000),)",7835
+V3052,ai_sortie,30,wei,yiyang,jiangxia,37713,30,37712,"((88, 'wei', True, 7211),)",5148
+V3052,ai_sortie,31,wei,jiangxia,qichun,39607,31,39606,"((88, 'wei', True, 6981),)",3820
+V3052,ai_sortie,32,wei,danyang,xindu,40742,32,40741,"((113, 'wei', True, 10000),)",11000
+V3052,ai_sortie,37,wu,wujun,xindu,47328,37,47327,"((372, 'wu', True, 10000),)",8778
+V3052,ai_sortie,38,wu,kuaiji,xindu,48520,38,48519,"((133, 'wu', True, 10000), (801, 'wu', True, 648))",8355
+V3052,ai_sortie,39,liu_zhang,fuling,badong,49431,39,49430,"((655, 'liu_zhang', True, 10000), (662, 'liu_zhang', True, 8744))",19153
+V3052,ai_sortie,40,liu_zhang,fuling,wuling,51269,40,51268,"((636, 'liu_zhang', True, 187),)",709
+V3052,ai_sortie,40,wei,jiangxia,wuchang,51297,40,51296,"((146, 'wei', True, 2000),)",671
+V3052,ai_sortie,41,liu_zhang,badong,yidu,52433,41,52432,"((655, 'liu_zhang', True, 10000),)",6578
+V3052,ai_sortie,41,wei,danyang,wujun,52452,41,52451,"((113, 'wei', True, 10000), (372, 'wei', True, 10000))",16244
+V3052,ai_sortie,41,wei,guangling,wujun,52456,41,52455,"((445, 'wei', True, 9534),)",7506
+V3052,ai_sortie,42,liu_zhang,yidu,yiling,53332,42,53331,"((655, 'liu_zhang', True, 10000),)",3346
+V3052,ai_sortie,43,wei,danyang,wujun,55155,43,55154,"((113, 'wei', True, 10000),)",6345
+V3052,ai_sortie,44,wei,nanjun,yidu,56259,44,56258,"((617, 'wei', True, 10000),)",3223
+V3052,ai_sortie,45,shi_xie,cangwu,yulin,57119,45,57118,"((933, 'shi_xie', True, 10000),)",5511
+V3052,ai_sortie,46,liu_zhang,badong,nanjun,58987,46,58986,"((662, 'liu_zhang', True, 7543),)",7611
+V3052,ai_sortie,46,liu_zhang,yiling,nanjun,58991,46,58990,"((617, 'liu_zhang', True, 10000),)",6000
+V3052,ai_sortie,46,zhang_lu,hanzhong,xincheng,59010,46,59009,"((596, 'zhang_lu', True, 10000),)",11556
+V3052,ai_sortie,47,liu_zhang,badong,yidu,60117,47,60116,"((359, 'liu_zhang', True, 10000),)",6578
+V3052,ai_sortie,51,wei,nanyang,xincheng,64571,51,64570,"((286, 'wei', True, 10000),)",20740
+V3052,ai_sortie,54,wei,xiangyang,xincheng,68008,54,68007,"((517, 'wei', True, 10000), (855, 'wei', True, 5850))",11652
+V3052,ai_sortie,55,wei,qichun,chaisang,69728,55,69727,"((246, 'wei', True, 10000),)",3656
+V3052,ai_sortie,55,wu,kuaiji,nanhai,69732,55,69731,"((178, 'wu', True, 10000),)",15889
+V3052,ai_sortie,56,liu_zhang,nanjun,jiangxia,70816,56,70815,"((441, 'liu_zhang', True, 10000), (595, 'liu_zhang', True, 10000))",14399
+V3052,ai_sortie,56,wei,yuzhang,luling,70848,56,70847,"((514, 'wei', True, 10000),)",6023
+V3052,ai_sortie,57,liu_zhang,jiangxia,xiangyang,71816,57,71815,"((595, 'liu_zhang', True, 10000),)",9135
+V3052,ai_sortie,58,wei,wujun,xindu,73792,58,73791,"((113, 'wei', True, 10000),)",7667
+V3052,ai_sortie,60,liu_zhang,xiangyang,xincheng,75812,60,75811,"((595, 'liu_zhang', True, 10000), (978, 'liu_zhang', True, 10000))",11511
+V3052,ai_sortie,60,wei,wuchang,jiangxia,75921,60,75920,"((146, 'wei', True, 4050),)",1326
+V3052,ai_sortie,60,zhang_lu,shangyong,xincheng,75925,60,75924,"((417, 'zhang_lu', True, 1138),)",933
+V3052,ai_sortie,62,liu_zhang,nanjun,yiyang,79239,62,79238,"((146, 'liu_zhang', True, 10000),)",8778
+V3052,ai_sortie,62,wei,guiyang,linhe,79266,62,79265,"((564, 'wei', True, 10000),)",16888
+V3052,ai_sortie,64,liu_zhang,nanjun,jiangxia,82303,64,82302,"((617, 'liu_zhang', True, 10000),)",6533
+V3052,ai_sortie,65,liu_zhang,xiangyang,nanyang,83715,65,83714,"((66, 'liu_zhang', True, 10000),)",4334
+V3052,ai_sortie,65,wei,linhe,cangwu,83819,65,83818,"((564, 'wei', True, 10000),)",4334
+V3052,ai_sortie,66,wei,wujun,kuaiji,84941,66,84940,"((545, 'wei', True, 10000), (535, 'wei', True, 8388))",12270
+V3052,ai_sortie,68,liu_zhang,xiangyang,runan,88083,68,88082,"((977, 'liu_zhang', True, 10000),)",10444
+V3052,ai_sortie,68,wei,jingzhao,anding,88182,68,88181,"((177, 'wei', True, 10000),)",16277
+V3052,ai_sortie,70,liu_zhang,xiangyang,yingchuan,91131,70,91130,"((376, 'liu_zhang', True, 3775),)",2943
+V3052,ai_sortie,70,shi_xie,jiuzhen,jiaozhi,91152,70,91151,"((335, 'shi_xie', True, 1441),)",748
+V3052,ai_sortie,71,liu_zhang,nanyang,nanxiang,92543,71,92542,"((462, 'liu_zhang', True, 10000), (885, 'liu_zhang', True, 10000))",8888
+V3052,ai_sortie,71,ma_teng,wuwei,xiping,92563,71,92562,"((189, 'ma_teng', True, 1712),)",2434
+V3052,ai_sortie,71,wei,wuchang,jiangxia,92578,71,92577,"((617, 'wei', True, 10000),)",3223
+V3052,ai_sortie,72,wei,qiao,runan,93695,72,93694,"((464, 'wei', True, 5153),)",2834
+V3053-B1,ai_sortie,1,goguryeo,guonei,xuantu,39,1,38,"((1058, 'goguryeo', True, 1430), (1067, 'goguryeo', True, 601), (1062, 'goguryeo', True, 385))",4724
+V3053-B1,ai_sortie,1,han_xuan,changsha,jiangxia,43,1,42,"((270, 'han_xuan', True, 4444),)",3776
+V3053-B1,ai_sortie,1,liu_zhang,zitong,yinping,67,1,66,"((314, 'liu_zhang', True, 824), (631, 'liu_zhang', True, 822), (885, 'liu_zhang', True, 818), (135, 'liu_zhang', True, 747), (790, 'liu_zhang', True, 739))",6267
+V3053-B1,ai_sortie,2,song_jian,longxi,nanan,1209,2,1208,"((29, 'song_jian', True, 5109),)",1492
+V3053-B1,ai_sortie,2,wu,wujun,guangling,1216,2,1215,"((987, 'wu', True, 2593), (901, 'wu', True, 2191), (564, 'wu', True, 773), (616, 'wu', True, 763), (552, 'wu', True, 748), (410, 'wu', True, 732), (888, 'wu', True, 730), (389, 'wu', True, 727), (341, 'wu', True, 720), (704, 'wu', True, 719))",8596
+V3053-B1,ai_sortie,2,wu_ju,cangwu,hepu,1220,2,1219,"((1048, 'wu_ju', True, 638), (284, 'wu_ju', True, 392), (1049, 'wu_ju', True, 387), (1050, 'wu_ju', True, 384))",1674
+V3053-B1,ai_sortie,3,jin_xuan,wuling,changsha,2364,3,2363,"((655, 'jin_xuan', True, 10000),)",6556
+V3053-B1,ai_sortie,3,liu_zhang,yinping,wudu,2368,3,2367,"((314, 'liu_zhang', True, 3950),)",4635
+V3053-B1,ai_sortie,3,ma_teng,wuwei,xijun,2372,3,2371,"((768, 'ma_teng', True, 3968),)",2418
+V3053-B1,ai_sortie,4,ma_teng,tianshui,nanan,4269,4,4268,"((829, 'ma_teng', True, 10000),)",5555
+V3053-B1,ai_sortie,4,wei,jiujiang,lujiang,4285,4,4284,"((15, 'wei', True, 4010), (392, 'wei', True, 3530), (504, 'wei', True, 1204), (525, 'wei', True, 1204), (878, 'wei', True, 1201), (126, 'wei', True, 1180), (317, 'wei', True, 1180), (92, 'wei', True, 1159), (614, 'wei', True, 1159), (215, 'wei', True, 1148))",8898
+V3053-B1,ai_sortie,4,wu,guangling,xiapi,4310,4,4309,"((987, 'wu', True, 5749),)",4763
+V3053-B1,ai_sortie,5,ma_teng,nanan,wudu,5424,5,5423,"((829, 'ma_teng', True, 7915),)",9171
+V3053-B1,ai_sortie,5,wei,nanjun,wuling,5437,5,5436,"((662, 'wei', True, 3086), (401, 'wei', True, 2028), (510, 'wei', True, 1191), (912, 'wei', True, 1180), (235, 'wei', True, 1159), (100, 'wei', True, 1135), (620, 'wei', True, 1135), (449, 'wei', True, 1133), (806, 'wei', True, 1133), (974, 'wei', True, 1125))",9261
+V3053-B1,ai_sortie,5,wu,luling,guiyang,5459,5,5458,"((411, 'wu', True, 2260), (378, 'wu', True, 1442), (357, 'wu', True, 724), (934, 'wu', True, 724), (495, 'wu', True, 714), (571, 'wu', True, 704), (85, 'wu', True, 702))",15431
+V3053-B1,ai_sortie,6,liu_zhang,badong,nanjun,6622,6,6621,"((636, 'liu_zhang', True, 2878),)",2967
+V3053-B1,ai_sortie,6,wei,lujiang,danyang,6632,6,6631,"((15, 'wei', True, 10000),)",8523
+V3053-B1,ai_sortie,7,wei,nanjun,jiangxia,8569,7,8568,"((121, 'wei', True, 10000),)",6533
+V3053-B1,ai_sortie,7,ma_teng,xijun,zhangye,8573,7,8572,"((768, 'ma_teng', True, 3968),)",2194
+V3053-B1,ai_sortie,7,wu,chaisang,lujiang,8577,7,8576,"((585, 'wu', True, 10000), (246, 'wu', True, 743))",9403
+V3053-B1,ai_sortie,8,ma_teng,zhangye,xihai,9746,8,9745,"((768, 'ma_teng', True, 3968),)",3760
+V3053-B1,ai_sortie,8,wei,jiujiang,xiapi,9750,8,9749,"((813, 'wei', True, 10000),)",6556
+V3053-B1,ai_sortie,9,wei,donghai,xiapi,10817,9,10816,"((415, 'wei', True, 8377),)",3172
+V3053-B1,ai_sortie,9,wu_ju,hepu,yulin,10821,9,10820,"((284, 'wu_ju', True, 351),)",245
+V3053-B1,ai_sortie,10,liu_du,lingling,changsha,12638,10,12637,"((411, 'liu_du', True, 10000), (655, 'liu_du', True, 10000))",18022
+V3053-B1,ai_sortie,10,wei,qiao,xiapi,12642,10,12641,"((464, 'wei', True, 4294),)",2612
+V3053-B1,ai_sortie,10,wu,guiyang,changsha,12646,10,12645,"((934, 'wu', True, 1141),)",1149
+V3053-B1,ai_sortie,11,wei,donghai,xiapi,13696,11,13695,"((445, 'wei', True, 8603),)",3258
+V3053-B1,ai_sortie,12,liu_zhang,fuling,wuling,14646,12,14645,"((662, 'liu_zhang', True, 10000),)",24887
+V3053-B1,ai_sortie,12,wei,jiujiang,danyang,14653,12,14652,"((101, 'wei', True, 10000),)",7667
+V3053-B1,ai_sortie,13,wei,lingling,guiyang,16422,13,16421,"((950, 'wei', True, 5506),)",3641
+V3053-B1,ai_sortie,13,zhang_lu,hanzhong,fufeng,16426,13,16425,"((596, 'zhang_lu', True, 8609),)",23818
+V3053-B1,ai_sortie,14,wei,xiapi,guangling,17400,14,17399,"((445, 'wei', True, 7850),)",5598
+V3053-B1,ai_sortie,15,wei,guangling,wujun,18281,15,18280,"((445, 'wei', True, 7850),)",6192
+V3053-B1,ai_sortie,15,wu,xindu,danyang,18285,15,18284,"((291, 'wu', True, 3754),)",4198
+V3053-B1,ai_sortie,16,liu_zhang,zangke,lingling,20031,16,20030,"((184, 'liu_zhang', True, 3811),)",12737
+V3053-B1,ai_sortie,16,ma_teng,zhangye,jiuquan,20035,16,20034,"(('clerk-000094', 'ma_teng', True, 1500),)",1620
+V3053-B1,ai_sortie,16,zhang_lu,fufeng,jingzhao,20054,16,20053,"((596, 'zhang_lu', True, 8609),)",4224
+V3053-B1,ai_sortie,18,liu_zhang,wuling,nanjun,22007,18,22006,"((655, 'liu_zhang', True, 10000),)",6556
+V3053-B1,ai_sortie,18,ma_teng,jiuquan,dunhuang,22027,18,22026,"(('clerk-000094', 'ma_teng', True, 1500),)",2676
+V3053-B1,ai_sortie,18,wu,wujun,guangling,22031,18,22030,"((372, 'wu', True, 10000),)",6757
+V3053-B1,ai_sortie,19,shi_xie,nanhai,kuaiji,23865,19,23864,"(('clerk-000024', 'shi_xie', True, 6186),)",9889
+V3053-B1,ai_sortie,19,wu_ju,hepu,zhuya,23872,19,23871,"((1050, 'wu_ju', True, 2187),)",1412
+V3053-B1,ai_sortie,20,wu,xindu,danyang,24995,20,24994,"((291, 'wu', True, 1034),)",1361
+V3053-B1,ai_sortie,21,liu_zhang,nanjun,yidu,25959,21,25958,"((655, 'liu_zhang', True, 10000),)",3223
+V3053-B1,ai_sortie,21,wei,hefei,lujiang,25966,21,25965,"((15, 'wei', True, 7300),)",3582
+V3053-B1,ai_sortie,21,wei,jiujiang,lujiang,25970,21,25969,"((813, 'wei', True, 7533),)",4117
+V3053-B1,ai_sortie,22,liu_zhang,yidu,yiling,27865,22,27864,"((655, 'liu_zhang', True, 10000),)",3346
+V3053-B1,ai_sortie,22,wei,danyang,lujiang,27874,22,27873,"((113, 'wei', True, 10000), (514, 'wei', True, 10000), (101, 'wei', True, 8215))",28168
+V3053-B1,ai_sortie,22,wu_ju,yulin,jiaozhi,27878,22,27877,"((284, 'wu_ju', True, 3844),)",5642
+V3053-B1,ai_sortie,23,wu,guangling,danyang,28911,23,28910,"((372, 'wu', True, 9808),)",3164
+V3053-B1,ai_sortie,24,wei,lujiang,danyang,29870,24,29869,"((113, 'wei', True, 10000), (514, 'wei', True, 10000))",16155
+V3053-B1,ai_sortie,24,wu,poyang,lujiang,29874,24,29873,"((447, 'wu', True, 6337),)",7202
+V3053-B1,ai_sortie,24,wu,yuzhang,lujiang,29878,24,29877,"((369, 'wu', True, 5614),)",6539
+V3053-B1,ai_sortie,25,liu_zhang,nanjun,yiyang,31810,25,31809,"((617, 'liu_zhang', True, 10000),)",8778
+V3053-B1,ai_sortie,25,shi_xie,gaoliang,cangwu,31829,25,31828,"((1048, 'shi_xie', True, 5922),)",4574
+V3053-B1,ai_sortie,25,wu_ju,jiaozhi,jiuzhen,31836,25,31835,"((284, 'wu_ju', True, 2929),)",1801
+V3053-B1,ai_sortie,26,wei,jingzhao,fufeng,32971,26,32970,"((214, 'wei', True, 10000),)",3223
+V3053-B1,ai_sortie,27,wei,danyang,guangling,34012,27,34011,"((113, 'wei', True, 10000),)",3223
+V3053-B1,ai_sortie,28,liu_zhang,nanjun,jiangxia,35903,28,35902,"((88, 'liu_zhang', True, 10000), (383, 'liu_zhang', True, 10000), (203, 'liu_zhang', True, 780))",15026
+V3053-B1,ai_sortie,28,wei,nanyang,yiyang,35925,28,35924,"((286, 'wei', True, 10000),)",6000
+V3053-B1,ai_sortie,28,wei,xiangyang,yiyang,35929,28,35928,"((517, 'wei', True, 10000),)",4334
+V3053-B1,ai_sortie,29,liu_zhang,yiyang,nanyang,37047,29,37046,"((617, 'liu_zhang', True, 5351),)",3240
+V3053-B1,ai_sortie,30,wu,yuzhang,lujiang,38097,30,38096,"((564, 'wu', True, 7520),)",8718
+V3053-B1,ai_sortie,31,wu,qichun,lujiang,40054,31,40053,"((840, 'wu', True, 4391),)",3410
+V3053-B1,ai_sortie,32,wu_ju,linhe,guiyang,41241,32,41240,"((950, 'wu_ju', True, 10000),)",16888
+V3053-B1,ai_sortie,34,liu_zhang,nanyang,nanxiang,44057,34,44056,"((617, 'liu_zhang', True, 10000),)",3778
+V3053-B1,ai_sortie,34,wei,henan,nanyang,44162,34,44161,"((925, 'wei', True, 10000), (286, 'wei', True, 3693))",9171
+V3053-B1,ai_sortie,35,liu_zhang,nanyang,xincheng,45367,35,45366,"((991, 'liu_zhang', True, 7903),)",12503
+V3053-B1,ai_sortie,36,liu_zhang,badong,xincheng,46397,36,46396,"((636, 'liu_zhang', True, 10000), (538, 'liu_zhang', True, 2831))",18923
+V3053-B1,ai_sortie,37,wei,henan,nanyang,48505,37,48504,"((925, 'wei', True, 1930),)",1207
+V3053-B1,ai_sortie,38,liu_zhang,nanxiang,nanyang,49654,38,49653,"((617, 'liu_zhang', True, 10000),)",3778
+V3053-B1,ai_sortie,38,wei,danyang,xindu,49678,38,49677,"((514, 'wei', True, 10000),)",11000
+V3053-B1,ai_sortie,39,liu_zhang,nanyang,henan,50619,39,50618,"((617, 'liu_zhang', True, 10000),)",7111
+V3053-B1,ai_sortie,39,wu,poyang,lujiang,50638,39,50637,"((447, 'wu', True, 5203),)",5935
+V3053-B1,ai_sortie,40,wei,changsha,luling,52479,40,52478,"((411, 'wei', True, 10000),)",20887
+V3053-B1,ai_sortie,40,wu,qichun,lujiang,52483,40,52482,"((840, 'wu', True, 3226),)",2527
+V3053-B1,ai_sortie,43,liu_zhang,henan,yingchuan,56448,43,56447,"((617, 'liu_zhang', True, 10000),)",5445
+V3053-B1,ai_sortie,43,wei,henei,henan,56475,43,56474,"((980, 'wei', True, 7572),)",3294
+V3053-B1,ai_sortie,44,wei,danyang,wujun,57602,44,57601,"((372, 'wei', True, 10000), (685, 'wei', True, 10000), (730, 'wei', True, 1009))",14792
+V3053-B1,ai_sortie,44,wu,jianan,xindu,57609,44,57608,"((291, 'wu', True, 2182),)",5273
+V3053-B1,ai_sortie,45,wei,wujun,kuaiji,58566,45,58565,"((372, 'wei', True, 7923),)",5650
+V3053-B1,ai_sortie,46,liu_zhang,yingchuan,henan,60376,46,60375,"((617, 'liu_zhang', True, 10000),)",5445
+V3053-B1,ai_sortie,46,wu,kuaiji,wujun,60398,46,60397,"((372, 'wu', True, 10000),)",7111
+V3053-B1,ai_sortie,50,liu_zhang,yingchuan,xiangyang,65440,50,65439,"((958, 'liu_zhang', True, 10000), (967, 'liu_zhang', True, 10000), (384, 'liu_zhang', True, 1007))",17581
+V3053-B1,ai_sortie,51,liu_zhang,henan,henei,66419,51,66418,"((925, 'liu_zhang', True, 10000),)",3223
+V3053-B1,ai_sortie,52,liu_zhang,yingchuan,chenliu,68381,52,68380,"((600, 'liu_zhang', True, 4205),)",1612
+V3053-B1,ai_sortie,52,wei,xindu,poyang,68415,52,68414,"((514, 'wei', True, 10000),)",7111
+V3053-B1,ai_sortie,53,wei,jiyin,chenliu,69670,53,69669,"((120, 'wei', True, 9498),)",5703
+V3053-B1,ai_sortie,54,wei,hedong,henan,70770,54,70769,"((617, 'wei', True, 10000),)",4889
+V3053-B1,ai_sortie,55,wei,wei,henei,72728,55,72727,"((520, 'wei', True, 10000), (527, 'wei', True, 6322))",13851
+V3053-B1,ai_sortie,59,wei,wei,henei,78301,59,78300,"((520, 'wei', True, 10000), (685, 'wei', True, 10000), (66, 'wei', True, 5942))",21998
+V3053-B1,ai_sortie,61,wei,guangling,wujun,81637,61,81636,"((113, 'wei', True, 10000),)",6757
+V3053-B1,ai_sortie,62,wei,wujun,kuaiji,83050,62,83049,"((113, 'wei', True, 10000),)",6000
+V3053-B1,ai_sortie,63,wei,xihe,anding,84296,63,84295,"((416, 'wei', True, 1122),)",3900
+V3053-B1,ai_sortie,68,liu_zhang,xiangyang,runan,91814,68,91813,"((146, 'liu_zhang', True, 10000),)",10444
+V3053-B1,ai_sortie,68,ma_teng,wuwei,xiping,91832,68,91831,"((189, 'ma_teng', True, 1969),)",2779
+V3053-B1,ai_sortie,69,liu_zhang,nanyang,henan,92936,69,92935,"((152, 'liu_zhang', True, 8505),)",5112
+V3053-B1,ai_sortie,70,liu_zhang,yingchuan,chenliu,95030,70,95029,"((182, 'liu_zhang', True, 10000), (370, 'liu_zhang', True, 10000), (372, 'liu_zhang', True, 10000), (517, 'liu_zhang', True, 10000), (544, 'liu_zhang', True, 10000), (617, 'liu_zhang', True, 10000), (679, 'liu_zhang', True, 10000), (848, 'liu_zhang', True, 10000), (910, 'liu_zhang', True, 10000), (958, 'liu_zhang', True, 10000))",77770
+V3053-B2,ai_sortie,1,goguryeo,guonei,xuantu,39,1,38,"((1058, 'goguryeo', True, 1430), (1067, 'goguryeo', True, 601), (1062, 'goguryeo', True, 385))",4724
+V3053-B2,ai_sortie,1,han_xuan,changsha,jiangxia,43,1,42,"((270, 'han_xuan', True, 4444),)",3776
+V3053-B2,ai_sortie,1,liu_zhang,zitong,yinping,67,1,66,"((314, 'liu_zhang', True, 824), (631, 'liu_zhang', True, 822), (885, 'liu_zhang', True, 818), (135, 'liu_zhang', True, 747), (790, 'liu_zhang', True, 739))",6267
+V3053-B2,ai_sortie,2,song_jian,longxi,nanan,1218,2,1217,"((29, 'song_jian', True, 5109),)",1492
+V3053-B2,ai_sortie,2,wu,wujun,guangling,1240,2,1239,"((987, 'wu', True, 2593), (901, 'wu', True, 2191), (564, 'wu', True, 773), (616, 'wu', True, 763), (552, 'wu', True, 748), (410, 'wu', True, 732), (888, 'wu', True, 730), (389, 'wu', True, 727), (341, 'wu', True, 720), (704, 'wu', True, 719))",8596
+V3053-B2,ai_sortie,2,wu_ju,cangwu,hepu,1244,2,1243,"((1048, 'wu_ju', True, 638), (284, 'wu_ju', True, 392), (1049, 'wu_ju', True, 387), (1050, 'wu_ju', True, 384))",1674
+V3053-B2,ai_sortie,3,jin_xuan,wuling,changsha,2390,3,2389,"((655, 'jin_xuan', True, 10000),)",6556
+V3053-B2,ai_sortie,3,liu_zhang,yinping,wudu,2397,3,2396,"((314, 'liu_zhang', True, 3950),)",4635
+V3053-B2,ai_sortie,3,ma_teng,wuwei,xijun,2401,3,2400,"((768, 'ma_teng', True, 3968),)",2418
+V3053-B2,ai_sortie,4,ma_teng,tianshui,nanan,4321,4,4320,"((829, 'ma_teng', True, 10000),)",5555
+V3053-B2,ai_sortie,4,wei,jiujiang,lujiang,4341,4,4340,"((15, 'wei', True, 4010), (392, 'wei', True, 3530), (504, 'wei', True, 1204), (525, 'wei', True, 1204), (878, 'wei', True, 1201), (126, 'wei', True, 1180), (317, 'wei', True, 1180), (92, 'wei', True, 1159), (614, 'wei', True, 1159), (215, 'wei', True, 1148))",8898
+V3053-B2,ai_sortie,4,wu,guangling,xiapi,4366,4,4365,"((987, 'wu', True, 5749),)",4763
+V3053-B2,ai_sortie,5,ma_teng,nanan,wudu,5483,5,5482,"((829, 'ma_teng', True, 7915),)",9171
+V3053-B2,ai_sortie,5,wei,nanjun,wuling,5506,5,5505,"((662, 'wei', True, 3086), (401, 'wei', True, 2028), (510, 'wei', True, 1191), (912, 'wei', True, 1180), (235, 'wei', True, 1159), (100, 'wei', True, 1135), (620, 'wei', True, 1135), (449, 'wei', True, 1133), (806, 'wei', True, 1133), (974, 'wei', True, 1125))",9261
+V3053-B2,ai_sortie,5,wu,luling,guiyang,5528,5,5527,"((411, 'wu', True, 2260), (378, 'wu', True, 1442), (357, 'wu', True, 724), (934, 'wu', True, 724), (495, 'wu', True, 714), (571, 'wu', True, 704), (85, 'wu', True, 702))",15431
+V3053-B2,ai_sortie,6,liu_zhang,badong,nanjun,6693,6,6692,"((636, 'liu_zhang', True, 2878),)",2967
+V3053-B2,ai_sortie,6,wei,lujiang,danyang,6715,6,6714,"((15, 'wei', True, 10000),)",8523
+V3053-B2,ai_sortie,7,wei,nanjun,jiangxia,8664,7,8663,"((121, 'wei', True, 10000),)",6533
+V3053-B2,ai_sortie,7,ma_teng,xijun,zhangye,8668,7,8667,"((768, 'ma_teng', True, 3968),)",2194
+V3053-B2,ai_sortie,7,wu,chaisang,lujiang,8675,7,8674,"((585, 'wu', True, 10000), (246, 'wu', True, 743))",9403
+V3053-B2,ai_sortie,8,ma_teng,zhangye,xihai,9844,8,9843,"((768, 'ma_teng', True, 3968),)",3760
+V3053-B2,ai_sortie,8,wei,jiujiang,xiapi,9857,8,9856,"((813, 'wei', True, 10000),)",6556
+V3053-B2,ai_sortie,9,wei,donghai,xiapi,10941,9,10940,"((415, 'wei', True, 8377),)",3172
+V3053-B2,ai_sortie,9,wu_ju,hepu,yulin,10947,9,10946,"((284, 'wu_ju', True, 351),)",245
+V3053-B2,ai_sortie,10,liu_du,lingling,changsha,12764,10,12763,"((411, 'liu_du', True, 10000), (655, 'liu_du', True, 10000))",18022
+V3053-B2,ai_sortie,10,wei,qiao,xiapi,12774,10,12773,"((464, 'wei', True, 4294),)",2612
+V3053-B2,ai_sortie,10,wu,guiyang,changsha,12780,10,12779,"((934, 'wu', True, 1141),)",1149
+V3053-B2,ai_sortie,11,wei,donghai,xiapi,13839,11,13838,"((445, 'wei', True, 8603),)",3258
+V3053-B2,ai_sortie,12,liu_zhang,fuling,wuling,14793,12,14792,"((662, 'liu_zhang', True, 10000),)",24887
+V3053-B2,ai_sortie,12,wei,jiujiang,danyang,14804,12,14803,"((101, 'wei', True, 10000),)",7667
+V3053-B2,ai_sortie,13,wei,lingling,guiyang,16578,13,16577,"((950, 'wei', True, 5506),)",3641
+V3053-B2,ai_sortie,13,zhang_lu,hanzhong,fufeng,16582,13,16581,"((596, 'zhang_lu', True, 8609),)",23818
+V3053-B2,ai_sortie,14,wei,xiapi,guangling,17561,14,17560,"((445, 'wei', True, 7850),)",5598
+V3053-B2,ai_sortie,15,wei,guangling,wujun,18449,15,18448,"((445, 'wei', True, 7850),)",6192
+V3053-B2,ai_sortie,15,wu,xindu,danyang,18453,15,18452,"((291, 'wu', True, 3754),)",4198
+V3053-B2,ai_sortie,16,liu_zhang,zangke,lingling,20203,16,20202,"((184, 'liu_zhang', True, 3811),)",12737
+V3053-B2,ai_sortie,16,ma_teng,zhangye,jiuquan,20207,16,20206,"(('clerk-000094', 'ma_teng', True, 1500),)",1620
+V3053-B2,ai_sortie,16,zhang_lu,fufeng,jingzhao,20230,16,20229,"((596, 'zhang_lu', True, 8609),)",4224
+V3053-B2,ai_sortie,18,liu_zhang,wuling,nanjun,22200,18,22199,"((655, 'liu_zhang', True, 10000),)",6556
+V3053-B2,ai_sortie,18,ma_teng,jiuquan,dunhuang,22220,18,22219,"(('clerk-000094', 'ma_teng', True, 1500),)",2676
+V3053-B2,ai_sortie,18,wu,wujun,guangling,22232,18,22231,"((372, 'wu', True, 10000),)",6757
+V3053-B2,ai_sortie,19,shi_xie,nanhai,kuaiji,24072,19,24071,"(('clerk-000024', 'shi_xie', True, 6186),)",9889
+V3053-B2,ai_sortie,19,wu_ju,hepu,zhuya,24089,19,24088,"((1050, 'wu_ju', True, 2187),)",1412
+V3053-B2,ai_sortie,20,wu,xindu,danyang,25226,20,25225,"((291, 'wu', True, 1034),)",1361
+V3053-B2,ai_sortie,21,liu_zhang,nanjun,yidu,26193,21,26192,"((655, 'liu_zhang', True, 10000),)",3223
+V3053-B2,ai_sortie,21,wei,hefei,lujiang,26209,21,26208,"((15, 'wei', True, 7300),)",3582
+V3053-B2,ai_sortie,21,wei,jiujiang,lujiang,26213,21,26212,"((813, 'wei', True, 7533),)",4117
+V3053-B2,ai_sortie,22,liu_zhang,yidu,yiling,28114,22,28113,"((655, 'liu_zhang', True, 10000),)",3346
+V3053-B2,ai_sortie,22,wei,danyang,lujiang,28125,22,28124,"((113, 'wei', True, 10000), (514, 'wei', True, 10000), (101, 'wei', True, 8215))",28168
+V3053-B2,ai_sortie,22,wu_ju,yulin,jiaozhi,28129,22,28128,"((284, 'wu_ju', True, 3844),)",5642
+V3053-B2,ai_sortie,23,wu,guangling,danyang,29168,23,29167,"((372, 'wu', True, 9808),)",3164
+V3053-B2,ai_sortie,24,wei,lujiang,danyang,30134,24,30133,"((113, 'wei', True, 10000), (514, 'wei', True, 10000))",16155
+V3053-B2,ai_sortie,24,wu,poyang,lujiang,30138,24,30137,"((447, 'wu', True, 6337),)",7202
+V3053-B2,ai_sortie,24,wu,yuzhang,lujiang,30142,24,30141,"((369, 'wu', True, 5614),)",6539
+V3053-B2,ai_sortie,25,liu_zhang,nanjun,yiyang,32079,25,32078,"((617, 'liu_zhang', True, 10000),)",8778
+V3053-B2,ai_sortie,25,shi_xie,gaoliang,cangwu,32098,25,32097,"((1048, 'shi_xie', True, 5922),)",4574
+V3053-B2,ai_sortie,25,wu_ju,jiaozhi,jiuzhen,32111,25,32110,"((284, 'wu_ju', True, 2929),)",1801
+V3053-B2,ai_sortie,26,wei,jingzhao,fufeng,33249,26,33248,"((214, 'wei', True, 10000),)",3223
+V3053-B2,ai_sortie,27,wei,danyang,guangling,34290,27,34289,"((113, 'wei', True, 10000),)",3223
+V3053-B2,ai_sortie,28,liu_zhang,nanjun,jiangxia,36183,28,36182,"((88, 'liu_zhang', True, 10000), (383, 'liu_zhang', True, 10000), (203, 'liu_zhang', True, 780))",15026
+V3053-B2,ai_sortie,28,wei,nanyang,yiyang,36205,28,36204,"((286, 'wei', True, 10000),)",6000
+V3053-B2,ai_sortie,28,wei,xiangyang,yiyang,36209,28,36208,"((517, 'wei', True, 10000),)",4334
+V3053-B2,ai_sortie,29,liu_zhang,yiyang,nanyang,37329,29,37328,"((617, 'liu_zhang', True, 5351),)",3240
+V3053-B2,ai_sortie,30,wu,yuzhang,lujiang,38385,30,38384,"((564, 'wu', True, 7520),)",8718
+V3053-B2,ai_sortie,31,wu,qichun,lujiang,40349,31,40348,"((840, 'wu', True, 4391),)",3410
+V3053-B2,ai_sortie,32,wu_ju,linhe,guiyang,41541,32,41540,"((950, 'wu_ju', True, 10000),)",16888
+V3053-B2,ai_sortie,34,liu_zhang,nanyang,nanxiang,44367,34,44366,"((617, 'liu_zhang', True, 10000),)",3778
+V3053-B2,ai_sortie,34,wei,henan,nanyang,44474,34,44473,"((925, 'wei', True, 10000), (286, 'wei', True, 3693))",9171
+V3053-B2,ai_sortie,35,liu_zhang,nanyang,xincheng,45684,35,45683,"((991, 'liu_zhang', True, 7903),)",12503
+V3053-B2,ai_sortie,36,liu_zhang,badong,xincheng,46725,36,46724,"((636, 'liu_zhang', True, 10000), (538, 'liu_zhang', True, 2831))",18923
+V3053-B2,ai_sortie,37,wei,henan,nanyang,48849,37,48848,"((925, 'wei', True, 1930),)",1207
+V3053-B2,ai_sortie,38,liu_zhang,nanxiang,nanyang,50002,38,50001,"((617, 'liu_zhang', True, 10000),)",3778
+V3053-B2,ai_sortie,38,wei,danyang,xindu,50030,38,50029,"((514, 'wei', True, 10000),)",11000
+V3053-B2,ai_sortie,39,liu_zhang,nanyang,henan,50974,39,50973,"((617, 'liu_zhang', True, 10000),)",7111
+V3053-B2,ai_sortie,39,wu,poyang,lujiang,50998,39,50997,"((447, 'wu', True, 5203),)",5935
+V3053-B2,ai_sortie,40,wei,changsha,luling,52845,40,52844,"((411, 'wei', True, 10000),)",20887
+V3053-B2,ai_sortie,40,wu,qichun,lujiang,52851,40,52850,"((840, 'wu', True, 3226),)",2527
+V3053-B2,ai_sortie,43,liu_zhang,henan,yingchuan,56829,43,56828,"((617, 'liu_zhang', True, 10000),)",5445
+V3053-B2,ai_sortie,43,wei,henei,henan,56856,43,56855,"((980, 'wei', True, 7572),)",3294
+V3053-B2,ai_sortie,44,wei,danyang,wujun,57989,44,57988,"((372, 'wei', True, 10000), (685, 'wei', True, 10000), (730, 'wei', True, 1009))",14792
+V3053-B2,ai_sortie,44,wu,jianan,xindu,57996,44,57995,"((291, 'wu', True, 2182),)",5273
+V3053-B2,ai_sortie,45,wei,wujun,kuaiji,58959,45,58958,"((372, 'wei', True, 7923),)",5650
+V3053-B2,ai_sortie,46,liu_zhang,yingchuan,henan,60774,46,60773,"((617, 'liu_zhang', True, 10000),)",5445
+V3053-B2,ai_sortie,46,wu,kuaiji,wujun,60801,46,60800,"((372, 'wu', True, 10000),)",7111
+V3053-B2,ai_sortie,50,liu_zhang,yingchuan,xiangyang,65873,50,65872,"((958, 'liu_zhang', True, 10000), (967, 'liu_zhang', True, 10000), (384, 'liu_zhang', True, 1007))",17581
+V3053-B2,ai_sortie,51,liu_zhang,henan,henei,66863,51,66862,"((925, 'liu_zhang', True, 10000),)",3223
+V3053-B2,ai_sortie,52,liu_zhang,yingchuan,chenliu,68832,52,68831,"((600, 'liu_zhang', True, 4205),)",1612
+V3053-B2,ai_sortie,52,wei,xindu,poyang,68866,52,68865,"((514, 'wei', True, 10000),)",7111
+V3053-B2,ai_sortie,53,wei,jiyin,chenliu,70133,53,70132,"((120, 'wei', True, 9498),)",5703
+V3053-B2,ai_sortie,54,wei,hedong,henan,71243,54,71242,"((617, 'wei', True, 10000),)",4889
+V3053-B2,ai_sortie,55,wei,wei,henei,73212,55,73211,"((520, 'wei', True, 10000), (527, 'wei', True, 6322))",13851
+V3053-B2,ai_sortie,59,wei,wei,henei,78848,59,78847,"((520, 'wei', True, 10000), (685, 'wei', True, 10000), (66, 'wei', True, 5942))",21998
+V3053-B2,ai_sortie,61,wei,guangling,wujun,82199,61,82198,"((113, 'wei', True, 10000),)",6757
+V3053-B2,ai_sortie,62,wei,wujun,kuaiji,83616,62,83615,"((113, 'wei', True, 10000),)",6000
+V3053-B2,ai_sortie,63,wei,xihe,anding,84869,63,84868,"((416, 'wei', True, 1122),)",3900
+V3053-B2,ai_sortie,68,liu_zhang,xiangyang,runan,92416,68,92415,"((146, 'liu_zhang', True, 10000),)",10444
+V3053-B2,ai_sortie,68,ma_teng,wuwei,xiping,92434,68,92433,"((189, 'ma_teng', True, 1969),)",2779
+V3053-B2,ai_sortie,69,liu_zhang,nanyang,henan,93544,69,93543,"((152, 'liu_zhang', True, 8505),)",5112
+V3053-B2,ai_sortie,70,liu_zhang,yingchuan,chenliu,95648,70,95647,"((182, 'liu_zhang', True, 10000), (370, 'liu_zhang', True, 10000), (372, 'liu_zhang', True, 10000), (517, 'liu_zhang', True, 10000), (544, 'liu_zhang', True, 10000), (617, 'liu_zhang', True, 10000), (679, 'liu_zhang', True, 10000), (848, 'liu_zhang', True, 10000), (910, 'liu_zhang', True, 10000), (958, 'liu_zhang', True, 10000))",77770

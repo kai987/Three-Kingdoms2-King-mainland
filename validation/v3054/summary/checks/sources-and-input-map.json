@@ -1,0 +1,508 @@
+{
+  "engine_at_start": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "developer_head": "cec0fe6416e9b6dd6925071e5c8f4c6e61a2e71e",
+  "archive_parent": "0902c617af153064f42807541933fd8b7a1fdac8",
+  "previous_numeric_engines": {
+    "B0_V305": "57939de908562d7a0f6e3ae06f24100642755dc9",
+    "B0_supplement": "0123add18d8865c0fa1eba7f52858a35e427a1cd",
+    "V3051": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+    "V3052": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+    "V3053": "10a2d0cf31a813551c3a747d8026a63f4f07cac8"
+  },
+  "initial_origin_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "stable_anchor": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "prior_archive_commits": {
+    "v305": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+    "v3051": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+    "v3052": "13ec4575b889b80990c90e33de07b573274cac5a",
+    "v3053": "0902c617af153064f42807541933fd8b7a1fdac8"
+  },
+  "pack_indexes": {
+    "validation/v305/bundles/v305-fixed.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "f225664c35a622fbaba47438cff6329e9be4023398b30edf9aba7ce61b355d8f",
+      "path": "validation/v305/bundles/v305-fixed.zip",
+      "bytes": 14404858,
+      "sha256": "a8e02e1f01f0c63ce878edab5f9a7dfa381f2cffa907cd2d0e62511700c317da",
+      "members": 106
+    },
+    "validation/v305/bundles/v305-historical.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "7bdb35e7f9826b5c5dd0f2d6d5a27dc0c9d2a7a7dff0ca3653779717c8d867b3",
+      "path": "validation/v305/bundles/v305-historical.zip",
+      "bytes": 14796821,
+      "sha256": "b19ed4ea9afd325550406d787478b7756e14375f43f0934280114b40f2f36b5b",
+      "members": 65
+    },
+    "validation/v305/bundles/v305-legacy.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "cb93d99c5286230678ea9804c118b2e89a50b7ee08ff6272909c74b3e6b22660",
+      "path": "validation/v305/bundles/v305-legacy.zip",
+      "bytes": 17573983,
+      "sha256": "96ff9b349fad3180373712980f3d85e22aa3e3a2a20a1c1b7a23ad5eaa45ac31",
+      "members": 98
+    },
+    "validation/v305/bundles/v305-matrix-B0.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "13ee2b30a7d3225aae772259fa201ac47e22787ef9668afe1af5832635693a9b",
+      "path": "validation/v305/bundles/v305-matrix-B0.zip",
+      "bytes": 15975202,
+      "sha256": "f90accdc03d6aede96d14ef9423ff77e7078dca12ad9e5fae84e06bb30602d11",
+      "members": 32
+    },
+    "validation/v305/bundles/v305-matrix-B1.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "4c7f9be14a195439b7d7f8604a6262676b4b8e094e7e0dca7cf08018b9de05fa",
+      "path": "validation/v305/bundles/v305-matrix-B1.zip",
+      "bytes": 16042342,
+      "sha256": "d0126cf86269e725a744cb08960ffd4937e86c6ca5b0dedd3672f39746555808",
+      "members": 32
+    },
+    "validation/v305/bundles/v305-matrix-B2.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "3cabf12949190429567e2ff307e6d198c27edbaab4e57950d8a311992d68b2c7",
+      "path": "validation/v305/bundles/v305-matrix-B2.zip",
+      "bytes": 16128129,
+      "sha256": "48de678ae65ee962ada4d67988ad214daf26794ab799add8fe640f783c8348c5",
+      "members": 32
+    },
+    "validation/v305/bundles/v305-performance.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "2b2c4cbbf996e05eb6bc22813d855b227701048ff4d85bdd19c2033d9fa6c0c6",
+      "path": "validation/v305/bundles/v305-performance.zip",
+      "bytes": 433637,
+      "sha256": "567ca4fe1aff4ebc47ae9d2070414a996d1674f7f31a1f8d86af5ab29a692634",
+      "members": 213
+    },
+    "validation/v305/bundles/v305-preflight.manifest.json": {
+      "archive_commit": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+      "manifest_sha256": "bad8a7122be99b958951ff29987b036ae41f88278053252ba255e9e686468a60",
+      "path": "validation/v305/bundles/v305-preflight.zip",
+      "bytes": 1697865,
+      "sha256": "d3f6f7c3f357c0d3ac75a13d951b8861c52a80df85a1cb08a0114fad6d0afb75",
+      "members": 50
+    },
+    "validation/v3051/bundles/v3051-escort-lifecycle.manifest.json": {
+      "archive_commit": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+      "manifest_sha256": "3f6794755ab4b5c12ab3334aebd454122c3146f5e5752311612640b0fbe87b6f",
+      "path": "validation/v3051/bundles/v3051-escort-lifecycle.zip",
+      "bytes": 6300278,
+      "sha256": "37911ca576007600817a3691fb1e3a7eb027276a8dae88c7cec97a794e44be22",
+      "members": 112
+    },
+    "validation/v3051/bundles/v3051-fixed-and-history.manifest.json": {
+      "archive_commit": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+      "manifest_sha256": "0edc933dcd41224ee813fd14a9da3af4ab68f0e9beeffdb3d159c88313111a9d",
+      "path": "validation/v3051/bundles/v3051-fixed-and-history.zip",
+      "bytes": 28850190,
+      "sha256": "052789fed0947f90b8746080261d6e141a84cdd79e71a9af87424fe0385d6b9f",
+      "members": 157
+    },
+    "validation/v3051/bundles/v3051-local-branches.manifest.json": {
+      "archive_commit": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+      "manifest_sha256": "66d1c94c723f6e18779db84e6e40cccc3cf32b3f4e723f6e69fbc6107f42a24b",
+      "path": "validation/v3051/bundles/v3051-local-branches.zip",
+      "bytes": 7109257,
+      "sha256": "08d368a5a204079b34be46394802ec0f5c2bdddd0daa50ce43e94f27e691f313",
+      "members": 76
+    },
+    "validation/v3051/bundles/v3051-matrix-B1.manifest.json": {
+      "archive_commit": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+      "manifest_sha256": "48e80fd01ca61e71dbea49786170943ed5ab7c52098f6a74598e5ad81aaff807",
+      "path": "validation/v3051/bundles/v3051-matrix-B1.zip",
+      "bytes": 15818679,
+      "sha256": "7a5a65220a0c7daa6abe82c6046f429d60d71df9d8ad888eb2a8cb523f68ae28",
+      "members": 32
+    },
+    "validation/v3051/bundles/v3051-matrix-B2.manifest.json": {
+      "archive_commit": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+      "manifest_sha256": "aef599fe5723d939961e74d87a7c3d59f39810c9163246b6a905af9cb741d618",
+      "path": "validation/v3051/bundles/v3051-matrix-B2.zip",
+      "bytes": 15899440,
+      "sha256": "edba7ee277fdc51391b1b54827ec0492452ada9849657911899a0d069c338214",
+      "members": 32
+    },
+    "validation/v3051/bundles/v3051-performance.manifest.json": {
+      "archive_commit": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+      "manifest_sha256": "3a7eb48c85352d633052483530fe64a774e4955db3a2c2643ac1f13c417cf7ac",
+      "path": "validation/v3051/bundles/v3051-performance.zip",
+      "bytes": 1195348,
+      "sha256": "ea00fc4cdd21003e1bc41b635949c9098bf2982f3f9089e026b3ac1cc4b32077",
+      "members": 301
+    },
+    "validation/v3051/bundles/v3051-preflight.manifest.json": {
+      "archive_commit": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+      "manifest_sha256": "26c57b446da4cc4db2cb056cf82180f84f5183565248fad07fd3a5542e29c5c6",
+      "path": "validation/v3051/bundles/v3051-preflight.zip",
+      "bytes": 1282846,
+      "sha256": "a20e1dfd9ac51bb6e3d8518642e5b697cf595d4fad086bef422a0b9f2cd5601a",
+      "members": 34
+    },
+    "validation/v3052/bundles/v3052-decision-and-escort.manifest.json": {
+      "archive_commit": "13ec4575b889b80990c90e33de07b573274cac5a",
+      "manifest_sha256": "41b5fdab67aafd17fc43e84eecbcd7d48b52588f20012de71d43d0c158a43c7c",
+      "path": "validation/v3052/bundles/v3052-decision-and-escort.zip",
+      "bytes": 8167872,
+      "sha256": "02322b2f242626540b2ab257c4eb505c001963b79711c94166430a05c5239c33",
+      "members": 123
+    },
+    "validation/v3052/bundles/v3052-fixed-and-history.manifest.json": {
+      "archive_commit": "13ec4575b889b80990c90e33de07b573274cac5a",
+      "manifest_sha256": "166d3fc212ea7e601c9b6de1b4bb56db6c4d3a1c0084a7c42ffb515f97fb47c8",
+      "path": "validation/v3052/bundles/v3052-fixed-and-history.zip",
+      "bytes": 19158302,
+      "sha256": "b59eaf9227cf961d03b3ac27424b3964c4e8bfed2b6c55c8a9783bdb3aa799bd",
+      "members": 134
+    },
+    "validation/v3052/bundles/v3052-matrix-B1.manifest.json": {
+      "archive_commit": "13ec4575b889b80990c90e33de07b573274cac5a",
+      "manifest_sha256": "b6caca6f4576d80c64c50bec7302705de8ed1e3a70a4a0bae39e1050ac63d55b",
+      "path": "validation/v3052/bundles/v3052-matrix-B1.zip",
+      "bytes": 15888618,
+      "sha256": "db9320d5eaaa141844635ce91974116c260cb5a28685e832c95807e1ad3c82c3",
+      "members": 40
+    },
+    "validation/v3052/bundles/v3052-matrix-B2.manifest.json": {
+      "archive_commit": "13ec4575b889b80990c90e33de07b573274cac5a",
+      "manifest_sha256": "69360fea56decffb207deac51f2c3e4c1a98d37528e889984c634f3c765bdb3a",
+      "path": "validation/v3052/bundles/v3052-matrix-B2.zip",
+      "bytes": 15988036,
+      "sha256": "4b12aebc90f35f66634174703b4f3f057d323db3e9cf011a457835f059dada3a",
+      "members": 40
+    },
+    "validation/v3052/bundles/v3052-original-lifecycle.manifest.json": {
+      "archive_commit": "13ec4575b889b80990c90e33de07b573274cac5a",
+      "manifest_sha256": "a9d0468f6a1784f662df665be0000b00f04a45859d77af083adb8199fd65e115",
+      "path": "validation/v3052/bundles/v3052-original-lifecycle.zip",
+      "bytes": 15915350,
+      "sha256": "c29b2782fad31d16a695a02b5a9e4184056f42bee9eee687f4663bff923e1721",
+      "members": 40
+    },
+    "validation/v3052/bundles/v3052-performance.manifest.json": {
+      "archive_commit": "13ec4575b889b80990c90e33de07b573274cac5a",
+      "manifest_sha256": "cea7a371fe252170b7681c8e21c2a57b6d7ed184c218d3a1ae67371a0eac70e5",
+      "path": "validation/v3052/bundles/v3052-performance.zip",
+      "bytes": 239066,
+      "sha256": "4d55f4ac57a75b0a4235bae5888648c1f75599fad23dd67c12bc6969d7127254",
+      "members": 261
+    },
+    "validation/v3053/bundles/v3053-diagnostic.manifest.json": {
+      "archive_commit": "0902c617af153064f42807541933fd8b7a1fdac8",
+      "manifest_sha256": "a9d4383922f47b68da8734d5bb92c666905aec12d1c4301b7ba9ff4791888ed6",
+      "path": "validation/v3053/bundles/v3053-diagnostic.zip",
+      "bytes": 6529086,
+      "sha256": "f954b80d6bf1a154ddafbd5aa08f514748720dfd9b5701195705cffc67153353",
+      "members": 35
+    },
+    "validation/v3053/bundles/v3053-fixed-history-escorts.manifest.json": {
+      "archive_commit": "0902c617af153064f42807541933fd8b7a1fdac8",
+      "manifest_sha256": "c380f76ed5c70540fed3946534e7fb4e88bbb74fe0b5c1901a74b310c743757c",
+      "path": "validation/v3053/bundles/v3053-fixed-history-escorts.zip",
+      "bytes": 20393858,
+      "sha256": "bddec4f3a27f476f594cae588f9aba9821f3a2182c431ef8d46f97c22ac52c2f",
+      "members": 156
+    },
+    "validation/v3053/bundles/v3053-matrix-B1.manifest.json": {
+      "archive_commit": "0902c617af153064f42807541933fd8b7a1fdac8",
+      "manifest_sha256": "8237844cd20e3f2f9b9367c4b4c7bc70b74377bc8eec31782b5a5098fe81499b",
+      "path": "validation/v3053/bundles/v3053-matrix-B1.zip",
+      "bytes": 16043192,
+      "sha256": "ad336c864f72997ff573a084268b73a13721045492954f66d96f1e2b3702d62c",
+      "members": 40
+    },
+    "validation/v3053/bundles/v3053-matrix-B2.manifest.json": {
+      "archive_commit": "0902c617af153064f42807541933fd8b7a1fdac8",
+      "manifest_sha256": "7fc45c3971dac5cd8ae6f147c3be85aa5729ba5dafcfdb2e1e071febd51c24ce",
+      "path": "validation/v3053/bundles/v3053-matrix-B2.zip",
+      "bytes": 16149164,
+      "sha256": "52d7ed799183cda91d3e9a00fffc9539133bff402df9173b6cc18101b2f36478",
+      "members": 40
+    },
+    "validation/v3053/bundles/v3053-performance.manifest.json": {
+      "archive_commit": "0902c617af153064f42807541933fd8b7a1fdac8",
+      "manifest_sha256": "e47a5bc31825d54cd584eee4a237c3a3d07cb1da00fe69d1b076e36db6456f6c",
+      "path": "validation/v3053/bundles/v3053-performance.zip",
+      "bytes": 60333,
+      "sha256": "0943b5f4f51e1f218ba39d018cc0cb072971ed21b75d19b0b810f2dfdb72830e",
+      "members": 61
+    }
+  },
+  "source_traces": {
+    "B0_supplement": {
+      "extracted_relative_path": "new/supplement/B0-208-10-2026-211",
+      "members": {
+        "command-hashes.json": {
+          "bytes": 20139,
+          "sha256": "8d058376133f8fb2aad5751c66bdad47081b96a6f44fd312b9e05f4a9a969c63"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3317794,
+          "sha256": "27e7c50a0c8bb25064c11a1c5b23ba38d6cec0fe2f6a246482b85a2dee94f1e6"
+        },
+        "execution.json": {
+          "bytes": 3308,
+          "sha256": "cf8abf3fae87e71d6c928b55f1e2db441f6d799c53c9244555f6fe91a5b5cb93"
+        },
+        "opening.save.json.gz": {
+          "bytes": 55822,
+          "sha256": "60be9ab6b1dd64b3abb74d7086a1517c7888113ec0117f138b869437264720a9"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 138198,
+          "sha256": "2dd11f81594b8239241212d31bba003420c30cebe2c993fe63fae53874784aaf"
+        }
+      }
+    },
+    "B0_numerical": {
+      "extracted_relative_path": "previous/references/v305/raw/matrix/B0-208-10-2026-211",
+      "members": {
+        "command-hashes.json": {
+          "bytes": 14493,
+          "sha256": "f419aaf4888d52e93b0c060f7ee5832ec378b53ca9dd9d39ecf47f8bc0a797bd"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3249952,
+          "sha256": "90854b11ba64561ed2e0dafdcfafd208f3590b79690f859ef7e9e648f40da7e6"
+        },
+        "identity.json": {
+          "bytes": 9315,
+          "sha256": "b3d5c9e2cfabc33aff00e079467669268835e39c9773282476256d0e20365bf2"
+        },
+        "opening.save.json.gz": {
+          "bytes": 55822,
+          "sha256": "d7f7da8ea439d780d8b2097aa1ef4cb4564c0fc51dca4c178ff685d939077b01"
+        },
+        "supply-episodes-weather-aware.csv": {
+          "bytes": 43422,
+          "sha256": "1d97965f03c57f211e74e63c5bc33da249192746a5bfe78fc6f16e64ae1f7c35"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 138198,
+          "sha256": "de809688a0abccc183de3be8fa25733d41f0a6e436b8ab7509b9429100a7814c"
+        }
+      }
+    },
+    "V305": {
+      "extracted_relative_path": "previous/references/v305/raw/matrix/B1-208-10-2026-211",
+      "members": {
+        "command-hashes.json": {
+          "bytes": 14493,
+          "sha256": "5b9e6adc9197772592bfb5a7dc538cbbd4387641258c541886ca9eb92010875e"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3182778,
+          "sha256": "af5f2b508b9226e9b962bb06232b93e576aa3233d96da9b9b69c97003cb082b7"
+        },
+        "identity.json": {
+          "bytes": 9456,
+          "sha256": "488bc09ed37ca914394107dd2f9fc211296390065f9e5b80663b65ed17e98bd8"
+        },
+        "opening.save.json.gz": {
+          "bytes": 55880,
+          "sha256": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1"
+        },
+        "supply-episodes-weather-aware.csv": {
+          "bytes": 41639,
+          "sha256": "b5a97ad7b2a43b970b3628ae3d25cace6ce742e4ca68974665f85ac3d63f3104"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 159364,
+          "sha256": "56a186dea17172f8fa78fd1ac816227acf8cf7f859511129ad5664b8721e1242"
+        }
+      }
+    },
+    "V3051": {
+      "extracted_relative_path": "previous/references/v3051/raw/matrix/B1-208-10-2026-211",
+      "members": {
+        "command-hashes.json": {
+          "bytes": 14498,
+          "sha256": "50fb749e116a4fed19180e415b2a019d6bd3dd4670c8d0b34731b267634ffa28"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3165746,
+          "sha256": "e64cb390c596d60484a86308cb8a56c5cdc802948f723e31fb8477f1b7c093b5"
+        },
+        "identity.json": {
+          "bytes": 9893,
+          "sha256": "7be8cadfbc1363aa95720cb0b2160ac5c7c3706b04fa1085742187dfe653fe02"
+        },
+        "opening.save.json.gz": {
+          "bytes": 55881,
+          "sha256": "a815da26b3b76c27450c2ff8da44168acb8b883b0051f87989234e0655e1d3d4"
+        },
+        "supply-episodes-weather-aware.csv": {
+          "bytes": 45873,
+          "sha256": "07cddcb68c30f5e9d0ef137451fdd428fc847b9c1ec763f0b70c7324bbb393ab"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 121318,
+          "sha256": "a401d3b89710e0cdaa81dfcc592581e83e676f019507986d0f7f8a45bc102bd6"
+        }
+      }
+    },
+    "V3052": {
+      "extracted_relative_path": "previous/matrix/B1-208-10-2026-211",
+      "members": {
+        "command-hashes.json": {
+          "bytes": 14493,
+          "sha256": "4b317a2b8d10881918463ff8da65ddaf14da9a46f851b1d92acc84727dd8bcb1"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3256279,
+          "sha256": "f39b87aec4dd26810efe4639fa1f93c9d449d7ce8787235d9c25929cc4c0b3ce"
+        },
+        "execution.json": {
+          "bytes": 2654,
+          "sha256": "9c5f34a4778aa49d482c5901dd52f1c323092961236a867ce495bc665898154d"
+        },
+        "identity.json": {
+          "bytes": 10190,
+          "sha256": "62b9a836a8a6a4ca91e986c080a6d940c3d82e8acd23e1cb8b279bced2bc670f"
+        },
+        "independent-score.json": {
+          "bytes": 2235,
+          "sha256": "8003f316ea151c2ca71003816122591877c9b33ba86636406c8d431f44fb149d"
+        },
+        "opening.save.json.gz": {
+          "bytes": 55880,
+          "sha256": "e877fc9413cae0f460b6d8e03c7f1d1ed437c4b0e8346fce8dd1d26798ab0685"
+        },
+        "supply-episodes-weather-aware.csv": {
+          "bytes": 41639,
+          "sha256": "b5a97ad7b2a43b970b3628ae3d25cace6ce742e4ca68974665f85ac3d63f3104"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 159364,
+          "sha256": "7c37de4a24b647486cb56179ab66df80fa0a933780bbe9e83c8cad21261cd008"
+        }
+      }
+    },
+    "V3053-B1": {
+      "extracted_relative_path": "new/matrix/B1-208-10-2026-211",
+      "members": {
+        "command-hashes.json": {
+          "bytes": 14496,
+          "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3408625,
+          "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+        },
+        "execution.json": {
+          "bytes": 2969,
+          "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+        },
+        "identity.json": {
+          "bytes": 10619,
+          "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+        },
+        "independent-score.json": {
+          "bytes": 2235,
+          "sha256": "ae4a79c5c068952149d4c2fbc3a44c8a2389aa9f6c325d26dca4a3ca1d6abbae"
+        },
+        "opening.save.json.gz": {
+          "bytes": 55880,
+          "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+        },
+        "supply-episodes-weather-aware.csv": {
+          "bytes": 58272,
+          "sha256": "676f289097e5f569393d9a9db1486efff48d2d49b3ad9e8347e68e72351b9083"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 152539,
+          "sha256": "28a43ead80ae940445249ead85ad353ea988f121fccfebcd100728114abfca4a"
+        }
+      }
+    },
+    "V3053-B2": {
+      "extracted_relative_path": "new/matrix/B2-208-10-2026-211",
+      "members": {
+        "command-hashes.json": {
+          "bytes": 14496,
+          "sha256": "bd19a6027bae3170185b2400865fb805bd1c164241b0c0a49eda8a2106e02e6e"
+        },
+        "events.jsonl.gz": {
+          "bytes": 3435953,
+          "sha256": "cb58ad65a706a69d125ea4b018bcf364aef3ac59b1032e7d29f3b5e38fad151b"
+        },
+        "execution.json": {
+          "bytes": 2971,
+          "sha256": "7165ec612fa06ff52f47e376cbed4ce85e8d353b16db6ae4d8f8a6430e3b2900"
+        },
+        "identity.json": {
+          "bytes": 10661,
+          "sha256": "5b211b8945bb38889011fe8cbdbb5df48d2879f1aa202f18378224aa0b6fd2b0"
+        },
+        "independent-score.json": {
+          "bytes": 2508,
+          "sha256": "d32971057c2d09d94c017e6c81f0c2cf1cfa428ca59f4eaf4ca9601f76ea1121"
+        },
+        "opening.save.json.gz": {
+          "bytes": 55882,
+          "sha256": "8c2ae6350186fd2849bf3c9235ef6c5fc0c3de296c0bcf8961125aa83b5b83a2"
+        },
+        "supply-episodes-weather-aware.csv": {
+          "bytes": 58272,
+          "sha256": "676f289097e5f569393d9a9db1486efff48d2d49b3ad9e8347e68e72351b9083"
+        },
+        "terminal.save.json.gz": {
+          "bytes": 152595,
+          "sha256": "7fe24f8726f548262563e598bea6e947ef008be2c8cb8550d83d744edd5d88e1"
+        }
+      }
+    }
+  },
+  "base_rule_source_trees": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106",
+    ".github/workflows": "0d378044010f10a389a6625d8da990dead98fe1a"
+  },
+  "game_inputs": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "previous_actual_matrix_run_manifest_sha256": "7465cd0e5cb0afb28238de87f14f298ed7e7cee4f39246bf97b4aeea6d79fec2",
+  "previous_protocol_sha256": "0a6467ea4431f55ea5bec2bd5b4d0dfa9e7e08b2172180de68c71b655a81b860",
+  "matrix_visibility": "Previous execution identity and configurations retained. No V3054 economic layer.",
+  "runtime_execution": {
+    "new_games": 0,
+    "new_commands": 0,
+    "new_turns": 0,
+    "historical_model_games": 45,
+    "historical_turns": 3240,
+    "historical_observe_turn_commands": 3240,
+    "supplemental_trace_unique_games": 0,
+    "supplemental_trace_verified_commands": 72
+  },
+  "actual_code_diff": [
+    "docs/transport-safety-v3054/README.md",
+    "tools/economy-balance/fixtures/v3054-chibi-return-slices.json",
+    "tools/economy-balance/test_v3054_journeys.py",
+    "tools/economy-balance/v3054_field_trace.py",
+    "tools/economy-balance/v3054_journeys.py",
+    "tools/economy-balance/v3054_verify_journeys.py"
+  ],
+  "exact_developer_tool_files": {
+    "v3054_verify_journeys.py": "f48b23e3fcf6ed9509198f4be414e6c69b106266b9ba2fbcb7c37ee72b8b9c65",
+    "test_v3054_journeys.py": "99ea17b55bb7a7d6439cf7504b23ef72e51529df9393ef807002c83ec902b411",
+    "v3054_field_trace.py": "82937339cb0c26bab4fda6376b391dc3d415d4ad97cd05e33ff6d13f407c582e",
+    "v3054_journeys.py": "ef52c025e7190329c0e8e6125dfad78ea69ea676cce4d8d25e562e93e35af316",
+    "fixtures/v3054-chibi-return-slices.json": "29214e0db9e0e21bdb7a628328af25af66a1e31d67c42313f6567fc3ffb2a1b9"
+  },
+  "reused_matrix_output_sha256": {
+    "balance-alerts.csv": "bfb9fe2ab0e47df56b2e3e1dfdae66e87190d38d93a94240f0da1cc94f2ec0f8",
+    "five-layer-reference.csv": "44c93d39bccaeba878819ce85e7dbcc56d88a780f8f44a4ee4c1633a860d926e",
+    "military-grain-receipt-ledger.csv": "ee9d9caf7194efc089fca17500e70712d9e944f6fd1a198bf1b0336d601dd17b",
+    "military-grain-request-ledger.csv": "1a89c2c149f3abfcf0030b55adb5f396afdf1cdd6c748ebdd6db9ab6f1d5ebf3",
+    "pairwise.csv": "2116e562bcf34885f0805776969ab81bc903cc3767f231442fb205686e34fc43",
+    "road-handoffs.csv": "f8ce6bc7af54dd3363087ecce805fe421e0693edc78d9fe430dbecd0f06f6fc5",
+    "road-orders.csv": "f8ce6bc7af54dd3363087ecce805fe421e0693edc78d9fe430dbecd0f06f6fc5",
+    "road-returns.csv": "f8ce6bc7af54dd3363087ecce805fe421e0693edc78d9fe430dbecd0f06f6fc5",
+    "scenario-scores.csv": "ba4eb23e90f933c5864963821dc6f24d10ce65d729c810f70bf85b7978e14216",
+    "simulation-manifest.json": "7465cd0e5cb0afb28238de87f14f298ed7e7cee4f39246bf97b4aeea6d79fec2"
+  }
+}

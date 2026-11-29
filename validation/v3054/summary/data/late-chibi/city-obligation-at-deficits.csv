@@ -1,0 +1,9 @@
+layer,run,kind,event_turn,event_year,event_month,event_day,owner,city,settlement_tick,population,active_garrison,reserve_troops,resident_due,garrison_due,required_grain,paid_grain,missing_grain,grain_before_settlement,grain_after_settlement,sequence,commit,compatible_resident_rates_percent,active_due,reserve_marginal_due,military_split_alternatives,grain_at_cut,gold_at_cut
+V3052,B1-208-10-2026-211,city_meal_settled,62,210,6,21,wei,danyang,620,35600,9939,0,285,597,882,882,0,4559,3677,80011,62,[4],597,0,"[[597,0]]",4559,996
+V3053-B1,B1-208-10-2026-211,city_meal_settled,62,210,6,21,wei,danyang,620,35600,8901,0,285,534,819,164,655,164,0,83844,62,[4],534,0,"[[534,0]]",164,1839
+V3052,B1-208-10-2026-211,city_meal_settled,64,210,7,11,wei,jiujiang,640,64900,13068,1942,519,843,1362,1362,0,10988,9626,83396,64,[4],784,59,"[[784,59]]",10988,1474
+V3053-B1,B1-208-10-2026-211,city_meal_settled,64,210,7,11,wei,jiujiang,640,64900,5568,0,519,334,853,0,853,0,0,87273,64,[4],334,0,"[[334,0]]",0,113
+V3052,B1-208-10-2026-211,city_meal_settled,65,210,7,21,wei,jiujiang,650,64900,13068,1942,519,843,1362,1362,0,9626,8264,84507,65,[4],785,58,"[[785,58]]",9626,1474
+V3053-B1,B1-208-10-2026-211,city_meal_settled,65,210,7,21,wei,jiujiang,650,58500,5012,0,468,301,769,0,769,0,0,88253,65,[4],301,0,"[[301,0]]",0,105
+V3052,B1-208-10-2026-211,city_meal_settled,67,210,8,11,wei,jiujiang,670,64900,15068,0,519,904,1423,1423,0,12879,11456,87762,67,[4],904,0,"[[904,0]]",12879,1504
+V3053-B1,B1-208-10-2026-211,city_meal_settled,67,210,8,11,wei,jiujiang,670,52700,4511,770,421,294,715,553,162,553,0,91494,67,[4],271,23,"[[271,23]]",553,105

@@ -1,0 +1,169 @@
+{
+  "source_run": 46244367031,
+  "attempt": 1,
+  "head": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "cases": {
+    "by_backend": {
+      "rust": {
+        "reported": 2017,
+        "executed": 2017,
+        "passed": 2017,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python": {
+        "reported": 2017,
+        "executed": 2016,
+        "passed": 2016,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "by_job": {
+      "rust,6": {
+        "job": 141288448916,
+        "log_sha256": "2d3b5a0a88deedc516b70251ccc45880b4eeeb63471e7c778bb66690179926a5",
+        "skip_details": [],
+        "reported": 391,
+        "executed": 391,
+        "passed": 391,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,2": {
+        "job": 141288448925,
+        "log_sha256": "f19485526fc6f224b60dba8b816174f95eccd1515c3116cdeec1cce5712ba10c",
+        "skip_details": [],
+        "reported": 433,
+        "executed": 433,
+        "passed": 433,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,5": {
+        "job": 141288448929,
+        "log_sha256": "cdd693ef2a85b99a810f8c2970baef60d107833e4de217b89b6da9a81c05e547",
+        "skip_details": [],
+        "reported": 295,
+        "executed": 295,
+        "passed": 295,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,1": {
+        "job": 141288448933,
+        "log_sha256": "0a57cf332dd59cd394a3563ecccfbacc32efcd2f46354c227832b949f90aff47",
+        "skip_details": [],
+        "reported": 118,
+        "executed": 118,
+        "passed": 118,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,2": {
+        "job": 141288448952,
+        "log_sha256": "e45187ea195b357069c50f551b497eda72adf897c59305dab23c0ae5302ffee5",
+        "skip_details": [],
+        "reported": 407,
+        "executed": 407,
+        "passed": 407,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,1": {
+        "job": 141288448957,
+        "log_sha256": "3db5bb4e2ef73ac345957344136febf8aadfef10b0110b134b0c17f3203eba7f",
+        "skip_details": [],
+        "reported": 191,
+        "executed": 191,
+        "passed": 191,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,5": {
+        "job": 141288448959,
+        "log_sha256": "72e3ce10e84a690a92ddb0b933e1a27fa64ed2c7725d5c494e47fdb0e77e95cb",
+        "skip_details": [],
+        "reported": 351,
+        "executed": 351,
+        "passed": 351,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,3": {
+        "job": 141288448976,
+        "log_sha256": "2bf57c2ae029f5288a7ebcb5303b6376caee6a01a6f90983c8b7f975b7e76a42",
+        "skip_details": [
+          "test_restore_with_older_native_library_keeps_scalar_checks (test_remake_hazard_marches.HazardMarchTests.test_restore_with_older_native_library_keeps_scalar_checks) ... skipped 'Native fallback is exercised by the Rust regression job'"
+        ],
+        "reported": 420,
+        "executed": 419,
+        "passed": 419,
+        "failed": 0,
+        "skipped": 1
+      },
+      "python,6": {
+        "job": 141288448984,
+        "log_sha256": "d8224218da6742bd9038e526c33a5586124e8fb06e094436004cb29c7b9c3558",
+        "skip_details": [],
+        "reported": 343,
+        "executed": 343,
+        "passed": 343,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,4": {
+        "job": 141288448985,
+        "log_sha256": "6b05050d6e86232b3a02a36e95658245538c8239f4c9b266c769b18d881040de",
+        "skip_details": [],
+        "reported": 324,
+        "executed": 324,
+        "passed": 324,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python,4": {
+        "job": 141288448989,
+        "log_sha256": "b1057332e91f8c079629fe74197dd5dba9b7a31b439ba571e247c47154edbb53",
+        "skip_details": [],
+        "reported": 335,
+        "executed": 335,
+        "passed": 335,
+        "failed": 0,
+        "skipped": 0
+      },
+      "rust,3": {
+        "job": 141288449009,
+        "log_sha256": "e729acbfaa64e7a3ace2552e6065629122e30bc7aba5b3bd29862d94cf32d246",
+        "skip_details": [],
+        "reported": 426,
+        "executed": 426,
+        "passed": 426,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "previous_said": "Both reported counts should distinguish executed tests from one intentional skip.",
+  "natural_rss_mib": {
+    "minimum": 445.0625,
+    "maximum": 497.1875,
+    "samples": 10,
+    "includes": [
+      "load",
+      "prepare",
+      "committed game advancement",
+      "serialisation",
+      "compression close"
+    ],
+    "excludes": [
+      "verify_run and later independent reconciliation"
+    ],
+    "source": "v305_observe.execute_case samples before verify_run"
+  },
+  "historic_route_probe": {
+    "processes": 60,
+    "measured_turns": 180,
+    "scope": "3052 vs 3053 in the one V3053 engine"
+  }
+}
