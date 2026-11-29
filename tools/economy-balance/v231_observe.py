@@ -207,10 +207,14 @@ class CampaignObservation(Record):
         state=game.state
         ext=state.extension
         convoys=ext.get('logistics',{}).get('convoys',())
+        wharves=ext.get('transport_infrastructure',{})
         self.write('committed_command',dict(command=action,seq=audit.command_sequence,postings=audit.posting_sequence,
             from_turn=old.turn,turn=state.turn,phase=state.phase,
             convoys=[dict(id=row['id'],owner=row['owner'],source=row['source'],officers=row['officers'])
                      for row in convoys],
+            wharves=[dict(id=row['id'],owner=row['owner'],source=row['source'],
+                         officers=[row['escort']],at=row['at'],stage=row['stage'],phase=row['phase'])
+                     for row in wharves.get('jobs',{}).values()],
             marches=[dict(id=row['id'],owner=row['owner'],officers=row['officers'])
                      for row in ext['travel']['marches']]))
 

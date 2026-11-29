@@ -31,6 +31,9 @@ CATEGORIES = {
     ('city_economy', 'frontier_maintenance'): 'outpost_maintenance',
     ('facilities', '_execute_trade'): 'market_exchange',
     ('battle_services', 'execute'): 'battle_services',
+    ('transport_infrastructure', '_dispatch'): 'wharf_load',
+    ('transport_infrastructure', '_deliver'): 'wharf_delivery',
+    ('transport_infrastructure', '_finish'): 'wharf_return',
 }
 
 
@@ -106,11 +109,15 @@ class Audit:
                                 extra.update(event_turn=state.turn,event_year=state.year,event_month=state.month,
                                     event_day=state.day,phase=state.phase)
                                 tick=local.get('tick')
-                                if type(tick) is int and module in ('march_supply',
+                                if type(tick) is int and module in ('transport_infrastructure','march_supply',
                                                                      'logistics','transport_emergency'):
                                     extra['event_tick']=tick
                                 elif category=='city_consumption':
                                     extra['event_tick']=state.turn*10
+                            if module=='transport_infrastructure':
+                                job=local.get('row')
+                                if job is not None:
+                                    extra.update(chain=job['id'],chain_posting=job['serial']+1)
                     if observed.stamp is not None:
                         extra['_sequence']=observed.stamp()
                     if module=='logistics' and function in ('_unload','_dock') and not creating:
