@@ -13,7 +13,7 @@ from common import TOOL_ROOT, to_json
 from remake import historical_campaigns, route_safety, transport_emergency as emergency, winter_travel
 from remake.campaign import digest
 from v305_observe import Recorder, identity, save, strategy
-from v305_verify import check, read_json, sha
+from v305_verify import check, read_json, read_save, sha
 from v3052_probe import command_row, frozen, open_game
 
 PLAN = TOOL_ROOT / 'docs/transport-safety-v3053/diagnostic-plan.json'
@@ -34,7 +34,7 @@ def eligible_choice(game,state,row,closest,options):
         return closest,{}
     pressure={}
     for raw in game._known_routes(state):
-        if raw['mode']!='land':
+        if raw['mode']!='land' or raw['from'] not in state.cities or raw['to'] not in state.cities:
             continue
         for here,there in ((raw['from'],raw['to']),(raw['to'],raw['from'])):
             owner=state.cities[there].owner
@@ -158,7 +158,7 @@ def run(raw,out,phase,variant):
         evidence=dict(schema='tk2-v3053-diagnostic-run-v1',phase=phase,variant=variant,
             pid=os.getpid(),start_utc=started,source=runtime,protocol=protocol,
             source_tree=subprocess.check_output(['git','rev-parse','HEAD:source'],cwd=TOOL_ROOT,text=True).strip(),
-            frozen_opening_sha256=sha(opening),catalogue=game.catalog.content_sha256 if hasattr(game.catalog,'content_sha256') else None,
+            frozen_opening_sha256=sha(opening),catalogue=read_save(out/'opening.save.json.gz')[2],
             exact_checked_commands=len(trace) if phase=='supplement' or variant=='ordinary' else first,
             verified_original_prefix_commands=first,
             closing=dict(turn=ending['turn'],state=digest(ending),rng=ending['rng']),
