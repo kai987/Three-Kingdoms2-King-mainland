@@ -43,8 +43,9 @@ def _totals(state):
 
 
 class Audit:
-    def __init__(self, writes, *, channels=False, ordered=False):
+    def __init__(self, writes, *, channels=False, ordered=False, stamp=None):
         self.writes = writes
+        self.stamp = stamp
         self.channels = channels
         self.ordered = ordered
         self.posting_sequence = self.command_sequence = 0
@@ -117,6 +118,12 @@ class Audit:
                                 job=local.get('row')
                                 if job is not None:
                                     extra.update(chain=job['id'],chain_posting=job['serial']+1)
+                    if observed.stamp is not None:
+                        extra['_sequence']=observed.stamp()
+                    if module=='logistics' and function in ('_unload','_dock') and not creating:
+                        extra['convoy_id']=sys._getframe(1).f_locals['row']['id']
+                    if module=='logistics' and function=='dispatch' and not creating:
+                        extra['convoy_id']=sys._getframe(1).f_locals['pool']['next_id']
                     watch.append((city.id, getattr(city, 'owner', None), field, previous, value,
                                   category, f'{module}.{function}', extra))
             original(city, field, value)

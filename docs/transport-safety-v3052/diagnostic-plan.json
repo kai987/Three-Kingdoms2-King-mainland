@@ -1,0 +1,150 @@
+{
+  "product": "V3.0.5.2",
+  "status": "exploratory",
+  "development_start": "9f4ca1fc8c1a88dd7e51c081aaa7c9c2e54a8aaf",
+  "v3051_numerical": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+  "v3051_archive": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+  "v305_exact": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+  "v305_archive": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+  "stable_anchor": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "historical_B0_execution": "57939de908562d7a0f6e3ae06f24100642755dc9",
+  "fetched_main": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "source_inputs": [
+    {
+      "archive": "v305",
+      "case": "B1-208-10-2026-211",
+      "identity_sha256": "488bc09ed37ca914394107dd2f9fc211296390065f9e5b80663b65ed17e98bd8",
+      "command-hashes.json": "5b9e6adc9197772592bfb5a7dc538cbbd4387641258c541886ca9eb92010875e",
+      "events.jsonl.gz": "af5f2b508b9226e9b962bb06232b93e576aa3233d96da9b9b69c97003cb082b7",
+      "opening.save.json.gz": "75ff789291afaaf04cbb5301e90833157ed2917a440af4363c7f13428cbafeb1",
+      "supply-episodes-weather-aware.csv": "b5a97ad7b2a43b970b3628ae3d25cace6ce742e4ca68974665f85ac3d63f3104",
+      "terminal.save.json.gz": "56a186dea17172f8fa78fd1ac816227acf8cf7f859511129ad5664b8721e1242"
+    },
+    {
+      "archive": "v3051",
+      "case": "B1-208-10-2026-211",
+      "identity_sha256": "7be8cadfbc1363aa95720cb0b2160ac5c7c3706b04fa1085742187dfe653fe02",
+      "command-hashes.json": "50fb749e116a4fed19180e415b2a019d6bd3dd4670c8d0b34731b267634ffa28",
+      "events.jsonl.gz": "e64cb390c596d60484a86308cb8a56c5cdc802948f723e31fb8477f1b7c093b5",
+      "opening.save.json.gz": "a815da26b3b76c27450c2ff8da44168acb8b883b0051f87989234e0655e1d3d4",
+      "supply-episodes-weather-aware.csv": "07cddcb68c30f5e9d0ef137451fdd428fc847b9c1ec763f0b70c7324bbb393ab",
+      "terminal.save.json.gz": "a401d3b89710e0cdaa81dfcc592581e83e676f019507986d0f7f8a45bc102bd6"
+    },
+    {
+      "archive": "v305",
+      "case": "B0-208-10-2026-212",
+      "identity_sha256": "79bf6a9dfb7d09a4ac03d2105554c420807f71308960b2e4c37a36b5fcab20e7",
+      "command-hashes.json": "14f429ef0159a9c8b17232871559d974bec628e587c511b46a3d01c3269cb70e",
+      "events.jsonl.gz": "49f8f10124f907f4fbf5ca0520c2058f78021584cee735cea2b228bbef894195",
+      "opening.save.json.gz": "596b96ea00fedb50d1d6f0d37a451c9a46119f730a0c6c2149a82d0059a7c2e2",
+      "supply-episodes-weather-aware.csv": "228b2db33378f111fd004871f85e73aee068ded1a7a5d57d1126df3fde1b2ed4",
+      "terminal.save.json.gz": "7f23d55405587db951fab7cc6640f5aaabeb84763288153e89cd6a03aeb6a0a1"
+    },
+    {
+      "archive": "v305",
+      "case": "B1-208-10-2026-212",
+      "identity_sha256": "17ba0fc4e33424811241e7a5816c61db3de139fe30c8f5d305cf50eefbd21f91",
+      "command-hashes.json": "34286f2c6506100c4bf7822497a2f3e109ad023c8ffd40937950f333d7eb34f9",
+      "events.jsonl.gz": "e9cedf72d58be35ce98135179406852289a14d11ef29f1d6b3d098383073a656",
+      "opening.save.json.gz": "d2dd5aa8e2e81ff649604ffbf4842fa1d2bef5eeade6fcc5493b0c592b9fb4a7",
+      "supply-episodes-weather-aware.csv": "8106b88fb10df1534ce3d32c666444aa2a1d505556b06947f62de1dd9f4bfb33",
+      "terminal.save.json.gz": "112f9d2e512c0958b725f9486b1bed89cf647cd311c4c32edc36b7dafde3ace2"
+    },
+    {
+      "archive": "v3051",
+      "case": "B1-208-10-2026-212",
+      "identity_sha256": "49934a05d16df526504c761ed9845cfd3cd21e0e880164271a35831bd0e4a841",
+      "command-hashes.json": "60d8edf07934df1fdb17755be61ee2c962242414c05368570673a8d4fd3d88f2",
+      "events.jsonl.gz": "dfd5e72bd02e4028f63ffde761e76c26d7913a308c48308f0f7dae535f373e92",
+      "opening.save.json.gz": "7b173c463ac58c7edee70d1678ef20d8396505fa823eb1a967a6d2bfa9df3b75",
+      "supply-episodes-weather-aware.csv": "8106b88fb10df1534ce3d32c666444aa2a1d505556b06947f62de1dd9f4bfb33",
+      "terminal.save.json.gz": "fd075fd5acf2d495ee610dfbab4c06d8c637486d632de9e149e00a9beac7f8e3"
+    }
+  ],
+  "entry_selection": "First differing actual warehouse/convoy decision from verified historical prefixes; prior V3051 entries are regression checks and are not independent discoveries.",
+  "entries": [
+    {
+      "arm": "B1-208-10-2026-211",
+      "strategy": 211,
+      "tick": 460,
+      "owner": "liu_zhang",
+      "id": 34,
+      "source": "shujun",
+      "position": "badong",
+      "kind": "convoy",
+      "role": "new",
+      "variants": [
+        "ordinary",
+        "local_candidate_once"
+      ],
+      "hypothesis": "A 56-day unfought return may spend more independent grain than the projected cargo arriving at home, and delays an already lawful Badong receipt."
+    },
+    {
+      "arm": "B1-208-10-2026-212",
+      "strategy": 212,
+      "tick": 70,
+      "owner": "wei",
+      "id": 2,
+      "source": "henan",
+      "position": "guangling",
+      "kind": "convoy",
+      "role": "existing protection and residual attribution",
+      "variants": [
+        "ordinary",
+        "home_candidate_once"
+      ],
+      "hypothesis": "A safe, funded route home shares the way out of the stranded city; the closer reception changes the custody point and releases its escort three turns early. This may propagate through different spending and sorties."
+    }
+  ],
+  "prior_protection": [
+    {
+      "scenario": "263-05",
+      "strategy": 211,
+      "tick": 50,
+      "owner": "shu",
+      "id": 3,
+      "position": "jiameng"
+    },
+    {
+      "scenario": "208-10",
+      "strategy": 211,
+      "tick": 120,
+      "owner": "wei",
+      "id": 2,
+      "position": "guangling"
+    }
+  ],
+  "maximum_new_entries": 3,
+  "maximum_actions_per_entry": 3,
+  "maximum_general_policies": 2,
+  "proposed_general_policies": {
+    "costed_custody": {
+      "local": "Keep the existing V3051 custody gates, but do not export a grain-only or mixed grain/gold load from an already lawful local dock when projected net cargo at home, counting existing loss remainder and the normal weather quote, is no greater than the return ration charge. Reuse ordinary local reception if all home options fail; no return exception for non-grain-only payloads.",
+      "foreign": "Keep the existing legal/funded emergency shortlist and closest refuge ranking. Prefer the lawful home option only for undelivered grain cargo when the refuge route is an exact leading portion of that home route, escort bag alone covers that shared segment, no quoted/visible hostile route risk or blocking weather exists, and projected home cargo after the additional prepayment exceeds total movement rations. No use of city stock for this choice."
+    }
+  },
+  "allowed_intervention": "Make at most one selection at an existing automatic review inside the ordinary observe_turn command. Starting positions, laws, resources, RNG and all other turns remain unchanged. No earlier/later intervention, new city, route or budget, extra scouting or partial save.",
+  "window": {
+    "followup_command_count": 12,
+    "entry_command_included": false,
+    "stop": "Freeze entry action and effects, complete 12 subsequent committed observe_turns or earlier finished campaign; no tail chosen on result."
+  },
+  "capture": [
+    "original input and command hashes",
+    "full pre-decision state hash, RNG and draws",
+    "exact officer/source/position and carried balances",
+    "legal quotes, risk, eligibility, cost and result",
+    "committed command-level state and RNG",
+    "actual receipts, meals, troop and population exposure, sorties and battles",
+    "economic effects within fixed window",
+    "terminal or explicit open duty"
+  ],
+  "selection": "Freeze at most one production policy before formal matrix. Admit only a lawful automatic behavior backed by observed accounting and protection of the known short urgent refuge and Shu custody entries. If a clause cannot exercise its declared justified behavior or breaks a protected case, do not add it. Keep adverse 12-turn outcomes and do not select thresholds from them.",
+  "not_run": [
+    "five-year",
+    "twenty-year",
+    "holdout"
+  ],
+  "backend": "rust",
+  "sandbox": "campaign game state only, no remote release"
+}

@@ -7,6 +7,7 @@
   recruit_officer:['登用武將','武将の登用'],persuade_officer:['勸誘武將','武将の勧誘'],
   staff_recruit:['招募地方文吏','地方文吏の採用'],hire_staff:['錄用地方文吏','地方文吏の採用'],
   depart:['出陣','出陣'],transfer:['調動武將','武将の移動'],dispatch_transport:['派遣運輸隊','輸送隊の派遣'],
+  dispatch_road_relief:['派出援糧隊','救援隊の派遣'],
   resupply_march:['補給在途部隊','行軍中の部隊への補給'],transport_treasure:['運送寶物','宝の輸送'],
   search_treasure:['探索寶物','宝の探索'],reward_officer:['賞賜武將','武将への褒美'],sell_treasure:['出售寶物','宝の売却'],
   develop_land:['開墾土地','土地の開墾'],develop_industry:['開發產業','産業の開発'],develop_population:['町開發（人口）','町の開発（人口）'],

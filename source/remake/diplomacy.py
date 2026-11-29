@@ -302,7 +302,9 @@ def _return_prisoner(game, state, owner, target, envoy, own, score, payload):
 
 def _accept_surrender(game, state, owner, target, other):
     leader = state.officers[state.extension['leaders'][owner]]
+    from . import route_observation
     marches = state.extension['travel']['marches']
+    received = [] if route_observation.observing() else None
     for march in list(marches):
         if march['owner'] != target:
             continue
@@ -313,6 +315,8 @@ def _accept_surrender(game, state, owner, target, other):
             raise GameError('對方城池沒有空間收回隨軍糧，無法完成受降。')
         dest.grain += grain
         marches.remove(march)
+        if received is not None:
+            received.append((march,dest.id,grain))
     logistics.settle_surrender(game, state, target, other)
     for city in other:
         city.owner = owner
@@ -322,6 +326,9 @@ def _accept_surrender(game, state, owner, target, other):
             officer.loyalty = recruitment_loyalty(leader.profile.virtue, officer.loyalty)
             officer_relations.apply(game, state, ident)
             state.extension['officer_actions'][str(ident)] = state.turn
+    if received is not None:
+        for march,city,grain in received:
+            route_observation.march(state,march,'faction_surrendered',city=city,stored=grain)
     game._prune_marches(state)
     game._reconcile_factions(state)
 

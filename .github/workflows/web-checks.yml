@@ -305,6 +305,8 @@ jobs:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: tools/portraits/requirements.txt
+      - name: Offline journey identity and transport decision evidence
+        run: python -B tools/economy-balance/run_v3055_evidence_tests.py
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'

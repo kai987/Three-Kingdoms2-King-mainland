@@ -11,6 +11,7 @@ let campaignGranary=false,campaignGranaryCandidate=false,campaignGranaryDispatch
 let campaignTransportCapacity=false;
 let campaignTransportCoordination=0;
 let campaignTransshipment=false;
+let campaignRoadSafety='off';
 let campaignInfrastructure=0;
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
 let allocationDialogContext=null,allocationCloseEpoch=0;
@@ -495,7 +496,16 @@ function openDialog(title,body,actions,{allocation=null}={}){
  dialog.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>dialog.close());
  return generation;
 }
+function refreshRoadSafetyLabels(){
+ const select=$('#road-safety-option');
+ if(!select)return;
+ for(const option of select.options){
+  option.dataset.l10nNative=GameI18n.locale;
+  option.textContent=roadSafetyModes[option.value][GameI18n.locale==='ja'?1:0];
+ }
+}
 function refreshLifespanLabels(){
+ refreshRoadSafetyLabels();
  const select=$('#lifespan');
  if(!select)return;
  for(const option of select.options){
@@ -503,6 +513,102 @@ function refreshLifespanLabels(){
   option.textContent=lifespanLabels[option.value][GameI18n.locale==='ja'?1:0];
  }
 }
+
+const roadSafetyModes={
+ off:['關閉','無効'],safety:['安全撤離','安全な撤収'],full:['安全撤離與道路接濟','安全な撤収と道路上の救援']
+};
+const roadSafetyReasons={
+ already_funded:['口糧已足','携行兵糧は確保済み'],active_or_exhausted:['已有任務或超過原期限','手配済み、または元の期限を超過'],
+ closed_road:['道路目前不通','現在は通行不可'],no_corridor:['沒有可到達會合點的道路','合流地点まで通れる道路がありません'],
+ receiver_funded:['現有口糧足以抵達','手持ちの兵糧で到達可能'],
+ receiver_cannot_reach:['受援方口糧不足以抵達會合點','受援部隊は合流地点までの兵糧が不足'],
+ command_books:['命令書不足','命令書不足'],in_transit:['來源城運輸名額已滿','出発都市の輸送枠が満員'],
+ already_dispatched:['本旬已派出運輸隊','今旬はすでに輸送隊を派遣済み'],
+ escort_not_present:['押運人員目前不在接收城','護送要員は受入都市にいません'],
+ escort_other_duty:['押運人員目前無法出任','護送要員は現在任命できません'],
+ escort_eligible:['具備押運資格，請選擇路線和貨物','護送に任命可能。経路と積荷を選んでください'],
+ no_spare_officer:['沒有閒置押運人員','護送要員なし'],donor_defence:['來源城需保留守軍','出発都市に守備兵が必要'],
+ donor_grain_or_capacity:['來源可用糧或裝載空間不足','出発都市の余剰兵糧または積載枠が不足'],
+ donor_route_policy:['路線不符合來源城的運輸方針','出発都市の輸送方針に合わない経路'],
+ cargo_limit:['所需援糧超出載量','必要な兵糧が積載上限を超過'],
+ unsafe_return:['目前缺乏有足夠口糧的返程','帰路の携行兵糧が不足'],
+ target_changed:['目的城已易主','目的都市の支配勢力が変わりました'],
+ city_full:['接收城人員已滿','受入都市の人員枠が満員'],
+ road_or_receiver_access:['道路或接收權已變更','道路または受入条件が変わりました'],
+ receiver_city_full:['接收城無法接納受援方','受入都市は受援部隊を収容できません'],
+ window_expired:['已超過會合時限','合流期限を超過'],
+ receiver_moved:['行軍路線或位置已變更','経路または現在地が変わりました'],
+ movement_interrupted:['部隊行動中斷','部隊の移動が中断されました'],
+ unfunded_meal:['會合前口糧已不足','合流までの兵糧が不足'],
+ return_unavailable:['目前沒有合法返程','現在は合法な帰路がありません'],
+ protected_return_or_capacity:['必須保留回程口糧或接收容量不足','帰還用兵糧の確保が必要、または積載上限']
+};
+const roadSafetyVersions={305:"V3.0.5",3051:"V3.0.5.1",3052:"V3.0.5.2",3053:"V3.0.5.3"};
+function roadSafetyPanel(){
+ const ledger=view.catalog.route_safety;
+ if(!ledger)return '';
+ return `<p><button type="button" id="open-road-safety">${battleText('糧道安全','補給路の安全')} ${roadSafetyVersions[ledger.version]}</button></p>`;
+}
+function openRoadSafety(){
+ const ledger=view.catalog.route_safety,t=battleText;
+ if(!ledger)return;
+ const city=id=>escapeHtml(id?cityName(id):'—');
+ const escort=id=>view.game.extension?.civil_staff?.people?.[id]?.name||name(id);
+ const grain=n=>Number(n).toLocaleString();
+ const kind=row=>row.kind==='march'?t('行軍部隊','行軍部隊'):t('運輸隊','輸送隊');
+ const reason=key=>Object.hasOwn(roadSafetyReasons,key)?t(...roadSafetyReasons[key]):'';
+ const escortStatus=row=>(row.escort_status||[]).map(person=>
+  `<span data-escort-status="${person.status}"> · ${escapeHtml(escort(person.officer))} ${person.status==='escort_cooling'
+   ?t(`休整中，第 ${person.reusable_turn} 旬解除`,`休養中。第${person.reusable_turn}旬に解除`):reason(person.status)}</span>`).join('');
+ const risk=({kind:unit,target,city:here,position,grain:bag,reason:key,restrictions})=>
+  `<li>${kind({kind:unit})} #${target} · ${city(here||position)} · ${t('攜糧','携行兵糧')} ${grain(bag)}
+  ${reason(key)} ${(restrictions||[]).map(reason).filter(Boolean).join(' · ')}</li>`;
+ const phases={approach:['前往會合點','合流地点へ移動中'],handed:['已交糧，準備返程','補給済み・帰還準備中'],
+  recall:['已取消，安排撤回','中止・撤収を手配中'],return:['援糧隊返程中','救援隊は帰還中'],closed:['任務已結算','任務を精算済み']};
+ const status=row=>`<li data-road-mission="${row.id}">${kind(row)} #${row.target} · ${city(row.source)} → ${city(row.origin)}
+  · ${t(...phases[row.phase])} ${reason(row.reason)}
+  ${row.handoff!==null?` · ${t('道路實交','道路で引渡済み')} <strong data-road-received>${grain(row.received)}</strong>`:''}
+  ${row.receiver_end?.city?` · ${t('受援方抵達','受援部隊が到着')} ${city(row.receiver_end.city)}`:''}
+  ${row.returned?.city?` · ${t('援糧隊已接收','救援隊を受入済み')} ${city(row.returned.city)}`:''}
+  ${row.returned?.physical_tick!=null?` · ${t(`第 ${row.returned.physical_tick} 日抵達，第 ${row.returned.tick} 日接收`,
+       `${row.returned.physical_tick}日目に到着、${row.returned.tick}日目に受入`)}`:''}
+  ${row.escort_status?escortStatus(row):row.reusable_turn?` · ${t(`第 ${row.reusable_turn} 旬解除運輸休整`,`第${row.reusable_turn}旬に輸送の休養が終了`)}`:''}</li>`;
+ const body=`<section data-road-safety>
+ <p>${t(...roadSafetyModes[ledger.mode])} · ${t('戰役建立時選定','戦役開始時に設定')}</p>
+ ${ledger.risks.length?`<ul>${ledger.risks.map(risk).join('')}</ul>`:''}
+ ${ledger.exits.map((row,index)=>`<p>${kind({kind:'convoy'})} #${row.target} · ${city(row.origin)} → ${city(row.city)}
+ · ${t(`預計 ${row.days} 日，需糧 ${grain(row.grain)}`,`見込み ${row.days}日・必要兵糧 ${grain(row.grain)}`)}
+ <button type="button" data-road-exit="${index}">${row.days?t('撤離','撤収する'):t('就地接收','現在地で受け入れる')}</button></p>`).join('')}
+ ${ledger.options.map((row,index)=>`<article data-road-offer>
+ <h3>${kind(row)} #${row.target} · ${city(row.origin)} ↔ ${city(row.source)}</h3>
+ <p>${t(`援糧隊從 ${cityName(row.source)} 出發，由 ${escort(row.officer)} 押運`,`救援隊は ${cityName(row.source)} から ${escort(row.officer)} が護送`)}</p>
+ <p>${t(`預計 ${row.eta-row.now} 日後在道路中點會合，受援方再行 ${row.exit_days} 日。`,
+       `${row.eta-row.now}日後に道路の中間地点で合流し、受援側はさらに ${row.exit_days}日進む見込みです。`)}</p>
+ <p>${t(`受援方會合前需 ${grain(row.receiver_rations)} 糧。援糧隊需 ${grain(row.rations)} 糧，其中回程 ${grain(row.return_rations)} 糧，另帶貨糧 ${grain(row.cargo)}。`,
+         `合流までに受援側は ${grain(row.receiver_rations)}、救援隊は携行兵糧 ${grain(row.rations)}（うち帰路 ${grain(row.return_rations)}）と積荷 ${grain(row.cargo)} が必要です。`)}</p>
+ <button type="button" data-road-relief="${index}">${t('派出援糧隊','救援隊を派遣')}</button>
+ </article>`).join('')}
+ ${ledger.tasks.length?`<h3>${t('接濟任務','救援任務')}</h3><ul>${ledger.tasks.map(status).join('')}</ul>`:''}
+ ${ledger.history.length?`<h3>${t('近期結算','最近の精算')}</h3><ul>${ledger.history.map(status).join('')}</ul>`:''}
+ ${!ledger.risks.length&&!ledger.exits.length&&!ledger.options.length&&!ledger.tasks.length&&!ledger.history.length?
+ `<p>${t('目前沒有待處理的道路接濟。','対応を待つ道路上の救援はありません。')}</p>`:''}</section>`;
+ const version=roadSafetyVersions[ledger.version];
+ const generation=openDialog(`糧道安全 ${version}`,body,`<button type="button" data-cancel>${t('關閉','閉じる')}</button>`);
+ if(!generation)return;
+ $('#dialog-title').innerHTML=`${t('糧道安全','補給路の安全')} ${version}`;
+ async function send(action,payload){
+  if(await command(action,payload)&&dialog.open&&generation===dialogGeneration)openRoadSafety();
+ }
+ for(const button of dialog.querySelectorAll('[data-road-relief]')){
+  const {kind,target,source,road,officer}=ledger.options[Number(button.dataset.roadRelief)];
+  button.onclick=()=>send('dispatch_road_relief',{kind,target,source,road,officer});
+ }
+ for(const button of dialog.querySelectorAll('[data-road-exit]')){
+  const {target}=ledger.exits[Number(button.dataset.roadExit)];
+  button.onclick=()=>send('road_safety_exit',{target});
+ }
+}
+
 function selectFaction(){
  clearDialogueFeedback();
  setObserverPlaying(false);
@@ -545,6 +651,8 @@ function selectFaction(){
   <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('啟用季節預報 V2.3.1（實驗）','季節予報 V2.3.1 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="winter-cold-wave-option" type="checkbox" ${campaignColdWave?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('啟用江南異常寒潮（實驗）','江南の異常寒波を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="transport-emergency-option" type="checkbox" ${campaignEmergency?'checked':''}> ${battleText('啟用運輸應急 V2.2.2（實驗）','輸送の緊急対応 V2.2.2 を有効にする（実験）')}</label>
+  <label class="field" for="road-safety-option">${battleText('糧道安全 V3.0.5（實驗）','補給路の安全 V3.0.5（実験）')}
+  <select id="road-safety-option">${Object.entries(roadSafetyModes).map(([key,labels])=>`<option value="${key}" data-l10n-native="${GameI18n.locale}" ${campaignRoadSafety===key?'selected':''}>${escapeHtml(labels[GameI18n.locale==='ja'?1:0])}</option>`).join('')}</select></label>
   <label class="setup-winter"><input id="regional-market-option" type="checkbox" ${campaignRegional?'checked':''}> ${battleText('啟用區域市場 V3.0.1（實驗）','地域市場 V3.0.1 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="regional-auto-trade-option" type="checkbox" ${campaignRegionalTrade?'checked':''} ${campaignRegional?'':'disabled'}> ${battleText('啟用 AI 自動商業貿易（實驗）','AIの自動商業取引を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="strategic-granary-option" type="checkbox" ${campaignGranary?'checked':''}> ${battleText('啟用戰略糧倉 V3.0.2（實驗）','戦略備蓄 V3.0.2 を有効にする（実験）')}</label>
@@ -612,6 +720,7 @@ function selectFaction(){
   };
   waveOption.onchange=event=>{campaignColdWave=event.target.checked;};
   forecastOption.onchange=event=>{campaignForecast=event.target.checked;};
+  $('#road-safety-option').onchange=event=>{campaignRoadSafety=event.target.value;};
   $('#transport-emergency-option').onchange=event=>{campaignEmergency=event.target.checked;};
   $('#regional-market-option').onchange=event=>{
    campaignRegional=event.target.checked;
@@ -646,6 +755,7 @@ function selectFaction(){
        ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},
           ...(campaignForecast?{weather_forecast_version:231}:{})}:
           campaignWinter?{weather_rules_version:221}:{}),
+       ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3053,route_safety_mode:campaignRoadSafety}:{}),
        ...(campaignEmergency?{transport_emergency_rules_version:222}:{}),
        ...(campaignRegional?{regional_market_rules_version:301}:{}),
        ...(campaignTransportCapacity?{transport_capacity_rules_version:303}:{}),
@@ -658,6 +768,7 @@ function selectFaction(){
           ...(campaignGranaryCandidate?{coordination:true,return_safety:true}:{})}}:{})})){
     campaignWinter=campaignClimate=campaignForecast=campaignColdWave=false;
     campaignEmergency=false;
+    campaignRoadSafety='off';
     campaignRegional=campaignRegionalTrade=false;
     campaignGranary=campaignGranaryCandidate=campaignGranaryDispatch=campaignGranaryWinter=campaignGranaryRelay=false;
     campaignTransportCapacity=false;
@@ -3323,7 +3434,7 @@ function renderObserver(){
  $('#observer-details').innerHTML=`${active?'':
  `<p role="status">${winner?battleText(GameI18n.t(faction(winner),'zh-Hant')+'完成天下統一。',GameI18n.t(faction(winner),'ja')+'が天下を統一しました。'):battleText('觀戰已結束。','観戦が終了しました。')}</p>`}
  <div class="actions observer-actions"><button id="observer-city">${battleText('查看城池','都市情報')} · ${escapeHtml(cityName(city.id))}</button></div>
- <h3>${battleText('近期戰果','最近の戦闘結果')}</h3>${recent}${renderMarches()}${factionLedger({observer:true})}`;
+ <h3>${battleText('近期戰果','最近の戦闘結果')}</h3>${recent}${renderMarches()}${roadSafetyPanel()}${factionLedger({observer:true})}`;
  for(const node of inspector.querySelectorAll('details'))node.open=open.includes(node.id||node.className);
  if(ledgerScroll){
   const ledger=inspector.querySelector('.faction-ledger-scroll');
@@ -3369,6 +3480,8 @@ function render(){
  const appendInspector=html=>{const footer=$('#city-command-footer');if(footer)footer.insertAdjacentHTML('beforebegin',html);else $('#inspector').insertAdjacentHTML('beforeend',html);};
  if(game.extension?.travel&&!isObserver())appendInspector(renderMarches());
  if(game.extension?.logistics&&!isObserver())appendInspector(delegationInterface()?.convoyList()||'');
+ if(view.catalog.route_safety&&['city','arrivals'].includes(game.phase)&&!isObserver())appendInspector(roadSafetyPanel());
+ if($('#open-road-safety'))$('#open-road-safety').onclick=openRoadSafety;
  if(game.extension&&!$('#inspector .faction-ledger'))appendInspector(factionLedger());
  $('#journal').innerHTML=game.log.slice(-5).map(t=>`<li>${escapeHtml(displayLog(t))}</li>`).join('');
  refreshDialogueFeedback();
