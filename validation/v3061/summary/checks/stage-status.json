@@ -1,0 +1,47 @@
+{
+  "preview_fix": "passed",
+  "technical": "passed",
+  "compatibility": "passed",
+  "historical_record": "supplemented",
+  "original_reconciliation": "passed",
+  "diagnosis": {
+    "D1": {
+      "status": "explained_at_consumption",
+      "tier": "actual_business_branch",
+      "open": "Prior stock divergence and preceding itinerary choices are not traced through all 72 commands."
+    },
+    "D2": {
+      "status": "explained_at_consumption",
+      "tier": "actual_business_branch",
+      "open": "No same-state estimate of the two naturally displaced famine windows."
+    },
+    "D3": {
+      "status": "bounded_partial",
+      "tier": "actual_business_branch",
+      "open": "Two audited first nodes; later unpaired campaigns and earlier pressure change lack per-decision evidence."
+    },
+    "D4": {
+      "status": "explained_at_primary_stall",
+      "tier": "actual_business_branch",
+      "open": "Why the common Donghai route initially requested retreat is not resolved; all counts reconcile."
+    }
+  },
+  "original_v306_prototype_admission": "rejected",
+  "original_default_enabled": false,
+  "v3061_economic_admission": "not_evaluated",
+  "production_runtime_change": "return preview only",
+  "ci": {
+    "run": 46293989035,
+    "attempt": 1,
+    "head": "d26052140abf04104cfaa9f8a5c2230751fa3d90",
+    "publish": false,
+    "artifact_id": 15322174882,
+    "jobs": {
+      "success": 33,
+      "skipped": 2
+    }
+  },
+  "source_branch": "codex/return-preview-causal-v3061",
+  "archive_branch": "codex/return-preview-causal-v3061-validation-archives",
+  "input_validation": "real_game_streams_and_local_immutable_fixture"
+}

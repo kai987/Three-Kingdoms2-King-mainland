@@ -1,0 +1,267 @@
+{
+  "status": "passed",
+  "allowed_cpu": 0.12155325000000006,
+  "increase_rss_mib": 11.46875,
+  "independent": {
+    "units": 10100,
+    "basic_weight": 750000,
+    "ordinary_weight": 850000,
+    "divisor": 5000000,
+    "legacy": 1515,
+    "ordinary": 1717
+  },
+  "baseline": {
+    "head": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.16",
+    "backend": "rust",
+    "fixture_sha256": "537827d639a2384e49d78126a83c57a69ba8219447cd7135a1d4ac3f65907340",
+    "protocol_sha256": "88f21766a5b97d58a53ca684d92ac6ef93a304177f67b2c2e0e764f6b9271d05",
+    "revision": 1,
+    "state_sha256": "f7587448084b583a299fa73e6cd508a7cd9b6e0996081497ee25755c02646ca1",
+    "protected_response_sha256": "85021b2a228fcf3a5e819fc42a50f4f8ec3ca9549b69b7ee2ca6adb01af770f4",
+    "return_grain": 1515,
+    "season_return_grain": 1728,
+    "paths": [
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "yiyang",
+        "nanyang"
+      ]
+    ],
+    "plans": [
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ]
+    ],
+    "reverse_path_calls": 1,
+    "reverse_budget_calls": 0,
+    "samples": [
+      {
+        "index": 1,
+        "wall_seconds": 0.10468575009144843,
+        "cpu_seconds": 0.09675699999999998,
+        "result_bytes": 6228
+      },
+      {
+        "index": 2,
+        "wall_seconds": 0.0937348750885576,
+        "cpu_seconds": 0.09337799999999996,
+        "result_bytes": 6228
+      },
+      {
+        "index": 3,
+        "wall_seconds": 0.09370629210025072,
+        "cpu_seconds": 0.09313599999999989,
+        "result_bytes": 6228
+      },
+      {
+        "index": 4,
+        "wall_seconds": 0.09259845782071352,
+        "cpu_seconds": 0.09219299999999997,
+        "result_bytes": 6228
+      },
+      {
+        "index": 5,
+        "wall_seconds": 0.09165504202246666,
+        "cpu_seconds": 0.09137799999999996,
+        "result_bytes": 6228
+      },
+      {
+        "index": 6,
+        "wall_seconds": 0.09233958320692182,
+        "cpu_seconds": 0.09199699999999988,
+        "result_bytes": 6228
+      },
+      {
+        "index": 7,
+        "wall_seconds": 0.09490012493915856,
+        "cpu_seconds": 0.09414000000000011,
+        "result_bytes": 6228
+      },
+      {
+        "index": 8,
+        "wall_seconds": 0.0924759590998292,
+        "cpu_seconds": 0.09218700000000002,
+        "result_bytes": 6228
+      },
+      {
+        "index": 9,
+        "wall_seconds": 0.09408437483943999,
+        "cpu_seconds": 0.09362700000000013,
+        "result_bytes": 6228
+      },
+      {
+        "index": 10,
+        "wall_seconds": 0.09917020797729492,
+        "cpu_seconds": 0.09805099999999989,
+        "result_bytes": 6228
+      },
+      {
+        "index": 11,
+        "wall_seconds": 0.09527933411300182,
+        "cpu_seconds": 0.09488999999999992,
+        "result_bytes": 6228
+      },
+      {
+        "index": 12,
+        "wall_seconds": 0.09809454204514623,
+        "cpu_seconds": 0.09706100000000006,
+        "result_bytes": 6228
+      }
+    ],
+    "cpu_median": 0.09350250000000004,
+    "wall_median": 0.0939096249639988,
+    "peak_rss_raw": 265175040,
+    "rss_unit": "bytes"
+  },
+  "final": {
+    "head": "d26052140abf04104cfaa9f8a5c2230751fa3d90",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.16",
+    "backend": "rust",
+    "fixture_sha256": "537827d639a2384e49d78126a83c57a69ba8219447cd7135a1d4ac3f65907340",
+    "protocol_sha256": "88f21766a5b97d58a53ca684d92ac6ef93a304177f67b2c2e0e764f6b9271d05",
+    "revision": 1,
+    "state_sha256": "f7587448084b583a299fa73e6cd508a7cd9b6e0996081497ee25755c02646ca1",
+    "protected_response_sha256": "85021b2a228fcf3a5e819fc42a50f4f8ec3ca9549b69b7ee2ca6adb01af770f4",
+    "return_grain": 1717,
+    "season_return_grain": 1728,
+    "paths": [
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "yiyang",
+        "nanyang"
+      ]
+    ],
+    "plans": [
+      [
+        "yiyang",
+        "nanyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ],
+      [
+        "nanyang",
+        "yiyang"
+      ]
+    ],
+    "reverse_path_calls": 1,
+    "reverse_budget_calls": 1,
+    "samples": [
+      {
+        "index": 1,
+        "wall_seconds": 0.0940532919485122,
+        "cpu_seconds": 0.09324899999999992,
+        "result_bytes": 6228
+      },
+      {
+        "index": 2,
+        "wall_seconds": 0.09408108401112258,
+        "cpu_seconds": 0.09361599999999992,
+        "result_bytes": 6228
+      },
+      {
+        "index": 3,
+        "wall_seconds": 0.0926908750552684,
+        "cpu_seconds": 0.09248100000000004,
+        "result_bytes": 6228
+      },
+      {
+        "index": 4,
+        "wall_seconds": 0.0916744158603251,
+        "cpu_seconds": 0.09146500000000013,
+        "result_bytes": 6228
+      },
+      {
+        "index": 5,
+        "wall_seconds": 0.09128754097037017,
+        "cpu_seconds": 0.09107200000000004,
+        "result_bytes": 6228
+      },
+      {
+        "index": 6,
+        "wall_seconds": 0.09160129190422595,
+        "cpu_seconds": 0.09135000000000004,
+        "result_bytes": 6228
+      },
+      {
+        "index": 7,
+        "wall_seconds": 0.09058762504719198,
+        "cpu_seconds": 0.09038999999999997,
+        "result_bytes": 6228
+      },
+      {
+        "index": 8,
+        "wall_seconds": 0.09289158298633993,
+        "cpu_seconds": 0.09248099999999981,
+        "result_bytes": 6228
+      },
+      {
+        "index": 9,
+        "wall_seconds": 0.09213412506505847,
+        "cpu_seconds": 0.09190900000000024,
+        "result_bytes": 6228
+      },
+      {
+        "index": 10,
+        "wall_seconds": 0.0908416248857975,
+        "cpu_seconds": 0.09072600000000008,
+        "result_bytes": 6228
+      },
+      {
+        "index": 11,
+        "wall_seconds": 0.09136904194019735,
+        "cpu_seconds": 0.09115800000000007,
+        "result_bytes": 6228
+      },
+      {
+        "index": 12,
+        "wall_seconds": 0.09137100004591048,
+        "cpu_seconds": 0.09113300000000013,
+        "result_bytes": 6228
+      }
+    ],
+    "cpu_median": 0.09140750000000009,
+    "wall_median": 0.09163785388227552,
+    "peak_rss_raw": 277200896,
+    "rss_unit": "bytes"
+  }
+}

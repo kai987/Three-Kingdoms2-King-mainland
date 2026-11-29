@@ -1,0 +1,246 @@
+{
+  "ci_runs": [
+    {
+      "run": 46283836226,
+      "head": "8b51709d5285bb6117d7b919d25a7051179012d5",
+      "overall": "cancelled",
+      "source_job": 141411869810,
+      "source_result": "failure",
+      "failing_step": {
+        "completedAt": "2026-11-29T16:26:14Z",
+        "conclusion": "failure",
+        "name": "Current campaign and source builds",
+        "number": 6,
+        "startedAt": "2026-11-29T16:25:12Z",
+        "status": "completed"
+      },
+      "metadata_sha256": "30254b88a6518adf193414df89b67d9324b21e28f959943909d8313357ca9065",
+      "job_conclusions": {
+        "success": 3,
+        "failure": 3,
+        "cancelled": 22,
+        "skipped": 2
+      },
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46283836226",
+      "actual_failure": "2026-11-29T16:26:14.5754538Z ValueError: Ruler affiliation report is stale: /home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/docs/ruler-affiliation-audit-20261027.json",
+      "source_job_log_sha256": "d63d9bbc753786e159f9ac5f04b19e534a1804bbc795b8cf664b92cc094047c5",
+      "source_job_log_gzip_sha256": "27199b1617e7c382b1950b7c0377b9acba83dd56e1ac58aa7f5a76c250033409"
+    },
+    {
+      "run": 46284022442,
+      "head": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+      "overall": "cancelled",
+      "source_job": 141412628943,
+      "source_result": "failure",
+      "failing_step": {
+        "completedAt": "2026-11-29T16:29:11Z",
+        "conclusion": "failure",
+        "name": "Current campaign and source builds",
+        "number": 6,
+        "startedAt": "2026-11-29T16:27:46Z",
+        "status": "completed"
+      },
+      "metadata_sha256": "f070b589eac3f1ac323c4ad2861da3c6ab14e59a77e2b346e2ab7323e53e2915",
+      "job_conclusions": {
+        "success": 7,
+        "failure": 3,
+        "skipped": 2,
+        "cancelled": 23
+      },
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46284022442",
+      "actual_failure": "2026-11-29T16:29:11.5073094Z ValueError: Ruler affiliation report is stale: /home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/docs/ruler-affiliation-audit-20261027.json",
+      "source_job_log_sha256": "434021a90bd6377274233051bd57b1aaf7bc9d210b692b864d6d8bc17756c765",
+      "source_job_log_gzip_sha256": "b537cea90cced6b0cc787a4c68e085f0f42a9b18e60b2e3268a8cc8547b197f3"
+    },
+    {
+      "run": 46284522129,
+      "head": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+      "overall": "success",
+      "source_job": 141414406072,
+      "source_result": "success",
+      "failing_step": null,
+      "metadata_sha256": "4a7e6982aa6f34a1983ff2c54664a215a50f1300d9172fc4a6ed4d302110457f",
+      "job_conclusions": {
+        "success": 33,
+        "skipped": 2
+      },
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46284522129"
+    }
+  ],
+  "baseline_fix": [
+    "docs/ruler-affiliation-audit-20261027.json"
+  ],
+  "minimum_advances": 1292,
+  "subtotals": {
+    "official_natural": 432,
+    "official_local": 200,
+    "initial_local_probe": 200,
+    "city_purity": 432,
+    "fixed_command_performance": 28
+  },
+  "original_slices": {
+    "official_natural": [
+      {
+        "source": "raw/N1-off/execution.json",
+        "sha256": "1504603ac68c066159ad042d974a2a5790b350c7b21a82768cadbdcce1bc6f45",
+        "complete": 72
+      },
+      {
+        "source": "raw/N1-on/execution.json",
+        "sha256": "91a34a1bce7f074ea1cf5377b1875c77de9d7ccaac35ec35a3e53dc69a04b9ba",
+        "complete": 72
+      },
+      {
+        "source": "raw/N2-off/execution.json",
+        "sha256": "0c787f519c6b85f6d53c5053d76f727af61a629e104c4c50e91a7b5adde5a5ed",
+        "complete": 72
+      },
+      {
+        "source": "raw/N2-on/execution.json",
+        "sha256": "20dfbec99b545b8ed389707bd1843a1bf4bb5754ac1dfba6c75d480d741a3275",
+        "complete": 72
+      },
+      {
+        "source": "raw/N3-off/execution.json",
+        "sha256": "a1f3ba9f3b22b23f5d16e3a49323b0da720c8743c1ed554ecce2479b459ca17a",
+        "complete": 72
+      },
+      {
+        "source": "raw/N3-on/execution.json",
+        "sha256": "c3d029421783d09e1ef69b9a4dccb29a97c0fc24f63cba071c8f3d36c8770e6d",
+        "complete": 72
+      }
+    ],
+    "official_local": [
+      {
+        "source": "raw/190-off/execution.json",
+        "sha256": "50d5d6ef982862928631617933ec99c0d6ca39f8c3e44ed6f08615788cce6628",
+        "complete": 46
+      },
+      {
+        "source": "raw/190-on/execution.json",
+        "sha256": "8c64adac23820c9baffb736930e7064c6cd586c2a1e0bfedda1cbda9f7fe0477",
+        "complete": 46
+      },
+      {
+        "source": "raw/219-off/execution.json",
+        "sha256": "68197f7e3ac7046dd9def296bf31d9e7b58b32c2fd67a5d1c2520f42aa35753a",
+        "complete": 54
+      },
+      {
+        "source": "raw/219-on/execution.json",
+        "sha256": "aea98fd322c91c644b53eeae0f3fef1ca88bfa2420e9df794c1f6f379f9f2ef3",
+        "complete": 54
+      }
+    ],
+    "initial_local_probe": [
+      {
+        "source": "raw/attempts/initial-ration-probe/190-off.log",
+        "sha256": "73e05a25cb24e9610f986a06bbf57fd562cd1edb021aa083793241d0b9df393a",
+        "complete": 46
+      },
+      {
+        "source": "raw/attempts/initial-ration-probe/190-on.log",
+        "sha256": "8494ccfc6259658dd00c4f80dafcac4a78edb6fcfa46d728ca84f6ce076607a0",
+        "complete": 46
+      },
+      {
+        "source": "raw/attempts/initial-ration-probe/219-off.log",
+        "sha256": "54fdc14efa35d5fa82c6689e7053f1bcd52c4416c8872b5fc1f277e0344e50bb",
+        "complete": 54
+      },
+      {
+        "source": "raw/attempts/initial-ration-probe/219-on.log",
+        "sha256": "bb83b15b65cdadafa4c037c528f567439d9ec2b4272b2cc78ef9edbc23c8231b",
+        "complete": 54
+      }
+    ],
+    "city_purity": [
+      {
+        "source": "raw/N1-off/city-purity.json",
+        "sha256": "caad0046dc0fa282a3573708be95981b24f020c2832f86c3806031d6cc1668ad",
+        "complete": 72
+      },
+      {
+        "source": "raw/N1-on/city-purity.json",
+        "sha256": "951da2311695b4c58fdafc0e7097d0a3736daf75ca390d10807290ef36e0b235",
+        "complete": 72
+      },
+      {
+        "source": "raw/N2-off/city-purity.json",
+        "sha256": "0ae7546365c63db0d11fb3712175319c35ac22f698c7551b6a44fbbe2a261d8d",
+        "complete": 72
+      },
+      {
+        "source": "raw/N2-on/city-purity.json",
+        "sha256": "12e11f3f3a7e88ea60d9bd8b6b5dd22d3aedd42a6afc20e3f93f058fac5ca012",
+        "complete": 72
+      },
+      {
+        "source": "raw/N3-off/city-purity.json",
+        "sha256": "5bd903fa33b8ef7a96039e7bd4db15514936a3208c06f890704b942b250caeb8",
+        "complete": 72
+      },
+      {
+        "source": "raw/N3-on/city-purity.json",
+        "sha256": "d37f0acc9f8baf02c1b69385104ec9cb17de9e743ef5db73442834fafade59ca",
+        "complete": 72
+      }
+    ],
+    "fixed_command_performance": [
+      {
+        "source": "raw/timing/timing-190-off/timing.json",
+        "sha256": "eccc603db9c3575f051582ac49979228da1d125cbf95993059c0ee9553f241c0",
+        "complete": 7
+      },
+      {
+        "source": "raw/timing/timing-190-on/timing.json",
+        "sha256": "5e44ca2c27fa56509efbd6e39323d74b2de83061480f24518c89d3b69951ee72",
+        "complete": 7
+      },
+      {
+        "source": "raw/timing/timing-219-off/timing.json",
+        "sha256": "2a5aac71d91e8074ca9d551a9796e12002784aadb34631624ca5d8bc1ebdf28c",
+        "complete": 7
+      },
+      {
+        "source": "raw/timing/timing-219-on/timing.json",
+        "sha256": "1694685fec7b8651eae9fb1946bf90b81b52ddfb50dd64290830a2b860dff3f9",
+        "complete": 7
+      }
+    ]
+  },
+  "zero_advance_import_failures": [
+    {
+      "source": "summary/attempts/N1-off-city-purity.log",
+      "sha256": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+      "complete": 0
+    },
+    {
+      "source": "summary/attempts/N1-on-city-purity.log",
+      "sha256": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+      "complete": 0
+    },
+    {
+      "source": "summary/attempts/N2-off-city-purity.log",
+      "sha256": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+      "complete": 0
+    },
+    {
+      "source": "summary/attempts/N2-on-city-purity.log",
+      "sha256": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+      "complete": 0
+    },
+    {
+      "source": "summary/attempts/N3-off-city-purity.log",
+      "sha256": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+      "complete": 0
+    },
+    {
+      "source": "summary/attempts/N3-on-city-purity.log",
+      "sha256": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+      "complete": 0
+    }
+  ],
+  "scope": "known complete original advancements only; compatibility fixtures and technical CI listed separately"
+}

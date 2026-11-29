@@ -1,0 +1,131 @@
+{
+  "inherited_history": {
+    "total_lower_bound": 1292,
+    "counted_in_this_release": false,
+    "receipt": "historical-execution-supplement.json"
+  },
+  "read_only_recompute": {
+    "original_arms": 6,
+    "history_commands": 0,
+    "negative_cases": [
+      "one missing actual pickup breaks city stock continuity",
+      "wrong historical arm rejected",
+      "missing original ordered event rejected"
+    ],
+    "successful_ledger_accounts": 6,
+    "early_checker_corrections": [
+      "N1/N2 full world hashes include mode-specific state",
+      "legacy ordered-event receipt uses a literal backslash-n separator"
+    ]
+  },
+  "natural_reconstruction": {
+    "tracks": [
+      {
+        "arm": "N2-on",
+        "advance_calls": 4,
+        "complete": 4,
+        "actual_advances": 4,
+        "game_commits": 4,
+        "game_state_rollbacks": 0,
+        "successful_evidence": 4,
+        "failures": 0,
+        "retries": 0,
+        "ordered_events": 5451,
+        "encoding_only_differences": 0,
+        "hooks_removed": true,
+        "decision_events_sha256": "3655175ed46a4672fe8e03bb0ace9ddf0dcf297cdc3ca2a7f8c497a123213f47"
+      },
+      {
+        "arm": "N3-on",
+        "advance_calls": 44,
+        "complete": 44,
+        "actual_advances": 44,
+        "game_commits": 44,
+        "game_state_rollbacks": 0,
+        "successful_evidence": 44,
+        "failures": 0,
+        "retries": 0,
+        "ordered_events": 59015,
+        "encoding_only_differences": 0,
+        "hooks_removed": true,
+        "decision_events_sha256": "783cdac839ed15186b3a173f6fdb0cc47b04015f7eeee9e64844ab6bde22c98b"
+      }
+    ],
+    "selected_nodes": 2,
+    "attempts": 2,
+    "advancement_calls": 48,
+    "success": 48,
+    "sealed": 48,
+    "rollbacks": 0,
+    "failures": 0,
+    "retries": 0,
+    "original_events_exact": 64466,
+    "presimulation_preflights": 2
+  },
+  "local_intervention": {
+    "branches": 0,
+    "advancement_calls": 0,
+    "same_state_local_sensitivity": "not asserted from naturally diverged arms"
+  },
+  "preview_fixture": {
+    "base_arm": 1515,
+    "final_arm": 1717,
+    "fixed_scenario_public": "208-10",
+    "early_fixture_setup": "Capacity switched into an in-flight state was correctly rejected; fixture moved to a legal fresh capacity-enabled campaign.",
+    "final_module_tests": {
+      "python": 9,
+      "rust": 9
+    },
+    "final_display_regressions_each_backend": 4,
+    "advance_calls_in_new_Display_class": 0,
+    "ordinary_execution_commands_per_backend": 2,
+    "positive_rule_compatibility": "existing full test and asset scopes"
+  },
+  "browser": {
+    "local_attempts": 3,
+    "exact_final_passed_profiles": 2,
+    "advance_calls": 0,
+    "errors": [
+      "first scoped assertion expected an API field that is not shown by the seasonal UI",
+      "second scoped assertion expected the term before existing Japanese terminology normalization"
+    ]
+  },
+  "performance": {
+    "processes": 2,
+    "measured_calls_per_arm": 12,
+    "warmups_per_arm": 4,
+    "additional_counter_call_per_arm": 1,
+    "advancement_calls": 0,
+    "receipt": "return-preview-performance.json"
+  },
+  "ci": {
+    "run": 46293989035,
+    "attempt": 1,
+    "planned_job_results": {
+      "success": 33,
+      "skipped": 2
+    },
+    "engine_tests": {
+      "rust": {
+        "reported": 2026,
+        "executed": 2026,
+        "passed": 2026,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python": {
+        "reported": 2026,
+        "executed": 2025,
+        "passed": 2025,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "browsers": {
+      "desktop-chromium": 58,
+      "touch-chromium": 58
+    },
+    "ci_technical_replays": "separate from the natural diagnosis budget",
+    "earlier_browser_test_failures": 0
+  }
+}

@@ -1,0 +1,349 @@
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /loading-cover.css?v=827630e378825854be587b1566482350e237392fff16b922cb653e3e07ad0619 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /style.css?v=633b23e12a7782459bbd278336fad753b5d8014f13a87bb824dfea3448c74630 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /original-ui.css?v=5629b0e29f198bed9752522c9a71826ec3d6439c2b220c5a5c58f126699ef1c6 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /command-menu.css?v=f8c6ae3b1183e410d97d5db8a07764e77246072261aabeab086fec2222eead6d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /equipment-ui.css?v=83cd3384157511d66758a7870e0058b090f42acc6c22aa255550816a55aed731 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /facilities-ui.css?v=856aa04c7b68a5bb1f61a9169b5c2f3f655ed9a7a17123c2426993b8eeb8fe7d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /cloud-save.css?v=5db929ead250f9078eacaba6b5d8c6d270b22fdf0220ae12f39859c299ad3dbc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /events.css?v=5d4a8e56eecb454ea0376f2d8d8d53d76eeba803c846a9ef993aa376a3d01df4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /portraits.css?v=286b83c8ead8a4ef23dc7e287d1b144987e4eab45742701042db3208d93a32f7 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /battle-scene.css?v=021a16e920a04cf1a63b1da3aadb60e19869088967ae6db7919ef941620fe19d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /tutorial.css?v=e4d01c6a3461cbce0cb4d344dc292de25917412d9f4e446927fac5f8a035b38d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /paths.js?v=310f646bc2245d628680dbcf80e27c1616b009957b641d4badcd7b4b9522e30a HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /browser-engine.js?v=f655bc03c803dcc6ac600c418508005f3708c243cc88cdd6b0cfecfafc54d610 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /loading-cover.js?v=55e14af8735a837d503b03d14bd26d7b7751258300be3f2630c4d87da40bb3e1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /i18n.js?v=52ef6816ddd1fc0354b0f3020f9c2ef3eaeeaa97618ac0b50c3f17288446ac8d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /tutorial.js?v=8e5a3fa561e0cbcb7976f4fb808793fe952487675ee35882de7caf4e9eaf21f9 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /calendar.js?v=fff0f4191d070ee042b4814bd993eeb0f7b8369cf31c1a166248578025833f70 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /audio.js?v=81d681439f9730552ceb35a60b3ce14a8d312bf6c470b79061d9b5ffa875ed49 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /layout.js?v=8f997d6cedd358c05d5a55c645a7120c00f48779af3d949c891b38cc3641ca5f HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /map-navigation.js?v=2fa434a5c35a31f87f4e0668cec5d3023fa81c54f52b4a6ccd3bc6f4aa540a6a HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /map-render-cache.js?v=1b6c4cb704e0d85aee103c4b904e442c34ec19b697ae5e8af67e0afe4f876ec0 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /map-terrain.js?v=605249ca96ad2ac15c7e48db47581a7e552b179d23689a755aedbd6fb1dbf711 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /march-core.js?v=b911242f5ac2858b95dc845e7c8792f96e5b8a23ba7da449fa6545521d8bd4ac HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /march-supply.js?v=1c55ad7a479a1c2ca87cda0f5a1f81808068780491b7cfa556bce20f27fd0d01 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /battle-supply.js?v=40d17b01b70f2ca31c4c4b1b50cf6d4446b4ae5eb41ab5cb188a21d411c98577 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /tactic-effects.js?v=9c69c332bae655d3e4e9138e45fd83e47cc2477a1dfd13f6a0c53af8962f8477 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /save-transfer.js?v=4ba69e2059f96f31457e7f0279dbfa7b20637f4d2190f81b16878303f6d54acd HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /view-cache.js?v=a79b314cc6e43045164474893a61a194377810cd3cff7c08f11b9db4ea19cde7 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /vendor/supabase.min.js?v=ccdca16e0eec481d5f9e5f8e21eb0ee15be4a7ae1a246d004bb925a17b9df212 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /cloud-save.js?v=35dc7487b7e39d19183b35d8cf3d228e65c5fec66bbb21ad4cae3d891ccd5aa8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /cloud-recovery.js?v=679492c1b05a4d689cc524c4c10ec932252ce52ec38ec73415799e2ffb15a9cd HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /cloud-save-ui.js?v=2b1d4c454daaa24572bb8ae5dce752c84cc5975459b0fe76d5675d1a22bf0b3b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /portraits.js?v=f3d4061e19d5949ef1c1e9304176c889e3bf7efb7d8a49294f60e88623d86ef9 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /original-ui.js?v=6d30dce65f418567e72de94ee8c5f174f0f732398bff0d000b89c3b4201ac826 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /battle-view.js?v=aae21fda319e101f991ed90a8fd7c9738c2b2899cb99d35d5fde9767dc891217 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /dialogue.js?v=3eb617ff0f29795e3f903fa73ddc1693974c455d9f48fdf3648a7d3fcb73aa62 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /events.js?v=83a92ac25cd41aaef46a475bdb6f54cf56c476f6836a974865273c6eec75181b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /officer-selection.js?v=a1fb77d666ed6e07b7d6a0ddeb75f515507f50d12aebf391e7bfff347073fc6e HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /officer-choice.js?v=eb42023937e5598fed5f57dc319ea1f708247ed1d71862aaf13c580575fbd868 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /command-books.js?v=23b2f272f359fb8c6200846db84d34a69aaf6741bdceb70ccca44abfd66f686c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /order-confirm.js?v=9de4bcd2aca73c2a62c09e8e1cba33fd81b5af005db7dcdbade229529b300724 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /civil-staff.js?v=4c14853f8629cc3488a3f8028a0e96646820db964c524670305f39daf956e784 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /domestic.js?v=5161f2ed7ca2819a91963cc18a3acdc7977a5fb3cd13ba4221e95114acbed4a9 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /diplomacy.js?v=40eecf0ab59d43d31e7f6ea35a9a7fcb382bdca95a363a49b50e8009d9448cb1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /treasury.js?v=72baac5b4a315743549f63668d5e9130041260c6c533b074292c1120aaf74c19 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /equipment.js?v=5d1e75ceca70302be4518d1bbfeae04ac4ce0d3d838437fa60c3d9dfa60594f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /facilities.js?v=8b513e58e9b845fe57cf68343f9e0112b3aced5fbc9bf21b207d605639efff23 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /route-options.js?v=9bff53f3fa09a2184f167613e3c5dc7fd2c1fd98153121b7f45199988b0da949 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /city-development.js?v=82cf40f932d9221dde8253d350dc4d0a55835cfd68f0195cba91e2fefb420d08 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /browser-engine-worker.js?v=70f13b58f33fefd14589a47222362b6d2b69d19da3c2f840ee1a7a9a5f75e30c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /duel-appearance.js?v=8f9d422d0942c29c8aa4d641400b9ef5de454b26c00cd3c1c170ef5462203273 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /battlefields.js?v=b871d3ab2b6ef10836ee6668ef8ceaa48495163256d7aa47de09bc909a6eed0f HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /battle-scene.js?v=2776480f1ddad87eb62299cde219f3e8192f299e4baf7741b32371960f8f42c5 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /siege-ui.js?v=713fa729307e235890cec619dce729a1d65463f63ed4d71ac2d1fcd452ecbd9c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /autosave.js?v=951646b83d3f2b4dd32ad5c5b639aafb8e433343259e556037750e6057aa3fd1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /app.js?v=0442e578f2ac67c9c2801fd9b1811e2910e15b6d8f1972a4d5414c5da7fb8cbb HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /assets/loading/march-infantry-v2.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /assets/unifont.woff HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /assets/loading/march-rider-v2.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /assets/loading/cover.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /locales/zh-hant.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /locales/ui-ja.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /locales/messages-ja.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /assets/map-western-range.png?v=a81b045168ed0c3a6229d80fb9a296fe3f6a3d15dd4846747d4f62869ea1fe23 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /vendor/pyodide/pyodide.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /march-abi.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /runtime/engine-manifest.json?t=1795976575789 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /runtime/catalogs/mainland184-02.json.gz?v=030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /runtime/scenario-previews.json.gz?v=8a4857e33e5b3c94c3f182c4c4a6f55e92a56ccc5439d3303eac46f0aa65429f HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /runtime/python.zip?v=d2f49e5176b80110f4514857696d07ed21c995367a6bc04f0dd90465cda46890 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /wasm/march_core.wasm?v=b2fc9be871e2512f3861a32aec4a05c988caafb31b71e5b7fa0484b41ff62f75 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /vendor/pyodide/pyodide-lock.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /vendor/pyodide/python_stdlib.zip HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /vendor/pyodide/pyodide.asm.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:55] "GET /vendor/pyodide/pyodide.asm.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:58] "GET /assets/city-positions.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:58] "GET /cloud-config.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/portraits/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battlefields/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /config/duel-appearances.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/map-city-ground.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /config/battlefield-city-bindings.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-tactical.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-plain.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-infantry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-infantry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-cavalry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-cavalry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-duelist-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-cavalry-02.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-duelist_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-duelist-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-duelist_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-attack_formation-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-attack_formation-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-attack_formation_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/tactical.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-enhanced/native-attack_formation_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/plain.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/infantry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/infantry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/cavalry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/cavalry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/cavalry-02.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/duelist-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/duelist-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/duelist_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/duelist_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/attack_formation-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/attack_formation-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/attack_formation_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/battle-original/attack_formation_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/portraits/thumb/san14-candidate-0132.webp?v=1e14cc8276664d18ca4a124b158cbab36389e05a02092b90a362b21daf6e3b9b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/effects.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-62.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-60.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-61.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-5a.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-5e.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-88.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-5d.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-65.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-69.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-68.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-8d.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-95.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/effects/seq-91.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /assets/audio/original/title.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:22:59] "GET /runtime/catalogs/mainland208-10.json.gz?v=844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /assets/audio/original/strategy.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /assets/original-ui/command-city-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /assets/original-ui/command-army-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /assets/original-ui/command-warehouse-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /assets/original-ui/command-town-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /assets/portraits/thumb/san14-candidate-0938.webp?v=1e14cc8276664d18ca4a124b158cbab36389e05a02092b90a362b21daf6e3b9b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /march-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:01] "GET /wasm/march_core.wasm HTTP/1.1" 200 -
+desktop-zh-Hant passed
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /loading-cover.css?v=827630e378825854be587b1566482350e237392fff16b922cb653e3e07ad0619 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /original-ui.css?v=5629b0e29f198bed9752522c9a71826ec3d6439c2b220c5a5c58f126699ef1c6 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /style.css?v=633b23e12a7782459bbd278336fad753b5d8014f13a87bb824dfea3448c74630 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /command-menu.css?v=f8c6ae3b1183e410d97d5db8a07764e77246072261aabeab086fec2222eead6d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /equipment-ui.css?v=83cd3384157511d66758a7870e0058b090f42acc6c22aa255550816a55aed731 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /facilities-ui.css?v=856aa04c7b68a5bb1f61a9169b5c2f3f655ed9a7a17123c2426993b8eeb8fe7d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /cloud-save.css?v=5db929ead250f9078eacaba6b5d8c6d270b22fdf0220ae12f39859c299ad3dbc HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /portraits.css?v=286b83c8ead8a4ef23dc7e287d1b144987e4eab45742701042db3208d93a32f7 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /events.css?v=5d4a8e56eecb454ea0376f2d8d8d53d76eeba803c846a9ef993aa376a3d01df4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /battle-scene.css?v=021a16e920a04cf1a63b1da3aadb60e19869088967ae6db7919ef941620fe19d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /tutorial.css?v=e4d01c6a3461cbce0cb4d344dc292de25917412d9f4e446927fac5f8a035b38d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /paths.js?v=310f646bc2245d628680dbcf80e27c1616b009957b641d4badcd7b4b9522e30a HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /loading-cover.js?v=55e14af8735a837d503b03d14bd26d7b7751258300be3f2630c4d87da40bb3e1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /browser-engine.js?v=f655bc03c803dcc6ac600c418508005f3708c243cc88cdd6b0cfecfafc54d610 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /tutorial.js?v=8e5a3fa561e0cbcb7976f4fb808793fe952487675ee35882de7caf4e9eaf21f9 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /i18n.js?v=52ef6816ddd1fc0354b0f3020f9c2ef3eaeeaa97618ac0b50c3f17288446ac8d HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /calendar.js?v=fff0f4191d070ee042b4814bd993eeb0f7b8369cf31c1a166248578025833f70 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /audio.js?v=81d681439f9730552ceb35a60b3ce14a8d312bf6c470b79061d9b5ffa875ed49 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /map-navigation.js?v=2fa434a5c35a31f87f4e0668cec5d3023fa81c54f52b4a6ccd3bc6f4aa540a6a HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /layout.js?v=8f997d6cedd358c05d5a55c645a7120c00f48779af3d949c891b38cc3641ca5f HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /map-render-cache.js?v=1b6c4cb704e0d85aee103c4b904e442c34ec19b697ae5e8af67e0afe4f876ec0 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /map-terrain.js?v=605249ca96ad2ac15c7e48db47581a7e552b179d23689a755aedbd6fb1dbf711 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /battle-supply.js?v=40d17b01b70f2ca31c4c4b1b50cf6d4446b4ae5eb41ab5cb188a21d411c98577 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /march-supply.js?v=1c55ad7a479a1c2ca87cda0f5a1f81808068780491b7cfa556bce20f27fd0d01 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /march-core.js?v=b911242f5ac2858b95dc845e7c8792f96e5b8a23ba7da449fa6545521d8bd4ac HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /tactic-effects.js?v=9c69c332bae655d3e4e9138e45fd83e47cc2477a1dfd13f6a0c53af8962f8477 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /save-transfer.js?v=4ba69e2059f96f31457e7f0279dbfa7b20637f4d2190f81b16878303f6d54acd HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /view-cache.js?v=a79b314cc6e43045164474893a61a194377810cd3cff7c08f11b9db4ea19cde7 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /vendor/supabase.min.js?v=ccdca16e0eec481d5f9e5f8e21eb0ee15be4a7ae1a246d004bb925a17b9df212 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /cloud-save.js?v=35dc7487b7e39d19183b35d8cf3d228e65c5fec66bbb21ad4cae3d891ccd5aa8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /cloud-recovery.js?v=679492c1b05a4d689cc524c4c10ec932252ce52ec38ec73415799e2ffb15a9cd HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /cloud-save-ui.js?v=2b1d4c454daaa24572bb8ae5dce752c84cc5975459b0fe76d5675d1a22bf0b3b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /portraits.js?v=f3d4061e19d5949ef1c1e9304176c889e3bf7efb7d8a49294f60e88623d86ef9 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /original-ui.js?v=6d30dce65f418567e72de94ee8c5f174f0f732398bff0d000b89c3b4201ac826 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /battle-view.js?v=aae21fda319e101f991ed90a8fd7c9738c2b2899cb99d35d5fde9767dc891217 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /dialogue.js?v=3eb617ff0f29795e3f903fa73ddc1693974c455d9f48fdf3648a7d3fcb73aa62 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /officer-choice.js?v=eb42023937e5598fed5f57dc319ea1f708247ed1d71862aaf13c580575fbd868 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /events.js?v=83a92ac25cd41aaef46a475bdb6f54cf56c476f6836a974865273c6eec75181b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /officer-selection.js?v=a1fb77d666ed6e07b7d6a0ddeb75f515507f50d12aebf391e7bfff347073fc6e HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /command-books.js?v=23b2f272f359fb8c6200846db84d34a69aaf6741bdceb70ccca44abfd66f686c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /order-confirm.js?v=9de4bcd2aca73c2a62c09e8e1cba33fd81b5af005db7dcdbade229529b300724 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /civil-staff.js?v=4c14853f8629cc3488a3f8028a0e96646820db964c524670305f39daf956e784 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /domestic.js?v=5161f2ed7ca2819a91963cc18a3acdc7977a5fb3cd13ba4221e95114acbed4a9 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /diplomacy.js?v=40eecf0ab59d43d31e7f6ea35a9a7fcb382bdca95a363a49b50e8009d9448cb1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /equipment.js?v=5d1e75ceca70302be4518d1bbfeae04ac4ce0d3d838437fa60c3d9dfa60594f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /treasury.js?v=72baac5b4a315743549f63668d5e9130041260c6c533b074292c1120aaf74c19 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /facilities.js?v=8b513e58e9b845fe57cf68343f9e0112b3aced5fbc9bf21b207d605639efff23 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /city-development.js?v=82cf40f932d9221dde8253d350dc4d0a55835cfd68f0195cba91e2fefb420d08 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /route-options.js?v=9bff53f3fa09a2184f167613e3c5dc7fd2c1fd98153121b7f45199988b0da949 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /duel-appearance.js?v=8f9d422d0942c29c8aa4d641400b9ef5de454b26c00cd3c1c170ef5462203273 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /battlefields.js?v=b871d3ab2b6ef10836ee6668ef8ceaa48495163256d7aa47de09bc909a6eed0f HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /battle-scene.js?v=2776480f1ddad87eb62299cde219f3e8192f299e4baf7741b32371960f8f42c5 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /siege-ui.js?v=713fa729307e235890cec619dce729a1d65463f63ed4d71ac2d1fcd452ecbd9c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /app.js?v=0442e578f2ac67c9c2801fd9b1811e2910e15b6d8f1972a4d5414c5da7fb8cbb HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /autosave.js?v=951646b83d3f2b4dd32ad5c5b639aafb8e433343259e556037750e6057aa3fd1 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /assets/unifont.woff HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /browser-engine-worker.js?v=70f13b58f33fefd14589a47222362b6d2b69d19da3c2f840ee1a7a9a5f75e30c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /assets/loading/march-infantry-v2.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /assets/loading/march-rider-v2.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /assets/loading/cover.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /locales/zh-hant.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /locales/messages-ja.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /locales/ui-ja.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /assets/map-western-range.png?v=a81b045168ed0c3a6229d80fb9a296fe3f6a3d15dd4846747d4f62869ea1fe23 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /vendor/pyodide/pyodide.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /march-abi.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /runtime/engine-manifest.json?t=1795976583880 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /wasm/march_core.wasm?v=b2fc9be871e2512f3861a32aec4a05c988caafb31b71e5b7fa0484b41ff62f75 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /runtime/catalogs/mainland184-02.json.gz?v=030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /runtime/scenario-previews.json.gz?v=8a4857e33e5b3c94c3f182c4c4a6f55e92a56ccc5439d3303eac46f0aa65429f HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /vendor/pyodide/pyodide-lock.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /runtime/python.zip?v=d2f49e5176b80110f4514857696d07ed21c995367a6bc04f0dd90465cda46890 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /vendor/pyodide/python_stdlib.zip HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /vendor/pyodide/pyodide.asm.mjs HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:03] "GET /vendor/pyodide/pyodide.asm.wasm HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:06] "GET /assets/city-positions.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:06] "GET /cloud-config.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/portraits/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battlefields/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /config/duel-appearances.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /config/battlefield-city-bindings.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/map-city-ground.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/plain.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/tactical.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/infantry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/infantry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/cavalry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/cavalry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/cavalry-02.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/duelist-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/duelist-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/duelist_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/duelist_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/attack_formation-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/attack_formation-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/attack_formation_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-original/attack_formation_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-plain.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-tactical.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-infantry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-infantry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-cavalry-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-cavalry-02.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-cavalry-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-duelist_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-duelist-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-duelist-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-duelist_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-attack_formation-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-attack_formation-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-attack_formation_enemy-00.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/battle-enhanced/native-attack_formation_enemy-01.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/portraits/thumb/san14-candidate-0132.webp?v=1e14cc8276664d18ca4a124b158cbab36389e05a02092b90a362b21daf6e3b9b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/effects.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/index.json HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-60.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-62.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-61.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-5a.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-5e.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-88.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-65.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-68.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-5d.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-69.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-8d.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-91.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/title.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /assets/audio/original/effects/seq-95.wav HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:07] "GET /runtime/catalogs/mainland208-10.json.gz?v=844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /assets/original-ui/command-city-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /assets/audio/original/strategy.mp3 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /assets/original-ui/command-army-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /assets/original-ui/command-warehouse-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /assets/original-ui/command-town-4x.png HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /assets/portraits/thumb/san14-candidate-0938.webp?v=1e14cc8276664d18ca4a124b158cbab36389e05a02092b90a362b21daf6e3b9b HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /march-worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 03:23:09] "GET /wasm/march_core.wasm HTTP/1.1" 200 -
+node:internal/modules/run_main:104
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toContainText(expected) failed
+
+Locator: locator('#dialog [data-logistics-quote]')
+Expected substring: "帰路兵糧（現況） 1717"
+Received string:    "基礎口糧 1212 · 額外後勤 505 · 返程糧（現況） 1717基本糧 1212・追加補給 505・帰路糧（現況） 1717平地 6日 (125%)按目前天氣估算 6 日（平時 6 日） · 冬季另需 糧0 · 預計貨損 0。現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。時間增加 0 · 禦寒 0 · 道路後勤 0日数増加 0・防寒 0・経路の追加補給 0季節預估 7 日 · 保守預估 7 日 · 平時 6 日季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 額外口糧 212 · 預計送達糧 0追加糧 212・到着時の推定糧 0 · 冰封風險 0%結氷リスク 0% · 返程冰封風險 0%帰路の結氷リスク 0%最快最速 6日 · 日・1717糧糧　最低耗糧最小消費 6日 · 日・1717糧糧"
+Timeout: 5000ms
+
+Call log:
+  - Expect "toContainText" locator('#dialog [data-logistics-quote]') with timeout 5000ms
+  - waiting for locator('#dialog [data-logistics-quote]')
+    14 × locator resolved to <div class="small" data-logistics-quote="" data-march-grain="1717">…</div>
+       - unexpected value "基礎口糧 1212 · 額外後勤 505 · 返程糧（現況） 1717基本糧 1212・追加補給 505・帰路糧（現況） 1717平地 6日 (125%)按目前天氣估算 6 日（平時 6 日） · 冬季另需 糧0 · 預計貨損 0。現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。時間增加 0 · 禦寒 0 · 道路後勤 0日数増加 0・防寒 0・経路の追加補給 0季節預估 7 日 · 保守預估 7 日 · 平時 6 日季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 額外口糧 212 · 預計送達糧 0追加糧 212・到着時の推定糧 0 · 冰封風險 0%結氷リスク 0% · 返程冰封風險 0%帰路の結氷リスク 0%最快最速 6日 · 日・1717糧糧　最低耗糧最小消費 6日 · 日・1717糧糧"
+
+    at captureRawStack (/Users/paulasmith/.codex/worktrees/return-preview-causal-v3061/Three-Kingdoms2-King-mainland/tools/browser-tests/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/Users/paulasmith/.codex/worktrees/return-preview-causal-v3061/Three-Kingdoms2-King-mainland/tools/browser-tests/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toContainText (/Users/paulasmith/.codex/worktrees/return-preview-causal-v3061/Three-Kingdoms2-King-mainland/tools/browser-tests/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at /Users/paulasmith/.codex/worktrees/return-preview-causal-v3061-validation-archives/Three-Kingdoms2-King-mainland/validation/v3061/summary/sources/check_return_browser.mjs:62:25 {
+  matcherResult: {
+    name: 'toContainText',
+    expected: '帰路兵糧（現況） 1717',
+    message: 'expect(locator).toContainText(expected) failed\n' +
+      '\n' +
+      "Locator: locator('#dialog [data-logistics-quote]')\n" +
+      'Expected substring: "帰路兵糧（現況） 1717"\n' +
+      'Received string:    "基礎口糧 1212 · 額外後勤 505 · 返程糧（現況） 1717基本糧 1212・追加補給 505・帰路糧（現況） 1717平地 6日 (125%)按目前天氣估算 6 日（平時 6 日） · 冬季另需 糧0 · 預計貨損 0。現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。時間增加 0 · 禦寒 0 · 道路後勤 0日数増加 0・防寒 0・経路の追加補給 0季節預估 7 日 · 保守預估 7 日 · 平時 6 日季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 額外口糧 212 · 預計送達糧 0追加糧 212・到着時の推定糧 0 · 冰封風險 0%結氷リスク 0% · 返程冰封風險 0%帰路の結氷リスク 0%最快最速 6日 · 日・1717糧糧　最低耗糧最小消費 6日 · 日・1717糧糧"\n' +
+      'Timeout: 5000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toContainText" locator('#dialog [data-logistics-quote]') with timeout 5000ms\n` +
+      "  - waiting for locator('#dialog [data-logistics-quote]')\n" +
+      '    14 × locator resolved to <div class="small" data-logistics-quote="" data-march-grain="1717">…</div>\n' +
+      '       - unexpected value "基礎口糧 1212 · 額外後勤 505 · 返程糧（現況） 1717基本糧 1212・追加補給 505・帰路糧（現況） 1717平地 6日 (125%)按目前天氣估算 6 日（平時 6 日） · 冬季另需 糧0 · 預計貨損 0。現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。時間增加 0 · 禦寒 0 · 道路後勤 0日数増加 0・防寒 0・経路の追加補給 0季節預估 7 日 · 保守預估 7 日 · 平時 6 日季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 額外口糧 212 · 預計送達糧 0追加糧 212・到着時の推定糧 0 · 冰封風險 0%結氷リスク 0% · 返程冰封風險 0%帰路の結氷リスク 0%最快最速 6日 · 日・1717糧糧　最低耗糧最小消費 6日 · 日・1717糧糧"\n',
+    pass: false,
+    actual: '基礎口糧 1212 · 額外後勤 505 · 返程糧（現況） 1717基本糧 1212・追加補給 505・帰路糧（現況） 1717平地 6日 (125%)按目前天氣估算 6 日（平時 6 日） · 冬季另需 糧0 · 預計貨損 0。現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。時間增加 0 · 禦寒 0 · 道路後勤 0日数増加 0・防寒 0・経路の追加補給 0季節預估 7 日 · 保守預估 7 日 · 平時 6 日季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 額外口糧 212 · 預計送達糧 0追加糧 212・到着時の推定糧 0 · 冰封風險 0%結氷リスク 0% · 返程冰封風險 0%帰路の結氷リスク 0%最快最速 6日 · 日・1717糧糧　最低耗糧最小消費 6日 · 日・1717糧糧',
+    log: [
+      `  - Expect "toContainText" locator('#dialog [data-logistics-quote]') with timeout 5000ms`,
+      "  - waiting for locator('#dialog [data-logistics-quote]')",
+      '    14 × locator resolved to <div class="small" data-logistics-quote="" data-march-grain="1717">…</div>',
+      '       - unexpected value "基礎口糧 1212 · 額外後勤 505 · 返程糧（現況） 1717基本糧 1212・追加補給 505・帰路糧（現況） 1717平地 6日 (125%)按目前天氣估算 6 日（平時 6 日） · 冬季另需 糧0 · 預計貨損 0。現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。時間增加 0 · 禦寒 0 · 道路後勤 0日数増加 0・防寒 0・経路の追加補給 0季節預估 7 日 · 保守預估 7 日 · 平時 6 日季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 額外口糧 212 · 預計送達糧 0追加糧 212・到着時の推定糧 0 · 冰封風險 0%結氷リスク 0% · 返程冰封風險 0%帰路の結氷リスク 0%最快最速 6日 · 日・1717糧糧　最低耗糧最小消費 6日 · 日・1717糧糧"'
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- paragraph: 基本糧 1212・追加補給 505・帰路糧（現況） 1717\n' +
+      '- paragraph: 平地 6日 (125%)\n' +
+      '- paragraph: 現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。 日数増加 0・防寒 0・経路の追加補給 0\n' +
+      '- paragraph: 季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 追加糧 212・到着時の推定糧 0 · 結氷リスク 0% · 帰路の結氷リスク 0%\n' +
+      '- paragraph: 最速 6日・1717糧 最小消費 6日・1717糧'
+  }
+}
+
+Node.js v23.7.0
+Traceback (most recent call last):
+  File "/Users/paulasmith/.codex/worktrees/return-preview-causal-v3061-validation-archives/Three-Kingdoms2-King-mainland/validation/v3061/summary/sources/serve_return_browser.py", line 15, in <module>
+    subprocess.run(['node', str(Path(__file__).with_name('check_return_browser.mjs')),
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    str(repo), str(output), f'http://127.0.0.1:{server.server_port}/'],
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, timeout=420)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', '/Users/paulasmith/.codex/worktrees/return-preview-causal-v3061-validation-archives/Three-Kingdoms2-King-mainland/validation/v3061/summary/sources/check_return_browser.mjs', '/Users/paulasmith/.codex/worktrees/return-preview-causal-v3061/Three-Kingdoms2-King-mainland', '/Users/paulasmith/.codex/worktrees/return-preview-causal-v3061/Three-Kingdoms2-King-mainland/build/v3061-evidence/browser', 'http://127.0.0.1:63153/']' returned non-zero exit status 1.

@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "read_only": true,
+  "settled_accounts": 6,
+  "verified_creation_receipts": 613,
+  "new_historical_slices": [
+    {
+      "arm": "N2-on",
+      "advance_calls": 4,
+      "complete": 4,
+      "actual_advances": 4,
+      "game_commits": 4,
+      "game_state_rollbacks": 0,
+      "successful_evidence": 4,
+      "failures": 0,
+      "retries": 0,
+      "ordered_events": 5451,
+      "encoding_only_differences": 0,
+      "hooks_removed": true,
+      "decision_events_sha256": "3655175ed46a4672fe8e03bb0ace9ddf0dcf297cdc3ca2a7f8c497a123213f47"
+    },
+    {
+      "arm": "N3-on",
+      "advance_calls": 44,
+      "complete": 44,
+      "actual_advances": 44,
+      "game_commits": 44,
+      "game_state_rollbacks": 0,
+      "successful_evidence": 44,
+      "failures": 0,
+      "retries": 0,
+      "ordered_events": 59015,
+      "encoding_only_differences": 0,
+      "hooks_removed": true,
+      "decision_events_sha256": "783cdac839ed15186b3a173f6fdb0cc47b04015f7eeee9e64844ab6bde22c98b"
+    }
+  ],
+  "new_local_advancement_calls": 0,
+  "prior_minimum_advancements": 1292,
+  "negative_cases": [
+    "one missing actual pickup breaks city stock continuity",
+    "wrong historical arm rejected",
+    "missing original ordered event rejected"
+  ]
+}

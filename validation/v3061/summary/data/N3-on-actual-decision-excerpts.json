@@ -1,0 +1,391 @@
+{
+  "7": {
+    "after_legacy_sequence": 58059,
+    "caller": {
+      "function": "attack_approaches",
+      "line": 406,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "kind": "allied",
+    "ordinal": 7,
+    "other": "wei",
+    "result": false,
+    "site": {
+      "function": "allied",
+      "line": 573,
+      "module": "remake.historical_campaigns"
+    },
+    "source": "lingling",
+    "target": "guiyang"
+  },
+  "14": {
+    "after_legacy_sequence": 58059,
+    "approaches": {
+      "changsha": [
+        "lingling"
+      ],
+      "guiyang": [
+        "lingling",
+        "linhe"
+      ],
+      "zhuya": [
+        "hepu"
+      ]
+    },
+    "caller": {
+      "function": "objective",
+      "line": 427,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "kind": "attack_approaches",
+    "ordinal": 14,
+    "reserved": [],
+    "site": {
+      "function": "attack_approaches",
+      "line": 408,
+      "module": "remake.strategic_ai"
+    },
+    "watched": {
+      "guiyang": {
+        "gold": 100,
+        "grain": 52032,
+        "id": "guiyang",
+        "owner": "wei",
+        "reserves": 0,
+        "roster": [
+          653
+        ]
+      },
+      "lingling": {
+        "gold": 575,
+        "grain": 50152,
+        "id": "lingling",
+        "owner": "shi_xie",
+        "reserves": 2051,
+        "roster": [
+          359,
+          203,
+          327
+        ]
+      }
+    }
+  },
+  "15": {
+    "after_legacy_sequence": 58059,
+    "all_targets": [
+      "changsha",
+      "guiyang",
+      "zhuya"
+    ],
+    "caller": {
+      "function": "objective",
+      "line": 429,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "kind": "priority_targets",
+    "ordinal": 15,
+    "priority": "guiyang",
+    "selected": [
+      "guiyang"
+    ],
+    "site": {
+      "function": "priority_targets",
+      "line": 417,
+      "module": "remake.strategic_ai"
+    }
+  },
+  "18": {
+    "after_legacy_sequence": 58059,
+    "available": [
+      {
+        "alive": true,
+        "health": 80,
+        "id": 359,
+        "troops": 10000
+      },
+      {
+        "alive": true,
+        "health": 73,
+        "id": 203,
+        "troops": 0
+      },
+      {
+        "alive": true,
+        "health": 80,
+        "id": 327,
+        "troops": 0
+      }
+    ],
+    "caller": {
+      "function": "attack_option",
+      "line": 339,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "guard_troops": 1470,
+    "guards": [
+      359
+    ],
+    "kind": "army",
+    "ordinal": 18,
+    "result": [],
+    "site": {
+      "function": "army",
+      "line": 182,
+      "module": "remake.strategic_ai"
+    },
+    "source": {
+      "gold": 575,
+      "grain": 50152,
+      "id": "lingling",
+      "owner": "shi_xie",
+      "reserves": 2051,
+      "roster": [
+        359,
+        203,
+        327
+      ]
+    },
+    "target": "guiyang",
+    "transfer": false
+  },
+  "19": {
+    "after_legacy_sequence": 58059,
+    "caller": {
+      "function": "objective",
+      "line": 462,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "joint": null,
+    "kind": "below_attack_minimum",
+    "min_attack": 150,
+    "mode": null,
+    "officers": [],
+    "ordinal": 19,
+    "reach": null,
+    "site": {
+      "function": "attack_option",
+      "line": 345,
+      "module": "remake.strategic_ai"
+    },
+    "source": "lingling",
+    "strength": null,
+    "target": "guiyang",
+    "total": 0
+  },
+  "20": {
+    "after_legacy_sequence": 58059,
+    "books": {
+      "total": 9,
+      "used": 0
+    },
+    "caller": {
+      "function": "objective",
+      "line": 462,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "joint": null,
+    "kind": "attack_option",
+    "ordinal": 20,
+    "require_grain": true,
+    "result": null,
+    "site": {
+      "function": "attack_option",
+      "line": 345,
+      "module": "remake.strategic_ai"
+    },
+    "source": {
+      "gold": 575,
+      "grain": 50152,
+      "id": "lingling",
+      "owner": "shi_xie",
+      "reserves": 2051,
+      "roster": [
+        359,
+        203,
+        327
+      ]
+    },
+    "target": {
+      "gold": 100,
+      "grain": 52032,
+      "id": "guiyang",
+      "owner": "wei",
+      "reserves": 0,
+      "roster": [
+        653
+      ]
+    },
+    "tested": []
+  },
+  "27": {
+    "accounts": {
+      "total": 9,
+      "used": 0
+    },
+    "after_legacy_sequence": 58059,
+    "available": 4706,
+    "base_top_up": 0,
+    "caller": {
+      "function": "war_budget",
+      "line": 330,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "held": 0,
+    "kind": "actual_sortie_budget",
+    "officers": [
+      {
+        "alive": true,
+        "health": 80,
+        "id": 948,
+        "troops": 2946
+      }
+    ],
+    "optional_top_up": 0,
+    "ordinal": 27,
+    "result": {
+      "available_grain": 4706,
+      "battle": 914,
+      "battle_days": 15,
+      "can_depart": false,
+      "expected_battle": 183,
+      "hard_grain": 5574,
+      "home": 442,
+      "home_next": 144,
+      "immediate": 5430,
+      "outbound": 2011,
+      "planning_gold": 123,
+      "planning_gold_gap": 0,
+      "planning_grain": 2068,
+      "planning_grain_gap": 1108,
+      "recovery_risk": 53,
+      "replacement_gold": 118,
+      "replacement_grain": 1770,
+      "required_gold": 0,
+      "required_grain": 5574,
+      "return_city": "linhe",
+      "returning": 2011,
+      "safe_return": true,
+      "safety": 494,
+      "total": 7642
+    },
+    "return_route": {
+      "days": 22,
+      "path": [
+        "guiyang",
+        "linhe"
+      ],
+      "route_ids": [
+        "guiyang:linhe:land"
+      ]
+    },
+    "route": {
+      "days": 22,
+      "path": [
+        "linhe",
+        "guiyang"
+      ],
+      "route_ids": [
+        "guiyang:linhe:land"
+      ]
+    },
+    "site": {
+      "function": "sortie",
+      "line": 230,
+      "module": "remake.military_budget"
+    },
+    "source": {
+      "gold": 553,
+      "grain": 4706,
+      "id": "linhe",
+      "owner": "shi_xie",
+      "reserves": 1625,
+      "roster": [
+        948
+      ]
+    },
+    "target": {
+      "gold": 100,
+      "grain": 52032,
+      "id": "guiyang",
+      "owner": "wei",
+      "reserves": 0,
+      "roster": [
+        653
+      ]
+    }
+  },
+  "29": {
+    "after_legacy_sequence": 58059,
+    "caller": {
+      "function": "objective",
+      "line": 462,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "joint": null,
+    "kind": "unfunded_option",
+    "min_attack": 150,
+    "mode": "land",
+    "officers": [
+      {
+        "alive": true,
+        "health": 80,
+        "id": 948,
+        "troops": 2946
+      }
+    ],
+    "ordinal": 29,
+    "reach": {
+      "days": 22,
+      "path": [
+        "linhe",
+        "guiyang"
+      ],
+      "route_ids": [
+        "guiyang:linhe:land"
+      ]
+    },
+    "site": {
+      "function": "attack_option",
+      "line": 360,
+      "module": "remake.strategic_ai"
+    },
+    "source": "linhe",
+    "strength": 2946,
+    "target": "guiyang",
+    "total": 2946
+  },
+  "42": {
+    "actual": "guiyang",
+    "after_legacy_sequence": 58059,
+    "available_budget": 3,
+    "books": {
+      "total": 9,
+      "used": 0
+    },
+    "caller": {
+      "function": "plan",
+      "line": 573,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 44,
+    "deferred": [],
+    "kind": "objective",
+    "orders": [],
+    "ordinal": 42,
+    "preferred": "guiyang",
+    "site": {
+      "function": "objective",
+      "line": 545,
+      "module": "remake.strategic_ai"
+    },
+    "winners": []
+  }
+}

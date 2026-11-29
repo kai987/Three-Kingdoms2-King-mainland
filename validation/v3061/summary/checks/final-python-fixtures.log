@@ -1,0 +1,14 @@
+test_credit_dated_shortage_and_inventory_cap (test_remake_army_ration_budget.ArmyRationBudget.test_credit_dated_shortage_and_inventory_cap) ... ok
+test_march_and_convoy_quotes_stay_separate_in_ai212 (test_remake_army_ration_budget.ArmyRationBudget.test_march_and_convoy_quotes_stay_separate_in_ai212) ... ok
+test_opt_in_validation_and_old_format (test_remake_army_ration_budget.ArmyRationBudget.test_opt_in_validation_and_old_format) ... ok
+test_published_tick_first_meal_and_no_double_offset (test_remake_army_ration_budget.ArmyRationBudget.test_published_tick_first_meal_and_no_double_offset) ... ok
+test_transfer_preview_real_debit_and_resume_both_formats (test_remake_army_ration_budget.ArmyRationBudget.test_transfer_preview_real_debit_and_resume_both_formats) ... ok
+test_historical_return_reference_through_session_and_exact_forward_quotes (test_remake_army_ration_budget.ReturnPreview.test_historical_return_reference_through_session_and_exact_forward_quotes) ... ok
+test_hostile_departure_has_no_stock_and_convoy_retains_capacity_quote (test_remake_army_ration_budget.ReturnPreview.test_hostile_departure_has_no_stock_and_convoy_retains_capacity_quote) ... ok
+test_no_weather_uses_the_unchanged_return_fallback (test_remake_army_ration_budget.ReturnPreview.test_no_weather_uses_the_unchanged_return_fallback) ... ok
+test_same_revision_uses_available_stock_and_leaves_execution_unchanged (test_remake_army_ration_budget.ReturnPreview.test_same_revision_uses_available_stock_and_leaves_execution_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.081s
+
+OK

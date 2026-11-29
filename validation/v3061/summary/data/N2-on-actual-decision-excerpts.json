@@ -1,0 +1,609 @@
+{
+  "87": {
+    "accounts": {
+      "total": 4,
+      "used": 0
+    },
+    "after_legacy_sequence": 4318,
+    "available": 20999,
+    "base_top_up": 0,
+    "caller": {
+      "function": "war_budget",
+      "line": 330,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "held": 0,
+    "kind": "actual_sortie_budget",
+    "officers": [
+      {
+        "alive": true,
+        "health": 95,
+        "id": 829,
+        "troops": 10000
+      }
+    ],
+    "optional_top_up": 202,
+    "ordinal": 87,
+    "result": {
+      "available_grain": 20999,
+      "battle": 1414,
+      "battle_days": 7,
+      "can_depart": true,
+      "expected_battle": 1212,
+      "hard_grain": 6347,
+      "home": 1860,
+      "home_next": 590,
+      "immediate": 5757,
+      "outbound": 2020,
+      "planning_gold": 445,
+      "planning_gold_gap": 0,
+      "planning_grain": 7270,
+      "planning_grain_gap": 0,
+      "recovery_risk": 0,
+      "replacement_gold": 400,
+      "replacement_grain": 6000,
+      "required_gold": 0,
+      "required_grain": 6347,
+      "return_city": "tianshui",
+      "returning": 1818,
+      "safe_return": true,
+      "safety": 505,
+      "total": 13617
+    },
+    "return_route": {
+      "days": 6,
+      "path": [
+        "nanan",
+        "tianshui"
+      ],
+      "route_ids": [
+        "longxi:tianshui:land@1-2"
+      ]
+    },
+    "route": {
+      "days": 6,
+      "path": [
+        "tianshui",
+        "nanan"
+      ],
+      "route_ids": [
+        "longxi:tianshui:land@1-2"
+      ]
+    },
+    "site": {
+      "function": "sortie",
+      "line": 230,
+      "module": "remake.military_budget"
+    },
+    "source": {
+      "gold": 699,
+      "grain": 20999,
+      "id": "tianshui",
+      "owner": "ma_teng",
+      "reserves": 524,
+      "roster": [
+        258,
+        602,
+        756,
+        758,
+        765,
+        829,
+        866,
+        894,
+        40
+      ]
+    },
+    "target": {
+      "gold": 566,
+      "grain": 23987,
+      "id": "nanan",
+      "owner": "song_jian",
+      "reserves": 1465,
+      "roster": [
+        29
+      ]
+    }
+  },
+  "100": {
+    "after_legacy_sequence": 4318,
+    "books": {
+      "total": 4,
+      "used": 0
+    },
+    "caller": {
+      "function": "objective",
+      "line": 462,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "joint": null,
+    "kind": "attack_option",
+    "ordinal": 100,
+    "require_grain": true,
+    "result": {
+      "arrival_turn": null,
+      "departure_turn": null,
+      "march_id": null,
+      "mode": "fastest",
+      "officers": [
+        829
+      ],
+      "provision": 1818,
+      "source": "tianshui",
+      "survivors": 10000,
+      "target": "nanan"
+    },
+    "site": {
+      "function": "attack_option",
+      "line": 367,
+      "module": "remake.strategic_ai"
+    },
+    "source": {
+      "gold": 699,
+      "grain": 20999,
+      "id": "tianshui",
+      "owner": "ma_teng",
+      "reserves": 524,
+      "roster": [
+        258,
+        602,
+        756,
+        758,
+        765,
+        829,
+        866,
+        894,
+        40
+      ]
+    },
+    "target": {
+      "gold": 566,
+      "grain": 23987,
+      "id": "nanan",
+      "owner": "song_jian",
+      "reserves": 1465,
+      "roster": [
+        29
+      ]
+    },
+    "tested": [
+      {
+        "alive": true,
+        "health": 95,
+        "id": 829,
+        "troops": 10000
+      }
+    ]
+  },
+  "111": {
+    "after_legacy_sequence": 4318,
+    "attack": 72,
+    "books": {
+      "total": 4,
+      "used": 0
+    },
+    "caller": {
+      "function": "plan",
+      "line": 577,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "defend": 5109,
+    "kind": "recovery_gate",
+    "limit": 2,
+    "necessary": false,
+    "options": [
+      {
+        "arrival_turn": null,
+        "departure_turn": null,
+        "march_id": null,
+        "mode": "fastest",
+        "officers": [
+          829
+        ],
+        "provision": 1818,
+        "source": "tianshui",
+        "survivors": 10000,
+        "target": "nanan"
+      }
+    ],
+    "ordinal": 111,
+    "power": 10000,
+    "prepare": 133,
+    "required": 6387,
+    "score": 1787,
+    "site": {
+      "function": "objective",
+      "line": 518,
+      "module": "remake.strategic_ai"
+    },
+    "sources": [
+      "tianshui"
+    ],
+    "target": "nanan",
+    "targets": [
+      "fufeng",
+      "jincheng",
+      "jingzhao",
+      "nanan",
+      "shuofang",
+      "xihe",
+      "xinping",
+      "xiping",
+      "zhangye"
+    ]
+  },
+  "151": {
+    "accounts": {
+      "total": 4,
+      "used": 0
+    },
+    "after_legacy_sequence": 4318,
+    "available": 12224,
+    "base_top_up": 0,
+    "caller": {
+      "function": "war_budget",
+      "line": 330,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "held": 0,
+    "kind": "actual_sortie_budget",
+    "officers": [
+      {
+        "alive": true,
+        "health": 97,
+        "id": 768,
+        "troops": 3968
+      }
+    ],
+    "optional_top_up": 82,
+    "ordinal": 151,
+    "result": {
+      "available_grain": 12224,
+      "battle": 570,
+      "battle_days": 7,
+      "can_depart": true,
+      "expected_battle": 82,
+      "hard_grain": 2338,
+      "home": 186,
+      "home_next": 62,
+      "immediate": 2276,
+      "outbound": 794,
+      "planning_gold": 159,
+      "planning_gold_gap": 0,
+      "planning_grain": 2506,
+      "planning_grain_gap": 0,
+      "recovery_risk": 0,
+      "replacement_gold": 159,
+      "replacement_grain": 2382,
+      "required_gold": 0,
+      "required_grain": 2338,
+      "return_city": "xijun",
+      "returning": 712,
+      "safe_return": true,
+      "safety": 200,
+      "total": 4844
+    },
+    "return_route": {
+      "days": 7,
+      "path": [
+        "zhangye",
+        "xijun"
+      ],
+      "route_ids": [
+        "zhangye:xijun:land"
+      ]
+    },
+    "route": {
+      "days": 7,
+      "path": [
+        "xijun",
+        "zhangye"
+      ],
+      "route_ids": [
+        "zhangye:xijun:land"
+      ]
+    },
+    "site": {
+      "function": "sortie",
+      "line": 230,
+      "module": "remake.military_budget"
+    },
+    "source": {
+      "gold": 385,
+      "grain": 12224,
+      "id": "xijun",
+      "owner": "ma_teng",
+      "reserves": 535,
+      "roster": [
+        768
+      ]
+    },
+    "target": {
+      "gold": 770,
+      "grain": 21250,
+      "id": "zhangye",
+      "owner": "neutral",
+      "reserves": 1070,
+      "roster": []
+    }
+  },
+  "175": {
+    "after_legacy_sequence": 4318,
+    "attack": 250,
+    "books": {
+      "total": 4,
+      "used": 0
+    },
+    "caller": {
+      "function": "plan",
+      "line": 577,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "defend": 0,
+    "kind": "recovery_gate",
+    "limit": 2,
+    "necessary": false,
+    "options": [
+      {
+        "arrival_turn": null,
+        "departure_turn": null,
+        "march_id": null,
+        "mode": "fastest",
+        "officers": [
+          768
+        ],
+        "provision": 712,
+        "source": "xijun",
+        "survivors": 3968,
+        "target": "zhangye"
+      }
+    ],
+    "ordinal": 175,
+    "power": 3968,
+    "prepare": 0,
+    "required": 150,
+    "score": -65,
+    "site": {
+      "function": "objective",
+      "line": 518,
+      "module": "remake.strategic_ai"
+    },
+    "sources": [
+      "xijun"
+    ],
+    "target": "zhangye",
+    "targets": [
+      "fufeng",
+      "jincheng",
+      "jingzhao",
+      "nanan",
+      "shuofang",
+      "xihe",
+      "xinping",
+      "xiping",
+      "zhangye"
+    ]
+  },
+  "176": {
+    "after_legacy_sequence": 4318,
+    "attack": 250,
+    "books": {
+      "total": 4,
+      "used": 0
+    },
+    "caller": {
+      "function": "plan",
+      "line": 577,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "defend": 0,
+    "kind": "ranked_option",
+    "limit": 2,
+    "necessary": false,
+    "options": [
+      {
+        "arrival_turn": null,
+        "departure_turn": null,
+        "march_id": null,
+        "mode": "fastest",
+        "officers": [
+          768
+        ],
+        "provision": 712,
+        "source": "xijun",
+        "survivors": 3968,
+        "target": "zhangye"
+      }
+    ],
+    "ordinal": 176,
+    "power": 3968,
+    "prepare": 0,
+    "required": 150,
+    "score": 685,
+    "site": {
+      "function": "objective",
+      "line": 528,
+      "module": "remake.strategic_ai"
+    },
+    "sources": [
+      "xijun"
+    ],
+    "target": "zhangye",
+    "targets": [
+      "fufeng",
+      "jincheng",
+      "jingzhao",
+      "nanan",
+      "shuofang",
+      "xihe",
+      "xinping",
+      "xiping",
+      "zhangye"
+    ]
+  },
+  "178": {
+    "actual": "zhangye",
+    "after_legacy_sequence": 4318,
+    "available_budget": 3,
+    "books": {
+      "total": 4,
+      "used": 0
+    },
+    "caller": {
+      "function": "plan",
+      "line": 577,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "deferred": [
+      {
+        "decision": {
+          "attack_score": 72,
+          "necessary": false,
+          "necessity": null,
+          "owner": "ma_teng",
+          "plan_id": "ma_teng:4:nanan",
+          "prepare_score": 133,
+          "recovery": {
+            "actual_losses": 0,
+            "cities": [
+              {
+                "city": "tianshui",
+                "gold": 60,
+                "gold_gap": 0,
+                "grain": 4428,
+                "grain_gap": 166,
+                "losses": 2000,
+                "months": null,
+                "reserves": 524
+              }
+            ],
+            "committed_wars": 0,
+            "deployed": 0,
+            "enroute": 0,
+            "existing_commitment": 0,
+            "gold_available": 654,
+            "gold_need": 60,
+            "grain_available": 4262,
+            "grain_need": 4428,
+            "held_grain": 0,
+            "incoming_gold": 0,
+            "incoming_grain": 0,
+            "months": null,
+            "multiplier": 35,
+            "no_reliable_surplus": true,
+            "other_fronts": 0,
+            "overlapping_fronts": 0,
+            "prospective_losses": 2000,
+            "reserves_assigned": 524,
+            "soldiers_to_draft": 1476,
+            "source_grain_pressure": 0
+          },
+          "sources": [
+            "tianshui"
+          ],
+          "target": "nanan"
+        },
+        "priority": 61,
+        "target": "nanan"
+      }
+    ],
+    "kind": "objective",
+    "orders": [
+      {
+        "arrival_turn": 5,
+        "departure_turn": 4,
+        "march_id": null,
+        "mode": "fastest",
+        "officers": [
+          768
+        ],
+        "provision": 2276,
+        "source": "xijun",
+        "survivors": null,
+        "target": "zhangye"
+      }
+    ],
+    "ordinal": 178,
+    "preferred": null,
+    "site": {
+      "function": "objective",
+      "line": 537,
+      "module": "remake.strategic_ai"
+    },
+    "winners": [
+      {
+        "score": 685,
+        "sources": [
+          "xijun"
+        ],
+        "target": "zhangye"
+      }
+    ]
+  },
+  "216": {
+    "accounts": {
+      "total": 4,
+      "used": 1
+    },
+    "after_legacy_sequence": 4321,
+    "available_before": 12224,
+    "caller": {
+      "function": "depart",
+      "line": 733,
+      "module": "remake.strategic_ai"
+    },
+    "commit": 4,
+    "kind": "actual_departure",
+    "kind_sent": "attack",
+    "loaded": 2276,
+    "officers": [
+      {
+        "alive": true,
+        "health": 97,
+        "id": 768,
+        "troops": 3968
+      }
+    ],
+    "ordinal": 216,
+    "route": {
+      "days": 7,
+      "path": [
+        "xijun",
+        "zhangye"
+      ],
+      "route_ids": [
+        "zhangye:xijun:land"
+      ]
+    },
+    "site": {
+      "function": "_queue_march",
+      "line": 419,
+      "module": "remake.travel"
+    },
+    "source": {
+      "gold": 385,
+      "grain": 9948,
+      "id": "xijun",
+      "owner": "ma_teng",
+      "reserves": 535,
+      "roster": [
+        768
+      ]
+    },
+    "target": {
+      "gold": 770,
+      "grain": 21250,
+      "id": "zhangye",
+      "owner": "neutral",
+      "reserves": 1070,
+      "roster": []
+    },
+    "unit": 32
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "fixture_sha256": "537827d639a2384e49d78126a83c57a69ba8219447cd7135a1d4ac3f65907340",
+  "build_log_sha256": "c2da9e69bbaf23aeac700dca5c4fe290ce772ceab89320048d430ac55e64a9c4",
+  "build": {
+    "files": 5132,
+    "bytes": 648663470,
+    "commit": "d26052140abf04104cfaa9f8a5c2230751fa3d90",
+    "content_sha256": "7d1f96934fd10f0939c560278f01834fb787f86cb2ab32848787149736d0300b"
+  },
+  "profiles": [
+    {
+      "id": "desktop-zh-Hant",
+      "lang": "zh-Hant",
+      "browser": "156.0.8078.4",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "touch": false,
+      "quote": "基礎口糧 1212 · 額外後勤 505 · 返程糧（現況） 1717\n\n平原 6日 (125%)\n\n按目前天氣估算 6 日（平時 6 日） · 冬季另需 糧0 · 預計貨損 0。\n時間增加 0 · 禦寒 0 · 道路後勤 0\n\n季節預估 7 日 · 保守預估 7 日 · 平時 6 日 · 額外口糧 212 · 預計送達糧 0 · 冰封風險 0% · 返程冰封風險 0%\n\n最快 6日 · 1717糧　最低耗糧 6日 · 1717糧",
+      "current": 1717,
+      "seasonal_public_preview": "季節預估 7 日 · 保守預估 7 日 · 平時 6 日 · 額外口糧 212 · 預計送達糧 0 · 冰封風險 0% · 返程冰封風險 0%",
+      "before": {
+        "content_sha256": "c588d5b9ce213b55e8df8644e5a2ca7aed237103477d2df2fe7a044340a23c0a",
+        "state_sha256": "f7587448084b583a299fa73e6cd508a7cd9b6e0996081497ee25755c02646ca1",
+        "player": "liu_zhang",
+        "turn": 43,
+        "rules": 306,
+        "weather": 231
+      },
+      "after": {
+        "content_sha256": "c588d5b9ce213b55e8df8644e5a2ca7aed237103477d2df2fe7a044340a23c0a",
+        "state_sha256": "f7587448084b583a299fa73e6cd508a7cd9b6e0996081497ee25755c02646ca1",
+        "player": "liu_zhang",
+        "turn": 43,
+        "rules": 306,
+        "weather": 231
+      },
+      "errors": [],
+      "screenshot": "desktop-zh-Hant.png"
+    },
+    {
+      "id": "touch-ja",
+      "lang": "ja",
+      "browser": "156.0.8078.4",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "quote": "基本糧 1212・追加補給 505・帰路糧（現況） 1717\n\n平地 6日 (125%)\n\n現在の天候で 6 日（平時 6 日）・冬季の追加糧 0・推定荷損 0。\n日数増加 0・防寒 0・経路の追加補給 0\n\n季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 追加糧 212・到着時の推定糧 0 · 結氷リスク 0% · 帰路の結氷リスク 0%\n\n最速 6日・1717糧　最小消費 6日・1717糧",
+      "current": 1717,
+      "seasonal_public_preview": "季節予報 7 日・慎重な見積り 7 日・平時 6 日 · 追加糧 212・到着時の推定糧 0 · 結氷リスク 0% · 帰路の結氷リスク 0%",
+      "before": {
+        "content_sha256": "c588d5b9ce213b55e8df8644e5a2ca7aed237103477d2df2fe7a044340a23c0a",
+        "state_sha256": "f7587448084b583a299fa73e6cd508a7cd9b6e0996081497ee25755c02646ca1",
+        "player": "liu_zhang",
+        "turn": 43,
+        "rules": 306,
+        "weather": 231
+      },
+      "after": {
+        "content_sha256": "c588d5b9ce213b55e8df8644e5a2ca7aed237103477d2df2fe7a044340a23c0a",
+        "state_sha256": "f7587448084b583a299fa73e6cd508a7cd9b6e0996081497ee25755c02646ca1",
+        "player": "liu_zhang",
+        "turn": 43,
+        "rules": 306,
+        "weather": 231
+      },
+      "errors": [],
+      "screenshot": "touch-ja.png"
+    }
+  ]
+}

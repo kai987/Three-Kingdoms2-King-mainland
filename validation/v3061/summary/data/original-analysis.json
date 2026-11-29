@@ -1,0 +1,3344 @@
+{
+  "archive": "9b50bc8f4593481128293afdf250884710207d93",
+  "protocol": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+  "source_tree": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+  "game_tree": "8c720350460de34d75c921cdf8803f21210cb7c9",
+  "source_archive_manifest": {
+    "raw/190-off/boundary-42.save.json.gz": "6b9767c75e40d20e50404e74eca8bfa338e916fe5a3f846c7f823aac2cad8a60",
+    "raw/190-off/console.log": "73e05a25cb24e9610f986a06bbf57fd562cd1edb021aa083793241d0b9df393a",
+    "raw/190-off/events.jsonl.gz": "d65736ff2b1002dd1f681649d78b26f35f8e5b03e46ebb46f2da5fa5b2282df9",
+    "raw/190-off/execution.json": "50d5d6ef982862928631617933ec99c0d6ca39f8c3e44ed6f08615788cce6628",
+    "raw/190-off/rations.jsonl.gz": "1cb285494bd5cbdad50c680731ff4206ffdc31553956334957912b17e917953c",
+    "raw/190-off/terminal.save.json.gz": "401af406f5e0a2aa7790611547d914dd4b92d2f97413487899a28c2a038de111",
+    "raw/190-on/boundary-42.save.json.gz": "37722174d832d9adfee97504f2b3ab5c2d50a2361a8747abd23799ebdcf3cc8e",
+    "raw/190-on/console.log": "8494ccfc6259658dd00c4f80dafcac4a78edb6fcfa46d728ca84f6ce076607a0",
+    "raw/190-on/events.jsonl.gz": "2caf6cb228c3b4b3feafa0d343d70ae233ce26af39329c5a6a275287472bbe4e",
+    "raw/190-on/execution.json": "8c64adac23820c9baffb736930e7064c6cd586c2a1e0bfedda1cbda9f7fe0477",
+    "raw/190-on/rations.jsonl.gz": "3931037f179ad2cd59c02c754b2affd04a1a3c5e4d1eec131e6efcd44ac08f80",
+    "raw/190-on/terminal.save.json.gz": "810e0e50e1a9242de21c239c7f786e3eb313cd681863ca942cf22f50193adc35",
+    "raw/219-off/boundary-51.save.json.gz": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b",
+    "raw/219-off/console.log": "54fdc14efa35d5fa82c6689e7053f1bcd52c4416c8872b5fc1f277e0344e50bb",
+    "raw/219-off/events.jsonl.gz": "38576176f5832234b63e7c1a9a2d793f7730b47b76703e0ff6da011106f2482d",
+    "raw/219-off/execution.json": "68197f7e3ac7046dd9def296bf31d9e7b58b32c2fd67a5d1c2520f42aa35753a",
+    "raw/219-off/rations.jsonl.gz": "e40db4072214e2746240ec1b406157c14c61535731bee174a9cde255e7e06842",
+    "raw/219-off/terminal.save.json.gz": "1fab2255c8f4aadeeba61baf4947d9758e5e23547de0730d8e2d881c47592a36",
+    "raw/219-on/boundary-51.save.json.gz": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b",
+    "raw/219-on/console.log": "bb83b15b65cdadafa4c037c528f567439d9ec2b4272b2cc78ef9edbc23c8231b",
+    "raw/219-on/events.jsonl.gz": "a46a7e15bf671c690b70a984a8faa85f862a6954144e884a254cd7027bbaa22d",
+    "raw/219-on/execution.json": "aea98fd322c91c644b53eeae0f3fef1ca88bfa2420e9df794c1f6f379f9f2ef3",
+    "raw/219-on/rations.jsonl.gz": "9c7b95d21ba43bfca050de6c2b80caab52e760526cfcd8365e0281daf2ab6129",
+    "raw/219-on/terminal.save.json.gz": "301865c54d2af79adcb06f7c5c64cd0d60e6e7df27e14af101ed79689cdea3ec",
+    "raw/N1-off/city-purity.json": "caad0046dc0fa282a3573708be95981b24f020c2832f86c3806031d6cc1668ad",
+    "raw/N1-off/city-purity.log": "ade8c5fd6f06c103b41c3688c79f73b9db2fde6a95612b50eca51afa6c2a4933",
+    "raw/N1-off/console.log": "c325e723b49e210882d0e2a0ee962d76edf046d43c38b75963faf7f9c93e32b1",
+    "raw/N1-off/events.jsonl.gz": "01d2f66f6033de27297b75f2201f686698a54f42dd79bdfcf57fad25f33e6fc8",
+    "raw/N1-off/execution.json": "1504603ac68c066159ad042d974a2a5790b350c7b21a82768cadbdcce1bc6f45",
+    "raw/N1-off/opening.save.json.gz": "7ac3e1a8cd9e5e39819664782dc3ef8f83025e76908e35b55e9ef3fb5f87fb8c",
+    "raw/N1-off/rations.jsonl.gz": "745e398eb46812ff8e752bbee85930361d04e25c691bfd20e0cd30874c778588",
+    "raw/N1-off/terminal.save.json.gz": "52b779138b8a9c4bced8b83d4cb131aa7116275ae59dde80cad519ceef1ad779",
+    "raw/N1-on/city-purity.json": "951da2311695b4c58fdafc0e7097d0a3736daf75ca390d10807290ef36e0b235",
+    "raw/N1-on/city-purity.log": "1ffe1d319db162bd6b3e989cdaa60021a66d7bf30561905c99871ca3dcf55e72",
+    "raw/N1-on/console.log": "dad004d38388554c2708939be333e1b0600c7de5952fee20250f2f960ac9d02e",
+    "raw/N1-on/events.jsonl.gz": "f3931fb247f3ef85ae54863742545275da89a293d85f916154b76f5a1d78cb3a",
+    "raw/N1-on/execution.json": "91a34a1bce7f074ea1cf5377b1875c77de9d7ccaac35ec35a3e53dc69a04b9ba",
+    "raw/N1-on/opening.save.json.gz": "ca048ab5a21823afefe5c69db57c817e603250cd0ba327d136e4c9f5454dc750",
+    "raw/N1-on/rations.jsonl.gz": "318bce5193934324a32041ea932a695c95739f24a7ae1bd249ae82bb1f27380a",
+    "raw/N1-on/terminal.save.json.gz": "fc438f631e0fbc76b40fb3fc2d17ba816f8cb702e3b2021a8fb397ae65cf1772",
+    "raw/N2-off/city-purity.json": "0ae7546365c63db0d11fb3712175319c35ac22f698c7551b6a44fbbe2a261d8d",
+    "raw/N2-off/city-purity.log": "a055e872137b499a7c02096bb118a500b2200699761ff9a896ca5017e481eefd",
+    "raw/N2-off/console.log": "4fdea93208ba07f61a7333ddc9ffa1165f9774ae8faa40cd1b5639eb3f79db26",
+    "raw/N2-off/events.jsonl.gz": "a3f85106ba6e01b40e7f81a0da84a890655055243cab6a993a98fa2b4f256c58",
+    "raw/N2-off/execution.json": "0c787f519c6b85f6d53c5053d76f727af61a629e104c4c50e91a7b5adde5a5ed",
+    "raw/N2-off/opening.save.json.gz": "00f4eb6ffdc7ab5f79a5fa482264973979414fdd479606b812db4c33ad389f2c",
+    "raw/N2-off/rations.jsonl.gz": "dd36a57bdfaf602a53fb5cbed273c0cc20271297240b378b361524d4809738ff",
+    "raw/N2-off/terminal.save.json.gz": "d5ea60456d6a944a94438dff3c7b0688874e3d54fb97e4d6980642f94bf4ee34",
+    "raw/N2-on/city-purity.json": "12e11f3f3a7e88ea60d9bd8b6b5dd22d3aedd42a6afc20e3f93f058fac5ca012",
+    "raw/N2-on/city-purity.log": "10f56ffae30b5d7025d46a10fe4792b0086f7789612c0b399359cde1f1a50b78",
+    "raw/N2-on/console.log": "edf417096634d868473d3b45bc1fbdcd1777fde92630e6fafd65ad54e1a8a990",
+    "raw/N2-on/events.jsonl.gz": "cdae6182facd3c199ecad2c8a0381bf211a03dd83d285576f8727c9490a1db48",
+    "raw/N2-on/execution.json": "20dfbec99b545b8ed389707bd1843a1bf4bb5754ac1dfba6c75d480d741a3275",
+    "raw/N2-on/opening.save.json.gz": "c066a52ffb50e3a3dbce744a9301ba04e523e20b30c71fb51057e86e2534b07c",
+    "raw/N2-on/rations.jsonl.gz": "dbe917e307205fcca3059b8161cc86baf7562ab1627384bf75787a7a734d3433",
+    "raw/N2-on/terminal.save.json.gz": "e426eb0d8fe5b58ed35f95438e9c03fe814bebcf92ad178cf09690f495f2dddb",
+    "raw/N3-off/city-purity.json": "5bd903fa33b8ef7a96039e7bd4db15514936a3208c06f890704b942b250caeb8",
+    "raw/N3-off/city-purity.log": "0d63a3125d2d5b9fb5db302c7f47a1402b914912c8fdcc82353c96af82eb3ed1",
+    "raw/N3-off/console.log": "69cfe8e8ad248892dede4e355ef013d784f051a7b1c6286a9783ef4379447285",
+    "raw/N3-off/events.jsonl.gz": "f8da9cdbe9d5bfec80fa71d327892b44b3bfa0dd484cabbcf3c0bd563ebfdf9c",
+    "raw/N3-off/execution.json": "a1f3ba9f3b22b23f5d16e3a49323b0da720c8743c1ed554ecce2479b459ca17a",
+    "raw/N3-off/opening.save.json.gz": "492b75562befaa04055c011e37ab68be208f160b18f4c1e0a88ece2609ab7c98",
+    "raw/N3-off/rations.jsonl.gz": "97c9e29fe7e7e93002131b0b9c8a598ad1fe3c67fe7802d4260a7914ff29045c",
+    "raw/N3-off/terminal.save.json.gz": "1ed80e089a523ce012929933620bb20f558e5e2acb138130596196f97ab3e1e7",
+    "raw/N3-on/city-purity.json": "d37f0acc9f8baf02c1b69385104ec9cb17de9e743ef5db73442834fafade59ca",
+    "raw/N3-on/city-purity.log": "5c4c3fe9c806b330055eaea224897555bcd346edfa010ab8333c30d81dcff0b6",
+    "raw/N3-on/console.log": "3796811306d3d8b3cd0d8bbcf98d18943ff925f2af93c20492443aafb331c700",
+    "raw/N3-on/events.jsonl.gz": "d8773b5bee1b933b02e1a097d462d13f04377031944c54757b0e51aa9838fbd9",
+    "raw/N3-on/execution.json": "c3d029421783d09e1ef69b9a4dccb29a97c0fc24f63cba071c8f3d36c8770e6d",
+    "raw/N3-on/opening.save.json.gz": "018d462819c22fe7b8f9d01bc572424ae509a596e3716a5532f518019aa53a7b",
+    "raw/N3-on/rations.jsonl.gz": "83784e18856aab6b3f49a81c7b92d73830d8ae5eb195e85bcb7bdad416f8ac13",
+    "raw/N3-on/terminal.save.json.gz": "6519a3727e68ae5899d8bfeba1c342a6f98fb33b0874ac2716edf08ca60da956",
+    "raw/attempts/initial-ration-probe/190-off/boundary-42.save.json.gz": "7818fbce03ca058e3e85983369f807e8f3f85829a0b662ada25af39326514e2a",
+    "raw/attempts/initial-ration-probe/190-off/events.jsonl.gz": "947fbca204d6e3ceda5f38d68a0e05cd6db806b887a032e980223fe854e6a19c",
+    "raw/attempts/initial-ration-probe/190-off/execution.json": "e0c5ea86b901040e2f6baf546d2ca79548a015d39729f2cae7d0c03df9da669e",
+    "raw/attempts/initial-ration-probe/190-off/rations.jsonl.gz": "53016d5310228beb5dff22fe578542717b6279f804d1cb78c4034c3ef4b702ff",
+    "raw/attempts/initial-ration-probe/190-off/terminal.save.json.gz": "46dcc98a81eb08555b8ad6d04b3ef0c701e2a708882eabf55277ba0ed88d33da",
+    "raw/attempts/initial-ration-probe/190-off.log": "73e05a25cb24e9610f986a06bbf57fd562cd1edb021aa083793241d0b9df393a",
+    "raw/attempts/initial-ration-probe/190-on/boundary-42.save.json.gz": "7818fbce03ca058e3e85983369f807e8f3f85829a0b662ada25af39326514e2a",
+    "raw/attempts/initial-ration-probe/190-on/events.jsonl.gz": "980ff456d2db05563136ecb449771bf555f25edf57e0f17659d7344f6242c132",
+    "raw/attempts/initial-ration-probe/190-on/execution.json": "78d997d18bb7c51762e0e7d3e9a7a5ef43e73c62b906401702886e6ebd8894b1",
+    "raw/attempts/initial-ration-probe/190-on/rations.jsonl.gz": "c43d7b281e82de619dc01c79cd1279da078e125c1213d9a2d3618c0e4dadde90",
+    "raw/attempts/initial-ration-probe/190-on/terminal.save.json.gz": "ca10d93651d916122c60a00e987e4e7ea2473cb954f716ccc2a0f1f6cc1fbf4d",
+    "raw/attempts/initial-ration-probe/190-on.log": "8494ccfc6259658dd00c4f80dafcac4a78edb6fcfa46d728ca84f6ce076607a0",
+    "raw/attempts/initial-ration-probe/219-off/boundary-51.save.json.gz": "31be60e958f1648901c2810b8f891996788d7c88950295f9b46d9210ded718b0",
+    "raw/attempts/initial-ration-probe/219-off/events.jsonl.gz": "63ec175b44f0dc240da5db0be7581a33419240f356bd75f22be6306a1979d29f",
+    "raw/attempts/initial-ration-probe/219-off/execution.json": "e95d6f45d7f3c408048cdbf011f7ed8b61bca3b7774193762b05e730c5b32cf0",
+    "raw/attempts/initial-ration-probe/219-off/rations.jsonl.gz": "53016d5310228beb5dff22fe578542717b6279f804d1cb78c4034c3ef4b702ff",
+    "raw/attempts/initial-ration-probe/219-off/terminal.save.json.gz": "dcf7c4beac54f06c3f536f5af67bb191cde814134ff4ed4e1ac84fb2e7225092",
+    "raw/attempts/initial-ration-probe/219-off.log": "54fdc14efa35d5fa82c6689e7053f1bcd52c4416c8872b5fc1f277e0344e50bb",
+    "raw/attempts/initial-ration-probe/219-on/boundary-51.save.json.gz": "8028a72f98652162ecccb07ba1399cca4345dff0fd05a5a862bcb84d1ac5f1d5",
+    "raw/attempts/initial-ration-probe/219-on/events.jsonl.gz": "b1ac67f869d0c9adf45d4e6f69c265b86a291d83897bb6d120e696d2432d7e4a",
+    "raw/attempts/initial-ration-probe/219-on/execution.json": "3802fe6e81fb2ec2dcf81902867fd170a5c93ac9e8655d1daf133c84a469785d",
+    "raw/attempts/initial-ration-probe/219-on/rations.jsonl.gz": "38b66073c7f58b08bfbd2c7a79c1b17a9778de0fe09bd50243e0f0f5dca0e8a8",
+    "raw/attempts/initial-ration-probe/219-on/terminal.save.json.gz": "c3bc584c2392ee07fb1f0f1cfa18a9a3994e828e7149507a0c4da3cbca180cff",
+    "raw/attempts/initial-ration-probe/219-on.log": "bb83b15b65cdadafa4c037c528f567439d9ec2b4272b2cc78ef9edbc23c8231b",
+    "raw/timing/timing-190-off/timing.json": "eccc603db9c3575f051582ac49979228da1d125cbf95993059c0ee9553f241c0",
+    "raw/timing/timing-190-on/timing.json": "5e44ca2c27fa56509efbd6e39323d74b2de83061480f24518c89d3b69951ee72",
+    "raw/timing/timing-219-off/timing.json": "2a5aac71d91e8074ca9d551a9796e12002784aadb34631624ca5d8bc1ebdf28c",
+    "raw/timing/timing-219-on/timing.json": "1694685fec7b8651eae9fb1946bf90b81b52ddfb50dd64290830a2b860dff3f9",
+    "summary/README.md": "35b4624d6b128041d84d9ecd13ed109d4f558c440f2d0f2bbd7489263dcf341e",
+    "summary/attempts/N1-off-city-purity.log": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+    "summary/attempts/N1-on-city-purity.log": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+    "summary/attempts/N2-off-city-purity.log": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+    "summary/attempts/N2-on-city-purity.log": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+    "summary/attempts/N3-off-city-purity.log": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+    "summary/attempts/N3-on-city-purity.log": "ca8b625c50827a678bace7e659fc25d7edd94283af480f4398ce93da7c29b08f",
+    "summary/attempts/github-46284022442-source-failure.log": "775ce6451f2944bcbb67ad10878fa3526833c90828ff176ef1412e69d3bde276",
+    "summary/checks/browser-ui/browser-proof.json": "2aac4523d15a5db2098296155be322216c55a575bd79226bcc9945585ba03b69",
+    "summary/checks/browser-ui/desktop-zh-Hant.png": "c71151fae7f0868c5dac1cba85139e0e24299e1a31a656fce8f161eece04d6d4",
+    "summary/checks/browser-ui/mobile-ja.png": "44e357b608a14fb01eee1538aad9977c58f1357205ab1b7d83ba476499c0b033",
+    "summary/checks/execution-manifest.json": "442c9d5472cc274899884a73c4fc59d48d303273029e65537367ac31e6e2ee6e",
+    "summary/checks/file-index.json": "ab559f10c7136dab973a54fe6641e1d5b612779004f028fdafc18af5d9eec2c4",
+    "summary/checks/frozen-protocol.json": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+    "summary/checks/github-acceptance.json": "65de5a0f453d2066784b0585bf9d6c093a4179b61eaa94ffa2373d738922dc3a",
+    "summary/checks/github-browser-case-sets.json": "819e9da8f6943032040b8a98cad88c83614c13d35e820ef3bd0fda6f91f54a2e",
+    "summary/checks/github-ci.json": "d0c155740221f7317a35c1da71581ad957c80304d1effa5b80014eb5609be3ce",
+    "summary/checks/github-inputs.manifest.json": "1ec2e3c4fd76731c84e41c4c750cb36dbee600fd4c353654b7223780adea1731",
+    "summary/checks/github-inputs.zip": "756d65172d81b0baf93f55393a6f95a1712a518cd11c45517304aff411a8ef5d",
+    "summary/checks/github-offline-step.log": "909f68b1370561af4416edcc81a7ecaabb459773ab7444c6f092c8e5f1267424",
+    "summary/checks/github-runtime-excerpts.log": "7754fb8f2d35eb2387d1c962367a9a8ecddbfb0456b345988246d5380f89abc9",
+    "summary/checks/github-soak-index.json": "fd1def8cae95d42d09a50428b935e590ca1f01138a51c5f0cd9337d86fb9ce64",
+    "summary/checks/github-soak-merged.json": "92a98ceadb99a7752bb302e8efa011f06d6528d02327b1232e8681196075803a",
+    "summary/checks/github-test-plan.json": "4531a8b46afbefcecf6f68c54621faa319a106bae2e4b87daa307e6056507f65",
+    "summary/checks/local-focused-tests.log": "cde10b21c47e7f5ce48400a80ac0bb920440c3c46589dd8f0c9773b3c9fc328e",
+    "summary/checks/local-gate.json": "cddfa44dba8000363c79c88eed0ed71902da8651914addb7031bbe7ae720b27e",
+    "summary/checks/local-test-plan.json": "9cfc094775e13a4affa6405d4d7254eb790f909e236437ff265188a47da977b4",
+    "summary/checks/mixed-and-no-weather.json": "6235dd3cd0ed4aa73a199a4470fc339c6e2b0d9c4f11e25c6e605e67d55f0722",
+    "summary/checks/negative-cases.json": "ec04fc2802a37b70884f325f223a223021bfa07f06740a0655753cfedc53b0f1",
+    "summary/checks/production-performance.json": "d69e38c1fc78699d70288aca0c8a871307b967557c2fdf15af3e30f83af6fd01",
+    "summary/checks/stage-status.json": "6649f76409a150f39cc42c88f419c72f1b16cde4aa636739a1fb4defaa54c483",
+    "summary/checks/verified-candidate.json": "c4d3adfa01c99535574975d4382d581f59964a53b1a7bb33c4c80bdc50bec3f1",
+    "summary/data/independent-results.json": "194e42d80b3286765cb5470b96bb47d7bee611debf966f7c35c2471706776727",
+    "summary/data/local-pairs.csv": "7fdb31ec6270b36ca4036df560c1a9c5ef07a7bd0fd6985160fbd34afe2ac0b6",
+    "summary/data/natural-city-meals.csv": "e8e5c0c4d60cea51b04dbe6106ad7c655b921e93c8891d93972793bcb14c37c4",
+    "summary/data/natural-pairs.csv": "d0627dbdbd4f0ce100eb396dd14c50cd33c6c011bc7633bf07ea15f721e9e623",
+    "summary/data/published-observer-requests.csv": "e6b230175ba5e9e86884fbb43df88eb38804b1f0a301c508ec3126170c15407a",
+    "summary/docs/acceptance.md": "4dd98934ab67e39b3641f46e54bdc643256dd164fbf5aeac988f012ed30e2219",
+    "summary/docs/browser-check.md": "07bc641b9914376294ab12ebd9aaa9f8550a9803335883c7a88871c3237e1ea9",
+    "summary/docs/reproduction.md": "4262186ead1bebc2ea907a7630649fab8838ce919fcf526d306025357f261a2d",
+    "summary/sources/check_browser_opt_in.mjs": "94addcac9c293a6fff63b71141d6e3e9094feee3dcda51ffa100cb081a24904a",
+    "summary/sources/check_city_garrison_and_purity.py": "ba122a9c9392ab425844b327ab852372e4deb68e9e57cc2e4fc9ff901b4c56d3",
+    "summary/sources/check_compatibility.py": "fa02e87192db1c5a5520ff81eb9002789803bc96c055d432512cfef1850efb4d",
+    "summary/sources/collect_github_run.py": "f05cb1d2843e43364568ba34f3e56580730cf68c3a335ee10ab0d478d6dd4c8c",
+    "summary/sources/observer_receipts.py": "c92933079db959ca80961dcff283af4e669b3aed56ec51787d3854f436b9cdc8",
+    "summary/sources/package_ci_evidence.py": "55cd78c94905e18aadb083023fc64eeb50404d5e3c5be3bcd642cf7ffb2c113d",
+    "summary/sources/seal_archive.py": "0337a1490ba4805c34d12b75e57d7e4788ba52ca0e9c9bbd94aff10b5fe3b504",
+    "summary/sources/v306_run.py": "3aa41d8d69b66b062de7e83e8c933279a003a663ad33aab35edd626a43be9e58",
+    "summary/sources/verify_github.py": "acd6d59ba2e04afa754477f42355f5fd264a19a5627fa1239ab0c1a56c68e42c",
+    "summary/sources/verify_negative_cases.py": "4102a322242137a4539895c8240d63f0b997ff520db7f531edecb6de61226612",
+    "summary/sources/verify_performance.py": "4051bf7927ebad999a803e65c5a5c755be2c0c0ddfcfee343be4555f00ea77f8",
+    "summary/sources/verify_v306.py": "5656d780364b593754c9717bd24a4d797048a141924ca1f980e9ed4c627da05c"
+  },
+  "cities": {
+    "N2-off/fufeng": {
+      "opening_grain": 24000,
+      "terminal_grain": 9124,
+      "opening_owner": "wei",
+      "terminal_owner": "wei",
+      "buckets": {
+        "city_consumption": -98433,
+        "market_exchange": 8006,
+        "regular_income": 22332,
+        "civil_bonus": 7951,
+        "payroll.pay_city": -1171,
+        "domestic.finish_faction_turn": -5540,
+        "convoy_delivery": 53264,
+        "domestic.run_automatic": -11448,
+        "battle_supply._new_side": -3541,
+        "battle_supply.settle": 18896,
+        "travel._queue_march": -4224,
+        "travel._arrivals": 3624,
+        "facilities.month_rollover": -4592
+      },
+      "required": 98433,
+      "paid": 98433,
+      "shortages": 0,
+      "missing": 0,
+      "active_losses": 0,
+      "reserve_losses": 0,
+      "resident_losses": 0
+    },
+    "N2-off/yiyang": {
+      "opening_grain": 43750,
+      "terminal_grain": 15165,
+      "opening_owner": "wei",
+      "terminal_owner": "liu_zhang",
+      "buckets": {
+        "domestic.finish_faction_turn": -4760,
+        "city_consumption": -40346,
+        "regular_income": 42883,
+        "civil_bonus": 14059,
+        "payroll.pay_city": -2370,
+        "travel._queue_march": -6523,
+        "domestic.run_automatic": -17100,
+        "march_supply.advance_unit": -11269,
+        "battle_supply._new_side": -12449,
+        "battle_supply.settle": 17312,
+        "facilities.month_rollover": -4213,
+        "battle_reinforcements._order": -1147,
+        "battle_reinforcements.advance_returns": 764,
+        "convoy_load": -3436,
+        "convoy_receipt": 10
+      },
+      "required": 40346,
+      "paid": 40346,
+      "shortages": 0,
+      "missing": 0,
+      "active_losses": 0,
+      "reserve_losses": 0,
+      "resident_losses": 0
+    },
+    "N2-on/fufeng": {
+      "opening_grain": 24000,
+      "terminal_grain": 2759,
+      "opening_owner": "wei",
+      "terminal_owner": "wei",
+      "buckets": {
+        "city_consumption": -84400,
+        "market_exchange": 8525,
+        "regular_income": 22147,
+        "civil_bonus": 9054,
+        "payroll.pay_city": -2790,
+        "domestic.finish_faction_turn": -3540,
+        "convoy_delivery": 42078,
+        "facilities.month_rollover": -2058,
+        "convoy_load": -2449,
+        "convoy_receipt": 154,
+        "march_supply.advance_unit": -8136,
+        "harvest_bonus": 174
+      },
+      "required": 86562,
+      "paid": 84400,
+      "shortages": 3,
+      "missing": 2162,
+      "active_losses": 2766,
+      "reserve_losses": 423,
+      "resident_losses": 6000
+    },
+    "N2-on/yiyang": {
+      "opening_grain": 43750,
+      "terminal_grain": 5522,
+      "opening_owner": "wei",
+      "terminal_owner": "wei",
+      "buckets": {
+        "domestic.finish_faction_turn": -4280,
+        "city_consumption": -40837,
+        "regular_income": 42044,
+        "civil_bonus": 14958,
+        "payroll.pay_city": -1676,
+        "travel._queue_march": -13036,
+        "domestic.run_automatic": -50148,
+        "march_supply.advance_unit": -1570,
+        "facilities.month_rollover": -2827,
+        "market_exchange": 4270,
+        "convoy_load": -3297,
+        "travel._arrivals": 3775,
+        "convoy_receipt": 20,
+        "battle_reinforcements._order": -1629,
+        "battle_reinforcements.advance_returns": 1466,
+        "convoy_delivery": 8547,
+        "battle_supply._new_side": -7816,
+        "battle_supply.settle": 13694,
+        "diplomacy._request_grain": 114
+      },
+      "required": 40840,
+      "paid": 40837,
+      "shortages": 1,
+      "missing": 3,
+      "active_losses": 0,
+      "reserve_losses": 0,
+      "resident_losses": 0
+    },
+    "N3-off/jiameng": {
+      "opening_grain": 44500,
+      "terminal_grain": 1095,
+      "opening_owner": "liu_zhang",
+      "terminal_owner": "liu_zhang",
+      "buckets": {
+        "domestic.finish_faction_turn": -4780,
+        "city_consumption": -36922,
+        "diplomacy._goodwill": -1,
+        "travel._queue_march": -4831,
+        "regular_income": 25464,
+        "civil_bonus": 8290,
+        "payroll.pay_city": -1152,
+        "convoy_load": -249,
+        "domestic.run_automatic": -13236,
+        "battle_supply._new_side": -5404,
+        "battle_supply.settle": 5404,
+        "battle_reinforcements._order": -13269,
+        "march_supply.advance_unit": -17065,
+        "battle_reinforcements.advance_returns": 12384,
+        "facilities.month_rollover": -733,
+        "market_exchange": 1039,
+        "diplomacy._request_grain": 280,
+        "convoy_delivery": 1282,
+        "convoy_receipt": 94
+      },
+      "required": 39027,
+      "paid": 36922,
+      "shortages": 5,
+      "missing": 2105,
+      "active_losses": 2678,
+      "reserve_losses": 152,
+      "resident_losses": 7300
+    },
+    "N3-on/jiameng": {
+      "opening_grain": 44500,
+      "terminal_grain": 356,
+      "opening_owner": "liu_zhang",
+      "terminal_owner": "liu_zhang",
+      "buckets": {
+        "domestic.finish_faction_turn": -5100,
+        "city_consumption": -40664,
+        "diplomacy._goodwill": -1,
+        "travel._queue_march": -4831,
+        "regular_income": 28404,
+        "civil_bonus": 9129,
+        "payroll.pay_city": -1092,
+        "convoy_load": -249,
+        "domestic.run_automatic": -13236,
+        "battle_supply._new_side": -5404,
+        "battle_supply.settle": 5404,
+        "battle_reinforcements._order": -13358,
+        "march_supply.advance_unit": -20479,
+        "battle_reinforcements.advance_returns": 12467,
+        "facilities.month_rollover": -902,
+        "market_exchange": 2751,
+        "convoy_delivery": 3017
+      },
+      "required": 42819,
+      "paid": 40664,
+      "shortages": 5,
+      "missing": 2155,
+      "active_losses": 2718,
+      "reserve_losses": 239,
+      "resident_losses": 7300
+    }
+  },
+  "activity": [
+    {
+      "pair": "N2",
+      "first_common_departure_funding_difference": [
+        {
+          "commit": 1,
+          "owner": "wu",
+          "actors": [
+            590,
+            334,
+            562
+          ],
+          "path": [
+            "qichun",
+            "lujiang",
+            "danyang",
+            "wujun"
+          ],
+          "off_sequence": 93,
+          "on_sequence": 93,
+          "off_bag": 704,
+          "on_bag": 766
+        },
+        {
+          "commit": 1,
+          "owner": "wu",
+          "actors": [
+            287,
+            985,
+            483
+          ],
+          "path": [
+            "qichun",
+            "lujiang",
+            "danyang",
+            "wujun"
+          ],
+          "off_sequence": 96,
+          "on_sequence": 96,
+          "off_bag": 671,
+          "on_bag": 731
+        },
+        {
+          "commit": 1,
+          "owner": "wu",
+          "actors": [
+            147
+          ],
+          "path": [
+            "qichun",
+            "lujiang",
+            "danyang",
+            "wujun"
+          ],
+          "off_sequence": 99,
+          "on_sequence": 99,
+          "off_bag": 213,
+          "on_bag": 232
+        },
+        {
+          "commit": 2,
+          "owner": "liu_zhang",
+          "actors": [
+            230,
+            72,
+            690
+          ],
+          "path": [
+            "baxi",
+            "zitong"
+          ],
+          "off_sequence": 1208,
+          "on_sequence": 1208,
+          "off_bag": 1001,
+          "on_bag": 1076
+        },
+        {
+          "commit": 2,
+          "owner": "liu_zhang",
+          "actors": [
+            356,
+            914
+          ],
+          "path": [
+            "baxi",
+            "zitong",
+            "fuxian",
+            "guanghan",
+            "shujun",
+            "wenshan"
+          ],
+          "off_sequence": 1211,
+          "on_sequence": 1211,
+          "off_bag": 470,
+          "on_bag": 505
+        },
+        {
+          "commit": 3,
+          "owner": "liu_zhang",
+          "actors": [
+            314
+          ],
+          "path": [
+            "yinping",
+            "wudu"
+          ],
+          "off_sequence": 2396,
+          "on_sequence": 2397,
+          "off_bag": 4635,
+          "on_bag": 4716
+        },
+        {
+          "commit": 4,
+          "owner": "wei",
+          "actors": [
+            76,
+            1034
+          ],
+          "path": [
+            "beihai",
+            "dongguan",
+            "langya",
+            "donghai",
+            "xiapi",
+            "jiujiang",
+            "hefei"
+          ],
+          "off_sequence": 4337,
+          "on_sequence": 4338,
+          "off_bag": 344,
+          "on_bag": 413
+        },
+        {
+          "commit": 4,
+          "owner": "wei",
+          "actors": [
+            617
+          ],
+          "path": [
+            "liaoxi",
+            "yuyang",
+            "yan",
+            "fanyang",
+            "zhongshan",
+            "changshan",
+            "wei",
+            "dongjun",
+            "chenliu",
+            "yingchuan",
+            "nanyang",
+            "yiyang",
+            "nanjun",
+            "yidu"
+          ],
+          "off_sequence": 4344,
+          "on_sequence": 4345,
+          "off_bag": 563,
+          "on_bag": 613
+        }
+      ],
+      "first_unpaired_old_new": [
+        {
+          "arm": "N2-off",
+          "category": "off_only",
+          "unit": 32,
+          "sequence": 4320,
+          "commit": 4,
+          "date": "208.11.1",
+          "owner": "ma_teng",
+          "actors": [
+            829
+          ],
+          "source": "tianshui",
+          "target": "nanan",
+          "path": [
+            "tianshui",
+            "nanan"
+          ],
+          "creation": "ai_sortie",
+          "initial_bag": 5555,
+          "first_status": "entered_battle",
+          "observed_statuses": [
+            [
+              "entered_battle",
+              5419
+            ]
+          ],
+          "terminal_open_state": null,
+          "unit_moving_days": 7,
+          "unit_outbound_completed": 1,
+          "window_status": "completed"
+        },
+        {
+          "arm": "N2-on",
+          "category": "on_only",
+          "unit": 32,
+          "sequence": 4321,
+          "commit": 4,
+          "date": "208.11.1",
+          "owner": "ma_teng",
+          "actors": [
+            768
+          ],
+          "source": "xijun",
+          "target": "zhangye",
+          "path": [
+            "xijun",
+            "zhangye"
+          ],
+          "creation": "ai_sortie",
+          "initial_bag": 2276,
+          "first_status": "entered_battle",
+          "observed_statuses": [
+            [
+              "entered_battle",
+              5421
+            ]
+          ],
+          "terminal_open_state": null,
+          "unit_moving_days": 8,
+          "unit_outbound_completed": 1,
+          "window_status": "completed"
+        }
+      ],
+      "first_rng": 4,
+      "world": 1,
+      "no_longer_active": [
+        "zhang_lu"
+      ],
+      "terminal_open": [
+        {
+          "march": [
+            {
+              "unit_kind": "march",
+              "unit_id": 244,
+              "owner": "wu",
+              "officers": [
+                987
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "kuaiji",
+              "target": "nanhai",
+              "roads": [
+                "kuaiji:nanhai:sea"
+              ],
+              "work": 64400000,
+              "clock": 720,
+              "bag": 0,
+              "cargo": null,
+              "required_missing_days": 75,
+              "losses": 3294,
+              "consumed": 3639
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 251,
+              "owner": "wei",
+              "officers": [
+                770,
+                759,
+                714
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "runan",
+              "target": "beihai",
+              "roads": [
+                "qiao:runan:land",
+                "qiao:shanyang:land",
+                "dongping:shanyang:land",
+                "qi:shanyang:land@0-1",
+                "beihai:qi:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 947,
+              "cargo": null,
+              "required_missing_days": 7,
+              "losses": 672,
+              "consumed": 711
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 254,
+              "owner": "wei",
+              "officers": [
+                30
+              ],
+              "state": "returning",
+              "city": "wei",
+              "source": "chenliu",
+              "target": "anping",
+              "roads": [
+                "dongjun:chenliu:land",
+                "dongjun:wei:land",
+                "anping:wei:land@2-3",
+                "anping:wei:land@1-2",
+                "anping:wei:land@0-1"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 0,
+              "cargo": null,
+              "required_missing_days": 6,
+              "losses": 589,
+              "consumed": 952
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 256,
+              "owner": "liu_zhang",
+              "officers": [
+                922
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "nanjun",
+              "target": "henan",
+              "roads": [
+                "nanjun:xiangyang:land@0-1",
+                "nanyang:yiyang:land",
+                "henan:nanyang:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 26,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 72
+            }
+          ],
+          "convoy": [
+            {
+              "unit_kind": "convoy",
+              "unit_id": 51,
+              "owner": "liu_zhang",
+              "officers": [
+                74
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "xinggu",
+              "target": "guanghan",
+              "roads": [
+                "jianning:xinggu:land",
+                "jianning:zhuti:land",
+                "nanguang:zhuti:land",
+                "qianwei:nanguang:river",
+                "shujun:qianwei:river",
+                "guanghan:shujun:land"
+              ],
+              "work": 51520000,
+              "clock": 720,
+              "bag": 58,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 227
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 69,
+              "owner": "liu_zhang",
+              "officers": [
+                356
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "wuling",
+              "target": "wenshan",
+              "roads": [
+                "fuling:wuling:land",
+                "bajun:fuling:river",
+                "fuxian:bajun:river",
+                "guanghan:zitong:land@0-1",
+                "guanghan:shujun:land",
+                "guanghan:wenshan:land@1-2"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 168,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 116
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 81,
+              "owner": "liu_zhang",
+              "officers": [
+                72
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "xiangyang",
+              "target": "zitong",
+              "roads": [
+                "xincheng:xiangyang:river",
+                "hanzhong:xincheng:river",
+                "hanzhong:zitong:land@0-1",
+                "hanzhong:zitong:land@1-2"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 132,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 46
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 84,
+              "owner": "wei",
+              "officers": [
+                286
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "henei",
+              "target": "liaodong",
+              "roads": [
+                "henei:wei:river",
+                "changshan:wei:land",
+                "changshan:zhongshan:land",
+                "fanyang:zhongshan:land",
+                "fanyang:yan:land",
+                "shanggu:yuyang:land@1-2",
+                "liaoxi:yuyang:land",
+                "liaodong:liaoxi:land@0-2"
+              ],
+              "work": 32200000,
+              "clock": 720,
+              "bag": 233,
+              "cargo": {
+                "gold": 11,
+                "grain": 12063,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 124
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 88,
+              "owner": "wei",
+              "officers": [
+                15
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "henei",
+              "target": "hefei",
+              "roads": [
+                "henei:wei:river",
+                "dongjun:wei:land",
+                "dongjun:shanyang:land",
+                "qiao:shanyang:land",
+                "qiao:jiujiang:river",
+                "hefei:jiujiang:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 164,
+              "cargo": {
+                "grain": 3858,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 24
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 89,
+              "owner": "liu_zhang",
+              "officers": [
+                162
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "wuling",
+              "target": "yiyang",
+              "roads": [
+                "nanjun:wuling:land",
+                "nanjun:xiangyang:land@0-1"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 35,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 91,
+              "owner": "wei",
+              "officers": [
+                76
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "jiyin",
+              "target": "beihai",
+              "roads": [
+                "dongping:jiyin:land",
+                "qi:shanyang:land@0-1",
+                "beihai:qi:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 248,
+              "cargo": {
+                "gold": 0,
+                "grain": 3225,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 92,
+              "owner": "wei",
+              "officers": [
+                140
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "taiyuan",
+              "target": "liaodong",
+              "roads": [
+                "changshan:taiyuan:land",
+                "changshan:zhongshan:land",
+                "fanyang:zhongshan:land",
+                "fanyang:yan:land",
+                "shanggu:yuyang:land@1-2",
+                "liaoxi:yuyang:land",
+                "liaodong:liaoxi:land@0-2"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 332,
+              "cargo": {
+                "gold": 1337,
+                "grain": 315,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 86
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 94,
+              "owner": "wei",
+              "officers": [
+                136
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "lujiang",
+              "target": "xindu",
+              "roads": [
+                "hefei:lujiang:land",
+                "hefei:danyang:land",
+                "danyang:xindu:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 95,
+              "cargo": {
+                "grain": 2397,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 50
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 95,
+              "owner": "wei",
+              "officers": [
+                82
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "wei",
+              "target": "fufeng",
+              "roads": [
+                "henei:wei:river",
+                "hedong:henei:land",
+                "fengyi:hedong:land@1-2",
+                "hongnong:jingzhao:land",
+                "fufeng:jingzhao:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 162,
+              "cargo": {
+                "gold": 0,
+                "grain": 8619,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 49
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 97,
+              "owner": "liu_zhang",
+              "officers": [
+                56
+              ],
+              "state": "returning",
+              "city": "wuling",
+              "source": "wuling",
+              "target": "nanjun",
+              "roads": [
+                "nanjun:wuling:land"
+              ],
+              "work": 0,
+              "clock": 720,
+              "bag": 22,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 0
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 98,
+              "owner": "liu_zhang",
+              "officers": [
+                120
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "badong",
+              "target": "yiling",
+              "roads": [
+                "badong:yidu:river",
+                "yiling:yidu:river"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 46,
+              "cargo": {
+                "grain": 750,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 23
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 99,
+              "owner": "wei",
+              "officers": [
+                515
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "dongjun",
+              "target": "jingzhao",
+              "roads": [
+                "dongjun:wei:land",
+                "henei:wei:river",
+                "hedong:henei:land",
+                "fengyi:hedong:land@1-2",
+                "hongnong:jingzhao:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 177,
+              "cargo": {
+                "grain": 1388,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 24
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 100,
+              "owner": "wu",
+              "officers": [
+                447
+              ],
+              "state": "returning",
+              "city": "qichun",
+              "source": "qichun",
+              "target": "chaisang",
+              "roads": [
+                "chaisang:qichun:river"
+              ],
+              "work": 0,
+              "clock": 720,
+              "bag": 11,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 0
+            }
+          ]
+        },
+        {
+          "march": [
+            {
+              "unit_kind": "march",
+              "unit_id": 187,
+              "owner": "wu",
+              "officers": [
+                188
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "poyang",
+              "target": "guiyang",
+              "roads": [
+                "poyang:yuzhang:land",
+                "luling:yuzhang:land",
+                "guiyang:luling:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 2617,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 2182
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 194,
+              "owner": "liu_zhang",
+              "officers": [
+                912
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "zangke",
+              "target": "lingling",
+              "roads": [
+                "lingling:zangke:land"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 3898,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 2159
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 195,
+              "owner": "wei",
+              "officers": [
+                58
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "henan",
+              "target": "wujun",
+              "roads": [
+                "henan:henei:land",
+                "chenliu:henei:land",
+                "chenliu:qiao:land",
+                "qiao:jiujiang:river",
+                "danyang:jiujiang:land",
+                "danyang:wujun:river"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 252,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 9717
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 196,
+              "owner": "wu",
+              "officers": [
+                270
+              ],
+              "state": "waiting",
+              "city": "lingling",
+              "source": "changsha",
+              "target": "lingling",
+              "roads": [
+                "lingling:changsha:river"
+              ],
+              "work": 9660000,
+              "clock": 720,
+              "bag": 1595,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 7508
+            }
+          ],
+          "convoy": [
+            {
+              "unit_kind": "convoy",
+              "unit_id": 76,
+              "owner": "liu_zhang",
+              "officers": [
+                72
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "zangke",
+              "target": "zitong",
+              "roads": [
+                "zangke:bajun:land",
+                "fuxian:bajun:river",
+                "guanghan:zitong:land@1-2"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 79,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 118
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 78,
+              "owner": "wei",
+              "officers": [
+                27
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "fufeng",
+              "target": "jiujiang",
+              "roads": [
+                "fufeng:jingzhao:river",
+                "hongnong:jingzhao:land",
+                "henan:hongnong:land",
+                "henan:henei:land",
+                "chenliu:henei:land",
+                "chenliu:qiao:land",
+                "qiao:jiujiang:river"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 60,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 98
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 80,
+              "owner": "wei",
+              "officers": [
+                714
+              ],
+              "state": "returning",
+              "city": "dongping",
+              "source": "xihe",
+              "target": "beihai",
+              "roads": [
+                "hedong:xihe:land@1-2",
+                "shangdang:wei:land",
+                "dongjun:wei:land",
+                "dongjun:dongping:land",
+                "qi:shanyang:land@0-1",
+                "beihai:qi:land"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 50,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 81
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 81,
+              "owner": "wei",
+              "officers": [
+                244
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "fufeng",
+              "target": "lujiang",
+              "roads": [
+                "fufeng:jingzhao:river",
+                "hongnong:jingzhao:land",
+                "henan:hongnong:land",
+                "henan:henei:land",
+                "chenliu:henei:land",
+                "chenliu:qiao:land",
+                "qiao:jiujiang:river",
+                "danyang:lujiang:land@1-2"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 65,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 74
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 83,
+              "owner": "liu_zhang",
+              "officers": [
+                62
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "jiameng",
+              "target": "badong",
+              "roads": [
+                "jiameng:baxi:river",
+                "baxi:bajun:river",
+                "bajun:fuling:river",
+                "fuling:badong:river"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 71,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 22
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 84,
+              "owner": "wei",
+              "officers": [
+                287
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "liaodong",
+              "target": "xiangyang",
+              "roads": [
+                "liaodong:liaoxi:land@0-2",
+                "liaoxi:yuyang:land",
+                "shanggu:yuyang:land@1-2",
+                "fanyang:yan:land",
+                "fanyang:zhongshan:land",
+                "changshan:zhongshan:land",
+                "changshan:wei:land",
+                "dongjun:wei:land",
+                "dongjun:chenliu:land",
+                "chenliu:yingchuan:land",
+                "yingchuan:xiangyang:land"
+              ],
+              "work": 45080000,
+              "clock": 720,
+              "bag": 287,
+              "cargo": {
+                "grain": 1276,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 175
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 85,
+              "owner": "liu_zhang",
+              "officers": [
+                78
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "guanghan",
+              "target": "xinggu",
+              "roads": [
+                "guanghan:shujun:land",
+                "shujun:qianwei:river",
+                "qianwei:nanguang:river",
+                "nanguang:zhuti:land",
+                "jianning:zhuti:land",
+                "jianning:xinggu:land"
+              ],
+              "work": 38640000,
+              "clock": 720,
+              "bag": 333,
+              "cargo": {
+                "gold": 0,
+                "grain": 1760,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 170
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 89,
+              "owner": "wei",
+              "officers": [
+                286
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "qichun",
+              "target": "nanyang",
+              "roads": [
+                "lujiang:qichun:land",
+                "lujiang:runan:land",
+                "runan:yiyang:land@0-1",
+                "nanyang:xiangyang:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 97,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 90,
+              "owner": "wei",
+              "officers": [
+                530
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "hefei",
+              "target": "wei",
+              "roads": [
+                "hefei:jiujiang:land",
+                "jiujiang:qiao:land",
+                "qiao:shanyang:land",
+                "dongjun:shanyang:land",
+                "dongjun:wei:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 2618,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 2937
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 91,
+              "owner": "liu_zhang",
+              "officers": [
+                184
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "zangke",
+              "target": "xinggu",
+              "roads": [
+                "xinggu:zangke:land"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 237,
+              "cargo": {
+                "gold": 0,
+                "grain": 5272,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 120
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 93,
+              "owner": "wei",
+              "officers": [
+                851
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "danyang",
+              "target": "xincheng",
+              "roads": [
+                "danyang:jiujiang:land",
+                "jiujiang:runan:land",
+                "runan:yiyang:land@0-1",
+                "xincheng:xiangyang:river"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 114,
+              "cargo": {
+                "grain": 895,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 99
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 94,
+              "owner": "wu",
+              "officers": [
+                661
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "changsha",
+              "target": "luling",
+              "roads": [
+                "changsha:luling:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 71,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 30
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 95,
+              "owner": "liu_zhang",
+              "officers": [
+                6
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "nanjun",
+              "target": "baxi",
+              "roads": [
+                "nanjun:yidu:land",
+                "badong:yidu:river",
+                "fuling:badong:river",
+                "bajun:fuling:river",
+                "baxi:bajun:river"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 179,
+              "cargo": {
+                "gold": 0,
+                "grain": 840,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 71
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 97,
+              "owner": "wei",
+              "officers": [
+                272
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "chenliu",
+              "target": "jingzhao",
+              "roads": [
+                "chenliu:henei:land",
+                "henan:henei:land",
+                "henan:hongnong:land",
+                "hongnong:jingzhao:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 78,
+              "cargo": {
+                "grain": 8270,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 50
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 98,
+              "owner": "wei",
+              "officers": [
+                140
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "taiyuan",
+              "target": "fufeng",
+              "roads": [
+                "taiyuan:xihe:land",
+                "hedong:xihe:land@1-2",
+                "hedong:xihe:land@0-1",
+                "fengyi:hedong:land@1-2",
+                "hongnong:jingzhao:land",
+                "fufeng:jingzhao:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 229,
+              "cargo": {
+                "grain": 3150,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 57
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 99,
+              "owner": "wei",
+              "officers": [
+                15
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "hefei",
+              "target": "xihe",
+              "roads": [
+                "hefei:jiujiang:land",
+                "jiujiang:qiao:land",
+                "qiao:shanyang:land",
+                "dongjun:shanyang:land",
+                "dongjun:wei:land",
+                "shangdang:wei:land",
+                "hedong:xihe:land@1-2"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 240,
+              "cargo": {
+                "grain": 1798,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 50
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 100,
+              "owner": "liu_zhang",
+              "officers": [
+                203
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "wuling",
+              "target": "baxi",
+              "roads": [
+                "fuling:wuling:land",
+                "bajun:fuling:river",
+                "baxi:bajun:river"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 260,
+              "cargo": {
+                "gold": 0,
+                "grain": 1056,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 30
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 101,
+              "owner": "liu_zhang",
+              "officers": [
+                432
+              ],
+              "state": "outbound",
+              "city": "nanjun",
+              "source": "jiangxia",
+              "target": "yiling",
+              "roads": [
+                "jiangxia:nanjun:land",
+                "yiling:nanjun:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 47,
+              "cargo": {
+                "grain": 417,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 102,
+              "owner": "wei",
+              "officers": [
+                170
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "xindu",
+              "target": "qichun",
+              "roads": [
+                "danyang:xindu:land",
+                "hefei:danyang:land",
+                "hefei:lujiang:land",
+                "lujiang:qichun:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 189,
+              "cargo": {
+                "grain": 2150,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 103,
+              "owner": "wei",
+              "officers": [
+                178
+              ],
+              "state": "outbound",
+              "city": "danyang",
+              "source": "wujun",
+              "target": "jingzhao",
+              "roads": [
+                "danyang:wujun:land@0-2",
+                "danyang:jiujiang:land",
+                "jiujiang:qiao:land",
+                "chenliu:qiao:land",
+                "chenliu:henei:land",
+                "henan:henei:land",
+                "henan:hongnong:land",
+                "hongnong:jingzhao:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 30107,
+              "cargo": {
+                "gold": 0,
+                "grain": 4784,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 2525
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": "N3",
+      "first_common_departure_funding_difference": [
+        {
+          "commit": 1,
+          "owner": "wu",
+          "actors": [
+            590,
+            334,
+            562
+          ],
+          "path": [
+            "qichun",
+            "lujiang",
+            "danyang",
+            "wujun"
+          ],
+          "off_sequence": 93,
+          "on_sequence": 93,
+          "off_bag": 704,
+          "on_bag": 766
+        },
+        {
+          "commit": 1,
+          "owner": "wu",
+          "actors": [
+            287,
+            985,
+            483
+          ],
+          "path": [
+            "qichun",
+            "lujiang",
+            "danyang",
+            "wujun"
+          ],
+          "off_sequence": 96,
+          "on_sequence": 96,
+          "off_bag": 671,
+          "on_bag": 731
+        },
+        {
+          "commit": 1,
+          "owner": "wu",
+          "actors": [
+            147
+          ],
+          "path": [
+            "qichun",
+            "lujiang",
+            "danyang",
+            "wujun"
+          ],
+          "off_sequence": 99,
+          "on_sequence": 99,
+          "off_bag": 213,
+          "on_bag": 232
+        },
+        {
+          "commit": 2,
+          "owner": "liu_zhang",
+          "actors": [
+            230,
+            72,
+            690
+          ],
+          "path": [
+            "baxi",
+            "zitong"
+          ],
+          "off_sequence": 1208,
+          "on_sequence": 1208,
+          "off_bag": 1001,
+          "on_bag": 1076
+        },
+        {
+          "commit": 2,
+          "owner": "liu_zhang",
+          "actors": [
+            356,
+            914
+          ],
+          "path": [
+            "baxi",
+            "zitong",
+            "fuxian",
+            "guanghan",
+            "shujun",
+            "wenshan"
+          ],
+          "off_sequence": 1211,
+          "on_sequence": 1211,
+          "off_bag": 470,
+          "on_bag": 505
+        },
+        {
+          "commit": 3,
+          "owner": "liu_zhang",
+          "actors": [
+            314
+          ],
+          "path": [
+            "yinping",
+            "wudu"
+          ],
+          "off_sequence": 2391,
+          "on_sequence": 2392,
+          "off_bag": 4635,
+          "on_bag": 4716
+        },
+        {
+          "commit": 3,
+          "owner": "zhang_lu",
+          "actors": [
+            596
+          ],
+          "path": [
+            "hanzhong",
+            "wudu"
+          ],
+          "off_sequence": 2413,
+          "on_sequence": 2414,
+          "off_bag": 6435,
+          "on_bag": 6548
+        },
+        {
+          "commit": 4,
+          "owner": "ma_teng",
+          "actors": [
+            829
+          ],
+          "path": [
+            "tianshui",
+            "nanan"
+          ],
+          "off_sequence": 4286,
+          "on_sequence": 4287,
+          "off_bag": 5555,
+          "on_bag": 5757
+        }
+      ],
+      "first_unpaired_old_new": [
+        {
+          "arm": "N3-off",
+          "category": "off_only",
+          "unit": 146,
+          "sequence": 58049,
+          "commit": 44,
+          "date": "209.12.11",
+          "owner": "shi_xie",
+          "actors": [
+            359
+          ],
+          "source": "lingling",
+          "target": "guiyang",
+          "path": [
+            "lingling",
+            "guiyang"
+          ],
+          "creation": "ai_sortie",
+          "initial_bag": 5445,
+          "first_status": "entered_battle",
+          "observed_statuses": [
+            [
+              "entered_battle",
+              59008
+            ]
+          ],
+          "terminal_open_state": null,
+          "unit_moving_days": 7,
+          "unit_outbound_completed": 1,
+          "window_status": "completed"
+        },
+        {
+          "arm": "N3-on",
+          "category": "on_only",
+          "unit": 146,
+          "sequence": 62915,
+          "commit": 48,
+          "date": "210.1.21",
+          "owner": "liu_zhang",
+          "actors": [
+            813
+          ],
+          "source": "badong",
+          "target": "hanzhong",
+          "path": [
+            "badong",
+            "xincheng",
+            "hanzhong"
+          ],
+          "creation": "other_actual_departure",
+          "initial_bag": 5353,
+          "first_status": "city_received",
+          "observed_statuses": [
+            [
+              "city_received",
+              69770
+            ]
+          ],
+          "terminal_open_state": null,
+          "unit_moving_days": 42,
+          "unit_outbound_completed": 1,
+          "window_status": "completed"
+        }
+      ],
+      "first_rng": 39,
+      "world": 1,
+      "no_longer_active": [],
+      "terminal_open": [
+        {
+          "march": [
+            {
+              "unit_kind": "march",
+              "unit_id": 190,
+              "owner": "wei",
+              "officers": [
+                158
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "changshan",
+              "target": "wujun",
+              "roads": [
+                "changshan:wei:land",
+                "dongjun:wei:land",
+                "dongjun:shanyang:land",
+                "shanyang:pengcheng:land",
+                "pengcheng:xiapi:land",
+                "guangling:xiapi:land",
+                "guangling:wujun:river"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 1010,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 5050
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 191,
+              "owner": "wei",
+              "officers": [
+                1
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "nanxiang",
+              "target": "wujun",
+              "roads": [
+                "nanyang:nanxiang:land",
+                "yingchuan:nanyang:land",
+                "chenliu:yingchuan:land",
+                "chenliu:qiao:land",
+                "qiao:xiapi:land",
+                "guangling:xiapi:land",
+                "guangling:wujun:river"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 1515,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 5050
+            }
+          ],
+          "convoy": [
+            {
+              "unit_kind": "convoy",
+              "unit_id": 66,
+              "owner": "liu_zhang",
+              "officers": [
+                74
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "xinggu",
+              "target": "guanghan",
+              "roads": [
+                "jianning:xinggu:land",
+                "jianning:zhuti:land",
+                "nanguang:zhuti:land",
+                "qianwei:nanguang:river",
+                "shujun:qianwei:river",
+                "guanghan:shujun:land"
+              ],
+              "work": 45080000,
+              "clock": 720,
+              "bag": 81,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 204
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 68,
+              "owner": "wei",
+              "officers": [
+                56
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "liaodong",
+              "target": "yiyang",
+              "roads": [
+                "liaodong:liaoxi:land@0-2",
+                "liaoxi:yuyang:land",
+                "shanggu:yuyang:land@1-2",
+                "fanyang:yan:land",
+                "fanyang:zhongshan:land",
+                "changshan:zhongshan:land",
+                "changshan:wei:land",
+                "dongjun:wei:land",
+                "dongjun:chenliu:land",
+                "chenliu:yingchuan:land",
+                "yingchuan:nanyang:land",
+                "nanyang:yiyang:land"
+              ],
+              "work": 38640000,
+              "clock": 720,
+              "bag": 90,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 150
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 76,
+              "owner": "wei",
+              "officers": [
+                140
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "anding",
+              "target": "taiyuan",
+              "roads": [
+                "anding:xihe:land",
+                "taiyuan:xihe:land"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 96,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 120
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 78,
+              "owner": "liu_zhang",
+              "officers": [
+                "clerk-000242"
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "badong",
+              "target": "shujun",
+              "roads": [
+                "fuling:badong:river",
+                "bajun:fuling:river",
+                "fuxian:bajun:river",
+                "guanghan:zitong:land@0-1",
+                "guanghan:shujun:land"
+              ],
+              "work": 32200000,
+              "clock": 720,
+              "bag": 5550,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 12019
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 79,
+              "owner": "wei",
+              "officers": [
+                530
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "anding",
+              "target": "wei",
+              "roads": [
+                "anding:jingzhao:land",
+                "hongnong:jingzhao:land",
+                "henan:hongnong:land",
+                "henan:henei:land",
+                "henei:wei:river"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 178,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 60
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 80,
+              "owner": "wei",
+              "officers": [
+                2
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "liaodong",
+              "target": "fengyi",
+              "roads": [
+                "liaodong:liaoxi:land@0-2",
+                "liaoxi:yuyang:land",
+                "shanggu:yuyang:land@1-2",
+                "fanyang:yan:land",
+                "fanyang:zhongshan:land",
+                "changshan:zhongshan:land",
+                "changshan:wei:land",
+                "henei:wei:river",
+                "henan:henei:land",
+                "henan:hongnong:land",
+                "fengyi:hedong:land@0-1"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 225,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 84,
+              "owner": "wei",
+              "officers": [
+                720
+              ],
+              "state": "returning",
+              "city": "anding",
+              "source": "anding",
+              "target": "nanyang",
+              "roads": [
+                "anding:jingzhao:land",
+                "hongnong:jingzhao:land",
+                "henan:hongnong:land",
+                "henan:nanyang:land"
+              ],
+              "work": 0,
+              "clock": 720,
+              "bag": 281,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 0
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 85,
+              "owner": "wei",
+              "officers": [
+                376
+              ],
+              "state": "returning",
+              "city": "liaodong",
+              "source": "liaodong",
+              "target": "xiangyang",
+              "roads": [
+                "liaodong:liaoxi:land@0-2",
+                "liaoxi:yuyang:land",
+                "shanggu:yuyang:land@1-2",
+                "fanyang:yan:land",
+                "fanyang:zhongshan:land",
+                "changshan:zhongshan:land",
+                "changshan:wei:land",
+                "dongjun:wei:land",
+                "dongjun:chenliu:land",
+                "chenliu:yingchuan:land",
+                "yingchuan:xiangyang:land"
+              ],
+              "work": 0,
+              "clock": 720,
+              "bag": 247,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 0
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 86,
+              "owner": "wei",
+              "officers": [
+                714
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "yiyang",
+              "target": "beihai",
+              "roads": [
+                "nanyang:yiyang:land",
+                "yingchuan:nanyang:land",
+                "chenliu:yingchuan:land",
+                "chenliu:jiyin:land",
+                "dongping:jiyin:land",
+                "qi:shanyang:land@0-1",
+                "beihai:qi:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 114,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 50
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 87,
+              "owner": "liu_zhang",
+              "officers": [
+                645
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "yiling",
+              "target": "zitong",
+              "roads": [
+                "yiling:yidu:river",
+                "badong:yidu:river",
+                "fuling:badong:river",
+                "bajun:fuling:river",
+                "fuxian:bajun:river",
+                "guanghan:zitong:land@1-2"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 169,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 23
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 88,
+              "owner": "shi_xie",
+              "officers": [
+                331
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "linhe",
+              "target": "jiaozhi",
+              "roads": [
+                "cangwu:linhe:land",
+                "cangwu:yulin:land",
+                "jiaozhi:yulin:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 86,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 89,
+              "owner": "wei",
+              "officers": [
+                1062
+              ],
+              "state": "returning",
+              "city": "xuantu",
+              "source": "liaodong",
+              "target": "guonei",
+              "roads": [
+                "liaodong:xuantu:land",
+                "xuantu:guonei:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 89,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 30
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 90,
+              "owner": "wei",
+              "officers": [
+                341
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "yiyang",
+              "target": "xiapi",
+              "roads": [
+                "nanjun:xiangyang:land@1-2",
+                "runan:yiyang:land@0-1",
+                "qiao:runan:land",
+                "qiao:xiapi:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 84,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 91,
+              "owner": "liu_zhang",
+              "officers": [
+                679
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "badong",
+              "target": "bajun",
+              "roads": [
+                "fuling:badong:river",
+                "bajun:fuling:river"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 3576,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 4757
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 92,
+              "owner": "wei",
+              "officers": [
+                1031
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "chenliu",
+              "target": "liaodong",
+              "roads": [
+                "dongjun:chenliu:land",
+                "dongjun:wei:land",
+                "changshan:wei:land",
+                "changshan:zhongshan:land",
+                "fanyang:zhongshan:land",
+                "fanyang:yan:land",
+                "shanggu:yuyang:land@1-2",
+                "liaoxi:yuyang:land",
+                "liaodong:liaoxi:land@0-2"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 268,
+              "cargo": {
+                "gold": 0,
+                "grain": 3414,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 100
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 93,
+              "owner": "wei",
+              "officers": [
+                1036
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "donglai",
+              "target": "liaodong",
+              "roads": [
+                "beihai:donglai:land",
+                "beihai:qi:land",
+                "jinan:qi:land",
+                "pingyuan:jinan:river",
+                "bohai:pingyuan:land",
+                "yan:bohai:land",
+                "shanggu:yuyang:land@1-2",
+                "liaoxi:yuyang:land",
+                "liaodong:liaoxi:land@0-2"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 342,
+              "cargo": {
+                "gold": 0,
+                "grain": 504,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 74
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 94,
+              "owner": "wei",
+              "officers": [
+                126
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "hefei",
+              "target": "xihe",
+              "roads": [
+                "hefei:jiujiang:land",
+                "jiujiang:qiao:land",
+                "qiao:shanyang:land",
+                "dongjun:shanyang:land",
+                "dongjun:wei:land",
+                "shangdang:wei:land",
+                "hedong:xihe:land@1-2"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 212,
+              "cargo": {
+                "gold": 0,
+                "grain": 514,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 76
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 95,
+              "owner": "shi_xie",
+              "officers": [
+                310
+              ],
+              "state": "returning",
+              "city": "linhe",
+              "source": "linhe",
+              "target": "nanhai",
+              "roads": [
+                "linhe:nanhai:land"
+              ],
+              "work": 0,
+              "clock": 720,
+              "bag": 28,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 0
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 96,
+              "owner": "wei",
+              "officers": [
+                299
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "jiujiang",
+              "target": "xihe",
+              "roads": [
+                "jiujiang:qiao:land",
+                "qiao:shanyang:land",
+                "dongjun:shanyang:land",
+                "dongjun:wei:land",
+                "shangdang:wei:land",
+                "hedong:xihe:land@1-2"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 244,
+              "cargo": {
+                "gold": 0,
+                "grain": 1751,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 97,
+              "owner": "wei",
+              "officers": [
+                377
+              ],
+              "state": "outbound",
+              "city": "xiapi",
+              "source": "guangling",
+              "target": "nanxiang",
+              "roads": [
+                "guangling:xiapi:land",
+                "qiao:xiapi:land",
+                "chenliu:qiao:land",
+                "chenliu:yingchuan:land",
+                "yingchuan:nanyang:land",
+                "nanyang:nanxiang:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 230,
+              "cargo": {
+                "gold": 0,
+                "grain": 10175,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            }
+          ]
+        },
+        {
+          "march": [
+            {
+              "unit_kind": "march",
+              "unit_id": 159,
+              "owner": "liu_zhang",
+              "officers": [
+                "clerk-000099"
+              ],
+              "state": "outbound",
+              "city": "jiameng",
+              "source": "fuxian",
+              "target": "xincheng",
+              "roads": [
+                "guanghan:zitong:land@1-2",
+                "hanzhong:zitong:land@1-2",
+                "hanzhong:zitong:land@0-1",
+                "hanzhong:xincheng:river"
+              ],
+              "work": 9016000,
+              "clock": 720,
+              "bag": 0,
+              "cargo": null,
+              "required_missing_days": 20,
+              "losses": 1832,
+              "consumed": 15631
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 171,
+              "owner": "liu_zhang",
+              "officers": [
+                230,
+                240,
+                927
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "zitong",
+              "target": "wuling",
+              "roads": [
+                "guanghan:zitong:land@1-2",
+                "fuxian:bajun:river",
+                "bajun:fuling:river",
+                "fuling:badong:river",
+                "badong:yidu:river",
+                "wuling:yidu:land"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 521,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 5081
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 173,
+              "owner": "wei",
+              "officers": [
+                146
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "jiangxia",
+              "target": "changsha",
+              "roads": [
+                "jiangxia:changsha:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 356,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 270
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 174,
+              "owner": "liu_zhang",
+              "officers": [
+                813,
+                868
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "hanzhong",
+              "target": "fufeng",
+              "roads": [
+                "fufeng:hanzhong:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 30381,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 6060
+            },
+            {
+              "unit_kind": "march",
+              "unit_id": 175,
+              "owner": "wei",
+              "officers": [
+                636,
+                861
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "nanxiang",
+              "target": "fufeng",
+              "roads": [
+                "nanyang:nanxiang:land",
+                "henan:nanyang:land",
+                "henan:hongnong:land",
+                "hongnong:jingzhao:land",
+                "fufeng:jingzhao:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 1010,
+              "cargo": null,
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 5050
+            }
+          ],
+          "convoy": [
+            {
+              "unit_kind": "convoy",
+              "unit_id": 68,
+              "owner": "liu_zhang",
+              "officers": [
+                74
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "xinggu",
+              "target": "guanghan",
+              "roads": [
+                "jianning:xinggu:land",
+                "jianning:zhuti:land",
+                "nanguang:zhuti:land",
+                "qianwei:nanguang:river",
+                "shujun:qianwei:river",
+                "guanghan:shujun:land"
+              ],
+              "work": 45080000,
+              "clock": 720,
+              "bag": 81,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 204
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 79,
+              "owner": "wei",
+              "officers": [
+                1036
+              ],
+              "state": "returning",
+              "city": "yan",
+              "source": "liaodong",
+              "target": "donglai",
+              "roads": [
+                "liaodong:liaoxi:land@0-2",
+                "liaoxi:yuyang:land",
+                "shanggu:yuyang:land@1-2",
+                "yan:bohai:land",
+                "bohai:pingyuan:land",
+                "pingyuan:jinan:river",
+                "jinan:qi:land",
+                "beihai:qi:land",
+                "beihai:donglai:land"
+              ],
+              "work": 19320000,
+              "clock": 720,
+              "bag": 129,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 75
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 88,
+              "owner": "wei",
+              "officers": [
+                720
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "changsha",
+              "target": "nanyang",
+              "roads": [
+                "jiangxia:changsha:river",
+                "jiangxia:yiyang:land",
+                "nanyang:yiyang:land"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 33,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 46
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 89,
+              "owner": "wei",
+              "officers": [
+                714
+              ],
+              "state": "returning",
+              "city": null,
+              "source": "xihe",
+              "target": "beihai",
+              "roads": [
+                "hedong:xihe:land@1-2",
+                "shangdang:wei:land",
+                "dongjun:wei:land",
+                "dongjun:dongping:land",
+                "qi:shanyang:land@0-1",
+                "beihai:qi:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 105,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 26
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 92,
+              "owner": "wei",
+              "officers": [
+                1062
+              ],
+              "state": "returning",
+              "city": "xuantu",
+              "source": "liaodong",
+              "target": "guonei",
+              "roads": [
+                "liaodong:xuantu:land",
+                "xuantu:guonei:land"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 120,
+              "cargo": {
+                "gold": 0,
+                "grain": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 30
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 96,
+              "owner": "wei",
+              "officers": [
+                305
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "taiyuan",
+              "target": "anding",
+              "roads": [
+                "taiyuan:xihe:land",
+                "anding:xihe:land"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 278,
+              "cargo": {
+                "grain": 5512,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 120
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 97,
+              "owner": "wei",
+              "officers": [
+                404
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "lujiang",
+              "target": "xinping",
+              "roads": [
+                "lujiang:runan:land",
+                "runan:yingchuan:land@0-1",
+                "chenliu:henei:land",
+                "henan:henei:land",
+                "henan:hongnong:land",
+                "hongnong:jingzhao:land",
+                "fufeng:jingzhao:land",
+                "fufeng:xinping:land"
+              ],
+              "work": 25760000,
+              "clock": 720,
+              "bag": 211,
+              "cargo": {
+                "grain": 1044,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 100
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 101,
+              "owner": "liu_zhang",
+              "officers": [
+                612
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "shujun",
+              "target": "hanzhong",
+              "roads": [
+                "guanghan:shujun:land",
+                "guanghan:zitong:land@0-1",
+                "guanghan:zitong:land@1-2",
+                "hanzhong:zitong:land@1-2",
+                "hanzhong:zitong:land@0-1"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 20094,
+              "cargo": {
+                "gold": 1400,
+                "grain": 18122,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 5959
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 102,
+              "owner": "wei",
+              "officers": [
+                286
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "nanxiang",
+              "target": "liaodong",
+              "roads": [
+                "nanyang:nanxiang:land",
+                "henan:nanyang:land",
+                "henan:henei:land",
+                "henei:wei:river",
+                "changshan:wei:land",
+                "changshan:zhongshan:land",
+                "fanyang:zhongshan:land",
+                "fanyang:yan:land",
+                "shanggu:yuyang:land@1-2",
+                "liaoxi:yuyang:land",
+                "liaodong:liaoxi:land@0-2"
+              ],
+              "work": 12880000,
+              "clock": 720,
+              "bag": 441,
+              "cargo": {
+                "grain": 3265,
+                "gold": 0,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 49
+            },
+            {
+              "unit_kind": "convoy",
+              "unit_id": 103,
+              "owner": "wei",
+              "officers": [
+                119
+              ],
+              "state": "outbound",
+              "city": null,
+              "source": "xiangyang",
+              "target": "liaodong",
+              "roads": [
+                "nanyang:xiangyang:land",
+                "henan:nanyang:land",
+                "henan:henei:land",
+                "henei:wei:river",
+                "changshan:wei:land",
+                "changshan:zhongshan:land",
+                "fanyang:zhongshan:land",
+                "fanyang:yan:land",
+                "shanggu:yuyang:land@1-2",
+                "liaoxi:yuyang:land",
+                "liaodong:liaoxi:land@0-2"
+              ],
+              "work": 6440000,
+              "clock": 720,
+              "bag": 485,
+              "cargo": {
+                "gold": 0,
+                "grain": 3404,
+                "reserves": 0,
+                "treasure": 0
+              },
+              "required_missing_days": 0,
+              "losses": 0,
+              "consumed": 25
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "anchors": {
+    "N2-on": {
+      "commit": 65,
+      "tick": 644,
+      "sequence": 86005,
+      "ration_order": 111,
+      "legacy_anchor": 86004,
+      "unit": 178,
+      "source": "jingzhao",
+      "target": "hanzhong",
+      "path": [
+        "jingzhao",
+        "fufeng",
+        "hanzhong"
+      ],
+      "owner": "wei",
+      "actors": [
+        214
+      ],
+      "city": "fufeng",
+      "next_legal_supply_node": "hanzhong",
+      "current_position": 1932000,
+      "moved": 644000,
+      "before_refill": 0,
+      "after_refill": 6969,
+      "after_meal": 6666,
+      "credit": 2500000,
+      "due": 303,
+      "paid": 303,
+      "missing": 0,
+      "losses": 0,
+      "units": 10100,
+      "denominator": 5000000,
+      "base": 3450000,
+      "projected": 3450000,
+      "projection_reason": "current_conditions",
+      "mandatory": 3450000,
+      "quoted": 3450000,
+      "enough": true,
+      "weighted_shortfall": 0,
+      "whole_grain_shortfall": 0,
+      "hold_no_price_observation": false,
+      "road_order": false,
+      "retreat_requested": false,
+      "refill": {
+        "requested_refill": 6969,
+        "own_reserved_grain": 0,
+        "other_reserved_grain": 0,
+        "city_essential_rations": 0,
+        "actual_allowed_refill": 6969,
+        "warehouse_before": 7049,
+        "warehouse_after": 80,
+        "actual_received_grain": 6969
+      }
+    },
+    "N3-on": {
+      "commit": 65,
+      "tick": 645,
+      "sequence": 89700,
+      "ration_order": 179,
+      "legacy_anchor": 89699,
+      "unit": 159,
+      "source": "fuxian",
+      "target": "xincheng",
+      "path": [
+        "fuxian",
+        "zitong",
+        "jiameng",
+        "hanzhong",
+        "xincheng"
+      ],
+      "owner": "liu_zhang",
+      "actors": [
+        "clerk-000099"
+      ],
+      "city": "jiameng",
+      "next_legal_supply_node": "hanzhong",
+      "current_position": 9016000,
+      "moved": 0,
+      "before_refill": 0,
+      "after_refill": 4251,
+      "after_meal": 4049,
+      "credit": 0,
+      "due": 202,
+      "paid": 202,
+      "missing": 0,
+      "losses": 0,
+      "units": 10100,
+      "denominator": 5000000,
+      "base": 2250000,
+      "projected": 2250000,
+      "projection_reason": "current_conditions",
+      "mandatory": 2250000,
+      "quoted": 2250000,
+      "enough": false,
+      "weighted_shortfall": 1470000000,
+      "whole_grain_shortfall": 294,
+      "hold_no_price_observation": false,
+      "road_order": false,
+      "retreat_requested": false,
+      "refill": {
+        "requested_refill": 4545,
+        "own_reserved_grain": 0,
+        "other_reserved_grain": 0,
+        "city_essential_rations": 0,
+        "actual_allowed_refill": 4251,
+        "warehouse_before": 4251,
+        "warehouse_after": 0,
+        "actual_received_grain": 4251
+      }
+    }
+  },
+  "N1_mode_equivalence": {
+    "seed": 2026,
+    "matched": [
+      {
+        "arm": "off",
+        "commands": 72,
+        "relevant_records": 75951,
+        "n1_terminal_route_episodes": [],
+        "n2_terminal_route_episodes": [
+          "wei:march:254"
+        ]
+      },
+      {
+        "arm": "on",
+        "commands": 72,
+        "relevant_records": 73703,
+        "n1_terminal_route_episodes": [],
+        "n2_terminal_route_episodes": []
+      }
+    ],
+    "independent_seed": false,
+    "reproduced": false,
+    "modes": [
+      "safety",
+      "full"
+    ],
+    "excluded_mode_metadata": [
+      "route_safety_mode",
+      "route_safety"
+    ],
+    "excluded_record_columns": [
+      "sequence",
+      "mode"
+    ],
+    "matching": "all RNG and clocks, normalized save boundaries, selected exact ordered business ledgers"
+  }
+}

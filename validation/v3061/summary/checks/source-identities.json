@@ -1,0 +1,38 @@
+{
+  "base": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+  "source_head": "d26052140abf04104cfaa9f8a5c2230751fa3d90",
+  "original_archive": "9b50bc8f4593481128293afdf250884710207d93",
+  "protocol_archive_sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+  "original_run": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+  "original_freeze": "8b51709d5285bb6117d7b919d25a7051179012d5",
+  "main_observed_before_work": "f1ac8436ddd9048a53caa92c88c5188bc06363a1",
+  "merge_base_observed_before_work": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "git_objects": {
+    "3e57aa98dab33c849c4f3eeb796e055bf0e527e9": {
+      "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+      "game": "8c720350460de34d75c921cdf8803f21210cb7c9"
+    },
+    "d26052140abf04104cfaa9f8a5c2230751fa3d90": {
+      "source": "70de67d975ca640e777e6589e59d07b9f641f2a1",
+      "game": "3ac255289d63cef2fe430cb093401959efac0813"
+    }
+  },
+  "validated_diff": [
+    "A\tdocs/return-preview-causal-v3061/README.md",
+    "A\tdocs/return-preview-causal-v3061/request-validation.json",
+    "M\tgame/app.js",
+    "M\tsource/remake/march_preview.py",
+    "A\ttests/fixtures/v3061-chibi-boundary-42.save.json.gz",
+    "M\ttests/test_remake_army_ration_budget.py"
+  ],
+  "input_file_sha256": {
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/assets/map-presentation.json": "242e4349f6952057d242219a48b3b0447266c30194e8043c3b28c24223c5b6ca",
+    ".github/workflows/web-checks.yml": "3a64045124808ea0591afbb8d3da2b47f2546fcf5e1724159bc29a4896111b39",
+    "game/assets/portraits/index.json": "7a500dd08727a64b216993499744d679c94f90c1796d891174ea5413d3ba72e4",
+    "docs/return-preview-causal-v3061/request-validation.json": "88f21766a5b97d58a53ca684d92ac6ef93a304177f67b2c2e0e764f6b9271d05",
+    "tests/fixtures/v3061-chibi-boundary-42.save.json.gz": "37722174d832d9adfee97504f2b3ab5c2d50a2361a8747abd23799ebdcf3cc8e"
+  },
+  "debug_worktree_policy": "only isolated development and archive branches",
+  "expected_default_rule_306": false
+}

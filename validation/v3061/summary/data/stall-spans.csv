@@ -1,0 +1,7 @@
+arm,unit,owner,actors,source,target,path,at,first_tick,last_tick,first_sequence,observed_days,counted_days,first_hunger_tick,missing,losses,priced_insufficient_days,priced_sufficient_days,absent_price_days,terminal_open
+N3-off,32,wei,"[76,1034]",beihai,hefei,"[""beihai"",""dongguan"",""langya"",""donghai"",""xiapi"",""jiujiang"",""hefei""]",donghai,42,50,6030,9,5,,0,0,0,0,9,False
+N3-off,151,liu_zhang,"[""clerk-000241""]",qianwei,hanzhong,"[""qianwei"",""shujun"",""guanghan"",""fuxian"",""zitong"",""jiameng"",""hanzhong""]",jiameng,491,540,66484,50,46,493,6494,3330,0,0,50,False
+N3-on,32,wei,"[76,1034]",beihai,hefei,"[""beihai"",""dongguan"",""langya"",""donghai"",""xiapi"",""jiujiang"",""hefei""]",donghai,42,50,6033,9,5,,0,0,0,0,9,False
+N3-on,159,liu_zhang,"[""clerk-000099""]",fuxian,xincheng,"[""fuxian"",""zitong"",""jiameng"",""hanzhong"",""xincheng""]",jiameng,645,720,89700,76,72,688,3450,1832,76,0,0,True
+N3-on,161,liu_zhang,"[""clerk-000242""]",shujun,xincheng,"[""shujun"",""guanghan"",""fuxian"",""zitong"",""jiameng"",""hanzhong"",""xincheng""]",jiameng,654,670,90958,17,13,654,3183,1580,10,0,7,False
+N3-on,160,liu_zhang,"[""clerk-000241""]",qianwei,xincheng,"[""qianwei"",""shujun"",""guanghan"",""fuxian"",""zitong"",""jiameng"",""hanzhong"",""xincheng""]",jiameng,660,670,91246,11,7,660,2121,1054,10,0,1,False
