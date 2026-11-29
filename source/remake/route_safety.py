@@ -1,6 +1,7 @@
 """Versioned road stops for physical convoy and march relief."""
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from functools import cached_property
 
 from . import army_relief, command_books, historical_campaigns, logistics, logistics_strategy
 from . import logistics_rules as rules, march_supply, transport_capacity, transport_emergency as emergency
@@ -15,8 +16,10 @@ MODE = 'route_safety_mode'
 POOL = 'route_safety'
 LEGACY_VERSION = 305
 CUSTODY_VERSION = 3051
-VERSION = 3052
-CUSTODY_VERSIONS = (CUSTODY_VERSION, VERSION)
+COST_VERSION = 3052
+VERSION = 3053
+COST_VERSIONS = (COST_VERSION, VERSION)
+CUSTODY_VERSIONS = (CUSTODY_VERSION, *COST_VERSIONS)
 VERSIONS = (LEGACY_VERSION, *CUSTODY_VERSIONS)
 MODES = ('off', 'safety', 'full')
 ORDER = 'dispatch_road_relief'
@@ -884,6 +887,45 @@ def _funded_home(game,state,row,closest,feasible,checked):
     return closest
 
 
+class _SafetyReview(emergency.Review):
+    @cached_property
+    def land_neighbors(self):
+        # Geometry lasts for this review phase. Ownership, access, city
+        # capacity and transport funding are evaluated on the live state.
+        neighbors=defaultdict(set)
+        for road in self.game._known_routes(self.state):
+            origin,destination=road['from'],road['to']
+            if road['mode']=='land' and origin in self.state.cities and destination in self.state.cities:
+                neighbors[origin].add(destination)
+                neighbors[destination].add(origin)
+        return neighbors
+
+
+def _rear_refuge(game,state,row,closest,feasible,review):
+    if (closest.quote.risk or row['delivery_done'] or not row['cargo']['grain']
+            or closest.budget.total<=emergency.book(row)['remaining']):
+        return closest
+    lead=closest.quote.route['routes']
+    horizon=closest.quote.days+emergency.REVIEW_DAYS
+    options=[option for option in feasible if option.target!=closest.target and not option.quote.risk
+             and option.quote.days<=horizon and option.quote.route['routes'][:len(lead)]==lead]
+    if not options:
+        return closest
+    owner=row['owner']
+    neighbors=review.land_neighbors
+    pressure={}
+    for city in {option.target for option in options}|{closest.target}:
+        pressure[city]=sum(1 for node in neighbors.get(city,())
+            if (neighbor:=state.cities[node].owner) not in ('neutral',owner)
+            and not historical_campaigns.allied(state,owner,neighbor))
+    threats=_return_threats(state,owner)
+    return next((option for option in sorted(options,
+                   key=lambda x:(pressure[x.target],emergency.option_rank(x)))
+                 if pressure[option.target]<pressure[closest.target]
+                 and not _return_threatened(state,option,threats)
+                 and not winter_travel.seasonal_forecast(game,state,option.quote.route)['reaches']),closest)
+
+
 def _custody_options(game,state,row,review,here,checked,*,costed=False):
     """Keep an undelivered load in the original supply area if its own escort can return."""
     home=state.cities[row['source']]
@@ -946,7 +988,7 @@ def _escape(game,state,row,review=None,*,automatic=False,checked=None):
         if checked is not None:
             checked['escape_rejected']='not_at_node' if here is None else 'not_stranded'
         return None,None
-    review=review or emergency.Review(game,state)
+    review=review or _SafetyReview(game,state)
     city=state.cities[here]
     blocker=logistics._receiving_blocker(game,state,row,city,returning=True) if city.owner==row['owner'] else 'wrong_owner'
     if checked is not None:
@@ -954,7 +996,7 @@ def _escape(game,state,row,review=None,*,automatic=False,checked=None):
     if blocker is None:
         if automatic and state.extension[FIELD] in CUSTODY_VERSIONS:
             options=_custody_options(game,state,row,review,here,checked,
-                                     costed=state.extension[FIELD]==VERSION)
+                                     costed=state.extension[FIELD] in COST_VERSIONS)
             if options:
                 return here,min(options,key=emergency.option_rank)
         return here,None
@@ -973,9 +1015,15 @@ def _escape(game,state,row,review=None,*,automatic=False,checked=None):
         if checked is not None:
             checked['escape_rejected']='no_funded_quote' if options else 'no_legal_receiving_quote'
         return None,None
-    selected=min(feasible,key=emergency.option_rank)
-    if automatic and state.extension[FIELD]==VERSION:
-        selected=_funded_home(game,state,row,selected,feasible,checked)
+    closest=min(feasible,key=emergency.option_rank)
+    selected=closest
+    version=state.extension[FIELD]
+    if automatic and version in COST_VERSIONS:
+        selected=_funded_home(game,state,row,closest,feasible,checked)
+        if version==VERSION and selected is closest:
+            selected=_rear_refuge(game,state,row,closest,feasible,review)
+            if checked is not None and selected is not closest:
+                checked['rear_refuge_from']=closest.target
     return here,selected
 
 
@@ -1022,7 +1070,7 @@ def _resolve_exit(game,state,row,review=None,*,automatic):
             reason=('no_funded_safe_exit' if here is None else 'receive_at_owned_node' if option is None else
                     'preserve_undelivered_cargo' if checked['local_receive']=='legal' else
                     'funded_home_on_exit' if checked['home_preference']=='funded_home_on_exit' else
-                    'funded_accessible_refuge'))
+                    'funded_rear_refuge' if 'rear_refuge_from' in checked else 'funded_accessible_refuge'))
     return executed
 
 
@@ -1031,7 +1079,7 @@ def review_returns(game,state):
     for row in list(_convoys(state)):
         if not _eligible_target('convoy',row) or not emergency.book(row)['waiting']:
             continue
-        review=review or emergency.Review(game,state)
+        review=review or _SafetyReview(game,state)
         _resolve_exit(game,state,row,review,automatic=True)
 
 

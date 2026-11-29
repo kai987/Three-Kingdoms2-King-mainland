@@ -542,7 +542,7 @@ const roadSafetyReasons={
  return_unavailable:['目前沒有合法返程','現在は合法な帰路がありません'],
  protected_return_or_capacity:['必須保留回程口糧或接收容量不足','帰還用兵糧の確保が必要、または積載上限']
 };
-const roadSafetyVersions={305:"V3.0.5",3051:"V3.0.5.1",3052:"V3.0.5.2"};
+const roadSafetyVersions={305:"V3.0.5",3051:"V3.0.5.1",3052:"V3.0.5.2",3053:"V3.0.5.3"};
 function roadSafetyPanel(){
  const ledger=view.catalog.route_safety;
  if(!ledger)return '';
@@ -747,7 +747,7 @@ function selectFaction(){
        ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},
           ...(campaignForecast?{weather_forecast_version:231}:{})}:
           campaignWinter?{weather_rules_version:221}:{}),
-       ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3052,route_safety_mode:campaignRoadSafety}:{}),
+       ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3053,route_safety_mode:campaignRoadSafety}:{}),
        ...(campaignEmergency?{transport_emergency_rules_version:222}:{}),
        ...(campaignRegional?{regional_market_rules_version:301}:{}),
        ...(campaignTransportCapacity?{transport_capacity_rules_version:303}:{}),

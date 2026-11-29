@@ -1,10 +1,16 @@
 """Road relief assertions against real 208-10 roads and the saved engine."""
+from contextlib import ExitStack
+import gzip
+from hashlib import sha256
+import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 from remake import command_books, grain_units, logistics, logistics_strategy, march_supply, route_safety, winter_travel
 from remake import civil_staff, city_development, domestic, facilities, treasures, transport_emergency as emergency
-from remake.campaign import Campaign, Catalog
+from remake import transport_capacity, war_recovery
+from remake.campaign import Campaign, Catalog, digest
 from remake.errors import GameError
 
 
@@ -131,6 +137,85 @@ class RoadSafetyTests(unittest.TestCase):
                 self.assertEqual(game.to_dict(),clone.to_dict())
                 self.assertEqual(clone.state.extension[route_safety.FIELD],version)
 
+    def test_archived_safe_receipt_boundaries_through_real_observer_commands(self):
+        fixtures=ROOT/'tests/fixtures/route-safety-v3053'
+        index=json.loads((fixtures/'index.json').read_bytes())
+        for name,case in index.items():
+            with self.subTest(case=name), ExitStack() as stack:
+                flags=dict(army=True,recovery=True)
+                if case['strategy']==212:
+                    flags['candidate']=dict(occupation=True,after_six=60,no_source=55)
+                    stack.enter_context(patch.object(war_recovery,'LATER',60))
+                    stack.enter_context(patch.object(war_recovery,'UNFUNDED',55))
+                stack.enter_context(logistics_strategy.experiment(4,**flags))
+                fixture=fixtures/(name+'.json.gz')
+                self.assertEqual(sha256(fixture.read_bytes()).hexdigest(),case['input_sha256'])
+                with gzip.open(fixture,'rt',encoding='utf-8') as stream:
+                    envelope=json.load(stream)
+                scenario=Catalog(ROOT/'game/data/campaigns'/(case['scenario']+'.json'))
+
+                def loaded():
+                    game=Headless(scenario,record_journal=False)
+                    game.load_save(envelope,0)
+                    return game
+
+                old=loaded()
+                self.assertEqual(old.state.extension[route_safety.FIELD],3052)
+                legacy_decisions=[]
+                with logistics_strategy.observing(lambda kind,row: legacy_decisions.append(row)
+                                                 if kind=='road_safety_decision' else None):
+                    for expected in case['legacy_commands']:
+                        old.command('observe_turn',{},old.revision)
+                        doc=old.to_dict()
+                        self.assertEqual(dict(action='observe_turn',turn=doc['turn'],
+                                             state=digest(doc),rng=doc['rng']),expected)
+                legacy=next(d for d in legacy_decisions if d['unit_id']==case['id'] and d['tick']==case['tick'])
+                self.assertEqual((legacy['action'],legacy['receiving_city']),
+                                 (case['legacy_action'],case['legacy_city']))
+
+                candidate=loaded()
+                # The fixture is a lawful committed test boundary. Select a
+                # different experiment in an empty safety pool explicitly.
+                self.assertEqual(candidate.state.extension[route_safety.POOL],
+                                 dict(next_id=1,episodes={},missions={},history=[]))
+                candidate.state.extension[route_safety.FIELD]=route_safety.VERSION
+                candidate.validate(candidate.state)
+                decisions=[]
+                receipts=[]
+                def collect(kind,row):
+                    if kind=='road_safety_decision':
+                        decisions.append(row)
+                def terminal(kind,row):
+                    if kind=='terminal':
+                        receipts.append(row)
+                with logistics_strategy.observing(collect), transport_capacity.observing(terminal):
+                    candidate.command('observe_turn',{},candidate.revision)
+                chosen=next(d for d in decisions if d['unit_id']==case['id'] and d['tick']==case['tick'])
+                self.assertTrue(chosen['executed'])
+                self.assertEqual((chosen['action'],chosen['receiving_city']),
+                                 (case['expected_action'],case['expected_city']))
+                if name=='guangling-211':
+                    self.assertEqual(chosen['reason'],'funded_rear_refuge')
+                    self.assertEqual(chosen['selected']['required'],643)
+
+                clone=Headless(scenario,record_journal=False)
+                clone.load_save(candidate.export_save(compact=True),0)
+                clone.load_save(clone.export_save(compact=False),clone.revision)
+                self.assertEqual(clone.to_dict(),candidate.to_dict())
+                for _ in range(5):
+                    if any(r['id']==case['id'] for r in receipts):
+                        break
+                    with logistics_strategy.observing(collect), transport_capacity.observing(terminal):
+                        candidate.command('observe_turn',{},candidate.revision)
+                    clone.command('observe_turn',{},clone.revision)
+                    self.assertEqual(clone.to_dict(),candidate.to_dict())
+                actual=[r for r in receipts if r['id']==case['id']]
+                self.assertEqual(len(actual),1,actual)
+                self.assertEqual((actual[0]['city'],actual[0]['end_tick'],actual[0]['received_officers']),
+                                 (case['expected_city'],case['receipt_tick'],case['officers']))
+                if name.startswith('guangling'):
+                    self.assertEqual(actual[0]['hunger_losses'],0)
+
     def test_real_road_recovery_and_sender_return(self):
         for kind in ('convoy','march'):
             with self.subTest(kind=kind):
@@ -143,8 +228,11 @@ class RoadSafetyTests(unittest.TestCase):
                 keys=('kind','target','source','road','officer')
                 order={key:offer[key] for key in keys}
                 game.command(route_safety.ORDER,order,game.revision)
+                issued=game.to_dict()
+                revision=game.revision
                 with self.assertRaises(GameError):
-                    game.command(route_safety.ORDER,order,game.revision)
+                    game.command(route_safety.ORDER,order,revision)
+                self.assertEqual((game.to_dict(),game.revision),(issued,revision))
                 self.assertEqual(command_books.remaining(game.state,OWNER),remaining-1)
                 clone=Headless(game.catalog,record_journal=False)
                 clone.load_save(game.export_save(compact=True),0)
