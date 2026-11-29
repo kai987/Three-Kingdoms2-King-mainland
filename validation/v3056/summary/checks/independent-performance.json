@@ -1,0 +1,19 @@
+{
+  "pid": 12792,
+  "argv": [
+    "tools/economy-balance/v3056_verify.py",
+    "<archive-checkout>/validation",
+    "docs/transport-safety-v3056/plan.json",
+    "build/v3056",
+    "build/v3056/independent-proof.json"
+  ],
+  "started_utc": "2026-11-29T14:11:55.184679+00:00",
+  "ended_utc": "2026-11-29T14:11:57.080488+00:00",
+  "cpu_seconds": 1.832044,
+  "wall_seconds": 1.895825000014156,
+  "peak_rss_bytes": 214335488,
+  "scope": "Independent file digests, parse, full reconciliation and proof serialization through output close. Interpreter imports and this measurement write are excluded.",
+  "plan_sha256": "3738ca591dc6cdc451f4af0abae666d94e37f49cc100547f6d7236ccd5b21bc4",
+  "oracle_sha256": "2088c7a3423f541a5fe8f712d54a15cd36e3bd36573e9e0aac230ab350416df7",
+  "python_executable": "python3.13 -B"
+}

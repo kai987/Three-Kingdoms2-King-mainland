@@ -1,0 +1,115 @@
+{
+  "clean": {
+    "result": [
+      {
+        "kind": "issued_command",
+        "action": "observe_turn",
+        "payload": {},
+        "revision": 1,
+        "sequence": 1,
+        "commit": 1
+      },
+      {
+        "kind": "military_request_opened",
+        "episode": "17:1",
+        "army": 17,
+        "owner": "wei",
+        "tick": 100,
+        "required": 20,
+        "deadline": 112,
+        "sequence": 2,
+        "commit": 1
+      },
+      {
+        "kind": "military_request_closed",
+        "episode": "17:1",
+        "army": 17,
+        "owner": "wei",
+        "tick": 100,
+        "status": "cancelled_no_longer_needed",
+        "unmet": 20,
+        "sequence": 3,
+        "commit": 1
+      },
+      {
+        "kind": "committed_command",
+        "command": "observe_turn",
+        "seq": 1,
+        "postings": 0,
+        "from_turn": 10,
+        "turn": 11,
+        "phase": "city",
+        "convoys": [],
+        "marches": [],
+        "sequence": 4,
+        "commit": 1
+      },
+      {
+        "kind": "command_assets",
+        "turn": 11,
+        "units": [],
+        "cooldown": {},
+        "sequence": 5,
+        "commit": 1
+      }
+    ]
+  },
+  "failed_then_reused": {
+    "after_rejection": {
+      "error": "fixture rejection after open",
+      "same_world": true,
+      "revision": 1,
+      "committed_events": 0,
+      "pending_clear": true,
+      "serial": {
+        "17": 1
+      },
+      "open": [
+        17
+      ],
+      "sequence": 0
+    },
+    "result": [
+      {
+        "kind": "issued_command",
+        "action": "observe_turn",
+        "payload": {},
+        "revision": 1,
+        "sequence": 1,
+        "commit": 1
+      },
+      {
+        "kind": "military_request_closed",
+        "episode": "17:1",
+        "army": 17,
+        "owner": "wei",
+        "tick": 100,
+        "status": "cancelled_no_longer_needed",
+        "unmet": 20,
+        "sequence": 2,
+        "commit": 1
+      },
+      {
+        "kind": "committed_command",
+        "command": "observe_turn",
+        "seq": 1,
+        "postings": 0,
+        "from_turn": 10,
+        "turn": 11,
+        "phase": "city",
+        "convoys": [],
+        "marches": [],
+        "sequence": 3,
+        "commit": 1
+      },
+      {
+        "kind": "command_assets",
+        "turn": 11,
+        "units": [],
+        "cooldown": {},
+        "sequence": 4,
+        "commit": 1
+      }
+    ]
+  }
+}

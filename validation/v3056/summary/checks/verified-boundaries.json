@@ -1,0 +1,336 @@
+{
+  "B1": {
+    "51": {
+      "observer": {
+        "recorder": {
+          "counts": "6e9982a69fdf1e39a6a141699a576384350e64d9a0e4df6c92cdf063080ac3a8",
+          "ice": "2f6bf851fe6a12ff19a22b083860961d9e266998a68dd290bf2a600b652d369f",
+          "transport": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "markets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "weather_events": "c58894b969f9cff0c8d87198835288e8e477d8dd6c985100d07392afe3da4571",
+          "last_disaster_event": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "flows": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "full_ledger": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "weather_costs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_cargo": "61d358107f4c5d276b199aaf0912833db7a799b62de24a8975cc18dc12777543",
+          "extra_cargo": "19d0b0d4077454bdec0d553cc96ce822959a5707d28de909cd32395eb0b6f645",
+          "incident_cargo": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "checkpoint_cities": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "turn_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "planning_seen": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "focus": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sequence": "11fc94ca4a6559ec9db8683b681ed94c9a468d04f5683a48327fb7ade051306d"
+        },
+        "armies": {
+          "open": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "serial": "faf15ac06ed3c1662aac559104522628acb94af717491cf692675f97fba9d2ee",
+          "fingerprints": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "escorts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "episodes": "844ed2b62a1417846688d17de99c7ed6ebad96b4e9d969ab3f1538d1bb423972",
+          "extra": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "departures": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "cpu_counts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audit": {
+          "channels": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "ordered": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "posting_sequence": "83814af991068656e4e2ccec141e77e37c4c652a0879605e7e0573f3a2be82ad",
+          "command_sequence": "031b4af5197ec30a926f48cf40e11a7dbc470048a21e4003b7a3c07c5dab1baa",
+          "non_accounts": "385583f10401321e0a528993b8a5835f6ea4b1906894fce6d56c811e2e1c3daf",
+          "summary": "918c6058b4d8ed56328274d57b1c01bc5bbc678e12baf046d85430864d1f04e9",
+          "errors": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "writes_seen": "9906658bf6e99b4c0360c78204c6be4c6c87b9fcc2354801c76c253b76343cfc",
+          "writes_verified": "2ffed2d338c5d351d732e11654d8172a53264b23d83afb03deff69b2778fc7e5"
+        }
+      },
+      "stream": {
+        "events": 68321,
+        "logical_sha256": "db35c33d461d3efab6259fa54a56eec6d13182e9cebdff3746a0c06f35a82220",
+        "raw_sha256": "78070524d1318896e0dc86f05184307d9f6b96adf861cd98c5e084f4b5b09fa4",
+        "encoding_only_differences": 0,
+        "active": null
+      },
+      "world": {
+        "action": "observe_turn",
+        "turn": 52,
+        "state": "693256d00fb38c1bcb1cb68b48a6a6863d27ad8b7ef33c0d7b1bf98bea854d00",
+        "rng": {
+          "state": 486754721,
+          "draws": 2578
+        }
+      },
+      "position": {
+        "revision": 52,
+        "turn": 52
+      }
+    },
+    "52": {
+      "observer": {
+        "recorder": {
+          "counts": "d6b17c102f4b5ea2101a90efd494186fed5098eead6eded8caecaff5704030b2",
+          "ice": "450a70017ca263593c9868281669c6c66de60e2e0010f667e5c3dc4b43056ffd",
+          "transport": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "markets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "weather_events": "476937965e85a76035b91020ec860436b437c164e586737a240193e59d93ad29",
+          "last_disaster_event": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "flows": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "full_ledger": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "weather_costs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_cargo": "55f936598b85a54ff3be8c8c2247146b4a2ac4f34cfc26632b863b158e521205",
+          "extra_cargo": "59a6d3288187dfcd54bb45d3ab2d4f073617978a981f2e5e07f6d4cfee470114",
+          "incident_cargo": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "checkpoint_cities": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "turn_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "planning_seen": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "focus": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sequence": "97bd3243d76769f554b1b0c78317cacc32e184f345b7e1b94e55ba019b2700a5"
+        },
+        "armies": {
+          "open": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "serial": "7c6d7ee643268f286787b717ed3cf2e4688eb783910c7e88104618e516c2b144",
+          "fingerprints": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "escorts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "episodes": "79aeee9c9dfda8c3e7be1d8b491d86bfc1f6dbd98b965f686cdc7e268e6b27b7",
+          "extra": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "departures": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "cpu_counts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audit": {
+          "channels": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "ordered": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "posting_sequence": "42180dbefcb1d6ea38f596a76f0612f5d355cfe84778c3e8e9032196a4d8e274",
+          "command_sequence": "41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d",
+          "non_accounts": "9f3e35736909de5732ccb34d317c2d96b6343fff3944cbfd2ffbe0f4e983b8cb",
+          "summary": "51b64af6d10c16aa6f5e0d4b9a94b4b8b9c5885d2d4acd905434e41609b1fdb5",
+          "errors": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "writes_seen": "ba2aaee25a0ac3b46bdb5831da860ebfd0ea0b3850652edb445411495d46c8c0",
+          "writes_verified": "3ed200453b6420602854bb9432fc9d92a2f898ca935f7630a6b94eb8eda80d6f"
+        }
+      },
+      "stream": {
+        "events": 69524,
+        "logical_sha256": "93dcb9169032717b8db7d6a4700048506dace0eba3dfd33708de93aa5c8d62db",
+        "raw_sha256": "aafd8a2c265033b503a6417c3b4bec60d7d25cdacbde02365b8eb98bbcabef82",
+        "encoding_only_differences": 0,
+        "active": null
+      },
+      "world": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "eba0406c936b7f473a9fd8aa35f5b35758f4667457f09f93768c2f7875841aa4",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "position": {
+        "revision": 53,
+        "turn": 53
+      }
+    },
+    "53": {
+      "observer": {
+        "recorder": {
+          "counts": "c1ed03d32a4862042e2195949678b7e2ada1f7cf03edccf5e472de633848d907",
+          "ice": "2677f68787eae78abdcf8eff5cf021fce016da4dc8dce1f1b9f0c4293579692e",
+          "transport": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "markets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "weather_events": "0bb3cb5077668b1aaf08faea1395ac06a71df9447ba1341bc5a722d0e107eee0",
+          "last_disaster_event": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "flows": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "full_ledger": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "weather_costs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_cargo": "b5fc7d4d2d0cdafe0110d47d8ed6b756974343326c86536645f6fccf41686988",
+          "extra_cargo": "e7d5f7be5195d60646a43ebfa0c38f0451121756e4146f5c2c75deb4e1f63820",
+          "incident_cargo": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "checkpoint_cities": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "turn_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "planning_seen": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "focus": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sequence": "2acf6fb724f5680b9f532122f98c620aee9a59b47605b40b5216a30aa775b1c7"
+        },
+        "armies": {
+          "open": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "serial": "6e24a505c2feb89302ea0cfaf99f3b776b1c5d2776c3164747b45e807d2ad70d",
+          "fingerprints": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "escorts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "episodes": "f5a05021d553a81e81a08694b3d82cfa45e053d6671345a42cf46f3feaf5025a",
+          "extra": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "departures": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "cpu_counts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audit": {
+          "channels": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "ordered": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "posting_sequence": "415649564cf1203b2f41ba4f79a95b57f7af49ec01cf5aee78fb6a70f736b80c",
+          "command_sequence": "2858dcd1057d3eae7f7d5f782167e24b61153c01551450a628cee722509f6529",
+          "non_accounts": "e5d6786a8ac2e9bd153e10fdef9176c313ec67cb1e116039a88aa4dd973a8721",
+          "summary": "4921176442f249e919ccdf34c60dff17d96721fddf6f3aab614ac40c1c0c6438",
+          "errors": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "writes_seen": "407e2aa5404fcd11b1c29ff8a234dfa1a5a8640d345b1dd9376d0b605874a192",
+          "writes_verified": "d2022f65f5d988ccf235a8d95d59d0bbc77712e04d6da6c82bf6b6a02526785a"
+        }
+      },
+      "stream": {
+        "events": 70625,
+        "logical_sha256": "ce50773c69e634301ad068b95482c0b68b7b245014c1edff87cc4afaf2fe68b3",
+        "raw_sha256": "ca6b5ad8b7efb506c59c06729b8d85720c5cd4a5f5e39a9bfefff3b75d4d8c6b",
+        "encoding_only_differences": 0,
+        "active": null
+      },
+      "world": {
+        "action": "observe_turn",
+        "turn": 54,
+        "state": "0332ad2b8de6a93ec1fef4a8323f088b76f02e3fa594ccdd6bad6ac44fbf0b43",
+        "rng": {
+          "state": 1713204744,
+          "draws": 2661
+        }
+      },
+      "position": {
+        "revision": 54,
+        "turn": 54
+      }
+    }
+  },
+  "B2": {
+    "51": {
+      "observer": {
+        "recorder": {
+          "counts": "db89196323d9ce901552502a3badafa420f8f74019b5fc02c577be8c455e9100",
+          "ice": "2f6bf851fe6a12ff19a22b083860961d9e266998a68dd290bf2a600b652d369f",
+          "transport": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "markets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "weather_events": "c58894b969f9cff0c8d87198835288e8e477d8dd6c985100d07392afe3da4571",
+          "last_disaster_event": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "flows": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "full_ledger": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "weather_costs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_cargo": "61d358107f4c5d276b199aaf0912833db7a799b62de24a8975cc18dc12777543",
+          "extra_cargo": "19d0b0d4077454bdec0d553cc96ce822959a5707d28de909cd32395eb0b6f645",
+          "incident_cargo": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "checkpoint_cities": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "turn_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "planning_seen": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "focus": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sequence": "dcfde18d07c19f40e045aaff3102d7292e27d570f63867e8ea062ce782267ab2"
+        },
+        "armies": {
+          "open": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "serial": "faf15ac06ed3c1662aac559104522628acb94af717491cf692675f97fba9d2ee",
+          "fingerprints": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "escorts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "episodes": "844ed2b62a1417846688d17de99c7ed6ebad96b4e9d969ab3f1538d1bb423972",
+          "extra": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "departures": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "cpu_counts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audit": {
+          "channels": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "ordered": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "posting_sequence": "83814af991068656e4e2ccec141e77e37c4c652a0879605e7e0573f3a2be82ad",
+          "command_sequence": "031b4af5197ec30a926f48cf40e11a7dbc470048a21e4003b7a3c07c5dab1baa",
+          "non_accounts": "385583f10401321e0a528993b8a5835f6ea4b1906894fce6d56c811e2e1c3daf",
+          "summary": "918c6058b4d8ed56328274d57b1c01bc5bbc678e12baf046d85430864d1f04e9",
+          "errors": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "writes_seen": "9906658bf6e99b4c0360c78204c6be4c6c87b9fcc2354801c76c253b76343cfc",
+          "writes_verified": "2ffed2d338c5d351d732e11654d8172a53264b23d83afb03deff69b2778fc7e5"
+        }
+      },
+      "stream": {
+        "events": 68765,
+        "logical_sha256": "5780ee520f5d157e7350fa4f4ae974e3a06aa12ef1a3bc797154d617e2812ea9",
+        "raw_sha256": "881bb5db68d00ac0504b14f6a7fa518e703c0b0b7aae54dc0c5aa26ca144409d",
+        "encoding_only_differences": 0,
+        "active": null
+      },
+      "world": {
+        "action": "observe_turn",
+        "turn": 52,
+        "state": "c49411e4f36c693e164e0ead79a1a59fe8384a6f854896aa7d72225890ac0de0",
+        "rng": {
+          "state": 486754721,
+          "draws": 2578
+        }
+      },
+      "position": {
+        "revision": 52,
+        "turn": 52
+      }
+    },
+    "52": {
+      "observer": {
+        "recorder": {
+          "counts": "26a5cb18bf671e6c5bf9dbd54cf6861a2e2728c963911b234d328da3255c5d39",
+          "ice": "450a70017ca263593c9868281669c6c66de60e2e0010f667e5c3dc4b43056ffd",
+          "transport": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "markets": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "weather_events": "476937965e85a76035b91020ec860436b437c164e586737a240193e59d93ad29",
+          "last_disaster_event": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "flows": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+          "full_ledger": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "weather_costs": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_cargo": "55f936598b85a54ff3be8c8c2247146b4a2ac4f34cfc26632b863b158e521205",
+          "extra_cargo": "59a6d3288187dfcd54bb45d3ab2d4f073617978a981f2e5e07f6d4cfee470114",
+          "incident_cargo": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "checkpoint_cities": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "turn_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "planning_seen": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "focus": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "sequence": "26a38e159258585c760a51e0d5991fc6695e136b20e78f1dbe05cd5d492da379"
+        },
+        "armies": {
+          "open": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "serial": "7c6d7ee643268f286787b717ed3cf2e4688eb783910c7e88104618e516c2b144",
+          "fingerprints": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "proposed": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "escorts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "episodes": "79aeee9c9dfda8c3e7be1d8b491d86bfc1f6dbd98b965f686cdc7e268e6b27b7",
+          "extra": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "departures": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "cpu_counts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "actual_shortages": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "audit": {
+          "channels": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "ordered": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+          "posting_sequence": "42180dbefcb1d6ea38f596a76f0612f5d355cfe84778c3e8e9032196a4d8e274",
+          "command_sequence": "41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d",
+          "non_accounts": "9f3e35736909de5732ccb34d317c2d96b6343fff3944cbfd2ffbe0f4e983b8cb",
+          "summary": "51b64af6d10c16aa6f5e0d4b9a94b4b8b9c5885d2d4acd905434e41609b1fdb5",
+          "errors": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "writes_seen": "ba2aaee25a0ac3b46bdb5831da860ebfd0ea0b3850652edb445411495d46c8c0",
+          "writes_verified": "3ed200453b6420602854bb9432fc9d92a2f898ca935f7630a6b94eb8eda80d6f"
+        }
+      },
+      "stream": {
+        "events": 69975,
+        "logical_sha256": "05caf3da1e01d0d6d989c4c522e523702436f64a04a600c7d1356e3255fe0ef8",
+        "raw_sha256": "1663f34a92c700461011cd4a1f0917af5bf64a70426c5a578571b9232601ceab",
+        "encoding_only_differences": 0,
+        "active": null
+      },
+      "world": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "position": {
+        "revision": 53,
+        "turn": 53
+      }
+    }
+  }
+}

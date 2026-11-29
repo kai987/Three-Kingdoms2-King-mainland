@@ -1,0 +1,350 @@
+{
+  "frozen_commit": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+  "final_developer_head": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "new_experiments": 0,
+  "new_economy_runs": 0,
+  "fixture_control_failures_before_freeze": [
+    {
+      "stage": "old_fixture_setup",
+      "reason": "Missing logistics fixture store at completed_command. No acceptance result."
+    },
+    {
+      "stage": "test_import_setup",
+      "reason": "Module initialization order. No campaign was started."
+    },
+    {
+      "stage": "test_weather_fixture",
+      "reason": "Fixture omitted delay. No campaign was started."
+    }
+  ],
+  "attempts": [
+    {
+      "case": "B1-reference",
+      "arm": "B1",
+      "prefix_1_to_51": 51,
+      "purpose": "ordinary",
+      "requested_end": 53,
+      "attempted": 53,
+      "internal_candidate_advances": 53,
+      "game_commits": 53,
+      "verified_commands": 53,
+      "exit_code": 0,
+      "completed_attempt": true,
+      "measurement": {
+        "pid": 10624,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B1-reference",
+          "--case",
+          "B1-reference"
+        ],
+        "started_utc": "2026-11-29T14:08:03.557491+00:00",
+        "ended_utc": "2026-11-29T14:08:49.712012+00:00",
+        "cpu_seconds": 42.583960999999995,
+        "wall_seconds": 46.15426724986173,
+        "peak_rss_bytes": 306003968,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 0,
+      "receipt": "attempts/B1-reference/sealed.json"
+    },
+    {
+      "case": "B1-off",
+      "arm": "B1",
+      "prefix_1_to_51": 51,
+      "purpose": "ordinary",
+      "requested_end": 53,
+      "attempted": 53,
+      "internal_candidate_advances": 53,
+      "game_commits": 53,
+      "verified_commands": 53,
+      "exit_code": 0,
+      "completed_attempt": true,
+      "measurement": {
+        "pid": 11284,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B1-off",
+          "--case",
+          "B1-off"
+        ],
+        "started_utc": "2026-11-29T14:08:50.331822+00:00",
+        "ended_utc": "2026-11-29T14:09:31.916079+00:00",
+        "cpu_seconds": 41.148112,
+        "wall_seconds": 41.58405491686426,
+        "peak_rss_bytes": 476266496,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 0,
+      "receipt": "attempts/B1-off/sealed.json"
+    },
+    {
+      "case": "B1-on",
+      "arm": "B1",
+      "prefix_1_to_51": 51,
+      "purpose": "ordinary",
+      "requested_end": 53,
+      "attempted": 53,
+      "internal_candidate_advances": 53,
+      "game_commits": 53,
+      "verified_commands": 53,
+      "exit_code": 0,
+      "completed_attempt": true,
+      "measurement": {
+        "pid": 8854,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B1-on",
+          "--case",
+          "B1-on"
+        ],
+        "started_utc": "2026-11-29T14:07:15.514077+00:00",
+        "ended_utc": "2026-11-29T14:07:54.337129+00:00",
+        "cpu_seconds": 38.155365,
+        "wall_seconds": 38.82280424982309,
+        "peak_rss_bytes": 586416128,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 941,
+      "receipt": "attempts/B1-on/sealed.json"
+    },
+    {
+      "case": "B2-off",
+      "arm": "B2",
+      "prefix_1_to_51": 51,
+      "purpose": "ordinary",
+      "requested_end": 52,
+      "attempted": 52,
+      "internal_candidate_advances": 52,
+      "game_commits": 52,
+      "verified_commands": 52,
+      "exit_code": 0,
+      "completed_attempt": true,
+      "measurement": {
+        "pid": 8852,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B2-off",
+          "--case",
+          "B2-off"
+        ],
+        "started_utc": "2026-11-29T14:07:15.633633+00:00",
+        "ended_utc": "2026-11-29T14:07:55.324289+00:00",
+        "cpu_seconds": 39.077575,
+        "wall_seconds": 39.69040016597137,
+        "peak_rss_bytes": 586285056,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 0,
+      "receipt": "attempts/B2-off/sealed.json"
+    },
+    {
+      "case": "B2-on",
+      "arm": "B2",
+      "prefix_1_to_51": 51,
+      "purpose": "ordinary",
+      "requested_end": 52,
+      "attempted": 52,
+      "internal_candidate_advances": 52,
+      "game_commits": 52,
+      "verified_commands": 52,
+      "exit_code": 0,
+      "completed_attempt": true,
+      "measurement": {
+        "pid": 10592,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B2-on",
+          "--case",
+          "B2-on"
+        ],
+        "started_utc": "2026-11-29T14:08:03.435603+00:00",
+        "ended_utc": "2026-11-29T14:08:48.155975+00:00",
+        "cpu_seconds": 41.277156,
+        "wall_seconds": 44.720133458962664,
+        "peak_rss_bytes": 308232192,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 941,
+      "receipt": "attempts/B2-on/sealed.json"
+    },
+    {
+      "case": "B1-validation",
+      "arm": "B1",
+      "prefix_1_to_51": 51,
+      "purpose": "validation",
+      "requested_end": 52,
+      "attempted": 52,
+      "internal_candidate_advances": 52,
+      "game_commits": 51,
+      "verified_commands": 51,
+      "exit_code": 1,
+      "completed_attempt": false,
+      "measurement": {
+        "pid": 8853,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B1-validation",
+          "--case",
+          "B1-validation"
+        ],
+        "started_utc": "2026-11-29T14:07:15.483921+00:00",
+        "ended_utc": "2026-11-29T14:07:55.484165+00:00",
+        "cpu_seconds": 39.228398999999996,
+        "wall_seconds": 39.99997108289972,
+        "peak_rss_bytes": 584138752,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 941,
+      "receipt": "attempts/B1-validation/failed.json"
+    },
+    {
+      "case": "B1-legacy-partial",
+      "arm": "B1",
+      "prefix_1_to_51": 51,
+      "purpose": "legacy_output",
+      "requested_end": 52,
+      "attempted": 52,
+      "internal_candidate_advances": 52,
+      "game_commits": 52,
+      "verified_commands": 51,
+      "exit_code": 1,
+      "completed_attempt": false,
+      "measurement": {
+        "pid": 11252,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B1-legacy-partial",
+          "--case",
+          "B1-legacy-partial"
+        ],
+        "started_utc": "2026-11-29T14:08:48.744811+00:00",
+        "ended_utc": "2026-11-29T14:09:29.262408+00:00",
+        "cpu_seconds": 39.914039,
+        "wall_seconds": 40.51735920808278,
+        "peak_rss_bytes": 469925888,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 941,
+      "receipt": "attempts/B1-legacy-partial/failed.json"
+    },
+    {
+      "case": "B1-diagnostic-partial",
+      "arm": "B1",
+      "prefix_1_to_51": 51,
+      "purpose": "diagnostic_output",
+      "requested_end": 52,
+      "attempted": 52,
+      "internal_candidate_advances": 52,
+      "game_commits": 52,
+      "verified_commands": 51,
+      "exit_code": 1,
+      "completed_attempt": false,
+      "measurement": {
+        "pid": 10559,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B1-diagnostic-partial",
+          "--case",
+          "B1-diagnostic-partial"
+        ],
+        "started_utc": "2026-11-29T14:08:03.379226+00:00",
+        "ended_utc": "2026-11-29T14:08:48.094369+00:00",
+        "cpu_seconds": 41.272362,
+        "wall_seconds": 44.714873041026294,
+        "peak_rss_bytes": 302284800,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 941,
+      "receipt": "attempts/B1-diagnostic-partial/failed.json"
+    },
+    {
+      "case": "B1-rebuilt",
+      "arm": "B1",
+      "prefix_1_to_51": 51,
+      "purpose": "ordinary",
+      "requested_end": 53,
+      "attempted": 53,
+      "internal_candidate_advances": 53,
+      "game_commits": 53,
+      "verified_commands": 53,
+      "exit_code": 0,
+      "completed_attempt": true,
+      "measurement": {
+        "pid": 11251,
+        "arguments": [
+          "tools/economy-balance/v3056_replay.py",
+          "<archive-checkout>/validation",
+          "build/v3056/B1-rebuilt",
+          "--case",
+          "B1-rebuilt"
+        ],
+        "started_utc": "2026-11-29T14:08:48.744814+00:00",
+        "ended_utc": "2026-11-29T14:09:30.766873+00:00",
+        "cpu_seconds": 41.413692,
+        "wall_seconds": 42.02177337510511,
+        "peak_rss_bytes": 473595904,
+        "scope": "Process replay body including verified file reads, snapshots, serialization and gzip close. Interpreter imports, this receipt write, and subsequent oracle are outside the interval.",
+        "python_executable": "python3.13 -B"
+      },
+      "code": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+      "quote_records_computed": 941,
+      "receipt": "attempts/B1-rebuilt/sealed.json"
+    }
+  ],
+  "totals": {
+    "prefix_1_to_51": 459,
+    "attempted": 472,
+    "internal_candidate_advances": 472,
+    "game_commits": 471,
+    "verified_commands": 469
+  },
+  "independent_measurement": {
+    "pid": 12792,
+    "argv": [
+      "tools/economy-balance/v3056_verify.py",
+      "<archive-checkout>/validation",
+      "docs/transport-safety-v3056/plan.json",
+      "build/v3056",
+      "build/v3056/independent-proof.json"
+    ],
+    "started_utc": "2026-11-29T14:11:55.184679+00:00",
+    "ended_utc": "2026-11-29T14:11:57.080488+00:00",
+    "cpu_seconds": 1.832044,
+    "wall_seconds": 1.895825000014156,
+    "peak_rss_bytes": 214335488,
+    "scope": "Independent file digests, parse, full reconciliation and proof serialization through output close. Interpreter imports and this measurement write are excluded.",
+    "plan_sha256": "3738ca591dc6cdc451f4af0abae666d94e37f49cc100547f6d7236ccd5b21bc4",
+    "oracle_sha256": "2088c7a3423f541a5fe8f712d54a15cd36e3bd36573e9e0aac230ab350416df7",
+    "python_executable": "python3.13 -B"
+  },
+  "prior_results_accepted_as_reuse": [
+    "V3055 B/C/190 and later A postings; V3053–54 historical economics",
+    "Earlier observer-independent journey and delivery comparisons"
+  ],
+  "unplanned_campaign_failures": []
+}

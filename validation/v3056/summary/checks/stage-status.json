@@ -1,0 +1,175 @@
+{
+  "schema": "tk2-v3056-stage-status-v1",
+  "development": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "frozen_execution": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+  "historical_engine": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "engine_trees": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106"
+  },
+  "quote_route": {
+    "status": "passed",
+    "arms": [
+      "B1",
+      "B2"
+    ],
+    "evidence": "data/independent-proof.json"
+  },
+  "seasonal_rations": {
+    "status": "passed",
+    "outward": 70,
+    "returning": 68,
+    "bag": 152,
+    "evidence": "docs/quotation.md"
+  },
+  "failure_isolation": {
+    "status": "passed",
+    "cases": [
+      {
+        "case": "validation",
+        "attempted": 52,
+        "game_commits": 51,
+        "sealed_commands": 51,
+        "original_active": {
+          "command": 52,
+          "events": 0
+        },
+        "reused_instance_blocked": true
+      },
+      {
+        "case": "legacy_output",
+        "attempted": 52,
+        "game_commits": 52,
+        "sealed_commands": 51,
+        "original_active": {
+          "command": 52,
+          "events": 1
+        },
+        "reused_instance_blocked": true
+      },
+      {
+        "case": "diagnostic_output",
+        "attempted": 52,
+        "game_commits": 52,
+        "sealed_commands": 51,
+        "original_active": {
+          "command": 52,
+          "events": 1203
+        },
+        "reused_instance_blocked": true
+      }
+    ]
+  },
+  "same_instance_rollback": {
+    "status": "not_applicable",
+    "contract": "fail-stop and rebuild from opening"
+  },
+  "recovery_equivalence": {
+    "status": "passed",
+    "commands": [
+      51,
+      52,
+      53
+    ],
+    "reference": "B1-reference",
+    "clean": "B1-on",
+    "recovered": "B1-rebuilt"
+  },
+  "purity": {
+    "status": "passed",
+    "evidence": "checks/verified-boundaries.json",
+    "input_events_compared": true,
+    "native_archive_digest_available": false,
+    "original_engine_trees_match": true,
+    "procedure": "Original before/after, counting/recording, transaction failures and fresh replay."
+  },
+  "local_and_ci": {
+    "status": "passed",
+    "focused_cases": 20,
+    "plans": [
+      "checks/local-test-plan.json",
+      "checks/github-test-plan.json"
+    ],
+    "run": 46271673389,
+    "attempt": 1,
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46271673389",
+    "head": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+    "publish": false,
+    "jobs": {
+      "success": 33,
+      "skipped": 2
+    },
+    "actual": "checks/github-acceptance.json"
+  },
+  "execution": {
+    "status": "passed",
+    "cases": 9,
+    "prefix_1_to_51": 459,
+    "attempted": 472,
+    "internal_candidate_advances": 472,
+    "game_commits": 471,
+    "verified_commands": 469,
+    "evidence": "checks/execution-manifest.json"
+  },
+  "historical_results": {
+    "status": "reused",
+    "source": "v3055/summary/checks/stage-status.json",
+    "danyang": {
+      "refill": 1828,
+      "stock_before": 1992,
+      "stock_after": 164,
+      "city_due": 819,
+      "missing": 655
+    },
+    "marches": {
+      "190": {
+        "refill": 139,
+        "missing": 24,
+        "losses": 12,
+        "observer_unresolved": 23
+      },
+      "219": {
+        "refill": 2777,
+        "missing": 207,
+        "losses": 199,
+        "observer_unresolved": 373
+      }
+    },
+    "road": {
+      "opportunities": 1629,
+      "searches": 299,
+      "evaluations": 1631,
+      "orders": 0,
+      "handoffs": 0
+    }
+  },
+  "economy": {
+    "status": "reused",
+    "eligibility": "failed",
+    "old_games": 45,
+    "old_turns": 3240,
+    "late_city_shortage": 2439,
+    "difference_vs_3052": 1846,
+    "winter_unresolved": 462
+  },
+  "long_term_and_holdouts": {
+    "status": "not_run",
+    "scopes": [
+      "five years",
+      "twenty years",
+      2047,
+      2048
+    ]
+  },
+  "additional_strategy_experiments": {
+    "status": "not_run",
+    "count": 0
+  },
+  "full_observer_overhead": {
+    "status": "not_run",
+    "priority": "P3",
+    "scope": "process timings only",
+    "evidence": "checks/execution-manifest.json"
+  },
+  "end_of_evidence_phase": true
+}

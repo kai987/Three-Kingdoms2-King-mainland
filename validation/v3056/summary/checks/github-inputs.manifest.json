@@ -1,0 +1,227 @@
+{
+  "run": 46271673389,
+  "attempt": 1,
+  "head": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "files": {
+    "browser-summary/desktop-chromium-shard-1.json": {
+      "bytes": 7344,
+      "sha256": "1ea9c830dd0b26bf7f609dfacd35539b6007a2af84364db9587dbcebbedc8a8d"
+    },
+    "browser-summary/desktop-chromium-shard-2.json": {
+      "bytes": 6978,
+      "sha256": "9b8b5cb00b9ad1a52cb0859195d87efa57f8b3a6e79450f6e1987d58fe5f1ff2"
+    },
+    "browser-summary/desktop-chromium-shard-3.json": {
+      "bytes": 6767,
+      "sha256": "189fe38cfff97f18cfd55daa1c094a1b6a752e7e06d8a78a2eeb952741a05bc7"
+    },
+    "browser-summary/suggested-case-durations.json": {
+      "bytes": 4320,
+      "sha256": "e71facadf77575bca41856dbd6f972a5428e7ccfe6b3cba7f8d07761491ce215"
+    },
+    "browser-summary/summary.json": {
+      "bytes": 46050,
+      "sha256": "01990281ebe947a400e97fe7f3bac1567dd906e2b520979d119528c50508b7a0"
+    },
+    "browser-summary/summary.md": {
+      "bytes": 801,
+      "sha256": "e8bc7382e5d95eb4695f1d9c0685f02d05495af2b52201d2daeb3f33442359af"
+    },
+    "browser-summary/touch-chromium-shard-1.json": {
+      "bytes": 6763,
+      "sha256": "0f4f4a71a2711c254f29a7ac23a7cf3ee8affcd9203c1927f80bf460ebabc68b"
+    },
+    "browser-summary/touch-chromium-shard-2.json": {
+      "bytes": 7175,
+      "sha256": "b5dc50682c99edd3c911c4f4fc0999930512561570ac336f7bd420692e2293c4"
+    },
+    "browser-summary/touch-chromium-shard-3.json": {
+      "bytes": 7015,
+      "sha256": "66abbec02a1a64b1482e68840b8bfd3da0869d856a814a80fda8e5943c49958d"
+    },
+    "campaign-timings/campaign-timings-python-1-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 1861,
+      "sha256": "0c3a17e023ae676251f1e5500b210a6184f3e2bc3a876cb4c10887137b774b62"
+    },
+    "campaign-timings/campaign-timings-python-2-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3084,
+      "sha256": "46e8a1b688eba5ce7b0741ee03fbd73e0c5d2c52bb5f2d0ba15dd1a8ebf3617d"
+    },
+    "campaign-timings/campaign-timings-python-3-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3470,
+      "sha256": "8e64ca9301d746b1651bf6b4700841adfb423205bd15628436e9c51d6bc7beba"
+    },
+    "campaign-timings/campaign-timings-python-4-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 2873,
+      "sha256": "d184319e1bba8768e2ca5232a769ba4eabb346f967f3b3f3a5118bfccef30050"
+    },
+    "campaign-timings/campaign-timings-python-5-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 2827,
+      "sha256": "40a6c6704aaf8ef70e587d9fb1b018ff697d3ddd774c504e78df135c2279e4c4"
+    },
+    "campaign-timings/campaign-timings-python-6-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3072,
+      "sha256": "ce1fb8cf2feed2c6606b94511dbe2c5359fa933edab3c53c072f507890a4923c"
+    },
+    "campaign-timings/campaign-timings-rust-1-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 1324,
+      "sha256": "02083021695d7365e809c4968d6ebc7ce757a5c67fe7cbdbdccc88b3e5050846"
+    },
+    "campaign-timings/campaign-timings-rust-2-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3070,
+      "sha256": "e918f3100bca802b92a27c84e3e9c7459db9c477ef8a09a327ec2278c3d3ac70"
+    },
+    "campaign-timings/campaign-timings-rust-3-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3019,
+      "sha256": "fd7156c33d00fe56dfdcdfe7c3761009e0ad60e6df39c7cb7c5f88ce58ab17f3"
+    },
+    "campaign-timings/campaign-timings-rust-4-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3237,
+      "sha256": "bff01bf28de713bacee3fe4dedf27c759f58c6404ea06eb04451dcec584c2b98"
+    },
+    "campaign-timings/campaign-timings-rust-5-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3101,
+      "sha256": "9601ef1e7f9aefdf9eea8a2fbe78ec5fa528b861fe7ce343eb6c46ea130b6762"
+    },
+    "campaign-timings/campaign-timings-rust-6-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/campaign-timings.json": {
+      "bytes": 3442,
+      "sha256": "a32d108d73376e7221213c0050459f63f0d0198bd96f70206189cdbc8caac052"
+    },
+    "collected-job-excerpts.log": {
+      "bytes": 11591,
+      "sha256": "69340dc6f6b0fda575293daea9ef526496046b5c6a638c6b60f6ecfe9d086bd1"
+    },
+    "github-artifacts.json": {
+      "bytes": 31260,
+      "sha256": "c9ee7d780a9916c3c0e69adb673786bf49cee3e0583a895b36416191e9a4a658"
+    },
+    "github-run.json": {
+      "bytes": 89366,
+      "sha256": "2380ed8260bed908b5b9f6e2154c94e2a12fbae8a2a2602194c4cd92093bda9d"
+    },
+    "jobs/141373796433.log": {
+      "bytes": 37982,
+      "sha256": "f9ca2bc782aad8c001c3f4b70b89ee6bb4fd7ad8d287125bfd10077f5d73e602"
+    },
+    "jobs/141373796447.log": {
+      "bytes": 39546,
+      "sha256": "c98627a93c56bece2d4a632028dedb4c6bfa46685f881ad4b8e8976fad2e6e61"
+    },
+    "jobs/141373796450.log": {
+      "bytes": 61897,
+      "sha256": "3df5c153783a6bbfe36e5f682faa779bb000af4061bc55fe274938058f774424"
+    },
+    "jobs/141373796530.log": {
+      "bytes": 39612,
+      "sha256": "b6e363d17422003ac731cf8502504a2edeb13fb412351576d1148115f1905fba"
+    },
+    "jobs/141374171311.log": {
+      "bytes": 124768,
+      "sha256": "61cdfe77b37d6812bd95025fa023c2341c1ab7a944ea4fde253999cccbedff2a"
+    },
+    "jobs/141374171359.log": {
+      "bytes": 130081,
+      "sha256": "74da5cdca49a45e3baff918d66a951132935322237efc39f81cdd4bc39c85e36"
+    },
+    "jobs/141374171360.log": {
+      "bytes": 79551,
+      "sha256": "bf9e96beb41df1694f074b81f21395e2d8fe25b0ed2ae45de2458ca487cfdfdf"
+    },
+    "jobs/141374171365.log": {
+      "bytes": 124412,
+      "sha256": "2b0b81e091f80f528762bc66290e5547ec2a9c483487dac36ba4b22ffdb66bd2"
+    },
+    "jobs/141374171392.log": {
+      "bytes": 113738,
+      "sha256": "4fc582f4d6516dc93d970efd9e0e0820c57d69578cc0781047dc362cde6a8afc"
+    },
+    "jobs/141374171421.log": {
+      "bytes": 64159,
+      "sha256": "5c9e948900878a1d74b996f10ff281160c9ae1ff46d8d85600310d81752021d5"
+    },
+    "jobs/141374171436.log": {
+      "bytes": 106478,
+      "sha256": "045ced92ccb215eb93eb11681f2c342d37b0bd68a8860ca30e63d78b3e5f95c9"
+    },
+    "jobs/141374171438.log": {
+      "bytes": 112589,
+      "sha256": "f4fbfa40e2b25db1b5e7be5a105066d8ffb38bfb290c18643b7ad621771aacfa"
+    },
+    "jobs/141374171462.log": {
+      "bytes": 109853,
+      "sha256": "7d5cfb15c99a9c6b53bd45506ab92154f05a673b284f8b25e46f017ee389ab71"
+    },
+    "jobs/141374171473.log": {
+      "bytes": 129950,
+      "sha256": "f1238cd644b77581566315fad4ee056a24b55b0e714b441d68c6bfe57f4fedc7"
+    },
+    "jobs/141374171479.log": {
+      "bytes": 130722,
+      "sha256": "0d19e26667355cc50e813befb6a7e9f8ae84962d5ad13a76a208ce0f5581b5ed"
+    },
+    "jobs/141374171493.log": {
+      "bytes": 102148,
+      "sha256": "32312199e4769b3a5ece738534b82ca36bf8ceaeb14ae800dd1b0904f3dc6263"
+    },
+    "jobs/141377822331.log": {
+      "bytes": 37647,
+      "sha256": "832dfca6be3dfc1b9d653eacf83e29169c0360e29eef551eddf503618a82264b"
+    },
+    "jobs/141380887962.log": {
+      "bytes": 48269,
+      "sha256": "a180e0e0b5c09bdfefcab3e59f0826f684ea48fb0d37128b1d67c24ea838860e"
+    },
+    "node-test-files.txt": {
+      "bytes": 2368,
+      "sha256": "e4a82e2b069bd8c035f8619eba2782dc320069517112b04a4cb8b649e7ed3edc"
+    },
+    "resupply.log": {
+      "bytes": 39546,
+      "sha256": "c98627a93c56bece2d4a632028dedb4c6bfa46685f881ad4b8e8976fad2e6e61"
+    },
+    "soak/campaign-soak-execution-early-2026-both-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/early-2026-both.json": {
+      "bytes": 294581,
+      "sha256": "af04dc16addbd666b577a8c4beda33a609b368c62a7a95609eda97eba9983836"
+    },
+    "soak/campaign-soak-execution-early-3-both-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/early-3-both.json": {
+      "bytes": 352544,
+      "sha256": "c7552a4f0bd00aed140c7ffe3b12ac54f829faf38217fe75e12cd1bd1a18aeea"
+    },
+    "soak/campaign-soak-execution-late-2026-both-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/late-2026-both.json": {
+      "bytes": 155193,
+      "sha256": "7c77afff5ebc8ff6d979193a63532392cbe97bda10495672fe6801a90443ccce"
+    },
+    "soak/campaign-soak-execution-late-3-both-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/late-3-both.json": {
+      "bytes": 154805,
+      "sha256": "e1f329757b47d381809e560f7952abf987195afee6cef579424faf7bbee26144"
+    },
+    "soak/campaign-soak-execution-middle-2026-python-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/middle-2026-python.json": {
+      "bytes": 285525,
+      "sha256": "6e786473f7a4580d83ecdc21a7ded1dbbf9b28dda978b7e3ed6ec944d0668dc5"
+    },
+    "soak/campaign-soak-execution-middle-2026-rust-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/middle-2026-rust.json": {
+      "bytes": 285520,
+      "sha256": "f6c836cfb040a268c69740e2651c39b085636598ee268b261c43acb9ef27ae26"
+    },
+    "soak/campaign-soak-execution-middle-3-python-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/middle-3-python.json": {
+      "bytes": 285751,
+      "sha256": "780ac00c476d1818e068389bad6e84960137b67617dc5fbcc9b1e359e4b7a986"
+    },
+    "soak/campaign-soak-execution-middle-3-rust-a30e7d4aae3a25be75553cba8ec36a40a6904a66-attempt-1/middle-3-rust.json": {
+      "bytes": 285747,
+      "sha256": "46e9d8c6e02c4e5d7f15a15b04eced72c7146aef432703d42b151c7073339920"
+    },
+    "soak-parity/merged.json": {
+      "bytes": 1626725,
+      "sha256": "bb497d0ea72e6a38a159a4698cc338d5dbaebc35bda6df56e3e827387fdffe63"
+    },
+    "test-plan/test-plan.json": {
+      "bytes": 556,
+      "sha256": "5d5dff518fb2f0ac2dd62a39989a6eb6ae81611a4ed65c90e136047194494a79"
+    },
+    "verified/verified-candidate.json": {
+      "bytes": 318,
+      "sha256": "a9735fcda7e7b267ab184331bbce93b9f47f937e082faf05c599ffaf6eed86a3"
+    }
+  }
+}

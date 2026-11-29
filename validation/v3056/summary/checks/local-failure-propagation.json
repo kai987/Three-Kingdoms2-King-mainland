@@ -1,0 +1,108 @@
+{
+  "head": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "gate_sha256": "cce16b9f77b39d957fd05eaf050487d720c4a454c9c09315681d7b86dad966e4",
+  "single_required_offline_runner": true,
+  "cases": {
+    "control": {
+      "exit_code": 0,
+      "excerpt": [
+        "test_real_failed_transaction_rolls_back_buffer_and_call_counts (test_v3055_evidence.DecisionEvidenceTests.test_real_failed_transaction_rolls_back_buffer_and_call_counts) ... ok",
+        "test_road_target_can_hit_same_condition_twice (test_v3055_evidence.DecisionEvidenceTests.test_road_target_can_hit_same_condition_twice) ... ok",
+        "test_existing_episode_mutation_can_only_recover_from_clean_prefix (test_v3056_observation.ObservationEvidenceTests.test_existing_episode_mutation_can_only_recover_from_clean_prefix) ... ok",
+        "test_new_request_rejection_invalidates_complete_composition (test_v3056_observation.ObservationEvidenceTests.test_new_request_rejection_invalidates_complete_composition) ... ok",
+        "test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit (test_v3056_observation.ObservationEvidenceTests.test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit) ... ok",
+        "test_real_hook_lifetime_on_success_and_failure (test_v3056_observation.ObservationEvidenceTests.test_real_hook_lifetime_on_success_and_failure) ... ok",
+        "test_both_observed_arms_reconcile_route_and_food (test_v3056_quotes.QuoteEvidenceTests.test_both_observed_arms_reconcile_route_and_food) ... ok",
+        "test_incomplete_attempt_cannot_be_used_as_success (test_v3056_quotes.QuoteEvidenceTests.test_incomplete_attempt_cannot_be_used_as_success) ... ok",
+        "test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail (test_v3056_quotes.QuoteEvidenceTests.test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 20 tests in 1.916s",
+        "",
+        "OK"
+      ]
+    },
+    "missing_fixture": {
+      "exit_code": 1,
+      "excerpt": [
+        "    if hash_file(path)!=expected:",
+        "       ~~~~~~~~~^^^^^^",
+        "  File \"/private<isolated-copy>/v3056_verify.py\", line 28, in hash_file",
+        "    with path.open('rb') as handle:",
+        "         ~~~~~~~~~^^^^^^",
+        "  File \"/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/pathlib/_local.py\", line 537, in open",
+        "    return io.open(self, mode, buffering, encoding, errors, newline)",
+        "           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "FileNotFoundError: [Errno 2] No such file or directory: '/private<isolated-copy>/fixtures/v3056/B2-quotes.jsonl.gz'",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 17 tests in 1.875s",
+        "",
+        "FAILED (errors=1)"
+      ]
+    },
+    "import_error": {
+      "exit_code": 1,
+      "excerpt": [
+        "Traceback (most recent call last):",
+        "  File \"<isolated-copy>/run_v3055_evidence_tests.py\", line 8, in <module>",
+        "    from test_v3056_quotes import QuoteEvidenceTests",
+        "  File \"/private<isolated-copy>/test_v3056_quotes.py\", line 1, in <module>",
+        "    import absent_v3056_expected_error",
+        "ModuleNotFoundError: No module named 'absent_v3056_expected_error'"
+      ]
+    },
+    "missing_registered_test": {
+      "exit_code": 1,
+      "excerpt": [
+        "QuoteEvidenceTests: expected ['test_both_observed_arms_reconcile_route_and_food', 'test_incomplete_attempt_cannot_be_used_as_success', 'test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail'], discovered ['test_both_observed_arms_reconcile_route_and_food', 'test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail']"
+      ]
+    },
+    "assertion_failure": {
+      "exit_code": 1,
+      "excerpt": [
+        "152",
+        "153",
+        "",
+        "- (70, 68, 152)",
+        "?            ^",
+        "",
+        "+ (70, 68, 153)",
+        "?            ^",
+        "",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 20 tests in 1.969s",
+        "",
+        "FAILED (failures=2)"
+      ]
+    },
+    "abnormal_exit": {
+      "exit_code": 17,
+      "excerpt": []
+    },
+    "skip": {
+      "exit_code": 1,
+      "excerpt": [
+        "test_real_failed_transaction_rolls_back_buffer_and_call_counts (test_v3055_evidence.DecisionEvidenceTests.test_real_failed_transaction_rolls_back_buffer_and_call_counts) ... ok",
+        "test_road_target_can_hit_same_condition_twice (test_v3055_evidence.DecisionEvidenceTests.test_road_target_can_hit_same_condition_twice) ... ok",
+        "test_existing_episode_mutation_can_only_recover_from_clean_prefix (test_v3056_observation.ObservationEvidenceTests.test_existing_episode_mutation_can_only_recover_from_clean_prefix) ... ok",
+        "test_new_request_rejection_invalidates_complete_composition (test_v3056_observation.ObservationEvidenceTests.test_new_request_rejection_invalidates_complete_composition) ... ok",
+        "test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit (test_v3056_observation.ObservationEvidenceTests.test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit) ... ok",
+        "test_real_hook_lifetime_on_success_and_failure (test_v3056_observation.ObservationEvidenceTests.test_real_hook_lifetime_on_success_and_failure) ... ok",
+        "test_both_observed_arms_reconcile_route_and_food (test_v3056_quotes.QuoteEvidenceTests.test_both_observed_arms_reconcile_route_and_food) ... ok",
+        "test_incomplete_attempt_cannot_be_used_as_success (test_v3056_quotes.QuoteEvidenceTests.test_incomplete_attempt_cannot_be_used_as_success) ... skipped 'deliberate coverage loss'",
+        "test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail (test_v3056_quotes.QuoteEvidenceTests.test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 20 tests in 1.865s",
+        "",
+        "OK (skipped=1)"
+      ]
+    },
+    "gate_failure": "Required job source-and-browser did not succeed: failure",
+    "gate_cancelled": "Required job source-and-browser did not succeed: cancelled",
+    "gate_skipped": "Required job source-and-browser did not succeed: skipped",
+    "gate_missing": "Missing or unregistered verification jobs"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "engine": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106"
+  },
+  "frozen_execution_sha": "b0f53ded94678d1f4320d2ad22cd27adc0f47940",
+  "tested_head": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "previous_archives": "eac6b5e4bfce284c33adc9bb59b4a72a8574c19b",
+  "historical_execution": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "historical_archive": "0902c617af153064f42807541933fd8b7a1fdac8",
+  "origin_main_at_scope": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "merge_base": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "plan": {
+    "path": "checks/frozen-plan.json",
+    "sha256": "3738ca591dc6cdc451f4af0abae666d94e37f49cc100547f6d7236ccd5b21bc4"
+  },
+  "historical_packs": {
+    "B1": {
+      "path": "v3053/bundles/v3053-matrix-B1.zip",
+      "sha256": "ad336c864f72997ff573a084268b73a13721045492954f66d96f1e2b3702d62c",
+      "manifest": "v3053/bundles/v3053-matrix-B1.manifest.json",
+      "manifest_sha256": "8237844cd20e3f2f9b9367c4b4c7bc70b74377bc8eec31782b5a5098fe81499b",
+      "members_verified": 40,
+      "replay_case": "B1-208-10-2026-211",
+      "correction_case": null
+    },
+    "B2": {
+      "path": "v3053/bundles/v3053-matrix-B2.zip",
+      "sha256": "52d7ed799183cda91d3e9a00fffc9539133bff402df9173b6cc18101b2f36478",
+      "manifest": "v3053/bundles/v3053-matrix-B2.manifest.json",
+      "manifest_sha256": "7fc45c3971dac5cd8ae6f147c3be85aa5729ba5dafcfdb2e1e071febd51c24ce",
+      "members_verified": 40,
+      "replay_case": "B2-208-10-2026-211",
+      "correction_case": "B2-208-10-2026-212"
+    }
+  },
+  "source_copies": {
+    "v3056_observation.py": "09b12c301724efa0a163d8106bb1a4a791ecf0f5e060529822eec6efcd947104",
+    "v3056_quotes.py": "80575fe8e3e2adbb6a77b48b5bd11b23f1e43a40a00025fb151d517bfcc3b8d8",
+    "v3056_replay.py": "c6739ffd2448b326ae439b14decbe985a50e244f780e7a07b462d7cd21f58e8e",
+    "v3056_verify.py": "2088c7a3423f541a5fe8f712d54a15cd36e3bd36573e9e0aac230ab350416df7"
+  },
+  "input_members": {
+    "B1": {
+      "opening.save.json.gz": {
+        "bytes": 55880,
+        "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+      },
+      "command-hashes.json": {
+        "bytes": 14496,
+        "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+      },
+      "identity.json": {
+        "bytes": 10619,
+        "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+      },
+      "execution.json": {
+        "bytes": 2969,
+        "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+      },
+      "events.jsonl.gz": {
+        "bytes": 3408625,
+        "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+      }
+    },
+    "B2": {
+      "opening.save.json.gz": {
+        "bytes": 55882,
+        "sha256": "8c2ae6350186fd2849bf3c9235ef6c5fc0c3de296c0bcf8961125aa83b5b83a2"
+      },
+      "command-hashes.json": {
+        "bytes": 14496,
+        "sha256": "bd19a6027bae3170185b2400865fb805bd1c164241b0c0a49eda8a2106e02e6e"
+      },
+      "identity.json": {
+        "bytes": 10661,
+        "sha256": "5b211b8945bb38889011fe8cbdbb5df48d2879f1aa202f18378224aa0b6fd2b0"
+      },
+      "execution.json": {
+        "bytes": 2971,
+        "sha256": "7165ec612fa06ff52f47e376cbed4ce85e8d353b16db6ae4d8f8a6430e3b2900"
+      },
+      "events.jsonl.gz": {
+        "bytes": 3435953,
+        "sha256": "cb58ad65a706a69d125ea4b018bcf364aef3ac59b1032e7d29f3b5e38fad151b"
+      }
+    }
+  },
+  "controlled_prior": {
+    "B1": "b13034015709ea8d114126ed585f467d95927f942d8961289e332cb5eab86500",
+    "B2": "6f8b73b6c9b8e7c7ab2b9a4600e10debbfa640887a28a99e751f389e40821083"
+  },
+  "boundary_51": {
+    "B1": "8df9cd92c397ccf991d090cc895073a592afd2f95c39689691c1ceac50986ac0",
+    "B2": "ffc83da26d2dfa9241d1dcca91d6296f8fb92250cc0e27c1ec9777d87bbc0aee"
+  },
+  "frozen_game_inputs": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "reused_artifacts_sha256": {
+    "v3053/summary/checks/protocol.json": "0a6467ea4431f55ea5bec2bd5b4d0dfa9e7e08b2172180de68c71b655a81b860",
+    "v3053/summary/checks/stage-status.json": "1f458ab4fab3e15c356e67d7386d6f34f9787f3801f5b960c450933b3317f54b",
+    "v3054/summary/checks/stage-status.json": "e7c0899e4760d8fe39fbf6a8aed916a2ab953537c1a4882bd5f94993efb1b8ba",
+    "v3054/summary/docs/late-city-shortages.md": "f6ef60e791bb091de73edec244d7b6ff250f41925b2952fb4ec919c2cd0b50bb",
+    "v3054/summary/docs/winter-military-grain.md": "cb53d8b613f97618a8d7d599571cd503c6774ea4fad73c51376276c5a32a16f4",
+    "v3055/summary/checks/stage-status.json": "2216dc40da786efd6763a00c7469119d47b10c30b3f4db0da3f94c31004a0934",
+    "v3055/summary/checks/sources-and-input-map.json": "ecfe762a90388a392f66b2213d145fed9a58d09d8d169a0fba05a573bf144d23",
+    "v3055/summary/data/independent-decision-audit.json": "7b6e39c1b0b0ecba83ee0af3fcb4892f6f239b7b5acd78ebd4ae8b5c83528094",
+    "v3055/summary/data/verified-daily-meals.csv": "eba19263b942b370f1496d4ac001630e18dab081d2f45cb9f35bc8299907c5af",
+    "v3055/summary/data/military-four-track-timeline.csv": "81908c0e343e97f1b889b319d8c7196ed790b09cacb587c4b73960f5b511d044",
+    "v3055/summary/docs/decisions.md": "097131b278b78cc23ea12efd67772645ebee0c1d31c0c33b01fc560c37bda3f6",
+    "v3055/summary/docs/technical.md": "7e5e631d0cb2756e49e0c7e3f2b56b7a41eee1177f30f70aa9dc7babbfee2521"
+  },
+  "derived_at": {
+    "git_commit": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+    "oracle_sha256": "2088c7a3423f541a5fe8f712d54a15cd36e3bd36573e9e0aac230ab350416df7"
+  },
+  "outputs": "Original archives left once in validation/v3053/bundles. Portable replay paths in docs/recompute.md."
+}

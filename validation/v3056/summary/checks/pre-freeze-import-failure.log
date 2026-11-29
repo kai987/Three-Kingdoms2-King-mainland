@@ -1,0 +1,21 @@
+test_v3056_observation (unittest.loader._FailedTest.test_v3056_observation) ... ERROR
+
+======================================================================
+ERROR: test_v3056_observation (unittest.loader._FailedTest.test_v3056_observation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_v3056_observation
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py", line 403, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/loader.py", line 346, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "<developer>/tools/economy-balance/test_v3056_observation.py", line 9, in <module>
+    from remake import march_supply
+ModuleNotFoundError: No module named 'remake'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

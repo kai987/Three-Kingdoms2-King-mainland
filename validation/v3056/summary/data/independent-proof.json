@@ -1,0 +1,1059 @@
+{
+  "schema": "tk2-v3056-independent-proof-v1",
+  "arms": {
+    "B1": {
+      "arm": "B1",
+      "route_options": [
+        {
+          "call": 668,
+          "batch": 659,
+          "origin": "passed_batch",
+          "source": "jiujiang",
+          "target": "xindu",
+          "modes": {
+            "land": {
+              "lookup": "hit",
+              "fastest_shortcut": false,
+              "danger": false,
+              "capacity": true,
+              "capacity_scope": "enabled_false_shortcut",
+              "dedup": "not_evaluated",
+              "sort_key": [
+                false,
+                26,
+                744.8,
+                "land"
+              ]
+            },
+            "fastest": {
+              "lookup": "hit",
+              "fastest_shortcut": true,
+              "danger": "not_evaluated",
+              "capacity": "not_evaluated",
+              "capacity_scope": "not_evaluated",
+              "dedup": "not_evaluated",
+              "sort_key": null
+            },
+            "river": {
+              "lookup": "not_enumerated"
+            },
+            "sea": {
+              "lookup": "not_enumerated"
+            }
+          },
+          "selected": "land"
+        },
+        {
+          "call": 713,
+          "batch": 659,
+          "origin": "passed_batch",
+          "source": "xindu",
+          "target": "jiujiang",
+          "modes": {
+            "land": {
+              "lookup": "hit",
+              "fastest_shortcut": false,
+              "danger": false,
+              "capacity": true,
+              "capacity_scope": "enabled_false_shortcut",
+              "dedup": "not_evaluated",
+              "sort_key": [
+                false,
+                26,
+                744.8,
+                "land"
+              ]
+            },
+            "fastest": {
+              "lookup": "hit",
+              "fastest_shortcut": true,
+              "danger": "not_evaluated",
+              "capacity": "not_evaluated",
+              "capacity_scope": "not_evaluated",
+              "dedup": "not_evaluated",
+              "sort_key": null
+            },
+            "river": {
+              "lookup": "not_enumerated"
+            },
+            "sea": {
+              "lookup": "not_enumerated"
+            }
+          },
+          "selected": "land"
+        }
+      ],
+      "rank": [
+        -6666,
+        26,
+        -200,
+        -14606,
+        "jiujiang",
+        "land",
+        27,
+        188,
+        32304
+      ],
+      "out": {
+        "call": 842,
+        "route": [
+          "jiujiang",
+          "danyang",
+          "xindu"
+        ],
+        "start_in": 0,
+        "days": 28,
+        "weight": 3450138,
+        "visible": 0,
+        "seasonal": 200138,
+        "waiting": 0,
+        "bounded": false,
+        "ordinal": 60,
+        "cache": "miss"
+      },
+      "back": {
+        "call": 846,
+        "route": [
+          "xindu",
+          "danyang",
+          "jiujiang"
+        ],
+        "start_in": 28,
+        "days": 27,
+        "weight": 3350025,
+        "visible": 0,
+        "seasonal": 100025,
+        "waiting": 0,
+        "bounded": false,
+        "ordinal": 60,
+        "cache": "miss"
+      },
+      "unit_count": 100,
+      "reserves": 0,
+      "divisor": 5000000,
+      "safety": 110,
+      "out_meal": 70,
+      "back_meal": 68,
+      "bag": 152,
+      "simple_rations": {
+        "jiujiang": {
+          "call": 690,
+          "days": 9,
+          "food": 23,
+          "next": "danyang"
+        },
+        "xindu": {
+          "call": 735,
+          "days": 17,
+          "food": 43,
+          "next": "danyang"
+        }
+      },
+      "needed": 14649,
+      "gross_search_capacity": 32304,
+      "loaded": 16688,
+      "neighbor_net": {
+        "16687": 14648,
+        "16688": 14649
+      },
+      "post_bag_capacity": 32175,
+      "source_grain": 43913,
+      "source_floor": 11586,
+      "source_after": 27073,
+      "command": 52,
+      "original_departure_sequence": 68408,
+      "legacy": {
+        "sequences": [
+          68403,
+          68404,
+          68405,
+          68406,
+          68407,
+          68408,
+          72390,
+          72395,
+          76645
+        ],
+        "books": [
+          37,
+          36
+        ],
+        "delivery": {
+          "commit": 54,
+          "grain": 14649,
+          "gold": 188
+        },
+        "return_home": {
+          "commit": 57,
+          "bag": 22,
+          "officer": 27
+        },
+        "historical_rows": [
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "gold",
+            "balance_before": 1260,
+            "balance_after": 1072,
+            "delta": -188,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38079,
+            "sequence": 68403,
+            "commit": 52
+          },
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "grain",
+            "balance_before": 43913,
+            "balance_after": 27225,
+            "delta": -16688,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38080,
+            "sequence": 68404,
+            "commit": 52
+          },
+          {
+            "kind": "book_spend",
+            "turn": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "action": "dispatch_transport",
+            "ordinal": 4,
+            "amount": 1,
+            "before": 37,
+            "after": 36,
+            "sequence": 68405,
+            "commit": 52
+          },
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "grain",
+            "balance_before": 27225,
+            "balance_after": 27073,
+            "delta": -152,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38081,
+            "sequence": 68406,
+            "commit": 52
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "outbound",
+            "city": "jiujiang",
+            "source": "jiujiang",
+            "target": "xindu",
+            "roads": [
+              "danyang:jiujiang:land",
+              "danyang:xindu:land"
+            ],
+            "work": 0,
+            "clock": 510,
+            "bag": 152,
+            "cargo": {
+              "gold": 188,
+              "grain": 16688,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 0,
+            "event": "transport_departed",
+            "reason": "outbound",
+            "receipt_tick": null,
+            "amounts": null,
+            "valid_owner": "wei",
+            "sequence": 68407,
+            "commit": 52
+          },
+          {
+            "kind": "convoy_departure",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "id": 42,
+            "source": "jiujiang",
+            "target": "xindu",
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "escort_troops": 0,
+            "cargo": {
+              "gold": 188,
+              "grain": 16688,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "rations": 152,
+            "profile": {
+              "mode": "land",
+              "physical_capacity": 50000,
+              "bottleneck": {
+                "route": "danyang:jiujiang:land",
+                "source": "jiujiang",
+                "target": "danyang",
+                "mode": "plain",
+                "stage": "road",
+                "percent": 100
+              }
+            },
+            "policy_grain": 50000,
+            "active": 1,
+            "dispatch_count": 1,
+            "route_mode": "land",
+            "path": [
+              "jiujiang",
+              "danyang",
+              "xindu"
+            ],
+            "route_ids": [
+              "danyang:jiujiang:land",
+              "danyang:xindu:land"
+            ],
+            "legs": [
+              {
+                "id": "danyang:jiujiang:land",
+                "from": "jiujiang",
+                "to": "danyang",
+                "mode": "land",
+                "terrain": "plain",
+                "days": 9
+              },
+              {
+                "id": "danyang:xindu:land",
+                "from": "danyang",
+                "to": "xindu",
+                "mode": "land",
+                "terrain": "plain",
+                "days": 17
+              }
+            ],
+            "outbound_days": 26,
+            "estimated_net": 14649,
+            "command_books": 1,
+            "purpose": "ordinary",
+            "sequence": 68408,
+            "commit": 52
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "outbound",
+            "city": "xindu",
+            "source": "jiujiang",
+            "target": "xindu",
+            "roads": [
+              "danyang:jiujiang:land",
+              "danyang:xindu:land"
+            ],
+            "work": 16744000,
+            "clock": 540,
+            "bag": 87,
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 65,
+            "event": "transport_arrived",
+            "reason": "delivered",
+            "receipt_tick": null,
+            "amounts": {
+              "gold": 188,
+              "grain": 14649,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "valid_owner": "wei",
+            "sequence": 72390,
+            "commit": 54
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "returning",
+            "city": "xindu",
+            "source": "xindu",
+            "target": "jiujiang",
+            "roads": [
+              "danyang:xindu:land",
+              "danyang:jiujiang:land"
+            ],
+            "work": 0,
+            "clock": 540,
+            "bag": 87,
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 0,
+            "event": "transport_returned",
+            "reason": "escort_return",
+            "receipt_tick": null,
+            "amounts": null,
+            "valid_owner": "wei",
+            "sequence": 72395,
+            "commit": 54
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "returning",
+            "city": "jiujiang",
+            "source": "xindu",
+            "target": "jiujiang",
+            "roads": [
+              "danyang:xindu:land",
+              "danyang:jiujiang:land"
+            ],
+            "work": 16744000,
+            "clock": 570,
+            "bag": 22,
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 65,
+            "event": "transport_returned",
+            "reason": "returned",
+            "receipt_tick": null,
+            "amounts": null,
+            "valid_owner": "wei",
+            "sequence": 76645,
+            "commit": 57
+          }
+        ]
+      }
+    },
+    "B2": {
+      "arm": "B2",
+      "route_options": [
+        {
+          "call": 668,
+          "batch": 659,
+          "origin": "passed_batch",
+          "source": "jiujiang",
+          "target": "xindu",
+          "modes": {
+            "land": {
+              "lookup": "hit",
+              "fastest_shortcut": false,
+              "danger": false,
+              "capacity": true,
+              "capacity_scope": "enabled_false_shortcut",
+              "dedup": "not_evaluated",
+              "sort_key": [
+                false,
+                26,
+                744.8,
+                "land"
+              ]
+            },
+            "fastest": {
+              "lookup": "hit",
+              "fastest_shortcut": true,
+              "danger": "not_evaluated",
+              "capacity": "not_evaluated",
+              "capacity_scope": "not_evaluated",
+              "dedup": "not_evaluated",
+              "sort_key": null
+            },
+            "river": {
+              "lookup": "not_enumerated"
+            },
+            "sea": {
+              "lookup": "not_enumerated"
+            }
+          },
+          "selected": "land"
+        },
+        {
+          "call": 713,
+          "batch": 659,
+          "origin": "passed_batch",
+          "source": "xindu",
+          "target": "jiujiang",
+          "modes": {
+            "land": {
+              "lookup": "hit",
+              "fastest_shortcut": false,
+              "danger": false,
+              "capacity": true,
+              "capacity_scope": "enabled_false_shortcut",
+              "dedup": "not_evaluated",
+              "sort_key": [
+                false,
+                26,
+                744.8,
+                "land"
+              ]
+            },
+            "fastest": {
+              "lookup": "hit",
+              "fastest_shortcut": true,
+              "danger": "not_evaluated",
+              "capacity": "not_evaluated",
+              "capacity_scope": "not_evaluated",
+              "dedup": "not_evaluated",
+              "sort_key": null
+            },
+            "river": {
+              "lookup": "not_enumerated"
+            },
+            "sea": {
+              "lookup": "not_enumerated"
+            }
+          },
+          "selected": "land"
+        }
+      ],
+      "rank": [
+        -6666,
+        26,
+        -200,
+        -14606,
+        "jiujiang",
+        "land",
+        27,
+        188,
+        32304
+      ],
+      "out": {
+        "call": 842,
+        "route": [
+          "jiujiang",
+          "danyang",
+          "xindu"
+        ],
+        "start_in": 0,
+        "days": 28,
+        "weight": 3450138,
+        "visible": 0,
+        "seasonal": 200138,
+        "waiting": 0,
+        "bounded": false,
+        "ordinal": 60,
+        "cache": "miss"
+      },
+      "back": {
+        "call": 846,
+        "route": [
+          "xindu",
+          "danyang",
+          "jiujiang"
+        ],
+        "start_in": 28,
+        "days": 27,
+        "weight": 3350025,
+        "visible": 0,
+        "seasonal": 100025,
+        "waiting": 0,
+        "bounded": false,
+        "ordinal": 60,
+        "cache": "miss"
+      },
+      "unit_count": 100,
+      "reserves": 0,
+      "divisor": 5000000,
+      "safety": 110,
+      "out_meal": 70,
+      "back_meal": 68,
+      "bag": 152,
+      "simple_rations": {
+        "jiujiang": {
+          "call": 690,
+          "days": 9,
+          "food": 23,
+          "next": "danyang"
+        },
+        "xindu": {
+          "call": 735,
+          "days": 17,
+          "food": 43,
+          "next": "danyang"
+        }
+      },
+      "needed": 14649,
+      "gross_search_capacity": 32304,
+      "loaded": 16688,
+      "neighbor_net": {
+        "16687": 14648,
+        "16688": 14649
+      },
+      "post_bag_capacity": 32175,
+      "source_grain": 43913,
+      "source_floor": 11586,
+      "source_after": 27073,
+      "command": 52,
+      "original_departure_sequence": 68859,
+      "legacy": {
+        "sequences": [
+          68854,
+          68855,
+          68856,
+          68857,
+          68858,
+          68859,
+          72863,
+          72868,
+          77165
+        ],
+        "books": [
+          37,
+          36
+        ],
+        "delivery": {
+          "commit": 54,
+          "grain": 14649,
+          "gold": 188
+        },
+        "return_home": {
+          "commit": 57,
+          "bag": 22,
+          "officer": 27
+        },
+        "historical_rows": [
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "gold",
+            "balance_before": 1260,
+            "balance_after": 1072,
+            "delta": -188,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38079,
+            "sequence": 68854,
+            "commit": 52
+          },
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "grain",
+            "balance_before": 43913,
+            "balance_after": 27225,
+            "delta": -16688,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38080,
+            "sequence": 68855,
+            "commit": 52
+          },
+          {
+            "kind": "book_spend",
+            "turn": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "action": "dispatch_transport",
+            "ordinal": 4,
+            "amount": 1,
+            "before": 37,
+            "after": 36,
+            "sequence": 68856,
+            "commit": 52
+          },
+          {
+            "kind": "warehouse_posting",
+            "command": "observe_turn",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "command_seq": 52,
+            "city": "jiujiang",
+            "owner": "wei",
+            "resource": "grain",
+            "balance_before": 27225,
+            "balance_after": 27073,
+            "delta": -152,
+            "category": "convoy_load",
+            "site": "logistics.dispatch",
+            "event_turn": 52,
+            "event_year": 210,
+            "event_month": 3,
+            "event_day": 1,
+            "phase": "ai",
+            "convoy_id": 42,
+            "posting_seq": 38081,
+            "sequence": 68857,
+            "commit": 52
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "outbound",
+            "city": "jiujiang",
+            "source": "jiujiang",
+            "target": "xindu",
+            "roads": [
+              "danyang:jiujiang:land",
+              "danyang:xindu:land"
+            ],
+            "work": 0,
+            "clock": 510,
+            "bag": 152,
+            "cargo": {
+              "gold": 188,
+              "grain": 16688,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 0,
+            "event": "transport_departed",
+            "reason": "outbound",
+            "receipt_tick": null,
+            "amounts": null,
+            "valid_owner": "wei",
+            "sequence": 68858,
+            "commit": 52
+          },
+          {
+            "kind": "convoy_departure",
+            "turn": 52,
+            "year": 210,
+            "month": 3,
+            "day": 1,
+            "id": 42,
+            "source": "jiujiang",
+            "target": "xindu",
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "escort_troops": 0,
+            "cargo": {
+              "gold": 188,
+              "grain": 16688,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "rations": 152,
+            "profile": {
+              "mode": "land",
+              "physical_capacity": 50000,
+              "bottleneck": {
+                "route": "danyang:jiujiang:land",
+                "source": "jiujiang",
+                "target": "danyang",
+                "mode": "plain",
+                "stage": "road",
+                "percent": 100
+              }
+            },
+            "policy_grain": 50000,
+            "active": 1,
+            "dispatch_count": 1,
+            "route_mode": "land",
+            "path": [
+              "jiujiang",
+              "danyang",
+              "xindu"
+            ],
+            "route_ids": [
+              "danyang:jiujiang:land",
+              "danyang:xindu:land"
+            ],
+            "legs": [
+              {
+                "id": "danyang:jiujiang:land",
+                "from": "jiujiang",
+                "to": "danyang",
+                "mode": "land",
+                "terrain": "plain",
+                "days": 9
+              },
+              {
+                "id": "danyang:xindu:land",
+                "from": "danyang",
+                "to": "xindu",
+                "mode": "land",
+                "terrain": "plain",
+                "days": 17
+              }
+            ],
+            "outbound_days": 26,
+            "estimated_net": 14649,
+            "command_books": 1,
+            "purpose": "ordinary",
+            "sequence": 68859,
+            "commit": 52
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "outbound",
+            "city": "xindu",
+            "source": "jiujiang",
+            "target": "xindu",
+            "roads": [
+              "danyang:jiujiang:land",
+              "danyang:xindu:land"
+            ],
+            "work": 16744000,
+            "clock": 540,
+            "bag": 87,
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 65,
+            "event": "transport_arrived",
+            "reason": "delivered",
+            "receipt_tick": null,
+            "amounts": {
+              "gold": 188,
+              "grain": 14649,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "valid_owner": "wei",
+            "sequence": 72863,
+            "commit": 54
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "returning",
+            "city": "xindu",
+            "source": "xindu",
+            "target": "jiujiang",
+            "roads": [
+              "danyang:xindu:land",
+              "danyang:jiujiang:land"
+            ],
+            "work": 0,
+            "clock": 540,
+            "bag": 87,
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 0,
+            "event": "transport_returned",
+            "reason": "escort_return",
+            "receipt_tick": null,
+            "amounts": null,
+            "valid_owner": "wei",
+            "sequence": 72868,
+            "commit": 54
+          },
+          {
+            "kind": "convoy_event",
+            "unit_kind": "convoy",
+            "unit_id": 42,
+            "owner": "wei",
+            "officers": [
+              27
+            ],
+            "state": "returning",
+            "city": "jiujiang",
+            "source": "xindu",
+            "target": "jiujiang",
+            "roads": [
+              "danyang:xindu:land",
+              "danyang:jiujiang:land"
+            ],
+            "work": 16744000,
+            "clock": 570,
+            "bag": 22,
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "required_missing_days": 0,
+            "losses": 0,
+            "consumed": 65,
+            "event": "transport_returned",
+            "reason": "returned",
+            "receipt_tick": null,
+            "amounts": null,
+            "valid_owner": "wei",
+            "sequence": 77165,
+            "commit": 57
+          }
+        ]
+      }
+    }
+  },
+  "failure_isolation": [
+    {
+      "case": "validation",
+      "attempted": 52,
+      "game_commits": 51,
+      "sealed_commands": 51,
+      "original_active": {
+        "command": 52,
+        "events": 0
+      },
+      "reused_instance_blocked": true
+    },
+    {
+      "case": "legacy_output",
+      "attempted": 52,
+      "game_commits": 52,
+      "sealed_commands": 51,
+      "original_active": {
+        "command": 52,
+        "events": 1
+      },
+      "reused_instance_blocked": true
+    },
+    {
+      "case": "diagnostic_output",
+      "attempted": 52,
+      "game_commits": 52,
+      "sealed_commands": 51,
+      "original_active": {
+        "command": 52,
+        "events": 1203
+      },
+      "reused_instance_blocked": true
+    }
+  ],
+  "recovery_equivalence": {
+    "status": "passed",
+    "commands": [
+      51,
+      52,
+      53
+    ],
+    "reference": "B1-reference",
+    "clean": "B1-on",
+    "recovered": "B1-rebuilt"
+  },
+  "attempts": 9,
+  "attempted_commands": 472,
+  "game_commits": 471,
+  "verified_commands": 469
+}

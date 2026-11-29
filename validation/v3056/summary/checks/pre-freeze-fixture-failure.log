@@ -1,0 +1,46 @@
+test_existing_episode_mutation_can_only_recover_from_clean_prefix (test_v3056_observation.ObservationEvidenceTests.test_existing_episode_mutation_can_only_recover_from_clean_prefix) ... ERROR
+test_new_request_rejection_invalidates_complete_composition (test_v3056_observation.ObservationEvidenceTests.test_new_request_rejection_invalidates_complete_composition) ... ok
+test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit (test_v3056_observation.ObservationEvidenceTests.test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit) ... ok
+test_real_hook_lifetime_on_success_and_failure (test_v3056_observation.ObservationEvidenceTests.test_real_hook_lifetime_on_success_and_failure) ... ok
+
+======================================================================
+ERROR: test_existing_episode_mutation_can_only_recover_from_clean_prefix (test_v3056_observation.ObservationEvidenceTests.test_existing_episode_mutation_can_only_recover_from_clean_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<developer>/tools/economy-balance/test_v3056_observation.py", line 107, in test_existing_episode_mutation_can_only_recover_from_clean_prefix
+    run(True)
+    ~~~^^^^^^
+  File "<developer>/tools/economy-balance/test_v3056_observation.py", line 94, in run
+    advance(attempt, game, reject=True, update=True)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<developer>/tools/economy-balance/test_v3056_observation.py", line 58, in advance
+    return attempt.command(game, 'observe_turn', payload, begin=lambda _: None, commit=lambda _, rows: rows)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<developer>/tools/economy-balance/v3056_observation.py", line 63, in command
+    rows = self.capture.command(lambda: self.recorder.command(game, action, payload),
+                                number=number, ledger_position=lambda: self.recorder.sequence)
+  File "<developer>/tools/economy-balance/v3055_capture.py", line 263, in command
+    invoke()
+    ~~~~~~^^
+  File "<developer>/tools/economy-balance/v3056_observation.py", line 63, in <lambda>
+    rows = self.capture.command(lambda: self.recorder.command(game, action, payload),
+                                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<developer>/tools/economy-balance/v305_observe.py", line 200, in command
+    result=game.command(action,payload,game.revision)
+  File "<developer>/tools/economy-balance/test_v3056_observation.py", line 37, in command
+    self.recorder.weather('travel', dict(unit_kind='convoy', unit_id=9, tick=112,
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                         normal_cargo_weight=1, extra_grain=2))
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<developer>/tools/economy-balance/v231_observe.py", line 101, in weather
+    super().weather(kind,row)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "<developer>/tools/economy-balance/v23_observe.py", line 83, in weather
+    weather_delay_work=row['delay'])
+                       ~~~^^^^^^^^^
+KeyError: 'delay'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.015s
+
+FAILED (errors=1)
