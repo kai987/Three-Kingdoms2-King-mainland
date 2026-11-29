@@ -121,7 +121,52 @@ def windows(state, army, *, stopped=False, game=None, funded_wait_until=None):
     return tuple(places)
 
 
-def requirement(game, state, army, *, published=None, meal_floors=None):
+def _ordinary_requirement(game, state, army, meal_floors):
+    from . import army_ration_budget, staging_supply, transport_coordination
+
+    book, quote = army['supply'], army['quote']
+    if not army_ration_budget.ordinary(state, army) or 'winter' not in book or book['closed_tick'] is not None:
+        return None
+    if book['retreat_requested'] and army.get('status') != 'returning' or army.get('hold'):
+        return None
+    now, progress = book['clock_tick'], book['route_days']
+    segment = army_ration_budget.segment(game, state, quote, army['owner'],
+                                        position=winter_travel.work(book), first_meal=now + 1)
+    if segment is None:
+        return None
+    units = march_supply.ration_units(state, [key for key in army['officers']
+                                               if key in state.officers and state.officers[key].alive
+                                               and state.officers[key].faction_id == army['owner']])
+    divisor = march_supply.book_denominator(book)
+    funded = book['remaining'] * divisor + book['credit_units']
+    required = segment.need(units, divisor, funded)
+    if not required:
+        return Need(army['id'], now, 0, False)
+    node = march_supply.current_city(army)
+    stopped = False
+    if node and state.cities[node].owner == army['owner']:
+        city = state.cities[node]
+        local = staging_supply.available(state, city, army=army['id'])
+        protected = transport_coordination.transit_protection(state, army['owner'])
+        if protected:
+            dated = transport_coordination.dated_transit_protection(state, army['owner'])
+            local, _, _ = staging_supply.refill_budget(game, state, city, army['id'], progress, local,
+                {} if meal_floors is None else meal_floors, next_calendar=dated)
+        stopped = local < segment.need(units, divisor, funded, insurance=False) and army.get('status') != 'returning'
+        if stopped:
+            region = game.catalog.climate.cities[node]['climate_region_id']
+            wait = units * winter_travel.wait_rate(state, region)
+            due = now + 1 + min(MAX_LATE_DAYS - 1, funded // wait)
+            return Need(army['id'], due, required, True, True, due)
+    due = segment.deadline(game, state, quote, units, funded)
+    return Need(army['id'], due, required, bool(book['shortage_streak'] or book['waiting']), stopped)
+
+
+def requirement(game, state, army, *, published=None, meal_floors=None, candidate=True):
+    if candidate and state.extension.get('army_ration_budget_rules_version'):
+        budget = _ordinary_requirement(game, state, army, meal_floors)
+        if budget is not None:
+            return budget
     book, quote = army['supply'], army['quote']
     now, progress = book['clock_tick'], book['route_days']
     left = quote['days']-progress

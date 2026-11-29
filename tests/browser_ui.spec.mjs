@@ -3809,6 +3809,7 @@ test('road relief is opt-in and settles a real aid delivery and return',async({p
  const touch=testInfo.project.name==='touch-chromium';
  await opening(page);
  await expect(page.locator('#road-safety-option')).toHaveValue('off');
+ await expect(page.locator('#army-ration-budget-option')).not.toBeChecked();
  const fixture=execFileSync(process.env.PYTHON||'python3',['-B','-c',`
 import json, sys
 sys.path[:0]=['source','tests']

@@ -1,7 +1,7 @@
 """Reserve real grain at reachable checkpoints for approved AI columns."""
 from collections import defaultdict
 
-from . import logistics_rules as rules, logistics_strategy, march_supply, winter_travel, winter_weather
+from . import army_ration_budget, logistics_rules as rules, logistics_strategy, march_supply, winter_travel, winter_weather
 
 FIELD = 'ai_supply_nodes'
 EXPIRY_DAYS = 10
@@ -9,6 +9,25 @@ EXPIRY_DAYS = 10
 
 def assess(game, state, city, ids, quote, budgets):
     """Return the original first-leg load and the unfunded part at each owned stop."""
+    if army_ration_budget.supported(state):
+        def stock(city_id):
+            if city_id == city.id:
+                return available(state, city)
+            budget = budgets.get(city_id)
+            return exportable(state, state.cities[city_id], budget) if budget is not None else 0
+
+        units = march_supply.ration_units(state, ids)
+        divisor = march_supply.denominator() * rules.RATION_SCALE
+        segments = army_ration_budget.plan(game, state, quote, city.owner, units, divisor, stock)
+        if segments:
+            started = (state.turn - 1) * 10
+            rows = []
+            for key, elapsed, budget, load, paid in segments[1:]:
+                if load:
+                    arrival = started + elapsed
+                    rows.append(dict(city=key, route_day=budget.position // winter_travel.QUANTA,
+                                     arrival=arrival, required=load, reserved=paid, expires=arrival + EXPIRY_DAYS))
+            return segments[0][3], rows
     loaded = march_supply.estimate(state, ids, quote, game=game)
     units = march_supply.ration_units(state, ids)
     divisor = march_supply.denominator() * rules.RATION_SCALE

@@ -22,7 +22,7 @@ from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
-from . import transshipment
+from . import army_ration_budget, transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
 from .difficulty import DIFFICULTIES, catalog_choices, get_settings
@@ -551,6 +551,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                                           payload.get(transport_coordination.OPTIONS))
                     if route_safety.FIELD in payload or route_safety.MODE in payload:
                         route_safety.configure(candidate,payload.get(route_safety.FIELD),payload.get(route_safety.MODE))
+                    if army_ration_budget.FIELD in payload:
+                        army_ration_budget.configure(candidate, payload[army_ration_budget.FIELD])
                     if transshipment.FIELD in payload:
                         transshipment.initialize(candidate,payload[transshipment.FIELD])
                     if campaign_id is not None:
@@ -1068,6 +1070,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 raise ValueError('Winter forecast version')
         transport_emergency.validate_version(state)
         route_safety.validate(state)
+        army_ration_budget.validate(state)
         grain_market.validate(state)
         market_pricing.validate(state)
         command_books.validate(self, state)

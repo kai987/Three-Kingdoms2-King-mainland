@@ -206,14 +206,14 @@ def preview_transfer(game, state, source, target, ids, mode, revision):
         if not quote:
             return None
         return dict(quote, segments=_quote_segments(data, quote['routes']),
-                    logistics=logistics_cost(game,state,ids,quote))
+                    logistics=logistics_cost(game,state,ids,quote,ordinary=True))
 
     return dict(source=source, target=target, revision=revision, route_mode=mode,
                 primary=with_geometry(primary), detour=with_geometry(alternative))
 
 
-def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None):
-    from . import logistics_rules as rules, logistics, march_supply
+def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None, ordinary=False, attack=False):
+    from . import army_ration_budget, battle_supply, logistics_rules as rules, logistics, march_supply, staging_supply
 
     parts = rules.plan(quote, march_supply.travel_rules(game))
     weighted = rules.version(state)==rules.CURRENT
@@ -251,6 +251,21 @@ def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None):
                 delivered_grain=estimated_cargo,refills=stops,time_ticks=rules.time_by_mode(parts),
                 ticks_per_day=rules.DAY_TICKS,percent=dict(rules.MARCH_SUPPLY_PERCENT) if weighted else {},
                 hazards=[leg['hazard'] for leg in quote['routes'] if leg.get('hazard')])
+    if ordinary and army_ration_budget.supported(state):
+        def available(key):
+            return staging_supply.available(state, state.cities[key])
+
+        segments = army_ration_budget.plan(game, state, quote, owner, units, divisor, available)
+        if segments:
+            initial = (battle_supply.departure_quote(state, ids, quote, game=game)['march_grain']
+                       if attack else segments[0][3])
+            refills = []
+            for key, _, budget, load, paid in segments[1:]:
+                refills.append(dict(city=key, next=budget.city, days=budget.days, stock=available(key),
+                                    required=load, shortfall=load-paid,
+                                    conditional=any(stop['shortfall'] for stop in refills)))
+            total = initial + sum(stop['required'] for stop in refills)
+            result.update(initial_grain=initial, total_grain=total, extra_grain=total-basic, refills=refills)
     if dynamic:
         result['weather']=winter_travel.preview(game,state,quote,units=units,cargo=cargo,back=back)
     return result
@@ -289,7 +304,8 @@ def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,r
         if quote is None:
             return None
         result=dict(quote,segments=_quote_segments(data,quote['routes']),
-                    logistics=dict(logistics_cost(game,state,ids,quote,cargo=cargo,reserves=reserves,back=back),
+                    logistics=dict(logistics_cost(game,state,ids,quote,cargo=cargo,reserves=reserves,back=back,
+                                                  ordinary=purpose!='convoy',attack=purpose=='attack'),
                                    return_grain=expected_return))
         if capacity:
             result['capacity']=logistics.capacity_quote(game,state,state.cities[source],state.cities[target],

@@ -154,7 +154,7 @@ def battle_days(soldiers, *, defenders=0, incoming=False, return_days=0, limited
 def sortie(game,state,city,target,ids,quote,back,*,absent=None,defenders=0,
            incoming=False,recovery=None,held=0):
     """One consistent outbound, home defence and replacement calculation."""
-    from . import battle_supply, winter_travel
+    from . import army_ration_budget, battle_supply, winter_travel
 
     soldiers=sum(state.officers[ident].troops for ident in ids)
     travel=march_supply.quote_supply(quote,soldiers,len(ids),game=game,version=logistics_rules.CURRENT,state=state)
@@ -197,6 +197,19 @@ def sortie(game,state,city,target,ids,quote,back,*,absent=None,defenders=0,
         required_grain = max(immediate+immediate_home, total-city_income['grain'])
         required_gold = max(0, bill['wage_gold']+replacement_gold-city_income['gold'])
     available = max(0, city.grain-held)
+    segment = army_ration_budget.segment(game, state, quote, city.owner)
+    if segment is not None:
+        units = soldiers + len(ids) * march_supply.OFFICER_UNITS
+        divisor = march_supply.denominator() * logistics_rules.RATION_SCALE
+        minimum = max(0, segment.need(units, divisor, insurance=False) - travel)
+        excess = min(max(0, available - required_grain - minimum),
+                     segment.need(units, divisor) - segment.need(units, divisor, insurance=False))
+        # Keep the previously committed battle, return and safety balances intact.
+        added = minimum + excess
+        travel += added
+        immediate += added
+        total += added
+        required_grain += added
     can_depart = safe_return and available>=required_grain and city.gold>=required_gold
     result = dict(outbound=travel,battle=battle_stock,expected_battle=expected_battle,returning=back_stock,
                   home=home,replacement_grain=replacement,replacement_gold=replacement_gold,

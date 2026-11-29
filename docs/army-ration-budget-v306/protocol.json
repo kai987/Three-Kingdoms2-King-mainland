@@ -1,0 +1,284 @@
+{
+  "schema": "tk2-v306-frozen-plan-v1",
+  "baseline": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "baseline_trees": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106"
+  },
+  "origin_main": "f1ac8436ddd9048a53caa92c88c5188bc06363a1",
+  "merge_base": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "reference": {
+    "v3056": "718ff369cd529984e3fde88a58462c6f5ba084e2",
+    "v3055": "eac6b5e4bfce284c33adc9bb59b4a72a8574c19b",
+    "v3054": "dc8e4f9bba38d550857a0f431e056b0c1d66c279",
+    "v3053": "0902c617af153064f42807541933fd8b7a1fdac8",
+    "historical_engine": "10a2d0cf31a813551c3a747d8026a63f4f07cac8"
+  },
+  "inputs": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c"
+  },
+  "candidate_files": {
+    "game/app.js": "f5a9502f46fcae5c32a72fbbe96c58631600300075a1c8eea536fe20f9e94446",
+    "game/build_message_locales.py": "52d38ee4d44ecabe691599ca548a5609662d6053b7477d8a673ee41ef331cec4",
+    "game/locales/messages-ja.json": "0dae2e4a9595d7414f6277b1d1824e79363b47b19a5925d274093a1f9771ab85",
+    "source/remake/army_ration_budget.py": "661e63a5be7e207881ab6f9c7ff954d0ad0cdcf365546810731be7b101007917",
+    "source/remake/army_relief.py": "3cf79a3b748cfcddb9636e628499c307d94263fa1129702fd465a1097c5dd524",
+    "source/remake/battle_supply.py": "95195f98d22f4501caab347aeaa7fd53a9100e484c48a934f697d3b829b52576",
+    "source/remake/campaign.py": "86b0701f8b95578e79c71c9fa9c20d7fb5491c74c9e0847bea82caa21b5e475b",
+    "source/remake/campaign_expansion.py": "9ca18d4bc539f711a245de540c11f26316ede679f19f1b4037960270c8100d9d",
+    "source/remake/march_preview.py": "d8268b3fc83a826aeaa47d52d71d101a04c9141a9820df8cce01136e9dc603ab",
+    "source/remake/march_supply.py": "e6773c9b512dc7756bbebd6301e62df6b188b84edf12ed52da854ba78a6eb645",
+    "source/remake/military_budget.py": "f6db54139c3fdd4c159403e60bd43bc6137f2234e0f1c4f52f941fc7a79deb4e",
+    "source/remake/staging_supply.py": "ee675491ed02d61be65b6db79b994f571382360be07e3499aac9c0d38c7d3ced",
+    "source/remake/strategic_ai.py": "ba5cd8ed98e13105844b4e5ba86334360e708350d6a9bdcf9ac8c5e69a2fc156",
+    "source/remake/travel.py": "be0e7ce41bcbf8b16274ea07a65414ffcc38fa84b80ebfc08e02cc215b9d746b",
+    "source/remake/winter_forecast.py": "abc3c0f2e9c75954039cff8964deed592b3b6934ae6f5acebd5825703a033b4d",
+    "tools/economy-balance/observer_v212.py": "f1dcee42d97b28674b2f35972e6359bacaa036e300515a73f80fc6f7587a9c26",
+    "tools/economy-balance/v306_run.py": "4f6508fd6d47ac6d1ab9256d62ea89d127ccb605e30a6cbd21564cf9d3f17f88"
+  },
+  "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d",
+  "environment": {
+    "backend": "rust",
+    "architecture": "arm64",
+    "python": "3.13",
+    "python_hash_seed": 0
+  },
+  "packs": {
+    "B1": {
+      "path": "v3053/bundles/v3053-matrix-B1.zip",
+      "sha256": "ad336c864f72997ff573a084268b73a13721045492954f66d96f1e2b3702d62c",
+      "manifest": "v3053/bundles/v3053-matrix-B1.manifest.json",
+      "manifest_sha256": "8237844cd20e3f2f9b9367c4b4c7bc70b74377bc8eec31782b5a5098fe81499b",
+      "members_verified": 40,
+      "replay_case": "B1-208-10-2026-211",
+      "correction_case": null
+    },
+    "B2": {
+      "path": "v3053/bundles/v3053-matrix-B2.zip",
+      "sha256": "52d7ed799183cda91d3e9a00fffc9539133bff402df9173b6cc18101b2f36478",
+      "manifest": "v3053/bundles/v3053-matrix-B2.manifest.json",
+      "manifest_sha256": "7fc45c3971dac5cd8ae6f147c3be85aa5729ba5dafcfdb2e1e071febd51c24ce",
+      "members_verified": 40,
+      "replay_case": "B2-208-10-2026-211",
+      "correction_case": "B2-208-10-2026-212"
+    }
+  },
+  "members": {
+    "B1": {
+      "opening.save.json.gz": {
+        "bytes": 55880,
+        "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+      },
+      "terminal.save.json.gz": {
+        "bytes": 152539,
+        "sha256": "28a43ead80ae940445249ead85ad353ea988f121fccfebcd100728114abfca4a"
+      },
+      "command-hashes.json": {
+        "bytes": 14496,
+        "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+      },
+      "identity.json": {
+        "bytes": 10619,
+        "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+      },
+      "execution.json": {
+        "bytes": 2969,
+        "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+      },
+      "events.jsonl.gz": {
+        "bytes": 3408625,
+        "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+      }
+    },
+    "B2": {
+      "opening.save.json.gz": {
+        "bytes": 55882,
+        "sha256": "8c2ae6350186fd2849bf3c9235ef6c5fc0c3de296c0bcf8961125aa83b5b83a2"
+      },
+      "terminal.save.json.gz": {
+        "bytes": 152595,
+        "sha256": "7fe24f8726f548262563e598bea6e947ef008be2c8cb8550d83d744edd5d88e1"
+      },
+      "command-hashes.json": {
+        "bytes": 14496,
+        "sha256": "bd19a6027bae3170185b2400865fb805bd1c164241b0c0a49eda8a2106e02e6e"
+      },
+      "identity.json": {
+        "bytes": 10661,
+        "sha256": "5b211b8945bb38889011fe8cbdbb5df48d2879f1aa202f18378224aa0b6fd2b0"
+      },
+      "execution.json": {
+        "bytes": 2971,
+        "sha256": "7165ec612fa06ff52f47e376cbed4ce85e8d353b16db6ae4d8f8a6430e3b2900"
+      },
+      "events.jsonl.gz": {
+        "bytes": 3435953,
+        "sha256": "cb58ad65a706a69d125ea4b018bcf364aef3ac59b1032e7d29f3b5e38fad151b"
+      }
+    }
+  },
+  "arms": {
+    "B1": "safety",
+    "B2": "full"
+  },
+  "cases": {
+    "190": {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "arm": "B2",
+      "id": "190",
+      "family": "local",
+      "start": 42,
+      "end": 46,
+      "formation": {
+        "owner": "liu_zhang",
+        "officers": [
+          600
+        ],
+        "source": "nanjun",
+        "target": "henan",
+        "path": [
+          "nanjun",
+          "yiyang",
+          "nanyang",
+          "henan"
+        ],
+        "action": "departed"
+      },
+      "segment": {
+        "node": "nanyang",
+        "minimum_tick": 440,
+        "control_last_meal": 448,
+        "control_missing": 24,
+        "control_losses": 12
+      }
+    },
+    "219": {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "arm": "B2",
+      "id": "219",
+      "family": "local",
+      "start": 51,
+      "end": 54,
+      "formation": {
+        "owner": "liu_zhang",
+        "officers": [
+          991
+        ],
+        "source": "xincheng",
+        "target": "yingchuan",
+        "path": [
+          "xincheng",
+          "xiangyang",
+          "yingchuan"
+        ],
+        "action": "departed"
+      },
+      "segment": {
+        "node": "xiangyang",
+        "minimum_tick": 517,
+        "control_last_meal": 528,
+        "control_missing": 207,
+        "control_losses": 199
+      }
+    },
+    "N1": {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "arm": "B1",
+      "id": "N1",
+      "family": "natural",
+      "start": 0,
+      "end": 72
+    },
+    "N2": {
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "arm": "B2",
+      "id": "N2",
+      "family": "natural",
+      "start": 0,
+      "end": 72
+    },
+    "N3": {
+      "scenario": "208-10",
+      "seed": 3,
+      "strategy": 211,
+      "arm": "B2",
+      "id": "N3",
+      "family": "natural",
+      "start": 0,
+      "end": 72
+    }
+  },
+  "configuration": {
+    "economy_rules_version": 2,
+    "regional_market_rules_version": 301,
+    "strategic_granary_rules_version": 302,
+    "weather_rules_version": 23,
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "faction": "observer",
+    "difficulty": "normal",
+    "route_safety_rules_version": 3053,
+    "weather_options": {
+      "monthly_snow_probability": true,
+      "regional_snow_severity": true,
+      "regional_snow_depth": true,
+      "revised_cold_profile": true,
+      "exceptional_cold_wave": false,
+      "spring_cold_exposure": true,
+      "agricultural_climate": true,
+      "agricultural_risk_planning": true
+    },
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": false
+    }
+  },
+  "algorithm": {
+    "version": 306,
+    "default_enabled": false,
+    "insurance_limit_weight": 100000,
+    "conservative_public": true,
+    "risk": "max(basic, min(public total, basic + cap))",
+    "no_weather": "existing schema and budget",
+    "missing_forecast": "checkpoint/current",
+    "bounded": "checkpoint/current",
+    "ice": "existing wait"
+  },
+  "thresholds": {
+    "local": "Both cohorts complete original outbound endpoint; each net real shortage and hunger losses nonincreasing and at least one improves in total; each extra pickup matches a legal actual draw. No new or increased serving-city shortage in the paired window.",
+    "natural": "All three pairs individually satisfy nonincreasing real march shortage/losses and nonincreasing convoy shortage/losses; at least one march measure strictly improves. Every city and total actual grain shortage and city hunger loss nonincreasing. Commands 1–72.",
+    "exposure": "Each on arm must have at least as many ordinary departures, positive-moving unit-days, physically completed outbound paths and battles, and no more stalled column-days. A stall means the fifth and later consecutive meals with zero physical work in the same outbound journey; arrived and end-stage waits are excluded. Each formerly served faction remains active. Match by formation, original journey and creation command, never by ID.",
+    "rejection": "If the controlled local pair gate fails, leave all six natural runs not_run. Once started, complete all six unless technical/timeout failures; retry same condition only, preserve attempts. Active at endpoint is unresolved.",
+    "production": "At each original checkpoint, after one warmup each, median CPU on/off <= 1.30 and peak RSS increase <= 128 MiB. Actual seasonal cache misses <= 1 per request and per-key <= 1 while retained. Report path counts and legacy forecasts."
+  },
+  "timings": {
+    "warmup": 1,
+    "samples": 6,
+    "cost": "complete native command plus compact save + encoding, no Recorder, same checked world",
+    "checkpoints": [
+      42,
+      51
+    ]
+  },
+  "run_hours_limit": {
+    "local_per_arm": 1,
+    "natural_per_arm": 2,
+    "performance": 1
+  },
+  "output": {
+    "effects_are_frozen": true,
+    "full_economy_admission": "not_evaluated_in_this_round",
+    "publish": false
+  }
+}

@@ -5,9 +5,9 @@ formula is an author adaptation: reuse the campaign's daily march formula,
 including its fractional ration credit, rather than introduce a second rate.
 Reading/quoting a battle never loads provisions or advances randomness.
 """
-from . import logistics_rules, route_observation
+from . import army_ration_budget, logistics_rules, route_observation
 from .errors import GameError
-from .march_supply import denominator, OFFICER_UNITS, LIMIT, estimate, WEIGHTED_SCHEMA as MARCH_SCHEMA
+from .march_supply import denominator, OFFICER_UNITS, LIMIT, estimate, ration_units, WEIGHTED_SCHEMA as MARCH_SCHEMA
 from .officers import BATTLE_OFFICERS_PER_SIDE, MAX_BATTLE_PARTICIPANTS, OFFICER_TROOP_CAP
 
 SCHEMA = 'tk2-battle-supply-v1'
@@ -29,24 +29,34 @@ def credit_scale(supply):
     return logistics_rules.RATION_SCALE if supply and supply['schema'] == EXACT_SCHEMA else 1
 
 
-def departure_quote(state, ids, route_quote, *, game=None, battle_grain=None):
+def departure_quote(state, ids, route_quote, *, game=None, battle_grain=None, stock=None):
     """Quote attack loading after segment food, without spending or RNG.
 
     The caller validates the deployment and route. Transfers do not call this
     function and continue to load only the existing segment budget.
     """
     source = state.cities[route_quote['path'][0]]
-    march = estimate(state, ids, route_quote, game=game)
-    units = sum(state.officers[i].troops for i in ids) + OFFICER_UNITS * len(ids)
-    maximum = max(0, min(LIMIT - march, source.grain - march))
+    budget = army_ration_budget.segment(game, state, route_quote, source.owner)
+    units = ration_units(state, ids)
+    if budget is not None:
+        from . import staging_supply
+        stock = staging_supply.available(state, source) if stock is None else stock
+        divisor = denominator() * logistics_rules.RATION_SCALE
+        march = budget.need(units, divisor, insurance=False)
+    else:
+        stock = source.grain
+        march = estimate(state, ids, route_quote, game=game)
+    maximum = max(0, min(LIMIT - march, stock - march))
     default = min((units * BUDGET_DAYS + denominator() - 1) // denominator(), maximum)
     selected = default if battle_grain is None else battle_grain
     if type(selected) is not int or not 0 <= selected <= maximum:
         raise GameError('戰鬥備糧超出可用兵糧或上限。')
+    if budget is not None:
+        march = budget.load(units, divisor, min(stock, LIMIT) - selected)
     return dict(march_grain=march, battle_grain=selected, battle_grain_default=default,
                 battle_grain_max=maximum, battle_daily_units=units,
                 battle_days_budget=BUDGET_DAYS, total_grain=march + selected,
-                available_grain=source.grain)
+                available_grain=stock)
 
 
 def daily_units(battle, side):

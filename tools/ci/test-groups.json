@@ -52,6 +52,15 @@
         "save"
       ]
     },
+    "tests/test_remake_army_ration_budget.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_audio_assets.py": {
       "tier": "global",
       "groups": [

@@ -14,6 +14,7 @@ from . import command_books, diplomacy, diplomacy_ai, historical_campaigns, offi
 from .officers import integer, recruitment_loyalty, ref_sort_key
 from . import civil_staff
 from . import grain_relief, grain_units
+from . import army_ration_budget
 from .march_supply import denominator, OFFICER_UNITS, estimate as march_grain, next_supply_days, required_grain, travel_rules
 from . import city_economy, faction_economy, logistics_rules, logistics_strategy, military_budget, war_recovery
 from .route_hazards import allocate_survivors
@@ -248,10 +249,19 @@ class StrategicAI:
         if logistics_strategy.staging(self.state):
             from . import staging_supply
             if len(quote['routes']) == 1:
-                return staging_supply.available(self.state,city) >= march_grain(self.state,ids,quote,game=self.game)
+                stock = staging_supply.available(self.state, city)
+                return stock >= march_grain(self.state, ids, quote, game=self.game, ordinary=True, stock=stock)
             loaded, stops = staging_supply.assess(self.game,self.state,city,ids,quote,self.economy_plan(city.owner).budgets)
             return staging_supply.available(self.state,city) >= loaded and all(
                 row['required']==row['reserved'] for row in stops)
+        if army_ration_budget.supported(self.state):
+            from . import staging_supply
+            segments = army_ration_budget.plan(self.game, self.state, quote, city.owner,
+                sum(self.state.officers[i].troops + OFFICER_UNITS for i in ids),
+                denominator() * logistics_rules.RATION_SCALE,
+                lambda node: staging_supply.available(self.state, self.state.cities[node]))
+            if segments:
+                return all(load == paid for _, _, _, load, paid in segments)
         loaded = march_grain(self.state, ids, quote, game=self.game)
         if city.grain < loaded:
             return False
@@ -719,7 +729,9 @@ class StrategicAI:
             if self.v21 and budget is not None:
                 order['provision'] = budget['immediate']
             reserve=budget['immediate']-budget['outbound'] if budget is not None else None
-            self.game._queue_march(self.state, city, target, ids, 'attack', order['mode'],battle_grain=reserve)
+            stock = budget['immediate'] if budget is not None and army_ration_budget.supported(self.state) else None
+            self.game._queue_march(self.state, city, target, ids, 'attack', order['mode'],
+                                   battle_grain=reserve, march_stock=stock)
             order['officers'] = ids
             order['march_id'] = self.state.extension['travel']['counter']
             self.state.extension['ai_attacks'] += 1

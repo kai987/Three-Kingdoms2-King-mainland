@@ -1,6 +1,6 @@
 """Deterministic daily food, real checkpoints and auditable starvation."""
 from copy import deepcopy
-from . import logistics_rules as rules
+from . import army_ration_budget, logistics_rules as rules
 from . import transport_capacity, winter_travel, winter_weather
 from .grain_units import denominator
 from .historical_campaigns import transit_allowed
@@ -79,8 +79,15 @@ def initial_days(state,quote,owner=None):
     return next_supply_days(state,quote,owner or state.cities[quote['path'][0]].owner)
 
 
-def estimate(state,ids,quote,reserves=0,*,game=None,version=None):
+def estimate(state,ids,quote,reserves=0,*,game=None,version=None,ordinary=False,stock=None):
     version=rules.version(state) if version is None else version
+    if ordinary and version == rules.CURRENT and army_ration_budget.supported(state) and 'path' in quote:
+        owner = state.cities[quote['path'][0]].owner
+        budget = army_ration_budget.segment(game, state, quote, owner)
+        if budget is not None:
+            units = ration_units(state, ids, reserves)
+            divisor = denominator() * rules.RATION_SCALE
+            return budget.need(units, divisor) if stock is None else budget.load(units, divisor, stock)
     return quote_supply(quote,sum(state.officers[i].troops for i in ids),len(ids),reserves,
                         version=version,game=game,days=initial_days(state,quote),state=state)
 
@@ -251,6 +258,8 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
     next_calendar = shared_meals and transport_coordination.dated_transit_protection(state, unit['owner'])
     measured = logistics_strategy.observed()
     meal_floors = {}
+    ordinary = (unit_kind == 'march' and cargo is None and not self_funded and road_motion is None
+                and dynamic is not None and army_ration_budget.ordinary(state, unit))
     spent=0
     for tick in range(supply['clock_tick']+1,target+1):
         if supply['route_days']>=quote['days'] and not supply['waiting']:
@@ -319,6 +328,14 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         else:
             leg_budget=distance
             budget=10 if progress>=quote['days'] else max(1,distance)
+        projected = None
+        if (ordinary and city_id and distance and not blocked and not frost and not unit.get('hold')
+                and not (supply['retreat_requested'] and unit.get('status') != 'returning')
+                and state.cities[city_id].owner == unit['owner']):
+            projected = army_ration_budget.segment(
+                game, state, quote, unit['owner'], position=position, first_meal=tick)
+            if projected is not None:
+                budget = max(budget, projected.weight)
         wanted=max(0,rules.ceil_div(units*budget-supply['credit_units'],divisor)-supply['remaining'])
         refill = None
         if wanted and not self_funded and city_id and state.cities[city_id].owner==unit['owner']:

@@ -149,7 +149,7 @@ def _base(legs):
     return days,weight
 
 
-def _project(legs,ordinal,start,flags,visible,ice,conservative):
+def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None):
     elapsed = rations = loss = waiting = waiting_food = visible_delay = visible_food = freeze = 0
     exposed = set()
     for parts, rest in legs:
@@ -173,6 +173,9 @@ def _project(legs,ordinal,start,flags,visible,ice,conservative):
                     block = (10-(ordinal+ahead)%10)*DAY-elapsed%DAY
                 time = min(block, rules.ceil_div(remain*DAY,rate.work) if rate.work else block)
                 remain = max(0,remain-time*rate.work//DAY)
+                if meals is not None:
+                    for boundary in range((elapsed//DAY+1)*DAY,elapsed+time+1,DAY):
+                        meals.append((rations+(boundary-elapsed)*rate.food)//DAY)
                 rations += time*rate.food
                 loss += time*rate.cargo
                 waiting += time*rate.frozen
@@ -193,6 +196,8 @@ def _project(legs,ordinal,start,flags,visible,ice,conservative):
         warmth = sum(weather.WARMTH[snow]*w for snow,_,w in _normal_rows(flags,'plain',rest,None,slot))
         rations += night*warmth*rules.RATION_SCALE//(100*SHARES)
         elapsed += night
+        if meals is not None and night:
+            meals.append(rations//DAY)
     return Projection(elapsed//DAY,rations//DAY,loss//DAY,waiting//(DAY*SHARES),
                       waiting_food//DAY,visible_delay//DAY,visible_food//DAY,
                       freeze,tuple(sorted(exposed)),False)
@@ -221,6 +226,34 @@ def _legs(game,quote,position,stop):
         if sections:
             legs.append((sections,game.catalog.climate.cities[leg['to']]['climate_region_id']))
     return tuple(legs)
+
+
+@lru_cache(maxsize=1_024)
+def _profile(legs, ordinal, start, options, marks, ice_marks):
+    seen = {region: (_depth_profile(options, region, ordinal, depth, cold), snow)
+            for region, depth, snow, cold in marks}
+    ice = {reach: _ice_profile(options, region, ordinal, index, status, sensitivity, cold)
+           for reach, region, index, status, sensitivity, cold in ice_marks}
+    meals = []
+    result = _project(legs, ordinal, start, options, seen, ice, True, meals=meals)
+    return result, tuple(meals)
+
+
+def ration_profile(game, state, quote, *, position, stop, ordinal, start_in):
+    """Dated public projection, including each physical checkpoint's final meal."""
+    pool = state.extension[weather.POOL]
+    legs = _legs(game, quote, position, stop)
+    parts = {part for sections, _ in legs for part, _ in sections}
+    marks = tuple((key, cell['depth'], cell['severity'], cell['cold'])
+                  for key in sorted({p.region for p in parts}) for cell in (pool['regions'][key],))
+    ice_marks = []
+    for key in sorted({p.reach for p in parts if p.reach in pool['ice']}):
+        reach = game.catalog.climate.reaches[key]
+        cell = pool['ice'][key]
+        region = reach['freeze_region_id']
+        ice_marks.append((key, region, cell['index'], cell['state'], reach['freeze_sensitivity'],
+                          pool['regions'][region]['cold']))
+    return _profile(legs, ordinal, start_in, tuple(sorted(pool['options'].items())), marks, tuple(ice_marks))
 
 
 def estimate(game,state,quote,*,position=0,stop=None,start_in=0,conservative=False):
