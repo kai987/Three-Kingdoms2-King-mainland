@@ -271,6 +271,29 @@ def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None, o
     return result
 
 
+def _return_grain(game, state, ids, back, owner, purpose):
+    """Current-state return reference for the original army, with an empty bag."""
+    from . import army_ration_budget, logistics_rules, march_supply, staging_supply
+
+    if back is None:
+        return None
+    if purpose not in ('attack', 'transfer') or not army_ration_budget.supported(state):
+        return logistics_cost(game, state, ids, back)['total_grain']
+    if state.cities[back['path'][0]].owner != owner:
+        return None
+
+    def available(key):
+        city = state.cities[key]
+        return staging_supply.available(state, city) if city.owner == owner else 0
+
+    units = march_supply.ration_units(state, ids)
+    divisor = march_supply.denominator() * logistics_rules.RATION_SCALE
+    segments = army_ration_budget.plan(game, state, back, owner, units, divisor, available)
+    if not segments or any(load > paid for _, _, _, load, paid in segments):
+        return None
+    return sum(load for _, _, _, load, _ in segments)
+
+
 def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,revision):
     from . import historical_campaigns, logistics, transport_capacity
     from .transfer_supply import MINIMUM_GRAIN
@@ -293,7 +316,7 @@ def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,r
     minimum = find(MINIMUM_GRAIN)
     primary = fastest if mode=='fastest' else minimum if mode==MINIMUM_GRAIN else find(mode)
     back = engine._travel_path(state,target,source,owner,'fastest')
-    expected_return = None if back is None else logistics_cost(game,state,ids,back)['total_grain']
+    expected_return = _return_grain(game, state, ids, back, owner, purpose)
     data = game.catalog.data
     capacity=purpose=='convoy' and transport_capacity.enabled(state)
     if capacity:

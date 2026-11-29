@@ -2251,8 +2251,8 @@ function logisticsQuoteHtml(quote,comparison){
   '<br>'+battleText(`時間增加 ${q.weather.winter_delay_grain??0} · 禦寒 ${q.weather.winter_warmth??0} · 道路後勤 ${q.weather.winter_route_overhead??0}`,
    `日数増加 ${q.weather.winter_delay_grain??0}・防寒 ${q.weather.winter_warmth??0}・経路の追加補給 ${q.weather.winter_route_overhead??0}`)+'</p>':'';
  return '<div class="small" data-logistics-quote data-march-grain="'+q.total_grain+'"><p>'+battleText(
-  '基礎口糧 '+q.base_grain+' · 額外後勤 '+q.extra_grain+' · 返程糧 '+(q.return_grain??'—'),
-  '基本兵糧 '+q.base_grain+'・追加補給 '+q.extra_grain+'・帰路 '+(q.return_grain??'—'))+'</p><p>'+times+'</p>'+
+  '基礎口糧 '+q.base_grain+' · 額外後勤 '+q.extra_grain+' · 返程糧（現況） '+(q.return_grain??'無法估算'),
+  '基本兵糧 '+q.base_grain+'・追加補給 '+q.extra_grain+'・帰路兵糧（現況） '+(q.return_grain??'見積もり不可'))+'</p><p>'+times+'</p>'+
   winter+seasonalForecastHtml(q.weather?.outlook)+(comparison?'<p>'+[line(comparison.fastest,battleText('最快','最速')),line(comparison.minimum,battleText('最低耗糧','最小消費'))].filter(Boolean).join('　')+'</p>':'')+'</div>';
 }
 function marchRefillForecastHtml(quote,ids,loaded,owner,rows){
