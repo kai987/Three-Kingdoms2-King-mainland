@@ -1,4 +1,7 @@
 """Tests of the capture boundary and the mathematical audit on real source slices."""
+from collections import defaultdict
+import gzip
+from io import StringIO
 import json
 from pathlib import Path
 import unittest
@@ -6,7 +9,7 @@ from unittest.mock import patch
 
 from v3055_capture import Capture, freeze
 from v3055_road_counts import analyze
-from v3055_verify import actual_city_meal, audit_refill, need_channel
+from v3055_verify import actual_city_meal, audit_refill, need_channel, original_stream_audit
 
 
 FIXTURE = Path(__file__).with_name('fixtures')/'v3055-historical-slices.json'
@@ -14,6 +17,27 @@ CASES = json.loads(FIXTURE.read_bytes())
 
 
 class DecisionEvidenceTests(unittest.TestCase):
+    def test_original_record_receipts_detect_serialization_or_order_mismatch(self):
+        from v3055_replay import OriginalStream
+        cases=defaultdict(list)
+        for row in CASES['B2-212']['rows']:
+            cases[row['commit']].append(json.dumps(row,separators=(',',':'))+chr(10))
+        ordered=''.join(line for batch in cases.values() for line in batch)
+        sink=OriginalStream(StringIO(ordered))
+        for command,batch in cases.items():
+            sink.begin(command)
+            for event in batch:
+                sink.write(event)
+            sink.finish()
+        sink.verify_terminal()
+        receipts=[dict(command=k,legacy=v) for k,v in sink.commands.items()]
+        _, proof=original_stream_audit(gzip.compress(ordered.encode()),receipts)
+        self.assertEqual(proof[-1],4)
+        self.assertEqual(proof[1],sink.stream_hash.hexdigest())
+        broken=''.join(reversed(ordered.splitlines(keepends=True)))
+        with self.assertRaisesRegex(ValueError,'original ordered records'):
+            original_stream_audit(gzip.compress(broken.encode()),receipts)
+
     def test_road_target_can_hit_same_condition_twice(self):
         raw=CASES['B2-212']['rows']
         counts, _, targets, examples = analyze(raw)

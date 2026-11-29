@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import csv
 from hashlib import file_digest, sha256
 import gzip
+from io import BytesIO
 import json
 from pathlib import Path
 from zipfile import ZipFile
@@ -121,6 +122,52 @@ def decision_stream(path, arm, terminal_counts):
     return records,seen
 
 
+def keep_original(row):
+    """Keep only the raw rows used by focused checks after auditing every row."""
+    if row['commit'] < 43:
+        return False
+    kind=row['kind']
+    if kind=='warehouse_posting':
+        return (row['site']=='march_supply.advance_unit' or row['city'] in ('jiujiang','danyang','xindu'))
+    if kind in ('unit_meal_settled','road_march_transition'):
+        return row['unit_id'] in (190,219,222,240,241,242)
+    if kind.startswith('military_'):
+        return row.get('army') in (190,219)
+    if kind in ('book_spend','city_meal_settled'):
+        return row['city'] in ('jiujiang','danyang','xindu')
+    return kind in ('convoy_departure','convoy_delivery') and row['id']==42
+
+
+def original_stream_audit(payload, receipts):
+    """Recompute ordered receipt digests without storing the whole decompressed history."""
+    from itertools import groupby
+
+    archived, semantic = sha256(),sha256()
+    focus=[]
+    total=0
+    with gzip.GzipFile(fileobj=BytesIO(payload)) as stream:
+        def records():
+            for line in stream:
+                archived.update(line)
+                yield json.loads(line)
+        for (command, group), receipt in zip(groupby(records(),key=lambda row:row['commit']),receipts,strict=True):
+            wanted=receipt['legacy']
+            digest=sha256()
+            kinds=Counter()
+            for row in group:
+                # The replay certificate separates objects with literal backslash-n bytes.
+                encoded=(json.dumps(row,ensure_ascii=False,sort_keys=True,separators=(',',':'))+r'\n').encode()
+                digest.update(encoded)
+                semantic.update(encoded)
+                kinds[row['kind']]+=1
+                total+=1
+                if keep_original(row):
+                    focus.append(row)
+            check(command==receipt['command'] and digest.hexdigest()==wanted['sha256'] and
+                  sum(kinds.values())==wanted['events'] and kinds==wanted['kinds'],(command,'original ordered records'))
+    return focus, (archived.hexdigest(),semantic.hexdigest(),total)
+
+
 def audit_historical_pair(directory, plan, validation, arm):
     replay=directory/'replays'
     off,on=[read(replay/f'{arm}-{mode}.json') for mode in ('off','on')]
@@ -133,25 +180,13 @@ def audit_historical_pair(directory, plan, validation, arm):
     check(on['actual_commands']==off['actual_commands']==on['actual_turns']==off['actual_turns']==72,arm)
     check(on['decision_logging'] and not off['decision_logging'] and off['evidence_count']==0,arm)
     check(on['commands']==off['commands'],(arm,'rule calls, anchored original events and actual action sequence'))
-    archived_raw=gzip.decompress(expected_rules['events.jsonl.gz'])
-    check(sha256(archived_raw).hexdigest()==on['historical_decompressed_sha256']==off['historical_decompressed_sha256'],arm)
-    raw=[]
-    by_command=defaultdict(list)
-    for line in archived_raw.splitlines():
-        row=json.loads(line)
-        raw.append(row)
-        by_command[row['commit']].append(row)
-    check(len(raw)==on['historical_event_count']==off['historical_event_count'],arm)
-    for row in on['commands']:
-        events=by_command[row['command']]
-        wanted=row['legacy']
-        encoded=''.join(json.dumps(item,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n' for item in events)
-        check(sha256(encoded.encode()).hexdigest()==wanted['sha256'] and len(events)==wanted['events'] and
-              Counter(e['kind'] for e in events)==wanted['kinds'],(arm,row['command'],'legacy records'))
-    check(on['exact_ordered_event_identity_sha256']==off['exact_ordered_event_identity_sha256'],arm)
+    original, certificate = original_stream_audit(expected_rules['events.jsonl.gz'], on['commands'])
+    for report in (on,off):
+        check(certificate==(report['historical_decompressed_sha256'],report['exact_ordered_event_identity_sha256'],
+                           report['historical_event_count']),(arm,'full stream hashes and row counts'))
     check(on['native_library']==off['native_library'] and on['protocol']==off['protocol'],(arm,'replay provenance'))
     decision,calls=decision_stream(replay/f'{arm}-decision-events.jsonl.gz',arm,on['evidence_count'])
-    return on,off,decision,calls,raw
+    return on,off,decision,calls,original
 
 
 def unit_rows(arm, decisions, entries, raw, unit, owner, ticks):

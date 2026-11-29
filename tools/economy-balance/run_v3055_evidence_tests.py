@@ -20,6 +20,7 @@ EXPECTED = {
         'test_actual_refill_with_protection_off_and_later_nonzero_city_meal',
         'test_capture_snapshot_survives_same_command_resource_changes',
         'test_observer_request_is_not_an_ai_plan_or_road_offer',
+        'test_original_record_receipts_detect_serialization_or_order_mismatch',
         'test_real_failed_transaction_rolls_back_buffer_and_call_counts',
         'test_road_target_can_hit_same_condition_twice',
     },
