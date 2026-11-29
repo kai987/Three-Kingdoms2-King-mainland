@@ -1,0 +1,9 @@
+case,arm,warehouse_postings,spent_books,march_due,march_paid,march_missing,march_losses,march_hunger_days,march_motion_days,convoy_due,convoy_paid,convoy_missing,convoy_losses,convoy_hunger_days,convoy_motion_days,cargo_abandoned,ai_sorties,cargo_grain_lost,battles,open_marches,open_convoys,open_march_returns,open_convoy_returns,node_meals_observed,new_ordinary_tasks,city_shortage,stalled,fed_stalled,outbound_endpoints
+N2,B,5285,850,110163,95594,14569,5290,64,555,12277,12277,0,0,0,1181,0,9,17590,6,4,20,1,8,0,16,2162,10,0,15
+N2,C,5341,850,86353,73347,13006,4926,57,462,10278,10278,0,0,0,1156,0,9,16881,6,4,18,1,8,49,14,990,30,12,13
+N3,B,5516,794,95595,82272,13323,5977,66,321,34081,34039,42,2,20,1309,0,5,12464,5,5,10,1,5,0,10,2155,92,52,9
+N3,C,5510,794,77034,60510,16524,7704,88,252,31103,31061,42,2,20,1309,0,4,10666,5,2,11,2,5,137,7,0,112,44,9
+190,B,2665,443,39043,38098,945,517,18,309,634,634,0,0,0,211,0,7,8776,7,8,5,4,1,0,14,0,0,0,11
+190,C,2665,443,39043,38098,945,517,18,309,634,634,0,0,0,211,0,7,8776,7,8,5,4,1,12,14,0,0,0,11
+219,B,2057,339,45524,45517,7,100,1,216,594,594,0,0,0,221,0,4,4772,4,4,9,1,6,0,12,0,0,0,12
+219,C,2057,339,45524,45517,7,100,1,216,594,594,0,0,0,221,0,4,4772,4,4,9,1,6,14,12,0,0,0,12

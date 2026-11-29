@@ -1,0 +1,88 @@
+{
+  "build": {
+    "files": 5132,
+    "bytes": 648667830,
+    "commit": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+    "content_sha256": "35564226d61d2ce157f8a7abce7642e84d0b42f15b2de2a69a024149f4f738dd"
+  },
+  "tool": "Repository Playwright, Browser plugin absent",
+  "chrome": "156.0.8078.4",
+  "outcomes": [
+    {
+      "id": "desktop-zh-Hant",
+      "lang": "zh-Hant",
+      "profile": {
+        "locale": "zh-TW",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "option": "途中補糧保留城糧",
+      "defaultOff": true,
+      "proof": "雒城 → 涪縣（7日）：保留城糧後估計可領 51606，需補給 210。",
+      "original": {
+        "saved_sha256": "dc067149ed344b13b8b92556f15ac55c4378aeed96bd3e8cbe69d25c1f6ee110",
+        "player": "shu",
+        "rule": 3062,
+        "army": null,
+        "weather": 23
+      },
+      "after": {
+        "saved_sha256": "dc067149ed344b13b8b92556f15ac55c4378aeed96bd3e8cbe69d25c1f6ee110",
+        "player": "shu",
+        "rule": 3062,
+        "army": null,
+        "weather": 23
+      },
+      "layout": {
+        "viewport": 1280,
+        "dialog": 640,
+        "content": 628,
+        "horizontal": 0
+      },
+      "errors": [],
+      "network": [],
+      "screenshot": "desktop-zh-Hant.png"
+    },
+    {
+      "id": "touch-ja",
+      "lang": "ja",
+      "profile": {
+        "locale": "ja-JP",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "hasTouch": true,
+        "isMobile": true
+      },
+      "option": "中継補給と都市の食糧確保",
+      "defaultOff": true,
+      "proof": "雒城 → 涪県（7日）・都市の食糧を確保した後の補給見込み 51606・必要な補給 210",
+      "original": {
+        "saved_sha256": "ed84c0309404594100182f3b29dd1670529575651e0c6b5b84071695c9fcde74",
+        "player": "shu",
+        "rule": 3062,
+        "army": null,
+        "weather": 23
+      },
+      "after": {
+        "saved_sha256": "ed84c0309404594100182f3b29dd1670529575651e0c6b5b84071695c9fcde74",
+        "player": "shu",
+        "rule": 3062,
+        "army": null,
+        "weather": 23
+      },
+      "layout": {
+        "viewport": 390,
+        "dialog": 352,
+        "content": 340,
+        "horizontal": 0
+      },
+      "errors": [],
+      "network": [],
+      "screenshot": "touch-ja.png"
+    }
+  ]
+}

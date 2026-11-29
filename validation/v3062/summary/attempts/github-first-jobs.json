@@ -1,0 +1,3421 @@
+{
+  "attempt": 1,
+  "conclusion": "cancelled",
+  "headSha": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+  "jobs": [
+    {
+      "completedAt": "2026-11-29T20:12:53Z",
+      "conclusion": "success",
+      "databaseId": 141478833665,
+      "name": "verify / scope",
+      "startedAt": "2026-11-29T20:12:42Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:12:45Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:12:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:47Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:12:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:47Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:12:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:48Z",
+          "conclusion": "success",
+          "name": "Select required checks from cumulative source changes",
+          "number": 4,
+          "startedAt": "2026-11-29T20:12:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:48Z",
+          "conclusion": "skipped",
+          "name": "Find successful verification of the merged pull request",
+          "number": 5,
+          "startedAt": "2026-11-29T20:12:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:48Z",
+          "conclusion": "skipped",
+          "name": "Download only the successful PR attempt's receipt",
+          "number": 6,
+          "startedAt": "2026-11-29T20:12:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:48Z",
+          "conclusion": "success",
+          "name": "Validate PR evidence and finalize required jobs",
+          "number": 7,
+          "startedAt": "2026-11-29T20:12:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:50Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 8,
+          "startedAt": "2026-11-29T20:12:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 15,
+          "startedAt": "2026-11-29T20:12:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 16,
+          "startedAt": "2026-11-29T20:12:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:12:50Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-29T20:12:50Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141478833665"
+    },
+    {
+      "completedAt": "2026-11-29T20:14:15Z",
+      "conclusion": "success",
+      "databaseId": 141478897438,
+      "name": "verify / resupply-ui",
+      "startedAt": "2026-11-29T20:12:55Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:12:56Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:12:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:16Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:12:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:16Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:13:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:21Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/browser-tools",
+          "number": 4,
+          "startedAt": "2026-11-29T20:13:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:11Z",
+          "conclusion": "success",
+          "name": "Segmented supply, courier rendezvous and physical return",
+          "number": 5,
+          "startedAt": "2026-11-29T20:13:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:12Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:12Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/browser-tools",
+          "number": 10,
+          "startedAt": "2026-11-29T20:14:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:12Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 11,
+          "startedAt": "2026-11-29T20:14:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:13Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-11-29T20:14:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:13Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-11-29T20:14:13Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141478897438"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:05Z",
+      "conclusion": "cancelled",
+      "databaseId": 141478897462,
+      "name": "verify / source-and-browser",
+      "startedAt": "2026-11-29T20:12:54Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:12:56Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:12:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:15Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:12:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:16Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:13:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:20Z",
+          "conclusion": "success",
+          "name": "Offline journey identity and transport decision evidence",
+          "number": 4,
+          "startedAt": "2026-11-29T20:13:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:21Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 5,
+          "startedAt": "2026-11-29T20:13:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:07Z",
+          "conclusion": "success",
+          "name": "Current campaign and source builds",
+          "number": 6,
+          "startedAt": "2026-11-29T20:13:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:15Z",
+          "conclusion": "success",
+          "name": "Browser scripts and interaction checks",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:16Z",
+          "conclusion": "success",
+          "name": "Pinned self-hosted cloud SDK",
+          "number": 8,
+          "startedAt": "2026-11-29T20:16:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Original battle pixels and stable-ID portrait assets",
+          "number": 9,
+          "startedAt": "2026-11-29T20:16:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "skipped",
+          "name": "Offline source collector tests and whitespace",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 18,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 19,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 20,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141478897462"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:50Z",
+      "conclusion": "success",
+      "databaseId": 141478897522,
+      "name": "verify / web-build",
+      "startedAt": "2026-11-29T20:12:55Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:12:57Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:12:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:17Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:12:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:17Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:13:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:19Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:13:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:20Z",
+          "conclusion": "success",
+          "name": "Run npm ci --prefix tools/web-runtime --ignore-scripts",
+          "number": 5,
+          "startedAt": "2026-11-29T20:13:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:48Z",
+          "conclusion": "success",
+          "name": "Build the candidate once and retain its identity",
+          "number": 6,
+          "startedAt": "2026-11-29T20:13:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:24Z",
+          "conclusion": "success",
+          "name": "Actual WASM campaign and CPU replay parity",
+          "number": 7,
+          "startedAt": "2026-11-29T20:13:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:47Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 14,
+          "startedAt": "2026-11-29T20:15:47Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 15,
+          "startedAt": "2026-11-29T20:15:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:48Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:48Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:48Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141478897522"
+    },
+    {
+      "completedAt": "2026-11-29T20:14:33Z",
+      "conclusion": "success",
+      "databaseId": 141478897527,
+      "name": "verify / native-rules",
+      "startedAt": "2026-11-29T20:12:55Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:12:57Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:12:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:22Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:12:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:22Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:13:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:23Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:13:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:26Z",
+          "conclusion": "success",
+          "name": "Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "number": 5,
+          "startedAt": "2026-11-29T20:13:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:13:36Z",
+          "conclusion": "success",
+          "name": "Install pinned marching-core toolchain",
+          "number": 6,
+          "startedAt": "2026-11-29T20:13:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:26Z",
+          "conclusion": "success",
+          "name": "Rust rules and reproducible native/WASM build",
+          "number": 7,
+          "startedAt": "2026-11-29T20:13:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:26Z",
+          "conclusion": "success",
+          "name": "Preserve native executable modes for the dependent parity jobs",
+          "number": 8,
+          "startedAt": "2026-11-29T20:14:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:28Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:14:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:29Z",
+          "conclusion": "success",
+          "name": "Post Run actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830",
+          "number": 15,
+          "startedAt": "2026-11-29T20:14:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:29Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:14:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:29Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:14:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:29Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:14:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:29Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:14:29Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141478897527"
+    },
+    {
+      "completedAt": "2026-11-29T20:12:53Z",
+      "conclusion": "skipped",
+      "databaseId": 141478899009,
+      "name": "verify / docs-check",
+      "startedAt": "2026-11-29T20:12:53Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141478899009"
+    },
+    {
+      "completedAt": "2026-11-29T20:18:10Z",
+      "conclusion": "success",
+      "databaseId": 141479409399,
+      "name": "verify / campaign-soak-replay (early, 3, both)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:07Z",
+          "conclusion": "success",
+          "name": "Full-duration cross-year campaign execution",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:08Z",
+          "conclusion": "success",
+          "name": "Retain replay diagnostics even after failure",
+          "number": 7,
+          "startedAt": "2026-11-29T20:18:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 13,
+          "startedAt": "2026-11-29T20:18:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:08Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 14,
+          "startedAt": "2026-11-29T20:18:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:08Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T20:18:08Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409399"
+    },
+    {
+      "completedAt": "2026-11-29T20:18:51Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479409405,
+      "name": "verify / campaign-soak-replay (late, 3, both)",
+      "startedAt": "2026-11-29T20:14:33Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409405"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:06Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479409415,
+      "name": "verify / campaign-soak-replay (middle, 2026, python)",
+      "startedAt": "2026-11-29T20:18:12Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:18:14Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:18:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:44Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:18:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:44Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:18:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:45Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-11-29T20:18:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:18:45Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 5,
+          "startedAt": "2026-11-29T20:18:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Full-duration cross-year campaign execution",
+          "number": 6,
+          "startedAt": "2026-11-29T20:18:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "success",
+          "name": "Retain replay diagnostics even after failure",
+          "number": 7,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 13,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 14,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409415"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:05Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479409427,
+      "name": "verify / campaign-soak-replay (middle, 3, python)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Full-duration cross-year campaign execution",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "success",
+          "name": "Retain replay diagnostics even after failure",
+          "number": 7,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 13,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 14,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409427"
+    },
+    {
+      "completedAt": "2026-11-29T20:18:51Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479409430,
+      "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+      "startedAt": "2026-11-29T20:14:33Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409430"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:05Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479409444,
+      "name": "verify / campaign-soak-replay (middle, 3, rust)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:02Z",
+          "conclusion": "cancelled",
+          "name": "Full-duration cross-year campaign execution",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "success",
+          "name": "Retain replay diagnostics even after failure",
+          "number": 7,
+          "startedAt": "2026-11-29T20:19:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 13,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 14,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409444"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:03Z",
+      "conclusion": "failure",
+      "databaseId": 141479409474,
+      "name": "verify / campaign-rules (python, 1)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with python marching, shard 1/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409474"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:04Z",
+      "conclusion": "failure",
+      "databaseId": 141479409485,
+      "name": "verify / campaign-rules (rust, 6)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with rust marching, shard 6/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:03Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:03Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:03Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409485"
+    },
+    {
+      "completedAt": "2026-11-29T20:18:51Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479409486,
+      "name": "verify / campaign-soak-replay (late, 2026, both)",
+      "startedAt": "2026-11-29T20:14:33Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409486"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:05Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479409494,
+      "name": "verify / campaign-soak-replay (early, 2026, both)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Full-duration cross-year campaign execution",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "success",
+          "name": "Retain replay diagnostics even after failure",
+          "number": 7,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 13,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 14,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409494"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:01Z",
+      "conclusion": "failure",
+      "databaseId": 141479409510,
+      "name": "verify / campaign-rules (rust, 4)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with rust marching, shard 4/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409510"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:11Z",
+      "conclusion": "failure",
+      "databaseId": 141479409524,
+      "name": "verify / campaign-rules (rust, 3)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:04Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:04Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:15:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:06Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:15:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:07Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:15:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:08Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:15:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:08Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:08Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with rust marching, shard 3/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:09Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:09Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:09Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:09Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:09Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:09Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409524"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:21Z",
+      "conclusion": "failure",
+      "databaseId": 141479409525,
+      "name": "verify / campaign-rules (python, 3)",
+      "startedAt": "2026-11-29T20:15:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:17Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:17Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:15:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:18Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:15:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:15:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with python marching, shard 3/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:20Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:20Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:20Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409525"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:36Z",
+      "conclusion": "failure",
+      "databaseId": 141479409533,
+      "name": "verify / campaign-rules (rust, 2)",
+      "startedAt": "2026-11-29T20:15:02Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:05Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:28Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:28Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:15:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:31Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:15:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:31Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:15:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:15:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with rust marching, shard 2/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:33Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:33Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409533"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:00Z",
+      "conclusion": "failure",
+      "databaseId": 141479409534,
+      "name": "verify / campaign-rules (rust, 5)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with rust marching, shard 5/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409534"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:04Z",
+      "conclusion": "failure",
+      "databaseId": 141479409535,
+      "name": "verify / campaign-rules (python, 4)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:01Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:15:01Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with python marching, shard 4/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:02Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:03Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:03Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:03Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409535"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:02Z",
+      "conclusion": "failure",
+      "databaseId": 141479409552,
+      "name": "verify / campaign-rules (rust, 1)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:57Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with rust marching, shard 1/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409552"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:25Z",
+      "conclusion": "failure",
+      "databaseId": 141479409555,
+      "name": "verify / campaign-rules (python, 6)",
+      "startedAt": "2026-11-29T20:15:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:05Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:19Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:20Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:15:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:21Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:15:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:22Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:15:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:22Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:22Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with python marching, shard 6/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:23Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:23Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:23Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:23Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:23Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:23Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409555"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:02Z",
+      "conclusion": "failure",
+      "databaseId": 141479409566,
+      "name": "verify / campaign-rules (python, 2)",
+      "startedAt": "2026-11-29T20:14:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:14:37Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:14:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:14:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:55Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:56Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:14:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:58Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:14:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:14:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:14:59Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with python marching, shard 2/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:14:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:00Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:00Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409566"
+    },
+    {
+      "completedAt": "2026-11-29T20:15:34Z",
+      "conclusion": "failure",
+      "databaseId": 141479409575,
+      "name": "verify / campaign-rules (python, 5)",
+      "startedAt": "2026-11-29T20:15:03Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:06Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:23Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:23Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:15:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:28Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 4,
+          "startedAt": "2026-11-29T20:15:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:29Z",
+          "conclusion": "success",
+          "name": "Install the pinned runtime so release-boundary tests cannot skip",
+          "number": 5,
+          "startedAt": "2026-11-29T20:15:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:30Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:15:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:31Z",
+          "conclusion": "success",
+          "name": "Restore this run's checked native reference",
+          "number": 7,
+          "startedAt": "2026-11-29T20:15:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:31Z",
+          "conclusion": "failure",
+          "name": "Campaign behavior with python marching, shard 5/6",
+          "number": 8,
+          "startedAt": "2026-11-29T20:15:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:32Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 9,
+          "startedAt": "2026-11-29T20:15:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:32Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 16,
+          "startedAt": "2026-11-29T20:15:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:32Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 17,
+          "startedAt": "2026-11-29T20:15:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:32Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 18,
+          "startedAt": "2026-11-29T20:15:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:15:32Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-11-29T20:15:32Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479409575"
+    },
+    {
+      "completedAt": "2026-11-29T20:14:33Z",
+      "conclusion": "skipped",
+      "databaseId": 141479411223,
+      "name": "verify / scoped-tests",
+      "startedAt": "2026-11-29T20:14:34Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479411223"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:06Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479803961,
+      "name": "verify / browser-ui (touch-chromium, 1)",
+      "startedAt": "2026-11-29T20:15:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:53Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:05Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:05Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:16:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:11Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/browser-tools",
+          "number": 4,
+          "startedAt": "2026-11-29T20:16:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:12Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 5,
+          "startedAt": "2026-11-29T20:16:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:19Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:16:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:21Z",
+          "conclusion": "success",
+          "name": "Require the exact immutable candidate",
+          "number": 7,
+          "startedAt": "2026-11-29T20:16:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Show the selected scope and execute actual browser controls",
+          "number": 8,
+          "startedAt": "2026-11-29T20:16:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "failure",
+          "name": "Retain bounded per-case timing data",
+          "number": 9,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/browser-tools",
+          "number": 18,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 19,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 20,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479803961"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:08Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479803990,
+      "name": "verify / browser-ui (touch-chromium, 2)",
+      "startedAt": "2026-11-29T20:15:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:54Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:07Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:08Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:16:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:16Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/browser-tools",
+          "number": 4,
+          "startedAt": "2026-11-29T20:16:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:17Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 5,
+          "startedAt": "2026-11-29T20:16:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:31Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:16:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:32Z",
+          "conclusion": "success",
+          "name": "Require the exact immutable candidate",
+          "number": 7,
+          "startedAt": "2026-11-29T20:16:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Show the selected scope and execute actual browser controls",
+          "number": 8,
+          "startedAt": "2026-11-29T20:16:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "failure",
+          "name": "Retain bounded per-case timing data",
+          "number": 9,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/browser-tools",
+          "number": 18,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 19,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 20,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479803990"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:08Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479804036,
+      "name": "verify / browser-ui (desktop-chromium, 2)",
+      "startedAt": "2026-11-29T20:15:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:55Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:09Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:10Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:16:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:23Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/browser-tools",
+          "number": 4,
+          "startedAt": "2026-11-29T20:16:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:24Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 5,
+          "startedAt": "2026-11-29T20:16:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:53Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:16:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:55Z",
+          "conclusion": "success",
+          "name": "Require the exact immutable candidate",
+          "number": 7,
+          "startedAt": "2026-11-29T20:16:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Show the selected scope and execute actual browser controls",
+          "number": 8,
+          "startedAt": "2026-11-29T20:16:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "failure",
+          "name": "Retain bounded per-case timing data",
+          "number": 9,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/browser-tools",
+          "number": 18,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 19,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 20,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479804036"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:07Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479804058,
+      "name": "verify / browser-ui (desktop-chromium, 1)",
+      "startedAt": "2026-11-29T20:15:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:53Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:04Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:04Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:16:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:10Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/browser-tools",
+          "number": 4,
+          "startedAt": "2026-11-29T20:16:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:11Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 5,
+          "startedAt": "2026-11-29T20:16:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:19Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:16:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:20Z",
+          "conclusion": "success",
+          "name": "Require the exact immutable candidate",
+          "number": 7,
+          "startedAt": "2026-11-29T20:16:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Show the selected scope and execute actual browser controls",
+          "number": 8,
+          "startedAt": "2026-11-29T20:16:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "failure",
+          "name": "Retain bounded per-case timing data",
+          "number": 9,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/browser-tools",
+          "number": 18,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 19,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 20,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:05Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-11-29T20:19:05Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479804058"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:08Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479804082,
+      "name": "verify / browser-ui (touch-chromium, 3)",
+      "startedAt": "2026-11-29T20:15:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:54Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:06Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:54Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:06Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:16:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:16Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/browser-tools",
+          "number": 4,
+          "startedAt": "2026-11-29T20:16:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:17Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 5,
+          "startedAt": "2026-11-29T20:16:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:28Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:16:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:30Z",
+          "conclusion": "success",
+          "name": "Require the exact immutable candidate",
+          "number": 7,
+          "startedAt": "2026-11-29T20:16:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Show the selected scope and execute actual browser controls",
+          "number": 8,
+          "startedAt": "2026-11-29T20:16:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:04Z",
+          "conclusion": "failure",
+          "name": "Retain bounded per-case timing data",
+          "number": 9,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/browser-tools",
+          "number": 18,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 19,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 20,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479804082"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:09Z",
+      "conclusion": "cancelled",
+      "databaseId": 141479804120,
+      "name": "verify / browser-ui (desktop-chromium, 3)",
+      "startedAt": "2026-11-29T20:15:52Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:15:56Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:15:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:11Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:15:56Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:12Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:16:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:26Z",
+          "conclusion": "success",
+          "name": "Run ./.github/actions/browser-tools",
+          "number": 4,
+          "startedAt": "2026-11-29T20:16:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:27Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 5,
+          "startedAt": "2026-11-29T20:16:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:55Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 6,
+          "startedAt": "2026-11-29T20:16:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:16:57Z",
+          "conclusion": "success",
+          "name": "Require the exact immutable candidate",
+          "number": 7,
+          "startedAt": "2026-11-29T20:16:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "cancelled",
+          "name": "Show the selected scope and execute actual browser controls",
+          "number": 8,
+          "startedAt": "2026-11-29T20:16:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:03Z",
+          "conclusion": "failure",
+          "name": "Retain bounded per-case timing data",
+          "number": 9,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Post Run ./.github/actions/browser-tools",
+          "number": 18,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 19,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 20,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-11-29T20:19:06Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141479804120"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:34Z",
+      "conclusion": "failure",
+      "databaseId": 141480769939,
+      "name": "verify / campaign-soak",
+      "startedAt": "2026-11-29T20:19:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:19:10Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:19:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:30Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:19:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:30Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:19:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:31Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-11-29T20:19:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:32Z",
+          "conclusion": "failure",
+          "name": "Require every execution and exact Python/Rust state, save and RNG parity",
+          "number": 5,
+          "startedAt": "2026-11-29T20:19:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:33Z",
+          "conclusion": "success",
+          "name": "Retain mandatory parity gate diagnostics",
+          "number": 6,
+          "startedAt": "2026-11-29T20:19:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:33Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 11,
+          "startedAt": "2026-11-29T20:19:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:33Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-11-29T20:19:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:33Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-11-29T20:19:33Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141480769939"
+    },
+    {
+      "completedAt": "2026-11-29T20:19:45Z",
+      "conclusion": "failure",
+      "databaseId": 141480910258,
+      "name": "verify / gate",
+      "startedAt": "2026-11-29T20:19:37Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-11-29T20:19:39Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-11-29T20:19:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:40Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-11-29T20:19:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:40Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 3,
+          "startedAt": "2026-11-29T20:19:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:41Z",
+          "conclusion": "success",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 4,
+          "startedAt": "2026-11-29T20:19:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "failure",
+          "name": "Fail if any required group failed, was cancelled or was skipped",
+          "number": 5,
+          "startedAt": "2026-11-29T20:19:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Collect scoped Python reports from this run",
+          "number": 6,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Verify complete scoped module and catalog coverage",
+          "number": 7,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+          "number": 8,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Collect the exact commit's browser timings",
+          "number": 9,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Verify complete timing coverage and report measured shard costs",
+          "number": 10,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 11,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "number": 12,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Verify the original candidate after every required check passed",
+          "number": 13,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Upload the verified candidate record",
+          "number": 14,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Record the verified PR source tree and coverage",
+          "number": 15,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Upload PR verification receipt",
+          "number": 16,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "skipped",
+          "name": "Post Run actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97",
+          "number": 31,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 32,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-11-29T20:19:42Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 33,
+          "startedAt": "2026-11-29T20:19:42Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646/job/141480910258"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46305197646"
+}

@@ -1,0 +1,17 @@
+test_all1083_officer_identities_keep_the_name_crosswalk (test_remake_message_locales.MessageLocaleTests.test_all1083_officer_identities_keep_the_name_crosswalk) ... ok
+test_all_runtime_game_errors_have_a_japanese_translation (test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation) ... ok
+test_battle_facility_conversion_and_occupation_preserve_actual_names_numbers (test_remake_message_locales.MessageLocaleTests.test_battle_facility_conversion_and_occupation_preserve_actual_names_numbers) ... ok
+test_battle_personnel_and_travel_messages_translate_captured_values (test_remake_message_locales.MessageLocaleTests.test_battle_personnel_and_travel_messages_translate_captured_values) ... ok
+test_diplomacy_log_preserves_date_envoy_target_and_outcome (test_remake_message_locales.MessageLocaleTests.test_diplomacy_log_preserves_date_envoy_target_and_outcome) ... ok
+test_dlc_scope_notes_have_japanese_prose_without_changing_sources (test_remake_message_locales.MessageLocaleTests.test_dlc_scope_notes_have_japanese_prose_without_changing_sources) ... ok
+test_every_city_and_period_label_is_a_complete_japanese_name (test_remake_message_locales.MessageLocaleTests.test_every_city_and_period_label_is_a_complete_japanese_name) ... ok
+test_goguryeo_personal_names_and_regnal_titles_localize_separately (test_remake_message_locales.MessageLocaleTests.test_goguryeo_personal_names_and_regnal_titles_localize_separately) ... ok
+test_latest_catalog_rule_notes_and_chronology_are_japanese_prose (test_remake_message_locales.MessageLocaleTests.test_latest_catalog_rule_notes_and_chronology_are_japanese_prose) ... ok
+test_message_resource_rebuild_is_deterministic_and_does_not_edit_catalog (test_remake_message_locales.MessageLocaleTests.test_message_resource_rebuild_is_deterministic_and_does_not_edit_catalog) ... ok
+test_persistent_siege_messages_keep_stage_round_and_japanese_prose (test_remake_message_locales.MessageLocaleTests.test_persistent_siege_messages_keep_stage_round_and_japanese_prose) ... ok
+test_storm_and_special_route_numbers_survive_japanese_display (test_remake_message_locales.MessageLocaleTests.test_storm_and_special_route_numbers_survive_japanese_display) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 6.171s
+
+OK

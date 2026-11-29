@@ -1,0 +1,76 @@
+{
+  "status": "complete",
+  "start": 42,
+  "stop": 46,
+  "attempted": 4,
+  "commands": [
+    {
+      "index": 43,
+      "action": "observe_turn",
+      "turn": 44,
+      "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+      "rng": {
+        "state": 2970677876,
+        "draws": 2334
+      },
+      "diagnostic_rows": 117,
+      "ordered_history": null
+    },
+    {
+      "index": 44,
+      "action": "observe_turn",
+      "turn": 45,
+      "state": "8586a0db6a71fdfb0d66cbecdfa100462650fa5e3bd51f3d1c6cbc7703988394",
+      "rng": {
+        "state": 1784550768,
+        "draws": 2366
+      },
+      "diagnostic_rows": 128,
+      "ordered_history": null
+    },
+    {
+      "index": 45,
+      "action": "observe_turn",
+      "turn": 46,
+      "state": "f18fe0be4d6e5f8a45cace900a8ce8cd82153ee129f8cda1fb272e5fb99fc85c",
+      "rng": {
+        "state": 2834100012,
+        "draws": 2420
+      },
+      "diagnostic_rows": 130,
+      "ordered_history": null
+    },
+    {
+      "index": 46,
+      "action": "observe_turn",
+      "turn": 47,
+      "state": "ffa4960c2e6b21d19e90a80789af3d1e2434c5a607f5c800d10355c42a123d25",
+      "rng": {
+        "state": 2293604165,
+        "draws": 2447
+      },
+      "diagnostic_rows": 145,
+      "ordered_history": null
+    }
+  ],
+  "rules": {
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": null
+  },
+  "engine": {
+    "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+    "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+    "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "protocol_sha256": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+  "sealed": 4,
+  "committed": 4,
+  "rolled_back": 0,
+  "observer_uninstalled": true
+}

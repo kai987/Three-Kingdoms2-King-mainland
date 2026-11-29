@@ -1,0 +1,26 @@
+{
+  "failure": {
+    "command": 1,
+    "stage": "game_and_legacy_output",
+    "type": "RuntimeError",
+    "before": {
+      "revision": 1,
+      "turn": 1
+    },
+    "after": {
+      "revision": 1,
+      "turn": 1
+    },
+    "game_advanced": false,
+    "last_verified_command": 0,
+    "counts": {
+      "discarded_rows": 1
+    },
+    "buffers_cleared": true
+  },
+  "recovery_commits": 1,
+  "unobserved_control_commits": 1,
+  "recovery_rows": 3,
+  "same_uninstrumented_save_and_rng": true,
+  "passed": true
+}

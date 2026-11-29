@@ -1,0 +1,124 @@
+{
+  "status": "complete",
+  "start": 64,
+  "stop": 72,
+  "attempted": 8,
+  "commands": [
+    {
+      "index": 65,
+      "action": "observe_turn",
+      "turn": 66,
+      "state": "ce3da3dd892389709a0f893a9dc6ae2b3356330df16bc5928a6691283c61dc10",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      },
+      "diagnostic_rows": 164,
+      "ordered_history": null
+    },
+    {
+      "index": 66,
+      "action": "observe_turn",
+      "turn": 67,
+      "state": "ad0a650128fb6d812fd900a4553e44281ab4e52ae956f8e8eb0e565e5b8d48a6",
+      "rng": {
+        "state": 2814260812,
+        "draws": 4057
+      },
+      "diagnostic_rows": 169,
+      "ordered_history": null
+    },
+    {
+      "index": 67,
+      "action": "observe_turn",
+      "turn": 68,
+      "state": "80e9829682f43c89e95ea8f7e1c0b0a50104e64ec25fa7abb0c517693ed8dc8d",
+      "rng": {
+        "state": 3117644626,
+        "draws": 4103
+      },
+      "diagnostic_rows": 196,
+      "ordered_history": null
+    },
+    {
+      "index": 68,
+      "action": "observe_turn",
+      "turn": 69,
+      "state": "c81a2ac9cf48d1516bb7bd15e4a534654621df4a0302179d6beaab8a8a6d8914",
+      "rng": {
+        "state": 227194849,
+        "draws": 4162
+      },
+      "diagnostic_rows": 222,
+      "ordered_history": null
+    },
+    {
+      "index": 69,
+      "action": "observe_turn",
+      "turn": 70,
+      "state": "86f80487ec2e3db41fafab54def8166b7324bb9917a90eec3decf95b4ed30cd0",
+      "rng": {
+        "state": 1185598779,
+        "draws": 4359
+      },
+      "diagnostic_rows": 226,
+      "ordered_history": null
+    },
+    {
+      "index": 70,
+      "action": "observe_turn",
+      "turn": 71,
+      "state": "7f78aad464cdc14006fb65c6dfa95bff306467e83d68183c085591e700be1077",
+      "rng": {
+        "state": 3079140644,
+        "draws": 4393
+      },
+      "diagnostic_rows": 237,
+      "ordered_history": null
+    },
+    {
+      "index": 71,
+      "action": "observe_turn",
+      "turn": 72,
+      "state": "0709f185c03878339275e990bb6b64c9c8356016b038bd88e485382a922c6617",
+      "rng": {
+        "state": 2404366218,
+        "draws": 4463
+      },
+      "diagnostic_rows": 237,
+      "ordered_history": null
+    },
+    {
+      "index": 72,
+      "action": "observe_turn",
+      "turn": 73,
+      "state": "9de0f357c6ea02d5d00917ea90c01d574497f347ff1a630223abedb24e203649",
+      "rng": {
+        "state": 107979526,
+        "draws": 4503
+      },
+      "diagnostic_rows": 234,
+      "ordered_history": null
+    }
+  ],
+  "rules": {
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062
+  },
+  "engine": {
+    "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+    "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+    "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "protocol_sha256": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+  "sealed": 8,
+  "committed": 8,
+  "rolled_back": 0,
+  "observer_uninstalled": true
+}

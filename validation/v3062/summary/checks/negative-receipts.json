@@ -1,0 +1,26 @@
+[
+  {
+    "check": "duplicate same warehouse debit",
+    "reason": "('refill without one real warehouse debit', (65, 646, 'march', 176, 'chenliu', 'hanzhong'), (65, 646, 'wei', 'hongnong', 32504, 30484))"
+  },
+  {
+    "check": "wrong task",
+    "reason": "('wrong unit at meal receipt', (65, 646, 'march', 176, 'chenliu', 'hanzhong'))"
+  },
+  {
+    "check": "changed post-meal credit",
+    "reason": "('meal arithmetic', (65, 646, 'march', 176, 'chenliu', 'hanzhong'))"
+  },
+  {
+    "check": "incorrect protected meal date",
+    "reason": "('protection settlement date', (65, 646, 'march', 176, 'chenliu', 'hanzhong'))"
+  },
+  {
+    "check": "duplicate reservation balance",
+    "reason": "('reservation input', (65, 646, 'march', 176, 'chenliu', 'hanzhong'))"
+  },
+  {
+    "check": "missing opening warehouse",
+    "reason": "('committed save/wall assets mismatch', PosixPath('/Users/paulasmith/.codex/worktrees/node-refill-city-meals-v3062-validation-archives/Three-Kingdoms2-King-mainland/validation/v3062/raw/N2/boundary-64.save.json.gz'))"
+  }
+]

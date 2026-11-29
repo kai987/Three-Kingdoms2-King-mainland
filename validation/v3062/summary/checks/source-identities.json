@@ -1,0 +1,59 @@
+{
+  "repository": "kai987/Three-Kingdoms2-King-mainland",
+  "commit_roles": {
+    "main_at_start": "f1ac8436ddd9048a53caa92c88c5188bc06363a1",
+    "main_to_fixed_source_merge_base": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+    "fixed_development": "d26052140abf04104cfaa9f8a5c2230751fa3d90",
+    "contract_before_code": "bfb2a20b55c05db394a26330ce59832d8e8f129a",
+    "frozen_protocol_commit": "848a08f04aa14d86e519f76f05f22a0681ef6c80",
+    "observed_source": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+    "registered_test_inventory": "a2f92a88752b0b02afb79f897c819eeb174f0cbe",
+    "translated_error": "2bfa7cee5e1184066fe786276dddf27d5947a58d",
+    "final_development": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+    "fixed_original_archive": "9b50bc8f4593481128293afdf250884710207d93",
+    "fixed_prior_archive": "fa12b858069ac7da57bf8ebac994f7595320c3ba",
+    "fixed_original_execution": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f"
+  },
+  "development_branch": "codex/node-refill-city-meals-v3062",
+  "archive_branch": "codex/node-refill-city-meals-v3062-validation-archives",
+  "base_source_tree": "70de67d975ca640e777e6589e59d07b9f641f2a1",
+  "base_game_tree": "3ac255289d63cef2fe430cb093401959efac0813",
+  "observed_source_tree": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+  "observed_game_tree": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+  "final_source_tree": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+  "final_game_tree": "b8ee6ee79bf0d1d29a55605a7caf50a47f48c731",
+  "base_complete_ci": {
+    "run": 46293989035,
+    "attempt": 1,
+    "conclusion": "success",
+    "head": "d26052140abf04104cfaa9f8a5c2230751fa3d90"
+  },
+  "final_ci": {
+    "run": 46307445807,
+    "attempt": 1,
+    "head": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+    "publish": false
+  },
+  "protocol_sha256": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+  "verified_old_member_count": 48,
+  "scenario_inputs": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c"
+  },
+  "observation_runtime": {
+    "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+    "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+    "backend": "rust",
+    "architecture": "arm64",
+    "python": "3.13.16",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "changes_after_observation_version": [
+    "M\tdocs/ruler-affiliation-audit-20261027.json",
+    "M\tgame/build_message_locales.py",
+    "M\tgame/locales/messages-ja.json",
+    "M\ttools/ci/test-groups.json"
+  ]
+}

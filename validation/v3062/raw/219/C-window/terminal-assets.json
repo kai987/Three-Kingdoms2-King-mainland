@@ -1,0 +1,1837 @@
+{
+  "turn": 55,
+  "phase": "city",
+  "date": [
+    210,
+    4,
+    1
+  ],
+  "walls": {
+    "liaodong": {
+      "owner": "wei",
+      "grain": 27676,
+      "gold": 1279,
+      "reserves": 1098
+    },
+    "fanyang": {
+      "owner": "wei",
+      "grain": 28424,
+      "gold": 2256,
+      "reserves": 352
+    },
+    "taiyuan": {
+      "owner": "wei",
+      "grain": 28729,
+      "gold": 1709,
+      "reserves": 393
+    },
+    "qi": {
+      "owner": "wei",
+      "grain": 42834,
+      "gold": 1326,
+      "reserves": 236
+    },
+    "wei": {
+      "owner": "wei",
+      "grain": 211133,
+      "gold": 2832,
+      "reserves": 93
+    },
+    "xihe": {
+      "owner": "wei",
+      "grain": 6290,
+      "gold": 799,
+      "reserves": 1085
+    },
+    "wuwei": {
+      "owner": "ma_teng",
+      "grain": 15955,
+      "gold": 115,
+      "reserves": 717
+    },
+    "anding": {
+      "owner": "ma_teng",
+      "grain": 1265,
+      "gold": 120,
+      "reserves": 802
+    },
+    "jingzhao": {
+      "owner": "wei",
+      "grain": 42463,
+      "gold": 1103,
+      "reserves": 400
+    },
+    "jincheng": {
+      "owner": "han_sui",
+      "grain": 9627,
+      "gold": 142,
+      "reserves": 953
+    },
+    "donghai": {
+      "owner": "wei",
+      "grain": 33762,
+      "gold": 1041,
+      "reserves": 841
+    },
+    "shanyang": {
+      "owner": "wei",
+      "grain": 95288,
+      "gold": 1989,
+      "reserves": 2495
+    },
+    "henan": {
+      "owner": "wei",
+      "grain": 37655,
+      "gold": 1500,
+      "reserves": 70
+    },
+    "yiyang": {
+      "owner": "liu_zhang",
+      "grain": 21639,
+      "gold": 0,
+      "reserves": 31
+    },
+    "yingchuan": {
+      "owner": "liu_zhang",
+      "grain": 590050,
+      "gold": 6973,
+      "reserves": 111
+    },
+    "danyang": {
+      "owner": "wei",
+      "grain": 16252,
+      "gold": 2184,
+      "reserves": 132
+    },
+    "jiujiang": {
+      "owner": "wei",
+      "grain": 21624,
+      "gold": 963,
+      "reserves": 1822
+    },
+    "yuzhang": {
+      "owner": "wu",
+      "grain": 54309,
+      "gold": 363,
+      "reserves": 31
+    },
+    "jiaozhi": {
+      "owner": "wu_ju",
+      "grain": 69071,
+      "gold": 146,
+      "reserves": 56
+    },
+    "yulin": {
+      "owner": "wu_ju",
+      "grain": 13614,
+      "gold": 1163,
+      "reserves": 1991
+    },
+    "jiangxia": {
+      "owner": "liu_zhang",
+      "grain": 27547,
+      "gold": 126,
+      "reserves": 208
+    },
+    "nanjun": {
+      "owner": "liu_zhang",
+      "grain": 43821,
+      "gold": 0,
+      "reserves": 50
+    },
+    "cangwu": {
+      "owner": "wu_ju",
+      "grain": 55541,
+      "gold": 142,
+      "reserves": 27
+    },
+    "changsha": {
+      "owner": "wei",
+      "grain": 16178,
+      "gold": 102,
+      "reserves": 25
+    },
+    "lingling": {
+      "owner": "wei",
+      "grain": 3461,
+      "gold": 171,
+      "reserves": 134
+    },
+    "hanzhong": {
+      "owner": "zhang_lu",
+      "grain": 22912,
+      "gold": 168,
+      "reserves": 79
+    },
+    "shujun": {
+      "owner": "liu_zhang",
+      "grain": 540191,
+      "gold": 5106,
+      "reserves": 3320
+    },
+    "bajun": {
+      "owner": "liu_zhang",
+      "grain": 154006,
+      "gold": 4312,
+      "reserves": 2000
+    },
+    "yunnan": {
+      "owner": "liu_zhang",
+      "grain": 21495,
+      "gold": 937,
+      "reserves": 283
+    },
+    "yongchang": {
+      "owner": "liu_zhang",
+      "grain": 31480,
+      "gold": 1287,
+      "reserves": 326
+    },
+    "xincheng": {
+      "owner": "liu_zhang",
+      "grain": 10419,
+      "gold": 717,
+      "reserves": 168
+    },
+    "nanyang": {
+      "owner": "liu_zhang",
+      "grain": 24207,
+      "gold": 107,
+      "reserves": 69
+    },
+    "bohai": {
+      "owner": "wei",
+      "grain": 27509,
+      "gold": 2215,
+      "reserves": 483
+    },
+    "tianshui": {
+      "owner": "ma_teng",
+      "grain": 2141,
+      "gold": 0,
+      "reserves": 1051
+    },
+    "lujiang": {
+      "owner": "wei",
+      "grain": 10572,
+      "gold": 470,
+      "reserves": 145
+    },
+    "guiyang": {
+      "owner": "wu_ju",
+      "grain": 38592,
+      "gold": 113,
+      "reserves": 27
+    },
+    "beihai": {
+      "owner": "wei",
+      "grain": 48469,
+      "gold": 1049,
+      "reserves": 460
+    },
+    "dongjun": {
+      "owner": "wei",
+      "grain": 40649,
+      "gold": 1176,
+      "reserves": 1997
+    },
+    "chenliu": {
+      "owner": "wei",
+      "grain": 24945,
+      "gold": 848,
+      "reserves": 1795
+    },
+    "runan": {
+      "owner": "wei",
+      "grain": 31695,
+      "gold": 121,
+      "reserves": 31
+    },
+    "qiao": {
+      "owner": "wei",
+      "grain": 41011,
+      "gold": 1437,
+      "reserves": 673
+    },
+    "xiapi": {
+      "owner": "wei",
+      "grain": 52011,
+      "gold": 1526,
+      "reserves": 2156
+    },
+    "wudu": {
+      "owner": "ma_teng",
+      "grain": 24048,
+      "gold": 207,
+      "reserves": 47
+    },
+    "badong": {
+      "owner": "liu_zhang",
+      "grain": 16340,
+      "gold": 99,
+      "reserves": 31
+    },
+    "wujun": {
+      "owner": "wu",
+      "grain": 197619,
+      "gold": 204,
+      "reserves": 2000
+    },
+    "wuling": {
+      "owner": "liu_zhang",
+      "grain": 21040,
+      "gold": 130,
+      "reserves": 302
+    },
+    "kuaiji": {
+      "owner": "wu",
+      "grain": 147394,
+      "gold": 628,
+      "reserves": 62
+    },
+    "yizhou": {
+      "owner": "neutral",
+      "grain": 32750,
+      "gold": 950,
+      "reserves": 860
+    },
+    "lelang": {
+      "owner": "wei",
+      "grain": 54510,
+      "gold": 1804,
+      "reserves": 2599
+    },
+    "daifang": {
+      "owner": "wei",
+      "grain": 42414,
+      "gold": 1674,
+      "reserves": 2582
+    },
+    "zitong": {
+      "owner": "liu_zhang",
+      "grain": 32096,
+      "gold": 883,
+      "reserves": 432
+    },
+    "guanghan": {
+      "owner": "liu_zhang",
+      "grain": 32938,
+      "gold": 39,
+      "reserves": 30
+    },
+    "wenshan": {
+      "owner": "liu_zhang",
+      "grain": 10744,
+      "gold": 252,
+      "reserves": 594
+    },
+    "baxi": {
+      "owner": "liu_zhang",
+      "grain": 26449,
+      "gold": 1183,
+      "reserves": 1326
+    },
+    "qianwei": {
+      "owner": "liu_zhang",
+      "grain": 63927,
+      "gold": 1658,
+      "reserves": 2155
+    },
+    "jiangyang": {
+      "owner": "liu_zhang",
+      "grain": 49877,
+      "gold": 1984,
+      "reserves": 1222
+    },
+    "hanjia": {
+      "owner": "liu_zhang",
+      "grain": 38164,
+      "gold": 1382,
+      "reserves": 1811
+    },
+    "zhuti": {
+      "owner": "liu_zhang",
+      "grain": 39870,
+      "gold": 1461,
+      "reserves": 2330
+    },
+    "yuexi": {
+      "owner": "liu_zhang",
+      "grain": 29947,
+      "gold": 1122,
+      "reserves": 352
+    },
+    "zangke": {
+      "owner": "liu_zhang",
+      "grain": 9085,
+      "gold": 649,
+      "reserves": 488
+    },
+    "jianning": {
+      "owner": "liu_zhang",
+      "grain": 4841,
+      "gold": 316,
+      "reserves": 806
+    },
+    "xinggu": {
+      "owner": "liu_zhang",
+      "grain": 6354,
+      "gold": 79,
+      "reserves": 2330
+    },
+    "yinping": {
+      "owner": "liu_zhang",
+      "grain": 5777,
+      "gold": 326,
+      "reserves": 1407
+    },
+    "fuling": {
+      "owner": "liu_zhang",
+      "grain": 4577,
+      "gold": 1334,
+      "reserves": 2174
+    },
+    "xindu": {
+      "owner": "wei",
+      "grain": 19305,
+      "gold": 610,
+      "reserves": 2132
+    },
+    "poyang": {
+      "owner": "wei",
+      "grain": 26241,
+      "gold": 792,
+      "reserves": 33
+    },
+    "luling": {
+      "owner": "wei",
+      "grain": 35742,
+      "gold": 994,
+      "reserves": 165
+    },
+    "yidu": {
+      "owner": "liu_zhang",
+      "grain": 26647,
+      "gold": 1451,
+      "reserves": 1627
+    },
+    "qichun": {
+      "owner": "wu",
+      "grain": 13496,
+      "gold": 1044,
+      "reserves": 486
+    },
+    "linhe": {
+      "owner": "wu_ju",
+      "grain": 11105,
+      "gold": 127,
+      "reserves": 307
+    },
+    "nanhai": {
+      "owner": "wu",
+      "grain": 21264,
+      "gold": 560,
+      "reserves": 137
+    },
+    "gaoliang": {
+      "owner": "wu",
+      "grain": 25393,
+      "gold": 937,
+      "reserves": 232
+    },
+    "hepu": {
+      "owner": "wu_ju",
+      "grain": 12035,
+      "gold": 171,
+      "reserves": 643
+    },
+    "jiuzhen": {
+      "owner": "wu_ju",
+      "grain": 40834,
+      "gold": 452,
+      "reserves": 278
+    },
+    "rinan": {
+      "owner": "wu",
+      "grain": 28004,
+      "gold": 598,
+      "reserves": 304
+    },
+    "yan": {
+      "owner": "wei",
+      "grain": 36186,
+      "gold": 1681,
+      "reserves": 1010
+    },
+    "yuyang": {
+      "owner": "wei",
+      "grain": 27878,
+      "gold": 1500,
+      "reserves": 162
+    },
+    "shanggu": {
+      "owner": "wei",
+      "grain": 30903,
+      "gold": 1560,
+      "reserves": 511
+    },
+    "dai": {
+      "owner": "wei",
+      "grain": 37242,
+      "gold": 1701,
+      "reserves": 612
+    },
+    "liaoxi": {
+      "owner": "wei",
+      "grain": 1507,
+      "gold": 68,
+      "reserves": 33
+    },
+    "changshan": {
+      "owner": "wei",
+      "grain": 43009,
+      "gold": 1422,
+      "reserves": 629
+    },
+    "zhongshan": {
+      "owner": "wei",
+      "grain": 99123,
+      "gold": 2108,
+      "reserves": 2350
+    },
+    "anping": {
+      "owner": "wei",
+      "grain": 11913,
+      "gold": 832,
+      "reserves": 2070
+    },
+    "pingyuan": {
+      "owner": "wei",
+      "grain": 46191,
+      "gold": 1553,
+      "reserves": 420
+    },
+    "jinan": {
+      "owner": "wei",
+      "grain": 47975,
+      "gold": 1279,
+      "reserves": 422
+    },
+    "jiyin": {
+      "owner": "wei",
+      "grain": 37553,
+      "gold": 1305,
+      "reserves": 2000
+    },
+    "dongping": {
+      "owner": "wei",
+      "grain": 42144,
+      "gold": 1320,
+      "reserves": 411
+    },
+    "henei": {
+      "owner": "liu_zhang",
+      "grain": 37869,
+      "gold": 1444,
+      "reserves": 2120
+    },
+    "hedong": {
+      "owner": "wei",
+      "grain": 7797,
+      "gold": 951,
+      "reserves": 2038
+    },
+    "hongnong": {
+      "owner": "wei",
+      "grain": 32483,
+      "gold": 2323,
+      "reserves": 369
+    },
+    "fengyi": {
+      "owner": "wei",
+      "grain": 29537,
+      "gold": 1226,
+      "reserves": 1340
+    },
+    "fufeng": {
+      "owner": "wei",
+      "grain": 17645,
+      "gold": 139,
+      "reserves": 273
+    },
+    "longxi": {
+      "owner": "ma_teng",
+      "grain": 5216,
+      "gold": 126,
+      "reserves": 216
+    },
+    "shangdang": {
+      "owner": "wei",
+      "grain": 24290,
+      "gold": 1367,
+      "reserves": 1789
+    },
+    "xiangyang": {
+      "owner": "liu_zhang",
+      "grain": 12878,
+      "gold": 1001,
+      "reserves": 50
+    },
+    "zhuya": {
+      "owner": "wu_ju",
+      "grain": 23923,
+      "gold": 811,
+      "reserves": 847
+    },
+    "xiping": {
+      "owner": "neutral",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 1070
+    },
+    "zhangye": {
+      "owner": "ma_teng",
+      "grain": 9951,
+      "gold": 129,
+      "reserves": 1466
+    },
+    "jiuquan": {
+      "owner": "ma_teng",
+      "grain": 14837,
+      "gold": 138,
+      "reserves": 1678
+    },
+    "dunhuang": {
+      "owner": "ma_teng",
+      "grain": 24091,
+      "gold": 127,
+      "reserves": 1410
+    },
+    "zhao": {
+      "owner": "wei",
+      "grain": 85724,
+      "gold": 1818,
+      "reserves": 2300
+    },
+    "julu": {
+      "owner": "wei",
+      "grain": 43137,
+      "gold": 1349,
+      "reserves": 283
+    },
+    "hejian": {
+      "owner": "wei",
+      "grain": 38884,
+      "gold": 2426,
+      "reserves": 372
+    },
+    "qinghe": {
+      "owner": "wei",
+      "grain": 50582,
+      "gold": 1480,
+      "reserves": 1617
+    },
+    "yanmen": {
+      "owner": "wei",
+      "grain": 30659,
+      "gold": 1511,
+      "reserves": 2462
+    },
+    "jiameng": {
+      "owner": "liu_zhang",
+      "grain": 5641,
+      "gold": 242,
+      "reserves": 1356
+    },
+    "fuxian": {
+      "owner": "liu_zhang",
+      "grain": 45760,
+      "gold": 1456,
+      "reserves": 1536
+    },
+    "dangqu": {
+      "owner": "liu_zhang",
+      "grain": 55119,
+      "gold": 1684,
+      "reserves": 2278
+    },
+    "nanguang": {
+      "owner": "liu_zhang",
+      "grain": 43960,
+      "gold": 1643,
+      "reserves": 557
+    },
+    "wuchang": {
+      "owner": "wu",
+      "grain": 33970,
+      "gold": 1503,
+      "reserves": 378
+    },
+    "jianan": {
+      "owner": "wu",
+      "grain": 35425,
+      "gold": 1162,
+      "reserves": 554
+    },
+    "hefei": {
+      "owner": "wei",
+      "grain": 13441,
+      "gold": 0,
+      "reserves": 165
+    },
+    "guangling": {
+      "owner": "wei",
+      "grain": 44066,
+      "gold": 844,
+      "reserves": 1280
+    },
+    "chaisang": {
+      "owner": "wu",
+      "grain": 21969,
+      "gold": 76,
+      "reserves": 33
+    },
+    "xicheng": {
+      "owner": "zhang_lu",
+      "grain": 7387,
+      "gold": 480,
+      "reserves": 473
+    },
+    "shangyong": {
+      "owner": "zhang_lu",
+      "grain": 6178,
+      "gold": 166,
+      "reserves": 837
+    },
+    "yiling": {
+      "owner": "liu_zhang",
+      "grain": 4107,
+      "gold": 928,
+      "reserves": 4220
+    },
+    "liucheng": {
+      "owner": "wei",
+      "grain": 26075,
+      "gold": 974,
+      "reserves": 2489
+    },
+    "shuofang": {
+      "owner": "neutral",
+      "grain": 10620,
+      "gold": 385,
+      "reserves": 535
+    },
+    "wuyuan": {
+      "owner": "wei",
+      "grain": 12103,
+      "gold": 958,
+      "reserves": 2407
+    },
+    "yunzhong": {
+      "owner": "wei",
+      "grain": 13996,
+      "gold": 1037,
+      "reserves": 2330
+    },
+    "donglai": {
+      "owner": "wei",
+      "grain": 22640,
+      "gold": 942,
+      "reserves": 345
+    },
+    "langya": {
+      "owner": "wei",
+      "grain": 26351,
+      "gold": 881,
+      "reserves": 852
+    },
+    "taishan": {
+      "owner": "wei",
+      "grain": 29420,
+      "gold": 947,
+      "reserves": 608
+    },
+    "xuantu": {
+      "owner": "goguryeo",
+      "grain": 10109,
+      "gold": 171,
+      "reserves": 657
+    },
+    "guonei": {
+      "owner": "goguryeo",
+      "grain": 33054,
+      "gold": 185,
+      "reserves": 563
+    },
+    "nanan": {
+      "owner": "ma_teng",
+      "grain": 8017,
+      "gold": 143,
+      "reserves": 1182
+    },
+    "xinping": {
+      "owner": "wei",
+      "grain": 31286,
+      "gold": 1158,
+      "reserves": 2403
+    },
+    "luzon": {
+      "owner": "neutral",
+      "grain": 0,
+      "gold": 0,
+      "reserves": 0
+    },
+    "liang": {
+      "owner": "wei",
+      "grain": 50970,
+      "gold": 1173,
+      "reserves": 2453
+    },
+    "pengcheng": {
+      "owner": "wei",
+      "grain": 22234,
+      "gold": 1841,
+      "reserves": 292
+    },
+    "xihai": {
+      "owner": "ma_teng",
+      "grain": 2568,
+      "gold": 129,
+      "reserves": 940
+    },
+    "nanxiang": {
+      "owner": "liu_zhang",
+      "grain": 20695,
+      "gold": 1070,
+      "reserves": 1277
+    },
+    "lu": {
+      "owner": "wei",
+      "grain": 44893,
+      "gold": 1250,
+      "reserves": 2473
+    },
+    "youbeiping": {
+      "owner": "wei",
+      "grain": 23584,
+      "gold": 1293,
+      "reserves": 2360
+    },
+    "lean": {
+      "owner": "wei",
+      "grain": 46503,
+      "gold": 1260,
+      "reserves": 2302
+    },
+    "xijun": {
+      "owner": "ma_teng",
+      "grain": 40766,
+      "gold": 162,
+      "reserves": 1810
+    },
+    "chengyang": {
+      "owner": "wei",
+      "grain": 46715,
+      "gold": 1262,
+      "reserves": 2450
+    },
+    "dongguan": {
+      "owner": "wei",
+      "grain": 32530,
+      "gold": 1042,
+      "reserves": 2450
+    },
+    "guangwei": {
+      "owner": "ma_teng",
+      "grain": 7469,
+      "gold": 147,
+      "reserves": 2527
+    }
+  },
+  "units": [
+    {
+      "kind": "march",
+      "id": 221,
+      "owner": "wei",
+      "officers": [
+        910
+      ],
+      "mission": {
+        "source": "liaoxi",
+        "target": "chenliu",
+        "kind": "transfer",
+        "mode": "fastest",
+        "departure_turn": 52,
+        "arrival_turn": 57
+      },
+      "creation": "liaoxi",
+      "initial_target": "chenliu",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "liaoxi",
+          "target": "chenliu",
+          "path": [
+            "liaoxi",
+            "yuyang",
+            "yan",
+            "fanyang",
+            "zhongshan",
+            "changshan",
+            "wei",
+            "dongjun",
+            "chenliu"
+          ],
+          "roads": [
+            "liaoxi:yuyang:land",
+            "shanggu:yuyang:land@1-2",
+            "fanyang:yan:land",
+            "fanyang:zhongshan:land",
+            "changshan:zhongshan:land",
+            "changshan:wei:land",
+            "dongjun:wei:land",
+            "dongjun:chenliu:land"
+          ],
+          "days": 45,
+          "start": 510,
+          "tick": 540,
+          "work": 18676000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 1717,
+          "credit": 4337900,
+          "loaded": 2915,
+          "received": 6387,
+          "consumed": 7585,
+          "losses": 0,
+          "book_sha256": "dd2757e13cccbe28c4eac9799121f8a55171bb7e813e6d4d926bbb4249b2d2f8"
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "march",
+      "id": 224,
+      "owner": "liu_zhang",
+      "officers": [
+        661
+      ],
+      "mission": {
+        "source": "nanjun",
+        "target": "chenliu",
+        "kind": "transfer",
+        "mode": "fastest",
+        "departure_turn": 53,
+        "arrival_turn": 57
+      },
+      "creation": "nanjun",
+      "initial_target": "chenliu",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "nanjun",
+          "target": "chenliu",
+          "path": [
+            "nanjun",
+            "yiyang",
+            "nanyang",
+            "yingchuan",
+            "chenliu"
+          ],
+          "roads": [
+            "nanjun:xiangyang:land@0-1",
+            "nanyang:yiyang:land",
+            "yingchuan:nanyang:land",
+            "chenliu:yingchuan:land"
+          ],
+          "days": 31,
+          "start": 520,
+          "tick": 540,
+          "work": 12880000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 30,
+          "credit": 0,
+          "loaded": 49,
+          "received": 56,
+          "consumed": 75,
+          "losses": 0,
+          "book_sha256": "f9cce0498fff83ee1aec0a09565d7e64f11e627c4b55b56de660a965188cdf05"
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "march",
+      "id": 225,
+      "owner": "wei",
+      "officers": [
+        512
+      ],
+      "mission": {
+        "source": "jiujiang",
+        "target": "liang",
+        "kind": "transfer",
+        "mode": "fastest",
+        "departure_turn": 53,
+        "arrival_turn": 56
+      },
+      "creation": "jiujiang",
+      "initial_target": "liang",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "jiujiang",
+          "target": "liang",
+          "path": [
+            "jiujiang",
+            "qiao",
+            "shanyang",
+            "jiyin",
+            "liang"
+          ],
+          "roads": [
+            "jiujiang:qiao:land",
+            "qiao:shanyang:land",
+            "jiyin:shanyang:land",
+            "jiyin:liang:land"
+          ],
+          "days": 22,
+          "start": 520,
+          "tick": 540,
+          "work": 12880000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 142,
+          "credit": 0,
+          "loaded": 394,
+          "received": 756,
+          "consumed": 1008,
+          "losses": 0,
+          "book_sha256": "629fbeb53ad353aa1fb00cac9ebcb738e01ec23af33353f41f3eff8de029be34"
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "march",
+      "id": 228,
+      "owner": "liu_zhang",
+      "officers": [
+        747
+      ],
+      "mission": {
+        "source": "henei",
+        "target": "henei",
+        "kind": "transfer",
+        "mode": "fastest",
+        "departure_turn": 55,
+        "arrival_turn": 56
+      },
+      "creation": "henei",
+      "initial_target": "henei",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "henei",
+          "target": "henei",
+          "path": [
+            "henan",
+            "henei"
+          ],
+          "roads": [
+            "henan:henei:land"
+          ],
+          "days": 3,
+          "start": 540,
+          "tick": 540,
+          "work": 0,
+          "reached": false,
+          "city": "henan",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 4565,
+          "credit": 0,
+          "loaded": 4565,
+          "received": 0,
+          "consumed": 0,
+          "losses": 0,
+          "book_sha256": "4ba5e44bc5866a193ab94ea89a96fc7c3d45ad18f0df758e0c14ef5d65126465"
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 32,
+      "owner": "liu_zhang",
+      "officers": [
+        78
+      ],
+      "mission": null,
+      "creation": "guanghan",
+      "initial_target": "guanghan",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "guanghan",
+          "target": "xinggu",
+          "path": [
+            "guanghan",
+            "shujun",
+            "qianwei",
+            "nanguang",
+            "zhuti",
+            "jianning",
+            "xinggu"
+          ],
+          "roads": [
+            "guanghan:shujun:land",
+            "shujun:qianwei:river",
+            "qianwei:nanguang:river",
+            "nanguang:zhuti:land",
+            "jianning:zhuti:land",
+            "jianning:xinggu:land"
+          ],
+          "days": 76,
+          "start": 390,
+          "tick": 470,
+          "work": 48944000,
+          "reached": true,
+          "city": "xinggu",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 2500000,
+          "loaded": 503,
+          "received": 0,
+          "consumed": 218,
+          "losses": 0,
+          "book_sha256": "13f03040406a97dd71fd32c51accf835b5001f1d2369b8d0a217450924d5f12f"
+        },
+        {
+          "source": "xinggu",
+          "target": "guanghan",
+          "path": [
+            "xinggu",
+            "jianning",
+            "zhuti",
+            "nanguang",
+            "qianwei",
+            "shujun",
+            "guanghan"
+          ],
+          "roads": [
+            "jianning:xinggu:land",
+            "jianning:zhuti:land",
+            "nanguang:zhuti:land",
+            "qianwei:nanguang:river",
+            "shujun:qianwei:river",
+            "guanghan:shujun:land"
+          ],
+          "days": 83,
+          "start": 470,
+          "tick": 540,
+          "work": 45080000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 81,
+          "credit": 2843000,
+          "loaded": 0,
+          "received": 285,
+          "consumed": 204,
+          "losses": 0,
+          "book_sha256": "681afe046d13dda7e21ec1f5fb672564c8afe40a6692381723010006c5ddcdc1"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 34,
+      "owner": "liu_zhang",
+      "officers": [
+        356
+      ],
+      "mission": null,
+      "creation": "wenshan",
+      "initial_target": "wenshan",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "wenshan",
+          "target": "wuling",
+          "path": [
+            "wenshan",
+            "shujun",
+            "guanghan",
+            "fuxian",
+            "bajun",
+            "fuling",
+            "badong",
+            "yidu",
+            "wuling"
+          ],
+          "roads": [
+            "guanghan:wenshan:land@1-2",
+            "guanghan:shujun:land",
+            "guanghan:zitong:land@0-1",
+            "fuxian:bajun:river",
+            "bajun:fuling:river",
+            "fuling:badong:river",
+            "badong:yidu:river",
+            "wuling:yidu:land"
+          ],
+          "days": 67,
+          "start": 420,
+          "tick": 490,
+          "work": 43148000,
+          "reached": true,
+          "city": "wuling",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 4000000,
+          "loaded": 455,
+          "received": 0,
+          "consumed": 171,
+          "losses": 0,
+          "book_sha256": "63ef36b05dadd128f67edd8fa7f7baf82e6bc50dd3218b1e862ad208f5201b9a"
+        },
+        {
+          "source": "wuling",
+          "target": "wenshan",
+          "path": [
+            "wuling",
+            "fuling",
+            "bajun",
+            "fuxian",
+            "guanghan",
+            "shujun",
+            "wenshan"
+          ],
+          "roads": [
+            "fuling:wuling:land",
+            "bajun:fuling:river",
+            "fuxian:bajun:river",
+            "guanghan:zitong:land@0-1",
+            "guanghan:shujun:land",
+            "guanghan:wenshan:land@1-2"
+          ],
+          "days": 87,
+          "start": 490,
+          "tick": 540,
+          "work": 32200000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 145,
+          "credit": 462000,
+          "loaded": 0,
+          "received": 284,
+          "consumed": 139,
+          "losses": 0,
+          "book_sha256": "85260d179913f526bd59ab08cd06f9d1a1b223365e7a33aa64482ca83405ee88"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 37,
+      "owner": "liu_zhang",
+      "officers": [
+        135
+      ],
+      "mission": null,
+      "creation": "yinping",
+      "initial_target": "yinping",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "yinping",
+          "target": "nanyang",
+          "path": [
+            "yinping",
+            "wudu",
+            "hanzhong",
+            "xincheng",
+            "nanxiang",
+            "nanyang"
+          ],
+          "roads": [
+            "wudu:yinping:land",
+            "hanzhong:wudu:land",
+            "hanzhong:xincheng:river",
+            "xincheng:nanxiang:land",
+            "nanyang:nanxiang:land"
+          ],
+          "days": 57,
+          "start": 440,
+          "tick": 520,
+          "work": 36708000,
+          "reached": true,
+          "city": "nanyang",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 1951000,
+          "loaded": 450,
+          "received": 64,
+          "consumed": 248,
+          "losses": 0,
+          "book_sha256": "729bce1ca6b4aa395674add2330d737cc08223c53e605bfa68cf35c14d9e6fee"
+        },
+        {
+          "source": "nanyang",
+          "target": "yinping",
+          "path": [
+            "nanyang",
+            "xiangyang",
+            "xincheng",
+            "hanzhong",
+            "wudu",
+            "yinping"
+          ],
+          "roads": [
+            "nanyang:xiangyang:land",
+            "xincheng:xiangyang:river",
+            "hanzhong:xincheng:river",
+            "hanzhong:wudu:land",
+            "wudu:yinping:land"
+          ],
+          "days": 68,
+          "start": 520,
+          "tick": 540,
+          "work": 12189438,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 219,
+          "credit": 615900,
+          "loaded": 0,
+          "received": 266,
+          "consumed": 47,
+          "losses": 0,
+          "book_sha256": "322276a1895672b26fce2889ade27c016ae7124e4487203f1d91d5b6782e6363"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 38,
+      "owner": "liu_zhang",
+      "officers": [
+        948
+      ],
+      "mission": null,
+      "creation": "zangke",
+      "initial_target": "zangke",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "zangke",
+          "target": "xinggu",
+          "path": [
+            "zangke",
+            "xinggu"
+          ],
+          "roads": [
+            "xinggu:zangke:land"
+          ],
+          "days": 54,
+          "start": 480,
+          "tick": 540,
+          "work": 34776000,
+          "reached": true,
+          "city": "xinggu",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 0,
+          "loaded": 357,
+          "received": 0,
+          "consumed": 162,
+          "losses": 0,
+          "book_sha256": "0d9b05e11a47b84dc07f081517a0d92013a420231a5709d4ff031ce9300699c1"
+        },
+        {
+          "source": "xinggu",
+          "target": "zangke",
+          "path": [
+            "xinggu",
+            "zangke"
+          ],
+          "roads": [
+            "xinggu:zangke:land"
+          ],
+          "days": 54,
+          "start": 540,
+          "tick": 540,
+          "work": 0,
+          "reached": false,
+          "city": "xinggu",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 195,
+          "credit": 0,
+          "loaded": 0,
+          "received": 195,
+          "consumed": 0,
+          "losses": 0,
+          "book_sha256": "bc5717341a82b33dba7472bb5f018adde8da8ee873b6ddd1f59d722f28026bcd"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 41,
+      "owner": "wei",
+      "officers": [
+        140
+      ],
+      "mission": null,
+      "creation": "taiyuan",
+      "initial_target": "liaoxi",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "taiyuan",
+          "target": "liaoxi",
+          "path": [
+            "taiyuan",
+            "changshan",
+            "zhongshan",
+            "fanyang",
+            "yan",
+            "yuyang",
+            "liaoxi"
+          ],
+          "roads": [
+            "changshan:taiyuan:land",
+            "changshan:zhongshan:land",
+            "fanyang:zhongshan:land",
+            "fanyang:yan:land",
+            "shanggu:yuyang:land@1-2",
+            "liaoxi:yuyang:land"
+          ],
+          "days": 48,
+          "start": 500,
+          "tick": 540,
+          "work": 25116000,
+          "reached": false,
+          "city": "yuyang",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 201,
+          "credit": 95700,
+          "loaded": 312,
+          "received": 0,
+          "consumed": 111,
+          "losses": 0,
+          "book_sha256": "2387812b9d2915f5b36928e72d89dd243f1e94d856ef74605795fd45cf57b906"
+        }
+      ],
+      "cargo": {
+        "grain": 1026,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 42,
+      "owner": "wei",
+      "officers": [
+        27
+      ],
+      "mission": null,
+      "creation": "jiujiang",
+      "initial_target": "jiujiang",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "jiujiang",
+          "target": "xindu",
+          "path": [
+            "jiujiang",
+            "danyang",
+            "xindu"
+          ],
+          "roads": [
+            "danyang:jiujiang:land",
+            "danyang:xindu:land"
+          ],
+          "days": 26,
+          "start": 510,
+          "tick": 540,
+          "work": 16744000,
+          "reached": true,
+          "city": "xindu",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 0,
+          "loaded": 152,
+          "received": 0,
+          "consumed": 65,
+          "losses": 0,
+          "book_sha256": "0b9e186581505153c8d538e48d4be1dff085293856816c55dae988c0fd5a4930"
+        },
+        {
+          "source": "xindu",
+          "target": "jiujiang",
+          "path": [
+            "xindu",
+            "danyang",
+            "jiujiang"
+          ],
+          "roads": [
+            "danyang:xindu:land",
+            "danyang:jiujiang:land"
+          ],
+          "days": 26,
+          "start": 540,
+          "tick": 540,
+          "work": 0,
+          "reached": false,
+          "city": "xindu",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 87,
+          "credit": 0,
+          "loaded": 0,
+          "received": 87,
+          "consumed": 0,
+          "losses": 0,
+          "book_sha256": "ee46ae98801339e06fadf8cc65749f7547f70f444571ac2e84b4cef3033c56bf"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 45,
+      "owner": "liu_zhang",
+      "officers": [
+        651
+      ],
+      "mission": null,
+      "creation": "wuling",
+      "initial_target": "yiling",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "wuling",
+          "target": "yiling",
+          "path": [
+            "wuling",
+            "yidu",
+            "yiling"
+          ],
+          "roads": [
+            "wuling:yidu:land",
+            "yiling:yidu:river"
+          ],
+          "days": 11,
+          "start": 530,
+          "tick": 540,
+          "work": 6440000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 33,
+          "credit": 2827000,
+          "loaded": 58,
+          "received": 0,
+          "consumed": 25,
+          "losses": 0,
+          "book_sha256": "ee5b007281080e7a6cb8f3457d5ea0a350cbc154badf3768219b715c14bf436a"
+        }
+      ],
+      "cargo": {
+        "grain": 778,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 46,
+      "owner": "wei",
+      "officers": [
+        15
+      ],
+      "mission": null,
+      "creation": "hefei",
+      "initial_target": "hefei",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "hefei",
+          "target": "lujiang",
+          "path": [
+            "hefei",
+            "lujiang"
+          ],
+          "roads": [
+            "hefei:lujiang:land"
+          ],
+          "days": 4,
+          "start": 530,
+          "tick": 540,
+          "work": 2576000,
+          "reached": true,
+          "city": "lujiang",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 0,
+          "loaded": 22,
+          "received": 0,
+          "consumed": 10,
+          "losses": 0,
+          "book_sha256": "f84cbcc66a29b6ae3ae836da0a782eacee34cfdcbebeb928e09e794c0adacdac"
+        },
+        {
+          "source": "lujiang",
+          "target": "hefei",
+          "path": [
+            "lujiang",
+            "hefei"
+          ],
+          "roads": [
+            "hefei:lujiang:land"
+          ],
+          "days": 4,
+          "start": 540,
+          "tick": 540,
+          "work": 0,
+          "reached": false,
+          "city": "lujiang",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 12,
+          "credit": 0,
+          "loaded": 0,
+          "received": 12,
+          "consumed": 0,
+          "losses": 0,
+          "book_sha256": "fe6eb2aadd636f3cec4588c2a27e71de843e0e532ed1394c1cdb10117906345b"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 47,
+      "owner": "wei",
+      "officers": [
+        82
+      ],
+      "mission": null,
+      "creation": "wei",
+      "initial_target": "fufeng",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "wei",
+          "target": "fufeng",
+          "path": [
+            "wei",
+            "shangdang",
+            "hedong",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "shangdang:wei:land",
+            "hedong:xihe:land@0-1",
+            "fengyi:hedong:land@1-2",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 38,
+          "start": 530,
+          "tick": 540,
+          "work": 6440000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 198,
+          "credit": 0,
+          "loaded": 228,
+          "received": 0,
+          "consumed": 30,
+          "losses": 0,
+          "book_sha256": "c51a3bd99d123fd3eb64b0a2262bcdf77321963c1133b573fbf956ced9b19791"
+        }
+      ],
+      "cargo": {
+        "grain": 3099,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    }
+  ],
+  "soldiers": {
+    "initial": 648100,
+    "recruited": 877452,
+    "lost": 399329
+  },
+  "rng": {
+    "state": 814016326,
+    "draws": 2690
+  },
+  "world": "2a0da8583184a371455fe6bde882fd735684eec8e06408c2601519c8ec07b220",
+  "live_factions": [
+    "goguryeo",
+    "han_sui",
+    "liu_zhang",
+    "ma_teng",
+    "wei",
+    "wu",
+    "wu_ju",
+    "zhang_lu"
+  ],
+  "rule": 3062,
+  "army_rule": 306,
+  "postings": [],
+  "route_responsibilities": {
+    "next_id": 1,
+    "episodes": {
+      "wei:march:221": {
+        "issued": 520,
+        "deadline": 550,
+        "required": 630,
+        "attempts": 0,
+        "delivered": 0,
+        "timely": 0
+      }
+    },
+    "missions": {},
+    "history": []
+  },
+  "observed_open_requests": null,
+  "observed_history_available": false,
+  "open_battle": false
+}

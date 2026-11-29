@@ -1,0 +1,134 @@
+{
+  "early-2026-both": {
+    "group": "early",
+    "seed": 2026,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "huangjin_succession",
+        "completed": 42,
+        "final_save_sha256": "4f74b4051447dff8d7af610585a2dff2bd17c001d78d1ae9b16f5564b2554f3a",
+        "command_sha256": "6df025c425e9989cd240377128a8167ad28477b12fc4fc5401e83994f6469757"
+      },
+      {
+        "leg": "han_continuity",
+        "completed": 72,
+        "final_save_sha256": "d064cce3e135af3353f9a2235ebd2841d59654c7cc5bd6acadf75e0936e4079a",
+        "command_sha256": "67eab7b47c0bf5eb02e4f340e7a0e216459e153086ce70a5fdb8ab4231465cda"
+      }
+    ],
+    "file_sha256": "3f06f12a935fe3249ecd38d180b8747564384f401064564b036a2a609a08861d"
+  },
+  "early-3-both": {
+    "group": "early",
+    "seed": 3,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "huangjin_succession",
+        "completed": 71,
+        "final_save_sha256": "509eb9282f07a85672454464d4e582853dbdebb3c31f27f0714d5ee0cc37b705",
+        "command_sha256": "beb355735fd63be1f628a027c37a7c0cbcf7077da380fec6e02dba5924439c54"
+      },
+      {
+        "leg": "han_continuity",
+        "completed": 72,
+        "final_save_sha256": "5b2c1e331ef6677e8c8d11e4aedc0a930ce5b4b8216ffcdfb6f645fbec6e523a",
+        "command_sha256": "25856ca8ce0a46e6abfb1715080869eea4c0d6e18a34a938df94d2eba5136610"
+      }
+    ],
+    "file_sha256": "73e60a15e33d99feecf1945bc54e19fcfd7080711e050e59b5e90b1c5b710af5"
+  },
+  "late-2026-both": {
+    "group": "late",
+    "seed": 2026,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "late",
+        "completed": 72,
+        "final_save_sha256": "4f1f04dc41ca75b8ed5af61bc169e361649d4f0b023c6da3c95817764d105211",
+        "command_sha256": "eb249a430a6b70401c6e57ac15b9dcdfe584dcf9d26d833cb57eedf45d033142"
+      }
+    ],
+    "file_sha256": "a086cdc544c802660b77c8b6225047df85b637244384aee2fe2dd93b0d6d271c"
+  },
+  "late-3-both": {
+    "group": "late",
+    "seed": 3,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "late",
+        "completed": 72,
+        "final_save_sha256": "a33d483c978d6f330b3be7dd93516df31b4f6cac93da067312c964497edd54a5",
+        "command_sha256": "090035f031de67f527584e6c9d8325acb6a815b4872a965e9bd138d146030b6d"
+      }
+    ],
+    "file_sha256": "bdf74ccb0a39adb02b31babd5d59424a99ac7b20ed993369e232bee2d7ee97f4"
+  },
+  "middle-2026-python": {
+    "group": "middle",
+    "seed": 2026,
+    "backend": "python",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "completed": 144,
+        "final_save_sha256": "a5e702846b6a35e6b7e19c53133ddacea8318213903150e8d4523fd13d1f3103",
+        "command_sha256": "3b4099c797578314634968e170e613b8d05ea0f7563ca5e08f1911c29a40700a"
+      }
+    ],
+    "file_sha256": "a9114edc2caf52ea8d0ea5b61d54aaee566702e04bb751263e81d1dc496ba17a"
+  },
+  "middle-2026-rust": {
+    "group": "middle",
+    "seed": 2026,
+    "backend": "rust",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "completed": 144,
+        "final_save_sha256": "a5e702846b6a35e6b7e19c53133ddacea8318213903150e8d4523fd13d1f3103",
+        "command_sha256": "3b4099c797578314634968e170e613b8d05ea0f7563ca5e08f1911c29a40700a"
+      }
+    ],
+    "file_sha256": "41bc5a4df298ccd7bc11a82198dab105cdfe23da68be0db9e27c3bb10d1700f1"
+  },
+  "middle-3-python": {
+    "group": "middle",
+    "seed": 3,
+    "backend": "python",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "completed": 144,
+        "final_save_sha256": "d9685742a15dd04546c6ab64d68f9254bc90c50d92c6c684476c42f6771f001d",
+        "command_sha256": "f1e6070d058ae49b34348b63382e7984c07d9777cd3ab9a982f2943649368cda"
+      }
+    ],
+    "file_sha256": "2dba588695743fe008cae4dd82c36c35fbe26747474d2acabe80ec0a081195da"
+  },
+  "middle-3-rust": {
+    "group": "middle",
+    "seed": 3,
+    "backend": "rust",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "completed": 144,
+        "final_save_sha256": "d9685742a15dd04546c6ab64d68f9254bc90c50d92c6c684476c42f6771f001d",
+        "command_sha256": "f1e6070d058ae49b34348b63382e7984c07d9777cd3ab9a982f2943649368cda"
+      }
+    ],
+    "file_sha256": "4def02e708724531caa90e464288af654ed477963241fcfea73e12a7a176fcd0"
+  }
+}

@@ -1,0 +1,9 @@
+case,arm,open_march_count,open_convoy_count,rng,world,carried_requests_known
+N2,B,5,9,"{""draws"":3765,""state"":908687301}",b7df77e0ffdecb36c406a59d33883a11c9a514231d5aa81102b5b037c0ee70f0,True
+N2,C,5,9,"{""draws"":3765,""state"":908687301}",df789b9672cf64849085a4ef4ab005e3eb7681f3dd804e55ce4ba34aa001b34e,True
+N3,B,5,17,"{""draws"":2994,""state"":1270425141}",4abff3bd10b189bdba0066be426b05fa5e06dbea295649bbb11b464bed12e375,True
+N3,C,5,17,"{""draws"":2994,""state"":1270425141}",243b35a8e8ab4f7c6e7d25627be8920f10e5f6463933754a43ea1fce43e30966,True
+190,B,4,4,"{""draws"":2300,""state"":605358324}",7216ddca306b2c62862143c53cb4e34cc547ab8dfa7eaeddbbb9589c7ff3d3b6,False
+190,C,4,4,"{""draws"":2300,""state"":605358324}",52af0c1115205c8e927f27d0ac4eec710320aa0e621958c1c7d7271f33945a78,False
+219,B,4,7,"{""draws"":2578,""state"":486754721}",fd4ddbb689803fa624e3bf44da33a764f18a9e097aa980a40b82fed51523def1,False
+219,C,4,7,"{""draws"":2578,""state"":486754721}",208ad2e1849aaeb0f74ae164935f0165e7342001e8205131ada8260fe70a54c0,False

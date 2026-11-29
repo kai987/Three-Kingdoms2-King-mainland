@@ -1,0 +1,3832 @@
+{
+  "protocol_sha256": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+  "local_effect": "rejected",
+  "bounded_natural_screen": "not_run",
+  "full_economic_admission": "not_evaluated",
+  "v306_original": "rejected",
+  "cases": {
+    "N2": {
+      "arms": {
+        "B": {
+          "counts": {
+            "warehouse_postings": 5285,
+            "spent_books": 850,
+            "march_due": 110163,
+            "march_paid": 95594,
+            "march_missing": 14569,
+            "march_losses": 5290,
+            "march_hunger_days": 64,
+            "march_motion_days": 555,
+            "convoy_due": 12277,
+            "convoy_paid": 12277,
+            "convoy_missing": 0,
+            "convoy_losses": 0,
+            "convoy_hunger_days": 0,
+            "convoy_motion_days": 1181,
+            "cargo_abandoned": 0,
+            "ai_sorties": 9,
+            "cargo_grain_lost": 17590,
+            "battles": 6,
+            "open_marches": 4,
+            "open_convoys": 20,
+            "open_march_returns": 1,
+            "open_convoy_returns": 8,
+            "node_meals_observed": 0,
+            "new_ordinary_tasks": 16,
+            "city_shortage": 2162,
+            "stalled": 10,
+            "fed_stalled": 0,
+            "outbound_endpoints": 15
+          },
+          "tracked": {
+            "owner": "wei",
+            "local_unit_id": 178,
+            "identity": [
+              [
+                "wei",
+                [
+                  "214"
+                ],
+                "jingzhao",
+                "hanzhong",
+                [
+                  "jingzhao",
+                  "fufeng",
+                  "hanzhong"
+                ]
+              ],
+              640,
+              "departed"
+            ],
+            "days": 26,
+            "missing": 0,
+            "losses": 0,
+            "meals_paid": 7727,
+            "stalled": 0,
+            "fed_wait": 0,
+            "motion_days": 26,
+            "ends": [
+              [
+                "jingzhao",
+                "hanzhong",
+                666
+              ]
+            ],
+            "receipts": [
+              [
+                "city_received",
+                "hanzhong",
+                670
+              ]
+            ],
+            "returns": [],
+            "retreat_requests": [],
+            "open": null,
+            "last_actions": [
+              "departed",
+              "city_received"
+            ],
+            "unexplained": false,
+            "status": "end_recorded"
+          },
+          "history": {
+            "commands": 72,
+            "ordered_events": 99140,
+            "raw_sha256": "2b6ff6ea1f13f948e4987c75ff84b6e1ff564041f7566ca15ff253c05820a321",
+            "canonical_sha256": "1ffa0a6a19bd2be430387f7c4560c5536ae7a93285b7492f6e270263c4982962",
+            "mapping_key_order_differences": 0
+          },
+          "open_requests": 0,
+          "open_route_missions": 0
+        },
+        "C": {
+          "counts": {
+            "warehouse_postings": 5341,
+            "spent_books": 850,
+            "march_due": 86353,
+            "march_paid": 73347,
+            "march_missing": 13006,
+            "march_losses": 4926,
+            "march_hunger_days": 57,
+            "march_motion_days": 462,
+            "convoy_due": 10278,
+            "convoy_paid": 10278,
+            "convoy_missing": 0,
+            "convoy_losses": 0,
+            "convoy_hunger_days": 0,
+            "convoy_motion_days": 1156,
+            "cargo_abandoned": 0,
+            "ai_sorties": 9,
+            "cargo_grain_lost": 16881,
+            "battles": 6,
+            "open_marches": 4,
+            "open_convoys": 18,
+            "open_march_returns": 1,
+            "open_convoy_returns": 8,
+            "node_meals_observed": 49,
+            "new_ordinary_tasks": 14,
+            "city_shortage": 990,
+            "stalled": 30,
+            "fed_stalled": 12,
+            "outbound_endpoints": 13
+          },
+          "tracked": {
+            "status": "absent",
+            "identity": [
+              "wei",
+              [
+                "214"
+              ],
+              "jingzhao",
+              "hanzhong",
+              [
+                "jingzhao",
+                "fufeng",
+                "hanzhong"
+              ]
+            ],
+            "no_same_number_match": true
+          },
+          "history": null,
+          "open_requests": 0,
+          "open_route_missions": 0
+        }
+      },
+      "target_city": {
+        "missing": [
+          2162,
+          990
+        ],
+        "people_lost": [
+          6000,
+          2800
+        ],
+        "active_lost": [
+          2766,
+          1266
+        ],
+        "reserve_lost": [
+          423,
+          197
+        ],
+        "due": [
+          7890,
+          9084
+        ],
+        "paid": [
+          5728,
+          8094
+        ]
+      },
+      "targets_strict": [
+        "missing",
+        "people_lost",
+        "active_lost",
+        "reserve_lost"
+      ],
+      "actual_city_differences": {
+        "anding": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            638,
+            670
+          ],
+          "paid": [
+            638,
+            670
+          ]
+        },
+        "beihai": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            4751,
+            4754
+          ],
+          "paid": [
+            4751,
+            4754
+          ]
+        },
+        "cangwu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6512,
+            6492
+          ],
+          "paid": [
+            6512,
+            6492
+          ]
+        },
+        "changsha": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3328,
+            3304
+          ],
+          "paid": [
+            3328,
+            3304
+          ]
+        },
+        "chengyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1589,
+            1564
+          ],
+          "paid": [
+            1589,
+            1564
+          ]
+        },
+        "chenliu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6989,
+            6409
+          ],
+          "paid": [
+            6989,
+            6409
+          ]
+        },
+        "daifang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1361,
+            1331
+          ],
+          "paid": [
+            1361,
+            1331
+          ]
+        },
+        "dangqu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3343,
+            3361
+          ],
+          "paid": [
+            3343,
+            3361
+          ]
+        },
+        "danyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            8633,
+            9341
+          ],
+          "paid": [
+            8633,
+            9341
+          ]
+        },
+        "dongping": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6520,
+            6512
+          ],
+          "paid": [
+            6520,
+            6512
+          ]
+        },
+        "dunhuang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2118,
+            2132
+          ],
+          "paid": [
+            2118,
+            2132
+          ]
+        },
+        "fanyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5313,
+            5307
+          ],
+          "paid": [
+            5313,
+            5307
+          ]
+        },
+        "fengyi": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3151,
+            3166
+          ],
+          "paid": [
+            3151,
+            3166
+          ]
+        },
+        "fufeng": {
+          "missing": [
+            2162,
+            990
+          ],
+          "people_lost": [
+            6000,
+            2800
+          ],
+          "active_lost": [
+            2766,
+            1266
+          ],
+          "reserve_lost": [
+            423,
+            197
+          ],
+          "due": [
+            7890,
+            9084
+          ],
+          "paid": [
+            5728,
+            8094
+          ]
+        },
+        "fuxian": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7493,
+            7486
+          ],
+          "paid": [
+            7493,
+            7486
+          ]
+        },
+        "gaoliang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2702,
+            2728
+          ],
+          "paid": [
+            2702,
+            2728
+          ]
+        },
+        "guangling": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2358,
+            2411
+          ],
+          "paid": [
+            2358,
+            2411
+          ]
+        },
+        "guiyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7001,
+            7004
+          ],
+          "paid": [
+            7001,
+            7004
+          ]
+        },
+        "guonei": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5261,
+            5260
+          ],
+          "paid": [
+            5261,
+            5260
+          ]
+        },
+        "hanzhong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6698,
+            6710
+          ],
+          "paid": [
+            6698,
+            6710
+          ]
+        },
+        "hedong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3546,
+            3542
+          ],
+          "paid": [
+            3546,
+            3542
+          ]
+        },
+        "hefei": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            8087,
+            8088
+          ],
+          "paid": [
+            8087,
+            8088
+          ]
+        },
+        "hejian": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5412,
+            5409
+          ],
+          "paid": [
+            5412,
+            5409
+          ]
+        },
+        "henan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            10225,
+            12049
+          ],
+          "paid": [
+            10225,
+            12049
+          ]
+        },
+        "hongnong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            4319,
+            4313
+          ],
+          "paid": [
+            4319,
+            4313
+          ]
+        },
+        "jiameng": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6718,
+            4407
+          ],
+          "paid": [
+            6718,
+            4407
+          ]
+        },
+        "jianan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3784,
+            1446
+          ],
+          "paid": [
+            3784,
+            1446
+          ]
+        },
+        "jiangxia": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            8839,
+            5634
+          ],
+          "paid": [
+            8839,
+            5634
+          ]
+        },
+        "jiangyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6599,
+            6594
+          ],
+          "paid": [
+            6599,
+            6594
+          ]
+        },
+        "jiaozhi": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7323,
+            7324
+          ],
+          "paid": [
+            7323,
+            7324
+          ]
+        },
+        "jinan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6873,
+            6871
+          ],
+          "paid": [
+            6873,
+            6871
+          ]
+        },
+        "jingzhao": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            23939,
+            28729
+          ],
+          "paid": [
+            23939,
+            28729
+          ]
+        },
+        "jiujiang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            20316,
+            22116
+          ],
+          "paid": [
+            20316,
+            22116
+          ]
+        },
+        "jiuquan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3170,
+            3167
+          ],
+          "paid": [
+            3170,
+            3167
+          ]
+        },
+        "jiyin": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6669,
+            6674
+          ],
+          "paid": [
+            6669,
+            6674
+          ]
+        },
+        "julu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7364,
+            7325
+          ],
+          "paid": [
+            7364,
+            7325
+          ]
+        },
+        "kuaiji": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            10250,
+            10878
+          ],
+          "paid": [
+            10250,
+            10878
+          ]
+        },
+        "langya": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5608,
+            5611
+          ],
+          "paid": [
+            5608,
+            5611
+          ]
+        },
+        "lean": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1737,
+            1723
+          ],
+          "paid": [
+            1737,
+            1723
+          ]
+        },
+        "lelang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2044,
+            2191
+          ],
+          "paid": [
+            2044,
+            2191
+          ]
+        },
+        "liang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1940,
+            1954
+          ],
+          "paid": [
+            1940,
+            1954
+          ]
+        },
+        "liaoxi": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3300,
+            3296
+          ],
+          "paid": [
+            3300,
+            3296
+          ]
+        },
+        "lingling": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5981,
+            5879
+          ],
+          "paid": [
+            5981,
+            5879
+          ]
+        },
+        "liucheng": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1290,
+            1262
+          ],
+          "paid": [
+            1290,
+            1262
+          ]
+        },
+        "longxi": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2148,
+            2159
+          ],
+          "paid": [
+            2148,
+            2159
+          ]
+        },
+        "lu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1411,
+            1425
+          ],
+          "paid": [
+            1411,
+            1425
+          ]
+        },
+        "lujiang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7156,
+            11511
+          ],
+          "paid": [
+            7156,
+            11511
+          ]
+        },
+        "luling": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5496,
+            5506
+          ],
+          "paid": [
+            5496,
+            5506
+          ]
+        },
+        "nanan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3503,
+            3506
+          ],
+          "paid": [
+            3503,
+            3506
+          ]
+        },
+        "nanguang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2834,
+            2827
+          ],
+          "paid": [
+            2834,
+            2827
+          ]
+        },
+        "nanhai": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            11576,
+            11581
+          ],
+          "paid": [
+            11576,
+            11581
+          ]
+        },
+        "nanjun": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            12025,
+            10825
+          ],
+          "paid": [
+            12025,
+            10825
+          ]
+        },
+        "nanxiang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5382,
+            3601
+          ],
+          "paid": [
+            5382,
+            3601
+          ]
+        },
+        "nanyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            29869,
+            31669
+          ],
+          "paid": [
+            29869,
+            31669
+          ]
+        },
+        "pingyuan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5983,
+            5976
+          ],
+          "paid": [
+            5983,
+            5976
+          ]
+        },
+        "poyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5086,
+            2698
+          ],
+          "paid": [
+            5086,
+            2698
+          ]
+        },
+        "qianwei": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            8898,
+            8886
+          ],
+          "paid": [
+            8898,
+            8886
+          ]
+        },
+        "qichun": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5630,
+            5632
+          ],
+          "paid": [
+            5630,
+            5632
+          ]
+        },
+        "runan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6295,
+            6290
+          ],
+          "paid": [
+            6295,
+            6290
+          ]
+        },
+        "shangyong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2994,
+            3043
+          ],
+          "paid": [
+            2994,
+            3043
+          ]
+        },
+        "shanyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2658,
+            2644
+          ],
+          "paid": [
+            2658,
+            2644
+          ]
+        },
+        "tianshui": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6743,
+            6749
+          ],
+          "paid": [
+            6743,
+            6749
+          ]
+        },
+        "wei": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            18774,
+            18904
+          ],
+          "paid": [
+            18774,
+            18904
+          ]
+        },
+        "wenshan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2868,
+            2871
+          ],
+          "paid": [
+            2868,
+            2871
+          ]
+        },
+        "wuchang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3606,
+            3577
+          ],
+          "paid": [
+            3606,
+            3577
+          ]
+        },
+        "wudu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7087,
+            6503
+          ],
+          "paid": [
+            7087,
+            6503
+          ]
+        },
+        "wujun": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7969,
+            9197
+          ],
+          "paid": [
+            7969,
+            9197
+          ]
+        },
+        "wuling": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2655,
+            2662
+          ],
+          "paid": [
+            2655,
+            2662
+          ]
+        },
+        "wuwei": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2948,
+            2926
+          ],
+          "paid": [
+            2948,
+            2926
+          ]
+        },
+        "xiangyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            19228,
+            22558
+          ],
+          "paid": [
+            19228,
+            22558
+          ]
+        },
+        "xiapi": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3239,
+            3361
+          ],
+          "paid": [
+            3239,
+            3361
+          ]
+        },
+        "xicheng": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2869,
+            2960
+          ],
+          "paid": [
+            2869,
+            2960
+          ]
+        },
+        "xihe": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            4221,
+            4208
+          ],
+          "paid": [
+            4221,
+            4208
+          ]
+        },
+        "xijun": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1048,
+            1063
+          ],
+          "paid": [
+            1048,
+            1063
+          ]
+        },
+        "xindu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3635,
+            5486
+          ],
+          "paid": [
+            3635,
+            5486
+          ]
+        },
+        "xinggu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            18311,
+            18307
+          ],
+          "paid": [
+            18311,
+            18307
+          ]
+        },
+        "xinping": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1435,
+            1463
+          ],
+          "paid": [
+            1435,
+            1463
+          ]
+        },
+        "yanmen": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            1253,
+            1240
+          ],
+          "paid": [
+            1253,
+            1240
+          ]
+        },
+        "yidu": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2820,
+            2827
+          ],
+          "paid": [
+            2820,
+            2827
+          ]
+        },
+        "yinping": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2514,
+            2510
+          ],
+          "paid": [
+            2514,
+            2510
+          ]
+        },
+        "yiyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6337,
+            7538
+          ],
+          "paid": [
+            6337,
+            7538
+          ]
+        },
+        "yunzhong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            949,
+            962
+          ],
+          "paid": [
+            949,
+            962
+          ]
+        },
+        "yuyang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3119,
+            3108
+          ],
+          "paid": [
+            3119,
+            3108
+          ]
+        },
+        "yuzhang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6749,
+            6756
+          ],
+          "paid": [
+            6749,
+            6756
+          ]
+        },
+        "zangke": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2080,
+            2102
+          ],
+          "paid": [
+            2080,
+            2102
+          ]
+        },
+        "zhao": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2543,
+            2529
+          ],
+          "paid": [
+            2543,
+            2529
+          ]
+        },
+        "zhongshan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2814,
+            2788
+          ],
+          "paid": [
+            2814,
+            2788
+          ]
+        },
+        "zhuti": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2504,
+            2529
+          ],
+          "paid": [
+            2504,
+            2529
+          ]
+        },
+        "zhuya": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            2590,
+            2564
+          ],
+          "paid": [
+            2590,
+            2564
+          ]
+        },
+        "zitong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            5103,
+            5108
+          ],
+          "paid": [
+            5103,
+            5108
+          ]
+        }
+      },
+      "effect_blockers": [
+        {
+          "kind": "cost_worsened",
+          "metric": "stalled",
+          "B": 10,
+          "C": 30
+        }
+      ],
+      "performance": {
+        "arms": {
+          "B": {
+            "cpu": 0.8204474999999998,
+            "wall": 0.8228558751288801,
+            "peak_rss_mib": 397.5,
+            "world": "c879896bedaff3c2cb30d609c93614d6225ee8f4bcf112e8caccc792d69ad3b0"
+          },
+          "C": {
+            "cpu": 0.8314564999999998,
+            "wall": 0.8340652079787105,
+            "peak_rss_mib": 396.6875,
+            "world": "ce3da3dd892389709a0f893a9dc6ae2b3356330df16bc5928a6691283c61dc10"
+          }
+        },
+        "cpu_ratio": 1.0134182869714394,
+        "rss_delta_mib": -0.8125,
+        "passed": true
+      },
+      "first_rng_difference_command": 65,
+      "first_ordered_event_difference": {
+        "B": {
+          "kind": "book_spend",
+          "turn": 65,
+          "city": "jingzhao",
+          "owner": "wei",
+          "action": "transfer",
+          "ordinal": 8,
+          "amount": 1,
+          "before": 33,
+          "after": 32,
+          "sequence": 85598,
+          "commit": 65
+        },
+        "C": {
+          "kind": "book_spend",
+          "turn": 65,
+          "city": "xuantu",
+          "owner": "goguryeo",
+          "action": "develop_industry",
+          "ordinal": 1,
+          "amount": 1,
+          "before": 3,
+          "after": 2,
+          "sequence": 85598,
+          "commit": 65
+        }
+      }
+    },
+    "N3": {
+      "arms": {
+        "B": {
+          "counts": {
+            "warehouse_postings": 5516,
+            "spent_books": 794,
+            "march_due": 95595,
+            "march_paid": 82272,
+            "march_missing": 13323,
+            "march_losses": 5977,
+            "march_hunger_days": 66,
+            "march_motion_days": 321,
+            "convoy_due": 34081,
+            "convoy_paid": 34039,
+            "convoy_missing": 42,
+            "convoy_losses": 2,
+            "convoy_hunger_days": 20,
+            "convoy_motion_days": 1309,
+            "cargo_abandoned": 0,
+            "ai_sorties": 5,
+            "cargo_grain_lost": 12464,
+            "battles": 5,
+            "open_marches": 5,
+            "open_convoys": 10,
+            "open_march_returns": 1,
+            "open_convoy_returns": 5,
+            "node_meals_observed": 0,
+            "new_ordinary_tasks": 10,
+            "city_shortage": 2155,
+            "stalled": 92,
+            "fed_stalled": 52,
+            "outbound_endpoints": 9
+          },
+          "tracked": {
+            "owner": "liu_zhang",
+            "local_unit_id": 159,
+            "identity": [
+              [
+                "liu_zhang",
+                [
+                  "clerk-000099"
+                ],
+                "fuxian",
+                "xincheng",
+                [
+                  "fuxian",
+                  "zitong",
+                  "jiameng",
+                  "hanzhong",
+                  "xincheng"
+                ]
+              ],
+              630,
+              "departed"
+            ],
+            "days": 80,
+            "missing": 3450,
+            "losses": 1832,
+            "meals_paid": 12601,
+            "stalled": 72,
+            "fed_wait": 52,
+            "motion_days": 4,
+            "ends": [],
+            "receipts": [],
+            "returns": [],
+            "retreat_requests": [],
+            "open": {
+              "kind": "march",
+              "id": 159,
+              "owner": "liu_zhang",
+              "officers": [
+                "clerk-000099"
+              ],
+              "mission": {
+                "source": "fuxian",
+                "target": "xincheng",
+                "kind": "transfer",
+                "mode": "fastest",
+                "departure_turn": 64,
+                "arrival_turn": 68
+              },
+              "creation": "fuxian",
+              "initial_target": "xincheng",
+              "start_phase": "outbound",
+              "journeys": [
+                {
+                  "source": "fuxian",
+                  "target": "xincheng",
+                  "path": [
+                    "fuxian",
+                    "zitong",
+                    "jiameng",
+                    "hanzhong",
+                    "xincheng"
+                  ],
+                  "roads": [
+                    "guanghan:zitong:land@1-2",
+                    "hanzhong:zitong:land@1-2",
+                    "hanzhong:zitong:land@0-1",
+                    "hanzhong:xincheng:river"
+                  ],
+                  "days": 40,
+                  "start": 630,
+                  "tick": 720,
+                  "work": 9016000,
+                  "reached": false,
+                  "city": "jiameng",
+                  "previous_zero_days": 76,
+                  "shortage_streak": 6,
+                  "retreat_requested": false,
+                  "remaining": 0,
+                  "credit": 0,
+                  "loaded": 1515,
+                  "received": 14116,
+                  "consumed": 15631,
+                  "losses": 1832,
+                  "book_sha256": "dcb3ad235764277d9c433f9fa1f20cad86e5de4e335aa29f2dcd36c83c903cec"
+                }
+              ],
+              "cargo": null,
+              "relief": null,
+              "army_target": null,
+              "returning": false,
+              "road_relief": null
+            },
+            "last_actions": [],
+            "unexplained": false,
+            "status": "open"
+          },
+          "history": {
+            "commands": 72,
+            "ordered_events": 102805,
+            "raw_sha256": "10bea331e9bd1082219eead842b66d3bc14c4c2b5b059900aecffad09ef1243f",
+            "canonical_sha256": "0a23a3ae8a50903edbb7595df5a4adb7480460e9d536a4b5163ca95a9db200ee",
+            "mapping_key_order_differences": 0
+          },
+          "open_requests": 1,
+          "open_route_missions": 0
+        },
+        "C": {
+          "counts": {
+            "warehouse_postings": 5510,
+            "spent_books": 794,
+            "march_due": 77034,
+            "march_paid": 60510,
+            "march_missing": 16524,
+            "march_losses": 7704,
+            "march_hunger_days": 88,
+            "march_motion_days": 252,
+            "convoy_due": 31103,
+            "convoy_paid": 31061,
+            "convoy_missing": 42,
+            "convoy_losses": 2,
+            "convoy_hunger_days": 20,
+            "convoy_motion_days": 1309,
+            "cargo_abandoned": 0,
+            "ai_sorties": 4,
+            "cargo_grain_lost": 10666,
+            "battles": 5,
+            "open_marches": 2,
+            "open_convoys": 11,
+            "open_march_returns": 2,
+            "open_convoy_returns": 5,
+            "node_meals_observed": 137,
+            "new_ordinary_tasks": 7,
+            "city_shortage": 0,
+            "stalled": 112,
+            "fed_stalled": 44,
+            "outbound_endpoints": 9
+          },
+          "tracked": {
+            "owner": "liu_zhang",
+            "local_unit_id": 159,
+            "identity": [
+              [
+                "liu_zhang",
+                [
+                  "clerk-000099"
+                ],
+                "fuxian",
+                "xincheng",
+                [
+                  "fuxian",
+                  "zitong",
+                  "jiameng",
+                  "hanzhong",
+                  "xincheng"
+                ]
+              ],
+              630,
+              "departed"
+            ],
+            "days": 54,
+            "missing": 5669,
+            "losses": 2543,
+            "meals_paid": 5718,
+            "stalled": 32,
+            "fed_wait": 12,
+            "motion_days": 18,
+            "ends": [],
+            "receipts": [
+              [
+                "city_received",
+                "fuxian",
+                700
+              ]
+            ],
+            "returns": [
+              [
+                "jiameng",
+                680,
+                "fuxian",
+                0
+              ]
+            ],
+            "retreat_requests": [
+              674
+            ],
+            "open": null,
+            "last_actions": [
+              "return_successor",
+              "city_received"
+            ],
+            "unexplained": false,
+            "status": "end_recorded"
+          },
+          "history": null,
+          "open_requests": 0,
+          "open_route_missions": 0
+        }
+      },
+      "target_city": {
+        "missing": [
+          2155,
+          0
+        ],
+        "people_lost": [
+          7300,
+          0
+        ],
+        "active_lost": [
+          2718,
+          0
+        ],
+        "reserve_lost": [
+          239,
+          0
+        ],
+        "due": [
+          3327,
+          4209
+        ],
+        "paid": [
+          1172,
+          4209
+        ]
+      },
+      "targets_strict": [
+        "missing",
+        "people_lost",
+        "active_lost",
+        "reserve_lost"
+      ],
+      "actual_city_differences": {
+        "fufeng": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6387,
+            6385
+          ],
+          "paid": [
+            6387,
+            6385
+          ]
+        },
+        "fuxian": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            6462,
+            7356
+          ],
+          "paid": [
+            6462,
+            7356
+          ]
+        },
+        "hanzhong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            25949,
+            27135
+          ],
+          "paid": [
+            25949,
+            27135
+          ]
+        },
+        "jiameng": {
+          "missing": [
+            2155,
+            0
+          ],
+          "people_lost": [
+            7300,
+            0
+          ],
+          "active_lost": [
+            2718,
+            0
+          ],
+          "reserve_lost": [
+            239,
+            0
+          ],
+          "due": [
+            3327,
+            4209
+          ],
+          "paid": [
+            1172,
+            4209
+          ]
+        },
+        "nanxiang": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            9931,
+            11056
+          ],
+          "paid": [
+            9931,
+            11056
+          ]
+        },
+        "qianwei": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            7743,
+            7253
+          ],
+          "paid": [
+            7743,
+            7253
+          ]
+        },
+        "shujun": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            23542,
+            23552
+          ],
+          "paid": [
+            23542,
+            23552
+          ]
+        },
+        "wei": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            17860,
+            17894
+          ],
+          "paid": [
+            17860,
+            17894
+          ]
+        },
+        "yingchuan": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            17717,
+            17731
+          ],
+          "paid": [
+            17717,
+            17731
+          ]
+        },
+        "zitong": {
+          "missing": [
+            0,
+            0
+          ],
+          "people_lost": [
+            0,
+            0
+          ],
+          "active_lost": [
+            0,
+            0
+          ],
+          "reserve_lost": [
+            0,
+            0
+          ],
+          "due": [
+            3903,
+            4814
+          ],
+          "paid": [
+            3903,
+            4814
+          ]
+        }
+      },
+      "effect_blockers": [
+        {
+          "kind": "cost_worsened",
+          "metric": "march_missing",
+          "B": 13323,
+          "C": 16524
+        },
+        {
+          "kind": "cost_worsened",
+          "metric": "march_losses",
+          "B": 5977,
+          "C": 7704
+        },
+        {
+          "kind": "cost_worsened",
+          "metric": "stalled",
+          "B": 92,
+          "C": 112
+        }
+      ],
+      "performance": {
+        "arms": {
+          "B": {
+            "cpu": 1.0194050000000003,
+            "wall": 1.0201016669161618,
+            "peak_rss_mib": 471.84375,
+            "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1"
+          },
+          "C": {
+            "cpu": 1.0128355,
+            "wall": 1.0137512919027358,
+            "peak_rss_mib": 467.8125,
+            "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f"
+          }
+        },
+        "cpu_ratio": 0.9935555544655948,
+        "rss_delta_mib": -4.03125,
+        "passed": true
+      },
+      "first_rng_difference_command": 70,
+      "first_ordered_event_difference": {
+        "B": {
+          "kind": "warehouse_posting",
+          "command": "observe_turn",
+          "turn": 65,
+          "year": 210,
+          "month": 7,
+          "day": 11,
+          "command_seq": 65,
+          "city": "jiameng",
+          "owner": "liu_zhang",
+          "resource": "grain",
+          "balance_before": 4251,
+          "balance_after": 0,
+          "delta": -4251,
+          "category": "march_supply.advance_unit",
+          "site": "march_supply.advance_unit",
+          "event_turn": 65,
+          "event_year": 210,
+          "event_month": 7,
+          "event_day": 11,
+          "phase": "ai",
+          "event_tick": 645,
+          "posting_seq": 44751,
+          "sequence": 89699,
+          "commit": 65
+        },
+        "C": {
+          "kind": "warehouse_posting",
+          "command": "observe_turn",
+          "turn": 65,
+          "year": 210,
+          "month": 7,
+          "day": 11,
+          "command_seq": 65,
+          "city": "jiameng",
+          "owner": "liu_zhang",
+          "resource": "grain",
+          "balance_before": 4251,
+          "balance_after": 4049,
+          "delta": -202,
+          "category": "march_supply.advance_unit",
+          "site": "march_supply.advance_unit",
+          "event_turn": 65,
+          "event_year": 210,
+          "event_month": 7,
+          "event_day": 11,
+          "phase": "ai",
+          "event_tick": 645,
+          "posting_seq": 44751,
+          "sequence": 89699,
+          "commit": 65
+        }
+      }
+    },
+    "190": {
+      "arms": {
+        "B": {
+          "counts": {
+            "spent_books": 443,
+            "warehouse_postings": 2665,
+            "ai_sorties": 7,
+            "march_due": 39043,
+            "march_paid": 38098,
+            "march_missing": 945,
+            "march_losses": 517,
+            "march_hunger_days": 18,
+            "march_motion_days": 309,
+            "convoy_due": 634,
+            "convoy_paid": 634,
+            "convoy_missing": 0,
+            "convoy_losses": 0,
+            "convoy_hunger_days": 0,
+            "convoy_motion_days": 211,
+            "cargo_abandoned": 0,
+            "cargo_grain_lost": 8776,
+            "battles": 7,
+            "open_marches": 8,
+            "open_convoys": 5,
+            "open_march_returns": 4,
+            "open_convoy_returns": 1,
+            "node_meals_observed": 0,
+            "new_ordinary_tasks": 14,
+            "city_shortage": 0,
+            "stalled": 0,
+            "fed_stalled": 0,
+            "outbound_endpoints": 11
+          },
+          "tracked": {
+            "owner": "liu_zhang",
+            "local_unit_id": 190,
+            "identity": [
+              [
+                "liu_zhang",
+                [
+                  "600"
+                ],
+                "nanjun",
+                "henan",
+                [
+                  "nanjun",
+                  "yiyang",
+                  "nanyang",
+                  "henan"
+                ]
+              ],
+              420,
+              "departed"
+            ],
+            "days": 38,
+            "missing": 147,
+            "losses": 54,
+            "meals_paid": 515,
+            "stalled": 0,
+            "fed_wait": 0,
+            "motion_days": 38,
+            "ends": [
+              [
+                "nanjun",
+                "henan",
+                448
+              ]
+            ],
+            "receipts": [],
+            "returns": [
+              [
+                "henan",
+                450,
+                "nanjun",
+                0
+              ]
+            ],
+            "retreat_requests": [],
+            "open": {
+              "kind": "march",
+              "id": 190,
+              "owner": "liu_zhang",
+              "officers": [
+                600
+              ],
+              "mission": {
+                "source": "nanjun",
+                "target": "henan",
+                "kind": "transfer",
+                "mode": "fastest",
+                "departure_turn": 43,
+                "arrival_turn": 46
+              },
+              "creation": "nanjun",
+              "initial_target": "nanjun",
+              "start_phase": "returning",
+              "journeys": [
+                {
+                  "source": "nanjun",
+                  "target": "nanjun",
+                  "path": [
+                    "henan",
+                    "nanyang",
+                    "yiyang",
+                    "nanjun"
+                  ],
+                  "roads": [
+                    "henan:nanyang:land",
+                    "nanyang:yiyang:land",
+                    "nanjun:xiangyang:land@0-1"
+                  ],
+                  "days": 27,
+                  "start": 450,
+                  "tick": 460,
+                  "work": 6440000,
+                  "reached": false,
+                  "city": null,
+                  "previous_zero_days": 0,
+                  "shortage_streak": 0,
+                  "retreat_requested": false,
+                  "remaining": 77,
+                  "credit": 0,
+                  "loaded": 0,
+                  "received": 109,
+                  "consumed": 32,
+                  "losses": 48,
+                  "book_sha256": "ee665db064bb6458d7bf9a356274733d551888bf54cbef04cd6f1c8efb83b925"
+                }
+              ],
+              "cargo": null,
+              "relief": null,
+              "army_target": null,
+              "returning": true,
+              "road_relief": null
+            },
+            "last_actions": [
+              "departed",
+              "return_successor"
+            ],
+            "unexplained": false,
+            "status": "open",
+            "original_segment": {
+              "first": 440,
+              "last": 448,
+              "path": [
+                "nanjun",
+                "yiyang",
+                "nanyang",
+                "henan"
+              ],
+              "last_node": null,
+              "first_node": "nanyang",
+              "endpoint": 448,
+              "required": 162,
+              "paid": 153,
+              "missing": 9,
+              "losses": 6
+            }
+          },
+          "history": {
+            "commands": 4,
+            "world_and_rng_exact": true,
+            "start_sha256": "37722174d832d9adfee97504f2b3ab5c2d50a2361a8747abd23799ebdcf3cc8e",
+            "old_execution_sha256": "8c64adac23820c9baffb736930e7064c6cd586c2a1e0bfedda1cbda9f7fe0477"
+          },
+          "open_requests": null,
+          "open_route_missions": 0
+        },
+        "C": {
+          "counts": {
+            "spent_books": 443,
+            "warehouse_postings": 2665,
+            "ai_sorties": 7,
+            "march_due": 39043,
+            "march_paid": 38098,
+            "march_missing": 945,
+            "march_losses": 517,
+            "march_hunger_days": 18,
+            "march_motion_days": 309,
+            "convoy_due": 634,
+            "convoy_paid": 634,
+            "convoy_missing": 0,
+            "convoy_losses": 0,
+            "convoy_hunger_days": 0,
+            "convoy_motion_days": 211,
+            "cargo_abandoned": 0,
+            "cargo_grain_lost": 8776,
+            "battles": 7,
+            "open_marches": 8,
+            "open_convoys": 5,
+            "open_march_returns": 4,
+            "open_convoy_returns": 1,
+            "node_meals_observed": 12,
+            "new_ordinary_tasks": 14,
+            "city_shortage": 0,
+            "stalled": 0,
+            "fed_stalled": 0,
+            "outbound_endpoints": 11
+          },
+          "tracked": {
+            "owner": "liu_zhang",
+            "local_unit_id": 190,
+            "identity": [
+              [
+                "liu_zhang",
+                [
+                  "600"
+                ],
+                "nanjun",
+                "henan",
+                [
+                  "nanjun",
+                  "yiyang",
+                  "nanyang",
+                  "henan"
+                ]
+              ],
+              420,
+              "departed"
+            ],
+            "days": 38,
+            "missing": 147,
+            "losses": 54,
+            "meals_paid": 515,
+            "stalled": 0,
+            "fed_wait": 0,
+            "motion_days": 38,
+            "ends": [
+              [
+                "nanjun",
+                "henan",
+                448
+              ]
+            ],
+            "receipts": [],
+            "returns": [
+              [
+                "henan",
+                450,
+                "nanjun",
+                0
+              ]
+            ],
+            "retreat_requests": [],
+            "open": {
+              "kind": "march",
+              "id": 190,
+              "owner": "liu_zhang",
+              "officers": [
+                600
+              ],
+              "mission": {
+                "source": "nanjun",
+                "target": "henan",
+                "kind": "transfer",
+                "mode": "fastest",
+                "departure_turn": 43,
+                "arrival_turn": 46
+              },
+              "creation": "nanjun",
+              "initial_target": "nanjun",
+              "start_phase": "returning",
+              "journeys": [
+                {
+                  "source": "nanjun",
+                  "target": "nanjun",
+                  "path": [
+                    "henan",
+                    "nanyang",
+                    "yiyang",
+                    "nanjun"
+                  ],
+                  "roads": [
+                    "henan:nanyang:land",
+                    "nanyang:yiyang:land",
+                    "nanjun:xiangyang:land@0-1"
+                  ],
+                  "days": 27,
+                  "start": 450,
+                  "tick": 460,
+                  "work": 6440000,
+                  "reached": false,
+                  "city": null,
+                  "previous_zero_days": 0,
+                  "shortage_streak": 0,
+                  "retreat_requested": false,
+                  "remaining": 77,
+                  "credit": 0,
+                  "loaded": 0,
+                  "received": 109,
+                  "consumed": 32,
+                  "losses": 48,
+                  "book_sha256": "ee665db064bb6458d7bf9a356274733d551888bf54cbef04cd6f1c8efb83b925"
+                }
+              ],
+              "cargo": null,
+              "relief": null,
+              "army_target": null,
+              "returning": true,
+              "road_relief": null
+            },
+            "last_actions": [
+              "departed",
+              "return_successor"
+            ],
+            "unexplained": false,
+            "status": "open",
+            "original_segment": {
+              "first": 440,
+              "last": 448,
+              "path": [
+                "nanjun",
+                "yiyang",
+                "nanyang",
+                "henan"
+              ],
+              "last_node": null,
+              "first_node": "nanyang",
+              "endpoint": 448,
+              "required": 162,
+              "paid": 153,
+              "missing": 9,
+              "losses": 6
+            }
+          },
+          "history": null,
+          "open_requests": null,
+          "open_route_missions": 0
+        }
+      },
+      "target_city": {},
+      "targets_strict": [],
+      "actual_city_differences": {},
+      "effect_blockers": [],
+      "performance": null,
+      "first_rng_difference_command": null,
+      "first_ordered_event_difference": null
+    },
+    "219": {
+      "arms": {
+        "B": {
+          "counts": {
+            "spent_books": 339,
+            "warehouse_postings": 2057,
+            "ai_sorties": 4,
+            "march_due": 45524,
+            "march_paid": 45517,
+            "march_missing": 7,
+            "march_losses": 100,
+            "march_hunger_days": 1,
+            "march_motion_days": 216,
+            "convoy_due": 594,
+            "convoy_paid": 594,
+            "convoy_missing": 0,
+            "convoy_losses": 0,
+            "convoy_hunger_days": 0,
+            "convoy_motion_days": 221,
+            "cargo_abandoned": 0,
+            "cargo_grain_lost": 4772,
+            "battles": 4,
+            "open_marches": 4,
+            "open_convoys": 9,
+            "open_march_returns": 1,
+            "open_convoy_returns": 6,
+            "node_meals_observed": 0,
+            "new_ordinary_tasks": 12,
+            "city_shortage": 0,
+            "stalled": 0,
+            "fed_stalled": 0,
+            "outbound_endpoints": 12
+          },
+          "tracked": {
+            "owner": "liu_zhang",
+            "local_unit_id": 219,
+            "identity": [
+              [
+                "liu_zhang",
+                [
+                  "991"
+                ],
+                "xincheng",
+                "yingchuan",
+                [
+                  "xincheng",
+                  "xiangyang",
+                  "yingchuan"
+                ]
+              ],
+              510,
+              "departed"
+            ],
+            "days": 18,
+            "missing": 7,
+            "losses": 100,
+            "meals_paid": 4320,
+            "stalled": 0,
+            "fed_wait": 0,
+            "motion_days": 18,
+            "ends": [
+              [
+                "xincheng",
+                "yingchuan",
+                528
+              ]
+            ],
+            "receipts": [
+              [
+                "city_received",
+                "yingchuan",
+                530
+              ]
+            ],
+            "returns": [],
+            "retreat_requests": [],
+            "open": null,
+            "last_actions": [
+              "departed",
+              "city_received"
+            ],
+            "unexplained": false,
+            "status": "end_recorded",
+            "original_segment": {
+              "first": 517,
+              "last": 528,
+              "path": [
+                "xincheng",
+                "xiangyang",
+                "yingchuan"
+              ],
+              "last_node": null,
+              "first_node": "xiangyang",
+              "endpoint": 528,
+              "required": 2986,
+              "paid": 2979,
+              "missing": 7,
+              "losses": 100
+            }
+          },
+          "history": {
+            "commands": 3,
+            "world_and_rng_exact": true,
+            "start_sha256": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b",
+            "old_execution_sha256": "aea98fd322c91c644b53eeae0f3fef1ca88bfa2420e9df794c1f6f379f9f2ef3"
+          },
+          "open_requests": null,
+          "open_route_missions": 0
+        },
+        "C": {
+          "counts": {
+            "spent_books": 339,
+            "warehouse_postings": 2057,
+            "ai_sorties": 4,
+            "march_due": 45524,
+            "march_paid": 45517,
+            "march_missing": 7,
+            "march_losses": 100,
+            "march_hunger_days": 1,
+            "march_motion_days": 216,
+            "convoy_due": 594,
+            "convoy_paid": 594,
+            "convoy_missing": 0,
+            "convoy_losses": 0,
+            "convoy_hunger_days": 0,
+            "convoy_motion_days": 221,
+            "cargo_abandoned": 0,
+            "cargo_grain_lost": 4772,
+            "battles": 4,
+            "open_marches": 4,
+            "open_convoys": 9,
+            "open_march_returns": 1,
+            "open_convoy_returns": 6,
+            "node_meals_observed": 14,
+            "new_ordinary_tasks": 12,
+            "city_shortage": 0,
+            "stalled": 0,
+            "fed_stalled": 0,
+            "outbound_endpoints": 12
+          },
+          "tracked": {
+            "owner": "liu_zhang",
+            "local_unit_id": 219,
+            "identity": [
+              [
+                "liu_zhang",
+                [
+                  "991"
+                ],
+                "xincheng",
+                "yingchuan",
+                [
+                  "xincheng",
+                  "xiangyang",
+                  "yingchuan"
+                ]
+              ],
+              510,
+              "departed"
+            ],
+            "days": 18,
+            "missing": 7,
+            "losses": 100,
+            "meals_paid": 4320,
+            "stalled": 0,
+            "fed_wait": 0,
+            "motion_days": 18,
+            "ends": [
+              [
+                "xincheng",
+                "yingchuan",
+                528
+              ]
+            ],
+            "receipts": [
+              [
+                "city_received",
+                "yingchuan",
+                530
+              ]
+            ],
+            "returns": [],
+            "retreat_requests": [],
+            "open": null,
+            "last_actions": [
+              "departed",
+              "city_received"
+            ],
+            "unexplained": false,
+            "status": "end_recorded",
+            "original_segment": {
+              "first": 517,
+              "last": 528,
+              "path": [
+                "xincheng",
+                "xiangyang",
+                "yingchuan"
+              ],
+              "last_node": null,
+              "first_node": "xiangyang",
+              "endpoint": 528,
+              "required": 2986,
+              "paid": 2979,
+              "missing": 7,
+              "losses": 100
+            }
+          },
+          "history": null,
+          "open_requests": null,
+          "open_route_missions": 0
+        }
+      },
+      "target_city": {},
+      "targets_strict": [],
+      "actual_city_differences": {},
+      "effect_blockers": [],
+      "performance": null,
+      "first_rng_difference_command": null,
+      "first_ordered_event_difference": null
+    }
+  },
+  "local_blockers": [
+    {
+      "case": "N2",
+      "kind": "cost_worsened",
+      "metric": "stalled",
+      "B": 10,
+      "C": 30
+    },
+    {
+      "case": "N3",
+      "kind": "cost_worsened",
+      "metric": "march_missing",
+      "B": 13323,
+      "C": 16524
+    },
+    {
+      "case": "N3",
+      "kind": "cost_worsened",
+      "metric": "march_losses",
+      "B": 5977,
+      "C": 7704
+    },
+    {
+      "case": "N3",
+      "kind": "cost_worsened",
+      "metric": "stalled",
+      "B": 92,
+      "C": 112
+    }
+  ],
+  "technical_performance": true,
+  "advancement": {
+    "entered": 202,
+    "committed": 202,
+    "sealed": 202,
+    "failed": 0,
+    "retries": 0,
+    "rollbacks": 0,
+    "by_run": {
+      "190-B": 4,
+      "N2-B": 72,
+      "N3-B": 72,
+      "219-B": 3,
+      "190-C-window": 4,
+      "219-C-window": 3,
+      "N2-C-local": 8,
+      "N3-C-local": 8,
+      "performance-N2-B": 7,
+      "performance-N2-C": 7,
+      "performance-N3-B": 7,
+      "performance-N3-C": 7
+    }
+  },
+  "verified_open_and_terminal_assets": true,
+  "runtime_handoff": {
+    "final_ci_head": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+    "observed_source_tip": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+    "changed_paths": [
+      "docs/ruler-affiliation-audit-20261027.json",
+      "game/build_message_locales.py",
+      "game/locales/messages-ja.json",
+      "tools/ci/test-groups.json"
+    ],
+    "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+    "observed_game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+    "final_game": "b8ee6ee79bf0d1d29a55605a7caf50a47f48c731"
+  }
+}

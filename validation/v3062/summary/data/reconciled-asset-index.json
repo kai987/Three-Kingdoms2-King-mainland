@@ -1,0 +1,306 @@
+[
+  {
+    "case": "N2",
+    "arm": "B",
+    "open": {
+      "checksum": "00127088c98d7da065c7c064c5106c74b8c2a9c9e76b346472194ca4a93c4d90",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5286519,
+        "march_bags": 23417,
+        "convoy_bags": 1283,
+        "convoy_cargo": 30259
+      }
+    },
+    "end": {
+      "checksum": "4366095bcbf29f67d283f87fb2df7f590e75dd0e87cc05b0df13e59c4cfded58",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5245189,
+        "march_bags": 8362,
+        "convoy_bags": 35411,
+        "convoy_cargo": 31668
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 1782,
+    "checked_city_meals": 1088,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  },
+  {
+    "case": "N2",
+    "arm": "C",
+    "open": {
+      "checksum": "00127088c98d7da065c7c064c5106c74b8c2a9c9e76b346472194ca4a93c4d90",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5286519,
+        "march_bags": 23417,
+        "convoy_bags": 1283,
+        "convoy_cargo": 30259
+      }
+    },
+    "end": {
+      "checksum": "945a2d0e02438206c09475692ff5018eb2ee81b74dede69dd4e6511b2807f4d1",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5229597,
+        "march_bags": 8123,
+        "convoy_bags": 7449,
+        "convoy_cargo": 28058
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 1684,
+    "checked_city_meals": 1088,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "B",
+    "open": {
+      "checksum": "dc250a374304f7bf3e60bf8757ddcf1dfc94a9d9a98d1c4c3213e1c2f853f8c7",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5547308,
+        "march_bags": 17989,
+        "convoy_bags": 36534,
+        "convoy_cargo": 19634
+      }
+    },
+    "end": {
+      "checksum": "a83f8a5fe731fe7c2dd76c673583be2fa1d32a4b6c1dd3e0fc6b7b8ab8d58c3b",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5367936,
+        "march_bags": 32268,
+        "convoy_bags": 21977,
+        "convoy_cargo": 31347
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 1764,
+    "checked_city_meals": 1072,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "C",
+    "open": {
+      "checksum": "dc250a374304f7bf3e60bf8757ddcf1dfc94a9d9a98d1c4c3213e1c2f853f8c7",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5547308,
+        "march_bags": 17989,
+        "convoy_bags": 36534,
+        "convoy_cargo": 19634
+      }
+    },
+    "end": {
+      "checksum": "bd9c6a4e7097c69026a2cbd3acb9088aa63920d3dfabe24d9e6749559dc3fa68",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5430388,
+        "march_bags": 356,
+        "convoy_bags": 25306,
+        "convoy_cargo": 33640
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 1726,
+    "checked_city_meals": 1072,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  },
+  {
+    "case": "190",
+    "arm": "B",
+    "open": {
+      "checksum": "026e6cfad69bb64a57dafd0030ee0f0775fb4ca42c79f6aad51dc3fbb412c279",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5813022,
+        "march_bags": 4827,
+        "convoy_bags": 747,
+        "convoy_cargo": 2656
+      }
+    },
+    "end": {
+      "checksum": "b0f8457b35cf2f00ef6ddb9334a9e6de0ccc474abb5e2332a4f7210991592805",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5613403,
+        "march_bags": 7273,
+        "convoy_bags": 1230,
+        "convoy_cargo": 26523
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 520,
+    "checked_city_meals": 544,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  },
+  {
+    "case": "190",
+    "arm": "C",
+    "open": {
+      "checksum": "026e6cfad69bb64a57dafd0030ee0f0775fb4ca42c79f6aad51dc3fbb412c279",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5813022,
+        "march_bags": 4827,
+        "convoy_bags": 747,
+        "convoy_cargo": 2656
+      }
+    },
+    "end": {
+      "checksum": "5d6ba856b756e4155a1acb1a11e4b8f3ac9cde7a4ea3be62d52cb78ffba07910",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5613403,
+        "march_bags": 7273,
+        "convoy_bags": 1230,
+        "convoy_cargo": 26523
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 520,
+    "checked_city_meals": 544,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  },
+  {
+    "case": "219",
+    "arm": "B",
+    "open": {
+      "checksum": "ea20b9caabb435d71b9f6de80455772e67676fe40dc2cb5a0045eada6b28171a",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5669814,
+        "march_bags": 10692,
+        "convoy_bags": 1216,
+        "convoy_cargo": 11944
+      }
+    },
+    "end": {
+      "checksum": "b5cc37b2d0772140bea07f6ccdd4c635f6667f72f4e60ca350eca01665324fc2",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5639337,
+        "march_bags": 6454,
+        "convoy_bags": 1171,
+        "convoy_cargo": 4903
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 437,
+    "checked_city_meals": 408,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  },
+  {
+    "case": "219",
+    "arm": "C",
+    "open": {
+      "checksum": "ea20b9caabb435d71b9f6de80455772e67676fe40dc2cb5a0045eada6b28171a",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5669814,
+        "march_bags": 10692,
+        "convoy_bags": 1216,
+        "convoy_cargo": 11944
+      }
+    },
+    "end": {
+      "checksum": "cc295b1069286268c9002eb851b52a0c01ac231d72f2e87214bf45e32a76c101",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "physical_grain": {
+        "walls": 5639337,
+        "march_bags": 6454,
+        "convoy_bags": 1171,
+        "convoy_cargo": 4903
+      }
+    },
+    "warehouses": 140,
+    "verified_meals": 437,
+    "checked_city_meals": 408,
+    "source_effects": {
+      "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+      "python": "3.13.16",
+      "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "machine": "arm64",
+      "backend": "rust",
+      "hash_seed": "0",
+      "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+    }
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "schema": "tk2-node-refill-v3062-acceptance-v1",
+  "head": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+  "engineering_mechanism": "passed",
+  "rule_off_and_save_compatibility": "passed",
+  "local_effect": "rejected",
+  "bounded_natural_screen": "not_run",
+  "bounded_natural_screen_reason": "frozen local gate rejected; neither candidate was started from a fresh opening",
+  "original_v306_admission": "rejected",
+  "full_economic_admission": "not_evaluated",
+  "default_rules": {
+    "army_ration_budget_rules_version": false,
+    "node_refill_rules_version": false
+  },
+  "history_and_receipts": "passed",
+  "hot_path_performance": "passed",
+  "browser_node_refill_actual_opt_in": "passed",
+  "observer_failure_recovery": "passed",
+  "technical_ci": {
+    "status": "passed",
+    "run": 46307445807,
+    "attempt": 1,
+    "head": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+    "full": true,
+    "publish": false,
+    "artifact": {
+      "schema": "tk2-verified-candidate-v1",
+      "commit": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+      "run_id": 46307445807,
+      "attempt": 1,
+      "artifact_id": 15328247475,
+      "archive_sha256": "886c9e5aa2569e7b5df28fa1adf7beddeff98ac62868c43978951a63f7bae24b",
+      "content_sha256": "35564226d61d2ce157f8a7abce7642e84d0b42f15b2de2a69a024149f4f738dd"
+    },
+    "same_local_feature_build_content": true
+  },
+  "historical_execution": {
+    "entered": 202,
+    "committed": 202,
+    "sealed": 202,
+    "failed": 0,
+    "retries": 0,
+    "rollbacks": 0,
+    "by_run": {
+      "190-B": 4,
+      "N2-B": 72,
+      "N3-B": 72,
+      "219-B": 3,
+      "190-C-window": 4,
+      "219-C-window": 3,
+      "N2-C-local": 8,
+      "N3-C-local": 8,
+      "performance-N2-B": 7,
+      "performance-N2-C": 7,
+      "performance-N3-B": 7,
+      "performance-N3-C": 7
+    }
+  },
+  "local_effect_blocks": [
+    {
+      "case": "N2",
+      "kind": "cost_worsened",
+      "metric": "stalled",
+      "B": 10,
+      "C": 30
+    },
+    {
+      "case": "N3",
+      "kind": "cost_worsened",
+      "metric": "march_missing",
+      "B": 13323,
+      "C": 16524
+    },
+    {
+      "case": "N3",
+      "kind": "cost_worsened",
+      "metric": "march_losses",
+      "B": 5977,
+      "C": 7704
+    },
+    {
+      "case": "N3",
+      "kind": "cost_worsened",
+      "metric": "stalled",
+      "B": 92,
+      "C": 112
+    }
+  ],
+  "archive_publication": "independent Git branch"
+}

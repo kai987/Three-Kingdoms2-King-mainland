@@ -1,0 +1,47 @@
+{
+  "github-1-inventory.log.gz": {
+    "original_sha256": "fa178ae674e8cba5c3cc233ccdb37977f84725e57aadb33d223e11c776ed48a0",
+    "archive_sha256": "4db10fed65e327114a443429f1afe5b884d81f1a65cc0540f4692e376d02e4f2",
+    "redacts_local_workspace_paths": false
+  },
+  "github-2-locale.log.gz": {
+    "original_sha256": "a6d386b99f3b6d9f1c28e62693a7f512c55d6f78450ab9c5f2cecb0585bfe3ca",
+    "archive_sha256": "21792c7acdf3509242d39128f25ba24bdd4b578ff361c687a2557eaef51a3e63",
+    "redacts_local_workspace_paths": false
+  },
+  "github-3-derived-audit.log.gz": {
+    "original_sha256": "fe23fa51aaebcab8519e699e80425ee4225777251e17e5b3dedd14059366421a",
+    "archive_sha256": "659fca5a53f282b765cacf6ea7c82befe1364566149245c298e0bd15ca2cdb04",
+    "redacts_local_workspace_paths": false
+  },
+  "local-browser-save-timeout.log.gz": {
+    "original_sha256": "2789bbd79c5156b2571c03ac9e1876efb8ee2f515da687ed160f8421f9ace054",
+    "archive_sha256": "c0bad653e255be4b00b8852a73afcd621129bcdc250dc9aaebfef9717ec29ed0",
+    "redacts_local_workspace_paths": true
+  },
+  "local-browser-opening-timing.log.gz": {
+    "original_sha256": "47229fd410dddc0ab38e6c7b39975abd57fff28a1bbd93de35ffd1a4137e6bad",
+    "archive_sha256": "dae66d24dfeb170ffee273520733b85a67b2c64fbbfcb4ef431fead066b04613",
+    "redacts_local_workspace_paths": true
+  },
+  "local-browser-socket.log.gz": {
+    "original_sha256": "5fc3e34e8b8304aca8e787660b97b811fdb269e65d068ebcec95178ce7d132bb",
+    "archive_sha256": "9f947d6768df70a95d81daa595106aeb5a3a95735db9293057b1d53328c1ec60",
+    "redacts_local_workspace_paths": true
+  },
+  "local-mechanism-first.log.gz": {
+    "original_sha256": "9bac30ba8faad75ff769f07145b1cef4ff6f9ee64e448c801a470a08f5ce86ae",
+    "archive_sha256": "c5f547d0b3903e95bd7042e072838af262c30861c55fb04a839c92d419bdbc10",
+    "redacts_local_workspace_paths": true
+  },
+  "local-mechanism-second.log.gz": {
+    "original_sha256": "48be2408a7c1717dc75f4e832887f5e35637620cb489e2b30358499e1aa4c30a",
+    "archive_sha256": "9dd54614f39d81fcb1be45c3093b5a73000395e9dac149606d9cebfa2a0c6b28",
+    "redacts_local_workspace_paths": true
+  },
+  "local-performance-input-root.log.gz": {
+    "original_sha256": "e423fa847d35f548841ef52129647f953ef94af78687b53aba04bdb1b5f9fa2d",
+    "archive_sha256": "5ab038c8df9aaee71f4fafc0729a064ecb8d5dca47c9adb6f020518c75940e5b",
+    "redacts_local_workspace_paths": true
+  }
+}

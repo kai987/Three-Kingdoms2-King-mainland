@@ -1,0 +1,64 @@
+{
+  "status": "complete",
+  "start": 51,
+  "stop": 54,
+  "attempted": 3,
+  "commands": [
+    {
+      "index": 52,
+      "action": "observe_turn",
+      "turn": 53,
+      "state": "705b997459bf12f7bee1da2a9aaf857d89415cf895df0da713e88d4af986f08a",
+      "rng": {
+        "state": 546987970,
+        "draws": 2627
+      },
+      "diagnostic_rows": 160,
+      "ordered_history": null
+    },
+    {
+      "index": 53,
+      "action": "observe_turn",
+      "turn": 54,
+      "state": "be15cb43cd0d16a06daeb3955c1eaff8d4e482164a356fed97f42d6bca021088",
+      "rng": {
+        "state": 2958915366,
+        "draws": 2662
+      },
+      "diagnostic_rows": 150,
+      "ordered_history": null
+    },
+    {
+      "index": 54,
+      "action": "observe_turn",
+      "turn": 55,
+      "state": "e4c0512f07984036cd3740f991ab1d0d2b4f3b5561c2803d0e01e042aaaa0d0f",
+      "rng": {
+        "state": 814016326,
+        "draws": 2690
+      },
+      "diagnostic_rows": 127,
+      "ordered_history": null
+    }
+  ],
+  "rules": {
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": null
+  },
+  "engine": {
+    "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+    "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+    "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "protocol_sha256": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+  "sealed": 3,
+  "committed": 3,
+  "rolled_back": 0,
+  "observer_uninstalled": true
+}

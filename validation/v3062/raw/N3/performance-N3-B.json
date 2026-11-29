@@ -1,0 +1,134 @@
+{
+  "status": "complete",
+  "run": "performance-N3-B",
+  "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+  "frozen": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+  "engine": {
+    "commit": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+    "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+    "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "samples": [
+    {
+      "n": 0,
+      "warmup": true,
+      "cpu": 1.0994890000000002,
+      "wall": 1.1031923340633512,
+      "restore_cpu": 0.14546500000000007,
+      "restore_wall": 0.1459944169037044,
+      "rss_raw": 208175104,
+      "bytes": 220438,
+      "save_sha256": "e6cadf592f3a2a998a4cc2057aff4e285011c7b270d50c977975ebe3d6e1428d",
+      "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "n": 1,
+      "warmup": false,
+      "cpu": 1.0586390000000003,
+      "wall": 1.0617080419324338,
+      "restore_cpu": 0.132525,
+      "restore_wall": 0.13290883298031986,
+      "rss_raw": 261668864,
+      "bytes": 220438,
+      "save_sha256": "e6cadf592f3a2a998a4cc2057aff4e285011c7b270d50c977975ebe3d6e1428d",
+      "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "n": 2,
+      "warmup": false,
+      "cpu": 1.0298110000000005,
+      "wall": 1.032430499792099,
+      "restore_cpu": 0.13217300000000032,
+      "restore_wall": 0.13260354194790125,
+      "rss_raw": 312016896,
+      "bytes": 220438,
+      "save_sha256": "e6cadf592f3a2a998a4cc2057aff4e285011c7b270d50c977975ebe3d6e1428d",
+      "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "n": 3,
+      "warmup": false,
+      "cpu": 1.0089990000000002,
+      "wall": 1.0094412919133902,
+      "restore_cpu": 0.12894499999999987,
+      "restore_wall": 0.12896579201333225,
+      "rss_raw": 360726528,
+      "bytes": 220438,
+      "save_sha256": "e6cadf592f3a2a998a4cc2057aff4e285011c7b270d50c977975ebe3d6e1428d",
+      "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "n": 4,
+      "warmup": false,
+      "cpu": 1.0079030000000007,
+      "wall": 1.0083910417743027,
+      "restore_cpu": 0.12892400000000048,
+      "restore_wall": 0.12894720886833966,
+      "rss_raw": 409485312,
+      "bytes": 220438,
+      "save_sha256": "e6cadf592f3a2a998a4cc2057aff4e285011c7b270d50c977975ebe3d6e1428d",
+      "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "n": 5,
+      "warmup": false,
+      "cpu": 1.0082200000000006,
+      "wall": 1.0087212498765439,
+      "restore_cpu": 0.13002700000000011,
+      "restore_wall": 0.13009887491352856,
+      "rss_raw": 458260480,
+      "bytes": 220438,
+      "save_sha256": "e6cadf592f3a2a998a4cc2057aff4e285011c7b270d50c977975ebe3d6e1428d",
+      "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "n": 6,
+      "warmup": false,
+      "cpu": 1.0298819999999997,
+      "wall": 1.0307620419189334,
+      "restore_cpu": 0.1417389999999994,
+      "restore_wall": 0.1417662079911679,
+      "rss_raw": 494764032,
+      "bytes": 220438,
+      "save_sha256": "e6cadf592f3a2a998a4cc2057aff4e285011c7b270d50c977975ebe3d6e1428d",
+      "world": "5367ee8a6e0a6601980d115265c2b4072511323a799b4e81ac168c7e454528c1",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    }
+  ],
+  "committed": 7,
+  "sealed": 7,
+  "rss_unit": "bytes"
+}

@@ -1,0 +1,892 @@
+{
+  "turn": 1,
+  "phase": "city",
+  "date": [
+    208,
+    10,
+    1
+  ],
+  "walls": {
+    "liaodong": {
+      "owner": "gongsun",
+      "grain": 39250,
+      "gold": 1650,
+      "reserves": 560
+    },
+    "fanyang": {
+      "owner": "wei",
+      "grain": 39250,
+      "gold": 1650,
+      "reserves": 930
+    },
+    "taiyuan": {
+      "owner": "wei",
+      "grain": 29000,
+      "gold": 1350,
+      "reserves": 848
+    },
+    "qi": {
+      "owner": "wei",
+      "grain": 48000,
+      "gold": 1140,
+      "reserves": 900
+    },
+    "wei": {
+      "owner": "wei",
+      "grain": 157250,
+      "gold": 3590,
+      "reserves": 2970
+    },
+    "xihe": {
+      "owner": "wei",
+      "grain": 25750,
+      "gold": 920,
+      "reserves": 602
+    },
+    "wuwei": {
+      "owner": "ma_teng",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 483
+    },
+    "anding": {
+      "owner": "ma_teng",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 484
+    },
+    "jingzhao": {
+      "owner": "wei",
+      "grain": 69750,
+      "gold": 2570,
+      "reserves": 797
+    },
+    "jincheng": {
+      "owner": "han_sui",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 483
+    },
+    "donghai": {
+      "owner": "wei",
+      "grain": 48000,
+      "gold": 1140,
+      "reserves": 900
+    },
+    "shanyang": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 1320
+    },
+    "henan": {
+      "owner": "wei",
+      "grain": 82500,
+      "gold": 2670,
+      "reserves": 2222
+    },
+    "yiyang": {
+      "owner": "wei",
+      "grain": 43750,
+      "gold": 1260,
+      "reserves": 601
+    },
+    "yingchuan": {
+      "owner": "wei",
+      "grain": 228000,
+      "gold": 4850,
+      "reserves": 5150
+    },
+    "danyang": {
+      "owner": "wu",
+      "grain": 96250,
+      "gold": 2900,
+      "reserves": 1192
+    },
+    "jiujiang": {
+      "owner": "wei",
+      "grain": 96250,
+      "gold": 2900,
+      "reserves": 1194
+    },
+    "yuzhang": {
+      "owner": "wu",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 994
+    },
+    "jiaozhi": {
+      "owner": "shi_xie",
+      "grain": 41750,
+      "gold": 1240,
+      "reserves": 490
+    },
+    "yulin": {
+      "owner": "neutral",
+      "grain": 38000,
+      "gold": 1080,
+      "reserves": 1080
+    },
+    "jiangxia": {
+      "owner": "shu",
+      "grain": 31250,
+      "gold": 1100,
+      "reserves": 242
+    },
+    "nanjun": {
+      "owner": "wei",
+      "grain": 62750,
+      "gold": 2210,
+      "reserves": 977
+    },
+    "cangwu": {
+      "owner": "wu_ju",
+      "grain": 41750,
+      "gold": 1240,
+      "reserves": 82
+    },
+    "changsha": {
+      "owner": "han_xuan",
+      "grain": 34250,
+      "gold": 910,
+      "reserves": 488
+    },
+    "lingling": {
+      "owner": "liu_du",
+      "grain": 34250,
+      "gold": 910,
+      "reserves": 487
+    },
+    "hanzhong": {
+      "owner": "zhang_lu",
+      "grain": 89000,
+      "gold": 2480,
+      "reserves": 1270
+    },
+    "shujun": {
+      "owner": "liu_zhang",
+      "grain": 192750,
+      "gold": 4560,
+      "reserves": 3266
+    },
+    "bajun": {
+      "owner": "liu_zhang",
+      "grain": 108500,
+      "gold": 3180,
+      "reserves": 2640
+    },
+    "yunnan": {
+      "owner": "liu_zhang",
+      "grain": 30750,
+      "gold": 970,
+      "reserves": 870
+    },
+    "yongchang": {
+      "owner": "liu_zhang",
+      "grain": 30750,
+      "gold": 970,
+      "reserves": 870
+    },
+    "xincheng": {
+      "owner": "wei",
+      "grain": 25750,
+      "gold": 860,
+      "reserves": 648
+    },
+    "nanyang": {
+      "owner": "wei",
+      "grain": 78750,
+      "gold": 2270,
+      "reserves": 2378
+    },
+    "bohai": {
+      "owner": "wei",
+      "grain": 39250,
+      "gold": 1650,
+      "reserves": 930
+    },
+    "tianshui": {
+      "owner": "ma_teng",
+      "grain": 24000,
+      "gold": 810,
+      "reserves": 493
+    },
+    "lujiang": {
+      "owner": "wu",
+      "grain": 48000,
+      "gold": 1450,
+      "reserves": 600
+    },
+    "guiyang": {
+      "owner": "zhao_fan",
+      "grain": 34250,
+      "gold": 910,
+      "reserves": 487
+    },
+    "beihai": {
+      "owner": "wei",
+      "grain": 48000,
+      "gold": 1140,
+      "reserves": 136
+    },
+    "dongjun": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 990
+    },
+    "chenliu": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 990
+    },
+    "runan": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 602
+    },
+    "qiao": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 990
+    },
+    "xiapi": {
+      "owner": "wei",
+      "grain": 48000,
+      "gold": 1140,
+      "reserves": 540
+    },
+    "wudu": {
+      "owner": "neutral",
+      "grain": 39500,
+      "gold": 1170,
+      "reserves": 1390
+    },
+    "badong": {
+      "owner": "liu_zhang",
+      "grain": 54250,
+      "gold": 1590,
+      "reserves": 597
+    },
+    "wujun": {
+      "owner": "wu",
+      "grain": 96000,
+      "gold": 2900,
+      "reserves": 1194
+    },
+    "wuling": {
+      "owner": "jin_xuan",
+      "grain": 28500,
+      "gold": 960,
+      "reserves": 487
+    },
+    "kuaiji": {
+      "owner": "wu",
+      "grain": 96000,
+      "gold": 2900,
+      "reserves": 1193
+    },
+    "yizhou": {
+      "owner": "neutral",
+      "grain": 32750,
+      "gold": 950,
+      "reserves": 860
+    },
+    "lelang": {
+      "owner": "gongsun",
+      "grain": 35000,
+      "gold": 1120,
+      "reserves": 1450
+    },
+    "daifang": {
+      "owner": "gongsun",
+      "grain": 35000,
+      "gold": 1120,
+      "reserves": 1450
+    },
+    "zitong": {
+      "owner": "liu_zhang",
+      "grain": 44500,
+      "gold": 1170,
+      "reserves": 842
+    },
+    "guanghan": {
+      "owner": "liu_zhang",
+      "grain": 59250,
+      "gold": 1310,
+      "reserves": 994
+    },
+    "wenshan": {
+      "owner": "liu_zhang",
+      "grain": 44500,
+      "gold": 1170,
+      "reserves": 842
+    },
+    "baxi": {
+      "owner": "liu_zhang",
+      "grain": 44500,
+      "gold": 1170,
+      "reserves": 506
+    },
+    "qianwei": {
+      "owner": "liu_zhang",
+      "grain": 59250,
+      "gold": 1310,
+      "reserves": 1320
+    },
+    "jiangyang": {
+      "owner": "liu_zhang",
+      "grain": 54250,
+      "gold": 1590,
+      "reserves": 1320
+    },
+    "hanjia": {
+      "owner": "liu_zhang",
+      "grain": 44500,
+      "gold": 1170,
+      "reserves": 1120
+    },
+    "zhuti": {
+      "owner": "liu_zhang",
+      "grain": 30750,
+      "gold": 970,
+      "reserves": 870
+    },
+    "yuexi": {
+      "owner": "liu_zhang",
+      "grain": 30750,
+      "gold": 970,
+      "reserves": 870
+    },
+    "zangke": {
+      "owner": "liu_zhang",
+      "grain": 30750,
+      "gold": 970,
+      "reserves": 870
+    },
+    "jianning": {
+      "owner": "liu_zhang",
+      "grain": 30750,
+      "gold": 970,
+      "reserves": 870
+    },
+    "xinggu": {
+      "owner": "liu_zhang",
+      "grain": 30750,
+      "gold": 970,
+      "reserves": 870
+    },
+    "yinping": {
+      "owner": "neutral",
+      "grain": 39500,
+      "gold": 1170,
+      "reserves": 1390
+    },
+    "fuling": {
+      "owner": "liu_zhang",
+      "grain": 54250,
+      "gold": 1590,
+      "reserves": 1320
+    },
+    "xindu": {
+      "owner": "wu",
+      "grain": 43750,
+      "gold": 1260,
+      "reserves": 992
+    },
+    "poyang": {
+      "owner": "wu",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 994
+    },
+    "luling": {
+      "owner": "wu",
+      "grain": 52500,
+      "gold": 1200,
+      "reserves": 597
+    },
+    "yidu": {
+      "owner": "wei",
+      "grain": 31250,
+      "gold": 1100,
+      "reserves": 1080
+    },
+    "qichun": {
+      "owner": "wu",
+      "grain": 39250,
+      "gold": 1130,
+      "reserves": 636
+    },
+    "linhe": {
+      "owner": "wu_ju",
+      "grain": 38000,
+      "gold": 1080,
+      "reserves": 1080
+    },
+    "nanhai": {
+      "owner": "shi_xie",
+      "grain": 41750,
+      "gold": 1240,
+      "reserves": 1080
+    },
+    "gaoliang": {
+      "owner": "shi_xie",
+      "grain": 38000,
+      "gold": 1080,
+      "reserves": 1080
+    },
+    "hepu": {
+      "owner": "shi_xie",
+      "grain": 41750,
+      "gold": 1240,
+      "reserves": 1080
+    },
+    "jiuzhen": {
+      "owner": "shi_xie",
+      "grain": 41750,
+      "gold": 1240,
+      "reserves": 1080
+    },
+    "rinan": {
+      "owner": "shi_xie",
+      "grain": 41750,
+      "gold": 1240,
+      "reserves": 1080
+    },
+    "yan": {
+      "owner": "wei",
+      "grain": 43750,
+      "gold": 1320,
+      "reserves": 1035
+    },
+    "yuyang": {
+      "owner": "wei",
+      "grain": 35000,
+      "gold": 1120,
+      "reserves": 1450
+    },
+    "shanggu": {
+      "owner": "wei",
+      "grain": 35000,
+      "gold": 1120,
+      "reserves": 1088
+    },
+    "dai": {
+      "owner": "wei",
+      "grain": 35000,
+      "gold": 1120,
+      "reserves": 1088
+    },
+    "liaoxi": {
+      "owner": "wei",
+      "grain": 35000,
+      "gold": 1120,
+      "reserves": 661
+    },
+    "changshan": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1250,
+      "reserves": 1035
+    },
+    "zhongshan": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1250,
+      "reserves": 1380
+    },
+    "anping": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1250,
+      "reserves": 1035
+    },
+    "pingyuan": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1250,
+      "reserves": 1035
+    },
+    "jinan": {
+      "owner": "wei",
+      "grain": 48000,
+      "gold": 1140,
+      "reserves": 900
+    },
+    "jiyin": {
+      "owner": "wei",
+      "grain": 48000,
+      "gold": 1140,
+      "reserves": 900
+    },
+    "dongping": {
+      "owner": "wei",
+      "grain": 48000,
+      "gold": 1140,
+      "reserves": 900
+    },
+    "henei": {
+      "owner": "wei",
+      "grain": 39250,
+      "gold": 1130,
+      "reserves": 1185
+    },
+    "hedong": {
+      "owner": "wei",
+      "grain": 29000,
+      "gold": 970,
+      "reserves": 1134
+    },
+    "hongnong": {
+      "owner": "wei",
+      "grain": 39250,
+      "gold": 1580,
+      "reserves": 893
+    },
+    "fengyi": {
+      "owner": "wei",
+      "grain": 24000,
+      "gold": 810,
+      "reserves": 915
+    },
+    "fufeng": {
+      "owner": "wei",
+      "grain": 24000,
+      "gold": 810,
+      "reserves": 496
+    },
+    "longxi": {
+      "owner": "song_jian",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 482
+    },
+    "shangdang": {
+      "owner": "wei",
+      "grain": 29000,
+      "gold": 970,
+      "reserves": 1133
+    },
+    "xiangyang": {
+      "owner": "wei",
+      "grain": 62750,
+      "gold": 2210,
+      "reserves": 972
+    },
+    "zhuya": {
+      "owner": "neutral",
+      "grain": 28500,
+      "gold": 810,
+      "reserves": 700
+    },
+    "xiping": {
+      "owner": "neutral",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 1070
+    },
+    "zhangye": {
+      "owner": "neutral",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 1070
+    },
+    "jiuquan": {
+      "owner": "neutral",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 1070
+    },
+    "dunhuang": {
+      "owner": "neutral",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 1070
+    },
+    "zhao": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1250,
+      "reserves": 1380
+    },
+    "julu": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1250,
+      "reserves": 1035
+    },
+    "hejian": {
+      "owner": "wei",
+      "grain": 39250,
+      "gold": 1650,
+      "reserves": 930
+    },
+    "qinghe": {
+      "owner": "wei",
+      "grain": 52500,
+      "gold": 1250,
+      "reserves": 1035
+    },
+    "yanmen": {
+      "owner": "wei",
+      "grain": 25750,
+      "gold": 920,
+      "reserves": 1320
+    },
+    "jiameng": {
+      "owner": "liu_zhang",
+      "grain": 44500,
+      "gold": 1240,
+      "reserves": 636
+    },
+    "fuxian": {
+      "owner": "liu_zhang",
+      "grain": 59250,
+      "gold": 1310,
+      "reserves": 1320
+    },
+    "dangqu": {
+      "owner": "liu_zhang",
+      "grain": 44500,
+      "gold": 1170,
+      "reserves": 1120
+    },
+    "nanguang": {
+      "owner": "liu_zhang",
+      "grain": 44500,
+      "gold": 1170,
+      "reserves": 1120
+    },
+    "wuchang": {
+      "owner": "wu",
+      "grain": 31500,
+      "gold": 1110,
+      "reserves": 486
+    },
+    "jianan": {
+      "owner": "wu",
+      "grain": 39250,
+      "gold": 1070,
+      "reserves": 1120
+    },
+    "hefei": {
+      "owner": "wei",
+      "grain": 24060,
+      "gold": 725,
+      "reserves": 297
+    },
+    "guangling": {
+      "owner": "wei",
+      "grain": 24000,
+      "gold": 570,
+      "reserves": 270
+    },
+    "chaisang": {
+      "owner": "wu",
+      "grain": 26250,
+      "gold": 600,
+      "reserves": 495
+    },
+    "xicheng": {
+      "owner": "zhang_lu",
+      "grain": 22250,
+      "gold": 620,
+      "reserves": 594
+    },
+    "shangyong": {
+      "owner": "zhang_lu",
+      "grain": 12870,
+      "gold": 430,
+      "reserves": 320
+    },
+    "yiling": {
+      "owner": "wei",
+      "grain": 15680,
+      "gold": 552,
+      "reserves": 405
+    },
+    "liucheng": {
+      "owner": "wei",
+      "grain": 22800,
+      "gold": 430,
+      "reserves": 550
+    },
+    "shuofang": {
+      "owner": "neutral",
+      "grain": 10620,
+      "gold": 385,
+      "reserves": 535
+    },
+    "wuyuan": {
+      "owner": "wei",
+      "grain": 12870,
+      "gold": 460,
+      "reserves": 660
+    },
+    "yunzhong": {
+      "owner": "wei",
+      "grain": 12870,
+      "gold": 460,
+      "reserves": 660
+    },
+    "donglai": {
+      "owner": "wei",
+      "grain": 27500,
+      "gold": 685,
+      "reserves": 311
+    },
+    "langya": {
+      "owner": "wei",
+      "grain": 28250,
+      "gold": 680,
+      "reserves": 544
+    },
+    "taishan": {
+      "owner": "wei",
+      "grain": 29000,
+      "gold": 710,
+      "reserves": 608
+    },
+    "xuantu": {
+      "owner": "gongsun",
+      "grain": 21500,
+      "gold": 520,
+      "reserves": 670
+    },
+    "guonei": {
+      "owner": "goguryeo",
+      "grain": 53500,
+      "gold": 1020,
+      "reserves": 766
+    },
+    "nanan": {
+      "owner": "ma_teng",
+      "grain": 25500,
+      "gold": 590,
+      "reserves": 650
+    },
+    "xinping": {
+      "owner": "wei",
+      "grain": 27000,
+      "gold": 650,
+      "reserves": 720
+    },
+    "luzon": {
+      "owner": "neutral",
+      "grain": 0,
+      "gold": 0,
+      "reserves": 0
+    },
+    "liang": {
+      "owner": "wei",
+      "grain": 26250,
+      "gold": 600,
+      "reserves": 660
+    },
+    "pengcheng": {
+      "owner": "wei",
+      "grain": 24000,
+      "gold": 570,
+      "reserves": 600
+    },
+    "xihai": {
+      "owner": "neutral",
+      "grain": 10620,
+      "gold": 385,
+      "reserves": 535
+    },
+    "nanxiang": {
+      "owner": "wei",
+      "grain": 19680,
+      "gold": 567,
+      "reserves": 792
+    },
+    "lu": {
+      "owner": "wei",
+      "grain": 26250,
+      "gold": 600,
+      "reserves": 660
+    },
+    "youbeiping": {
+      "owner": "wei",
+      "grain": 17500,
+      "gold": 560,
+      "reserves": 725
+    },
+    "lean": {
+      "owner": "wei",
+      "grain": 24000,
+      "gold": 570,
+      "reserves": 600
+    },
+    "xijun": {
+      "owner": "neutral",
+      "grain": 10620,
+      "gold": 385,
+      "reserves": 535
+    },
+    "chengyang": {
+      "owner": "wei",
+      "grain": 24000,
+      "gold": 570,
+      "reserves": 150
+    },
+    "dongguan": {
+      "owner": "wei",
+      "grain": 14120,
+      "gold": 340,
+      "reserves": 362
+    },
+    "guangwei": {
+      "owner": "ma_teng",
+      "grain": 12000,
+      "gold": 405,
+      "reserves": 610
+    }
+  },
+  "units": [],
+  "soldiers": {
+    "initial": 648100,
+    "recruited": 0,
+    "lost": 0
+  },
+  "rng": {
+    "state": 3,
+    "draws": 0
+  },
+  "world": "4efccdc3b5b5ef97b9a118a3ce268e1c2d5f78ec7daf94dae83911993876661a",
+  "live_factions": [
+    "goguryeo",
+    "gongsun",
+    "han_sui",
+    "han_xuan",
+    "jin_xuan",
+    "liu_du",
+    "liu_zhang",
+    "ma_teng",
+    "shi_xie",
+    "shu",
+    "song_jian",
+    "wei",
+    "wu",
+    "wu_ju",
+    "zhang_lu",
+    "zhao_fan"
+  ],
+  "rule": null,
+  "army_rule": 306,
+  "postings": [],
+  "route_responsibilities": {
+    "next_id": 1,
+    "episodes": {},
+    "missions": {},
+    "history": []
+  },
+  "observed_open_requests": {},
+  "observed_history_available": true,
+  "open_battle": false
+}
