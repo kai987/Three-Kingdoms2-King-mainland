@@ -1,0 +1,191 @@
+{
+  "protocol": {
+    "sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+    "blob": "1fb8247466a971c5850764b4cfbae123838d43cc",
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f"
+  },
+  "runtime": {
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+    "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+    "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "enabled": true,
+  "same_checkpoint": "6b9767c75e40d20e50404e74eca8bfa338e916fe5a3f846c7f823aac2cad8a60",
+  "rows": [
+    {
+      "index": 0,
+      "warmup": true,
+      "cpu": 0.9023289999999999,
+      "wall": 1.026549374917522,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 44,
+        "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+        "rng": {
+          "state": 2970677876,
+          "draws": 2334
+        }
+      },
+      "save_bytes": 146386,
+      "counts": {
+        "path": 207,
+        "forecast_miss": 65,
+        "forecast_request": 237,
+        "segment": 237,
+        "legacy_forecast": 46,
+        "daily_ration": 117
+      },
+      "rss_mib": 139.3125
+    },
+    {
+      "index": 1,
+      "warmup": false,
+      "cpu": 1.0152089999999998,
+      "wall": 1.2896460827905685,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 44,
+        "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+        "rng": {
+          "state": 2970677876,
+          "draws": 2334
+        }
+      },
+      "save_bytes": 146386,
+      "counts": {
+        "path": 207,
+        "forecast_request": 237,
+        "segment": 237,
+        "legacy_forecast": 46,
+        "daily_ration": 117
+      },
+      "rss_mib": 191.015625
+    },
+    {
+      "index": 2,
+      "warmup": false,
+      "cpu": 0.861631,
+      "wall": 0.9468669160269201,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 44,
+        "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+        "rng": {
+          "state": 2970677876,
+          "draws": 2334
+        }
+      },
+      "save_bytes": 146386,
+      "counts": {
+        "path": 207,
+        "forecast_request": 237,
+        "segment": 237,
+        "legacy_forecast": 46,
+        "daily_ration": 117
+      },
+      "rss_mib": 191.015625
+    },
+    {
+      "index": 3,
+      "warmup": false,
+      "cpu": 0.9344189999999997,
+      "wall": 0.979390042135492,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 44,
+        "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+        "rng": {
+          "state": 2970677876,
+          "draws": 2334
+        }
+      },
+      "save_bytes": 146386,
+      "counts": {
+        "path": 207,
+        "forecast_request": 237,
+        "segment": 237,
+        "legacy_forecast": 46,
+        "daily_ration": 117
+      },
+      "rss_mib": 213.546875
+    },
+    {
+      "index": 4,
+      "warmup": false,
+      "cpu": 0.8229819999999997,
+      "wall": 0.8452091249637306,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 44,
+        "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+        "rng": {
+          "state": 2970677876,
+          "draws": 2334
+        }
+      },
+      "save_bytes": 146386,
+      "counts": {
+        "path": 207,
+        "forecast_request": 237,
+        "segment": 237,
+        "legacy_forecast": 46,
+        "daily_ration": 117
+      },
+      "rss_mib": 262.03125
+    },
+    {
+      "index": 5,
+      "warmup": false,
+      "cpu": 0.8072650000000001,
+      "wall": 0.8204913341905922,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 44,
+        "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+        "rng": {
+          "state": 2970677876,
+          "draws": 2334
+        }
+      },
+      "save_bytes": 146386,
+      "counts": {
+        "path": 207,
+        "forecast_request": 237,
+        "segment": 237,
+        "legacy_forecast": 46,
+        "daily_ration": 117
+      },
+      "rss_mib": 289.75
+    },
+    {
+      "index": 6,
+      "warmup": false,
+      "cpu": 0.7958280000000002,
+      "wall": 0.802938416833058,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 44,
+        "state": "b86df8e24e51749f16847cd839f2dc9ab387b190e576c110c1b0252b4091baaf",
+        "rng": {
+          "state": 2970677876,
+          "draws": 2334
+        }
+      },
+      "save_bytes": 146386,
+      "counts": {
+        "path": 207,
+        "forecast_request": 237,
+        "segment": 237,
+        "legacy_forecast": 46,
+        "daily_ration": 117
+      },
+      "rss_mib": 325.203125
+    }
+  ]
+}

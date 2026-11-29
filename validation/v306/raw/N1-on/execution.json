@@ -1,0 +1,1544 @@
+{
+  "status": "complete",
+  "case": {
+    "scenario": "208-10",
+    "seed": 2026,
+    "strategy": 211,
+    "arm": "B1",
+    "id": "N1",
+    "family": "natural",
+    "start": 0,
+    "end": 72
+  },
+  "enabled": true,
+  "protocol": {
+    "sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+    "blob": "1fb8247466a971c5850764b4cfbae123838d43cc",
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f"
+  },
+  "runtime": {
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+    "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+    "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "run_hours_limit": {
+    "local_per_arm": 1,
+    "natural_per_arm": 2,
+    "performance": 1
+  },
+  "prefix": {},
+  "commands": [
+    {
+      "index": 1,
+      "action": "observe_turn",
+      "turn": 2,
+      "state": "aa2f90a78f2bfa46c336134a307df7f56b7768b4fd5f31e678113ecd6a3c8c68",
+      "rng": {
+        "state": 2009483652,
+        "draws": 10
+      },
+      "diagnostic_rows": 828,
+      "legacy": null,
+      "calls": {
+        "path": 400,
+        "forecast_miss": 97,
+        "forecast_request": 614,
+        "segment": 614,
+        "legacy_forecast": 7,
+        "daily_ration": 214
+      }
+    },
+    {
+      "index": 2,
+      "action": "observe_turn",
+      "turn": 3,
+      "state": "254c818012b9b2d84b3b26b4e26ad45fce3ab7402d49bdb7d7755629be6f9f27",
+      "rng": {
+        "state": 2690274249,
+        "draws": 26
+      },
+      "diagnostic_rows": 349,
+      "legacy": null,
+      "calls": {
+        "path": 57,
+        "forecast_miss": 37,
+        "forecast_request": 131,
+        "segment": 131,
+        "legacy_forecast": 20,
+        "daily_ration": 218
+      }
+    },
+    {
+      "index": 3,
+      "action": "observe_turn",
+      "turn": 4,
+      "state": "953b5174425d40e691512f35ee8d76277751c23b2886063851e32e61ce922563",
+      "rng": {
+        "state": 4242609871,
+        "draws": 102
+      },
+      "diagnostic_rows": 271,
+      "legacy": null,
+      "calls": {
+        "path": 162,
+        "forecast_miss": 42,
+        "forecast_request": 135,
+        "segment": 135,
+        "legacy_forecast": 27,
+        "daily_ration": 136
+      }
+    },
+    {
+      "index": 4,
+      "action": "observe_turn",
+      "turn": 5,
+      "state": "4a286294f21f6bd4751ceb21a2f346c03b16fbae69bb16c8e7c2231d1ee00a1c",
+      "rng": {
+        "state": 2142113600,
+        "draws": 159
+      },
+      "diagnostic_rows": 2084,
+      "legacy": null,
+      "calls": {
+        "path": 256,
+        "forecast_miss": 95,
+        "forecast_request": 1918,
+        "segment": 1918,
+        "legacy_forecast": 7,
+        "daily_ration": 166
+      }
+    },
+    {
+      "index": 5,
+      "action": "observe_turn",
+      "turn": 6,
+      "state": "c78343fe4846212c69c9f24e78ae4852d381060e0b84ed5ce5bad088d59c9989",
+      "rng": {
+        "state": 1540351814,
+        "draws": 168
+      },
+      "diagnostic_rows": 1003,
+      "legacy": null,
+      "calls": {
+        "path": 297,
+        "forecast_miss": 80,
+        "forecast_request": 778,
+        "segment": 778,
+        "legacy_forecast": 16,
+        "daily_ration": 225
+      }
+    },
+    {
+      "index": 6,
+      "action": "observe_turn",
+      "turn": 7,
+      "state": "951e6318df924e3bdaf540513c2d41d86a94d85b0d90b4decb9541c31c78c9da",
+      "rng": {
+        "state": 245081835,
+        "draws": 178
+      },
+      "diagnostic_rows": 385,
+      "legacy": null,
+      "calls": {
+        "path": 192,
+        "forecast_miss": 53,
+        "forecast_request": 215,
+        "segment": 215,
+        "legacy_forecast": 10,
+        "daily_ration": 170
+      }
+    },
+    {
+      "index": 7,
+      "action": "observe_turn",
+      "turn": 8,
+      "state": "5cf132577d690731d0baef8f6e6d1bdaa09d3135263ea4e9636d623da4035859",
+      "rng": {
+        "state": 3677452910,
+        "draws": 259
+      },
+      "diagnostic_rows": 287,
+      "legacy": null,
+      "calls": {
+        "path": 166,
+        "forecast_miss": 41,
+        "forecast_request": 131,
+        "segment": 131,
+        "legacy_forecast": 11,
+        "daily_ration": 156
+      }
+    },
+    {
+      "index": 8,
+      "action": "observe_turn",
+      "turn": 9,
+      "state": "09563a00b14eae7de4e785654a95e6593b43841fe175e6c75ee72f37aadb36eb",
+      "rng": {
+        "state": 2646471068,
+        "draws": 265
+      },
+      "diagnostic_rows": 305,
+      "legacy": null,
+      "calls": {
+        "path": 169,
+        "forecast_miss": 35,
+        "forecast_request": 176,
+        "segment": 176,
+        "legacy_forecast": 12,
+        "daily_ration": 129
+      }
+    },
+    {
+      "index": 9,
+      "action": "observe_turn",
+      "turn": 10,
+      "state": "b0b57471970d9fe72a81995245db7f80ad046e2a2f9e71269fdc75acf54ffd51",
+      "rng": {
+        "state": 1776789327,
+        "draws": 276
+      },
+      "diagnostic_rows": 269,
+      "legacy": null,
+      "calls": {
+        "path": 143,
+        "forecast_miss": 32,
+        "forecast_request": 144,
+        "segment": 144,
+        "legacy_forecast": 18,
+        "daily_ration": 125
+      }
+    },
+    {
+      "index": 10,
+      "action": "observe_turn",
+      "turn": 11,
+      "state": "8075fa2b97c7e4a22c42dabea463aec8e11bc2c37d8ad117baf58020af1d45ed",
+      "rng": {
+        "state": 1885195294,
+        "draws": 367
+      },
+      "diagnostic_rows": 191,
+      "legacy": null,
+      "calls": {
+        "path": 75,
+        "forecast_miss": 31,
+        "forecast_request": 80,
+        "segment": 80,
+        "legacy_forecast": 7,
+        "daily_ration": 111
+      }
+    },
+    {
+      "index": 11,
+      "action": "observe_turn",
+      "turn": 12,
+      "state": "90460cd13d147675e9d6b5366ecc08001c1655189113cc2eeb8c4bc736ed8f5c",
+      "rng": {
+        "state": 808036308,
+        "draws": 393
+      },
+      "diagnostic_rows": 163,
+      "legacy": null,
+      "calls": {
+        "path": 59,
+        "forecast_miss": 21,
+        "forecast_request": 57,
+        "segment": 57,
+        "legacy_forecast": 4,
+        "daily_ration": 106
+      }
+    },
+    {
+      "index": 12,
+      "action": "observe_turn",
+      "turn": 13,
+      "state": "6089306d260d568d5387f413099ba84a4123eb073660b50ccea3186c83477627",
+      "rng": {
+        "state": 2810372014,
+        "draws": 411
+      },
+      "diagnostic_rows": 185,
+      "legacy": null,
+      "calls": {
+        "path": 65,
+        "forecast_miss": 40,
+        "forecast_request": 85,
+        "segment": 85,
+        "legacy_forecast": 7,
+        "daily_ration": 100
+      }
+    },
+    {
+      "index": 13,
+      "action": "observe_turn",
+      "turn": 14,
+      "state": "6b83ec47e4ffbb44ac9b5766d6e415a759b453754ae17f9375592507917dcca8",
+      "rng": {
+        "state": 3326941120,
+        "draws": 415
+      },
+      "diagnostic_rows": 171,
+      "legacy": null,
+      "calls": {
+        "path": 115,
+        "forecast_miss": 25,
+        "forecast_request": 86,
+        "segment": 86,
+        "legacy_forecast": 8,
+        "daily_ration": 85
+      }
+    },
+    {
+      "index": 14,
+      "action": "observe_turn",
+      "turn": 15,
+      "state": "1d5f09197657b6231c65e05556db5174bda2e8396a31fed4cb3eed16126e3cae",
+      "rng": {
+        "state": 11280487,
+        "draws": 441
+      },
+      "diagnostic_rows": 127,
+      "legacy": null,
+      "calls": {
+        "path": 47,
+        "forecast_miss": 16,
+        "forecast_request": 49,
+        "segment": 49,
+        "legacy_forecast": 10,
+        "daily_ration": 78
+      }
+    },
+    {
+      "index": 15,
+      "action": "observe_turn",
+      "turn": 16,
+      "state": "56b15695f3a26163a19158ad356a12dcf60346803b1be3d8039af8fb92cc58cd",
+      "rng": {
+        "state": 1665320447,
+        "draws": 447
+      },
+      "diagnostic_rows": 188,
+      "legacy": null,
+      "calls": {
+        "path": 151,
+        "forecast_miss": 28,
+        "forecast_request": 118,
+        "segment": 118,
+        "legacy_forecast": 3,
+        "daily_ration": 70
+      }
+    },
+    {
+      "index": 16,
+      "action": "observe_turn",
+      "turn": 17,
+      "state": "5fba07b605285806f443ead84eda2384a203c0fb52a21b5b6710bc443582a323",
+      "rng": {
+        "state": 978065402,
+        "draws": 538
+      },
+      "diagnostic_rows": 101,
+      "legacy": null,
+      "calls": {
+        "path": 77,
+        "forecast_miss": 14,
+        "forecast_request": 60,
+        "segment": 60,
+        "legacy_forecast": 3,
+        "daily_ration": 41
+      }
+    },
+    {
+      "index": 17,
+      "action": "observe_turn",
+      "turn": 18,
+      "state": "56543d4f479f0cc5b0b2c06eb6281f50a3c9c027b91fdd060345769bf795d515",
+      "rng": {
+        "state": 819440387,
+        "draws": 568
+      },
+      "diagnostic_rows": 87,
+      "legacy": null,
+      "calls": {
+        "path": 66,
+        "forecast_miss": 12,
+        "forecast_request": 49,
+        "segment": 49,
+        "legacy_forecast": 2,
+        "daily_ration": 38
+      }
+    },
+    {
+      "index": 18,
+      "action": "observe_turn",
+      "turn": 19,
+      "state": "298c75e4dbbc36c57011bc59d96dc8931ef9dad5b1cd08a09059d22f3b992531",
+      "rng": {
+        "state": 3888663211,
+        "draws": 579
+      },
+      "diagnostic_rows": 87,
+      "legacy": null,
+      "calls": {
+        "path": 102,
+        "forecast_miss": 14,
+        "forecast_request": 58,
+        "segment": 58,
+        "legacy_forecast": 6,
+        "daily_ration": 29
+      }
+    },
+    {
+      "index": 19,
+      "action": "observe_turn",
+      "turn": 20,
+      "state": "85e19613bcb19351ecdfcf0ce0e3ff42039158b8ae1d5af9b3e25865d913e3b6",
+      "rng": {
+        "state": 1853895715,
+        "draws": 593
+      },
+      "diagnostic_rows": 144,
+      "legacy": null,
+      "calls": {
+        "path": 119,
+        "forecast_miss": 21,
+        "forecast_request": 83,
+        "segment": 83,
+        "legacy_forecast": 3,
+        "daily_ration": 61
+      }
+    },
+    {
+      "index": 20,
+      "action": "observe_turn",
+      "turn": 21,
+      "state": "dcdc2725f78a07b54dcf6a431a8c72f6cd063dcd49237a2fd3ce0cf3d3310cb5",
+      "rng": {
+        "state": 114659716,
+        "draws": 615
+      },
+      "diagnostic_rows": 73,
+      "legacy": null,
+      "calls": {
+        "path": 41,
+        "forecast_miss": 9,
+        "forecast_request": 33,
+        "segment": 33,
+        "legacy_forecast": 35,
+        "daily_ration": 40
+      }
+    },
+    {
+      "index": 21,
+      "action": "observe_turn",
+      "turn": 22,
+      "state": "62ea333f06b18f1d8de6d943b1b19da842a5d10eeb1b51d57fbcad1734203aee",
+      "rng": {
+        "state": 1855057375,
+        "draws": 852
+      },
+      "diagnostic_rows": 101,
+      "legacy": null,
+      "calls": {
+        "path": 72,
+        "forecast_miss": 14,
+        "forecast_request": 54,
+        "segment": 54,
+        "legacy_forecast": 31,
+        "daily_ration": 47
+      }
+    },
+    {
+      "index": 22,
+      "action": "observe_turn",
+      "turn": 23,
+      "state": "ffc37a9c1d9f496e37c7c8474693ed59bfe21659b57d17bb1bbe38606edc90ed",
+      "rng": {
+        "state": 847416302,
+        "draws": 880
+      },
+      "diagnostic_rows": 105,
+      "legacy": null,
+      "calls": {
+        "path": 51,
+        "forecast_miss": 11,
+        "forecast_request": 44,
+        "segment": 44,
+        "legacy_forecast": 2,
+        "daily_ration": 61
+      }
+    },
+    {
+      "index": 23,
+      "action": "observe_turn",
+      "turn": 24,
+      "state": "9ed5c2c851483bb8d15558553fc0ce77a1b9ecf93bbdb9571c978d79bde20db6",
+      "rng": {
+        "state": 1162410954,
+        "draws": 960
+      },
+      "diagnostic_rows": 86,
+      "legacy": null,
+      "calls": {
+        "path": 55,
+        "forecast_miss": 11,
+        "forecast_request": 45,
+        "segment": 45,
+        "daily_ration": 41,
+        "legacy_forecast": 1
+      }
+    },
+    {
+      "index": 24,
+      "action": "observe_turn",
+      "turn": 25,
+      "state": "3280c8f3980a4d1c2b2251dde4d01f20464f4bafc1ffda3bf2a0971f60ec9d86",
+      "rng": {
+        "state": 2644711054,
+        "draws": 1177
+      },
+      "diagnostic_rows": 146,
+      "legacy": null,
+      "calls": {
+        "path": 113,
+        "forecast_miss": 20,
+        "forecast_request": 86,
+        "segment": 86,
+        "daily_ration": 60
+      }
+    },
+    {
+      "index": 25,
+      "action": "observe_turn",
+      "turn": 26,
+      "state": "0dac1d0c5ef4cc3c7f85468556bd5c8e39b604c7f135a627636d62820b8a8d8f",
+      "rng": {
+        "state": 2566694597,
+        "draws": 1218
+      },
+      "diagnostic_rows": 89,
+      "legacy": null,
+      "calls": {
+        "path": 60,
+        "forecast_miss": 14,
+        "forecast_request": 48,
+        "segment": 48,
+        "legacy_forecast": 52,
+        "daily_ration": 41
+      }
+    },
+    {
+      "index": 26,
+      "action": "observe_turn",
+      "turn": 27,
+      "state": "41868054df3c2453a6c37162891a6dc3ff2d38f4eab9f948c37f5fe4319480e7",
+      "rng": {
+        "state": 1154246952,
+        "draws": 1232
+      },
+      "diagnostic_rows": 135,
+      "legacy": null,
+      "calls": {
+        "path": 103,
+        "forecast_miss": 21,
+        "forecast_request": 88,
+        "segment": 88,
+        "legacy_forecast": 51,
+        "daily_ration": 47
+      }
+    },
+    {
+      "index": 27,
+      "action": "observe_turn",
+      "turn": 28,
+      "state": "43ffe3e393d8c4032541d31161c1a8f6b2f39c816325e12800262e29aabd2a4d",
+      "rng": {
+        "state": 934224699,
+        "draws": 1411
+      },
+      "diagnostic_rows": 181,
+      "legacy": null,
+      "calls": {
+        "path": 155,
+        "forecast_miss": 27,
+        "forecast_request": 116,
+        "segment": 116,
+        "legacy_forecast": 23,
+        "daily_ration": 65
+      }
+    },
+    {
+      "index": 28,
+      "action": "observe_turn",
+      "turn": 29,
+      "state": "91685886b4c0169481c2a1164efa200e5629f271189400867bac1ceb7da1275a",
+      "rng": {
+        "state": 2350895438,
+        "draws": 1512
+      },
+      "diagnostic_rows": 144,
+      "legacy": null,
+      "calls": {
+        "path": 86,
+        "forecast_miss": 17,
+        "forecast_request": 71,
+        "segment": 71,
+        "legacy_forecast": 25,
+        "daily_ration": 73
+      }
+    },
+    {
+      "index": 29,
+      "action": "observe_turn",
+      "turn": 30,
+      "state": "75d49dd6dd5bd2517e3d800c552ab95f26aa00c68d3bf3a3a39b51f0410c1d28",
+      "rng": {
+        "state": 3117944198,
+        "draws": 1535
+      },
+      "diagnostic_rows": 132,
+      "legacy": null,
+      "calls": {
+        "path": 76,
+        "forecast_miss": 17,
+        "forecast_request": 62,
+        "segment": 62,
+        "daily_ration": 70
+      }
+    },
+    {
+      "index": 30,
+      "action": "observe_turn",
+      "turn": 31,
+      "state": "0450ba7c0fdbe1d21c3659e012303c4ddc144e099ae0bb0cf359b64a4bd3cd51",
+      "rng": {
+        "state": 977116664,
+        "draws": 1739
+      },
+      "diagnostic_rows": 133,
+      "legacy": null,
+      "calls": {
+        "path": 108,
+        "forecast_miss": 19,
+        "forecast_request": 77,
+        "segment": 77,
+        "daily_ration": 56,
+        "legacy_forecast": 1
+      }
+    },
+    {
+      "index": 31,
+      "action": "observe_turn",
+      "turn": 32,
+      "state": "0241e7fa618580681b4aafeea99dce785b0e744fa46a40ee022165d2a38c61f4",
+      "rng": {
+        "state": 3781718909,
+        "draws": 1763
+      },
+      "diagnostic_rows": 114,
+      "legacy": null,
+      "calls": {
+        "path": 88,
+        "forecast_miss": 14,
+        "forecast_request": 56,
+        "segment": 56,
+        "daily_ration": 58,
+        "legacy_forecast": 2
+      }
+    },
+    {
+      "index": 32,
+      "action": "observe_turn",
+      "turn": 33,
+      "state": "c8bf95be927cbfac1410190abaf86064238703bd0f504f9ee1fb1274ecb5b23c",
+      "rng": {
+        "state": 3475643684,
+        "draws": 1790
+      },
+      "diagnostic_rows": 140,
+      "legacy": null,
+      "calls": {
+        "path": 77,
+        "forecast_miss": 17,
+        "forecast_request": 60,
+        "segment": 60,
+        "legacy_forecast": 64,
+        "daily_ration": 80
+      }
+    },
+    {
+      "index": 33,
+      "action": "observe_turn",
+      "turn": 34,
+      "state": "8442913a3f69d1b99ccf1e32eb9bdb6a403e504d9d5973765ad7fb82726b94ee",
+      "rng": {
+        "state": 3579445266,
+        "draws": 1980
+      },
+      "diagnostic_rows": 183,
+      "legacy": null,
+      "calls": {
+        "path": 181,
+        "forecast_miss": 25,
+        "forecast_request": 112,
+        "segment": 112,
+        "legacy_forecast": 45,
+        "daily_ration": 71
+      }
+    },
+    {
+      "index": 34,
+      "action": "observe_turn",
+      "turn": 35,
+      "state": "1d83188ceea22f42065750e3a6fc808b579b1b56dc108792697043e4b3bbdae2",
+      "rng": {
+        "state": 1753411989,
+        "draws": 2015
+      },
+      "diagnostic_rows": 126,
+      "legacy": null,
+      "calls": {
+        "path": 66,
+        "forecast_miss": 9,
+        "forecast_request": 45,
+        "segment": 45,
+        "legacy_forecast": 71,
+        "daily_ration": 81
+      }
+    },
+    {
+      "index": 35,
+      "action": "observe_turn",
+      "turn": 36,
+      "state": "b884cb066937c8f6cc88393d753e104e5481b09acb13bef9084f7577b66ef366",
+      "rng": {
+        "state": 3839914038,
+        "draws": 2054
+      },
+      "diagnostic_rows": 108,
+      "legacy": null,
+      "calls": {
+        "path": 60,
+        "forecast_miss": 9,
+        "forecast_request": 39,
+        "segment": 39,
+        "legacy_forecast": 51,
+        "daily_ration": 69
+      }
+    },
+    {
+      "index": 36,
+      "action": "observe_turn",
+      "turn": 37,
+      "state": "6fbb69102ca17b20fc37c04b271db3ab0dea717e415d71cac0299e6c6c8e1c04",
+      "rng": {
+        "state": 4138784179,
+        "draws": 2082
+      },
+      "diagnostic_rows": 122,
+      "legacy": null,
+      "calls": {
+        "path": 75,
+        "forecast_miss": 11,
+        "forecast_request": 47,
+        "segment": 47,
+        "legacy_forecast": 71,
+        "daily_ration": 75
+      }
+    },
+    {
+      "index": 37,
+      "action": "observe_turn",
+      "turn": 38,
+      "state": "cceef77006759b6e787f9f6c4cbac8340b2bcc9faffeaaa03fce4741fd17f605",
+      "rng": {
+        "state": 2753647454,
+        "draws": 2127
+      },
+      "diagnostic_rows": 121,
+      "legacy": null,
+      "calls": {
+        "path": 56,
+        "forecast_miss": 5,
+        "forecast_request": 27,
+        "segment": 27,
+        "legacy_forecast": 102,
+        "daily_ration": 94
+      }
+    },
+    {
+      "index": 38,
+      "action": "observe_turn",
+      "turn": 39,
+      "state": "0c5da1402437277df75090117999d1e10fe594cb315fc3c5610180e7efdabe3d",
+      "rng": {
+        "state": 3097724713,
+        "draws": 2158
+      },
+      "diagnostic_rows": 224,
+      "legacy": null,
+      "calls": {
+        "path": 65,
+        "forecast_miss": 28,
+        "forecast_request": 78,
+        "segment": 78,
+        "legacy_forecast": 89,
+        "daily_ration": 146
+      }
+    },
+    {
+      "index": 39,
+      "action": "observe_turn",
+      "turn": 40,
+      "state": "2b2a7b54390cf7cb7c68403a63ad4c5ad75fc6d343e7aa837191d46fc55aa0df",
+      "rng": {
+        "state": 1990181324,
+        "draws": 2184
+      },
+      "diagnostic_rows": 300,
+      "legacy": null,
+      "calls": {
+        "path": 187,
+        "forecast_miss": 37,
+        "forecast_request": 153,
+        "segment": 153,
+        "legacy_forecast": 61,
+        "daily_ration": 147
+      }
+    },
+    {
+      "index": 40,
+      "action": "observe_turn",
+      "turn": 41,
+      "state": "1941e32e8ecce8397bb053cc9cd9d6b3302cfccbcb68ce8faf0412a99c6c5a1b",
+      "rng": {
+        "state": 1066111371,
+        "draws": 2211
+      },
+      "diagnostic_rows": 307,
+      "legacy": null,
+      "calls": {
+        "path": 192,
+        "forecast_request": 145,
+        "segment": 145,
+        "legacy_forecast": 50,
+        "forecast_miss": 26,
+        "daily_ration": 162
+      }
+    },
+    {
+      "index": 41,
+      "action": "observe_turn",
+      "turn": 42,
+      "state": "8e4dcfd01bad85e7ba4729572227c6aad241951ef4ae32685a75e42da6701572",
+      "rng": {
+        "state": 1864302820,
+        "draws": 2257
+      },
+      "diagnostic_rows": 231,
+      "legacy": null,
+      "calls": {
+        "path": 39,
+        "forecast_miss": 55,
+        "forecast_request": 77,
+        "segment": 77,
+        "legacy_forecast": 47,
+        "daily_ration": 154
+      }
+    },
+    {
+      "index": 42,
+      "action": "observe_turn",
+      "turn": 43,
+      "state": "8567e766c2fb939e9a02e67c5b1947337364e5e36d838adb93b649667271d174",
+      "rng": {
+        "state": 666369715,
+        "draws": 2297
+      },
+      "diagnostic_rows": 303,
+      "legacy": null,
+      "calls": {
+        "path": 202,
+        "forecast_miss": 36,
+        "forecast_request": 155,
+        "segment": 155,
+        "legacy_forecast": 18,
+        "daily_ration": 148
+      }
+    },
+    {
+      "index": 43,
+      "action": "observe_turn",
+      "turn": 44,
+      "state": "f480f3d17faf98a351005241ca8221d026d25e40d12289f94ae81a55a5e62360",
+      "rng": {
+        "state": 3788072010,
+        "draws": 2332
+      },
+      "diagnostic_rows": 244,
+      "legacy": null,
+      "calls": {
+        "path": 72,
+        "forecast_miss": 27,
+        "forecast_request": 85,
+        "segment": 85,
+        "legacy_forecast": 71,
+        "daily_ration": 159
+      }
+    },
+    {
+      "index": 44,
+      "action": "observe_turn",
+      "turn": 45,
+      "state": "d020286020f8496371fc9cea3f5f85ba6bb390f0f4725c8ce76100c2f1ba06b7",
+      "rng": {
+        "state": 79991411,
+        "draws": 2351
+      },
+      "diagnostic_rows": 212,
+      "legacy": null,
+      "calls": {
+        "path": 120,
+        "forecast_miss": 20,
+        "forecast_request": 71,
+        "segment": 71,
+        "legacy_forecast": 23,
+        "daily_ration": 141
+      }
+    },
+    {
+      "index": 45,
+      "action": "observe_turn",
+      "turn": 46,
+      "state": "de9ed938e3aa83afe113d856fce638a448236f8fe0dfd3721ec34ceb5b1c9065",
+      "rng": {
+        "state": 3273908595,
+        "draws": 2382
+      },
+      "diagnostic_rows": 172,
+      "legacy": null,
+      "calls": {
+        "path": 39,
+        "forecast_miss": 15,
+        "forecast_request": 35,
+        "segment": 35,
+        "legacy_forecast": 8,
+        "daily_ration": 137
+      }
+    },
+    {
+      "index": 46,
+      "action": "observe_turn",
+      "turn": 47,
+      "state": "cc32e3f31006efbb2e231ca6bde6be03602057ea1664ec7530d7ab62f9439298",
+      "rng": {
+        "state": 2485633192,
+        "draws": 2421
+      },
+      "diagnostic_rows": 249,
+      "legacy": null,
+      "calls": {
+        "path": 116,
+        "forecast_miss": 44,
+        "forecast_request": 123,
+        "segment": 123,
+        "legacy_forecast": 8,
+        "daily_ration": 126
+      }
+    },
+    {
+      "index": 47,
+      "action": "observe_turn",
+      "turn": 48,
+      "state": "12d636d205dc40efd1eae9ea2063901002427150f8dcf1d3b85e207556c37386",
+      "rng": {
+        "state": 3420743776,
+        "draws": 2529
+      },
+      "diagnostic_rows": 167,
+      "legacy": null,
+      "calls": {
+        "path": 52,
+        "forecast_miss": 15,
+        "forecast_request": 37,
+        "segment": 37,
+        "legacy_forecast": 35,
+        "daily_ration": 130
+      }
+    },
+    {
+      "index": 48,
+      "action": "observe_turn",
+      "turn": 49,
+      "state": "51e939c0f0a9982d105db4a681256d5169ac00d14e3904bd0ad5607d321af76e",
+      "rng": {
+        "state": 3582507733,
+        "draws": 2554
+      },
+      "diagnostic_rows": 238,
+      "legacy": null,
+      "calls": {
+        "path": 91,
+        "forecast_miss": 31,
+        "forecast_request": 72,
+        "segment": 72,
+        "legacy_forecast": 48,
+        "daily_ration": 166
+      }
+    },
+    {
+      "index": 49,
+      "action": "observe_turn",
+      "turn": 50,
+      "state": "4abc883483774cea06f0fb26b9dbc2656f3896686b40045e02650712be57da44",
+      "rng": {
+        "state": 1400303583,
+        "draws": 2596
+      },
+      "diagnostic_rows": 211,
+      "legacy": null,
+      "calls": {
+        "path": 80,
+        "forecast_miss": 21,
+        "forecast_request": 48,
+        "segment": 48,
+        "legacy_forecast": 76,
+        "daily_ration": 163
+      }
+    },
+    {
+      "index": 50,
+      "action": "observe_turn",
+      "turn": 51,
+      "state": "3eff6a2b5ec6f21a89060a5a8232dee4883c7e62edee70438790947f1ca0b986",
+      "rng": {
+        "state": 546987970,
+        "draws": 2627
+      },
+      "diagnostic_rows": 340,
+      "legacy": null,
+      "calls": {
+        "path": 195,
+        "forecast_request": 162,
+        "segment": 162,
+        "forecast_miss": 34,
+        "legacy_forecast": 86,
+        "daily_ration": 178
+      }
+    },
+    {
+      "index": 51,
+      "action": "observe_turn",
+      "turn": 52,
+      "state": "93e3cbd0270349c21349d36499e8106645bfcc5b531338cb1590d3348395061b",
+      "rng": {
+        "state": 2427251165,
+        "draws": 2640
+      },
+      "diagnostic_rows": 204,
+      "legacy": null,
+      "calls": {
+        "path": 65,
+        "forecast_request": 41,
+        "segment": 41,
+        "forecast_miss": 13,
+        "legacy_forecast": 80,
+        "daily_ration": 163
+      }
+    },
+    {
+      "index": 52,
+      "action": "observe_turn",
+      "turn": 53,
+      "state": "ce02fcad2389f1435860fb7552380f2c7e7862a2c1d1c2d190da5ca181150558",
+      "rng": {
+        "state": 430357078,
+        "draws": 2687
+      },
+      "diagnostic_rows": 219,
+      "legacy": null,
+      "calls": {
+        "path": 88,
+        "forecast_miss": 25,
+        "forecast_request": 61,
+        "segment": 61,
+        "legacy_forecast": 29,
+        "daily_ration": 158
+      }
+    },
+    {
+      "index": 53,
+      "action": "observe_turn",
+      "turn": 54,
+      "state": "5b872b2b9722d2457e866135225a330abb4e28ccd5f01675d9747ed14cf01327",
+      "rng": {
+        "state": 2247932209,
+        "draws": 2727
+      },
+      "diagnostic_rows": 212,
+      "legacy": null,
+      "calls": {
+        "path": 42,
+        "forecast_miss": 13,
+        "forecast_request": 30,
+        "segment": 30,
+        "legacy_forecast": 66,
+        "daily_ration": 182
+      }
+    },
+    {
+      "index": 54,
+      "action": "observe_turn",
+      "turn": 55,
+      "state": "58e93387cbbf22813b2d1808aca2ceb41430b36023a17753e25579e9fb6b18a3",
+      "rng": {
+        "state": 3391709149,
+        "draws": 2781
+      },
+      "diagnostic_rows": 284,
+      "legacy": null,
+      "calls": {
+        "path": 95,
+        "forecast_miss": 53,
+        "forecast_request": 130,
+        "segment": 130,
+        "legacy_forecast": 59,
+        "daily_ration": 154
+      }
+    },
+    {
+      "index": 55,
+      "action": "observe_turn",
+      "turn": 56,
+      "state": "d59aa0fb15d9e25ae6e12b633ddf1c70e685f021b2507d5804c0afbaf1d42b87",
+      "rng": {
+        "state": 3714434433,
+        "draws": 2824
+      },
+      "diagnostic_rows": 328,
+      "legacy": null,
+      "calls": {
+        "path": 129,
+        "forecast_miss": 38,
+        "forecast_request": 141,
+        "segment": 141,
+        "legacy_forecast": 31,
+        "daily_ration": 187
+      }
+    },
+    {
+      "index": 56,
+      "action": "observe_turn",
+      "turn": 57,
+      "state": "d5d7c90dd012644d59a3331805a7ea802f632399f4fccdc20e9d9137a5a600e7",
+      "rng": {
+        "state": 2003352218,
+        "draws": 2864
+      },
+      "diagnostic_rows": 212,
+      "legacy": null,
+      "calls": {
+        "path": 45,
+        "forecast_request": 53,
+        "segment": 53,
+        "legacy_forecast": 19,
+        "forecast_miss": 19,
+        "daily_ration": 159
+      }
+    },
+    {
+      "index": 57,
+      "action": "observe_turn",
+      "turn": 58,
+      "state": "5df524ac02c6ce78bde09897de5170f1fd208642abe942f2cf5a17265cefee07",
+      "rng": {
+        "state": 13579416,
+        "draws": 3064
+      },
+      "diagnostic_rows": 246,
+      "legacy": null,
+      "calls": {
+        "path": 154,
+        "forecast_request": 117,
+        "segment": 117,
+        "legacy_forecast": 20,
+        "forecast_miss": 30,
+        "daily_ration": 129
+      }
+    },
+    {
+      "index": 58,
+      "action": "observe_turn",
+      "turn": 59,
+      "state": "214e252b27e54ae6d27286a430d9cc8f1ad83465dcf35cc8e1c67ebd68a005a4",
+      "rng": {
+        "state": 3161748397,
+        "draws": 3104
+      },
+      "diagnostic_rows": 200,
+      "legacy": null,
+      "calls": {
+        "path": 116,
+        "forecast_request": 85,
+        "segment": 85,
+        "legacy_forecast": 81,
+        "forecast_miss": 21,
+        "daily_ration": 115
+      }
+    },
+    {
+      "index": 59,
+      "action": "observe_turn",
+      "turn": 60,
+      "state": "43be872c9bb549fa58670b229a61ed4c07e3e9a713a56e92055060b45e91c65a",
+      "rng": {
+        "state": 3128940276,
+        "draws": 3179
+      },
+      "diagnostic_rows": 216,
+      "legacy": null,
+      "calls": {
+        "path": 53,
+        "forecast_request": 92,
+        "segment": 92,
+        "legacy_forecast": 75,
+        "forecast_miss": 29,
+        "daily_ration": 124
+      }
+    },
+    {
+      "index": 60,
+      "action": "observe_turn",
+      "turn": 61,
+      "state": "e4ca78fe6e3de74d209b27cb8f736014c487ee780991287404eef6691741fd27",
+      "rng": {
+        "state": 3249914438,
+        "draws": 3366
+      },
+      "diagnostic_rows": 280,
+      "legacy": null,
+      "calls": {
+        "path": 204,
+        "forecast_request": 152,
+        "segment": 152,
+        "forecast_miss": 28,
+        "legacy_forecast": 90,
+        "daily_ration": 128
+      }
+    },
+    {
+      "index": 61,
+      "action": "observe_turn",
+      "turn": 62,
+      "state": "397339e1d8c4d05cc03c7eb5ef648be85caea9ed333a620acd83f2f2cd5b45f4",
+      "rng": {
+        "state": 2190806574,
+        "draws": 3407
+      },
+      "diagnostic_rows": 257,
+      "legacy": null,
+      "calls": {
+        "path": 146,
+        "forecast_request": 132,
+        "segment": 132,
+        "forecast_miss": 26,
+        "legacy_forecast": 68,
+        "daily_ration": 125
+      }
+    },
+    {
+      "index": 62,
+      "action": "observe_turn",
+      "turn": 63,
+      "state": "ee32a8a031a4a5d1d38c46f49a379b697f1853a309e485acbe5976637347d833",
+      "rng": {
+        "state": 512142791,
+        "draws": 3490
+      },
+      "diagnostic_rows": 244,
+      "legacy": null,
+      "calls": {
+        "path": 82,
+        "forecast_request": 118,
+        "segment": 118,
+        "forecast_miss": 42,
+        "legacy_forecast": 131,
+        "daily_ration": 126
+      }
+    },
+    {
+      "index": 63,
+      "action": "observe_turn",
+      "turn": 64,
+      "state": "b971a997a9ac9c305f363526e59a86145faaabb9a668b4deb1e1de2598b2bb38",
+      "rng": {
+        "state": 1788456385,
+        "draws": 3706
+      },
+      "diagnostic_rows": 225,
+      "legacy": null,
+      "calls": {
+        "path": 56,
+        "forecast_request": 106,
+        "segment": 106,
+        "forecast_miss": 37,
+        "legacy_forecast": 102,
+        "daily_ration": 119
+      }
+    },
+    {
+      "index": 64,
+      "action": "observe_turn",
+      "turn": 65,
+      "state": "5646c8a89140bd1defd8c0331263b51b7dedec0a6f5a6309d3139219390f3a61",
+      "rng": {
+        "state": 908687301,
+        "draws": 3765
+      },
+      "diagnostic_rows": 248,
+      "legacy": null,
+      "calls": {
+        "path": 157,
+        "forecast_request": 126,
+        "segment": 126,
+        "forecast_miss": 34,
+        "legacy_forecast": 88,
+        "daily_ration": 122
+      }
+    },
+    {
+      "index": 65,
+      "action": "observe_turn",
+      "turn": 66,
+      "state": "9349aa723b537de4b773e8985a8f3e4b32f64420d64715c4f0c7b226afb3cb4d",
+      "rng": {
+        "state": 1516503524,
+        "draws": 3847
+      },
+      "diagnostic_rows": 227,
+      "legacy": null,
+      "calls": {
+        "path": 79,
+        "forecast_request": 53,
+        "segment": 53,
+        "forecast_miss": 15,
+        "legacy_forecast": 104,
+        "daily_ration": 174
+      }
+    },
+    {
+      "index": 66,
+      "action": "observe_turn",
+      "turn": 67,
+      "state": "8175b75e6eb04149edd99e845760e09d74a49ae656203108ce85d7ae0f93e29c",
+      "rng": {
+        "state": 937566329,
+        "draws": 4055
+      },
+      "diagnostic_rows": 346,
+      "legacy": null,
+      "calls": {
+        "path": 197,
+        "forecast_request": 167,
+        "segment": 167,
+        "forecast_miss": 39,
+        "legacy_forecast": 64,
+        "daily_ration": 179
+      }
+    },
+    {
+      "index": 67,
+      "action": "observe_turn",
+      "turn": 68,
+      "state": "3941d467b9f856e70ad676bf7941d7f136efa509842bcdb25ec3567955343973",
+      "rng": {
+        "state": 265807729,
+        "draws": 4111
+      },
+      "diagnostic_rows": 353,
+      "legacy": null,
+      "calls": {
+        "path": 116,
+        "forecast_miss": 47,
+        "forecast_request": 148,
+        "segment": 148,
+        "legacy_forecast": 41,
+        "daily_ration": 205
+      }
+    },
+    {
+      "index": 68,
+      "action": "observe_turn",
+      "turn": 69,
+      "state": "14527517c872a8dabda2257a1698eb2b72f9d75ec4b5e67e15233825936ffc7f",
+      "rng": {
+        "state": 2497538262,
+        "draws": 4173
+      },
+      "diagnostic_rows": 401,
+      "legacy": null,
+      "calls": {
+        "path": 139,
+        "forecast_miss": 62,
+        "forecast_request": 183,
+        "segment": 184,
+        "legacy_forecast": 37,
+        "daily_ration": 218
+      }
+    },
+    {
+      "index": 69,
+      "action": "observe_turn",
+      "turn": 70,
+      "state": "2a51159df220799dbb1c304644ed8806f0e808e1bb8e2de2e7e9f9cfd9eb23fb",
+      "rng": {
+        "state": 677889945,
+        "draws": 4366
+      },
+      "diagnostic_rows": 391,
+      "legacy": null,
+      "calls": {
+        "path": 111,
+        "forecast_miss": 57,
+        "forecast_request": 145,
+        "segment": 145,
+        "legacy_forecast": 25,
+        "daily_ration": 246
+      }
+    },
+    {
+      "index": 70,
+      "action": "observe_turn",
+      "turn": 71,
+      "state": "27d383f5be2e7e853da043f933f6cb93952d32702b745bcb94a6f6f4fc496c94",
+      "rng": {
+        "state": 2446065879,
+        "draws": 4401
+      },
+      "diagnostic_rows": 398,
+      "legacy": null,
+      "calls": {
+        "path": 96,
+        "forecast_miss": 43,
+        "forecast_request": 155,
+        "segment": 155,
+        "legacy_forecast": 44,
+        "daily_ration": 243
+      }
+    },
+    {
+      "index": 71,
+      "action": "observe_turn",
+      "turn": 72,
+      "state": "4e00c036cf4e1b895bfe9a3d8c511aea33b472f7d432c6e811700a52819466fc",
+      "rng": {
+        "state": 2071400293,
+        "draws": 4487
+      },
+      "diagnostic_rows": 346,
+      "legacy": null,
+      "calls": {
+        "path": 90,
+        "forecast_miss": 34,
+        "forecast_request": 99,
+        "segment": 100,
+        "legacy_forecast": 66,
+        "daily_ration": 247
+      }
+    },
+    {
+      "index": 72,
+      "action": "observe_turn",
+      "turn": 73,
+      "state": "b3e7123b0d73d99e9a56a49bf46fe9d789d18f51f990608377d4c95bdc245075",
+      "rng": {
+        "state": 963004215,
+        "draws": 4526
+      },
+      "diagnostic_rows": 339,
+      "legacy": null,
+      "calls": {
+        "path": 105,
+        "forecast_miss": 19,
+        "forecast_request": 69,
+        "segment": 70,
+        "legacy_forecast": 60,
+        "daily_ration": 270
+      }
+    }
+  ],
+  "original_inputs": {
+    "opening.save.json.gz": {
+      "bytes": 55880,
+      "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+    },
+    "terminal.save.json.gz": {
+      "bytes": 152539,
+      "sha256": "28a43ead80ae940445249ead85ad353ea988f121fccfebcd100728114abfca4a"
+    },
+    "command-hashes.json": {
+      "bytes": 14496,
+      "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+    },
+    "identity.json": {
+      "bytes": 10619,
+      "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+    },
+    "execution.json": {
+      "bytes": 2969,
+      "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+    },
+    "events.jsonl.gz": {
+      "bytes": 3408625,
+      "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+    }
+  },
+  "opening": {
+    "action": "new",
+    "turn": 1,
+    "state": "7af7364c1263d21265a17745faf09eb9a0925a06198d7860f7d121ef0278dafd",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    }
+  },
+  "first_world": 1,
+  "first_rng": 4,
+  "complete": 72,
+  "original_events": 0,
+  "duration": 55.971345165977255,
+  "final": {
+    "command": 72,
+    "world": "b3e7123b0d73d99e9a56a49bf46fe9d789d18f51f990608377d4c95bdc245075",
+    "rng": {
+      "state": 963004215,
+      "draws": 4526
+    },
+    "saved": {
+      "normal": "9192c08c31ad8c19e3a4f5bd9bb3cbd4b37e846ca628f2d89dbc8c2376f837fe",
+      "compact": "555594655983a5ad6f3d18ef5dec5500d9abcc0050de89132dfb78ac39efa3a0"
+    }
+  },
+  "surviving_factions": [
+    "goguryeo",
+    "han_sui",
+    "liu_zhang",
+    "ma_teng",
+    "shi_xie",
+    "wei",
+    "wu",
+    "wu_ju"
+  ],
+  "files": {
+    "events.jsonl.gz": "f3931fb247f3ef85ae54863742545275da89a293d85f916154b76f5a1d78cb3a",
+    "rations.jsonl.gz": "318bce5193934324a32041ea932a695c95739f24a7ae1bd249ae82bb1f27380a",
+    "terminal.save.json.gz": "fc438f631e0fbc76b40fb3fc2d17ba816f8cb702e3b2021a8fb397ae65cf1772",
+    "opening.save.json.gz": "ca048ab5a21823afefe5c69db57c817e603250cd0ba327d136e4c9f5454dc750"
+  }
+}

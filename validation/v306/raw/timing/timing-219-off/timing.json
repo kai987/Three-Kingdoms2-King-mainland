@@ -1,0 +1,183 @@
+{
+  "protocol": {
+    "sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+    "blob": "1fb8247466a971c5850764b4cfbae123838d43cc",
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f"
+  },
+  "runtime": {
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+    "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+    "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "enabled": false,
+  "same_checkpoint": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b",
+  "rows": [
+    {
+      "index": 0,
+      "warmup": true,
+      "cpu": 1.6215260000000002,
+      "wall": 1.6324703749269247,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "save_bytes": 167769,
+      "counts": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      },
+      "rss_mib": 125.390625
+    },
+    {
+      "index": 1,
+      "warmup": false,
+      "cpu": 1.615749,
+      "wall": 1.663243083981797,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "save_bytes": 167769,
+      "counts": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      },
+      "rss_mib": 171.96875
+    },
+    {
+      "index": 2,
+      "warmup": false,
+      "cpu": 1.67129,
+      "wall": 1.6885532499291003,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "save_bytes": 167769,
+      "counts": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      },
+      "rss_mib": 197.6875
+    },
+    {
+      "index": 3,
+      "warmup": false,
+      "cpu": 1.6031309999999994,
+      "wall": 1.6087298330385238,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "save_bytes": 167769,
+      "counts": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      },
+      "rss_mib": 197.6875
+    },
+    {
+      "index": 4,
+      "warmup": false,
+      "cpu": 1.6373960000000007,
+      "wall": 1.6498159999027848,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "save_bytes": 167769,
+      "counts": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      },
+      "rss_mib": 197.6875
+    },
+    {
+      "index": 5,
+      "warmup": false,
+      "cpu": 1.638694000000001,
+      "wall": 1.6439348747953773,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "save_bytes": 167769,
+      "counts": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      },
+      "rss_mib": 197.6875
+    },
+    {
+      "index": 6,
+      "warmup": false,
+      "cpu": 1.6015510000000006,
+      "wall": 1.6058149170130491,
+      "receipt": {
+        "action": "observe_turn",
+        "turn": 53,
+        "state": "629c78d295e7fc7f948b184f482fa380749da6434916c3d4f2ee82507bb52851",
+        "rng": {
+          "state": 546987970,
+          "draws": 2627
+        }
+      },
+      "save_bytes": 167769,
+      "counts": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      },
+      "rss_mib": 197.6875
+    }
+  ]
+}

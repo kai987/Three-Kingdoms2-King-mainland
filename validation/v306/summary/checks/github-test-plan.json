@@ -1,0 +1,38 @@
+{
+  "affected_scenario_ids": [],
+  "base": null,
+  "changed_files": [],
+  "docs_only": false,
+  "full": true,
+  "groups": [
+    "boot",
+    "audio",
+    "map",
+    "scenarios",
+    "people",
+    "economy",
+    "logistics",
+    "battle",
+    "cloud",
+    "save",
+    "portraits",
+    "event-scenes"
+  ],
+  "head": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+  "mode": "full",
+  "native": true,
+  "publish": false,
+  "python_groups": [
+    "all"
+  ],
+  "reasons": [
+    "Fail closed: Missing trusted commit"
+  ],
+  "removed_scenario_ids": [],
+  "resupply": true,
+  "rules": true,
+  "scenario_ids": [],
+  "schema": "tk2-test-plan-v1",
+  "soak": true,
+  "web": true
+}

@@ -1,0 +1,5 @@
+formation,rule,unit,initial,refill,departure,first,arrival,due,paid,missing,losses,days,warehouse_before,warehouse_after,bag_after,credit_after
+190,off,190,226,139,420,440,448,163,139,24,12,9,45281,45142,0,0
+190,on,190,240,139,420,440,448,162,153,9,6,9,45322,45183,0,0
+219,off,219,1341,2777,510,517,528,2984,2777,207,199,12,18643,15866,0,0
+219,on,219,1355,2964,510,517,528,2986,2979,7,100,12,18441,15477,0,0

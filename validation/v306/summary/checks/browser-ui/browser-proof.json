@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "tool": "Playwright pinned by the repository, separate Browser plugin absent",
+  "build": {
+    "files": 5132,
+    "bytes": 648663218,
+    "commit": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+    "content_sha256": "379e6feb39ac26d8cdc53f512dca3e3b8bddea47e7c87bcb9eeb800c78da80fa"
+  },
+  "host": "localhost",
+  "profiles": [
+    {
+      "profile": "desktop-zh-Hant",
+      "text": "行軍備糧預測",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "defaultUnchecked": true,
+      "mode": 306,
+      "weather": 231,
+      "roundtripEqual": true,
+      "domReady": true,
+      "title": "三國·大陸戰役",
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "desktop-zh-Hant.png"
+    },
+    {
+      "profile": "mobile-ja",
+      "text": "行軍の携行糧予測",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "defaultUnchecked": true,
+      "mode": 306,
+      "weather": 231,
+      "roundtripEqual": true,
+      "domReady": true,
+      "title": "三国志・大陸戦役",
+      "consoleErrors": [],
+      "httpErrors": [],
+      "screenshot": "mobile-ja.png"
+    }
+  ]
+}

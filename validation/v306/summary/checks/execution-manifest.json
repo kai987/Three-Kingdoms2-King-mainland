@@ -1,0 +1,255 @@
+{
+  "baseline": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "baseline_trees": {
+    "source": "31edd483d4fb2e8c6e331d7af34081dd73a88f5b",
+    "game": "af043463c78b786b73b70c1281795df9df217106"
+  },
+  "original_refs": {
+    "v3056": "718ff369cd529984e3fde88a58462c6f5ba084e2",
+    "v3055": "eac6b5e4bfce284c33adc9bb59b4a72a8574c19b",
+    "v3054": "dc8e4f9bba38d550857a0f431e056b0c1d66c279",
+    "v3053": "0902c617af153064f42807541933fd8b7a1fdac8",
+    "historical_engine": "10a2d0cf31a813551c3a747d8026a63f4f07cac8"
+  },
+  "origin_main_at_start": "f1ac8436ddd9048a53caa92c88c5188bc06363a1",
+  "merge_base": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "development_frozen": "8b51709d5285bb6117d7b919d25a7051179012d5",
+  "actual_experiment": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+  "developer_final": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+  "ci_head": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+  "source_tree": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+  "game_tree": "8c720350460de34d75c921cdf8803f21210cb7c9",
+  "frozen_protocol_sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+  "derivation_scripts": {
+    "check_browser_opt_in.mjs": "94addcac9c293a6fff63b71141d6e3e9094feee3dcda51ffa100cb081a24904a",
+    "check_city_garrison_and_purity.py": "ba122a9c9392ab425844b327ab852372e4deb68e9e57cc2e4fc9ff901b4c56d3",
+    "check_compatibility.py": "fa02e87192db1c5a5520ff81eb9002789803bc96c055d432512cfef1850efb4d",
+    "collect_github_run.py": "f05cb1d2843e43364568ba34f3e56580730cf68c3a335ee10ab0d478d6dd4c8c",
+    "observer_receipts.py": "c92933079db959ca80961dcff283af4e669b3aed56ec51787d3854f436b9cdc8",
+    "package_ci_evidence.py": "55cd78c94905e18aadb083023fc64eeb50404d5e3c5be3bcd642cf7ffb2c113d",
+    "seal_archive.py": "0337a1490ba4805c34d12b75e57d7e4788ba52ca0e9c9bbd94aff10b5fe3b504",
+    "v306_run.py": "3aa41d8d69b66b062de7e83e8c933279a003a663ad33aab35edd626a43be9e58",
+    "verify_github.py": "acd6d59ba2e04afa754477f42355f5fd264a19a5627fa1239ab0c1a56c68e42c",
+    "verify_negative_cases.py": "4102a322242137a4539895c8240d63f0b997ff520db7f531edecb6de61226612",
+    "verify_performance.py": "4051bf7927ebad999a803e65c5a5c755be2c0c0ddfcfee343be4555f00ea77f8",
+    "verify_v306.py": "5656d780364b593754c9717bd24a4d797048a141924ca1f980e9ed4c627da05c"
+  },
+  "canonical_raw_cases": {
+    "190-off": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "d65736ff2b1002dd1f681649d78b26f35f8e5b03e46ebb46f2da5fa5b2282df9",
+        "rations.jsonl.gz": "1cb285494bd5cbdad50c680731ff4206ffdc31553956334957912b17e917953c",
+        "terminal.save.json.gz": "401af406f5e0a2aa7790611547d914dd4b92d2f97413487899a28c2a038de111",
+        "boundary-42.save.json.gz": "6b9767c75e40d20e50404e74eca8bfa338e916fe5a3f846c7f823aac2cad8a60"
+      },
+      "execution_sha256": "50d5d6ef982862928631617933ec99c0d6ca39f8c3e44ed6f08615788cce6628",
+      "city_purity_sha256": null
+    },
+    "190-on": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "2caf6cb228c3b4b3feafa0d343d70ae233ce26af39329c5a6a275287472bbe4e",
+        "rations.jsonl.gz": "3931037f179ad2cd59c02c754b2affd04a1a3c5e4d1eec131e6efcd44ac08f80",
+        "terminal.save.json.gz": "810e0e50e1a9242de21c239c7f786e3eb313cd681863ca942cf22f50193adc35",
+        "boundary-42.save.json.gz": "37722174d832d9adfee97504f2b3ab5c2d50a2361a8747abd23799ebdcf3cc8e"
+      },
+      "execution_sha256": "8c64adac23820c9baffb736930e7064c6cd586c2a1e0bfedda1cbda9f7fe0477",
+      "city_purity_sha256": null
+    },
+    "219-off": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "38576176f5832234b63e7c1a9a2d793f7730b47b76703e0ff6da011106f2482d",
+        "rations.jsonl.gz": "e40db4072214e2746240ec1b406157c14c61535731bee174a9cde255e7e06842",
+        "terminal.save.json.gz": "1fab2255c8f4aadeeba61baf4947d9758e5e23547de0730d8e2d881c47592a36",
+        "boundary-51.save.json.gz": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b"
+      },
+      "execution_sha256": "68197f7e3ac7046dd9def296bf31d9e7b58b32c2fd67a5d1c2520f42aa35753a",
+      "city_purity_sha256": null
+    },
+    "219-on": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "a46a7e15bf671c690b70a984a8faa85f862a6954144e884a254cd7027bbaa22d",
+        "rations.jsonl.gz": "9c7b95d21ba43bfca050de6c2b80caab52e760526cfcd8365e0281daf2ab6129",
+        "terminal.save.json.gz": "301865c54d2af79adcb06f7c5c64cd0d60e6e7df27e14af101ed79689cdea3ec",
+        "boundary-51.save.json.gz": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b"
+      },
+      "execution_sha256": "aea98fd322c91c644b53eeae0f3fef1ca88bfa2420e9df794c1f6f379f9f2ef3",
+      "city_purity_sha256": null
+    },
+    "N1-off": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "01d2f66f6033de27297b75f2201f686698a54f42dd79bdfcf57fad25f33e6fc8",
+        "rations.jsonl.gz": "745e398eb46812ff8e752bbee85930361d04e25c691bfd20e0cd30874c778588",
+        "terminal.save.json.gz": "52b779138b8a9c4bced8b83d4cb131aa7116275ae59dde80cad519ceef1ad779",
+        "opening.save.json.gz": "7ac3e1a8cd9e5e39819664782dc3ef8f83025e76908e35b55e9ef3fb5f87fb8c"
+      },
+      "execution_sha256": "1504603ac68c066159ad042d974a2a5790b350c7b21a82768cadbdcce1bc6f45",
+      "city_purity_sha256": "caad0046dc0fa282a3573708be95981b24f020c2832f86c3806031d6cc1668ad"
+    },
+    "N1-on": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "f3931fb247f3ef85ae54863742545275da89a293d85f916154b76f5a1d78cb3a",
+        "rations.jsonl.gz": "318bce5193934324a32041ea932a695c95739f24a7ae1bd249ae82bb1f27380a",
+        "terminal.save.json.gz": "fc438f631e0fbc76b40fb3fc2d17ba816f8cb702e3b2021a8fb397ae65cf1772",
+        "opening.save.json.gz": "ca048ab5a21823afefe5c69db57c817e603250cd0ba327d136e4c9f5454dc750"
+      },
+      "execution_sha256": "91a34a1bce7f074ea1cf5377b1875c77de9d7ccaac35ec35a3e53dc69a04b9ba",
+      "city_purity_sha256": "951da2311695b4c58fdafc0e7097d0a3736daf75ca390d10807290ef36e0b235"
+    },
+    "N2-off": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "a3f85106ba6e01b40e7f81a0da84a890655055243cab6a993a98fa2b4f256c58",
+        "rations.jsonl.gz": "dd36a57bdfaf602a53fb5cbed273c0cc20271297240b378b361524d4809738ff",
+        "terminal.save.json.gz": "d5ea60456d6a944a94438dff3c7b0688874e3d54fb97e4d6980642f94bf4ee34",
+        "opening.save.json.gz": "00f4eb6ffdc7ab5f79a5fa482264973979414fdd479606b812db4c33ad389f2c"
+      },
+      "execution_sha256": "0c787f519c6b85f6d53c5053d76f727af61a629e104c4c50e91a7b5adde5a5ed",
+      "city_purity_sha256": "0ae7546365c63db0d11fb3712175319c35ac22f698c7551b6a44fbbe2a261d8d"
+    },
+    "N2-on": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "cdae6182facd3c199ecad2c8a0381bf211a03dd83d285576f8727c9490a1db48",
+        "rations.jsonl.gz": "dbe917e307205fcca3059b8161cc86baf7562ab1627384bf75787a7a734d3433",
+        "terminal.save.json.gz": "e426eb0d8fe5b58ed35f95438e9c03fe814bebcf92ad178cf09690f495f2dddb",
+        "opening.save.json.gz": "c066a52ffb50e3a3dbce744a9301ba04e523e20b30c71fb51057e86e2534b07c"
+      },
+      "execution_sha256": "20dfbec99b545b8ed389707bd1843a1bf4bb5754ac1dfba6c75d480d741a3275",
+      "city_purity_sha256": "12e11f3f3a7e88ea60d9bd8b6b5dd22d3aedd42a6afc20e3f93f058fac5ca012"
+    },
+    "N3-off": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "f8da9cdbe9d5bfec80fa71d327892b44b3bfa0dd484cabbcf3c0bd563ebfdf9c",
+        "rations.jsonl.gz": "97c9e29fe7e7e93002131b0b9c8a598ad1fe3c67fe7802d4260a7914ff29045c",
+        "terminal.save.json.gz": "1ed80e089a523ce012929933620bb20f558e5e2acb138130596196f97ab3e1e7",
+        "opening.save.json.gz": "492b75562befaa04055c011e37ab68be208f160b18f4c1e0a88ece2609ab7c98"
+      },
+      "execution_sha256": "a1f3ba9f3b22b23f5d16e3a49323b0da720c8743c1ed554ecce2479b459ca17a",
+      "city_purity_sha256": "5bd903fa33b8ef7a96039e7bd4db15514936a3208c06f890704b942b250caeb8"
+    },
+    "N3-on": {
+      "identity": {
+        "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+        "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+        "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+        "python": "3.13.16",
+        "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+        "machine": "arm64",
+        "backend": "rust",
+        "hash_seed": "0",
+        "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+      },
+      "files": {
+        "events.jsonl.gz": "d8773b5bee1b933b02e1a097d462d13f04377031944c54757b0e51aa9838fbd9",
+        "rations.jsonl.gz": "83784e18856aab6b3f49a81c7b92d73830d8ae5eb195e85bcb7bdad416f8ac13",
+        "terminal.save.json.gz": "6519a3727e68ae5899d8bfeba1c342a6f98fb33b0874ac2716edf08ca60da956",
+        "opening.save.json.gz": "018d462819c22fe7b8f9d01bc572424ae509a596e3716a5532f518019aa53a7b"
+      },
+      "execution_sha256": "c3d029421783d09e1ef69b9a4dccb29a97c0fc24f63cba071c8f3d36c8770e6d",
+      "city_purity_sha256": "d37f0acc9f8baf02c1b69385104ec9cb17de9e743ef5db73442834fafade59ca"
+    }
+  },
+  "observed_evidence": {
+    "meal_rows": 62519,
+    "resource_postings": 315827,
+    "raw_command_windows": 446,
+    "committed_prefix_reconstructions": 186
+  }
+}

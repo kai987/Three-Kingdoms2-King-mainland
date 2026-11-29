@@ -1,0 +1,213 @@
+{
+  "status": "passed",
+  "scenario": "208-10",
+  "fixture": {
+    "source": "wuchang",
+    "target": "qichun",
+    "officers": [
+      302
+    ],
+    "route_mode": "river"
+  },
+  "catalog_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+  "observed": {
+    "python": {
+      "no_weather": {
+        "modes": [
+          "plain",
+          "embark",
+          "river_downstream",
+          "plain"
+        ],
+        "debit": 180,
+        "states": [
+          [
+            "b8babe1f81746aed34b7c038185b38fcab01c5c1f352ee55fba6b47140db4408",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "94984f5abfde84783ceb74137d25f2aaaf2793dbcda8bffd5796112fa025df55",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "a4c24b12997ed52e662676d3cfdcbfbd02bdda79548aeedadd25c925ac1a09df",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "c8c930424eb67c2a066691fa8798503d95ed7922bae403f3d135e83d83c4a4df",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ],
+          [
+            "76ae9dd91b840d5cd31cedb863fbf9a9453d7bfeb58cdd8a3aa1f150c1d66157",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ]
+        ],
+        "phase": "city",
+        "weather_forecast_calls": 0
+      },
+      "mixed": {
+        "modes": [
+          "plain",
+          "embark",
+          "river_downstream",
+          "plain"
+        ],
+        "debit": 180,
+        "states": [
+          [
+            "8846d224372fd925927772aff690819ad08ca1a47326c42b29ba471438c03a53",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "6a3a5aa024620ff27ea3838381449484035fc117ab93badb8623f713f0a25b96",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "fed06ebadbe142384eed8fd4efd98ab1761f1e0aeef00a0e311a3a0c151466b8",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "bee526ce7ae62e59ba2b339b71d613dfc9265f3fa1e4be612ec53ed78fa1ca74",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ],
+          [
+            "81f1d068bae13430c1025111fc9015bcf819291c2b6fa73ac109f8d40f760aad",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ]
+        ],
+        "phase": "city",
+        "weather_forecast_calls": 350
+      },
+      "bounded_weight": 445000
+    },
+    "rust": {
+      "no_weather": {
+        "modes": [
+          "plain",
+          "embark",
+          "river_downstream",
+          "plain"
+        ],
+        "debit": 180,
+        "states": [
+          [
+            "b8babe1f81746aed34b7c038185b38fcab01c5c1f352ee55fba6b47140db4408",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "94984f5abfde84783ceb74137d25f2aaaf2793dbcda8bffd5796112fa025df55",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "a4c24b12997ed52e662676d3cfdcbfbd02bdda79548aeedadd25c925ac1a09df",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "c8c930424eb67c2a066691fa8798503d95ed7922bae403f3d135e83d83c4a4df",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ],
+          [
+            "76ae9dd91b840d5cd31cedb863fbf9a9453d7bfeb58cdd8a3aa1f150c1d66157",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ]
+        ],
+        "phase": "city",
+        "weather_forecast_calls": 0
+      },
+      "mixed": {
+        "modes": [
+          "plain",
+          "embark",
+          "river_downstream",
+          "plain"
+        ],
+        "debit": 180,
+        "states": [
+          [
+            "8846d224372fd925927772aff690819ad08ca1a47326c42b29ba471438c03a53",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "6a3a5aa024620ff27ea3838381449484035fc117ab93badb8623f713f0a25b96",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "fed06ebadbe142384eed8fd4efd98ab1761f1e0aeef00a0e311a3a0c151466b8",
+            {
+              "state": 2026,
+              "draws": 0
+            }
+          ],
+          [
+            "bee526ce7ae62e59ba2b339b71d613dfc9265f3fa1e4be612ec53ed78fa1ca74",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ],
+          [
+            "81f1d068bae13430c1025111fc9015bcf819291c2b6fa73ac109f8d40f760aad",
+            {
+              "state": 2009483652,
+              "draws": 10
+            }
+          ]
+        ],
+        "phase": "city",
+        "weather_forecast_calls": 350
+      },
+      "bounded_weight": 445000
+    }
+  }
+}

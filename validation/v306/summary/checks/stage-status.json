@@ -1,0 +1,73 @@
+{
+  "implementation": "passed",
+  "technical": "passed",
+  "mechanism_correctness": "passed",
+  "local_effect": "passed",
+  "paired_natural_trial": "failed",
+  "natural_execution": "complete",
+  "prototype_admission": "rejected",
+  "default_enabled": false,
+  "full_economy_admission": "not_evaluated_in_this_round",
+  "source_branch": "codex/army-ration-budget-v306",
+  "source_head": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+  "archive_branch": "codex/army-ration-budget-v306-validation-archives",
+  "publish": false,
+  "local_complete": 4,
+  "natural_complete": 6,
+  "natural_turns": 432,
+  "observer_purity_turns": 432,
+  "ci": {
+    "run": 46284522129,
+    "attempt": 1,
+    "verified_commit": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46284522129",
+    "jobs": {
+      "success": 33,
+      "skipped": 2
+    }
+  },
+  "negative_cases": 4,
+  "production_cost": "passed",
+  "preexisting_p2_status": "historical_closure_reused",
+  "technical_false_starts": [
+    {
+      "case": "pre-freeze",
+      "issue": "test fixtures uncovered an extension allowlist entry and weather-stage opt-in detection",
+      "resolution": "fixed implementation before candidate freeze"
+    },
+    {
+      "case": "initial daily probe",
+      "issue": "actual daily ration frames not captured under the Recorder wrapper",
+      "resolution": "observer-only repair and trusted-start replays",
+      "source": "raw/attempts/initial-ration-probe"
+    },
+    {
+      "case": "initial separate city replay",
+      "issue": "standalone source import path",
+      "resolution": "explicit developer path"
+    },
+    {
+      "case": "supplemental mixed-route fixture",
+      "issue": "requested further fixture turns entered an unrelated battle",
+      "resolution": "asserted the real transfer and bounded next normal commands"
+    },
+    {
+      "case": "GitHub 46283836226",
+      "issue": "superseded early candidate",
+      "resolution": "follow-up verification"
+    },
+    {
+      "case": "GitHub 46284022442",
+      "issue": "generated ruler audit Japanese digest stale",
+      "resolution": "regenerated derived audit JSON after locale change and ran complete CI on final SHA"
+    }
+  ],
+  "not_run": [
+    "other candidate variants",
+    "45-arm historical matrix",
+    "five-year expansion",
+    "twenty-year expansion",
+    "2047/2048 long-term holdouts",
+    "production deployment"
+  ]
+}

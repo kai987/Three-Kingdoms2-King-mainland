@@ -1,0 +1,22 @@
+[
+  {
+    "case": "forged_credit",
+    "result": "rejected",
+    "reason": "((52, 511, 'march', 215), 'raw bag and credit')"
+  },
+  {
+    "case": "false_ration_coverage",
+    "result": "rejected",
+    "reason": "((52, 511, 'march', 215), 'legacy meal linkage')"
+  },
+  {
+    "case": "warehouse_credit_without_payment",
+    "result": "rejected",
+    "reason": "('liaodong', 520, 'city meal')"
+  },
+  {
+    "case": "future_weather_claim",
+    "result": "rejected",
+    "reason": "((52, 511, 'march', 215), 'budget scope/date')"
+  }
+]

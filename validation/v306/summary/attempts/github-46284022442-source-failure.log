@@ -1,0 +1,4 @@
+2026-11-29T16:29:11.5055405Z Traceback (most recent call last):
+2026-11-29T16:29:11.5070051Z             'Ruler affiliation report is stale: ' + str(path))
+2026-11-29T16:29:11.5073094Z ValueError: Ruler affiliation report is stale: /home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/docs/ruler-affiliation-audit-20261027.json
+2026-11-29T16:29:11.5248376Z ##[error]Process completed with exit code 1.

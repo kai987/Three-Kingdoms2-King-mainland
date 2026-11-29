@@ -1,0 +1,3287 @@
+{
+  "status": "complete",
+  "case": {
+    "scenario": "208-10",
+    "seed": 2026,
+    "strategy": 211,
+    "arm": "B1",
+    "id": "N1",
+    "family": "natural",
+    "start": 0,
+    "end": 72
+  },
+  "enabled": false,
+  "protocol": {
+    "sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+    "blob": "1fb8247466a971c5850764b4cfbae123838d43cc",
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f"
+  },
+  "runtime": {
+    "commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+    "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+    "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "run_hours_limit": {
+    "local_per_arm": 1,
+    "natural_per_arm": 2,
+    "performance": 1
+  },
+  "prefix": {},
+  "commands": [
+    {
+      "index": 1,
+      "action": "observe_turn",
+      "turn": 2,
+      "state": "3d4f3c3c5c849d615c01d16fc7a33ed59f46081e091fd358887675e201a10148",
+      "rng": {
+        "state": 2009483652,
+        "draws": 10
+      },
+      "diagnostic_rows": 214,
+      "legacy": {
+        "sha256": "65270486df575a119b8c15fa8c017052fdcb63fd5bdf8dc9ffdcb19d242ff2dc",
+        "events": 1173,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 590,
+          "book_spend": 118,
+          "road_march_transition": 22,
+          "ai_sortie": 3,
+          "convoy_event": 5,
+          "convoy_departure": 3,
+          "unit_meal_settled": 214,
+          "convoy_grain_daily": 30,
+          "convoy_weather_cargo": 10,
+          "cargo_posting": 13,
+          "military_request_opened": 11,
+          "military_receipt": 11,
+          "military_request_closed": 11,
+          "city_meal_settled": 127,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 400,
+        "segment": 87,
+        "legacy_forecast": 7,
+        "daily_ration": 214
+      }
+    },
+    {
+      "index": 2,
+      "action": "observe_turn",
+      "turn": 3,
+      "state": "466fd2da0346b6850e1d4904cf6f27182e4a8db295b363d68e0fb6878b1ea113",
+      "rng": {
+        "state": 2690274249,
+        "draws": 26
+      },
+      "diagnostic_rows": 218,
+      "legacy": {
+        "sha256": "3ddf2106d722d09db6ed00cdc70af9a691a53323adc1d946d798aea5c60669ca",
+        "events": 1172,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 119,
+          "warehouse_posting": 593,
+          "road_march_transition": 16,
+          "ai_sortie": 3,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 218,
+          "military_request_opened": 11,
+          "military_receipt": 11,
+          "military_request_closed": 11,
+          "convoy_grain_daily": 30,
+          "convoy_weather_cargo": 10,
+          "cargo_posting": 10,
+          "city_meal_settled": 127,
+          "convoy_terminal": 1,
+          "convoy_event": 1,
+          "road_battle_route_settled": 3,
+          "battle_settled": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 57,
+        "segment": 11,
+        "legacy_forecast": 20,
+        "daily_ration": 218
+      }
+    },
+    {
+      "index": 3,
+      "action": "observe_turn",
+      "turn": 4,
+      "state": "730bdd267baf876e35d943e437435b6162f25012b755a3643606e61e316e3316",
+      "rng": {
+        "state": 4242609871,
+        "draws": 102
+      },
+      "diagnostic_rows": 136,
+      "legacy": {
+        "sha256": "a975759d4669eab22514e2f540e961fa4c25856e59cd9678541c067b28c48e20",
+        "events": 1898,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 1273,
+          "book_spend": 120,
+          "road_march_transition": 18,
+          "ai_sortie": 3,
+          "army_demand_observed": 5,
+          "unit_meal_settled": 136,
+          "military_request_opened": 9,
+          "military_receipt": 9,
+          "military_request_closed": 9,
+          "convoy_grain_daily": 20,
+          "convoy_weather_cargo": 10,
+          "cargo_posting": 13,
+          "agricultural_income": 128,
+          "city_meal_settled": 128,
+          "convoy_event": 2,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 5,
+          "battle_settled": 5,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 162,
+        "segment": 34,
+        "legacy_forecast": 27,
+        "daily_ration": 136
+      }
+    },
+    {
+      "index": 4,
+      "action": "observe_turn",
+      "turn": 5,
+      "state": "c480c1f94d56a6411df4b98b4d8a3d3994a2ea819ce86e0e58c6ab10cec0fb94",
+      "rng": {
+        "state": 921006617,
+        "draws": 171
+      },
+      "diagnostic_rows": 165,
+      "legacy": {
+        "sha256": "09abab43f36ffca8f44c87f00fb08896f7bd2fc19eff01d54b616530067a14a8",
+        "events": 1155,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 115,
+          "warehouse_posting": 608,
+          "road_march_transition": 22,
+          "ai_sortie": 3,
+          "convoy_event": 2,
+          "convoy_departure": 1,
+          "unit_meal_settled": 165,
+          "convoy_grain_daily": 30,
+          "convoy_weather_cargo": 16,
+          "cargo_posting": 18,
+          "military_request_opened": 11,
+          "military_receipt": 11,
+          "military_request_closed": 11,
+          "military_request_updated": 1,
+          "city_meal_settled": 129,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 4,
+          "battle_settled": 4,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 257,
+        "segment": 58,
+        "legacy_forecast": 7,
+        "daily_ration": 165
+      }
+    },
+    {
+      "index": 5,
+      "action": "observe_turn",
+      "turn": 6,
+      "state": "aa6d7b1cbf738a60c2f3a47cb98acf9037ff2eb716d99c472a03d81aad8dcf50",
+      "rng": {
+        "state": 1523644072,
+        "draws": 180
+      },
+      "diagnostic_rows": 225,
+      "legacy": {
+        "sha256": "b01fcced57ba16bddb057c642cafd4bfa0593441545ea49863463b665293b9a0",
+        "events": 1204,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 589,
+          "book_spend": 105,
+          "road_march_transition": 20,
+          "convoy_event": 2,
+          "convoy_departure": 2,
+          "ai_sortie": 3,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 225,
+          "military_request_opened": 11,
+          "military_receipt": 10,
+          "military_request_closed": 10,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "city_meal_settled": 130,
+          "road_safety_decision": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 329,
+        "segment": 79,
+        "legacy_forecast": 16,
+        "daily_ration": 225
+      }
+    },
+    {
+      "index": 6,
+      "action": "observe_turn",
+      "turn": 7,
+      "state": "739bf359c3efa17ed3f7c24b934e3d7e84c8cfab8d1a6ce0d89063319f9dde47",
+      "rng": {
+        "state": 2462893402,
+        "draws": 254
+      },
+      "diagnostic_rows": 174,
+      "legacy": {
+        "sha256": "389dc13616c022e0bd897f42b83639fab1073d62e2220450a3f1aa41aaf2c758",
+        "events": 1953,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "warehouse_posting": 1270,
+          "road_march_transition": 10,
+          "ai_sortie": 2,
+          "unit_meal_settled": 174,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "military_request_opened": 9,
+          "military_receipt": 9,
+          "military_request_closed": 10,
+          "agricultural_income": 130,
+          "city_meal_settled": 130,
+          "road_safety_decision": 1,
+          "convoy_terminal": 1,
+          "convoy_event": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 235,
+        "segment": 68,
+        "legacy_forecast": 10,
+        "daily_ration": 174
+      }
+    },
+    {
+      "index": 7,
+      "action": "observe_turn",
+      "turn": 8,
+      "state": "1ea21db4ad22fdd9107e55b0bf26199f61a42c20f30b99ef39e0685289875058",
+      "rng": {
+        "state": 565354289,
+        "draws": 382
+      },
+      "diagnostic_rows": 174,
+      "legacy": {
+        "sha256": "73a32058e02b91ee15fa57db42403f52be3e5db68c39d750bcf61e1e1d522c95",
+        "events": 1167,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 112,
+          "warehouse_posting": 602,
+          "road_march_transition": 9,
+          "ai_sortie": 3,
+          "unit_meal_settled": 174,
+          "convoy_grain_daily": 40,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "military_request_opened": 15,
+          "military_receipt": 15,
+          "military_request_closed": 15,
+          "city_meal_settled": 130,
+          "road_safety_decision": 1,
+          "road_battle_route_settled": 4,
+          "battle_settled": 4,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 187,
+        "segment": 39,
+        "legacy_forecast": 10,
+        "daily_ration": 174
+      }
+    },
+    {
+      "index": 8,
+      "action": "observe_turn",
+      "turn": 9,
+      "state": "1ea78a1bad43db2a3236b4dfbc8ba5feda149494197da4fc62fb05c55e5824c1",
+      "rng": {
+        "state": 2107776406,
+        "draws": 491
+      },
+      "diagnostic_rows": 158,
+      "legacy": {
+        "sha256": "de531d49c18db1e66b327340457adfb88e691e442758e7cbf97bd564000a06c6",
+        "events": 1082,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 548,
+          "book_spend": 101,
+          "road_march_transition": 9,
+          "ai_sortie": 2,
+          "unit_meal_settled": 158,
+          "convoy_grain_daily": 40,
+          "convoy_weather_cargo": 19,
+          "cargo_posting": 24,
+          "military_request_opened": 12,
+          "military_receipt": 12,
+          "military_request_closed": 12,
+          "city_meal_settled": 131,
+          "road_safety_decision": 1,
+          "convoy_reroute": 2,
+          "convoy_event": 3,
+          "convoy_delivery": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 194,
+        "segment": 57,
+        "legacy_forecast": 12,
+        "daily_ration": 158
+      }
+    },
+    {
+      "index": 9,
+      "action": "observe_turn",
+      "turn": 10,
+      "state": "f232c00a0798fd51e46b274a49c963882a9be6773c3f46f217116490a89751b1",
+      "rng": {
+        "state": 1772275874,
+        "draws": 495
+      },
+      "diagnostic_rows": 129,
+      "legacy": {
+        "sha256": "e3e9e2d496a9570527aa5dc970f12ae0e1d564ba91e7ad66d8c886b3f43b188e",
+        "events": 1828,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 102,
+          "warehouse_posting": 1219,
+          "convoy_event": 1,
+          "convoy_departure": 1,
+          "road_march_transition": 13,
+          "ai_sortie": 2,
+          "army_demand_observed": 3,
+          "unit_meal_settled": 129,
+          "military_request_opened": 6,
+          "military_receipt": 6,
+          "military_request_closed": 6,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 10,
+          "cargo_posting": 10,
+          "agricultural_income": 131,
+          "city_meal_settled": 131,
+          "road_safety_decision": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 142,
+        "segment": 38,
+        "legacy_forecast": 15,
+        "daily_ration": 129
+      }
+    },
+    {
+      "index": 10,
+      "action": "observe_turn",
+      "turn": 11,
+      "state": "b7d779cfd1046ad56787418722a7e2345460cd4a9cba4103e08ced0610fbb32d",
+      "rng": {
+        "state": 2171777289,
+        "draws": 535
+      },
+      "diagnostic_rows": 121,
+      "legacy": {
+        "sha256": "84292474de6223cb5e524148d6534e76b9e022bc336a57f48c7f42f694950ddc",
+        "events": 1050,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 106,
+          "warehouse_posting": 593,
+          "road_march_transition": 6,
+          "ai_sortie": 3,
+          "army_demand_observed": 3,
+          "unit_meal_settled": 121,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 9,
+          "cargo_posting": 13,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "city_meal_settled": 133,
+          "road_safety_decision": 1,
+          "convoy_event": 2,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 111,
+        "segment": 26,
+        "legacy_forecast": 28,
+        "daily_ration": 121
+      }
+    },
+    {
+      "index": 11,
+      "action": "observe_turn",
+      "turn": 12,
+      "state": "13388face8b1d04a149a342f528390b486c71930507f2ae48bacce045ecf8c57",
+      "rng": {
+        "state": 3265309948,
+        "draws": 567
+      },
+      "diagnostic_rows": 106,
+      "legacy": {
+        "sha256": "6800f1db91242c924e6f336d96e4caecabcbf7373910dd7d59b373ff587048d0",
+        "events": 949,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 520,
+          "book_spend": 109,
+          "road_march_transition": 9,
+          "ai_sortie": 1,
+          "unit_meal_settled": 106,
+          "cargo_posting": 10,
+          "convoy_grain_daily": 50,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "city_meal_settled": 133,
+          "road_safety_decision": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 90,
+        "segment": 21,
+        "legacy_forecast": 1,
+        "daily_ration": 106
+      }
+    },
+    {
+      "index": 12,
+      "action": "observe_turn",
+      "turn": 13,
+      "state": "a34dc4f70de77d0b0c574975f3c757d91fe5dc5ee03963ad8fcce51a384db4b5",
+      "rng": {
+        "state": 791627278,
+        "draws": 584
+      },
+      "diagnostic_rows": 119,
+      "legacy": {
+        "sha256": "bad6cc9992a8bdfdbc56c7c965726d43d2855685d4fef5f02fbe089e3c6ffcee",
+        "events": 1782,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 105,
+          "warehouse_posting": 1212,
+          "road_march_transition": 5,
+          "ai_sortie": 2,
+          "unit_meal_settled": 119,
+          "cargo_posting": 11,
+          "convoy_grain_daily": 50,
+          "agricultural_income": 133,
+          "city_meal_settled": 133,
+          "convoy_reroute": 1,
+          "road_evacuation": 1,
+          "road_safety_decision": 1,
+          "convoy_terminal": 2,
+          "convoy_event": 2,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 209,
+        "segment": 49,
+        "daily_ration": 119,
+        "legacy_forecast": 1
+      }
+    },
+    {
+      "index": 13,
+      "action": "observe_turn",
+      "turn": 14,
+      "state": "a596728b09ef894ef4cf7bb1068f1a2a9c0614527b7cb1214945fc73e4c521fd",
+      "rng": {
+        "state": 4105581580,
+        "draws": 606
+      },
+      "diagnostic_rows": 95,
+      "legacy": {
+        "sha256": "4deed448b1c854888573e11c17c41a797ea8f3fdc7777966956c1a4b21163ef0",
+        "events": 975,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 103,
+          "warehouse_posting": 580,
+          "road_march_transition": 7,
+          "ai_sortie": 2,
+          "unit_meal_settled": 95,
+          "convoy_weather_cargo": 10,
+          "cargo_posting": 10,
+          "convoy_grain_daily": 30,
+          "city_meal_settled": 133,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 131,
+        "segment": 26,
+        "daily_ration": 95
+      }
+    },
+    {
+      "index": 14,
+      "action": "observe_turn",
+      "turn": 15,
+      "state": "a07bfd2ef1a5b3431a8e885cf048bf93973182bb4b71eb92acd6e52522d926f7",
+      "rng": {
+        "state": 1515099868,
+        "draws": 634
+      },
+      "diagnostic_rows": 96,
+      "legacy": {
+        "sha256": "cbad2c24b0fa4caaf54a68508ae3cdbd6b487e526d47f3fa0375448584ac5aa3",
+        "events": 887,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 103,
+          "warehouse_posting": 466,
+          "convoy_event": 4,
+          "convoy_departure": 1,
+          "road_march_transition": 3,
+          "ai_sortie": 1,
+          "army_demand_observed": 3,
+          "unit_meal_settled": 96,
+          "convoy_weather_cargo": 13,
+          "cargo_posting": 16,
+          "convoy_grain_daily": 40,
+          "city_meal_settled": 133,
+          "convoy_terminal": 1,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 124,
+        "segment": 26,
+        "legacy_forecast": 12,
+        "daily_ration": 96
+      }
+    },
+    {
+      "index": 15,
+      "action": "observe_turn",
+      "turn": 16,
+      "state": "936f3ef295879bc90a51840ad3e82aa123ff026d5faaffb444bcdce87b6e1a60",
+      "rng": {
+        "state": 973581225,
+        "draws": 664
+      },
+      "diagnostic_rows": 105,
+      "legacy": {
+        "sha256": "d7ac24b06acab2d76100f6648dbd4689043da88687132d138804d381f53b8000",
+        "events": 1743,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 104,
+          "warehouse_posting": 1195,
+          "road_march_transition": 9,
+          "ai_sortie": 2,
+          "army_demand_observed": 3,
+          "unit_meal_settled": 105,
+          "convoy_grain_daily": 30,
+          "convoy_weather_cargo": 10,
+          "cargo_posting": 10,
+          "agricultural_income": 133,
+          "city_meal_settled": 133,
+          "road_battle_route_settled": 3,
+          "battle_settled": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 137,
+        "segment": 29,
+        "legacy_forecast": 7,
+        "daily_ration": 105
+      }
+    },
+    {
+      "index": 16,
+      "action": "observe_turn",
+      "turn": 17,
+      "state": "d690663effc3d0f0cdb8ace967cee26d631fa41c1a4893410020eb5908fd78b5",
+      "rng": {
+        "state": 223554252,
+        "draws": 693
+      },
+      "diagnostic_rows": 151,
+      "legacy": {
+        "sha256": "ccde5d9538ad2733e23be71217cc3c02d754bd707e7b583ce39556d4164d0351",
+        "events": 1105,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 100,
+          "warehouse_posting": 585,
+          "convoy_event": 3,
+          "convoy_departure": 1,
+          "road_march_transition": 18,
+          "ai_sortie": 3,
+          "army_demand_observed": 3,
+          "unit_meal_settled": 151,
+          "military_request_opened": 10,
+          "military_receipt": 10,
+          "military_request_closed": 10,
+          "convoy_grain_daily": 40,
+          "convoy_weather_cargo": 13,
+          "cargo_posting": 16,
+          "city_meal_settled": 133,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 72,
+        "segment": 15,
+        "legacy_forecast": 7,
+        "daily_ration": 151
+      }
+    },
+    {
+      "index": 17,
+      "action": "observe_turn",
+      "turn": 18,
+      "state": "834355e5a0e32c1fb08efcca218767a50e775d756f7962156b6e184e3d87dce0",
+      "rng": {
+        "state": 2631290559,
+        "draws": 714
+      },
+      "diagnostic_rows": 128,
+      "legacy": {
+        "sha256": "4a6ee30e904d2f0317816d4e9a6fe49bc23081a9fabeb32c38f7116285b2601a",
+        "events": 877,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 100,
+          "warehouse_posting": 446,
+          "road_march_transition": 4,
+          "unit_meal_settled": 128,
+          "convoy_grain_daily": 40,
+          "convoy_weather_cargo": 10,
+          "cargo_posting": 10,
+          "military_request_opened": 1,
+          "city_meal_settled": 133,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 21,
+        "segment": 4,
+        "legacy_forecast": 6,
+        "daily_ration": 128
+      }
+    },
+    {
+      "index": 18,
+      "action": "observe_turn",
+      "turn": 19,
+      "state": "020e8c15627c2a84b9f8c94d15a4ccb6ad3fad8459531bb5c4be97aca99a1d1c",
+      "rng": {
+        "state": 65411831,
+        "draws": 753
+      },
+      "diagnostic_rows": 154,
+      "legacy": {
+        "sha256": "503dd7000624720129dec7382ad2b46e88ad90dd5aa257c03a09e389e592c2ca",
+        "events": 1857,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 105,
+          "warehouse_posting": 1178,
+          "road_march_transition": 6,
+          "ai_sortie": 3,
+          "convoy_source_offer": 11,
+          "convoy_event": 1,
+          "convoy_departure": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 154,
+          "military_request_updated": 2,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "military_request_opened": 10,
+          "military_receipt": 11,
+          "military_request_closed": 11,
+          "agricultural_income": 134,
+          "city_meal_settled": 134,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 69,
+        "segment": 14,
+        "legacy_forecast": 24,
+        "daily_ration": 154
+      }
+    },
+    {
+      "index": 19,
+      "action": "observe_turn",
+      "turn": 20,
+      "state": "83f8eef400628def7ab82ad06d41bba36faa496867533cdb716a7fc77501f2f3",
+      "rng": {
+        "state": 2741059123,
+        "draws": 767
+      },
+      "diagnostic_rows": 143,
+      "legacy": {
+        "sha256": "f810eb660e367698bff755b4ea0e1e14f6eae92c1e0b6af0db58f1f0484eda4f",
+        "events": 1113,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 104,
+          "warehouse_posting": 587,
+          "road_march_transition": 6,
+          "ai_sortie": 2,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 143,
+          "military_request_opened": 12,
+          "military_receipt": 12,
+          "military_request_closed": 12,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 16,
+          "cargo_posting": 19,
+          "city_meal_settled": 134,
+          "convoy_terminal": 2,
+          "convoy_event": 4,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 73,
+        "segment": 19,
+        "legacy_forecast": 19,
+        "daily_ration": 143
+      }
+    },
+    {
+      "index": 20,
+      "action": "observe_turn",
+      "turn": 21,
+      "state": "a55a5e3a4c860fe4112967b0846463c740ef13885a8899e6e69b797603520bc9",
+      "rng": {
+        "state": 2986406970,
+        "draws": 795
+      },
+      "diagnostic_rows": 130,
+      "legacy": {
+        "sha256": "f8d112fce490c8ab472b63a7760b6da6313b8dc3d1cf03dc011766716bb5447e",
+        "events": 949,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 104,
+          "warehouse_posting": 447,
+          "convoy_source_offer": 11,
+          "convoy_event": 3,
+          "convoy_departure": 1,
+          "road_march_transition": 5,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 130,
+          "military_request_opened": 7,
+          "military_receipt": 7,
+          "military_request_closed": 7,
+          "convoy_grain_daily": 40,
+          "convoy_weather_cargo": 19,
+          "cargo_posting": 22,
+          "city_meal_settled": 135,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 73,
+        "segment": 18,
+        "legacy_forecast": 21,
+        "daily_ration": 130
+      }
+    },
+    {
+      "index": 21,
+      "action": "observe_turn",
+      "turn": 22,
+      "state": "c48168484e709f976fc18154534afb93106a96f05837ac9a6884eb20891fb37f",
+      "rng": {
+        "state": 3797762377,
+        "draws": 1026
+      },
+      "diagnostic_rows": 112,
+      "legacy": {
+        "sha256": "2155aa3a48cadcf87150e380651a6a017238231e2f69cf0572e77c225141ae2e",
+        "events": 1938,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 114,
+          "convoy_source_offer": 25,
+          "warehouse_posting": 1275,
+          "convoy_event": 2,
+          "convoy_departure": 1,
+          "road_march_transition": 18,
+          "ai_sortie": 3,
+          "unit_meal_settled": 112,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "military_request_opened": 4,
+          "military_receipt": 4,
+          "military_request_closed": 4,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "road_battle_route_settled": 5,
+          "battle_settled": 5,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 125,
+        "segment": 31,
+        "legacy_forecast": 30,
+        "daily_ration": 112
+      }
+    },
+    {
+      "index": 22,
+      "action": "observe_turn",
+      "turn": 23,
+      "state": "9006fea14493ae44a93833e4ee77ef322f7af09054939d764b0fe9651bed8017",
+      "rng": {
+        "state": 3404216917,
+        "draws": 1047
+      },
+      "diagnostic_rows": 114,
+      "legacy": {
+        "sha256": "d8bdb5cf0f7c2fa904bf0e778851eac6358e8c6ba02fa7c702ae9cc0252d650f",
+        "events": 1038,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 101,
+          "warehouse_posting": 582,
+          "road_march_transition": 6,
+          "ai_sortie": 3,
+          "unit_meal_settled": 114,
+          "convoy_grain_daily": 40,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_event": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 73,
+        "segment": 21,
+        "daily_ration": 114
+      }
+    },
+    {
+      "index": 23,
+      "action": "observe_turn",
+      "turn": 24,
+      "state": "325b559993e687640b43c18a38dfd16dc66cc932ae26b5775e137a07ca496364",
+      "rng": {
+        "state": 2027842747,
+        "draws": 1070
+      },
+      "diagnostic_rows": 101,
+      "legacy": {
+        "sha256": "5389294edff71b57e59621700eb80f0ebe6fff2ba7014ced5d76a6ce805ccbb3",
+        "events": 926,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 462,
+          "book_spend": 112,
+          "convoy_event": 3,
+          "convoy_departure": 1,
+          "road_march_transition": 6,
+          "ai_sortie": 1,
+          "unit_meal_settled": 101,
+          "convoy_grain_daily": 40,
+          "convoy_weather_cargo": 23,
+          "cargo_posting": 26,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "city_meal_settled": 136,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 56,
+        "segment": 13,
+        "daily_ration": 101,
+        "legacy_forecast": 1
+      }
+    },
+    {
+      "index": 24,
+      "action": "observe_turn",
+      "turn": 25,
+      "state": "9d5fa39386be1411b9d7c4db27bff1e52e3a1b95e0b66e456ab256124f975862",
+      "rng": {
+        "state": 106100168,
+        "draws": 1253
+      },
+      "diagnostic_rows": 136,
+      "legacy": {
+        "sha256": "19330799e5f5bf791f6190284734343e0cc0b801e2bc00bdcdc6d030f922973b",
+        "events": 1943,
+        "kinds": {
+          "issued_command": 1,
+          "convoy_source_offer": 39,
+          "warehouse_posting": 1238,
+          "book_spend": 107,
+          "convoy_event": 5,
+          "convoy_departure": 1,
+          "road_march_transition": 6,
+          "ai_sortie": 3,
+          "unit_meal_settled": 136,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 27,
+          "cargo_posting": 33,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "agriculture_year": 11,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 151,
+        "segment": 33,
+        "legacy_forecast": 24,
+        "daily_ration": 136
+      }
+    },
+    {
+      "index": 25,
+      "action": "observe_turn",
+      "turn": 26,
+      "state": "fd0bcf2b60bdbd7bea0c04457dcab15d699a20813bee96e36eca049909c664bc",
+      "rng": {
+        "state": 3774315356,
+        "draws": 1285
+      },
+      "diagnostic_rows": 129,
+      "legacy": {
+        "sha256": "f4c762012b1f7a585e5ab6012d076be0ad3e4623243f0c3d5a031a024a715f8d",
+        "events": 1164,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 612,
+          "book_spend": 114,
+          "convoy_source_offer": 39,
+          "convoy_event": 2,
+          "convoy_departure": 1,
+          "road_march_transition": 16,
+          "ai_sortie": 3,
+          "unit_meal_settled": 129,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "road_battle_route_settled": 4,
+          "battle_settled": 4,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 93,
+        "segment": 20,
+        "legacy_forecast": 22,
+        "daily_ration": 129
+      }
+    },
+    {
+      "index": 26,
+      "action": "observe_turn",
+      "turn": 27,
+      "state": "4c79d6731ff13fe93db321b95631a0d1f482705fe7739fe601ec862a431ed3ca",
+      "rng": {
+        "state": 3008631749,
+        "draws": 1309
+      },
+      "diagnostic_rows": 102,
+      "legacy": {
+        "sha256": "88a8caf91c1264c02698eba47c579ff659ce3186405b884b1d5767c340de11eb",
+        "events": 982,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 106,
+          "warehouse_posting": 450,
+          "road_march_transition": 9,
+          "convoy_event": 4,
+          "convoy_departure": 2,
+          "convoy_source_offer": 12,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 102,
+          "convoy_grain_daily": 70,
+          "convoy_weather_cargo": 40,
+          "cargo_posting": 40,
+          "city_meal_settled": 136,
+          "convoy_terminal": 2,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 126,
+        "segment": 30,
+        "legacy_forecast": 18,
+        "daily_ration": 102
+      }
+    },
+    {
+      "index": 27,
+      "action": "observe_turn",
+      "turn": 28,
+      "state": "04229a397e0d2b6c88802568c6b7cf3adc9fb244dc7b1ef74f3c1107b7fc392b",
+      "rng": {
+        "state": 3377251431,
+        "draws": 1471
+      },
+      "diagnostic_rows": 122,
+      "legacy": {
+        "sha256": "bc4321ec5ba36148963accd612d13af6a22a5851e1e440c926b73268ecf79f89",
+        "events": 1984,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 106,
+          "warehouse_posting": 1222,
+          "convoy_event": 3,
+          "convoy_departure": 1,
+          "road_march_transition": 9,
+          "convoy_source_offer": 81,
+          "ai_sortie": 1,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 122,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 46,
+          "cargo_posting": 49,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 116,
+        "segment": 24,
+        "legacy_forecast": 26,
+        "daily_ration": 122
+      }
+    },
+    {
+      "index": 28,
+      "action": "observe_turn",
+      "turn": 29,
+      "state": "aa118b2ffe38ddc6410981297a52469ff0d810f91791de2fbc61438488283ce6",
+      "rng": {
+        "state": 1919396280,
+        "draws": 1570
+      },
+      "diagnostic_rows": 126,
+      "legacy": {
+        "sha256": "ff81103ee7cf20322088fbf327ec4208bd6f62185659c919bc04f79306dd60c3",
+        "events": 1140,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 108,
+          "warehouse_posting": 588,
+          "road_march_transition": 11,
+          "ai_sortie": 3,
+          "convoy_source_offer": 12,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 126,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 40,
+          "cargo_posting": 40,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "city_meal_settled": 136,
+          "road_battle_route_settled": 3,
+          "battle_settled": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 135,
+        "segment": 29,
+        "legacy_forecast": 1,
+        "daily_ration": 126
+      }
+    },
+    {
+      "index": 29,
+      "action": "observe_turn",
+      "turn": 30,
+      "state": "d969d4fd6fb9c6d055206ba6df0dc50a232c43a281763b5844eec01e6b9c68ca",
+      "rng": {
+        "state": 3249417457,
+        "draws": 1584
+      },
+      "diagnostic_rows": 120,
+      "legacy": {
+        "sha256": "07c11c8e5573f9166b5e3a662851cd7051452f60a998a9204cfe6ee4e7e0dd13",
+        "events": 956,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 423,
+          "book_spend": 106,
+          "road_march_transition": 9,
+          "ai_sortie": 1,
+          "convoy_source_offer": 12,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 120,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 33,
+          "cargo_posting": 36,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "city_meal_settled": 136,
+          "convoy_terminal": 2,
+          "convoy_event": 4,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 110,
+        "segment": 21,
+        "legacy_forecast": 2,
+        "daily_ration": 120
+      }
+    },
+    {
+      "index": 30,
+      "action": "observe_turn",
+      "turn": 31,
+      "state": "b7b684f367c791b2657a0b1552c6bc3c14eff525e38d0a862b16e93f0da075ac",
+      "rng": {
+        "state": 407507789,
+        "draws": 1766
+      },
+      "diagnostic_rows": 123,
+      "legacy": {
+        "sha256": "a8ea244e69ba7cdf400734f16305d988d1d2defc72b8bbc3be39e18b1568763a",
+        "events": 1999,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 1208,
+          "book_spend": 109,
+          "convoy_event": 9,
+          "convoy_departure": 3,
+          "convoy_source_offer": 80,
+          "road_march_transition": 3,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 123,
+          "convoy_weather_cargo": 48,
+          "cargo_posting": 57,
+          "convoy_grain_daily": 70,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_delivery": 3,
+          "convoy_reroute": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 105,
+        "segment": 18,
+        "legacy_forecast": 19,
+        "daily_ration": 123
+      }
+    },
+    {
+      "index": 31,
+      "action": "observe_turn",
+      "turn": 32,
+      "state": "29e3da5d879ccc577100ff673e3ab9111f4651fbbebbf52da6603b900c3c2d9b",
+      "rng": {
+        "state": 3453639068,
+        "draws": 1783
+      },
+      "diagnostic_rows": 127,
+      "legacy": {
+        "sha256": "29d92ff78bd03515f98e78529fc3a698036e7154bf3f387ef2c8fd8db1b15e04",
+        "events": 1179,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 114,
+          "warehouse_posting": 600,
+          "convoy_source_offer": 42,
+          "road_march_transition": 9,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 127,
+          "convoy_grain_daily": 70,
+          "convoy_weather_cargo": 30,
+          "cargo_posting": 33,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "city_meal_settled": 136,
+          "convoy_event": 3,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "convoy_terminal": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 123,
+        "segment": 25,
+        "legacy_forecast": 37,
+        "daily_ration": 127
+      }
+    },
+    {
+      "index": 32,
+      "action": "observe_turn",
+      "turn": 33,
+      "state": "d6afa3a4d9f4bddecb7a8a71b3f3772f3113d6ef5c0fb97c03cd177b5f81b0c6",
+      "rng": {
+        "state": 1665452843,
+        "draws": 1801
+      },
+      "diagnostic_rows": 134,
+      "legacy": {
+        "sha256": "806139c17ad53d9db84bb556e245f573a37d7bff8ef77f570edcb5933cf9c1e0",
+        "events": 981,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 106,
+          "warehouse_posting": 413,
+          "convoy_source_offer": 42,
+          "road_march_transition": 5,
+          "convoy_event": 4,
+          "convoy_departure": 1,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 134,
+          "convoy_grain_daily": 70,
+          "convoy_weather_cargo": 28,
+          "cargo_posting": 31,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 131,
+        "segment": 23,
+        "legacy_forecast": 39,
+        "daily_ration": 134
+      }
+    },
+    {
+      "index": 33,
+      "action": "observe_turn",
+      "turn": 34,
+      "state": "3f287e803307d5c0ed8ac15f8636f5b47d39c7867c0ad7302ac6a7a096c4e396",
+      "rng": {
+        "state": 1046044030,
+        "draws": 1981
+      },
+      "diagnostic_rows": 106,
+      "legacy": {
+        "sha256": "0bfd53d06691dae31a46adac2825225df2af340fc8fd3d1dcb10af8c54b3ce43",
+        "events": 1866,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 110,
+          "warehouse_posting": 1199,
+          "convoy_event": 4,
+          "convoy_departure": 1,
+          "convoy_source_offer": 42,
+          "unit_meal_settled": 106,
+          "convoy_grain_daily": 70,
+          "convoy_weather_cargo": 23,
+          "cargo_posting": 26,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "convoy_terminal": 1,
+          "road_march_transition": 4,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 114,
+        "segment": 17,
+        "legacy_forecast": 39,
+        "daily_ration": 106
+      }
+    },
+    {
+      "index": 34,
+      "action": "observe_turn",
+      "turn": 35,
+      "state": "85022f46beaa1f4a36827818cc9153ebb72a27e8805493dea6722bc3193a22cb",
+      "rng": {
+        "state": 3839914038,
+        "draws": 2054
+      },
+      "diagnostic_rows": 126,
+      "legacy": {
+        "sha256": "a5c5def6f8c5bba64aa939929ae531f9b1affd8067fc49dae69822ea669d99b4",
+        "events": 1314,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 112,
+          "convoy_source_offer": 112,
+          "warehouse_posting": 593,
+          "road_march_transition": 9,
+          "ai_sortie": 2,
+          "convoy_event": 7,
+          "convoy_departure": 3,
+          "unit_meal_settled": 126,
+          "convoy_grain_daily": 90,
+          "convoy_weather_cargo": 48,
+          "cargo_posting": 54,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "city_meal_settled": 136,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "road_battle_route_settled": 3,
+          "battle_settled": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 199,
+        "segment": 40,
+        "legacy_forecast": 49,
+        "daily_ration": 126
+      }
+    },
+    {
+      "index": 35,
+      "action": "observe_turn",
+      "turn": 36,
+      "state": "b874ec78bdbce1b403ea8588939a06a239e2614e72803cf7c0cc6ec7a818c73f",
+      "rng": {
+        "state": 3912245144,
+        "draws": 2080
+      },
+      "diagnostic_rows": 112,
+      "legacy": {
+        "sha256": "1e01eda64cde4aeef6c31f5df51dfe384f3c881682b1e06cd441957b59374793",
+        "events": 1030,
+        "kinds": {
+          "issued_command": 1,
+          "convoy_source_offer": 111,
+          "book_spend": 108,
+          "warehouse_posting": 400,
+          "road_march_transition": 2,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "military_request_opened": 4,
+          "unit_meal_settled": 112,
+          "military_receipt": 4,
+          "military_request_closed": 4,
+          "convoy_grain_daily": 90,
+          "convoy_weather_cargo": 19,
+          "cargo_posting": 25,
+          "city_meal_settled": 136,
+          "convoy_event": 5,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "convoy_terminal": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 102,
+        "segment": 19,
+        "legacy_forecast": 35,
+        "daily_ration": 112
+      }
+    },
+    {
+      "index": 36,
+      "action": "observe_turn",
+      "turn": 37,
+      "state": "6692dcb240914f99bb50d71b876167e83599a5494725bbb4ec14c3bd18a0dbdc",
+      "rng": {
+        "state": 425448916,
+        "draws": 2113
+      },
+      "diagnostic_rows": 121,
+      "legacy": {
+        "sha256": "00e207e768680c5b66af89a14ef1a84a83b296812b6fd62b168f8a32195a182f",
+        "events": 2006,
+        "kinds": {
+          "issued_command": 1,
+          "convoy_source_offer": 111,
+          "book_spend": 112,
+          "warehouse_posting": 1187,
+          "road_march_transition": 1,
+          "ai_sortie": 1,
+          "convoy_event": 5,
+          "convoy_departure": 1,
+          "army_demand_observed": 1,
+          "military_request_opened": 4,
+          "unit_meal_settled": 121,
+          "military_receipt": 4,
+          "military_request_closed": 4,
+          "convoy_grain_daily": 90,
+          "convoy_weather_cargo": 19,
+          "cargo_posting": 22,
+          "agricultural_income": 136,
+          "agriculture_harvest": 44,
+          "city_meal_settled": 136,
+          "convoy_terminal": 2,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 93,
+        "segment": 18,
+        "legacy_forecast": 34,
+        "daily_ration": 121
+      }
+    },
+    {
+      "index": 37,
+      "action": "observe_turn",
+      "turn": 38,
+      "state": "0ad270666a43d451cb485edeeff5cb448c5186c0049c5851708a28115f4b646d",
+      "rng": {
+        "state": 550188898,
+        "draws": 2147
+      },
+      "diagnostic_rows": 120,
+      "legacy": {
+        "sha256": "80161e653412f0c6584385451dc3cc9521e44a86843a132bcd4e2c11b64afe60",
+        "events": 1244,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 113,
+          "convoy_source_offer": 111,
+          "warehouse_posting": 584,
+          "convoy_event": 4,
+          "convoy_departure": 2,
+          "road_march_transition": 5,
+          "ai_sortie": 1,
+          "unit_meal_settled": 120,
+          "convoy_grain_daily": 90,
+          "convoy_weather_cargo": 30,
+          "cargo_posting": 30,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "city_meal_settled": 136,
+          "convoy_terminal": 2,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 129,
+        "segment": 26,
+        "legacy_forecast": 49,
+        "daily_ration": 120
+      }
+    },
+    {
+      "index": 38,
+      "action": "observe_turn",
+      "turn": 39,
+      "state": "057bd993a974f87d374a06defc9957a499b64b21975dfcccbca17295184cab2f",
+      "rng": {
+        "state": 2582107771,
+        "draws": 2186
+      },
+      "diagnostic_rows": 105,
+      "legacy": {
+        "sha256": "0781d93db37ba87ef51a9e70c7251703c61d04de114bb833de7ce9d16cfa0890",
+        "events": 963,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 113,
+          "convoy_source_offer": 45,
+          "warehouse_posting": 380,
+          "road_march_transition": 5,
+          "ai_sortie": 2,
+          "convoy_event": 6,
+          "convoy_departure": 1,
+          "army_demand_observed": 1,
+          "military_request_opened": 3,
+          "unit_meal_settled": 105,
+          "convoy_grain_daily": 80,
+          "convoy_weather_cargo": 33,
+          "cargo_posting": 39,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 193,
+        "segment": 38,
+        "legacy_forecast": 46,
+        "daily_ration": 105
+      }
+    },
+    {
+      "index": 39,
+      "action": "observe_turn",
+      "turn": 40,
+      "state": "9f87f8f5ce0d7de483c45cebcdcd2c6c55513b1ac6df3f5678a201ed29e1d610",
+      "rng": {
+        "state": 2459776044,
+        "draws": 2207
+      },
+      "diagnostic_rows": 124,
+      "legacy": {
+        "sha256": "1eeda13ccd12ec1971c38b46b511bd4fbe89772d88dea822e5340344ef3e1d15",
+        "events": 1823,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 112,
+          "warehouse_posting": 1145,
+          "convoy_source_offer": 44,
+          "road_march_transition": 9,
+          "ai_sortie": 2,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 124,
+          "convoy_grain_daily": 70,
+          "convoy_weather_cargo": 14,
+          "cargo_posting": 16,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_reroute": 1,
+          "convoy_event": 3,
+          "convoy_terminal": 2,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "military_request_closed": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 120,
+        "segment": 23,
+        "legacy_forecast": 38,
+        "daily_ration": 124
+      }
+    },
+    {
+      "index": 40,
+      "action": "observe_turn",
+      "turn": 41,
+      "state": "ffa8a7e08788cb769bba7de6377c28c097c98e7a214cbcb5db7d8aefb28a6b92",
+      "rng": {
+        "state": 2505465490,
+        "draws": 2238
+      },
+      "diagnostic_rows": 155,
+      "legacy": {
+        "sha256": "e53a7084606be3fd42461e18064ad659aa60ad01400dd8d5ec486f21b9d8b109",
+        "events": 1227,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 114,
+          "warehouse_posting": 591,
+          "convoy_event": 4,
+          "convoy_departure": 2,
+          "convoy_source_offer": 45,
+          "road_march_transition": 11,
+          "ai_sortie": 2,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 155,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "convoy_grain_daily": 70,
+          "convoy_weather_cargo": 40,
+          "cargo_posting": 40,
+          "city_meal_settled": 136,
+          "convoy_terminal": 2,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 154,
+        "segment": 35,
+        "legacy_forecast": 66,
+        "daily_ration": 155
+      }
+    },
+    {
+      "index": 41,
+      "action": "observe_turn",
+      "turn": 42,
+      "state": "c6689b7995d5c2a6a76a987f9b1b577d9c1be93ecd0eaae9a46ed126d72d2183",
+      "rng": {
+        "state": 2998700848,
+        "draws": 2265
+      },
+      "diagnostic_rows": 139,
+      "legacy": {
+        "sha256": "24755aaa3d168064ffc4354fe871ee062d36177709c265fccdbfc8d0582168eb",
+        "events": 971,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "convoy_source_offer": 45,
+          "warehouse_posting": 367,
+          "road_march_transition": 4,
+          "convoy_event": 3,
+          "convoy_departure": 1,
+          "unit_meal_settled": 139,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 48,
+          "cargo_posting": 51,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "city_meal_settled": 136,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 107,
+        "segment": 20,
+        "legacy_forecast": 39,
+        "daily_ration": 139
+      }
+    },
+    {
+      "index": 42,
+      "action": "observe_turn",
+      "turn": 43,
+      "state": "6215042259069155e6fabff87730f1e58fe3b4230925cdf1afe07ba668b884d7",
+      "rng": {
+        "state": 605358324,
+        "draws": 2300
+      },
+      "diagnostic_rows": 98,
+      "legacy": {
+        "sha256": "191c95cc396522af9b625941d425e01833c53763e806ca563717e6a11ded75ee",
+        "events": 1809,
+        "kinds": {
+          "issued_command": 1,
+          "convoy_source_offer": 45,
+          "book_spend": 115,
+          "warehouse_posting": 1149,
+          "road_march_transition": 6,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 98,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 26,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_event": 6,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "convoy_terminal": 2,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 110,
+        "segment": 19,
+        "legacy_forecast": 42,
+        "daily_ration": 98
+      }
+    },
+    {
+      "index": 43,
+      "action": "observe_turn",
+      "turn": 44,
+      "state": "3dedce1973f00f4649c7f1bdf9c803c73167ebaf264450c63d645511cbcf479e",
+      "rng": {
+        "state": 2970677876,
+        "draws": 2334
+      },
+      "diagnostic_rows": 117,
+      "legacy": {
+        "sha256": "8c10d7c012f4b8a7072dea04fd2a225fbd6e4b2b83105a0e237969ee7b102f7e",
+        "events": 1137,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 112,
+          "convoy_source_offer": 45,
+          "warehouse_posting": 570,
+          "convoy_event": 5,
+          "convoy_departure": 2,
+          "road_march_transition": 11,
+          "ai_sortie": 2,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 117,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 28,
+          "cargo_posting": 31,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "military_request_updated": 1,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 207,
+        "segment": 49,
+        "legacy_forecast": 44,
+        "daily_ration": 117
+      }
+    },
+    {
+      "index": 44,
+      "action": "observe_turn",
+      "turn": 45,
+      "state": "c4b5c2e70ae8ed4d056b8e3d013a2eb0c11f88c38d19ce0cba03271da75152c5",
+      "rng": {
+        "state": 1784550768,
+        "draws": 2366
+      },
+      "diagnostic_rows": 128,
+      "legacy": {
+        "sha256": "aa86f134998ff7099959831e21b37ca686f610fef0100f8c1d75daa2767b9da1",
+        "events": 956,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 110,
+          "warehouse_posting": 389,
+          "convoy_source_offer": 45,
+          "convoy_event": 2,
+          "convoy_departure": 1,
+          "road_march_transition": 8,
+          "ai_sortie": 2,
+          "unit_meal_settled": 128,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 30,
+          "cargo_posting": 30,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 217,
+        "segment": 43,
+        "legacy_forecast": 62,
+        "daily_ration": 128
+      }
+    },
+    {
+      "index": 45,
+      "action": "observe_turn",
+      "turn": 46,
+      "state": "9fea7e0f10ef26320647212cbf5276e5f550fe5249c5bb7024448b3d3b4ff86b",
+      "rng": {
+        "state": 2834100012,
+        "draws": 2420
+      },
+      "diagnostic_rows": 130,
+      "legacy": {
+        "sha256": "b86fd8427544e4cae799be1c1f62e5a4d64f0e21b86bebc57baa0ee8971f04ed",
+        "events": 1842,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 110,
+          "warehouse_posting": 1119,
+          "convoy_source_offer": 45,
+          "convoy_event": 2,
+          "convoy_departure": 1,
+          "road_march_transition": 8,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 130,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 40,
+          "cargo_posting": 40,
+          "military_request_opened": 4,
+          "military_receipt": 1,
+          "military_request_closed": 2,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 132,
+        "segment": 25,
+        "legacy_forecast": 62,
+        "daily_ration": 130
+      }
+    },
+    {
+      "index": 46,
+      "action": "observe_turn",
+      "turn": 47,
+      "state": "cc36226d99cbb2882b3ce57eed0abc42aa467176a9e520f36e28975c97e905a7",
+      "rng": {
+        "state": 2293604165,
+        "draws": 2447
+      },
+      "diagnostic_rows": 145,
+      "legacy": {
+        "sha256": "e97def11feaee5d9a8c955da371ca098af4cd586473b6a75b5eb24accfc6ed1b",
+        "events": 1190,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 111,
+          "convoy_source_offer": 45,
+          "warehouse_posting": 583,
+          "road_march_transition": 7,
+          "ai_sortie": 2,
+          "army_demand_observed": 4,
+          "unit_meal_settled": 145,
+          "military_request_updated": 2,
+          "military_receipt": 6,
+          "military_request_closed": 6,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 40,
+          "cargo_posting": 40,
+          "military_request_opened": 4,
+          "city_meal_settled": 136,
+          "road_battle_route_settled": 3,
+          "battle_settled": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 88,
+        "segment": 17,
+        "legacy_forecast": 71,
+        "daily_ration": 145
+      }
+    },
+    {
+      "index": 47,
+      "action": "observe_turn",
+      "turn": 48,
+      "state": "8a5da47e8872e88438b1c696f9bb576085f47acf9e5a5190a7f1cdd0a1550990",
+      "rng": {
+        "state": 1170453550,
+        "draws": 2468
+      },
+      "diagnostic_rows": 125,
+      "legacy": {
+        "sha256": "62a219a312d7ff0d28275cbcb906b934fa99b4103a753f65614889cfd18e4019",
+        "events": 949,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 108,
+          "warehouse_posting": 396,
+          "convoy_source_offer": 46,
+          "road_march_transition": 6,
+          "unit_meal_settled": 125,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 27,
+          "cargo_posting": 34,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "military_request_updated": 1,
+          "city_meal_settled": 136,
+          "convoy_event": 4,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 101,
+        "segment": 18,
+        "legacy_forecast": 53,
+        "daily_ration": 125
+      }
+    },
+    {
+      "index": 48,
+      "action": "observe_turn",
+      "turn": 49,
+      "state": "1324d9fc4f0e3b1bd6917120a6267376fb967838ba07d0ab14b7f3c8056440c9",
+      "rng": {
+        "state": 1681067028,
+        "draws": 2509
+      },
+      "diagnostic_rows": 112,
+      "legacy": {
+        "sha256": "97e124845f42d0955776ef40313c25e8182d21339b5701ab6cd2417172031c7a",
+        "events": 1799,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 1150,
+          "book_spend": 112,
+          "convoy_source_offer": 46,
+          "road_march_transition": 3,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 112,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 20,
+          "cargo_posting": 20,
+          "military_request_opened": 3,
+          "military_request_updated": 1,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_event": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 67,
+        "segment": 13,
+        "legacy_forecast": 51,
+        "daily_ration": 112
+      }
+    },
+    {
+      "index": 49,
+      "action": "observe_turn",
+      "turn": 50,
+      "state": "c6653beb23beae22c0aa35908822da3a48a04fd2abc23ca736cf4569c4282511",
+      "rng": {
+        "state": 2846035702,
+        "draws": 2538
+      },
+      "diagnostic_rows": 116,
+      "legacy": {
+        "sha256": "c0b86b344cc1cdb30a5f6eb4a7dc0f5ce5702550ac1cd5110701372f75f5da01",
+        "events": 1114,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 112,
+          "warehouse_posting": 566,
+          "convoy_event": 3,
+          "convoy_departure": 1,
+          "convoy_source_offer": 46,
+          "road_march_transition": 4,
+          "army_demand_observed": 3,
+          "unit_meal_settled": 116,
+          "military_request_opened": 4,
+          "military_receipt": 5,
+          "military_request_closed": 5,
+          "convoy_grain_daily": 50,
+          "convoy_weather_cargo": 27,
+          "cargo_posting": 30,
+          "military_request_updated": 1,
+          "city_meal_settled": 136,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 78,
+        "segment": 15,
+        "legacy_forecast": 63,
+        "daily_ration": 116
+      }
+    },
+    {
+      "index": 50,
+      "action": "observe_turn",
+      "turn": 51,
+      "state": "47fd3a86c4f9f9381b84219511f130fe6c1f943a4f383b2c9c39e1c916ce4156",
+      "rng": {
+        "state": 3607386706,
+        "draws": 2553
+      },
+      "diagnostic_rows": 112,
+      "legacy": {
+        "sha256": "30cb402c35422de3cdae66b2f21ad732607d63b127de9626da9e9450b5c4b8c6",
+        "events": 982,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 112,
+          "warehouse_posting": 378,
+          "convoy_source_offer": 111,
+          "convoy_event": 3,
+          "convoy_departure": 1,
+          "road_march_transition": 3,
+          "ai_sortie": 1,
+          "unit_meal_settled": 112,
+          "convoy_grain_daily": 60,
+          "convoy_weather_cargo": 24,
+          "cargo_posting": 27,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "city_meal_settled": 136,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 97,
+        "segment": 24,
+        "legacy_forecast": 98,
+        "daily_ration": 112
+      }
+    },
+    {
+      "index": 51,
+      "action": "observe_turn",
+      "turn": 52,
+      "state": "693256d00fb38c1bcb1cb68b48a6a6863d27ad8b7ef33c0d7b1bf98bea854d00",
+      "rng": {
+        "state": 486754721,
+        "draws": 2578
+      },
+      "diagnostic_rows": 115,
+      "legacy": {
+        "sha256": "96b07e455197f94151ef79abca9701bb8485280bbf2294ad15f7d8eaebe6098c",
+        "events": 1950,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 114,
+          "warehouse_posting": 1144,
+          "convoy_source_offer": 111,
+          "convoy_event": 3,
+          "convoy_departure": 2,
+          "road_march_transition": 5,
+          "ai_sortie": 1,
+          "unit_meal_settled": 115,
+          "convoy_grain_daily": 80,
+          "convoy_weather_cargo": 40,
+          "cargo_posting": 40,
+          "military_request_opened": 5,
+          "military_receipt": 5,
+          "military_request_closed": 5,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 158,
+        "segment": 34,
+        "legacy_forecast": 86,
+        "daily_ration": 115
+      }
+    },
+    {
+      "index": 52,
+      "action": "observe_turn",
+      "turn": 53,
+      "state": "eba0406c936b7f473a9fd8aa35f5b35758f4667457f09f93768c2f7875841aa4",
+      "rng": {
+        "state": 546987970,
+        "draws": 2627
+      },
+      "diagnostic_rows": 160,
+      "legacy": {
+        "sha256": "f9a4c03d018c8c16fbca2e2a2a17f54553bdda2283adab6273f4a12638d79e23",
+        "events": 1203,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 111,
+          "warehouse_posting": 546,
+          "convoy_source_offer": 48,
+          "road_march_transition": 16,
+          "ai_sortie": 2,
+          "convoy_event": 6,
+          "convoy_departure": 1,
+          "unit_meal_settled": 160,
+          "convoy_grain_daily": 80,
+          "convoy_weather_cargo": 36,
+          "cargo_posting": 43,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "road_battle_route_settled": 2,
+          "battle_settled": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 106,
+        "segment": 23,
+        "legacy_forecast": 53,
+        "daily_ration": 160
+      }
+    },
+    {
+      "index": 53,
+      "action": "observe_turn",
+      "turn": 54,
+      "state": "0332ad2b8de6a93ec1fef4a8323f088b76f02e3fa594ccdd6bad6ac44fbf0b43",
+      "rng": {
+        "state": 1713204744,
+        "draws": 2661
+      },
+      "diagnostic_rows": 150,
+      "legacy": {
+        "sha256": "1cab32dfbed7514d8127c67176519a1f53bde577b327fffe26375e8646f93e66",
+        "events": 1101,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 113,
+          "warehouse_posting": 371,
+          "convoy_source_offer": 112,
+          "convoy_event": 7,
+          "convoy_departure": 2,
+          "road_march_transition": 8,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 150,
+          "military_request_opened": 6,
+          "military_receipt": 5,
+          "military_request_closed": 6,
+          "convoy_grain_daily": 90,
+          "convoy_weather_cargo": 38,
+          "cargo_posting": 44,
+          "military_request_updated": 1,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 235,
+        "segment": 49,
+        "legacy_forecast": 90,
+        "daily_ration": 150
+      }
+    },
+    {
+      "index": 54,
+      "action": "observe_turn",
+      "turn": 55,
+      "state": "06e87fd14a4748acc2b9fe61388552d0cd46d4e65b721d937aeca097a43bc9d4",
+      "rng": {
+        "state": 568483696,
+        "draws": 2691
+      },
+      "diagnostic_rows": 127,
+      "legacy": {
+        "sha256": "8db23e6cf3a23d26ad0d5749fec4a68fe2606b03518cd64a4f26100400c10088",
+        "events": 2023,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 115,
+          "convoy_source_offer": 112,
+          "warehouse_posting": 1137,
+          "convoy_event": 11,
+          "convoy_departure": 3,
+          "road_march_transition": 4,
+          "ai_sortie": 1,
+          "unit_meal_settled": 127,
+          "convoy_grain_daily": 110,
+          "convoy_weather_cargo": 44,
+          "cargo_posting": 53,
+          "military_request_opened": 7,
+          "military_receipt": 7,
+          "military_request_closed": 7,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_delivery": 3,
+          "convoy_reroute": 3,
+          "convoy_terminal": 2,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 205,
+        "segment": 41,
+        "legacy_forecast": 86,
+        "daily_ration": 127
+      }
+    },
+    {
+      "index": 55,
+      "action": "observe_turn",
+      "turn": 56,
+      "state": "813e7c68a3e811a9aa223d10cede98309ca0f8b17feeba67184a8489fb74bd1d",
+      "rng": {
+        "state": 1525981208,
+        "draws": 2713
+      },
+      "diagnostic_rows": 152,
+      "legacy": {
+        "sha256": "dae520feafe77b73a87e705670c40d3ca213738fe4c59a0e6fc54845e1dc0fed",
+        "events": 1186,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 112,
+          "convoy_source_offer": 47,
+          "warehouse_posting": 545,
+          "convoy_event": 8,
+          "convoy_departure": 1,
+          "road_march_transition": 7,
+          "ai_sortie": 1,
+          "unit_meal_settled": 152,
+          "convoy_grain_daily": 100,
+          "convoy_weather_cargo": 23,
+          "cargo_posting": 32,
+          "military_request_opened": 4,
+          "military_receipt": 4,
+          "military_request_closed": 4,
+          "city_meal_settled": 136,
+          "convoy_delivery": 3,
+          "convoy_reroute": 3,
+          "convoy_terminal": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 192,
+        "segment": 40,
+        "legacy_forecast": 38,
+        "daily_ration": 152
+      }
+    },
+    {
+      "index": 56,
+      "action": "observe_turn",
+      "turn": 57,
+      "state": "b3bb9c4669d9c8c618fad2e77385b0fe05e3e737e562544c38eea0924fba614d",
+      "rng": {
+        "state": 2382179796,
+        "draws": 2828
+      },
+      "diagnostic_rows": 149,
+      "legacy": {
+        "sha256": "779890fb4f6fe42733ba678a87ed8b264e8b98d80efd4f22c6dcc5e10bd0ef56",
+        "events": 1044,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 113,
+          "warehouse_posting": 386,
+          "convoy_source_offer": 47,
+          "convoy_event": 7,
+          "convoy_departure": 2,
+          "road_march_transition": 5,
+          "army_demand_observed": 1,
+          "military_request_opened": 9,
+          "unit_meal_settled": 149,
+          "military_receipt": 9,
+          "military_request_closed": 9,
+          "convoy_grain_daily": 110,
+          "convoy_weather_cargo": 24,
+          "cargo_posting": 27,
+          "city_meal_settled": 136,
+          "convoy_terminal": 3,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 45,
+        "segment": 7,
+        "legacy_forecast": 95,
+        "daily_ration": 149
+      }
+    },
+    {
+      "index": 57,
+      "action": "observe_turn",
+      "turn": 58,
+      "state": "a3a6334071b16ff8e43231a1281d755dc84b4da61c13891891cea8dec87c0d74",
+      "rng": {
+        "state": 393518424,
+        "draws": 3010
+      },
+      "diagnostic_rows": 159,
+      "legacy": {
+        "sha256": "c2b7216225b153d197efd367f1350f59cd30dc6040b5e181e81d1b1667310bae",
+        "events": 2021,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 1183,
+          "book_spend": 111,
+          "convoy_event": 9,
+          "convoy_departure": 3,
+          "convoy_source_offer": 47,
+          "road_march_transition": 5,
+          "army_demand_observed": 4,
+          "unit_meal_settled": 159,
+          "military_request_opened": 7,
+          "military_receipt": 7,
+          "military_request_closed": 7,
+          "convoy_grain_daily": 110,
+          "convoy_weather_cargo": 41,
+          "cargo_posting": 47,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 2,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 55,
+        "segment": 6,
+        "legacy_forecast": 99,
+        "daily_ration": 159
+      }
+    },
+    {
+      "index": 58,
+      "action": "observe_turn",
+      "turn": 59,
+      "state": "fed395b04c4e81a1bbb4f8c3f80dbe4736db76806c340b35c3f8d239213be00f",
+      "rng": {
+        "state": 1620511502,
+        "draws": 3047
+      },
+      "diagnostic_rows": 135,
+      "legacy": {
+        "sha256": "5aaf9d902f8eef7d62114914fa0400a1cbcd5c56365e02c93b6e8b5521b9b7d8",
+        "events": 1246,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 528,
+          "book_spend": 112,
+          "convoy_source_offer": 112,
+          "convoy_event": 6,
+          "convoy_departure": 2,
+          "road_march_transition": 2,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 135,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "convoy_grain_daily": 110,
+          "convoy_weather_cargo": 41,
+          "cargo_posting": 44,
+          "city_meal_settled": 136,
+          "convoy_terminal": 2,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 39,
+        "segment": 5,
+        "legacy_forecast": 71,
+        "daily_ration": 135
+      }
+    },
+    {
+      "index": 59,
+      "action": "observe_turn",
+      "turn": 60,
+      "state": "dae5da46e01dcf10742590d8d85c227834c2305d2e40a1325e3e20a00c974df8",
+      "rng": {
+        "state": 2682479481,
+        "draws": 3111
+      },
+      "diagnostic_rows": 174,
+      "legacy": {
+        "sha256": "b5f4e4d206876baeb015b43e95acf25eb4512b4d7e9d73e9253c177b8a621a95",
+        "events": 1205,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 329,
+          "book_spend": 112,
+          "convoy_source_offer": 112,
+          "convoy_event": 12,
+          "convoy_departure": 5,
+          "road_march_transition": 1,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 174,
+          "military_request_opened": 5,
+          "military_receipt": 5,
+          "military_request_closed": 5,
+          "convoy_grain_daily": 140,
+          "convoy_weather_cargo": 74,
+          "cargo_posting": 83,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_delivery": 3,
+          "convoy_reroute": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 68,
+        "segment": 13,
+        "legacy_forecast": 136,
+        "daily_ration": 174
+      }
+    },
+    {
+      "index": 60,
+      "action": "observe_turn",
+      "turn": 61,
+      "state": "4c28c5ba6f26e1a78df3ea6a0b0cb0044ef23746159e30ae796834f23637cceb",
+      "rng": {
+        "state": 2172991010,
+        "draws": 3315
+      },
+      "diagnostic_rows": 151,
+      "legacy": {
+        "sha256": "7abc5f25cd0f8918df8157ddbc49bc852c31d2b78988a16f6b705986aa2d19fb",
+        "events": 2130,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 113,
+          "warehouse_posting": 1170,
+          "convoy_source_offer": 47,
+          "convoy_event": 13,
+          "convoy_departure": 3,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 151,
+          "military_request_opened": 4,
+          "military_receipt": 4,
+          "military_request_closed": 4,
+          "convoy_grain_daily": 160,
+          "convoy_weather_cargo": 76,
+          "cargo_posting": 82,
+          "agriculture_year": 11,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 6,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "road_march_transition": 4,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 58,
+        "segment": 7,
+        "legacy_forecast": 73,
+        "daily_ration": 151
+      }
+    },
+    {
+      "index": 61,
+      "action": "observe_turn",
+      "turn": 62,
+      "state": "76b69c57b7c4a31f33f5fa1a1ae4e26bd2d68256662c397f5718826d32440fc4",
+      "rng": {
+        "state": 319139809,
+        "draws": 3340
+      },
+      "diagnostic_rows": 156,
+      "legacy": {
+        "sha256": "359244a121e8d662abd5592cf958cb613772397028fe916011b4829b853b2155",
+        "events": 1423,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 535,
+          "book_spend": 111,
+          "convoy_event": 13,
+          "convoy_departure": 4,
+          "convoy_source_offer": 112,
+          "road_march_transition": 3,
+          "ai_sortie": 1,
+          "unit_meal_settled": 156,
+          "convoy_grain_daily": 140,
+          "convoy_weather_cargo": 90,
+          "cargo_posting": 102,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "city_meal_settled": 136,
+          "convoy_terminal": 1,
+          "convoy_delivery": 4,
+          "convoy_reroute": 4,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 155,
+        "segment": 34,
+        "legacy_forecast": 78,
+        "daily_ration": 156
+      }
+    },
+    {
+      "index": 62,
+      "action": "observe_turn",
+      "turn": 63,
+      "state": "852a9e1dcbfc8fcdb3f505a5dc744badf3b9a4cfd6004a794bb931bc44df39e1",
+      "rng": {
+        "state": 1503017109,
+        "draws": 3393
+      },
+      "diagnostic_rows": 155,
+      "legacy": {
+        "sha256": "e717aa6dbafed7c4e8033e094231c1dbfbc8cc6606333a4c78cfaaf374304901",
+        "events": 1258,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 114,
+          "warehouse_posting": 353,
+          "convoy_source_offer": 113,
+          "convoy_event": 19,
+          "convoy_departure": 3,
+          "road_march_transition": 6,
+          "ai_sortie": 1,
+          "unit_meal_settled": 155,
+          "convoy_grain_daily": 160,
+          "convoy_weather_cargo": 75,
+          "cargo_posting": 93,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "city_meal_settled": 136,
+          "convoy_delivery": 6,
+          "convoy_reroute": 6,
+          "convoy_terminal": 4,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 161,
+        "segment": 33,
+        "legacy_forecast": 98,
+        "daily_ration": 155
+      }
+    },
+    {
+      "index": 63,
+      "action": "observe_turn",
+      "turn": 64,
+      "state": "107d5e34eb732bdfc03743c1e1cf60f575f10aecaaa29a64fb04f66a4d7777bf",
+      "rng": {
+        "state": 957565198,
+        "draws": 3617
+      },
+      "diagnostic_rows": 172,
+      "legacy": {
+        "sha256": "f41012985334b8133c85b8d4f987e94fb507e7ef1bfc9318e055e49604761e1d",
+        "events": 2092,
+        "kinds": {
+          "issued_command": 1,
+          "convoy_source_offer": 114,
+          "warehouse_posting": 1147,
+          "book_spend": 107,
+          "convoy_event": 9,
+          "convoy_departure": 2,
+          "road_march_transition": 2,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 172,
+          "convoy_grain_daily": 140,
+          "convoy_weather_cargo": 48,
+          "cargo_posting": 54,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_updated": 8,
+          "military_request_closed": 1,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 3,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 155,
+        "segment": 28,
+        "legacy_forecast": 99,
+        "daily_ration": 172
+      }
+    },
+    {
+      "index": 64,
+      "action": "observe_turn",
+      "turn": 65,
+      "state": "2ac641dc9bb499826ee5eba3081d1d9a135a491c3cbba02a2bffed0f80bb3612",
+      "rng": {
+        "state": 1777598566,
+        "draws": 3646
+      },
+      "diagnostic_rows": 138,
+      "legacy": {
+        "sha256": "61abb6a4b00d3ded1c98ddb359f9ac4b663de00436a978ccbd69c0c72925180b",
+        "events": 1291,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 529,
+          "book_spend": 109,
+          "convoy_source_offer": 114,
+          "convoy_event": 10,
+          "convoy_departure": 2,
+          "army_demand_observed": 2,
+          "military_request_updated": 8,
+          "unit_meal_settled": 138,
+          "military_receipt": 2,
+          "military_request_closed": 1,
+          "convoy_grain_daily": 130,
+          "convoy_weather_cargo": 44,
+          "cargo_posting": 53,
+          "military_request_opened": 1,
+          "city_meal_settled": 136,
+          "convoy_delivery": 3,
+          "convoy_reroute": 3,
+          "convoy_terminal": 2,
+          "road_march_transition": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 62,
+        "segment": 5,
+        "legacy_forecast": 105,
+        "daily_ration": 138
+      }
+    },
+    {
+      "index": 65,
+      "action": "observe_turn",
+      "turn": 66,
+      "state": "edf899c87e98eacad8c41a72ba0b3dc0924885661c7e22af961494edfb1b58a4",
+      "rng": {
+        "state": 472617209,
+        "draws": 3725
+      },
+      "diagnostic_rows": 137,
+      "legacy": {
+        "sha256": "5db4f91904b7cb4a59c88ca794a2c50ba6bfe2fa29d871492e354cf87ec7fb69",
+        "events": 958,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "convoy_source_offer": 46,
+          "warehouse_posting": 312,
+          "convoy_event": 4,
+          "convoy_departure": 1,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 137,
+          "military_receipt": 1,
+          "convoy_grain_daily": 120,
+          "convoy_weather_cargo": 40,
+          "cargo_posting": 40,
+          "military_request_updated": 4,
+          "city_meal_settled": 136,
+          "convoy_terminal": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 73,
+        "segment": 11,
+        "legacy_forecast": 36,
+        "daily_ration": 137
+      }
+    },
+    {
+      "index": 66,
+      "action": "observe_turn",
+      "turn": 67,
+      "state": "1436e574a091a19d6aee17274cbc1f4ff28e9c8be6e1f8b1a9956d21e6a1e0ca",
+      "rng": {
+        "state": 4038993687,
+        "draws": 3956
+      },
+      "diagnostic_rows": 134,
+      "legacy": {
+        "sha256": "0e3c2f136a360ab820cc03fc8eef0a0cdc1ef9c3469d09691343b6ebc41d1205",
+        "events": 2003,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "warehouse_posting": 1071,
+          "convoy_source_offer": 122,
+          "convoy_event": 14,
+          "convoy_departure": 4,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 134,
+          "convoy_grain_daily": 130,
+          "convoy_weather_cargo": 59,
+          "cargo_posting": 71,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "road_march_transition": 1,
+          "convoy_terminal": 2,
+          "convoy_delivery": 4,
+          "convoy_reroute": 4,
+          "military_request_closed": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 133,
+        "segment": 23,
+        "legacy_forecast": 133,
+        "daily_ration": 134
+      }
+    },
+    {
+      "index": 67,
+      "action": "observe_turn",
+      "turn": 68,
+      "state": "58c97781d88292aa6d9dafd9eb0157966224eebd11b18c996dbc4e9e3a703415",
+      "rng": {
+        "state": 3642601886,
+        "draws": 3994
+      },
+      "diagnostic_rows": 144,
+      "legacy": {
+        "sha256": "06a9dd6527f7d8bda23d847b5cd1d1cd2859db6e9029f985b64f8735a9bb2b48",
+        "events": 1262,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "warehouse_posting": 521,
+          "convoy_source_offer": 54,
+          "convoy_event": 11,
+          "convoy_departure": 3,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 144,
+          "convoy_grain_daily": 140,
+          "convoy_weather_cargo": 61,
+          "cargo_posting": 67,
+          "city_meal_settled": 136,
+          "convoy_terminal": 4,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "road_march_transition": 1,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 115,
+        "segment": 25,
+        "legacy_forecast": 74,
+        "daily_ration": 144
+      }
+    },
+    {
+      "index": 68,
+      "action": "observe_turn",
+      "turn": 69,
+      "state": "ca57f77bdacb1402e4ffd08885a6d0c28ba4464a174b05fba35d3004c47b4e62",
+      "rng": {
+        "state": 2099703902,
+        "draws": 4037
+      },
+      "diagnostic_rows": 151,
+      "legacy": {
+        "sha256": "69307c14917681abfc9e2391536d78fca97f2cabdb408d95a668123802504b3e",
+        "events": 1110,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "warehouse_posting": 300,
+          "convoy_source_offer": 122,
+          "road_march_transition": 3,
+          "ai_sortie": 2,
+          "convoy_event": 15,
+          "convoy_departure": 3,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 151,
+          "convoy_grain_daily": 130,
+          "convoy_weather_cargo": 51,
+          "cargo_posting": 69,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "city_meal_settled": 136,
+          "convoy_delivery": 6,
+          "convoy_reroute": 6,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 198,
+        "segment": 33,
+        "legacy_forecast": 70,
+        "daily_ration": 151
+      }
+    },
+    {
+      "index": 69,
+      "action": "observe_turn",
+      "turn": 70,
+      "state": "03643afc29381e4fa51cbc3aa72f21713164c79ea99cf698040264b51ebd626e",
+      "rng": {
+        "state": 2035892975,
+        "draws": 4255
+      },
+      "diagnostic_rows": 200,
+      "legacy": {
+        "sha256": "77bb01774fc1bccc4e3be8596443281e0948db4834e2370b68d3f5bff1e17a9f",
+        "events": 2102,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "warehouse_posting": 1101,
+          "convoy_source_offer": 122,
+          "convoy_event": 9,
+          "convoy_departure": 3,
+          "road_march_transition": 9,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 200,
+          "convoy_grain_daily": 160,
+          "convoy_weather_cargo": 47,
+          "cargo_posting": 50,
+          "military_request_opened": 1,
+          "military_receipt": 1,
+          "military_request_closed": 1,
+          "agricultural_income": 136,
+          "city_meal_settled": 136,
+          "convoy_terminal": 4,
+          "convoy_delivery": 1,
+          "convoy_reroute": 1,
+          "road_battle_route_settled": 3,
+          "battle_settled": 3,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 130,
+        "segment": 23,
+        "legacy_forecast": 123,
+        "daily_ration": 200
+      }
+    },
+    {
+      "index": 70,
+      "action": "observe_turn",
+      "turn": 71,
+      "state": "3a7aa1148f5239ba2c17a60b51554ba61cbd3448dea807e825a012b690da43fc",
+      "rng": {
+        "state": 230827880,
+        "draws": 4275
+      },
+      "diagnostic_rows": 207,
+      "legacy": {
+        "sha256": "b66cda625b084477df7411b813244fdcdb1c11e9f1201cf32c51fcf986db80c5",
+        "events": 1519,
+        "kinds": {
+          "issued_command": 1,
+          "book_spend": 109,
+          "convoy_source_offer": 124,
+          "warehouse_posting": 542,
+          "convoy_event": 17,
+          "convoy_departure": 5,
+          "road_march_transition": 6,
+          "ai_sortie": 1,
+          "army_demand_observed": 1,
+          "unit_meal_settled": 207,
+          "convoy_grain_daily": 170,
+          "convoy_weather_cargo": 78,
+          "cargo_posting": 90,
+          "military_request_opened": 5,
+          "military_receipt": 5,
+          "military_request_closed": 5,
+          "city_meal_settled": 137,
+          "convoy_terminal": 4,
+          "convoy_delivery": 4,
+          "convoy_reroute": 4,
+          "road_battle_route_settled": 1,
+          "battle_settled": 1,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 124,
+        "segment": 19,
+        "legacy_forecast": 72,
+        "daily_ration": 207
+      }
+    },
+    {
+      "index": 71,
+      "action": "observe_turn",
+      "turn": 72,
+      "state": "24dd8c445d076df577213163125c1f812b4d3196fb8ff4497cad7fab1d2ea7e6",
+      "rng": {
+        "state": 1035021568,
+        "draws": 4327
+      },
+      "diagnostic_rows": 187,
+      "legacy": {
+        "sha256": "56d955c3efc1e4b66768b6a73757a6476a5ac565adc5a98671f598112bab321c",
+        "events": 1231,
+        "kinds": {
+          "issued_command": 1,
+          "warehouse_posting": 334,
+          "book_spend": 109,
+          "convoy_source_offer": 126,
+          "road_march_transition": 4,
+          "convoy_event": 12,
+          "convoy_departure": 3,
+          "army_demand_observed": 2,
+          "unit_meal_settled": 187,
+          "military_request_opened": 3,
+          "military_receipt": 3,
+          "military_request_closed": 3,
+          "convoy_grain_daily": 160,
+          "convoy_weather_cargo": 63,
+          "cargo_posting": 73,
+          "city_meal_settled": 137,
+          "convoy_reroute": 4,
+          "convoy_terminal": 3,
+          "convoy_delivery": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 113,
+        "segment": 19,
+        "legacy_forecast": 73,
+        "daily_ration": 187
+      }
+    },
+    {
+      "index": 72,
+      "action": "observe_turn",
+      "turn": 73,
+      "state": "6b7443af9f454422fc8cc98e121a6e28c4e70e6d0f77d9fbc3c009d4ef75c518",
+      "rng": {
+        "state": 438722949,
+        "draws": 4376
+      },
+      "diagnostic_rows": 182,
+      "legacy": {
+        "sha256": "997dd6d91f026d1552b3c812c0fb6177e590a02e2681a841088e52f0d3c1e8af",
+        "events": 2322,
+        "kinds": {
+          "issued_command": 1,
+          "convoy_source_offer": 126,
+          "warehouse_posting": 1185,
+          "book_spend": 112,
+          "convoy_event": 11,
+          "convoy_departure": 4,
+          "army_demand_observed": 3,
+          "unit_meal_settled": 182,
+          "convoy_grain_daily": 170,
+          "convoy_weather_cargo": 91,
+          "cargo_posting": 97,
+          "military_request_opened": 2,
+          "military_receipt": 2,
+          "military_request_closed": 2,
+          "agricultural_income": 137,
+          "agriculture_harvest": 51,
+          "city_meal_settled": 137,
+          "convoy_terminal": 3,
+          "convoy_delivery": 2,
+          "convoy_reroute": 2,
+          "committed_command": 1,
+          "command_assets": 1
+        }
+      },
+      "calls": {
+        "path": 86,
+        "segment": 16,
+        "legacy_forecast": 131,
+        "daily_ration": 182
+      }
+    }
+  ],
+  "original_inputs": {
+    "opening.save.json.gz": {
+      "bytes": 55880,
+      "sha256": "afb0063c0e065ba1ff3113169cb95c94e39179b9eb4cf4b06febc0a8627f1952"
+    },
+    "terminal.save.json.gz": {
+      "bytes": 152539,
+      "sha256": "28a43ead80ae940445249ead85ad353ea988f121fccfebcd100728114abfca4a"
+    },
+    "command-hashes.json": {
+      "bytes": 14496,
+      "sha256": "896209634719a2048721e5d8470d933d4802c64ef9c152ce3b4ad7425cc06dc1"
+    },
+    "identity.json": {
+      "bytes": 10619,
+      "sha256": "7a3aeef1683b5675669f2913eba2a492e9758e093238082dfbd5a14bd48e2577"
+    },
+    "execution.json": {
+      "bytes": 2969,
+      "sha256": "e36eff4ea7b5e462fc46b1d4d1af0cd8218e8fc75ba81671f8f2f6bdde718872"
+    },
+    "events.jsonl.gz": {
+      "bytes": 3408625,
+      "sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+    }
+  },
+  "opening": {
+    "action": "new",
+    "turn": 1,
+    "state": "6735f8d163a9e55a1436fb41562dfe01af0be663f830c96fd994676e554cbcf8",
+    "rng": {
+      "state": 2026,
+      "draws": 0
+    }
+  },
+  "first_world": null,
+  "first_rng": null,
+  "complete": 72,
+  "original_events": 100051,
+  "duration": 59.01855304208584,
+  "final": {
+    "command": 72,
+    "world": "6b7443af9f454422fc8cc98e121a6e28c4e70e6d0f77d9fbc3c009d4ef75c518",
+    "rng": {
+      "state": 438722949,
+      "draws": 4376
+    },
+    "saved": {
+      "normal": "308658b174e011e228a152364880910bf3a060c1876a9b15d58218687e097f69",
+      "compact": "021c35278c81ed6df2949fbf1cc88403649642890f8c798603868d2b04df2122"
+    }
+  },
+  "surviving_factions": [
+    "goguryeo",
+    "han_sui",
+    "liu_zhang",
+    "ma_teng",
+    "wei",
+    "wu",
+    "wu_ju",
+    "zhang_lu"
+  ],
+  "files": {
+    "events.jsonl.gz": "01d2f66f6033de27297b75f2201f686698a54f42dd79bdfcf57fad25f33e6fc8",
+    "rations.jsonl.gz": "745e398eb46812ff8e752bbee85930361d04e25c691bfd20e0cd30874c778588",
+    "terminal.save.json.gz": "52b779138b8a9c4bced8b83d4cb131aa7116275ae59dde80cad519ceef1ad779",
+    "opening.save.json.gz": "7ac3e1a8cd9e5e39819664782dc3ef8f83025e76908e35b55e9ef3fb5f87fb8c"
+  }
+}

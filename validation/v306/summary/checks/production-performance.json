@@ -1,0 +1,256 @@
+{
+  "per_checkpoint": {
+    "190": {
+      "boundary": 42,
+      "off": {
+        "checkpoint": "6b9767c75e40d20e50404e74eca8bfa338e916fe5a3f846c7f823aac2cad8a60",
+        "commands": 6,
+        "cpu_median": 0.7389330000000003,
+        "wall_median": 0.7409624999854714,
+        "cpu_max": 0.7925389999999997,
+        "peak_rss": 361.390625,
+        "cache_cold": {
+          "path": 207,
+          "segment": 49,
+          "legacy_forecast": 44,
+          "daily_ration": 117
+        },
+        "cache_warm": [
+          {
+            "path": 207,
+            "segment": 49,
+            "legacy_forecast": 44,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "segment": 49,
+            "legacy_forecast": 44,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "segment": 49,
+            "legacy_forecast": 44,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "segment": 49,
+            "legacy_forecast": 44,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "segment": 49,
+            "legacy_forecast": 44,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "segment": 49,
+            "legacy_forecast": 44,
+            "daily_ration": 117
+          }
+        ],
+        "save_sizes": [
+          146362
+        ]
+      },
+      "on": {
+        "checkpoint": "6b9767c75e40d20e50404e74eca8bfa338e916fe5a3f846c7f823aac2cad8a60",
+        "commands": 6,
+        "cpu_median": 0.8423064999999998,
+        "wall_median": 0.8960380204953253,
+        "cpu_max": 1.0152089999999998,
+        "peak_rss": 325.203125,
+        "cache_cold": {
+          "path": 207,
+          "forecast_miss": 65,
+          "forecast_request": 237,
+          "segment": 237,
+          "legacy_forecast": 46,
+          "daily_ration": 117
+        },
+        "cache_warm": [
+          {
+            "path": 207,
+            "forecast_request": 237,
+            "segment": 237,
+            "legacy_forecast": 46,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "forecast_request": 237,
+            "segment": 237,
+            "legacy_forecast": 46,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "forecast_request": 237,
+            "segment": 237,
+            "legacy_forecast": 46,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "forecast_request": 237,
+            "segment": 237,
+            "legacy_forecast": 46,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "forecast_request": 237,
+            "segment": 237,
+            "legacy_forecast": 46,
+            "daily_ration": 117
+          },
+          {
+            "path": 207,
+            "forecast_request": 237,
+            "segment": 237,
+            "legacy_forecast": 46,
+            "daily_ration": 117
+          }
+        ],
+        "save_sizes": [
+          146386
+        ]
+      },
+      "cpu_factor": 1.1398956332982821,
+      "rss_delta_mib": -36.1875,
+      "passed": true
+    },
+    "219": {
+      "boundary": 51,
+      "off": {
+        "checkpoint": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b",
+        "commands": 6,
+        "cpu_median": 1.6265725000000004,
+        "wall_median": 1.646875437349081,
+        "cpu_max": 1.67129,
+        "peak_rss": 197.6875,
+        "cache_cold": {
+          "path": 106,
+          "segment": 23,
+          "legacy_forecast": 53,
+          "daily_ration": 160
+        },
+        "cache_warm": [
+          {
+            "path": 106,
+            "segment": 23,
+            "legacy_forecast": 53,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "segment": 23,
+            "legacy_forecast": 53,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "segment": 23,
+            "legacy_forecast": 53,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "segment": 23,
+            "legacy_forecast": 53,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "segment": 23,
+            "legacy_forecast": 53,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "segment": 23,
+            "legacy_forecast": 53,
+            "daily_ration": 160
+          }
+        ],
+        "save_sizes": [
+          167769
+        ]
+      },
+      "on": {
+        "checkpoint": "4e99bc3dc77a66da207fde54c1d264d1474febadce910bdb519745108609114b",
+        "commands": 6,
+        "cpu_median": 1.6744965000000003,
+        "wall_median": 1.6820884584449232,
+        "cpu_max": 1.8987759999999998,
+        "peak_rss": 199.375,
+        "cache_cold": {
+          "path": 106,
+          "forecast_miss": 54,
+          "forecast_request": 219,
+          "segment": 219,
+          "legacy_forecast": 55,
+          "daily_ration": 160
+        },
+        "cache_warm": [
+          {
+            "path": 106,
+            "forecast_request": 219,
+            "segment": 219,
+            "legacy_forecast": 55,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "forecast_request": 219,
+            "segment": 219,
+            "legacy_forecast": 55,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "forecast_request": 219,
+            "segment": 219,
+            "legacy_forecast": 55,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "forecast_request": 219,
+            "segment": 219,
+            "legacy_forecast": 55,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "forecast_request": 219,
+            "segment": 219,
+            "legacy_forecast": 55,
+            "daily_ration": 160
+          },
+          {
+            "path": 106,
+            "forecast_request": 219,
+            "segment": 219,
+            "legacy_forecast": 55,
+            "daily_ration": 160
+          }
+        ],
+        "save_sizes": [
+          167805
+        ]
+      },
+      "cpu_factor": 1.0294631810140649,
+      "rss_delta_mib": 1.6875,
+      "passed": true
+    }
+  },
+  "timed_unit": "complete observe_turn plus compact serialization",
+  "capture": "only native Python symbol counts, without legacy Recorder or raw evidence sink",
+  "note": "Six measured commands and one warm-up per arm. The CPU statistic is a median.",
+  "passed": true
+}

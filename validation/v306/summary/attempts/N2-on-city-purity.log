@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<worktree-path>-validation-archives/Three-Kingdoms2-King-mainland/validation/v306/summary/sources/check_city_garrison_and_purity.py", line 96, in <module>
+    main()
+    ~~~~^^
+  File "<worktree-path>-validation-archives/Three-Kingdoms2-King-mainland/validation/v306/summary/sources/check_city_garrison_and_purity.py", line 24, in main
+    from remake import city_economy
+ModuleNotFoundError: No module named 'remake'

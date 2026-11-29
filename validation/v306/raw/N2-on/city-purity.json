@@ -1,0 +1,816 @@
+{
+  "status": "complete",
+  "purpose": "verification-only, legacy Recorder disabled",
+  "experiment": "N2-on",
+  "receipt_sha256": "20dfbec99b545b8ed389707bd1843a1bf4bb5754ac1dfba6c75d480d741a3275",
+  "runtime": {
+    "commit": "3e57aa98dab33c849c4f3eeb796e055bf0e527e9",
+    "source": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+    "game": "8c720350460de34d75c921cdf8803f21210cb7c9",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "commands": [
+    {
+      "action": "observe_turn",
+      "turn": 2,
+      "state": "10213e960403ffdb07f98c031211928add04c67261688f9495215e2d707e7ec6",
+      "rng": {
+        "state": 2009483652,
+        "draws": 10
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 3,
+      "state": "c9ea23c039e31ba7fd5780935007a8cd614c971a401a64d98eb52e3a73880157",
+      "rng": {
+        "state": 2690274249,
+        "draws": 26
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 4,
+      "state": "94095f874d2aeb4e0465795b80f93cc191d64a006fb4117056da06224bd14b0c",
+      "rng": {
+        "state": 4242609871,
+        "draws": 102
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 5,
+      "state": "a430d1c959db0170cc9f8711903924ddc20e859f4b9e2171dd42a1e1bc84fa6f",
+      "rng": {
+        "state": 2142113600,
+        "draws": 159
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 6,
+      "state": "12e9ab215e00528f309870610589e774913c110880317c88fbbde8c586badb52",
+      "rng": {
+        "state": 1540351814,
+        "draws": 168
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 7,
+      "state": "0556cc3d5ac3c16d8c8dc5783dac8ea48cfe25a021dc2b2689b2719b6fb7fdbb",
+      "rng": {
+        "state": 245081835,
+        "draws": 178
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 8,
+      "state": "89334657d24ecdd9978bdd9930310cb8dce18a429ecf4519046c9c4e321071eb",
+      "rng": {
+        "state": 3677452910,
+        "draws": 259
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 9,
+      "state": "1a0f1f9c011cd50deb87ba8b7b1e75c096a9da3482578fac80a6f9b5d67b6ae0",
+      "rng": {
+        "state": 2646471068,
+        "draws": 265
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 10,
+      "state": "b6cd2b71f4c5689d046726b1e111d65ce13327f2cf7d241b412cbe245ad4ea7a",
+      "rng": {
+        "state": 1776789327,
+        "draws": 276
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 11,
+      "state": "a54c8f2c85d30c5178f628db4d03056e3426fd37328fccc74285ea1989bb4d7a",
+      "rng": {
+        "state": 1885195294,
+        "draws": 367
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 12,
+      "state": "5dd0e4d8220c2754ac1e50541f263f833d8fb27c65eb4d93b141ccf4810eca12",
+      "rng": {
+        "state": 808036308,
+        "draws": 393
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 13,
+      "state": "54c0fe022fb76810a2d84f00ca257ade31b27cf492bce818e5535786f1a776e6",
+      "rng": {
+        "state": 2810372014,
+        "draws": 411
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 14,
+      "state": "5f2b177cec0b7c2e114ed7e91dee79731f32426c31ee5776679882b382494fcf",
+      "rng": {
+        "state": 3326941120,
+        "draws": 415
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 15,
+      "state": "1ae2983f102e4ef488bba5bcb5e256672c0ae1f403966a09d10599890de64ca2",
+      "rng": {
+        "state": 11280487,
+        "draws": 441
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 16,
+      "state": "efe1bcf234e10d36e210512ecf60e2affc1ec5ff25781f0f4fc3025ae15c6b09",
+      "rng": {
+        "state": 1665320447,
+        "draws": 447
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 17,
+      "state": "ab5e0f02af9a9ba8ef7a23621867e0dbcf7de4f07b5f5f7b16c7b25e878db312",
+      "rng": {
+        "state": 978065402,
+        "draws": 538
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 18,
+      "state": "7c5c50a7784432ec6c41f2e49a9bdf95af36516e1ca6fc7fc13111a1eaaf1158",
+      "rng": {
+        "state": 819440387,
+        "draws": 568
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 19,
+      "state": "90c84b8a89d4ae9d53543d87e03e89939bc030c7704ba2aa6b32e8b1b7399c3d",
+      "rng": {
+        "state": 3888663211,
+        "draws": 579
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 20,
+      "state": "5d8b0601f1af969ae99b94820e6e262d8b87562f4b3f8b66a5de02aff25c82e3",
+      "rng": {
+        "state": 1853895715,
+        "draws": 593
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 21,
+      "state": "74b2252d50fec8c4634123383e6b4fff6dc5bae1d17c06a339233a5927df6fd7",
+      "rng": {
+        "state": 114659716,
+        "draws": 615
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 22,
+      "state": "279538a1572c01c8626bc645c12f82f399f9e70b5942c9041f3732bd57cd12ad",
+      "rng": {
+        "state": 1855057375,
+        "draws": 852
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 23,
+      "state": "d5b3d4c8e8276a304cc8c5d5afeba335bb99a57ff6d1bb3a20818311e1b452d8",
+      "rng": {
+        "state": 847416302,
+        "draws": 880
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 24,
+      "state": "500a3ac72a25ea9f53e9809cb75e91bc267067f19bb2812330776c8c93e80a11",
+      "rng": {
+        "state": 1162410954,
+        "draws": 960
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 25,
+      "state": "a2915ae98aedc822ab6fdd91809d229e9ea285fc06d9954030a76cf4a9be3cb0",
+      "rng": {
+        "state": 2644711054,
+        "draws": 1177
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 26,
+      "state": "01aceafb8f2c3dc2143e4c92c1d7f51532894ca84d9716cfd99272d4ebef2825",
+      "rng": {
+        "state": 2566694597,
+        "draws": 1218
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 27,
+      "state": "861ec95a9c07d62e17fc508d7d7f7ee4ce369c0346c060c2ae31593c4808ddae",
+      "rng": {
+        "state": 1154246952,
+        "draws": 1232
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 28,
+      "state": "fe90d660489865f58e702e47d9b48cc8255d393fa4af7a9bb34761cff4d9b00a",
+      "rng": {
+        "state": 934224699,
+        "draws": 1411
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 29,
+      "state": "4ae8b97be828eca30f9e89a0708c5ec8050d8f748a6310cc90cd33cf5d0418ca",
+      "rng": {
+        "state": 2350895438,
+        "draws": 1512
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 30,
+      "state": "575830bea9d89780e86be34ced85dae73be098259db28397573d861324c05feb",
+      "rng": {
+        "state": 3117944198,
+        "draws": 1535
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 31,
+      "state": "a793afabd844bed709293886808690935750d0be6826beab6638d657a82cba1a",
+      "rng": {
+        "state": 977116664,
+        "draws": 1739
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 32,
+      "state": "7be1143ae012c5a72084c5bafd2db04c15d19e515b6fa5dff16566ffe168c10a",
+      "rng": {
+        "state": 3781718909,
+        "draws": 1763
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 33,
+      "state": "9d909df083076aac49894bc8438a3f5a93ed38ae944bcaa3e556b9d24af41409",
+      "rng": {
+        "state": 3475643684,
+        "draws": 1790
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 34,
+      "state": "ec2b36ce9ceac54d97142a6cb97e49f4c83a3440294e4e08a73b0ba8b4d5bcdb",
+      "rng": {
+        "state": 3579445266,
+        "draws": 1980
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 35,
+      "state": "7f757eadf3b54507f49d993cdb0e2e5800909c8c5a9a4a476392a0e5d29a8e22",
+      "rng": {
+        "state": 1753411989,
+        "draws": 2015
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 36,
+      "state": "3c13c0f2bef0732bd5cb16c5f04993d28e3b6ed2efcbb06b864e7b4ada6f3921",
+      "rng": {
+        "state": 3839914038,
+        "draws": 2054
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 37,
+      "state": "b7af6cedc8da371a8fbb76598758bb4271e22cc3999cb37fbe86278822d8dd53",
+      "rng": {
+        "state": 4138784179,
+        "draws": 2082
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 38,
+      "state": "26c9ca2eeec21cfec67538d85ae0e025bf0be7f4850166d124d3a8493a2a097a",
+      "rng": {
+        "state": 2753647454,
+        "draws": 2127
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 39,
+      "state": "ab614fc884b7e303f5543d109265ba069e4bc51da1e7382e1af003a1947a6d0b",
+      "rng": {
+        "state": 3097724713,
+        "draws": 2158
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 40,
+      "state": "464935c38a6dd706b2728c09ecb8acafb8f14e15751f00dc22521557a8105974",
+      "rng": {
+        "state": 1990181324,
+        "draws": 2184
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 41,
+      "state": "e0a0c2c25909733dafb112812d12116234c2009991048a7b881921c603178ee6",
+      "rng": {
+        "state": 1066111371,
+        "draws": 2211
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 42,
+      "state": "61ac922091197976821e48f8bcbb822c118114e41c50efb067598c24c27c62d8",
+      "rng": {
+        "state": 1864302820,
+        "draws": 2257
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 43,
+      "state": "deddd0b0c44aa4088e76e118a8b131b5f6f4cd5a5bd0d71880b8fbe24e9e6502",
+      "rng": {
+        "state": 666369715,
+        "draws": 2297
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 44,
+      "state": "ede82f73bcbad96632f157be74265d7aa750822de3df9010bfe2034c23be2b94",
+      "rng": {
+        "state": 3788072010,
+        "draws": 2332
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 45,
+      "state": "e57ae50e97b95f91a7cff1c039a7924b8e0b72642020d52b643dd37b9b755e89",
+      "rng": {
+        "state": 79991411,
+        "draws": 2351
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 46,
+      "state": "5b4b503ffc2580c560b73039a224ae34a8474fe2cb225540ee74e333aa587a0f",
+      "rng": {
+        "state": 3273908595,
+        "draws": 2382
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 47,
+      "state": "810d25fe566bb46434c41b26b3396779f97387a99f307b727eb0d6b03038f74d",
+      "rng": {
+        "state": 2485633192,
+        "draws": 2421
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 48,
+      "state": "66c51643c53367fb398508bf30f22ca1a2796bc4ad51fe87581bc67eae034302",
+      "rng": {
+        "state": 3420743776,
+        "draws": 2529
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 49,
+      "state": "fcf24f7cfb7b7d784cde9076c8b5971b41548130765f947ca8a19926f0fa8651",
+      "rng": {
+        "state": 3582507733,
+        "draws": 2554
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 50,
+      "state": "95f55bd8a9a8219c8180e9689c7e97aaac55844901cf0c4e07c92f891fdc8dee",
+      "rng": {
+        "state": 1400303583,
+        "draws": 2596
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 51,
+      "state": "2a91f4d9d720f5759504aa15e5db5ba2832276be0a12cbb5fd56356a633a44a6",
+      "rng": {
+        "state": 546987970,
+        "draws": 2627
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 52,
+      "state": "e9a417cd66981fa8b2c17e112bd295b137f954dc19994d3c5781f9e1f171d393",
+      "rng": {
+        "state": 2427251165,
+        "draws": 2640
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 53,
+      "state": "2d9ea17792096523a878940aa9a1f02531d9752645b0590b5bca3731fba002d4",
+      "rng": {
+        "state": 430357078,
+        "draws": 2687
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 54,
+      "state": "226aef813f8c3e47f0df7f2ef9c2955139a561265760e34a5f59e97d3bd64573",
+      "rng": {
+        "state": 2247932209,
+        "draws": 2727
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 55,
+      "state": "38980d9921626fc2e619d6ebb912c8360ee769be118f3c22a2debcc79075f7ae",
+      "rng": {
+        "state": 3391709149,
+        "draws": 2781
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 56,
+      "state": "3c3b785ee8baeea55b4b7ce1cf82b47df63d2c0332aa9a7919fb92e27c704926",
+      "rng": {
+        "state": 3714434433,
+        "draws": 2824
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 57,
+      "state": "5b28cb5fa1cd3cee466d2ebdb7f06f694258b1b76e2be4168ebbbc948871214b",
+      "rng": {
+        "state": 2003352218,
+        "draws": 2864
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 58,
+      "state": "cc41879389b72a5923c27927c7f5689dda4d3643a4e0f1562d0b0baec5edf30a",
+      "rng": {
+        "state": 13579416,
+        "draws": 3064
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 59,
+      "state": "1ba32d63207fbf91e0b60fca2a9ba17ce7ee9328316959c40832b70451c97126",
+      "rng": {
+        "state": 3161748397,
+        "draws": 3104
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 60,
+      "state": "fdec5c5949c614ee7d80b879696ad793134476bd17495c98a071da6a8a9e5ed1",
+      "rng": {
+        "state": 3128940276,
+        "draws": 3179
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 61,
+      "state": "4650fc9d4e3afee9d352d7238ca5f69706b347709bea2ebf0369440cb0f0202e",
+      "rng": {
+        "state": 3249914438,
+        "draws": 3366
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 62,
+      "state": "1bdf5d5dbbd8501682fe052ee351e7bf51149633ba80276f10fe28c4409a4cb4",
+      "rng": {
+        "state": 2190806574,
+        "draws": 3407
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 63,
+      "state": "3f0f9f2cf9f3779af58d63e7b860610a876c19fb267202b29bd9e46521ac1ecd",
+      "rng": {
+        "state": 512142791,
+        "draws": 3490
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 64,
+      "state": "2805272c80a46fe48f208632eb94d9cfdc48f1c1988c7bd14f01098c59c63100",
+      "rng": {
+        "state": 1788456385,
+        "draws": 3706
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 65,
+      "state": "b7df77e0ffdecb36c406a59d33883a11c9a514231d5aa81102b5b037c0ee70f0",
+      "rng": {
+        "state": 908687301,
+        "draws": 3765
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 66,
+      "state": "c879896bedaff3c2cb30d609c93614d6225ee8f4bcf112e8caccc792d69ad3b0",
+      "rng": {
+        "state": 1516503524,
+        "draws": 3847
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 67,
+      "state": "5763e11594726f975f97b04308b93f178ef04a8419b903a3bae12261cab8b8d3",
+      "rng": {
+        "state": 937566329,
+        "draws": 4055
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 68,
+      "state": "e42d866691a1c8ec7f885a79fea3215395ff428269d5ee820a506ee0a4787a4b",
+      "rng": {
+        "state": 265807729,
+        "draws": 4111
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 69,
+      "state": "bcbc07a031721fdd5ec3fbc15439ce314ee57f2366f361fb723f363c91a9d6c0",
+      "rng": {
+        "state": 2497538262,
+        "draws": 4173
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 70,
+      "state": "06402f50e1940bd92fc7e7a56bcadcd7d0d2dcb06632f340b6075f415fd14f83",
+      "rng": {
+        "state": 677889945,
+        "draws": 4366
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 71,
+      "state": "6704ec3fceab4f66043d9f68ec71a428281e48d26fbfb191a80f118c6348f5fd",
+      "rng": {
+        "state": 2446065879,
+        "draws": 4401
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 72,
+      "state": "2c3964d58995ca72e9c2865b93afa9de685c517df45baea657c7ddd78b1857e3",
+      "rng": {
+        "state": 2071400293,
+        "draws": 4487
+      }
+    },
+    {
+      "action": "observe_turn",
+      "turn": 73,
+      "state": "6221e0ef9a490cad37effa85114faa961d7010c7c6cce48ad92811e3830912d9",
+      "rng": {
+        "state": 963004215,
+        "draws": 4526
+      }
+    }
+  ],
+  "actual_garrison_debits": [
+    {
+      "commit": 50,
+      "tick": 500,
+      "city": "yiyang",
+      "owner": "liu_zhang",
+      "due": 195,
+      "missing": 3,
+      "reserves_before": 0,
+      "soldiers_before": {
+        "949": 89
+      },
+      "reserves_after": 0,
+      "loss": 0,
+      "soldiers_after": {
+        "949": 89
+      }
+    },
+    {
+      "commit": 65,
+      "tick": 650,
+      "city": "fufeng",
+      "owner": "wei",
+      "due": 1147,
+      "missing": 1067,
+      "reserves_before": 2236,
+      "soldiers_before": {
+        "13": 0,
+        "196": 10000,
+        "385": 0,
+        "428": 0,
+        "523": 0,
+        "687": 0,
+        "750": 0,
+        "850": 0,
+        "758": 0,
+        "602": 0,
+        "756": 0,
+        "194": 0,
+        "177": 4695,
+        "867": 0
+      },
+      "reserves_after": 2028,
+      "loss": 1574,
+      "soldiers_after": {
+        "13": 0,
+        "196": 9070,
+        "385": 0,
+        "428": 0,
+        "523": 0,
+        "687": 0,
+        "750": 0,
+        "850": 0,
+        "758": 0,
+        "602": 0,
+        "756": 0,
+        "194": 0,
+        "177": 4259,
+        "867": 0
+      }
+    },
+    {
+      "commit": 66,
+      "tick": 660,
+      "city": "fufeng",
+      "owner": "wei",
+      "due": 1041,
+      "missing": 60,
+      "reserves_before": 2052,
+      "soldiers_before": {
+        "13": 0,
+        "196": 9070,
+        "385": 0,
+        "428": 0,
+        "523": 0,
+        "687": 0,
+        "750": 0,
+        "850": 0,
+        "758": 0,
+        "602": 0,
+        "756": 0,
+        "194": 0,
+        "177": 4259,
+        "867": 0
+      },
+      "reserves_after": 2041,
+      "loss": 87,
+      "soldiers_after": {
+        "13": 0,
+        "196": 9018,
+        "385": 0,
+        "428": 0,
+        "523": 0,
+        "687": 0,
+        "750": 0,
+        "850": 0,
+        "758": 0,
+        "602": 0,
+        "756": 0,
+        "194": 0,
+        "177": 4235,
+        "867": 0
+      }
+    },
+    {
+      "commit": 67,
+      "tick": 670,
+      "city": "fufeng",
+      "owner": "wei",
+      "due": 1035,
+      "missing": 1035,
+      "reserves_before": 2041,
+      "soldiers_before": {
+        "13": 0,
+        "196": 9018,
+        "385": 0,
+        "428": 0,
+        "523": 0,
+        "687": 0,
+        "750": 0,
+        "850": 0,
+        "758": 0,
+        "602": 0,
+        "756": 0,
+        "194": 0,
+        "177": 4235,
+        "867": 0
+      },
+      "reserves_after": 1837,
+      "loss": 1528,
+      "soldiers_after": {
+        "13": 0,
+        "196": 8117,
+        "385": 0,
+        "428": 0,
+        "523": 0,
+        "687": 0,
+        "750": 0,
+        "850": 0,
+        "758": 0,
+        "602": 0,
+        "756": 0,
+        "194": 0,
+        "177": 3812,
+        "867": 0
+      }
+    }
+  ],
+  "wall_seconds": 77.2991115830373
+}
