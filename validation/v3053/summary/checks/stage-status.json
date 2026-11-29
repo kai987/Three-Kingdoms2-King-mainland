@@ -1,0 +1,131 @@
+{
+  "engine": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+  "G0": {
+    "status": "pass",
+    "diagnostic_entries": 1,
+    "real_options_run": 3,
+    "parametric_rules_explored": 1,
+    "formal_candidates": 1,
+    "scope": "frozen before the corresponding experiments"
+  },
+  "G1": {
+    "local": "pass",
+    "source_job": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46244367031",
+    "focused_tests": {
+      "python": 24,
+      "rust": 24
+    },
+    "legacy_exact_real_commands": 95,
+    "real_observer_state_and_rng_turns": 3,
+    "full_ci": "pass",
+    "default_rule": "off",
+    "persistent_compatibility": [
+      0,
+      305,
+      3051,
+      3052,
+      3053
+    ],
+    "status": "pass",
+    "publish": false,
+    "ci": 46244367031,
+    "attempt": 1,
+    "passed_jobs": 33,
+    "skipped_jobs": 2,
+    "browser_cases": 116,
+    "middle_replay_seeds": [
+      3,
+      2026
+    ],
+    "middle_replay_turns": 144,
+    "campaign_rule_tests": {
+      "python": 2017,
+      "rust": 2017
+    }
+  },
+  "G2": {
+    "status": "pass",
+    "corrected_v3052_batches": 2,
+    "batches_demand_counts": [
+      19,
+      19
+    ],
+    "actual_bad_reception_cells_corrected": 1,
+    "original_material_overwritten": false,
+    "fixed_targets_per_arm": 89,
+    "fixed_observed_per_arm": 88,
+    "fixed_return_slots_per_arm": 23,
+    "historical_early_checks": [
+      111,
+      1860,
+      3634
+    ],
+    "escort_reuse": [
+      580,
+      291
+    ],
+    "zip_packages": 5,
+    "verified_members": 332,
+    "recomputed_output_files": 56
+  },
+  "G3": {
+    "mechanism": "pass",
+    "new_natural_runs": 10,
+    "new_natural_turns": 720,
+    "stable_reused_runs": 5,
+    "stable_reused_turns": 360,
+    "other_historical_reused_runs": 30,
+    "economy": "fail",
+    "natural_road_gain": "not_observed",
+    "natural_road_requirements": 27,
+    "natural_orders": 0,
+    "natural_handoffs": 0,
+    "natural_returns": 0,
+    "reason": "Red Cliffs AI211 march shortage improved but city shortages, winter unresolved grain and timely receipt crossed guardrails.",
+    "field_gap_old": 44761,
+    "field_gap_new": 27684,
+    "B0_field_gap": 15998,
+    "city_gap_old": 593,
+    "city_gap_new": 2439,
+    "unresolved_old": 81,
+    "unresolved_new": 462
+  },
+  "performance": {
+    "status": "pass",
+    "same_exact_runtime_comparison": true,
+    "samples": 60,
+    "measured_turns": 180,
+    "scopes": [
+      "north-snow",
+      "chibi-late",
+      "guangling-211"
+    ],
+    "nominal_rss_max_mib": 512
+  },
+  "G4_G5": {
+    "status": "not_run",
+    "five_year": false,
+    "twenty_year": false,
+    "new_holdouts": [],
+    "excluded_seeds": [
+      2047,
+      2048
+    ]
+  },
+  "remaining": {
+    "historical_missing_inputs": [
+      126,
+      1685,
+      1706,
+      1723,
+      1902,
+      2095,
+      "3634 pure D2"
+    ],
+    "unobserved_fixed_target": {
+      "city": "fufeng",
+      "turn": 402
+    },
+    "red_cliffs_AI211_late_individual_decision_causality": "not_isolated"
+  }
+}

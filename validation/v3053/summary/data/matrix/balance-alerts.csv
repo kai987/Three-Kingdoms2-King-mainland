@@ -1,0 +1,39 @@
+scenario,seed,strategy,old,new,metric,before,after,delta,relative_percent,paired,exact_recovery,threshold,alert
+208-10,2026,211,B0 B0,V3053 B1,city_food_missing,467,2439,1972,422.26980728051393,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B1,march_food_missing,15998,27684,11686,73.04663082885361,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B1,march_hunger_days,112,245,133,118.75,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B1,march_hunger_losses,6777,12862,6085,89.78899217943042,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B1,shortage_city_turns,1,4,3,300.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B1,unresolved_grain,66,462,396,600.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V305 B1,V3053 B1,city_food_missing,593,2439,1846,311.29848229342326,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V305 B1,V3053 B1,shortage_city_turns,1,4,3,300.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V305 B1,V3053 B1,timely_grain_rate,95.77537430032007,87.93328706160943,-7.842087238710633,-8.187999572959566,True,False,strict drop >5 percentage points,True
+208-10,2026,211,V305 B1,V3053 B1,unresolved_grain,81,462,381,470.3703703703704,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B1,V3053 B1,march_hunger_days,195,245,50,25.641025641025642,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B1,V3053 B1,timely_grain_rate,93.16915902646844,87.93328706160943,-5.235871964859001,-5.6197480148678185,True,False,strict drop >5 percentage points,True
+208-10,2026,211,V3051 B1,V3053 B1,unresolved_grain,81,462,381,470.3703703703704,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3052 B1,V3053 B1,city_food_missing,593,2439,1846,311.29848229342326,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3052 B1,V3053 B1,shortage_city_turns,1,4,3,300.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3052 B1,V3053 B1,timely_grain_rate,95.77537430032007,87.93328706160943,-7.842087238710633,-8.187999572959566,True,False,strict drop >5 percentage points,True
+208-10,2026,211,V3052 B1,V3053 B1,unresolved_grain,81,462,381,470.3703703703704,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B2,city_food_missing,467,2439,1972,422.26980728051393,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B2,march_food_missing,15998,27684,11686,73.04663082885361,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B2,march_hunger_days,112,245,133,118.75,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B2,march_hunger_losses,6777,12862,6085,89.78899217943042,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B2,shortage_city_turns,1,4,3,300.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,B0 B0,V3053 B2,unresolved_grain,66,462,396,600.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V305 B2,V3053 B2,city_food_missing,593,2439,1846,311.29848229342326,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V305 B2,V3053 B2,shortage_city_turns,1,4,3,300.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V305 B2,V3053 B2,timely_grain_rate,95.77537430032007,87.93328706160943,-7.842087238710633,-8.187999572959566,True,False,strict drop >5 percentage points,True
+208-10,2026,211,V305 B2,V3053 B2,unresolved_grain,81,462,381,470.3703703703704,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B2,V3053 B2,march_hunger_days,195,245,50,25.641025641025642,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3051 B2,V3053 B2,timely_grain_rate,93.16915902646844,87.93328706160943,-5.235871964859001,-5.6197480148678185,True,False,strict drop >5 percentage points,True
+208-10,2026,211,V3051 B2,V3053 B2,unresolved_grain,81,462,381,470.3703703703704,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3052 B2,V3053 B2,city_food_missing,593,2439,1846,311.29848229342326,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3052 B2,V3053 B2,shortage_city_turns,1,4,3,300.0,True,False,"strict relative increase >20%, or zero to positive",True
+208-10,2026,211,V3052 B2,V3053 B2,timely_grain_rate,95.77537430032007,87.93328706160943,-7.842087238710633,-8.187999572959566,True,False,strict drop >5 percentage points,True
+208-10,2026,211,V3052 B2,V3053 B2,unresolved_grain,81,462,381,470.3703703703704,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B1,V3053 B1,march_food_missing,30789,41604,10815,35.12618142843223,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B1,V3053 B1,march_hunger_days,199,246,47,23.618090452261306,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B2,V3053 B2,march_food_missing,30789,41604,10815,35.12618142843223,True,False,"strict relative increase >20%, or zero to positive",True
+263-05,2026,211,V305 B2,V3053 B2,march_hunger_days,199,246,47,23.618090452261306,True,False,"strict relative increase >20%, or zero to positive",True

@@ -1,0 +1,75 @@
+{
+  "planners": {
+    "B1-184-02-2026-211": {},
+    "B1-207-09-2034-211": {},
+    "B1-208-10-2026-211": {},
+    "B1-208-10-2026-212": {},
+    "B1-263-05-2026-211": {},
+    "B2-184-02-2026-211": {
+      "opportunities": 144,
+      "searches": 19,
+      "candidates": 0,
+      "viable": 0,
+      "no_corridor": 128,
+      "receiver_funded": 14,
+      "donor_policy": 2
+    },
+    "B2-207-09-2034-211": {
+      "opportunities": 353,
+      "searches": 58,
+      "candidates": 0,
+      "viable": 0,
+      "no_corridor": 323,
+      "receiver_funded": 23,
+      "donor_policy": 3,
+      "no_spare_officer": 1,
+      "active_or_exhausted": 3
+    },
+    "B2-208-10-2026-211": {
+      "opportunities": 424,
+      "searches": 91,
+      "candidates": 0,
+      "viable": 0,
+      "no_corridor": 362,
+      "receiver_funded": 45,
+      "no_spare_officer": 6,
+      "donor_policy": 6,
+      "active_or_exhausted": 5
+    },
+    "B2-208-10-2026-212": {
+      "opportunities": 365,
+      "searches": 62,
+      "candidates": 0,
+      "viable": 0,
+      "no_corridor": 331,
+      "receiver_funded": 30,
+      "no_spare_officer": 5,
+      "donor_policy": 1
+    },
+    "B2-263-05-2026-211": {
+      "opportunities": 343,
+      "searches": 69,
+      "candidates": 0,
+      "viable": 0,
+      "no_corridor": 316,
+      "receiver_funded": 17,
+      "donor_policy": 5,
+      "active_or_exhausted": 5
+    }
+  },
+  "original_stream": {},
+  "derived_schema": "tk2-road-demand-endpoint-v2",
+  "demand_count": 27,
+  "sum_first_need": 29194,
+  "status": {
+    "city_received": 20,
+    "outbound": 2,
+    "returned_home": 1,
+    "returning": 3,
+    "origin_lost": 1
+  },
+  "evidence": {
+    "direct_transition": 22,
+    "committed_terminal_state": 5
+  }
+}

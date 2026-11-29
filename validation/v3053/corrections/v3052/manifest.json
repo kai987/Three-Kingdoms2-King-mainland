@@ -1,0 +1,103 @@
+{
+  "identity": "Derived evidence only. No historical game was altered or rerun for this correction.",
+  "new_schema": "tk2-road-demand-endpoint-v2",
+  "event_schema": 2,
+  "input_archive": "13ec4575b889b80990c90e33de07b573274cac5a",
+  "input_engine": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "generator_sha256": "6867a04c88f33636289d0bd91aeecb04d2ba55f5ae6ddf45425f4b9ae6eaa15a",
+  "independent_verifier_sha256": "49abd39eb4c847d4760f16215bd9aca6141ffd0b0fa7fe36d6c2522eacf2adaa",
+  "before_received_city": "wei",
+  "corrected_received_city": null,
+  "examples": {
+    "event_city": "wei",
+    "origin_city": "wei",
+    "event_location": "qiao",
+    "terminal_officer_location": "changshan"
+  },
+  "inputs": {
+    "original": {
+      "B2-184-02-2026-211": {
+        "command-hashes.json": "65db13546700d1d915313199e707196a04234f7147f44e7ec1e1e2b2929ad72c",
+        "events.jsonl.gz": "b125f46c3f78e749c5d5b911043444f4c6ed4b886e405cf7ac6461fcb63b0cbd",
+        "execution.json": "5c25df356b15e0f28f101aca7da4700ab250616f4e46f3fe413afc1956e6e4df",
+        "identity.json": "b43a50ccb72a34256c09aa8c6bb33ee7f9ca9863d5ae305da7414bbd5e59bb2d",
+        "opening.save.json.gz": "17a24d664f7c29a74cd439eab2745277e925833bc503833e1072385a0539d776",
+        "terminal.save.json.gz": "2f886d53ad69ce3fed69a09cf3015c8a7090e136a046a5a99981d3d20ab1bc38"
+      },
+      "B2-207-09-2034-211": {
+        "command-hashes.json": "8eb7290d6f4e2b82c981acb26d14bb6c6ea1b8e92c64a29632a748a8d831de50",
+        "events.jsonl.gz": "2223959bb58b26a5fff5e79130626163855ff0ea4e1afacf2260858dce68efdb",
+        "execution.json": "38f3a5f890ca8e11d62557760f03172fa49438c33948d8b96351c2a9a9c16ec7",
+        "identity.json": "e7e96cc57a25cca249e3b07b9c22f2935a64b120efd50aca9d0d7c7d7b721a16",
+        "opening.save.json.gz": "89cca9ccd816f4956207a3d28f33da8d09d52a58ec94369349a8049e310009f4",
+        "terminal.save.json.gz": "14418f1f632643d917d28f5c7bcd055c07628c55c693d738f6f39d9c84b7f13b"
+      },
+      "B2-208-10-2026-211": {
+        "command-hashes.json": "864d5220dc1292819ba8edd3dbf13bd9eb7a4d5df5273009dc5f551d970db072",
+        "events.jsonl.gz": "7392a8f19192b599a4a9add06fe0047750c90390da7153326550bd654b45f964",
+        "execution.json": "e47fb8adb11787753a86e6643c195fdd7f95b395013f71692101e9a9562cd9a7",
+        "identity.json": "652d6d3b9e9a2be7c03edc53be90224fbda6badb14c65364f796eed8a7331f1d",
+        "opening.save.json.gz": "e1a43b6b378f39e32f0d219243105e9d19fe7570544a42e097906370c0ab1166",
+        "terminal.save.json.gz": "6b4ccdc9407406158ac13d017a2ed6c558ab9f07be561bcd246f952206957cb2"
+      },
+      "B2-208-10-2026-212": {
+        "command-hashes.json": "d0249221d1559369de050e922a8e4460db454cf168753794e9700624b4c685ae",
+        "events.jsonl.gz": "cec0acf88b97b02fa9c04f3bc0c8964a7810042470e883034c377466fa7aef09",
+        "execution.json": "3c000e7a0bcca8176d131b3de6f0cb98033731fe96a99575529ba35146bf1b68",
+        "identity.json": "0523143271fccc0e9078e36ac067c0d60eaee6628e8e0655567449e127210ae2",
+        "opening.save.json.gz": "82f9f2ae910d44788a88879299a57b05d22a87b8c58332d33492b6f870389d95",
+        "terminal.save.json.gz": "c55a5e9bd45e78edb884cc46e14d065c93010738d04fd35d680a9b0466221321"
+      },
+      "B2-263-05-2026-211": {
+        "command-hashes.json": "9220f279dbf480e838813c76543144d156a878020cc052a78671d6a8c699fd10",
+        "events.jsonl.gz": "0a289adcdcd8383ab769d15d1a8c41e7b2f19d39158ac9dd1e2e5409482559fc",
+        "execution.json": "204d29c68af3e1cf398544384ec062daf074f8dcb968895eb341930c30b28270",
+        "identity.json": "dd126c3d986b2e8d337da382c38cd8572131acc32ffae063f4d98397ee42eb47",
+        "opening.save.json.gz": "4dd29ea9c221903b14e2bd24c62070228ffdc4d429ee077e974b2956b9f81b45",
+        "terminal.save.json.gz": "5db1debd3330306b22867837f838d6747ff6b29c879542140cf669b56fbe977a"
+      }
+    },
+    "candidate": {
+      "B2-184-02-2026-211": {
+        "command-hashes.json": "a3e0afa9314d927789bd0f7dc983510c2736200bc6ec5c2da42112a60cd16100",
+        "events.jsonl.gz": "6e34a50941f299b66924391eab6fc7529f46fde1f52abfb5ba68e4a8d73007a4",
+        "execution.json": "6f1b854fe609be3203c6d83caa04550075d34d9e882252e2e5840f1c420b1ec7",
+        "identity.json": "54eb1cd6130b031c68f2eac7d7a3a32f7d13a08485b83c9c0bbb515b9d776989",
+        "opening.save.json.gz": "f6bd7fda54930affcad78c19ae8cc4b554482489ff1491727cd200b035efbd8b",
+        "terminal.save.json.gz": "3711d7cc6df83025d56e9fc026ad1c67dd79bbbd04bc81af46256e60879ebc98"
+      },
+      "B2-207-09-2034-211": {
+        "command-hashes.json": "64f563a36a303661cb17522589c403895ffa65c27bc6b375e27b3d37631f9d9c",
+        "events.jsonl.gz": "8e0a2893bb796920fa2fbf10b58f1821038d3823a8f8611c07a0190808b0641e",
+        "execution.json": "4d13e2b1bce9eb4d1e1931bfac12c907f70870898942182c48e2dad6dd47ff95",
+        "identity.json": "db244ad5079a0c2d8c1cf9d7a793bf23fcfa473dc49856e7bee3f35db9d73d9c",
+        "opening.save.json.gz": "8e38721b54b288169822fe8fc33ee9cbf8f844ae406c71076e8d9cd1bb5d31c0",
+        "terminal.save.json.gz": "5f4ba79a1ccbc14f887ef035c5febb6b02be37c3f985014568dd30e83895da72"
+      },
+      "B2-208-10-2026-211": {
+        "command-hashes.json": "bf627a1e8d5df258ba0e879f7029d3efe23251b3b68a93466846a64c694c8b39",
+        "events.jsonl.gz": "142a90de98d6f1fb44c09988f71ddb5ca8eaab269c8c14e35bf8a9be643424fd",
+        "execution.json": "ab645a6dad663dff8e2107cebcd23fd73ac3f86b2ebd666c0494693647697d46",
+        "identity.json": "4baf766425ea52a8eccc37beb71b4bf132a238daacf8b82a6d454f707980d4fd",
+        "opening.save.json.gz": "c41da24fe01d5302b8b838588582b8873313d6cd7087dbf1661084b61e363c3b",
+        "terminal.save.json.gz": "a5b8c5d921bd9b0a1b7bd18c83750170f213b1958f6434807108420210b4c1c9"
+      },
+      "B2-208-10-2026-212": {
+        "command-hashes.json": "69c40a83226a53b918c251926c9b61fec1b598963b191d225d1247645d5244a1",
+        "events.jsonl.gz": "21c7b15a56e3095b4efef098e4aa0dddc5ddc80cfb7edb4d78a7b8689441f753",
+        "execution.json": "e1fb5c7e803015ab78832b2905e232f7fa1678b8d58d7f027f5e23117ac4637f",
+        "identity.json": "e249d4e99fbbff9bfbb22c89ca5d3bc6417300189bcf66c60bcb9a7a929adcfa",
+        "opening.save.json.gz": "72ba423a8d1f2dfb978aae9d14c27a636719dcea3e82936e6e9ba095fcd42af5",
+        "terminal.save.json.gz": "9830696e2718b1f42260acfd9d277e0ece23f051f202fc9095a5fad03ba0ade5"
+      },
+      "B2-263-05-2026-211": {
+        "command-hashes.json": "dc17001396eca6b4f5a4e72ed2398f4ee983a772af84594e409c91b5c24a3a1f",
+        "events.jsonl.gz": "2c75c0e22f419c89777fa03d0629ba771537897e7e1ffd35b36d25471d93af60",
+        "execution.json": "f39ee6a9febf50f4dafb8d794a0af8cec2422309c6e7236497638da01a1ea66a",
+        "identity.json": "ea0d08e8eeeb50784039720296db76af18a232cf749d52d08be8246e2cb868f4",
+        "opening.save.json.gz": "a927cf2d15b3dc150a2e9627a437163847859ec2baa5d3f94ff7a95cf0012640",
+        "terminal.save.json.gz": "354305b40daeff5d8c7d60d7a712b4316bce24045b9991f85cad7eafb16c5173"
+      }
+    }
+  }
+}

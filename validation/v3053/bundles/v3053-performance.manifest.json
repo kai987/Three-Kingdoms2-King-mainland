@@ -1,0 +1,251 @@
+{
+  "path": "bundles/v3053-performance.zip",
+  "bytes": 60333,
+  "sha256": "0943b5f4f51e1f218ba39d018cc0cb072971ed21b75d19b0b810f2dfdb72830e",
+  "members": {
+    "performance/chibi-late-3052-01.json": {
+      "bytes": 1693,
+      "sha256": "a2a0753d2ca2eea2ced9a6d42303d21ddb239988970605f3a25d674d4535f367"
+    },
+    "performance/chibi-late-3052-02.json": {
+      "bytes": 1692,
+      "sha256": "1102b2c1461de5dc633d377d06682fd86b9dfe476bc03bad8d21000b3b83c227"
+    },
+    "performance/chibi-late-3052-03.json": {
+      "bytes": 1678,
+      "sha256": "d474f0e808b919d156ed8757ee14586b92630575c0a0f8da08aa60de7e62dbd3"
+    },
+    "performance/chibi-late-3052-04.json": {
+      "bytes": 1693,
+      "sha256": "1f00fdf0499d40a9173a0fd9ff96ec33595d799aa9f9fba9754239982f654421"
+    },
+    "performance/chibi-late-3052-05.json": {
+      "bytes": 1679,
+      "sha256": "93a17a99b63d8a50ada2a598b68a495bc3e918beb20aa131e680b7843a807c48"
+    },
+    "performance/chibi-late-3052-06.json": {
+      "bytes": 1688,
+      "sha256": "be3c4e305eef343dfe7f4b03d945a0e76bfadaa42af54baf8a8ceb423d78b359"
+    },
+    "performance/chibi-late-3052-07.json": {
+      "bytes": 1693,
+      "sha256": "a16154156383e9385553f1cfb10b99acee67635a967a034164e17481f32b563b"
+    },
+    "performance/chibi-late-3052-08.json": {
+      "bytes": 1680,
+      "sha256": "3e67bb83e57d8f49af814deca89dbf44a5b3b1a66ccb3da3e05e99910deb3c05"
+    },
+    "performance/chibi-late-3052-09.json": {
+      "bytes": 1691,
+      "sha256": "432f070ad519c1a829c5e7b8e52b579964b43604256fef00cb8a668b12e02c3d"
+    },
+    "performance/chibi-late-3052-10.json": {
+      "bytes": 1693,
+      "sha256": "888ef0032099cc721be7a330f9778275d2c1250472259c401b3cf928f04da45c"
+    },
+    "performance/chibi-late-3053-01.json": {
+      "bytes": 1680,
+      "sha256": "c36f300185b12c77e7bddfd57f403345aae19e81147e7a7290c84017455f7204"
+    },
+    "performance/chibi-late-3053-02.json": {
+      "bytes": 1692,
+      "sha256": "8b3e629071a4ee0eb50187339271985e33b39567f0e3b5f730ac1b40fd78fd4c"
+    },
+    "performance/chibi-late-3053-03.json": {
+      "bytes": 1688,
+      "sha256": "ddfd7934e4e541dc80eca4d98c0030426128b56af788ed87fb59b824ff0fb669"
+    },
+    "performance/chibi-late-3053-04.json": {
+      "bytes": 1682,
+      "sha256": "60822eb16ad60761216b485ad9423df9d609e0187f2bfa7dd774bb522281e4a2"
+    },
+    "performance/chibi-late-3053-05.json": {
+      "bytes": 1689,
+      "sha256": "d4a462f97b109ee544957efd5b3202251e43f74f7d69314449d48040a28707f2"
+    },
+    "performance/chibi-late-3053-06.json": {
+      "bytes": 1682,
+      "sha256": "e674f471635bc126459c302449aef951fdd4b753793e05ffe5a2ae850afd7def"
+    },
+    "performance/chibi-late-3053-07.json": {
+      "bytes": 1683,
+      "sha256": "51d9f53df17ce33f92a0b78ac97804e21b70dec337c34ae4f707a9816f159792"
+    },
+    "performance/chibi-late-3053-08.json": {
+      "bytes": 1690,
+      "sha256": "18f4d9b00f43dfea717f2f5c46f9ca58f64da518c388c61deae60ebdcb29168c"
+    },
+    "performance/chibi-late-3053-09.json": {
+      "bytes": 1677,
+      "sha256": "135a01a5f442607ae780154eeba01d6ec1fdb417238194263095961107e7a776"
+    },
+    "performance/chibi-late-3053-10.json": {
+      "bytes": 1694,
+      "sha256": "b453d08cc88e275d9eddd1cf0fb21156a1e0e15c5065a7dfd9ec4720e2c181b0"
+    },
+    "performance/guangling-211-3052-01.json": {
+      "bytes": 1509,
+      "sha256": "17dc1bf4c022a8501403c3526e1663e15ff84f783730f860d482aa04033e67dd"
+    },
+    "performance/guangling-211-3052-02.json": {
+      "bytes": 1507,
+      "sha256": "5a0f1be9c8dd12edccb0c347bfed202f2496ba00aa0fd715de76ce30d182cf01"
+    },
+    "performance/guangling-211-3052-03.json": {
+      "bytes": 1520,
+      "sha256": "a52eb2a5a047683879a34d92158e79a515322be2ed48d6bbe6f8e5330952ef0e"
+    },
+    "performance/guangling-211-3052-04.json": {
+      "bytes": 1509,
+      "sha256": "7b140515e0ea6c3cd5ce428d9d436ec2406a772b5035cf6763794000dd2f1e9f"
+    },
+    "performance/guangling-211-3052-05.json": {
+      "bytes": 1500,
+      "sha256": "7d3d7b9de3a21d0138b83413905f87bd621da78398a317ae0d650581817ebfd5"
+    },
+    "performance/guangling-211-3052-06.json": {
+      "bytes": 1505,
+      "sha256": "1b5975504cad277eac8bfb4b2aa9b6d07108edc90299747fdc3a451deae0c818"
+    },
+    "performance/guangling-211-3052-07.json": {
+      "bytes": 1520,
+      "sha256": "497f7b39071c8d7c7ce1ecbeb8e23efae9742df826075a6d32dc729c844923e0"
+    },
+    "performance/guangling-211-3052-08.json": {
+      "bytes": 1514,
+      "sha256": "588cb46e254521be59aaa4648211f69de851417ac5a4d06978e38ec76adec860"
+    },
+    "performance/guangling-211-3052-09.json": {
+      "bytes": 1502,
+      "sha256": "1533913ffa87d15839e6abff185cfacb91b96dfe2b0a6f5722c70abb9706bc47"
+    },
+    "performance/guangling-211-3052-10.json": {
+      "bytes": 1506,
+      "sha256": "7ca204f7e0374822458a7113039593ca80faa760c5b8ebd50e464bc798795861"
+    },
+    "performance/guangling-211-3053-01.json": {
+      "bytes": 1507,
+      "sha256": "c426de8787fe7e7e320bd6a49bb30fec2b78458f016131dc1dcf48d79d98ad47"
+    },
+    "performance/guangling-211-3053-02.json": {
+      "bytes": 1509,
+      "sha256": "b32dd682d6fc43b3ee915d2ffa57d38ad21fe22bb79f306987049bba0d22e85c"
+    },
+    "performance/guangling-211-3053-03.json": {
+      "bytes": 1516,
+      "sha256": "c8617b7dfcef565f867a80d0ed3a5370ddb569374ee6fea884a5e26ef21b1eec"
+    },
+    "performance/guangling-211-3053-04.json": {
+      "bytes": 1518,
+      "sha256": "2c34c1682f47db68cb866d5933ef167a0dcec5bd3bc96d67fa183448a390ac8a"
+    },
+    "performance/guangling-211-3053-05.json": {
+      "bytes": 1505,
+      "sha256": "f795c65589efdada792b6abb0f730f0a19a9e58133d0bcd4055287a228bb559d"
+    },
+    "performance/guangling-211-3053-06.json": {
+      "bytes": 1518,
+      "sha256": "2ce0c0efa7c6cec7b6a8ab5903a44c9b494b8f1d23f5d616ee0ac7d034341ba3"
+    },
+    "performance/guangling-211-3053-07.json": {
+      "bytes": 1517,
+      "sha256": "d63f6a9c0669337b55cbf98f184c8aa1af713b215aad7157d2b8c4b6704213c7"
+    },
+    "performance/guangling-211-3053-08.json": {
+      "bytes": 1497,
+      "sha256": "95dbe88ae2eff69751e221da20fe1e2145118d4ca65e156757efa8ab64bd3221"
+    },
+    "performance/guangling-211-3053-09.json": {
+      "bytes": 1518,
+      "sha256": "c6012cd8df7a90d08fec6ac00c60528480d17352475c5a672bd598f679280dfd"
+    },
+    "performance/guangling-211-3053-10.json": {
+      "bytes": 1500,
+      "sha256": "ababa666e29aa697108b63dad71857482bf3483f075ae19123cf620c384ffdf0"
+    },
+    "performance/north-snow-3052-01.json": {
+      "bytes": 1737,
+      "sha256": "7e3757f16a2846d40ea1c9b1ed89e8a9c0e0742c3ba73d5b2a1ab1e2fcda9a0d"
+    },
+    "performance/north-snow-3052-02.json": {
+      "bytes": 1722,
+      "sha256": "3dd3e87bedbd81d1536ef03f0f9bdbf9cea2e3671306a864fb897d8c0a00a3de"
+    },
+    "performance/north-snow-3052-03.json": {
+      "bytes": 1734,
+      "sha256": "7a26e633987f24863c7e44648dc9c13dd111ad406576275ca916d691a36505ed"
+    },
+    "performance/north-snow-3052-04.json": {
+      "bytes": 1725,
+      "sha256": "5ce3095aabec057a8b640f5b8ffc3ae142fe0cc72e01f19a407f0baf94492f9b"
+    },
+    "performance/north-snow-3052-05.json": {
+      "bytes": 1731,
+      "sha256": "b6a7121112a2513cc96d22d0c8807e9df9a34df3585f99e844b89be990ab8025"
+    },
+    "performance/north-snow-3052-06.json": {
+      "bytes": 1738,
+      "sha256": "3102f82fcb900c54cd39755e23b9391f7f1c18fabe20fd5953a1302e13858a01"
+    },
+    "performance/north-snow-3052-07.json": {
+      "bytes": 1727,
+      "sha256": "80968993b8530ea7609e98c91f3a9504f8677b1ea235ec037b8548da311bb540"
+    },
+    "performance/north-snow-3052-08.json": {
+      "bytes": 1717,
+      "sha256": "d3f3a5109827cf378020854cd134345cab3fee3da3e1dffd0268784992af4293"
+    },
+    "performance/north-snow-3052-09.json": {
+      "bytes": 1724,
+      "sha256": "e1d0bc8675040207c7a8e2775182b0f010a2c707b75197693280e3d731c3b030"
+    },
+    "performance/north-snow-3052-10.json": {
+      "bytes": 1721,
+      "sha256": "be6ab9dd56ec44312ccdf32249bf4e18f0042bbafdbd19ef6330f7af6a22bc15"
+    },
+    "performance/north-snow-3053-01.json": {
+      "bytes": 1735,
+      "sha256": "0839e0793d8f82a4f1804a3b8674425d9fdf382da93032489bc628e85bacc5aa"
+    },
+    "performance/north-snow-3053-02.json": {
+      "bytes": 1722,
+      "sha256": "0a38f0073cb44e6fcf465556fc858ad90d06043fb4e46fbda980c2946f9cb8a3"
+    },
+    "performance/north-snow-3053-03.json": {
+      "bytes": 1729,
+      "sha256": "74c52ac7c4b0df6f14c9faf55aded96320744bc0b9789b4f0d234db72bed35a6"
+    },
+    "performance/north-snow-3053-04.json": {
+      "bytes": 1716,
+      "sha256": "bc2b6cadba3fde4bc10e783d56b7f5667d677ad6b2efdea8a71bf0fdfeea44e0"
+    },
+    "performance/north-snow-3053-05.json": {
+      "bytes": 1736,
+      "sha256": "035f3bd80d2a5e9c51d8b5b84054a3e0cdce136dbc48b87f5b6a7fc12d844dc0"
+    },
+    "performance/north-snow-3053-06.json": {
+      "bytes": 1713,
+      "sha256": "56a5908af95f6a41e1a61e5f739130dc8fefc750196be74e9e9f63f9a7de4a4e"
+    },
+    "performance/north-snow-3053-07.json": {
+      "bytes": 1726,
+      "sha256": "7dcd4ce8f86ae802b30d7730c45f719d993fb48f0f8a20002beb0cac0e923ab4"
+    },
+    "performance/north-snow-3053-08.json": {
+      "bytes": 1715,
+      "sha256": "8d3607d678768f4e4e7efb79a3bf79a9274822605d09a727a8a5eae3d62701dd"
+    },
+    "performance/north-snow-3053-09.json": {
+      "bytes": 1715,
+      "sha256": "5a367802cc994980b9b7f5f71de5db9f9d4fd9ef203ff43d4e22bd9e529af153"
+    },
+    "performance/north-snow-3053-10.json": {
+      "bytes": 1722,
+      "sha256": "54d2f89b23f4223f8716d2619c8365e479d2e746bbd47e71682ac5d1e10dba99"
+    },
+    "performance/protocol.json": {
+      "bytes": 6125,
+      "sha256": "50a1c2a4c885aa82e9b960233a43fb31088c29540eba510496abfaa8bdf4b3ee"
+    }
+  }
+}

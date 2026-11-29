@@ -1,0 +1,4 @@
+arm,destination,receive_tick,days_in_quote,reusable_turn,cargo_returned,ration_remaining,convoy_hunger_losses,ai_sorties,march_food_required,march_food_paid,march_food_missing,march_hunger_days,march_hunger_losses,convoy_food_required,convoy_food_paid,convoy_food_missing,convoy_hunger_days,transit_requested,transit_received,city_food_required,city_food_paid,city_food_missing,shortage_city_turns,resident_due,garrison_due,longest_city_shortage_streak,maximum_single_city_food_gap,battles,battle_troops_lost
+ordinary,xiapi,130,11,17,5082,87,0,23,120174,118680,1494,23,804,4103,4103,0,0,60356,60356,927304,927304,0,0,394581,532723,0,0,22,83233
+pengcheng,pengcheng,140,16,18,4815,186,0,26,137323,136078,1245,18,711,4297,4297,0,0,58153,58153,917532,917532,0,0,394581,522951,0,0,23,72944
+donghai,donghai,140,17,18,4747,197,0,24,129511,128266,1245,18,711,4333,4333,0,0,58153,58153,917987,917987,0,0,394581,523406,0,0,24,82805

@@ -1,0 +1,80 @@
+{
+  "B0": {
+    "metrics": {
+      "meal_days": 4435,
+      "required": 551126,
+      "paid": 535128,
+      "missing": 15998,
+      "hunger_days": 112,
+      "losses": 6777,
+      "refill_requested": 210058,
+      "refill_received": 207813
+    },
+    "events_sha256": "27e7c50a0c8bb25064c11a1c5b23ba38d6cec0fe2f6a246482b85a2dee94f1e6"
+  },
+  "V305": {
+    "metrics": {
+      "meal_days": 4761,
+      "required": 624140,
+      "paid": 579379,
+      "missing": 44761,
+      "hunger_days": 246,
+      "losses": 16161,
+      "refill_requested": 255038,
+      "refill_received": 255038
+    },
+    "events_sha256": "af5f2b508b9226e9b962bb06232b93e576aa3233d96da9b9b69c97003cb082b7"
+  },
+  "V3051": {
+    "metrics": {
+      "meal_days": 4995,
+      "required": 650452,
+      "paid": 613261,
+      "missing": 37191,
+      "hunger_days": 195,
+      "losses": 13600,
+      "refill_requested": 1017804,
+      "refill_received": 277227
+    },
+    "events_sha256": "e64cb390c596d60484a86308cb8a56c5cdc802948f723e31fb8477f1b7c093b5"
+  },
+  "V3052": {
+    "metrics": {
+      "meal_days": 4761,
+      "required": 624140,
+      "paid": 579379,
+      "missing": 44761,
+      "hunger_days": 246,
+      "losses": 16161,
+      "refill_requested": 255038,
+      "refill_received": 255038
+    },
+    "events_sha256": "f39b87aec4dd26810efe4639fa1f93c9d449d7ce8787235d9c25929cc4c0b3ce"
+  },
+  "V3053-B1": {
+    "metrics": {
+      "meal_days": 5224,
+      "required": 686881,
+      "paid": 659197,
+      "missing": 27684,
+      "hunger_days": 245,
+      "losses": 12862,
+      "refill_requested": 364809,
+      "refill_received": 300205
+    },
+    "events_sha256": "e668fef8bdc6f0804db939530b9f0b6f36057a6ba708e31ca184b9de10454665"
+  },
+  "V3053-B2": {
+    "metrics": {
+      "meal_days": 5224,
+      "required": 686881,
+      "paid": 659197,
+      "missing": 27684,
+      "hunger_days": 245,
+      "losses": 12862,
+      "refill_requested": 364809,
+      "refill_received": 300205
+    },
+    "events_sha256": "cb58ad65a706a69d125ea4b018bcf364aef3ac59b1032e7d29f3b5e38fad151b"
+  }
+}

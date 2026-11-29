@@ -1,0 +1,147 @@
+{
+  "path": "bundles/v3053-diagnostic.zip",
+  "bytes": 6529086,
+  "sha256": "f954b80d6bf1a154ddafbd5aa08f514748720dfd9b5701195705cffc67153353",
+  "members": {
+    "supplement/B0-208-10-2026-211/command-hashes.json": {
+      "bytes": 20139,
+      "sha256": "8d058376133f8fb2aad5751c66bdad47081b96a6f44fd312b9e05f4a9a969c63"
+    },
+    "supplement/B0-208-10-2026-211/events.jsonl.gz": {
+      "bytes": 3317794,
+      "sha256": "27e7c50a0c8bb25064c11a1c5b23ba38d6cec0fe2f6a246482b85a2dee94f1e6"
+    },
+    "supplement/B0-208-10-2026-211/execution.json": {
+      "bytes": 3308,
+      "sha256": "cf8abf3fae87e71d6c928b55f1e2db441f6d799c53c9244555f6fe91a5b5cb93"
+    },
+    "supplement/B0-208-10-2026-211/opening.save.json.gz": {
+      "bytes": 55822,
+      "sha256": "60be9ab6b1dd64b3abb74d7086a1517c7888113ec0117f138b869437264720a9"
+    },
+    "supplement/B0-208-10-2026-211/terminal.save.json.gz": {
+      "bytes": 138198,
+      "sha256": "2dd11f81594b8239241212d31bba003420c30cebe2c993fe63fae53874784aaf"
+    },
+    "trials/donghai/command-hashes.json": {
+      "bytes": 3582,
+      "sha256": "770f602e20433e503548ade839b00500961d42f379a5f619279f350f328fd71c"
+    },
+    "trials/donghai/decision-state.json.gz": {
+      "bytes": 97708,
+      "sha256": "fabbc7968cd67adcbc0067613d614d07f268d98e41167884d7804b5d46094de7"
+    },
+    "trials/donghai/decision.json": {
+      "bytes": 27836,
+      "sha256": "31fcef24e7ecf9583554ff7e6b105ab4d6de48568113ce81bd7e999426beedda"
+    },
+    "trials/donghai/events.jsonl.gz": {
+      "bytes": 577220,
+      "sha256": "5f9a03b7362655c952349dfbd7f64e669ca9ce28045505906a2a56637879fa3d"
+    },
+    "trials/donghai/execution.json": {
+      "bytes": 3553,
+      "sha256": "0f668972b53ba30e862c78901a2b7d829f26e047856dbecb4e6a4869b8866300"
+    },
+    "trials/donghai/opening.save.json.gz": {
+      "bytes": 107087,
+      "sha256": "47c2ed33557212e031774e442f81a81aa3240690c434f74ff4b5188c35a564a2"
+    },
+    "trials/donghai/terminal.save.json.gz": {
+      "bytes": 108717,
+      "sha256": "d8a984a5289c2af969286b30b6f969fbe38eb685073361a54a289b4ae66bec7b"
+    },
+    "trials/ordinary/command-hashes.json": {
+      "bytes": 3622,
+      "sha256": "9a627af608983cf1332924143360b21dbd989dbfbc5cf3fca99bcee294b69e05"
+    },
+    "trials/ordinary/decision-state.json.gz": {
+      "bytes": 97708,
+      "sha256": "fabbc7968cd67adcbc0067613d614d07f268d98e41167884d7804b5d46094de7"
+    },
+    "trials/ordinary/decision.json": {
+      "bytes": 27835,
+      "sha256": "5a57cc95eb768a12fb73d69ee6ade2f44accb40d18ea009bda685acc4bf28721"
+    },
+    "trials/ordinary/events.jsonl.gz": {
+      "bytes": 570898,
+      "sha256": "4879dcd264099e4a0d2e4dee9b591afe361e344717e6aa78460effbce5a65b8d"
+    },
+    "trials/ordinary/execution.json": {
+      "bytes": 3553,
+      "sha256": "e2bc9b52285a7be8728fb2d707c6178b83fb4a9c01c1c6f949d32e8198d0f985"
+    },
+    "trials/ordinary/opening.save.json.gz": {
+      "bytes": 107087,
+      "sha256": "47c2ed33557212e031774e442f81a81aa3240690c434f74ff4b5188c35a564a2"
+    },
+    "trials/ordinary/terminal.save.json.gz": {
+      "bytes": 107957,
+      "sha256": "1ebdb0cd7c0981e89b114103ed1d19e02bb3e78b6ca0fec3a3890d9760bc2155"
+    },
+    "trials/pengcheng/command-hashes.json": {
+      "bytes": 3631,
+      "sha256": "a3c06e2c5718efb84e71f5f54784bf47e36d7330c215846284fe19e54949440a"
+    },
+    "trials/pengcheng/decision-state.json.gz": {
+      "bytes": 97708,
+      "sha256": "fabbc7968cd67adcbc0067613d614d07f268d98e41167884d7804b5d46094de7"
+    },
+    "trials/pengcheng/decision.json": {
+      "bytes": 27840,
+      "sha256": "c8355dd9c9298a721e61af12fe3c1ca6d5d5ba152e8e5810a4cabe681849a681"
+    },
+    "trials/pengcheng/events.jsonl.gz": {
+      "bytes": 577349,
+      "sha256": "6697ab1bf8451b66a8d75ea9c88aa9899cdb7114052d687d3d2b0705bd35252d"
+    },
+    "trials/pengcheng/execution.json": {
+      "bytes": 3555,
+      "sha256": "22d17efe0741ef9f4956285d69fadf71adea1d9c73a20bebf6d1dae5104abd44"
+    },
+    "trials/pengcheng/opening.save.json.gz": {
+      "bytes": 107087,
+      "sha256": "47c2ed33557212e031774e442f81a81aa3240690c434f74ff4b5188c35a564a2"
+    },
+    "trials/pengcheng/terminal.save.json.gz": {
+      "bytes": 111323,
+      "sha256": "b97e00db8bd4fda249c608c9b334288a184e142affe60f2d0d81839025eb9cc5"
+    },
+    "trials-failed-01/donghai/events.jsonl.gz": {
+      "bytes": 38,
+      "sha256": "229f07ba0c8fb04f89b7cc6c6fa5e0d70e048341e499099d9f9dd2609dab70cb"
+    },
+    "trials-failed-01/donghai/opening.save.json.gz": {
+      "bytes": 107087,
+      "sha256": "050c3c53110b39fb0c8dbb13c6311b332efaee6c19f040da9bb7d10d66f477f0"
+    },
+    "trials-failed-01/logs/donghai.log": {
+      "bytes": 3188,
+      "sha256": "51c79ed48d58c5d79138611269a7cb6fafb2d5442b305fb68a1d5ee0be3aa783"
+    },
+    "trials-failed-01/logs/ordinary.log": {
+      "bytes": 3188,
+      "sha256": "51c79ed48d58c5d79138611269a7cb6fafb2d5442b305fb68a1d5ee0be3aa783"
+    },
+    "trials-failed-01/logs/pengcheng.log": {
+      "bytes": 3188,
+      "sha256": "51c79ed48d58c5d79138611269a7cb6fafb2d5442b305fb68a1d5ee0be3aa783"
+    },
+    "trials-failed-01/ordinary/events.jsonl.gz": {
+      "bytes": 38,
+      "sha256": "229f07ba0c8fb04f89b7cc6c6fa5e0d70e048341e499099d9f9dd2609dab70cb"
+    },
+    "trials-failed-01/ordinary/opening.save.json.gz": {
+      "bytes": 107087,
+      "sha256": "050c3c53110b39fb0c8dbb13c6311b332efaee6c19f040da9bb7d10d66f477f0"
+    },
+    "trials-failed-01/pengcheng/events.jsonl.gz": {
+      "bytes": 38,
+      "sha256": "229f07ba0c8fb04f89b7cc6c6fa5e0d70e048341e499099d9f9dd2609dab70cb"
+    },
+    "trials-failed-01/pengcheng/opening.save.json.gz": {
+      "bytes": 107087,
+      "sha256": "050c3c53110b39fb0c8dbb13c6311b332efaee6c19f040da9bb7d10d66f477f0"
+    }
+  }
+}

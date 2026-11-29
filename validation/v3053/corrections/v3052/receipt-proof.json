@@ -1,0 +1,251 @@
+{
+  "original": {
+    "count": 19,
+    "due": 18,
+    "demand": 22084,
+    "terminal_status": {
+      "city_received": 14,
+      "outbound": 2,
+      "returned_home": 1,
+      "returning": 2
+    },
+    "receipt_evidence": {
+      "confirmed": 15,
+      "in_transit": 4
+    }
+  },
+  "delivery_before_return": {
+    "delivery": {
+      "kind": "convoy_delivery",
+      "turn": 51,
+      "year": 209,
+      "month": 1,
+      "day": 21,
+      "id": 29,
+      "owner": "liu_zhang",
+      "source": "wenshan",
+      "target": "nanyang",
+      "cargo": {
+        "gold": 538,
+        "grain": 8510,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "sequence": 64817,
+      "commit": 50
+    },
+    "reception": {
+      "kind": "convoy_terminal",
+      "turn": 61,
+      "year": 209,
+      "month": 5,
+      "day": 1,
+      "id": 29,
+      "outcome": "returned_home",
+      "owner": "liu_zhang",
+      "source": "wenshan",
+      "target": "nanyang",
+      "city": "wenshan",
+      "end_tick": 600,
+      "reusable_turn": 64,
+      "original_officers": [
+        135
+      ],
+      "received_officers": [
+        135
+      ],
+      "delivered": {
+        "gold": 538,
+        "grain": 8510,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "cargo_receipt": {
+        "cargo_dispatched": 16096,
+        "cargo_received": 330,
+        "cargo_rations": 330,
+        "cargo_route_loss": 7586,
+        "cargo_weather_loss": 0,
+        "cargo_delivered": 8510,
+        "cargo_returned": 0,
+        "cargo_abandoned": 0,
+        "cargo_remaining": 0,
+        "cargo_loss_remainder": 4391284,
+        "escort_base_grain": 358,
+        "escort_extra_grain": 151
+      },
+      "waiting_days": 12,
+      "ration_spent": 509,
+      "hunger_losses": 0,
+      "rations": {
+        "loaded": 554,
+        "received": 330,
+        "consumed": 509,
+        "to_cargo": 330,
+        "remaining": 45
+      },
+      "troops_received": 0,
+      "sequence": 79186,
+      "commit": 60
+    }
+  },
+  "candidate": {
+    "count": 19,
+    "due": 17,
+    "demand": 24344,
+    "terminal_status": {
+      "city_received": 12,
+      "outbound": 2,
+      "returned_home": 1,
+      "returning": 2,
+      "retreat_received": 1,
+      "origin_lost": 1
+    },
+    "receipt_evidence": {
+      "confirmed": 14,
+      "in_transit": 4,
+      "not_applicable": 1
+    }
+  },
+  "wrong_receipt": {
+    "ownership": {
+      "kind": "warehouse_posting",
+      "command": "observe_turn",
+      "turn": 72,
+      "year": 210,
+      "month": 9,
+      "day": 21,
+      "command_seq": 72,
+      "city": "wei",
+      "owner": "wei",
+      "resource": "ownership",
+      "balance_before": "wei",
+      "balance_after": "ma_teng",
+      "delta": null,
+      "category": "ownership_transfer",
+      "site": "campaign_expansion._expanded_settle",
+      "event_turn": 73,
+      "event_year": 210,
+      "event_month": 10,
+      "event_day": 1,
+      "phase": "result",
+      "posting_seq": 52345,
+      "sequence": 96953,
+      "commit": 72
+    },
+    "transition": {
+      "kind": "road_march_transition",
+      "event_turn": 73,
+      "event_year": 210,
+      "event_month": 10,
+      "event_day": 1,
+      "event_schema": 2,
+      "rule": 3052,
+      "mode": "full",
+      "action": "origin_lost",
+      "unit_kind": "march",
+      "unit_id": 240,
+      "owner": "wei",
+      "birth_turn": 66,
+      "source": "wei",
+      "original_target": "wujun",
+      "journey_index": 1,
+      "departure_turn": 70,
+      "journey_source": "wujun",
+      "target": "wei",
+      "path": [
+        "wujun",
+        "guangling",
+        "xiapi",
+        "qiao",
+        "chenliu",
+        "henei",
+        "wei"
+      ],
+      "city": "wei",
+      "battle_id": null,
+      "location": "qiao",
+      "work": 19320000,
+      "clock": 720,
+      "tick": 720,
+      "bag": 0,
+      "credit_units": 3500000,
+      "hunger_losses": 0,
+      "stored_grain": 0,
+      "discarded_grain": 0,
+      "predecessor": null,
+      "people": [
+        {
+          "id": 685,
+          "owner": "wei",
+          "alive": true,
+          "troops": 10000
+        }
+      ],
+      "sequence": 96959,
+      "commit": 72
+    },
+    "terminal_save_checksum": "09a38ea5332b36f7ef5d3744664d94654f30303850afc04dc2ce4df19428bf18",
+    "old_received_city": "wei",
+    "revised_received_city": null
+  },
+  "retreat_receipt": {
+    "kind": "road_march_transition",
+    "event_turn": 68,
+    "event_year": 210,
+    "event_month": 8,
+    "event_day": 11,
+    "event_schema": 2,
+    "rule": 3052,
+    "mode": "full",
+    "action": "retreat_received",
+    "unit_kind": "march",
+    "unit_id": 204,
+    "owner": "wei",
+    "birth_turn": 60,
+    "source": "danyang",
+    "original_target": "xincheng",
+    "journey_index": 1,
+    "departure_turn": 66,
+    "journey_source": "xincheng",
+    "target": "danyang",
+    "path": [
+      "xincheng",
+      "nanxiang",
+      "nanyang",
+      "yingchuan",
+      "chenliu",
+      "qiao",
+      "jiujiang",
+      "danyang"
+    ],
+    "city": "nanxiang",
+    "battle_id": null,
+    "location": "nanxiang",
+    "work": 7728000,
+    "clock": 670,
+    "tick": 670,
+    "bag": 5016,
+    "credit_units": 400000,
+    "hunger_losses": 2288,
+    "stored_grain": 5016,
+    "discarded_grain": 0,
+    "predecessor": null,
+    "people": [
+      {
+        "id": 372,
+        "owner": "wei",
+        "alive": true,
+        "troops": 8856
+      },
+      {
+        "id": 685,
+        "owner": "wei",
+        "alive": true,
+        "troops": 8856
+      }
+    ],
+    "sequence": 88499,
+    "commit": 67
+  }
+}

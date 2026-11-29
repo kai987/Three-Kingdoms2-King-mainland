@@ -1,0 +1,114 @@
+{
+  "code": {
+    "revision": "10a2d0cf31a813551c3a747d8026a63f4f07cac8",
+    "branch": "codex/transport-safety-v3053",
+    "base": "9b8237bd9d4a892cb4368712c7c99911362e59a7"
+  },
+  "archive_3052": "13ec4575b889b80990c90e33de07b573274cac5a",
+  "archive_3051": "fc52465bcaeb8f0827a03d3f2c63060ade41f3b9",
+  "archive_305": "06f3636cc5bf8b0ced984fb7885896f008850c7e",
+  "archive_3043_inputs": "52b3bce52c987ff2bbd91b87d5965ed3ed498e3c",
+  "stable_reference": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "stable_executed": "57939de908562d7a0f6e3ae06f24100642755dc9",
+  "implementation_305": "3bc16154e2b1ca8a5a55b38f145ff08b86c915b2",
+  "measurement_305": "57939de908562d7a0f6e3ae06f24100642755dc9",
+  "last_developer_3051": "9f4ca1fc8c1a88dd7e51c081aaa7c9c2e54a8aaf",
+  "measurement_3051": "5bc22e3ad09f4c058ec4fb5bde16d24f2aa587cc",
+  "origin_main_at_start": "d3791638b08995bfe420a8dbfe6f9dc490834f98",
+  "merge_base": "5061e80e7bb1fdca584ac459101f9243a184dada",
+  "formal_runtime_inputs": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f"
+  },
+  "documented_runs": [
+    {
+      "kind": "formal_natural",
+      "runs": 10,
+      "completed_turns": 720,
+      "source": "bundles/v3053-matrix-B[12].zip",
+      "observed_arm": "safety and full",
+      "fresh_process_each": true,
+      "local_max_simultaneous_cases": 5
+    },
+    {
+      "kind": "primary_B0_reused",
+      "runs": 5,
+      "completed_turns": 360,
+      "source": "validation/v305/bundles"
+    },
+    {
+      "kind": "older_same_arm_reused",
+      "runs": 30,
+      "completed_turns": 2160,
+      "source": "validation/v305{,1,2}/bundles"
+    },
+    {
+      "kind": "off_trace_supplement",
+      "runs": 1,
+      "completed_turns": 72,
+      "source": "bundles/v3053-diagnostic.zip",
+      "source_commit": "0123add18d8865c0fa1eba7f52858a35e427a1cd",
+      "reason": "History evidence only. Every complete command/RNG matches original B0."
+    },
+    {
+      "kind": "one_action_diagnostic",
+      "runs": 3,
+      "completed_turns": 39,
+      "source": "bundles/v3053-diagnostic.zip"
+    },
+    {
+      "kind": "archived_failed_attempt",
+      "runs": 0,
+      "partial_streams": 3,
+      "source": "bundles/v3053-diagnostic.zip"
+    },
+    {
+      "kind": "fixed_regression",
+      "runs": 10,
+      "completed_turns": 90,
+      "source": "bundles/v3053-fixed-history-escorts.zip"
+    },
+    {
+      "kind": "fixed_stable_reused",
+      "runs": 5,
+      "completed_turns": 45,
+      "source": "validation/v3051/bundles"
+    },
+    {
+      "kind": "historical_case_regression",
+      "runs": 6,
+      "completed_turns": 74,
+      "source": "bundles/v3053-fixed-history-escorts.zip"
+    },
+    {
+      "kind": "escort_lifecycle_regression",
+      "runs": 2,
+      "completed_turns": 12,
+      "source": "bundles/v3053-fixed-history-escorts.zip"
+    },
+    {
+      "kind": "same_engine_performance",
+      "fresh_processes": 60,
+      "measured_turns": 180,
+      "warmup_per_process": 1,
+      "source": "bundles/v3053-performance.zip"
+    }
+  ],
+  "inputs_map": {
+    "V3052 corrections original": "validation/v3052/bundles/v3052-original-lifecycle.zip, supplement/; validation/v3051/bundles, raw/matrix/",
+    "V3052 corrections candidate": "validation/v3052/bundles/v3052-matrix-B2.zip, matrix/",
+    "raw approved checkpoint": "validation/v3052/bundles/v3052-decision-and-escort.zip, boundaries/guangling-211/",
+    "exact fixed target reference": "validation/v3043/inputs/original-v3042/reference/",
+    "3052 original evidence": "validation/v3052/summary/checks/sources-and-input-map.json"
+  },
+  "formal_same_state_compare": "summary/data/matrix/simulation-manifest.json",
+  "other_links": {
+    "diagnostic_precommit": "docs/transport-safety-v3053/diagnostic-plan.json",
+    "formal_precommit": "docs/transport-safety-v3053/protocol.json",
+    "observed_legacy": "summary/checks/native-version-guard.json"
+  }
+}
