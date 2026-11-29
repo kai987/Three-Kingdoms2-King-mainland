@@ -1,0 +1,125 @@
+{
+  "schema": "tk2-v3061-diagnosis-plan-v1",
+  "study": "targeted diagnosis of disclosed results",
+  "prior_archive_commit": "9b50bc8f4593481128293afdf250884710207d93",
+  "original_execution_commit": "e5c1c8c9fa9755fe9cc93ad7456076d54308379f",
+  "source_tree": "853d1c32cab7eade4e17e5c6ab81749d28aa26e8",
+  "game_tree": "8c720350460de34d75c921cdf8803f21210cb7c9",
+  "runtime": {
+    "python": "3.13.16",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "a44d04ba026bd3614d47d64794fb030923c09e7d69467e5ab7d88f95752f121d"
+  },
+  "validated_protocol_sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+  "original_analysis_sha256": "624b7529fd3a54b37ec0dbd563e44a63281633a34e08d71d7ea79940710fcc06",
+  "hypotheses": {
+    "D1": {
+      "observed": "The original debit of 6969 has basic==projected==mandatory; without the debit the first city meal, with its actual input, had enough stock.",
+      "excluded": "Insurance increment and an increased same-command city bill do not explain the missing 1067.",
+      "remaining": "The later naturally divergent decisions that sent this unit through Fufeng are outside the local debit explanation.",
+      "replay": false
+    },
+    "D2": {
+      "observed": "Jiameng paid no city grain after the 4251 basic-quote draw. The unit itself was 294 grain short of departure.",
+      "excluded": "A positive optional increment and a missed first military meal did not directly start the shortage.",
+      "remaining": "No paired intervention attributes the full city totals to the adopted rule; compare all same-calendar flows and loss accounts.",
+      "replay": false
+    },
+    "D3": {
+      "observed": "First changed actual departures are Ma Teng command 4 and Shi Xie command 44. The raw event contains a departure, never rejected proposals.",
+      "remaining": "Two actual decision slices, no general counterfactual after RNG chains separate.",
+      "replay": true
+    },
+    "D4": {
+      "observed": "N3-on main episode has a current, genuine 2,250,000 mandatory weight and insufficient post-refill funds on the first zero-movement day.",
+      "excluded": "Missing first daily meal, on-road rescue order and extra insurance are ruled out at entry in unit 159.",
+      "remaining": "Daily priced states establish insufficient base funds; no-price days for other units can contain more than one gate. No further replay for those days.",
+      "replay": false
+    }
+  },
+  "tracks": [
+    {
+      "arm": "N2-on",
+      "scenario": "208-10",
+      "seed": 2026,
+      "strategy": 211,
+      "first_call": 1,
+      "stop_after_call": 4,
+      "decision_command": 4,
+      "required_owner": "ma_teng",
+      "relevant_pairs": [
+        [
+          "tianshui",
+          "nanan"
+        ],
+        [
+          "xijun",
+          "zhangye"
+        ]
+      ],
+      "original_opening_receipt": {
+        "action": "new",
+        "turn": 1,
+        "state": "8f9626ce0012fb24c497182fa0e7bc29600c6a3545c29ed3df35011dca5dd348",
+        "rng": {
+          "state": 2026,
+          "draws": 0
+        }
+      },
+      "reason": "The original stream records Xijun → Zhangye instead of Tianshui → Nanan; both source stocks and the first mandate were available. It has no record distinguishing rejection by military gate from objective selection.",
+      "can_distinguish": "Pursue actual approaches, troop/route checks, provisions, military budget, war recovery requirements and chosen objective. If the old path goes unquoted, capture which precondition or target filter excluded it.",
+      "files": {
+        "raw/N2-on/opening.save.json.gz": "c066a52ffb50e3a3dbce744a9301ba04e523e20b30c71fb51057e86e2534b07c",
+        "raw/N2-on/events.jsonl.gz": "cdae6182facd3c199ecad2c8a0381bf211a03dd83d285576f8727c9490a1db48",
+        "raw/N2-on/execution.json": "20dfbec99b545b8ed389707bd1843a1bf4bb5754ac1dfba6c75d480d741a3275"
+      }
+    },
+    {
+      "arm": "N3-on",
+      "scenario": "208-10",
+      "seed": 3,
+      "strategy": 211,
+      "first_call": 1,
+      "stop_after_call": 44,
+      "decision_command": 44,
+      "required_owner": "shi_xie",
+      "relevant_pairs": [
+        [
+          "lingling",
+          "guiyang"
+        ]
+      ],
+      "original_opening_receipt": {
+        "action": "new",
+        "turn": 1,
+        "state": "4efccdc3b5b5ef97b9a118a3ce268e1c2d5f78ec7daf94dae83911993876661a",
+        "rng": {
+          "state": 3,
+          "draws": 0
+        }
+      },
+      "reason": "The original stream shows no departure despite Lingling holding 50,152 grain and Shi Xie using 9 command books later for recruitment. It cannot distinguish availability of troops, legal diplomatic approach, route supply, chosen objective, or pre-emption before a quote.",
+      "can_distinguish": "Capture actual military-approach screening, troop/route checks, provisions, military proposal, target evaluation and book spending at the AI decision point.",
+      "files": {
+        "raw/N3-on/opening.save.json.gz": "018d462819c22fe7b8f9d01bc572424ae509a596e3716a5532f518019aa53a7b",
+        "raw/N3-on/events.jsonl.gz": "d8773b5bee1b933b02e1a097d462d13f04377031944c54757b0e51aa9838fbd9",
+        "raw/N3-on/execution.json": "c3d029421783d09e1ef69b9a4dccb29a97c0fc24f63cba071c8f3d36c8770e6d"
+      }
+    }
+  ],
+  "branch_commands": 0,
+  "planned_advances": 48,
+  "limits": {
+    "selected_decision_nodes": 4,
+    "historical_tracks": 2,
+    "max_commands_per_track": 67,
+    "max_historical_commands": 134,
+    "max_local_commands": 16,
+    "max_total_commands": 150
+  },
+  "stop": "Seal exactly through the selected decision commands; first input, domain, RNG, event or observer failure invalidates that attempt. No retries are authorized by this frozen diagnostic plan.",
+  "evidence": "Record existing arguments and returns and the entered source branches. Read current state already in the decision frame. No extra AI, route, budget, RNG, store writes or domain commands.",
+  "scope": "D3 on-arm actual decisions only; read the archived off decisions as actual outcome/cost comparisons. No new seed, N1 replay, or counterfactual."
+}
