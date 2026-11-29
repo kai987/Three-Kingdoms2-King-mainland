@@ -737,37 +737,101 @@ def settle(game,state):
         del pool['episodes'][key]
 
 
-def _custody_options(game,state,row,review,here,checked):
+def _return_threatened(state, row, option):
+    quote=option.quote
+    return quote.risk or any(march['kind']=='attack' and march['owner']!=row['owner']
+        and not historical_campaigns.allied(state,row['owner'],march['owner'])
+        and march['target'] in quote.route['path'][1:]
+        and march['arrival_turn']<=state.turn+(quote.days+9)//10 for march in _marches(state))
+
+
+def _return_cargo(game,state,row,option):
+    # A fresh return carries up to the current bag or the new prepayment,
+    # whichever is greater. Only prepayment above the bag consumes the load.
+    additional=max(0,option.budget.total-emergency.book(row)['remaining'])
+    grain=max(0,row['cargo']['grain']-additional)
+    return logistics.projected_grain(game,option.quote.route,grain,
+                                    remainder=row.get(logistics.LOSS_FIELD,0),state=state)
+
+
+def _economical_custody(game,state,row,option):
+    cargo=row['cargo']
+    return (not cargo['grain'] or cargo['reserves'] or cargo['treasure']
+            or _return_cargo(game,state,row,option)>option.budget.total)
+
+
+def _funded_home(game,state,row,closest,feasible,checked):
+    if checked is not None:
+        checked['home_preference']='not_evaluated'
+    if closest.target==row['source'] or row['delivery_done'] or not row['cargo']['grain']:
+        return closest
+    # Keep the nearest refuge within the independently carried budget as a
+    # fallback. Home must use exactly the same legal exit before continuing.
+    if closest.budget.total>emergency.book(row)['remaining']:
+        if checked is not None:
+            checked['home_preference']='refuge_requires_cargo_rations'
+        return closest
+    prefix=closest.quote.route['routes']
+    rejection='no_funded_home_on_exit'
+    for option in sorted(feasible,key=emergency.option_rank):
+        if option.target!=row['source'] or option.quote.route['routes'][:len(prefix)]!=prefix:
+            continue
+        if _return_threatened(state,row,option):
+            rejection='return_threat'
+        elif winter_travel.seasonal_forecast(game,state,option.quote.route)['reaches']:
+            rejection='return_weather'
+        elif _return_cargo(game,state,row,option)<=option.budget.total:
+            rejection='return_rations_outweigh_cargo'
+        else:
+            if checked is not None:
+                checked['home_preference']='funded_home_on_exit'
+            return option
+    if checked is not None:
+        checked['home_preference']=rejection
+    return closest
+
+
+def _custody_options(game,state,row,review,here,checked,*,costed=False):
     """Keep an undelivered load in the original supply area if its own escort can return."""
     home=state.cities[row['source']]
-    if row['delivery_done'] or here==home.id or not any(row['cargo'].values()):
-        return []
-    if len(row['journeys'])>=logistics.RULES['max_journeys'] or not emergency.can_receive(game,state,row,home):
-        return []
-    # Free stock here already excludes committed supply and the next civilian,
-    # garrison and wage payments. Do not move cargo away from a node that needs it.
-    if not emergency.stock(game,state,state.cities[here]):
+    if row['delivery_done']:
+        rejection='already_delivered'
+    elif here==home.id:
+        rejection='already_home'
+    elif not any(row['cargo'].values()):
+        rejection='empty_cargo'
+    elif len(row['journeys'])>=logistics.RULES['max_journeys']:
+        rejection='journey_limit'
+    elif not emergency.can_receive(game,state,row,home):
+        rejection='home_cannot_receive'
+    # Free stock here excludes committed supply and the next civilian,
+    # garrison and wage payments. A node that needs the load keeps it.
+    elif not emergency.stock(game,state,state.cities[here]):
+        rejection='local_protected_stock'
+    else:
+        rejection=None
+    if rejection:
         if checked is not None:
-            checked['custody_rejected']='local_protected_stock'
+            checked['custody_rejected']=rejection
         return []
-    attacks=[march for march in _marches(state) if march['kind']=='attack'
-             and march['owner']!=row['owner']
-             and not historical_campaigns.allied(state,row['owner'],march['owner'])]
     options=[]
     for option in review.options(row,here,[home.id]):
         quote=option.quote
         if option.budget.total>emergency.book(row)['remaining']:
             rejection='own_rations'
-        elif quote.risk or any(march['target'] in quote.route['path'][1:]
-                               and march['arrival_turn']<=state.turn+(quote.days+9)//10 for march in attacks):
+        elif _return_threatened(state,row,option):
             rejection='return_threat'
         elif winter_travel.seasonal_forecast(game,state,quote.route)['reaches']:
             rejection='return_weather'
+        elif costed and not _economical_custody(game,state,row,option):
+            rejection='return_rations_outweigh_cargo'
         else:
             rejection=None
             options.append(option)
         if checked is not None:
             checked['alternatives'].append(_exit_evidence(option,rejection))
+    if checked is not None and not checked['alternatives']:
+        checked['custody_rejected']='no_legal_home_quote'
     return options
 
 
