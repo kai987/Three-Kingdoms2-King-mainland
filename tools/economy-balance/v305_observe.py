@@ -84,7 +84,15 @@ class Recorder(CampaignObservation):
         self.focus=focus
         self.sequence=0
         self.pending=None
+        self.invalidated=False
         self.audit=Audit(self,channels=True,ordered=True,stamp=self.stamp)
+
+    def require_usable(self):
+        if self.invalidated:
+            raise RuntimeError('Observation attempt is incomplete; rebuild from a verified boundary')
+
+    def invalidate(self):
+        self.invalidated=True
 
     def stamp(self):
         self.sequence+=1
@@ -110,6 +118,8 @@ class Recorder(CampaignObservation):
 
     @contextmanager
     def installed(self):
+        self.require_usable()
+
         def stock_events(kind,row):
             if kind in ('city_meal_settled','unit_meal_settled','relief_handoff','relief_cancelled',
                         'relief_replanned','forecast_requote') or kind.startswith('road_'):
@@ -179,7 +189,9 @@ class Recorder(CampaignObservation):
                 valid_owner=state.cities[row['target']].owner))
 
     def command(self,game,action,payload):
+        self.require_usable()
         previous=game.state
+        revision=game.revision
         start=self.sequence
         self.pending=[]
         try:
@@ -188,13 +200,16 @@ class Recorder(CampaignObservation):
                 result=game.command(action,payload,game.revision)
             self.after_command(game,previous,None)
             self.completed_command(game,action,previous,self.audit)
+            rows,self.pending=self.pending,None
+            for seq,kind,row in sorted(rows):
+                super().write(kind,dict(row,sequence=seq,commit=self.audit.command_sequence))
         except BaseException:
-            self.sequence=start
+            self.invalidate()
+            if game.state is previous and game.revision==revision:
+                self.sequence=start
             raise
         finally:
-            rows,self.pending=self.pending,None
-        for seq,kind,row in sorted(rows):
-            super().write(kind,dict(row,sequence=seq,commit=self.audit.command_sequence))
+            self.pending=None
         return result
 
 

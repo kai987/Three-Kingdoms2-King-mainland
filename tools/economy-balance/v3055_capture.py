@@ -220,6 +220,7 @@ class Capture:
         self.sequence = 0
         self.pending = None
         self.last_counts = {}
+        self.failed_counts = {}
         self.window = None
         self._plan_book = []
 
@@ -257,6 +258,7 @@ class Capture:
         self._calls = {}
         self._already_selected = set()
         self._plan_book = []
+        self.failed_counts = {}
         try:
             invoke()
             for index, row in enumerate(self.pending, self.sequence+1):
@@ -264,6 +266,9 @@ class Capture:
             self.sequence += len(self.pending)
             self.last_counts = dict(self._counts)
             return self.pending
+        except BaseException:
+            self.failed_counts = dict(self._counts)
+            raise
         finally:
             self.pending = self.window = self._calls = self._counts = self._ledger = self._already_selected = None
             self._plan_book = []
