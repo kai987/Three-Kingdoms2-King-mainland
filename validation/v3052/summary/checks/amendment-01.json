@@ -1,0 +1,10 @@
+{
+  "amendment": 1,
+  "protocol_commit": "9b8237bd9d4a892cb4368712c7c99911362e59a7",
+  "scope": "independent supplemental event comparison",
+  "original_failure": "An exact global row-order check stopped on Red Cliffs 211 commit 1. Grain and gold writes for the same convoy debit can swap across processes because production iterates the set logistics._CITY_FIELDS.",
+  "repair": "Match all shared discrete actions in their original order. Match warehouse writes in original order per city and resource within the same command and validate each raw stream's full sequence, before/after balance and terminal accounts independently. Continue to retain the raw global order in both batches.",
+  "invalidated": ["global observer row sequence identity claim"],
+  "unaffected": ["simulation and policies", "committed full state and RNG comparisons", "event timestamps and command boundaries", "account-local and transactional ordering", "fixed economic results"],
+  "rerun": "Recompute only the comparison over the two extant streams. The development engine, raw archives and formal matrix protocol are unchanged."
+}
