@@ -2283,8 +2283,9 @@ def _validate_cargo(row,state,game):
 
 def _validate_strength(row,state):
     from .march_supply import validate_strength_manifests
-    removed={str(i) for i in row['original_officers'] if not state.officers[i].alive
-             or state.officers[i].faction_id!=row['owner']}
+    # Rejoining the faction later does not restore a former escort to this convoy.
+    current_escorts = set(row['officers'])
+    removed = {str(ident) for ident in row['original_officers'] if ident not in current_escorts}
     prior_end=None
     for journey in row['journeys']:
         manifest=journey['departure_troops']
