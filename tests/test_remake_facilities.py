@@ -423,6 +423,7 @@ class FacilityTests(unittest.TestCase):
         state.extension['facilities']['factions']['one'].update(
             enabled=True,auto_prevent=False,auto_treat=False,auto_develop=True,grain_floor=200)
         state.extension[economy_rules.FIELD] = economy_rules.CURRENT
+        state.extension['facilities'][facilities.AI_DEVELOPMENT_FIELD] = facilities.AI_DEVELOPMENT_VERSION
         state.extension['city_development'] = {'cities': {'border': {'population': 50_000}}}
         city = state.cities['border']
         city.grain = 2199
@@ -449,6 +450,7 @@ class FacilityTests(unittest.TestCase):
                 state.extension['city_development'] = {
                     'cities': {'border': dict(population=population, land=999, industry=999, governance=100)}}
                 pool = state.extension['facilities']
+                pool[facilities.AI_DEVELOPMENT_FIELD] = facilities.AI_DEVELOPMENT_VERSION
                 pool['factions']['one'].update(enabled=True, auto_prevent=False, auto_treat=False, auto_develop=True)
                 self.assertEqual(pool['factions']['one']['gold_budget'], 200)
                 pool['cities']['border']['town'] = town

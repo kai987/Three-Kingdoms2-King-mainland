@@ -13,6 +13,8 @@ from .officers import parse_officer_ref, deserialize_officer_ref, ref_sort_key, 
 from .city_economy import tier_at
 
 SCHEMA = 'tk2-facilities-v1'
+AI_DEVELOPMENT_FIELD = 'ai_development_version'
+AI_DEVELOPMENT_VERSION = 1
 LIMIT = 100000000
 TOWN_UPGRADE_COSTS = {1: (500, 2_000), 2: (1_000, 4_000)}
 # Keep the old development fee field for compatibility with existing catalogues.
@@ -138,6 +140,9 @@ def empty(game, state):
         auto_turns={owner: 0 for owner in sorted(game.catalog.factions) if owner != 'neutral'})
     if _rule(game, 'disasters_enabled'):
         pool['harvest'] = dict(first_year=state.year, settled_year=0, disasters={})
+    # Loaded campaigns retain the AI policy selected at their opening.
+    if economy_rules.version(state) == economy_rules.CURRENT and game.catalog.data.get('facility_ai_default', True):
+        pool[AI_DEVELOPMENT_FIELD] = AI_DEVELOPMENT_VERSION
     return pool
 
 
@@ -677,7 +682,8 @@ def month_rollover(game, state):
 def _ai_uses_population_cap(game, state, owner):
     from .city_development import _rules
 
-    return (owner != state.player and economy_rules.version(state) == economy_rules.CURRENT
+    return (owner != state.player and _pool(state).get(AI_DEVELOPMENT_FIELD) == AI_DEVELOPMENT_VERSION
+            and economy_rules.version(state) == economy_rules.CURRENT
             and _rules(game)['enabled'])
 
 
@@ -887,8 +893,13 @@ def view(game, state):
 def validate(game, state):
     _validate_rules(game)
     pool = _pool(state)
-    if not isinstance(pool,dict) or set(pool)-{'harvest'}!=_FIELDS or pool['schema']!=SCHEMA:
+    if not isinstance(pool,dict) or set(pool)-{'harvest', AI_DEVELOPMENT_FIELD}!=_FIELDS or pool['schema']!=SCHEMA:
         raise ValueError('Facilities schema')
+    if AI_DEVELOPMENT_FIELD in pool:
+        ai_version = pool[AI_DEVELOPMENT_FIELD]
+        if (type(ai_version) is not int or ai_version != AI_DEVELOPMENT_VERSION
+                or economy_rules.version(state) != economy_rules.CURRENT):
+            raise ValueError('Facilities AI development version')
     if not isinstance(pool['cities'],dict) or set(pool['cities'])!=set(state.cities):
         raise ValueError('Facilities city domain')
     owners=set(game.catalog.factions)-{'neutral'}

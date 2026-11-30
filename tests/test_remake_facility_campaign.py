@@ -157,6 +157,8 @@ class FacilityCampaignTests(unittest.TestCase):
         game.command('new', dict(faction='observer', seed=2026), 0)
         city_id = 'xiangyang'
         state = game.state
+        self.assertEqual(state.extension['facilities'][facilities.AI_DEVELOPMENT_FIELD],
+                         facilities.AI_DEVELOPMENT_VERSION)
         state.extension['facilities']['cities'][city_id]['town'] = 1
         state.extension['city_development']['cities'][city_id]['population'] = 50_000
         self.assertEqual(state.extension['facilities']['factions']['shu']['gold_budget'], 200)
@@ -171,7 +173,9 @@ class FacilityCampaignTests(unittest.TestCase):
         self.assertEqual((details['from_town'], details['to_town'], details['gold'], details['grain']),
                          (1, 2, 500, 2000))
         self.assertEqual(game.state.extension['facilities']['cities'][city_id]['town'], 2)
-        self.assertEqual(self.restore(game).state.extension['facilities']['cities'][city_id]['town'], 2)
+        restored = self.restore(game).state.extension['facilities']
+        self.assertEqual(restored['cities'][city_id]['town'], 2)
+        self.assertEqual(restored[facilities.AI_DEVELOPMENT_FIELD], facilities.AI_DEVELOPMENT_VERSION)
 
     def test_observer_upgrades_xiapi_before_discretionary_recruitment_in_184(self):
         game = Campaign(Catalog(ROOT / 'game/data/campaigns/184-02.json'), record_journal=False)
