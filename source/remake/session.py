@@ -195,7 +195,7 @@ class CampaignSession:
                         row['deliveries'] = [[eta, amount] for eta, amount in forecast.receipts.items() if amount]
                         if owner != state.player and row['reserved_grain']:
                             row['offense'] = [order['target']
-                                for order in state.extension['ai_strategy'][owner]['orders']
+                                for order in state.extension['ai_strategy'].get(owner, {}).get('orders', ())
                                 if order['source'] == key and order['march_id'] is None]
                         cities[key] = row
                 result['catalog']['military_logistics'] = cities

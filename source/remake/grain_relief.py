@@ -19,6 +19,7 @@ class Forecast:
     reserve: int
     late_gap: int
     balances: list[int]
+    receipts: dict[int, int]
 
 
 def forecasts(game, state, owner, *, turns=WARNING_TURNS):
@@ -88,7 +89,7 @@ def forecasts(game, state, owner, *, turns=WARNING_TURNS):
                 and not any(arrivals[ahead] for ahead in range(1, turns + 1))):
             # An empty granary needs a buffer even if the next harvest could refill it.
             gaps.append((turns, (monthly + 2) // 3))
-        result[city.id] = Forecast(monthly+wages, zero_in, gaps, reserve, late_gap, balances)
+        result[city.id] = Forecast(monthly+wages, zero_in, gaps, reserve, late_gap, balances, dict(arrivals))
     return result
 
 

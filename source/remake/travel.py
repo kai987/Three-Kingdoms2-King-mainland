@@ -347,14 +347,15 @@ class TravelCampaign:
                     remaining=max(0, self.catalog.rules.battle_officers_per_side - committed))
 
     def _queue_march(self, state, source, target, ids, kind, mode='fastest', *, battle_grain=None,
-                     supply_detour=False, staging_budgets=None, march_stock=None):
+                     supply_detour=False, staging_budgets=None, march_stock=None, leading_offensive=False):
         if kind == 'attack' and southern_mission.blocks_settlement(state, source.owner, target.id):
             raise GameError('呂宋正在進行宣化南行劇情，請從呂宋的築城計畫派遣船隊。')
         if kind == 'attack' and historical_campaigns.allied(state, source.owner, target.owner):
             raise GameError('同盟期间，不能向盟友出征。')
         order = 'depart' if kind == 'attack' else 'transfer'
         command_books.require(state, source.owner, order)
-        if kind == 'attack' and not command_books.can_depart(state, source.id):
+        if (kind == 'attack' and not (leading_offensive and state.phase == 'ai' and source.owner != state.player)
+                and not command_books.can_depart(state, source.id)):
             raise GameError('本城本旬的9支出陣名額已用完。')
         if not ids or len(ids) != len(set(ids)) or any(i in self._march_ids(state) for i in ids):
             raise GameError('请选择尚未出发且不重复的武将。')

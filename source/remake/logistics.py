@@ -1296,16 +1296,32 @@ def supply_shortages(state, target, gold_goal, grain_goal):
 
 
 def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_officers=(),
-                       max_turns=None, require_return=False, economy_plan=None, seasonal=False):
+                       max_turns=None, require_return=False, economy_plan=None, seasonal=False,
+                       reserve_at_arrival=False):
     """Choose an eligible rear escort and move real cargo through the shared order."""
     from . import transport_emergency
     owner = target.owner
     if ('logistics' not in state.extension or state.phase != 'ai' or owner == state.player
             or not command_books.can_spend(state, owner, 'dispatch_transport')):
         return False
-    gold_need, grain_need = supply_shortages(state, target, gold_goal, grain_goal)
+    gold_need, current_grain_need = supply_shortages(state, target, gold_goal, grain_goal)
+    forecast = economy_plan.cities.get(target.id) if reserve_at_arrival and economy_plan is not None else None
+    reserved = min(target.grain, economy_plan.budgets[target.id]['reserved_grain']) if forecast else 0
+    if reserve_at_arrival and forecast is None:
+        from . import grain_relief
+        forecast = grain_relief.forecasts(game, state, owner, turns=max_turns or grain_relief.RECOVERY_TURNS).get(target.id)
+
+    def grain_needed(turns):
+        if forecast is None:
+            return current_grain_need
+        # Field rations must remain in the launch city after the installments
+        # paid before unloading. Previously booked arrivals count at their ETA.
+        ahead = min(turns, len(forecast.balances))
+        arrival_stock = max(0, forecast.balances[ahead-1]) + forecast.receipts.get(ahead, 0) + reserved
+        return max(0, grain_goal - arrival_stock)
+
     pool = _pool(state)
-    if not (gold_need or grain_need) or pool['next_id'] > 1000000:
+    if not (gold_need or current_grain_need or forecast and grain_goal) or pool['next_id'] > 1000000:
         return False
 
     active_origins = transport_capacity.activity(state)
@@ -1336,7 +1352,7 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
             continue
         gold = min(gold_need, policy['max_gold'], source.gold - policy['reserve_gold'])
         grain = min(policy['max_grain'], grain_room, source.grain - grain_floor(source, policy))
-        if not gold and not (grain_need and grain > 0):
+        if not gold and not (grain_goal and grain > 0 and (forecast or current_grain_need)):
             continue
         escorts = [ident for ident in _eligible(game, state, source) if ident not in protected
                    and escort_defence(game,state,source,[ident],threatened=False)]
@@ -1364,7 +1380,8 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
                               transport_capacity.current_grain(state,source)-policy['reserve_grain'])
                 for mode,quote in choices:
                     days=winter_travel.quote_days(game,state,quote)
-                    if max_turns is not None and winter_travel.quote_turns(game,state,quote)>max_turns:
+                    turns = winter_travel.quote_turns(game, state, quote)
+                    if max_turns is not None and turns>max_turns:
                         continue
                     if seasonal and winter_travel.seasonal_forecast(game,state,quote)['reaches']:
                         continue
@@ -1378,6 +1395,7 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
                                                     automatic=True)
                     if available<prepaid or cap['physical_capacity'] is not None and prepaid>cap['physical_capacity']:
                         continue
+                    grain_need = grain_needed(turns)
                     load=gross_shipment(game,quote,grain_need,cap['max_cargo'],state=state) if grain_need else 0
                     delivered=projected_grain(game,quote,load,state=state)
                     if not (gold or delivered) or delivered*2+gold*5<prepaid:
@@ -1399,13 +1417,15 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
             if selected is None:
                 continue
             mode, quote = selected
-            if max_turns is not None and winter_travel.quote_turns(game,state,quote) > max_turns:
+            turns = winter_travel.quote_turns(game, state, quote)
+            if max_turns is not None and turns > max_turns:
                 continue
             rations = _rations(game, state, quote, [escort], _empty_cargo())
             floor = grain_floor(source, policy)
             if source.grain - rations < floor:
                 continue
             grain = min(grain, source.grain - floor - rations)
+            grain_need = grain_needed(turns)
             if gold or (grain_need and grain > 0):
                 delivered = (projected_grain(game,quote,grain,state=state)
                              if logistics_rules.version(state)==logistics_rules.CURRENT else grain)
@@ -1414,10 +1434,10 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
                             + delivered * 100 // max(1, grain_need))
                 # A useful shipment next turn can beat a full load many turns away.
                 # A sortie with a specific ration requirement still favors a full load.
-                priority = (-(coverage * 100 // winter_travel.quote_turns(game,state,quote)) if require_return
+                priority = (-(coverage * 100 // turns) if require_return
                             else int(gold < gold_need or delivered < grain_need))
                 candidates.append((priority, winter_travel.quote_days(game,state,quote), -coverage, -delivered,
-                                   source.id, mode, escort, gold, grain, quote))
+                                   source.id, mode, escort, gold, grain, grain_need, quote))
     if physical:
         if not capacity_candidates:
             return False
@@ -1429,7 +1449,8 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
     if not candidates:
         return False
 
-    for _, _, _, _, source_id, mode, escort, gold, grain, outbound_quote in sorted(candidates,key=lambda row:row[:-1]):
+    for _, _, _, _, source_id, mode, escort, gold, grain, grain_need, outbound_quote in sorted(
+            candidates, key=lambda row:row[:-1]):
         source = state.cities[source_id]
         policy=transport_capacity.ai_policy(state,owner,pool['cities'][source_id]['policy'],automatic=True)
         routes=by_policy[policy['allow_sea'], policy['allow_special']]

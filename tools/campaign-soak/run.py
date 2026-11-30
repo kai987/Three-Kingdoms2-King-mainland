@@ -28,7 +28,7 @@ CASES = {
     'middle': dict(scenario='217-07', faction='wei', turns=144),
     'late': dict(scenario='263-05', faction='wu', turns=72),
 }
-POLICY = 'defensive-administrator-v7-han-rear-reserve'
+POLICY = 'defensive-administrator-v8-han-rear-reserve'
 
 
 class HeadlessCampaign(Campaign):
@@ -238,14 +238,16 @@ class Replay:
         game, state = self.game, self.game.state
         han_continuity = game.catalog.data['id'] == 'mainland184-02' and state.player == 'han'
         if han_continuity and state.turn == 1:
-            # Put serving reserves behind both fronts using actual march orders.
-            for source, target in (('wei', 'youbeiping'), ('chenliu', 'pengcheng')):
+            # Establish two defensible rear garrisons before simultaneous
+            # Yellow Turban attacks can exhaust the opening field forces.
+            for source, target in (('henan', 'jingzhao'), ('chenliu', 'taishan')):
                 front = state.cities[source]
                 leader = state.extension['leaders'][state.player]
                 escorts = sorted((ident for ident in front.roster.officer_ids if ident != leader
                                   and domestic._present(game, state, front, ident)),
-                                 key=lambda ident: (-state.officers[ident].profile.martial_strength,
-                                                    ref_sort_key(ident)))[:3]
+                                 key=lambda ident: (-state.officers[ident].troops,
+                                                    -state.officers[ident].profile.martial_strength,
+                                                    ref_sort_key(ident)))[:7]
                 self.command('transfer', source=source, target=target, officers=escorts, route_mode='land')
                 state = game.state
         home = next(c for c in state.cities.values() if c.owner == state.player)
