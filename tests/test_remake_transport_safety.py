@@ -151,6 +151,8 @@ class RoadSafetyTests(unittest.TestCase):
         for name,case in index.items():
             with self.subTest(case=name), ExitStack() as stack:
                 stack.enter_context(patch.object(strategic_ai, '_open_ai_queue', side_effect=open_archived_queue))
+                # Replay the frozen strategy in both arms before changing road safety.
+                stack.enter_context(patch.object(strategic_ai, 'leading_faction_cities', return_value={}))
                 flags=dict(army=True,recovery=True)
                 if case['strategy']==212:
                     flags['candidate']=dict(occupation=True,after_six=60,no_source=55)
