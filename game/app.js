@@ -11,7 +11,7 @@ let campaignGranary=false,campaignGranaryCandidate=false,campaignGranaryDispatch
 let campaignTransportCapacity=false;
 let campaignTransportCoordination=0;
 let campaignTransshipment=false;
-let campaignRoadSafety='off', campaignArmyRations=false, campaignNodeRefill=false;
+let campaignRoadSafety='off', campaignArmyRations=false, campaignNodeRefill=false,campaignNodeWait=false;
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
 let allocationDialogContext=null,allocationCloseEpoch=0;
 let battleDestination=null,battleViewKey='';
@@ -654,6 +654,7 @@ function selectFaction(){
   <select id="road-safety-option">${Object.entries(roadSafetyModes).map(([key,labels])=>`<option value="${key}" data-l10n-native="${GameI18n.locale}" ${campaignRoadSafety===key?'selected':''}>${escapeHtml(labels[GameI18n.locale==='ja'?1:0])}</option>`).join('')}</select></label>
   <label><input id="army-ration-budget-option" type="checkbox" ${campaignArmyRations?'checked':''}> ${battleText('實驗：行軍備糧預測','試験機能：行軍の携行糧予測')}</label>
   <label><input id="node-refill-option" type="checkbox" ${campaignNodeRefill?'checked':''}> ${battleText('實驗：途中補糧保留城糧（需啟用冬季天候）','試験機能：中継補給と都市の食糧確保（冬季天候が必要）')}</label>
+  <label><input id="node-wait-option" type="checkbox" ${campaignNodeWait?'checked':''} ${campaignNodeRefill&&(campaignWinter||campaignClimate)?'':'disabled'}> ${battleText('實驗：缺糧滯留時評估救援與撤回','試験機能：兵糧不足で足止めされた部隊の補給・撤退判断')}</label>
   <label class="setup-winter"><input id="regional-market-option" type="checkbox" ${campaignRegional?'checked':''}> ${battleText('啟用區域市場 V3.0.1（實驗）','地域市場 V3.0.1 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="regional-auto-trade-option" type="checkbox" ${campaignRegionalTrade?'checked':''} ${campaignRegional?'':'disabled'}> ${battleText('啟用 AI 自動商業貿易（實驗）','AIの自動商業取引を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="strategic-granary-option" type="checkbox" ${campaignGranary?'checked':''}> ${battleText('啟用戰略糧倉 V3.0.2（實驗）','戦略備蓄 V3.0.2 を有効にする（実験）')}</label>
@@ -694,7 +695,13 @@ function selectFaction(){
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
   const winterOption=$('#winter-weather-option'),climateOption=$('#winter-climate-option');
   const forecastOption=$('#winter-forecast-option'),waveOption=$('#winter-cold-wave-option');
+  const waitOption=$('#node-wait-option');
+  const refreshNodeWait=()=>{
+   waitOption.disabled=!(campaignNodeRefill&&(campaignWinter||campaignClimate));
+   if(waitOption.disabled)waitOption.checked=campaignNodeWait=false;
+  };
   const refreshWeatherOptions=()=>{
+   refreshNodeWait();
    winterOption.checked=campaignWinter;climateOption.checked=campaignClimate;
    waveOption.disabled=!campaignClimate;
    forecastOption.disabled=!campaignClimate;
@@ -717,7 +724,8 @@ function selectFaction(){
   forecastOption.onchange=event=>{campaignForecast=event.target.checked;};
   $('#road-safety-option').onchange=event=>{campaignRoadSafety=event.target.value;};
   $('#army-ration-budget-option').onchange=event=>{campaignArmyRations=event.target.checked;};
-  $('#node-refill-option').onchange=event=>{campaignNodeRefill=event.target.checked;};
+  $('#node-refill-option').onchange=event=>{campaignNodeRefill=event.target.checked;refreshNodeWait();};
+  waitOption.onchange=event=>{campaignNodeWait=event.target.checked;};
   $('#transport-emergency-option').onchange=event=>{campaignEmergency=event.target.checked;};
   $('#regional-market-option').onchange=event=>{
    campaignRegional=event.target.checked;
@@ -753,6 +761,7 @@ function selectFaction(){
           campaignWinter?{weather_rules_version:221}:{}),
        ...(campaignArmyRations?{army_ration_budget_rules_version:306}:{}),
        ...(campaignNodeRefill?{node_refill_rules_version:3062}:{}),
+       ...(campaignNodeWait?{node_wait_rules_version:307}:{}),
        ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3053,route_safety_mode:campaignRoadSafety}:{}),
        ...(campaignEmergency?{transport_emergency_rules_version:222}:{}),
        ...(campaignRegional?{regional_market_rules_version:301}:{}),
@@ -766,7 +775,7 @@ function selectFaction(){
     campaignWinter=campaignClimate=campaignForecast=campaignColdWave=false;
     campaignEmergency=false;
     campaignRoadSafety='off';
-    campaignArmyRations=false;campaignNodeRefill=false;
+    campaignArmyRations=campaignNodeRefill=campaignNodeWait=false;
     campaignRegional=campaignRegionalTrade=false;
     campaignGranary=campaignGranaryCandidate=campaignGranaryDispatch=campaignGranaryWinter=campaignGranaryRelay=false;
     campaignTransportCapacity=false;

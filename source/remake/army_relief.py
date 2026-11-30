@@ -745,6 +745,10 @@ def _return_budget(game,state,row,quote,wait=0):
                          wait*rules.RATION_SCALE,weight,credit=supply['credit_units']).total
 
 
+def handoff_grain(maximum, protected, bag, required):
+    return max(0, min(required, maximum - max(0, protected - bag)))
+
+
 def handoff(game,state,row,army,city,tick,maximum):
     from . import logistics_strategy
     if city != row['target'] or state.cities[city].owner!=row['owner'] or row['reason'] in HOLD_REASONS:
@@ -759,7 +763,7 @@ def handoff(game,state,row,army,city,tick,maximum):
         return 0
     protected=_return_budget(game,state,row,quote[1],boundary(tick)-tick)
     bag=row['journeys'][-1]['supply']['remaining']
-    net=min(need.required,maximum-max(0,protected-bag))
+    net=handoff_grain(maximum,protected,bag,need.required)
     if net<=0:
         row['reason']='unsafe_return'
         return 0

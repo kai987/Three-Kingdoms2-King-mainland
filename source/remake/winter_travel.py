@@ -504,6 +504,22 @@ def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
     return _apply_cargo(grain,remainder,rates)[0]
 
 
+def checkpoint_cargo(game,state,quote,grain,*,position=0,remainder=0):
+    """Apply public rolling cargo exposure at each real physical stop."""
+    end = 0
+    for leg in quote['routes']:
+        start,end = end,end+leg['days']*QUANTA
+        if end<=position:
+            continue
+        parts = _parts_for_leg(game,leg)
+        segments = tuple(_segments(parts,max(0,position-start)))
+        rates = _cargo_rates(tuple(work for _,work in segments),tuple(medium(state,part) for part,_ in segments))
+        if rates is None:
+            return 0
+        grain,remainder = _apply_cargo(grain,remainder,rates)
+    return grain
+
+
 def leg_cargo(game,state,leg,grain,remainder):
     parts=_parts_for_leg(game,leg)
     rates=_cargo_rates(tuple(p.work for p in parts),tuple(medium(state,p) for p in parts))

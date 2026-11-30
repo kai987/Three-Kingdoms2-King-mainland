@@ -92,7 +92,7 @@ def window(track, settings):
                                               (row['journey_index'] or row.get('journey_status')=='returning' or
                                                task['initial_status'] in ('returning','battle_return_departed'))):
             task['returned'].append(row)
-        elif action in ('city_received','settlement_founded','entered_battle'):
+        elif action in ('city_received','settlement_founded'):
             task['received'].append(row)
     for bill,event in track['meals']:
         if bill['unit_kind'] != 'march':
@@ -168,7 +168,6 @@ def task_pairs(control, candidate):
     left, right = grouped(control['tasks']), grouped(candidate['tasks'])
     pairs = []
     for key,rows in left.items():
-        # A battle gives an original legal handoff into battle, distinct from a return.
         if not any(t['physical'] or t['received'] for t in rows):
             continue
         matches = right.get(key,[])
@@ -220,6 +219,10 @@ def compare(settings, tracks, control, natural=False):
                 missing.append([case,'unexplained terminal identity',arm['unknown_terminal']])
     if not improvements:
         regressions.append(['no strict actual military improvement'])
+    if control=='P' and improvements and not any(
+            task['returned'] and any(d['decision'] in ('received_here','return_started') for d in task['affected'])
+            for case in tracks.values() for task in case['D']['tasks']):
+        missing.append(['no recorded 307 effect, execution and legal reception chain'])
     if control=='B' and not natural and not city_gain:
         regressions.append(['no strict Fufeng/Jiameng improvement'])
     return dict(status='rejected' if regressions else 'inconclusive' if missing else 'passed',
