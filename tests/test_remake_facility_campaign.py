@@ -150,6 +150,29 @@ class FacilityCampaignTests(unittest.TestCase):
         loaded.load_save(save, 0)
         self.assertEqual(loaded.export_save(), save)
 
+    def test_observer_uses_default_ai_facility_policy_for_a_city_at_capacity(self):
+        catalog = facility_catalog()
+        catalog.data['facility_ai_default'] = True
+        game = Campaign(catalog)
+        game.command('new', dict(faction='observer', seed=2026), 0)
+        city_id = 'xiangyang'
+        state = game.state
+        state.extension['facilities']['cities'][city_id]['town'] = 1
+        state.extension['city_development']['cities'][city_id]['population'] = 50_000
+        self.assertEqual(state.extension['facilities']['factions']['shu']['gold_budget'], 200)
+
+        game.command('observe_turn', {}, game.revision)
+
+        services = [event for event in game.state.extension['events']['items']
+                    if 'shu' in event['factions'] and event['kind'] in ('town_developed', 'prevention_improved')]
+        self.assertEqual(services[0]['kind'], 'town_developed')
+        self.assertEqual(services[0]['city_ids'], [city_id])
+        details = services[0]['details']
+        self.assertEqual((details['from_town'], details['to_town'], details['gold'], details['grain']),
+                         (1, 2, 500, 2000))
+        self.assertEqual(game.state.extension['facilities']['cities'][city_id]['town'], 2)
+        self.assertEqual(self.restore(game).state.extension['facilities']['cities'][city_id]['town'], 2)
+
     def test_historical_school_profile_survives_cache_save_transfer_and_same_next_rng(self):
         game=self.new();ident=146;actor=439
         original=deepcopy(game.catalog.profiles[ident]);before=game.state.officers[ident].profile.intellect

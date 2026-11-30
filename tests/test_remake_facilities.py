@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
-from remake import facilities, civil_staff, facility_equipment, equipment, command_books
+from remake import facilities, civil_staff, facility_equipment, equipment, command_books, economy_rules
 from remake.campaign import SeedRng
 from remake.errors import GameError
 from remake.officers import GameRules, OfficerProfile, RuntimeOfficer
@@ -421,7 +421,9 @@ class FacilityTests(unittest.TestCase):
         game, state = fixture()
         state.player, state.phase = 'two', 'ai'
         state.extension['facilities']['factions']['one'].update(
-            enabled=True,auto_prevent=False,auto_treat=False,auto_develop=True,gold_budget=1000,grain_floor=200)
+            enabled=True,auto_prevent=False,auto_treat=False,auto_develop=True,grain_floor=200)
+        state.extension[economy_rules.FIELD] = economy_rules.CURRENT
+        state.extension['city_development'] = {'cities': {'border': {'population': 50_000}}}
         city = state.cities['border']
         city.grain = 2199
         self.assertEqual(facilities.auto_turn(game,state,'one'), [])
@@ -429,8 +431,41 @@ class FacilityTests(unittest.TestCase):
         city.grain = 2200
         self.assertEqual(facilities.auto_turn(game,state,'one',hold_grain={'border'}), [])
         self.reset(game,state)
+        city.gold = 599
+        self.assertEqual(facilities.auto_turn(game, state, 'one'), [])
+        self.reset(game,state)
+        city.gold = 600
         receipt, = facilities.auto_turn(game,state,'one')
-        self.assertEqual((receipt['grain'],city.grain), (2000,200))
+        self.assertEqual((receipt['grain'], city.grain, city.gold), (2000, 200, 100))
+
+    def test_ai_town_development_uses_the_live_level_and_population_cap(self):
+        for town, population, final_town in ((1, 49_900, 1), (1, 50_000, 2), (1, 90_000, 3),
+                                             (2, 89_900, 2), (2, 90_000, 3), (3, 150_000, 3)):
+            with self.subTest(town=town, population=population):
+                game, state = fixture()
+                state.player, state.phase = 'two', 'ai'
+                state.extension[economy_rules.FIELD] = economy_rules.CURRENT
+                state.extension['city_development'] = {
+                    'cities': {'border': dict(population=population, land=999, industry=999, governance=100)}}
+                pool = state.extension['facilities']
+                pool['factions']['one'].update(enabled=True, auto_prevent=False, auto_treat=False, auto_develop=True)
+                self.assertEqual(pool['factions']['one']['gold_budget'], 200)
+                pool['cities']['border']['town'] = town
+                city = state.cities['border']
+                city.gold = 2000
+                before_rng = deepcopy(state.rng)
+
+                results = facilities.auto_turn(game, state, 'one')
+
+                self.assertEqual(pool['cities']['border']['town'], final_town)
+                self.assertEqual([row['to_town'] for row in results], list(range(town + 1, final_town + 1)))
+                self.assertEqual((city.gold, city.grain), (2000 - sum(row['gold'] for row in results),
+                                                          10000 - sum(row['grain'] for row in results)))
+                books = state.extension['command_books']['factions']['one']
+                self.assertEqual(books['used'], final_town - town)
+                self.assertTrue(all(order['kind'] == 'develop_town' for order in books['orders']))
+                self.assertEqual(state.rng, before_rng)
+                self.assertEqual(facilities.auto_turn(game, state, 'one'), [])
 
     def test_saved_schema_learning_domains_and_policy_tampering_fail(self):
         game,state=fixture()
