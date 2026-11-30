@@ -842,10 +842,18 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
     # Finish frontline personnel and recruitment before spending books in
     # the rear. Ordinary shipping still considers every eligible source once.
     work = [(task, front) for task in policy['task_order'] if front and task != 'transport']
+    if eligible and statewide is None and 'facilities' in state.extension:
+        work.append(('develop_town', eligible))
     work.extend((task, eligible if task == 'transport' else rear) for task in policy['task_order'])
     for task, cities in work:
         discretionary_cities = [key for key in cities if key not in food_priority]
-        if task == 'personnel':
+        if task == 'develop_town':
+            from . import facilities
+
+            protected = set(shortages) | {key for key, grain in priority_fronts.items() if grain}
+            facilities.develop_at_population_cap(game, state, owner, discretionary_cities,
+                hold_grain=protected, budgets=economy_plan.budgets if economy_plan is not None else None)
+        elif task == 'personnel':
             # Rank across the entire faction before committing. Lexical city
             # order must not consume the only civil action on a weaker target.
             for _ in range(command_books.MAXIMUM):

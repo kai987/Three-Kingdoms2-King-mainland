@@ -426,16 +426,17 @@ class FacilityTests(unittest.TestCase):
         state.extension['city_development'] = {'cities': {'border': {'population': 50_000}}}
         city = state.cities['border']
         city.grain = 2199
-        self.assertEqual(facilities.auto_turn(game,state,'one'), [])
-        self.reset(game,state)
+        def upgrade(**options):
+            return facilities.develop_at_population_cap(game, state, 'one', ['border'], **options)
+
+        self.assertEqual(upgrade(), [])
         city.grain = 2200
-        self.assertEqual(facilities.auto_turn(game,state,'one',hold_grain={'border'}), [])
-        self.reset(game,state)
+        self.assertEqual(upgrade(hold_grain={'border'}), [])
+        self.assertEqual(upgrade(budgets={'border': {'reserved_grain': 1}}), [])
         city.gold = 599
-        self.assertEqual(facilities.auto_turn(game, state, 'one'), [])
-        self.reset(game,state)
+        self.assertEqual(upgrade(), [])
         city.gold = 600
-        receipt, = facilities.auto_turn(game,state,'one')
+        receipt, = upgrade()
         self.assertEqual((receipt['grain'], city.grain, city.gold), (2000, 200, 100))
 
     def test_ai_town_development_uses_the_live_level_and_population_cap(self):
@@ -455,7 +456,7 @@ class FacilityTests(unittest.TestCase):
                 city.gold = 2000
                 before_rng = deepcopy(state.rng)
 
-                results = facilities.auto_turn(game, state, 'one')
+                results = facilities.develop_at_population_cap(game, state, 'one', ['border'])
 
                 self.assertEqual(pool['cities']['border']['town'], final_town)
                 self.assertEqual([row['to_town'] for row in results], list(range(town + 1, final_town + 1)))
@@ -465,6 +466,7 @@ class FacilityTests(unittest.TestCase):
                 self.assertEqual(books['used'], final_town - town)
                 self.assertTrue(all(order['kind'] == 'develop_town' for order in books['orders']))
                 self.assertEqual(state.rng, before_rng)
+                pool['factions']['one']['gold_budget'] = 2000
                 self.assertEqual(facilities.auto_turn(game, state, 'one'), [])
 
     def test_saved_schema_learning_domains_and_policy_tampering_fail(self):

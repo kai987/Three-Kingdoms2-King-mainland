@@ -173,6 +173,20 @@ class FacilityCampaignTests(unittest.TestCase):
         self.assertEqual(game.state.extension['facilities']['cities'][city_id]['town'], 2)
         self.assertEqual(self.restore(game).state.extension['facilities']['cities'][city_id]['town'], 2)
 
+    def test_observer_upgrades_xiapi_before_discretionary_recruitment_in_184(self):
+        game = Campaign(Catalog(ROOT / 'game/data/campaigns/184-02.json'), record_journal=False)
+        game.command('new', dict(faction='observer', seed=2026), 0)
+        self.assertEqual(game.state.extension['facilities']['cities']['xiapi']['town'], 1)
+
+        game.command('observe_turn', {}, game.revision)
+
+        upgrades = [row['details'] for row in game.state.extension['events']['items']
+                    if row['kind'] == 'town_developed' and row['city_ids'] == ['xiapi']]
+        upgrade, = upgrades
+        self.assertEqual((upgrade['from_town'], upgrade['to_town'], upgrade['gold'], upgrade['grain']),
+                         (1, 2, 500, 2000))
+        self.assertEqual(game.state.extension['facilities']['cities']['xiapi']['town'], 2)
+
     def test_historical_school_profile_survives_cache_save_transfer_and_same_next_rng(self):
         game=self.new();ident=146;actor=439
         original=deepcopy(game.catalog.profiles[ident]);before=game.state.officers[ident].profile.intellect

@@ -170,12 +170,13 @@ def _battle_ids(state):
         for unit in (state.battle or {}).get(side, [])}
 
 
-def _resident(game, state, city, ident, *, working=False, unused=False, healthy=False):
+def _resident(game, state, city, ident, *, working=False, unused=False, healthy=False, absent=None):
     officer = state.officers.get(ident)
     return bool(officer is not None and ident in city.roster.officer_ids
         and officer.alive and city.owner != 'neutral' and officer.faction_id == city.owner
-        and (not healthy or officer.health > 0) and ident not in game._march_ids(state)
-        and ident not in _battle_ids(state)
+        and (not healthy or officer.health > 0)
+        and (ident not in absent if absent is not None
+             else ident not in game._march_ids(state) and ident not in _battle_ids(state))
         and (not working or state.extension.get('civil_staff', {}).get('people', {}).get(ident, {}).get('working', True)))
 
 
@@ -673,8 +674,59 @@ def month_rollover(game, state):
     return results
 
 
+def _ai_uses_population_cap(game, state, owner):
+    from .city_development import _rules
+
+    return (owner != state.player and economy_rules.version(state) == economy_rules.CURRENT
+            and _rules(game)['enabled'])
+
+
+def develop_at_population_cap(game, state, owner, city_ids, *, hold_grain=(), budgets=None):
+    """Use city surplus for AI construction before ordinary domestic work."""
+    pool = _pool(state)
+    policy = pool['factions'].get(owner)
+    if (not policy or not policy['enabled'] or not policy['auto_develop'] or not _ready(state, owner)
+            or not _ai_uses_population_cap(game, state, owner)):
+        return []
+    from . import military_budget
+
+    development = state.extension.get('city_development', {}).get('cities', {})
+    results, absent = [], None
+
+    def funded(city, town, population):
+        cost = TOWN_UPGRADE_COSTS.get(town)
+        return (cost is not None and population >= economy_rules.TOWN_AGRICULTURE[town].population_cap
+                and city.gold >= cost[0] + policy['gold_floor'] and city.grain >= cost[1] + policy['grain_floor'])
+
+    for key in city_ids:
+        if not command_books.can_spend(state, owner, 'develop_town'):
+            break
+        if key in hold_grain or key not in pool['cities']:
+            continue
+        city, town = state.cities[key], pool['cities'][key]
+        population = development.get(key, {}).get('population', 0)
+        if city.owner != owner or not funded(city, town['town'], population):
+            continue
+        if budgets is None:
+            budgets = military_budget.budgets(game, state, owner)
+        reserve = budgets.get(key, {})
+        if reserve.get('deficit') or reserve.get('reserved_grain'):
+            continue
+        if absent is None:
+            absent = game._march_ids(state) | _battle_ids(state)
+        actor = min((ident for ident in city.roster.officer_ids
+                     if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)),
+                    key=lambda ident: (-state.officers[ident].profile.intellect,
+                                       -state.officers[ident].profile.virtue, ref_sort_key(ident)), default=None)
+        if actor is None:
+            continue
+        while funded(city, town['town'], population) and command_books.can_spend(state, owner, 'develop_town'):
+            receipt = develop(game, state, dict(city=key, actor=actor), owner)
+            results.append(dict(city=key, **receipt))
+    return results
+
+
 def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stockpiling=True):
-    """Run the faction's facility decisions once, using the current town at each visit."""
     pool = _pool(state)
     if owner not in pool['factions'] or not _ready(state, owner) or pool['auto_turns'][owner] == state.turn:
         return []
@@ -682,39 +734,20 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     policy = pool['factions'][owner]
     if not policy['enabled']:
         return []
-    from . import city_development
-    population_limited = (owner != state.player and economy_rules.version(state) == economy_rules.CURRENT
-                          and city_development._rules(game)['enabled'])
-    development = state.extension.get('city_development', {}).get('cities', {})
-    cities = [(key, city) for key, city in sorted(state.cities.items())
-              if city.owner == owner and key not in food_priority]
+    routine_development = policy['auto_develop'] and not _ai_uses_population_cap(game, state, owner)
     budget, results = policy['gold_budget'], []
     for _ in range(command_books.MAXIMUM):
-        upgrades = set()
-        if population_limited and policy['auto_develop']:
-            for key, city in cities:
-                town = pool['cities'][key]['town']
-                if key in hold_grain or town not in TOWN_UPGRADE_COSTS:
-                    continue
-                population = development.get(key, {}).get('population', 0)
-                gold, grain = TOWN_UPGRADE_COSTS[town]
-                if (population >= economy_rules.TOWN_AGRICULTURE[town].population_cap
-                        and city.gold >= gold + policy['gold_floor']
-                        and city.grain >= grain + policy['grain_floor']):
-                    upgrades.add(key)
-        city_order = sorted(cities, key=lambda item: item[0] not in upgrades) if upgrades else cities
         completed = len(results)
-        for key, city in city_order:
-            if not command_books.can_spend(state, owner):
-                break
+        for key, city in sorted(state.cities.items()):
+            if city.owner != owner or key in food_priority or not command_books.can_spend(state, owner):
+                continue
             actors = [i for i in city.roster.officer_ids
                 if _resident(game, state, city, i, working=True, unused=True, healthy=True)]
             if not actors:
                 continue
             actor = min(actors, key=lambda i: (-state.officers[i].profile.intellect,
                 -state.officers[i].profile.virtue, ref_sort_key(i)))
-            row, available = pool['cities'][key], min(budget, max(0, city.gold - policy['gold_floor']))
-            town = row['town']
+            row, available = pool['cities'][key], min(budget, max(0, city.gold-policy['gold_floor']))
             choice = None
             can_trade = policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
             if can_trade and allow_stockpiling and city.grain < policy['grain_target']:
@@ -724,11 +757,6 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                               (policy['grain_target'] - city.grain + batch - 1) // batch)
                 if batches:
                     choice = (trade, dict(city=key, actor=actor, direction='buy', batches=batches))
-            if choice is None and key in upgrades and command_books.can_spend(state, owner, 'develop_town'):
-                # Pay construction from the city treasury and reserve the routine budget for other services.
-                receipt = develop(game, state, dict(city=key, actor=actor), owner)
-                results.append(dict(city=key, **receipt))
-                continue
             prevention = _prevention_quote(game, city, row, state.officers[actor])
             if (choice is None and command_books.can_spend(state, owner, 'improve_prevention') and policy['auto_prevent'] and (row['damage'] or row['preparedness'] < policy['target_preparedness'])
                     and prevention['gold_max'] <= available
@@ -746,7 +774,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                     (policy['gold_floor']-city.gold+quote['rate']-1)//quote['rate'])
                 if batches:
                     choice = (trade, dict(city=key, actor=actor, direction='sell', batches=batches))
-            if choice is None and policy['auto_equip'] and town >= 2:
+            if choice is None and policy['auto_equip'] and row['town'] >= 2:
                 people = sorted((i for i in city.roster.officer_ids if _resident(game,state,city,i)),
                     key=lambda i: (-state.officers[i].profile.martial_strength, ref_sort_key(i)))
                 for target in people:
@@ -776,11 +804,11 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                             break
                     if choice:
                         break
-            if (choice is None and not population_limited and policy['auto_develop'] and key not in hold_grain
-                    and town in TOWN_UPGRADE_COSTS and command_books.can_spend(state, owner, 'develop_town')):
-                gold, grain = TOWN_UPGRADE_COSTS[town]
+            if (choice is None and routine_development and key not in hold_grain and row['town'] < 3
+                    and command_books.can_spend(state, owner, 'develop_town')):
+                gold, grain = TOWN_UPGRADE_COSTS[row['town']]
                 if gold <= available and grain + policy['grain_floor'] <= city.grain:
-                    choice = (develop, dict(city=key, actor=actor))
+                    choice = (develop, dict(city=key,actor=actor))
             if choice is None and command_books.can_spend(state, owner, 'study_officer') and policy['auto_study'] and row['town'] >= 2:
                 students = [i for i in actors if (quote := _study_quote(game,state,state.officers[i])) is not None
                     and quote['gold'] <= available]
@@ -790,7 +818,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
             if choice is not None:
                 before = city.gold
                 receipt = choice[0](game,state,choice[1],owner)
-                budget -= max(0, before - city.gold)
+                budget -= max(0,before-city.gold)
                 results.append(dict(city=key,**receipt))
         if len(results) == completed:
             break
