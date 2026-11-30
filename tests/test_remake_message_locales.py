@@ -82,6 +82,10 @@ class MessageLocaleTests(unittest.TestCase):
                                  f'217年7月上旬 諸葛亮が孫権に「{japanese}」を提案。結果：成立。')
         self.assertEqual(translate('諸葛亮向孙权提出歸還俘虜，結果：遭拒。', self.data),
                          '諸葛亮が孫権に「捕虜返還」を提案。結果：拒否。')
+        self.assertEqual(translate('217年7月上旬 諸葛亮已出發親善，預計12日抵達對方君主所在都市。', self.data),
+                         '217年7月上旬 諸葛亮が親善使節として出発しました。相手の君主がいる都市まで約12日です。')
+        self.assertEqual(translate('諸葛亮向孙权提出親善，結果：未成。', self.data),
+                         '諸葛亮が孫権に「親善」を提案。結果：不成立。')
 
     def test_all1083_officer_identities_keep_the_name_crosswalk(self):
         self.assertEqual(len(self.catalog['people']), 1083)

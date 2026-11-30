@@ -7,6 +7,7 @@ from .errors import GameError
 from .officers import deserialize_officer_ref, parse_officer_ref, ref_sort_key, recruitment_loyalty
 
 KEY = 'diplomacy'
+CURRENT = 2
 MAX_TURNS = 72
 REQUEST_TURNS = 6
 NORMAL = 50
@@ -15,6 +16,8 @@ GRAIN_AID_GUARANTEED = 3
 GRAIN_AID_RELATION_CHANGE = 5
 STAGES = ((85, 'intimate'), (FRIENDLY, 'friendly'), (NORMAL, 'normal'),
           (35, 'discord'), (20, 'hostile'), (0, 'hateful'))
+CURRENT_STAGES = ((100, 'intimate'), (70, 'friendly'), (NORMAL, 'normal'),
+                  (30, 'discord'), (1, 'hostile'), (0, 'hateful'))
 LIMITS = {'gold': (5000, 100), 'grain': (20000, 400), 'treasure': (9, 1)}
 PARAMETERS = {
     'goodwill': {'resource', 'amount'},
@@ -38,8 +41,28 @@ def _pair(first, second):
     return '|'.join(sorted((first, second)))
 
 
-def initialize(catalog, state):
+def modern(state):
+    data = state.extension.get(KEY) if state is not None else None
+    return isinstance(data, dict) and type(data.get('version')) is int and data['version'] == CURRENT
+
+
+def maximum(state):
+    return 200 if modern(state) else 100
+
+
+def friendly(state):
+    return 70 if modern(state) else FRIENDLY
+
+
+def historic_floor(state):
+    return NORMAL if modern(state) else FRIENDLY
+
+
+def initialize(catalog, state, *, legacy=False):
     """Seed reviewed opening alliances using the ordinary, expiring treaty rules."""
+    current = not legacy and catalog.data['id'].startswith('mainland') and 'main_scenario' in catalog.data
+    if current:
+        _pool(state)['version'] = CURRENT
     for row in catalog.data.get('initial_alliances', ()):
         first, second = row['factions']
         duration = row['duration']
@@ -50,16 +73,26 @@ def initialize(catalog, state):
         pool = _pool(state)
         if key in pool['treaties']:
             raise ValueError('Duplicate opening alliance')
-        pool['relations'][key] = FRIENDLY
+        pool['relations'][key] = historic_floor(state)
         pool['treaties'][key] = state.turn + duration
+    if current:
+        from . import diplomacy_openings
+        diplomacy_openings.apply(catalog, state, _pool(state), _pair)
 
 
 def relation(state, first, second):
     return _section(state, 'relations').get(_pair(first, second), NORMAL)
 
 
-def stage(score):
-    return next(name for lower, name in STAGES if score >= lower)
+def effective_relation(state, first, second):
+    from .historical_campaigns import historical_allied
+
+    score = relation(state, first, second)
+    return max(historic_floor(state), score) if historical_allied(state, first, second) else score
+
+
+def stage(score, state=None):
+    return next(name for lower, name in (CURRENT_STAGES if modern(state) else STAGES) if score >= lower)
 
 
 def expiry(state, first, second):
@@ -83,9 +116,16 @@ def alliances(state):
 
 def _change_relation(state, first, second, delta):
     key = _pair(first, second)
-    score = max(0, min(100, relation(state, first, second) + delta))
+    score = max(0, min(maximum(state), relation(state, first, second) + delta))
     _pool(state)['relations'][key] = score
     return score
+
+
+def reconcile_treaty(state, first, second, *, duration):
+    key = _pair(first, second)
+    pool = _pool(state)
+    pool['relations'][key] = max(historic_floor(state), relation(state, first, second))
+    pool['treaties'][key] = max(state.turn + duration, pool['treaties'].get(key, 0))
 
 
 def _rupture_now(state, pair):
@@ -95,11 +135,21 @@ def _rupture_now(state, pair):
 
 
 def battle_relations(game, state, battle):
-    second = battle['defender']
-    attackers = battle.get('extended', {}).get('coalition', {}).get('provisions', (battle['attacker'],))
-    for first in attackers:
-        if first in game.catalog.factions and second in game.catalog.factions and first != second:
-            _change_relation(state, first, second, -12)
+    attackers = set(battle.get('extended', {}).get('coalition', {}).get('provisions', (battle['attacker'],)))
+    defenders = {battle['defender']}
+    current = modern(state)
+    if current:
+        from . import battle_reinforcements
+        for row in battle_reinforcements.joined(battle).values():
+            (attackers if row['side'] == 'attackers' else defenders).add(row['owner'])
+    factions = game.catalog.factions.keys() - {'neutral'}
+    for first in sorted(attackers & factions):
+        for second in sorted(defenders & factions):
+            if first == second:
+                continue
+            if current:
+                _section(state, 'treaties').pop(_pair(first, second), None)
+            _change_relation(state, first, second, -maximum(state) if current else -12)
 
 
 def capture(state, officer, *, city, captor, origin):
@@ -126,9 +176,12 @@ def synchronize(game, state):
             if officer.alive:
                 state.extension['free_locations'][key] = row['city']
             del data['prisoners'][key]
-    for ally, row in list(data['requests'].items()):
+    for ally in list(data['requests']):
         if not requested_target(state, ally):
             del data['requests'][ally]
+    if modern(state):
+        from . import diplomacy_envoys
+        diplomacy_envoys.settle(game, state)
 
 
 def requested_target(state, ally):
@@ -173,9 +226,9 @@ def faction_power(state, cities):
 
 
 def _can_surrender(state, score, cities, enemy):
-    if score < 20:
+    if score < (1 if modern(state) else 20):
         return False
-    ratio = 2 if score >= FRIENDLY else 3
+    ratio = 2 if score >= friendly(state) else 3
     return (len(cities) >= ratio * len(enemy)
             and faction_power(state, cities) >= ratio * faction_power(state, enemy))
 
@@ -185,12 +238,10 @@ def _options(game, state, owner, target, own, other, aid_cities=()):
     historical = historical_campaigns.historical_allied(state, owner, target)
     end = expiry(state, owner, target)
     pact = dict(historical=historical, turns=end-state.turn if end else None) if historical or end else None
-    score = relation(state, owner, target)
-    if historical:
-        score = max(FRIENDLY, score)
+    score = max(historic_floor(state), relation(state, owner, target)) if historical else relation(state, owner, target)
     prisoners = _prisoners(game, state, owner, target)
     attacks = set()
-    if pact and score >= FRIENDLY:
+    if pact and score >= friendly(state):
         for city in other:
             for key in game._neighbors(city.id, state):
                 enemy = state.cities.get(key)
@@ -199,11 +250,11 @@ def _options(game, state, owner, target, own, other, aid_cities=()):
                         and not historical_campaigns.allied(state, owner, enemy.owner)):
                     attacks.add(key)
     aid_number = _section(state, 'grain_aid').get(f'{owner}|{target}', 0) + 1
-    return dict(id=target, stage=stage(score), score=score, alliance=pact, attack_cities=sorted(attacks),
+    return dict(id=target, stage=stage(score, state), score=score, alliance=pact, attack_cities=sorted(attacks),
                 grain_request_number=aid_number,
-                grain_request_friendly=relation(state, owner, target) >= FRIENDLY,
+                grain_request_friendly=relation(state, owner, target) >= friendly(state),
                 captives=[dict(id=i, name=game.person_name(state, i)) for i, _ in prisoners],
-                actions=dict(goodwill=score<100, alliance=pact is None and score>=NORMAL
+                actions=dict(goodwill=score<maximum(state), alliance=pact is None and score>=NORMAL
                              and not _rupture_now(state, _pair(owner, target)),
                              return_captives=bool(prisoners and _return_city(game, state, own)),
                              request_attack=bool(attacks and not requested_target(state, target)),
@@ -213,7 +264,10 @@ def _options(game, state, owner, target, own, other, aid_cities=()):
 
 def view(game, state):
     if state is None or state.player not in game.catalog.factions or state.phase != 'city':
-        return dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
+        result = dict(max_turns=MAX_TURNS, can_command=False, cities=[], targets=[])
+        if modern(state):
+            result['version'] = CURRENT
+        return result
     return command_options(game, state, state.player)
 
 
@@ -229,7 +283,7 @@ def command_options(game, state, owner):
                   for o in _envoys(state, city, travelling)]
         if envoys:
             limits = {key: min(limit, treasures.count(state, city.id) if key=='treasure' else getattr(city, key))
-                      for key in LIMITS for limit, _ in (gift_limits(key),)}
+                      for key in LIMITS for limit, _ in (gift_limits(key, state=state),)}
             result['cities'].append(dict(id=city.id, envoys=envoys, limits=limits))
     by_owner = {}
     for city in state.cities.values():
@@ -241,26 +295,74 @@ def command_options(game, state, owner):
                          for target, cities in sorted(by_owner.items())]
     result['can_command'] = bool(result['cities'] and result['targets'] and command_books.can_spend(state, owner, 'diplomacy')
                                  and owner not in state.extension['pending_succession'])
+    if modern(state) and owner == state.player:
+        from . import diplomacy_envoys
+        result.update(version=CURRENT, envoys=diplomacy_envoys.view(game, state, owner))
+        strength = military_strengths(state) if any(row['score'] == 0 for row in result['targets']) else {}
+        for target in result['targets']:
+            score = target['score']
+            factor = gift_factor(state, owner, target['id'], score, strengths=strength)
+            target['gift_minimums'] = {key: gift_minimum(key, factor, score, state) for key in LIMITS}
+            target['gift_factor'] = factor
+        diplomacy_envoys.quotes(game, state, [city['id'] for city in result['cities']], result['targets'])
     return result
 
 
-def gift_limits(resource):
-    return tuple(grain_units.amount(value) for value in LIMITS[resource]) if resource == 'grain' else LIMITS[resource]
+def gift_limits(resource, *, state=None):
+    limit, unit = LIMITS[resource]
+    if resource == 'grain':
+        return grain_units.amount(limit), grain_units.amount(100 if modern(state) else unit)
+    return limit, unit
 
 
-def gift_gain(resource, amount, intellect, virtue):
-    weight = 3 * amount if resource == 'treasure' else amount // gift_limits(resource)[1]
-    return min(25, max(1, weight) + (intellect + virtue) // 60)
+def check_gift(resource, amount, state):
+    if type(resource) is not str or resource not in LIMITS or type(amount) is not int or not 1 <= amount <= gift_limits(resource, state=state)[0]:
+        raise GameError('請選擇有效的禮品數量。')
 
 
-def can_recover(score, intellect, virtue):
-    return score + (intellect + virtue) // 5 >= 65
+def military_strengths(state):
+    totals = {}
+    for officer in state.officers.values():
+        if officer.alive and officer.faction_id:
+            totals[officer.faction_id] = totals.get(officer.faction_id, 0) + officer.troops
+    return totals
+
+
+def gift_factor(state, owner, target, score, *, strengths=None):
+    if not modern(state) or score >= 30:
+        return 1
+    if score:
+        return 2
+    troops = military_strengths(state) if strengths is None else strengths
+    own, rival = troops.get(owner, 0), troops.get(target, 0)
+    if own >= rival:
+        return 2
+    return min(5, (rival + own - 1) // own + 1) if own else 5
+
+
+def gift_minimum(resource, multiplier, score, state):
+    return gift_limits(resource, state=state)[1] * multiplier if modern(state) and score < 30 else 1
+
+
+def gift_chance(state, score, intellect, virtue):
+    return min(100, (intellect + virtue) / 2) if modern(state) and 0 < score < 30 else 100
+
+
+def gift_gain(resource, amount, intellect, virtue, *, state=None, multiplier=1, hostile=False):
+    current = modern(state)
+    blocks = amount // (gift_limits(resource, state=state)[1] * multiplier)
+    weight = blocks * (3 if resource == 'treasure' else 1)
+    unit = 2 if current and not hostile else 1
+    return min(50 if current else 25, unit * max(1, weight) + (intellect + virtue) // 60)
+
+
+def can_recover(score, intellect, virtue, *, state=None):
+    return score + (intellect + virtue) // 5 >= friendly(state)
 
 
 def _goodwill(state, city, envoy, target, other, score, payload):
     kind, amount = payload['resource'], payload['amount']
-    if type(kind) is not str or kind not in LIMITS or type(amount) is not int or not 1 <= amount <= gift_limits(kind)[0]:
-        raise GameError('請選擇有效的禮品數量。')
+    check_gift(kind, amount, state)
     leader = state.extension['leaders'][target]
     destinations = sorted(other, key=lambda c: (leader not in c.roster.officer_ids, c.id))
     if kind == 'treasure':
@@ -289,7 +391,7 @@ def _return_prisoner(game, state, owner, target, envoy, own, score, payload):
     if row is None or home is None:
         raise GameError('請選擇對方扣留的本方武將並保留接收空位。')
     officer = state.officers[ident]
-    if not can_recover(score, envoy.profile.intellect, envoy.profile.virtue):
+    if not can_recover(score, envoy.profile.intellect, envoy.profile.virtue, state=state):
         return False, officer.person_id
     home.roster.officer_ids.append(ident)
     officer.faction_id = owner
@@ -337,7 +439,7 @@ def _grain_aid_reason(state, owner, target, amount, stocks):
     if sum(surplus for surplus, _ in stocks) < amount:
         return 'insufficient_surplus'
     prior = _section(state, 'grain_aid').get(f'{owner}|{target}', 0)
-    if prior >= GRAIN_AID_GUARANTEED and relation(state, owner, target) < FRIENDLY:
+    if prior >= GRAIN_AID_GUARANTEED and relation(state, owner, target) < friendly(state):
         return 'relations'
     return 'accepted'
 
@@ -402,12 +504,33 @@ def _request_grain(game, state, owner, target, city, amount):
                 break
         city.grain += amount
     success = reason == 'accepted'
-    score = _change_relation(state, owner, target,
-        GRAIN_AID_RELATION_CHANGE if success else -GRAIN_AID_RELATION_CHANGE)
+    score = _request_result(state, owner, target, success)
     return success, score, dict(grain=amount, request_number=number, aid_reason=reason)
 
 
-def execute(game, state, payload, owner):
+def _request_result(state, owner, target, success):
+    change = GRAIN_AID_RELATION_CHANGE * (2 if modern(state) else 1)
+    return _change_relation(state, owner, target, change if success else -change)
+
+
+def _attack_request_accepted(game, state, ally, target, score):
+    if score >= 100:
+        return True
+    from .strategic_ai import StrategicAI
+
+    strategy = StrategicAI(game, state)
+    if not strategy.budget or not command_books.can_spend(state, ally, 'depart'):
+        return False
+    target_city = state.cities[target]
+    required = strategy.attack_requirement(target_city)
+    for source in strategy.attack_approaches(ally).get(target, ()):
+        option = strategy.attack_option(source, target_city)
+        if option and option['survivors'] >= required:
+            return True
+    return False
+
+
+def execute(game, state, payload, owner, *, qualified_attack=False):
     action = payload.get('action')
     if type(action) is not str or action not in PARAMETERS or set(payload) != {'action','city','envoy','target'} | PARAMETERS[action]:
         raise GameError('外交指令參數無效。')
@@ -446,6 +569,13 @@ def execute(game, state, payload, owner):
     command_books.require(state, owner, 'diplomacy')
     target_name = game.faction_name(state, target)
     score, success, duration, person, attack_city = option['score'], True, 0, None, None
+    current = modern(state)
+    if current and action == 'goodwill':
+        from . import diplomacy_envoys
+        diplomacy_envoys.dispatch(game, state, city, envoy, target, score, payload)
+        command_books.spend(state, city, 'diplomacy')
+        state.extension['officer_actions'][str(ident)] = state.turn
+        return
     details = {}
     event_city = city_id
     if action == 'goodwill':
@@ -461,10 +591,12 @@ def execute(game, state, payload, owner):
         attack_city = payload['attack_city']
         if attack_city not in option['attack_cities']:
             raise GameError('請選擇盟軍可出征的第三方城池。')
-        _pool(state)['requests'][target] = dict(requester=owner, city=attack_city,
-            enemy=state.cities[attack_city].owner, until=state.turn+REQUEST_TURNS,
-            after_march=state.extension['travel']['counter'])
-        state.extension['ai_strategy'].pop(target, None)
+        success = not current or qualified_attack or _attack_request_accepted(game, state, target, attack_city, score)
+        if success:
+            _pool(state)['requests'][target] = dict(requester=owner, city=attack_city,
+                enemy=state.cities[attack_city].owner, until=state.turn+REQUEST_TURNS,
+                after_march=state.extension['travel']['counter'])
+            state.extension['ai_strategy'].pop(target, None)
     elif action == 'request_grain':
         event_city = payload['aid_city']
         success, score, details = _request_grain(
@@ -479,6 +611,8 @@ def execute(game, state, payload, owner):
             vars(state).update(vars(staged))
         elif success:
             _accept_surrender(game, state, owner, target, other)
+    if current and action in {'return_captives', 'request_attack', 'surrender'}:
+        score = _request_result(state, owner, target, success)
     command_books.spend(state, state.cities[city_id], 'diplomacy')
     state.extension['officer_actions'][str(ident)] = state.turn
     result = '達成' if success else '遭拒'
@@ -497,14 +631,18 @@ def validate(game, state):
     data = state.extension[KEY]
     factions = set(game.catalog.factions) - {'neutral'}
     required = {'relations', 'treaties', 'prisoners', 'requests'}
-    if (not isinstance(data, dict) or set(data) - {'grain_aid'} != required
-            or any(not isinstance(section, dict) for section in data.values())):
+    sections = {'grain_aid'}
+    if modern(state):
+        from . import diplomacy_envoys
+        sections.update((diplomacy_envoys.MISSIONS, diplomacy_envoys.REFUNDS, 'version'))
+    if (not isinstance(data, dict) or set(data) - sections != required
+            or any(not isinstance(section, dict) for name, section in data.items() if name != 'version')):
         raise ValueError('Invalid diplomacy records')
     for key, count in data.get('grain_aid', {}).items():
         pair = key.split('|')
         if len(pair) != 2 or len(set(pair)) != 2 or not set(pair) <= factions or type(count) is not int or count < 1:
             raise ValueError('Invalid grain aid requests')
-    for name, cap in (('relations',100), ('treaties',state.turn+MAX_TURNS)):
+    for name, cap in (('relations',maximum(state)), ('treaties',state.turn+MAX_TURNS)):
         for key, value in data[name].items():
             pair = key.split('|')
             if (len(pair)!=2 or pair[0]>=pair[1] or not set(pair)<=factions or type(value) is not int
@@ -529,3 +667,5 @@ def validate(game, state):
                 or type(row['after_march']) is not int or not 0<=row['after_march']<=state.extension['travel']['counter']
                 or requested_target(state,key)!=row['city']):
             raise ValueError('Invalid allied attack request')
+    if modern(state):
+        diplomacy_envoys.validate(game, state)

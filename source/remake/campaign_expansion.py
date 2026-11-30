@@ -1448,10 +1448,20 @@ class ExpandedCampaign:
             if x['outcome']=='defeat' and state.player not in x['ended_factions']:raise ValueError('false mainland defeat')
         queue=x['ai_queue']
         if not isinstance(queue,list) or len(queue)!=len(set(queue)) or not set(queue)<=set(state.cities):raise ValueError('AI queue')
-        from .difficulty import attack_budget
+        from .difficulty import attack_budget, faction_attack_budget
         from .strategic_ai import validate_strategies
         validate_strategies(self,state)
-        integer(x['ai_cursor'],0,len(queue),'AI cursor');integer(x['ai_attacks'],0,attack_budget(self.catalog,state),'AI attacks')
+        integer(x['ai_cursor'],0,len(queue),'AI cursor')
+        limit = attack_budget(self.catalog,state)
+        attacks = x['ai_attacks']
+        if isinstance(attacks,dict):
+            books = x['command_books']['factions']
+            if not attacks.keys() <= books.keys() - {state.player, 'neutral'}:
+                raise ValueError('AI attack factions')
+            for owner, count in attacks.items():
+                integer(count, 1, faction_attack_budget(limit, books[owner]['city_count']), 'AI faction attacks')
+        else:
+            integer(attacks, 0, limit, 'AI attacks')
         if queue and state.phase=='city':raise ValueError('AI continuation in city phase')
         if not isinstance(x['ai_reports'],list) or len(x['ai_reports'])>200:raise ValueError('AI report bounds')
         for r in x['ai_reports']:

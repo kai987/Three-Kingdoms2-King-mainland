@@ -82,7 +82,7 @@ const isRuler=id=>GameOfficerChoices.isRuler(id,view?.game?.extension?.leaders);
 const portraitHtml=(id,size='roster',source=false,personId=null,displayName=null)=>GamePortraits.html(personId||GamePortraits.personId(view.catalog,id),displayName??name(id),{size,source});
 const faction=id=>id==='neutral'?'无主':factionDisplayName(view.catalog.factions.find(f=>f.id===id))||'守备军';
 const capacity=()=>view.catalog.rules.city_officer_capacity;
-const marching=()=>new Set([...(view.game?.extension?.travel?.marches||[]).flatMap(r=>r.officers),...(view.catalog.logistics?.marching_officers||[]),...(view.catalog.transport_infrastructure?.marching_officers||[])]);
+const marching=()=>new Set([...(view.game?.extension?.travel?.marches||[]).flatMap(r=>r.officers),...(view.catalog.logistics?.marching_officers||[]),...(view.catalog.transport_infrastructure?.marching_officers||[]),...Object.values(view.game?.extension?.diplomacy?.envoys||{}).map(row=>row.envoy)]);
 const usesLogisticsV2=()=>view.game?.extension?.logistics_rules_version===2;
 const routeModes=()=>['fastest','land',...(view.catalog.river_routes?.length?['river']:[]),...(view.catalog.travel_hazards?['special','sea','explore']:[])];
 const routeModeSelect=(mode='fastest')=>`<div class="route-choice"><label class="field" id="route-field">行军路线<select id="route-mode" data-exploring="${mode==='explore'}"></select></label><p class="small" id="route-unavailable" hidden>没有已知的可用路线。</p><button type="button" id="route-explore" aria-pressed="false" hidden>探索未知航路</button></div>`;
@@ -2280,7 +2280,15 @@ function mapMarchRestriction(row){
  };
  return phrasing[row.reason]?`<li data-march-reason="${escapeHtml(row.reason)}">${mapMarchKey('restricted',row.segments)}${mapMarchMode(row)} · ${phrasing[row.reason]()}</li>`:'';
 }
+function citySortiesLeft(id){
+ const books=view.catalog.command_books;
+ return Math.max(0,(books?.city_departure_limit??9)-(books?.city_departures?.[id]??0));
+}
+function citySortieLimitText(){
+ return battleText('本城本旬的出陣名額已用完。','この都市は今旬の出陣枠を使い切りました。');
+}
 function mapDepartureBlock(city,id){
+ if(!citySortiesLeft(city.id))return citySortieLimitText();
  if(departureLimit(id)===0)return battleText('聯軍攻方名額已滿。','連合軍の攻撃側に空きがありません。');
  if(!hasCommandBook('depart'))return battleText('命令書不足，無法出征。','出陣に必要な命令書がありません。');
  const fighters=city.roster.officer_ids.filter(i=>!officerUnavailable(i,{troops:true}));
@@ -2448,12 +2456,13 @@ function departureBudget(city,destination,ids){
  return Math.min(Infinity,...routes.map(quote=>marchGrain(ids,quote)));
 }
 function departure(city,targetCity=null){
+ if(!citySortiesLeft(city.id))return notice(citySortieLimitText(),true);
  const targets=actionTargetCities('depart',city).filter(id=>!targetCity||id===targetCity).map(id=>view.game.cities[id]);
  if(!targets.length)return notice(view.catalog.travel_hazards?'没有可出征的陆路或沿海城池。':'没有相邻的敌方城池。');
  const draft={source:city.id,target:targets[0].id,officers:[],route_mode:'fastest'};
  const pick=()=>{
   const cap=view.catalog.rules.battle_officers_per_side;
-  openDialog('选择出征名单',`<label class="field" for="departure-target">目标城池<select id="departure-target">${targets.map(c=>`<option value="${c.id}" ${draft.target===c.id?'selected':''}>${escapeHtml(cityName(c.id))} · ${escapeHtml(faction(c.owner))}</option>`).join('')}</select></label><p>选择1—${cap}名武将，第一位为主将。</p><p id="departure-allied" class="small" role="status" hidden></p>${commandBookHint('depart')}<div class="selection-status"><p id="departure-count" role="status" aria-live="polite"></p><p class="small" id="departure-reason"></p></div><div class="officer-picker">${sortedOfficers(city.roster.officer_ids).map(i=>`<label><input type="checkbox" name="depart-officer" value="${i}" ${draft.officers.includes(i)?'checked':''} ${officerUnavailable(i,{troops:true})?'disabled':''}>${escapeHtml(officerChoiceText(i))}</label>`).join('')}</div>`, '<button data-cancel>取消出征</button><button id="review-departure" class="primary">下一步</button>');
+  openDialog('选择出征名单',`<label class="field" for="departure-target">目标城池<select id="departure-target">${targets.map(c=>`<option value="${c.id}" ${draft.target===c.id?'selected':''}>${escapeHtml(cityName(c.id))} · ${escapeHtml(faction(c.owner))}</option>`).join('')}</select></label><p>选择1—${cap}名武将，第一位为主将。</p><p id="departure-allied" class="small" role="status" hidden></p>${commandBookHint('depart')}<p class="small" data-city-sorties-left>${battleText(`本城本旬還可出陣 ${citySortiesLeft(city.id)} 隊。`,`この都市から今旬あと${citySortiesLeft(city.id)}部隊を出陣できます。`)}</p><div class="selection-status"><p id="departure-count" role="status" aria-live="polite"></p><p class="small" id="departure-reason"></p></div><div class="officer-picker">${sortedOfficers(city.roster.officer_ids).map(i=>`<label><input type="checkbox" name="depart-officer" value="${i}" ${draft.officers.includes(i)?'checked':''} ${officerUnavailable(i,{troops:true})?'disabled':''}>${escapeHtml(officerChoiceText(i))}</label>`).join('')}</div>`, '<button data-cancel>取消出征</button><button id="review-departure" class="primary">下一步</button>');
   const destination=$('#departure-target'),allied=$('#departure-allied');
   let limit=departureLimit(destination.value);
   const update=({ids,count,limit})=>{
@@ -2530,6 +2539,7 @@ function departure(city,targetCity=null){
   $('#back-to-pick').onclick=pick;
   $('#confirm-departure').disabled=$('#confirm-departure').disabled||!hasCommandBook('depart');
   $('#confirm-departure').onclick=async()=>{
+   if(!citySortiesLeft(city.id))return notice(citySortieLimitText(),true);
    if(!hasCommandBook('depart'))return notice(commandBookReason('depart'),true);
    if(!isDepartureTarget(view.game.cities[draft.target]))return rejectDepartureTarget();
    if(draft.officers.length>departureLimit(draft.target))return notice('联军攻方的可用名额已变化，请返回名单调整武将人数。',true);

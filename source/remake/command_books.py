@@ -3,6 +3,8 @@
 The original owned-city table comes from ROM bank25 $A0E4 (file0x320F4).
 The remake starts scaling at four cities and refreshes every ten days.
 """
+from collections import Counter
+
 from .errors import GameError
 
 VIEW_SCHEMA = LEGACY_SCHEMA = 'tk2-command-books-v1'
@@ -14,6 +16,7 @@ PREVIOUS_GROWTH_START = 28
 GROWTH_START = 4
 CAP_CITIES = 42
 MAXIMUM = 40
+CITY_DEPARTURES = 9
 COSTS = dict(recruit=1, recruit_officer=1, persuade_officer=1, staff_recruit=1,
              hire_staff=1, depart=1, transfer=1, dispatch_transport=1, diplomacy=1,
              search_treasure=1, reward_officer=1, sell_treasure=1,
@@ -84,6 +87,15 @@ def can_spend(state, owner, kind=1):
 def require(state, owner, kind=1):
     if not can_spend(state, owner, kind):
         raise GameError('本勢力命令書不足。')
+
+
+def _departures(state):
+    return (receipt['city'] for row in state.extension['command_books']['factions'].values()
+            for receipt in row['orders'] if receipt['kind'] == 'depart')
+
+
+def can_depart(state, city):
+    return sum(key == city for key in _departures(state)) < CITY_DEPARTURES
 
 
 def spend(state, city, kind):
@@ -158,7 +170,8 @@ def view(game, state):
                 factions[owner]['allocation_flow'] = active
     return dict(schema=VIEW_SCHEMA, turn=state.turn if state else None,
                 maximum=MAXIMUM, refresh_days=10, allocation_batch='confirm-v1',
-                costs=dict(COSTS), factions=factions)
+                costs=dict(COSTS), factions=factions, city_departure_limit=CITY_DEPARTURES,
+                city_departures=dict(Counter(_departures(state))) if state is not None else {})
 
 
 def validate(game, state):

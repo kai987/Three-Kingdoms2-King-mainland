@@ -15,6 +15,7 @@ SOUTH = 'historical_cao_southern_campaign'
 MARRIAGE = 'historical_sun_liu_marriage'
 TONGGUAN = 'historical_tongguan'
 YILING = 'historical_yiling'
+XIANG_BOUNDARY = 'historical_xiang_river_boundary'
 HEFEI = 'historical_hefei'
 HEFEI_DEFENSE = 'historical_hefei_defense'
 HANZHONG_PREPARATION = 'historical_hanzhong_preparation'
@@ -74,6 +75,9 @@ RULES = {
                (('hongnong', 'wei'), ('jingzhao', 'wei'), ('fengyi', 'ma_teng'),
                 ('fufeng', 'ma_teng'), ('jincheng', 'han_sui'))),
     YILING: ((221, 7), (222, 6), ('shu', 'wu'), YILING_FRONT),
+    XIANG_BOUNDARY: ((215, 8), (215, 10), ('shu', 'wu'),
+                     (('nanjun', 'shu'), ('lingling', 'shu'), ('wuling', 'shu'),
+                      ('jiangxia', 'wu'), ('changsha', 'wu'), ('guiyang', 'wu'))),
     HEFEI: ((215, 8), (215, 10), ('wu', 'wei'), (('hefei', 'wei'),)),
     HANZHONG_PREPARATION: ((217, 7), (217, 12), ('shu', 'wei'), HANZHONG_HOLDINGS),
     HANZHONG: ((218, 1), (219, 5), ('shu', 'wei'), HANZHONG_HOLDINGS),
@@ -127,6 +131,7 @@ EVENT_CITIES = {
     SOUTH: ('nanjun', 'jiangxia', 'wujun'),
     TONGGUAN: ('hongnong', 'fengyi', 'jingzhao', 'fufeng', 'jincheng'),
     YILING: ('badong', 'yidu', 'nanjun'),
+    XIANG_BOUNDARY: ('nanjun', 'changsha', 'lingling'),
     HEFEI: ('danyang', 'lujiang', 'hefei'),
     HEFEI_DEFENSE: ('hefei',),
     HANZHONG_PREPARATION: ('zitong', 'baxi', 'hanzhong'),
@@ -156,6 +161,7 @@ NOTES = {
     TONGGUAN: '曹操西征，马超、韩遂在关中联合抗曹。',
     YILING: '刘备准备东征，战事由实际行军和交战决定。',
     ALLIANCE_ENDED: '荆州局势生变，孙刘同盟解除。',
+    XIANG_BOUNDARY: '孫劉以湘水為界，重修盟好。既有荊州城池歸屬獲雙方確認。',
     HEFEI: '孙权准备进兵合淝，诸军筹粮待发。',
     HEFEI_DEFENSE: '吴军抵达合肥，张辽随守军迎战。',
     HANZHONG_PREPARATION: '法正向刘备献策，蜀军筹备争夺汉中。',
@@ -485,10 +491,11 @@ def process(game, state):
     if (state.phase not in ('city', 'arrivals') or not FIRST_EVENT_YEAR <= state.year <= LAST_EVENT_YEAR
             or not _historical(game.catalog)):
         return
+    from . import diplomacy
     now = _date(state)
     receipts = state.extension.get(RECEIPTS, {})
     runan_campaign.process(game, state, receipts)
-    if (game.catalog.data['id'] == JINGZHOU_OPENING and (219, 7) <= now < JINGZHOU_RUPTURE
+    if (not diplomacy.modern(state) and game.catalog.data['id'] == JINGZHOU_OPENING and (219, 7) <= now < JINGZHOU_RUPTURE
             and ALLIANCE_CONTINUING not in receipts and _has_leaders(state, SUN_LIU)
             and _jingzhou_front(game, state)):
         # This opening inherits the existing pact rather than reenacting 208.
@@ -504,6 +511,8 @@ def process(game, state):
             continue
         if kind == SOUTH and ALLIANCE not in receipts:
             continue
+        if kind == XIANG_BOUNDARY and (not diplomacy.modern(state) or state.turn == 1):
+            continue
         if any(city not in state.cities for city in EVENT_CITIES.get(kind, ())):
             continue
         if (not _holds(state, holdings) or not _has_leaders(state, factions, kind)
@@ -514,6 +523,8 @@ def process(game, state):
             continue
         if kind in FRONTIER_SORTIES and not _frontier_ready(game, state, kind):
             continue
+        if kind == XIANG_BOUNDARY:
+            diplomacy.reconcile_treaty(state, *SUN_LIU, duration=36)
         if kind == YILING and _alliance_active(state):
             _record(game, state, receipts, ALLIANCE_ENDED, ('badong', 'yidu'))
         cities = _marriage_transfer(game, state) if kind == MARRIAGE else EVENT_CITIES[kind]

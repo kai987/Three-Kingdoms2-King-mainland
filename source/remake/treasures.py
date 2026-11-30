@@ -570,7 +570,8 @@ def validate(game, state):
         for convoy in state.extension.get('logistics', {}).get('convoys', [])]
     if any(not _int(amount, 0, 99) for amount in cargo_amounts):
         raise ValueError('Treasury convoy assets')
-    cargo = sum(cargo_amounts)
+    from .diplomacy_envoys import treasure_cargo
+    cargo = sum(cargo_amounts) + treasure_cargo(state)
     present = sum(row['treasure'] for row in pool['cities'].values()) + cargo
     if present + ledger['spent'] + ledger['sold'] + ledger['lost'] != ledger['initial'] + ledger['found']:
         raise ValueError('Treasure conservation')

@@ -172,6 +172,17 @@ async function tacticalSettle(page,{returnToMacro=false}={}){
   throw Error('Enemy contact did not return to the tactical map within its AP bound');
  }
 }
+async function withdrawTacticalPhase(page,battle){
+ const {reinforcements,placement,siege,duel}=battle.extended;
+ if(placement&&placement.confirmed<placement.order.length)await tacticalControl(page,'battle-place-confirm');
+ else if(siege)await tacticalControl(page,duel?'duel-withdraw':'siege-withdraw');
+ else if(reinforcements?.supporting)await tacticalControl(page,'battle-decline-support');
+ else{
+  await tacticalControl(page,'retreat');
+  await page.locator('#confirm-retreat').click();
+ }
+ await tacticalSettle(page);
+}
 async function tacticalSoldierRound(page){
  const before=await tacticalSave(page),battle=before.state.battle;
  const revision=await page.evaluate(()=>view.revision);
@@ -596,6 +607,10 @@ test('faction resources show current allies and large factions receive 40 comman
  await expect(diplomacy.locator('[data-command-books]')).toHaveAttribute('data-command-books-remaining','40');
  await diplomacy.locator('#diplomacy-target').selectOption('wu');
  await diplomacy.locator('#diplomacy-action').selectOption('alliance');
+ await expect(diplomacy.locator('[data-diplomacy-stage]')).toHaveAttribute('data-diplomacy-stage','hateful');
+ await expect(page.locator('#diplomacy-submit')).toBeDisabled();
+ await diplomacy.locator('#diplomacy-target').selectOption('ma_teng');
+ await expect(diplomacy.locator('[data-diplomacy-stage]')).toContainText('普通');
  await diplomacy.locator('#diplomacy-duration').fill('3');
  await page.locator('#diplomacy-submit').click();
  await expect(diplomacy.locator('[data-command-books]')).toHaveAttribute('data-command-books-remaining','39');
@@ -605,8 +620,27 @@ test('faction resources show current allies and large factions receive 40 comman
  await tacticalDismiss(page);
 
  if(await ledger.getAttribute('open')===null)await ledger.locator('summary').click();
- await expect(allies('wei')).toHaveText('孫權');
- await expect(allies('wu')).toHaveText('劉備、曹操');
+ await expect(allies('wei')).toHaveText('馬超');
+ await expect(allies('wu')).toHaveText('劉備');
+
+ await page.locator('#utility-menu summary').click();
+ await page.locator('#faction-diplomacy').click();
+ await diplomacy.locator('#diplomacy-target').selectOption('ma_teng');
+ await expect(diplomacy.locator('[data-goodwill-journey]')).toContainText(/預計 [1-9]\d* 日抵達/);
+ const envoys=[];
+ for(let dispatched=0;dispatched<2;dispatched++){
+  envoys.push(await diplomacy.locator('#diplomacy-envoy').inputValue());
+  await diplomacy.locator('#diplomacy-amount').fill('100');
+  await page.locator('#diplomacy-submit').click();
+  await waitIdle(page);
+  await expect(diplomacy.locator('[data-diplomacy-envoys] li')).toHaveCount(dispatched+1);
+  await expect(diplomacy.locator(`#diplomacy-envoy option[value="${envoys.at(-1)}"]`)).toHaveCount(0);
+ }
+ const pending=(await tacticalSave(page)).state.extension.diplomacy;
+ expect(new Set(envoys).size).toBe(2);
+ expect(pending.relations['ma_teng|wei']).toBeUndefined();
+ expect(Object.values(pending.envoys).map(row=>row.target)).toEqual(['ma_teng','ma_teng']);
+ await closeDialog(page);
  expect(errors.get(page)).toEqual([]);
 });
 
@@ -790,7 +824,8 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  const headers=ledger.getByRole('columnheader');
  await expect(headers).toHaveText(['勢力','都市','本據','同盟','現役','兵士','預備兵','金','糧'],{useInnerText:true});
  const han=ledger.locator('tr[data-faction-resources="han"]');
- await expect(han.locator('[data-faction-allies]')).toHaveText('—');
+ await expect(han.locator('[data-faction-allies]')).toHaveText('丁原、董卓、公孫瓚、劉焉、馬騰、士燮、孫堅');
+ await expect(ledger.locator('[data-faction-allies="yellow_turban"]')).toHaveText('—');
  await expect(han.locator('[data-faction-officers]')).toHaveText('49');
  await expect(han.locator('th + td')).toHaveAttribute('data-faction-cities','han');
  await expect(han.locator('[data-faction-troops]')).toHaveText(/^124,?000$/);
@@ -3373,11 +3408,11 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?106:updates.length);
+ expect(result).toHaveLength(fullInventory?107:updates.length);
  if(fullInventory){
   const scenes=['city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',
-   'historical-runan-cao-expedition','historical-runan-liu-biao-refuge'];
+   'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
   expect(result.map(([path])=>path)).toEqual(expect.arrayContaining(scenes.map(name=>'assets/event-scenes/'+name+'.webp')));
  }
  for(const [path,width,height]of result)expect(width>height&&height>0,path).toBe(true);
@@ -3538,7 +3573,6 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
 test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a save',async({page},testInfo)=>{
  await opening(page);
  await page.locator('#scenario').selectOption('mainland207-09');
- // Keep the test focused on the three story actions through a quiet opening.
  await page.locator('#difficulty').selectOption('easy');
  await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();
@@ -3569,11 +3603,19 @@ test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a sa
  };
  const finishPeriod=async(turn)=>{
   const controls={city:'end-turn',ai:'run-ai',arrivals:'process-arrivals'};
-  for(let step=0;step<4;step++){
+  let strategySteps=0;
+  for(let step=0;step<16;step++){
    const {state}=await tacticalSave(page);
    if(state.phase==='city'&&state.turn===turn)return;
-   expect(controls[state.phase],`Cannot advance this test from phase ${state.phase}`).toBeTruthy();
-   await tacticalControl(page,controls[state.phase]);
+   if(state.phase==='battle'){
+    expect(state.battle.extended.reinforcements?.supporting,'Only optional allied battles should interrupt the visits').toBeTruthy();
+    await tacticalControl(page,'battle-decline-support');
+   }else{
+    if(strategySteps===4)break;
+    expect(controls[state.phase],'Cannot advance this test from phase '+state.phase).toBeTruthy();
+    await tacticalControl(page,controls[state.phase]);
+    strategySteps++;
+   }
    await waitIdle(page);
    await tacticalDismiss(page);
   }
@@ -3610,6 +3652,36 @@ test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a sa
  expect(await liveProgress([startTurn])).toEqual(expandedDownload(raw));
  await showVisit(1);
  await expect(visit).toBeDisabled();
+
+ // Restore the next two turns' controlled diplomatic precondition. The live
+ // 207 opening is hostile; the visit assertions use this truce branch.
+ const restoredStory=await tacticalSave(page);
+ expect(restoredStory.state.extension.diplomacy.relations['shu|wei']).toBe(0);
+ const truceSave=execFileSync(process.env.PYTHON||'python3',['-B','-c',`
+import json, sys
+sys.path.insert(0, 'source')
+from remake import diplomacy
+from remake.campaign import Campaign, Catalog
+game = Campaign(Catalog('game/data/campaigns/207-09.json'))
+game.load_save(json.load(sys.stdin), 0)
+diplomacy._change_relation(game.state, 'shu', 'wei', 50)
+game.validate(game.state)
+print(json.dumps(game.export_save(compact=True), ensure_ascii=False))
+`],{input:JSON.stringify(restoredStory)});
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'three-visits-truce.json',mimeType:'application/json',buffer:truceSave});
+ await waitIdle(page);
+ await page.locator('#utility-menu summary').click();
+ await page.locator('#faction-diplomacy').click();
+ const diplomacy=page.locator('#dialog [data-diplomacy-dialog]');
+ await diplomacy.locator('#diplomacy-target').selectOption('wei');
+ await diplomacy.locator('#diplomacy-action').selectOption('alliance');
+ await diplomacy.locator('#diplomacy-duration').fill('3');
+ await page.locator('#diplomacy-submit').click();
+ await waitIdle(page);
+ expect((await tacticalSave(page)).state.extension.diplomacy.treaties['shu|wei']).toBe(startTurn+3);
+ await closeDialog(page);
+ await tacticalDismiss(page);
 
  await finishPeriod(startTurn+1);
  await showVisit(1);
@@ -3844,12 +3916,19 @@ print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
  await historyScreenshot(page,testInfo,'road-relief-dispatched');
  await activate(page.locator('#dialog [data-cancel]'));
  await tacticalDismiss(page);
- for(let step=0;step<12;step++){
-  const state=await tacticalSave(page);
-  if(state.state.extension.route_safety.history.some(task=>task.id===duty.id))break;
-  const next={city:'end-turn',ai:'run-ai',arrivals:'process-arrivals'}[state.state.phase];
-  expect(next).toBeTruthy();
-  await activate(page.locator('#'+next));await waitIdle(page);await tacticalDismiss(page);
+ const controls={city:'end-turn',ai:'run-ai',arrivals:'process-arrivals',result:'settle'};
+ let strategySteps=0;
+ for(let step=0;step<72&&strategySteps<12;step++){
+  const {state}=await tacticalSave(page);
+  if(state.extension.route_safety.history.some(task=>task.id===duty.id))break;
+  if(state.phase==='battle'){
+   await withdrawTacticalPhase(page,state.battle);
+  }else{
+   expect(controls[state.phase], 'Unexpected campaign phase ' + state.phase).toBeTruthy();
+   await tacticalControl(page,controls[state.phase]);
+   if(state.phase!=='result')strategySteps++;
+   await waitIdle(page);await tacticalDismiss(page);
+  }
  }
  await activate(entry);
  await expect(panel.locator('[data-road-received]')).toHaveText(/^[1-9]\d*$/);

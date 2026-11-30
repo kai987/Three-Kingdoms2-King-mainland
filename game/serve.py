@@ -44,7 +44,7 @@ EVENT_SCENE_IDS = ('ai-campaign', 'battle-result', 'battle-started', 'battle-sup
                    'historical-runan-uprising', 'historical-sun-jian-jingzhou',
                    'historical-sun-liu-alliance', 'historical-sun-liu-alliance-ended',
                    'historical-tongguan', 'historical-wei-invades-shu',
-                   'historical-welcome-han-emperor', 'historical-wuhuan-expedition', 'historical-wuzhang', 'historical-xiangfan',
+                   'historical-welcome-han-emperor', 'historical-wuhuan-expedition', 'historical-wuzhang', 'historical-xiang-river-boundary', 'historical-xiangfan',
                    'historical-xiapi-expedition', 'historical-yanzhou-counteroffensive',
                    'historical-yiling', 'historical-yizhou-campaign', 'historical-youzhou-pacification',
                    'longzhong-first', 'longzhong-road', 'longzhong-second', 'longzhong-study', 'luzon-construction', 'luzon-survey',

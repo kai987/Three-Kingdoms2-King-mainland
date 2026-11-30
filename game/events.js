@@ -196,6 +196,7 @@
   historical_tongguan:['潼關開戰','潼関の戦いの開幕'],
   historical_sun_liu_alliance_ended:['孫劉盟約解除','孫権・劉備の同盟解消'],
   historical_yiling:['夷陵開戰','夷陵の戦いの開幕'],
+  historical_xiang_river_boundary:['湘水劃界','湘水の盟約'],
   historical_hefei:['孫權北攻合淝','孫権の合肥進攻'],
   historical_hefei_defense:['張遼迎戰合淝','張遼、合肥で迎撃'],
   historical_hanzhong_preparation:['劉備籌備漢中戰事','劉備、漢中攻略を準備'],
@@ -282,7 +283,7 @@
   historical_guandu:[2],historical_sun_liu_alliance:[2],historical_cao_southern_campaign:[3],
   historical_sun_liu_marriage:[2,3,2],
   historical_tongguan:[3,3],historical_sun_liu_alliance_ended:[2,2],historical_yiling:[2,2],
-  historical_hefei:[2,3,3],historical_hefei_defense:[2,2,1],
+  historical_xiang_river_boundary:[2,2,3],historical_hefei:[2,3,3],historical_hefei_defense:[2,2,1],
   historical_hanzhong_preparation:[2,3,3],historical_hanzhong:[2,2,3],historical_dingjun:[2,2,1],
   historical_nanzhong:[2,2,3],historical_liaodong:[2,3,2],
   ...Object.fromEntries(Object.entries(CHAPTER_TEXT).map(([kind,chapter])=>[kind,chapter.counts]))
@@ -340,7 +341,7 @@
    ['goodwill','alliance','return_captives','request_attack','request_grain','surrender'].includes(d.action)&&
    (!aid||Number.isSafeInteger(d.grain)&&d.grain>0&&Number.isSafeInteger(d.request_number)&&d.request_number>0&&
     ['accepted','insufficient_surplus','relations'].includes(d.aid_reason)&&d.success===(d.aid_reason==='accepted'))&&
-   typeof d.success==='boolean'&&Number.isInteger(d.score)&&d.score>=0&&d.score<=100&&
+   typeof d.success==='boolean'&&Number.isInteger(d.score)&&d.score>=0&&d.score<=200&&
    Number.isInteger(d.duration)&&(d.action==='alliance'?d.duration>=1&&d.duration<=72:d.duration===0)&&
    row.city_ids?.length===(d.action==='request_attack'?2:1)&&row.person_ids?.length===(d.action==='return_captives'?2:1);
  }
@@ -665,16 +666,25 @@
     case 'historical_longzhong':return text(`劉備第三次到隆中，終於見到諸葛亮。兩人議定方略，諸葛亮應邀出仕，已列入${n.cities[0]}的武將名冊。`,`三度目の訪問で、劉備はついに諸葛亮と会った。方略を語り合った後、諸葛亮は招きに応じて仕官し、${n.cities[0]}の武将名簿に加わった。`);
     case 'diplomacy_result':{
      const envoy=n.people[0],prisoner=n.people[1],targetCity=n.cities[1],sender=n.factions[0];
-     if(d.action==='goodwill')return text(`${envoy}向${f}送上禮物，外交感情升至${d.score}。`,`${envoy}が${f}に贈り物を届け、外交感情が${d.score}に上がりました。`);
+     const current=view?.catalog?.diplomacy?.version===2;
+     const relation=current?'':text(`外交感情為${d.score}。`,`外交感情は${d.score}です。`);
+     if(d.action==='goodwill'){
+      if(!d.success)return text(`${envoy}的親善任務未能成功，禮品交還本方。`,`${envoy}の親善は成立せず、贈り物は自勢力へ返却されます。`);
+      return text(`${envoy}向${f}送上禮物，改善了雙方關係。`,`${envoy}が${f}に贈り物を届け、両勢力の関係が改善しました。`)+relation;
+     }
      if(d.action==='alliance')return text(`${envoy}與${f}締結${d.duration}旬同盟。同盟期間互不出征，可通過盟友領地調動。`,`${envoy}が${f}と${d.duration}旬の同盟を締結しました。同盟中は互いに攻撃せず、同盟領を経由して移動できます。`);
-     if(d.action==='request_attack')return text(`${sender}請${f}優先評估向${targetCity}出征。須備足兵力與兵糧才會發兵。`,`${sender}は${f}に${targetCity}への出陣を要請しました。兵力と兵糧がそろえば出陣します。`);
+     if(d.action==='request_attack')return d.success
+      ?text(`${f}接受${sender}的請求，將優先評估向${targetCity}出征。`,`${f}は${sender}の要請を受け、${targetCity}への出陣を優先して検討します。`)
+      :text(`${f}眼下無法攻打${targetCity}，拒絕了${sender}的請求。`,`${f}は現在${targetCity}を攻められず、${sender}の要請を断りました。`);
      if(d.action==='request_grain'){
-      if(d.success)return text(`${f}向${n.cities[0]}撥出兩個月用糧（${d.grain}），外交感情為${d.score}。`,`${f}が${n.cities[0]}に2か月分の食糧（${d.grain}）を送り、外交感情は${d.score}になりました。`);
+      if(d.success)return text(`${f}向${n.cities[0]}撥出兩個月用糧（${d.grain}）。`,`${f}が${n.cities[0]}に2か月分の食糧（${d.grain}）を送りました。`)+relation;
       const reason=d.aid_reason==='insufficient_surplus'?text('餘糧不足','余剰食糧が不足しているため'):text('外交關係低於友好','外交関係が友好未満のため');
-      return text(`${f}因${reason}，拒絕援助${n.cities[0]}。外交感情為${d.score}。`,`${f}は${reason}、${n.cities[0]}への援助を断りました。外交感情は${d.score}です。`);
+      return text(`${f}因${reason}，拒絕援助${n.cities[0]}。`,`${f}は${reason}、${n.cities[0]}への援助を断りました。`)+relation;
      }
      if(d.action==='return_captives')return d.success?text(`${f}已將${prisoner}交還${sender}。`,`${f}は${prisoner}を${sender}に返還しました。`):text(`${f}拒絕向${sender}交還${prisoner}。`,`${f}は${sender}への${prisoner}の返還を拒みました。`);
-     return text(`${f}接受${sender}的勸降，其城池、庫存及在籍武將轉歸${sender}。`,`${f}は${sender}の降伏勧告を受け入れ、所属都市・備蓄・在籍武将が${sender}に加わりました。`);
+     return d.success
+      ?text(`${f}接受${sender}的勸降，其城池、庫存及在籍武將轉歸${sender}。`,`${f}は${sender}の降伏勧告を受け入れ、所属都市・備蓄・在籍武将が${sender}に加わりました。`)
+      :text(`${f}拒絕了${sender}的勸降。`,`${f}は${sender}の降伏勧告を拒否しました。`);
     }
     case 'city_developed':{
      const development={land:text('土地開墾','土地の開墾'),industry:text('產業發展','産業の開発'),population:text('城町人口開發','町の人口開発')}[d.development];
@@ -745,6 +755,7 @@
     case 'historical_tongguan':return text('曹操與馬超、韓遂在潼關一帶開戰。馬超與韓遂各自領軍，至211年9月底互不攻城。由電腦操控的勢力會優先評估這條戰線，玩家自行下達出征命令。各軍依兵力、兵糧與實際路線行軍，勝負由交戰結果決定。','曹操と馬超・韓遂の間で潼関の戦いが始まりました。馬超と韓遂はそれぞれ軍を指揮し、211年9月末まで互いの都市を攻めません。AIはこの戦線での出陣を優先して検討し、プレイヤーは自分で出陣を命じます。各軍は兵力・兵糧と実際の経路に従って進み、勝敗は交戦の結果で決まります。');
     case 'historical_sun_liu_alliance_ended':return text('荊州局勢生變，孫權與劉備解除盟約。雙方可再次對彼此下達軍事命令，既有城池歸屬與部隊兵力依當前戰局保留。','荊州の情勢が変わり、孫権と劉備の同盟が解消されました。双方は互いに軍事行動を取れるようになります。都市の支配と各部隊の兵力は、現在の戦況を引き継ぎます。');
     case 'historical_yiling':return text('劉備與孫權因荊州之爭在夷陵一帶開戰。劉備由電腦操控時，會優先評估向孫權出征。玩家自行決定是否發兵。各軍備糧後沿實際路線前進，戰果由交戰結果決定。','荊州をめぐる対立から、劉備と孫権の間で夷陵の戦いが始まりました。AIが劉備軍を操作する場合は、孫権軍への出陣を優先して検討します。プレイヤーは派兵するかどうかを決めます。部隊は兵糧を携えて実際の経路を進み、戦果は交戦の結果で決まります。');
+    case 'historical_xiang_river_boundary':return text('劉備與孫權以湘水劃分荊州，重修盟好。雙方確認現有城池歸屬，恢復同盟。','劉備と孫権は湘水を境に荊州を分け、盟約を結び直しました。双方は現在の都市支配を認め、同盟を回復します。');
     case 'historical_hefei':return text(
      '孫權準備北攻合淝。孫權軍的電腦將優先考慮攻向合肥，玩家自行下令。部隊須備糧並走完實際路線。',
      '孫権が合肥への進攻を準備します。孫権軍のAIは合肥への進攻を優先し、プレイヤーは自分で出陣を命じます。部隊は兵糧を携えて実際の経路を進みます。');

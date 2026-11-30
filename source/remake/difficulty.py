@@ -26,6 +26,7 @@ def get_settings(state):
 
 
 def attack_budget(catalog, state):
+    """Difficulty ceiling, also the former campaign-wide allowance."""
     base = catalog.data['rules']['ai_max_attacks_per_turn']
     if not base:
         return 0
@@ -33,6 +34,10 @@ def attack_budget(catalog, state):
     get_settings(state)
     return min(12, max(1, base // 3) if difficulty == 'easy'
                else base * 2 if difficulty == 'hard' else base)
+
+
+def faction_attack_budget(ceiling, city_count):
+    return min(ceiling, (city_count + 1) // 2)
 
 
 def catalog_choices():
