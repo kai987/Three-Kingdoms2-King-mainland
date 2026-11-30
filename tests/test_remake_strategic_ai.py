@@ -134,7 +134,9 @@ class StrategicAITests(unittest.TestCase):
                 if variation == 'one_grain_short':
                     state.cities['nanyang'].grain -= 1
                 if variation == 'allied':
+                    diplomacy._pool(state)['version'] = diplomacy.CURRENT
                     diplomacy.reconcile_treaty(state, 'wei', 'shu', duration=5)
+                    self.assertEqual(diplomacy.relation(state, 'wei', 'shu'), diplomacy.NORMAL)
                 game = self.resume(game)
                 with patch.object(military_budget, 'stocked_for_turns', wraps=military_budget.stocked_for_turns) as stock:
                     self.ai_turn(game)
@@ -147,6 +149,22 @@ class StrategicAITests(unittest.TestCase):
                     self.assertEqual(sum(row['action'] == 'attack' for row in game.state.extension['ai_reports']), 1)
                 else:
                     self.assertEqual(attacks, [])
+
+    def test_leading_faction_targets_normal_or_worse_relations(self):
+        for modern, friendly in ((False, 65), (True, 70)):
+            for score in (0, friendly - 1, friendly, 100):
+                with self.subTest(modern=modern, score=score):
+                    game = self.new(troops=2000, second=100, budget=1)
+                    pool = diplomacy._pool(game.state)
+                    if modern:
+                        pool['version'] = diplomacy.CURRENT
+                    pool['relations']['shu|wei'] = score
+                    self.assertEqual(StrategicAI(game, game.state).objective('wei')[1], [])
+                    game = self.resume(game)
+                    self.ai_turn(game)
+                    attacks = [row['target'] for row in game.state.extension['travel']['marches']
+                               if row['kind'] == 'attack']
+                    self.assertEqual(attacks, ['xiangyang'] if score < friendly else [])
 
     def test_city_and_soldier_leaders_each_launch_in_the_same_observer_turn(self):
         data = deepcopy(strategic_catalog(troops=2800, second=100, budget=1, flank=True).data)

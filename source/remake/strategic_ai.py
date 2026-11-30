@@ -38,6 +38,12 @@ def leading_faction_cities(state):
             and (len(holdings) == most_cities or most_troops > 0 and troops[owner] == most_troops)}
 
 
+def leading_attack_allowed(state, owner, opponent):
+    return (opponent not in (owner, 'neutral')
+            and diplomacy.relation(state, owner, opponent) < diplomacy.friendly(state)
+            and not historical_campaigns.allied(state, owner, opponent))
+
+
 class StrategicAI:
     def __init__(self, campaign, state):
         self.game, self.state = campaign, state
@@ -809,8 +815,10 @@ class StrategicAI:
         if (self.attack_slots(owner) <= 0 or not command_books.can_spend(self.state, owner, 'depart')
                 or not military_budget.stocked_for_turns(self.game, self.state, cities, LEADING_FACTION_SUPPLY_TURNS)):
             return False
-        approaches = {target: sources for target, sources in self.attack_approaches(owner, sources=cities).items()
-                      if self.state.cities[target].owner != 'neutral'}
+        fronts = self.attack_approaches(owner, sources=cities)
+        opponents = {self.state.cities[key].owner for key in fronts}
+        rivals = {opponent for opponent in opponents if leading_attack_allowed(self.state, owner, opponent)}
+        approaches = {key: sources for key, sources in fronts.items() if self.state.cities[key].owner in rivals}
         if not approaches:
             return False
         plan = self.plan(owner)
@@ -1128,13 +1136,12 @@ def run(campaign, state, payload):
     leading = leading_faction_cities(state) if ai.budget else {}
     if leading:
         # Dated expeditions and resumed AI queues already have real dispatches
-        # in this turn. A march toward a neutral city does not satisfy this rule.
+        # in this turn. Count them if they were sent against an eligible rival.
         for row in x['travel']['marches']:
             mission = row['mission']
             if row['owner'] in leading and mission['kind'] == 'attack' and mission['departure_turn'] == state.turn:
                 target = state.cities.get(mission['target'])
-                if target and target.owner not in (row['owner'], 'neutral') and not historical_campaigns.allied(
-                        state, row['owner'], target.owner):
+                if target and leading_attack_allowed(state, row['owner'], target.owner):
                     leading.pop(row['owner'])
     has_domestic = 'domestic' in x
     escort_checked = set()
