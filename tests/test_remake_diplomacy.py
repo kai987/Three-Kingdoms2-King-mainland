@@ -519,12 +519,12 @@ class ObserverDiplomacyTests(unittest.TestCase):
         execute = diplomacy.execute
         rejected = []
 
-        def check_rejection(campaign, candidate, payload, owner):
+        def check_rejection(campaign, candidate, payload, owner, *, qualified_attack=False):
             if payload['action'] != 'surrender' or owner != 'shu':
-                return execute(campaign, candidate, payload, owner)
+                return execute(campaign, candidate, payload, owner, qualified_attack=qualified_attack)
             before = campaign.to_dict(candidate)
             try:
-                return execute(campaign, candidate, payload, owner)
+                return execute(campaign, candidate, payload, owner, qualified_attack=qualified_attack)
             except GameError as error:
                 self.assertIn('沒有空間收回隨軍糧', str(error))
                 self.assertEqual(campaign.to_dict(candidate), before)
