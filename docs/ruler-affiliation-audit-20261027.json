@@ -4,7 +4,7 @@
   "base_commit": "69a6e8f01239159b91e150637f888278af3b7a88",
   "review_sha256": "fb38ef837fad2783b70ac326f3496bfb45f322b274a8d062c7f5bc0aa65efdba",
   "presentation_sha256": "242e4349f6952057d242219a48b3b0447266c30194e8043c3b28c24223c5b6ca",
-  "locale_sha256": "f47050b6fffb118a3d990c9d17310ec6e98c6c77c062c98760f5698977695024",
+  "locale_sha256": "daeba03872ec5c8b2d4bdf6198f468ce3345c117bc165425d690cdb1abab12b7",
   "japanese_sha256": "842f6dd50f9bbb3d5bf5703ab24e0e86cd6aa4a1074415f52a51ff87c7032104",
   "baseline_serving_non_ruler_reviews": 283,
   "pool": [
