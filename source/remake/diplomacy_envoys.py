@@ -6,7 +6,7 @@ from math import ceil
 
 from . import diplomacy, route_hazards, treasures
 from .errors import GameError
-from .officers import deserialize_officer_ref, integer
+from .officers import deserialize_officer_ref, integer, ref_sort_key
 
 MISSIONS = 'envoys'
 REFUNDS = 'envoy_refunds'
@@ -191,7 +191,7 @@ def settle(game, state, *, advance=False):
     jobs = _missions(state)
     if advance:
         refunds = diplomacy._section(state, REFUNDS)
-        for key, row in list(refunds.items()):
+        for key, row in sorted(refunds.items()):
             amount = _refund(state, row)
             if amount:
                 row['amount'] = amount
@@ -199,7 +199,11 @@ def settle(game, state, *, advance=False):
                 del refunds[key]
     if not jobs:
         return
-    departures = tuple(jobs.items())
+    # Ordinary JSON saves can reorder the keys. Arrival order can change a
+    # later envoy's gift terms, so use the itinerary and officer identity.
+    departures = sorted(jobs.items(), key=lambda item: (
+        item[1]['leg_turn'] * 10 + item[1]['days'], item[1]['departure_turn'],
+        ref_sort_key(item[1]['envoy'])))
     owners = {city.owner for city in state.cities.values()}
     residences = travelling = incoming = None
     for key, row in departures:

@@ -661,6 +661,29 @@ class CurrentDiplomacyTests(unittest.TestCase):
         self.assertFalse(diplomacy_envoys.busy(game.state))
         game.validate(game.state)
 
+    def test_simultaneous_envoys_resolve_in_the_same_order_after_json_round_trip(self):
+        game = self.start()
+        diplomacy._change_relation(game.state, 'shu', 'wei', -21)
+        city = game.state.cities['xiangyang']
+        envoys = sorted(city.roster.officer_ids[:2], reverse=True)
+        for envoy in envoys:
+            game.command('diplomacy', dict(action='goodwill', city=city.id, target='wei',
+                         envoy=envoy, resource='gold', amount=200), game.revision)
+        arrival, = {row['arrival_turn'] for row in game.state.extension['diplomacy']['envoys'].values()}
+        restored = Campaign(game.catalog)
+        restored.load_save(json.loads(json.dumps(game.export_save(), sort_keys=True)), 0)
+
+        def settle(campaign):
+            while campaign.state.turn < arrival:
+                campaign._complete_turn(campaign.state)
+            return [row for row in campaign.state.extension['events']['items']
+                    if row['kind'] == 'diplomacy_result']
+
+        results = settle(game)
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results, settle(restored))
+        self.assertEqual(game.state.rng, restored.state.rng)
+
     def test_battle_result_overrides_a_high_diplomacy_score(self):
         game = self.start()
         state = game.state
