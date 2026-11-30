@@ -1,0 +1,7 @@
+test_replayed_mirror_must_exist_and_match_arm_command_order_state_and_rng (test_v3072_attribution.DomesticTransferEvidenceTests.test_replayed_mirror_must_exist_and_match_arm_command_order_state_and_rng) ... ok
+test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry (test_v3072_attribution.DomesticTransferEvidenceTests.test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK

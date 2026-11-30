@@ -1,0 +1,31 @@
+{
+  "producer_job": 142204405265,
+  "run": 46519554245,
+  "head": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+  "native_artifact": {
+    "name": "native-reference-22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+    "id": 15426462381,
+    "archive_digest": "sha256:612ee6bff14dd3ce06e558b12420e563affc55efcfaf3fd8d0283c3d61d08943",
+    "remote_archive_bytes": 803167
+  },
+  "tar": {
+    "bytes": 1710080,
+    "sha256": "3318b1b2953e001514da478ded5fcaba64053eb9e1f8c46575bde6a7a8ddc482"
+  },
+  "tar_members": {
+    "march-core/march-core-json": {
+      "mode": "0o755",
+      "bytes": 840432,
+      "sha256": "7c60cecd36f8b7301465262abb07219d18ec838ed8082a34053b6690d48305e9"
+    },
+    "march-core/libmarch_core.so": {
+      "mode": "0o755",
+      "bytes": 864560,
+      "sha256": "0a0f83227480a122b9ae810acbc4985f270f4d80a82fb50ce80eb1eea38c2e40"
+    }
+  },
+  "build_log": {
+    "bytes": 40497,
+    "sha256": "7f0658ebf1e947b7203c91160ec6ee4db7a0f6ff962eb30c5f085d7ca2dd81c3"
+  }
+}

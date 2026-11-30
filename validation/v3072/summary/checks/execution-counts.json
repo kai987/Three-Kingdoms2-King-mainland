@@ -1,0 +1,27 @@
+{
+  "invocation": 2,
+  "attempt": 2,
+  "entered": 8,
+  "committed": 8,
+  "sealed": 8,
+  "completed": 2,
+  "by_arm": {
+    "P": {
+      "invocation": 1,
+      "attempt": 1,
+      "entered": 4,
+      "committed": 4,
+      "sealed": 4,
+      "completed": 1
+    },
+    "D": {
+      "invocation": 1,
+      "attempt": 1,
+      "entered": 4,
+      "committed": 4,
+      "sealed": 4,
+      "completed": 1
+    }
+  },
+  "executed_files_verified_against_producer": 143
+}

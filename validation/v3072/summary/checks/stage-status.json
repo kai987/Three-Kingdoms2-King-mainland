@@ -1,0 +1,124 @@
+{
+  "schema": "tk2-v3072-domestic-transfer-acceptance-v1",
+  "production_source": "passed",
+  "observer_coverage_and_transparency": "passed",
+  "historical_actuals_and_equivalence": "passed",
+  "historical_execution": {
+    "entered": 8,
+    "committed": 8,
+    "sealed": 8,
+    "failed": 0,
+    "rolled_back": 0,
+    "retried": 0,
+    "captured_executed_files": 143
+  },
+  "preflight_local": {
+    "runners": 8,
+    "entered": 6,
+    "committed": 4,
+    "observer_uninstalled": 6,
+    "rolled_back": 2,
+    "service_calls": 11,
+    "expected_service_errors": 1
+  },
+  "domestic_entry_preview_and_transfer": "closed",
+  "regional_procurement_selected_path_and_candidates": "closed",
+  "earlier_economy_rng_policy": "partial",
+  "inherited_reference_reconciliation": "passed",
+  "inherited_n2_groups": {
+    "count": 47,
+    "deltas": {
+      "D_only": 1636,
+      "P_only": -557,
+      "comparison_reference_only": 0,
+      "matched": -133
+    }
+  },
+  "prior_effect": {
+    "D/P": {
+      "status": "rejected",
+      "regressions": 2
+    },
+    "D/B": {
+      "status": "rejected",
+      "regressions": 4
+    }
+  },
+  "default_rules": {
+    "306": "off",
+    "3062": "off",
+    "307": "off"
+  },
+  "historical_wait_completions": 0,
+  "new_stationary_receipt_count": 4,
+  "original_requests_failed": 4,
+  "D160_terminal_credit": 3400000,
+  "counterfactual": "not_run",
+  "natural": "not_run",
+  "complete_economic_admission": "not_evaluated",
+  "release": "not_run",
+  "deployment": "not_run",
+  "final_tools_ci": {
+    "status": "passed",
+    "run": 46519554245,
+    "attempt": 1,
+    "head": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+    "full": true,
+    "publish": false,
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46519554245",
+    "job_statuses": {
+      "passed": [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "verify / browser-ui (desktop-chromium, 2)",
+        "verify / browser-ui (desktop-chromium, 3)",
+        "verify / browser-ui (touch-chromium, 1)",
+        "verify / browser-ui (touch-chromium, 2)",
+        "verify / browser-ui (touch-chromium, 3)",
+        "verify / campaign-rules (python, 1)",
+        "verify / campaign-rules (python, 2)",
+        "verify / campaign-rules (python, 3)",
+        "verify / campaign-rules (python, 4)",
+        "verify / campaign-rules (python, 5)",
+        "verify / campaign-rules (python, 6)",
+        "verify / campaign-rules (rust, 1)",
+        "verify / campaign-rules (rust, 2)",
+        "verify / campaign-rules (rust, 3)",
+        "verify / campaign-rules (rust, 4)",
+        "verify / campaign-rules (rust, 5)",
+        "verify / campaign-rules (rust, 6)",
+        "verify / campaign-soak",
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "verify / campaign-soak-replay (early, 3, both)",
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "verify / campaign-soak-replay (late, 3, both)",
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "verify / gate",
+        "verify / native-rules",
+        "verify / resupply-ui",
+        "verify / scope",
+        "verify / source-and-browser",
+        "verify / web-build"
+      ],
+      "skipped": [
+        "verify / docs-check",
+        "verify / scoped-tests"
+      ],
+      "failed": [],
+      "cancelled": [],
+      "missing": []
+    },
+    "build_artifact_id": 15426781254,
+    "verified_candidate": {
+      "schema": "tk2-verified-candidate-v1",
+      "commit": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+      "run_id": 46519554245,
+      "attempt": 1,
+      "artifact_id": 15426781254,
+      "archive_sha256": "49e9e274cae34814eb14e655a9d36fa8854ab96e7879480c084ce2c634f612f3",
+      "content_sha256": "a0e3f0ad58a27397f944d4c9f668d72b5f2a9cc8d31f2db5ac023865f0f6df5a"
+    }
+  }
+}

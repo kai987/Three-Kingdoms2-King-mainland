@@ -1,0 +1,46 @@
+{
+  "status": "failed",
+  "invocation": "v3072-preflight-1.json",
+  "details": {},
+  "error": {
+    "type": "ValueError",
+    "message": "The observations changed or omitted actual streams"
+  },
+  "executions": {
+    "runners": 3,
+    "entered": 3,
+    "committed": 2,
+    "observer_uninstalled": 3,
+    "rolled_back": 1
+  },
+  "producer_inputs": {
+    "tools/economy-balance/v3072_evidence.py": {
+      "bytes": 12653,
+      "sha256": "d3f7fad80167f5047426b58d11ab6e0afc626ab6a678ec3f0ee5caf98fe9477c"
+    },
+    "tools/economy-balance/v3072_preflight.py": {
+      "bytes": 4471,
+      "sha256": "20fd04443b1d7038e7c02c1bd73cb0d027625e752797d275aba288a9c8e45b42"
+    },
+    "tools/economy-balance/v3072_run.py": {
+      "bytes": 12694,
+      "sha256": "9f3f4c8727f16dcca63005d0f5baf05f359058539105b7a194826380853327d8"
+    },
+    "tools/economy-balance/v3072_trace.py": {
+      "bytes": 16141,
+      "sha256": "f10715ba7be0f5cd44bb145c6148142f83d97d8396c16845d95bb70b81992d27"
+    },
+    "docs/domestic-transfer-attribution-v3072/protocol.json": {
+      "bytes": 63215,
+      "sha256": "8a810b8d16546290deb7e096a50b97f332185d72f0e9b5b3788b642f5bca85b4"
+    },
+    "docs/domestic-transfer-attribution-v3072/inputs.json": {
+      "bytes": 18142,
+      "sha256": "d61b77169bf431943d2d28cd5023f8423365a84eebef88df33f84892be2f4cd7"
+    },
+    "tools/economy-balance/test_v3072_attribution.py": {
+      "bytes": 12413,
+      "sha256": "f30fdc38bfcf66f8e21e12e9e071325034604ca6087bbe87b67ec64042f48189"
+    }
+  }
+}

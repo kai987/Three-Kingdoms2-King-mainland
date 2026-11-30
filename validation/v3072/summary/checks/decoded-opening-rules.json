@@ -1,0 +1,100 @@
+{
+  "role": "offline confirmation of the original fully decoded opening; recorded rules plus complete checkpoint identity were frozen before the historical run",
+  "arms": {
+    "P": {
+      "checksum": "7488e6e3aecd24b4674c181fc181c38bb4027819b723fd476939ecac294b833a",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "versions": {
+        "ai_logistics_strategy_version": 211,
+        "army_ration_budget_rules_version": 306,
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "node_refill_rules_version": 3062,
+        "regional_market_rules_version": 301,
+        "route_safety_mode": "full",
+        "route_safety_rules_version": 3053,
+        "strategic_granary_rules_version": 302,
+        "transport_emergency_rules_version": 222,
+        "weather_forecast_version": 231,
+        "weather_rules_version": 23
+      },
+      "stored_other_rules": {
+        "difficulty": "normal",
+        "grain_scale": 10,
+        "grain_rations": 2,
+        "route_safety_mode": "full",
+        "ai_logistics_strategy_version": 211
+      },
+      "absent_fields": [
+        "lifespan",
+        "regional_market_experiment_stage",
+        "regional_trade_automation",
+        "transport_capacity_options",
+        "transport_coordination_options",
+        "node_wait_rules_version",
+        "node_wait_options",
+        "node_refill_options",
+        "weather_options",
+        "weather_forecast_options"
+      ],
+      "stored_nested_flags": {
+        "strategic_granary": {
+          "features": {
+            "proactive": true,
+            "relay": false,
+            "winter": true
+          }
+        }
+      },
+      "no_changes_during_official_load": true
+    },
+    "D": {
+      "checksum": "dfa0584087ab42eea9a565f4a8f5ae830dff2ffd7d25fbce0b63f296f05b9a9d",
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "versions": {
+        "ai_logistics_strategy_version": 211,
+        "army_ration_budget_rules_version": 306,
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "node_refill_rules_version": 3062,
+        "node_wait_rules_version": 307,
+        "regional_market_rules_version": 301,
+        "route_safety_mode": "full",
+        "route_safety_rules_version": 3053,
+        "strategic_granary_rules_version": 302,
+        "transport_emergency_rules_version": 222,
+        "weather_forecast_version": 231,
+        "weather_rules_version": 23
+      },
+      "stored_other_rules": {
+        "difficulty": "normal",
+        "grain_scale": 10,
+        "grain_rations": 2,
+        "node_wait_rules_version": 307,
+        "route_safety_mode": "full",
+        "ai_logistics_strategy_version": 211
+      },
+      "absent_fields": [
+        "lifespan",
+        "regional_market_experiment_stage",
+        "regional_trade_automation",
+        "transport_capacity_options",
+        "transport_coordination_options",
+        "node_wait_options",
+        "node_refill_options",
+        "weather_options",
+        "weather_forecast_options"
+      ],
+      "stored_nested_flags": {
+        "strategic_granary": {
+          "features": {
+            "proactive": true,
+            "relay": false,
+            "winter": true
+          }
+        }
+      },
+      "no_changes_during_official_load": true
+    }
+  }
+}

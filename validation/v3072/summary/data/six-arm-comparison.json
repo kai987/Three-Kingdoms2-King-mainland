@@ -1,0 +1,3884 @@
+{
+  "status": "passed",
+  "old_protocol_sha256": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+  "anchor_window_equal": true,
+  "source": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511"
+  },
+  "arms": {
+    "N2": {
+      "B": {
+        "costs": {
+          "warehouse_postings": 5285,
+          "spent_books": 850,
+          "march_due": 110163,
+          "march_paid": 95594,
+          "march_missing": 14569,
+          "march_losses": 5290,
+          "march_hunger_days": 64,
+          "march_motion_days": 555,
+          "convoy_due": 12277,
+          "convoy_paid": 12277,
+          "convoy_missing": 0,
+          "convoy_losses": 0,
+          "convoy_hunger_days": 0,
+          "convoy_motion_days": 1181,
+          "cargo_abandoned": 0,
+          "ai_sorties": 9,
+          "cargo_grain_lost": 17590,
+          "battles": 6,
+          "open_marches": 4,
+          "open_convoys": 20,
+          "open_march_returns": 1,
+          "open_convoy_returns": 8,
+          "node_meals_observed": 0,
+          "new_ordinary_tasks": 16,
+          "city_shortage": 2162,
+          "new_tasks": 16,
+          "outbound_stagnation": 10,
+          "outbound_fed_zero": 2,
+          "outbound_movement": 356,
+          "outbound_physical": 15,
+          "outbound_received": 5,
+          "retreat_requests": 3,
+          "return_started": 3,
+          "return_physical": 10,
+          "return_received": 10,
+          "active_factions": 8,
+          "convoy_cargo_loss": 17590
+        },
+        "classifications": {
+          "return_receipt": 10,
+          "physical": 8,
+          "original_receipt": 5
+        },
+        "old_wait": 0,
+        "new_wait": 0,
+        "wait_gaps": [],
+        "returns": [],
+        "audit": {
+          "open": {
+            "checksum": "00127088c98d7da065c7c064c5106c74b8c2a9c9e76b346472194ca4a93c4d90",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5286519,
+              "march_bags": 23417,
+              "convoy_bags": 1283,
+              "convoy_cargo": 30259
+            }
+          },
+          "end": {
+            "checksum": "4366095bcbf29f67d283f87fb2df7f590e75dd0e87cc05b0df13e59c4cfded58",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5245189,
+              "march_bags": 8362,
+              "convoy_bags": 35411,
+              "convoy_cargo": 31668
+            }
+          },
+          "warehouses": 140,
+          "verified_meals": 1782,
+          "checked_city_meals": 1088,
+          "source_effects": {
+            "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+            "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+            "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+            "python": "3.13.16",
+            "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "backend": "rust",
+            "hash_seed": "0",
+            "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+          }
+        }
+      },
+      "P": {
+        "costs": {
+          "warehouse_postings": 5341,
+          "spent_books": 850,
+          "march_due": 86353,
+          "march_paid": 73347,
+          "march_missing": 13006,
+          "march_losses": 4926,
+          "march_hunger_days": 57,
+          "march_motion_days": 462,
+          "convoy_due": 10278,
+          "convoy_paid": 10278,
+          "convoy_missing": 0,
+          "convoy_losses": 0,
+          "convoy_hunger_days": 0,
+          "convoy_motion_days": 1156,
+          "cargo_abandoned": 0,
+          "ai_sorties": 9,
+          "cargo_grain_lost": 16881,
+          "battles": 6,
+          "open_marches": 4,
+          "open_convoys": 18,
+          "open_march_returns": 1,
+          "open_convoy_returns": 8,
+          "node_meals_observed": 49,
+          "new_ordinary_tasks": 14,
+          "city_shortage": 990,
+          "new_tasks": 14,
+          "outbound_stagnation": 30,
+          "outbound_fed_zero": 18,
+          "outbound_movement": 293,
+          "outbound_physical": 13,
+          "outbound_received": 3,
+          "retreat_requests": 2,
+          "return_started": 3,
+          "return_physical": 9,
+          "return_received": 9,
+          "active_factions": 8,
+          "convoy_cargo_loss": 16881
+        },
+        "classifications": {
+          "return_receipt": 9,
+          "physical": 8,
+          "original_receipt": 3
+        },
+        "old_wait": 0,
+        "new_wait": 0,
+        "wait_gaps": [],
+        "returns": [],
+        "audit": {
+          "open": {
+            "checksum": "301ac7d1dd886b7c74871bfefe9834d2da08cd4910d91754d44e2697107d6f27",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5286519,
+              "march_bags": 23417,
+              "convoy_bags": 1283,
+              "convoy_cargo": 30259
+            }
+          },
+          "end": {
+            "checksum": "945a2d0e02438206c09475692ff5018eb2ee81b74dede69dd4e6511b2807f4d1",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5229597,
+              "march_bags": 8123,
+              "convoy_bags": 7449,
+              "convoy_cargo": 28058
+            }
+          },
+          "warehouses": 140,
+          "verified_meals": 1684,
+          "checked_city_meals": 1088,
+          "source_effects": {
+            "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+            "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+            "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+            "python": "3.13.16",
+            "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "backend": "rust",
+            "hash_seed": "0",
+            "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+          }
+        }
+      },
+      "D": {
+        "costs": {
+          "warehouse_postings": 5332,
+          "spent_books": 850,
+          "march_due": 77202,
+          "march_paid": 67370,
+          "march_missing": 9832,
+          "march_losses": 3261,
+          "march_hunger_days": 39,
+          "march_motion_days": 466,
+          "convoy_due": 10215,
+          "convoy_paid": 10215,
+          "convoy_missing": 0,
+          "convoy_losses": 0,
+          "convoy_hunger_days": 0,
+          "convoy_motion_days": 1143,
+          "cargo_abandoned": 0,
+          "ai_sorties": 9,
+          "cargo_grain_lost": 17827,
+          "battles": 6,
+          "open_marches": 4,
+          "open_convoys": 17,
+          "open_march_returns": 1,
+          "open_convoy_returns": 8,
+          "node_meals_observed": 29,
+          "new_ordinary_tasks": 14,
+          "city_shortage": 37,
+          "new_tasks": 14,
+          "outbound_stagnation": 10,
+          "outbound_fed_zero": 16,
+          "outbound_movement": 293,
+          "outbound_physical": 13,
+          "outbound_received": 3,
+          "retreat_requests": 2,
+          "return_started": 2,
+          "return_physical": 9,
+          "return_received": 10,
+          "active_factions": 8,
+          "convoy_cargo_loss": 17827
+        },
+        "classifications": {
+          "return_receipt": 10,
+          "physical": 8,
+          "original_receipt": 3
+        },
+        "old_wait": 0,
+        "new_wait": 0,
+        "wait_gaps": [],
+        "returns": [
+          {
+            "type": "zero",
+            "identity": [
+              "wei",
+              630,
+              [
+                "245"
+              ],
+              "chenliu",
+              "hanzhong",
+              [
+                "chenliu",
+                "henei",
+                "henan",
+                "hongnong",
+                "jingzhao",
+                "fufeng",
+                "hanzhong"
+              ],
+              "transfer"
+            ],
+            "case": "N2",
+            "arm": "D",
+            "owner": "wei",
+            "unit": 176,
+            "tick": 670,
+            "city": "fufeng",
+            "receipt_sequence": 4780,
+            "order_sequence": 4781,
+            "opening_journey": 630,
+            "original_request": {
+              "kind": "v307_window_request",
+              "event": "military_request_closed",
+              "tick": 670,
+              "army": 176,
+              "owner": "wei",
+              "status": "failed",
+              "unmet": 6767,
+              "sequence": 4817,
+              "commit": 67
+            },
+            "people": [
+              {
+                "id": 245,
+                "owner": "wei",
+                "alive": true,
+                "troops": 10000
+              }
+            ],
+            "bag": 0,
+            "received": 0,
+            "discarded": 0,
+            "prepaid_meal_right_terminated": 0,
+            "physical_credit_loss": 0,
+            "ledger": {
+              "opening": 0,
+              "paid": 6868,
+              "due": 34340000000,
+              "unpaid": 0,
+              "charged_days": 30,
+              "none_days": 0,
+              "divisor": 5000000,
+              "terminal_credit": 0
+            },
+            "warehouse": null
+          }
+        ],
+        "audit": {
+          "open": {
+            "checksum": "82597156316750dc29e5f1738597ffd89f31441f1fcb748b5b02de7806e1ded4",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5286519,
+              "march_bags": 23417,
+              "convoy_bags": 1283,
+              "convoy_cargo": 30259
+            }
+          },
+          "end": {
+            "checksum": "14a6b7ba498d3abe25ade95747c192dd435b41caed18574758bdf453bac320e3",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5234421,
+              "march_bags": 8123,
+              "convoy_bags": 7124,
+              "convoy_cargo": 27128
+            }
+          },
+          "warehouses": 140,
+          "verified_meals": 1655,
+          "checked_city_meals": 1088,
+          "source_effects": {
+            "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+            "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+            "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+            "python": "3.13.16",
+            "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "backend": "rust",
+            "hash_seed": "0",
+            "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+          }
+        }
+      }
+    },
+    "N3": {
+      "B": {
+        "costs": {
+          "warehouse_postings": 5516,
+          "spent_books": 794,
+          "march_due": 95595,
+          "march_paid": 82272,
+          "march_missing": 13323,
+          "march_losses": 5977,
+          "march_hunger_days": 66,
+          "march_motion_days": 321,
+          "convoy_due": 34081,
+          "convoy_paid": 34039,
+          "convoy_missing": 42,
+          "convoy_losses": 2,
+          "convoy_hunger_days": 20,
+          "convoy_motion_days": 1309,
+          "cargo_abandoned": 0,
+          "ai_sorties": 5,
+          "cargo_grain_lost": 12464,
+          "battles": 5,
+          "open_marches": 5,
+          "open_convoys": 10,
+          "open_march_returns": 1,
+          "open_convoy_returns": 5,
+          "node_meals_observed": 0,
+          "new_ordinary_tasks": 10,
+          "city_shortage": 2155,
+          "new_tasks": 10,
+          "outbound_stagnation": 92,
+          "outbound_fed_zero": 56,
+          "outbound_movement": 225,
+          "outbound_physical": 9,
+          "outbound_received": 4,
+          "retreat_requests": 2,
+          "return_started": 2,
+          "return_physical": 5,
+          "return_received": 5,
+          "active_factions": 5,
+          "convoy_cargo_loss": 12464
+        },
+        "classifications": {
+          "physical": 5,
+          "original_receipt": 4,
+          "return_receipt": 5
+        },
+        "old_wait": 0,
+        "new_wait": 0,
+        "wait_gaps": [],
+        "returns": [],
+        "audit": {
+          "open": {
+            "checksum": "dc250a374304f7bf3e60bf8757ddcf1dfc94a9d9a98d1c4c3213e1c2f853f8c7",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5547308,
+              "march_bags": 17989,
+              "convoy_bags": 36534,
+              "convoy_cargo": 19634
+            }
+          },
+          "end": {
+            "checksum": "a83f8a5fe731fe7c2dd76c673583be2fa1d32a4b6c1dd3e0fc6b7b8ab8d58c3b",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5367936,
+              "march_bags": 32268,
+              "convoy_bags": 21977,
+              "convoy_cargo": 31347
+            }
+          },
+          "warehouses": 140,
+          "verified_meals": 1764,
+          "checked_city_meals": 1072,
+          "source_effects": {
+            "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+            "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+            "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+            "python": "3.13.16",
+            "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "backend": "rust",
+            "hash_seed": "0",
+            "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+          }
+        }
+      },
+      "P": {
+        "costs": {
+          "warehouse_postings": 5510,
+          "spent_books": 794,
+          "march_due": 77034,
+          "march_paid": 60510,
+          "march_missing": 16524,
+          "march_losses": 7704,
+          "march_hunger_days": 88,
+          "march_motion_days": 252,
+          "convoy_due": 31103,
+          "convoy_paid": 31061,
+          "convoy_missing": 42,
+          "convoy_losses": 2,
+          "convoy_hunger_days": 20,
+          "convoy_motion_days": 1309,
+          "cargo_abandoned": 0,
+          "ai_sorties": 4,
+          "cargo_grain_lost": 10666,
+          "battles": 5,
+          "open_marches": 2,
+          "open_convoys": 11,
+          "open_march_returns": 2,
+          "open_convoy_returns": 5,
+          "node_meals_observed": 137,
+          "new_ordinary_tasks": 7,
+          "city_shortage": 0,
+          "new_tasks": 7,
+          "outbound_stagnation": 112,
+          "outbound_fed_zero": 54,
+          "outbound_movement": 175,
+          "outbound_physical": 9,
+          "outbound_received": 4,
+          "retreat_requests": 3,
+          "return_started": 3,
+          "return_physical": 5,
+          "return_received": 5,
+          "active_factions": 5,
+          "convoy_cargo_loss": 10666
+        },
+        "classifications": {
+          "physical": 5,
+          "original_receipt": 4,
+          "return_receipt": 5
+        },
+        "old_wait": 0,
+        "new_wait": 0,
+        "wait_gaps": [],
+        "returns": [],
+        "audit": {
+          "open": {
+            "checksum": "7488e6e3aecd24b4674c181fc181c38bb4027819b723fd476939ecac294b833a",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5547308,
+              "march_bags": 17989,
+              "convoy_bags": 36534,
+              "convoy_cargo": 19634
+            }
+          },
+          "end": {
+            "checksum": "bd9c6a4e7097c69026a2cbd3acb9088aa63920d3dfabe24d9e6749559dc3fa68",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5430388,
+              "march_bags": 356,
+              "convoy_bags": 25306,
+              "convoy_cargo": 33640
+            }
+          },
+          "warehouses": 140,
+          "verified_meals": 1726,
+          "checked_city_meals": 1072,
+          "source_effects": {
+            "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+            "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+            "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+            "python": "3.13.16",
+            "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "backend": "rust",
+            "hash_seed": "0",
+            "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+          }
+        }
+      },
+      "D": {
+        "costs": {
+          "warehouse_postings": 5481,
+          "spent_books": 794,
+          "march_due": 58634,
+          "march_paid": 54442,
+          "march_missing": 4192,
+          "march_losses": 2224,
+          "march_hunger_days": 23,
+          "march_motion_days": 231,
+          "convoy_due": 36149,
+          "convoy_paid": 36107,
+          "convoy_missing": 42,
+          "convoy_losses": 2,
+          "convoy_hunger_days": 20,
+          "convoy_motion_days": 1322,
+          "cargo_abandoned": 0,
+          "ai_sorties": 4,
+          "cargo_grain_lost": 9987,
+          "battles": 5,
+          "open_marches": 3,
+          "open_convoys": 10,
+          "open_march_returns": 1,
+          "open_convoy_returns": 6,
+          "node_meals_observed": 59,
+          "new_ordinary_tasks": 8,
+          "city_shortage": 0,
+          "new_tasks": 8,
+          "outbound_stagnation": 32,
+          "outbound_fed_zero": 21,
+          "outbound_movement": 191,
+          "outbound_physical": 8,
+          "outbound_received": 3,
+          "retreat_requests": 3,
+          "return_started": 0,
+          "return_physical": 3,
+          "return_received": 6,
+          "active_factions": 5,
+          "convoy_cargo_loss": 9987
+        },
+        "classifications": {
+          "physical": 5,
+          "original_receipt": 3,
+          "return_receipt": 6
+        },
+        "old_wait": 0,
+        "new_wait": 0,
+        "wait_gaps": [],
+        "returns": [
+          {
+            "type": "zero",
+            "identity": [
+              "liu_zhang",
+              630,
+              [
+                "clerk-000099"
+              ],
+              "fuxian",
+              "xincheng",
+              [
+                "fuxian",
+                "zitong",
+                "jiameng",
+                "hanzhong",
+                "xincheng"
+              ],
+              "transfer"
+            ],
+            "case": "N3",
+            "arm": "D",
+            "owner": "liu_zhang",
+            "unit": 159,
+            "tick": 660,
+            "city": "jiameng",
+            "receipt_sequence": 3264,
+            "order_sequence": 3265,
+            "opening_journey": 630,
+            "original_request": {
+              "kind": "v307_window_request",
+              "event": "military_request_closed",
+              "tick": 660,
+              "army": 159,
+              "owner": "liu_zhang",
+              "status": "failed",
+              "unmet": 4500,
+              "sequence": 3551,
+              "commit": 66
+            },
+            "people": [
+              {
+                "id": "clerk-000099",
+                "owner": "liu_zhang",
+                "alive": true,
+                "troops": 9604
+              }
+            ],
+            "bag": 0,
+            "received": 0,
+            "discarded": 0,
+            "prepaid_meal_right_terminated": 0,
+            "physical_credit_loss": 0,
+            "ledger": {
+              "opening": 0,
+              "paid": 3807,
+              "due": 22160300000,
+              "unpaid": 3125300000,
+              "charged_days": 20,
+              "none_days": 0,
+              "divisor": 5000000,
+              "terminal_credit": 0
+            },
+            "warehouse": null
+          },
+          {
+            "type": "zero",
+            "identity": [
+              "liu_zhang",
+              630,
+              [
+                "clerk-000241"
+              ],
+              "qianwei",
+              "xincheng",
+              [
+                "qianwei",
+                "shujun",
+                "guanghan",
+                "fuxian",
+                "zitong",
+                "jiameng",
+                "hanzhong",
+                "xincheng"
+              ],
+              "transfer"
+            ],
+            "case": "N3",
+            "arm": "D",
+            "owner": "liu_zhang",
+            "unit": 160,
+            "tick": 670,
+            "city": "jiameng",
+            "receipt_sequence": 5126,
+            "order_sequence": 5127,
+            "opening_journey": 630,
+            "original_request": {
+              "kind": "v307_window_request",
+              "event": "military_request_closed",
+              "tick": 670,
+              "army": 160,
+              "owner": "liu_zhang",
+              "status": "failed",
+              "unmet": 2083,
+              "sequence": 5171,
+              "commit": 67
+            },
+            "people": [
+              {
+                "id": "clerk-000241",
+                "owner": "liu_zhang",
+                "alive": true,
+                "troops": 9316
+              }
+            ],
+            "bag": 2228,
+            "received": 2228,
+            "discarded": 0,
+            "prepaid_meal_right_terminated": 3400000,
+            "physical_credit_loss": 0,
+            "ledger": {
+              "opening": 500000,
+              "paid": 6546,
+              "due": 39589100000,
+              "unpaid": 6862000000,
+              "charged_days": 30,
+              "none_days": 0,
+              "divisor": 5000000,
+              "terminal_credit": 3400000
+            },
+            "warehouse": {
+              "kind": "warehouse_posting",
+              "command": "observe_turn",
+              "turn": 67,
+              "year": 210,
+              "month": 8,
+              "day": 1,
+              "command_seq": 67,
+              "city": "jiameng",
+              "owner": "liu_zhang",
+              "resource": "grain",
+              "balance_before": 0,
+              "balance_after": 2228,
+              "delta": 2228,
+              "category": "travel._execute_supply_retreat",
+              "site": "travel._execute_supply_retreat",
+              "supply_channel": "other_credit",
+              "event_turn": 68,
+              "event_year": 210,
+              "event_month": 8,
+              "event_day": 11,
+              "phase": "ai",
+              "posting_seq": 2035,
+              "sequence": 5125,
+              "commit": 67
+            }
+          },
+          {
+            "type": "zero",
+            "identity": [
+              "liu_zhang",
+              630,
+              [
+                "clerk-000242"
+              ],
+              "shujun",
+              "xincheng",
+              [
+                "shujun",
+                "guanghan",
+                "fuxian",
+                "zitong",
+                "jiameng",
+                "hanzhong",
+                "xincheng"
+              ],
+              "transfer"
+            ],
+            "case": "N3",
+            "arm": "D",
+            "owner": "liu_zhang",
+            "unit": 161,
+            "tick": 670,
+            "city": "jiameng",
+            "receipt_sequence": 5128,
+            "order_sequence": 5129,
+            "opening_journey": 630,
+            "original_request": {
+              "kind": "v307_window_request",
+              "event": "military_request_closed",
+              "tick": 670,
+              "army": 161,
+              "owner": "liu_zhang",
+              "status": "failed",
+              "unmet": 4324,
+              "sequence": 5170,
+              "commit": 67
+            },
+            "people": [
+              {
+                "id": "clerk-000242",
+                "owner": "liu_zhang",
+                "alive": true,
+                "troops": 8856
+              }
+            ],
+            "bag": 0,
+            "received": 0,
+            "discarded": 0,
+            "prepaid_meal_right_terminated": 0,
+            "physical_credit_loss": 0,
+            "ledger": {
+              "opening": 0,
+              "paid": 5047,
+              "due": 36143300000,
+              "unpaid": 10908300000,
+              "charged_days": 30,
+              "none_days": 0,
+              "divisor": 5000000,
+              "terminal_credit": 0
+            },
+            "warehouse": null
+          }
+        ],
+        "audit": {
+          "open": {
+            "checksum": "dfa0584087ab42eea9a565f4a8f5ae830dff2ffd7d25fbce0b63f296f05b9a9d",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5547308,
+              "march_bags": 17989,
+              "convoy_bags": 36534,
+              "convoy_cargo": 19634
+            }
+          },
+          "end": {
+            "checksum": "da1dde502949c59da774a18451cb10f4b61ac26b6a538cbf68ecb0a67b597298",
+            "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+            "physical_grain": {
+              "walls": 5538393,
+              "march_bags": 592,
+              "convoy_bags": 1895,
+              "convoy_cargo": 13225
+            }
+          },
+          "warehouses": 140,
+          "verified_meals": 1638,
+          "checked_city_meals": 1072,
+          "source_effects": {
+            "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+            "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+            "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+            "python": "3.13.16",
+            "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+            "machine": "arm64",
+            "backend": "rust",
+            "hash_seed": "0",
+            "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "P": {
+      "old": {
+        "status": "rejected",
+        "regressions": [
+          [
+            "N2",
+            "convoy_cargo_loss",
+            16881,
+            17827
+          ],
+          [
+            "N3",
+            [
+              "liu_zhang",
+              670,
+              [
+                "clerk-000260"
+              ],
+              "bajun",
+              "wuling",
+              [
+                "bajun",
+                "fuling",
+                "badong",
+                "yidu",
+                "wuling"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ]
+        ],
+        "unresolved": [],
+        "strict_improvements": [
+          [
+            "N2",
+            "march_missing",
+            13006,
+            9832
+          ],
+          [
+            "N2",
+            "march_losses",
+            4926,
+            3261
+          ],
+          [
+            "N2",
+            "outbound_stagnation",
+            30,
+            10
+          ],
+          [
+            "N3",
+            "march_missing",
+            16524,
+            4192
+          ],
+          [
+            "N3",
+            "march_losses",
+            7704,
+            2224
+          ],
+          [
+            "N3",
+            "outbound_stagnation",
+            112,
+            32
+          ]
+        ],
+        "target_city_gains": [
+          [
+            "N2",
+            "fufeng",
+            "missing",
+            990,
+            37
+          ],
+          [
+            "N2",
+            "fufeng",
+            "people_lost",
+            2800,
+            0
+          ],
+          [
+            "N2",
+            "fufeng",
+            "active_lost",
+            1266,
+            51
+          ],
+          [
+            "N2",
+            "fufeng",
+            "reserve_lost",
+            197,
+            4
+          ]
+        ],
+        "tasks": {
+          "N2": [
+            {
+              "identity": [
+                "liu_zhang",
+                590,
+                [
+                  "clerk-000168"
+                ],
+                "bajun",
+                "hanzhong",
+                [
+                  "bajun",
+                  "baxi",
+                  "hanzhong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                630,
+                [
+                  "101"
+                ],
+                "xiapi",
+                "danyang",
+                [
+                  "xiapi",
+                  "danyang"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                650,
+                [
+                  "991"
+                ],
+                "baxi",
+                "badong",
+                [
+                  "baxi",
+                  "bajun",
+                  "fuling",
+                  "badong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "910"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                660,
+                [
+                  "235"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "685"
+                ],
+                "beihai",
+                "danyang",
+                [
+                  "beihai",
+                  "dongguan",
+                  "langya",
+                  "donghai",
+                  "xiapi",
+                  "danyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "910"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                660,
+                [
+                  "270"
+                ],
+                "guiyang",
+                "changsha",
+                [
+                  "guiyang",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "203"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "178",
+                  "372"
+                ],
+                "hefei",
+                "wujun",
+                [
+                  "hefei",
+                  "danyang",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "910"
+                ],
+                "wujun",
+                "xindu",
+                [
+                  "wujun",
+                  "xindu"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                680,
+                [
+                  "270"
+                ],
+                "changsha",
+                "lingling",
+                [
+                  "changsha",
+                  "lingling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              },
+              "candidate": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                690,
+                [
+                  "123"
+                ],
+                "jingzhao",
+                "anding",
+                [
+                  "jingzhao",
+                  "anding"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            }
+          ],
+          "N3": [
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "108",
+                  "175"
+                ],
+                "nanyang",
+                "xincheng",
+                [
+                  "nanyang",
+                  "xincheng"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "520"
+                ],
+                "wei",
+                "nanyang",
+                [
+                  "wei",
+                  "dongjun",
+                  "chenliu",
+                  "yingchuan",
+                  "nanyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "113"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "113"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "941"
+                ],
+                "fengyi",
+                "jingzhao",
+                [
+                  "fengyi",
+                  "jingzhao"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "925"
+                ],
+                "henan",
+                "wujun",
+                [
+                  "henan",
+                  "henei",
+                  "chenliu",
+                  "qiao",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "66"
+                ],
+                "jiujiang",
+                "wujun",
+                [
+                  "jiujiang",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "clerk-000260"
+                ],
+                "bajun",
+                "wuling",
+                [
+                  "bajun",
+                  "fuling",
+                  "badong",
+                  "yidu",
+                  "wuling"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            },
+            {
+              "identity": [
+                "wu",
+                700,
+                [
+                  "655"
+                ],
+                "qichun",
+                "jiangxia",
+                [
+                  "qichun",
+                  "jiangxia"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            }
+          ]
+        },
+        "closure": "passed"
+      },
+      "new": {
+        "status": "rejected",
+        "regressions": [
+          [
+            "N2",
+            "convoy_cargo_loss",
+            16881,
+            17827
+          ],
+          [
+            "N3",
+            [
+              "liu_zhang",
+              670,
+              [
+                "clerk-000260"
+              ],
+              "bajun",
+              "wuling",
+              [
+                "bajun",
+                "fuling",
+                "badong",
+                "yidu",
+                "wuling"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ]
+        ],
+        "unresolved": [],
+        "strict_improvements": [
+          [
+            "N2",
+            "march_missing",
+            13006,
+            9832
+          ],
+          [
+            "N2",
+            "march_losses",
+            4926,
+            3261
+          ],
+          [
+            "N2",
+            "outbound_stagnation",
+            30,
+            10
+          ],
+          [
+            "N3",
+            "march_missing",
+            16524,
+            4192
+          ],
+          [
+            "N3",
+            "march_losses",
+            7704,
+            2224
+          ],
+          [
+            "N3",
+            "outbound_stagnation",
+            112,
+            32
+          ]
+        ],
+        "target_city_gains": [
+          [
+            "N2",
+            "fufeng",
+            "missing",
+            990,
+            37
+          ],
+          [
+            "N2",
+            "fufeng",
+            "people_lost",
+            2800,
+            0
+          ],
+          [
+            "N2",
+            "fufeng",
+            "active_lost",
+            1266,
+            51
+          ],
+          [
+            "N2",
+            "fufeng",
+            "reserve_lost",
+            197,
+            4
+          ]
+        ],
+        "tasks": {
+          "N2": [
+            {
+              "identity": [
+                "liu_zhang",
+                590,
+                [
+                  "clerk-000168"
+                ],
+                "bajun",
+                "hanzhong",
+                [
+                  "bajun",
+                  "baxi",
+                  "hanzhong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                630,
+                [
+                  "101"
+                ],
+                "xiapi",
+                "danyang",
+                [
+                  "xiapi",
+                  "danyang"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                650,
+                [
+                  "991"
+                ],
+                "baxi",
+                "badong",
+                [
+                  "baxi",
+                  "bajun",
+                  "fuling",
+                  "badong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "910"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                660,
+                [
+                  "235"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "685"
+                ],
+                "beihai",
+                "danyang",
+                [
+                  "beihai",
+                  "dongguan",
+                  "langya",
+                  "donghai",
+                  "xiapi",
+                  "danyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "910"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                660,
+                [
+                  "270"
+                ],
+                "guiyang",
+                "changsha",
+                [
+                  "guiyang",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "203"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "178",
+                  "372"
+                ],
+                "hefei",
+                "wujun",
+                [
+                  "hefei",
+                  "danyang",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "910"
+                ],
+                "wujun",
+                "xindu",
+                [
+                  "wujun",
+                  "xindu"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                680,
+                [
+                  "270"
+                ],
+                "changsha",
+                "lingling",
+                [
+                  "changsha",
+                  "lingling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              },
+              "candidate": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                690,
+                [
+                  "123"
+                ],
+                "jingzhao",
+                "anding",
+                [
+                  "jingzhao",
+                  "anding"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            }
+          ],
+          "N3": [
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "108",
+                  "175"
+                ],
+                "nanyang",
+                "xincheng",
+                [
+                  "nanyang",
+                  "xincheng"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "520"
+                ],
+                "wei",
+                "nanyang",
+                [
+                  "wei",
+                  "dongjun",
+                  "chenliu",
+                  "yingchuan",
+                  "nanyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "113"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "113"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "941"
+                ],
+                "fengyi",
+                "jingzhao",
+                [
+                  "fengyi",
+                  "jingzhao"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "925"
+                ],
+                "henan",
+                "wujun",
+                [
+                  "henan",
+                  "henei",
+                  "chenliu",
+                  "qiao",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "66"
+                ],
+                "jiujiang",
+                "wujun",
+                [
+                  "jiujiang",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "clerk-000260"
+                ],
+                "bajun",
+                "wuling",
+                [
+                  "bajun",
+                  "fuling",
+                  "badong",
+                  "yidu",
+                  "wuling"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            },
+            {
+              "identity": [
+                "wu",
+                700,
+                [
+                  "655"
+                ],
+                "qichun",
+                "jiangxia",
+                [
+                  "qichun",
+                  "jiangxia"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            }
+          ]
+        },
+        "closure": "passed",
+        "qualified_improvement_cases": [
+          "N2",
+          "N3"
+        ]
+      }
+    },
+    "B": {
+      "old": {
+        "status": "rejected",
+        "regressions": [
+          [
+            "N2",
+            "convoy_cargo_loss",
+            17590,
+            17827
+          ],
+          [
+            "N2",
+            [
+              "wei",
+              640,
+              [
+                "214"
+              ],
+              "jingzhao",
+              "hanzhong",
+              [
+                "jingzhao",
+                "fufeng",
+                "hanzhong"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ],
+          [
+            "N2",
+            [
+              "wei",
+              690,
+              [
+                "544"
+              ],
+              "jiujiang",
+              "wujun",
+              [
+                "jiujiang",
+                "danyang",
+                "wujun"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ],
+          [
+            "N3",
+            [
+              "liu_zhang",
+              670,
+              [
+                "clerk-000260"
+              ],
+              "bajun",
+              "wuling",
+              [
+                "bajun",
+                "fuling",
+                "badong",
+                "yidu",
+                "wuling"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ]
+        ],
+        "unresolved": [],
+        "strict_improvements": [
+          [
+            "N2",
+            "march_missing",
+            14569,
+            9832
+          ],
+          [
+            "N2",
+            "march_losses",
+            5290,
+            3261
+          ],
+          [
+            "N3",
+            "march_missing",
+            13323,
+            4192
+          ],
+          [
+            "N3",
+            "march_losses",
+            5977,
+            2224
+          ],
+          [
+            "N3",
+            "outbound_stagnation",
+            92,
+            32
+          ]
+        ],
+        "target_city_gains": [
+          [
+            "N2",
+            "fufeng",
+            "missing",
+            2162,
+            37
+          ],
+          [
+            "N2",
+            "fufeng",
+            "people_lost",
+            6000,
+            0
+          ],
+          [
+            "N2",
+            "fufeng",
+            "active_lost",
+            2766,
+            51
+          ],
+          [
+            "N2",
+            "fufeng",
+            "reserve_lost",
+            423,
+            4
+          ],
+          [
+            "N3",
+            "jiameng",
+            "missing",
+            2155,
+            0
+          ],
+          [
+            "N3",
+            "jiameng",
+            "people_lost",
+            7300,
+            0
+          ],
+          [
+            "N3",
+            "jiameng",
+            "active_lost",
+            2718,
+            0
+          ],
+          [
+            "N3",
+            "jiameng",
+            "reserve_lost",
+            239,
+            0
+          ]
+        ],
+        "tasks": {
+          "N2": [
+            {
+              "identity": [
+                "liu_zhang",
+                590,
+                [
+                  "clerk-000168"
+                ],
+                "bajun",
+                "hanzhong",
+                [
+                  "bajun",
+                  "baxi",
+                  "hanzhong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                630,
+                [
+                  "101"
+                ],
+                "xiapi",
+                "danyang",
+                [
+                  "xiapi",
+                  "danyang"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                640,
+                [
+                  "214"
+                ],
+                "jingzhao",
+                "hanzhong",
+                [
+                  "jingzhao",
+                  "fufeng",
+                  "hanzhong"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                650,
+                [
+                  "991"
+                ],
+                "baxi",
+                "badong",
+                [
+                  "baxi",
+                  "bajun",
+                  "fuling",
+                  "badong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "910"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                660,
+                [
+                  "235"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "685"
+                ],
+                "beihai",
+                "danyang",
+                [
+                  "beihai",
+                  "dongguan",
+                  "langya",
+                  "donghai",
+                  "xiapi",
+                  "danyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "910"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                660,
+                [
+                  "270"
+                ],
+                "guiyang",
+                "changsha",
+                [
+                  "guiyang",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "203"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "178",
+                  "372"
+                ],
+                "hefei",
+                "wujun",
+                [
+                  "hefei",
+                  "danyang",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "910"
+                ],
+                "wujun",
+                "xindu",
+                [
+                  "wujun",
+                  "xindu"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                680,
+                [
+                  "270"
+                ],
+                "changsha",
+                "lingling",
+                [
+                  "changsha",
+                  "lingling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              },
+              "candidate": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                690,
+                [
+                  "123"
+                ],
+                "jingzhao",
+                "anding",
+                [
+                  "jingzhao",
+                  "anding"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                690,
+                [
+                  "544"
+                ],
+                "jiujiang",
+                "wujun",
+                [
+                  "jiujiang",
+                  "danyang",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            }
+          ],
+          "N3": [
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "108",
+                  "175"
+                ],
+                "nanyang",
+                "xincheng",
+                [
+                  "nanyang",
+                  "xincheng"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "520"
+                ],
+                "wei",
+                "nanyang",
+                [
+                  "wei",
+                  "dongjun",
+                  "chenliu",
+                  "yingchuan",
+                  "nanyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "113"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "113"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "941"
+                ],
+                "fengyi",
+                "jingzhao",
+                [
+                  "fengyi",
+                  "jingzhao"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "925"
+                ],
+                "henan",
+                "wujun",
+                [
+                  "henan",
+                  "henei",
+                  "chenliu",
+                  "qiao",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "66"
+                ],
+                "jiujiang",
+                "wujun",
+                [
+                  "jiujiang",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "clerk-000260"
+                ],
+                "bajun",
+                "wuling",
+                [
+                  "bajun",
+                  "fuling",
+                  "badong",
+                  "yidu",
+                  "wuling"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            },
+            {
+              "identity": [
+                "wu",
+                700,
+                [
+                  "655"
+                ],
+                "qichun",
+                "jiangxia",
+                [
+                  "qichun",
+                  "jiangxia"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            }
+          ]
+        },
+        "closure": "passed"
+      },
+      "new": {
+        "status": "rejected",
+        "regressions": [
+          [
+            "N2",
+            "convoy_cargo_loss",
+            17590,
+            17827
+          ],
+          [
+            "N2",
+            [
+              "wei",
+              640,
+              [
+                "214"
+              ],
+              "jingzhao",
+              "hanzhong",
+              [
+                "jingzhao",
+                "fufeng",
+                "hanzhong"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ],
+          [
+            "N2",
+            [
+              "wei",
+              690,
+              [
+                "544"
+              ],
+              "jiujiang",
+              "wujun",
+              [
+                "jiujiang",
+                "danyang",
+                "wujun"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ],
+          [
+            "N3",
+            [
+              "liu_zhang",
+              670,
+              [
+                "clerk-000260"
+              ],
+              "bajun",
+              "wuling",
+              [
+                "bajun",
+                "fuling",
+                "badong",
+                "yidu",
+                "wuling"
+              ],
+              "transfer"
+            ],
+            "missing"
+          ]
+        ],
+        "unresolved": [],
+        "strict_improvements": [
+          [
+            "N2",
+            "march_missing",
+            14569,
+            9832
+          ],
+          [
+            "N2",
+            "march_losses",
+            5290,
+            3261
+          ],
+          [
+            "N3",
+            "march_missing",
+            13323,
+            4192
+          ],
+          [
+            "N3",
+            "march_losses",
+            5977,
+            2224
+          ],
+          [
+            "N3",
+            "outbound_stagnation",
+            92,
+            32
+          ]
+        ],
+        "target_city_gains": [
+          [
+            "N2",
+            "fufeng",
+            "missing",
+            2162,
+            37
+          ],
+          [
+            "N2",
+            "fufeng",
+            "people_lost",
+            6000,
+            0
+          ],
+          [
+            "N2",
+            "fufeng",
+            "active_lost",
+            2766,
+            51
+          ],
+          [
+            "N2",
+            "fufeng",
+            "reserve_lost",
+            423,
+            4
+          ],
+          [
+            "N3",
+            "jiameng",
+            "missing",
+            2155,
+            0
+          ],
+          [
+            "N3",
+            "jiameng",
+            "people_lost",
+            7300,
+            0
+          ],
+          [
+            "N3",
+            "jiameng",
+            "active_lost",
+            2718,
+            0
+          ],
+          [
+            "N3",
+            "jiameng",
+            "reserve_lost",
+            239,
+            0
+          ]
+        ],
+        "tasks": {
+          "N2": [
+            {
+              "identity": [
+                "liu_zhang",
+                590,
+                [
+                  "clerk-000168"
+                ],
+                "bajun",
+                "hanzhong",
+                [
+                  "bajun",
+                  "baxi",
+                  "hanzhong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 710,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                630,
+                [
+                  "101"
+                ],
+                "xiapi",
+                "danyang",
+                [
+                  "xiapi",
+                  "danyang"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                640,
+                [
+                  "214"
+                ],
+                "jingzhao",
+                "hanzhong",
+                [
+                  "jingzhao",
+                  "fufeng",
+                  "hanzhong"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                650,
+                [
+                  "991"
+                ],
+                "baxi",
+                "badong",
+                [
+                  "baxi",
+                  "bajun",
+                  "fuling",
+                  "badong"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 680,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "910"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                660,
+                [
+                  "235"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "685"
+                ],
+                "beihai",
+                "danyang",
+                [
+                  "beihai",
+                  "dongguan",
+                  "langya",
+                  "donghai",
+                  "xiapi",
+                  "danyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "910"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                660,
+                [
+                  "270"
+                ],
+                "guiyang",
+                "changsha",
+                [
+                  "guiyang",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "203"
+                ],
+                "wuling",
+                "changsha",
+                [
+                  "wuling",
+                  "changsha"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "178",
+                  "372"
+                ],
+                "hefei",
+                "wujun",
+                [
+                  "hefei",
+                  "danyang",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 690,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "910"
+                ],
+                "wujun",
+                "xindu",
+                [
+                  "wujun",
+                  "xindu"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wu",
+                680,
+                [
+                  "270"
+                ],
+                "changsha",
+                "lingling",
+                [
+                  "changsha",
+                  "lingling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              },
+              "candidate": {
+                "from_tick": 680,
+                "to_tick": 720,
+                "right_censored": true
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                690,
+                [
+                  "123"
+                ],
+                "jingzhao",
+                "anding",
+                [
+                  "jingzhao",
+                  "anding"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 690,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                690,
+                [
+                  "544"
+                ],
+                "jiujiang",
+                "wujun",
+                [
+                  "jiujiang",
+                  "danyang",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            }
+          ],
+          "N3": [
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "108",
+                  "175"
+                ],
+                "nanyang",
+                "xincheng",
+                [
+                  "nanyang",
+                  "xincheng"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                620,
+                [
+                  "520"
+                ],
+                "wei",
+                "nanyang",
+                [
+                  "wei",
+                  "dongjun",
+                  "chenliu",
+                  "yingchuan",
+                  "nanyang"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 640,
+                "to_tick": 650,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                650,
+                [
+                  "113"
+                ],
+                "xiapi",
+                "guangling",
+                [
+                  "xiapi",
+                  "guangling"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 650,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                660,
+                [
+                  "113"
+                ],
+                "guangling",
+                "wujun",
+                [
+                  "guangling",
+                  "wujun"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 660,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "941"
+                ],
+                "fengyi",
+                "jingzhao",
+                [
+                  "fengyi",
+                  "jingzhao"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "925"
+                ],
+                "henan",
+                "wujun",
+                [
+                  "henan",
+                  "henei",
+                  "chenliu",
+                  "qiao",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "wei",
+                670,
+                [
+                  "66"
+                ],
+                "jiujiang",
+                "wujun",
+                [
+                  "jiujiang",
+                  "xiapi",
+                  "guangling",
+                  "wujun"
+                ],
+                "transfer"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 670,
+                "to_tick": 700,
+                "right_censored": false
+              }
+            },
+            {
+              "identity": [
+                "liu_zhang",
+                670,
+                [
+                  "clerk-000260"
+                ],
+                "bajun",
+                "wuling",
+                [
+                  "bajun",
+                  "fuling",
+                  "badong",
+                  "yidu",
+                  "wuling"
+                ],
+                "transfer"
+              ],
+              "status": "missing"
+            },
+            {
+              "identity": [
+                "wu",
+                700,
+                [
+                  "655"
+                ],
+                "qichun",
+                "jiangxia",
+                [
+                  "qichun",
+                  "jiangxia"
+                ],
+                "attack"
+              ],
+              "status": "matched",
+              "reference": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              },
+              "candidate": {
+                "from_tick": 700,
+                "to_tick": 720,
+                "right_censored": false
+              }
+            }
+          ]
+        },
+        "closure": "passed"
+      }
+    }
+  }
+}

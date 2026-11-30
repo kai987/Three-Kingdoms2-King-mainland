@@ -1,0 +1,574 @@
+{
+  "docs/node-wait-decision-v307/evaluate.py": {
+    "bytes": 15787,
+    "sha256": "278074cb4071b78facd41527d14d9d8d9301b4f68fcb75050603a3a6bd86202f"
+  },
+  "source/remake/__init__.py": {
+    "bytes": 481,
+    "sha256": "8c125dcd7ecb4f34776c24050f76afaf3dcf410ee31250373ddee5ec4b0c346e"
+  },
+  "source/remake/ai_core.py": {
+    "bytes": 2112,
+    "sha256": "4e2d02f19364f41baa64f78cc1476f4c83b44b96b6fe9fb6d9bc765383dce6ca"
+  },
+  "source/remake/allied_assault.py": {
+    "bytes": 4206,
+    "sha256": "1a4f6bc6d9cde6d1a6a52a0daaa32e9b7c1ddae75f8c71e3d10958dea4844261"
+  },
+  "source/remake/army_ration_budget.py": {
+    "bytes": 6875,
+    "sha256": "661e63a5be7e207881ab6f9c7ff954d0ad0cdcf365546810731be7b101007917"
+  },
+  "source/remake/army_relief.py": {
+    "bytes": 44629,
+    "sha256": "3c2c65e9942ee8f91046a0b69027fb7b83cf0c097c1a61a1007784700bf4051b"
+  },
+  "source/remake/battle_ai_deployment.py": {
+    "bytes": 6964,
+    "sha256": "baa854ba32e0ef47a75471825fe0e764f4a2579958df3ce254b23ad94622575a"
+  },
+  "source/remake/battle_allegiance.py": {
+    "bytes": 6718,
+    "sha256": "0216a12bcb6bf3922275b0eec0d7051da7d34f0ef679e9cbfe9b357e9b1059b8"
+  },
+  "source/remake/battle_auto_deployment.py": {
+    "bytes": 9087,
+    "sha256": "b45985459ff62c2e86125f1ff20f864c991528f7d26239eeb56ff7171a42e329"
+  },
+  "source/remake/battle_conditions.py": {
+    "bytes": 13624,
+    "sha256": "c35735b47fde1ee78248fbe6d69328868a412c575c94e85a19c6d4dc33423b84"
+  },
+  "source/remake/battle_deployment.py": {
+    "bytes": 10838,
+    "sha256": "f376cc0b246b2243c5485680624028f86dab101ce2db4bcdeaeec7b43158b3d4"
+  },
+  "source/remake/battle_experience.py": {
+    "bytes": 13193,
+    "sha256": "30b5406e1665e20df60ed9a5d8a0a068ba66a1181b212d9f01203b87db2665bc"
+  },
+  "source/remake/battle_experience_v1.py": {
+    "bytes": 20530,
+    "sha256": "b820111cd3ae30a593d7c518dbda055c7c717e9a794ca19ad8bdf7d9ed30f239"
+  },
+  "source/remake/battle_grid.py": {
+    "bytes": 29051,
+    "sha256": "b9cd2b9f5b8bc591147cf4d78cc8a0feeaf71cd71f640599571ca21b6f3a18ed"
+  },
+  "source/remake/battle_placement.py": {
+    "bytes": 12467,
+    "sha256": "995bad0aba198116e6623081078e6233aa830bb9734790a44735167ba7b34306"
+  },
+  "source/remake/battle_reinforcements.py": {
+    "bytes": 32288,
+    "sha256": "720e9993743772ca1dfe0046fc406b4fae0d42b7c2e92bb0cdf0d5ee3c1e12cf"
+  },
+  "source/remake/battle_services.py": {
+    "bytes": 10556,
+    "sha256": "44e862705c948b33d381db8e671622a6ecc4801e542055e16f57f2fde3bd63d5"
+  },
+  "source/remake/battle_supply.py": {
+    "bytes": 23788,
+    "sha256": "95195f98d22f4501caab347aeaa7fd53a9100e484c48a934f697d3b829b52576"
+  },
+  "source/remake/campaign.py": {
+    "bytes": 77107,
+    "sha256": "bc979126a1402404bb6f40e6abbbcc9aa2e0fc913ba2f2a304696a7c7c57ad6e"
+  },
+  "source/remake/campaign_expansion.py": {
+    "bytes": 102952,
+    "sha256": "0e5a3a3f31d96ac82fac61e0154c1c5c76c27ed6c3bdbc92270b1d02547323d9"
+  },
+  "source/remake/capital_openings.py": {
+    "bytes": 4274,
+    "sha256": "c991feaa8a78f661731763fe7df41eb4a549cccfbafa41e0267f4b8efcb5766c"
+  },
+  "source/remake/city_development.py": {
+    "bytes": 35232,
+    "sha256": "c0770d242050f358d65dc8c9d8da7a921c871b2defc3b3aede045e888cf2ac7b"
+  },
+  "source/remake/city_economy.py": {
+    "bytes": 18833,
+    "sha256": "8efe5472d2d52242c2883e2a68683b55c1ac86b2be41a62d241d30be35da2e5d"
+  },
+  "source/remake/civil_staff.py": {
+    "bytes": 33592,
+    "sha256": "b43660268e26ffa9ab0e58135650aaf5c053c975b023604cdf7b1752c2c9319a"
+  },
+  "source/remake/climate_regions.py": {
+    "bytes": 6056,
+    "sha256": "12f29ac141c921500aff3cfac738f23ff96db06734604ddd3a41d5cb161032db"
+  },
+  "source/remake/command_books.py": {
+    "bytes": 11229,
+    "sha256": "777769ac83fab0285ca05ec3ebe89195a2127f6d10a46f73b341d247dddfc298"
+  },
+  "source/remake/commandery_population.py": {
+    "bytes": 3165,
+    "sha256": "b3484cec6632225200aaf24eb6d3d47098ca47cd846972f46991b18a2c3224ef"
+  },
+  "source/remake/compact_save.py": {
+    "bytes": 2993,
+    "sha256": "5ba659003fe918d6d12e4a76f6837f31ca44253b5c5c06376c9b96fa03bba10d"
+  },
+  "source/remake/convoy_relief.py": {
+    "bytes": 21224,
+    "sha256": "d839cd095f8d551c7356a5c1f71afd53015cfa619fd713050a8a14914bbe70c1"
+  },
+  "source/remake/dated_events.py": {
+    "bytes": 16802,
+    "sha256": "316c841b61452b72f4798ee58f2cdb88d586986f3222fc6f0bd20a5e48ad84a8"
+  },
+  "source/remake/difficulty.py": {
+    "bytes": 1707,
+    "sha256": "dc9e5cc77ccb053cea8821b03a3c4c9f69cd3eae3bdefc9cf99ac596ec9389b7"
+  },
+  "source/remake/diplomacy.py": {
+    "bytes": 25895,
+    "sha256": "913b69ab8a2c40373d4651a255490cfe21efdd91147eed50f70feecd1ace3a0d"
+  },
+  "source/remake/diplomacy_ai.py": {
+    "bytes": 10289,
+    "sha256": "a19ecbef88d785acdf97927afd8c112bacdfccf5535d98397e2543ae0200939f"
+  },
+  "source/remake/domestic.py": {
+    "bytes": 60225,
+    "sha256": "df05d17d2ad1d146601e02dcdeb1a294b30762fe5805c1095cceab3662f69d1e"
+  },
+  "source/remake/economic_regions.py": {
+    "bytes": 2317,
+    "sha256": "cf4d84074769063f6bb7878d875b01e9727e6c12995b4de880c502749634250d"
+  },
+  "source/remake/economy_rules.py": {
+    "bytes": 3230,
+    "sha256": "4d252d9234ec2c1a08d17ada8a61b0c30e940dcdae221e8651b5edb2cc2664bf"
+  },
+  "source/remake/equipment.py": {
+    "bytes": 26124,
+    "sha256": "65df8ab33f741313c3c69a1c7666e997d0662d3d677005d3998af4a79faa9b58"
+  },
+  "source/remake/errors.py": {
+    "bytes": 251,
+    "sha256": "cb6eadb523346b3a0461d5c9df35b0963755ba4099acbaf68601b6879ce6210a"
+  },
+  "source/remake/escort_planning.py": {
+    "bytes": 8850,
+    "sha256": "37f9c939eb1fc37ca1da0d27fb3939cbbc0e7339afedcac59a723b45bc3ae2ce"
+  },
+  "source/remake/events.py": {
+    "bytes": 52417,
+    "sha256": "6665e5b2b00b92e73fd55bbaa07b535d73161f65d77eff7a5c67704f636c972e"
+  },
+  "source/remake/facilities.py": {
+    "bytes": 47220,
+    "sha256": "68e8622215cc5db3715911e885645f2e2ceb557172d95f052fbf04b2d6e29558"
+  },
+  "source/remake/facility_equipment.py": {
+    "bytes": 4534,
+    "sha256": "9d49b3e348c336acba904ed11f0722f2078bba3c9a1a11d4cdc4eec750d47488"
+  },
+  "source/remake/faction_economy.py": {
+    "bytes": 21947,
+    "sha256": "7604542b5d41bf9e05bc5483da229fbfdb48bf0ebad6d69fae673d8201139259"
+  },
+  "source/remake/grain_dispatch.py": {
+    "bytes": 16694,
+    "sha256": "03c56f8f6546d9090f0fac957798bdafa1e5a0fbf18b9e09dd4b4a9664660baf"
+  },
+  "source/remake/grain_market.py": {
+    "bytes": 5039,
+    "sha256": "dcf3d85cfd82cc2831d6c1da82664eb49a15e58c0d7563dddd22d32dcab9a874"
+  },
+  "source/remake/grain_relief.py": {
+    "bytes": 18182,
+    "sha256": "dbb1cab157c194df4b0ecfd670fdf761e00e7a804572ed3f39cdb182d2d67f79"
+  },
+  "source/remake/grain_units.py": {
+    "bytes": 1556,
+    "sha256": "79890436d490095e55b888de84c837ca9efd65d1e905328e35b0f9e86326065e"
+  },
+  "source/remake/granary_demand.py": {
+    "bytes": 5612,
+    "sha256": "6f4a0fdc5c2b84dcdedaaaa5703e8e46ee73ab93116178c18dff9cff92b6f731"
+  },
+  "source/remake/granary_planning.py": {
+    "bytes": 34865,
+    "sha256": "a01a38e82328de047cc2ff80684fbcf8dc51ee792478175560eafb219fc34120"
+  },
+  "source/remake/granary_relay.py": {
+    "bytes": 10027,
+    "sha256": "5cf21c3b91586d7927a0a83a86b05aa1c035a6d21324f5e9b66e91e76b80d50a"
+  },
+  "source/remake/historical_campaigns.py": {
+    "bytes": 36795,
+    "sha256": "be55a4d7acef40b43e6bc7d5581f4b948b145920f94a648f5713523b52e717d7"
+  },
+  "source/remake/historical_chapters.py": {
+    "bytes": 10798,
+    "sha256": "708c624eb4dc74fe48a1775bf1cd66dd6b745a7d671787e4bbbe31c446486dd6"
+  },
+  "source/remake/json_boundary.py": {
+    "bytes": 1578,
+    "sha256": "a946426975b03b00f853430d43552492e29661407516886632e6dd358c019eaa"
+  },
+  "source/remake/large_city_population.py": {
+    "bytes": 3389,
+    "sha256": "756ad04088d05c822f4c4f41acb032c5573b92b8160c23986253b3dc281ac4a9"
+  },
+  "source/remake/logistics.py": {
+    "bytes": 151124,
+    "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db"
+  },
+  "source/remake/logistics_rules.py": {
+    "bytes": 7381,
+    "sha256": "225a7dd731ee5e62b580a092c5fea32786ba7ea98e62154fae049a9a42a2838a"
+  },
+  "source/remake/logistics_strategy.py": {
+    "bytes": 4572,
+    "sha256": "1d76a1886ed22202313c64c30e29ea4cd62b430a2e5152383b03d8f26dfdf7cb"
+  },
+  "source/remake/map_presentation.py": {
+    "bytes": 6774,
+    "sha256": "e15cb9fa34fa84790d1842ca9ab2eddd76ac13398b81232cb7f731412bd77baf"
+  },
+  "source/remake/march_core.py": {
+    "bytes": 7424,
+    "sha256": "aaebfb9d80ac7cc5ceb57d024b93eb287cdb19ba0d5789a865c7af745910f470"
+  },
+  "source/remake/march_supply.py": {
+    "bytes": 48712,
+    "sha256": "6c0011170b281f162b16a3cfb262e688027ee7b6a4493aa15d831133c56ae37d"
+  },
+  "source/remake/market_pricing.py": {
+    "bytes": 6519,
+    "sha256": "11252fea2feadbf5bd9e8f67f03fc894f9bd604cfc937afe1973b505840e327e"
+  },
+  "source/remake/military_budget.py": {
+    "bytes": 15571,
+    "sha256": "f6db54139c3fdd4c159403e60bd43bc6137f2234e0f1c4f52f941fc7a79deb4e"
+  },
+  "source/remake/node_refill.py": {
+    "bytes": 4762,
+    "sha256": "4411519598574aa3e85009846f1f692bb706d775e4b6c73860faa1beca6dc059"
+  },
+  "source/remake/node_wait.py": {
+    "bytes": 21052,
+    "sha256": "7fe1707097251a072de700b629fa5383e2797dd8fd8f72841eb6fea942c20683"
+  },
+  "source/remake/observer.py": {
+    "bytes": 474,
+    "sha256": "2bd0875e93543bca3409235bef3bcc4d8b583d8de3215c9b5c5ae66d432fdd88"
+  },
+  "source/remake/occupation_budget.py": {
+    "bytes": 3587,
+    "sha256": "0cea20bf42485e8015eeff4b1c60b35127194e9dcb16e64964cff542458ad410"
+  },
+  "source/remake/officer_relations.py": {
+    "bytes": 6713,
+    "sha256": "52e2b6447759ae1ab4b418a220cfad5431d4e61c9048d632565f585f53aa8e59"
+  },
+  "source/remake/officers.py": {
+    "bytes": 20421,
+    "sha256": "ff8545d4a53d9c2c44f2ceae5137e8d6ac08c4a3e88c36ba8e7f20adea6cbd1b"
+  },
+  "source/remake/ordinary_population_north.py": {
+    "bytes": 7961,
+    "sha256": "4ad704eb21a95bc20786d539ea6e764792e12fcc148aa95d5546cde6188f6c41"
+  },
+  "source/remake/ordinary_population_southeast.py": {
+    "bytes": 4894,
+    "sha256": "2bd11fde4d2ca49dad59527d8d3d01ebf2a6856ba4a4e44c5df6ad103d76d684"
+  },
+  "source/remake/ordinary_population_southwest.py": {
+    "bytes": 5991,
+    "sha256": "3f4d020ba5c33a3dbac5530a3f394fff503686929cab9eff5e2a0e92148596c8"
+  },
+  "source/remake/ordinary_population_west.py": {
+    "bytes": 5075,
+    "sha256": "e6d0c9f0b0b83134c1f63be365df5dec5cb614cfc835defdb4304ff8f3d02040"
+  },
+  "source/remake/payroll.py": {
+    "bytes": 8167,
+    "sha256": "b76b5aa04fdc535eb92f24b4a45cadcc3ac4dbd5de411aa022a6e62f67be2dfa"
+  },
+  "source/remake/presentation.py": {
+    "bytes": 2680,
+    "sha256": "e39ce23eb6a2ab485e59f653539dd5fc745c5c890d12eeddd064a920a6657e13"
+  },
+  "source/remake/regional_market.py": {
+    "bytes": 28149,
+    "sha256": "9d3c03ce6a2df7686ca81f828d574885be32998fe21dcf80072a9e4762d5a3a6"
+  },
+  "source/remake/regional_procurement.py": {
+    "bytes": 18776,
+    "sha256": "d8c6edb3f68284f606dcd1b714b3409e83a685ab4f776b54af8c18196cfe9f3c"
+  },
+  "source/remake/restore_routes.py": {
+    "bytes": 4883,
+    "sha256": "c9f124a3e85015572b733a80a52741061b2ab94198c9c034f76ecc9137d1a6cc"
+  },
+  "source/remake/route_hazards.py": {
+    "bytes": 12281,
+    "sha256": "af44f6639b072873acd1cfe1b8bbe66438b9b8082919bceba24720ee315eed73"
+  },
+  "source/remake/route_network.py": {
+    "bytes": 2009,
+    "sha256": "f1da08609d42b7d96481c28b64c1d3719bdca9766b251449d3e8b1cd86b09659"
+  },
+  "source/remake/route_observation.py": {
+    "bytes": 2871,
+    "sha256": "6e184893bdae55721f9fde6ef28432dfae1eb38b3fbf9bae6d22085c9dd5babe"
+  },
+  "source/remake/route_safety.py": {
+    "bytes": 65701,
+    "sha256": "995d0f3b1827e96238a82e81cce44465c003672ac1a086623b493656db4f3d9d"
+  },
+  "source/remake/runan_campaign.py": {
+    "bytes": 21125,
+    "sha256": "0cc72c9696e78757425a6fc79a1640e10407e0e2cdd7bf02bb990ba846cf8fa4"
+  },
+  "source/remake/san14_appearance_reference.py": {
+    "bytes": 9314,
+    "sha256": "8b158fcbb2dcb8d988f6ac4e66a3bc04c84ef3a35ad2d9f377029bd1b925b2a6"
+  },
+  "source/remake/san14_opening_forces.py": {
+    "bytes": 7311,
+    "sha256": "8f6aeaeca95ea03ca335396d4464e2d8eee75e219d05691af7a5110321554c84"
+  },
+  "source/remake/san14_opening_posts.py": {
+    "bytes": 4756,
+    "sha256": "ad8e560d542a1c7b17fdeeaaab2598e265e3633b618ccf4fe032ec02d2e3fc5d"
+  },
+  "source/remake/siege.py": {
+    "bytes": 30959,
+    "sha256": "8a79dd3406b4db6fc9ff019e080cfec7f9365a16c9584a5d55e60fd8ef3860f4"
+  },
+  "source/remake/southern_mission.py": {
+    "bytes": 16011,
+    "sha256": "c5e4f44cd6aabeb1e8f7dbb20e964dd9ed68b9ecb181edd48387ce12a7b7cb30"
+  },
+  "source/remake/staging_supply.py": {
+    "bytes": 13412,
+    "sha256": "f651479556ca41ecf5b57685d1011ba2b5db1d21553dfc350caf154c4434219b"
+  },
+  "source/remake/starting_garrisons.py": {
+    "bytes": 7999,
+    "sha256": "734e03e34b078aafd5c7327483b3876dc5740eeb2d544ee3a3c115980c3c1f1c"
+  },
+  "source/remake/strategic_ai.py": {
+    "bytes": 69554,
+    "sha256": "f19e757ad933c6a0e57426c95ac35307da10392111c9aab3303677091602537e"
+  },
+  "source/remake/strategic_granary.py": {
+    "bytes": 25043,
+    "sha256": "e4daa4b12deb7135bc60f62e2f613b1004611f41b70ee5f8bee2659da7ffbda8"
+  },
+  "source/remake/succession.py": {
+    "bytes": 14684,
+    "sha256": "9103dd3e00cdd7d408b9444ce1235f85161828d05c81a9ef88d9c954a0ef2aa6"
+  },
+  "source/remake/succession_depositions.py": {
+    "bytes": 1961,
+    "sha256": "6242f832fbfa52ae0fe23d411937ec8ffbc6aa58ccf07ceba8e7c644c68ca801"
+  },
+  "source/remake/tactic_effects.py": {
+    "bytes": 7514,
+    "sha256": "e36bc93580f1dd74215ceba1a058f9837befadb37e3d8dd43fcfa7f29bbe2fc6"
+  },
+  "source/remake/tactical_ai.py": {
+    "bytes": 32400,
+    "sha256": "61d73a18742863b8b692f7211474b5adc1841a2975579e47a1cfb8229e946613"
+  },
+  "source/remake/three_visits.py": {
+    "bytes": 7323,
+    "sha256": "62d3239e52cf56b00939558a4138054d2d3670d358010653fd04cee16d49be14"
+  },
+  "source/remake/transfer_supply.py": {
+    "bytes": 10306,
+    "sha256": "ab5b98fcb85494987cda92a64fe41eeadaf9b7caeb2f12cb92ec6411b3761161"
+  },
+  "source/remake/transport_allocation.py": {
+    "bytes": 3489,
+    "sha256": "38e7d8054c42292c1daa9d2648265360ab5d9359fe6a1ea16e1b261ff565122e"
+  },
+  "source/remake/transport_candidates.py": {
+    "bytes": 28648,
+    "sha256": "f8b4a61b21f5e30904c2ef86d8cd3d0d42da1f1a815adda65a5c6753eed198a8"
+  },
+  "source/remake/transport_capacity.py": {
+    "bytes": 11221,
+    "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1"
+  },
+  "source/remake/transport_coordination.py": {
+    "bytes": 32981,
+    "sha256": "2b39dbcd8ddb7f77777b3586d857a2b14e32421c8500386e9f8cca0037a51b59"
+  },
+  "source/remake/transport_demands.py": {
+    "bytes": 10666,
+    "sha256": "c94d48bf235b2ea69be05098f6687e70c03ab5fa79c9e9fc0179db7bca9c483e"
+  },
+  "source/remake/transport_emergency.py": {
+    "bytes": 29417,
+    "sha256": "ae7985806863f6edd7baf5422187a5b7a64fa932549f8757d7e46df06bc1f99e"
+  },
+  "source/remake/transshipment.py": {
+    "bytes": 33485,
+    "sha256": "abfa1dd0c5c9b59fb10d185aee1c9dfc99881f07156425711d5fbd50e0ba2689"
+  },
+  "source/remake/travel.py": {
+    "bytes": 82961,
+    "sha256": "41a098f95fc3e279801b23cca377342ac1cfac1753326cce42872ac540d55292"
+  },
+  "source/remake/treasures.py": {
+    "bytes": 28030,
+    "sha256": "f7e6367a1237bf53e7be377b479487f73df9175c134e13a1ea851a1928dc9d57"
+  },
+  "source/remake/troop_types.py": {
+    "bytes": 3900,
+    "sha256": "3c55f460cd9a94780f86d541aa047dd9cd444ecaaa0408c786dfe8170773437e"
+  },
+  "source/remake/war_recovery.py": {
+    "bytes": 15448,
+    "sha256": "37ede9f49b69beaa82496178c3c507d01b11d404799f61973d89c1d717b4a4ec"
+  },
+  "source/remake/winter_agriculture.py": {
+    "bytes": 9120,
+    "sha256": "d1a765bb944d901c94a71f5fb6e84b1ba02ff643f1418f898928832252364074"
+  },
+  "source/remake/winter_agriculture_normals.py": {
+    "bytes": 544,
+    "sha256": "98eb0caca98d079826df4325c06d96313754f3fc0d1496bc876b3819339e5dd4"
+  },
+  "source/remake/winter_climate.py": {
+    "bytes": 7180,
+    "sha256": "106f95d442d72a53d3b5ae4c5c32b2ad3ccba3e4a5cabb81d5d4ebf33206f3d0"
+  },
+  "source/remake/winter_forecast.py": {
+    "bytes": 16419,
+    "sha256": "6addef50f93ab9577b2bb3e6c5264e51eed9d01ea22100f67c49b1df92462ce9"
+  },
+  "source/remake/winter_forecast_normals.py": {
+    "bytes": 121955,
+    "sha256": "b8778a03a59ebe509de04346d9c35d8d8eb9b357c51e45770a09efa67a62c0b6"
+  },
+  "source/remake/winter_strategy.py": {
+    "bytes": 13489,
+    "sha256": "6db528df4a3fefb876f8f5bddc338bdc6cad7ac6e53e2a84f908c4dcf044f0bd"
+  },
+  "source/remake/winter_transport.py": {
+    "bytes": 6796,
+    "sha256": "4e2bfa62c77ac621990bf6eac25455b2653ad66c72d8aff22d31c82c0da22447"
+  },
+  "source/remake/winter_travel.py": {
+    "bytes": 23970,
+    "sha256": "a2458333b4b6010ab4a9c7bb40c97a6f7444111335a046d9d0ec115b6d11a4b1"
+  },
+  "source/remake/winter_weather.py": {
+    "bytes": 23681,
+    "sha256": "56e59372c92b458c3bd477789e30194461a8b4568004f50971e42b65051b60dd"
+  },
+  "tools/economy-balance/common.py": {
+    "bytes": 2161,
+    "sha256": "d4ab63873a3507d39abbedc50505136ed5891fe2b52655b5fb766b6ebd1d6359"
+  },
+  "tools/economy-balance/observe.py": {
+    "bytes": 42368,
+    "sha256": "14bc791bd5467b87a1bb27e7915defe4b452c7603bab5002db98cf06756eda96"
+  },
+  "tools/economy-balance/observer_hooks.py": {
+    "bytes": 32977,
+    "sha256": "b74e301b8d3af8c63d78723f4b8e88a42b4880e6e7060ed267a69719488eb8a1"
+  },
+  "tools/economy-balance/observer_telemetry.py": {
+    "bytes": 21749,
+    "sha256": "c2463c94472be486e1b1d7a97e202eb3003569e735fb4b1d39c4826e47aac4d9"
+  },
+  "tools/economy-balance/observer_v212.py": {
+    "bytes": 18053,
+    "sha256": "f1dcee42d97b28674b2f35972e6359bacaa036e300515a73f80fc6f7587a9c26"
+  },
+  "tools/economy-balance/reproduce_army_relief.py": {
+    "bytes": 5355,
+    "sha256": "c949217004b5b901919a5acc68b92bcc33a7bc846cf9a59bb564530bf7d0efcf"
+  },
+  "tools/economy-balance/v212_experiments.py": {
+    "bytes": 3609,
+    "sha256": "f641c8b42678b6006c3e7b2108229f0e9d1362d40dcfe02501e569fdd4d40872"
+  },
+  "tools/economy-balance/v221_experiments.py": {
+    "bytes": 9340,
+    "sha256": "3e630ef5571cc3dc3d117ef26a54c81e89657e913543f3d5e2b8b24bb052c165"
+  },
+  "tools/economy-balance/v222_experiments.py": {
+    "bytes": 16847,
+    "sha256": "88ebd8bce29f9e4190b6b71045d0385cc127fb346ccf48bb3307d8bca16e4854"
+  },
+  "tools/economy-balance/v22_experiments.py": {
+    "bytes": 9426,
+    "sha256": "7f68b1845a9222ac51cdd4f95060823a96465cb65ad5584f14dc524aecb48ce7"
+  },
+  "tools/economy-balance/v231_observe.py": {
+    "bytes": 18053,
+    "sha256": "0064a804dd217053a6c4ce3a712d6aa9793b894f16c9e7979e51b1ed6f1042f4"
+  },
+  "tools/economy-balance/v23_climate.py": {
+    "bytes": 11097,
+    "sha256": "10058de83a12d28c7ed627d4dd365e510c3a966a2cbf211889fad49c150a8a90"
+  },
+  "tools/economy-balance/v23_observe.py": {
+    "bytes": 12777,
+    "sha256": "4a97237fbae3808b02f8f52993cb99215a3a4c0a7a228d549c2c30603660362a"
+  },
+  "tools/economy-balance/v302_audit.py": {
+    "bytes": 9704,
+    "sha256": "c7e8c30f84141a3b70663727a03f710258b225e3a79aaa9f55237a328f8c2647"
+  },
+  "tools/economy-balance/v3052_probe.py": {
+    "bytes": 8545,
+    "sha256": "8f29bdae96badcfee60b2b54867ef36374c1b53e6a86deb634705a53bcc5a0af"
+  },
+  "tools/economy-balance/v3055_capture.py": {
+    "bytes": 32445,
+    "sha256": "4e4eaa5060aa713f8d5fd405c92e1eabb22ec92e3781e259768f2f11168574ee"
+  },
+  "tools/economy-balance/v3055_replay.py": {
+    "bytes": 11105,
+    "sha256": "d120d1ddc8c5a7dd2b8d244138ec1a348f0841f5ded245d7028494d7231add01"
+  },
+  "tools/economy-balance/v3056_observation.py": {
+    "bytes": 3649,
+    "sha256": "09b12c301724efa0a163d8106bb1a4a791ecf0f5e060529822eec6efcd947104"
+  },
+  "tools/economy-balance/v305_observe.py": {
+    "bytes": 20313,
+    "sha256": "69d8ead963f6634c9e0566319636f6a432db15f0cda11b9ba98d3b87e9963137"
+  },
+  "tools/economy-balance/v305_verify.py": {
+    "bytes": 30403,
+    "sha256": "93cc557422e00b46662fe09bda088408bd3845b5c12f5e01365910882da0f308"
+  },
+  "tools/economy-balance/v306_run.py": {
+    "bytes": 15891,
+    "sha256": "3aa41d8d69b66b062de7e83e8c933279a003a663ad33aab35edd626a43be9e58"
+  },
+  "tools/economy-balance/v3071_inputs.py": {
+    "bytes": 3627,
+    "sha256": "d08b7c43f37df9e35c76923411b68fca40d1f726b8bc4a0e37e6e8303949a72e"
+  },
+  "tools/economy-balance/v3072_evidence.py": {
+    "bytes": 12653,
+    "sha256": "d3f7fad80167f5047426b58d11ab6e0afc626ab6a678ec3f0ee5caf98fe9477c"
+  },
+  "tools/economy-balance/v3072_run.py": {
+    "bytes": 12694,
+    "sha256": "9f3f4c8727f16dcca63005d0f5baf05f359058539105b7a194826380853327d8"
+  },
+  "tools/economy-balance/v3072_trace.py": {
+    "bytes": 16209,
+    "sha256": "ca0b20cf50b168566de7247fa401fd36211419f1ad5cbfd6d09f0cdedb9dda6f"
+  },
+  "tools/economy-balance/v307_run.py": {
+    "bytes": 18669,
+    "sha256": "51097d044e12c98a831c4b06c42273138b8267ccb9cdc13fd0dff5428b9972f1"
+  }
+}

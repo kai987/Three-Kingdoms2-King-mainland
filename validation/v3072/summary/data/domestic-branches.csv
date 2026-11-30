@@ -1,0 +1,3 @@
+arm,command,entry,preview_reason,last_dispatch_turn,actual_dispatch_count,limit,branch_line,transfer,official_queue
+P,68,34898,no_surplus,59,0,1,1205,observed,observed
+D,68,34071,already_dispatched,68,1,1,1206,not_called,not_called

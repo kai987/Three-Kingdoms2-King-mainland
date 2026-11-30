@@ -1,0 +1,143 @@
+{
+  "case": "N3",
+  "arm": "D",
+  "invocation": "1796074625667741000",
+  "producer": "2f4d1f010b6891ff7b2d555de35d4467471329f3",
+  "freeze": {
+    "bytes": 25311,
+    "sha256": "2b5b377804765f45afb68c92268bbb15e04eb7ff8b6e1385209ad3c0ec91eb6a"
+  },
+  "status": "passed",
+  "commands": [
+    {
+      "index": 65,
+      "status": "passed"
+    },
+    {
+      "index": 66,
+      "status": "passed"
+    },
+    {
+      "index": 67,
+      "status": "passed"
+    },
+    {
+      "index": 68,
+      "status": "passed"
+    }
+  ],
+  "opening": {
+    "version": 3,
+    "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "checksum": "dfa0584087ab42eea9a565f4a8f5ae830dff2ffd7d25fbce0b63f296f05b9a9d",
+    "world": "0500ceb4bc7dd75dd518044e907c793fa4b7ff2162d04b23c5a35402c6246cec",
+    "scenario": "mainland208-10",
+    "turn": 65,
+    "phase": "city",
+    "seed": 3,
+    "rng": {
+      "state": 1270425141,
+      "draws": 2994
+    },
+    "extension_keys": [
+      "ai_attacks",
+      "ai_cursor",
+      "ai_logistics_pressure",
+      "ai_logistics_strategy_version",
+      "ai_queue",
+      "ai_reports",
+      "ai_strategy",
+      "ai_war_recovery",
+      "army_ration_budget_rules_version",
+      "city_development",
+      "civil_staff",
+      "command_books",
+      "dated_events",
+      "difficulty",
+      "diplomacy",
+      "domestic",
+      "economy_rules_version",
+      "ended_factions",
+      "equipment",
+      "events",
+      "facilities",
+      "free_locations",
+      "grain_market",
+      "grain_rations",
+      "grain_scale",
+      "historical_campaigns",
+      "leaders",
+      "logistics",
+      "logistics_rules_version",
+      "node_refill_rules_version",
+      "node_wait_rules_version",
+      "officer_actions",
+      "outcome",
+      "payroll",
+      "pending_succession",
+      "regional_market",
+      "regional_market_rules_version",
+      "route_safety",
+      "route_safety_mode",
+      "route_safety_rules_version",
+      "strategic_granary",
+      "strategic_granary_rules_version",
+      "transport_emergency_rules_version",
+      "travel",
+      "treasury",
+      "weather_forecast_version",
+      "weather_rules_version",
+      "winter_weather"
+    ],
+    "missing": [
+      "transport_capacity_rules_version",
+      "transport_coordination_rules_version"
+    ],
+    "versions": {
+      "ai_logistics_strategy_version": 211,
+      "army_ration_budget_rules_version": 306,
+      "economy_rules_version": 2,
+      "logistics_rules_version": 2,
+      "node_refill_rules_version": 3062,
+      "node_wait_rules_version": 307,
+      "regional_market_rules_version": 301,
+      "route_safety_mode": "full",
+      "route_safety_rules_version": 3053,
+      "strategic_granary_rules_version": 302,
+      "transport_emergency_rules_version": 222,
+      "weather_forecast_version": 231,
+      "weather_rules_version": 23
+    },
+    "rule_features": {
+      "strategic_granary": {
+        "features": {
+          "proactive": true,
+          "relay": false,
+          "winter": true
+        }
+      }
+    },
+    "logistics_bajun": {
+      "owner": "liu_zhang",
+      "policy": {
+        "enabled": true,
+        "target_city": null,
+        "reserve_gold": 200,
+        "reserve_grain": 5000,
+        "reserve_reserves": 500,
+        "reserve_officers": 2,
+        "target_gold": 600,
+        "target_grain": 18000,
+        "target_reserves": 2000,
+        "target_officers": 10,
+        "allow_sea": false,
+        "allow_special": false,
+        "max_gold": 2000,
+        "max_grain": 50000,
+        "max_reserves": 1000,
+        "max_officers": 3
+      },
+      "last_dispatch_turn": 59
+    }
+  }
+}

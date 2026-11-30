@@ -1,0 +1,5 @@
+2026-11-30T21:43:42.2688745Z {"cross_host": true, "recorded_host": "aarch64-apple-darwin", "build_host": "x86_64-unknown-linux-gnu", "committed_sha256": "b2fc9be871e2512f3861a32aec4a05c988caafb31b71e5b7fa0484b41ff62f75", "rebuilt_sha256": "769a62afc9fae9bfe50faa2c628efd3bf8ddf8c3682b47cbebc58d12cc141746", "next_check": "Run parity against BOTH committed and rebuilt WASM"}
+2026-11-30T21:43:42.2693858Z {"native": "/home/runner/work/Three-Kingdoms2-King-mainland/Three-Kingdoms2-King-mainland/build/march-core/libmarch_core.so", "wasm_bytes": 415110, "sha256": "769a62afc9fae9bfe50faa2c628efd3bf8ddf8c3682b47cbebc58d12cc141746"}
+2026-11-30T21:44:13.1242674Z Rust/WASM parity: 24689Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+2026-11-30T21:44:13.8775192Z SHA256 digest of uploaded artifact zip is 612ee6bff14dd3ce06e558b12420e563affc55efcfaf3fd8d0283c3d61d08943
+2026-11-30T21:44:14.1927595Z Artifact native-reference-22cef809dc0383b495a95d2ecfee7a5e9277c2dc.zip successfully finalized. Artifact ID 15426462381

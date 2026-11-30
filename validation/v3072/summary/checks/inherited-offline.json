@@ -1,0 +1,91 @@
+{
+  "status": "passed",
+  "trees": {
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511"
+  },
+  "outputs": {
+    "n2-cargo-summary.json": {
+      "status": "passed",
+      "current": {
+        "bytes": 769,
+        "sha256": "087c35baf947f140a5daeb9d8144fc3d3624bfce10682638542679fed2c43a26"
+      },
+      "previous": {
+        "bytes": 769,
+        "sha256": "087c35baf947f140a5daeb9d8144fc3d3624bfce10682638542679fed2c43a26",
+        "git_blob": "baa7294253f86f103ba8b97f79483b1907f6ed0c"
+      }
+    },
+    "n2-cargo-groups.csv": {
+      "status": "passed",
+      "current": {
+        "bytes": 24556,
+        "sha256": "80d963d60f797371d5211bbeced86a91b480c9974cf341d6fde246486e1272fe"
+      },
+      "previous": {
+        "bytes": 24556,
+        "sha256": "80d963d60f797371d5211bbeced86a91b480c9974cf341d6fde246486e1272fe",
+        "git_blob": "e8ff23cd91930eed0cae6217c518a5229a3eac83"
+      }
+    },
+    "six-arm-comparison.json": {
+      "status": "passed",
+      "current": {
+        "bytes": 100392,
+        "sha256": "03f49768a99857188037d30a3320c1e191919988c10f9fc0accdeb7936f25206"
+      },
+      "previous": {
+        "bytes": 100392,
+        "sha256": "03f49768a99857188037d30a3320c1e191919988c10f9fc0accdeb7936f25206",
+        "git_blob": "91e9c3199431424f15ef3042cd7c3c4ce3cba685"
+      }
+    },
+    "terminal-credit-bridges.json": {
+      "status": "passed",
+      "current": {
+        "bytes": 238457,
+        "sha256": "7e338b29450f54583a8baeb16c25e909e2599010f1fdb7d1575ee73477ffc14d"
+      },
+      "previous": {
+        "bytes": 238457,
+        "sha256": "7e338b29450f54583a8baeb16c25e909e2599010f1fdb7d1575ee73477ffc14d",
+        "git_blob": "687e4689ce7313bf229e3bc0655b928d4d4f5c3a"
+      }
+    },
+    "original-endpoint-accounts.json": {
+      "status": "passed",
+      "current": {
+        "bytes": 6667,
+        "sha256": "8f46de134c7b6112352e29db248e27866121556cc7de952e4cb0255e37e47d3c"
+      },
+      "previous": {
+        "bytes": 6667,
+        "sha256": "8f46de134c7b6112352e29db248e27866121556cc7de952e4cb0255e37e47d3c",
+        "git_blob": "99572e8ccd89379fa7683e5354dc8320127f5fbe"
+      }
+    },
+    "n3-original-task.json": {
+      "status": "passed",
+      "current": {
+        "bytes": 339362,
+        "sha256": "af74fb7d5321a2b5e05306d3398eb22a8f7b932cb4a8ed767b939266a026c054"
+      },
+      "previous": {
+        "bytes": 626459,
+        "sha256": "7d564e0ab3c35e7a99db6346e2516f2ed4a09412f15f8e9104f312766ffd3f8c",
+        "git_blob": "f3eab9085895de10ce7bdaa600a77ff24374a21c"
+      }
+    }
+  },
+  "evaluator": {
+    "bytes": 16024,
+    "sha256": "808b24175d087bb8e2cb7d80126005f67fd6c4f3736a0c39d91e491cb60c460e",
+    "git_blob": "164fa845caf4c264d86c515c09f764c51823f687"
+  },
+  "formatter": {
+    "bytes": 5901,
+    "sha256": "ed8b6bb9ce4bcfe0275dfcdc3608256668521d8026a479c3745cbf0ec880b76e",
+    "git_blob": "3c07af72915755cde18c2811bdba8b691eb6e58a"
+  }
+}

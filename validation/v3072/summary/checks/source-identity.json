@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "development_base": "04ab575495a28d20fd663e5bb9260fbe80f8f963",
+  "initial_protocol": "2afe6a2ebadfe602895b6e67b53665142c3993e0",
+  "historical_producer": "2f4d1f010b6891ff7b2d555de35d4467471329f3",
+  "final_tool_head": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+  "verified_remote_development_head": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+  "origin_main_at_verification": "48ec65f3f3aea4571da33023291b43cd136e0912",
+  "producer_to_final": [
+    "docs/domestic-transfer-attribution-v3072/README.md",
+    "tools/economy-balance/v3072_analyze.py"
+  ],
+  "fixed_production": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+  "production_trees": {
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511"
+  },
+  "changed_production_or_workflow_files": [],
+  "original_archive": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+  "previous_archive": "b42af9b13eeab1206facea15ad7e94544e78866e",
+  "prior_execution_checkout": "113683f11f37ae166e6d95d1d71ab8dca3912ada",
+  "scenario": "game/data/campaigns/208-10.json",
+  "n2_loss": {
+    "B": 17590,
+    "P": 16881,
+    "D": 17827
+  }
+}

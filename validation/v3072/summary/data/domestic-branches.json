@@ -1,0 +1,2216 @@
+{
+  "P": {
+    "arm": "P",
+    "status": "closed",
+    "finish": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 32087,
+        "legacy_anchor": 5322,
+        "function": "remake.domestic.finish_faction_turn",
+        "call_id": 32087,
+        "parent": 27680,
+        "line": 889,
+        "caller": {
+          "line": 1107,
+          "module": "remake.strategic_ai",
+          "name": "run"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 37363,
+        "legacy_anchor": 5404,
+        "function": "remake.domestic.finish_faction_turn",
+        "call_id": 32087,
+        "parent": 27680,
+        "line": 1011,
+        "caller": {
+          "line": 1107,
+          "module": "remake.strategic_ai",
+          "name": "run"
+        }
+      },
+      "result": null
+    },
+    "automatic": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 32209,
+        "legacy_anchor": 5322,
+        "function": "remake.domestic.run_automatic",
+        "call_id": 32209,
+        "parent": 32087,
+        "line": 799,
+        "caller": {
+          "line": 912,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 36108,
+        "legacy_anchor": 5386,
+        "function": "remake.domestic.run_automatic",
+        "call_id": 32209,
+        "parent": 32087,
+        "line": 826,
+        "caller": {
+          "line": 912,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "result": null
+    },
+    "appointments": {
+      "civil": 826,
+      "manual_offices": [],
+      "military": 441,
+      "policy": {
+        "auto_persuade": true,
+        "auto_recruit": true,
+        "budget": 100,
+        "envoy": null,
+        "excluded_targets": [],
+        "gold_floor": 100,
+        "grain_floor": 2000,
+        "min_chance": 20,
+        "priority": "best",
+        "recruit_budget": 50,
+        "recruit_enabled": true,
+        "reserve_target": 2000,
+        "task_order": [
+          "recruit",
+          "personnel",
+          "transport"
+        ],
+        "training_enabled": true
+      }
+    },
+    "eligible": {
+      "discretionary_cities": [
+        "badong",
+        "bajun",
+        "baxi",
+        "dangqu",
+        "fuling",
+        "fuxian",
+        "guanghan",
+        "hanjia",
+        "hanzhong",
+        "jiameng",
+        "jiangyang",
+        "jianning",
+        "jingzhao",
+        "nanguang",
+        "nanjun",
+        "qianwei",
+        "shujun",
+        "wenshan",
+        "wudu",
+        "wuling",
+        "xinggu",
+        "yidu",
+        "yiling",
+        "yinping",
+        "yongchang",
+        "yuexi",
+        "yunnan",
+        "zangke",
+        "zhuti",
+        "zitong"
+      ],
+      "eligible": [
+        "badong",
+        "bajun",
+        "baxi",
+        "dangqu",
+        "fuling",
+        "fuxian",
+        "guanghan",
+        "hanjia",
+        "hanzhong",
+        "jiameng",
+        "jiangyang",
+        "jianning",
+        "jingzhao",
+        "nanguang",
+        "nanjun",
+        "qianwei",
+        "shujun",
+        "wenshan",
+        "wudu",
+        "wuling",
+        "xinggu",
+        "yidu",
+        "yiling",
+        "yinping",
+        "yongchang",
+        "yuexi",
+        "yunnan",
+        "zangke",
+        "zhuti",
+        "zitong"
+      ],
+      "food_priority": {
+        "unordered": []
+      },
+      "policy": {
+        "auto_persuade": true,
+        "auto_recruit": true,
+        "budget": 100,
+        "envoy": null,
+        "excluded_targets": [],
+        "gold_floor": 100,
+        "grain_floor": 2000,
+        "min_chance": 20,
+        "priority": "best",
+        "recruit_budget": 50,
+        "recruit_enabled": true,
+        "reserve_target": 2000,
+        "task_order": [
+          "recruit",
+          "personnel",
+          "transport"
+        ],
+        "training_enabled": true
+      }
+    },
+    "last_auto_turn_before": 67,
+    "outer_book": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34892,
+        "legacy_anchor": 5382,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34892,
+        "parent": 32209,
+        "line": 77,
+        "caller": {
+          "line": 885,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34896,
+        "legacy_anchor": 5382,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34892,
+        "parent": 32209,
+        "line": 79,
+        "caller": {
+          "line": 885,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "result": true
+    },
+    "preview_book": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34964,
+        "legacy_anchor": 5382,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34964,
+        "parent": 34958,
+        "line": 77,
+        "caller": {
+          "line": 715,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34968,
+        "legacy_anchor": 5382,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34964,
+        "parent": 34958,
+        "line": 79,
+        "caller": {
+          "line": 715,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "result": true
+    },
+    "book_snapshot": {
+      "total": 29,
+      "used": 22
+    },
+    "transport_entry": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34898,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics.auto_dispatch_city",
+        "call_id": 34898,
+        "parent": 32209,
+        "line": 1157,
+        "caller": {
+          "line": 886,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35103,
+        "legacy_anchor": 5386,
+        "function": "remake.logistics.auto_dispatch_city",
+        "call_id": 34898,
+        "parent": 32209,
+        "line": 1205,
+        "caller": {
+          "line": 886,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "result": true
+    },
+    "transport_quote": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34958,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics.preview",
+        "call_id": 34958,
+        "parent": 34898,
+        "line": 707,
+        "caller": {
+          "line": 1202,
+          "module": "remake.logistics",
+          "name": "auto_dispatch_city"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35009,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics.preview",
+        "call_id": 34958,
+        "parent": 34898,
+        "line": 745,
+        "caller": {
+          "line": 1202,
+          "module": "remake.logistics",
+          "name": "auto_dispatch_city"
+        }
+      },
+      "result": [
+        null,
+        "no_surplus"
+      ]
+    },
+    "blocker": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34969,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.dispatch_blocker",
+        "call_id": 34969,
+        "parent": 34958,
+        "line": 108,
+        "caller": {
+          "line": 717,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34983,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.dispatch_blocker",
+        "call_id": 34969,
+        "parent": 34958,
+        "line": 113,
+        "caller": {
+          "line": 717,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "result": null
+    },
+    "dispatch_count": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34971,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.dispatch_count",
+        "call_id": 34971,
+        "parent": 34969,
+        "line": 72,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34974,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.dispatch_count",
+        "call_id": 34971,
+        "parent": 34969,
+        "line": 76,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "result": 0
+    },
+    "dispatch_limit": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34975,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.dispatch_limit",
+        "call_id": 34975,
+        "parent": 34969,
+        "line": 54,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34976,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.dispatch_limit",
+        "call_id": 34975,
+        "parent": 34969,
+        "line": 55,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "result": 1
+    },
+    "market_trade": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 37202,
+        "legacy_anchor": 5398,
+        "function": "remake.regional_market.automatic_trade",
+        "call_id": 37202,
+        "parent": 32087,
+        "line": 320,
+        "caller": {
+          "line": 928,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 37203,
+        "legacy_anchor": 5398,
+        "function": "remake.regional_market.automatic_trade",
+        "call_id": 37202,
+        "parent": 32087,
+        "line": 322,
+        "caller": {
+          "line": 928,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "result": null
+    },
+    "capacity_version": null,
+    "coordination_version": null,
+    "previous_dispatch_marker": 59,
+    "preview_handling": {
+      "case": "N3",
+      "arm": "P",
+      "command": 68,
+      "sequence": 35010,
+      "legacy_anchor": 5382,
+      "function": "remake.logistics.auto_dispatch_city",
+      "call_id": 34898,
+      "parent": 32209,
+      "line": 1203,
+      "caller": {
+        "line": 886,
+        "module": "remake.domestic",
+        "name": "run_automatic"
+      }
+    },
+    "transfer": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35013,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics._auto_transfer_city",
+        "call_id": 35013,
+        "parent": 34898,
+        "line": 1472,
+        "caller": {
+          "line": 1205,
+          "module": "remake.logistics",
+          "name": "auto_dispatch_city"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35102,
+        "legacy_anchor": 5386,
+        "function": "remake.logistics._auto_transfer_city",
+        "call_id": 35013,
+        "parent": 34898,
+        "line": 1498,
+        "caller": {
+          "line": 1205,
+          "module": "remake.logistics",
+          "name": "auto_dispatch_city"
+        }
+      },
+      "result": true
+    },
+    "queue": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35061,
+        "legacy_anchor": 5382,
+        "function": "remake.travel.TravelCampaign._queue_march",
+        "call_id": 35061,
+        "parent": 35013,
+        "line": 346,
+        "caller": {
+          "line": 1497,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35100,
+        "legacy_anchor": 5386,
+        "function": "remake.travel.TravelCampaign._queue_march",
+        "call_id": 35061,
+        "parent": 35013,
+        "line": 419,
+        "caller": {
+          "line": 1497,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "result": null
+    },
+    "branch": {
+      "case": "N3",
+      "arm": "P",
+      "command": 68,
+      "sequence": 35012,
+      "legacy_anchor": 5382,
+      "function": "remake.logistics.auto_dispatch_city",
+      "call_id": 34898,
+      "parent": 32209,
+      "line": 1205,
+      "caller": {
+        "line": 886,
+        "module": "remake.domestic",
+        "name": "run_automatic"
+      }
+    },
+    "active_count": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34978,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.active_count",
+        "call_id": 34978,
+        "parent": 34969,
+        "line": 67,
+        "caller": {
+          "line": 111,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 34979,
+        "legacy_anchor": 5382,
+        "function": "remake.transport_capacity.active_count",
+        "call_id": 34978,
+        "parent": 34969,
+        "line": 69,
+        "caller": {
+          "line": 111,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "result": 0
+    },
+    "cooldown": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35005,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics.preview",
+        "call_id": 34958,
+        "parent": 34898,
+        "line": 742,
+        "caller": {
+          "line": 1202,
+          "module": "remake.logistics",
+          "name": "auto_dispatch_city"
+        }
+      },
+      "expiry": 71,
+      "before": {
+        "gold": 500,
+        "grain": 12850,
+        "reserves": 1000,
+        "treasure": 0
+      },
+      "after": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      }
+    },
+    "direct_quote": "not_evaluated_after_empty_cargo",
+    "transfer_slots": {
+      "inbound": 0,
+      "room": 97,
+      "slots": 1,
+      "wanted": 8
+    },
+    "transfer_visits": [
+      {
+        "coordinate": {
+          "case": "N3",
+          "arm": "P",
+          "command": 68,
+          "sequence": 35052,
+          "legacy_anchor": 5382,
+          "function": "remake.logistics._auto_transfer_city",
+          "call_id": 35013,
+          "parent": 34898,
+          "line": 1493,
+          "caller": {
+            "line": 1205,
+            "module": "remake.logistics",
+            "name": "auto_dispatch_city"
+          }
+        },
+        "chosen": [],
+        "ident": "clerk-000260",
+        "slots": 1
+      },
+      {
+        "coordinate": {
+          "case": "N3",
+          "arm": "P",
+          "command": 68,
+          "sequence": 35058,
+          "legacy_anchor": 5382,
+          "function": "remake.logistics._auto_transfer_city",
+          "call_id": 35013,
+          "parent": 34898,
+          "line": 1493,
+          "caller": {
+            "line": 1205,
+            "module": "remake.logistics",
+            "name": "auto_dispatch_city"
+          }
+        },
+        "chosen": [
+          "clerk-000260"
+        ],
+        "ident": "clerk-000095",
+        "slots": 1
+      }
+    ],
+    "transfer_rations": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35054,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics._rations",
+        "call_id": 35054,
+        "parent": 35013,
+        "line": 514,
+        "caller": {
+          "line": 1494,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35055,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics._rations",
+        "call_id": 35054,
+        "parent": 35013,
+        "line": 516,
+        "caller": {
+          "line": 1494,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "result": 1909
+    },
+    "legal_route": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35044,
+        "legacy_anchor": 5382,
+        "function": "remake.travel.TravelCampaign._travel_path",
+        "call_id": 35044,
+        "parent": 35013,
+        "line": 114,
+        "caller": {
+          "line": 1489,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35045,
+        "legacy_anchor": 5382,
+        "function": "remake.travel.TravelCampaign._travel_path",
+        "call_id": 35044,
+        "parent": 35013,
+        "line": 124,
+        "caller": {
+          "line": 1489,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "result": {
+        "days": 34,
+        "distance_km": 1003.9,
+        "grain_per_officer": 20,
+        "modes": [
+          "land",
+          "river"
+        ],
+        "months": 2,
+        "path": [
+          "bajun",
+          "fuling",
+          "badong",
+          "yidu",
+          "wuling"
+        ],
+        "routes": [
+          {
+            "base_days": 8,
+            "days": 8,
+            "distance_km": 211.4,
+            "draw": [
+              {
+                "access_id": "bajun",
+                "mode": "land",
+                "points": [
+                  [
+                    398,
+                    553
+                  ],
+                  [
+                    404,
+                    578
+                  ]
+                ]
+              },
+              {
+                "mode": "river",
+                "points": [
+                  [
+                    404,
+                    578
+                  ],
+                  [
+                    407,
+                    578
+                  ],
+                  [
+                    410,
+                    578
+                  ],
+                  [
+                    413,
+                    578
+                  ],
+                  [
+                    416,
+                    578
+                  ],
+                  [
+                    419,
+                    580
+                  ],
+                  [
+                    422,
+                    580
+                  ],
+                  [
+                    425,
+                    580
+                  ],
+                  [
+                    428,
+                    580
+                  ],
+                  [
+                    431,
+                    582
+                  ],
+                  [
+                    434,
+                    582
+                  ],
+                  [
+                    437,
+                    582
+                  ],
+                  [
+                    440,
+                    582
+                  ],
+                  [
+                    443,
+                    582
+                  ],
+                  [
+                    446,
+                    582
+                  ],
+                  [
+                    449,
+                    582
+                  ],
+                  [
+                    452,
+                    582
+                  ],
+                  [
+                    455,
+                    582
+                  ],
+                  [
+                    458,
+                    583
+                  ],
+                  [
+                    461,
+                    583
+                  ],
+                  [
+                    464,
+                    583
+                  ],
+                  [
+                    467,
+                    583
+                  ],
+                  [
+                    470,
+                    583
+                  ],
+                  [
+                    473,
+                    583
+                  ],
+                  [
+                    476,
+                    583
+                  ],
+                  [
+                    479,
+                    583
+                  ],
+                  [
+                    482,
+                    583
+                  ],
+                  [
+                    485,
+                    583
+                  ],
+                  [
+                    488,
+                    580
+                  ],
+                  [
+                    491,
+                    578
+                  ]
+                ],
+                "reach_id": "yangtze:bajun:fuling",
+                "river_id": "yangtze"
+              },
+              {
+                "access_id": "fuling",
+                "mode": "land",
+                "points": [
+                  [
+                    491,
+                    578
+                  ],
+                  [
+                    474,
+                    549
+                  ]
+                ]
+              }
+            ],
+            "embark_days": 1,
+            "flow": "downstream",
+            "from": "bajun",
+            "geo": [
+              [
+                106.58,
+                29.55
+              ],
+              [
+                107.4,
+                29.7
+              ]
+            ],
+            "hazard": null,
+            "history": {
+              "basis": "共用河段與城池接岸道路的遊戲概化；河道沿現有像素河流，港點與地理校準不是考證復原的古港。新河段沿用既有方向航速，內河不適用海路季風與海上風暴減員。",
+              "classification": "historical_water_system_authorial_game_calibration",
+              "sources": [
+                "https://zh.wikisource.org/zh-hant/三國志/卷36",
+                "https://zh.wikisource.org/zh-hant/三國志/卷54",
+                "https://zh.wikisource.org/zh-hant/水經注/35"
+              ]
+            },
+            "id": "bajun:fuling:river",
+            "land_access_days": 5,
+            "land_km": 128,
+            "mode": "river",
+            "river_km": 83.4,
+            "river_segments": [
+              {
+                "distance_km": 83.4,
+                "downstream_from": "bajun",
+                "flow": "downstream",
+                "name_ja": "長江",
+                "name_tc": "長江",
+                "reach_id": "yangtze:bajun:fuling",
+                "river_id": "yangtze",
+                "speed_key": "yangtze",
+                "speed_km_per_day": 50
+              }
+            ],
+            "sea_km": 0,
+            "speed_km_per_day": 50,
+            "terrain": "river",
+            "timing_geometry": {
+              "parts": [
+                {
+                  "chord_px": 25.70992,
+                  "length_px": 25.709921,
+                  "mode": "land",
+                  "shape_ratio": 1.000000039
+                },
+                {
+                  "chord_px": 87,
+                  "length_px": 89.604576,
+                  "mode": "river",
+                  "shape_ratio": 1.029937655
+                },
+                {
+                  "chord_px": 33.615473,
+                  "length_px": 33.615471,
+                  "mode": "land",
+                  "shape_ratio": 1
+                }
+              ],
+              "schema": "tk2-route-timing-v1"
+            },
+            "to": "fuling",
+            "water_days": 2
+          },
+          {
+            "base_days": 13,
+            "days": 12,
+            "distance_km": 383.5,
+            "draw": [
+              {
+                "access_id": "fuling",
+                "mode": "land",
+                "points": [
+                  [
+                    474,
+                    549
+                  ],
+                  [
+                    491,
+                    578
+                  ]
+                ]
+              },
+              {
+                "mode": "river",
+                "points": [
+                  [
+                    491,
+                    578
+                  ],
+                  [
+                    493,
+                    575
+                  ],
+                  [
+                    496,
+                    572
+                  ],
+                  [
+                    499,
+                    569
+                  ],
+                  [
+                    502,
+                    567
+                  ],
+                  [
+                    505,
+                    565
+                  ],
+                  [
+                    508,
+                    562
+                  ],
+                  [
+                    511,
+                    559
+                  ],
+                  [
+                    514,
+                    556
+                  ],
+                  [
+                    517,
+                    553
+                  ],
+                  [
+                    520,
+                    550
+                  ],
+                  [
+                    522,
+                    547
+                  ],
+                  [
+                    525,
+                    544
+                  ],
+                  [
+                    528,
+                    541
+                  ],
+                  [
+                    530,
+                    538
+                  ],
+                  [
+                    533,
+                    535
+                  ],
+                  [
+                    535,
+                    532
+                  ],
+                  [
+                    538,
+                    529
+                  ],
+                  [
+                    541,
+                    527
+                  ],
+                  [
+                    544,
+                    525
+                  ],
+                  [
+                    547,
+                    523
+                  ],
+                  [
+                    550,
+                    520
+                  ],
+                  [
+                    553,
+                    518
+                  ],
+                  [
+                    556,
+                    515
+                  ],
+                  [
+                    559,
+                    512
+                  ],
+                  [
+                    562,
+                    511
+                  ],
+                  [
+                    565,
+                    509
+                  ],
+                  [
+                    568,
+                    507
+                  ]
+                ],
+                "reach_id": "yangtze:fuling:badong",
+                "river_id": "yangtze"
+              },
+              {
+                "access_id": "badong",
+                "mode": "land",
+                "points": [
+                  [
+                    568,
+                    507
+                  ],
+                  [
+                    555,
+                    476
+                  ]
+                ]
+              }
+            ],
+            "embark_days": 1,
+            "flow": "downstream",
+            "from": "fuling",
+            "geo": [
+              [
+                107.4,
+                29.7
+              ],
+              [
+                109.57,
+                31.03
+              ]
+            ],
+            "hazard": null,
+            "history": {
+              "basis": "共用河段與城池接岸道路的遊戲概化；河道沿現有像素河流，港點與地理校準不是考證復原的古港。新河段沿用既有方向航速，內河不適用海路季風與海上風暴減員。",
+              "classification": "historical_water_system_authorial_game_calibration",
+              "sources": [
+                "https://zh.wikisource.org/zh-hant/三國志/卷36",
+                "https://zh.wikisource.org/zh-hant/三國志/卷54",
+                "https://zh.wikisource.org/zh-hant/水經注/35"
+              ]
+            },
+            "id": "fuling:badong:river",
+            "land_access_days": 5,
+            "land_km": 126.1,
+            "mode": "river",
+            "river_km": 257.4,
+            "river_segments": [
+              {
+                "distance_km": 257.4,
+                "downstream_from": "fuling",
+                "flow": "downstream",
+                "name_ja": "長江",
+                "name_tc": "長江",
+                "reach_id": "yangtze:fuling:badong",
+                "river_id": "yangtze",
+                "speed_key": "yangtze",
+                "speed_km_per_day": 50
+              }
+            ],
+            "sea_km": 0,
+            "speed_km_per_day": 50,
+            "terrain": "river",
+            "timing_geometry": {
+              "parts": [
+                {
+                  "chord_px": 33.615473,
+                  "length_px": 33.615471,
+                  "mode": "land",
+                  "shape_ratio": 1
+                },
+                {
+                  "chord_px": 104.737768,
+                  "length_px": 105.577049,
+                  "mode": "river",
+                  "shape_ratio": 1.008013165
+                },
+                {
+                  "chord_px": 33.615473,
+                  "length_px": 33.615471,
+                  "mode": "land",
+                  "shape_ratio": 1
+                }
+              ],
+              "schema": "tk2-route-timing-v1"
+            },
+            "to": "badong",
+            "water_days": 6
+          },
+          {
+            "base_days": 8,
+            "days": 7,
+            "distance_km": 213.2,
+            "draw": [
+              {
+                "access_id": "badong",
+                "mode": "land",
+                "points": [
+                  [
+                    555,
+                    476
+                  ],
+                  [
+                    568,
+                    507
+                  ]
+                ]
+              },
+              {
+                "mode": "river",
+                "points": [
+                  [
+                    568,
+                    507
+                  ],
+                  [
+                    571,
+                    506
+                  ],
+                  [
+                    574,
+                    505
+                  ],
+                  [
+                    577,
+                    505
+                  ],
+                  [
+                    580,
+                    505
+                  ],
+                  [
+                    583,
+                    503
+                  ],
+                  [
+                    586,
+                    503
+                  ],
+                  [
+                    589,
+                    503
+                  ],
+                  [
+                    592,
+                    503
+                  ]
+                ],
+                "reach_id": "yangtze:badong:jianping",
+                "river_id": "yangtze"
+              },
+              {
+                "mode": "river",
+                "points": [
+                  [
+                    592,
+                    503
+                  ],
+                  [
+                    595,
+                    503
+                  ],
+                  [
+                    598,
+                    503
+                  ],
+                  [
+                    601,
+                    503
+                  ],
+                  [
+                    604,
+                    502
+                  ],
+                  [
+                    607,
+                    501
+                  ],
+                  [
+                    610,
+                    501
+                  ]
+                ],
+                "reach_id": "yangtze:jianping:yiling",
+                "river_id": "yangtze"
+              },
+              {
+                "mode": "river",
+                "points": [
+                  [
+                    610,
+                    501
+                  ],
+                  [
+                    613,
+                    501
+                  ],
+                  [
+                    616,
+                    500
+                  ],
+                  [
+                    619,
+                    500
+                  ],
+                  [
+                    622,
+                    500
+                  ],
+                  [
+                    625,
+                    500
+                  ],
+                  [
+                    628,
+                    500
+                  ],
+                  [
+                    631,
+                    500
+                  ],
+                  [
+                    634,
+                    500
+                  ],
+                  [
+                    637,
+                    500
+                  ],
+                  [
+                    640,
+                    500
+                  ],
+                  [
+                    643,
+                    501
+                  ],
+                  [
+                    646,
+                    501
+                  ],
+                  [
+                    648,
+                    502
+                  ]
+                ],
+                "reach_id": "yangtze:yiling:yidu",
+                "river_id": "yangtze"
+              },
+              {
+                "access_id": "yidu",
+                "mode": "land",
+                "points": [
+                  [
+                    648,
+                    502
+                  ],
+                  [
+                    647,
+                    472
+                  ]
+                ]
+              }
+            ],
+            "embark_days": 1,
+            "flow": "downstream",
+            "from": "badong",
+            "geo": [
+              [
+                109.57,
+                31.03
+              ],
+              [
+                109.89,
+                31.07
+              ],
+              [
+                111.28,
+                30.71
+              ],
+              [
+                111.45,
+                30.39
+              ]
+            ],
+            "hazard": null,
+            "history": {
+              "basis": "共用河段與城池接岸道路的遊戲概化；河道沿現有像素河流，港點與地理校準不是考證復原的古港。新河段沿用既有方向航速，內河不適用海路季風與海上風暴減員。",
+              "classification": "historical_water_system_authorial_game_calibration",
+              "sources": [
+                "https://zh.wikisource.org/zh-hant/三國志/卷36",
+                "https://zh.wikisource.org/zh-hant/三國志/卷54",
+                "https://zh.wikisource.org/zh-hant/水經注/35"
+              ]
+            },
+            "id": "badong:yidu:river",
+            "land_access_days": 1,
+            "land_km": 2.6,
+            "mode": "river",
+            "river_km": 210.6,
+            "river_segments": [
+              {
+                "distance_km": 31.3,
+                "downstream_from": "badong",
+                "flow": "downstream",
+                "name_ja": "長江",
+                "name_tc": "長江",
+                "reach_id": "yangtze:badong:jianping",
+                "river_id": "yangtze",
+                "speed_key": "yangtze",
+                "speed_km_per_day": 50
+              },
+              {
+                "distance_km": 139.8,
+                "downstream_from": "badong",
+                "flow": "downstream",
+                "name_ja": "長江",
+                "name_tc": "長江",
+                "reach_id": "yangtze:jianping:yiling",
+                "river_id": "yangtze",
+                "speed_key": "yangtze",
+                "speed_km_per_day": 50
+              },
+              {
+                "distance_km": 39.5,
+                "downstream_from": "badong",
+                "flow": "downstream",
+                "name_ja": "長江",
+                "name_tc": "長江",
+                "reach_id": "yangtze:yiling:yidu",
+                "river_id": "yangtze",
+                "speed_key": "yangtze",
+                "speed_km_per_day": 50
+              }
+            ],
+            "sea_km": 0,
+            "speed_km_per_day": 50,
+            "terrain": "river",
+            "timing_geometry": {
+              "parts": [
+                {
+                  "chord_px": 33.615473,
+                  "length_px": 33.615471,
+                  "mode": "land",
+                  "shape_ratio": 1
+                },
+                {
+                  "chord_px": 24.33105,
+                  "length_px": 24.716887,
+                  "mode": "river",
+                  "shape_ratio": 1.015857803
+                },
+                {
+                  "chord_px": 18.11077,
+                  "length_px": 18.271633,
+                  "mode": "river",
+                  "shape_ratio": 1.008882173
+                },
+                {
+                  "chord_px": 38.013156,
+                  "length_px": 38.409035,
+                  "mode": "river",
+                  "shape_ratio": 1.010414263
+                },
+                {
+                  "chord_px": 30.016662,
+                  "length_px": 30.016663,
+                  "mode": "land",
+                  "shape_ratio": 1.000000033
+                }
+              ],
+              "schema": "tk2-route-timing-v1"
+            },
+            "to": "yidu",
+            "water_days": 5
+          },
+          {
+            "base_days": 7,
+            "days": 7,
+            "distance_km": 195.8,
+            "from": "yidu",
+            "hazard": null,
+            "id": "wuling:yidu:land",
+            "land_km": 195.8,
+            "mode": "land",
+            "sea_km": 0,
+            "terrain": "plain",
+            "timing_geometry": {
+              "parts": [
+                {
+                  "chord_px": 74.1485,
+                  "length_px": 80.411148,
+                  "mode": "land",
+                  "shape_ratio": 1.084460886
+                }
+              ],
+              "schema": "tk2-route-timing-v1"
+            },
+            "to": "wuling"
+          }
+        ],
+        "turns": 4
+      }
+    },
+    "dangerous": {
+      "enter": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35047,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics._dangerous",
+        "call_id": 35047,
+        "parent": 35013,
+        "line": 344,
+        "caller": {
+          "line": 1490,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "P",
+        "command": 68,
+        "sequence": 35048,
+        "legacy_anchor": 5382,
+        "function": "remake.logistics._dangerous",
+        "call_id": 35047,
+        "parent": 35013,
+        "line": 345,
+        "caller": {
+          "line": 1490,
+          "module": "remake.logistics",
+          "name": "_auto_transfer_city"
+        }
+      },
+      "result": false
+    },
+    "old_events": {
+      "book": {
+        "kind": "book_spend",
+        "turn": 68,
+        "city": "bajun",
+        "owner": "liu_zhang",
+        "action": "transfer",
+        "ordinal": 23,
+        "amount": 1,
+        "before": 7,
+        "after": 6,
+        "sequence": 5383,
+        "commit": 68
+      },
+      "debit": {
+        "kind": "warehouse_posting",
+        "command": "observe_turn",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "command_seq": 68,
+        "city": "bajun",
+        "owner": "liu_zhang",
+        "resource": "grain",
+        "balance_before": 125369,
+        "balance_after": 123460,
+        "delta": -1909,
+        "category": "travel._queue_march",
+        "site": "travel._queue_march",
+        "event_turn": 68,
+        "event_year": 210,
+        "event_month": 8,
+        "event_day": 11,
+        "phase": "ai",
+        "posting_seq": 2114,
+        "sequence": 5384,
+        "commit": 68
+      },
+      "departure": {
+        "kind": "road_march_transition",
+        "event_turn": 68,
+        "event_year": 210,
+        "event_month": 8,
+        "event_day": 11,
+        "event_schema": 2,
+        "rule": 3053,
+        "mode": "full",
+        "action": "departed",
+        "unit_kind": "march",
+        "unit_id": 170,
+        "owner": "liu_zhang",
+        "birth_turn": 68,
+        "source": "bajun",
+        "original_target": "wuling",
+        "journey_index": 0,
+        "departure_turn": 68,
+        "journey_source": "bajun",
+        "target": "wuling",
+        "path": [
+          "bajun",
+          "fuling",
+          "badong",
+          "yidu",
+          "wuling"
+        ],
+        "city": null,
+        "battle_id": null,
+        "location": "bajun",
+        "work": 0,
+        "clock": 670,
+        "tick": 670,
+        "bag": 1909,
+        "credit_units": 0,
+        "hunger_losses": 0,
+        "stored_grain": 0,
+        "discarded_grain": 0,
+        "predecessor": null,
+        "people": [
+          {
+            "id": "clerk-000260",
+            "owner": "liu_zhang",
+            "alive": true,
+            "troops": 10000
+          }
+        ],
+        "sequence": 5385,
+        "commit": 68
+      },
+      "mission": {
+        "kind": "v307_created_kind",
+        "unit_id": 170,
+        "owner": "liu_zhang",
+        "mission_kind": "transfer",
+        "sequence": 5386,
+        "commit": 68
+      }
+    }
+  },
+  "D": {
+    "arm": "D",
+    "status": "closed",
+    "finish": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 31260,
+        "legacy_anchor": 5355,
+        "function": "remake.domestic.finish_faction_turn",
+        "call_id": 31260,
+        "parent": 27436,
+        "line": 889,
+        "caller": {
+          "line": 1107,
+          "module": "remake.strategic_ai",
+          "name": "run"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 36122,
+        "legacy_anchor": 5432,
+        "function": "remake.domestic.finish_faction_turn",
+        "call_id": 31260,
+        "parent": 27436,
+        "line": 1011,
+        "caller": {
+          "line": 1107,
+          "module": "remake.strategic_ai",
+          "name": "run"
+        }
+      },
+      "result": null
+    },
+    "automatic": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 31382,
+        "legacy_anchor": 5355,
+        "function": "remake.domestic.run_automatic",
+        "call_id": 31382,
+        "parent": 31260,
+        "line": 799,
+        "caller": {
+          "line": 912,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34744,
+        "legacy_anchor": 5412,
+        "function": "remake.domestic.run_automatic",
+        "call_id": 31382,
+        "parent": 31260,
+        "line": 826,
+        "caller": {
+          "line": 912,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "result": null
+    },
+    "appointments": {
+      "civil": 826,
+      "manual_offices": [],
+      "military": 441,
+      "policy": {
+        "auto_persuade": true,
+        "auto_recruit": true,
+        "budget": 100,
+        "envoy": null,
+        "excluded_targets": [],
+        "gold_floor": 100,
+        "grain_floor": 2000,
+        "min_chance": 20,
+        "priority": "best",
+        "recruit_budget": 50,
+        "recruit_enabled": true,
+        "reserve_target": 2000,
+        "task_order": [
+          "recruit",
+          "personnel",
+          "transport"
+        ],
+        "training_enabled": true
+      }
+    },
+    "eligible": {
+      "discretionary_cities": [
+        "badong",
+        "bajun",
+        "baxi",
+        "dangqu",
+        "fuling",
+        "fuxian",
+        "guanghan",
+        "hanjia",
+        "hanzhong",
+        "jiameng",
+        "jiangyang",
+        "jianning",
+        "jingzhao",
+        "nanguang",
+        "nanjun",
+        "qianwei",
+        "shujun",
+        "wenshan",
+        "wudu",
+        "wuling",
+        "xinggu",
+        "yidu",
+        "yiling",
+        "yinping",
+        "yongchang",
+        "yuexi",
+        "yunnan",
+        "zangke",
+        "zhuti",
+        "zitong"
+      ],
+      "eligible": [
+        "badong",
+        "bajun",
+        "baxi",
+        "dangqu",
+        "fuling",
+        "fuxian",
+        "guanghan",
+        "hanjia",
+        "hanzhong",
+        "jiameng",
+        "jiangyang",
+        "jianning",
+        "jingzhao",
+        "nanguang",
+        "nanjun",
+        "qianwei",
+        "shujun",
+        "wenshan",
+        "wudu",
+        "wuling",
+        "xinggu",
+        "yidu",
+        "yiling",
+        "yinping",
+        "yongchang",
+        "yuexi",
+        "yunnan",
+        "zangke",
+        "zhuti",
+        "zitong"
+      ],
+      "food_priority": {
+        "unordered": []
+      },
+      "policy": {
+        "auto_persuade": true,
+        "auto_recruit": true,
+        "budget": 100,
+        "envoy": null,
+        "excluded_targets": [],
+        "gold_floor": 100,
+        "grain_floor": 2000,
+        "min_chance": 20,
+        "priority": "best",
+        "recruit_budget": 50,
+        "recruit_enabled": true,
+        "reserve_target": 2000,
+        "task_order": [
+          "recruit",
+          "personnel",
+          "transport"
+        ],
+        "training_enabled": true
+      }
+    },
+    "last_auto_turn_before": 67,
+    "outer_book": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34065,
+        "legacy_anchor": 5412,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34065,
+        "parent": 31382,
+        "line": 77,
+        "caller": {
+          "line": 885,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34069,
+        "legacy_anchor": 5412,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34065,
+        "parent": 31382,
+        "line": 79,
+        "caller": {
+          "line": 885,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "result": true
+    },
+    "preview_book": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34085,
+        "legacy_anchor": 5412,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34085,
+        "parent": 34079,
+        "line": 77,
+        "caller": {
+          "line": 715,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34089,
+        "legacy_anchor": 5412,
+        "function": "remake.command_books.can_spend",
+        "call_id": 34085,
+        "parent": 34079,
+        "line": 79,
+        "caller": {
+          "line": 715,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "result": true
+    },
+    "book_snapshot": {
+      "total": 29,
+      "used": 22
+    },
+    "transport_entry": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34071,
+        "legacy_anchor": 5412,
+        "function": "remake.logistics.auto_dispatch_city",
+        "call_id": 34071,
+        "parent": 31382,
+        "line": 1157,
+        "caller": {
+          "line": 886,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34105,
+        "legacy_anchor": 5412,
+        "function": "remake.logistics.auto_dispatch_city",
+        "call_id": 34071,
+        "parent": 31382,
+        "line": 1206,
+        "caller": {
+          "line": 886,
+          "module": "remake.domestic",
+          "name": "run_automatic"
+        }
+      },
+      "result": false
+    },
+    "transport_quote": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34079,
+        "legacy_anchor": 5412,
+        "function": "remake.logistics.preview",
+        "call_id": 34079,
+        "parent": 34071,
+        "line": 707,
+        "caller": {
+          "line": 1202,
+          "module": "remake.logistics",
+          "name": "auto_dispatch_city"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34101,
+        "legacy_anchor": 5412,
+        "function": "remake.logistics.preview",
+        "call_id": 34079,
+        "parent": 34071,
+        "line": 718,
+        "caller": {
+          "line": 1202,
+          "module": "remake.logistics",
+          "name": "auto_dispatch_city"
+        }
+      },
+      "result": [
+        null,
+        "already_dispatched"
+      ]
+    },
+    "blocker": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34090,
+        "legacy_anchor": 5412,
+        "function": "remake.transport_capacity.dispatch_blocker",
+        "call_id": 34090,
+        "parent": 34079,
+        "line": 108,
+        "caller": {
+          "line": 717,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34099,
+        "legacy_anchor": 5412,
+        "function": "remake.transport_capacity.dispatch_blocker",
+        "call_id": 34090,
+        "parent": 34079,
+        "line": 110,
+        "caller": {
+          "line": 717,
+          "module": "remake.logistics",
+          "name": "preview"
+        }
+      },
+      "result": "already_dispatched"
+    },
+    "dispatch_count": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34092,
+        "legacy_anchor": 5412,
+        "function": "remake.transport_capacity.dispatch_count",
+        "call_id": 34092,
+        "parent": 34090,
+        "line": 72,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34095,
+        "legacy_anchor": 5412,
+        "function": "remake.transport_capacity.dispatch_count",
+        "call_id": 34092,
+        "parent": 34090,
+        "line": 76,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "result": 1
+    },
+    "dispatch_limit": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34096,
+        "legacy_anchor": 5412,
+        "function": "remake.transport_capacity.dispatch_limit",
+        "call_id": 34096,
+        "parent": 34090,
+        "line": 54,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 34097,
+        "legacy_anchor": 5412,
+        "function": "remake.transport_capacity.dispatch_limit",
+        "call_id": 34096,
+        "parent": 34090,
+        "line": 55,
+        "caller": {
+          "line": 109,
+          "module": "remake.transport_capacity",
+          "name": "dispatch_blocker"
+        }
+      },
+      "result": 1
+    },
+    "market_trade": {
+      "enter": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 35961,
+        "legacy_anchor": 5426,
+        "function": "remake.regional_market.automatic_trade",
+        "call_id": 35961,
+        "parent": 31260,
+        "line": 320,
+        "caller": {
+          "line": 928,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "exit": {
+        "case": "N3",
+        "arm": "D",
+        "command": 68,
+        "sequence": 35962,
+        "legacy_anchor": 5426,
+        "function": "remake.regional_market.automatic_trade",
+        "call_id": 35961,
+        "parent": 31260,
+        "line": 322,
+        "caller": {
+          "line": 928,
+          "module": "remake.domestic",
+          "name": "finish_faction_turn"
+        }
+      },
+      "result": null
+    },
+    "capacity_version": null,
+    "coordination_version": null,
+    "previous_dispatch_marker": 68,
+    "preview_handling": {
+      "case": "N3",
+      "arm": "D",
+      "command": 68,
+      "sequence": 34102,
+      "legacy_anchor": 5412,
+      "function": "remake.logistics.auto_dispatch_city",
+      "call_id": 34071,
+      "parent": 31382,
+      "line": 1203,
+      "caller": {
+        "line": 886,
+        "module": "remake.domestic",
+        "name": "run_automatic"
+      }
+    },
+    "transfer": "not_called",
+    "queue": "not_called",
+    "active_count": "not_called",
+    "active_limit": "not_evaluated",
+    "later_preview_checks": "not_evaluated",
+    "no_cargo_fallback": "not_evaluated",
+    "branch": {
+      "case": "N3",
+      "arm": "D",
+      "command": 68,
+      "sequence": 34104,
+      "legacy_anchor": 5412,
+      "function": "remake.logistics.auto_dispatch_city",
+      "call_id": 34071,
+      "parent": 31382,
+      "line": 1206,
+      "caller": {
+        "line": 886,
+        "module": "remake.domestic",
+        "name": "run_automatic"
+      }
+    },
+    "fallback_source": "scope and parent spans complete",
+    "clerk_260": {
+      "action_turn": 60,
+      "alive": true,
+      "convoy": [],
+      "faction": "liu_zhang",
+      "health": 76,
+      "march": [],
+      "troops": 10000
+    }
+  }
+}

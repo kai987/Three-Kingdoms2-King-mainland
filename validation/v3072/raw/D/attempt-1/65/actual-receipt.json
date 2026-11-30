@@ -1,0 +1,16 @@
+{
+  "case": "N3",
+  "arm": "D",
+  "command": 65,
+  "actual": {
+    "index": 65,
+    "diagnostic_rows": 206,
+    "action": "observe_turn",
+    "turn": 66,
+    "state": "f696029312b60171ebdc5c77612174a03aa4151835b3766b73cb0aac11a497b5",
+    "rng": {
+      "state": 2389787112,
+      "draws": 3022
+    }
+  }
+}
