@@ -275,6 +275,8 @@ class HistoricalCampaignTests(unittest.TestCase):
     def test_runan_rendezvous_respects_battle_slots_and_friendly_return(self):
         from remake import runan_campaign as runan
 
+        # Exercise the rendezvous and player orders without unrelated conquests.
+        self.enterContext(patch.object(strategic_ai, '_open_ai_queue'))
         game = self.opening('200-01', 'shu', start_month=7)
         liu_bei, liu_pi, gong_du = (game.catalog.ids[person]
                                     for person in (runan.LIU_BEI, runan.LIU_PI, runan.GONG_DU))
@@ -561,16 +563,25 @@ class HistoricalCampaignTests(unittest.TestCase):
                 ident = game.catalog.ids['san14-candidate-0565']
                 self.assertEqual(game.state.officers[ident].faction_id, 'wu')
                 self.assertFalse(self.events(game, history.MARRIAGE))
-                self.advance(game)
-                self.assertEqual(game.state.phase, 'arrivals')
                 before = deepcopy(game.state.officers[ident])
                 before.faction_id = 'shu'
-                losses = game.state.soldiers['lost']
-                self.arrivals(game)
+                transfer = history._marriage_transfer
+
+                def check_transfer(campaign, state):
+                    soldiers = state.soldiers.copy()
+                    cities = transfer(campaign, state)
+                    self.assertEqual(state.soldiers, soldiers)
+                    return cities
+
+                # Hold the eligible rosters until the actual December turn change.
+                # Check the event itself separately from ordinary monthly losses.
+                with patch.object(strategic_ai, '_open_ai_queue'), \
+                        patch.object(history, '_marriage_transfer', side_effect=check_transfer):
+                    self.advance(game)
+                    self.arrivals(game)
 
                 before.troops = game.state.officers[ident].troops
                 self.assertEqual(game.state.officers[ident], before)
-                self.assertEqual(game.state.soldiers['lost'], losses)
                 homes = [city.id for city in game.state.cities.values() if ident in city.roster.officer_ids]
                 self.assertEqual(homes, ['jiangxia'])
                 self.assertEqual(game.state.cities['wujun'].owner, 'wu')
@@ -662,12 +673,15 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertFalse(history.allied(state, 'wu', 'shu'))
 
     def test_outbound_attack_returns_when_its_target_becomes_ally(self):
+        # Cross the historical alliance boundary with only the tested march.
+        self.enterContext(patch.object(strategic_ai, '_open_ai_queue'))
         game = self.opening('208-10', 'shu', start_month=9, initial_alliance=['shu', 'han_xuan'])
         for _ in range(2):
             self.advance(game)
             self.arrivals(game)
         self.assertEqual((game.state.month, game.state.day, game.state.phase), (9, 21, 'city'))
-        actor = game.state.cities['jiangxia'].roster.officer_ids[0]
+        actor = next(ident for ident in game.state.cities['jiangxia'].roster.officer_ids
+                     if game.state.officers[ident].troops > 0 and game.state.officers[ident].health > 0)
         game.command('depart', {'source': 'jiangxia', 'target': 'qichun', 'officers': [actor]}, game.revision)
         army = next(row for row in game.state.extension['travel']['marches'] if row['owner'] == 'shu')
         self.assertEqual((army['kind'], army['status']), ('attack', 'outbound'))

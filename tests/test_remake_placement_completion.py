@@ -11,6 +11,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
+from remake import battle_reinforcements
 from remake.campaign import Campaign, Catalog, GameError, canonical
 from remake.officers import (CapacityError, CityRoster, YearState, select_deployment,
                             transfer_officers, year_state)
@@ -356,8 +357,16 @@ class PlacementCompletionTests(unittest.TestCase):
                     game.command('ai', {'turn': game.state.turn}, game.revision)
                 elif phase == 'battle':
                     confirm_default_placement(game)
-                    if game.state.phase!='battle':continue
-                    game.command('retreat', {'battle_id': game.state.battle['id']}, game.revision)
+                    if game.state.phase != 'battle':
+                        continue
+                    battle = game.state.battle
+                    if battle['extended'].get('siege'):
+                        command = 'siege_withdraw'
+                    elif battle_reinforcements.supporting_side(battle):
+                        command = 'battle_decline_support'
+                    else:
+                        command = 'retreat'
+                    game.command(command, {'battle_id': battle['id']}, game.revision)
                 elif phase == 'result':
                     game.command('settle', {'battle_id': game.state.battle['id']}, game.revision)
                 elif phase == 'arrivals':

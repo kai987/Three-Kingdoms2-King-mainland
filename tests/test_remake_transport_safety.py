@@ -9,7 +9,7 @@ from unittest.mock import patch
 
 from remake import command_books, grain_units, logistics, logistics_strategy, march_supply, route_safety, winter_travel
 from remake import civil_staff, city_development, domestic, facilities, treasures, transport_emergency as emergency
-from remake import transport_capacity, war_recovery
+from remake import strategic_ai, transport_capacity, war_recovery
 from remake.campaign import Campaign, Catalog, digest
 from remake.errors import GameError
 
@@ -140,8 +140,17 @@ class RoadSafetyTests(unittest.TestCase):
     def test_archived_safe_receipt_boundaries_through_real_observer_commands(self):
         fixtures=ROOT/'tests/fixtures/route-safety-v3053'
         index=json.loads((fixtures/'index.json').read_bytes())
+        open_queue = strategic_ai._open_ai_queue
+
+        def open_archived_queue(game, state):
+            # The frozen comparison predates faction quotas. Both arms use
+            # the original scalar counter while replaying the archived turns.
+            open_queue(game, state)
+            state.extension['ai_attacks'] = 0
+
         for name,case in index.items():
             with self.subTest(case=name), ExitStack() as stack:
+                stack.enter_context(patch.object(strategic_ai, '_open_ai_queue', side_effect=open_archived_queue))
                 flags=dict(army=True,recovery=True)
                 if case['strategy']==212:
                     flags['candidate']=dict(occupation=True,after_six=60,no_source=55)

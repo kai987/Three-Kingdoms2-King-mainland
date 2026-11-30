@@ -172,6 +172,17 @@ async function tacticalSettle(page,{returnToMacro=false}={}){
   throw Error('Enemy contact did not return to the tactical map within its AP bound');
  }
 }
+async function withdrawTacticalPhase(page,battle){
+ const {reinforcements,placement,siege,duel}=battle.extended;
+ if(placement&&placement.confirmed<placement.order.length)await tacticalControl(page,'battle-place-confirm');
+ else if(siege)await tacticalControl(page,duel?'duel-withdraw':'siege-withdraw');
+ else if(reinforcements?.supporting)await tacticalControl(page,'battle-decline-support');
+ else{
+  await tacticalControl(page,'retreat');
+  await page.locator('#confirm-retreat').click();
+ }
+ await tacticalSettle(page);
+}
 async function tacticalSoldierRound(page){
  const before=await tacticalSave(page),battle=before.state.battle;
  const revision=await page.evaluate(()=>view.revision);
@@ -3538,7 +3549,6 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
 test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a save',async({page},testInfo)=>{
  await opening(page);
  await page.locator('#scenario').selectOption('mainland207-09');
- // Keep the test focused on the three story actions through a quiet opening.
  await page.locator('#difficulty').selectOption('easy');
  await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();
@@ -3569,11 +3579,19 @@ test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a sa
  };
  const finishPeriod=async(turn)=>{
   const controls={city:'end-turn',ai:'run-ai',arrivals:'process-arrivals'};
-  for(let step=0;step<4;step++){
+  let strategySteps=0;
+  for(let step=0;step<16;step++){
    const {state}=await tacticalSave(page);
    if(state.phase==='city'&&state.turn===turn)return;
-   expect(controls[state.phase],`Cannot advance this test from phase ${state.phase}`).toBeTruthy();
-   await tacticalControl(page,controls[state.phase]);
+   if(state.phase==='battle'){
+    expect(state.battle.extended.reinforcements?.supporting,'Only optional allied battles should interrupt the visits').toBeTruthy();
+    await tacticalControl(page,'battle-decline-support');
+   }else{
+    if(strategySteps===4)break;
+    expect(controls[state.phase],'Cannot advance this test from phase '+state.phase).toBeTruthy();
+    await tacticalControl(page,controls[state.phase]);
+    strategySteps++;
+   }
    await waitIdle(page);
    await tacticalDismiss(page);
   }
@@ -3610,6 +3628,20 @@ test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a sa
  expect(await liveProgress([startTurn])).toEqual(expandedDownload(raw));
  await showVisit(1);
  await expect(visit).toBeDisabled();
+
+ // The visits need two peaceful turns at Liu Bei's only city. Negotiate them
+ // through the normal diplomacy UI while the other factions continue to act.
+ await page.locator('#utility-menu summary').click();
+ await page.locator('#faction-diplomacy').click();
+ const diplomacy=page.locator('#dialog [data-diplomacy-dialog]');
+ await diplomacy.locator('#diplomacy-target').selectOption('wei');
+ await diplomacy.locator('#diplomacy-action').selectOption('alliance');
+ await diplomacy.locator('#diplomacy-duration').fill('3');
+ await page.locator('#diplomacy-submit').click();
+ await waitIdle(page);
+ expect((await tacticalSave(page)).state.extension.diplomacy.treaties['shu|wei']).toBe(startTurn+3);
+ await closeDialog(page);
+ await tacticalDismiss(page);
 
  await finishPeriod(startTurn+1);
  await showVisit(1);
@@ -3844,12 +3876,19 @@ print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
  await historyScreenshot(page,testInfo,'road-relief-dispatched');
  await activate(page.locator('#dialog [data-cancel]'));
  await tacticalDismiss(page);
- for(let step=0;step<12;step++){
-  const state=await tacticalSave(page);
-  if(state.state.extension.route_safety.history.some(task=>task.id===duty.id))break;
-  const next={city:'end-turn',ai:'run-ai',arrivals:'process-arrivals'}[state.state.phase];
-  expect(next).toBeTruthy();
-  await activate(page.locator('#'+next));await waitIdle(page);await tacticalDismiss(page);
+ const controls={city:'end-turn',ai:'run-ai',arrivals:'process-arrivals',result:'settle'};
+ let strategySteps=0;
+ for(let step=0;step<72&&strategySteps<12;step++){
+  const {state}=await tacticalSave(page);
+  if(state.extension.route_safety.history.some(task=>task.id===duty.id))break;
+  if(state.phase==='battle'){
+   await withdrawTacticalPhase(page,state.battle);
+  }else{
+   expect(controls[state.phase], 'Unexpected campaign phase ' + state.phase).toBeTruthy();
+   await tacticalControl(page,controls[state.phase]);
+   if(state.phase!=='result')strategySteps++;
+   await waitIdle(page);await tacticalDismiss(page);
+  }
  }
  await activate(entry);
  await expect(panel.locator('[data-road-received]')).toHaveText(/^[1-9]\d*$/);
