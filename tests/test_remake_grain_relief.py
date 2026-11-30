@@ -84,6 +84,23 @@ class GrainReliefTests(unittest.TestCase):
             self.assertEqual(restored.export_save(compact=True), save)
             game = restored
 
+    def test_current_aid_uses_the_seventy_point_threshold_and_ten_point_changes(self):
+        for previous, initial, accepted in ((0, 60, True), (3, 69, False), (3, 70, True)):
+            with self.subTest(previous=previous, initial=initial):
+                game = self.start()
+                state = game.state
+                pool = diplomacy._pool(state)
+                pool['version'] = diplomacy.CURRENT
+                pool['relations']['shu|wu'] = initial
+                if previous:
+                    pool['grain_aid'] = {'shu|wu': previous}
+                state.cities['jiangxia'].grain = 0
+                result = self.request(game)
+                self.assertEqual(result['success'], accepted)
+                self.assertEqual(result['score'], initial + (10 if accepted else -10))
+                self.assertEqual(result['request_number'], previous + 1)
+                self.assertEqual(diplomacy.relation(game.state, 'wu', 'shu'), result['score'])
+
     def test_reserved_ally_grain_and_unthreatened_cities_cannot_be_used(self):
         game = self.start()
         state = game.state

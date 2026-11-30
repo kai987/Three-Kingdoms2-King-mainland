@@ -607,6 +607,10 @@ test('faction resources show current allies and large factions receive 40 comman
  await expect(diplomacy.locator('[data-command-books]')).toHaveAttribute('data-command-books-remaining','40');
  await diplomacy.locator('#diplomacy-target').selectOption('wu');
  await diplomacy.locator('#diplomacy-action').selectOption('alliance');
+ await expect(diplomacy.locator('[data-diplomacy-stage]')).toHaveAttribute('data-diplomacy-stage','hateful');
+ await expect(page.locator('#diplomacy-submit')).toBeDisabled();
+ await diplomacy.locator('#diplomacy-target').selectOption('ma_teng');
+ await expect(diplomacy.locator('[data-diplomacy-stage]')).toContainText('普通');
  await diplomacy.locator('#diplomacy-duration').fill('3');
  await page.locator('#diplomacy-submit').click();
  await expect(diplomacy.locator('[data-command-books]')).toHaveAttribute('data-command-books-remaining','39');
@@ -616,8 +620,27 @@ test('faction resources show current allies and large factions receive 40 comman
  await tacticalDismiss(page);
 
  if(await ledger.getAttribute('open')===null)await ledger.locator('summary').click();
- await expect(allies('wei')).toHaveText('孫權');
- await expect(allies('wu')).toHaveText('劉備、曹操');
+ await expect(allies('wei')).toHaveText('馬超');
+ await expect(allies('wu')).toHaveText('劉備');
+
+ await page.locator('#utility-menu summary').click();
+ await page.locator('#faction-diplomacy').click();
+ await diplomacy.locator('#diplomacy-target').selectOption('ma_teng');
+ await expect(diplomacy.locator('[data-goodwill-journey]')).toContainText(/預計 [1-9]\d* 日抵達/);
+ const envoys=[];
+ for(let dispatched=0;dispatched<2;dispatched++){
+  envoys.push(await diplomacy.locator('#diplomacy-envoy').inputValue());
+  await diplomacy.locator('#diplomacy-amount').fill('100');
+  await page.locator('#diplomacy-submit').click();
+  await waitIdle(page);
+  await expect(diplomacy.locator('[data-diplomacy-envoys] li')).toHaveCount(dispatched+1);
+  await expect(diplomacy.locator(`#diplomacy-envoy option[value="${envoys.at(-1)}"]`)).toHaveCount(0);
+ }
+ const pending=(await tacticalSave(page)).state.extension.diplomacy;
+ expect(new Set(envoys).size).toBe(2);
+ expect(pending.relations['ma_teng|wei']).toBeUndefined();
+ expect(Object.values(pending.envoys).map(row=>row.target)).toEqual(['ma_teng','ma_teng']);
+ await closeDialog(page);
  expect(errors.get(page)).toEqual([]);
 });
 
@@ -3629,8 +3652,24 @@ test('Liu Bei can make three visits and recruit Zhuge Liang after restoring a sa
  await showVisit(1);
  await expect(visit).toBeDisabled();
 
- // The visits need two peaceful turns at Liu Bei's only city. Negotiate them
- // through the normal diplomacy UI while the other factions continue to act.
+ // Restore the next two turns' controlled diplomatic precondition. The live
+ // 207 opening is hostile; the visit assertions use this truce branch.
+ const restoredStory=await tacticalSave(page);
+ expect(restoredStory.state.extension.diplomacy.relations['shu|wei']).toBe(0);
+ const truceSave=execFileSync(process.env.PYTHON||'python3',['-B','-c',`
+import json, sys
+sys.path.insert(0, 'source')
+from remake import diplomacy
+from remake.campaign import Campaign, Catalog
+game = Campaign(Catalog('game/data/campaigns/207-09.json'))
+game.load_save(json.load(sys.stdin), 0)
+diplomacy._change_relation(game.state, 'shu', 'wei', 50)
+game.validate(game.state)
+print(json.dumps(game.export_save(compact=True), ensure_ascii=False))
+`],{input:JSON.stringify(restoredStory)});
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'three-visits-truce.json',mimeType:'application/json',buffer:truceSave});
+ await waitIdle(page);
  await page.locator('#utility-menu summary').click();
  await page.locator('#faction-diplomacy').click();
  const diplomacy=page.locator('#dialog [data-diplomacy-dialog]');

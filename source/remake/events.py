@@ -693,13 +693,13 @@ def validate(campaign, state):
                     or not campaign.catalog.map_cities[row['city_ids'][0]].get('settlement_site')):
                 raise ValueError('Settlement founding event')
         if row['kind']=='diplomacy_result':
-            from .diplomacy import MAX_TURNS, PARAMETERS
+            from .diplomacy import MAX_TURNS, PARAMETERS, maximum
             d = row['details']
             grain_aid = d.get('action') == 'request_grain'
             detail_fields = DETAILS[row['kind']] if grain_aid else {'action', 'success', 'score', 'duration'}
             if (set(d) != detail_fields or d['action'] not in PARAMETERS
                     or type(d['success']) is not bool or type(d['score']) is not int
-                    or not 0 <= d['score'] <= 100 or type(d['duration']) is not int
+                    or not 0 <= d['score'] <= maximum(state) or type(d['duration']) is not int
                     or (not 1 <= d['duration'] <= MAX_TURNS if d['action']=='alliance' else d['duration']!=0)
                     or len(row['factions']) != 2
                     or len(row['city_ids']) != (2 if d['action']=='request_attack' else 1)

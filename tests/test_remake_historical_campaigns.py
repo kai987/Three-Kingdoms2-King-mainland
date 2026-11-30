@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, Catalog, digest
 from remake.errors import GameError
-from remake import battle_placement, battle_reinforcements, city_development, civil_staff, domestic, events, facilities, historical_campaigns as history, strategic_ai, treasures
+from remake import battle_placement, battle_reinforcements, city_development, civil_staff, diplomacy, domestic, events, facilities, historical_campaigns as history, strategic_ai, treasures
 from remake.historical_chapters import CHAPTERS, GOGURYEO_EXPEDITION, GUANQIU_JIAN, WANG_QI, DONGCHEON
 from remake.march_core import using_backend
 from remake.officers import transfer_officers
@@ -749,7 +749,10 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertFalse(history.allied(alternative.state, 'ma_teng', 'han_sui'))
 
     def test_jingzhou_break_ends_an_inherited_alliance_once(self):
-        actual = self.opening('219-07', 'gongsun')
+        initialize = diplomacy.initialize
+        with patch.object(diplomacy, 'initialize', side_effect=lambda catalog, state: initialize(catalog, state, legacy=True)):
+            actual = self.opening('219-07', 'gongsun')
+            game = self.opening('219-07', 'gongsun', start_month=9)
         self.assertTrue(history.allied(actual.state, 'shu', 'wu'))
         self.assertFalse(self.events(actual, history.ALLIANCE))
         self.assertFalse(self.events(actual, history.ALLIANCE_ENDED))
@@ -757,7 +760,6 @@ class HistoricalCampaignTests(unittest.TestCase):
 
         # Start the same forces at the month before the Jingzhou event so
         # unrelated campaigning cannot interrupt the public rollover test.
-        game = self.opening('219-07', 'gongsun', start_month=9)
         separated = deepcopy(game.state)
         separated.month = 10
         separated.turn = 4
@@ -1468,18 +1470,20 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertEqual(game.export_save(), before)
         self.assertFalse(self.events(game, 'historical_longzhong'))
 
-    def test_xiangfan_uses_real_xincheng_route_and_keeps_the_sun_liu_pact(self):
+    def test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact(self):
         game = self.opening('219-07', 'shu')
         event, = self.events(game, 'historical_xiangfan')
         self.assertIn('xiangyang', event['city_ids'])
-        self.assertTrue(history.allied(game.state, 'shu', 'wu'))
+        self.assertTrue(history.allied(game.state, 'wei', 'wu'))
+        self.assertFalse(history.allied(game.state, 'shu', 'wu'))
         self.assertEqual(history.priority_targets(game.state, 'shu', {'xiangyang', 'yiyang', 'jiangxia'}),
                          ({'xiangyang', 'yiyang'}, 'xiangyang'))
         self.assertNotIn('xiangyang', game._neighbors('nanjun', game.state))
         actor = game.state.cities['xincheng'].roster.officer_ids[0]
         self.march_to_battle(game, 'xincheng', 'xiangyang', actor)
         self.assert_unresolved_battle(game, 'shu', 'wei', 'xincheng', 'xiangyang')
-        self.assertTrue(history.allied(game.state, 'shu', 'wu'))
+        self.assertTrue(history.allied(game.state, 'wei', 'wu'))
+        self.assertFalse(history.allied(game.state, 'shu', 'wu'))
         self.resume(game)
 
         game = self.opening('219-07', 'shu')

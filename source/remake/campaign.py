@@ -940,6 +940,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             dated_events.process(self,state)
             succession.process_ruler_death(self, state)
             succession_depositions.process(self, state)
+        if diplomacy.modern(state):
+            from . import diplomacy_envoys
+            diplomacy_envoys.settle(self, state, advance=True)
         # Annual deaths release their troops to the home city. Remove those
         # officers before a hungry column freezes its next departure manifest.
         self._prune_marches(state)

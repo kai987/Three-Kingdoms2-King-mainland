@@ -392,10 +392,7 @@ def settle_refuge(game, state, plan):
     state.extension['leaders']['shu'] = ruler
     state.officers[ruler].loyalty = 100
     officer_relations.apply_faction(game, state, 'shu')
-    pool = diplomacy._pool(state)
-    pair = diplomacy._pair('shu', 'liu_biao')
-    pool['relations'][pair] = max(diplomacy.FRIENDLY, pool['relations'].get(pair, 0))
-    pool['treaties'][pair] = max(state.turn + 36, pool['treaties'].get(pair, 0))
+    diplomacy.reconcile_treaty(state, 'shu', 'liu_biao', duration=36)
     receipts = state.extension[RECEIPTS]
     _record(game, state, receipts, REFUGE, CITIES[REFUGE], details=dict(dispersed=dispersed))
 

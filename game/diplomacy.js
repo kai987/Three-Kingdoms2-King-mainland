@@ -47,8 +47,10 @@
   const canOpen=()=>validCampaign()&&!isBusy();
   const unavailable=()=>text('目前不符合此項外交指令的條件。','現在はこの外交指令の条件を満たしていません。');
   const field=(id,caption,value,choices)=>`<label class="field" for="${id}">${escape(caption)}<select id="${id}" ${choices.length?'':'disabled'}>${choices.length?choices.map(([key,title])=>`<option value="${escape(key)}" ${same(key,value)?'selected':''}>${escape(title)}</option>`).join(''):'<option value="">—</option>'}</select></label>`;
-  const number=(id,caption,value,min,max)=>`<label class="field" for="${id}">${escape(caption)}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}" ${max<1?'disabled':''}></label>`;
-  const stage=target=>Object.hasOwn(stages,target.stage)?text(...stages[target.stage]):'—';
+  const number=(id,caption,value,min,max)=>`<label class="field" for="${id}">${escape(caption)}<input id="${id}" type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${value}" ${max<min?'disabled':''}></label>`;
+  const modern=()=>data()?.version===2;
+  const stage=target=>target.stage==='normal'&&modern()?text('普通','普通'):
+   Object.hasOwn(stages,target.stage)?text(...stages[target.stage]):'—';
   const alliance=target=>!target.alliance?text('無','なし'):target.alliance.historical?
    text('史實同盟','史実同盟'):text(`剩餘 ${target.alliance.turns} 旬`,`残り ${target.alliance.turns} 旬`);
   const envoyLabel=envoy=>`${translate(envoy.name)} · 知 ${envoy.intellect} · ${text('德','徳')} ${envoy.virtue}`;
@@ -67,16 +69,18 @@
    const aidCity=find(aidCities,draft.aid_city)||aidCities[0];
    Object.assign(draft,{city:city?.id,target:target?.id,envoy:envoy?.id,prisoner:prisoner?.id,attack_city:attackCity,aid_city:aidCity?.id});
    const maximum=city?.limits?.[draft.resource]??0;
-   return {current,draft,city,target,envoys,envoy,captives,prisoner,attackCities,attackCity,aidCities,aidCity,maximum};
+   const minimum=target?.gift_minimums?.[draft.resource]??1;
+   const route=target?.goodwill_routes?.[city?.id];
+   return {current,draft,city,target,envoys,envoy,captives,prisoner,attackCities,attackCity,aidCities,aidCity,maximum,minimum,route};
   }
   function payload(row){
-   const {current,draft,city,target,envoy,prisoner,attackCity,aidCity,maximum}=row;
+   const {current,draft,city,target,envoy,prisoner,attackCity,aidCity,maximum,minimum,route}=row;
    if(!city||!target||!envoy||!current.can_command||target.actions?.[draft.action]!==true)return null;
    const commandData={action:draft.action,city:city.id,envoy:envoy.id,target:target.id};
    switch(draft.action){
     case 'goodwill':{
      const amount=bounded(draft.amount,maximum);
-     return amount>0?{...commandData,resource:draft.resource,amount}:null;
+     return amount>=minimum&&(!modern()||route)?{...commandData,resource:draft.resource,amount}:null;
     }
     case 'alliance':return {...commandData,duration:bounded(draft.duration,current.max_turns,1)};
     case 'return_captives':return prisoner?{...commandData,prisoner:prisoner.id}:null;
@@ -96,11 +100,20 @@
    <tbody>${targets.map(target=>`<tr><th scope="row">${escape(translate(factionName(target.id)))}</th><td>${escape(stage(target))}</td><td>${escape(alliance(target))}</td></tr>`).join('')}</tbody></table></div></details>`;
   }
   function extra(row){
-   const {current,draft,target,captives,prisoner,attackCities,attackCity,aidCities,aidCity,maximum}=row;
+   const {current,draft,target,captives,prisoner,attackCities,attackCity,aidCities,aidCity,maximum,minimum,route}=row;
    switch(draft.action){
-    case 'goodwill':
+    case 'goodwill':{
+     const journey=route
+      ? text(`預計 ${route.days} 日抵達 ${translate(cityName(route.city))}。使節完成任務前不可再下令。`,
+             `${translate(cityName(route.city))}まで約${route.days}日。任務完了まで使者に命令できません。`)
+      : text('目前沒有可用的使節路線。','現在使える使者の経路がありません。');
+     const factor=target?.gift_factor??1;
+     const terms=factor>1?text(`此關係下禮品標準為 ${factor} 倍，至少需 ${minimum}。`,
+                            `この関係では贈り物の基準が${factor}倍となり、最低${minimum}が必要です。`):'';
      return `<div class="diplomacy-fields">${field('diplomacy-resource',text('贈禮種類','贈り物の種類'),draft.resource,Object.entries(resources).map(([id,name])=>[id,text(...name)]))}
-      ${number('diplomacy-amount',text(`贈禮數量（最多 ${maximum}）`,`贈る量（最大 ${maximum}）`),bounded(draft.amount,maximum),1,maximum)}</div>`;
+      ${number('diplomacy-amount',text(`贈禮數量（最多 ${maximum}）`,`贈る量（最大 ${maximum}）`),bounded(draft.amount,maximum,minimum),minimum,maximum)}</div>`+
+      (modern()?`<p class="small" data-goodwill-journey>${escape(journey)} ${escape(terms)}</p>`:'');
+    }
     case 'alliance':
      return number('diplomacy-duration',text(`同盟期間（最多 ${current.max_turns} 旬／24 個月）`,`同盟期間（最大 ${current.max_turns} 旬／24か月）`),
       bounded(draft.duration,current.max_turns,1),1,current.max_turns);
@@ -117,6 +130,14 @@
     default:return '';
    }
   }
+  function pendingEnvoys(rows){
+   if(!rows?.length)return '';
+   return `<section data-diplomacy-envoys><h3>${text('在途使節','派遣中の使者')}</h3><ul>${rows.map(row=>{
+    const remaining=row.remaining>0?text(`約 ${row.remaining} 旬`,`あと約${row.remaining}旬`):
+     text('等候接見','面会待ち');
+    return `<li>${escape(translate(row.name))} · ${escape(translate(cityName(row.source)))} → ${escape(translate(cityName(row.destination)))} · ${escape(remaining)}</li>`;
+   }).join('')}</ul></section>`;
+  }
   function render(){
    if(!active||!validCampaign()||active.identity!==identity())return;
    const hadDialog=showing();
@@ -124,10 +145,16 @@
    const relationsOpen=hadDialog&&dialog.querySelector('[data-diplomacy-relations]')?.open;
    const row=selection(),{current,draft,city,target,envoys,envoy}=row;
    const action=actions[draft.action],allowed=target?.actions?.[draft.action]===true;
-   const feedback=active.result==='done'?text('外交指令已執行。詳情請查看戰報。','外交指令を実行しました。詳しい結果は報告を確認してください。'):
+   const note=modern()&&draft.action==='alliance'
+    ?text('外交感情須達普通。盟友互不攻擊，部隊可通過同盟領地。',
+          '外交感情が普通以上で締結できます。同盟中は互いに攻撃せず、同盟領を通過できます。')
+    :text(...action.note);
+   const feedback=active.result==='sent'?text('使節已出發，抵達後結算親善。','使者を派遣しました。到着後に親善を処理します。'):
+    active.result==='done'?text('外交指令已執行。詳情請查看戰報。','外交指令を実行しました。詳しい結果は報告を確認してください。'):
     active.result==='blocked'?text('外交指令未執行。','外交指令は実行されませんでした。'):'';
    const body=`<section data-diplomacy-dialog data-l10n-native="${locale()}">
     ${relations(current.targets)}
+    ${pendingEnvoys(current.envoys)}
     ${target?`<p class="small" data-diplomacy-stage="${escape(target.stage)}">${text('外交感情','外交感情')} · <strong>${escape(stage(target))}</strong>　${text('同盟','同盟')} · ${escape(alliance(target))}</p>`:''}
     <div class="diplomacy-fields">
      ${field('diplomacy-target',text('交涉勢力','交渉相手'),target?.id,current.targets.map(row=>[row.id,translate(factionName(row.id))]))}
@@ -136,7 +163,7 @@
      ${field('diplomacy-envoy',text('使節武將','使者の武将'),envoy?.id,envoys.map(row=>[row.id,envoyLabel(row)]))}
     </div>
     ${extra(row)}
-    <p class="small">${escape(text(...action.note))}</p>
+    <p class="small">${escape(note)}</p>
     ${!allowed&&target?`<p class="small" role="status">${unavailable()}</p>`:''}
     ${!envoy&&city?`<p class="small" role="status">${text('這座城池目前沒有可派出的使節。','この都市には派遣できる使者がいません。')}</p>`:''}
     ${books?.html(getView(),{kind:'diplomacy',locale:locale()})||''}
@@ -150,7 +177,7 @@
     const input=query('diplomacy-'+id);
     if(input)input.onchange=()=>{draft[key]=input.value;active.result=null;render();};
    }
-   for(const [key,min,max] of [['amount',0,row.maximum],['duration',1,current.max_turns]]){
+   for(const [key,min,max] of [['amount',row.minimum,row.maximum],['duration',1,current.max_turns]]){
     const input=query('diplomacy-'+key);
     if(!input)continue;
     input.oninput=()=>{
@@ -175,7 +202,7 @@
    let done=false;
    try{done=await command('diplomacy',draft)===true;}catch{}finally{pending=false;}
    if(active===token&&showing()&&active.identity===identity()){
-    active.result=done?'done':'blocked';
+    active.result=done?(modern()&&draft.action==='goodwill'?'sent':'done'):'blocked';
     render();
    }
    return done;

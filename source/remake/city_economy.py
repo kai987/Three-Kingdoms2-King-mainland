@@ -236,7 +236,8 @@ def grain_balance(production, upkeep, owner, population=0, *, town=1, state=None
 def absent_troops(game, state):
     from .domestic import _marching
 
-    absent = _marching(game, state)
+    from .diplomacy_envoys import busy as diplomatic_envoys
+    absent = _marching(game, state) - diplomatic_envoys(state)
     if state.battle:
         absent.update(unit['id'] for side in ('attackers', 'defenders') for unit in state.battle[side])
     return absent

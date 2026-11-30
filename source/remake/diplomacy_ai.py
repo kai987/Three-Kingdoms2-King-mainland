@@ -35,7 +35,7 @@ def _frontiers(ai):
     return holdings, borders
 
 
-def _gift(state, cities, target_cities, current, desired, *, resources=GIFT_RESERVE):
+def _gift(state, cities, target_cities, current, desired, *, multiplier=1, resources=GIFT_RESERVE):
     """Give only surplus and stop at the smallest amount that meets the goal."""
     choices = []
     for city in cities:
@@ -48,14 +48,17 @@ def _gift(state, cities, target_cities, current, desired, *, resources=GIFT_RESE
             stock = getattr(source, resource)
             maximum = min(stock // 2, stock - reserve, city['limits'][resource],
                           max(100000000 - getattr(other, resource) for other in target_cities))
-            if maximum <= 0:
+            minimum = diplomacy.gift_minimum(resource, multiplier, current, state)
+            if maximum < minimum:
                 continue
-            gain = lambda amount: diplomacy.gift_gain(resource, amount, envoy['intellect'], envoy['virtue'])
-            _, unit = diplomacy.gift_limits(resource)
+            gain = lambda amount: diplomacy.gift_gain(resource, amount, envoy['intellect'], envoy['virtue'],
+                state=state, multiplier=multiplier, hostile=current == 0)
+            _, unit = diplomacy.gift_limits(resource, state=state)
+            unit *= multiplier
             achieved = min(desired, current + gain(maximum))
             if achieved <= current:
                 continue
-            thresholds = (1, *range(2 * unit, maximum, unit))
+            thresholds = (minimum, *range(2 * unit, maximum, unit))
             amount = next((size for size in thresholds if current + gain(size) >= achieved), maximum)
             # Equivalent units, then the lower fraction of the donor's stock.
             choices.append((-achieved, amount * 1000 // unit, amount * 1000 // stock,
@@ -124,8 +127,12 @@ def orders(ai, owner):
     def add(rank, target, action, **fields):
         proposals.append((rank, target, dict(base, action=action, target=target) | fields))
 
+    friendly = diplomacy.friendly(state)
+    strengths = (diplomacy.military_strengths(state)
+                 if diplomacy.modern(state) and any(row['score'] == 0 for row in options['targets']) else {})
     for option in options['targets']:
         target, actions, score = option['id'], option['actions'], option['score']
+        multiplier = diplomacy.gift_factor(state, owner, target, score, strengths=strengths)
         protected_front = (target in historical_opponents.get(owner, set())
                            or owner in historical_opponents.get(target, set()))
         recent = lambda action: _recent_order(state, owner, target, action)
@@ -137,7 +144,8 @@ def orders(ai, owner):
                 if actions['alliance']:
                     add(0, target, 'alliance', duration=TREATY_TURNS)
                 elif can_gift and score < diplomacy.NORMAL:
-                    gift = _gift(state, donors, holdings[target], score, diplomacy.NORMAL, resources=('gold',))
+                    gift = _gift(state, donors, holdings[target], score, diplomacy.NORMAL, multiplier=multiplier,
+                                 resources=('gold',))
                     if gift:
                         add(1, target, 'goodwill', **gift)
             continue
@@ -146,12 +154,12 @@ def orders(ai, owner):
             captive = min(captives, key=lambda row: (
                 -(row.profile.martial_strength + row.profile.intellect + row.profile.virtue),
                 ref_sort_key(row.runtime_id)))
-            if diplomacy.can_recover(score, envoy['intellect'], envoy['virtue']):
+            if diplomacy.can_recover(score, envoy['intellect'], envoy['virtue'], state=state):
                 add(0, target, 'return_captives', prisoner=captive.runtime_id)
             elif can_gift:
-                desired = next(value for value in range(score + 1, 101)
-                               if diplomacy.can_recover(value, envoy['intellect'], envoy['virtue']))
-                gift = _gift(state, donors, holdings[target], score, desired)
+                desired = next(value for value in range(score + 1, diplomacy.maximum(state) + 1)
+                               if diplomacy.can_recover(value, envoy['intellect'], envoy['virtue'], state=state))
+                gift = _gift(state, donors, holdings[target], score, desired, multiplier=multiplier)
                 if gift:
                     add(3, target, 'goodwill', **gift)
                 # Do not propose a second gift for the same pair.
@@ -180,8 +188,8 @@ def orders(ai, owner):
         if not common_rivals:
             continue
         # A treaty needs a third enemy. Two remaining sides cannot renew it.
-        if can_gift and score < diplomacy.FRIENDLY:
-            gift = _gift(state, donors, holdings[target], score, diplomacy.FRIENDLY)
+        if can_gift and score < friendly:
+            gift = _gift(state, donors, holdings[target], score, friendly, multiplier=multiplier)
             if gift:
                 add(4, target, 'goodwill', **gift)
         if actions['alliance']:

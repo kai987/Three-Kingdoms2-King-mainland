@@ -56,7 +56,7 @@ class TravelCampaign:
         return process_march_supply(self,state, through_turn)
 
     def _march_ids(self, state):
-        from . import battle_reinforcements
+        from . import battle_reinforcements, diplomacy_envoys
         ids = {i for r in state.extension.get('travel', {}).get('marches', []) for i in r['officers']}
         if 'logistics' in state.extension:
             from .logistics import marching_ids
@@ -64,7 +64,7 @@ class TravelCampaign:
         if 'transport_infrastructure' in state.extension:
             from . import transport_infrastructure
             ids.update(transport_infrastructure.marching_ids(state))
-        return ids | battle_reinforcements.marching_ids(state)
+        return ids | battle_reinforcements.marching_ids(state) | diplomacy_envoys.busy(state)
 
     def _travel_modes(self):
         return ('fastest','land','river','sea','special','explore','minimum_grain')
@@ -354,6 +354,8 @@ class TravelCampaign:
             raise GameError('同盟期间，不能向盟友出征。')
         order = 'depart' if kind == 'attack' else 'transfer'
         command_books.require(state, source.owner, order)
+        if kind == 'attack' and not command_books.can_depart(state, source.id):
+            raise GameError('本城本旬的9支出陣名額已用完。')
         if not ids or len(ids) != len(set(ids)) or any(i in self._march_ids(state) for i in ids):
             raise GameError('请选择尚未出发且不重复的武将。')
         if kind == 'attack':

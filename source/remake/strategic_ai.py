@@ -774,7 +774,7 @@ class StrategicAI:
                 continue
             if order['departure_turn'] > self.state.turn:
                 return True  # Hold this city's column for the agreed arrival.
-            if not self.attack_slots(city.owner):
+            if not self.attack_slots(city.owner) or not command_books.can_depart(self.state, city.id):
                 plan['orders'].remove(order)
                 continue
             target = self.state.cities.get(order['target'])
@@ -1036,7 +1036,9 @@ def _open_ai_queue(campaign, state):
     for owner in sorted(owners, key=order):
         for payload in diplomacy_ai.orders(planner, owner):
             try:
-                diplomacy.execute(campaign, state, payload, owner)
+                # This private proposal already checked the ally's route, troops
+                # and provision. The command still rechecks the live diplomatic rules.
+                diplomacy.execute(campaign, state, payload, owner, qualified_attack=True)
             except GameError:
                 continue
             if state.phase != 'ai':

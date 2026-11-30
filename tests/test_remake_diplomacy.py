@@ -199,6 +199,10 @@ class DiplomacyTests(unittest.TestCase):
                 game.command('new', dict(faction=seat, seed=2026), 0)
                 state = game.state
                 sender, receiver = 'wei', 'shu'
+                self.assertEqual(diplomacy.relation(state, sender, receiver), 0)
+                self.assertFalse(next(row for row in diplomacy.command_options(game, state, sender)['targets']
+                                      if row['id'] == receiver)['actions']['surrender'])
+                diplomacy._change_relation(state, sender, receiver, 20)
                 self.assertTrue(next(row for row in diplomacy.command_options(game, state, sender)['targets']
                                      if row['id'] == receiver)['actions']['surrender'])
                 stock = {key:(city.owner, city.gold, city.grain, city.reserves, list(city.roster.officer_ids))
@@ -215,6 +219,7 @@ class DiplomacyTests(unittest.TestCase):
                     diplomacy.execute(game, state, payload, sender)
                 event, = [row for row in state.extension['events']['items'] if row['kind']=='diplomacy_result']
                 self.assertFalse(event['details']['success'])
+                self.assertEqual(event['details']['score'], 10)
                 self.assertEqual(event['factions'], [sender, receiver])
                 self.assertEqual(command_books.remaining(state, sender), available - 1)
                 self.assertEqual(state.soldiers, soldiers)
@@ -541,3 +546,223 @@ class ObserverDiplomacyTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CurrentDiplomacyTests(unittest.TestCase):
+    def start(self):
+        game = Campaign(diplomacy_catalog())
+        game.command('new', dict(faction='shu', seed=2026), 0)
+        diplomacy._pool(game.state)['version'] = diplomacy.CURRENT
+        return game
+
+    def order(self, game, action, target='wei', city='xiangyang', **extra):
+        actor = game.state.cities[city].roster.officer_ids[0]
+        return game.command('diplomacy', dict(action=action, city=city, envoy=actor, target=target, **extra),
+                            game.revision)
+
+    def test_current_thresholds_and_gift_terms(self):
+        from remake import grain_units
+        state = self.start().state
+        scores = (0, 1, 29, 30, 49, 50, 69, 70, 99, 100, 200)
+        self.assertEqual([diplomacy.stage(n, state) for n in scores], [
+            'hateful', 'hostile', 'hostile', 'discord', 'discord', 'normal',
+            'normal', 'friendly', 'friendly', 'intimate', 'intimate'])
+        self.assertEqual(diplomacy.maximum(state), 200)
+        def cost(own, rival):
+            return diplomacy.gift_factor(state, 'shu', 'wei', 0, strengths={'shu':own, 'wei':rival})
+        self.assertEqual([cost(1000, amount) for amount in (500, 1000, 1100, 2001, 3001)], [2, 2, 3, 4, 5])
+        self.assertEqual(diplomacy.gift_chance(state, 29, 61, 20), 40.5)
+        self.assertEqual(diplomacy.gift_chance(state, 30, 61, 20), 100)
+        self.assertEqual(diplomacy.gift_factor(state, 'shu', 'wei', 29), 2)
+        with grain_units.using(state):
+            for resource, amount, gain in [('gold', 100, 5), ('grain', 1000, 5), ('treasure', 1, 9)]:
+                self.assertEqual(diplomacy.gift_gain(resource, amount, 90, 90, state=state), gain)
+            self.assertEqual(diplomacy.gift_gain('gold', 200, 90, 90, state=state, multiplier=2), 5)
+            self.assertEqual(diplomacy.gift_gain('gold', 500, 90, 90, state=state, multiplier=5, hostile=True), 4)
+            self.assertEqual(diplomacy.gift_gain('treasure', 9, 90, 90, state=state), 50)
+
+    def test_two_envoys_hold_their_cargo_and_unlock_on_the_actual_arrivals(self):
+        from remake import diplomacy_envoys
+        game = self.start()
+        state = game.state
+        capital = state.cities['nanyang']
+        before = treasures.count(state, capital.id)
+        departure = state.turn
+        quote = next(row for row in diplomacy.view(game, state)['targets'] if row['id'] == 'wei')['goodwill_routes']
+        self.assertEqual(set(quote), {'xiangyang', 'jiangxia'})
+        self.assertNotEqual(quote['xiangyang']['days'], quote['jiangxia']['days'])
+        profile = {}
+        for city, resource, amount in [('xiangyang', 'treasure', 1), ('jiangxia', 'gold', 100)]:
+            envoy = game.state.cities[city].roster.officer_ids[0]
+            officer = game.state.officers[envoy]
+            profile[city] = officer
+            self.order(game, 'goodwill', city=city, resource=resource, amount=amount)
+            self.assertIn(envoy, game._march_ids(game.state))
+        self.assertEqual(diplomacy.relation(game.state, 'shu', 'wei'), 50)
+        missions = game.state.extension['diplomacy']['envoys']
+        self.assertEqual(len(missions), 2)
+        self.assertEqual(diplomacy_envoys.treasure_cargo(game.state), 1)
+        self.assertEqual(treasures.count(game.state, capital.id), before)
+        self.assertEqual(len([row for row in game.state.extension['events']['items']
+                              if row['kind']=='diplomacy_result']), 0)
+        for row in missions.values():
+            self.assertEqual(row['days'], quote[row['source']]['days'])
+            self.assertEqual(row['arrival_turn'], departure + (row['days'] + 9) // 10)
+        original = game.export_save(compact=True)
+        original_revision = game.revision
+        with self.assertRaises(GameError):
+            game.command('diplomacy', dict(action='goodwill', city='xiangyang', target='wei',
+                envoy=profile['xiangyang'].runtime_id, resource='gold', amount=100), original_revision)
+        self.assertEqual(game.export_save(compact=True), original)
+        for compact in (False, True):
+            save = game.export_save(compact=compact)
+            restored = Campaign(game.catalog)
+            restored.load_save(save, 0)
+            self.assertEqual(restored.export_save(compact=compact), save)
+        game = restored
+        final_turn = max(row['arrival_turn'] for row in missions.values())
+        while game.state.turn < final_turn:
+            game._complete_turn(game.state)
+            self.assertEqual(diplomacy_envoys.busy(game.state), {row['envoy'] for row in missions.values()
+                                                                if row['arrival_turn'] > game.state.turn})
+            game.validate(game.state)
+        events = [row for row in game.state.extension['events']['items'] if row['kind']=='diplomacy_result']
+        self.assertEqual(len(events), 2)
+        self.assertEqual([row['turn'] for row in events], sorted(r['arrival_turn'] for r in missions.values()))
+        gains = sum(base+(o.profile.virtue+o.profile.intellect)//60 for base,o in
+                    [(6,profile['xiangyang']),(2,profile['jiangxia'])])
+        self.assertEqual(diplomacy.relation(game.state, 'shu', 'wei'), 50+gains)
+        self.assertEqual(treasures.count(game.state, capital.id), before+1)
+        diplomacy_envoys.settle(game, game.state, advance=True)
+        self.assertEqual(diplomacy.relation(game.state, 'shu', 'wei'), 50+gains)
+
+    def test_goodwill_refusal_returns_the_reserved_gift(self):
+        from remake import diplomacy_envoys
+        from unittest.mock import patch
+        game = self.start()
+        state = game.state
+        diplomacy._change_relation(state, 'shu', 'wei', -30)
+        city = state.cities['xiangyang']
+        origin = treasures.count(state, city.id)
+        self.assertGreaterEqual(origin, 2)
+        before = game.export_save()
+        with self.assertRaises(GameError):
+            self.order(game, 'goodwill', resource='treasure', amount=1)
+        self.assertEqual(game.export_save(), before)
+        self.order(game, 'goodwill', resource='treasure', amount=2)
+        arrival, = (row['arrival_turn'] for row in game.state.extension['diplomacy']['envoys'].values())
+        with patch.object(diplomacy, 'gift_chance', return_value=0):
+            while game.state.turn < arrival:
+                game._complete_turn(game.state)
+        self.assertEqual(treasures.count(game.state, city.id), origin)
+        self.assertEqual(diplomacy.relation(game.state, 'shu', 'wei'), 20)
+        result, = [row for row in game.state.extension['events']['items'] if row['kind']=='diplomacy_result']
+        self.assertFalse(result['details']['success'])
+        self.assertFalse(diplomacy_envoys.busy(game.state))
+        game.validate(game.state)
+
+    def test_battle_result_overrides_a_high_diplomacy_score(self):
+        game = self.start()
+        state = game.state
+        diplomacy._change_relation(state, 'shu', 'wei', 140)
+        source, target = (state.cities[key] for key in ('nanyang', 'xiangyang'))
+        game._start_expanded_battle(state, source, target, source.roster.officer_ids[:1], manual_deployment=True)
+        confirm_default_placement(game)
+        battle = game.state.battle['id']
+        game.command('retreat', {'battle_id':battle}, game.revision)
+        game.command('settle', {'battle_id':battle}, game.revision)
+        self.assertEqual(diplomacy.relation(game.state, 'wei', 'shu'), 0)
+        self.assertEqual(diplomacy.relation(game.state, 'wu', 'shu'), 50)
+
+    def test_attack_request_has_a_result_and_intimacy_guarantees_acceptance(self):
+        for initial, success in [(80, False), (100, True)]:
+            with self.subTest(initial=initial):
+                game = self.start()
+                state = game.state
+                diplomacy.reconcile_treaty(state, 'shu', 'wu', duration=20)
+                diplomacy._change_relation(state, 'shu', 'wu', initial-50)
+                state.cities['nanjun'].grain = 0
+                self.order(game, 'request_attack', target='wu', attack_city='nanyang')
+                result = game.state.extension['events']['items'][-1]['details']
+                self.assertEqual((result['success'], result['score']), (success, initial+(10 if success else -10)))
+                self.assertEqual(diplomacy.requested_target(game.state, 'wu'), 'nanyang' if success else None)
+
+    def test_official_opening_diplomacy_and_xiang_boundary(self):
+        from unittest.mock import patch
+        from remake import strategic_ai
+        examples = (
+            ('184-02', 'han', 'yellow_turban', 0, False),
+            ('184-02', 'han', 'liu_yan', 50, True),
+            ('190-01', 'wei', 'dong_zhuo', 0, False),
+            ('190-01', 'yuan_shao', 'shu', 50, True),
+            ('194-06', 'wei', 'lubu', 0, False),
+            ('198-03', 'wei', 'shu', 80, True),
+            ('200-01', 'wuhuan', 'yuan_shao', 50, True),
+            ('200-01', 'wei', 'yuan_shao', 0, False),
+            ('202-06', 'yuan_shang', 'yuan_tan', 40, False),
+            ('207-09', 'shu', 'liu_biao', 50, True),
+            ('208-10', 'shu', 'wu', 80, True),
+            ('211-07-tongguan', 'ma_teng', 'han_sui', 80, True),
+            ('215-08', 'shu', 'wu', 40, False),
+            ('217-07', 'wei', 'wu', 80, True),
+            ('219-07', 'wei', 'wu', 80, True),
+            ('219-07', 'shu', 'wu', 0, False),
+            ('221-07', 'shu', 'wu', 0, False),
+            ('227-02', 'shu', 'wu', 80, True),
+            ('234-02', 'shu', 'wu', 80, True),
+            ('238-01', 'goguryeo', 'wei', 50, True),
+            ('249-01', 'shu', 'wu', 80, True),
+            ('263-05', 'shu', 'wu', 80, True),
+        )
+        for date, first, second, score, allied in examples:
+            with self.subTest(date=date, pair=(first, second)):
+                game = Campaign(Catalog(ROOT/'game/data/campaigns'/f'{date}.json'))
+                game.command('new', dict(faction='observer', seed=2026), 0)
+                self.assertTrue(diplomacy.modern(game.state))
+                self.assertEqual(diplomacy.relation(game.state, first, second), score)
+                self.assertEqual(historical_campaigns.allied(game.state, first, second), allied)
+        game = Campaign(Catalog(ROOT/'game/data/campaigns/215-08.json'))
+        game.command('new', dict(faction='observer', seed=2026), 0)
+        owners = tuple(game.state.cities[i].owner for i in ('nanjun','lingling','wuling','jiangxia','changsha','guiyang'))
+        with patch.object(strategic_ai, '_open_ai_queue'):
+            game.command('observe_turn', {}, game.revision)
+        self.assertTrue(historical_campaigns.allied(game.state, 'shu', 'wu'))
+        self.assertEqual(diplomacy.relation(game.state,'shu','wu'),50)
+        self.assertEqual(tuple(game.state.cities[i].owner for i in ('nanjun','lingling','wuling','jiangxia','changsha','guiyang')), owners)
+        receipt, = [row for row in game.state.extension['events']['items']
+                    if row['kind'] == historical_campaigns.XIANG_BOUNDARY]
+        self.assertEqual(receipt['turn'], 2)
+        save = game.export_save(compact=True)
+        loaded = Campaign(game.catalog)
+        loaded.load_save(save, 0)
+        self.assertEqual(loaded.export_save(compact=True), save)
+
+    def test_nine_actual_departures_consume_only_the_city_slots(self):
+        game = Campaign(Catalog(ROOT/'game/data/campaigns/207-09.json'))
+        game.command('new', dict(faction='wei', seed=2026), 0)
+        for city in ('nanyang', 'xincheng'):
+            game.state.cities[city].grain = 1000000
+        def candidates(key):
+            return [i for i in game.state.cities[key].roster.officer_ids
+                    if game.state.officers[i].troops and game.state.officers[i].health]
+        from remake.officers import OFFICER_TROOP_CAP
+        officers = candidates('nanyang')
+        self.assertGreaterEqual(len(officers), 10)
+        # Keep a fully supplied garrison through nine independent departures:
+        # normal roster rebalancing gives the strongest remaining officers troops first.
+        for ident in officers:
+            officer = game.state.officers[ident]
+            game.state.soldiers['initial'] += OFFICER_TROOP_CAP - officer.troops
+            officer.troops = OFFICER_TROOP_CAP
+        for ident in officers[:9]:
+            game.command('depart', dict(source='nanyang', target='yiyang', officers=[ident]), game.revision)
+        before = game.export_save()
+        with self.assertRaisesRegex(GameError, '9支'):
+            game.command('depart', dict(source='nanyang', target='yiyang', officers=[officers[9]]), game.revision)
+        self.assertEqual(game.export_save(), before)
+        game.command('depart', dict(source='xincheng', target='xiangyang', officers=candidates('xincheng')[:1]), game.revision)
+        self.assertEqual(len(game.state.extension['travel']['marches']), 10)
+        self.assertEqual(command_books.view(game, game.state)['city_departures'], dict(nanyang=9, xincheng=1))
+        self.assertEqual(command_books.remaining(game.state, 'wei'), 30)
+        game._complete_turn(game.state)
+        self.assertTrue(command_books.can_depart(game.state, 'nanyang'))
