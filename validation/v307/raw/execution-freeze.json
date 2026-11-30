@@ -1,0 +1,121 @@
+{
+  "engine": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "protocol_sha256": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+  "boundary": {
+    "N2": {
+      "world": "b7df77e0ffdecb36c406a59d33883a11c9a514231d5aa81102b5b037c0ee70f0",
+      "checksum": "00127088c98d7da065c7c064c5106c74b8c2a9c9e76b346472194ca4a93c4d90",
+      "save_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "observed_open_requests": {},
+      "observer_episode_history": null
+    },
+    "N3": {
+      "world": "4abff3bd10b189bdba0066be426b05fa5e06dbea295649bbb11b464bed12e375",
+      "checksum": "dc250a374304f7bf3e60bf8757ddcf1dfc94a9d9a98d1c4c3213e1c2f853f8c7",
+      "save_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "observed_open_requests": {},
+      "observer_episode_history": null
+    }
+  },
+  "archive_reuse": {
+    "v3062": {
+      "commit": "aa923a0079f868a727b3d679e2ba5380ab63d753",
+      "members": {
+        "raw/N2/boundary-64.save.json.gz": {
+          "sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+          "bytes": 125259
+        },
+        "raw/N2/boundary-64-assets.json": {
+          "sha256": "de6200f931d747b8d312485c4889218cfeb374fef44f15cceb17ed41a2268790",
+          "bytes": 40078
+        },
+        "raw/N2/boundary-64-observer.json": {
+          "sha256": "82fa3aa97afcb92398d6534034a2f04b3c6fea8c7408e1083388d83a8f3c3eb3",
+          "bytes": 6517
+        },
+        "raw/N3/boundary-64.save.json.gz": {
+          "sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+          "bytes": 167477
+        },
+        "raw/N3/boundary-64-assets.json": {
+          "sha256": "4cd24f127d80e6fd7863de784b159e589d0b2cb9e04eb6e769574e991e036314",
+          "bytes": 58550
+        },
+        "raw/N3/boundary-64-observer.json": {
+          "sha256": "e9365cb68b346e4806d7b8daca923a244745edac9c8cccab8ed854dafca9cbe4",
+          "bytes": 6517
+        },
+        "summary/checks/protocol.json": {
+          "sha256": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db",
+          "bytes": 13226
+        },
+        "summary/checks/effects.json": {
+          "sha256": "312d5e5aea168853026a0530dcaf898aa5bc73d1fbe762c5e928523afc851a37",
+          "bytes": 78251
+        },
+        "summary/checks/stage-status.json": {
+          "sha256": "f6399c7b7d68b013354c028b141bf698bdbaa69f3b0cacb945af87fb2ebe65fa",
+          "bytes": 2405
+        },
+        "summary/sources/v3062_run.py": {
+          "sha256": "63969be85f445cc9a231b06719ba1484d81f5ca98e03f2e2e0d62e25412ec086",
+          "bytes": 23715
+        },
+        "summary/sources/evaluate_v3062.py": {
+          "sha256": "7dd277cf15292613a58a444244722c36d44040da2a46fed4ec3fd8ee00f0232e",
+          "bytes": 51263
+        }
+      }
+    },
+    "v3063": {
+      "commit": "7cc5ad0cdb36fb0ddc4f1dd9cdf9f985b5498037",
+      "members": {
+        "summary/docs/mechanism.md": {
+          "sha256": "8f5d6669a24b045291cf89d538fc23c3f86aff7671ee71222a0a7161f911dadc",
+          "bytes": 7086
+        },
+        "summary/docs/corrections.md": {
+          "sha256": "8cbcb21ed26f296dd5188c703bf473e8e65ccd4d6d1f1086588e1bf90ad73cde",
+          "bytes": 4592
+        },
+        "summary/docs/impact-and-reuse.md": {
+          "sha256": "e6b7d997d5aae0216b35f02a9a862b524b145cafd8fc2c63b30ebc12e78d4264",
+          "bytes": 3204
+        },
+        "summary/checks/github-acceptance.json": {
+          "sha256": "3cdfd7c842360449592ee1c88d33b0b787754d51bd49d379ee0ee68f5a102291",
+          "bytes": 539767
+        },
+        "summary/checks/source-identities.json": {
+          "sha256": "76133f0ba9c9028d402b13bdfaa4389e4c4bec29b23183595339e8bf420d724d",
+          "bytes": 2942
+        }
+      }
+    },
+    "v306": {
+      "commit": "9b50bc8f4593481128293afdf250884710207d93",
+      "members": {
+        "summary/checks/frozen-protocol.json": {
+          "sha256": "63fd756651d2e5fccd9af8500d5cc9cbcf320ffc11ab84e197d97b953746c1ab",
+          "bytes": 11174
+        }
+      }
+    }
+  },
+  "analysis": {
+    "tools/economy-balance/v307_run.py": "51097d044e12c98a831c4b06c42273138b8267ccb9cdc13fd0dff5428b9972f1",
+    "tools/economy-balance/v307_observation_format.py": "13c64ae3bf8ba87c20ba4ec0bbb9c2e29206c825902ae17f529b0dd7c6ba5992",
+    "docs/node-wait-decision-v307/evaluate.py": "278074cb4071b78facd41527d14d9d8d9301b4f68fcb75050603a3a6bd86202f",
+    "docs/node-wait-decision-v307/protocol.json": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17"
+  }
+}

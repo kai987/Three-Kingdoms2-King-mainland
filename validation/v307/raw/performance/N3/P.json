@@ -1,0 +1,130 @@
+{
+  "status": "complete",
+  "engine": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "protocol_sha256": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+  "samples": [
+    {
+      "sample": 0,
+      "warmup": true,
+      "cpu": 1.099843,
+      "wall": 1.108786249998957,
+      "load_cpu": 0.147841,
+      "rss_bytes": 203898880,
+      "counters": {},
+      "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "save_sha256": "8125c0f209583ad56b0d2416a30b0ad78f0bf9305c1e4c74d700d9d36623f6ae",
+      "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "sample": 1,
+      "warmup": false,
+      "cpu": 1.0443120000000001,
+      "wall": 1.0462668759973894,
+      "load_cpu": 0.13234499999999993,
+      "rss_bytes": 259194880,
+      "counters": {},
+      "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "save_sha256": "8125c0f209583ad56b0d2416a30b0ad78f0bf9305c1e4c74d700d9d36623f6ae",
+      "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "sample": 2,
+      "warmup": false,
+      "cpu": 1.0187320000000004,
+      "wall": 1.0202730839992,
+      "load_cpu": 0.13569900000000024,
+      "rss_bytes": 308428800,
+      "counters": {},
+      "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "save_sha256": "8125c0f209583ad56b0d2416a30b0ad78f0bf9305c1e4c74d700d9d36623f6ae",
+      "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "sample": 3,
+      "warmup": false,
+      "cpu": 1.0365030000000002,
+      "wall": 1.0380455410013383,
+      "load_cpu": 0.15521299999999982,
+      "rss_bytes": 357466112,
+      "counters": {},
+      "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "save_sha256": "8125c0f209583ad56b0d2416a30b0ad78f0bf9305c1e4c74d700d9d36623f6ae",
+      "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "sample": 4,
+      "warmup": false,
+      "cpu": 1.0338970000000005,
+      "wall": 1.0378840000012133,
+      "load_cpu": 0.1342819999999998,
+      "rss_bytes": 406126592,
+      "counters": {},
+      "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "save_sha256": "8125c0f209583ad56b0d2416a30b0ad78f0bf9305c1e4c74d700d9d36623f6ae",
+      "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "sample": 5,
+      "warmup": false,
+      "cpu": 1.1025210000000003,
+      "wall": 1.1104812509984185,
+      "load_cpu": 0.16648700000000005,
+      "rss_bytes": 454836224,
+      "counters": {},
+      "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "save_sha256": "8125c0f209583ad56b0d2416a30b0ad78f0bf9305c1e4c74d700d9d36623f6ae",
+      "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    },
+    {
+      "sample": 6,
+      "warmup": false,
+      "cpu": 1.052842,
+      "wall": 1.0573174989986,
+      "load_cpu": 0.13907700000000034,
+      "rss_bytes": 492027904,
+      "counters": {},
+      "input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+      "save_sha256": "8125c0f209583ad56b0d2416a30b0ad78f0bf9305c1e4c74d700d9d36623f6ae",
+      "world": "361798da3cdea012e0d6f6f327222fab815543d4efb94f01f724eeb9a7299b0f",
+      "rng": {
+        "state": 2389787112,
+        "draws": 3022
+      }
+    }
+  ],
+  "attempt": 1
+}

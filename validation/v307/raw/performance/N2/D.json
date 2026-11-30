@@ -1,0 +1,179 @@
+{
+  "status": "complete",
+  "engine": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "protocol_sha256": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+  "samples": [
+    {
+      "sample": 0,
+      "warmup": true,
+      "cpu": 0.8888009999999997,
+      "wall": 0.8920635419999599,
+      "load_cpu": 0.1027539999999999,
+      "rss_bytes": 191954944,
+      "counters": {
+        "relays": 0,
+        "eligible": 0,
+        "rescue_checks": 0,
+        "convoy_index": 0,
+        "road_index": 0,
+        "return_paths": 0
+      },
+      "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "save_sha256": "62f40fcf918aced5db56abcef9c8287302a0cab0aff425e922f7311c165c5c18",
+      "world": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    },
+    {
+      "sample": 1,
+      "warmup": false,
+      "cpu": 0.8386720000000003,
+      "wall": 0.8442075419989123,
+      "load_cpu": 0.09150000000000014,
+      "rss_bytes": 235601920,
+      "counters": {
+        "relays": 0,
+        "eligible": 0,
+        "rescue_checks": 0,
+        "convoy_index": 0,
+        "road_index": 0,
+        "return_paths": 0
+      },
+      "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "save_sha256": "62f40fcf918aced5db56abcef9c8287302a0cab0aff425e922f7311c165c5c18",
+      "world": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    },
+    {
+      "sample": 2,
+      "warmup": false,
+      "cpu": 0.8434500000000003,
+      "wall": 0.8466879579973465,
+      "load_cpu": 0.09079499999999996,
+      "rss_bytes": 272252928,
+      "counters": {
+        "relays": 0,
+        "eligible": 0,
+        "rescue_checks": 0,
+        "convoy_index": 0,
+        "road_index": 0,
+        "return_paths": 0
+      },
+      "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "save_sha256": "62f40fcf918aced5db56abcef9c8287302a0cab0aff425e922f7311c165c5c18",
+      "world": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    },
+    {
+      "sample": 3,
+      "warmup": false,
+      "cpu": 0.8517110000000008,
+      "wall": 0.8836162500010687,
+      "load_cpu": 0.11525499999999989,
+      "rss_bytes": 313262080,
+      "counters": {
+        "relays": 0,
+        "eligible": 0,
+        "rescue_checks": 0,
+        "convoy_index": 0,
+        "road_index": 0,
+        "return_paths": 0
+      },
+      "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "save_sha256": "62f40fcf918aced5db56abcef9c8287302a0cab0aff425e922f7311c165c5c18",
+      "world": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    },
+    {
+      "sample": 4,
+      "warmup": false,
+      "cpu": 0.8213100000000004,
+      "wall": 0.823221165999712,
+      "load_cpu": 0.09122200000000014,
+      "rss_bytes": 349618176,
+      "counters": {
+        "relays": 0,
+        "eligible": 0,
+        "rescue_checks": 0,
+        "convoy_index": 0,
+        "road_index": 0,
+        "return_paths": 0
+      },
+      "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "save_sha256": "62f40fcf918aced5db56abcef9c8287302a0cab0aff425e922f7311c165c5c18",
+      "world": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    },
+    {
+      "sample": 5,
+      "warmup": false,
+      "cpu": 0.852117999999999,
+      "wall": 0.8547419170026842,
+      "load_cpu": 0.08915999999999968,
+      "rss_bytes": 385925120,
+      "counters": {
+        "relays": 0,
+        "eligible": 0,
+        "rescue_checks": 0,
+        "convoy_index": 0,
+        "road_index": 0,
+        "return_paths": 0
+      },
+      "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "save_sha256": "62f40fcf918aced5db56abcef9c8287302a0cab0aff425e922f7311c165c5c18",
+      "world": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    },
+    {
+      "sample": 6,
+      "warmup": false,
+      "cpu": 0.8459710000000005,
+      "wall": 0.8524014169997827,
+      "load_cpu": 0.09230099999999997,
+      "rss_bytes": 422199296,
+      "counters": {
+        "relays": 0,
+        "eligible": 0,
+        "rescue_checks": 0,
+        "convoy_index": 0,
+        "road_index": 0,
+        "return_paths": 0
+      },
+      "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+      "save_sha256": "62f40fcf918aced5db56abcef9c8287302a0cab0aff425e922f7311c165c5c18",
+      "world": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    }
+  ],
+  "attempt": 1
+}

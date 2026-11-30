@@ -1,0 +1,44 @@
+{
+  "schema": "tk2-node-wait-v307-source-identities-v1",
+  "repository": "kai987/Three-Kingdoms2-King-mainland",
+  "baseline": {
+    "commit": "3d65e74e89ed88b65dcf4898ce45ba77cbc850b4",
+    "source": "3fd99ea7d135c7df556bdc02a45c403071a46422",
+    "game": "b8ee6ee79bf0d1d29a55605a7caf50a47f48c731"
+  },
+  "preimplementation": {
+    "commit": "10aa91ae3c7cd459c6bc55f142a51b536218712b",
+    "source": "3fd99ea7d135c7df556bdc02a45c403071a46422",
+    "game": "b8ee6ee79bf0d1d29a55605a7caf50a47f48c731"
+  },
+  "final_source": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511"
+  },
+  "effect_execution": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "document_sha256": {
+    "frozen": {
+      "contract.md": "ed3b2c9f2a5102e4739fcd02fd2cd657f8f042d7592fb48017209a39b5b4fe19",
+      "protocol.json": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+      "evaluate.py": "c797b29e05f94e995c81e5bf8d3daf17ce11abcb9c90f0a8f453d4b3ea718252"
+    },
+    "execution-freeze": {
+      "contract.md": "ed3b2c9f2a5102e4739fcd02fd2cd657f8f042d7592fb48017209a39b5b4fe19",
+      "protocol.json": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+      "evaluate.py": "278074cb4071b78facd41527d14d9d8d9301b4f68fcb75050603a3a6bd86202f"
+    }
+  },
+  "branch": "codex/node-wait-decision-v307",
+  "archive_branch": "codex/node-wait-decision-v307-validation-archives"
+}

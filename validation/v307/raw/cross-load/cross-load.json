@@ -1,0 +1,26 @@
+{
+  "python->rust": {
+    "checkpoint_state": "9c9d99ac05b0bd446f1d9041db9dfcc6513ddedc4c593cbb4b4f8c93c995d317",
+    "ordinary_checksum": "ba70eb14c4c5fd275e65a6fdfaa98e13b4ff288e66229cece7d9fa12b4531ab4",
+    "compact_checksum": "3621ce311469d544f7d9e8828d67caec65a0dcacaf95e4247b369fd2ba2d51fb",
+    "compact_raw_bytes_sha256": "953b87b8946fc89128a2cfb738467b588fb8bb51e3aa3f413a109ea8316771c0",
+    "settled_state": "36fe49c9b9e4d378994e6bc64a06e8fb2d5afac9ee83e4596bab623de81db33d",
+    "returned_grain": 3,
+    "rng": {
+      "state": 1713418136,
+      "draws": 8
+    }
+  },
+  "rust->python": {
+    "checkpoint_state": "9c9d99ac05b0bd446f1d9041db9dfcc6513ddedc4c593cbb4b4f8c93c995d317",
+    "ordinary_checksum": "ba70eb14c4c5fd275e65a6fdfaa98e13b4ff288e66229cece7d9fa12b4531ab4",
+    "compact_checksum": "57749df03c1cc0a2f8fb17f9a70f8d4964582a82e400ccfeb33627d87e326709",
+    "compact_raw_bytes_sha256": "0e6b19216a110263d2a94a8c1dde801b903cbce024c8d7753cb1934c545caf55",
+    "settled_state": "36fe49c9b9e4d378994e6bc64a06e8fb2d5afac9ee83e4596bab623de81db33d",
+    "returned_grain": 3,
+    "rng": {
+      "state": 1713418136,
+      "draws": 8
+    }
+  }
+}

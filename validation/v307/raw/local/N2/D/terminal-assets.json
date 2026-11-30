@@ -1,0 +1,5268 @@
+{
+  "turn": 73,
+  "phase": "city",
+  "date": [
+    210,
+    10,
+    1
+  ],
+  "walls": {
+    "liaodong": {
+      "owner": "wei",
+      "grain": 30498,
+      "gold": 44,
+      "reserves": 2242
+    },
+    "fanyang": {
+      "owner": "wei",
+      "grain": 35817,
+      "gold": 2513,
+      "reserves": 517
+    },
+    "taiyuan": {
+      "owner": "wei",
+      "grain": 23395,
+      "gold": 1677,
+      "reserves": 553
+    },
+    "qi": {
+      "owner": "wei",
+      "grain": 39358,
+      "gold": 1477,
+      "reserves": 662
+    },
+    "wei": {
+      "owner": "wei",
+      "grain": 298391,
+      "gold": 5157,
+      "reserves": 2000
+    },
+    "xihe": {
+      "owner": "wei",
+      "grain": 2007,
+      "gold": 0,
+      "reserves": 1265
+    },
+    "wuwei": {
+      "owner": "ma_teng",
+      "grain": 6931,
+      "gold": 108,
+      "reserves": 199
+    },
+    "anding": {
+      "owner": "wei",
+      "grain": 9578,
+      "gold": 167,
+      "reserves": 143
+    },
+    "jingzhao": {
+      "owner": "wei",
+      "grain": 5280,
+      "gold": 182,
+      "reserves": 3769
+    },
+    "jincheng": {
+      "owner": "han_sui",
+      "grain": 6269,
+      "gold": 179,
+      "reserves": 1109
+    },
+    "donghai": {
+      "owner": "wei",
+      "grain": 45472,
+      "gold": 1361,
+      "reserves": 558
+    },
+    "shanyang": {
+      "owner": "wei",
+      "grain": 116545,
+      "gold": 2258,
+      "reserves": 2693
+    },
+    "henan": {
+      "owner": "wei",
+      "grain": 31037,
+      "gold": 3300,
+      "reserves": 285
+    },
+    "yiyang": {
+      "owner": "wei",
+      "grain": 5135,
+      "gold": 119,
+      "reserves": 145
+    },
+    "yingchuan": {
+      "owner": "wei",
+      "grain": 735308,
+      "gold": 7898,
+      "reserves": 3040
+    },
+    "danyang": {
+      "owner": "wei",
+      "grain": 19540,
+      "gold": 450,
+      "reserves": 116
+    },
+    "jiujiang": {
+      "owner": "wei",
+      "grain": 28084,
+      "gold": 871,
+      "reserves": 1928
+    },
+    "yuzhang": {
+      "owner": "wu",
+      "grain": 22051,
+      "gold": 125,
+      "reserves": 636
+    },
+    "jiaozhi": {
+      "owner": "wu",
+      "grain": 33526,
+      "gold": 124,
+      "reserves": 89
+    },
+    "yulin": {
+      "owner": "wu_ju",
+      "grain": 4589,
+      "gold": 116,
+      "reserves": 130
+    },
+    "jiangxia": {
+      "owner": "liu_zhang",
+      "grain": 7522,
+      "gold": 143,
+      "reserves": 446
+    },
+    "nanjun": {
+      "owner": "liu_zhang",
+      "grain": 16267,
+      "gold": 94,
+      "reserves": 51
+    },
+    "cangwu": {
+      "owner": "shi_xie",
+      "grain": 26279,
+      "gold": 153,
+      "reserves": 27
+    },
+    "changsha": {
+      "owner": "wu",
+      "grain": 26790,
+      "gold": 39,
+      "reserves": 44
+    },
+    "lingling": {
+      "owner": "wei",
+      "grain": 15785,
+      "gold": 68,
+      "reserves": 23
+    },
+    "hanzhong": {
+      "owner": "wei",
+      "grain": 40002,
+      "gold": 185,
+      "reserves": 1360
+    },
+    "shujun": {
+      "owner": "liu_zhang",
+      "grain": 389603,
+      "gold": 3096,
+      "reserves": 2000
+    },
+    "bajun": {
+      "owner": "liu_zhang",
+      "grain": 134414,
+      "gold": 1666,
+      "reserves": 66
+    },
+    "yunnan": {
+      "owner": "liu_zhang",
+      "grain": 24657,
+      "gold": 1011,
+      "reserves": 2119
+    },
+    "yongchang": {
+      "owner": "liu_zhang",
+      "grain": 26211,
+      "gold": 860,
+      "reserves": 2044
+    },
+    "xincheng": {
+      "owner": "wei",
+      "grain": 1839,
+      "gold": 80,
+      "reserves": 1507
+    },
+    "nanyang": {
+      "owner": "wei",
+      "grain": 28420,
+      "gold": 151,
+      "reserves": 350
+    },
+    "bohai": {
+      "owner": "wei",
+      "grain": 29384,
+      "gold": 2286,
+      "reserves": 736
+    },
+    "tianshui": {
+      "owner": "ma_teng",
+      "grain": 1818,
+      "gold": 0,
+      "reserves": 1164
+    },
+    "lujiang": {
+      "owner": "wei",
+      "grain": 14081,
+      "gold": 42,
+      "reserves": 280
+    },
+    "guiyang": {
+      "owner": "wu",
+      "grain": 5491,
+      "gold": 87,
+      "reserves": 427
+    },
+    "beihai": {
+      "owner": "wei",
+      "grain": 4375,
+      "gold": 565,
+      "reserves": 107
+    },
+    "dongjun": {
+      "owner": "wei",
+      "grain": 50817,
+      "gold": 1516,
+      "reserves": 830
+    },
+    "chenliu": {
+      "owner": "wei",
+      "grain": 16364,
+      "gold": 403,
+      "reserves": 2033
+    },
+    "runan": {
+      "owner": "wei",
+      "grain": 8971,
+      "gold": 580,
+      "reserves": 225
+    },
+    "qiao": {
+      "owner": "wei",
+      "grain": 45543,
+      "gold": 1624,
+      "reserves": 725
+    },
+    "xiapi": {
+      "owner": "wei",
+      "grain": 15671,
+      "gold": 66,
+      "reserves": 24
+    },
+    "wudu": {
+      "owner": "liu_zhang",
+      "grain": 5785,
+      "gold": 1152,
+      "reserves": 35
+    },
+    "badong": {
+      "owner": "liu_zhang",
+      "grain": 34848,
+      "gold": 51,
+      "reserves": 33
+    },
+    "wujun": {
+      "owner": "wei",
+      "grain": 95416,
+      "gold": 177,
+      "reserves": 2000
+    },
+    "wuling": {
+      "owner": "liu_zhang",
+      "grain": 26350,
+      "gold": 118,
+      "reserves": 50
+    },
+    "kuaiji": {
+      "owner": "wu",
+      "grain": 43538,
+      "gold": 151,
+      "reserves": 46
+    },
+    "yizhou": {
+      "owner": "neutral",
+      "grain": 32750,
+      "gold": 950,
+      "reserves": 860
+    },
+    "lelang": {
+      "owner": "wei",
+      "grain": 35814,
+      "gold": 1624,
+      "reserves": 2000
+    },
+    "daifang": {
+      "owner": "wei",
+      "grain": 44119,
+      "gold": 2040,
+      "reserves": 2498
+    },
+    "zitong": {
+      "owner": "liu_zhang",
+      "grain": 4580,
+      "gold": 159,
+      "reserves": 564
+    },
+    "guanghan": {
+      "owner": "liu_zhang",
+      "grain": 46706,
+      "gold": 0,
+      "reserves": 27
+    },
+    "wenshan": {
+      "owner": "liu_zhang",
+      "grain": 5501,
+      "gold": 272,
+      "reserves": 858
+    },
+    "baxi": {
+      "owner": "liu_zhang",
+      "grain": 1720,
+      "gold": 0,
+      "reserves": 260
+    },
+    "qianwei": {
+      "owner": "liu_zhang",
+      "grain": 25595,
+      "gold": 147,
+      "reserves": 1666
+    },
+    "jiangyang": {
+      "owner": "liu_zhang",
+      "grain": 50982,
+      "gold": 1319,
+      "reserves": 1431
+    },
+    "hanjia": {
+      "owner": "liu_zhang",
+      "grain": 38766,
+      "gold": 1014,
+      "reserves": 1325
+    },
+    "zhuti": {
+      "owner": "liu_zhang",
+      "grain": 23480,
+      "gold": 908,
+      "reserves": 2320
+    },
+    "yuexi": {
+      "owner": "liu_zhang",
+      "grain": 25890,
+      "gold": 1088,
+      "reserves": 545
+    },
+    "zangke": {
+      "owner": "liu_zhang",
+      "grain": 2413,
+      "gold": 158,
+      "reserves": 20
+    },
+    "jianning": {
+      "owner": "liu_zhang",
+      "grain": 4908,
+      "gold": 127,
+      "reserves": 2189
+    },
+    "xinggu": {
+      "owner": "liu_zhang",
+      "grain": 4630,
+      "gold": 46,
+      "reserves": 366
+    },
+    "yinping": {
+      "owner": "liu_zhang",
+      "grain": 14958,
+      "gold": 136,
+      "reserves": 764
+    },
+    "fuling": {
+      "owner": "liu_zhang",
+      "grain": 4098,
+      "gold": 199,
+      "reserves": 1180
+    },
+    "xindu": {
+      "owner": "wei",
+      "grain": 21076,
+      "gold": 147,
+      "reserves": 66
+    },
+    "poyang": {
+      "owner": "wu",
+      "grain": 34250,
+      "gold": 1181,
+      "reserves": 1613
+    },
+    "luling": {
+      "owner": "wu",
+      "grain": 20921,
+      "gold": 1120,
+      "reserves": 914
+    },
+    "yidu": {
+      "owner": "liu_zhang",
+      "grain": 28275,
+      "gold": 1186,
+      "reserves": 2054
+    },
+    "qichun": {
+      "owner": "wei",
+      "grain": 1751,
+      "gold": 114,
+      "reserves": 184
+    },
+    "linhe": {
+      "owner": "wu_ju",
+      "grain": 29759,
+      "gold": 124,
+      "reserves": 26
+    },
+    "nanhai": {
+      "owner": "shi_xie",
+      "grain": 16031,
+      "gold": 164,
+      "reserves": 749
+    },
+    "gaoliang": {
+      "owner": "shi_xie",
+      "grain": 14454,
+      "gold": 128,
+      "reserves": 27
+    },
+    "hepu": {
+      "owner": "wu_ju",
+      "grain": 13506,
+      "gold": 136,
+      "reserves": 27
+    },
+    "jiuzhen": {
+      "owner": "shi_xie",
+      "grain": 26954,
+      "gold": 141,
+      "reserves": 133
+    },
+    "rinan": {
+      "owner": "shi_xie",
+      "grain": 21994,
+      "gold": 159,
+      "reserves": 304
+    },
+    "yan": {
+      "owner": "wei",
+      "grain": 41919,
+      "gold": 1761,
+      "reserves": 416
+    },
+    "yuyang": {
+      "owner": "wei",
+      "grain": 33919,
+      "gold": 1317,
+      "reserves": 1011
+    },
+    "shanggu": {
+      "owner": "wei",
+      "grain": 32501,
+      "gold": 1768,
+      "reserves": 700
+    },
+    "dai": {
+      "owner": "wei",
+      "grain": 31661,
+      "gold": 1574,
+      "reserves": 770
+    },
+    "liaoxi": {
+      "owner": "wei",
+      "grain": 8923,
+      "gold": 826,
+      "reserves": 756
+    },
+    "changshan": {
+      "owner": "wei",
+      "grain": 48276,
+      "gold": 1665,
+      "reserves": 2329
+    },
+    "zhongshan": {
+      "owner": "wei",
+      "grain": 87615,
+      "gold": 1919,
+      "reserves": 2366
+    },
+    "anping": {
+      "owner": "wei",
+      "grain": 49966,
+      "gold": 1580,
+      "reserves": 584
+    },
+    "pingyuan": {
+      "owner": "wei",
+      "grain": 43179,
+      "gold": 1691,
+      "reserves": 550
+    },
+    "jinan": {
+      "owner": "wei",
+      "grain": 45506,
+      "gold": 1327,
+      "reserves": 444
+    },
+    "jiyin": {
+      "owner": "wei",
+      "grain": 39148,
+      "gold": 1450,
+      "reserves": 726
+    },
+    "dongping": {
+      "owner": "wei",
+      "grain": 30159,
+      "gold": 1480,
+      "reserves": 694
+    },
+    "henei": {
+      "owner": "wei",
+      "grain": 41267,
+      "gold": 1652,
+      "reserves": 720
+    },
+    "hedong": {
+      "owner": "wei",
+      "grain": 22710,
+      "gold": 1419,
+      "reserves": 729
+    },
+    "hongnong": {
+      "owner": "wei",
+      "grain": 29039,
+      "gold": 2545,
+      "reserves": 528
+    },
+    "fengyi": {
+      "owner": "wei",
+      "grain": 30920,
+      "gold": 1303,
+      "reserves": 1526
+    },
+    "fufeng": {
+      "owner": "wei",
+      "grain": 8415,
+      "gold": 0,
+      "reserves": 2313
+    },
+    "longxi": {
+      "owner": "ma_teng",
+      "grain": 5827,
+      "gold": 125,
+      "reserves": 890
+    },
+    "shangdang": {
+      "owner": "wei",
+      "grain": 28733,
+      "gold": 1545,
+      "reserves": 2035
+    },
+    "xiangyang": {
+      "owner": "wei",
+      "grain": 20528,
+      "gold": 252,
+      "reserves": 180
+    },
+    "zhuya": {
+      "owner": "wu_ju",
+      "grain": 34245,
+      "gold": 452,
+      "reserves": 934
+    },
+    "xiping": {
+      "owner": "neutral",
+      "grain": 21250,
+      "gold": 770,
+      "reserves": 1070
+    },
+    "zhangye": {
+      "owner": "ma_teng",
+      "grain": 5930,
+      "gold": 142,
+      "reserves": 783
+    },
+    "jiuquan": {
+      "owner": "ma_teng",
+      "grain": 6771,
+      "gold": 171,
+      "reserves": 1480
+    },
+    "dunhuang": {
+      "owner": "ma_teng",
+      "grain": 6286,
+      "gold": 152,
+      "reserves": 2054
+    },
+    "zhao": {
+      "owner": "wei",
+      "grain": 111797,
+      "gold": 2248,
+      "reserves": 2618
+    },
+    "julu": {
+      "owner": "wei",
+      "grain": 46625,
+      "gold": 1582,
+      "reserves": 2330
+    },
+    "hejian": {
+      "owner": "wei",
+      "grain": 36324,
+      "gold": 2459,
+      "reserves": 524
+    },
+    "qinghe": {
+      "owner": "wei",
+      "grain": 50465,
+      "gold": 1738,
+      "reserves": 1186
+    },
+    "yanmen": {
+      "owner": "wei",
+      "grain": 26277,
+      "gold": 1566,
+      "reserves": 2343
+    },
+    "jiameng": {
+      "owner": "liu_zhang",
+      "grain": 3558,
+      "gold": 124,
+      "reserves": 339
+    },
+    "fuxian": {
+      "owner": "liu_zhang",
+      "grain": 40418,
+      "gold": 687,
+      "reserves": 1911
+    },
+    "dangqu": {
+      "owner": "liu_zhang",
+      "grain": 33533,
+      "gold": 816,
+      "reserves": 2044
+    },
+    "nanguang": {
+      "owner": "liu_zhang",
+      "grain": 39504,
+      "gold": 1280,
+      "reserves": 694
+    },
+    "wuchang": {
+      "owner": "liu_zhang",
+      "grain": 9883,
+      "gold": 0,
+      "reserves": 1714
+    },
+    "jianan": {
+      "owner": "wu",
+      "grain": 53656,
+      "gold": 1814,
+      "reserves": 2306
+    },
+    "hefei": {
+      "owner": "wei",
+      "grain": 5844,
+      "gold": 0,
+      "reserves": 341
+    },
+    "guangling": {
+      "owner": "wei",
+      "grain": 164402,
+      "gold": 132,
+      "reserves": 2000
+    },
+    "chaisang": {
+      "owner": "wu",
+      "grain": 37026,
+      "gold": 31,
+      "reserves": 27
+    },
+    "xicheng": {
+      "owner": "wei",
+      "grain": 4045,
+      "gold": 1116,
+      "reserves": 36
+    },
+    "shangyong": {
+      "owner": "wei",
+      "grain": 2539,
+      "gold": 203,
+      "reserves": 9196
+    },
+    "yiling": {
+      "owner": "liu_zhang",
+      "grain": 4482,
+      "gold": 829,
+      "reserves": 1482
+    },
+    "liucheng": {
+      "owner": "wei",
+      "grain": 32326,
+      "gold": 1383,
+      "reserves": 2589
+    },
+    "shuofang": {
+      "owner": "neutral",
+      "grain": 10620,
+      "gold": 385,
+      "reserves": 535
+    },
+    "wuyuan": {
+      "owner": "wei",
+      "grain": 12639,
+      "gold": 1147,
+      "reserves": 2462
+    },
+    "yunzhong": {
+      "owner": "wei",
+      "grain": 11951,
+      "gold": 1128,
+      "reserves": 2407
+    },
+    "donglai": {
+      "owner": "wei",
+      "grain": 7541,
+      "gold": 425,
+      "reserves": 928
+    },
+    "langya": {
+      "owner": "wei",
+      "grain": 26395,
+      "gold": 976,
+      "reserves": 600
+    },
+    "taishan": {
+      "owner": "wei",
+      "grain": 28778,
+      "gold": 1132,
+      "reserves": 521
+    },
+    "xuantu": {
+      "owner": "goguryeo",
+      "grain": 9780,
+      "gold": 181,
+      "reserves": 843
+    },
+    "guonei": {
+      "owner": "goguryeo",
+      "grain": 32500,
+      "gold": 210,
+      "reserves": 780
+    },
+    "nanan": {
+      "owner": "ma_teng",
+      "grain": 4623,
+      "gold": 138,
+      "reserves": 2144
+    },
+    "xinping": {
+      "owner": "wei",
+      "grain": 33278,
+      "gold": 1335,
+      "reserves": 2589
+    },
+    "luzon": {
+      "owner": "neutral",
+      "grain": 0,
+      "gold": 0,
+      "reserves": 0
+    },
+    "liang": {
+      "owner": "wei",
+      "grain": 68001,
+      "gold": 1625,
+      "reserves": 2532
+    },
+    "pengcheng": {
+      "owner": "wei",
+      "grain": 46694,
+      "gold": 1429,
+      "reserves": 2622
+    },
+    "xihai": {
+      "owner": "ma_teng",
+      "grain": 5951,
+      "gold": 253,
+      "reserves": 1377
+    },
+    "nanxiang": {
+      "owner": "liu_zhang",
+      "grain": 22702,
+      "gold": 66,
+      "reserves": 36
+    },
+    "lu": {
+      "owner": "wei",
+      "grain": 48188,
+      "gold": 1395,
+      "reserves": 2651
+    },
+    "youbeiping": {
+      "owner": "wei",
+      "grain": 21764,
+      "gold": 1359,
+      "reserves": 2592
+    },
+    "lean": {
+      "owner": "wei",
+      "grain": 61089,
+      "gold": 1530,
+      "reserves": 2630
+    },
+    "xijun": {
+      "owner": "ma_teng",
+      "grain": 5750,
+      "gold": 142,
+      "reserves": 2145
+    },
+    "chengyang": {
+      "owner": "wei",
+      "grain": 46705,
+      "gold": 1456,
+      "reserves": 2322
+    },
+    "dongguan": {
+      "owner": "wei",
+      "grain": 38426,
+      "gold": 1288,
+      "reserves": 2630
+    },
+    "guangwei": {
+      "owner": "ma_teng",
+      "grain": 2716,
+      "gold": 141,
+      "reserves": 1009
+    }
+  },
+  "units": [
+    {
+      "kind": "march",
+      "id": 186,
+      "owner": "wu",
+      "officers": [
+        188
+      ],
+      "mission": {
+        "source": "guiyang",
+        "target": "wujun",
+        "kind": "transfer",
+        "mode": "fastest",
+        "departure_turn": 67,
+        "arrival_turn": 73
+      },
+      "creation": "guiyang",
+      "initial_target": "guiyang",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "guiyang",
+          "target": "guiyang",
+          "path": [
+            "poyang",
+            "yuzhang",
+            "luling",
+            "guiyang"
+          ],
+          "roads": [
+            "poyang:yuzhang:land",
+            "luling:yuzhang:land",
+            "guiyang:luling:land"
+          ],
+          "days": 41,
+          "start": 700,
+          "tick": 720,
+          "work": 12880000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 2617,
+          "credit": 3375000,
+          "loaded": 0,
+          "received": 4799,
+          "consumed": 2182,
+          "losses": 0,
+          "book_sha256": "efd43c78bfae0bbf6d4fafe63d6b849dea4d39d984da8991db2909a35bb90822",
+          "physical_tick": null
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null,
+      "original_identity": [
+        "wu",
+        660,
+        [
+          "188"
+        ],
+        "guiyang",
+        "wujun",
+        [
+          "guiyang",
+          "luling",
+          "yuzhang",
+          "poyang",
+          "xindu",
+          "wujun"
+        ],
+        "transfer"
+      ]
+    },
+    {
+      "kind": "march",
+      "id": 193,
+      "owner": "liu_zhang",
+      "officers": [
+        912
+      ],
+      "mission": {
+        "source": "zangke",
+        "target": "lingling",
+        "kind": "attack",
+        "mode": "fastest",
+        "departure_turn": 69,
+        "arrival_turn": 74
+      },
+      "creation": "zangke",
+      "initial_target": "lingling",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "zangke",
+          "target": "lingling",
+          "path": [
+            "zangke",
+            "lingling"
+          ],
+          "roads": [
+            "lingling:zangke:land"
+          ],
+          "days": 46,
+          "start": 680,
+          "tick": 720,
+          "work": 25760000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 3898,
+          "credit": 1000000,
+          "loaded": 6057,
+          "received": 0,
+          "consumed": 2159,
+          "losses": 0,
+          "book_sha256": "b13981cfad14452e851a9d72f9c319973dc448e96d457c39037df4e1c0886e68",
+          "physical_tick": null
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null,
+      "original_identity": [
+        "liu_zhang",
+        680,
+        [
+          "912"
+        ],
+        "zangke",
+        "lingling",
+        [
+          "zangke",
+          "lingling"
+        ],
+        "attack"
+      ]
+    },
+    {
+      "kind": "march",
+      "id": 194,
+      "owner": "wu",
+      "officers": [
+        270
+      ],
+      "mission": {
+        "source": "changsha",
+        "target": "lingling",
+        "kind": "attack",
+        "mode": "fastest",
+        "departure_turn": 69,
+        "arrival_turn": 71
+      },
+      "creation": "changsha",
+      "initial_target": "lingling",
+      "start_phase": "waiting",
+      "journeys": [
+        {
+          "source": "changsha",
+          "target": "lingling",
+          "path": [
+            "changsha",
+            "lingling"
+          ],
+          "roads": [
+            "lingling:changsha:river"
+          ],
+          "days": 15,
+          "start": 680,
+          "tick": 720,
+          "work": 9660000,
+          "reached": true,
+          "city": "lingling",
+          "previous_zero_days": 20,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 1593,
+          "credit": 1120000,
+          "loaded": 9095,
+          "received": 0,
+          "consumed": 7502,
+          "losses": 0,
+          "book_sha256": "032a275aef4465601305fba6f373bdcaefe81b7da5af9502acf63b1c55db6b19",
+          "physical_tick": 695
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null,
+      "original_identity": [
+        "wu",
+        680,
+        [
+          "270"
+        ],
+        "changsha",
+        "lingling",
+        [
+          "changsha",
+          "lingling"
+        ],
+        "attack"
+      ]
+    },
+    {
+      "kind": "march",
+      "id": 197,
+      "owner": "liu_zhang",
+      "officers": [
+        626
+      ],
+      "mission": {
+        "source": "wenshan",
+        "target": "zangke",
+        "kind": "transfer",
+        "mode": "fastest",
+        "departure_turn": 71,
+        "arrival_turn": 78
+      },
+      "creation": "wenshan",
+      "initial_target": "zangke",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "wenshan",
+          "target": "zangke",
+          "path": [
+            "wenshan",
+            "shujun",
+            "guanghan",
+            "fuxian",
+            "bajun",
+            "zangke"
+          ],
+          "roads": [
+            "guanghan:wenshan:land@1-2",
+            "guanghan:shujun:land",
+            "guanghan:zitong:land@0-1",
+            "fuxian:bajun:river",
+            "zangke:bajun:land"
+          ],
+          "days": 70,
+          "start": 700,
+          "tick": 720,
+          "work": 12880000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 15,
+          "credit": 0,
+          "loaded": 48,
+          "received": 26,
+          "consumed": 59,
+          "losses": 0,
+          "book_sha256": "1d712baa37e2d90a6a0c1b5afe151d9edf4873a3a41937c4f0c1cc5a75e6b198",
+          "physical_tick": null
+        }
+      ],
+      "cargo": null,
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null,
+      "original_identity": [
+        "liu_zhang",
+        700,
+        [
+          "626"
+        ],
+        "wenshan",
+        "zangke",
+        [
+          "wenshan",
+          "shujun",
+          "guanghan",
+          "fuxian",
+          "bajun",
+          "zangke"
+        ],
+        "transfer"
+      ]
+    },
+    {
+      "kind": "convoy",
+      "id": 76,
+      "owner": "liu_zhang",
+      "officers": [
+        72
+      ],
+      "mission": null,
+      "creation": "zitong",
+      "initial_target": "zitong",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "zitong",
+          "target": "zangke",
+          "path": [
+            "zitong",
+            "fuxian",
+            "bajun",
+            "zangke"
+          ],
+          "roads": [
+            "guanghan:zitong:land@1-2",
+            "fuxian:bajun:river",
+            "zangke:bajun:land"
+          ],
+          "days": 50,
+          "start": 630,
+          "tick": 680,
+          "work": 32200000,
+          "reached": true,
+          "city": "zangke",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 3500000,
+          "loaded": 341,
+          "received": 0,
+          "consumed": 144,
+          "losses": 0,
+          "book_sha256": "c838848c73635005ca4089246789ac6534fbd5efb9d50e957fa713889bbfc9ca"
+        },
+        {
+          "source": "zangke",
+          "target": "zitong",
+          "path": [
+            "zangke",
+            "bajun",
+            "fuxian",
+            "zitong"
+          ],
+          "roads": [
+            "zangke:bajun:land",
+            "fuxian:bajun:river",
+            "guanghan:zitong:land@1-2"
+          ],
+          "days": 59,
+          "start": 680,
+          "tick": 720,
+          "work": 25760000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 79,
+          "credit": 3962000,
+          "loaded": 0,
+          "received": 197,
+          "consumed": 118,
+          "losses": 0,
+          "book_sha256": "0cee66436cbb8b3ec37a4432db6b531f2762e7f8d80eef7a106c9651adf26ab4"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 78,
+      "owner": "wei",
+      "officers": [
+        27
+      ],
+      "mission": null,
+      "creation": "jiujiang",
+      "initial_target": "jiujiang",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "jiujiang",
+          "target": "fufeng",
+          "path": [
+            "jiujiang",
+            "qiao",
+            "chenliu",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "jiujiang:qiao:land",
+            "chenliu:qiao:land",
+            "chenliu:henei:land",
+            "henan:henei:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 43,
+          "start": 630,
+          "tick": 680,
+          "work": 27692000,
+          "reached": true,
+          "city": "fufeng",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 2500000,
+          "loaded": 266,
+          "received": 0,
+          "consumed": 108,
+          "losses": 0,
+          "book_sha256": "a7653493543dc7384b2dfa3aff062af1b559c1cc3516e5948a4ed3279ec9c115"
+        },
+        {
+          "source": "fufeng",
+          "target": "jiujiang",
+          "path": [
+            "fufeng",
+            "jingzhao",
+            "hongnong",
+            "henan",
+            "henei",
+            "chenliu",
+            "qiao",
+            "jiujiang"
+          ],
+          "roads": [
+            "fufeng:jingzhao:river",
+            "hongnong:jingzhao:land",
+            "henan:hongnong:land",
+            "henan:henei:land",
+            "chenliu:henei:land",
+            "chenliu:qiao:land",
+            "qiao:jiujiang:river"
+          ],
+          "days": 42,
+          "start": 680,
+          "tick": 720,
+          "work": 25760000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 60,
+          "credit": 2930000,
+          "loaded": 0,
+          "received": 158,
+          "consumed": 98,
+          "losses": 0,
+          "book_sha256": "0dd40d82b0636dd34c9e71d5d3d832c487a899d1674ce63f7ae4f1453843ec96"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 80,
+      "owner": "wei",
+      "officers": [
+        714
+      ],
+      "mission": null,
+      "creation": "beihai",
+      "initial_target": "beihai",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "beihai",
+          "target": "xihe",
+          "path": [
+            "beihai",
+            "qi",
+            "dongping",
+            "dongjun",
+            "wei",
+            "shangdang",
+            "xihe"
+          ],
+          "roads": [
+            "beihai:qi:land",
+            "qi:shanyang:land@0-1",
+            "dongjun:dongping:land",
+            "dongjun:wei:land",
+            "shangdang:wei:land",
+            "hedong:xihe:land@1-2"
+          ],
+          "days": 41,
+          "start": 640,
+          "tick": 690,
+          "work": 26404000,
+          "reached": true,
+          "city": "xihe",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 2500000,
+          "loaded": 240,
+          "received": 0,
+          "consumed": 109,
+          "losses": 0,
+          "book_sha256": "115e7c5f46b3dc02006161eb5e6f04eef8a7e188f692bf4817f291e5afb0816e"
+        },
+        {
+          "source": "xihe",
+          "target": "beihai",
+          "path": [
+            "xihe",
+            "shangdang",
+            "wei",
+            "dongjun",
+            "dongping",
+            "qi",
+            "beihai"
+          ],
+          "roads": [
+            "hedong:xihe:land@1-2",
+            "shangdang:wei:land",
+            "dongjun:wei:land",
+            "dongjun:dongping:land",
+            "qi:shanyang:land@0-1",
+            "beihai:qi:land"
+          ],
+          "days": 41,
+          "start": 690,
+          "tick": 720,
+          "work": 19320000,
+          "reached": false,
+          "city": "dongping",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 50,
+          "credit": 2500000,
+          "loaded": 0,
+          "received": 131,
+          "consumed": 81,
+          "losses": 0,
+          "book_sha256": "f9ba1b9348733216fc8c5d355ec399e32cbb9a51427486fe510ebbc55803309b"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 81,
+      "owner": "wei",
+      "officers": [
+        244
+      ],
+      "mission": null,
+      "creation": "lujiang",
+      "initial_target": "lujiang",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "lujiang",
+          "target": "fufeng",
+          "path": [
+            "lujiang",
+            "runan",
+            "chenliu",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "lujiang:runan:land",
+            "runan:yingchuan:land@0-1",
+            "chenliu:henei:land",
+            "henan:henei:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 47,
+          "start": 640,
+          "tick": 690,
+          "work": 30268000,
+          "reached": true,
+          "city": "fufeng",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 2500000,
+          "loaded": 257,
+          "received": 0,
+          "consumed": 118,
+          "losses": 0,
+          "book_sha256": "fa1f54a36f68fb5672c81af4df7f46ee96b68838912d9d5bac3423747e6d743d"
+        },
+        {
+          "source": "fufeng",
+          "target": "lujiang",
+          "path": [
+            "fufeng",
+            "jingzhao",
+            "hongnong",
+            "henan",
+            "henei",
+            "chenliu",
+            "qiao",
+            "jiujiang",
+            "lujiang"
+          ],
+          "roads": [
+            "fufeng:jingzhao:river",
+            "hongnong:jingzhao:land",
+            "henan:hongnong:land",
+            "henan:henei:land",
+            "chenliu:henei:land",
+            "chenliu:qiao:land",
+            "qiao:jiujiang:river",
+            "danyang:lujiang:land@1-2"
+          ],
+          "days": 47,
+          "start": 690,
+          "tick": 720,
+          "work": 19320000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 65,
+          "credit": 1000000,
+          "loaded": 0,
+          "received": 139,
+          "consumed": 74,
+          "losses": 0,
+          "book_sha256": "23355d6311c3b42a1edbe2de74c4bf266107f1067c17fb6eed4ee9ac4d7078db"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 83,
+      "owner": "liu_zhang",
+      "officers": [
+        62
+      ],
+      "mission": null,
+      "creation": "badong",
+      "initial_target": "badong",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "badong",
+          "target": "jiameng",
+          "path": [
+            "badong",
+            "fuling",
+            "bajun",
+            "baxi",
+            "jiameng"
+          ],
+          "roads": [
+            "fuling:badong:river",
+            "bajun:fuling:river",
+            "baxi:bajun:river",
+            "jiameng:baxi:river"
+          ],
+          "days": 53,
+          "start": 650,
+          "tick": 710,
+          "work": 34132000,
+          "reached": true,
+          "city": "jiameng",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 500000,
+          "loaded": 217,
+          "received": 0,
+          "consumed": 124,
+          "losses": 0,
+          "book_sha256": "e5c651f4bcd75866b2adf41aebddf81e4cd59c2b7077c481153660567ac487d6"
+        },
+        {
+          "source": "jiameng",
+          "target": "badong",
+          "path": [
+            "jiameng",
+            "baxi",
+            "bajun",
+            "fuling",
+            "badong"
+          ],
+          "roads": [
+            "jiameng:baxi:river",
+            "baxi:bajun:river",
+            "bajun:fuling:river",
+            "fuling:badong:river"
+          ],
+          "days": 32,
+          "start": 710,
+          "tick": 720,
+          "work": 6440000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 71,
+          "credit": 1376000,
+          "loaded": 0,
+          "received": 93,
+          "consumed": 22,
+          "losses": 0,
+          "book_sha256": "dc4d9cbf4e0b05a95d8770fc38918379466e1730968720033ce4ef1d0488d7a2"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 84,
+      "owner": "wei",
+      "officers": [
+        287
+      ],
+      "mission": null,
+      "creation": "liaodong",
+      "initial_target": "xiangyang",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "liaodong",
+          "target": "xiangyang",
+          "path": [
+            "liaodong",
+            "liaoxi",
+            "yuyang",
+            "yan",
+            "fanyang",
+            "zhongshan",
+            "changshan",
+            "wei",
+            "dongjun",
+            "chenliu",
+            "yingchuan",
+            "xiangyang"
+          ],
+          "roads": [
+            "liaodong:liaoxi:land@0-2",
+            "liaoxi:yuyang:land",
+            "shanggu:yuyang:land@1-2",
+            "fanyang:yan:land",
+            "fanyang:zhongshan:land",
+            "changshan:zhongshan:land",
+            "changshan:wei:land",
+            "dongjun:wei:land",
+            "dongjun:chenliu:land",
+            "chenliu:yingchuan:land",
+            "yingchuan:xiangyang:land"
+          ],
+          "days": 77,
+          "start": 650,
+          "tick": 720,
+          "work": 45080000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 287,
+          "credit": 0,
+          "loaded": 462,
+          "received": 0,
+          "consumed": 175,
+          "losses": 0,
+          "book_sha256": "ee2b9bb11d96ea11a32c90e6295fbbecf579091cbf1b82bfcfabe73131c918b9"
+        }
+      ],
+      "cargo": {
+        "grain": 1276,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 85,
+      "owner": "liu_zhang",
+      "officers": [
+        78
+      ],
+      "mission": null,
+      "creation": "guanghan",
+      "initial_target": "xinggu",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "guanghan",
+          "target": "xinggu",
+          "path": [
+            "guanghan",
+            "shujun",
+            "qianwei",
+            "nanguang",
+            "zhuti",
+            "jianning",
+            "xinggu"
+          ],
+          "roads": [
+            "guanghan:shujun:land",
+            "shujun:qianwei:river",
+            "qianwei:nanguang:river",
+            "nanguang:zhuti:land",
+            "jianning:zhuti:land",
+            "jianning:xinggu:land"
+          ],
+          "days": 76,
+          "start": 660,
+          "tick": 720,
+          "work": 38640000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 333,
+          "credit": 2500000,
+          "loaded": 503,
+          "received": 0,
+          "consumed": 170,
+          "losses": 0,
+          "book_sha256": "5c257b70092aa0e45c21d96454f286bfc7aab6524e40a71fc1c926da86e35990"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 1858,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 86,
+      "owner": "wei",
+      "officers": [
+        305
+      ],
+      "mission": null,
+      "creation": "taiyuan",
+      "initial_target": "taiyuan",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "taiyuan",
+          "target": "fufeng",
+          "path": [
+            "taiyuan",
+            "xihe",
+            "shangdang",
+            "hedong",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "taiyuan:xihe:land",
+            "hedong:xihe:land@1-2",
+            "hedong:xihe:land@0-1",
+            "fengyi:hedong:land@1-2",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 47,
+          "start": 660,
+          "tick": 710,
+          "work": 30268000,
+          "reached": true,
+          "city": "fufeng",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 0,
+          "loaded": 286,
+          "received": 0,
+          "consumed": 124,
+          "losses": 0,
+          "book_sha256": "05eb085fd9baa412f002245507a3dc0defecd997704fddaf9d4c0c5a983ccd71"
+        },
+        {
+          "source": "fufeng",
+          "target": "taiyuan",
+          "path": [
+            "fufeng",
+            "jingzhao",
+            "hongnong",
+            "hedong",
+            "shangdang",
+            "xihe",
+            "taiyuan"
+          ],
+          "roads": [
+            "fufeng:jingzhao:river",
+            "hongnong:jingzhao:land",
+            "fengyi:hedong:land@1-2",
+            "hedong:xihe:land@0-1",
+            "hedong:xihe:land@1-2",
+            "taiyuan:xihe:land"
+          ],
+          "days": 47,
+          "start": 710,
+          "tick": 720,
+          "work": 6440000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 137,
+          "credit": 3500000,
+          "loaded": 0,
+          "received": 162,
+          "consumed": 25,
+          "losses": 0,
+          "book_sha256": "848f70aa8e4b0713fadd3cede2d94d187a500c6ae4990ef6ef70468fc8c0817a"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 89,
+      "owner": "wei",
+      "officers": [
+        286
+      ],
+      "mission": null,
+      "creation": "nanyang",
+      "initial_target": "nanyang",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "nanyang",
+          "target": "fufeng",
+          "path": [
+            "nanyang",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "henan:nanyang:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 26,
+          "start": 670,
+          "tick": 700,
+          "work": 16744000,
+          "reached": true,
+          "city": "fufeng",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 0,
+          "loaded": 143,
+          "received": 0,
+          "consumed": 65,
+          "losses": 0,
+          "book_sha256": "79185d094bf571d3cd0cd60963fd89b14573d4b4c933b9ae7b8a018313bf65b9"
+        },
+        {
+          "source": "fufeng",
+          "target": "nanyang",
+          "path": [
+            "fufeng",
+            "jingzhao",
+            "hongnong",
+            "henan",
+            "nanyang"
+          ],
+          "roads": [
+            "fufeng:jingzhao:river",
+            "hongnong:jingzhao:land",
+            "henan:hongnong:land",
+            "henan:nanyang:land"
+          ],
+          "days": 26,
+          "start": 700,
+          "tick": 720,
+          "work": 12880000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 28,
+          "credit": 3500000,
+          "loaded": 0,
+          "received": 78,
+          "consumed": 50,
+          "losses": 0,
+          "book_sha256": "ce5fc3d2ec605b352e5294c2ee096fb57464b1bb6bba69f83605a791268805e4"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 91,
+      "owner": "liu_zhang",
+      "officers": [
+        184
+      ],
+      "mission": null,
+      "creation": "zangke",
+      "initial_target": "xinggu",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "zangke",
+          "target": "xinggu",
+          "path": [
+            "zangke",
+            "xinggu"
+          ],
+          "roads": [
+            "xinggu:zangke:land"
+          ],
+          "days": 54,
+          "start": 680,
+          "tick": 720,
+          "work": 25760000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 237,
+          "credit": 0,
+          "loaded": 357,
+          "received": 0,
+          "consumed": 120,
+          "losses": 0,
+          "book_sha256": "47feef3fd9bf7e5e3dd24d852667be64f2086dd60e8ac9e3bff4cdde7167e5df"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 5270,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 92,
+      "owner": "wei",
+      "officers": [
+        119
+      ],
+      "mission": null,
+      "creation": "xiangyang",
+      "initial_target": "xiangyang",
+      "start_phase": "returning",
+      "journeys": [
+        {
+          "source": "xiangyang",
+          "target": "fufeng",
+          "path": [
+            "xiangyang",
+            "nanyang",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "nanyang:xiangyang:land",
+            "henan:nanyang:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 31,
+          "start": 680,
+          "tick": 720,
+          "work": 19964000,
+          "reached": true,
+          "city": "fufeng",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 0,
+          "credit": 2500000,
+          "loaded": 171,
+          "received": 0,
+          "consumed": 78,
+          "losses": 0,
+          "book_sha256": "209bab87f8bc285bcea63f19b9a3623c7f2fd7dede8717d5e259ae271c7874fa"
+        },
+        {
+          "source": "fufeng",
+          "target": "xiangyang",
+          "path": [
+            "fufeng",
+            "jingzhao",
+            "hongnong",
+            "henan",
+            "nanyang",
+            "xiangyang"
+          ],
+          "roads": [
+            "fufeng:jingzhao:river",
+            "hongnong:jingzhao:land",
+            "henan:hongnong:land",
+            "henan:nanyang:land",
+            "nanyang:xiangyang:land"
+          ],
+          "days": 31,
+          "start": 720,
+          "tick": 720,
+          "work": 0,
+          "reached": false,
+          "city": "fufeng",
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 93,
+          "credit": 2500000,
+          "loaded": 0,
+          "received": 93,
+          "consumed": 0,
+          "losses": 0,
+          "book_sha256": "6bf621bc569ac1b3c03e3b7523231eaac5f48ea894f940a8a75266197181375b"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": true,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 93,
+      "owner": "liu_zhang",
+      "officers": [
+        6
+      ],
+      "mission": null,
+      "creation": "nanjun",
+      "initial_target": "baxi",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "nanjun",
+          "target": "baxi",
+          "path": [
+            "nanjun",
+            "yidu",
+            "badong",
+            "fuling",
+            "bajun",
+            "baxi"
+          ],
+          "roads": [
+            "nanjun:yidu:land",
+            "badong:yidu:river",
+            "fuling:badong:river",
+            "bajun:fuling:river",
+            "baxi:bajun:river"
+          ],
+          "days": 62,
+          "start": 690,
+          "tick": 720,
+          "work": 19320000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 179,
+          "credit": 4500000,
+          "loaded": 250,
+          "received": 0,
+          "consumed": 71,
+          "losses": 0,
+          "book_sha256": "c37e38e5b48c81c9660ff2b07508f5066212499295af2c7493df9f15aa0c799c"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 840,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 94,
+      "owner": "wei",
+      "officers": [
+        15
+      ],
+      "mission": null,
+      "creation": "hefei",
+      "initial_target": "fufeng",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "hefei",
+          "target": "fufeng",
+          "path": [
+            "hefei",
+            "jiujiang",
+            "qiao",
+            "chenliu",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "hefei:jiujiang:land",
+            "jiujiang:qiao:land",
+            "chenliu:qiao:land",
+            "chenliu:henei:land",
+            "henan:henei:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 47,
+          "start": 690,
+          "tick": 720,
+          "work": 19320000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 193,
+          "credit": 0,
+          "loaded": 268,
+          "received": 0,
+          "consumed": 75,
+          "losses": 0,
+          "book_sha256": "31dd12da2fdde2a8917d379beb48d22554be838cc8cb883adfec45848be2a5fd"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 200,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 95,
+      "owner": "wei",
+      "officers": [
+        381
+      ],
+      "mission": null,
+      "creation": "danyang",
+      "initial_target": "fufeng",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "danyang",
+          "target": "fufeng",
+          "path": [
+            "danyang",
+            "jiujiang",
+            "qiao",
+            "chenliu",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "roads": [
+            "danyang:jiujiang:land",
+            "jiujiang:qiao:land",
+            "chenliu:qiao:land",
+            "chenliu:henei:land",
+            "henan:henei:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land",
+            "fufeng:jingzhao:land"
+          ],
+          "days": 52,
+          "start": 690,
+          "tick": 720,
+          "work": 19320000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 222,
+          "credit": 0,
+          "loaded": 297,
+          "received": 0,
+          "consumed": 75,
+          "losses": 0,
+          "book_sha256": "ff979c0b35d22d345c40ecc10c64dd0173c8214ca568e0d18c4cf2afb3951295"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 718,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 96,
+      "owner": "wei",
+      "officers": [
+        590
+      ],
+      "mission": null,
+      "creation": "xindu",
+      "initial_target": "jingzhao",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "xindu",
+          "target": "jingzhao",
+          "path": [
+            "xindu",
+            "danyang",
+            "jiujiang",
+            "qiao",
+            "chenliu",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao"
+          ],
+          "roads": [
+            "danyang:xindu:land",
+            "danyang:jiujiang:land",
+            "jiujiang:qiao:land",
+            "chenliu:qiao:land",
+            "chenliu:henei:land",
+            "henan:henei:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land"
+          ],
+          "days": 66,
+          "start": 700,
+          "tick": 720,
+          "work": 12880000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 338,
+          "credit": 0,
+          "loaded": 388,
+          "received": 0,
+          "consumed": 50,
+          "losses": 0,
+          "book_sha256": "b997b6f6d0bb78cbd45f4841a81a34d63ffe0e1dc3d95f70bd28198a35e04e47"
+        }
+      ],
+      "cargo": {
+        "grain": 5202,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 97,
+      "owner": "liu_zhang",
+      "officers": [
+        203
+      ],
+      "mission": null,
+      "creation": "wuling",
+      "initial_target": "baxi",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "wuling",
+          "target": "baxi",
+          "path": [
+            "wuling",
+            "fuling",
+            "bajun",
+            "baxi"
+          ],
+          "roads": [
+            "fuling:wuling:land",
+            "bajun:fuling:river",
+            "baxi:bajun:river"
+          ],
+          "days": 61,
+          "start": 710,
+          "tick": 720,
+          "work": 6440000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 260,
+          "credit": 0,
+          "loaded": 290,
+          "received": 0,
+          "consumed": 30,
+          "losses": 0,
+          "book_sha256": "6d5e64edda903f2e2c0d70c202b76d8a298bf4479bb5754648638e01b59ade54"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 1056,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    },
+    {
+      "kind": "convoy",
+      "id": 98,
+      "owner": "wei",
+      "officers": [
+        519
+      ],
+      "mission": null,
+      "creation": "wei",
+      "initial_target": "jingzhao",
+      "start_phase": "outbound",
+      "journeys": [
+        {
+          "source": "wei",
+          "target": "jingzhao",
+          "path": [
+            "wei",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao"
+          ],
+          "roads": [
+            "henei:wei:river",
+            "henan:henei:land",
+            "henan:hongnong:land",
+            "hongnong:jingzhao:land"
+          ],
+          "days": 30,
+          "start": 710,
+          "tick": 720,
+          "work": 6440000,
+          "reached": false,
+          "city": null,
+          "previous_zero_days": 0,
+          "shortage_streak": 0,
+          "retreat_requested": false,
+          "remaining": 4492,
+          "credit": 2725900,
+          "loaded": 5271,
+          "received": 0,
+          "consumed": 779,
+          "losses": 0,
+          "book_sha256": "fb0b0abc5fe0153a4c06c655442c422a7e03c4c3c22bb96a0737cfd8d563009a"
+        }
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 10708,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "relief": null,
+      "army_target": null,
+      "returning": false,
+      "road_relief": null
+    }
+  ],
+  "soldiers": {
+    "initial": 648100,
+    "recruited": 1049165,
+    "lost": 431103
+  },
+  "rng": {
+    "state": 2631238213,
+    "draws": 4495
+  },
+  "world": "a2b1966bc7e9751b83abffcd48d24d4a81b0682fb857a700efe8450084b1bc0f",
+  "live_factions": [
+    "goguryeo",
+    "han_sui",
+    "liu_zhang",
+    "ma_teng",
+    "shi_xie",
+    "wei",
+    "wu",
+    "wu_ju"
+  ],
+  "rule": 3062,
+  "army_rule": 306,
+  "postings": [],
+  "route_responsibilities": {
+    "next_id": 1,
+    "episodes": {},
+    "missions": {},
+    "history": []
+  },
+  "observed_open_requests": null,
+  "observed_history_available": false,
+  "open_battle": false,
+  "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+  "normalized_world": "09c69d43116a52ff47671c1173753ffb230f6b9b62912bf1c82c59d0161f7b5e",
+  "observer_episode_history": null,
+  "people": {
+    "2": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "999": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "8": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "13": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "15": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "21": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "27": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "29": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 5109
+    },
+    "30": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9679
+    },
+    "37": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "43": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "52": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "54": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 5900
+    },
+    "56": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "60": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "62": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "66": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "67": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "70": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "72": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "74": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "76": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "77": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2138
+    },
+    "78": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "79": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "81": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 212
+    },
+    "83": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9590
+    },
+    "85": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "88": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "90": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "91": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "92": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "98": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "99": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 3665
+    },
+    "100": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "101": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "110": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7434
+    },
+    "113": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "114": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "119": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "120": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9474
+    },
+    "121": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "122": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "123": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "126": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "132": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "133": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "135": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 3581
+    },
+    "136": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "146": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "147": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "149": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "152": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "158": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "162": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "163": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "165": {
+      "alive": true,
+      "faction": "han_sui",
+      "troops": 0
+    },
+    "166": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "170": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "171": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "173": {
+      "alive": true,
+      "faction": "goguryeo",
+      "troops": 5325
+    },
+    "175": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "178": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "182": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 3895
+    },
+    "184": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "186": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "188": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 4055
+    },
+    "194": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "196": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9979
+    },
+    "203": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "212": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "213": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "214": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "215": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "219": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "224": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "230": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 7472
+    },
+    "234": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 0
+    },
+    "235": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 4136
+    },
+    "240": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "244": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "245": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "246": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9948
+    },
+    "248": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "249": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "252": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "258": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "262": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "263": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "270": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 9956
+    },
+    "273": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "286": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "287": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "291": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "292": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "294": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "299": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "302": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 112
+    },
+    "307": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "308": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "309": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 1573
+    },
+    "310": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 0
+    },
+    "313": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "314": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "316": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "317": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "321": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 4776
+    },
+    "327": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "331": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "333": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "334": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "335": {
+      "alive": true,
+      "faction": "wu_ju",
+      "troops": 0
+    },
+    "336": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 9156
+    },
+    "339": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "340": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 0
+    },
+    "341": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "343": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "346": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "349": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "352": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "354": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "356": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "357": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "365": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "369": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 8903
+    },
+    "370": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "372": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "378": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "379": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 8730
+    },
+    "380": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "383": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "385": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "388": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "389": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "391": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "392": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "393": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "401": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "404": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "406": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "410": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "411": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 10000
+    },
+    "415": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "416": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "417": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "423": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9037
+    },
+    "425": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "426": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "428": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "431": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "432": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "439": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "440": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "441": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "443": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "445": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9400
+    },
+    "446": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "447": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "448": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "449": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "450": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "453": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "456": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "458": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "461": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "464": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 8124
+    },
+    "466": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "473": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "474": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 2707
+    },
+    "478": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "483": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "484": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "489": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "493": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "495": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "504": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "507": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "508": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "510": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 6172
+    },
+    "512": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "513": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 8997
+    },
+    "514": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7043
+    },
+    "515": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "516": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "517": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "520": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "522": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "523": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "524": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7763
+    },
+    "525": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "535": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "536": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "538": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "544": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "551": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "552": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 1782
+    },
+    "554": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "557": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 8459
+    },
+    "558": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "561": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "562": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "564": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 7918
+    },
+    "571": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "574": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "578": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "580": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "583": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "584": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 6692
+    },
+    "585": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "588": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "590": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "591": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "592": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 2395
+    },
+    "595": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "596": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "599": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "600": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "602": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "607": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "608": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "614": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "616": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "617": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "620": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "626": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "629": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "630": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "631": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "633": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "634": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 2309
+    },
+    "636": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7580
+    },
+    "642": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "644": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "650": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "653": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "655": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 10000
+    },
+    "661": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "662": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "664": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "665": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "668": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "671": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 4233
+    },
+    "672": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "680": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "683": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "685": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "687": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "688": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "690": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "691": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "692": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "695": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "696": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 10000
+    },
+    "697": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "700": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "701": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "702": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "704": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "705": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "713": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 6518
+    },
+    "714": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "718": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "724": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "727": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "728": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "730": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 6249
+    },
+    "734": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "744": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "747": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 3838
+    },
+    "748": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "749": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "750": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "755": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "756": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "757": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "758": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 4686
+    },
+    "759": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 3844
+    },
+    "765": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 10000
+    },
+    "766": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 6349
+    },
+    "767": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "768": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 3968
+    },
+    "769": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 1928
+    },
+    "770": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9835
+    },
+    "773": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "779": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "780": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "788": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "790": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "791": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "792": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "794": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "798": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "800": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "801": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "803": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "804": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 2425
+    },
+    "806": {
+      "alive": true,
+      "faction": "wu_ju",
+      "troops": 0
+    },
+    "807": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "813": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "815": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "822": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "823": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "826": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "827": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "829": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "831": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "833": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "837": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "840": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "841": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "843": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "845": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "846": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "848": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 439
+    },
+    "850": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "853": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "861": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 4087
+    },
+    "862": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "863": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "865": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "866": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "867": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "868": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2026
+    },
+    "871": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "875": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "878": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "882": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "885": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 8910
+    },
+    "887": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "888": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "890": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 2586
+    },
+    "891": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2361
+    },
+    "894": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "900": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "901": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "903": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "909": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "910": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "911": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "912": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 1699
+    },
+    "913": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "914": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 4237
+    },
+    "922": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "925": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "927": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "929": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "932": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "933": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "934": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "936": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "937": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "941": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "943": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "945": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "949": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "951": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "955": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "958": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "959": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "960": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "961": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "967": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "968": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "970": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "973": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "974": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "975": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "977": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "979": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7831
+    },
+    "980": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7572
+    },
+    "984": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "985": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "987": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "991": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 6136
+    },
+    "992": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "993": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "996": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "998": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7000
+    },
+    "157": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "222": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "948": {
+      "alive": true,
+      "faction": "wu_ju",
+      "troops": 1262
+    },
+    "284": {
+      "alive": true,
+      "faction": "wu_ju",
+      "troops": 3992
+    },
+    "667": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "830": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "227": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "1024": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 2064
+    },
+    "1032": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1033": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1034": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1048": {
+      "alive": true,
+      "faction": "wu_ju",
+      "troops": 4222
+    },
+    "1049": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 9689
+    },
+    "1050": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 4341
+    },
+    "1058": {
+      "alive": true,
+      "faction": "goguryeo",
+      "troops": 10000
+    },
+    "1062": {
+      "alive": true,
+      "faction": "goguryeo",
+      "troops": 0
+    },
+    "1067": {
+      "alive": true,
+      "faction": "goguryeo",
+      "troops": 0
+    },
+    "1054": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 431
+    },
+    "1055": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "1056": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "1": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "6": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "26": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "39": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "40": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "140": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "177": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9979
+    },
+    "189": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "204": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 3932
+    },
+    "206": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "243": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "259": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "271": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "305": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "318": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "319": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "320": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "322": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "323": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "324": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "359": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "390": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "398": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "462": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "497": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "594": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "645": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "654": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "677": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "711": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "720": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "746": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "777": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "785": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "789": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 1816
+    },
+    "816": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "818": {
+      "alive": true,
+      "faction": "han_sui",
+      "troops": 8547
+    },
+    "839": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 3622
+    },
+    "851": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "876": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 8247
+    },
+    "883": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "902": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "928": {
+      "alive": false,
+      "faction": null,
+      "troops": 0
+    },
+    "947": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2255
+    },
+    "953": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1000": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 2743
+    },
+    "1001": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "950": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 1781
+    },
+    "854": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 4022
+    },
+    "1031": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9560
+    },
+    "1035": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "1036": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1051": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "1039": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1041": {
+      "alive": true,
+      "faction": "goguryeo",
+      "troops": 0
+    },
+    "1042": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1043": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1044": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1046": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "58": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "82": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "106": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "108": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "375": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "376": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "381": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "384": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "454": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "488": {
+      "alive": true,
+      "faction": "wu",
+      "troops": 0
+    },
+    "527": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "530": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "545": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "612": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "615": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "643": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "651": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "764": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    },
+    "775": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "855": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000056": {
+      "alive": true,
+      "faction": "goguryeo",
+      "troops": 8258
+    },
+    "clerk-000089": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 1500
+    },
+    "clerk-000087": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 421
+    },
+    "clerk-000093": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "clerk-000094": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "clerk-000122": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "clerk-000133": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "clerk-000108": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 0
+    },
+    "clerk-000103": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 0
+    },
+    "clerk-000104": {
+      "alive": true,
+      "faction": "goguryeo",
+      "troops": 0
+    },
+    "clerk-000136": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000138": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 3799
+    },
+    "clerk-000137": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "clerk-000114": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 4200
+    },
+    "clerk-000130": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000107": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 9743
+    },
+    "clerk-000117": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000128": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000105": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000126": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 3284
+    },
+    "clerk-000096": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000102": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "clerk-000099": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000118": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000183": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 2456
+    },
+    "clerk-000176": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 0
+    },
+    "clerk-000187": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 0
+    },
+    "clerk-000178": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2872
+    },
+    "clerk-000189": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000175": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000184": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2088
+    },
+    "clerk-000172": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 863
+    },
+    "clerk-000170": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 3964
+    },
+    "clerk-000190": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 3398
+    },
+    "clerk-000168": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2937
+    },
+    "clerk-000173": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 5076
+    },
+    "clerk-000225": {
+      "alive": true,
+      "faction": "wu_ju",
+      "troops": 0
+    },
+    "22": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "103": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9670
+    },
+    "137": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "272": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "377": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "519": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 3266
+    },
+    "603": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "622": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "679": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "707": {
+      "alive": true,
+      "faction": null,
+      "troops": 0
+    },
+    "978": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 9207
+    },
+    "1037": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1038": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1040": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "1045": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000234": {
+      "alive": true,
+      "faction": "wu_ju",
+      "troops": 5032
+    },
+    "clerk-000253": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000254": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000259": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "clerk-000280": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 0
+    },
+    "clerk-000286": {
+      "alive": true,
+      "faction": "ma_teng",
+      "troops": 0
+    },
+    "clerk-000297": {
+      "alive": true,
+      "faction": "shi_xie",
+      "troops": 5663
+    },
+    "clerk-000305": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "clerk-000307": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 10000
+    },
+    "clerk-000313": {
+      "alive": true,
+      "faction": "liu_zhang",
+      "troops": 2613
+    },
+    "clerk-000304": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000293": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000301": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000298": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 6977
+    },
+    "clerk-000294": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 2570
+    },
+    "clerk-000303": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000300": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 7088
+    },
+    "clerk-000299": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000296": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000288": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000289": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000302": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000308": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 4355
+    },
+    "clerk-000309": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000291": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 0
+    },
+    "clerk-000310": {
+      "alive": true,
+      "faction": "wei",
+      "troops": 10000
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "historical_and_performance": {
+    "local": {
+      "entered": 48,
+      "committed": 48,
+      "sealed": 48
+    },
+    "performance": {
+      "entered": 28,
+      "committed": 28,
+      "sealed": 28
+    },
+    "natural": {
+      "entered": 0,
+      "committed": 0,
+      "sealed": 0,
+      "status": "not_run"
+    }
+  },
+  "synthetic": {
+    "invocations": [
+      {
+        "file": "cross-load.jsonl",
+        "calendar_days": 60,
+        "independent_microdays": 0,
+        "states_advanced": 6,
+        "counts": {
+          "cross_start": 2,
+          "entered": 18,
+          "committed": 18,
+          "controlled_origin_funding": 2,
+          "load_entered": 2,
+          "load_committed": 2,
+          "cross_restore": 2
+        },
+        "status": "passed"
+      },
+      {
+        "file": "python-01.jsonl",
+        "calendar_days": 110,
+        "independent_microdays": 0,
+        "states_advanced": 11,
+        "counts": {
+          "entered": 62,
+          "committed": 47,
+          "controlled_origin_funding": 11,
+          "load_entered": 19,
+          "load_committed": 14,
+          "rolled_back": 15,
+          "load_rejected": 5
+        },
+        "status": "failed"
+      },
+      {
+        "file": "python-02.jsonl",
+        "calendar_days": 190,
+        "independent_microdays": 0,
+        "states_advanced": 19,
+        "counts": {
+          "entered": 81,
+          "committed": 73,
+          "controlled_origin_funding": 11,
+          "load_entered": 19,
+          "load_committed": 14,
+          "rolled_back": 8,
+          "same_batch_rollback": 1,
+          "load_rejected": 5
+        },
+        "status": "failed"
+      },
+      {
+        "file": "python-03.jsonl",
+        "calendar_days": 210,
+        "independent_microdays": 0,
+        "states_advanced": 21,
+        "counts": {
+          "entered": 81,
+          "committed": 75,
+          "controlled_origin_funding": 12,
+          "load_entered": 22,
+          "load_committed": 17,
+          "rolled_back": 6,
+          "same_batch_rollback": 1,
+          "load_rejected": 5,
+          "controlled_public_weather": 2
+        },
+        "status": "failed"
+      },
+      {
+        "file": "python-04.jsonl",
+        "calendar_days": 320,
+        "independent_microdays": 0,
+        "states_advanced": 32,
+        "counts": {
+          "entered": 107,
+          "committed": 101,
+          "controlled_origin_funding": 13,
+          "load_entered": 31,
+          "load_committed": 26,
+          "rolled_back": 6,
+          "same_batch_rollback": 1,
+          "load_rejected": 5,
+          "actual_nonzero_return": 3,
+          "actual_zero_receipt": 2,
+          "controlled_public_weather": 2,
+          "actual_courier": 1
+        },
+        "status": "passed"
+      },
+      {
+        "file": "python-05.jsonl",
+        "calendar_days": 320,
+        "independent_microdays": 0,
+        "states_advanced": 32,
+        "counts": {
+          "entered": 107,
+          "committed": 101,
+          "controlled_origin_funding": 13,
+          "load_entered": 31,
+          "load_committed": 26,
+          "rolled_back": 6,
+          "same_batch_rollback": 1,
+          "load_rejected": 5,
+          "actual_nonzero_return": 3,
+          "actual_zero_receipt": 2,
+          "controlled_public_weather": 2,
+          "actual_courier": 1
+        },
+        "status": "passed"
+      },
+      {
+        "file": "python-06.jsonl",
+        "calendar_days": 320,
+        "independent_microdays": 0,
+        "states_advanced": 32,
+        "counts": {
+          "entered": 107,
+          "committed": 101,
+          "controlled_origin_funding": 13,
+          "load_entered": 31,
+          "load_committed": 26,
+          "rolled_back": 6,
+          "same_batch_rollback": 1,
+          "load_rejected": 5,
+          "actual_nonzero_return": 3,
+          "actual_zero_receipt": 2,
+          "controlled_public_weather": 2,
+          "actual_courier": 1
+        },
+        "status": "passed"
+      },
+      {
+        "file": "rust-01.jsonl",
+        "calendar_days": 320,
+        "independent_microdays": 0,
+        "states_advanced": 32,
+        "counts": {
+          "entered": 107,
+          "committed": 101,
+          "controlled_origin_funding": 13,
+          "load_entered": 31,
+          "load_committed": 26,
+          "rolled_back": 6,
+          "same_batch_rollback": 1,
+          "load_rejected": 5,
+          "actual_nonzero_return": 3,
+          "actual_zero_receipt": 2,
+          "controlled_public_weather": 2,
+          "actual_courier": 1
+        },
+        "status": "passed"
+      },
+      {
+        "file": "rust-02.jsonl",
+        "calendar_days": 320,
+        "independent_microdays": 0,
+        "states_advanced": 32,
+        "counts": {
+          "entered": 107,
+          "committed": 101,
+          "controlled_origin_funding": 13,
+          "load_entered": 31,
+          "load_committed": 26,
+          "rolled_back": 6,
+          "same_batch_rollback": 1,
+          "load_rejected": 5,
+          "actual_nonzero_return": 3,
+          "actual_zero_receipt": 2,
+          "controlled_public_weather": 2,
+          "actual_courier": 1
+        },
+        "status": "passed"
+      }
+    ],
+    "compact_envelope_byte_differences": 15,
+    "decoded_command_and_state_trace_pairs": 298,
+    "same_except_compact_encoding": true
+  },
+  "retry_count": 0,
+  "offline_recalculation_only": true
+}

@@ -1,0 +1,14 @@
+test_batch_capacity_and_rollback_after_actual_receipt (test_remake_node_wait.NodeWaitTest.test_batch_capacity_and_rollback_after_actual_receipt) ... ok
+test_bounded_forecast_never_certifies_an_exit (test_remake_node_wait.NodeWaitTest.test_bounded_forecast_never_certifies_an_exit) ... ok
+test_flag_compatibility_and_read_only_tail (test_remake_node_wait.NodeWaitTest.test_flag_compatibility_and_read_only_tail) ... ok
+test_formal_nonzero_return_and_first_receive_boundary (test_remake_node_wait.NodeWaitTest.test_formal_nonzero_return_and_first_receive_boundary) ... ok
+test_integer_exit_equal_and_live_zero_receipt (test_remake_node_wait.NodeWaitTest.test_integer_exit_equal_and_live_zero_receipt) ... ok
+test_late_or_insufficient_convoys_no_double_count (test_remake_node_wait.NodeWaitTest.test_late_or_insufficient_convoys_no_double_count) ... ok
+test_real_courier_meal_before_handoff_and_next_motion (test_remake_node_wait.NodeWaitTest.test_real_courier_meal_before_handoff_and_next_motion) ... ok
+test_ten_real_meals_and_scope (test_remake_node_wait.NodeWaitTest.test_ten_real_meals_and_scope) ... ok
+V307_MECHANISM {"actual_courier": 1, "actual_nonzero_return": 3, "actual_zero_receipt": 2, "committed": 101, "controlled_origin_funding": 13, "controlled_public_weather": 2, "entered": 107, "load_committed": 26, "load_entered": 31, "load_rejected": 5, "rolled_back": 6, "same_batch_rollback": 1}
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.911s
+
+OK

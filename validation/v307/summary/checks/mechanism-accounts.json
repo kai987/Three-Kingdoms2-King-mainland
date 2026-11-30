@@ -1,0 +1,112 @@
+{
+  "python": {
+    "wait": {
+      "decision": 20,
+      "now_funds": 80000000,
+      "wait_spent": 28000000,
+      "funds_at_meeting": 52000000,
+      "next_departure_cost": 700000000,
+      "scaled_grain_after_handoff": 702000000,
+      "actual_handoff": 130,
+      "actual_handoff_day": 21,
+      "actual_next_motion_day": 22
+    },
+    "returning": {
+      "returns": [
+        {
+          "days": 9,
+          "scaled_cost": 315000000,
+          "paid_grain": 63,
+          "actual_arrival": 29,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 3
+        },
+        {
+          "days": 10,
+          "scaled_cost": 350000000,
+          "paid_grain": 70,
+          "actual_arrival": 30,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 4
+        },
+        {
+          "days": 11,
+          "scaled_cost": 385000000,
+          "paid_grain": 77,
+          "actual_arrival": 41,
+          "actual_acceptance": 50,
+          "actual_refund_grain": 6
+        }
+      ],
+      "zero_receipt_per_entry": 1,
+      "batch_counts": {
+        "event_turn": 3,
+        "event_year": 217,
+        "event_month": 7,
+        "event_day": 21,
+        "tick": 20,
+        "relays": 2,
+        "eligible": 2,
+        "rescue_checks": 0,
+        "convoy_index": 1,
+        "road_index": 1,
+        "return_paths": 3
+      }
+    }
+  },
+  "rust": {
+    "wait": {
+      "decision": 20,
+      "now_funds": 80000000,
+      "wait_spent": 28000000,
+      "funds_at_meeting": 52000000,
+      "next_departure_cost": 700000000,
+      "scaled_grain_after_handoff": 702000000,
+      "actual_handoff": 130,
+      "actual_handoff_day": 21,
+      "actual_next_motion_day": 22
+    },
+    "returning": {
+      "returns": [
+        {
+          "days": 9,
+          "scaled_cost": 315000000,
+          "paid_grain": 63,
+          "actual_arrival": 29,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 3
+        },
+        {
+          "days": 10,
+          "scaled_cost": 350000000,
+          "paid_grain": 70,
+          "actual_arrival": 30,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 4
+        },
+        {
+          "days": 11,
+          "scaled_cost": 385000000,
+          "paid_grain": 77,
+          "actual_arrival": 41,
+          "actual_acceptance": 50,
+          "actual_refund_grain": 6
+        }
+      ],
+      "zero_receipt_per_entry": 1,
+      "batch_counts": {
+        "event_turn": 3,
+        "event_year": 217,
+        "event_month": 7,
+        "event_day": 21,
+        "tick": 20,
+        "relays": 2,
+        "eligible": 2,
+        "rescue_checks": 0,
+        "convoy_index": 1,
+        "road_index": 1,
+        "return_paths": 3
+      }
+    }
+  }
+}

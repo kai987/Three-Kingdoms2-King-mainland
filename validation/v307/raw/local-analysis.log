@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/.codex/worktrees/node-wait-decision-v307-validation-archives/Three-Kingdoms2-King-mainland/validation/v307/summary/sources/evaluate.py", line 294, in <module>
+    evaluate(args.repo.resolve(),args.data.resolve(),args.output.resolve(),args.stage)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-wait-decision-v307-validation-archives/Three-Kingdoms2-King-mainland/validation/v307/summary/sources/evaluate.py", line 272, in evaluate
+    tracks = frozen_tracks(audit,read_save,repo,data,settings,protocol_sha,stage)
+  File "/Users/paulasmith/.codex/worktrees/node-wait-decision-v307-validation-archives/Three-Kingdoms2-King-mainland/validation/v307/summary/sources/v307_observation_format.py", line 40, in frozen_tracks
+    track=audit.check_track(case,arm,(save,opening),Path('.'),root,decoder,frontier,protocol_sha)
+TypeError: check_track() missing 1 required positional argument: 'protocol_hash'

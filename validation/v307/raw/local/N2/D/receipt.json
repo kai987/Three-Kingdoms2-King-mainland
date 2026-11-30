@@ -1,0 +1,113 @@
+{
+  "status": "complete",
+  "engine": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "input_sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62",
+  "protocol_sha256": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+  "commands": [
+    {
+      "index": 65,
+      "diagnostic_rows": 164,
+      "action": "observe_turn",
+      "turn": 66,
+      "state": "14ee67eb7d298c2763a4bab5d19dc64c4a5841b487ca50e6e654b49737d0a7e4",
+      "rng": {
+        "state": 2437248456,
+        "draws": 3848
+      }
+    },
+    {
+      "index": 66,
+      "diagnostic_rows": 169,
+      "action": "observe_turn",
+      "turn": 67,
+      "state": "a0c44186b7046d2c8b5c02cfb9c75f9ad8092d0bd601908d9ba3257021939924",
+      "rng": {
+        "state": 2814260812,
+        "draws": 4057
+      }
+    },
+    {
+      "index": 67,
+      "diagnostic_rows": 196,
+      "action": "observe_turn",
+      "turn": 68,
+      "state": "b5efbce99fcc1b9b3a6465a36d857d7f7befe60887c87dfd0991137e866ae006",
+      "rng": {
+        "state": 3117644626,
+        "draws": 4103
+      }
+    },
+    {
+      "index": 68,
+      "diagnostic_rows": 216,
+      "action": "observe_turn",
+      "turn": 69,
+      "state": "a728a28f8eca51f7e434ec69d23b65c6a6cf0df0b8dd77c8336f84bac6e32431",
+      "rng": {
+        "state": 227194849,
+        "draws": 4162
+      }
+    },
+    {
+      "index": 69,
+      "diagnostic_rows": 216,
+      "action": "observe_turn",
+      "turn": 70,
+      "state": "d0d9ad137970ed71f0e5c2b9e47872abc6305b58ee2fd14eb3108e7401084679",
+      "rng": {
+        "state": 3255137715,
+        "draws": 4367
+      }
+    },
+    {
+      "index": 70,
+      "diagnostic_rows": 231,
+      "action": "observe_turn",
+      "turn": 71,
+      "state": "1aea60c02ec9147d62feb85850afaa2439aefca8d1f69889d2ade415b8b05853",
+      "rng": {
+        "state": 1316367344,
+        "draws": 4404
+      }
+    },
+    {
+      "index": 71,
+      "diagnostic_rows": 237,
+      "action": "observe_turn",
+      "turn": 72,
+      "state": "601c1d6a41909c305c5665ba70f356f4c457c58cb198d089b8b29eeac237d30f",
+      "rng": {
+        "state": 2894942173,
+        "draws": 4468
+      }
+    },
+    {
+      "index": 72,
+      "diagnostic_rows": 228,
+      "action": "observe_turn",
+      "turn": 73,
+      "state": "a2b1966bc7e9751b83abffcd48d24d4a81b0682fb857a700efe8450084b1bc0f",
+      "rng": {
+        "state": 2631238213,
+        "draws": 4495
+      }
+    }
+  ],
+  "attempted": 8,
+  "committed": 8,
+  "sealed": 8,
+  "rolled_back": 0,
+  "normal_terminal": null,
+  "attempt": 1,
+  "observer_uninstalled": true
+}

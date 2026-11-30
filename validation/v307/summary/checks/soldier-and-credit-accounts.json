@@ -1,0 +1,218 @@
+{
+  "raw/local/N2/B/opening.save.json.gz": {
+    "save_checksum": "00127088c98d7da065c7c064c5106c74b8c2a9c9e76b346472194ca4a93c4d90",
+    "canonical_state": "b7df77e0ffdecb36c406a59d33883a11c9a514231d5aa81102b5b037c0ee70f0",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 967332,
+      "lost": 407795
+    },
+    "total": 1207637,
+    "in_transport": 0,
+    "reserves": 166055,
+    "officer_troops": 1041582,
+    "luzon_expedition": 0,
+    "assigned_people": 486,
+    "moving_people": 14,
+    "ration_books": 19,
+    "charged_days": 394
+  },
+  "raw/local/N2/B/terminal.save.json.gz": {
+    "save_checksum": "4366095bcbf29f67d283f87fb2df7f590e75dd0e87cc05b0df13e59c4cfded58",
+    "canonical_state": "6221e0ef9a490cad37effa85114faa961d7010c7c6cce48ad92811e3830912d9",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 1044223,
+      "lost": 429973
+    },
+    "total": 1262350,
+    "in_transport": 0,
+    "reserves": 158785,
+    "officer_troops": 1103565,
+    "luzon_expedition": 0,
+    "assigned_people": 516,
+    "moving_people": 24,
+    "ration_books": 33,
+    "charged_days": 1033
+  },
+  "raw/local/N2/D/opening.save.json.gz": {
+    "save_checksum": "82597156316750dc29e5f1738597ffd89f31441f1fcb748b5b02de7806e1ded4",
+    "canonical_state": "ea5b6aa08f59394f39dd97267759190bf54ac3f1ff58aebbb6c5507c636aa2a0",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 967332,
+      "lost": 407795
+    },
+    "total": 1207637,
+    "in_transport": 0,
+    "reserves": 166055,
+    "officer_troops": 1041582,
+    "luzon_expedition": 0,
+    "assigned_people": 486,
+    "moving_people": 14,
+    "ration_books": 19,
+    "charged_days": 394
+  },
+  "raw/local/N2/D/terminal.save.json.gz": {
+    "save_checksum": "14a6b7ba498d3abe25ade95747c192dd435b41caed18574758bdf453bac320e3",
+    "canonical_state": "a2b1966bc7e9751b83abffcd48d24d4a81b0682fb857a700efe8450084b1bc0f",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 1049165,
+      "lost": 431103
+    },
+    "total": 1266162,
+    "in_transport": 0,
+    "reserves": 162424,
+    "officer_troops": 1103738,
+    "luzon_expedition": 0,
+    "assigned_people": 514,
+    "moving_people": 21,
+    "ration_books": 30,
+    "charged_days": 973
+  },
+  "raw/local/N2/P/opening.save.json.gz": {
+    "save_checksum": "301ac7d1dd886b7c74871bfefe9834d2da08cd4910d91754d44e2697107d6f27",
+    "canonical_state": "df789b9672cf64849085a4ef4ab005e3eb7681f3dd804e55ce4ba34aa001b34e",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 967332,
+      "lost": 407795
+    },
+    "total": 1207637,
+    "in_transport": 0,
+    "reserves": 166055,
+    "officer_troops": 1041582,
+    "luzon_expedition": 0,
+    "assigned_people": 486,
+    "moving_people": 14,
+    "ration_books": 19,
+    "charged_days": 394
+  },
+  "raw/local/N2/P/terminal.save.json.gz": {
+    "save_checksum": "945a2d0e02438206c09475692ff5018eb2ee81b74dede69dd4e6511b2807f4d1",
+    "canonical_state": "9de0f357c6ea02d5d00917ea90c01d574497f347ff1a630223abedb24e203649",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 1048570,
+      "lost": 428010
+    },
+    "total": 1268660,
+    "in_transport": 0,
+    "reserves": 164888,
+    "officer_troops": 1103772,
+    "luzon_expedition": 0,
+    "assigned_people": 513,
+    "moving_people": 22,
+    "ration_books": 31,
+    "charged_days": 986
+  },
+  "raw/local/N3/B/opening.save.json.gz": {
+    "save_checksum": "dc250a374304f7bf3e60bf8757ddcf1dfc94a9d9a98d1c4c3213e1c2f853f8c7",
+    "canonical_state": "4abff3bd10b189bdba0066be426b05fa5e06dbea295649bbb11b464bed12e375",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 941620,
+      "lost": 316690
+    },
+    "total": 1273030,
+    "in_transport": 0,
+    "reserves": 154576,
+    "officer_troops": 1118454,
+    "luzon_expedition": 0,
+    "assigned_people": 477,
+    "moving_people": 23,
+    "ration_books": 32,
+    "charged_days": 1606
+  },
+  "raw/local/N3/B/terminal.save.json.gz": {
+    "save_checksum": "a83f8a5fe731fe7c2dd76c673583be2fa1d32a4b6c1dd3e0fc6b7b8ab8d58c3b",
+    "canonical_state": "eda46f5bd7b29dc84980439b199eb1dd9bdd8776bb7a1f7ce57b0f2e4020b2e4",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 1050287,
+      "lost": 336893
+    },
+    "total": 1361494,
+    "in_transport": 0,
+    "reserves": 166275,
+    "officer_troops": 1195219,
+    "luzon_expedition": 0,
+    "assigned_people": 485,
+    "moving_people": 19,
+    "ration_books": 20,
+    "charged_days": 671
+  },
+  "raw/local/N3/D/opening.save.json.gz": {
+    "save_checksum": "dfa0584087ab42eea9a565f4a8f5ae830dff2ffd7d25fbce0b63f296f05b9a9d",
+    "canonical_state": "0500ceb4bc7dd75dd518044e907c793fa4b7ff2162d04b23c5a35402c6246cec",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 941620,
+      "lost": 316690
+    },
+    "total": 1273030,
+    "in_transport": 0,
+    "reserves": 154576,
+    "officer_troops": 1118454,
+    "luzon_expedition": 0,
+    "assigned_people": 477,
+    "moving_people": 23,
+    "ration_books": 32,
+    "charged_days": 1606
+  },
+  "raw/local/N3/D/terminal.save.json.gz": {
+    "save_checksum": "da1dde502949c59da774a18451cb10f4b61ac26b6a538cbf68ecb0a67b597298",
+    "canonical_state": "e54f7309a9ff70a22b3f5f98c36268899d991132b95d273642d9447463e0b494",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 1045993,
+      "lost": 330552
+    },
+    "total": 1363541,
+    "in_transport": 0,
+    "reserves": 170056,
+    "officer_troops": 1193485,
+    "luzon_expedition": 0,
+    "assigned_people": 486,
+    "moving_people": 16,
+    "ration_books": 19,
+    "charged_days": 565
+  },
+  "raw/local/N3/P/opening.save.json.gz": {
+    "save_checksum": "7488e6e3aecd24b4674c181fc181c38bb4027819b723fd476939ecac294b833a",
+    "canonical_state": "243b35a8e8ab4f7c6e7d25627be8920f10e5f6463933754a43ea1fce43e30966",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 941620,
+      "lost": 316690
+    },
+    "total": 1273030,
+    "in_transport": 0,
+    "reserves": 154576,
+    "officer_troops": 1118454,
+    "luzon_expedition": 0,
+    "assigned_people": 477,
+    "moving_people": 23,
+    "ration_books": 32,
+    "charged_days": 1606
+  },
+  "raw/local/N3/P/terminal.save.json.gz": {
+    "save_checksum": "bd9c6a4e7097c69026a2cbd3acb9088aa63920d3dfabe24d9e6749559dc3fa68",
+    "canonical_state": "1a5f81ffdadc4da7eb2942139f02dae74590ec936a81c988426b95b3af7e08b4",
+    "soldiers": {
+      "initial": 648100,
+      "recruited": 1045548,
+      "lost": 335663
+    },
+    "total": 1357985,
+    "in_transport": 0,
+    "reserves": 167159,
+    "officer_troops": 1190826,
+    "luzon_expedition": 0,
+    "assigned_people": 485,
+    "moving_people": 13,
+    "ration_books": 19,
+    "charged_days": 621
+  }
+}
