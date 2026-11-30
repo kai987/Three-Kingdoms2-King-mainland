@@ -580,7 +580,7 @@
           "statement": "if source.owner == 'neutral' or source.owner not in game.catalog.factions:",
           "locals": [
             "source",
-            "ledger",
+            "row",
             "policy",
             "automatic"
           ]
@@ -626,13 +626,6 @@
         "725": {
           "statement": "return None, 'no_friendly_target'",
           "locals": []
-        },
-        "729": {
-          "statement": "-state.officers[i].profile.martial_strength, -state.officers[i].profile.intellect, _key(i)))",
-          "locals": [
-            "inbound",
-            "eligible"
-          ]
         },
         "735": {
           "statement": "if not ids:",
