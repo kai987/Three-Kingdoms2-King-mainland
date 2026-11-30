@@ -8,7 +8,7 @@ from collections import Counter, defaultdict
 from copy import copy
 from itertools import combinations
 
-from .difficulty import attack_budget, get_settings
+from .difficulty import attack_budget, faction_attack_budget, get_settings
 from .errors import GameError
 from . import command_books, diplomacy, diplomacy_ai, historical_campaigns, officer_relations
 from .officers import integer, recruitment_loyalty, ref_sort_key
@@ -398,31 +398,64 @@ class StrategicAI:
         return min(options,key=lambda o:(-o['survivors'],o['provision'],o['quote']['days'],
                                          o['quote']['distance_km'],o['mode']),default=None)
 
+    def _resuming_shared_attack_budget(self):
+        fields = self.state.extension
+        return bool(fields['ai_queue']) and type(fields['ai_attacks']) is int
+
+    def attack_slots(self, owner, *, future=False):
+        """Use the same opening city count as the faction command books."""
+        fields = self.state.extension
+        attacks = fields['ai_attacks']
+        if self._resuming_shared_attack_budget():
+            return self.budget if future else self.budget - attacks
+        books = fields['command_books']['factions'].get(owner)
+        limit = faction_attack_budget(self.budget, books['city_count']) if books else 0
+        if future or type(attacks) is int:
+            return limit
+        return limit - attacks.get(owner, 0)
+
     def schedule(self, members):
         """Find real departures under their projected calendar weather."""
         turn = self.state.turn
+        owner = self.state.cities[members[0]['source']].owner
+        current_slots = self.attack_slots(owner)
+        future_slots = self.attack_slots(owner, future=True)
         earliest = turn + max(o['quote']['turns'] for o in members)
+
+        def place(arrival, orders, departures):
+            if len(orders) == len(members):
+                return True
+            member = members[len(orders)]
+            source, target = (self.state.cities[member[k]] for k in ('source', 'target'))
+            for departure in range(arrival-1, turn-1, -1):
+                slots = current_slots if departure == turn else future_slots
+                if departures[departure] >= slots:
+                    continue
+                quote = self.quote(source, target, member['mode'], adjacent=True, departure=departure)
+                if (not self.safe(quote, member['officers'])
+                        or departure+winter_travel.quote_turns(self.game,self.state,quote) != arrival
+                        or not self.provisioned(source, member['officers'], quote)
+                        or not self.affordable_sortie(source,target,member['officers'],quote)):
+                    continue
+                order = dict(source=source.id, target=target.id, mode=member['mode'],
+                             departure_turn=departure, arrival_turn=arrival,
+                             officers=list(member['officers']), march_id=None)
+                if self.v21:
+                    budget = self.war_budget(source, target, member['officers'], quote)
+                    order['provision'] = budget['immediate']
+                orders.append(order)
+                departures[departure] += 1
+                if place(arrival, orders, departures):
+                    return True
+                # Seasonal travel times can give a column two departure dates
+                # for one arrival. Leave the scarce slot for the other column.
+                departures[departure] -= 1
+                orders.pop()
+            return False
+
         for arrival in range(earliest, earliest+self.settings['plan_horizon_turns']+1):
             orders = []
-            for member in members:
-                source, target = (self.state.cities[member[k]] for k in ('source', 'target'))
-                found = None
-                for departure in range(arrival-1, turn-1, -1):
-                    quote = self.quote(source, target, member['mode'], adjacent=True, departure=departure)
-                    if (self.safe(quote, member['officers']) and departure+winter_travel.quote_turns(self.game,self.state,quote) == arrival
-                            and self.provisioned(source, member['officers'], quote)
-                            and self.affordable_sortie(source,target,member['officers'],quote)):
-                        found = dict(source=source.id, target=target.id, mode=member['mode'],
-                            departure_turn=departure, arrival_turn=arrival,
-                            officers=list(member['officers']), march_id=None)
-                        if self.v21:
-                            budget = self.war_budget(source, target, member['officers'], quote)
-                            found['provision'] = budget['immediate']
-                        break
-                if found is None:
-                    break
-                orders.append(found)
-            if len(orders) == len(members):
+            if place(arrival, orders, Counter()):
                 return orders
         return []
 
@@ -462,8 +495,12 @@ class StrategicAI:
             targets = sorted(priority)
         elif preferred in targets:
             targets = [preferred]
-        available_budget = min(max(0, self.budget-self.state.extension['ai_attacks']),
-                               command_books.remaining(self.state, owner)//max(1,command_books.cost('depart')))
+        available = self.attack_slots(owner)
+        books = command_books.remaining(self.state, owner) // command_books.cost('depart')
+        if self._resuming_shared_attack_budget():
+            # Finish a paused old AI queue under the allowance it has already used.
+            books = min(books, available)
+        limit = min(self.settings['max_attack_sources'], books) if available else 0
         winners, potential = [], []
         recovery_quote = None
         deferred = []
@@ -494,7 +531,6 @@ class StrategicAI:
             options.sort(key=lambda o: (-o['survivors'], o['quote']['days'], o['source']))
             # Limit enumeration to the six strongest approaches, then at most
             # three legal armies. This keeps a large campaign's plan bounded.
-            limit = min(self.settings['max_attack_sources'], available_budget)
             required = max(self.settings['min_attack_troops'],
                            (defend*self.settings['attack_ratio_percent']+99)//100)
             for size in range(1, limit+1):
@@ -738,6 +774,9 @@ class StrategicAI:
                 continue
             if order['departure_turn'] > self.state.turn:
                 return True  # Hold this city's column for the agreed arrival.
+            if not self.attack_slots(city.owner):
+                plan['orders'].remove(order)
+                continue
             target = self.state.cities.get(order['target'])
             ids = order['officers']
             joint = self.game._allied_attack_info(self.state, target, city.owner) if target else None
@@ -750,8 +789,7 @@ class StrategicAI:
             budget=self.war_budget(city,target,ids,quote) if usable and quote is not None else None
             if (not usable or not self.safe(quote,ids) or not self.provisioned(city, ids, quote)
                     or budget is not None and not budget['can_depart']
-                    or self.state.turn+winter_travel.quote_turns(self.game,self.state,quote) > order['arrival_turn']
-                    or self.state.extension['ai_attacks'] >= self.budget):
+                    or self.state.turn+winter_travel.quote_turns(self.game,self.state,quote) > order['arrival_turn']):
                 plan['orders'].remove(order)
                 continue
             if self.state.turn+winter_travel.quote_turns(self.game,self.state,quote) < order['arrival_turn']:
@@ -765,7 +803,14 @@ class StrategicAI:
                                    battle_grain=reserve, march_stock=stock)
             order['officers'] = ids
             order['march_id'] = self.state.extension['travel']['counter']
-            self.state.extension['ai_attacks'] += 1
+            fields = self.state.extension
+            if self._resuming_shared_attack_budget():
+                fields['ai_attacks'] += 1
+            else:
+                if type(fields['ai_attacks']) is int:
+                    fields['ai_attacks'] = {}
+                attacks = fields['ai_attacks']
+                attacks[city.owner] = attacks.get(city.owner, 0) + 1
             self.game._report_ai(self.state,city,'attack',target.id)
             return True
         return False
@@ -1008,7 +1053,7 @@ def _open_ai_queue(campaign, state):
     x['ai_queue'] = [city.id for city in sorted(state.cities.values(), key=lambda city: (*order(city.owner), city.id))
                      if city.owner not in (state.player, 'neutral')]
     x['ai_cursor'] = 0
-    x['ai_attacks'] = 0
+    x['ai_attacks'] = {}
 
 
 def run(campaign, state, payload):

@@ -161,7 +161,11 @@ class TenDayCalendarTests(unittest.TestCase):
         catalog = controlled_catalog()
         catalog.data['rules']['ai_max_attacks_per_turn'] = 1
         # Keep a second player city so losing the arrival battle can resume.
+        # Isolate its Wu front to exercise a single defensive battle.
         catalog.data['initial_owners']['nanjun'] = 'shu'
+        catalog.data['links'].remove(['nanjun', 'jiangxia'])
+        catalog.data['travel_routes'] = [r for r in catalog.data['travel_routes']
+                                         if {r['from'], r['to']} != {'nanjun', 'jiangxia'}]
         for row in catalog.data['initial_officers']:
             if row['city'] == 'xiangyang':
                 row['troops'] = 15

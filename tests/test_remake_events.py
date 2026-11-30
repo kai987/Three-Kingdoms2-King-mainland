@@ -9,7 +9,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, GameError, digest
-from remake.difficulty import attack_budget, get_settings
+from remake.difficulty import attack_budget, faction_attack_budget, get_settings
 from remake.events import LIMIT, STAFF_KINDS, SUPPLY_KINDS, empty, emit, transition, validate as validate_events
 from campaign_fixtures import controlled_catalog, reach_battle, arrange_contact, finish_soldier_encounter
 
@@ -40,6 +40,11 @@ class CampaignEventsTests(unittest.TestCase):
             self.assertEqual(attack_budget(game.catalog, game.state), 0)
             game.catalog.data['rules']['ai_max_attacks_per_turn'] = 3
             self.assertEqual(attack_budget(game.catalog, game.state), {'easy': 1, 'normal': 3, 'hard': 6}[difficulty])
+            ceiling = attack_budget(game.catalog, game.state)
+            expected = {'easy': (0,1,1,1,1,1,1), 'normal': (0,1,1,2,3,3,3),
+                        'hard': (0,1,1,2,3,6,6)}
+            self.assertEqual(tuple(faction_attack_budget(ceiling, count) for count in (0,1,2,3,5,11,42)),
+                             expected[difficulty])
         self.assertEqual(snapshots[0], snapshots[1])
         self.assertEqual(snapshots[1], snapshots[2])
 

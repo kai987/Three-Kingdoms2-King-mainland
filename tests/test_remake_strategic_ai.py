@@ -9,13 +9,13 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
-from remake.campaign import Campaign, Catalog, canonical
+from remake.campaign import Campaign, Catalog, canonical, digest
 from remake import city_economy, facilities, logistics_rules, treasures
 from remake.ai_rally import reinforce as reinforce_attack_front
 from remake.errors import GameError
 from remake.march_core import using_backend
 from remake.march_supply import estimate as march_grain
-from remake.strategic_ai import StrategicAI, validate_strategies
+from remake.strategic_ai import StrategicAI, _open_ai_queue, validate_strategies
 from campaign_fixtures import legacy_grain_campaign, record_garrison_charges, controlled_catalog, confirm_default_placement
 
 
@@ -61,6 +61,15 @@ def strategic_catalog(*, defenders=1, troops=900, second=700, budget=3, unsafe=F
             rows.append(row);used.add(row['person_id'])
             if sum(r['city']=='xiangyang' for r in rows)>=defenders:
                 break
+    return catalog_from_data(data)
+
+
+def independent_fronts_catalog():
+    data = deepcopy(strategic_catalog(troops=100, budget=1).data)
+    data['travel_routes'][1].update(days=20, distance_km=600, land_km=600)
+    data['links'].append(['jiangxia', 'nanjun'])
+    data['travel_routes'].append(dict(id='strategy:jiangxia:nanjun', **{'from':'jiangxia', 'to':'nanjun'},
+                                     mode='land', terrain='plain', days=20, distance_km=600, land_km=600, sea_km=0))
     return catalog_from_data(data)
 
 
@@ -491,6 +500,96 @@ class StrategicAITests(unittest.TestCase):
         self.assertEqual(receipts[-1]['details']['soldiers'],250)
         self.assertEqual(city.reserves,0,'The military official puts all leftover reserves into actual local troops')
         game.validate(game.state)
+
+    def test_later_faction_can_depart_after_another_uses_its_last_slot(self):
+        for player in ('shu', 'observer'):
+            with self.subTest(player=player):
+                game = PreLogisticsCampaign(independent_fronts_catalog())
+                game.command('new', dict(faction=player, seed=2026), 0)
+                if player == 'observer':
+                    game.command('observe_turn', {}, game.revision)
+                else:
+                    self.ai_turn(game)
+                launches = [(r['owner'], r['target'], r['departure_turn'])
+                            for r in game.state.extension['travel']['marches'] if r['kind']=='attack']
+                self.assertEqual(launches, [('wei','xiangyang',1), ('wu','nanjun',1)])
+                self.assertEqual(game.state.completed_ai_turns, [1])
+                self.assertEqual(game.state.extension['ai_attacks'], 0)
+
+    def test_save_resume_keeps_spent_slots_and_finishes_a_legacy_queue(self):
+        game = PreLogisticsCampaign(independent_fronts_catalog())
+        game.command('new', dict(faction='shu', seed=2026), 0)
+        game.command('end_turn', {}, game.revision)
+        state = game.state
+        _open_ai_queue(game, state)
+        ai = StrategicAI(game, state)
+        plan = ai.plan('wei')
+        source = state.cities[plan['orders'][0]['source']]
+        self.assertTrue(ai.depart(source, plan))
+        self.assertEqual(state.extension['ai_attacks'], {'wei':1})
+        self.assertEqual((ai.attack_slots('wei'), ai.attack_slots('wu')), (0,1))
+        queue = state.extension['ai_queue']
+        state.extension['ai_cursor'] = queue.index(source.id) + 1
+        treasures.synchronize(game, state)
+        game.validate(state)
+
+        for compact in (False, True):
+            with self.subTest(compact=compact):
+                saved = game.export_save(compact=compact)
+                resumed = PreLogisticsCampaign(game.catalog)
+                resumed.load_save(saved,0)
+                resumed.command('ai', dict(turn=1), resumed.revision)
+                launches = [r['owner'] for r in resumed.state.extension['travel']['marches'] if r['kind']=='attack']
+                self.assertEqual(launches, ['wei','wu'])
+                self.assertEqual(StrategicAI(resumed, resumed.state).attack_slots('wei'),1)
+
+        legacy = game.export_save()
+        legacy['state']['extension']['ai_attacks'] = 1
+        legacy['checksum'] = digest({key:value for key,value in legacy.items() if key!='checksum'})
+        resumed = PreLogisticsCampaign(game.catalog)
+        resumed.load_save(legacy,0)
+        self.assertEqual(resumed.export_save(),legacy)
+        resumed.command('ai', dict(turn=1), resumed.revision)
+        launches = [r['owner'] for r in resumed.state.extension['travel']['marches'] if r['kind']=='attack']
+        self.assertEqual(launches, ['wei'])
+        if resumed.state.phase=='arrivals':
+            resumed.command('arrivals',{},resumed.revision)
+        self.ai_turn(resumed)
+        wu = [r['departure_turn'] for r in resumed.state.extension['travel']['marches']
+              if r['owner']=='wu' and r['kind']=='attack']
+        self.assertEqual(wu, [2])
+
+    def test_combined_attack_counts_departure_slots_per_turn(self):
+        game = self.new(budget=1)
+        ai = StrategicAI(game,game.state)
+        target, orders = ai.objective('wei')
+        self.assertEqual(target, 'xiangyang')
+        self.assertEqual({r['departure_turn'] for r in orders}, {1,2})
+        self.assertEqual({r['arrival_turn'] for r in orders}, {3})
+
+        data = deepcopy(game.catalog.data)
+        route = data['travel_routes'][1]
+        route.update(days=20, distance_km=600, land_km=600)
+        equal = PreLogisticsCampaign(catalog_from_data(data))
+        equal.command('new',dict(faction='shu',seed=2026),0)
+        self.assertEqual(StrategicAI(equal,equal.state).objective('wei'), ('xiangyang', []),
+                         'Identical routes would use two slots on the same turn')
+
+
+        data['start_month'] = 9
+        data['travel_hazards']['ziwu'].update(**{'from':'nanyang','to':'xiangyang'},
+            dry_loss_percent=0, rain_loss_percent=0)
+        data['travel_routes'][0].update(days=10, distance_km=300, land_km=300, special='ziwu')
+        seasonal = PreLogisticsCampaign(catalog_from_data(data))
+        seasonal.command('new',dict(faction='shu',seed=2026),0)
+        seasonal._complete_turn(seasonal.state)
+        seasonal._complete_turn(seasonal.state)
+        ai = StrategicAI(seasonal,seasonal.state)
+        target = seasonal.state.cities['xiangyang']
+        members = [ai.attack_option(seasonal.state.cities[key],target) for key in ('nanyang','yingchuan')]
+        orders = ai.schedule(members)
+        self.assertEqual([(o['source'],o['departure_turn'],o['arrival_turn']) for o in orders],
+                         [('nanyang',3,7),('yingchuan',5,7)])
 
     def test_impossible_attacks_and_zero_budget_do_not_create_an_army(self):
         for options in (dict(defenders=13,troops=999),dict(budget=0)):
