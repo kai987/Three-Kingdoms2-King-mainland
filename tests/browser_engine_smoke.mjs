@@ -200,9 +200,13 @@ json.dumps({'maps':len(_battle_library()[0]),'cities':len(_battle_library()[1]),
  assert.equal(request('/api/save'),allocated,'raw save import/export is byte-identical');
 
  const startTurn=view.game.turn;
+ const unitsPerBattle=2*view.catalog.rules.battle_officers_per_side;
  view=command(view,'end_turn');
  let aiCalls=0,battleSettlements=0;
- for(let step=0;step<48&&!(view.game.phase==='city'&&view.game.turn>startTurn);step++){
+ // One arrival can require a placement per unit, withdrawal and settlement.
+ // Budget for simultaneous assaults across the map while still checking one turn.
+ const maxSteps=4+2*Object.keys(view.game.cities).length*(unitsPerBattle+3);
+ for(let step=0;step<maxSteps&&!(view.game.phase==='city'&&view.game.turn>startTurn);step++){
   switch(view.game.phase){
    case 'ai':view=command(view,'ai',{turn:view.game.turn});aiCalls++;break;
    case 'arrivals':view=command(view,'arrivals');break;
