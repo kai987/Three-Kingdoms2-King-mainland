@@ -824,7 +824,8 @@ test('observer speed changes cadence without resuming a pause and city counts fo
  const headers=ledger.getByRole('columnheader');
  await expect(headers).toHaveText(['勢力','都市','本據','同盟','現役','兵士','預備兵','金','糧'],{useInnerText:true});
  const han=ledger.locator('tr[data-faction-resources="han"]');
- await expect(han.locator('[data-faction-allies]')).toHaveText('—');
+ await expect(han.locator('[data-faction-allies]')).toHaveText('丁原、董卓、公孫瓚、劉焉、馬騰、士燮、孫堅');
+ await expect(ledger.locator('[data-faction-allies="yellow_turban"]')).toHaveText('—');
  await expect(han.locator('[data-faction-officers]')).toHaveText('49');
  await expect(han.locator('th + td')).toHaveAttribute('data-faction-cities','han');
  await expect(han.locator('[data-faction-troops]')).toHaveText(/^124,?000$/);
@@ -3407,11 +3408,11 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?106:updates.length);
+ expect(result).toHaveLength(fullInventory?107:updates.length);
  if(fullInventory){
   const scenes=['city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',
-   'historical-runan-cao-expedition','historical-runan-liu-biao-refuge'];
+   'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
   expect(result.map(([path])=>path)).toEqual(expect.arrayContaining(scenes.map(name=>'assets/event-scenes/'+name+'.webp')));
  }
  for(const [path,width,height]of result)expect(width>height&&height>0,path).toBe(true);
