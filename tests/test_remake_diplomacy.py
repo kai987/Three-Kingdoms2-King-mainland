@@ -544,10 +544,6 @@ class ObserverDiplomacyTests(unittest.TestCase):
         self.assertGreater(surviving['supply']['remaining'], 0)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class CurrentDiplomacyTests(unittest.TestCase):
     def start(self):
         game = Campaign(diplomacy_catalog())
@@ -789,3 +785,7 @@ class CurrentDiplomacyTests(unittest.TestCase):
         self.assertEqual(command_books.remaining(game.state, 'wei'), 30)
         game._complete_turn(game.state)
         self.assertTrue(command_books.can_depart(game.state, 'nanyang'))
+
+
+if __name__ == '__main__':
+    unittest.main()
