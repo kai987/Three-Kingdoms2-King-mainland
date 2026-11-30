@@ -206,14 +206,14 @@ def preview_transfer(game, state, source, target, ids, mode, revision):
         if not quote:
             return None
         return dict(quote, segments=_quote_segments(data, quote['routes']),
-                    logistics=logistics_cost(game,state,ids,quote))
+                    logistics=logistics_cost(game,state,ids,quote,ordinary=True))
 
     return dict(source=source, target=target, revision=revision, route_mode=mode,
                 primary=with_geometry(primary), detour=with_geometry(alternative))
 
 
-def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None):
-    from . import logistics_rules as rules, logistics, march_supply
+def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None, ordinary=False, attack=False, node_meals=None):
+    from . import army_ration_budget, battle_supply, logistics_rules as rules, logistics, march_supply, node_refill, staging_supply
 
     parts = rules.plan(quote, march_supply.travel_rules(game))
     weighted = rules.version(state)==rules.CURRENT
@@ -224,7 +224,16 @@ def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None):
     basic = march_supply.cost(units,0,quote['days'])
     stops = []
     progress = last = nutrition = 0
-    owner = state.cities[quote['path'][0]].owner
+    source = quote['path'][0]
+    owner = state.cities[source].owner
+    if node_meals is None and ordinary and len(quote['routes']) > 1 and node_refill.supported(state):
+        node_meals = node_refill.Protection(game, state)
+
+    def available(key):
+        city = state.cities[key]
+        return (node_meals.allowance(city).free if node_meals is not None and key != source and city.owner == owner
+                else staging_supply.available(state, city))
+
     for index,leg in enumerate(quote['routes']):
         progress += leg['days']
         reaching = state.cities[leg['to']]
@@ -236,7 +245,7 @@ def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None):
         needed = max(0,rules.ceil_div(charge-nutrition,divisor))
         if last:
             city=quote['path'][last_index]
-            stock=state.cities[city].grain
+            stock=available(city) if node_meals is not None else state.cities[city].grain
             days=winter_travel.forecast(game,state,quote,position=last*winter_travel.QUANTA,
                                        stop=progress*winter_travel.QUANTA)[0] if dynamic else progress-last
             stops.append(dict(city=city,next=reaching.id,days=days,stock=stock,
@@ -251,13 +260,51 @@ def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None):
                 delivered_grain=estimated_cargo,refills=stops,time_ticks=rules.time_by_mode(parts),
                 ticks_per_day=rules.DAY_TICKS,percent=dict(rules.MARCH_SUPPLY_PERCENT) if weighted else {},
                 hazards=[leg['hazard'] for leg in quote['routes'] if leg.get('hazard')])
+    if ordinary and army_ration_budget.supported(state):
+        segments = army_ration_budget.plan(game, state, quote, owner, units, divisor, available)
+        if segments:
+            initial = (battle_supply.departure_quote(state, ids, quote, game=game)['march_grain']
+                       if attack else segments[0][3])
+            refills = []
+            for key, _, budget, load, paid in segments[1:]:
+                refills.append(dict(city=key, next=budget.city, days=budget.days, stock=available(key),
+                                    required=load, shortfall=load-paid,
+                                    conditional=any(stop['shortfall'] for stop in refills)))
+            total = initial + sum(stop['required'] for stop in refills)
+            result.update(initial_grain=initial, total_grain=total, extra_grain=total-basic, refills=refills)
+    if node_meals is not None:
+        for stop in result['refills']:
+            stop['protected'] = True
     if dynamic:
         result['weather']=winter_travel.preview(game,state,quote,units=units,cargo=cargo,back=back)
     return result
 
 
+def _return_grain(game, state, ids, back, owner, purpose):
+    """Current-state return reference for the original army, with an empty bag."""
+    from . import army_ration_budget, logistics_rules, march_supply, staging_supply
+
+    if back is None:
+        return None
+    if purpose not in ('attack', 'transfer') or not army_ration_budget.supported(state):
+        return logistics_cost(game, state, ids, back)['total_grain']
+    if state.cities[back['path'][0]].owner != owner:
+        return None
+
+    def available(key):
+        city = state.cities[key]
+        return staging_supply.available(state, city) if city.owner == owner else 0
+
+    units = march_supply.ration_units(state, ids)
+    divisor = march_supply.denominator() * logistics_rules.RATION_SCALE
+    segments = army_ration_budget.plan(game, state, back, owner, units, divisor, available)
+    if not segments or any(load > paid for _, _, _, load, paid in segments):
+        return None
+    return sum(load for _, _, _, load, _ in segments)
+
+
 def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,revision):
-    from . import historical_campaigns, logistics, transport_capacity
+    from . import historical_campaigns, logistics, node_refill, transport_capacity
     from .transfer_supply import MINIMUM_GRAIN
 
     owner = state.cities[source].owner
@@ -278,7 +325,9 @@ def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,r
     minimum = find(MINIMUM_GRAIN)
     primary = fastest if mode=='fastest' else minimum if mode==MINIMUM_GRAIN else find(mode)
     back = engine._travel_path(state,target,source,owner,'fastest')
-    expected_return = None if back is None else logistics_cost(game,state,ids,back)['total_grain']
+    expected_return = _return_grain(game, state, ids, back, owner, purpose)
+    node_meals = (node_refill.Protection(game, state) if purpose != 'convoy' and node_refill.supported(state)
+                  and any(q and len(q['routes']) > 1 for q in (primary, fastest, minimum)) else None)
     data = game.catalog.data
     capacity=purpose=='convoy' and transport_capacity.enabled(state)
     if capacity:
@@ -289,7 +338,8 @@ def preview_logistics(game,state,source,target,ids,mode,purpose,cargo,reserves,r
         if quote is None:
             return None
         result=dict(quote,segments=_quote_segments(data,quote['routes']),
-                    logistics=dict(logistics_cost(game,state,ids,quote,cargo=cargo,reserves=reserves,back=back),
+                    logistics=dict(logistics_cost(game,state,ids,quote,cargo=cargo,reserves=reserves,back=back,
+                                                  ordinary=purpose!='convoy',attack=purpose=='attack',node_meals=node_meals),
                                    return_grain=expected_return))
         if capacity:
             result['capacity']=logistics.capacity_quote(game,state,state.cities[source],state.cities[target],

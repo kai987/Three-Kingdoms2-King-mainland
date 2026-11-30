@@ -313,7 +313,7 @@ class PublishedMeasurements(Measurements):
         token=(ident,tick,len(book['refills']),book['lost'])
         if book['route_days']>=journey['quote']['days'] and not book['waiting']:
             return token
-        need=army_relief.requirement(game,state,army,published=True)
+        need=army_relief.requirement(game,state,army,published=True,candidate=False)
         if need.required:
             deadline=max(tick,need.deadline+1)
             entry=self.open.get(ident)

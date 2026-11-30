@@ -52,6 +52,15 @@
         "save"
       ]
     },
+    "tests/test_remake_army_ration_budget.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_audio_assets.py": {
       "tier": "global",
       "groups": [
@@ -843,6 +852,20 @@
       "tier": "related",
       "groups": [
         "logistics"
+      ]
+    },
+    "tests/test_remake_node_refill.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_node_refill_affordability.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
       ]
     },
     "tests/test_remake_northern_route_pairs.py": {

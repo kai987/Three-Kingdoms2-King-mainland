@@ -347,7 +347,7 @@ class TravelCampaign:
                     remaining=max(0, self.catalog.rules.battle_officers_per_side - committed))
 
     def _queue_march(self, state, source, target, ids, kind, mode='fastest', *, battle_grain=None,
-                     supply_detour=False, staging_budgets=None):
+                     supply_detour=False, staging_budgets=None, march_stock=None):
         if kind == 'attack' and southern_mission.blocks_settlement(state, source.owner, target.id):
             raise GameError('呂宋正在進行宣化南行劇情，請從呂宋的築城計畫派遣船隊。')
         if kind == 'attack' and historical_campaigns.allied(state, source.owner, target.owner):
@@ -376,15 +376,20 @@ class TravelCampaign:
             quote = detour(self, state, source.id, target.id, ids, mode, quote)
             if not quote:
                 raise GameError('目前沒有可補給的迂迴路線。')
+        from . import army_ration_budget, staging_supply
         from .march_supply import create, estimate
+
+        experimental = army_ration_budget.supported(state)
+        available = (staging_supply.available(state, source) if staging_budgets is not None or experimental
+                     else source.grain)
         if kind == 'attack':
             from .battle_supply import departure_quote
-            grain = departure_quote(state, ids, quote, game=self, battle_grain=battle_grain)['total_grain']
+            grain = departure_quote(state, ids, quote, game=self, battle_grain=battle_grain,
+                                    stock=(available if march_stock is None else min(available, march_stock))
+                                    if experimental else None)['total_grain']
         else:
-            grain = estimate(state, ids, quote, game=self)
-        from . import staging_supply
-        if (staging_supply.available(state, source) if staging_budgets is not None
-                else source.grain) < grain:
+            grain = estimate(state, ids, quote, game=self, ordinary=True, stock=available)
+        if available < grain:
             raise GameError('行军粮食不足。')
         stops = []
         if staging_budgets is not None:
