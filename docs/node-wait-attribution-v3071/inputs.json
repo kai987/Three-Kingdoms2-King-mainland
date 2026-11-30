@@ -1,0 +1,461 @@
+{
+  "analyst_identity": "V3.0.7.1 tool commits recorded separately in the final archive",
+  "original_archive": {
+    "commit": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+    "members": {
+      "raw/advancement.jsonl": {
+        "bytes": 94516,
+        "sha256": "b983b14b9e0c8f434b86172c7905ad89619c44c0b1e6cd3a4a122f553e91c844"
+      },
+      "raw/evaluate.py.offline.diff.gz": {
+        "bytes": 938,
+        "sha256": "ddd227c3e3a9bb90a98f280105bb679271d04abd54528c1e392bafbf8173e512"
+      },
+      "raw/execution-freeze.json": {
+        "bytes": 4944,
+        "sha256": "d5348702f9a511966597ff6e224985d61c3661c0a34895b7066ad6fc84a73da3"
+      },
+      "raw/local/N2/B/actual-meals.jsonl.gz": {
+        "bytes": 104683,
+        "sha256": "7ec779f24d5f522bc306333a7445de56ca5166127d2a3c7bfa6adea9cd8dc1a5"
+      },
+      "raw/local/N2/B/events.jsonl.gz": {
+        "bytes": 500190,
+        "sha256": "7fb33c07d0248910322cae9afeaca16e3f2836547d5e607e3153f3efce4a9c57"
+      },
+      "raw/local/N2/B/opening-assets.json": {
+        "bytes": 88197,
+        "sha256": "94daf75bea0b996ce27e000d14fb5773342eb6c02a0763af2c287fb778616346"
+      },
+      "raw/local/N2/B/opening.save.json.gz": {
+        "bytes": 125255,
+        "sha256": "e47ebf64cfbac5eb48fb452a893748b7392dbf8399729823f8b4bc9f392f6e95"
+      },
+      "raw/local/N2/B/receipt.json": {
+        "bytes": 2940,
+        "sha256": "94b47c6e681b7ac5adb277780d0d113b0bd08b9750d27e1455eafd458625357f"
+      },
+      "raw/local/N2/B/terminal-assets.json": {
+        "bytes": 107579,
+        "sha256": "25b1cfb1175ddf8f472bce8c3ec056e4a1dbdcffbc49785a1f20eaaf5a0df020"
+      },
+      "raw/local/N2/B/terminal.save.json.gz": {
+        "bytes": 163472,
+        "sha256": "05e1992d08a27ca36ac37fc3308b5ca6cfc03d5977ff1683fc92a113333d3433"
+      },
+      "raw/local/N2/D/actual-meals.jsonl.gz": {
+        "bytes": 99087,
+        "sha256": "2fe46edb1168eb211abadbca1288fef2ab78bd6c3b993686c4dbf73da2993657"
+      },
+      "raw/local/N2/D/events.jsonl.gz": {
+        "bytes": 474784,
+        "sha256": "e7bab4889a354bd15e08fdaff43324b4738660f799e95ba95eeed5a349fecc39"
+      },
+      "raw/local/N2/D/opening-assets.json": {
+        "bytes": 88197,
+        "sha256": "c211f2ef409d0a47d457bc9a4971ad76a08e660251005dc9dcd64504cb761994"
+      },
+      "raw/local/N2/D/opening.save.json.gz": {
+        "bytes": 125281,
+        "sha256": "a36cf62b13733e96429413ea125f04909088f1c960efe5ffa56b0236a0fb2504"
+      },
+      "raw/local/N2/D/receipt.json": {
+        "bytes": 2943,
+        "sha256": "79d8de65fd411eb6ba61d18a1dbbfc4c6720f91564c8fc6aafff26c3c50940a4"
+      },
+      "raw/local/N2/D/terminal-assets.json": {
+        "bytes": 104202,
+        "sha256": "b223708d38664d06d401fdbf3399e42630d72186fe2b3fc08d7824a591d22ee3"
+      },
+      "raw/local/N2/D/terminal.save.json.gz": {
+        "bytes": 158369,
+        "sha256": "3b0470b9ac5d9721868fc02f96f616156c9c1349b64210dbbcfcb68ddd2e1cd0"
+      },
+      "raw/local/N2/P/actual-meals.jsonl.gz": {
+        "bytes": 103234,
+        "sha256": "eecb9435e68fce614b1b6add562a742c3eb06d177a0ded42dc3f1ce532460b97"
+      },
+      "raw/local/N2/P/events.jsonl.gz": {
+        "bytes": 480246,
+        "sha256": "533f8500271a22a462a2adb1750bf366ed4a24c9ae47a26901c90ad7f10e4c11"
+      },
+      "raw/local/N2/P/opening-assets.json": {
+        "bytes": 88197,
+        "sha256": "e7a7034523e17437df21b29bb642adc53de4023590438335aa02b476fdef1a79"
+      },
+      "raw/local/N2/P/opening.save.json.gz": {
+        "bytes": 125271,
+        "sha256": "21f961d02ee32880854d9e4414da38afb64de540db5ef7fe44b466dac8df1484"
+      },
+      "raw/local/N2/P/receipt.json": {
+        "bytes": 2942,
+        "sha256": "457991da2c6141e68ca5655cfa8e2fd66c53d19ac449095aa9c97ff831b5e1aa"
+      },
+      "raw/local/N2/P/terminal-assets.json": {
+        "bytes": 105566,
+        "sha256": "d50008c1b5c493cd14f613b1599f59dfbd93b588b6e54995993bfbd39a72f2ac"
+      },
+      "raw/local/N2/P/terminal.save.json.gz": {
+        "bytes": 160902,
+        "sha256": "4c5b7160b51b08e28d4d452cb3d1e2111d549336d65921b9650562cd6f082f12"
+      },
+      "raw/local/N3/B/actual-meals.jsonl.gz": {
+        "bytes": 102407,
+        "sha256": "59fd49dc2caf705ef4e38084192f7123c9ebd4c082c40add6769b0d7e94e7489"
+      },
+      "raw/local/N3/B/events.jsonl.gz": {
+        "bytes": 502382,
+        "sha256": "128c19d8b42cac9a3728ecc9b6c9800ce14307d87728621042740e971f304266"
+      },
+      "raw/local/N3/B/opening-assets.json": {
+        "bytes": 106685,
+        "sha256": "50eedf8e02a671dbf4c307b49b84aa3b31975c0a1c36362ecf125eccac709451"
+      },
+      "raw/local/N3/B/opening.save.json.gz": {
+        "bytes": 167473,
+        "sha256": "85bfbd37ec25a85a979a5f024103c151f6be42dc5f10e4a3be81bd43169439cf"
+      },
+      "raw/local/N3/B/receipt.json": {
+        "bytes": 2940,
+        "sha256": "29178c55682abd36085e82e4a792f8bf1d6e21dd387e59394ec9e648986bdf17"
+      },
+      "raw/local/N3/B/terminal-assets.json": {
+        "bytes": 91979,
+        "sha256": "7fcd30eec63af2540d67e4639032a07ab68ab83e3d79d4b18ebd687a6c8824fb"
+      },
+      "raw/local/N3/B/terminal.save.json.gz": {
+        "bytes": 139602,
+        "sha256": "99cb26657ca5e6ed313281945fb217687a0c15dd9de245bfa59768b1e45d94da"
+      },
+      "raw/local/N3/D/actual-meals.jsonl.gz": {
+        "bytes": 95522,
+        "sha256": "4c6f4188e43757795f2f6da7671a2df0111a9ff3511d475fc0e84fd78a2cb876"
+      },
+      "raw/local/N3/D/events.jsonl.gz": {
+        "bytes": 495776,
+        "sha256": "5acff33a73a9c9faa98f2f8381120fe5d777cd3df04c99bd590fd50d60195b86"
+      },
+      "raw/local/N3/D/opening-assets.json": {
+        "bytes": 106685,
+        "sha256": "933b041c7089d638315fb96850ebe4b154652860623a65e0508332c13883eb4b"
+      },
+      "raw/local/N3/D/opening.save.json.gz": {
+        "bytes": 167501,
+        "sha256": "2420558a551135f173f772529a03c018b2141bf24a96c8b2b4515227d1288f7f"
+      },
+      "raw/local/N3/D/receipt.json": {
+        "bytes": 2943,
+        "sha256": "db4c867bdaeb28971e7580a52ae7322b19b544727e4a1f8047db6aaf7d269fc9"
+      },
+      "raw/local/N3/D/terminal-assets.json": {
+        "bytes": 89104,
+        "sha256": "dbb9df38a583ac18c0b9d4ed4ee174ba5840475e99d8548584bb8030da00920c"
+      },
+      "raw/local/N3/D/terminal.save.json.gz": {
+        "bytes": 135772,
+        "sha256": "02a84ca427ec49b41cf3f2a4420dd9c2713815aca4b00b791ea574c65365a78d"
+      },
+      "raw/local/N3/P/actual-meals.jsonl.gz": {
+        "bytes": 104167,
+        "sha256": "58f27467cfb913e10ffe6b534626b6f0bab9071124a875c4349ff692993023d5"
+      },
+      "raw/local/N3/P/events.jsonl.gz": {
+        "bytes": 503963,
+        "sha256": "4b1c4ab6c197ab55c8c81e2967811182d0768b6cfbd689a54259475387e82834"
+      },
+      "raw/local/N3/P/opening-assets.json": {
+        "bytes": 106685,
+        "sha256": "a4dfa992c65871b8f19733335d86258f030e2b2315afea67794e8d5330536f70"
+      },
+      "raw/local/N3/P/opening.save.json.gz": {
+        "bytes": 167491,
+        "sha256": "068884791bf4f0666e63ab805d2f3d512d540216636ee63d073eb77ae1873756"
+      },
+      "raw/local/N3/P/receipt.json": {
+        "bytes": 2941,
+        "sha256": "2a42b74c60d507a81fae33e6fef95fb3c4779a2d1c1b1577d5f6deb128c9ca20"
+      },
+      "raw/local/N3/P/terminal-assets.json": {
+        "bytes": 87815,
+        "sha256": "c56cb42c529c963e0a991ed4c8e7d6afa2f5e37d685e12f45734d051e8210b4d"
+      },
+      "raw/local/N3/P/terminal.save.json.gz": {
+        "bytes": 136713,
+        "sha256": "598ae614a4a0e81aab4ed22187fa4195d26e75f5641751290ddd4f6ee8595c10"
+      },
+      "raw/mechanism/python-06.jsonl": {
+        "bytes": 66628,
+        "sha256": "8c3d77aeb987cdace72d8f0e4bc0660e7c50512c9c96a824cce23b2a79616f94"
+      },
+      "raw/mechanism/python-06.log": {
+        "bytes": 1500,
+        "sha256": "7e60ee603ba56a3805e0fd61bf1ee04972fe5275ab672446c6ebd41d5a8d2758"
+      },
+      "raw/mechanism/rust-02.jsonl": {
+        "bytes": 66628,
+        "sha256": "0cd1405d2d44098606cdf5a7ce90c01eca55b223d3ebcae39431f8a0174013ab"
+      },
+      "raw/mechanism/rust-02.log": {
+        "bytes": 1500,
+        "sha256": "c017a3dd881545e77efec11ce1ae41cc275affd607bb7ed7aba4166e6d5d1b1d"
+      },
+      "raw/performance/N2/D.json": {
+        "bytes": 5513,
+        "sha256": "1011b1b02717078a6ef4ca3eef61415ea29db3798971877fab3cb6e7fcf89ce2"
+      },
+      "raw/performance/N2/P.json": {
+        "bytes": 4405,
+        "sha256": "81c87ef02fd34641cd15adb50eb483254a353b97ae533f0bd4980b61b2fd3619"
+      },
+      "raw/performance/N3/D.json": {
+        "bytes": 5482,
+        "sha256": "f426a76b80e1846b513bfcfcc50f01cb97fb5bd2c46c450704e575a20e0275ee"
+      },
+      "raw/performance/N3/P.json": {
+        "bytes": 4378,
+        "sha256": "a149fb1ff212755d18da0fc00b8a036bfc72f9e285bfa09af7a98af82c8dfdac"
+      },
+      "raw/v307_observation_format.py.offline.diff.gz": {
+        "bytes": 447,
+        "sha256": "4ba2149f00113e8f2811c10a5a521fc899124e14f9957d4274e2e52a1caa0525"
+      },
+      "summary/checks/local-gates.json": {
+        "bytes": 53789,
+        "sha256": "24dc3dcbdbb6793587fb41b42e82e9619ace12f157b604b6940801ccb52b14f0"
+      },
+      "summary/checks/soldier-and-credit-accounts.json": {
+        "bytes": 6667,
+        "sha256": "8f46de134c7b6112352e29db248e27866121556cc7de952e4cb0255e37e47d3c"
+      },
+      "summary/checks/source-identities.json": {
+        "bytes": 1874,
+        "sha256": "bb25ccc0f20fb528a59a65ed8c902ece41a118bd9297264ee15cb82082c3b7f1"
+      },
+      "summary/checks/stage-status.json": {
+        "bytes": 2779,
+        "sha256": "8096f2d2f25d22ae99b5a705326c6f9e10b93b87335784367721068d3aee9cc4"
+      },
+      "summary/data/actual-window-request-traces.json.gz": {
+        "bytes": 6451,
+        "sha256": "628fe86fa7c337acbf0576eb2adbecffd2bd5977e581162efd780d91cdda7aa1"
+      },
+      "summary/data/city-consumption.csv": {
+        "bytes": 26510,
+        "sha256": "2fb52ac252dd31f3f92960532c039ca3fa812e3ac94d66d54ee69766ca602073"
+      },
+      "summary/data/matched-original-tasks.csv": {
+        "bytes": 10614,
+        "sha256": "4a00d5c2be8e36023a5c17830ff454bb7cafb50def04b42064cfc053f49ac8bd"
+      },
+      "summary/data/new-decisions.csv": {
+        "bytes": 4915,
+        "sha256": "287e8d3854f329cc4bf4649a1ea6465f0b4a24405c7a3365472f4761ab6acb12"
+      },
+      "summary/data/window-totals.csv": {
+        "bytes": 1371,
+        "sha256": "9b33ee1ccf9d3ff97871e055dcfa446b62aaeeebc345b81fac383d7f02b104fb"
+      },
+      "summary/docs/effects.md": {
+        "bytes": 4498,
+        "sha256": "8242335383ac31bea9a8ef1832eea6f3c9048e3082a40d7f21e297e4a4cc5382"
+      },
+      "summary/sources/check_accounts.py": {
+        "bytes": 3738,
+        "sha256": "33e452ed92ec14741b68fd3d471b5c982ef89176d8f95ca2e252e3e7163c7fc3"
+      },
+      "summary/sources/check_mechanism.py": {
+        "bytes": 4627,
+        "sha256": "3f14812bcd845030867768f289afb7a730e578a68e325ec6863392628b84c2b7"
+      },
+      "summary/sources/evaluate.py": {
+        "bytes": 16024,
+        "sha256": "808b24175d087bb8e2cb7d80126005f67fd6c4f3736a0c39d91e491cb60c460e"
+      },
+      "summary/sources/execution-freeze/evaluate.py": {
+        "bytes": 15787,
+        "sha256": "278074cb4071b78facd41527d14d9d8d9301b4f68fcb75050603a3a6bd86202f"
+      },
+      "summary/sources/execution-freeze/protocol.json": {
+        "bytes": 6147,
+        "sha256": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17"
+      },
+      "summary/sources/execution-v307_observation_format.py": {
+        "bytes": 5893,
+        "sha256": "13c64ae3bf8ba87c20ba4ec0bbb9c2e29206c825902ae17f529b0dd7c6ba5992"
+      },
+      "summary/sources/execution-v307_run.py": {
+        "bytes": 18669,
+        "sha256": "51097d044e12c98a831c4b06c42273138b8267ccb9cdc13fd0dff5428b9972f1"
+      },
+      "summary/sources/frozen/evaluate.py": {
+        "bytes": 15565,
+        "sha256": "c797b29e05f94e995c81e5bf8d3daf17ce11abcb9c90f0a8f453d4b3ea718252"
+      },
+      "summary/sources/protocol.json": {
+        "bytes": 6147,
+        "sha256": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17"
+      },
+      "summary/sources/v307_observation_format.py": {
+        "bytes": 5901,
+        "sha256": "ed8b6bb9ce4bcfe0275dfcdc3608256668521d8026a479c3745cbf0ec880b76e"
+      }
+    },
+    "root": "validation/v307"
+  },
+  "original_execution_engine": {
+    "backend": "rust",
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "hash_seed": "0",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985",
+    "python": "3.13.16",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098"
+  },
+  "production_and_recording": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "members": {
+      "game/data/campaigns/208-10.json": {
+        "bytes": 6415768,
+        "sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c"
+      },
+      "source/remake/army_ration_budget.py": {
+        "bytes": 6875,
+        "sha256": "661e63a5be7e207881ab6f9c7ff954d0ad0cdcf365546810731be7b101007917"
+      },
+      "source/remake/army_relief.py": {
+        "bytes": 44629,
+        "sha256": "3c2c65e9942ee8f91046a0b69027fb7b83cf0c097c1a61a1007784700bf4051b"
+      },
+      "source/remake/command_books.py": {
+        "bytes": 11229,
+        "sha256": "777769ac83fab0285ca05ec3ebe89195a2127f6d10a46f73b341d247dddfc298"
+      },
+      "source/remake/domestic.py": {
+        "bytes": 60225,
+        "sha256": "df05d17d2ad1d146601e02dcdeb1a294b30762fe5805c1095cceab3662f69d1e"
+      },
+      "source/remake/faction_economy.py": {
+        "bytes": 21947,
+        "sha256": "7604542b5d41bf9e05bc5483da229fbfdb48bf0ebad6d69fae673d8201139259"
+      },
+      "source/remake/logistics.py": {
+        "bytes": 151124,
+        "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db"
+      },
+      "source/remake/logistics_rules.py": {
+        "bytes": 7381,
+        "sha256": "225a7dd731ee5e62b580a092c5fea32786ba7ea98e62154fae049a9a42a2838a"
+      },
+      "source/remake/march_supply.py": {
+        "bytes": 48712,
+        "sha256": "6c0011170b281f162b16a3cfb262e688027ee7b6a4493aa15d831133c56ae37d"
+      },
+      "source/remake/node_wait.py": {
+        "bytes": 21052,
+        "sha256": "7fe1707097251a072de700b629fa5383e2797dd8fd8f72841eb6fea942c20683"
+      },
+      "source/remake/observer.py": {
+        "bytes": 474,
+        "sha256": "2bd0875e93543bca3409235bef3bcc4d8b583d8de3215c9b5c5ae66d432fdd88"
+      },
+      "source/remake/route_observation.py": {
+        "bytes": 2871,
+        "sha256": "6e184893bdae55721f9fde6ef28432dfae1eb38b3fbf9bae6d22085c9dd5babe"
+      },
+      "source/remake/staging_supply.py": {
+        "bytes": 13412,
+        "sha256": "f651479556ca41ecf5b57685d1011ba2b5db1d21553dfc350caf154c4434219b"
+      },
+      "source/remake/strategic_ai.py": {
+        "bytes": 69554,
+        "sha256": "f19e757ad933c6a0e57426c95ac35307da10392111c9aab3303677091602537e"
+      },
+      "source/remake/travel.py": {
+        "bytes": 82961,
+        "sha256": "41a098f95fc3e279801b23cca377342ac1cfac1753326cce42872ac540d55292"
+      },
+      "source/remake/winter_weather.py": {
+        "bytes": 23681,
+        "sha256": "56e59372c92b458c3bd477789e30194461a8b4568004f50971e42b65051b60dd"
+      },
+      "tests/node_wait_fixture.py": {
+        "bytes": 8157,
+        "sha256": "45e0b6e289cfed1ef780764971d940ecce8092bf75700767b09144cfd8f4df52"
+      },
+      "tests/test_remake_node_wait.py": {
+        "bytes": 18723,
+        "sha256": "4a506fc7e61902f411e822f2ca58afeaae40ee03c809e8848a5b2600bfeecf2b"
+      },
+      "tools/economy-balance/v3056_observation.py": {
+        "bytes": 3649,
+        "sha256": "09b12c301724efa0a163d8106bb1a4a791ecf0f5e060529822eec6efcd947104"
+      },
+      "tools/economy-balance/v305_observe.py": {
+        "bytes": 20313,
+        "sha256": "69d8ead963f6634c9e0566319636f6a432db15f0cda11b9ba98d3b87e9963137"
+      },
+      "tools/economy-balance/v307_observation_format.py": {
+        "bytes": 5893,
+        "sha256": "13c64ae3bf8ba87c20ba4ec0bbb9c2e29206c825902ae17f529b0dd7c6ba5992"
+      },
+      "tools/economy-balance/v307_run.py": {
+        "bytes": 18669,
+        "sha256": "51097d044e12c98a831c4b06c42273138b8267ccb9cdc13fd0dff5428b9972f1"
+      }
+    },
+    "root": ""
+  },
+  "schema": "tk2-v3071-immutable-input-index-v1",
+  "upstream_v3062": {
+    "commit": "aa923a0079f868a727b3d679e2ba5380ab63d753",
+    "members": {
+      "raw/N2/boundary-64-assets.json": {
+        "bytes": 40078,
+        "sha256": "de6200f931d747b8d312485c4889218cfeb374fef44f15cceb17ed41a2268790"
+      },
+      "raw/N2/boundary-64-observer.json": {
+        "bytes": 6517,
+        "sha256": "82fa3aa97afcb92398d6534034a2f04b3c6fea8c7408e1083388d83a8f3c3eb3"
+      },
+      "raw/N2/boundary-64.save.json.gz": {
+        "bytes": 125259,
+        "sha256": "38112104ec6dea787dc809c5e3abb35e5c443a7cb8d683ebb974c83702274c62"
+      },
+      "raw/N3/boundary-64-assets.json": {
+        "bytes": 58550,
+        "sha256": "4cd24f127d80e6fd7863de784b159e589d0b2cb9e04eb6e769574e991e036314"
+      },
+      "raw/N3/boundary-64-observer.json": {
+        "bytes": 6517,
+        "sha256": "e9365cb68b346e4806d7b8daca923a244745edac9c8cccab8ed854dafca9cbe4"
+      },
+      "raw/N3/boundary-64.save.json.gz": {
+        "bytes": 167477,
+        "sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6"
+      },
+      "summary/checks/effects.json": {
+        "bytes": 78251,
+        "sha256": "312d5e5aea168853026a0530dcaf898aa5bc73d1fbe762c5e928523afc851a37"
+      },
+      "summary/checks/protocol.json": {
+        "bytes": 13226,
+        "sha256": "07478fe2ea8b32528d230e90c3132d3709d8d2fbd965693515f68100894593db"
+      },
+      "summary/checks/stage-status.json": {
+        "bytes": 2405,
+        "sha256": "f6399c7b7d68b013354c028b141bf698bdbaa69f3b0cacb945af87fb2ebe65fa"
+      },
+      "summary/sources/evaluate_v3062.py": {
+        "bytes": 51263,
+        "sha256": "7dd277cf15292613a58a444244722c36d44040da2a46fed4ec3fd8ee00f0232e"
+      },
+      "summary/sources/v3062_run.py": {
+        "bytes": 23715,
+        "sha256": "63969be85f445cc9a231b06719ba1484d81f5ca98e03f2e2e0d62e25412ec086"
+      }
+    },
+    "root": "validation/v3062"
+  }
+}
