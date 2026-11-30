@@ -1,6 +1,6 @@
 """Atomic scenario switching. Failed new/load requests retain the current game."""
 from threading import RLock
-from . import city_development, domestic, economy_rules, grain_units, payroll, southern_mission
+from . import city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
 from .map_presentation import city_names,presentation,faction_colors
 from .city_economy import (frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
@@ -37,17 +37,9 @@ def faction_resources(catalog, state=None):
             for field in ('gold', 'grain', 'reserves'):
                 total[field] += getattr(city, field)
 
-        # Officers keep their troops while marching. Deployed troops are
-        # tracked in battle units until the survivors are written back.
-        deployed = {}
-        if state.battle is not None:
-            deployed = {unit['id']: unit['troops'] for side in ('attackers', 'defenders')
-                        for unit in state.battle[side]}
-        for ident, officer in state.officers.items():
-            if officer.alive and officer.faction_id in totals:
-                totals[officer.faction_id]['troops'] += deployed.get(ident, officer.troops)
-        if southern_mission.OWNER in totals:
-            totals[southern_mission.OWNER]['troops'] += southern_mission.in_transit_troops(state)
+        for owner, troops in military_budget.faction_active_troops(state).items():
+            if owner in totals:
+                totals[owner]['troops'] = troops
     else:
         data = catalog.data
         stocks, troops = catalog.opening_garrisons

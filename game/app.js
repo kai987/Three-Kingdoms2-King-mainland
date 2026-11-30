@@ -1724,7 +1724,7 @@ function openRegionalMarket(initialCity){
   <p class="small">${t(region(cityMarket.region,0),region(cityMarket.region,1))} · ${t(
    `可查閱市場近三個月購入 ${number(regionalTotals.bought_three)} 糧，出售 ${number(regionalTotals.sold_three)} 糧`,
    `閲覧できる市場の直近3か月の購入 ${number(regionalTotals.bought_three)} 糧、売却 ${number(regionalTotals.sold_three)} 糧`)}</p>
-  <details><summary>${t('可查閱的區域市場','閲覧できる地域市場')}</summary><div class="roster-scroll"><table class="roster-table"><thead>
+  <details><summary>${t('可查閱的區域市場','閲覧できる地域市場')}</summary><div class="roster-scroll"><table class="roster-table regional-market-table"><thead>
   <tr>${[['都市','都市'],['區域','地域'],['勢力','勢力'],['庫存／容量','在庫／容量'],['月供應','月間供給'],['買／賣','買値／売値'],['旬初狀態','旬初の状態']].map(label=>`<th scope="col">${t(...label)}</th>`).join('')}</tr>
   </thead><tbody>${marketRows}</tbody></table></div></details>
   ${interactive?`<form id="regional-market-form"><fieldset><legend>${t('跨城採購預覽','他都市からの調達見積り')}</legend>

@@ -22,6 +22,20 @@ def active_garrison(state, city, absent):
                and state.officers[ident].faction_id == city.owner)
 
 
+def faction_active_troops(state):
+    """The live faction ledger and strategic rankings count the same soldiers."""
+    from . import southern_mission
+
+    deployed = ({unit['id']: unit['troops'] for side in ('attackers', 'defenders')
+                 for unit in state.battle[side]} if state.battle else {})
+    totals = defaultdict(int)
+    for ident, officer in state.officers.items():
+        if officer.alive and officer.faction_id is not None:
+            totals[officer.faction_id] += deployed.get(ident, officer.troops)
+    totals[southern_mission.OWNER] += southern_mission.in_transit_troops(state)
+    return totals
+
+
 def garrison(game, state, city, active, reserves):
     return city_economy.garrison_grain_cost(game.catalog.data,city.id,state.year,state.month,active,reserves)
 
@@ -33,6 +47,21 @@ def fixed_expenses(game,state,city,active):
     wages=payroll.monthly_due(state,city)
     return dict(active=active,residents=civilian,wage_grain=wages['grain'],wage_gold=wages['gold'],
                 garrison=garrison(game,state,city,active,city.reserves))
+
+
+def stocked_for_turns(game, state, cities, turns):
+    """Compare current warehouses with fixed bills at the current calendar position."""
+    absent = city_economy.absent_troops(game, state)
+    start = (state.day - 1) // 10
+    stop = start + turns
+    paydays = stop // 3
+    stock = due = 0
+    for city in cities:
+        stock += city.grain
+        bill = fixed_expenses(game, state, city, active_garrison(state, city, absent))
+        meals = bill['residents'] + bill['garrison']
+        due += meals * stop // 3 - meals * start // 3 + paydays * bill['wage_grain']
+    return stock >= due
 
 
 def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):

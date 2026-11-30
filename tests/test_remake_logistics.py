@@ -473,7 +473,7 @@ class LogisticsTests(unittest.TestCase):
         self.assertEqual(quote['path'], ['nanjun', 'xiangyang'])
 
     def test_escort_leaving_before_first_return_meal_keeps_one_manifest(self):
-        game = self.game()
+        game = self.game(long=True)
         self.dispatch(game)
         self.advance_due(game)
         state = game.state
@@ -510,6 +510,18 @@ class LogisticsTests(unittest.TestCase):
         twin = Campaign(game.catalog)
         twin.load_save(resumed, 0)
         self.assertEqual(twin.export_save(compact=True), resumed)
+        if twin.state.phase == 'arrivals':
+            twin.command('arrivals', {}, twin.revision)
+        home = twin.state.cities['xiangyang']
+        actor = home.roster.officer_ids[0]
+        twin.command('recruit_officer', dict(city=home.id, actor=actor, officer=999), twin.revision)
+        self.assertEqual(twin.state.officers[999].faction_id, 'shu')
+        convoy, = twin.state.extension['logistics']['convoys']
+        self.assertEqual(convoy['officers'], [])
+        self.assertEqual(convoy['journeys'][-1]['supply']['ration_manifests'], supply['ration_manifests'])
+        saved = twin.export_save(compact=True)
+        restored.load_save(saved, restored.revision)
+        self.assertEqual(restored.export_save(compact=True), saved)
 
     def test_target_capture_returns_over_real_time_and_does_not_reserve_enemy_slots(self):
         game = self.game()

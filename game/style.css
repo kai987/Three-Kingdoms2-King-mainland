@@ -1177,6 +1177,12 @@ stroke-dasharray:7 3
 .roster-table{min-width:620px}
 .roster-table th:first-child,.roster-table td:first-child{width:30%}
 .roster-table th:last-child,.roster-table td:last-child{width:8%}
+.regional-market-table{table-layout:auto;width:max-content;min-width:100%}
+.regional-market-table :is(th,td){padding-inline:7px}
+.regional-market-table :is(th,td):first-child{width:1%}
+.regional-market-table :is(th,td):last-child{width:auto}
+.regional-market-table tbody th{position:static}
+.regional-market-table thead th{z-index:1}
 /* Keep all eight live roster values visible in the desktop inspector. */
 #inspector .roster-table{min-width:400px;font-size:14px}
 #inspector .roster-table th,#inspector .roster-table td{padding:6px 4px}

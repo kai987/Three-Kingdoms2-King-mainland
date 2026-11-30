@@ -454,9 +454,16 @@ class ObserverDiplomacyTests(unittest.TestCase):
                       if row['faction'] == 'wu' and row['city'] == 'nanjun'
                       and row['target'] == 'nanyang' and row['action'] == 'attack']
         self.assertEqual(departure['turn'], request['turn'])
-        battles = [row for row in game.state.extension['events']['items']
+        events = game.state.extension['events']['items']
+        battles = [row for row in events
                    if row['kind'] == 'battle_started' and row['city_ids'] == ['nanjun', 'nanyang']]
-        self.assertTrue(any(row['factions'] == ['wu', 'wei'] for row in battles))
+        # Wu can lead the siege or join Shu on the field when both
+        # factions answer the same threat in the same turn.
+        coalitions = [row['details']['coalition'] for row in events
+                      if row['kind'] == 'battle_result' and row['factions'] == ['shu', 'wei']
+                      and row['city_ids'][-1] == 'nanyang' and row['details'].get('coalition')]
+        self.assertTrue(any(row['factions'] == ['wu', 'wei'] for row in battles) or any(
+            {row['captor'], row['ally']} == {'shu', 'wu'} and all(row['troops']) for row in coalitions))
         self.assertIsNone(diplomacy.requested_target(game.state, 'wu'))
 
     def test_observer_ai_accepts_surrender_and_human_keeps_its_own_orders(self):

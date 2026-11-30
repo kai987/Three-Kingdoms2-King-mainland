@@ -28,7 +28,7 @@ CASES = {
     'middle': dict(scenario='217-07', faction='wei', turns=144),
     'late': dict(scenario='263-05', faction='wu', turns=72),
 }
-POLICY = 'defensive-administrator-v6-han-emergency-recruitment'
+POLICY = 'defensive-administrator-v7-han-rear-reserve'
 
 
 class HeadlessCampaign(Campaign):
@@ -236,6 +236,18 @@ class Replay:
 
     def administer(self):
         game, state = self.game, self.game.state
+        han_continuity = game.catalog.data['id'] == 'mainland184-02' and state.player == 'han'
+        if han_continuity and state.turn == 1:
+            # Put serving reserves behind both fronts using actual march orders.
+            for source, target in (('wei', 'youbeiping'), ('chenliu', 'pengcheng')):
+                front = state.cities[source]
+                leader = state.extension['leaders'][state.player]
+                escorts = sorted((ident for ident in front.roster.officer_ids if ident != leader
+                                  and domestic._present(game, state, front, ident)),
+                                 key=lambda ident: (-state.officers[ident].profile.martial_strength,
+                                                    ref_sort_key(ident)))[:3]
+                self.command('transfer', source=source, target=target, officers=escorts, route_mode='land')
+                state = game.state
         home = next(c for c in state.cities.values() if c.owner == state.player)
         # Appointments are free policy controls. Establish the faction's
         # military office before spending books on individual assignments:
@@ -248,7 +260,6 @@ class Replay:
                 key=lambda i: (-state.officers[i].profile.martial_strength, ref_sort_key(i)))
             post = domestic.appointments(state, state.player)
             if post['civil'] != civil or post['military'] != military or not post['policy']['recruit_enabled']:
-                han_continuity = game.catalog.data['id'] == 'mainland184-02' and state.player == 'han'
                 emergency_recruitment = han_continuity and economy_rules.version(state) == economy_rules.CURRENT
                 if emergency_recruitment:
                     # The expanded opening has more fronts. Use the shared books

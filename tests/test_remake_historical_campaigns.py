@@ -927,6 +927,7 @@ class HistoricalCampaignTests(unittest.TestCase):
             self.assertFalse(self.events(rollover, history.HANZHONG))
             self.advance(rollover)
             self.arrivals(rollover)
+            self.finish_pending_battles(rollover)
         advance, = self.events(rollover, history.HANZHONG)
         self.assertEqual((advance['year'], advance['month'], advance['day']), (218, 1, 1))
         self.assertEqual(len(self.events(rollover, history.HANZHONG_PREPARATION)), 1)
