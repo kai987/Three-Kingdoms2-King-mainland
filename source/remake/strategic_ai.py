@@ -22,6 +22,22 @@ from .route_hazards import allocate_survivors
 from . import strategic_granary, transport_capacity, transport_coordination, winter_travel, winter_weather
 
 
+LEADING_FACTION_SUPPLY_TURNS = 20
+
+
+def leading_faction_cities(state):
+    cities = defaultdict(list)
+    inactive = set(state.extension['ended_factions']) | {'neutral'}
+    for city in state.cities.values():
+        if city.owner not in inactive:
+            cities[city.owner].append(city)
+    troops = military_budget.faction_active_troops(state)
+    most_cities = max(map(len, cities.values()), default=0)
+    most_troops = max((troops[owner] for owner in cities), default=0)
+    return {owner: holdings for owner, holdings in cities.items() if owner != state.player
+            and (len(holdings) == most_cities or most_troops > 0 and troops[owner] == most_troops)}
+
+
 class StrategicAI:
     def __init__(self, campaign, state):
         self.game, self.state = campaign, state
@@ -459,12 +475,12 @@ class StrategicAI:
                 return orders
         return []
 
-    def attack_approaches(self, owner):
+    def attack_approaches(self, owner, *, sources=None):
         approaches = defaultdict(list)
         reserved = historical_campaigns.reserved_sortie_targets(self.game, self.state, owner)
-        for source in self.state.cities.values():
-            if source.owner != owner:
-                continue
+        if sources is None:
+            sources = (city for city in self.state.cities.values() if city.owner == owner)
+        for source in sources:
             for target in self.neighbors(source):
                 if (target.id not in reserved and target.owner != owner
                         and not historical_campaigns.allied(self.state, owner, target.owner)):
@@ -768,6 +784,62 @@ class StrategicAI:
                     plan['target'] = key
                     return
 
+    def issue_attack(self, city, target, ids, mode, budget, *, order=None):
+        reserve = budget['immediate'] - budget['outbound'] if budget is not None else None
+        stock = budget['immediate'] if budget is not None and army_ration_budget.supported(self.state) else None
+        self.game._queue_march(self.state, city, target, ids, 'attack', mode,
+                               battle_grain=reserve, march_stock=stock)
+        fields = self.state.extension
+        if order is not None:
+            if self.v21 and budget is not None:
+                order['provision'] = budget['immediate']
+            order['officers'] = ids
+            order['march_id'] = fields['travel']['counter']
+        if self._resuming_shared_attack_budget():
+            fields['ai_attacks'] += 1
+        else:
+            if type(fields['ai_attacks']) is int:
+                fields['ai_attacks'] = {}
+            attacks = fields['ai_attacks']
+            attacks[city.owner] = attacks.get(city.owner, 0) + 1
+        self.game._report_ai(self.state, city, 'attack', target.id)
+
+    def leading_attack(self, owner, cities):
+        """Use a normal order due now, or send a single ready neighboring column."""
+        if (self.attack_slots(owner) <= 0 or not command_books.can_spend(self.state, owner, 'depart')
+                or not military_budget.stocked_for_turns(self.game, self.state, cities, LEADING_FACTION_SUPPLY_TURNS)):
+            return False
+        approaches = {target: sources for target, sources in self.attack_approaches(owner, sources=cities).items()
+                      if self.state.cities[target].owner != 'neutral'}
+        if not approaches:
+            return False
+        plan = self.plan(owner)
+        requested = diplomacy.requested_target(self.state, owner)
+        preferred = requested if requested in approaches else plan['target']
+        if preferred in approaches and plan['target'] == preferred:
+            for order in list(plan['orders']):
+                if order['march_id'] is not None or order['departure_turn'] > self.state.turn:
+                    continue
+                source = self.state.cities.get(order['source'])
+                if source and source.owner == owner and self.depart(source, plan) and order['march_id'] is not None:
+                    return True
+        for key in sorted(approaches, key=lambda key: (key != preferred, key)):
+            target = self.state.cities[key]
+            for city in sorted(approaches[key], key=lambda city: (-city.grain, city.id)):
+                if not command_books.can_depart(self.state, city.id):
+                    continue
+                option = self.attack_option(city, target)
+                if option is None:
+                    continue
+                ids = option['officers']
+                budget = self.war_budget(city, target, ids, option['quote'])
+                try:
+                    self.issue_attack(city, target, ids, option['mode'], budget)
+                except GameError:
+                    continue
+                return True
+        return False
+
     def depart(self, city, plan):
         for order in list(plan['orders']):
             if order['source'] != city.id or order['march_id'] is not None:
@@ -795,23 +867,7 @@ class StrategicAI:
             if self.state.turn+winter_travel.quote_turns(self.game,self.state,quote) < order['arrival_turn']:
                 order['departure_turn'] = order['arrival_turn']-winter_travel.quote_turns(self.game,self.state,quote)
                 return True
-            if self.v21 and budget is not None:
-                order['provision'] = budget['immediate']
-            reserve=budget['immediate']-budget['outbound'] if budget is not None else None
-            stock = budget['immediate'] if budget is not None and army_ration_budget.supported(self.state) else None
-            self.game._queue_march(self.state, city, target, ids, 'attack', order['mode'],
-                                   battle_grain=reserve, march_stock=stock)
-            order['officers'] = ids
-            order['march_id'] = self.state.extension['travel']['counter']
-            fields = self.state.extension
-            if self._resuming_shared_attack_budget():
-                fields['ai_attacks'] += 1
-            else:
-                if type(fields['ai_attacks']) is int:
-                    fields['ai_attacks'] = {}
-                attacks = fields['ai_attacks']
-                attacks[city.owner] = attacks.get(city.owner, 0) + 1
-            self.game._report_ai(self.state,city,'attack',target.id)
+            self.issue_attack(city, target, ids, order['mode'], budget, order=order)
             return True
         return False
 
@@ -1069,6 +1125,17 @@ def run(campaign, state, payload):
             return
     x = state.extension
     ai = StrategicAI(campaign,state)
+    leading = leading_faction_cities(state) if ai.budget else {}
+    if leading:
+        # Dated expeditions and resumed AI queues already have real dispatches
+        # in this turn. A march toward a neutral city does not satisfy this rule.
+        for row in x['travel']['marches']:
+            mission = row['mission']
+            if row['owner'] in leading and mission['kind'] == 'attack' and mission['departure_turn'] == state.turn:
+                target = state.cities.get(mission['target'])
+                if target and target.owner not in (row['owner'], 'neutral') and not historical_campaigns.allied(
+                        state, row['owner'], target.owner):
+                    leading.pop(row['owner'])
     has_domestic = 'domestic' in x
     escort_checked = set()
     relief_done = {state.cities[key].owner for key in x['ai_queue'][:x['ai_cursor']] if key in state.cities}
@@ -1115,6 +1182,10 @@ def run(campaign, state, payload):
                 ai.economy_plans.pop(city.owner,None)
                 ai.grain_outlooks.pop(city.owner,None)
                 outlook=ai.grain_outlook(city.owner)
+        holdings = leading.pop(city.owner, None)
+        if holdings and ai.leading_attack(city.owner, holdings):
+            ai.economy_plans.pop(city.owner, None)
+            ai.grain_outlooks.pop(city.owner, None)
         if outlook[0] is not None and not ai.military_budget:
             if has_domestic and city.owner not in relief_done:
                 prioritize_grain(campaign, state, city.owner, outlook)

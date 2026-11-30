@@ -10,12 +10,13 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'source'))
 from remake.campaign import Campaign, Catalog, canonical, digest
-from remake import city_economy, facilities, logistics_rules, treasures
+from remake import city_economy, diplomacy, facilities, grain_units, logistics_rules, military_budget, treasures
 from remake.ai_rally import reinforce as reinforce_attack_front
 from remake.errors import GameError
 from remake.march_core import using_backend
 from remake.march_supply import estimate as march_grain
-from remake.strategic_ai import StrategicAI, _open_ai_queue, validate_strategies
+from remake.session import faction_resources
+from remake.strategic_ai import StrategicAI, _open_ai_queue, leading_faction_cities, validate_strategies
 from campaign_fixtures import legacy_grain_campaign, record_garrison_charges, controlled_catalog, confirm_default_placement
 
 
@@ -101,8 +102,81 @@ class StrategicAITests(unittest.TestCase):
         self.assertEqual(other.export_save(),saved)
         return other
 
+    def give_ordinary_campaign_stock(self, game):
+        # Fund the local orders used by the coordination tests below, with
+        # less than 20 turns of upkeep in the faction's warehouses overall.
+        state = game.state
+        with grain_units.using(state):
+            absent = city_economy.absent_troops(game, state)
+            for city in state.cities.values():
+                if city.owner == 'wei':
+                    active = military_budget.active_garrison(state, city, absent)
+                    bill = military_budget.fixed_expenses(game, state, city, active)
+                    monthly = bill['residents'] + bill['garrison'] + bill['wage_grain']
+                    city.grain = min(city.grain, 6 * monthly)
+
+    def test_leading_faction_attacks_at_twenty_turns_and_respects_allies(self):
+        for variation in ('exact', 'one_grain_short', 'allied'):
+            with self.subTest(variation=variation):
+                game = self.new(troops=2000, second=100, budget=1)
+                state = game.state
+                holdings = leading_faction_cities(state)['wei']
+                self.assertEqual(StrategicAI(game, state).objective('wei')[1], [])
+                with grain_units.using(state):
+                    absentee = city_economy.absent_troops(game, state)
+                    for city in holdings:
+                        active = military_budget.active_garrison(state, city, absentee)
+                        bill = military_budget.fixed_expenses(game, state, city, active)
+                        meals = bill['residents'] + bill['garrison']
+                        city.grain = sum(city_economy.turn_rations(meals, day % 3 + 1)
+                                         + (bill['wage_grain'] if day % 3 == 2 else 0)
+                                         for day in range(20))
+                if variation == 'one_grain_short':
+                    state.cities['nanyang'].grain -= 1
+                if variation == 'allied':
+                    diplomacy.reconcile_treaty(state, 'wei', 'shu', duration=5)
+                game = self.resume(game)
+                with patch.object(military_budget, 'stocked_for_turns', wraps=military_budget.stocked_for_turns) as stock:
+                    self.ai_turn(game)
+                self.assertEqual(stock.call_count, 1)
+                attacks = [row for row in game.state.extension['travel']['marches'] if row['kind'] == 'attack']
+                if variation == 'exact':
+                    attack, = attacks
+                    self.assertEqual((attack['owner'], attack['source'], attack['target'], attack['departure_turn']),
+                                     ('wei', 'nanyang', 'xiangyang', 1))
+                    self.assertEqual(sum(row['action'] == 'attack' for row in game.state.extension['ai_reports']), 1)
+                else:
+                    self.assertEqual(attacks, [])
+
+    def test_city_and_soldier_leaders_each_launch_in_the_same_observer_turn(self):
+        data = deepcopy(strategic_catalog(troops=2800, second=100, budget=1, flank=True).data)
+        data['initial_alliances'] = [dict(factions=['wei', 'shu'], duration=12)]
+        data['links'].append(['nanjun', 'jiangxia'])
+        data['travel_routes'].append(dict(id='strategy:nanjun:jiangxia', **{'from':'nanjun', 'to':'jiangxia'},
+            mode='land', terrain='plain', days=20, distance_km=600, land_km=600, sea_km=0))
+        for route in data['travel_routes']:
+            if route['to'] == 'jiangxia':
+                route.update(days=20, distance_km=600, land_km=600)
+        for officer in data['initial_officers']:
+            if officer['city'] == 'nanjun':
+                officer['troops'] = max(officer['troops'], 800)
+        game = PreLogisticsCampaign(catalog_from_data(data))
+        game.command('new', dict(faction='observer', seed=2026), 0)
+        totals = faction_resources(game.catalog, game.state)
+        self.assertEqual(max(totals, key=lambda key: totals[key]['cities']), 'wei')
+        self.assertEqual(max(totals, key=lambda key: totals[key]['troops']), 'shu')
+        self.assertEqual(set(leading_faction_cities(game.state)), {'wei', 'shu'})
+        with patch.object(military_budget, 'stocked_for_turns', wraps=military_budget.stocked_for_turns) as stock:
+            game.command('observe_turn', {}, game.revision)
+        attacks = [row for row in game.state.extension['travel']['marches'] if row['kind'] == 'attack']
+        self.assertCountEqual([(r['owner'], r['target'], r['departure_turn']) for r in attacks],
+                              [('wei', 'jiangxia', 1), ('shu', 'jiangxia', 1)])
+        self.assertEqual(stock.call_count, 2)
+        self.assertEqual(self.resume(game).state.completed_ai_turns, [1])
+
     def test_neighbor_rally_turns_an_understrength_front_into_a_legal_attack(self):
         game = self.new(troops=1000, second=100)
+        self.give_ordinary_campaign_stock(game)
         state = game.state
         ai = StrategicAI(game, state)
         donor, front, enemy = (state.cities[key] for key in ('runan', 'nanyang', 'xiangyang'))
@@ -595,6 +669,7 @@ class StrategicAITests(unittest.TestCase):
         for options in (dict(defenders=13,troops=999),dict(budget=0)):
             with self.subTest(options=options):
                 game=self.new(**options)
+                self.give_ordinary_campaign_stock(game)
                 self.ai_turn(game)
                 self.assertFalse([m for m in game.state.extension['travel']['marches'] if m['kind']=='attack'])
                 self.assertFalse(game.state.extension['ai_strategy']['wei']['orders'])
@@ -605,6 +680,7 @@ class StrategicAITests(unittest.TestCase):
             with self.subTest(difficulty=level):
                 catalog=strategic_catalog()
                 game=PreLogisticsCampaign(catalog);game.command('new',dict(faction='shu',seed=2026,difficulty=level),0)
+                self.give_ordinary_campaign_stock(game)
                 before=deepcopy(game.state.soldiers)
                 self.ai_turn(game)
                 attacks=[m for m in game.state.extension['travel']['marches'] if m['kind']=='attack']
