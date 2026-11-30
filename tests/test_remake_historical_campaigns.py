@@ -445,10 +445,13 @@ class HistoricalCampaignTests(unittest.TestCase):
     def test_guandu_calendar_once_and_real_yuan_expedition(self):
         game = self.opening('200-01', 'wei', legacy_logistics=True)
         self.assertFalse(self.events(game, history.GUANDU))
-        for _ in range(3):
-            self.advance(game)
-            self.arrivals(game)
-            self.finish_pending_battles(game)
+        # Keep the required January holdings until the calendar trigger. An
+        # ordinary January capture of Dongjun is a different, valid history.
+        with patch('remake.strategic_ai._open_ai_queue'):
+            for _ in range(3):
+                self.advance(game)
+                self.arrivals(game)
+                self.finish_pending_battles(game)
         self.assertEqual((game.state.year, game.state.month, game.state.day), (200, 2, 1))
         event, = self.events(game, history.GUANDU)
         self.assertEqual((event['turn'], event['audience']), (game.state.turn, 'world'))
@@ -860,7 +863,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertEqual(game.state.phase, 'city')
         game.state.extension[history.RECEIPTS] = deepcopy(chibi.state.extension[history.RECEIPTS])
         old_turn = game.state.extension[history.RECEIPTS][history.ALLIANCE]
-        actor = game.state.cities['badong'].roster.officer_ids[0]
+        actor = max(game.state.cities['badong'].roster.officer_ids, key=lambda i: game.state.officers[i].troops)
         order = {'source': 'badong', 'target': 'yidu', 'officers': [actor], 'route_mode': 'river'}
         self.assertTrue(history.allied(game.state, 'shu', 'wu'))
         with self.assertRaises(GameError):
@@ -1499,8 +1502,10 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.advance(game)
         armies = [army for army in game.state.extension['travel']['marches']
                   if army['owner'] == 'wei' and army['kind'] == 'attack']
-        self.assertTrue(armies)
-        self.assertTrue(all(army['target'] in ('hanzhong', 'wudu') and army['supply']['loaded'] > 0
+        historical_front = [army for army in armies if army['target'] in ('hanzhong', 'wudu')]
+        self.assertTrue(historical_front)
+        self.assertTrue(any(game.state.cities[army['target']].owner == 'wu' for army in armies))
+        self.assertTrue(all(army['supply']['loaded'] > 0
                             and army['arrival_turn'] > army['departure_turn'] for army in armies))
         self.assertEqual(game.state.cities['shujun'].owner, 'shu')
         self.assertEqual(game.state.cities['hanzhong'].owner, 'shu')

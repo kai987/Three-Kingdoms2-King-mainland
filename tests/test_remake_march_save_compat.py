@@ -12,7 +12,7 @@ import unittest
 from test_remake_march_core import (ROOT, CASES, HeadlessCampaign as Campaign, Catalog, canonical,
     campaign_fixture, campaign_result, using_backend)
 import test_remake_march_core as matrix
-from remake import officer_relations,battle_placement
+from remake import battle_placement, battle_reinforcements, officer_relations
 from remake.campaign import Campaign as FullCampaign
 from campaign_fixtures import confirm_default_placement
 from unittest.mock import patch
@@ -181,11 +181,13 @@ class MarchCampaignNativeCompatibilityTests(unittest.TestCase):
             elif state.phase == 'arrivals':
                 kind, payload = 'arrivals', {}
             elif state.phase == 'battle':
-                if battle_placement.pending(state.battle):
+                if battle_reinforcements.supporting_side(state.battle):
+                    kind, payload = 'battle_decline_support', {'battle_id': state.battle['id']}
+                elif battle_placement.pending(state.battle):
                     with using_backend('python'):
                         confirm_default_placement(PlacementCommands())
                     continue
-                if state.battle['extended']['duel']:
+                elif state.battle['extended']['duel']:
                     kind, payload = 'duel_action', {'battle_id': state.battle['id'], 'move': 'withdraw'}
                 elif state.battle['extended'].get('siege'):
                     # A real enemy contact can now precede this defensive

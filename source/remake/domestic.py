@@ -664,6 +664,19 @@ def _personnel(game, state, city, choice=None):
     return True
 
 
+def persuade_frontline(game, state, city, defenders):
+    """Aim a regular political order at the soldiers actually holding the objective."""
+    targets = set(defenders)
+    if not targets or 'domestic' not in state.extension:
+        return False
+    choices = [row for row in faction_personnel_targets(game, state, city.owner, (city.id,))
+               if row['method'] == 'persuade_officer' and row['id'] in targets]
+    if not choices:
+        return False
+    choice = max(choices, key=lambda row: state.officers[row['id']].troops * row['chance'])
+    return _personnel(game, state, city, choice)
+
+
 def can_attempt(state, owner, ident):
     if 'domestic' not in state.extension:
         return True
@@ -796,7 +809,8 @@ def prioritize_grain(game, state, owner, outlook=None, *, economy_plan=None):
     return outlook
 
 
-def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_transport=False):
+def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_transport=False,
+                  priority_fronts=None):
     """Spend the faction's remaining orders under the shared policy, once per turn."""
     from . import faction_economy, grain_relief, logistics_strategy, military_budget
 
@@ -822,8 +836,15 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
         outlook = prioritize_grain(game, state, owner, outlook)
     statewide, shortages = outlook or (None, {})
     food_priority = grain_relief.imminent_shortages(shortages)
-    discretionary_cities = [key for key in eligible if key not in food_priority]
-    for task in policy['task_order']:
+    priority_fronts = priority_fronts or {}
+    front = [key for key in eligible if key in priority_fronts]
+    rear = [key for key in eligible if key not in priority_fronts]
+    # Finish frontline personnel and recruitment before spending books in
+    # the rear. Ordinary shipping still considers every eligible source once.
+    work = [(task, front) for task in policy['task_order'] if front and task != 'transport']
+    work.extend((task, eligible if task == 'transport' else rear) for task in policy['task_order'])
+    for task, cities in work:
+        discretionary_cities = [key for key in cities if key not in food_priority]
         if task == 'personnel':
             # Rank across the entire faction before committing. Lexical city
             # order must not consume the only civil action on a weaker target.
@@ -841,7 +862,7 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
                         break
         elif task == 'recruit' and policy['recruit_enabled']:
             budgeted=military_budget.enabled(state) and owner!=state.player
-            if statewide is not None and not budgeted:
+            if not cities or not command_books.can_spend(state, owner, 'recruit') or statewide is not None and not budgeted:
                 continue
             managed = logistics_strategy.enabled(state, logistics_strategy.GARRISON) and owner != state.player
             budgets = (economy_plan.budgets if managed and economy_plan is not None else
@@ -849,7 +870,7 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
                        military_budget.budgets(game, state, owner) if budgeted else {})
             for _ in range(command_books.MAXIMUM):
                 remaining = command_books.remaining(state, owner)
-                for key in eligible:
+                for key in cities:
                     budget=budgets.get(key)
                     if key in shortages and not (budget and budget['threatened']):
                         continue
@@ -857,7 +878,7 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
                     if not command_books.can_spend(state, owner, 'recruit'):
                         break
                     quote = recruitment_preview(game,state,key,budget=budget)
-                    if quote['soldiers']:
+                    if quote['soldiers'] and city.grain - quote['grain'] >= priority_fronts.get(key, 0):
                         city.gold -= quote['gold']
                         city.grain -= quote['grain']
                         add_reserves(game, state, city, quote['soldiers'], recruited=True)
@@ -886,10 +907,11 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
                     logistics.auto_dispatch_city(game,state,key,plans=plans,relief_planner=relief_planner)
 
 
-def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None):
+def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, priority_fronts=None):
     """After manual commands and before the calendar advances, once per city."""
     from . import (faction_economy, grain_relief, logistics_strategy, military_budget,
                    strategic_granary, transport_coordination)
+    priority_fronts = priority_fronts or {}
     coordinated = (automatic and state.phase == 'ai' and owner not in (state.player, 'neutral')
                    and transport_coordination.enabled(state))
     if coordinated:
@@ -907,10 +929,12 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None):
         outlook = grain_relief.recovery(game, state, owner)
     statewide, shortages = outlook
     hold_grain = {key for key, city in state.cities.items() if city.owner == owner} if statewide is not None else shortages
+    if priority_fronts:
+        hold_grain = set(hold_grain) | {key for key, goal in priority_fronts.items() if goal}
     food_priority = grain_relief.imminent_shortages(shortages)
     if automatic:
         run_automatic(game, state, owner, outlook=outlook, economy_plan=economy_plan,
-                      defer_transport=coordinated)
+                      defer_transport=coordinated, priority_fronts=priority_fronts)
         from . import facilities
         facilities.synchronize(game,state)
         if military_budget.enabled(state) and owner!=state.player:
@@ -951,7 +975,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None):
     policy = post['policy']
     from . import logistics
     frontiers = {city.id for city in logistics._fronts(game, state, owner)} if hold_grain else set()
-    for key, city in sorted(state.cities.items()):
+    for key, city in sorted(state.cities.items(), key=lambda row: (row[0] not in priority_fronts, row[0])):
         if city.owner != owner:
             continue
         row = _pool(state)['cities'][key]

@@ -138,16 +138,17 @@ class StrategicAI:
         self.friendly_recovery[city.id] = result
         return result
 
-    def defenders(self, city):
+    def defenders(self, city, *, marching=None):
         """The same healthy, present top ten units the battle can actually use."""
-        marching = self.game._march_ids(self.state)
+        if marching is None:
+            marching = self.game._march_ids(self.state)
         return sorted((i for i in city.roster.officer_ids if i not in marching
                        and self.state.officers[i].alive and self.state.officers[i].health > 0
                        and self.state.officers[i].troops > 0),
                       key=lambda i: (-self.state.officers[i].troops, ref_sort_key(i)))[:10]
 
-    def strength(self, city):
-        return sum(self.state.officers[i].troops for i in self.defenders(city))
+    def strength(self, city, *, marching=None):
+        return sum(self.state.officers[i].troops for i in self.defenders(city, marching=marching))
 
     def neighbors(self, city):
         if city.id not in self.neighbor_ids:
@@ -155,8 +156,10 @@ class StrategicAI:
                                                if key in self.state.cities)
         return [self.state.cities[key] for key in self.neighbor_ids[city.id]]
 
-    def threat(self, city, exclude=None):
-        hostile = [self.strength(c) for c in self.neighbors(city)
+    def threat(self, city, exclude=None, *, marching=None):
+        if marching is None:
+            marching = self.game._march_ids(self.state)
+        hostile = [self.strength(c, marching=marching) for c in self.neighbors(city)
                    if c.id != exclude and c.owner not in (city.owner, 'neutral')
                    and not historical_campaigns.allied(self.state, city.owner, c.owner)]
         incoming = [sum(self.state.officers[i].troops for i in m['officers'])
@@ -165,27 +168,27 @@ class StrategicAI:
                     and not historical_campaigns.allied(self.state, city.owner, m['owner'])]
         return sum(sorted(hostile, reverse=True)[:2]) + sum(incoming)
 
-    def available(self, city):
-        marching = self.game._march_ids(self.state)
+    def available(self, city, *, marching=None):
+        if marching is None:
+            marching = self.game._march_ids(self.state)
         return sorted((i for i in city.roster.officer_ids if i not in marching
                        and self.state.officers[i].alive and self.state.officers[i].health > 0),
                       key=lambda i: (-self.state.officers[i].troops, ref_sort_key(i)))
 
-    def army(self, city, target=None, *, transfer=False):
+    def army(self, city, target=None, *, transfer=False, marching=None, limit=10):
         if historical_campaigns.hold_longyou_garrison(self.game, self.state, city):
             return []
-        available = self.available(city)
+        if marching is None:
+            marching = self.game._march_ids(self.state)
+        available = self.available(city, marching=marching)
         # The objective itself is removed from the flank estimate. A sole
         # general may sally against its only weak neighbor, but cannot abandon
         # a second enemy front or an already incoming hostile column.
-        danger = self.threat(city, exclude=target)
+        danger = self.threat(city, exclude=target, marching=marching)
         need = max(self.settings['min_guard_troops'],
                    danger * self.settings['guard_ratio_percent'] // 100) if danger else 0
         guards, kept = set(), 0
-        marching = self.game._march_ids(self.state)
-        present = sorted((i for i in city.roster.officer_ids if i not in marching
-                          and self.state.officers[i].alive and self.state.officers[i].health > 0
-                          and self.state.officers[i].troops > 0),
+        present = sorted((i for i in available if self.state.officers[i].troops > 0),
                          key=lambda i: (self.state.officers[i].troops, ref_sort_key(i)))
         if transfer and 'domestic' in self.state.extension:
             from .domestic import appointments
@@ -202,7 +205,7 @@ class StrategicAI:
         # Transfers retain an administrator even in a zero-troop rear city.
         if transfer and not guards and available:
             guards.add(available[-1])
-        return [i for i in available if i not in guards and self.state.officers[i].troops > 0][:10]
+        return [i for i in available if i not in guards and self.state.officers[i].troops > 0][:limit]
 
     def month_at(self, turn):
         ticks = (self.state.day - 1)//10 + turn - self.state.turn
@@ -790,63 +793,51 @@ class StrategicAI:
                     plan['target'] = key
                     return
 
-    def issue_attack(self, city, target, ids, mode, budget, *, order=None):
+    def issue_attack(self, city, target, ids, mode, budget, *, order=None, leading=False):
         reserve = budget['immediate'] - budget['outbound'] if budget is not None else None
         stock = budget['immediate'] if budget is not None and army_ration_budget.supported(self.state) else None
         self.game._queue_march(self.state, city, target, ids, 'attack', mode,
-                               battle_grain=reserve, march_stock=stock)
+                               battle_grain=reserve, march_stock=stock, leading_offensive=leading)
         fields = self.state.extension
         if order is not None:
             if self.v21 and budget is not None:
                 order['provision'] = budget['immediate']
             order['officers'] = ids
             order['march_id'] = fields['travel']['counter']
-        if self._resuming_shared_attack_budget():
-            fields['ai_attacks'] += 1
-        else:
-            if type(fields['ai_attacks']) is int:
-                fields['ai_attacks'] = {}
-            attacks = fields['ai_attacks']
-            attacks[city.owner] = attacks.get(city.owner, 0) + 1
+        # Leading campaigns use the paid departure receipts. The regular
+        # quota only limits departures selected by the ordinary planner.
+        if not leading:
+            if self._resuming_shared_attack_budget():
+                fields['ai_attacks'] += 1
+            else:
+                if type(fields['ai_attacks']) is int:
+                    fields['ai_attacks'] = {}
+                attacks = fields['ai_attacks']
+                attacks[city.owner] = attacks.get(city.owner, 0) + 1
+        elif target.owner == self.state.player:
+            march = fields['travel']['marches'][-1]
+            self.game._emit_event(self.state, 'ai_campaign', city_ids=[target.id], factions=[city.owner],
+                details=dict(target=target.id, sources=[city.id], arrival_turn=march['arrival_turn'], coordinated=False))
         self.game._report_ai(self.state, city, 'attack', target.id)
 
     def leading_attack(self, owner, cities):
-        """Use a normal order due now, or send a single ready neighboring column."""
-        if (self.attack_slots(owner) <= 0 or not command_books.can_spend(self.state, owner, 'depart')
-                or not military_budget.stocked_for_turns(self.game, self.state, cities, LEADING_FACTION_SUPPLY_TURNS)):
-            return False
+        """Handle this faction's eligible fronts once in the strategic phase."""
+        if not military_budget.stocked_for_turns(self.game, self.state, cities, LEADING_FACTION_SUPPLY_TURNS):
+            return None
         fronts = self.attack_approaches(owner, sources=cities)
         opponents = {self.state.cities[key].owner for key in fronts}
         rivals = {opponent for opponent in opponents if leading_attack_allowed(self.state, owner, opponent)}
         approaches = {key: sources for key, sources in fronts.items() if self.state.cities[key].owner in rivals}
         if not approaches:
-            return False
-        plan = self.plan(owner)
-        requested = diplomacy.requested_target(self.state, owner)
-        preferred = requested if requested in approaches else plan['target']
-        if preferred in approaches and plan['target'] == preferred:
-            for order in list(plan['orders']):
-                if order['march_id'] is not None or order['departure_turn'] > self.state.turn:
-                    continue
-                source = self.state.cities.get(order['source'])
-                if source and source.owner == owner and self.depart(source, plan) and order['march_id'] is not None:
-                    return True
-        for key in sorted(approaches, key=lambda key: (key != preferred, key)):
-            target = self.state.cities[key]
-            for city in sorted(approaches[key], key=lambda city: (-city.grain, city.id)):
-                if not command_books.can_depart(self.state, city.id):
-                    continue
-                option = self.attack_option(city, target)
-                if option is None:
-                    continue
-                ids = option['officers']
-                budget = self.war_budget(city, target, ids, option['quote'])
-                try:
-                    self.issue_attack(city, target, ids, option['mode'], budget)
-                except GameError:
-                    continue
-                return True
-        return False
+            return None
+        from .leading_offensives import OffensiveTurn
+
+        self.state.extension['ai_strategy'].pop(owner, None)
+        self.economy_plans.pop(owner, None)
+        fronts = OffensiveTurn(self, owner, cities, approaches).run()
+        self.economy_plans.pop(owner, None)
+        self.grain_outlooks.pop(owner, None)
+        return fronts
 
     def depart(self, city, plan):
         for order in list(plan['orders']):
@@ -1007,13 +998,16 @@ class StrategicAI:
             return True
         return False
 
-    def record_pressure(self, owner):
+    def record_pressure(self, owner, *, leading=False):
         state = self.state
         _, shortages = self.grain_outlook(owner)
         pressure = bool(grain_relief.imminent_shortages(shortages)) or any(
             row['threatened'] for row in self.economy_plan(owner).budgets.values())
         strategy = state.extension['ai_strategy'].get(owner, {})
         effective = any(order['march_id'] is not None for order in strategy.get('orders', ()))
+        if leading and not effective:
+            effective = any(row['owner'] == owner and row['kind'] == 'attack'
+                and row['departure_turn'] == state.turn for row in state.extension['travel']['marches'])
         effective = effective or any(
             report['owner'] == owner and report['turn'] == state.turn and
             report['kind'] == 'transport_departed' and report['details']['grain'] > 0
@@ -1133,16 +1127,8 @@ def run(campaign, state, payload):
             return
     x = state.extension
     ai = StrategicAI(campaign,state)
-    leading = leading_faction_cities(state) if ai.budget else {}
-    if leading:
-        # Dated expeditions and resumed AI queues already have real dispatches
-        # in this turn. Count them if they were sent against an eligible rival.
-        for row in x['travel']['marches']:
-            mission = row['mission']
-            if row['owner'] in leading and mission['kind'] == 'attack' and mission['departure_turn'] == state.turn:
-                target = state.cities.get(mission['target'])
-                if target and leading_attack_allowed(state, row['owner'], target.owner):
-                    leading.pop(row['owner'])
+    leading = leading_faction_cities(state) if ai.budget and not ai._resuming_shared_attack_budget() else {}
+    offensive_fronts = {}
     has_domestic = 'domestic' in x
     escort_checked = set()
     relief_done = {state.cities[key].owner for key in x['ai_queue'][:x['ai_cursor']] if key in state.cities}
@@ -1158,6 +1144,8 @@ def run(campaign, state, payload):
         key = x['ai_queue'][x['ai_cursor']];x['ai_cursor'] += 1
         city = state.cities.get(key)
         if city is None or city.owner in (state.player,'neutral'):
+            continue
+        if city.owner in offensive_fronts:
             continue
         if ai.coordinated_transport or shadow and city.owner not in shadow_done:
             transport_coordination.run(campaign, state, city.owner, 'urgent')
@@ -1190,9 +1178,13 @@ def run(campaign, state, payload):
                 ai.grain_outlooks.pop(city.owner,None)
                 outlook=ai.grain_outlook(city.owner)
         holdings = leading.pop(city.owner, None)
-        if holdings and ai.leading_attack(city.owner, holdings):
-            ai.economy_plans.pop(city.owner, None)
-            ai.grain_outlooks.pop(city.owner, None)
+        if holdings:
+            fronts = ai.leading_attack(city.owner, holdings)
+            if state.phase != 'ai':
+                return
+            if fronts is not None:
+                offensive_fronts[city.owner] = fronts
+                continue
         if outlook[0] is not None and not ai.military_budget:
             if has_domestic and city.owner not in relief_done:
                 prioritize_grain(campaign, state, city.owner, outlook)
@@ -1231,11 +1223,12 @@ def run(campaign, state, payload):
         for owner in owners:
             if owner != state.player:
                 finish_faction_turn(campaign, state, owner,
-                                    outlook=None if ai.coordinated_transport else ai.grain_outlook(owner))
+                                    outlook=None if ai.coordinated_transport else ai.grain_outlook(owner),
+                                    priority_fronts=offensive_fronts.get(owner))
                 if 'transport_infrastructure' in x or transport_infrastructure.is_observed():
                     transport_infrastructure.consider_ai(campaign,state,owner)
                 if ai.adaptive:
-                    ai.record_pressure(owner)
+                    ai.record_pressure(owner, leading=owner in offensive_fronts)
     campaign._complete_turn(state)
     campaign._reconcile_factions(state)
 

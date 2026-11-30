@@ -1,7 +1,8 @@
 """Move neighboring troops to an attack front using ordinary transfers."""
 from copy import copy
 
-from . import command_books, historical_campaigns
+from . import command_books, historical_campaigns, logistics_strategy, winter_travel
+from .errors import GameError
 
 
 def _project_arrival(ai, front, officers):
@@ -17,6 +18,57 @@ def _project_arrival(ai, front, officers):
 
 def _strongest(columns, limit):
     return sorted(columns, key=lambda row: (-row['survivors'], row['quote']['days'], row['source']))[:limit]
+
+
+def stage(ai, front, target, gap, holdings, marching):
+    """Transfer living troops into the friendly launch city, even in stages."""
+    game, state, owner = ai.game, ai.state, front.owner
+    if target.owner in (owner, 'neutral') or not command_books.can_spend(state, owner, 'transfer'):
+        return False
+    incoming = [ident for row in state.extension['travel']['marches']
+                if row['owner'] == owner and row['target'] == front.id and row['kind'] == 'transfer'
+                and not row['supply']['retreat_requested'] for ident in row['officers']]
+    gap -= sum(state.officers[ident].troops for ident in incoming)
+    room = game.catalog.rules.city_officer_capacity - game._city_occupancy(state, front) - len(incoming)
+    if gap <= 0 or room <= 0:
+        return False
+    ruler = state.extension['leaders'].get(owner)
+    choices = []
+    for donor in holdings:
+        if donor.id == front.id or donor.owner != owner:
+            continue
+        ids = [ident for ident in ai.army(donor, transfer=True, marching=marching) if ident != ruler][:room]
+        if not ids:
+            continue
+        exposed = bool(ai.threat(donor, marching=marching))
+        ai.reinforcement_quotes(donor, [front])
+        for mode in ('land', 'fastest'):
+            quote = ai.quote(donor, front, mode, adjacent=False)
+            if not quote or any(leg.get('hazard') for leg in quote['routes']):
+                continue
+            selected = []
+            for ident in ids:
+                group = [*selected, ident]
+                if ai.safe(quote, group) and ai.provisioned(donor, group, quote):
+                    selected = group
+                if sum(state.officers[i].troops for i in selected) >= gap:
+                    break
+            if selected:
+                troops = sum(state.officers[i].troops for i in selected)
+                days = winter_travel.quote_days(game, state, quote)
+                choices.append((troops < gap, exposed, days, -min(gap, troops), donor.id, mode, selected))
+    if not choices:
+        return False
+    _, _, _, _, origin, mode, ids = min(choices, key=lambda row: row[:-1])
+    source = state.cities[origin]
+    staging = {'staging_budgets': ai.economy_plan(owner).budgets} if logistics_strategy.staging(state) else {}
+    try:
+        game._queue_march(state, source, front, ids, 'transfer', mode, **staging)
+    except GameError:
+        return False
+    ai.economy_plans.pop(owner, None)
+    game._report_ai(state, source, 'transfer', front.id)
+    return True
 
 
 def reinforce(ai, city, target):

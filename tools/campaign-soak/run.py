@@ -28,7 +28,7 @@ CASES = {
     'middle': dict(scenario='217-07', faction='wei', turns=144),
     'late': dict(scenario='263-05', faction='wu', turns=72),
 }
-POLICY = 'defensive-administrator-v7-han-rear-reserve'
+POLICY = 'defensive-administrator-v8-han-rear-reserve'
 
 
 class HeadlessCampaign(Campaign):
@@ -237,15 +237,23 @@ class Replay:
     def administer(self):
         game, state = self.game, self.game.state
         han_continuity = game.catalog.data['id'] == 'mainland184-02' and state.player == 'han'
-        if han_continuity and state.turn == 1:
-            # Put serving reserves behind both fronts using actual march orders.
-            for source, target in (('wei', 'youbeiping'), ('chenliu', 'pengcheng')):
+        if han_continuity and state.turn in (1, 3):
+            # Establish two defensible rear garrisons before simultaneous
+            # Yellow Turban attacks can exhaust the opening field forces.
+            # Officers who escape to Liang can move onward before it is hit.
+            opening = state.turn == 1
+            movements = (('henan', 'jingzhao'), ('chenliu', 'taishan')) if opening else (('liang', 'taishan'),)
+            for source, target in movements:
                 front = state.cities[source]
                 leader = state.extension['leaders'][state.player]
-                escorts = sorted((ident for ident in front.roster.officer_ids if ident != leader
+                escorts = sorted((ident for ident in front.roster.officer_ids if (not opening or ident != leader)
                                   and domestic._present(game, state, front, ident)),
-                                 key=lambda ident: (-state.officers[ident].profile.martial_strength,
-                                                    ref_sort_key(ident)))[:3]
+                                 key=lambda ident: (-state.officers[ident].troops,
+                                                    -state.officers[ident].profile.martial_strength,
+                                                    ref_sort_key(ident)))[:7]
+                if not opening and not (front.owner == state.cities[target].owner == state.player and len(escorts) > 2
+                                        and game._travel_path(state, source, target, state.player, 'land')):
+                    continue
                 self.command('transfer', source=source, target=target, officers=escorts, route_mode='land')
                 state = game.state
         home = next(c for c in state.cities.values() if c.owner == state.player)

@@ -352,7 +352,11 @@ class PlacementCompletionTests(unittest.TestCase):
                     break
                 phase = game.state.phase
                 if phase == 'city':
-                    game.command('end_turn', {}, game.revision)
+                    succession = game.state.extension['pending_succession'].get(side)
+                    if succession:
+                        game.command('choose_successor', {'officer': succession['candidates'][0]}, game.revision)
+                    else:
+                        game.command('end_turn', {}, game.revision)
                 elif phase == 'ai':
                     game.command('ai', {'turn': game.state.turn}, game.revision)
                 elif phase == 'battle':
