@@ -1,0 +1,2345 @@
+{
+  "schema": "tk2-v3072-evidence/1",
+  "development_base": "04ab575495a28d20fd663e5bb9260fbe80f8f963",
+  "engine": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "archive": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+  "previous_archive": "b42af9b13eeab1206facea15ad7e94544e78866e",
+  "previous_producer_base": "113683f11f37ae166e6d95d1d71ab8dca3912ada",
+  "output": "validation/v3072",
+  "branch": "codex/domestic-transfer-attribution-v3072",
+  "archive_branch": "codex/domestic-transfer-attribution-v3072-validation-archives",
+  "history": {
+    "case": "N3",
+    "arms": [
+      "P",
+      "D"
+    ],
+    "commands": [
+      65,
+      66,
+      67,
+      68
+    ],
+    "normal": 8,
+    "retry_runs": 1,
+    "retry_arm_max": 4,
+    "hard": 12,
+    "forbidden_history_count": 0,
+    "action": "observe_turn",
+    "strategy": 211,
+    "scenario": "game/data/campaigns/208-10.json",
+    "phase": "city",
+    "metadata_exclusions": [],
+    "shared_ledger": "git-common-dir/tk2-evidence/v3072"
+  },
+  "scope": {
+    "owner": "liu_zhang",
+    "source": "bajun",
+    "target": "wuling",
+    "purchase_target": "jiameng",
+    "officers": [
+      "clerk-000260",
+      "clerk-000095"
+    ]
+  },
+  "preflight": {
+    "runners_max": 8,
+    "turns_max": 40
+  },
+  "ci": {
+    "workflow": ".github/workflows/remake.yml",
+    "event": "workflow_dispatch",
+    "force_full": true,
+    "publish": false
+  },
+  "status": {
+    "not_called": "Registered and complete parent span proves that the call edge was not taken",
+    "not_evaluated": "Observed short circuit precludes evaluation of the specific expression",
+    "not_observed": "No complete and unambiguous observation",
+    "instrumentation_failed": "Registration, scope, capture, sealing or observer lifecycle failed"
+  },
+  "observers": [
+    {
+      "module": "remake.strategic_ai",
+      "qualname": "run",
+      "file": "source/remake/strategic_ai.py",
+      "sha256": "f19e757ad933c6a0e57426c95ac35307da10392111c9aab3303677091602537e",
+      "first": 1014,
+      "signature": "campaign, state, payload",
+      "scope": "root",
+      "arguments": [],
+      "markers": {
+        "1038": {
+          "statement": "city = state.cities.get(key)",
+          "locals": []
+        },
+        "1056": {
+          "statement": "outlook = prioritize_grain(campaign, state, city.owner, outlook,",
+          "locals": [
+            "city",
+            "relief_done"
+          ]
+        },
+        "1073": {
+          "statement": "prioritize_grain(campaign, state, city.owner, outlook)",
+          "locals": [
+            "city",
+            "relief_done"
+          ]
+        },
+        "1086": {
+          "statement": "prioritize_grain(campaign, state, city.owner, outlook)",
+          "locals": [
+            "city",
+            "relief_done"
+          ]
+        },
+        "1107": {
+          "statement": "finish_faction_turn(campaign, state, owner,",
+          "locals": [
+            "owner"
+          ]
+        },
+        "1110": {
+          "statement": "ai.record_pressure(owner)",
+          "locals": [
+            "owner"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.domestic",
+      "qualname": "prioritize_grain",
+      "file": "source/remake/domestic.py",
+      "sha256": "df05d17d2ad1d146601e02dcdeb1a294b30762fe5805c1095cceab3662f69d1e",
+      "first": 732,
+      "signature": "game, state, owner, outlook=None, *, economy_plan=None",
+      "scope": "owner",
+      "arguments": [
+        "owner",
+        "outlook",
+        "economy_plan"
+      ],
+      "markers": {
+        "738": {
+          "statement": "if state.phase == 'ai' and owner != state.player and (logistics_strategy.enabled(state) or strategic or coordinated):",
+          "locals": [
+            "strategic",
+            "coordinated"
+          ]
+        },
+        "742": {
+          "statement": "plan = economy_plan if economy_plan is not None else rebuild()",
+          "locals": []
+        },
+        "743": {
+          "statement": "if coordinated:",
+          "locals": [
+            "plan"
+          ]
+        },
+        "750": {
+          "statement": "later = {key: row for key, row in shortages.items() if row.zero_in > grain_relief.WARNING_TURNS}",
+          "locals": [
+            "shortages"
+          ]
+        },
+        "754": {
+          "statement": "if strategic:",
+          "locals": []
+        },
+        "756": {
+          "statement": "if urgent and any(row['bought'] for row in grain_dispatch.recover(game,state,owner,plan,only=urgent)):",
+          "locals": [
+            "urgent"
+          ]
+        },
+        "759": {
+          "statement": "if any(row['allocations'] for row in requests):",
+          "locals": [
+            "requests"
+          ]
+        },
+        "761": {
+          "statement": "if plan.shortages(state) and diplomacy.request_available_grain(game, state, owner):",
+          "locals": []
+        },
+        "764": {
+          "statement": "if strategic:",
+          "locals": []
+        },
+        "767": {
+          "statement": "if granary_planning.dispatch(game,state,owner,plan):",
+          "locals": []
+        },
+        "769": {
+          "statement": "if regional_market.procure(game,state,owner,plan):",
+          "locals": [
+            "plan"
+          ]
+        },
+        "770": {
+          "statement": "plan = rebuild()",
+          "locals": []
+        },
+        "771": {
+          "statement": "purchases = grain_dispatch.recover(game, state, owner, plan)",
+          "locals": []
+        },
+        "772": {
+          "statement": "if any(row['bought'] for row in purchases):",
+          "locals": [
+            "purchases"
+          ]
+        },
+        "778": {
+          "statement": "later = {key: row for key, row in remaining.items() if row.zero_in > grain_relief.WARNING_TURNS}",
+          "locals": [
+            "remaining"
+          ]
+        },
+        "781": {
+          "statement": "return plan.outlook(state)",
+          "locals": []
+        },
+        "783": {
+          "statement": "if outlook is None:",
+          "locals": []
+        },
+        "796": {
+          "statement": "return outlook",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.domestic",
+      "qualname": "finish_faction_turn",
+      "file": "source/remake/domestic.py",
+      "sha256": "df05d17d2ad1d146601e02dcdeb1a294b30762fe5805c1095cceab3662f69d1e",
+      "first": 889,
+      "signature": "game, state, owner, *, automatic=True, outlook=None",
+      "scope": "owner",
+      "arguments": [
+        "owner",
+        "automatic",
+        "outlook"
+      ],
+      "markers": {
+        "895": {
+          "statement": "if coordinated:",
+          "locals": [
+            "coordinated"
+          ]
+        },
+        "901": {
+          "statement": "if economy_plan is not None:",
+          "locals": [
+            "economy_plan"
+          ]
+        },
+        "911": {
+          "statement": "if automatic:",
+          "locals": [
+            "coordinated",
+            "economy_plan",
+            "food_priority",
+            "statewide",
+            "shortages"
+          ]
+        },
+        "912": {
+          "statement": "run_automatic(game, state, owner, outlook=outlook, economy_plan=economy_plan,",
+          "locals": []
+        },
+        "914": {
+          "statement": "from . import facilities",
+          "locals": []
+        },
+        "927": {
+          "statement": "if not coordinated:",
+          "locals": []
+        },
+        "928": {
+          "statement": "regional_market.automatic_trade(game,state,owner,shortages)",
+          "locals": [
+            "shortages"
+          ]
+        },
+        "931": {
+          "statement": "if coordinated:",
+          "locals": []
+        },
+        "934": {
+          "statement": "post = appointments(state, owner)",
+          "locals": []
+        },
+        "935": {
+          "statement": "if post and 'transport' in post['policy']['task_order']:",
+          "locals": [
+            "post"
+          ]
+        },
+        "937": {
+          "statement": "if city.owner == owner and key not in food_priority and command_books.can_spend(",
+          "locals": [
+            "key"
+          ]
+        },
+        "939": {
+          "statement": "logistics.auto_dispatch_city(game, state, key, plans=economy_plan.budgets, non_grain=True)",
+          "locals": [
+            "key"
+          ]
+        },
+        "941": {
+          "statement": "synchronize(game, state)",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.domestic",
+      "qualname": "run_automatic",
+      "file": "source/remake/domestic.py",
+      "sha256": "df05d17d2ad1d146601e02dcdeb1a294b30762fe5805c1095cceab3662f69d1e",
+      "first": 799,
+      "signature": "game, state, owner, *, outlook=None, economy_plan=None, defer_transport=False",
+      "scope": "owner",
+      "arguments": [
+        "owner",
+        "outlook",
+        "economy_plan",
+        "defer_transport"
+      ],
+      "markers": {
+        "804": {
+          "statement": "if owner not in game.catalog.factions or owner == 'neutral' or owner in state.extension.get('ended_factions', []):",
+          "locals": []
+        },
+        "805": {
+          "statement": "return",
+          "locals": []
+        },
+        "808": {
+          "statement": "post = appointments(state, owner)",
+          "locals": []
+        },
+        "809": {
+          "statement": "if not post:",
+          "locals": [
+            "post"
+          ]
+        },
+        "810": {
+          "statement": "return",
+          "locals": []
+        },
+        "811": {
+          "statement": "policy = post['policy']",
+          "locals": [
+            "post"
+          ]
+        },
+        "817": {
+          "statement": "if row['last_auto_turn'] == state.turn:",
+          "locals": [
+            "key",
+            "row"
+          ]
+        },
+        "818": {
+          "statement": "continue",
+          "locals": [
+            "key",
+            "row"
+          ]
+        },
+        "820": {
+          "statement": "eligible.append(key)",
+          "locals": [
+            "key"
+          ]
+        },
+        "826": {
+          "statement": "for task in policy['task_order']:",
+          "locals": [
+            "eligible",
+            "food_priority",
+            "discretionary_cities",
+            "policy"
+          ]
+        },
+        "827": {
+          "statement": "if task == 'personnel':",
+          "locals": [
+            "task"
+          ]
+        },
+        "868": {
+          "statement": "elif task == 'transport' and 'logistics' in state.extension and not defer_transport:",
+          "locals": [
+            "task",
+            "defer_transport"
+          ]
+        },
+        "884": {
+          "statement": "for key in discretionary_cities:",
+          "locals": [
+            "plans",
+            "relief_planner"
+          ]
+        },
+        "885": {
+          "statement": "if command_books.can_spend(state, owner, 'dispatch_transport'):",
+          "locals": [
+            "key"
+          ]
+        },
+        "886": {
+          "statement": "logistics.auto_dispatch_city(game,state,key,plans=plans,relief_planner=relief_planner)",
+          "locals": [
+            "key"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "auto_dispatch_city",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 1157,
+      "signature": "game, state, city_id, *, plans=None, relief_planner=None, non_grain=False",
+      "scope": "city",
+      "arguments": [
+        "city_id",
+        "plans",
+        "relief_planner",
+        "non_grain"
+      ],
+      "markers": {
+        "1159": {
+          "statement": "if (not _pool(state)['cities'][city_id]['policy']['enabled']",
+          "locals": []
+        },
+        "1161": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1162": {
+          "statement": "if not non_grain and logistics_strategy.staging(state):",
+          "locals": []
+        },
+        "1166": {
+          "statement": "if escort_planning.send(game,state,city,planner,(plans or {}).get(city_id)):",
+          "locals": []
+        },
+        "1167": {
+          "statement": "return True",
+          "locals": []
+        },
+        "1168": {
+          "statement": "elif not non_grain and logistics_strategy.army_relief(state):",
+          "locals": []
+        },
+        "1172": {
+          "statement": "if planner.windows:",
+          "locals": []
+        },
+        "1182": {
+          "statement": "return True",
+          "locals": []
+        },
+        "1183": {
+          "statement": "elif not non_grain:",
+          "locals": []
+        },
+        "1195": {
+          "statement": "if rescues:",
+          "locals": []
+        },
+        "1201": {
+          "statement": "return True",
+          "locals": []
+        },
+        "1202": {
+          "statement": "proposed, reason = preview(game, state, city_id)",
+          "locals": []
+        },
+        "1203": {
+          "statement": "if reason:",
+          "locals": [
+            "proposed",
+            "reason"
+          ]
+        },
+        "1204": {
+          "statement": "if reason=='no_surplus':",
+          "locals": [
+            "reason"
+          ]
+        },
+        "1205": {
+          "statement": "return _auto_transfer_city(game,state,city_id)",
+          "locals": [
+            "reason"
+          ]
+        },
+        "1206": {
+          "statement": "return False",
+          "locals": [
+            "reason"
+          ]
+        },
+        "1212": {
+          "statement": "if non_grain:",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "1214": {
+          "statement": "if not any(cargo.values()):",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "1215": {
+          "statement": "return _auto_transfer_city(game,state,city_id)",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "1217": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1226": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1242": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1254": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1261": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1267": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1274": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1275": {
+          "statement": "dispatch(game,state,dict(source=city_id,target=proposed['target'],officers=proposed['officers'],",
+          "locals": [
+            "cargo",
+            "prepaid",
+            "mode",
+            "proposed"
+          ]
+        },
+        "1277": {
+          "statement": "return True",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "preview",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 707,
+      "signature": "game, state, city_id",
+      "scope": "city",
+      "arguments": [
+        "city_id"
+      ],
+      "markers": {
+        "711": {
+          "statement": "if source.owner == 'neutral' or source.owner not in game.catalog.factions:",
+          "locals": [
+            "source",
+            "ledger",
+            "policy",
+            "automatic"
+          ]
+        },
+        "712": {
+          "statement": "return None, 'not_owned'",
+          "locals": []
+        },
+        "714": {
+          "statement": "return None, 'wrong_phase'",
+          "locals": []
+        },
+        "716": {
+          "statement": "return None, 'command_books'",
+          "locals": []
+        },
+        "718": {
+          "statement": "return None, reason",
+          "locals": [
+            "reason"
+          ]
+        },
+        "719": {
+          "statement": "if any(getattr(source, field) < policy['reserve_' + field] for field in _CITY_FIELDS):",
+          "locals": [
+            "policy"
+          ]
+        },
+        "720": {
+          "statement": "return None, 'insufficient_resources'",
+          "locals": []
+        },
+        "722": {
+          "statement": "if target is None or target.id == city_id:",
+          "locals": [
+            "target"
+          ]
+        },
+        "723": {
+          "statement": "return None, 'no_target'",
+          "locals": []
+        },
+        "725": {
+          "statement": "return None, 'no_friendly_target'",
+          "locals": []
+        },
+        "729": {
+          "statement": "-state.officers[i].profile.martial_strength, -state.officers[i].profile.intellect, _key(i)))",
+          "locals": [
+            "inbound",
+            "eligible"
+          ]
+        },
+        "735": {
+          "statement": "if not ids:",
+          "locals": [
+            "target",
+            "inbound",
+            "eligible",
+            "assigned",
+            "retained",
+            "slots",
+            "ids"
+          ]
+        },
+        "736": {
+          "statement": "return None, 'no_spare_officer'",
+          "locals": []
+        },
+        "742": {
+          "statement": "if _pool(state)['receipts'].get('city:' + city_id, 0) > state.turn:",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "743": {
+          "statement": "cargo = _empty_cargo()",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "744": {
+          "statement": "if not any(cargo.values()):",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "745": {
+          "statement": "return None, 'no_surplus'",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "746": {
+          "statement": "if transport_capacity.enabled(state,'physical_capacity'):",
+          "locals": [
+            "cargo"
+          ]
+        },
+        "751": {
+          "statement": "if not choices or back is None:",
+          "locals": [
+            "choices",
+            "back"
+          ]
+        },
+        "755": {
+          "statement": "returning=winter_travel.quote_days(game,state,back[1])",
+          "locals": [
+            "outward"
+          ]
+        },
+        "768": {
+          "statement": "return proposal,None",
+          "locals": [
+            "proposal"
+          ]
+        },
+        "775": {
+          "statement": "return (min(result,key=lambda row:row[0])[1],None) if result else (None,'route_capacity')",
+          "locals": []
+        },
+        "777": {
+          "statement": "if selected is None:",
+          "locals": [
+            "selected"
+          ]
+        },
+        "778": {
+          "statement": "return None, 'no_route'",
+          "locals": []
+        },
+        "788": {
+          "statement": "if source.grain - cargo['grain'] - grain < policy['reserve_grain']:",
+          "locals": [
+            "quote",
+            "grain",
+            "cargo"
+          ]
+        },
+        "789": {
+          "statement": "cargo['grain'] = max(0, source.grain - grain - policy['reserve_grain'])",
+          "locals": [
+            "grain",
+            "cargo"
+          ]
+        },
+        "790": {
+          "statement": "if source.grain - cargo['grain'] - grain < policy['reserve_grain']:",
+          "locals": [
+            "grain",
+            "cargo"
+          ]
+        },
+        "791": {
+          "statement": "return None, 'insufficient_grain'",
+          "locals": []
+        },
+        "792": {
+          "statement": "return dict(target=target.id, officers=ids, cargo=cargo, quote=deepcopy(quote),",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_auto_transfer_city",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 1472,
+      "signature": "game, state, city_id",
+      "scope": "city",
+      "arguments": [
+        "city_id"
+      ],
+      "markers": {
+        "1475": {
+          "statement": "if not command_books.can_spend(state, source.owner, 'transfer') or state.phase not in {'city','ai'}:",
+          "locals": [
+            "source",
+            "policy"
+          ]
+        },
+        "1476": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1478": {
+          "statement": "if target is None or target.owner!=source.owner or target.id==source.id:",
+          "locals": [
+            "target"
+          ]
+        },
+        "1479": {
+          "statement": "return False",
+          "locals": []
+        },
+        "1485": {
+          "statement": "if slots<1:return False",
+          "locals": [
+            "inbound",
+            "wanted",
+            "room",
+            "slots"
+          ]
+        },
+        "1487": {
+          "statement": "if selected is None:return False",
+          "locals": [
+            "selected"
+          ]
+        },
+        "1488": {
+          "statement": "mode,_=selected",
+          "locals": []
+        },
+        "1490": {
+          "statement": "if quote is None or _dangerous(quote,policy):return False",
+          "locals": [
+            "mode",
+            "quote"
+          ]
+        },
+        "1492": {
+          "statement": "for ident in sorted(_eligible(game,state,source),key=lambda i:(-state.officers[i].profile.martial_strength,_key(i))):",
+          "locals": []
+        },
+        "1493": {
+          "statement": "if len(chosen)>=slots:break",
+          "locals": [
+            "ident",
+            "chosen",
+            "slots"
+          ]
+        },
+        "1494": {
+          "statement": "if _rations(game, state,quote,[*chosen,ident],dict(reserves=0))<=max(0,source.grain-policy['reserve_grain']):",
+          "locals": [
+            "ident",
+            "chosen",
+            "policy"
+          ]
+        },
+        "1495": {
+          "statement": "chosen.append(ident)",
+          "locals": [
+            "ident",
+            "chosen"
+          ]
+        },
+        "1496": {
+          "statement": "if not chosen:return False",
+          "locals": [
+            "chosen"
+          ]
+        },
+        "1497": {
+          "statement": "game._queue_march(state,source,target,chosen,'transfer',mode)",
+          "locals": [
+            "chosen",
+            "mode",
+            "target"
+          ]
+        },
+        "1498": {
+          "statement": "return True",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_target",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 337,
+      "signature": "game, state, source, policy",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "policy"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_safe_quote",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 454,
+      "signature": "game, state, source, target, policy, *, quotes=None",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "target",
+        "policy"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_dangerous",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 344,
+      "signature": "quote, policy",
+      "scope": "child",
+      "arguments": [
+        "quote",
+        "policy"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_eligible",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 459,
+      "signature": "game, state, source, *, absent=None, automatic=None, compound_actor=None, capacity_checks=False",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "absent",
+        "automatic",
+        "compound_actor",
+        "capacity_checks"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_present_count",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 481,
+      "signature": "game, state, source, *, absent=None",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "absent"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_inbound",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 317,
+      "signature": "state, key, *, game=None",
+      "scope": "child",
+      "arguments": [
+        "key"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "_rations",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 514,
+      "signature": "game, state, quote, ids, cargo",
+      "scope": "child",
+      "arguments": [
+        "quote",
+        "ids",
+        "cargo"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.logistics",
+      "qualname": "dispatch",
+      "file": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db",
+      "first": 943,
+      "signature": "game, state, payload, owner, *, emergency_grain=None, relief_planner=None, donor_budget=None, allocation=None, convoy_relief_quote=None, regional_order=None, strategic_order=None, strategic_path=None, strategic_floor=None, transshipment_quote=None, coordination_offer=None, road_order=None",
+      "scope": "city",
+      "arguments": [
+        "payload",
+        "owner",
+        "emergency_grain",
+        "regional_order"
+      ],
+      "markers": {
+        "951": {
+          "statement": "source, target = state.cities[payload['source']], state.cities[payload['target']]",
+          "locals": []
+        },
+        "965": {
+          "statement": "if (owner == 'neutral' or source.owner != owner or target.owner != owner and road_order is None",
+          "locals": []
+        },
+        "974": {
+          "statement": "if transport_capacity.dispatch_blocker(state,source):",
+          "locals": [
+            "policy",
+            "automatic"
+          ]
+        },
+        "976": {
+          "statement": "ids, cargo, mode = payload.get('officers'), payload.get('cargo'), payload.get('route_mode', 'land')",
+          "locals": []
+        },
+        "987": {
+          "statement": "or any(type(i) not in (int, str) for i in ids) or len(ids) != len(set(ids))",
+          "locals": [
+            "eligible",
+            "ids"
+          ]
+        },
+        "1032": {
+          "statement": "if quote is None or _dangerous(quote, policy) or not safe_capacity_route(game,state,quote):",
+          "locals": [
+            "quote",
+            "mode"
+          ]
+        },
+        "1053": {
+          "statement": "if any(getattr(source, field) - cargo[field] < policy['reserve_' + field] for field in checked_fields):",
+          "locals": [
+            "checked_fields",
+            "cargo"
+          ]
+        },
+        "1057": {
+          "statement": "if (road_order is None and emergency_grain is None and special is None and relief is None",
+          "locals": [
+            "grain",
+            "quote"
+          ]
+        },
+        "1070": {
+          "statement": "if source.grain - cargo['grain'] - grain < policy['reserve_grain']:",
+          "locals": [
+            "grain",
+            "cargo"
+          ]
+        },
+        "1101": {
+          "statement": "for field in _CITY_FIELDS:",
+          "locals": [
+            "cargo",
+            "grain"
+          ]
+        },
+        "1106": {
+          "statement": "command_books.spend(state, source, 'dispatch_transport')",
+          "locals": [
+            "cargo",
+            "grain"
+          ]
+        },
+        "1107": {
+          "statement": "source.grain -= grain",
+          "locals": [
+            "cargo",
+            "grain"
+          ]
+        },
+        "1108": {
+          "statement": "state.extension['officer_actions'].update({str(i): state.turn for i in ids})",
+          "locals": [
+            "ids"
+          ]
+        },
+        "1111": {
+          "statement": "row = dict(id=pool['next_id'], owner=owner, source=source.id, target=target.id,",
+          "locals": []
+        },
+        "1134": {
+          "statement": "transport_capacity.record_dispatch(state,source.id)",
+          "locals": [
+            "row"
+          ]
+        },
+        "1135": {
+          "statement": "pool['convoys'].append(row)",
+          "locals": [
+            "row"
+          ]
+        },
+        "1139": {
+          "statement": "_event(game, state, 'transport_departed', row)",
+          "locals": [
+            "row"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.travel",
+      "qualname": "TravelCampaign._queue_march",
+      "file": "source/remake/travel.py",
+      "sha256": "41a098f95fc3e279801b23cca377342ac1cfac1753326cce42872ac540d55292",
+      "first": 346,
+      "signature": "self, state, source, target, ids, kind, mode='fastest', *, battle_grain=None, supply_detour=False, staging_budgets=None, march_stock=None",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "target",
+        "ids",
+        "kind",
+        "mode",
+        "battle_grain",
+        "staging_budgets",
+        "march_stock"
+      ],
+      "markers": {
+        "352": {
+          "statement": "order = 'depart' if kind == 'attack' else 'transfer'",
+          "locals": []
+        },
+        "354": {
+          "statement": "if not ids or len(ids) != len(set(ids)) or any(i in self._march_ids(state) for i in ids):",
+          "locals": [
+            "order"
+          ]
+        },
+        "361": {
+          "statement": "elif self._city_occupancy(state,target)+len(ids)>self.catalog.rules.city_officer_capacity:",
+          "locals": []
+        },
+        "364": {
+          "statement": "adjacent=kind=='attack',officers=ids)",
+          "locals": [
+            "order"
+          ]
+        },
+        "365": {
+          "statement": "if not quote:",
+          "locals": [
+            "quote"
+          ]
+        },
+        "389": {
+          "statement": "if available < grain:",
+          "locals": [
+            "available",
+            "grain",
+            "quote"
+          ]
+        },
+        "396": {
+          "statement": "command_books.spend(state, source, order)",
+          "locals": [
+            "grain",
+            "order"
+          ]
+        },
+        "397": {
+          "statement": "source.grain -= grain",
+          "locals": [
+            "grain"
+          ]
+        },
+        "398": {
+          "statement": "state.extension['officer_actions'].update({str(i): state.turn for i in ids})",
+          "locals": [
+            "ids"
+          ]
+        },
+        "410": {
+          "statement": "travel['marches'].append(row)",
+          "locals": [
+            "row"
+          ]
+        },
+        "411": {
+          "statement": "route_observation.march(state,row,'departed')",
+          "locals": [
+            "row"
+          ]
+        },
+        "412": {
+          "statement": "winter_weather.action(self,state,f'{kind}_departed',source.id,owner=source.owner,",
+          "locals": [
+            "row"
+          ]
+        },
+        "416": {
+          "statement": "if 'domestic' in state.extension:",
+          "locals": [
+            "row"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.travel",
+      "qualname": "TravelCampaign._travel_path",
+      "file": "source/remake/travel.py",
+      "sha256": "41a098f95fc3e279801b23cca377342ac1cfac1753326cce42872ac540d55292",
+      "first": 114,
+      "signature": "self, state, source, target, owner, mode='fastest', *, adjacent=False, officers=(), cargo=0, reserves=0",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "target",
+        "owner",
+        "mode",
+        "adjacent"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.transport_capacity",
+      "qualname": "dispatch_blocker",
+      "file": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1",
+      "first": 108,
+      "signature": "state, source, active=None",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "active"
+      ],
+      "markers": {
+        "109": {
+          "statement": "if dispatch_count(state, source.id) >= dispatch_limit(state):",
+          "locals": []
+        },
+        "110": {
+          "statement": "return 'already_dispatched'",
+          "locals": []
+        },
+        "111": {
+          "statement": "if active_count(state, source, active) >= active_limit(state):",
+          "locals": []
+        },
+        "112": {
+          "statement": "return 'in_transit'",
+          "locals": []
+        },
+        "113": {
+          "statement": "return None",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.transport_capacity",
+      "qualname": "dispatch_count",
+      "file": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1",
+      "first": 72,
+      "signature": "state, source",
+      "scope": "city",
+      "arguments": [
+        "source"
+      ],
+      "markers": {
+        "73": {
+          "statement": "if enabled(state):",
+          "locals": []
+        },
+        "75": {
+          "statement": "return record[1] if record is not None and record[0] == state.turn else 0",
+          "locals": [
+            "record"
+          ]
+        },
+        "76": {
+          "statement": "return int(state.extension['logistics']['cities'][source]['last_dispatch_turn'] == state.turn)",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.transport_capacity",
+      "qualname": "active_count",
+      "file": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1",
+      "first": 67,
+      "signature": "state, source, active=None",
+      "scope": "city",
+      "arguments": [
+        "source",
+        "active"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.transport_capacity",
+      "qualname": "record_dispatch",
+      "file": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1",
+      "first": 79,
+      "signature": "state, source",
+      "scope": "city",
+      "arguments": [
+        "source"
+      ],
+      "markers": {
+        "80": {
+          "statement": "if enabled(state):",
+          "locals": []
+        },
+        "82": {
+          "statement": "state.extension['logistics']['cities'][source]['last_dispatch_turn'] = state.turn",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.transport_capacity",
+      "qualname": "active_limit",
+      "file": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1",
+      "first": 50,
+      "signature": "state",
+      "scope": "child",
+      "arguments": [],
+      "markers": {}
+    },
+    {
+      "module": "remake.transport_capacity",
+      "qualname": "dispatch_limit",
+      "file": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1",
+      "first": 54,
+      "signature": "state",
+      "scope": "child",
+      "arguments": [],
+      "markers": {}
+    },
+    {
+      "module": "remake.transport_capacity",
+      "qualname": "ai_policy",
+      "file": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1",
+      "first": 148,
+      "signature": "state, owner, policy, *, automatic",
+      "scope": "child",
+      "arguments": [
+        "owner",
+        "policy",
+        "automatic"
+      ],
+      "markers": {
+        "149": {
+          "statement": "if (automatic and owner != state.player and enabled(state, 'mode_aware_ai_policy')",
+          "locals": []
+        },
+        "151": {
+          "statement": "return dict(policy, allow_sea=True)",
+          "locals": []
+        },
+        "152": {
+          "statement": "return policy",
+          "locals": []
+        }
+      }
+    },
+    {
+      "module": "remake.command_books",
+      "qualname": "can_spend",
+      "file": "source/remake/command_books.py",
+      "sha256": "777769ac83fab0285ca05ec3ebe89195a2127f6d10a46f73b341d247dddfc298",
+      "first": 77,
+      "signature": "state, owner, kind=1",
+      "scope": "owner",
+      "arguments": [
+        "owner",
+        "kind"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.command_books",
+      "qualname": "remaining",
+      "file": "source/remake/command_books.py",
+      "sha256": "777769ac83fab0285ca05ec3ebe89195a2127f6d10a46f73b341d247dddfc298",
+      "first": 70,
+      "signature": "state, owner",
+      "scope": "child",
+      "arguments": [
+        "owner"
+      ],
+      "markers": {
+        "74": {
+          "statement": "return max(0, row['total'] - row['used'])",
+          "locals": [
+            "row"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.command_books",
+      "qualname": "spend",
+      "file": "source/remake/command_books.py",
+      "sha256": "777769ac83fab0285ca05ec3ebe89195a2127f6d10a46f73b341d247dddfc298",
+      "first": 89,
+      "signature": "state, city, kind",
+      "scope": "owner",
+      "arguments": [
+        "city",
+        "kind"
+      ],
+      "markers": {
+        "95": {
+          "statement": "if amount:",
+          "locals": [
+            "amount"
+          ]
+        },
+        "97": {
+          "statement": "close_allocation(state, city.owner)",
+          "locals": [
+            "row",
+            "amount"
+          ]
+        },
+        "100": {
+          "statement": "# Retained as a historical activity marker, never as an eligibility lock.",
+          "locals": [
+            "row",
+            "amount"
+          ]
+        },
+        "102": {
+          "statement": "return amount",
+          "locals": [
+            "amount"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.historical_campaigns",
+      "qualname": "hold_longyou_garrison",
+      "file": "source/remake/historical_campaigns.py",
+      "sha256": "be55a4d7acef40b43e6bc7d5581f4b948b145920f94a648f5713523b52e717d7",
+      "first": 255,
+      "signature": "game, state, city",
+      "scope": "city",
+      "arguments": [
+        "city"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.regional_market",
+      "qualname": "procure",
+      "file": "source/remake/regional_market.py",
+      "sha256": "9d3c03ce6a2df7686ca81f828d574885be32998fe21dcf80072a9e4762d5a3a6",
+      "first": 259,
+      "signature": "game, state, owner, plan",
+      "scope": "owner",
+      "arguments": [
+        "owner",
+        "plan"
+      ],
+      "markers": {
+        "261": {
+          "statement": "if pricing.stage(state)<pricing.PROCUREMENT:",
+          "locals": []
+        },
+        "262": {
+          "statement": "return False",
+          "locals": []
+        },
+        "268": {
+          "statement": "if not keys or not command_books.can_spend(state,owner,2):",
+          "locals": [
+            "keys",
+            "preparation"
+          ]
+        },
+        "269": {
+          "statement": "return False",
+          "locals": [
+            "keys"
+          ]
+        },
+        "271": {
+          "statement": "if reviews.get(owner)==state.turn:",
+          "locals": [
+            "reviews"
+          ]
+        },
+        "272": {
+          "statement": "return False",
+          "locals": [
+            "reviews"
+          ]
+        },
+        "274": {
+          "statement": "planner=Planner(game,state,owner,decision=plan,automatic=True)",
+          "locals": []
+        },
+        "276": {
+          "statement": "for key in keys:",
+          "locals": [
+            "keys",
+            "preparation",
+            "attempts"
+          ]
+        },
+        "280": {
+          "statement": "requested = min(row.monthly*2, needed)",
+          "locals": [
+            "needed",
+            "due",
+            "planning"
+          ]
+        },
+        "282": {
+          "statement": "continue",
+          "locals": [
+            "key",
+            "requested"
+          ]
+        },
+        "284": {
+          "statement": "if not plan.budgets[key]['market_affordable']:",
+          "locals": [
+            "key",
+            "local"
+          ]
+        },
+        "286": {
+          "statement": "if due<=1 and (local['grain']>=requested or",
+          "locals": [
+            "key",
+            "due",
+            "requested",
+            "local"
+          ]
+        },
+        "288": {
+          "statement": "continue",
+          "locals": [
+            "key",
+            "due",
+            "requested",
+            "local"
+          ]
+        },
+        "289": {
+          "statement": "quotes,rejections=planner.options(target,requested,deadline=due*10)",
+          "locals": [
+            "key",
+            "due",
+            "requested",
+            "local"
+          ]
+        },
+        "290": {
+          "statement": "best=None",
+          "locals": [
+            "quotes",
+            "rejections"
+          ]
+        },
+        "292": {
+          "statement": "eta=q['arrival_turn']-state.turn",
+          "locals": [
+            "q"
+          ]
+        },
+        "295": {
+          "statement": "if conflicts(state,q) or not remaining:",
+          "locals": [
+            "q",
+            "eta",
+            "remaining",
+            "local",
+            "requested"
+          ]
+        },
+        "296": {
+          "statement": "continue",
+          "locals": [
+            "q",
+            "remaining"
+          ]
+        },
+        "297": {
+          "statement": "if local['grain']>=requested and (not q['timely'] or q['landed_cents']>=local['rate']*100):",
+          "locals": [
+            "q",
+            "remaining",
+            "local",
+            "requested"
+          ]
+        },
+        "298": {
+          "statement": "continue",
+          "locals": [
+            "q"
+          ]
+        },
+        "301": {
+          "statement": "if not q['timely'] and min(q['net'],remaining)*2<q['expected_rations']:",
+          "locals": [
+            "q",
+            "remaining"
+          ]
+        },
+        "302": {
+          "statement": "continue",
+          "locals": [
+            "q",
+            "remaining"
+          ]
+        },
+        "303": {
+          "statement": "best=q",
+          "locals": [
+            "q",
+            "remaining"
+          ]
+        },
+        "304": {
+          "statement": "break",
+          "locals": [
+            "best"
+          ]
+        },
+        "308": {
+          "statement": "if best:",
+          "locals": [
+            "key",
+            "best",
+            "attempts"
+          ]
+        },
+        "310": {
+          "statement": "start(game,state,best,automatic=True)",
+          "locals": [
+            "best"
+          ]
+        },
+        "311": {
+          "statement": "if planning:",
+          "locals": [
+            "best"
+          ]
+        },
+        "315": {
+          "statement": "return True",
+          "locals": []
+        },
+        "317": {
+          "statement": "return False",
+          "locals": [
+            "attempts"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.regional_market",
+      "qualname": "automatic_trade",
+      "file": "source/remake/regional_market.py",
+      "sha256": "9d3c03ce6a2df7686ca81f828d574885be32998fe21dcf80072a9e4762d5a3a6",
+      "first": 320,
+      "signature": "game, state, owner, shortages",
+      "scope": "owner",
+      "arguments": [
+        "owner",
+        "shortages"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.regional_market",
+      "qualname": "start",
+      "file": "source/remake/regional_market.py",
+      "sha256": "9d3c03ce6a2df7686ca81f828d574885be32998fe21dcf80072a9e4762d5a3a6",
+      "first": 53,
+      "signature": "game, state, order, *, automatic=False",
+      "scope": "city",
+      "arguments": [
+        "order",
+        "automatic"
+      ],
+      "markers": {
+        "57": {
+          "statement": "if conflicts(state,order):",
+          "locals": [
+            "kind",
+            "source"
+          ]
+        },
+        "61": {
+          "statement": "city=facilities._city(game,state,source.id,order['owner'],service='market',kind='trade_grain')",
+          "locals": []
+        },
+        "64": {
+          "statement": "if transport_capacity.enabled(state) and actor not in logistics._eligible(game,state,city,automatic=automatic):",
+          "locals": [
+            "actor"
+          ]
+        },
+        "67": {
+          "statement": "if (offer['grain']!=order['cargo'] or offer['gold']!=order['gold']",
+          "locals": [
+            "offer",
+            "actor"
+          ]
+        },
+        "70": {
+          "statement": "command_books.require(state,city.owner,2)",
+          "locals": [
+            "offer"
+          ]
+        },
+        "83": {
+          "statement": "facilities._settle_grain_trade(game,state,city,actor,'buy',offer['batches'],offer['grain'],",
+          "locals": [
+            "offer",
+            "item"
+          ]
+        },
+        "85": {
+          "statement": "ledger['next_id']+=1",
+          "locals": [
+            "item"
+          ]
+        },
+        "89": {
+          "statement": "_report(state,'regional_purchase',item,grain=offer['grain'],gold=offer['gold'],",
+          "locals": [
+            "item"
+          ]
+        },
+        "98": {
+          "statement": "convoy=logistics.dispatch(game,state,dict(source=source.id,target=order['target'],officers=[actor],",
+          "locals": [
+            "item",
+            "offer"
+          ]
+        },
+        "104": {
+          "statement": "item.update(status='failed',reason=str(error))",
+          "locals": [
+            "item",
+            "error"
+          ]
+        },
+        "105": {
+          "statement": "_report(state,'regional_dispatch_failed',item,grain_retained=offer['grain'],reason=str(error))",
+          "locals": [
+            "item"
+          ]
+        },
+        "107": {
+          "statement": "item.update(convoy=convoy['id'],status='dispatched')",
+          "locals": [
+            "item",
+            "convoy"
+          ]
+        },
+        "109": {
+          "statement": "_report(state,'regional_dispatch',item,grain=convoy['initial_cargo']['grain'],",
+          "locals": [
+            "item",
+            "journey"
+          ]
+        },
+        "112": {
+          "statement": "return item",
+          "locals": [
+            "item"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.regional_market",
+      "qualname": "conflicts",
+      "file": "source/remake/regional_market.py",
+      "sha256": "9d3c03ce6a2df7686ca81f828d574885be32998fe21dcf80072a9e4762d5a3a6",
+      "first": 40,
+      "signature": "state, quote",
+      "scope": "child",
+      "arguments": [
+        "quote"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.regional_procurement",
+      "qualname": "Planner.options",
+      "file": "source/remake/regional_procurement.py",
+      "sha256": "d8c6edb3f68284f606dcd1b714b3409e83a685ab4f776b54af8c18196cfe9f3c",
+      "first": 149,
+      "signature": "self, target, requested, *, source=None, purpose='procurement', deadline=None, coordination_safety=None, recovery_reserve=False",
+      "scope": "planner",
+      "arguments": [
+        "target",
+        "requested",
+        "source",
+        "purpose",
+        "deadline",
+        "coordination_safety",
+        "recovery_reserve"
+      ],
+      "markers": {
+        "153": {
+          "statement": "if (market_pricing.stage(state)<market_pricing.PROCUREMENT or not facilities._ready(state,owner)",
+          "locals": [
+            "owner"
+          ]
+        },
+        "155": {
+          "statement": "return [], {'city_or_orders':1}",
+          "locals": []
+        },
+        "158": {
+          "statement": "if city.id==target.id or source is not None and city.id!=source:",
+          "locals": [
+            "city"
+          ]
+        },
+        "159": {
+          "statement": "continue",
+          "locals": [
+            "city"
+          ]
+        },
+        "163": {
+          "statement": "if self.automatic and forecast is not None and forecast.zero_in is not None:",
+          "locals": [
+            "city",
+            "data",
+            "prices",
+            "forecast"
+          ]
+        },
+        "165": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "forecast"
+          ]
+        },
+        "173": {
+          "statement": "if amount<=0:",
+          "locals": [
+            "city",
+            "floor",
+            "cap",
+            "available_gold",
+            "amount",
+            "prices",
+            "gold_floor",
+            "data"
+          ]
+        },
+        "176": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "floor",
+            "cap",
+            "available_gold",
+            "amount",
+            "prices",
+            "data"
+          ]
+        },
+        "177": {
+          "statement": "entity,reason=_entity(game,state,owner,city,self.active,self.absent,self.decision,self.posts,",
+          "locals": [
+            "city",
+            "amount"
+          ]
+        },
+        "180": {
+          "statement": "if reason:",
+          "locals": [
+            "entity",
+            "reason",
+            "city"
+          ]
+        },
+        "182": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "reason"
+          ]
+        },
+        "184": {
+          "statement": "if policy['target_city'] not in (None,target.id):",
+          "locals": [
+            "city",
+            "policy",
+            "escort",
+            "ration_stock"
+          ]
+        },
+        "186": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "policy"
+          ]
+        },
+        "187": {
+          "statement": "candidates.append((city,policy,escort,ration_stock,amount,prices))",
+          "locals": [
+            "city",
+            "policy",
+            "escort",
+            "ration_stock",
+            "amount"
+          ]
+        },
+        "189": {
+          "statement": "if not candidates:",
+          "locals": []
+        },
+        "190": {
+          "statement": "return [],dict(failures)",
+          "locals": [
+            "failures"
+          ]
+        },
+        "195": {
+          "statement": "for city,policy,escort,ration_stock,amount,prices in candidates:",
+          "locals": []
+        },
+        "199": {
+          "statement": "if not outward or not backward:",
+          "locals": [
+            "city",
+            "outward",
+            "backward"
+          ]
+        },
+        "201": {
+          "statement": "continue",
+          "locals": [
+            "city"
+          ]
+        },
+        "205": {
+          "statement": "market=grain_market.row(state,city.id)",
+          "locals": [
+            "city",
+            "roles"
+          ]
+        },
+        "208": {
+          "statement": "meal=_meal(game,state,route,escort)",
+          "locals": [
+            "city",
+            "mode",
+            "route"
+          ]
+        },
+        "210": {
+          "statement": "if not meal or not back:",
+          "locals": [
+            "city",
+            "meal",
+            "back"
+          ]
+        },
+        "212": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode"
+          ]
+        },
+        "217": {
+          "statement": "if coordination_safety is not None:",
+          "locals": [
+            "city",
+            "protect",
+            "demand"
+          ]
+        },
+        "221": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode"
+          ]
+        },
+        "225": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode"
+          ]
+        },
+        "230": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode",
+            "protect",
+            "ration_stock"
+          ]
+        },
+        "237": {
+          "statement": "if cap<=0:",
+          "locals": [
+            "city",
+            "mode",
+            "cap",
+            "loading",
+            "free_space"
+          ]
+        },
+        "239": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode"
+          ]
+        },
+        "250": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode"
+          ]
+        },
+        "260": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode"
+          ]
+        },
+        "266": {
+          "statement": "continue",
+          "locals": [
+            "city",
+            "mode"
+          ]
+        },
+        "305": {
+          "statement": "results.append(row)",
+          "locals": [
+            "city",
+            "mode",
+            "row"
+          ]
+        },
+        "306": {
+          "statement": "self.work['evaluations']+=1",
+          "locals": [
+            "roles"
+          ]
+        },
+        "314": {
+          "statement": "return sorted(results,key=rank),dict(failures)",
+          "locals": [
+            "roles"
+          ]
+        },
+        "315": {
+          "statement": "return sorted(results,key=lambda q:(q['timely'] is False,q['landed_cents'],-q['net'],q['days'],",
+          "locals": [
+            "roles"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.regional_procurement",
+      "qualname": "_entity",
+      "file": "source/remake/regional_procurement.py",
+      "sha256": "d8c6edb3f68284f606dcd1b714b3409e83a685ab4f776b54af8c18196cfe9f3c",
+      "first": 64,
+      "signature": "game, state, owner, source, active, absent, decision, posts, *, automatic, coordinated=False, recovery_reserve=False",
+      "scope": "entity",
+      "arguments": [
+        "owner",
+        "source",
+        "active",
+        "absent",
+        "decision",
+        "posts",
+        "automatic",
+        "coordinated",
+        "recovery_reserve"
+      ],
+      "markers": {
+        "68": {
+          "statement": "if transport_capacity.dispatch_blocker(state,source,active):",
+          "locals": [
+            "policy"
+          ]
+        },
+        "69": {
+          "statement": "return None, 'source_transport_busy'",
+          "locals": []
+        },
+        "71": {
+          "statement": "return None, 'source_policy'",
+          "locals": []
+        },
+        "73": {
+          "statement": "return None, 'source_defence'",
+          "locals": []
+        },
+        "76": {
+          "statement": "if len(officers)<=policy['reserve_officers']:",
+          "locals": [
+            "officers"
+          ]
+        },
+        "77": {
+          "statement": "return None, 'no_escorts'",
+          "locals": []
+        },
+        "83": {
+          "statement": "eligible=[i for i in officers if i not in locked and state.officers[i].health>0",
+          "locals": [
+            "locked"
+          ]
+        },
+        "86": {
+          "statement": "if coordinated or transport_capacity.enabled(state):",
+          "locals": [
+            "eligible"
+          ]
+        },
+        "91": {
+          "statement": "if not eligible:",
+          "locals": [
+            "eligible"
+          ]
+        },
+        "92": {
+          "statement": "return None, 'no_escorts'",
+          "locals": []
+        },
+        "94": {
+          "statement": "budget=decision.budgets.get(source.id,{}) if decision is not None else {}",
+          "locals": [
+            "escort"
+          ]
+        },
+        "98": {
+          "statement": "return None, 'source_defence'",
+          "locals": [
+            "escort",
+            "budget"
+          ]
+        },
+        "105": {
+          "statement": "floor = max(policy['reserve_grain'], budget.get('minimum_export_floor',0),",
+          "locals": [
+            "unreserved"
+          ]
+        },
+        "109": {
+          "statement": "return (source,policy,escort,max(0,unreserved-floor)), None",
+          "locals": [
+            "unreserved",
+            "floor",
+            "escort",
+            "policy"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.facilities",
+      "qualname": "_settle_grain_trade",
+      "file": "source/remake/facilities.py",
+      "sha256": "68e8622215cc5db3715911e885645f2e2ceb557172d95f052fbf04b2d6e29558",
+      "first": 421,
+      "signature": "game, state, city, actor, direction, batches, grain, gold, rate, *, emergency=False, channel=None",
+      "scope": "city",
+      "arguments": [
+        "city",
+        "actor",
+        "direction",
+        "batches",
+        "grain",
+        "gold",
+        "rate",
+        "emergency",
+        "channel"
+      ],
+      "markers": {
+        "423": {
+          "statement": "_charge(state, city, actor, gold if direction == 'buy' else 0, kind='trade_grain')",
+          "locals": []
+        },
+        "424": {
+          "statement": "if direction == 'buy':",
+          "locals": []
+        },
+        "431": {
+          "statement": "if grain_market.row(state, city.id) is not None:",
+          "locals": []
+        },
+        "435": {
+          "statement": "if emergency:",
+          "locals": [
+            "details"
+          ]
+        },
+        "438": {
+          "statement": "return details",
+          "locals": [
+            "details"
+          ]
+        }
+      }
+    },
+    {
+      "module": "remake.facilities",
+      "qualname": "emergency_quote",
+      "file": "source/remake/facilities.py",
+      "sha256": "68e8622215cc5db3715911e885645f2e2ceb557172d95f052fbf04b2d6e29558",
+      "first": 397,
+      "signature": "game, state, city, limit",
+      "scope": "child",
+      "arguments": [
+        "city",
+        "requested"
+      ],
+      "markers": {}
+    },
+    {
+      "module": "remake.facilities",
+      "qualname": "_ready",
+      "file": "source/remake/facilities.py",
+      "sha256": "68e8622215cc5db3715911e885645f2e2ceb557172d95f052fbf04b2d6e29558",
+      "first": 182,
+      "signature": "state, owner",
+      "scope": "child",
+      "arguments": [
+        "owner"
+      ],
+      "markers": {}
+    }
+  ],
+  "inputs_sha256": "d61b77169bf431943d2d28cd5023f8423365a84eebef88df33f84892be2f4cd7",
+  "expected_edges": [
+    [
+      "strategic_ai.run",
+      "domestic.prioritize_grain",
+      "strategy selects owner relief"
+    ],
+    [
+      "strategic_ai.run",
+      "domestic.finish_faction_turn",
+      "owner finish"
+    ],
+    [
+      "domestic.prioritize_grain",
+      "regional_market.procure",
+      "regional shortage relief"
+    ],
+    [
+      "domestic.finish_faction_turn",
+      "regional_market.automatic_trade",
+      "distinct trade path"
+    ],
+    [
+      "regional_market.procure",
+      "regional_procurement.Planner.options",
+      "target quote visit"
+    ],
+    [
+      "regional_procurement.Planner.options",
+      "regional_procurement._entity",
+      "actual eligible source visit"
+    ],
+    [
+      "regional_market.procure",
+      "regional_market.start",
+      "first acceptable option"
+    ],
+    [
+      "regional_market.start",
+      "facilities._settle_grain_trade",
+      "purchased stock and purchase order"
+    ],
+    [
+      "regional_market.start",
+      "logistics.dispatch",
+      "physical departure and freight order"
+    ],
+    [
+      "logistics.dispatch",
+      "transport_capacity.record_dispatch",
+      "legacy marker or 303 ledger"
+    ],
+    [
+      "domestic.finish_faction_turn",
+      "domestic.run_automatic",
+      "ordinary automatic path"
+    ],
+    [
+      "domestic.run_automatic",
+      "logistics.auto_dispatch_city",
+      "normal transport task"
+    ],
+    [
+      "domestic.finish_faction_turn",
+      "logistics.auto_dispatch_city",
+      "coordinated non-grain path"
+    ],
+    [
+      "logistics.auto_dispatch_city",
+      "logistics.preview",
+      "ordinary quote"
+    ],
+    [
+      "logistics.preview",
+      "transport_capacity.dispatch_blocker",
+      "dispatch count before active count"
+    ],
+    [
+      "logistics.auto_dispatch_city",
+      "logistics._auto_transfer_city",
+      "no_surplus or emptied non-grain cargo"
+    ],
+    [
+      "logistics._auto_transfer_city",
+      "travel.TravelCampaign._queue_march",
+      "official transfer commit"
+    ],
+    [
+      "facilities._settle_grain_trade",
+      "command_books.spend",
+      "through actual intermediate charge/consume"
+    ],
+    [
+      "travel.TravelCampaign._queue_march",
+      "command_books.spend",
+      "movement charge"
+    ],
+    [
+      "logistics.dispatch",
+      "command_books.spend",
+      "convoy charge"
+    ]
+  ],
+  "semantics": {
+    "param": "Actual bound input at Python call event",
+    "local": "Whitelisted already assigned name observed on arrival at a source line, before executing that line",
+    "result": "Actual Python return; classify unwind by instruction and exception event",
+    "raw_snapshots": "Selected raw world fields available to the caller, not a claim that checks read them",
+    "strategic_scope": "Trace run only for the registered entry edges; within run retain actual Liu Zhang sites",
+    "owner_scope": "Use actual owner from local owner/state or spend city",
+    "city_scope": "Use string city_id/source, domain source city, order/payload source, or registered parent source where applicable",
+    "planner_scope": "Use Planner self.owner and self.state; retain actual target traversal and ordered returned quotes",
+    "source_filter": "Retain per-source branch outcomes. Capture Ba-specific resource and route values after assignment",
+    "child_scope": "Use nearest registered case caller; retain actual direct call site for short-circuit association",
+    "anchor": "Latest legacy sequence emitted before the sidecar event; the sidecar does not increment it",
+    "state_receipt": "Canonical complete game.to_dict digest and exact original command index, action, turn, rng and diagnostic row count"
+  }
+}
