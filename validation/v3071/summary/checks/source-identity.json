@@ -1,0 +1,98 @@
+{
+  "release": "V3.0.7.1",
+  "tool_head": "04ab575495a28d20fd663e5bb9260fbe80f8f963",
+  "contract_commit": "113683f11f37ae166e6d95d1d71ab8dca3912ada",
+  "production_base": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+  "trees": {
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511"
+  },
+  "diff_production_paths": [],
+  "tool_paths": [
+    "docs/node-wait-attribution-v3071/archival-cross-check.json",
+    "docs/node-wait-attribution-v3071/contract.md",
+    "docs/node-wait-attribution-v3071/inputs.json",
+    "docs/node-wait-attribution-v3071/protocol.json",
+    "tools/economy-balance/fixtures/v3071/n2-task-loss.jsonl",
+    "tools/economy-balance/fixtures/v3071/python-06.jsonl",
+    "tools/economy-balance/fixtures/v3071/rust-02.jsonl",
+    "tools/economy-balance/run_v3055_evidence_tests.py",
+    "tools/economy-balance/test_v3071_attribution.py",
+    "tools/economy-balance/v3071_ai_trace.py",
+    "tools/economy-balance/v3071_analyze.py",
+    "tools/economy-balance/v3071_cargo.py",
+    "tools/economy-balance/v3071_credit.py",
+    "tools/economy-balance/v3071_diagnose.py",
+    "tools/economy-balance/v3071_inputs.py",
+    "tools/economy-balance/v3071_mechanisms.py",
+    "tools/economy-balance/v3071_n3.py"
+  ],
+  "original_archive": {
+    "head": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+    "root": "validation/v307",
+    "original_run": 46363835868,
+    "attempt": 1,
+    "role": "recorded production plus final offline implementation"
+  },
+  "evaluation_sources": {
+    "protocol.json": "6d066d10a7723bf2fe4e758ae9af4e582a71dc4d29f3a495638ea72ff9ef8e17",
+    "evaluate.py": "808b24175d087bb8e2cb7d80126005f67fd6c4f3736a0c39d91e491cb60c460e",
+    "v307_observation_format.py": "ed8b6bb9ce4bcfe0275dfcdc3608256668521d8026a479c3745cbf0ec880b76e",
+    "check_mechanism.py": "3f14812bcd845030867768f289afb7a730e578a68e325ec6863392628b84c2b7",
+    "check_accounts.py": "33e452ed92ec14741b68fd3d471b5c982ef89176d8f95ca2e252e3e7163c7fc3"
+  },
+  "archived_execution_freeze": "d5348702f9a511966597ff6e224985d61c3661c0a34895b7066ad6fc84a73da3",
+  "actual_diagnostic_producer": {
+    "v3071_ai_trace.py": "cc35a989fb89febe2872c65968ecbf7eec27935c588b77a3052407fa8c672e0f",
+    "v3071_diagnose.py": "ad15c01c8099199f6238eed85a873ded0807e8b5cb57b863f3d2667b454f9e22",
+    "v3071_inputs.py": "0e709045275b621dad0bbff11acc197002fd3528ca6d2f75b8a2c4d03c3c6ef4",
+    "v3071_n3.py": "1bf1aa5f71b9103c4d0506b6b09162c4f12c9689aa1906a14f5c2b8f2738fe73"
+  },
+  "actual_diagnostic_runtime_git_checkout": "113683f11f37ae166e6d95d1d71ab8dca3912ada",
+  "analysis_tools": {
+    "tools/economy-balance/v3071_inputs.py": "d08b7c43f37df9e35c76923411b68fca40d1f726b8bc4a0e37e6e8303949a72e",
+    "tools/economy-balance/v3071_credit.py": "d438f218aa4795385274a5684a910819a1abc264239a55225de07a1156a5a798",
+    "tools/economy-balance/v3071_cargo.py": "d7aa9e3a58d73bbf5b554cbe8277241118839b2cb746cc6071d95228524b9cf5",
+    "tools/economy-balance/v3071_ai_trace.py": "cc35a989fb89febe2872c65968ecbf7eec27935c588b77a3052407fa8c672e0f",
+    "tools/economy-balance/v3071_n3.py": "a3bf8b5f8d0cf0bc0f7b67ebb0a60d12d95c5605634fcfd2390c761bc9e643f9",
+    "tools/economy-balance/v3071_analyze.py": "35b9b97e6639e6889915cef26fd4f6b83f34367d0250277b7031bb643f1a9db9",
+    "tools/economy-balance/v3071_mechanisms.py": "021bedef72cd1808ce68cf1a91818734dd142474578f567893fe7150a2ff57fb",
+    "tools/economy-balance/v3071_diagnose.py": "ad15c01c8099199f6238eed85a873ded0807e8b5cb57b863f3d2667b454f9e22"
+  },
+  "causal_source_excerpts": [
+    {
+      "path": "source/remake/logistics.py",
+      "sha256": "7bbebae2023ac7edab8c1958efad5e28575aa38b5a649c2fb3b0804fb22855db"
+    },
+    {
+      "path": "source/remake/transport_capacity.py",
+      "sha256": "76510134ea6a1f2f06d7d20f951f17a05d73777a7601a3dc3896ec927d579cf1"
+    },
+    {
+      "path": "source/remake/strategic_ai.py",
+      "sha256": "f19e757ad933c6a0e57426c95ac35307da10392111c9aab3303677091602537e"
+    },
+    {
+      "path": "source/remake/domestic.py",
+      "sha256": "df05d17d2ad1d146601e02dcdeb1a294b30762fe5805c1095cceab3662f69d1e"
+    },
+    {
+      "path": "source/remake/travel.py",
+      "sha256": "41a098f95fc3e279801b23cca377342ac1cfac1753326cce42872ac540d55292"
+    },
+    {
+      "path": "source/remake/route_observation.py",
+      "sha256": "6e184893bdae55721f9fde6ef28432dfae1eb38b3fbf9bae6d22085c9dd5babe"
+    }
+  ],
+  "original_paths_preserved": true,
+  "duplicate_original_large_files": 0,
+  "new_ci": {
+    "run": 46467770046,
+    "attempt": 1,
+    "workflow": "Web campaign checks",
+    "event": "workflow_dispatch",
+    "head": "04ab575495a28d20fd663e5bb9260fbe80f8f963",
+    "publish": false
+  }
+}

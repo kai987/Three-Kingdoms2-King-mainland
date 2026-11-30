@@ -1,0 +1,51 @@
+{
+  "schema": "tk2-v3071-attribution-acceptance-v1",
+  "tools_head": "04ab575495a28d20fd663e5bb9260fbe80f8f963",
+  "production_source": "passed",
+  "n2_amounts": "passed",
+  "n2_task_lineage": "closed",
+  "n2_upstream": "partial",
+  "n3_original_task": "passed",
+  "n3_direct_decision": "partial",
+  "n3_diagnostic_equivalence": "passed",
+  "waiting_and_terminated_credit": "passed",
+  "prior_effect": {
+    "D/P": "rejected",
+    "D/B": "rejected"
+  },
+  "historical_wait_completions": 0,
+  "new_zero_distance_receipts": 4,
+  "natural": "not_run",
+  "complete_economic_admission": "not_evaluated",
+  "default_rules": {
+    "306": "off",
+    "3062": "off",
+    "307": "off"
+  },
+  "release": "not_run",
+  "deployment": "not_run",
+  "final_tools_ci": {
+    "status": "passed",
+    "run": 46467770046,
+    "attempt": 1,
+    "head": "04ab575495a28d20fd663e5bb9260fbe80f8f963",
+    "full": true,
+    "publish": false,
+    "counts": {
+      "passed": 33,
+      "skipped": 2,
+      "failed": 0,
+      "cancelled": 0,
+      "missing": 0
+    },
+    "verified_candidate": {
+      "schema": "tk2-verified-candidate-v1",
+      "commit": "04ab575495a28d20fd663e5bb9260fbe80f8f963",
+      "run_id": 46467770046,
+      "attempt": 1,
+      "artifact_id": 15401083251,
+      "archive_sha256": "fa20f844299b9f5b5bdc247069a827cce3b6c43c4d32ad016a57cfcb1cb05f33",
+      "content_sha256": "8d8fa49d7d79dcbedee5b1bf2ec45ff5f850cb8f801bb503b4f726b686757570"
+    }
+  }
+}

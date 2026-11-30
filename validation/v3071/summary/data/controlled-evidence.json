@@ -1,0 +1,164 @@
+{
+  "python": {
+    "input_sha256": "8c3d77aeb987cdace72d8f0e4bc0660e7c50512c9c96a824cce23b2a79616f94",
+    "source_line": 283,
+    "fixture_sha256": "9724b5b30c3425bf4fe0e14286b54e1a633df64990212b37b172d3d9e8840e01",
+    "source_test": "tests/test_remake_node_wait.py:102,190",
+    "dispatch": {
+      "kind": "entered",
+      "fixture": "controlled-node-wait-10-0-0",
+      "action": "dispatch_transport",
+      "turn": 2,
+      "revision": 4,
+      "state": "af112e03b32c3b5fc7e089e43e7d7f41b2692ea64680a4b665a9bf6e23fdbc1e",
+      "params": {
+        "source": "jiangxia",
+        "target": "nanjun",
+        "target_march": 1,
+        "officers": [
+          439
+        ],
+        "route_mode": "land",
+        "cargo": {
+          "grain": 190,
+          "gold": 0,
+          "reserves": 0
+        }
+      }
+    },
+    "wait": {
+      "expected_tick": 21,
+      "actual_tick": 21,
+      "original_deadline": 30,
+      "convoy": 1,
+      "convoy_journey": 0,
+      "original_journey": 0,
+      "received": 130,
+      "subsequent_tick": 22,
+      "subsequent_work": 644000
+    },
+    "returns": {
+      "returns": [
+        {
+          "days": 9,
+          "scaled_cost": 315000000,
+          "paid_grain": 63,
+          "actual_arrival": 29,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 3
+        },
+        {
+          "days": 10,
+          "scaled_cost": 350000000,
+          "paid_grain": 70,
+          "actual_arrival": 30,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 4
+        },
+        {
+          "days": 11,
+          "scaled_cost": 385000000,
+          "paid_grain": 77,
+          "actual_arrival": 41,
+          "actual_acceptance": 50,
+          "actual_refund_grain": 6
+        }
+      ],
+      "zero_receipt_per_entry": 1,
+      "batch_counts": {
+        "event_turn": 3,
+        "event_year": 217,
+        "event_month": 7,
+        "event_day": 21,
+        "tick": 20,
+        "relays": 2,
+        "eligible": 2,
+        "rescue_checks": 0,
+        "convoy_index": 1,
+        "road_index": 1,
+        "return_paths": 3
+      }
+    }
+  },
+  "rust": {
+    "input_sha256": "0cd1405d2d44098606cdf5a7ce90c01eca55b223d3ebcae39431f8a0174013ab",
+    "source_line": 283,
+    "fixture_sha256": "9724b5b30c3425bf4fe0e14286b54e1a633df64990212b37b172d3d9e8840e01",
+    "source_test": "tests/test_remake_node_wait.py:102,190",
+    "dispatch": {
+      "kind": "entered",
+      "fixture": "controlled-node-wait-10-0-0",
+      "action": "dispatch_transport",
+      "turn": 2,
+      "revision": 4,
+      "state": "af112e03b32c3b5fc7e089e43e7d7f41b2692ea64680a4b665a9bf6e23fdbc1e",
+      "params": {
+        "source": "jiangxia",
+        "target": "nanjun",
+        "target_march": 1,
+        "officers": [
+          439
+        ],
+        "route_mode": "land",
+        "cargo": {
+          "grain": 190,
+          "gold": 0,
+          "reserves": 0
+        }
+      }
+    },
+    "wait": {
+      "expected_tick": 21,
+      "actual_tick": 21,
+      "original_deadline": 30,
+      "convoy": 1,
+      "convoy_journey": 0,
+      "original_journey": 0,
+      "received": 130,
+      "subsequent_tick": 22,
+      "subsequent_work": 644000
+    },
+    "returns": {
+      "returns": [
+        {
+          "days": 9,
+          "scaled_cost": 315000000,
+          "paid_grain": 63,
+          "actual_arrival": 29,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 3
+        },
+        {
+          "days": 10,
+          "scaled_cost": 350000000,
+          "paid_grain": 70,
+          "actual_arrival": 30,
+          "actual_acceptance": 30,
+          "actual_refund_grain": 4
+        },
+        {
+          "days": 11,
+          "scaled_cost": 385000000,
+          "paid_grain": 77,
+          "actual_arrival": 41,
+          "actual_acceptance": 50,
+          "actual_refund_grain": 6
+        }
+      ],
+      "zero_receipt_per_entry": 1,
+      "batch_counts": {
+        "event_turn": 3,
+        "event_year": 217,
+        "event_month": 7,
+        "event_day": 21,
+        "tick": 20,
+        "relays": 2,
+        "eligible": 2,
+        "rescue_checks": 0,
+        "convoy_index": 1,
+        "road_index": 1,
+        "return_paths": 3
+      }
+    }
+  }
+}

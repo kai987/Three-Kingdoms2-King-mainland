@@ -1,0 +1,124 @@
+{
+  "historical_N3": {
+    "P": {
+      "entered": 4,
+      "committed": 4,
+      "sealed": 4,
+      "failed": 0,
+      "rolled_back": 0,
+      "retried": 0
+    },
+    "D": {
+      "entered": 4,
+      "committed": 4,
+      "sealed": 4,
+      "failed": 0,
+      "rolled_back": 0,
+      "retried": 0
+    }
+  },
+  "historical_N2": 0,
+  "historical_B": 0,
+  "additional_seed": 0,
+  "extended_window": 0,
+  "natural": 0,
+  "performance": 0,
+  "historical_total": {
+    "entered": 8,
+    "committed": 8,
+    "sealed": 8,
+    "failed": 0,
+    "rolled_back": 0,
+    "retried": 0
+  },
+  "controlled_local_runs": {
+    "local-focused-first.log": {
+      "suite": "failed",
+      "both_pass_call_counts": {
+        "army": 5,
+        "complete": 1,
+        "economy_plan": 8,
+        "reinforce": 5
+      },
+      "committed": 2,
+      "completed_turns": 2,
+      "entered": 3,
+      "failed": 1,
+      "rolled_back": 1,
+      "runners": 3
+    },
+    "local-focused-tests.log": {
+      "suite": "passed",
+      "both_pass_call_counts": {
+        "army": 5,
+        "complete": 1,
+        "economy_plan": 8,
+        "reinforce": 5
+      },
+      "committed": 2,
+      "completed_turns": 2,
+      "entered": 3,
+      "failed": 1,
+      "rolled_back": 1,
+      "runners": 3
+    }
+  },
+  "controlled_local_counts": {
+    "runners": 6,
+    "entered": 6,
+    "committed": 4,
+    "completed_turns": 4,
+    "failed": 2,
+    "rolled_back": 2
+  },
+  "local_failed_suite_disposition": "The test assertion used a wrong sign for the artificial P/D ambiguity sample. The real cargo ledger and historical replay were not rerun.",
+  "missing_historical_observer_metrics": "not_recorded",
+  "ci_counts": {
+    "offline_tests": 27,
+    "new_offline_tests": 7,
+    "controlled": {
+      "both_pass_call_counts": {
+        "army": 5,
+        "complete": 1,
+        "economy_plan": 8,
+        "reinforce": 5
+      },
+      "committed": 2,
+      "completed_turns": 2,
+      "entered": 3,
+      "failed": 1,
+      "rolled_back": 1,
+      "runners": 3
+    },
+    "campaign_rule_tests": {
+      "rust": {
+        "reported": 2051,
+        "executed": 2051,
+        "passed": 2051,
+        "failed": 0,
+        "skipped": 0
+      },
+      "python": {
+        "reported": 2051,
+        "executed": 2050,
+        "passed": 2050,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    "browser": {
+      "desktop-chromium": 58,
+      "touch-chromium": 58
+    },
+    "earlier_failed_browser_attempts": 0,
+    "soak": {
+      "completed": 1378,
+      "calendar_days": 13780,
+      "end_turn_commands": 1382,
+      "committed_game_commands": 7318,
+      "loads": 492,
+      "physical_backend_legs": 16,
+      "execution_jobs": 8
+    }
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "early-2026-both": {
+    "group": "early",
+    "seed": 2026,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "huangjin_succession",
+        "backends": [
+          "python",
+          "rust"
+        ],
+        "completed": 42,
+        "calendar_days": 420,
+        "end_turn_commands": 43,
+        "committed_game_commands": 244,
+        "loads": 18,
+        "commands": {
+          "new": 1,
+          "set_domestic": 7,
+          "set_logistics": 1,
+          "end_turn": 43,
+          "ai": 43,
+          "arrivals": 43,
+          "battle_place": 5,
+          "battle_move": 5,
+          "attack": 4,
+          "siege_form": 5,
+          "siege_orders": 38,
+          "siege_step": 38,
+          "settle": 5,
+          "choose_successor": 2,
+          "battle_wait": 1,
+          "tactic": 3
+        },
+        "final_save_sha256": "4f74b4051447dff8d7af610585a2dff2bd17c001d78d1ae9b16f5564b2554f3a",
+        "command_sha256": "6df025c425e9989cd240377128a8167ad28477b12fc4fc5401e83994f6469757"
+      },
+      {
+        "leg": "han_continuity",
+        "backends": [
+          "python",
+          "rust"
+        ],
+        "completed": 72,
+        "calendar_days": 720,
+        "end_turn_commands": 72,
+        "committed_game_commands": 487,
+        "loads": 25,
+        "commands": {
+          "new": 1,
+          "set_domestic": 3,
+          "set_logistics": 1,
+          "end_turn": 72,
+          "ai": 72,
+          "arrivals": 80,
+          "settle": 7,
+          "battle_place": 15,
+          "siege_form": 9,
+          "siege_orders": 86,
+          "siege_step": 86,
+          "tactic": 15,
+          "battle_move": 6,
+          "attack": 3,
+          "duel_action": 30,
+          "battle_decline_support": 1
+        },
+        "final_save_sha256": "d064cce3e135af3353f9a2235ebd2841d59654c7cc5bd6acadf75e0936e4079a",
+        "command_sha256": "67eab7b47c0bf5eb02e4f340e7a0e216459e153086ce70a5fdb8ab4231465cda"
+      }
+    ],
+    "file_sha256": "4f8c52b6de1526b5ccb91fd64f0bcc9fac7873a7817a95476cd644cb7854a3a2"
+  },
+  "early-3-both": {
+    "group": "early",
+    "seed": 3,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "huangjin_succession",
+        "backends": [
+          "python",
+          "rust"
+        ],
+        "completed": 71,
+        "calendar_days": 710,
+        "end_turn_commands": 72,
+        "committed_game_commands": 386,
+        "loads": 26,
+        "commands": {
+          "new": 1,
+          "set_domestic": 2,
+          "set_logistics": 1,
+          "end_turn": 72,
+          "ai": 72,
+          "arrivals": 72,
+          "battle_place": 6,
+          "battle_move": 5,
+          "siege_form": 7,
+          "siege_orders": 55,
+          "siege_step": 55,
+          "tactic": 11,
+          "attack": 4,
+          "settle": 3,
+          "choose_successor": 1,
+          "duel_action": 19
+        },
+        "final_save_sha256": "509eb9282f07a85672454464d4e582853dbdebb3c31f27f0714d5ee0cc37b705",
+        "command_sha256": "beb355735fd63be1f628a027c37a7c0cbcf7077da380fec6e02dba5924439c54"
+      },
+      {
+        "leg": "han_continuity",
+        "backends": [
+          "python",
+          "rust"
+        ],
+        "completed": 72,
+        "calendar_days": 720,
+        "end_turn_commands": 72,
+        "committed_game_commands": 307,
+        "loads": 25,
+        "commands": {
+          "new": 1,
+          "set_domestic": 1,
+          "set_logistics": 1,
+          "end_turn": 72,
+          "ai": 72,
+          "arrivals": 78,
+          "settle": 10,
+          "battle_place": 10,
+          "siege_form": 4,
+          "siege_orders": 20,
+          "siege_step": 20,
+          "tactic": 15,
+          "battle_move": 3
+        },
+        "final_save_sha256": "5b2c1e331ef6677e8c8d11e4aedc0a930ce5b4b8216ffcdfb6f645fbec6e523a",
+        "command_sha256": "25856ca8ce0a46e6abfb1715080869eea4c0d6e18a34a938df94d2eba5136610"
+      }
+    ],
+    "file_sha256": "a437890a02bc861dceb3b933712219606d5cd26f86020c40bb19dbf90029caf0"
+  },
+  "late-2026-both": {
+    "group": "late",
+    "seed": 2026,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "late",
+        "backends": [
+          "python",
+          "rust"
+        ],
+        "completed": 72,
+        "calendar_days": 720,
+        "end_turn_commands": 72,
+        "committed_game_commands": 584,
+        "loads": 26,
+        "commands": {
+          "new": 1,
+          "set_domestic": 5,
+          "set_logistics": 1,
+          "end_turn": 72,
+          "ai": 72,
+          "arrivals": 77,
+          "battle_place": 15,
+          "battle_move": 17,
+          "tactic": 10,
+          "attack": 11,
+          "siege_form": 13,
+          "siege_orders": 122,
+          "siege_step": 122,
+          "duel_action": 37,
+          "settle": 6,
+          "battle_wait": 2,
+          "choose_successor": 1
+        },
+        "final_save_sha256": "4f1f04dc41ca75b8ed5af61bc169e361649d4f0b023c6da3c95817764d105211",
+        "command_sha256": "eb249a430a6b70401c6e57ac15b9dcdfe584dcf9d26d833cb57eedf45d033142"
+      }
+    ],
+    "file_sha256": "c859658da65a0e1724f68b98c6a62e5f91a807ba0455f0d5bbb8ae5ede8b9fa2"
+  },
+  "late-3-both": {
+    "group": "late",
+    "seed": 3,
+    "backend": "both",
+    "requested": 72,
+    "executions": [
+      {
+        "leg": "late",
+        "backends": [
+          "python",
+          "rust"
+        ],
+        "completed": 72,
+        "calendar_days": 720,
+        "end_turn_commands": 72,
+        "committed_game_commands": 303,
+        "loads": 26,
+        "commands": {
+          "new": 1,
+          "set_domestic": 3,
+          "set_logistics": 1,
+          "end_turn": 72,
+          "ai": 72,
+          "arrivals": 72,
+          "battle_place": 2,
+          "attack": 2,
+          "siege_form": 3,
+          "siege_orders": 29,
+          "siege_step": 29,
+          "battle_move": 2,
+          "duel_action": 11,
+          "battle_wait": 1,
+          "settle": 2,
+          "choose_successor": 1
+        },
+        "final_save_sha256": "a33d483c978d6f330b3be7dd93516df31b4f6cac93da067312c964497edd54a5",
+        "command_sha256": "090035f031de67f527584e6c9d8325acb6a815b4872a965e9bd138d146030b6d"
+      }
+    ],
+    "file_sha256": "39af63b03dfa39c0a599c87f756d25d57311b3b8dc600e0c57a8841d9cdb03ca"
+  },
+  "middle-2026-python": {
+    "group": "middle",
+    "seed": 2026,
+    "backend": "python",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "backends": [
+          "python"
+        ],
+        "completed": 144,
+        "calendar_days": 1440,
+        "end_turn_commands": 144,
+        "committed_game_commands": 592,
+        "loads": 50,
+        "commands": {
+          "new": 1,
+          "set_domestic": 3,
+          "set_logistics": 1,
+          "end_turn": 144,
+          "ai": 144,
+          "arrivals": 148,
+          "battle_place": 14,
+          "battle_move": 11,
+          "tactic": 9,
+          "attack": 6,
+          "siege_form": 7,
+          "siege_orders": 45,
+          "siege_step": 45,
+          "settle": 9,
+          "duel_action": 3,
+          "battle_wait": 1,
+          "choose_successor": 1
+        },
+        "final_save_sha256": "a5e702846b6a35e6b7e19c53133ddacea8318213903150e8d4523fd13d1f3103",
+        "command_sha256": "3b4099c797578314634968e170e613b8d05ea0f7563ca5e08f1911c29a40700a"
+      }
+    ],
+    "file_sha256": "c5161fd68aa71304f03af957a3ea51acc2a73445df42362ad6778c696e8db0f2"
+  },
+  "middle-2026-rust": {
+    "group": "middle",
+    "seed": 2026,
+    "backend": "rust",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "backends": [
+          "rust"
+        ],
+        "completed": 144,
+        "calendar_days": 1440,
+        "end_turn_commands": 144,
+        "committed_game_commands": 592,
+        "loads": 50,
+        "commands": {
+          "new": 1,
+          "set_domestic": 3,
+          "set_logistics": 1,
+          "end_turn": 144,
+          "ai": 144,
+          "arrivals": 148,
+          "battle_place": 14,
+          "battle_move": 11,
+          "tactic": 9,
+          "attack": 6,
+          "siege_form": 7,
+          "siege_orders": 45,
+          "siege_step": 45,
+          "settle": 9,
+          "duel_action": 3,
+          "battle_wait": 1,
+          "choose_successor": 1
+        },
+        "final_save_sha256": "a5e702846b6a35e6b7e19c53133ddacea8318213903150e8d4523fd13d1f3103",
+        "command_sha256": "3b4099c797578314634968e170e613b8d05ea0f7563ca5e08f1911c29a40700a"
+      }
+    ],
+    "file_sha256": "a6e3fe34c8860113323eebb4515b020248fa37a15c36b0fd3c0c988adf1163cc"
+  },
+  "middle-3-python": {
+    "group": "middle",
+    "seed": 3,
+    "backend": "python",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "backends": [
+          "python"
+        ],
+        "completed": 144,
+        "calendar_days": 1440,
+        "end_turn_commands": 144,
+        "committed_game_commands": 756,
+        "loads": 50,
+        "commands": {
+          "new": 1,
+          "set_domestic": 2,
+          "set_logistics": 1,
+          "end_turn": 144,
+          "ai": 144,
+          "arrivals": 147,
+          "battle_place": 15,
+          "battle_move": 15,
+          "attack": 7,
+          "siege_form": 15,
+          "siege_orders": 104,
+          "siege_step": 104,
+          "duel_action": 23,
+          "settle": 11,
+          "battle_wait": 6,
+          "tactic": 16,
+          "choose_successor": 1
+        },
+        "final_save_sha256": "d9685742a15dd04546c6ab64d68f9254bc90c50d92c6c684476c42f6771f001d",
+        "command_sha256": "f1e6070d058ae49b34348b63382e7984c07d9777cd3ab9a982f2943649368cda"
+      }
+    ],
+    "file_sha256": "9a085badcb70b3139f4bbd3b10a41f66301f2b029f675ad13f06aff8dfc68919"
+  },
+  "middle-3-rust": {
+    "group": "middle",
+    "seed": 3,
+    "backend": "rust",
+    "requested": 144,
+    "executions": [
+      {
+        "leg": "middle",
+        "backends": [
+          "rust"
+        ],
+        "completed": 144,
+        "calendar_days": 1440,
+        "end_turn_commands": 144,
+        "committed_game_commands": 756,
+        "loads": 50,
+        "commands": {
+          "new": 1,
+          "set_domestic": 2,
+          "set_logistics": 1,
+          "end_turn": 144,
+          "ai": 144,
+          "arrivals": 147,
+          "battle_place": 15,
+          "battle_move": 15,
+          "attack": 7,
+          "siege_form": 15,
+          "siege_orders": 104,
+          "siege_step": 104,
+          "duel_action": 23,
+          "settle": 11,
+          "battle_wait": 6,
+          "tactic": 16,
+          "choose_successor": 1
+        },
+        "final_save_sha256": "d9685742a15dd04546c6ab64d68f9254bc90c50d92c6c684476c42f6771f001d",
+        "command_sha256": "f1e6070d058ae49b34348b63382e7984c07d9777cd3ab9a982f2943649368cda"
+      }
+    ],
+    "file_sha256": "d6826c91f931111c01f41033b3d192ac077047ac4f961e8fa1a160f83e607191"
+  }
+}

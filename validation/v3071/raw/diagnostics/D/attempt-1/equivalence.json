@@ -1,0 +1,226 @@
+{
+  "status": "passed",
+  "case": "N3",
+  "arm": "D",
+  "attempt": 1,
+  "runtime": {
+    "commit": "113683f11f37ae166e6d95d1d71ab8dca3912ada",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "original_runtime": {
+    "commit": "4251a6868ce5db53d5784d64d46e2e30166e4af1",
+    "source": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "original_input_sha256": "052cf7fbccfc9e16ba00beca1f29c9b5c5954f553d6ec6f365637ed925a4b3f6",
+  "original_opening_sha256": "2420558a551135f173f772529a03c018b2141bf24a96c8b2b4515227d1288f7f",
+  "compared": [
+    {
+      "index": 65,
+      "actual": {
+        "index": 65,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 66,
+        "state": "f696029312b60171ebdc5c77612174a03aa4151835b3766b73cb0aac11a497b5",
+        "rng": {
+          "state": 2389787112,
+          "draws": 3022
+        }
+      },
+      "original": {
+        "index": 65,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 66,
+        "state": "f696029312b60171ebdc5c77612174a03aa4151835b3766b73cb0aac11a497b5",
+        "rng": {
+          "state": 2389787112,
+          "draws": 3022
+        }
+      },
+      "ordered_events": {
+        "actual": {
+          "count": 1337,
+          "sha256": "7743a4de1188d650248082d247c595b654d82152e302a1dbb1f4d670bec55299"
+        },
+        "original": {
+          "count": 1337,
+          "sha256": "7743a4de1188d650248082d247c595b654d82152e302a1dbb1f4d670bec55299"
+        },
+        "equivalent": true
+      },
+      "ordered_meals": {
+        "actual": {
+          "count": 206,
+          "sha256": "6d64002e63ad67498cd6d52f8755a77eda33bfabd1411bf76a3d1db3dc169378"
+        },
+        "original": {
+          "count": 206,
+          "sha256": "6d64002e63ad67498cd6d52f8755a77eda33bfabd1411bf76a3d1db3dc169378"
+        },
+        "equivalent": true
+      },
+      "equivalent": true
+    },
+    {
+      "index": 66,
+      "actual": {
+        "index": 66,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 67,
+        "state": "e1d15e19fab9e2b6b4ecbf1e649cdc9b97387f501ebf751147d811d646ebad9a",
+        "rng": {
+          "state": 497757157,
+          "draws": 3204
+        }
+      },
+      "original": {
+        "index": 66,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 67,
+        "state": "e1d15e19fab9e2b6b4ecbf1e649cdc9b97387f501ebf751147d811d646ebad9a",
+        "rng": {
+          "state": 497757157,
+          "draws": 3204
+        }
+      },
+      "ordered_events": {
+        "actual": {
+          "count": 2216,
+          "sha256": "4a2172acfb13a35b38775bc8f6c8902da2e5a1922ee9417261ebd2155d050612"
+        },
+        "original": {
+          "count": 2216,
+          "sha256": "4a2172acfb13a35b38775bc8f6c8902da2e5a1922ee9417261ebd2155d050612"
+        },
+        "equivalent": true
+      },
+      "ordered_meals": {
+        "actual": {
+          "count": 206,
+          "sha256": "bbd8933ea0f4b7065bc9a785d78e03f5dd04cc1d9e159f77e6a698400524bc12"
+        },
+        "original": {
+          "count": 206,
+          "sha256": "bbd8933ea0f4b7065bc9a785d78e03f5dd04cc1d9e159f77e6a698400524bc12"
+        },
+        "equivalent": true
+      },
+      "equivalent": true
+    },
+    {
+      "index": 67,
+      "actual": {
+        "index": 67,
+        "diagnostic_rows": 242,
+        "action": "observe_turn",
+        "turn": 68,
+        "state": "832859c041daeb06297a282a395843a2a7ddd36607456363ba9dfda490ee0dc0",
+        "rng": {
+          "state": 4012212874,
+          "draws": 3234
+        }
+      },
+      "original": {
+        "index": 67,
+        "diagnostic_rows": 242,
+        "action": "observe_turn",
+        "turn": 68,
+        "state": "832859c041daeb06297a282a395843a2a7ddd36607456363ba9dfda490ee0dc0",
+        "rng": {
+          "state": 4012212874,
+          "draws": 3234
+        }
+      },
+      "ordered_events": {
+        "actual": {
+          "count": 1620,
+          "sha256": "96dd139dbcd376e3b4ce9a986be8c04d2f7ed23bc085757531ece0b8993cdf22"
+        },
+        "original": {
+          "count": 1620,
+          "sha256": "96dd139dbcd376e3b4ce9a986be8c04d2f7ed23bc085757531ece0b8993cdf22"
+        },
+        "equivalent": true
+      },
+      "ordered_meals": {
+        "actual": {
+          "count": 242,
+          "sha256": "0161f4e5e135c9e8906227a6cef9fe8e392def574c17e00be6a63428ea4dd7a0"
+        },
+        "original": {
+          "count": 242,
+          "sha256": "0161f4e5e135c9e8906227a6cef9fe8e392def574c17e00be6a63428ea4dd7a0"
+        },
+        "equivalent": true
+      },
+      "equivalent": true
+    },
+    {
+      "index": 68,
+      "actual": {
+        "index": 68,
+        "diagnostic_rows": 222,
+        "action": "observe_turn",
+        "turn": 69,
+        "state": "39fb0ee3cb421b1d84a489bf7029740e2df096038faf6c2d447fd507d04b19b8",
+        "rng": {
+          "state": 1219374221,
+          "draws": 3255
+        }
+      },
+      "original": {
+        "index": 68,
+        "diagnostic_rows": 222,
+        "action": "observe_turn",
+        "turn": 69,
+        "state": "39fb0ee3cb421b1d84a489bf7029740e2df096038faf6c2d447fd507d04b19b8",
+        "rng": {
+          "state": 1219374221,
+          "draws": 3255
+        }
+      },
+      "ordered_events": {
+        "actual": {
+          "count": 1413,
+          "sha256": "94ee28ab8077be7d6587d044cd57c60832fde9fe25f9a3a67e2de8c82dfad967"
+        },
+        "original": {
+          "count": 1413,
+          "sha256": "94ee28ab8077be7d6587d044cd57c60832fde9fe25f9a3a67e2de8c82dfad967"
+        },
+        "equivalent": true
+      },
+      "ordered_meals": {
+        "actual": {
+          "count": 222,
+          "sha256": "b31d214771c537ffb89be635716a42d9a08f233b8cb3a539dad9fecda1b06fd1"
+        },
+        "original": {
+          "count": 222,
+          "sha256": "b31d214771c537ffb89be635716a42d9a08f233b8cb3a539dad9fecda1b06fd1"
+        },
+        "equivalent": true
+      },
+      "equivalent": true
+    }
+  ],
+  "metadata_exclusions": [],
+  "advanced_through": 68
+}

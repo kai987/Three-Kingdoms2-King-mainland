@@ -1,0 +1,566 @@
+{
+  "prior_commands_exact_for": [
+    "tick",
+    "semantic_group",
+    "operation",
+    "before",
+    "after"
+  ],
+  "equal_prefix": [
+    65,
+    66,
+    67
+  ],
+  "first_difference": {
+    "command": 68,
+    "ordinal": 12,
+    "P": {
+      "tick": 671,
+      "group": 20,
+      "operation": "route_loss",
+      "before": {
+        "gold": 0,
+        "grain": 905,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "after": {
+        "gold": 0,
+        "grain": 901,
+        "reserves": 0,
+        "treasure": 0
+      }
+    },
+    "D": {
+      "tick": 671,
+      "group": 44,
+      "operation": "route_loss",
+      "before": {
+        "gold": 0,
+        "grain": 1396,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "after": {
+        "gold": 0,
+        "grain": 1390,
+        "reserves": 0,
+        "treasure": 0
+      }
+    }
+  },
+  "formal_departures": {
+    "P": [
+      {
+        "kind": "convoy_departure",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "id": 87,
+        "source": "nanan",
+        "target": "tianshui",
+        "owner": "ma_teng",
+        "officers": [
+          22
+        ],
+        "escort_troops": 0,
+        "cargo": {
+          "gold": 0,
+          "grain": 2017,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "rations": 40,
+        "profile": {
+          "mode": "land",
+          "physical_capacity": 40000,
+          "bottleneck": {
+            "route": "longxi:tianshui:land@1-2",
+            "source": "nanan",
+            "target": "tianshui",
+            "mode": "mountain",
+            "stage": "road",
+            "percent": 80
+          }
+        },
+        "policy_grain": 50000,
+        "active": 1,
+        "dispatch_count": 1,
+        "route_mode": "land",
+        "path": [
+          "nanan",
+          "tianshui"
+        ],
+        "route_ids": [
+          "longxi:tianshui:land@1-2"
+        ],
+        "legs": [
+          {
+            "id": "longxi:tianshui:land@1-2",
+            "from": "nanan",
+            "to": "tianshui",
+            "mode": "land",
+            "terrain": "mountain",
+            "days": 6
+          }
+        ],
+        "outbound_days": 6,
+        "estimated_net": 1899,
+        "command_books": 1,
+        "purpose": "ordinary",
+        "sequence": 4844,
+        "commit": 68
+      },
+      {
+        "kind": "convoy_departure",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "id": 88,
+        "source": "nanyang",
+        "target": "qichun",
+        "owner": "wei",
+        "officers": [
+          286
+        ],
+        "escort_troops": 0,
+        "cargo": {
+          "grain": 905,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "rations": 220,
+        "profile": {
+          "mode": "land",
+          "physical_capacity": 50000,
+          "bottleneck": {
+            "route": "nanyang:xiangyang:land",
+            "source": "nanyang",
+            "target": "xiangyang",
+            "mode": "plain",
+            "stage": "road",
+            "percent": 100
+          }
+        },
+        "policy_grain": 50000,
+        "active": 1,
+        "dispatch_count": 1,
+        "route_mode": "land",
+        "path": [
+          "nanyang",
+          "xiangyang",
+          "runan",
+          "lujiang",
+          "qichun"
+        ],
+        "route_ids": [
+          "nanyang:xiangyang:land",
+          "runan:yiyang:land@0-1",
+          "lujiang:runan:land",
+          "lujiang:qichun:land"
+        ],
+        "legs": [
+          {
+            "id": "nanyang:xiangyang:land",
+            "from": "nanyang",
+            "to": "xiangyang",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 5
+          },
+          {
+            "id": "runan:yiyang:land@0-1",
+            "from": "xiangyang",
+            "to": "runan",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 16
+          },
+          {
+            "id": "lujiang:runan:land",
+            "from": "runan",
+            "to": "lujiang",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 9
+          },
+          {
+            "id": "lujiang:qichun:land",
+            "from": "lujiang",
+            "to": "qichun",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 9
+          }
+        ],
+        "outbound_days": 39,
+        "estimated_net": 745,
+        "command_books": 1,
+        "purpose": "strategic",
+        "sequence": 4936,
+        "commit": 68
+      },
+      {
+        "kind": "convoy_departure",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "id": 89,
+        "source": "wei",
+        "target": "xihe",
+        "owner": "wei",
+        "officers": [
+          530
+        ],
+        "escort_troops": 5778,
+        "cargo": {
+          "gold": 0,
+          "grain": 1503,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "rations": 7243,
+        "profile": {
+          "mode": "land",
+          "physical_capacity": 40000,
+          "bottleneck": {
+            "route": "shangdang:wei:land",
+            "source": "wei",
+            "target": "shangdang",
+            "mode": "mountain",
+            "stage": "road",
+            "percent": 80
+          }
+        },
+        "policy_grain": 50000,
+        "active": 1,
+        "dispatch_count": 1,
+        "route_mode": "land",
+        "path": [
+          "wei",
+          "shangdang",
+          "xihe"
+        ],
+        "route_ids": [
+          "shangdang:wei:land",
+          "hedong:xihe:land@1-2"
+        ],
+        "legs": [
+          {
+            "id": "shangdang:wei:land",
+            "from": "wei",
+            "to": "shangdang",
+            "mode": "land",
+            "terrain": "mountain",
+            "days": 12
+          },
+          {
+            "id": "hedong:xihe:land@1-2",
+            "from": "shangdang",
+            "to": "xihe",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 8
+          }
+        ],
+        "outbound_days": 20,
+        "estimated_net": 1280,
+        "command_books": 1,
+        "purpose": "regional",
+        "sequence": 4944,
+        "commit": 68
+      }
+    ],
+    "D": [
+      {
+        "kind": "convoy_departure",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "id": 87,
+        "source": "nanan",
+        "target": "tianshui",
+        "owner": "ma_teng",
+        "officers": [
+          22
+        ],
+        "escort_troops": 0,
+        "cargo": {
+          "gold": 0,
+          "grain": 2017,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "rations": 40,
+        "profile": {
+          "mode": "land",
+          "physical_capacity": 40000,
+          "bottleneck": {
+            "route": "longxi:tianshui:land@1-2",
+            "source": "nanan",
+            "target": "tianshui",
+            "mode": "mountain",
+            "stage": "road",
+            "percent": 80
+          }
+        },
+        "policy_grain": 50000,
+        "active": 1,
+        "dispatch_count": 1,
+        "route_mode": "land",
+        "path": [
+          "nanan",
+          "tianshui"
+        ],
+        "route_ids": [
+          "longxi:tianshui:land@1-2"
+        ],
+        "legs": [
+          {
+            "id": "longxi:tianshui:land@1-2",
+            "from": "nanan",
+            "to": "tianshui",
+            "mode": "land",
+            "terrain": "mountain",
+            "days": 6
+          }
+        ],
+        "outbound_days": 6,
+        "estimated_net": 1899,
+        "command_books": 1,
+        "purpose": "ordinary",
+        "sequence": 4869,
+        "commit": 68
+      },
+      {
+        "kind": "convoy_departure",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "id": 88,
+        "source": "jingzhao",
+        "target": "fufeng",
+        "owner": "wei",
+        "officers": [
+          2
+        ],
+        "escort_troops": 0,
+        "cargo": {
+          "gold": 0,
+          "grain": 1396,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "rations": 17,
+        "profile": {
+          "mode": "land",
+          "physical_capacity": 50000,
+          "bottleneck": {
+            "route": "fufeng:jingzhao:land",
+            "source": "jingzhao",
+            "target": "fufeng",
+            "mode": "plain",
+            "stage": "road",
+            "percent": 100
+          }
+        },
+        "policy_grain": 50000,
+        "active": 1,
+        "dispatch_count": 1,
+        "route_mode": "land",
+        "path": [
+          "jingzhao",
+          "fufeng"
+        ],
+        "route_ids": [
+          "fufeng:jingzhao:land"
+        ],
+        "legs": [
+          {
+            "id": "fufeng:jingzhao:land",
+            "from": "jingzhao",
+            "to": "fufeng",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 3
+          }
+        ],
+        "outbound_days": 3,
+        "estimated_net": 1376,
+        "command_books": 1,
+        "purpose": "ordinary",
+        "sequence": 4888,
+        "commit": 68
+      },
+      {
+        "kind": "convoy_departure",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "id": 89,
+        "source": "nanyang",
+        "target": "fufeng",
+        "owner": "wei",
+        "officers": [
+          286
+        ],
+        "escort_troops": 0,
+        "cargo": {
+          "gold": 0,
+          "grain": 7795,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "rations": 143,
+        "profile": {
+          "mode": "land",
+          "physical_capacity": 50000,
+          "bottleneck": {
+            "route": "henan:nanyang:land",
+            "source": "nanyang",
+            "target": "henan",
+            "mode": "plain",
+            "stage": "road",
+            "percent": 100
+          }
+        },
+        "policy_grain": 50000,
+        "active": 1,
+        "dispatch_count": 1,
+        "route_mode": "land",
+        "path": [
+          "nanyang",
+          "henan",
+          "hongnong",
+          "jingzhao",
+          "fufeng"
+        ],
+        "route_ids": [
+          "henan:nanyang:land",
+          "henan:hongnong:land",
+          "hongnong:jingzhao:land",
+          "fufeng:jingzhao:land"
+        ],
+        "legs": [
+          {
+            "id": "henan:nanyang:land",
+            "from": "nanyang",
+            "to": "henan",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 8
+          },
+          {
+            "id": "henan:hongnong:land",
+            "from": "henan",
+            "to": "hongnong",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 7
+          },
+          {
+            "id": "hongnong:jingzhao:land",
+            "from": "hongnong",
+            "to": "jingzhao",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 8
+          },
+          {
+            "id": "fufeng:jingzhao:land",
+            "from": "jingzhao",
+            "to": "fufeng",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 3
+          }
+        ],
+        "outbound_days": 26,
+        "estimated_net": 6843,
+        "command_books": 1,
+        "purpose": "ordinary",
+        "sequence": 4893,
+        "commit": 68
+      },
+      {
+        "kind": "convoy_departure",
+        "turn": 68,
+        "year": 210,
+        "month": 8,
+        "day": 11,
+        "id": 90,
+        "source": "wei",
+        "target": "xihe",
+        "owner": "wei",
+        "officers": [
+          530
+        ],
+        "escort_troops": 5778,
+        "cargo": {
+          "gold": 0,
+          "grain": 1503,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "rations": 7243,
+        "profile": {
+          "mode": "land",
+          "physical_capacity": 40000,
+          "bottleneck": {
+            "route": "shangdang:wei:land",
+            "source": "wei",
+            "target": "shangdang",
+            "mode": "mountain",
+            "stage": "road",
+            "percent": 80
+          }
+        },
+        "policy_grain": 50000,
+        "active": 1,
+        "dispatch_count": 1,
+        "route_mode": "land",
+        "path": [
+          "wei",
+          "shangdang",
+          "xihe"
+        ],
+        "route_ids": [
+          "shangdang:wei:land",
+          "hedong:xihe:land@1-2"
+        ],
+        "legs": [
+          {
+            "id": "shangdang:wei:land",
+            "from": "wei",
+            "to": "shangdang",
+            "mode": "land",
+            "terrain": "mountain",
+            "days": 12
+          },
+          {
+            "id": "hedong:xihe:land@1-2",
+            "from": "shangdang",
+            "to": "xihe",
+            "mode": "land",
+            "terrain": "plain",
+            "days": 8
+          }
+        ],
+        "outbound_days": 20,
+        "estimated_net": 1280,
+        "command_books": 1,
+        "purpose": "regional",
+        "sequence": 4974,
+        "commit": 68
+      }
+    ]
+  },
+  "limit": "Equality refers to grouped cargo postings before the first practical divergence only."
+}
