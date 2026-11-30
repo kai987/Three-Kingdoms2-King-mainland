@@ -206,7 +206,21 @@ json.dumps({'maps':len(_battle_library()[0]),'cities':len(_battle_library()[1]),
   switch(view.game.phase){
    case 'ai':view=command(view,'ai',{turn:view.game.turn});aiCalls++;break;
    case 'arrivals':view=command(view,'arrivals');break;
-   case 'battle':view=command(view,'retreat',{battle_id:view.game.battle.id});break;
+   case 'battle':{
+    const battle=view.game.battle,placement=view.catalog.battle_tactical.placement;
+    if(placement?.pending){
+     const {actor}=placement;
+     const {x,y}=battle.extended.tactical.positions[String(actor)];
+     view=command(view,'battle_place',{battle_id:battle.id,actor,x,y});
+    }else if(battle.extended.siege){
+     view=command(view,'siege_withdraw',{battle_id:battle.id});
+    }else if(view.catalog.battle_reinforcements?.can_decline){
+     view=command(view,'battle_decline_support',{battle_id:battle.id});
+    }else{
+     view=command(view,'retreat',{battle_id:battle.id});
+    }
+    break;
+   }
    case 'result':view=command(view,'settle',{battle_id:view.game.battle.id});battleSettlements++;break;
    default:assert.fail(`unexpected campaign phase during bounded turn advancement: ${view.game.phase}`);
   }
