@@ -9,6 +9,8 @@ disabled in the copied catalog to preserve the
 office-only persuasion/reappointment regression. Actual facility AI, its action
 competition and seasonal disasters are covered by the facility campaign tests
 and the unmodified cross-year campaign soak.
+The two one-city Liu Yan replays also use the ordinary offensive planner so
+they can exercise the appointed officers before that opening is overrun.
 """
 from collections import Counter
 from copy import deepcopy
@@ -18,6 +20,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
@@ -464,11 +467,13 @@ class DelegationReplayTests(unittest.TestCase):
             final_rng=vars(self.games[0].state.rng)), ensure_ascii=False), flush=True)
 
     def test_184_liu_yan_six_turns_are_identical_in_python_and_rust(self):
-        self.replay('184-02.json', 'liu_yan', 6, backends=('python', 'rust'))
+        with patch('remake.strategic_ai.leading_faction_cities', return_value={}):
+            self.replay('184-02.json', 'liu_yan', 6, backends=('python', 'rust'))
 
     def test_184_historical_save_preserves_departure_reappointment_and_allocation(self):
-        self.replay('184-02.json', 'liu_yan', 9, backends=('python', 'rust'),
-                    legacy_economy=True, seed=2027)
+        with patch('remake.strategic_ai.leading_faction_cities', return_value={}):
+            self.replay('184-02.json', 'liu_yan', 9, backends=('python', 'rust'),
+                        legacy_economy=True, seed=2027)
 
     def test_217_wei_six_turns_staff_arrival_combat_and_real_convoys(self):
         self.replay('217-07.json', 'wei', 6, staff=True)
