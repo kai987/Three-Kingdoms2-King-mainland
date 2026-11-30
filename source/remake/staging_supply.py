@@ -1,7 +1,7 @@
 """Reserve real grain at reachable checkpoints for approved AI columns."""
 from collections import defaultdict
 
-from . import logistics_rules as rules, logistics_strategy, march_supply, winter_travel, winter_weather
+from . import army_ration_budget, logistics_rules as rules, logistics_strategy, march_supply, node_refill, winter_travel, winter_weather
 
 FIELD = 'ai_supply_nodes'
 EXPIRY_DAYS = 10
@@ -9,6 +9,31 @@ EXPIRY_DAYS = 10
 
 def assess(game, state, city, ids, quote, budgets):
     """Return the original first-leg load and the unfunded part at each owned stop."""
+    protection = node_refill.Protection(game, state) if budgets and node_refill.supported(state) else None
+
+    def relay_stock(key, budget):
+        node = state.cities[key]
+        amount = exportable(state, node, budget)
+        return min(amount, protection.allowance(node).free) if protection else amount
+    if army_ration_budget.supported(state):
+        def stock(city_id):
+            if city_id == city.id:
+                return available(state, city)
+            budget = budgets.get(city_id)
+            return relay_stock(city_id, budget) if budget is not None else 0
+
+        units = march_supply.ration_units(state, ids)
+        divisor = march_supply.denominator() * rules.RATION_SCALE
+        segments = army_ration_budget.plan(game, state, quote, city.owner, units, divisor, stock)
+        if segments:
+            started = (state.turn - 1) * 10
+            rows = []
+            for key, elapsed, budget, load, paid in segments[1:]:
+                if load:
+                    arrival = started + elapsed
+                    rows.append(dict(city=key, route_day=budget.position // winter_travel.QUANTA,
+                                     arrival=arrival, required=load, reserved=paid, expires=arrival + EXPIRY_DAYS))
+            return segments[0][3], rows
     loaded = march_supply.estimate(state, ids, quote, game=game)
     units = march_supply.ration_units(state, ids)
     divisor = march_supply.denominator() * rules.RATION_SCALE
@@ -32,7 +57,7 @@ def assess(game, state, city, ids, quote, budgets):
                 if dynamic else rules.weight(parts,progress,onward))
         missing = max(0, rules.ceil_div(units * weight - stock, divisor))
         if missing:
-            space = max(0, exportable(state, state.cities[key], budget) - provisional[key])
+            space = max(0, relay_stock(key, budget) - provisional[key])
             covered = min(missing, space)
             predict=(winter_travel.checkpoint_forecast if winter_weather.corrected(state,winter_weather.PREPARATION)
                      else winter_travel.forecast)
@@ -49,11 +74,12 @@ def route_key(quote):
     return tuple(quote['path'])
 
 
-def active(state):
+def active(state, *, marches=None):
     rows = state.extension.get(FIELD)
     if not rows:
         return
-    marches = {row['id']: row for row in state.extension['travel']['marches']}
+    if marches is None:
+        marches = {row['id']: row for row in state.extension['travel']['marches']}
     for item in rows:
         row = marches.get(item['army'])
         if (row and row['owner'] == item['owner'] == state.cities[item['city']].owner
@@ -122,8 +148,8 @@ def reserve(state, row, proposals):
         logistics_strategy.observe('staging_node', state, status='reserved', **booking)
 
 
-def settle(state, unit, city_id, grain, tick, *, keep_undrawn=False):
-    for item in active(state):
+def settle(state, unit, city_id, grain, tick, *, keep_undrawn=False, marches=None):
+    for item in active(state, marches=marches):
         if item['army'] != unit['id'] or item['city'] != city_id or item['route_day'] != unit['supply']['route_days']:
             continue
         if not keep_undrawn:
@@ -169,6 +195,7 @@ def update_weather(game,state):
     if winter_weather.stage(state)<2 or FIELD not in state.extension:
         return
     marches={row['id']:row for row in state.extension['travel']['marches']}
+    protected = node_refill.supported(state)
     for item in list(state.extension[FIELD]):
         row=marches.get(item['army'])
         if row is None:
@@ -177,6 +204,8 @@ def update_weather(game,state):
         stop=item['route_day']*winter_travel.QUANTA
         position=winter_travel.work(book)
         if position>stop or book['clock_tick']>=item['expires']:
+            continue
+        if protected and position == stop and node_refill.outbound(row) and item['city'] != row['source']:
             continue
         published=winter_weather.corrected(state,winter_weather.PREPARATION)
         predict=winter_travel.checkpoint_forecast if published else winter_travel.forecast
