@@ -1,0 +1,466 @@
+{
+  "version": "3.0.6.3",
+  "frozen_scope": {
+    "max_local_attempts": 24,
+    "new_historical_or_natural_advances": 0
+  },
+  "counts": {
+    "attempts": 10,
+    "unsuccessful_fixture_or_assertion_attempts": 5,
+    "corrective_repeats_after_failure": 5,
+    "additional_baseline_serialization_repeats": 1,
+    "actions": {
+      "entered": 296,
+      "entered_march_days": 495,
+      "committed": 296,
+      "committed_march_days": 495
+    },
+    "committed_by_action": {
+      "ai": 48,
+      "end_turn": 48,
+      "new": 52,
+      "session_load": 39,
+      "march_days": 66,
+      "transfer": 38,
+      "city_to_bag_fixture_debit": 5
+    },
+    "game_action_failures": 0,
+    "observed_rollbacks": 0
+  },
+  "scope": "Actions are instrumented only in these dedicated M1/M2 runs. Broader compatibility suites, offline evidence checks and GitHub workflows are recorded separately with actual IDs and logs. An advance batch may contain multiple fixed-weather march days. An assertion or fixture failure outside an entered action is distinct from a failed production command.",
+  "attempts": [
+    {
+      "id": "baseline-python",
+      "backend": "python",
+      "evidence": "baseline",
+      "result": "fixture_failed",
+      "note": "Set a per-city coord field instead of the Catalog city_coordinates. The opening loaded 70, not 108.",
+      "trace": {
+        "path": "raw/mechanism/baseline-python-actions.jsonl",
+        "sha256": "46f77cb6e499c831abbfa5733c392033ecc893dfe85e8d2cde6d8266063a304f"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/baseline-python.json",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "raw/mechanism/baseline-python.stderr",
+          "sha256": "86e62059003fde772deaf94baeb889778ea707e351725eaf4a27f41e751b0799"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 1,
+          "end_turn": 1,
+          "new": 1,
+          "session_load": 1
+        },
+        "committed": {
+          "ai": 1,
+          "end_turn": 1,
+          "new": 1,
+          "session_load": 1
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 4,
+        "entered_march_days": 0,
+        "committed": 4,
+        "committed_march_days": 0
+      }
+    },
+    {
+      "id": "baseline-python-2",
+      "backend": "python",
+      "evidence": "baseline",
+      "result": "fixture_failed",
+      "note": "Adjusted that same unused field for all cities. The real coordinates still did not change.",
+      "trace": {
+        "path": "raw/mechanism/baseline-python-2-actions.jsonl",
+        "sha256": "435dccd775e9efe0c707f0ae53103bf356b2b26374b10427f2e61e586822600b"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/baseline-python-2.json",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "raw/mechanism/baseline-python-2.stderr",
+          "sha256": "df20569005fde6424e501c726dfdc62f71123a720ad40e9a55fea653f8cd2c89"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 1,
+          "end_turn": 1,
+          "new": 1,
+          "session_load": 1
+        },
+        "committed": {
+          "ai": 1,
+          "end_turn": 1,
+          "new": 1,
+          "session_load": 1
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 4,
+        "entered_march_days": 0,
+        "committed": 4,
+        "committed_march_days": 0
+      },
+      "corrects_attempt": "baseline-python"
+    },
+    {
+      "id": "baseline-python-3",
+      "backend": "python",
+      "evidence": "baseline",
+      "result": "reproduced_input_state",
+      "note": "Moved coordinates to the field read by Catalog. The compact JSON plus newline changed only the raw catalog digest.",
+      "trace": {
+        "path": "raw/mechanism/baseline-python-3-actions.jsonl",
+        "sha256": "11f7b11dc80d3ab7073d759400a6f1e8ecae201f087dc4ba1e74b4666ed12027"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/baseline-python-3.json",
+          "sha256": "b8ec8b260b47f23398655fc1ec2c32cd20067cb460fb0cb4fe8047b036c6d539"
+        },
+        {
+          "path": "raw/mechanism/baseline-python-3.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 1,
+          "end_turn": 1,
+          "march_days": 8,
+          "new": 1,
+          "session_load": 4,
+          "transfer": 4
+        },
+        "committed": {
+          "ai": 1,
+          "end_turn": 1,
+          "march_days": 8,
+          "new": 1,
+          "session_load": 4,
+          "transfer": 4
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 19,
+        "entered_march_days": 60,
+        "committed": 19,
+        "committed_march_days": 60
+      },
+      "corrects_attempt": "baseline-python-2"
+    },
+    {
+      "id": "diagnostic-supplement",
+      "backend": "python",
+      "evidence": "baseline_diagnosis",
+      "result": "diagnostic_completed",
+      "note": "Checked the formal opening and active initial input before the exact-byte reproduction.",
+      "trace": {
+        "path": "raw/mechanism/diagnostic-supplement.jsonl",
+        "sha256": "f7114a760c5f35d90e55c7b526e189d396ec25cc5b6e041eb8901c2dc8b4d565"
+      },
+      "outputs": [],
+      "commands": {
+        "entered": {
+          "ai": 1,
+          "end_turn": 1,
+          "new": 1
+        },
+        "committed": {
+          "ai": 1,
+          "end_turn": 1,
+          "new": 1
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 3,
+        "entered_march_days": 0,
+        "committed": 3,
+        "committed_march_days": 0
+      }
+    },
+    {
+      "id": "baseline-final-format",
+      "backend": "python",
+      "evidence": "baseline",
+      "result": "exact_defect_reproduced",
+      "note": "Matched both prescribed hashes using the original serialization. The affected AI result was still True.",
+      "trace": {
+        "path": "raw/mechanism/baseline-final-format-actions.jsonl",
+        "sha256": "a9a6760f1cea9bbb60c16ef3d7f15e850b8807047f39b9697fb015c19812c8bc"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/baseline-final-format.json",
+          "sha256": "47d9d3ce7de293d8685d947db5e65070317da5c73686d58296d33280ac43fba1"
+        },
+        {
+          "path": "raw/mechanism/baseline-final-format.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 1,
+          "end_turn": 1,
+          "march_days": 8,
+          "new": 1,
+          "session_load": 4,
+          "transfer": 4
+        },
+        "committed": {
+          "ai": 1,
+          "end_turn": 1,
+          "march_days": 8,
+          "new": 1,
+          "session_load": 4,
+          "transfer": 4
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 19,
+        "entered_march_days": 60,
+        "committed": 19,
+        "committed_march_days": 60
+      },
+      "repeats_for_exact_serialization": "baseline-python-3"
+    },
+    {
+      "id": "first-candidate",
+      "backend": "python",
+      "evidence": "candidate",
+      "result": "fixture_failed",
+      "note": "Two tests made direct city ownership edits that failed city/civil-staff validation. Switched to legal Catalog openings.",
+      "trace": {
+        "path": "raw/mechanism/first-candidate-actions.jsonl",
+        "sha256": "3031a084f360e57dbd182e6f57f4c424eb822a4cc66da81892bb88db034bddd3"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/first-candidate.log",
+          "sha256": "590aee053b2de549730168b3f1818ff790f5f71b2ed672cbf9d7623f2a89ab11"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 7,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 7,
+          "march_days": 10,
+          "new": 7,
+          "session_load": 5,
+          "transfer": 6
+        },
+        "committed": {
+          "ai": 7,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 7,
+          "march_days": 10,
+          "new": 7,
+          "session_load": 5,
+          "transfer": 6
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 43,
+        "entered_march_days": 75,
+        "committed": 43,
+        "committed_march_days": 75
+      }
+    },
+    {
+      "id": "candidate-python",
+      "backend": "python",
+      "evidence": "candidate",
+      "result": "assertion_failed",
+      "note": "The reachable 306 fallback test expected True at a protected stock of 140. Its existing static bill was 242.",
+      "trace": {
+        "path": "raw/mechanism/candidate-python-actions.jsonl",
+        "sha256": "c924631ef06e0e45a822b531985e3dc85ccf25723468be123fa6a8770742787e"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/candidate-python.log",
+          "sha256": "67827e19a1f2f1eb31ab2a6f802d50259ca379392166c11be404e8c41cd4f507"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 8,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 8,
+          "march_days": 10,
+          "new": 8,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "committed": {
+          "ai": 8,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 8,
+          "march_days": 10,
+          "new": 8,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 47,
+        "entered_march_days": 75,
+        "committed": 47,
+        "committed_march_days": 75
+      },
+      "corrects_attempt": "first-candidate"
+    },
+    {
+      "id": "candidate-rust",
+      "backend": "rust",
+      "evidence": "candidate",
+      "result": "assertion_failed",
+      "note": "The same threshold assertion failed with the native backend. The monetary correction itself had passed.",
+      "trace": {
+        "path": "raw/mechanism/candidate-rust-actions.jsonl",
+        "sha256": "1589c89597688151931bf7d135d6211d96e42d69135a4543eea729820d2de759"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/candidate-rust.log",
+          "sha256": "d6de5228541e1abc60d575442a0b9f1f8c2d42d04d4526cc7829bb31e8afcf9f"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 8,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 8,
+          "march_days": 10,
+          "new": 8,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "committed": {
+          "ai": 8,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 8,
+          "march_days": 10,
+          "new": 8,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 47,
+        "entered_march_days": 75,
+        "committed": 47,
+        "committed_march_days": 75
+      }
+    },
+    {
+      "id": "precommit-python",
+      "backend": "python",
+      "evidence": "final_head_bytes",
+      "result": "passed",
+      "note": "Seven tests passed against the exact bytes committed to the final head.",
+      "trace": {
+        "path": "raw/mechanism/precommit-python-actions.jsonl",
+        "sha256": "1dd73f7155f4e8beeb65d41999a72e9154b54e2678de811ef2ed242daa2af6e6"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/precommit-python.log",
+          "sha256": "e2b1c8ec1cc58b98cfe38c76dcadee787187968cb25a44f64b8d92f02d8963e0"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 10,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 10,
+          "march_days": 10,
+          "new": 12,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "committed": {
+          "ai": 10,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 10,
+          "march_days": 10,
+          "new": 12,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 55,
+        "entered_march_days": 75,
+        "committed": 55,
+        "committed_march_days": 75
+      },
+      "corrects_attempt": "candidate-python"
+    },
+    {
+      "id": "precommit-rust",
+      "backend": "rust",
+      "evidence": "final_head_bytes",
+      "result": "passed",
+      "note": "Seven tests passed against the exact bytes committed to the final head.",
+      "trace": {
+        "path": "raw/mechanism/precommit-rust-actions.jsonl",
+        "sha256": "4319efd68876251eea497a3cc2592225c965aa9bf53da3d8309c3e8dd2521598"
+      },
+      "outputs": [
+        {
+          "path": "raw/mechanism/precommit-rust.log",
+          "sha256": "62e139b66f8d8eb4d66db5f7b4ac5e95d6869a8628a90001cb8bad590e0bb1e2"
+        }
+      ],
+      "commands": {
+        "entered": {
+          "ai": 10,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 10,
+          "march_days": 10,
+          "new": 12,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "committed": {
+          "ai": 10,
+          "city_to_bag_fixture_debit": 1,
+          "end_turn": 10,
+          "march_days": 10,
+          "new": 12,
+          "session_load": 6,
+          "transfer": 6
+        },
+        "failed": {}
+      },
+      "counts": {
+        "entered": 55,
+        "entered_march_days": 75,
+        "committed": 55,
+        "committed_march_days": 75
+      },
+      "corrects_attempt": "candidate-rust"
+    }
+  ]
+}

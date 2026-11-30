@@ -1,0 +1,65 @@
+{
+  "repository": "kai987/Three-Kingdoms2-King-mainland",
+  "development_branch": "codex/node-refill-affordability-v3063",
+  "archive_branch": "codex/node-refill-affordability-v3063-validation-archives",
+  "main_at_start": "f1ac8436ddd9048a53caa92c88c5188bc06363a1",
+  "base_main_merge_base": "a30e7d4aae3a25be75553cba8ec36a40a6904a66",
+  "source_base": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+  "contract_before_code": "a5c2d8a53477627b8ff904a8b490adf9ca9efd48",
+  "final_source": "3d65e74e89ed88b65dcf4898ce45ba77cbc850b4",
+  "archive_predecessor": "aa923a0079f868a727b3d679e2ba5380ab63d753",
+  "prior_observation_head": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+  "trees": {
+    "base": {
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "b8ee6ee79bf0d1d29a55605a7caf50a47f48c731"
+    },
+    "head": {
+      "source": "3fd99ea7d135c7df556bdc02a45c403071a46422",
+      "game": "b8ee6ee79bf0d1d29a55605a7caf50a47f48c731"
+    },
+    "prior_observation": {
+      "source": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+      "game": "dd1d9c680855d41103d0b8d857e517c2f0dab89d"
+    }
+  },
+  "changed_files": [
+    "A\tdocs/node-refill-affordability-v3063/contract.md",
+    "M\tsource/remake/strategic_ai.py",
+    "A\ttests/node_refill_affordability_fixture.py",
+    "A\ttests/test_remake_node_refill_affordability.py",
+    "M\ttools/ci/test-groups.json"
+  ],
+  "workflows_and_repo_guide_sha256": {
+    "AGENTS.md": "23545edd8b3eecf89281fe55decfbbd760f94c3bec1ba2a88eb67f09f41a12c7",
+    "docs/testing.md": "b478a61714c7e8d1f3b1d236431406336183263b07f3860c4c10728911c07f3d",
+    ".github/workflows/remake.yml": "610b3ca604add628a9aa0963af97c939fc8ffb761d5c9c1a3f3f35469af0dd0b",
+    ".github/workflows/web-checks.yml": "3a64045124808ea0591afbb8d3da2b47f2546fcf5e1724159bc29a4896111b39",
+    "tools/ci/plan.py": "3900b0c4e878687db64775865ad05f31103bd9bf0f386c9018dbd5b341071782"
+  },
+  "shared_map_and_scenario_sha256": {
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c"
+  },
+  "contract_sha256": "49257efc3aeef4f5771a685ac9278df4b6dea963ece2431a3a5da6e105d3024d",
+  "diff_sha256": "54e64f09f77ff44e7a51458ce50e6a8b2c41d701bae60a079a78a30070c618a9",
+  "prior_full_ci": {
+    "head": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+    "run_id": 46307445807,
+    "attempt": 1,
+    "result": "success"
+  },
+  "invocation": {
+    "workflow": ".github/workflows/remake.yml",
+    "run_id": 46334404130,
+    "event": "workflow_dispatch",
+    "force_full": true,
+    "publish": false
+  },
+  "diff_member": {
+    "path": "raw/final-source.diff.gz",
+    "sha256": "6851ca97e72882874960b0d8b49f39f12793a52ddda5625035e486c053e240d8",
+    "compression": "gzip"
+  }
+}

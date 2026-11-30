@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/tests/node_refill_affordability_fixture.py", line 263, in <module>
+    **primary(expect=expected)),indent=2,ensure_ascii=False))
+      ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/tests/node_refill_affordability_fixture.py", line 212, in primary
+    assert log['initial_grain']==108 and (stop['stock'],stop['required'],stop['shortfall'])==(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (140,216,76) if node else (460,216,0))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

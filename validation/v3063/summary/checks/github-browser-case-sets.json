@@ -1,0 +1,1630 @@
+{
+  "desktop-chromium": {
+    "battlefield-conversion-occupation": {
+      "project": "desktop-chromium",
+      "id": "battlefield-conversion-occupation",
+      "title": "successful battlefield conversion immediately enables an eleventh friendly officer and empty-castle occupation wins",
+      "duration_ms": 61934,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 61934
+        }
+      ],
+      "shard": 1
+    },
+    "chain-condition": {
+      "project": "desktop-chromium",
+      "id": "chain-condition",
+      "title": "chain applies independent connected water counts with bilingual movement-only locks and saved expiry",
+      "duration_ms": 45424,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 45424
+        }
+      ],
+      "shard": 1
+    },
+    "manual-deployment": {
+      "project": "desktop-chromium",
+      "id": "manual-deployment",
+      "title": "manual deployment places sequentially in native zones with zero-cost checkpoints and defender AI handoff",
+      "duration_ms": 80158,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 80158
+        }
+      ],
+      "shard": 1
+    },
+    "ai-deployment": {
+      "project": "desktop-chromium",
+      "id": "ai-deployment",
+      "title": "native AI deployment keeps commanders and grouped martial order while sharing legal cells and preserving legacy saves",
+      "duration_ms": 95363,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 95363
+        }
+      ],
+      "shard": 1
+    },
+    "road-beds": {
+      "project": "desktop-chromium",
+      "id": "road-beds",
+      "title": "city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered",
+      "duration_ms": 11058,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 11058
+        }
+      ],
+      "shard": 1
+    },
+    "boot-retry": {
+      "project": "desktop-chromium",
+      "id": "boot-retry",
+      "title": "failed manifest has an explicit retry starting a fresh real Worker",
+      "duration_ms": 8386,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 8386
+        }
+      ],
+      "shard": 1
+    },
+    "march-grain": {
+      "project": "desktop-chromium",
+      "id": "march-grain",
+      "title": "daily marching grain loads once and consumes actual days through visible transfer controls",
+      "duration_ms": 22007,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 22007
+        }
+      ],
+      "shard": 1
+    },
+    "city-size-layout": {
+      "project": "desktop-chromium",
+      "id": "city-size-layout",
+      "title": "city size labels and the report adapt to available space while retaining map controls",
+      "duration_ms": 12179,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 12179
+        }
+      ],
+      "shard": 1
+    },
+    "dlc-openings": {
+      "project": "desktop-chromium",
+      "id": "dlc-openings",
+      "title": "four DLC openings share two translated categories and preserve the separately dated Shu campaign",
+      "duration_ms": 19104,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 19104
+        }
+      ],
+      "shard": 1
+    },
+    "inland-water": {
+      "project": "desktop-chromium",
+      "id": "inland-water",
+      "title": "Jiangxia Changsha offers distinct inland water and land routes through real WASM and saved commands",
+      "duration_ms": 24522,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 24522
+        }
+      ],
+      "shard": 1
+    },
+    "stale-api": {
+      "project": "desktop-chromium",
+      "id": "stale-api",
+      "title": "a stale local API menu warns without restarting or changing its campaign",
+      "duration_ms": 11425,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 11425
+        }
+      ],
+      "shard": 1
+    },
+    "opening-catalog-second": {
+      "project": "desktop-chromium",
+      "id": "opening-catalog-second",
+      "title": "second batch of real Worker openings keeps preview and live initial stats aligned",
+      "duration_ms": 78152,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 78152
+        }
+      ],
+      "shard": 1
+    },
+    "person-encyclopedia": {
+      "project": "desktop-chromium",
+      "id": "person-encyclopedia",
+      "title": "officer encyclopedia distinguishes initial body, remake cap and contextual loyalty in both languages",
+      "duration_ms": 15509,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 15509
+        }
+      ],
+      "shard": 1
+    },
+    "equipment": {
+      "project": "desktop-chromium",
+      "id": "equipment",
+      "title": "actual equipment appears in city intelligence and person details with server weight previews, exclusive initial gear and saved replacements",
+      "duration_ms": 73707,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 73707
+        }
+      ],
+      "shard": 1
+    },
+    "battle-movement": {
+      "project": "desktop-chromium",
+      "id": "battle-movement",
+      "title": "authoritative tactical movement, shared points and contact attacks persist with a missing battlefield image",
+      "duration_ms": 141143,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 141143
+        }
+      ],
+      "shard": 1
+    },
+    "order-confirmation-allocation": {
+      "project": "desktop-chromium",
+      "id": "order-confirmation-allocation",
+      "title": "command-book confirmations and one paid city allocation flow preserve cancellation and save recovery",
+      "duration_ms": 117800,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 117800
+        }
+      ],
+      "shard": 1
+    },
+    "allied-attack-coalition": {
+      "project": "desktop-chromium",
+      "id": "allied-attack-coalition",
+      "title": "allied columns share ten attack slots and show the captor, loot and return city",
+      "duration_ms": 25549,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 25549
+        }
+      ],
+      "shard": 1
+    },
+    "march-resupply-preview": {
+      "project": "desktop-chromium",
+      "id": "march-resupply-preview",
+      "title": "march preview discloses a downstream depot shortage before moving officers",
+      "duration_ms": 17743,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 17743
+        }
+      ],
+      "shard": 1
+    },
+    "dong-zhuo-relocation": {
+      "project": "desktop-chromium",
+      "id": "dong-zhuo-relocation",
+      "title": "Dong Zhuo relocation opens in February 190 with its own bilingual historical scene",
+      "duration_ms": 34653,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 34653
+        }
+      ],
+      "shard": 1
+    },
+    "liu-bei-three-visits": {
+      "project": "desktop-chromium",
+      "id": "liu-bei-three-visits",
+      "title": "Liu Bei can make three visits and recruit Zhuge Liang after restoring a save",
+      "duration_ms": 39582,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 39582
+        }
+      ],
+      "shard": 1
+    },
+    "battlefield-services": {
+      "project": "desktop-chromium",
+      "id": "battlefield-services",
+      "title": "native battlefield hospital rice shop and weapon shop use the current cell and real army resources",
+      "duration_ms": 47420,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 47420
+        }
+      ],
+      "shard": 2
+    },
+    "arrival-deployment": {
+      "project": "desktop-chromium",
+      "id": "arrival-deployment",
+      "title": "arrival-based deployment uses paired native zones and preserves old battle positions across language and save loads",
+      "duration_ms": 60272,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 60272
+        }
+      ],
+      "shard": 2
+    },
+    "qimen-condition": {
+      "project": "desktop-chromium",
+      "id": "qimen-condition",
+      "title": "qimen targets enemies with daily losses and experience, bilingual receipts and exact zero-troop expiry",
+      "duration_ms": 84107,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 84107
+        }
+      ],
+      "shard": 2
+    },
+    "general-tactic-gate": {
+      "project": "desktop-chromium",
+      "id": "general-tactic-gate",
+      "title": "general tactic forecasts share native distance and tier rules without drawing results",
+      "duration_ms": 78122,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 78122
+        }
+      ],
+      "shard": 2
+    },
+    "title-cover": {
+      "project": "desktop-chromium",
+      "id": "title-cover",
+      "title": "pixel loading cover animates, plays the original title and waits for Start before the 184 chooser",
+      "duration_ms": 18154,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 18154
+        }
+      ],
+      "shard": 2
+    },
+    "faction-allies-command-books": {
+      "project": "desktop-chromium",
+      "id": "faction-allies-command-books",
+      "title": "faction resources show current allies and large factions receive 40 command books",
+      "duration_ms": 19538,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 19538
+        }
+      ],
+      "shard": 2
+    },
+    "transport-coordination": {
+      "project": "desktop-chromium",
+      "id": "transport-coordination",
+      "title": "transport coordination is opt-in and its observer ledger follows the selected language",
+      "duration_ms": 11167,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 11167
+        }
+      ],
+      "shard": 2
+    },
+    "city-intelligence-headquarters": {
+      "project": "desktop-chromium",
+      "id": "city-intelligence-headquarters",
+      "title": "city intelligence shows the development figures and uses the map name for headquarters",
+      "duration_ms": 12140,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 12140
+        }
+      ],
+      "shard": 2
+    },
+    "observer-speed": {
+      "project": "desktop-chromium",
+      "id": "observer-speed",
+      "title": "observer speed changes cadence without resuming a pause and city counts follow ownership",
+      "duration_ms": 18367,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 18367
+        }
+      ],
+      "shard": 2
+    },
+    "han-sui-shu": {
+      "project": "desktop-chromium",
+      "id": "han-sui-shu",
+      "title": "Han Sui and the December 212 Shu opening remain playable with reviewed frontier ownership",
+      "duration_ms": 23633,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 23633
+        }
+      ],
+      "shard": 2
+    },
+    "xiaopei-dates": {
+      "project": "desktop-chromium",
+      "id": "xiaopei-dates",
+      "title": "dated Xiaopei Qiao names and city scales appear in real scenario information",
+      "duration_ms": 10359,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 10359
+        }
+      ],
+      "shard": 2
+    },
+    "map-march-preview": {
+      "project": "desktop-chromium",
+      "id": "map-march-preview",
+      "title": "map march preview shows the downstream route and a usable detour against a one-way restriction",
+      "duration_ms": 20000,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 20000
+        }
+      ],
+      "shard": 2
+    },
+    "scenario-labels": {
+      "project": "desktop-chromium",
+      "id": "scenario-labels",
+      "title": "scenario totals and DLC labels stay bilingual while island history remains neutral",
+      "duration_ms": 11107,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 11107
+        }
+      ],
+      "shard": 2
+    },
+    "opening-catalog-first": {
+      "project": "desktop-chromium",
+      "id": "opening-catalog-first",
+      "title": "first batch of real Worker openings keeps preview and live initial stats aligned",
+      "duration_ms": 119231,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 119231
+        }
+      ],
+      "shard": 2
+    },
+    "recruitment": {
+      "project": "desktop-chromium",
+      "id": "recruitment",
+      "title": "successful recruitment preserves source initial body and applies dynamic personnel loyalty",
+      "duration_ms": 14471,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 14471
+        }
+      ],
+      "shard": 2
+    },
+    "treasury": {
+      "project": "desktop-chromium",
+      "id": "treasury",
+      "title": "treasury drafts, governor rewards, treasure sale and search use real saved state and illustrated events",
+      "duration_ms": 27123,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 27123
+        }
+      ],
+      "shard": 2
+    },
+    "battle-layout": {
+      "project": "desktop-chromium",
+      "id": "battle-layout",
+      "title": "city-specific battlefield keeps both armies visible and supports real battle controls",
+      "duration_ms": 87366,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 87366
+        }
+      ],
+      "shard": 2
+    },
+    "ruler-succession-display": {
+      "project": "desktop-chromium",
+      "id": "ruler-succession-display",
+      "title": "succession updates live faction names and ruler portraits while historical previews and saves stay intact",
+      "duration_ms": 30208,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 30208
+        }
+      ],
+      "shard": 2
+    },
+    "city-development-and-battle-grain": {
+      "project": "desktop-chromium",
+      "id": "city-development-and-battle-grain",
+      "title": "original development commands keep pure quotes, real costs and portable saves while sorties quote separate battle grain",
+      "duration_ms": 64366,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 64366
+        }
+      ],
+      "shard": 2
+    },
+    "soldier-orders": {
+      "project": "desktop-chromium",
+      "id": "soldier-orders",
+      "title": "field soldier formations expose ten hundred-person teams and replay actual individual orders without extra damage",
+      "duration_ms": 104830,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 104830
+        }
+      ],
+      "shard": 3
+    },
+    "original-fire-conversion": {
+      "project": "desktop-chromium",
+      "id": "original-fire-conversion",
+      "title": "fire arrows burn carried grain and conversion loyalty gates stay actionable with exact points, RNG and saved receipts",
+      "duration_ms": 46487,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 46487
+        }
+      ],
+      "shard": 3
+    },
+    "phantom-condition": {
+      "project": "desktop-chromium",
+      "id": "phantom-condition",
+      "title": "phantom seals only movement with bilingual counts, actual contact, daily expiry and exact saved state",
+      "duration_ms": 64666,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 64666
+        }
+      ],
+      "shard": 3
+    },
+    "recovery-title": {
+      "project": "desktop-chromium",
+      "id": "recovery-title",
+      "title": "recovery callback waits for title Start",
+      "duration_ms": 9031,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 9031
+        }
+      ],
+      "shard": 3
+    },
+    "logistics-v21-overview": {
+      "project": "desktop-chromium",
+      "id": "logistics-v21-overview",
+      "title": "logistics V2.1 displays faction and city budgets in both languages",
+      "duration_ms": 13247,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 13247
+        }
+      ],
+      "shard": 3
+    },
+    "dialogs-save": {
+      "project": "desktop-chromium",
+      "id": "dialogs-save",
+      "title": "dialogs, language, limits, save/load and automatic recovery use the real campaign",
+      "duration_ms": 29424,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 29424
+        }
+      ],
+      "shard": 3
+    },
+    "map-navigation": {
+      "project": "desktop-chromium",
+      "id": "map-navigation",
+      "title": "map mouse/touch pan and zoom stay bounded without accidental city inspection",
+      "duration_ms": 8898,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 8898
+        }
+      ],
+      "shard": 3
+    },
+    "jingzhou-openings": {
+      "project": "desktop-chromium",
+      "id": "jingzhou-openings",
+      "title": "Jingzhou historical openings show Zhangling and playable Jingnan prefects",
+      "duration_ms": 13064,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 13064
+        }
+      ],
+      "shard": 3
+    },
+    "jingzhou-dates": {
+      "project": "desktop-chromium",
+      "id": "jingzhou-dates",
+      "title": "Jingzhou dated names and withdrawn cities match previews and live campaigns",
+      "duration_ms": 16750,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 16750
+        }
+      ],
+      "shard": 3
+    },
+    "treasure-transport": {
+      "project": "desktop-chromium",
+      "id": "treasure-transport",
+      "title": "manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled",
+      "duration_ms": 23486,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 23486
+        }
+      ],
+      "shard": 3
+    },
+    "facilities": {
+      "project": "desktop-chromium",
+      "id": "facilities",
+      "title": "facility visits, trade, study, equipment, prevention and town development share bounded real actions and saves",
+      "duration_ms": 55310,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 55310
+        }
+      ],
+      "shard": 3
+    },
+    "drought": {
+      "project": "desktop-chromium",
+      "id": "drought",
+      "title": "a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger",
+      "duration_ms": 67597,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 67597
+        }
+      ],
+      "shard": 3
+    },
+    "battle-siege": {
+      "project": "desktop-chromium",
+      "id": "battle-siege",
+      "title": "castle contact opens a siege page for attack and retaliation without replaying saved damage",
+      "duration_ms": 100577,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 100577
+        }
+      ],
+      "shard": 3
+    },
+    "command-books": {
+      "project": "desktop-chromium",
+      "id": "command-books",
+      "title": "faction command books can all be spent in one city and survive save reload",
+      "duration_ms": 98937,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 98937
+        }
+      ],
+      "shard": 3
+    },
+    "at-large-successor": {
+      "project": "desktop-chromium",
+      "id": "at-large-successor",
+      "title": "an at-large heir in a friendly city requires recruitment consent",
+      "duration_ms": 18943,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 18943
+        }
+      ],
+      "shard": 3
+    },
+    "event-backdrop-decoding": {
+      "project": "desktop-chromium",
+      "id": "event-backdrop-decoding",
+      "title": "published event backdrops decode from the verified web build",
+      "duration_ms": 2869,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 2869
+        }
+      ],
+      "shard": 3
+    },
+    "dialogue-relations": {
+      "project": "desktop-chromium",
+      "id": "dialogue-relations",
+      "title": "dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state",
+      "duration_ms": 20937,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 20937
+        }
+      ],
+      "shard": 3
+    },
+    "first-session-guide": {
+      "project": "desktop-chromium",
+      "id": "first-session-guide",
+      "title": "initial language, compact previews and optional three-turn guidance preserve real commands",
+      "duration_ms": 22340,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 22340
+        }
+      ],
+      "shard": 3
+    },
+    "road-relief": {
+      "project": "desktop-chromium",
+      "id": "road-relief",
+      "title": "road relief is opt-in and settles a real aid delivery and return",
+      "duration_ms": 21992,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 21992
+        }
+      ],
+      "shard": 3
+    }
+  },
+  "touch-chromium": {
+    "battlefield-conversion-occupation": {
+      "project": "touch-chromium",
+      "id": "battlefield-conversion-occupation",
+      "title": "successful battlefield conversion immediately enables an eleventh friendly officer and empty-castle occupation wins",
+      "duration_ms": 61968,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 61968
+        }
+      ],
+      "shard": 1
+    },
+    "chain-condition": {
+      "project": "touch-chromium",
+      "id": "chain-condition",
+      "title": "chain applies independent connected water counts with bilingual movement-only locks and saved expiry",
+      "duration_ms": 44630,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 44630
+        }
+      ],
+      "shard": 1
+    },
+    "manual-deployment": {
+      "project": "touch-chromium",
+      "id": "manual-deployment",
+      "title": "manual deployment places sequentially in native zones with zero-cost checkpoints and defender AI handoff",
+      "duration_ms": 79425,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 79425
+        }
+      ],
+      "shard": 1
+    },
+    "ai-deployment": {
+      "project": "touch-chromium",
+      "id": "ai-deployment",
+      "title": "native AI deployment keeps commanders and grouped martial order while sharing legal cells and preserving legacy saves",
+      "duration_ms": 94539,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 94539
+        }
+      ],
+      "shard": 1
+    },
+    "general-tactic-gate": {
+      "project": "touch-chromium",
+      "id": "general-tactic-gate",
+      "title": "general tactic forecasts share native distance and tier rules without drawing results",
+      "duration_ms": 76322,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 76322
+        }
+      ],
+      "shard": 1
+    },
+    "recovery-title": {
+      "project": "touch-chromium",
+      "id": "recovery-title",
+      "title": "recovery callback waits for title Start",
+      "duration_ms": 10165,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 10165
+        }
+      ],
+      "shard": 1
+    },
+    "logistics-v21-overview": {
+      "project": "touch-chromium",
+      "id": "logistics-v21-overview",
+      "title": "logistics V2.1 displays faction and city budgets in both languages",
+      "duration_ms": 13692,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 13692
+        }
+      ],
+      "shard": 1
+    },
+    "road-beds": {
+      "project": "touch-chromium",
+      "id": "road-beds",
+      "title": "city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered",
+      "duration_ms": 10184,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 10184
+        }
+      ],
+      "shard": 1
+    },
+    "jingzhou-openings": {
+      "project": "touch-chromium",
+      "id": "jingzhou-openings",
+      "title": "Jingzhou historical openings show Zhangling and playable Jingnan prefects",
+      "duration_ms": 15776,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 15776
+        }
+      ],
+      "shard": 1
+    },
+    "jingzhou-dates": {
+      "project": "touch-chromium",
+      "id": "jingzhou-dates",
+      "title": "Jingzhou dated names and withdrawn cities match previews and live campaigns",
+      "duration_ms": 18949,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 18949
+        }
+      ],
+      "shard": 1
+    },
+    "dlc-openings": {
+      "project": "touch-chromium",
+      "id": "dlc-openings",
+      "title": "four DLC openings share two translated categories and preserve the separately dated Shu campaign",
+      "duration_ms": 21311,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 21311
+        }
+      ],
+      "shard": 1
+    },
+    "han-sui-shu": {
+      "project": "touch-chromium",
+      "id": "han-sui-shu",
+      "title": "Han Sui and the December 212 Shu opening remain playable with reviewed frontier ownership",
+      "duration_ms": 24788,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 24788
+        }
+      ],
+      "shard": 1
+    },
+    "person-encyclopedia": {
+      "project": "touch-chromium",
+      "id": "person-encyclopedia",
+      "title": "officer encyclopedia distinguishes initial body, remake cap and contextual loyalty in both languages",
+      "duration_ms": 15005,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 15005
+        }
+      ],
+      "shard": 1
+    },
+    "facilities": {
+      "project": "touch-chromium",
+      "id": "facilities",
+      "title": "facility visits, trade, study, equipment, prevention and town development share bounded real actions and saves",
+      "duration_ms": 59641,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 59641
+        }
+      ],
+      "shard": 1
+    },
+    "battle-siege": {
+      "project": "touch-chromium",
+      "id": "battle-siege",
+      "title": "castle contact opens a siege page for attack and retaliation without replaying saved damage",
+      "duration_ms": 111010,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 111010
+        }
+      ],
+      "shard": 1
+    },
+    "battle-layout": {
+      "project": "touch-chromium",
+      "id": "battle-layout",
+      "title": "city-specific battlefield keeps both armies visible and supports real battle controls",
+      "duration_ms": 88450,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 88450
+        }
+      ],
+      "shard": 1
+    },
+    "at-large-successor": {
+      "project": "touch-chromium",
+      "id": "at-large-successor",
+      "title": "an at-large heir in a friendly city requires recruitment consent",
+      "duration_ms": 21023,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 21023
+        }
+      ],
+      "shard": 1
+    },
+    "event-backdrop-decoding": {
+      "project": "touch-chromium",
+      "id": "event-backdrop-decoding",
+      "title": "published event backdrops decode from the verified web build",
+      "duration_ms": 2718,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 2718
+        }
+      ],
+      "shard": 1
+    },
+    "road-relief": {
+      "project": "touch-chromium",
+      "id": "road-relief",
+      "title": "road relief is opt-in and settles a real aid delivery and return",
+      "duration_ms": 23717,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 23717
+        }
+      ],
+      "shard": 1
+    },
+    "battlefield-services": {
+      "project": "touch-chromium",
+      "id": "battlefield-services",
+      "title": "native battlefield hospital rice shop and weapon shop use the current cell and real army resources",
+      "duration_ms": 47521,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 47521
+        }
+      ],
+      "shard": 2
+    },
+    "phantom-condition": {
+      "project": "touch-chromium",
+      "id": "phantom-condition",
+      "title": "phantom seals only movement with bilingual counts, actual contact, daily expiry and exact saved state",
+      "duration_ms": 72893,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 72893
+        }
+      ],
+      "shard": 2
+    },
+    "title-cover": {
+      "project": "touch-chromium",
+      "id": "title-cover",
+      "title": "pixel loading cover animates, plays the original title and waits for Start before the 184 chooser",
+      "duration_ms": 19412,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 19412
+        }
+      ],
+      "shard": 2
+    },
+    "observer-speed": {
+      "project": "touch-chromium",
+      "id": "observer-speed",
+      "title": "observer speed changes cadence without resuming a pause and city counts follow ownership",
+      "duration_ms": 17947,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 17947
+        }
+      ],
+      "shard": 2
+    },
+    "dialogs-save": {
+      "project": "touch-chromium",
+      "id": "dialogs-save",
+      "title": "dialogs, language, limits, save/load and automatic recovery use the real campaign",
+      "duration_ms": 33197,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 33197
+        }
+      ],
+      "shard": 2
+    },
+    "map-navigation": {
+      "project": "touch-chromium",
+      "id": "map-navigation",
+      "title": "map mouse/touch pan and zoom stay bounded without accidental city inspection",
+      "duration_ms": 10242,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 10242
+        }
+      ],
+      "shard": 2
+    },
+    "boot-retry": {
+      "project": "touch-chromium",
+      "id": "boot-retry",
+      "title": "failed manifest has an explicit retry starting a fresh real Worker",
+      "duration_ms": 8407,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 8407
+        }
+      ],
+      "shard": 2
+    },
+    "inland-water": {
+      "project": "touch-chromium",
+      "id": "inland-water",
+      "title": "Jiangxia Changsha offers distinct inland water and land routes through real WASM and saved commands",
+      "duration_ms": 23727,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 23727
+        }
+      ],
+      "shard": 2
+    },
+    "scenario-labels": {
+      "project": "touch-chromium",
+      "id": "scenario-labels",
+      "title": "scenario totals and DLC labels stay bilingual while island history remains neutral",
+      "duration_ms": 12054,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 12054
+        }
+      ],
+      "shard": 2
+    },
+    "opening-catalog-first": {
+      "project": "touch-chromium",
+      "id": "opening-catalog-first",
+      "title": "first batch of real Worker openings keeps preview and live initial stats aligned",
+      "duration_ms": 117889,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 117889
+        }
+      ],
+      "shard": 2
+    },
+    "recruitment": {
+      "project": "touch-chromium",
+      "id": "recruitment",
+      "title": "successful recruitment preserves source initial body and applies dynamic personnel loyalty",
+      "duration_ms": 14566,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 14566
+        }
+      ],
+      "shard": 2
+    },
+    "treasure-transport": {
+      "project": "touch-chromium",
+      "id": "treasure-transport",
+      "title": "manual treasure transport preserves cargo, rations and saved travel while automatic support is disabled",
+      "duration_ms": 25999,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 25999
+        }
+      ],
+      "shard": 2
+    },
+    "drought": {
+      "project": "touch-chromium",
+      "id": "drought",
+      "title": "a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger",
+      "duration_ms": 69190,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 69190
+        }
+      ],
+      "shard": 2
+    },
+    "battle-movement": {
+      "project": "touch-chromium",
+      "id": "battle-movement",
+      "title": "authoritative tactical movement, shared points and contact attacks persist with a missing battlefield image",
+      "duration_ms": 140265,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 140265
+        }
+      ],
+      "shard": 2
+    },
+    "command-books": {
+      "project": "touch-chromium",
+      "id": "command-books",
+      "title": "faction command books can all be spent in one city and survive save reload",
+      "duration_ms": 101823,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 101823
+        }
+      ],
+      "shard": 2
+    },
+    "allied-attack-coalition": {
+      "project": "touch-chromium",
+      "id": "allied-attack-coalition",
+      "title": "allied columns share ten attack slots and show the captor, loot and return city",
+      "duration_ms": 25824,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 25824
+        }
+      ],
+      "shard": 2
+    },
+    "march-resupply-preview": {
+      "project": "touch-chromium",
+      "id": "march-resupply-preview",
+      "title": "march preview discloses a downstream depot shortage before moving officers",
+      "duration_ms": 16595,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 16595
+        }
+      ],
+      "shard": 2
+    },
+    "dong-zhuo-relocation": {
+      "project": "touch-chromium",
+      "id": "dong-zhuo-relocation",
+      "title": "Dong Zhuo relocation opens in February 190 with its own bilingual historical scene",
+      "duration_ms": 32926,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 32926
+        }
+      ],
+      "shard": 2
+    },
+    "liu-bei-three-visits": {
+      "project": "touch-chromium",
+      "id": "liu-bei-three-visits",
+      "title": "Liu Bei can make three visits and recruit Zhuge Liang after restoring a save",
+      "duration_ms": 38451,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 38451
+        }
+      ],
+      "shard": 2
+    },
+    "city-development-and-battle-grain": {
+      "project": "touch-chromium",
+      "id": "city-development-and-battle-grain",
+      "title": "original development commands keep pure quotes, real costs and portable saves while sorties quote separate battle grain",
+      "duration_ms": 64765,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 64765
+        }
+      ],
+      "shard": 2
+    },
+    "soldier-orders": {
+      "project": "touch-chromium",
+      "id": "soldier-orders",
+      "title": "field soldier formations expose ten hundred-person teams and replay actual individual orders without extra damage",
+      "duration_ms": 119973,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 119973
+        }
+      ],
+      "shard": 3
+    },
+    "original-fire-conversion": {
+      "project": "touch-chromium",
+      "id": "original-fire-conversion",
+      "title": "fire arrows burn carried grain and conversion loyalty gates stay actionable with exact points, RNG and saved receipts",
+      "duration_ms": 51979,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 51979
+        }
+      ],
+      "shard": 3
+    },
+    "arrival-deployment": {
+      "project": "touch-chromium",
+      "id": "arrival-deployment",
+      "title": "arrival-based deployment uses paired native zones and preserves old battle positions across language and save loads",
+      "duration_ms": 61041,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 61041
+        }
+      ],
+      "shard": 3
+    },
+    "qimen-condition": {
+      "project": "touch-chromium",
+      "id": "qimen-condition",
+      "title": "qimen targets enemies with daily losses and experience, bilingual receipts and exact zero-troop expiry",
+      "duration_ms": 84210,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 84210
+        }
+      ],
+      "shard": 3
+    },
+    "faction-allies-command-books": {
+      "project": "touch-chromium",
+      "id": "faction-allies-command-books",
+      "title": "faction resources show current allies and large factions receive 40 command books",
+      "duration_ms": 18753,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 18753
+        }
+      ],
+      "shard": 3
+    },
+    "transport-coordination": {
+      "project": "touch-chromium",
+      "id": "transport-coordination",
+      "title": "transport coordination is opt-in and its observer ledger follows the selected language",
+      "duration_ms": 10828,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 10828
+        }
+      ],
+      "shard": 3
+    },
+    "city-intelligence-headquarters": {
+      "project": "touch-chromium",
+      "id": "city-intelligence-headquarters",
+      "title": "city intelligence shows the development figures and uses the map name for headquarters",
+      "duration_ms": 11787,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 11787
+        }
+      ],
+      "shard": 3
+    },
+    "march-grain": {
+      "project": "touch-chromium",
+      "id": "march-grain",
+      "title": "daily marching grain loads once and consumes actual days through visible transfer controls",
+      "duration_ms": 22101,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 22101
+        }
+      ],
+      "shard": 3
+    },
+    "city-size-layout": {
+      "project": "touch-chromium",
+      "id": "city-size-layout",
+      "title": "city size labels and the report adapt to available space while retaining map controls",
+      "duration_ms": 13612,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 13612
+        }
+      ],
+      "shard": 3
+    },
+    "xiaopei-dates": {
+      "project": "touch-chromium",
+      "id": "xiaopei-dates",
+      "title": "dated Xiaopei Qiao names and city scales appear in real scenario information",
+      "duration_ms": 10238,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 10238
+        }
+      ],
+      "shard": 3
+    },
+    "map-march-preview": {
+      "project": "touch-chromium",
+      "id": "map-march-preview",
+      "title": "map march preview shows the downstream route and a usable detour against a one-way restriction",
+      "duration_ms": 20210,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 20210
+        }
+      ],
+      "shard": 3
+    },
+    "stale-api": {
+      "project": "touch-chromium",
+      "id": "stale-api",
+      "title": "a stale local API menu warns without restarting or changing its campaign",
+      "duration_ms": 11610,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 11610
+        }
+      ],
+      "shard": 3
+    },
+    "opening-catalog-second": {
+      "project": "touch-chromium",
+      "id": "opening-catalog-second",
+      "title": "second batch of real Worker openings keeps preview and live initial stats aligned",
+      "duration_ms": 78525,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 78525
+        }
+      ],
+      "shard": 3
+    },
+    "treasury": {
+      "project": "touch-chromium",
+      "id": "treasury",
+      "title": "treasury drafts, governor rewards, treasure sale and search use real saved state and illustrated events",
+      "duration_ms": 28238,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 28238
+        }
+      ],
+      "shard": 3
+    },
+    "equipment": {
+      "project": "touch-chromium",
+      "id": "equipment",
+      "title": "actual equipment appears in city intelligence and person details with server weight previews, exclusive initial gear and saved replacements",
+      "duration_ms": 72662,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 72662
+        }
+      ],
+      "shard": 3
+    },
+    "order-confirmation-allocation": {
+      "project": "touch-chromium",
+      "id": "order-confirmation-allocation",
+      "title": "command-book confirmations and one paid city allocation flow preserve cancellation and save recovery",
+      "duration_ms": 117663,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 117663
+        }
+      ],
+      "shard": 3
+    },
+    "ruler-succession-display": {
+      "project": "touch-chromium",
+      "id": "ruler-succession-display",
+      "title": "succession updates live faction names and ruler portraits while historical previews and saves stay intact",
+      "duration_ms": 30591,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 30591
+        }
+      ],
+      "shard": 3
+    },
+    "dialogue-relations": {
+      "project": "touch-chromium",
+      "id": "dialogue-relations",
+      "title": "dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state",
+      "duration_ms": 22177,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 22177
+        }
+      ],
+      "shard": 3
+    },
+    "first-session-guide": {
+      "project": "touch-chromium",
+      "id": "first-session-guide",
+      "title": "initial language, compact previews and optional three-turn guidance preserve real commands",
+      "duration_ms": 26031,
+      "attempts": [
+        {
+          "retry": 0,
+          "status": "passed",
+          "duration_ms": 26031
+        }
+      ],
+      "shard": 3
+    }
+  }
+}

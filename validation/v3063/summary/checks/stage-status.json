@@ -1,0 +1,112 @@
+{
+  "schema": "tk2-node-refill-v3063-acceptance-v1",
+  "source_head": "3d65e74e89ed88b65dcf4898ce45ba77cbc850b4",
+  "source_base": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+  "engineering": {
+    "independent_weather_affordability": "passed",
+    "disabled_compatibility_and_branch_isolation": "passed",
+    "M2_population_garrison_and_arrival_order": "passed",
+    "audit_corrections": "passed",
+    "checked_quote_call_bound_and_readonly_behavior": "passed"
+  },
+  "technical_ci": {
+    "status": "passed",
+    "run_id": 46334404130,
+    "attempt": 1,
+    "head": "3d65e74e89ed88b65dcf4898ce45ba77cbc850b4",
+    "full": true,
+    "publish": false,
+    "required_jobs": {
+      "success": 33,
+      "skipped": 2
+    },
+    "browser_earlier_failed_attempts": 0,
+    "soak_turns_across_both_backends": 1378,
+    "build": {
+      "schema": "tk2-verified-candidate-v1",
+      "commit": "3d65e74e89ed88b65dcf4898ce45ba77cbc850b4",
+      "run_id": 46334404130,
+      "attempt": 1,
+      "artifact_id": 15339880854,
+      "archive_sha256": "c453ffcc734249bc9cce6d4ca69c85f1d0015655df57127d5c855c551c6918f7",
+      "content_sha256": "be3734aefe658a08435eaf83c6775a01f613146010bdb5af2b7150bb73ec190d"
+    },
+    "new_feature_tests_by_backend": {
+      "python": {
+        "passed": [
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_cold_source_and_single_relay_thresholds",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_formal_preview_and_actual_cold_node_four_combinations",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_live_cash_and_fractional_credit_pay_existing_stop_meal",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_neutral_passage_groups_the_current_weather_interval",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_old_paths_including_reachable_306_fallback_and_staging",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_population_and_live_departure_refresh_city_meal_and_free_stock",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_two_relays_carry_credit_and_previews_remain_conditional"
+        ],
+        "failed": [],
+        "skipped": [],
+        "missing": []
+      },
+      "rust": {
+        "passed": [
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_cold_source_and_single_relay_thresholds",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_formal_preview_and_actual_cold_node_four_combinations",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_live_cash_and_fractional_credit_pay_existing_stop_meal",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_neutral_passage_groups_the_current_weather_interval",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_old_paths_including_reachable_306_fallback_and_staging",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_population_and_live_departure_refresh_city_meal_and_free_stock",
+          "test_remake_node_refill_affordability.NodeRefillAffordability.test_two_relays_carry_credit_and_previews_remain_conditional"
+        ],
+        "failed": [],
+        "skipped": [],
+        "missing": []
+      }
+    }
+  },
+  "execution": {
+    "local_synthetic_actions": {
+      "attempts": 10,
+      "unsuccessful_fixture_or_assertion_attempts": 5,
+      "corrective_repeats_after_failure": 5,
+      "additional_baseline_serialization_repeats": 1,
+      "actions": {
+        "entered": 296,
+        "entered_march_days": 495,
+        "committed": 296,
+        "committed_march_days": 495
+      },
+      "committed_by_action": {
+        "ai": 48,
+        "end_turn": 48,
+        "new": 52,
+        "session_load": 39,
+        "march_days": 66,
+        "transfer": 38,
+        "city_to_bag_fixture_debit": 5
+      },
+      "game_action_failures": 0,
+      "observed_rollbacks": 0
+    },
+    "historical_advances_in_current_work": 0,
+    "current_new_natural_advances": 0
+  },
+  "prior_3062": {
+    "archive_commit": "aa923a0079f868a727b3d679e2ba5380ab63d753",
+    "observation_source": "1e56aea46c376693008e5d3aac3d9f1b08ce28a6",
+    "technical_ci": {
+      "head": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+      "run_id": 46307445807,
+      "attempt": 1,
+      "result": "success"
+    },
+    "local_effect": "rejected",
+    "limited_natural_screening": "not_run"
+  },
+  "original_v306_admission": "rejected",
+  "current_economic_effect": "not_evaluated",
+  "current_new_natural_experiment": "not_run",
+  "full_economic_admission": "not_evaluated",
+  "defaults": {
+    "army_ration_budget_rules_version": "off",
+    "node_refill_rules_version": "off"
+  }
+}

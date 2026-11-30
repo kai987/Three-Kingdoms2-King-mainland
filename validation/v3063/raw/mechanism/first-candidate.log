@@ -1,0 +1,46 @@
+test_cold_source_and_single_relay_thresholds (test_remake_node_refill_affordability.NodeRefillAffordability.test_cold_source_and_single_relay_thresholds) ... ok
+test_formal_preview_and_actual_cold_node_four_combinations (test_remake_node_refill_affordability.NodeRefillAffordability.test_formal_preview_and_actual_cold_node_four_combinations) ... ok
+test_live_cash_and_fractional_credit_pay_existing_stop_meal (test_remake_node_refill_affordability.NodeRefillAffordability.test_live_cash_and_fractional_credit_pay_existing_stop_meal) ... ok
+test_neutral_passage_groups_the_current_weather_interval (test_remake_node_refill_affordability.NodeRefillAffordability.test_neutral_passage_groups_the_current_weather_interval) ... ERROR
+test_old_paths_including_reachable_306_fallback_and_staging (test_remake_node_refill_affordability.NodeRefillAffordability.test_old_paths_including_reachable_306_fallback_and_staging) ... ERROR
+test_population_and_live_departure_refresh_city_meal_and_free_stock (test_remake_node_refill_affordability.NodeRefillAffordability.test_population_and_live_departure_refresh_city_meal_and_free_stock) ... ok
+test_two_relays_carry_credit_and_previews_remain_conditional (test_remake_node_refill_affordability.NodeRefillAffordability.test_two_relays_carry_credit_and_previews_remain_conditional) ... ok
+
+======================================================================
+ERROR: test_neutral_passage_groups_the_current_weather_interval (test_remake_node_refill_affordability.NodeRefillAffordability.test_neutral_passage_groups_the_current_weather_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/tests/test_remake_node_refill_affordability.py", line 80, in test_neutral_passage_groups_the_current_weather_interval
+    game.validate(state)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1059, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1081, in _validate_state
+    civil_staff.validate(self, state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/source/remake/civil_staff.py", line 645, in validate
+    raise ValueError('Civil staff city ledger')
+ValueError: Civil staff city ledger
+
+======================================================================
+ERROR: test_old_paths_including_reachable_306_fallback_and_staging (test_remake_node_refill_affordability.NodeRefillAffordability.test_old_paths_including_reachable_306_fallback_and_staging)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/tests/test_remake_node_refill_affordability.py", line 110, in test_old_paths_including_reachable_306_fallback_and_staging
+    cold.validate(state)
+    ~~~~~~~~~~~~~^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1059, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/source/remake/campaign.py", line 1081, in _validate_state
+    civil_staff.validate(self, state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/source/remake/civil_staff.py", line 645, in validate
+    raise ValueError('Civil staff city ledger')
+ValueError: Civil staff city ledger
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.211s
+
+FAILED (errors=2)

@@ -1,0 +1,1102 @@
+{
+  "baseline": {
+    "commit": "a43df5eaacd48644ea756f3f088b9f7a1319ea2f",
+    "source_tree": "22b1f318e09b9406af30b460edd4d1df19efc0e8",
+    "backend": "python",
+    "outcome": "baseline_defect_reproduced",
+    "catalog_sha256": "14bffc33be4a3e37e7b48a645b69567ac52a8c11026b817a3330d0c4d4bc7c7f",
+    "normalized_state_sha256": "028f9555e6e392a9a79f6785cdeb9fe770abcb1281a032031463cfbecc7b526c",
+    "expected_catalog_sha256": "14bffc33be4a3e37e7b48a645b69567ac52a8c11026b817a3330d0c4d4bc7c7f",
+    "expected_state_sha256": "028f9555e6e392a9a79f6785cdeb9fe770abcb1281a032031463cfbecc7b526c",
+    "date": [
+      217,
+      11,
+      11
+    ],
+    "weather_tick": 10,
+    "climate": {
+      "depth": 8,
+      "cold": 2,
+      "severity": 0,
+      "snow_seen": true,
+      "snow_cover_run": 4
+    },
+    "opening_protection": {
+      "year": 217,
+      "month": 11,
+      "installment": 2,
+      "population": 40000,
+      "active": 0,
+      "reserves": 0,
+      "town": 2,
+      "grain": 320
+    },
+    "arms": [
+      {
+        "budget": 0,
+        "node": 0,
+        "ai": true,
+        "api": {
+          "initial": 108,
+          "stop": {
+            "city": "nanjun",
+            "next": "bajun",
+            "days": 28,
+            "stock": 460,
+            "required": 216,
+            "shortfall": 0,
+            "conditional": false
+          }
+        },
+        "units": 280,
+        "divisor": 5000000,
+        "current_weights": [
+          1925000,
+          3850000
+        ],
+        "after_first_leg": {
+          "loaded": 108,
+          "received": 0,
+          "consumed": 108,
+          "remaining": 0,
+          "credit_units": 1000000,
+          "clock_tick": 24
+        },
+        "relief": {
+          "army_id": 1,
+          "deadline": 24,
+          "required": 216,
+          "urgent": false,
+          "stopped": false,
+          "funded_wait_until": null
+        },
+        "actual_day": {
+          "event_turn": 2,
+          "event_year": 217,
+          "event_month": 11,
+          "event_day": 11,
+          "tick": 25,
+          "unit_kind": "march",
+          "unit_id": 1,
+          "owner": "shu",
+          "current_city": "nanjun",
+          "source": "nanyang",
+          "target": "bajun",
+          "route": [
+            "nanyang",
+            "nanjun",
+            "bajun"
+          ],
+          "next_legal_supply_node": "bajun",
+          "refill": {
+            "requested_refill": 216,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 216,
+            "warehouse_before": 460,
+            "warehouse_after": 244,
+            "actual_received_grain": 216
+          },
+          "remaining_rations": 208,
+          "required_grain": 8,
+          "paid_grain": 8,
+          "missing_grain": 0,
+          "unserved_scaled": 0,
+          "hunger_day": false,
+          "losses": 0,
+          "reached_route_endpoint": false,
+          "retreat_requested": false,
+          "unit_status": "outbound"
+        },
+        "actual_book": {
+          "loaded": 108,
+          "received": 216,
+          "consumed": 116,
+          "remaining": 208,
+          "credit_units": 2500000,
+          "clock_tick": 25
+        },
+        "motion": 460000,
+        "query_counts": {
+          "weights": [
+            [
+              0,
+              10
+            ]
+          ],
+          "absent": 0
+        }
+      },
+      {
+        "budget": 0,
+        "node": 3062,
+        "ai": true,
+        "api": {
+          "initial": 108,
+          "stop": {
+            "city": "nanjun",
+            "next": "bajun",
+            "days": 28,
+            "stock": 140,
+            "required": 216,
+            "shortfall": 76,
+            "conditional": false,
+            "protected": true
+          }
+        },
+        "units": 280,
+        "divisor": 5000000,
+        "current_weights": [
+          1925000,
+          3850000
+        ],
+        "after_first_leg": {
+          "loaded": 108,
+          "received": 0,
+          "consumed": 108,
+          "remaining": 0,
+          "credit_units": 1000000,
+          "clock_tick": 24
+        },
+        "relief": {
+          "army_id": 1,
+          "deadline": 25,
+          "required": 216,
+          "urgent": true,
+          "stopped": true,
+          "funded_wait_until": 25
+        },
+        "actual_day": {
+          "event_turn": 2,
+          "event_year": 217,
+          "event_month": 11,
+          "event_day": 11,
+          "tick": 25,
+          "unit_kind": "march",
+          "unit_id": 1,
+          "owner": "shu",
+          "current_city": "nanjun",
+          "source": "nanyang",
+          "target": "bajun",
+          "route": [
+            "nanyang",
+            "nanjun",
+            "bajun"
+          ],
+          "next_legal_supply_node": "bajun",
+          "refill": {
+            "requested_refill": 216,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 320,
+            "actual_allowed_refill": 6,
+            "warehouse_before": 460,
+            "warehouse_after": 454,
+            "actual_received_grain": 6
+          },
+          "remaining_rations": 0,
+          "required_grain": 6,
+          "paid_grain": 6,
+          "missing_grain": 0,
+          "unserved_scaled": 0,
+          "hunger_day": false,
+          "losses": 0,
+          "reached_route_endpoint": false,
+          "retreat_requested": false,
+          "unit_status": "outbound"
+        },
+        "actual_book": {
+          "loaded": 108,
+          "received": 6,
+          "consumed": 114,
+          "remaining": 0,
+          "credit_units": 3000000,
+          "clock_tick": 25
+        },
+        "motion": 0,
+        "query_counts": {
+          "weights": [
+            [
+              0,
+              10
+            ]
+          ],
+          "absent": 1
+        }
+      },
+      {
+        "budget": 306,
+        "node": 0,
+        "ai": true,
+        "api": {
+          "initial": 108,
+          "stop": {
+            "city": "nanjun",
+            "next": "bajun",
+            "days": 28,
+            "stock": 460,
+            "required": 216,
+            "shortfall": 0,
+            "conditional": false
+          }
+        },
+        "units": 280,
+        "divisor": 5000000,
+        "current_weights": [
+          1925000,
+          3850000
+        ],
+        "after_first_leg": {
+          "loaded": 108,
+          "received": 0,
+          "consumed": 108,
+          "remaining": 0,
+          "credit_units": 1000000,
+          "clock_tick": 24
+        },
+        "relief": {
+          "army_id": 1,
+          "deadline": 25,
+          "required": 216,
+          "urgent": false,
+          "stopped": false,
+          "funded_wait_until": null
+        },
+        "actual_day": {
+          "event_turn": 2,
+          "event_year": 217,
+          "event_month": 11,
+          "event_day": 11,
+          "tick": 25,
+          "unit_kind": "march",
+          "unit_id": 1,
+          "owner": "shu",
+          "current_city": "nanjun",
+          "source": "nanyang",
+          "target": "bajun",
+          "route": [
+            "nanyang",
+            "nanjun",
+            "bajun"
+          ],
+          "next_legal_supply_node": "bajun",
+          "refill": {
+            "requested_refill": 216,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 0,
+            "actual_allowed_refill": 216,
+            "warehouse_before": 460,
+            "warehouse_after": 244,
+            "actual_received_grain": 216
+          },
+          "remaining_rations": 208,
+          "required_grain": 8,
+          "paid_grain": 8,
+          "missing_grain": 0,
+          "unserved_scaled": 0,
+          "hunger_day": false,
+          "losses": 0,
+          "reached_route_endpoint": false,
+          "retreat_requested": false,
+          "unit_status": "outbound"
+        },
+        "actual_book": {
+          "loaded": 108,
+          "received": 216,
+          "consumed": 116,
+          "remaining": 208,
+          "credit_units": 2500000,
+          "clock_tick": 25
+        },
+        "motion": 460000,
+        "query_counts": {
+          "weights": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              30
+            ]
+          ],
+          "absent": 0
+        }
+      },
+      {
+        "budget": 306,
+        "node": 3062,
+        "ai": false,
+        "api": {
+          "initial": 108,
+          "stop": {
+            "city": "nanjun",
+            "next": "bajun",
+            "days": 28,
+            "stock": 140,
+            "required": 216,
+            "shortfall": 76,
+            "conditional": false,
+            "protected": true
+          }
+        },
+        "units": 280,
+        "divisor": 5000000,
+        "current_weights": [
+          1925000,
+          3850000
+        ],
+        "after_first_leg": {
+          "loaded": 108,
+          "received": 0,
+          "consumed": 108,
+          "remaining": 0,
+          "credit_units": 1000000,
+          "clock_tick": 24
+        },
+        "relief": {
+          "army_id": 1,
+          "deadline": 25,
+          "required": 216,
+          "urgent": true,
+          "stopped": true,
+          "funded_wait_until": 25
+        },
+        "actual_day": {
+          "event_turn": 2,
+          "event_year": 217,
+          "event_month": 11,
+          "event_day": 11,
+          "tick": 25,
+          "unit_kind": "march",
+          "unit_id": 1,
+          "owner": "shu",
+          "current_city": "nanjun",
+          "source": "nanyang",
+          "target": "bajun",
+          "route": [
+            "nanyang",
+            "nanjun",
+            "bajun"
+          ],
+          "next_legal_supply_node": "bajun",
+          "refill": {
+            "requested_refill": 216,
+            "own_reserved_grain": 0,
+            "other_reserved_grain": 0,
+            "city_essential_rations": 320,
+            "actual_allowed_refill": 6,
+            "warehouse_before": 460,
+            "warehouse_after": 454,
+            "actual_received_grain": 6
+          },
+          "remaining_rations": 0,
+          "required_grain": 6,
+          "paid_grain": 6,
+          "missing_grain": 0,
+          "unserved_scaled": 0,
+          "hunger_day": false,
+          "losses": 0,
+          "reached_route_endpoint": false,
+          "retreat_requested": false,
+          "unit_status": "outbound"
+        },
+        "actual_book": {
+          "loaded": 108,
+          "received": 6,
+          "consumed": 114,
+          "remaining": 0,
+          "credit_units": 3000000,
+          "clock_tick": 25
+        },
+        "motion": 0,
+        "query_counts": {
+          "weights": [
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              30
+            ]
+          ],
+          "absent": 1
+        }
+      }
+    ]
+  },
+  "final_local_backend_boundary_equivalence": true,
+  "current_boundaries": [
+    {
+      "kind": "boundary",
+      "name": "source_and_relay_boundary",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "97646743d0bcedee3d6be04feeb02c662e130b14b42b65ec482b1161326473e4",
+      "initial_stock": 108,
+      "relay_free": 215,
+      "feasible": false
+    },
+    {
+      "kind": "boundary",
+      "name": "source_and_relay_boundary",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "9de7c3c1740dcd68a0f4f18e1fbf577607566d3e5df04429f0930ed5fb8dad95",
+      "initial_stock": 108,
+      "relay_free": 216,
+      "feasible": true
+    },
+    {
+      "kind": "boundary",
+      "name": "source_and_relay_boundary",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "9ea9525fafb6f1f86b8ab6c6dafc81f1e264462c18e2f2a6b4d5150973a955f5",
+      "initial_stock": 107,
+      "relay_free": 216,
+      "feasible": false
+    },
+    {
+      "kind": "boundary",
+      "name": "M1",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "a7fa9f903b27b9f62cfb4cf099f290da7f562297169a6e6e0d4cbd61603201dd",
+      "budget": 0,
+      "node": 0,
+      "ai": true,
+      "api": {
+        "initial": 108,
+        "stop": {
+          "city": "nanjun",
+          "next": "bajun",
+          "days": 28,
+          "stock": 460,
+          "required": 216,
+          "shortfall": 0,
+          "conditional": false
+        }
+      },
+      "units": 280,
+      "divisor": 5000000,
+      "current_weights": [
+        1925000,
+        3850000
+      ],
+      "after_first_leg": {
+        "loaded": 108,
+        "received": 0,
+        "consumed": 108,
+        "remaining": 0,
+        "credit_units": 1000000,
+        "clock_tick": 24
+      },
+      "relief": {
+        "army_id": 1,
+        "deadline": 24,
+        "required": 216,
+        "urgent": false,
+        "stopped": false,
+        "funded_wait_until": null
+      },
+      "actual_day": {
+        "event_turn": 2,
+        "event_year": 217,
+        "event_month": 11,
+        "event_day": 11,
+        "tick": 25,
+        "unit_kind": "march",
+        "unit_id": 1,
+        "owner": "shu",
+        "current_city": "nanjun",
+        "source": "nanyang",
+        "target": "bajun",
+        "route": [
+          "nanyang",
+          "nanjun",
+          "bajun"
+        ],
+        "next_legal_supply_node": "bajun",
+        "refill": {
+          "requested_refill": 216,
+          "own_reserved_grain": 0,
+          "other_reserved_grain": 0,
+          "city_essential_rations": 0,
+          "actual_allowed_refill": 216,
+          "warehouse_before": 460,
+          "warehouse_after": 244,
+          "actual_received_grain": 216
+        },
+        "remaining_rations": 208,
+        "required_grain": 8,
+        "paid_grain": 8,
+        "missing_grain": 0,
+        "unserved_scaled": 0,
+        "hunger_day": false,
+        "losses": 0,
+        "reached_route_endpoint": false,
+        "retreat_requested": false,
+        "unit_status": "outbound"
+      },
+      "actual_book": {
+        "loaded": 108,
+        "received": 216,
+        "consumed": 116,
+        "remaining": 208,
+        "credit_units": 2500000,
+        "clock_tick": 25
+      },
+      "motion": 460000,
+      "query_counts": {
+        "weights": [
+          [
+            0,
+            10
+          ]
+        ],
+        "absent": 0
+      }
+    },
+    {
+      "kind": "boundary",
+      "name": "M1",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "cac31eea5f48372a73e9ceab81f1e067cfede1870ac0007d4d4183690b2bc5a5",
+      "budget": 0,
+      "node": 3062,
+      "ai": false,
+      "api": {
+        "initial": 108,
+        "stop": {
+          "city": "nanjun",
+          "next": "bajun",
+          "days": 28,
+          "stock": 140,
+          "required": 216,
+          "shortfall": 76,
+          "conditional": false,
+          "protected": true
+        }
+      },
+      "units": 280,
+      "divisor": 5000000,
+      "current_weights": [
+        1925000,
+        3850000
+      ],
+      "after_first_leg": {
+        "loaded": 108,
+        "received": 0,
+        "consumed": 108,
+        "remaining": 0,
+        "credit_units": 1000000,
+        "clock_tick": 24
+      },
+      "relief": {
+        "army_id": 1,
+        "deadline": 25,
+        "required": 216,
+        "urgent": true,
+        "stopped": true,
+        "funded_wait_until": 25
+      },
+      "actual_day": {
+        "event_turn": 2,
+        "event_year": 217,
+        "event_month": 11,
+        "event_day": 11,
+        "tick": 25,
+        "unit_kind": "march",
+        "unit_id": 1,
+        "owner": "shu",
+        "current_city": "nanjun",
+        "source": "nanyang",
+        "target": "bajun",
+        "route": [
+          "nanyang",
+          "nanjun",
+          "bajun"
+        ],
+        "next_legal_supply_node": "bajun",
+        "refill": {
+          "requested_refill": 216,
+          "own_reserved_grain": 0,
+          "other_reserved_grain": 0,
+          "city_essential_rations": 320,
+          "actual_allowed_refill": 6,
+          "warehouse_before": 460,
+          "warehouse_after": 454,
+          "actual_received_grain": 6
+        },
+        "remaining_rations": 0,
+        "required_grain": 6,
+        "paid_grain": 6,
+        "missing_grain": 0,
+        "unserved_scaled": 0,
+        "hunger_day": false,
+        "losses": 0,
+        "reached_route_endpoint": false,
+        "retreat_requested": false,
+        "unit_status": "outbound"
+      },
+      "actual_book": {
+        "loaded": 108,
+        "received": 6,
+        "consumed": 114,
+        "remaining": 0,
+        "credit_units": 3000000,
+        "clock_tick": 25
+      },
+      "motion": 0,
+      "query_counts": {
+        "weights": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            30
+          ]
+        ],
+        "absent": 1
+      }
+    },
+    {
+      "kind": "boundary",
+      "name": "M1",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "254169c24c3377606c50b21dca1903646dc2d4ddc20afee6a1615aaa59b343fc",
+      "budget": 306,
+      "node": 0,
+      "ai": true,
+      "api": {
+        "initial": 108,
+        "stop": {
+          "city": "nanjun",
+          "next": "bajun",
+          "days": 28,
+          "stock": 460,
+          "required": 216,
+          "shortfall": 0,
+          "conditional": false
+        }
+      },
+      "units": 280,
+      "divisor": 5000000,
+      "current_weights": [
+        1925000,
+        3850000
+      ],
+      "after_first_leg": {
+        "loaded": 108,
+        "received": 0,
+        "consumed": 108,
+        "remaining": 0,
+        "credit_units": 1000000,
+        "clock_tick": 24
+      },
+      "relief": {
+        "army_id": 1,
+        "deadline": 25,
+        "required": 216,
+        "urgent": false,
+        "stopped": false,
+        "funded_wait_until": null
+      },
+      "actual_day": {
+        "event_turn": 2,
+        "event_year": 217,
+        "event_month": 11,
+        "event_day": 11,
+        "tick": 25,
+        "unit_kind": "march",
+        "unit_id": 1,
+        "owner": "shu",
+        "current_city": "nanjun",
+        "source": "nanyang",
+        "target": "bajun",
+        "route": [
+          "nanyang",
+          "nanjun",
+          "bajun"
+        ],
+        "next_legal_supply_node": "bajun",
+        "refill": {
+          "requested_refill": 216,
+          "own_reserved_grain": 0,
+          "other_reserved_grain": 0,
+          "city_essential_rations": 0,
+          "actual_allowed_refill": 216,
+          "warehouse_before": 460,
+          "warehouse_after": 244,
+          "actual_received_grain": 216
+        },
+        "remaining_rations": 208,
+        "required_grain": 8,
+        "paid_grain": 8,
+        "missing_grain": 0,
+        "unserved_scaled": 0,
+        "hunger_day": false,
+        "losses": 0,
+        "reached_route_endpoint": false,
+        "retreat_requested": false,
+        "unit_status": "outbound"
+      },
+      "actual_book": {
+        "loaded": 108,
+        "received": 216,
+        "consumed": 116,
+        "remaining": 208,
+        "credit_units": 2500000,
+        "clock_tick": 25
+      },
+      "motion": 460000,
+      "query_counts": {
+        "weights": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            30
+          ]
+        ],
+        "absent": 0
+      }
+    },
+    {
+      "kind": "boundary",
+      "name": "M1",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "f3ca3aefce0bad9e79e87e312844f41b8f4597ebd3535d918936adc88f09b06d",
+      "budget": 306,
+      "node": 3062,
+      "ai": false,
+      "api": {
+        "initial": 108,
+        "stop": {
+          "city": "nanjun",
+          "next": "bajun",
+          "days": 28,
+          "stock": 140,
+          "required": 216,
+          "shortfall": 76,
+          "conditional": false,
+          "protected": true
+        }
+      },
+      "units": 280,
+      "divisor": 5000000,
+      "current_weights": [
+        1925000,
+        3850000
+      ],
+      "after_first_leg": {
+        "loaded": 108,
+        "received": 0,
+        "consumed": 108,
+        "remaining": 0,
+        "credit_units": 1000000,
+        "clock_tick": 24
+      },
+      "relief": {
+        "army_id": 1,
+        "deadline": 25,
+        "required": 216,
+        "urgent": true,
+        "stopped": true,
+        "funded_wait_until": 25
+      },
+      "actual_day": {
+        "event_turn": 2,
+        "event_year": 217,
+        "event_month": 11,
+        "event_day": 11,
+        "tick": 25,
+        "unit_kind": "march",
+        "unit_id": 1,
+        "owner": "shu",
+        "current_city": "nanjun",
+        "source": "nanyang",
+        "target": "bajun",
+        "route": [
+          "nanyang",
+          "nanjun",
+          "bajun"
+        ],
+        "next_legal_supply_node": "bajun",
+        "refill": {
+          "requested_refill": 216,
+          "own_reserved_grain": 0,
+          "other_reserved_grain": 0,
+          "city_essential_rations": 320,
+          "actual_allowed_refill": 6,
+          "warehouse_before": 460,
+          "warehouse_after": 454,
+          "actual_received_grain": 6
+        },
+        "remaining_rations": 0,
+        "required_grain": 6,
+        "paid_grain": 6,
+        "missing_grain": 0,
+        "unserved_scaled": 0,
+        "hunger_day": false,
+        "losses": 0,
+        "reached_route_endpoint": false,
+        "retreat_requested": false,
+        "unit_status": "outbound"
+      },
+      "actual_book": {
+        "loaded": 108,
+        "received": 6,
+        "consumed": 114,
+        "remaining": 0,
+        "credit_units": 3000000,
+        "clock_tick": 25
+      },
+      "motion": 0,
+      "query_counts": {
+        "weights": [
+          [
+            0,
+            10
+          ],
+          [
+            10,
+            30
+          ]
+        ],
+        "absent": 1
+      }
+    },
+    {
+      "kind": "boundary",
+      "name": "real_bag_and_credit",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "b1e2fff47e15cd3d91dff64506f291a190d1325adb60d75c8ad41bad6ead8f2f",
+      "before": {
+        "loaded": 108,
+        "received": 6,
+        "consumed": 108,
+        "remaining": 6,
+        "credit_units": 1000000,
+        "clock_tick": 24
+      },
+      "after": {
+        "loaded": 108,
+        "received": 6,
+        "consumed": 114,
+        "remaining": 0,
+        "credit_units": 3000000,
+        "clock_tick": 25
+      },
+      "actual": {
+        "event_turn": 2,
+        "event_year": 217,
+        "event_month": 11,
+        "event_day": 11,
+        "tick": 25,
+        "unit_kind": "march",
+        "unit_id": 1,
+        "owner": "shu",
+        "current_city": "nanjun",
+        "source": "nanyang",
+        "target": "bajun",
+        "route": [
+          "nanyang",
+          "nanjun",
+          "bajun"
+        ],
+        "next_legal_supply_node": "bajun",
+        "refill": {
+          "requested_refill": 210,
+          "own_reserved_grain": 0,
+          "other_reserved_grain": 0,
+          "city_essential_rations": 320,
+          "actual_allowed_refill": 0,
+          "warehouse_before": 460,
+          "warehouse_after": 460,
+          "actual_received_grain": 0
+        },
+        "remaining_rations": 0,
+        "required_grain": 6,
+        "paid_grain": 6,
+        "missing_grain": 0,
+        "unserved_scaled": 0,
+        "hunger_day": false,
+        "losses": 0,
+        "reached_route_endpoint": false,
+        "retreat_requested": false,
+        "unit_status": "outbound"
+      }
+    },
+    {
+      "kind": "boundary",
+      "name": "neutral_passage",
+      "fixture": "controlled-node-refill-cold-affordability-through-rounding-passage-neutral",
+      "sha256": "89d500f4e8c8a7552bd3ced7bd363add4298e295d1daeafafa1b4e47bd308993",
+      "grouped_weight": 6990000,
+      "physical_checkpoint_weight": 7090000,
+      "neutral_stock": 20000,
+      "refill": {
+        "city": "nanjun",
+        "next": "jiangxia",
+        "days": 51,
+        "stock": 392,
+        "required": 392,
+        "shortfall": 0,
+        "conditional": false,
+        "protected": true
+      }
+    },
+    {
+      "kind": "boundary",
+      "name": "306_existing_fallback",
+      "fixture": "controlled-node-refill-cold-affordability-through-passage-wei",
+      "sha256": "ed54070d9f7cd9381e9c43d85d798ba5ae99435eeb90f58aad93e55ce0ed01af",
+      "stale_path": [
+        "nanyang",
+        "nanjun",
+        "bajun",
+        "jiangxia"
+      ],
+      "fresh": null,
+      "plan": null,
+      "ai_checked": [
+        false,
+        true
+      ],
+      "free_checked": [
+        140,
+        242
+      ]
+    },
+    {
+      "kind": "boundary",
+      "name": "staging_guard",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "1f4db89af989f5c3a2f3697083ea78720010be13c6a693ad1e59252060c5f789",
+      "provisioned": false,
+      "staging_assess_calls": 1
+    },
+    {
+      "kind": "boundary",
+      "name": "population_and_garrison",
+      "fixture": "controlled-node-refill-cold-affordability",
+      "sha256": "a5ac43f08574729da37294dfc3e9dfa0ac34863d839e4ec42624c27cf1d9c5dc",
+      "original": {
+        "own": 0,
+        "other": 0,
+        "honored": 0,
+        "free": 832,
+        "meal": {
+          "year": 217,
+          "month": 11,
+          "installment": 2,
+          "population": 20000,
+          "active": 800,
+          "reserves": 0,
+          "town": 1,
+          "grain": 168
+        }
+      },
+      "population": {
+        "own": 0,
+        "other": 0,
+        "honored": 0,
+        "free": 826,
+        "meal": {
+          "year": 217,
+          "month": 11,
+          "installment": 2,
+          "population": 20900,
+          "active": 800,
+          "reserves": 0,
+          "town": 1,
+          "grain": 174
+        }
+      },
+      "departed": {
+        "own": 0,
+        "other": 0,
+        "honored": 0,
+        "free": 812,
+        "meal": {
+          "year": 217,
+          "month": 11,
+          "installment": 2,
+          "population": 20900,
+          "active": 240,
+          "reserves": 0,
+          "town": 1,
+          "grain": 140
+        }
+      },
+      "post_departure_stock": 952,
+      "officer": 178
+    },
+    {
+      "kind": "boundary",
+      "name": "two_relays",
+      "fixture": "controlled-node-refill-cold-affordability-through",
+      "sha256": "0b57e28884b5bb7268ae52193ef41a318de8409ae42dc6d4bb233dda09fb08c3",
+      "below_boundary": false,
+      "at_boundary": true,
+      "intervals": [
+        [
+          0,
+          10
+        ],
+        [
+          10,
+          30
+        ],
+        [
+          30,
+          50
+        ]
+      ],
+      "absent_scans": 1,
+      "city_meals": [
+        "nanjun",
+        "bajun"
+      ],
+      "credits": [
+        1000000,
+        3000000,
+        0
+      ]
+    },
+    {
+      "kind": "boundary",
+      "name": "conditional_preview",
+      "fixture": "controlled-node-refill-cold-affordability-through",
+      "sha256": "cf1cb2df025ca40431a5ef49d35c70fb1c599bdf7ed5311d37a7ab762c5fa65d",
+      "refills": [
+        {
+          "city": "nanjun",
+          "next": "bajun",
+          "days": 28,
+          "stock": 215,
+          "required": 216,
+          "shortfall": 1,
+          "conditional": false,
+          "protected": true
+        },
+        {
+          "city": "bajun",
+          "next": "jiangxia",
+          "days": 28,
+          "stock": 215,
+          "required": 215,
+          "shortfall": 0,
+          "conditional": true,
+          "protected": true
+        }
+      ],
+      "ai_intervals_before_decline": 2
+    }
+  ]
+}

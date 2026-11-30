@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/tests/node_refill_affordability_fixture.py", line 264, in <module>
+    **primary(expect=expected)),indent=2,ensure_ascii=False))
+      ~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/paulasmith/.codex/worktrees/node-refill-affordability-v3063/Three-Kingdoms2-King-mainland/tests/node_refill_affordability_fixture.py", line 213, in primary
+    assert log['initial_grain']==108 and (stop['stock'],stop['required'],stop['shortfall'])==(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (140,216,76) if node else (460,216,0)),(rule,node,log['initial_grain'],stop)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (0, 0, 70, {'city': 'nanjun', 'next': 'bajun', 'days': 20, 'stock': 460, 'required': 140, 'shortfall': 0, 'conditional': False})

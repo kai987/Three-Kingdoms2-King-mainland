@@ -1,0 +1,17 @@
+sequence,owner,phase,event_tick,event_year,event_month,event_day,category,convoy_id,balance_before,delta,balance_after
+97537,liu_zhang,ai,690,210,9,1,city_consumption,,1674,-527,1147
+97664,liu_zhang,arrivals,,210,9,1,convoy_delivery,91,1147,556,1703
+97681,liu_zhang,arrivals,,210,9,1,convoy_delivery,94,1703,284,1987
+97776,liu_zhang,city,,210,9,1,payroll.pay_city,,1987,-42,1945
+97962,liu_zhang,ai,,210,9,1,market_exchange,,1945,1000,2945
+98516,liu_zhang,ai,691,210,9,1,march_supply.advance_unit,,2945,-174,2771
+98580,liu_zhang,ai,692,210,9,1,march_supply.advance_unit,,2771,-174,2597
+98638,liu_zhang,ai,693,210,9,1,march_supply.advance_unit,,2597,-174,2423
+98696,liu_zhang,ai,694,210,9,1,march_supply.advance_unit,,2423,-174,2249
+98750,liu_zhang,ai,695,210,9,1,march_supply.advance_unit,,2249,-174,2075
+98804,liu_zhang,ai,696,210,9,1,march_supply.advance_unit,,2075,-174,1901
+98857,liu_zhang,ai,697,210,9,1,march_supply.advance_unit,,1901,-173,1728
+98914,liu_zhang,ai,698,210,9,1,march_supply.advance_unit,,1728,-174,1554
+98970,liu_zhang,ai,699,210,9,1,march_supply.advance_unit,,1554,-174,1380
+99021,liu_zhang,ai,700,210,9,1,march_supply.advance_unit,,1380,-174,1206
+99274,liu_zhang,ai,700,210,9,11,city_consumption,,1206,-526,680
