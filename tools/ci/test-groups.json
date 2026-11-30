@@ -861,6 +861,13 @@
         "save"
       ]
     },
+    "tests/test_remake_node_refill_affordability.py": {
+      "tier": "related",
+      "groups": [
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_northern_route_pairs.py": {
       "tier": "related",
       "groups": [

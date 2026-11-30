@@ -15,7 +15,8 @@ from .officers import integer, recruitment_loyalty, ref_sort_key
 from . import civil_staff
 from . import grain_relief, grain_units
 from . import army_ration_budget, node_refill
-from .march_supply import denominator, OFFICER_UNITS, estimate as march_grain, next_supply_days, required_grain, travel_rules
+from .march_supply import (denominator, OFFICER_UNITS, estimate as march_grain, next_supply_days,
+                           quoted_weight, ration_units, required_grain, travel_rules)
 from . import city_economy, faction_economy, logistics_rules, logistics_strategy, military_budget, war_recovery
 from .route_hazards import allocate_survivors
 from . import strategic_granary, transport_capacity, transport_coordination, winter_travel, winter_weather
@@ -256,6 +257,8 @@ class StrategicAI:
                 row['required']==row['reserved'] for row in stops)
         protection = (node_refill.Protection(self.game, self.state)
                       if len(quote['routes']) > 1 and node_refill.supported(self.state) else None)
+        if protection is not None and not army_ration_budget.enabled(self.state):
+            return self._provisioned_in_current_weather(city, ids, quote, protection)
         if army_ration_budget.supported(self.state):
             from . import staging_supply
 
@@ -291,6 +294,27 @@ class StrategicAI:
                 if (protection.allowance(checkpoint).free if protection else checkpoint.grain) < needed:
                     return False
                 credit += needed * divisor
+        return True
+
+    def _provisioned_in_current_weather(self, city, ids, quote, protection):
+        units = ration_units(self.state, ids)
+        divisor = denominator() * logistics_rules.RATION_SCALE
+        owner, supplier = city.owner, city
+        funds, start, end = 0, 0, 0
+        for leg in quote['routes']:
+            end += leg['days']
+            destination = self.state.cities[leg['to']]
+            if destination.owner != owner and end < quote['days']:
+                continue
+            # Price the same interval as initial loading and the ordinary
+            # preview, including any non-supplying transit nodes in one bill.
+            weight = quoted_weight(self.game, self.state, quote, end - start, offset=start)
+            need = node_refill.deficit(units, weight, funds, divisor)
+            stock = supplier.grain if start == 0 else protection.allowance(supplier).free
+            if stock < need:
+                return False
+            funds += need * divisor - units * weight
+            start, supplier = end, destination
         return True
 
     def war_budget(self, city, target, ids, quote):
