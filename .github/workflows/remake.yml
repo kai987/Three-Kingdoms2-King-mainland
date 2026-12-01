@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      touch_shard_ab:
+        description: Run the comparison on the dedicated touch benchmark branch
+        type: boolean
+        default: false
       force_full:
         description: Run every regression group
         type: boolean
@@ -25,6 +29,81 @@ concurrency:
 
 jobs:
   verify:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/touch-shard-poll-ab-c5356881' && inputs.touch_shard_ab) }}
     uses: ./.github/workflows/web-checks.yml
     with:
       force_full: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.force_full) }}
+  touch-shard:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/touch-shard-poll-ab-c5356881' && inputs.touch_shard_ab }}
+    name: Touch Chromium shard (${{ matrix.first }} then ${{ matrix.second }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - first: A
+            second: B
+          - first: B
+            second: A
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            /.github/actions/browser-tools/
+            /tests/
+            /tools/browser-tests/
+            /tools/ci/
+            /source/
+            /game/config/
+            /game/data/
+            /game/assets/map-presentation.json
+            /game/assets/battlefields/index.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - uses: ./.github/actions/browser-tools
+      - name: Locate the verified baseline build
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=$(git rev-parse HEAD^)
+          git diff --exit-code "$base" HEAD -- game source tests tools/browser-tests/playwright.config.mjs tools/browser-tests/case-shards.cjs tools/browser-tests/run-shard.mjs
+          run=$(gh run list -R "$GITHUB_REPOSITORY" -w remake.yml -b main -e push --commit "$base" -s success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$run"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: candidate-web-${{ steps.baseline.outputs.base }}
+          path: build/web
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.baseline.outputs.run }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: verified-candidate-${{ steps.baseline.outputs.base }}-attempt-1
+          path: build/receipt
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.baseline.outputs.run }}
+      - name: Verify release contents and the complete weighted shard
+        id: ready
+        env:
+          BASE: ${{ steps.baseline.outputs.base }}
+          SOURCE_RUN: ${{ steps.baseline.outputs.run }}
+        run: |
+          receipt=$(find build/receipt -type f -name '*.json')
+          hash=$(jq -er --arg base "$BASE" --arg run "$SOURCE_RUN" 'select(.commit == $base and (.run_id | tostring) == $run and .attempt == 1) | .content_sha256' "$receipt")
+          python -B tools/ci/gate.py artifact --root build/web --head "$BASE" --content-sha256 "$hash"
+          node tools/browser-tests/verify-shards.mjs touch-chromium
+      - name: Measure first shard
+        run: python -B tools/browser-tests/measure-touch-shard.py ${{ matrix.first }}
+      - name: Measure second shard
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' }}
+        run: python -B tools/browser-tests/measure-touch-shard.py ${{ matrix.second }}
