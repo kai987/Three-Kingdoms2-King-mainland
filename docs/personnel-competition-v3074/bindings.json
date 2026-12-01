@@ -1,0 +1,98 @@
+{
+  "source/remake/regional_market.py": {
+    "bytes": 28149,
+    "sha256": "9d3c03ce6a2df7686ca81f828d574885be32998fe21dcf80072a9e4762d5a3a6",
+    "functions": {
+      "start": {
+        "line": 53,
+        "signature": "game, state, order, *, automatic=False"
+      },
+      "procure": {
+        "line": 259,
+        "signature": "game, state, owner, plan"
+      }
+    }
+  },
+  "source/remake/regional_procurement.py": {
+    "bytes": 18776,
+    "sha256": "d8c6edb3f68284f606dcd1b714b3409e83a685ab4f776b54af8c18196cfe9f3c",
+    "functions": {
+      "_entity": {
+        "line": 64,
+        "signature": "game, state, owner, source, active, absent, decision, posts, *, automatic, coordinated=False, recovery_reserve=False"
+      },
+      "options": {
+        "line": 149,
+        "signature": "self, target, requested, *, source=None, purpose='procurement', deadline=None, coordination_safety=None, recovery_reserve=False"
+      }
+    }
+  },
+  "source/remake/logistics.py": {
+    "bytes": 151666,
+    "sha256": "e0401677719ccd4226017bccf9871b6d16538223e767e7f9b690fc2b8b8a440d",
+    "functions": {
+      "_target": {
+        "line": 337,
+        "signature": "game, state, source, policy"
+      },
+      "_safe_quote": {
+        "line": 454,
+        "signature": "game, state, source, target, policy, *, quotes=None"
+      },
+      "_eligible": {
+        "line": 459,
+        "signature": "game, state, source, *, absent=None, automatic=None, compound_actor=None, capacity_checks=False"
+      },
+      "_rations": {
+        "line": 514,
+        "signature": "game, state, quote, ids, cargo"
+      },
+      "dispatch": {
+        "line": 943,
+        "signature": "game, state, payload, owner, *, emergency_grain=None, relief_planner=None, donor_budget=None, allocation=None, convoy_relief_quote=None, regional_order=None, strategic_order=None, strategic_path=None, strategic_floor=None, transshipment_quote=None, coordination_offer=None, road_order=None"
+      },
+      "auto_dispatch_city": {
+        "line": 1157,
+        "signature": "game, state, city_id, *, plans=None, relief_planner=None, non_grain=False"
+      },
+      "_auto_transfer_city": {
+        "line": 1479,
+        "signature": "game, state, city_id"
+      }
+    }
+  },
+  "source/remake/travel.py": {
+    "bytes": 82961,
+    "sha256": "41a098f95fc3e279801b23cca377342ac1cfac1753326cce42872ac540d55292",
+    "functions": {
+      "_queue_march": {
+        "line": 346,
+        "signature": "self, state, source, target, ids, kind, mode='fastest', *, battle_grain=None, supply_detour=False, staging_budgets=None, march_stock=None"
+      }
+    }
+  },
+  "source/remake/march_supply.py": {
+    "bytes": 48712,
+    "sha256": "6c0011170b281f162b16a3cfb262e688027ee7b6a4493aa15d831133c56ae37d",
+    "functions": {
+      "estimate": {
+        "line": 82,
+        "signature": "state, ids, quote, reserves=0, *, game=None, version=None, ordinary=False, stock=None"
+      }
+    }
+  },
+  "source/remake/campaign.py": {
+    "bytes": 77379,
+    "sha256": "5827e26cca9f67637cd0d60e83c44a3e5be7bca38a54c634973fd644362be304",
+    "functions": {
+      "to_dict": {
+        "line": 417,
+        "signature": "self, state=None"
+      },
+      "command": {
+        "line": 491,
+        "signature": "self, kind, payload, revision"
+      }
+    }
+  }
+}
