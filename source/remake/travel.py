@@ -427,11 +427,35 @@ class TravelCampaign:
                    f'{winter_travel.quote_days(self,state,quote)}日，'
                    f'{row["arrival_turn"]-state.turn}旬后到达（每旬10天），预装随军粮{grain}，按实际行军日数持续消耗。')
 
+    def _supply_retreat_quote(self,state,row,here,destination,*,land_engine=None):
+        from .logistics import _safe_path
+
+        if here==destination:
+            return self._quote([here],[])
+        owner=row['owner']
+        if land_engine is None:
+            quote=_safe_path(self,state,here,destination,owner,'land',
+                             dict(allow_sea=False,allow_special=False))
+        else:
+            quote=land_engine._travel_path(state,here,destination,owner,'land')
+        if quote is not None:
+            return quote
+        quote=self._travel_path(state,here,destination,owner,'fastest')
+        if quote is not None:
+            return quote
+        # A failed exploration still knows the water physically sailed.
+        from .route_hazards import evaluate_leg,route_allowed
+        if len(row['quote']['routes'])==1 and destination==row['journey_source']:
+            ident=row['quote']['routes'][0]['id']
+            raw=next((r for r in self.catalog.data.get('exploration_routes',[]) if r['id']==ident),None)
+            if raw is not None and route_allowed(self.catalog.data,raw,here,destination):
+                return self._quote([here,destination],[evaluate_leg(self.catalog.data,raw,here,destination,state.month)])
+        return None
+
     def _resolve_supply_retreats(self,state):
         """Change a hungry column's real route at a reached node, never teleport."""
-        from copy import deepcopy
-        from .march_supply import current_city,create,close
-        from .logistics import _safe_path
+        from .march_supply import current_city
+
         for row in list(state.extension['travel']['marches']):
             if not row['supply']['retreat_requested'] or (row['status']=='returning'
                     and state.cities[row['target']].owner==row['owner'] and row['reason']!='route_blocked'):
@@ -446,19 +470,7 @@ class TravelCampaign:
                 if city.owner!=row['owner'] or (city.id!=row['source'] and
                         self._city_occupancy(state,city)+len(ids)>self.catalog.rules.city_officer_capacity):
                     continue
-                quote=self._quote([here],[]) if city.id==here else _safe_path(self,state,here,city.id,
-                    row['owner'],'land',dict(allow_sea=False,allow_special=False))
-                if quote is None:
-                    quote=self._travel_path(state,here,city.id,row['owner'],'fastest')
-                if quote is None:
-                    # A failed exploration still knows the water physically
-                    # sailed. Reverse that reached leg without publishing it.
-                    from .route_hazards import evaluate_leg,route_allowed
-                    if len(row['quote']['routes'])==1 and city.id==row['journey_source']:
-                        ident=row['quote']['routes'][0]['id']
-                        raw=next((r for r in self.catalog.data.get('exploration_routes',[]) if r['id']==ident),None)
-                        if raw is not None and route_allowed(self.catalog.data,raw,here,city.id):
-                            quote=self._quote([here,city.id],[evaluate_leg(self.catalog.data,raw,here,city.id,state.month)])
+                quote=self._supply_retreat_quote(state,row,here,city.id)
                 if quote is not None:
                     choices.append((city.id!=row['source'],winter_travel.quote_days(self,state,quote),city.id,quote))
                     if city.id == row['source']:
@@ -471,39 +483,50 @@ class TravelCampaign:
                 continue
             _,_,destination,quote=min(choices,key=lambda item:item[:3])
             reason=row['reason'] if row['reason'] in {'route_blocked','target_changed'} else 'shortage'
-            self._supply_event(state,'march_retreat',unit_kind='march',unit_id=row['id'],
-                city=destination,owner=row['owner'],shortage_days=row['supply']['shortage_streak'],reason=reason)
-            if not quote['days']:
-                source=state.cities[row['source']];target=state.cities[destination]
-                if target.grain+row['supply']['remaining']>100000000:
-                    row['status']='waiting';row['reason']='resource_full';row['supply']['waiting']=True
-                    continue
-                if source.id!=target.id:transfer_officers(source.roster,target.roster,ids)
-                target.grain+=row['supply']['remaining']
-                state.extension['travel']['marches'].remove(row)
-                state.extension['officer_actions'].update({str(i):state.turn for i in ids})
-                route_observation.march(state,row,'retreat_received',city=destination,stored=row['supply']['remaining'])
-                continue
-            close(row['supply'],state.turn)
-            fields=('source','journey_source','target','officers','kind','mode','departure_turn','arrival_turn',
-                    'checked_turn','departure_year','departure_month','departure_day','departure_troops','quote','risks','supply')
-            row['history'].append({key:deepcopy(row[key]) for key in fields})
-            remaining=row['supply']['remaining']
-            row['supply']['remaining']=0
-            row['supply']['returned_to_cargo']+=remaining
-            # Archive the settled old bag, then retain only its physical spare grain.
-            row['history'][-1]['supply']=deepcopy(row['supply'])
-            row.update(journey_source=here,target=destination,kind='transfer',mode='fastest',status='returning',
-                reason=reason,departure_turn=state.turn,departure_year=state.year,departure_month=state.month,
-                departure_day=state.day,arrival_turn=state.turn+quote['turns'],checked_turn=0,quote=quote,
-                departure_troops={str(i):state.officers[i].troops for i in ids},risks=self._march_risks(quote,state.rng),
-                supply=create(state,ids,quote,game=self,initial_grain=remaining,previous=row['supply']))
-            winter_travel.set_eta(self,state,row)
-            if route_observation.observing():
-                old=row['history'][-1]
-                route_observation.march(state,row,'return_successor',city=here,predecessor=dict(
-                    unit_id=row['id'],journey_index=len(row['history'])-1,kind=old['kind'],target=old['target'],
-                    bag=remaining,hunger_losses=old['supply']['lost'],departure_turn=old['departure_turn']))
+            self._execute_supply_retreat(state,row,here,destination,quote,reason)
+
+    def _execute_supply_retreat(self,state,row,here,destination,quote,reason):
+        """Apply the selected quote to the real march. Selection is caller-owned."""
+        from copy import deepcopy
+        from .march_supply import create,close
+
+        ids=row['officers']
+        immediate=not quote['days']
+        self._supply_event(state,'march_retreat',unit_kind='march',unit_id=row['id'],
+            city=destination,owner=row['owner'],shortage_days=row['supply']['shortage_streak'],
+            reason='node_wait_received' if immediate and reason=='node_wait_return' else reason)
+        if immediate:
+            source=state.cities[row['source']];target=state.cities[destination]
+            if target.grain+row['supply']['remaining']>100000000:
+                row['status']='waiting';row['reason']='resource_full';row['supply']['waiting']=True
+                return 'resource_full'
+            if source.id!=target.id:transfer_officers(source.roster,target.roster,ids)
+            target.grain+=row['supply']['remaining']
+            state.extension['travel']['marches'].remove(row)
+            state.extension['officer_actions'].update({str(i):state.turn for i in ids})
+            route_observation.march(state,row,'retreat_received',city=destination,stored=row['supply']['remaining'])
+            return 'received_here'
+        close(row['supply'],state.turn)
+        fields=('source','journey_source','target','officers','kind','mode','departure_turn','arrival_turn',
+                'checked_turn','departure_year','departure_month','departure_day','departure_troops','quote','risks','supply')
+        row['history'].append({key:deepcopy(row[key]) for key in fields})
+        remaining=row['supply']['remaining']
+        row['supply']['remaining']=0
+        row['supply']['returned_to_cargo']+=remaining
+        # Archive the settled old bag, then retain only its physical spare grain.
+        row['history'][-1]['supply']=deepcopy(row['supply'])
+        row.update(journey_source=here,target=destination,kind='transfer',mode='fastest',status='returning',
+            reason=reason,departure_turn=state.turn,departure_year=state.year,departure_month=state.month,
+            departure_day=state.day,arrival_turn=state.turn+quote['turns'],checked_turn=0,quote=quote,
+            departure_troops={str(i):state.officers[i].troops for i in ids},risks=self._march_risks(quote,state.rng),
+            supply=create(state,ids,quote,game=self,initial_grain=remaining,previous=row['supply']))
+        winter_travel.set_eta(self,state,row)
+        if route_observation.observing():
+            old=row['history'][-1]
+            route_observation.march(state,row,'return_successor',city=here,predecessor=dict(
+                unit_id=row['id'],journey_index=len(row['history'])-1,kind=old['kind'],target=old['target'],
+                bag=remaining,hunger_losses=old['supply']['lost'],departure_turn=old['departure_turn']))
+        return 'return_started'
 
     def _queue_runan_refuge(self, state, battle, members, grain, credit):
         from .march_supply import create
@@ -1119,7 +1142,7 @@ class TravelCampaign:
                 raise ValueError('march city')
             if (row['journey_source'] not in state.cities or row['status'] not in {'outbound','waiting','returning'}
                     or row['reason'] not in {'outbound','shortage','route_blocked','target_changed','no_return_route',
-                                             'resource_full','allied_rendezvous','allied_support_window','battle_retreat'}
+                                             'resource_full','allied_rendezvous','allied_support_window','battle_retreat','node_wait_return'}
                     or not isinstance(row['mission'],dict)
                     or set(row['mission'])!={'source','target','kind','mode','departure_turn','arrival_turn'}
                     or not isinstance(row['history'],list) or len(row['history'])>16):

@@ -52,7 +52,8 @@ EQUIPMENT_DETAILS = {'actor','target','from_person','slot','item','previous','me
 SUPPLY_KINDS = {'march_resupplied', 'march_starvation', 'march_retreat'}
 SUPPLY_DETAILS = {'unit_kind', 'unit_id', 'grain', 'lost', 'shortage_days', 'reason'}
 SUPPLY_REASONS = {'city', 'convoy', 'cargo', 'shortage', 'route_blocked',
-                  'no_friendly_city', 'origin_changed', 'target_changed', 'completed'}
+                  'no_friendly_city', 'origin_changed', 'target_changed', 'completed',
+                  'node_wait_return', 'node_wait_received', 'node_wait_rescue', 'node_wait_no_exit'}
 DETAILS = {
     'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': set(),
     'recruit_success': {'actor'}, 'recruit_failure': {'actor'},
@@ -92,6 +93,7 @@ DETAILS = {
     'staff_salary': STAFF_DETAILS | STAFF_SALARY_GRAIN,
     **{kind: TRANSPORT_DETAILS | {'grain_receipt'} for kind in TRANSPORT_KINDS},
     **{kind: set(SUPPLY_DETAILS) for kind in SUPPLY_KINDS},
+    'march_retreat': SUPPLY_DETAILS | {'convoy_id','eta_days'},
     **TREASURY_DETAILS,
     **FACILITY_DETAILS,
     **CITY_DEVELOPMENT_DETAILS,
@@ -314,16 +316,24 @@ def _validate_treasury_event(row):
 def _validate_supply_event(row):
     """Bounded historical snapshots, independent of a still-live march queue."""
     details = row['details']
-    if (set(details) != SUPPLY_DETAILS or not isinstance(details['unit_kind'], str)
+    route_wait = row['kind']=='march_retreat' and details.get('reason')=='node_wait_rescue'
+    fields = SUPPLY_DETAILS | {'convoy_id','eta_days'} if route_wait else SUPPLY_DETAILS
+    if (set(details) != fields or not isinstance(details['unit_kind'], str)
             or details['unit_kind'] not in {'march', 'convoy'}
             or not isinstance(details['reason'], str) or details['reason'] not in SUPPLY_REASONS
             or len(row['factions']) != 1 or row['audience'] != 'player'
             or not 1 <= len(row['city_ids']) <= 2):
         raise ValueError('March supply event fields')
+    if details['reason'].startswith('node_wait_') and (row['kind']!='march_retreat' or details['unit_kind']!='march'):
+        raise ValueError('Node wait context')
     for key, low, high in (('unit_id', 1, 1000000), ('grain', 0, 100000000),
                            ('lost', 0, 100000000), ('shortage_days', 0, 10000000)):
         if type(details[key]) is not int or not low <= details[key] <= high:
             raise ValueError('March supply event values')
+    if route_wait and (details['unit_kind']!='march' or len(row['city_ids'])!=1 or row['person_ids']
+                       or type(details['convoy_id']) is not int or not 1<=details['convoy_id']<=1000000
+                       or type(details['eta_days']) is not int or not 1<=details['eta_days']<=10):
+        raise ValueError('Node wait relief event')
     if row['kind'] == 'march_resupplied' and (details['grain'] < 1 or details['lost']):
         raise ValueError('March supply receipt')
     if row['kind'] == 'march_starvation' and (details['grain'] or details['shortage_days'] < 1):

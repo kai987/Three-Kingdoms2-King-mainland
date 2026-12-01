@@ -6,9 +6,26 @@ from test_v3054_journeys import JourneyEvidenceTests
 from test_v3055_evidence import DecisionEvidenceTests
 from test_v3056_observation import ObservationEvidenceTests
 from test_v3056_quotes import QuoteEvidenceTests
+from test_v3071_attribution import AttributionEvidenceTests
+from test_v3072_attribution import DomesticTransferEvidenceTests
 
 
 EXPECTED = {
+    DomesticTransferEvidenceTests: {
+        'test_live_commands_preserve_world_save_rng_order_and_call_counts_after_rollback',
+        'test_real_services_scope_parent_short_circuit_and_exception',
+        'test_replayed_mirror_must_exist_and_match_arm_command_order_state_and_rng',
+        'test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry',
+    },
+    AttributionEvidenceTests: {
+        'test_completion_and_same_case_effect_gate',
+        'test_controlled_wait_paid_meal_exact_custody_and_motion',
+        'test_fractional_credit_and_inherited_rights',
+        'test_historical_wait_requires_scope_selected_journey_and_unique_ordered_debit',
+        'test_live_trace_transparency_and_transaction_failure',
+        'test_n2_frozen_rollup_and_ambiguous_identity',
+        'test_weather_is_a_component_of_the_actual_posting',
+    },
     JourneyEvidenceTests: {
         'test_actual_multi_withdrawals_and_city_defender_with_no_own_entrance',
         'test_cycle_is_detected_and_signature_ambiguity_has_no_fallback',
