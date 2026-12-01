@@ -424,6 +424,23 @@ class LogisticsTests(unittest.TestCase):
         self.assertEqual(game.export_save(),before)
         game.validate(game.state)
 
+    def test_cargo_gate_reports_personnel_at_the_decision_without_a_second_route_or_save_change(self):
+        game = self.game()
+        game.command('set_logistics', dict(city='xiangyang', policy=dict(enabled=True)), game.revision)
+        self.dispatch(game)
+        state = game.state
+        before = game.export_save()
+        with patch.object(logistics, '_safe_quote', side_effect=AssertionError('route quoted again')):
+            self.assertFalse(logistics.auto_dispatch_city(game, state, 'xiangyang'))
+        report = game.view()['catalog']['logistics']['personnel_decisions']['xiangyang']
+        self.assertEqual((report['reason'], report['target'], report['escorts']), ('already_dispatched', 'nanjun', 1))
+        self.assertEqual(report['present'], len(state.cities['xiangyang'].roster.officer_ids) - 1)
+        self.assertEqual(report['spare'], max(0, report['present'] - report['retained']))
+        self.assertFalse(report['route_checked'] or report['rations_checked'])
+        self.assertEqual(game.export_save(), before)
+        game.load_save(before, game.revision)
+        self.assertEqual(game.view()['catalog']['logistics']['personnel_decisions'], {})
+
     def test_below_reserve_source_cannot_create_a_false_dispatch_preview(self):
         for resource in ('gold', 'grain', 'reserves'):
             game = self.game()

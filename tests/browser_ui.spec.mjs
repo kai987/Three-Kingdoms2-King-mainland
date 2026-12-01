@@ -647,20 +647,14 @@ test('faction resources show current allies and large factions receive 40 comman
 test('transport coordination is opt-in and its observer ledger follows the selected language',async({page})=>{
  await opening(page);
  const option=page.locator('#transport-coordination-option');
- const recovery=page.locator('#transport-coordination-recovery-option');
- const consumption=page.locator('#transport-coordination-consumption-option');
- await expect(option).not.toBeChecked();
- await expect(recovery).not.toBeChecked();
- await expect(consumption).not.toBeChecked();
- await expect(option).toHaveAccessibleName(/AI 輸送統籌 V3\.0\.4\.1/);
- await option.check();
- await recovery.check();
- await expect(option).not.toBeChecked();
- await expect(recovery).toBeChecked();
- await expect(consumption).toHaveAccessibleName(/AI 輸送統籌 V3\.0\.4\.1\.2/);
- await consumption.check();
- await expect(recovery).not.toBeChecked();
- await expect(consumption).toBeChecked();
+ await expect(option).toBeHidden();
+ await page.locator('#setup-experiments > summary').click();
+ await expect(option).toHaveValue('0');
+ await expect(option).toHaveAccessibleName(/AI 輸送統籌/);
+ for(const version of ['3041','30411','30412']){
+  await option.selectOption(version);
+  await expect(option).toHaveValue(version);
+ }
  for(const id of ['#transport-capacity-option','#transshipment-option','#winter-forecast-option']){
   await expect(page.locator(id)).not.toBeChecked();
  }
@@ -750,6 +744,19 @@ test('city intelligence shows the development figures and uses the map name for 
  await closeDialog(page);
  await expect(ledger.locator('[data-faction-base="wei"]')).toHaveText(await mapLabel());
  expect(await tacticalSave(page)).toEqual(before);
+ const recordedCity=()=>page.evaluate(()=>Object.keys(view.catalog.logistics.personnel_decisions)[0]||null);
+ let source=await recordedCity();
+ for(let step=0;!source&&step<3;step++){
+  await tacticalControl(page,'observer-step');await waitIdle(page);await tacticalDismiss(page);
+  source=await recordedCity();
+ }
+ expect(source).toBeTruthy();
+ await page.locator('#city-jump').selectOption(source);
+ const report=page.locator('#inspector [data-transfer-decision]');
+ await expect(report).toContainText('押運中',{useInnerText:true});
+ await tacticalControl(page,'observer-city');
+ await page.locator('#dialog-language').selectOption('ja');
+ await expect(page.locator('#dialog [data-transfer-decision]')).toContainText('護送中',{useInnerText:true});
  expect(errors.get(page)).toEqual([]);
 });
 
@@ -2323,7 +2330,7 @@ test('successful recruitment preserves source initial body and applies dynamic p
  await opening(page);
  await page.locator('#scenario').selectOption('mainland184-02');
  await page.locator('input[name=faction][value=han]').check();
- await page.locator('.setup-options > summary').click();
+ await page.locator('.setup-options:not(#setup-experiments) > summary').click();
  await page.locator('.seed-settings > summary').click();
  await page.locator('#seed').fill('2026');await page.locator('#begin').click();
  await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
@@ -3880,6 +3887,7 @@ test('original development commands keep pure quotes, real costs and portable sa
 test('road relief is opt-in and settles a real aid delivery and return',async({page},testInfo)=>{
  const touch=testInfo.project.name==='touch-chromium';
  await opening(page);
+ await page.locator('#setup-experiments > summary').click();
  await expect(page.locator('#road-safety-option')).toHaveValue('off');
  await expect(page.locator('#army-ration-budget-option')).not.toBeChecked();
  const nodeRefill=page.locator('#node-refill-option'),nodeWait=page.locator('#node-wait-option');
@@ -3956,6 +3964,7 @@ test('wharf facilities stay opt-in and dispatch a real river relay in both langu
  await opening(page);
  await expect(page.locator('[data-map-wharf]')).toHaveCount(0);
  await page.locator('#scenario').selectOption('mainland227-02');
+ await page.locator('#setup-experiments > summary').click();
  const option=page.locator('#infrastructure-option');
  await expect(option).toHaveValue('0');
  await expect(option.locator('option')).toHaveCount(3);

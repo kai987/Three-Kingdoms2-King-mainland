@@ -201,7 +201,8 @@ async function weightedTransferChecks(){
  vm.runInContext(source.slice(source.indexOf('const factionCastleStyles='),source.indexOf('function smoothMapPath(')),context);
  vm.runInContext(source.slice(source.indexOf('function mapCityName('),source.indexOf('const mapColor=')),context);
  context.campaignRoadSafety='off';
- vm.runInContext(source.slice(source.indexOf('const roadSafetyModes='),source.indexOf('const roadSafetyReasons=')),context);
+ vm.runInContext(source.slice(source.indexOf('const coordinationModes='),source.indexOf('const roadSafetyReasons=')),context);
+ vm.runInContext(source.match(/^function battlePlain\(.*$/m)[0],context);
  vm.runInContext(source.slice(source.indexOf('function selectFaction('),source.indexOf('function renderMap(')),context);
  context.selectFaction();
  const menu=element('#inspector').innerHTML;

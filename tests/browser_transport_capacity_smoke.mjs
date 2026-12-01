@@ -107,6 +107,7 @@ try{
   await start.waitFor({timeout:180000});
   await start.click();
   await page.locator('#game-loading-cover').waitFor({state:'hidden'});
+  await page.locator('#setup-experiments > summary').click();
   const option=page.locator('#transport-capacity-option');
   assert.equal(await option.isChecked(),false);
   await option.check();

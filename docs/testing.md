@@ -75,6 +75,18 @@ node tests/browser_engine_smoke.mjs build/web
 
 這項檢查在Node中實際載入發布包的Pyodide與Python戰役核心，並與CPU參照重放相同命令；比對狀態、存檔與亂數。它也檢查完整／精簡視圖的還原結果。這是發布包的執行驗證，不是DOM頁面或完整多年戰役的測試。素材及執行環境必須先按[發布流程](web-deployment.md)建置。
 
+## 觀戰單旬計時
+
+在本機啟動已建置的靜態網頁，使用真實觀戰存檔逐旬測量。下列指令在專案根目錄執行，存檔參數可重複指定。
+
+```sh
+node tools/browser-tests/profile-observer.mjs http://127.0.0.1:18917/Three-Kingdoms2-King-mainland/ 21 "/path/to/observer-save.json"
+```
+
+每份存檔輸出一行 JSON，含輸入 SHA-256、瀏覽器版本、逐旬毫秒數、中位數與 P95。測量從送出正式觀戰命令至畫面更新與當旬自動保存完成。計時僅在測試瀏覽器內啟用，另外從原檔逐旬重放，逐一核對存檔校驗值。兩次執行皆使用獨立瀏覽器環境。
+
+`commandRequest` 包含 Worker 往返、戰略 AI、候選狀態複製、校驗和視圖產生。`routes` 是批量選路與單路徑查詢耗時，可能包含在 AI 內。`map` 包含在 `render` 內。這些計時有重疊，請分別比較。跨年自動存檔的分位數只計入實際執行次數。效能改動應使用相同存檔、機器及瀏覽器配對複驗。
+
 ## 真實瀏覽器操作
 
 [瀏覽器驗收](../tests/browser_ui.spec.mjs)使用固定Playwright `1.64.1`與其對應的Chromium，在實際頁面載入同一份`build/web/`、Worker、Pyodide與戰役核心。桌面為1280×800，觸控模擬為390×844；本機預設循序執行，CI則拆成兩個獨立工作，在相同發布包上並行驗收。觸控Chromium模擬不等同於已驗收實體手機或Safari。
