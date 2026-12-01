@@ -28,6 +28,7 @@ def table(name,rows):
         w.writerows(rows)
 
 rows=[]
+costs=[]
 for source in ('fuling','cangwu','wei'):
     py=raw/'python/paired'/source
     rust=raw/'rust/paired'/source
@@ -80,6 +81,19 @@ for source in ('fuling','cangwu','wei'):
                 assert end['city']==source and end['cargo_receipt']['cargo_delivered']==delivered
             else:
                 delivered=None
+            if mode=='ordered':
+                channel='wharf' if ver else 'convoy'
+                dispatch,=[r for r in events if r.get('stream')==channel and r['event']=='departure' and r.get('chain',r.get('id'))==1]
+                costs.append(dict(source=source,target=target,version=ver,
+                    cargo=dispatch['quote']['requested'] if ver else dispatch['cargo']['grain'],
+                    departure_bag=dispatch['quote']['rations'] if ver else dispatch['rations'],
+                    delivery=delivered,books=end['books'] if ver else dispatch['command_books'],
+                    escort_days=return_day,first_reusable_turn=end['reusable_turn'],
+                    route_loss=end['balances']['route_loss'] if ver else end['cargo_receipt']['cargo_route_loss'],
+                    weather_loss=end['balances']['weather_loss'] if ver else end['cargo_receipt']['cargo_weather_loss'],
+                    consumed=end['balances']['meals'] if ver else end['rations']['consumed'],
+                    return_or_onward_refill=0 if ver else end['rations']['received'],
+                    officer=officer,arrival_tick=receipt,actual_return_tick=return_day))
             close=events[-1]
             assert close['restored_turns']==11 and close['world']==digest(domain(d/'terminal.json.gz'))
             rows.append(dict(source=source,target=target,mode=mode,version=ver,opening_sha=digest(domain(py/'opening.json.gz')),
@@ -89,6 +103,7 @@ for source in ('fuling','cangwu','wei'):
                 additional_granary_departures_turn_1=sum(r['event']=='dispatch' and r.get('channel')=='granary' and r.get('turn')==1 for r in events),
                 open_wharves=len(close['open_wharves']),open_convoys=len(close['open_convoys']),final_hash=close['world']))
 table('corridors.csv',rows)
+table('first-shipment-costs.csv',costs)
 natural=[]
 ref=raw/'natural-0'
 for ver in (0,3043,308):

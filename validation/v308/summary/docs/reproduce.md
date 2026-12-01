@@ -28,3 +28,9 @@ for backend in python rust; do
   python3 -B tools/economy-balance/v308_boundaries.py "$OUT/$backend/capture-and-return"
 done
 ```
+
+可从源代码目录另外运行仓满及封路边界，指定 ARCH 为归档的 validation/v308 绝对路径。
+
+```sh
+PYTHONPATH=tools/economy-balance MARCH_CORE_BACKEND=rust PYTHONHASHSEED=0 python3 -B "$ARCH/summary/sources/blocked_paths.py" "$ARCH/raw/rust/paired/fuling/opening.json.gz" "$OUT/blocked-rust.json"
+```

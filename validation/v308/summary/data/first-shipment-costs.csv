@@ -1,0 +1,10 @@
+source,target,version,cargo,departure_bag,delivery,books,escort_days,first_reusable_turn,route_loss,weather_loss,consumed,return_or_onward_refill,officer,arrival_tick,actual_return_tick
+fuling,badong,0,810,781,786,1,40,8,24,0,672,526,632,20,40
+fuling,badong,3043,810,784,786,3,37,7,24,0,784,0,632,17,37
+fuling,badong,308,810,784,786,3,37,7,24,0,784,0,632,17,37
+cangwu,nanhai,0,810,583,802,1,20,6,8,0,529,369,545,10,20
+cangwu,nanhai,3043,810,835,802,3,27,6,8,0,835,0,545,12,27
+cangwu,nanhai,308,810,835,802,3,27,6,8,0,835,0,545,12,27
+wei,dongjun,0,810,565,797,1,20,6,13,0,431,314,134,10,20
+wei,dongjun,3043,810,765,797,3,19,5,13,0,765,0,134,11,19
+wei,dongjun,308,810,765,797,3,19,5,13,0,765,0,134,11,19
