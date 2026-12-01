@@ -644,20 +644,22 @@ test('faction resources show current allies and large factions receive 40 comman
  expect(errors.get(page)).toEqual([]);
 });
 
-test('transport coordination is opt-in and its observer ledger follows the selected language',async({page})=>{
+test('new campaigns select the latest experiments and localize the observer transport ledger',async({page})=>{
  await opening(page);
  const option=page.locator('#transport-coordination-option');
  await expect(option).toBeHidden();
  await page.locator('#setup-experiments > summary').click();
- await expect(option).toHaveValue('0');
+ await expect(option).toHaveValue('30412');
  await expect(option).toHaveAccessibleName(/AI 輸送統籌/);
  for(const version of ['3041','30411','30412']){
   await option.selectOption(version);
   await expect(option).toHaveValue(version);
  }
- for(const id of ['#transport-capacity-option','#transshipment-option','#winter-forecast-option']){
-  await expect(page.locator(id)).not.toBeChecked();
- }
+ const experiments=page.locator('#setup-experiments');
+ await expect(experiments.locator('input[type=checkbox]:not(:checked)')).toHaveCount(1);
+ await expect(page.locator('#winter-weather-option')).not.toBeChecked();
+ await expect(page.locator('#infrastructure-option')).toHaveValue('3043');
+ await expect(page.locator('#road-safety-option')).toHaveValue('full');
  await page.locator('#begin-observation').click();
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
  await page.locator('#observer-toggle').click();
@@ -670,7 +672,15 @@ test('transport coordination is opt-in and its observer ledger follows the selec
  }
  await expect(ledger.locator('tbody tr')).not.toHaveCount(0,{timeout:120_000});
  const saved=await tacticalSave(page);
- expect(saved.state.extension.transport_coordination_rules_version).toBe(30412);
+ expect(saved.state.extension).toMatchObject({
+  weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
+  transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
+  strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
+  transport_capacity_rules_version:303,transport_capacity:{features:{concurrency:true,double_dispatch:false}},
+  transshipment_rules_version:304,transport_infrastructure_rules_version:3043,transport_coordination_rules_version:30412,
+  route_safety_rules_version:3053,route_safety_mode:'full',army_ration_budget_rules_version:306,
+  node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:211
+ });
  expect(saved.state.extension.transport_coordination.features.pagination).toBe(true);
  expect(saved.state.extension.transport_coordination.features.meal_priority).toBe(true);
  expect(saved.state.extension.transport_coordination.features.route_reuse).toBe(true);
@@ -3885,13 +3895,15 @@ test('original development commands keep pure quotes, real costs and portable sa
  await historyScreenshot(page,testInfo,'development-ledger-and-city-controls',{fullPage:false});
 });
 
-test('road relief is opt-in and settles a real aid delivery and return',async({page},testInfo)=>{
+test('road relief starts in full mode and settles a real aid delivery and return',async({page},testInfo)=>{
  const touch=testInfo.project.name==='touch-chromium';
  await opening(page);
  await page.locator('#setup-experiments > summary').click();
- await expect(page.locator('#road-safety-option')).toHaveValue('off');
- await expect(page.locator('#army-ration-budget-option')).not.toBeChecked();
+ await expect(page.locator('#road-safety-option')).toHaveValue('full');
+ await expect(page.locator('#army-ration-budget-option')).toBeChecked();
  const nodeRefill=page.locator('#node-refill-option'),nodeWait=page.locator('#node-wait-option');
+ await expect(nodeWait).toBeChecked();
+ await page.locator('#winter-climate-option').uncheck();
  await expect(nodeWait).toBeDisabled();
  await expect(nodeWait).not.toBeChecked();
  await page.locator('#winter-climate-option').check();
@@ -3961,15 +3973,15 @@ print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
  expect(errors.get(page)).toEqual([]);
 });
 
-test('wharf facilities stay opt-in and dispatch a real river relay in both languages',async({page},testInfo)=>{
+test('wharf facilities default to current routing and dispatch a real river relay in both languages',async({page},testInfo)=>{
  await opening(page);
  await expect(page.locator('[data-map-wharf]')).toHaveCount(0);
  await page.locator('#scenario').selectOption('mainland227-02');
  await page.locator('#setup-experiments > summary').click();
  const option=page.locator('#infrastructure-option');
- await expect(option).toHaveValue('0');
+ await expect(option).toHaveValue('3043');
  await expect(option.locator('option')).toHaveCount(3);
- await option.selectOption('3043');
+ await page.locator('#transport-capacity-option').uncheck();
  await page.locator('input[name=faction][value=shu]').check();
  await expect(page.locator('#seed')).toHaveValue('2026');
  await page.locator('#begin').click();
@@ -3978,6 +3990,8 @@ test('wharf facilities stay opt-in and dispatch a real river relay in both langu
  const original=await tacticalSave(page);
  expect(original.state.extension.transport_infrastructure_rules_version).toBe(3043);
  expect(original.state.extension.transport_capacity_rules_version).toBeUndefined();
+ expect(original.state.extension).toMatchObject({weather_rules_version:23,transport_coordination_rules_version:30412,
+  route_safety_mode:'full',ai_logistics_strategy_version:211});
  // Keyboard interaction uses the same map marker on desktop and touch layouts.
  await page.locator('[data-map-wharf="wharf-fuling"]').press('Enter');
  const panel=page.locator('#dialog [data-infrastructure]');
@@ -4009,5 +4023,11 @@ test('wharf facilities stay opt-in and dispatch a real river relay in both langu
  expect(sent.state.cities.fuling.grain).toBe(before.state.cities.fuling.grain-row.balances.input);
  expect(sent.state.extension.command_books.factions.shu.used).toBe(before.state.extension.command_books.factions.shu.used+1);
  expect(sent.state.rng).toEqual(before.state.rng);
+ await closeDialog(page);
+ await page.locator('#main-menu').click();
+ await page.locator('#setup-experiments > summary').click();
+ await expect(page.locator('#transport-capacity-option')).toBeChecked();
+ await page.locator('#cancel-setup').click();
+ expect((await tacticalSave(page)).state.extension.transport_capacity_rules_version).toBeUndefined();
  expect(errors.get(page)).toEqual([]);
 });

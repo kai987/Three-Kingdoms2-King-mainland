@@ -5,15 +5,7 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
-let campaignWinter=false,campaignClimate=false,campaignForecast=false,campaignColdWave=false,campaignEmergency=false,weatherLayerVisible=false;
-let campaignRegional=false,campaignRegionalTrade=false;
-let campaignGranary=false,campaignGranaryCandidate=false,campaignGranaryDispatch=false,campaignGranaryWinter=false,campaignGranaryRelay=false;
-let campaignTransportCapacity=false;
-let campaignTransportCoordination=0;
-let campaignTransshipment=false;
-let campaignRoadSafety='off';
-let campaignInfrastructure=0;
-let campaignArmyRations=false,campaignNodeRefill=false,campaignNodeWait=false;
+let weatherLayerVisible=false;
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
 let allocationDialogContext=null,allocationCloseEpoch=0;
 let battleDestination=null,battleViewKey='';
@@ -647,6 +639,13 @@ function selectFaction(){
  $('#main-menu').disabled=true;$('#main-menu').setAttribute('aria-expanded','true');
  if($('#faction-diplomacy'))$('#faction-diplomacy').disabled=true;
  if(dialog.open)dialog.close();
+ // A new setup starts with the current rules. Scenario changes keep this form's choices.
+ let campaignWinter=false, campaignClimate=true, campaignForecast=true, campaignColdWave=true, campaignEmergency=true;
+ let campaignRegional=true, campaignRegionalTrade=true;
+ let campaignGranary=true, campaignGranaryCandidate=true, campaignGranaryDispatch=true, campaignGranaryWinter=true, campaignGranaryRelay=true;
+ let campaignTransportCapacity=true, campaignTransshipment=true;
+ let campaignTransportCoordination=30412, campaignInfrastructure=3043, campaignRoadSafety='full';
+ let campaignArmyRations=true, campaignNodeRefill=true, campaignNodeWait=true;
  const draw=(scenario)=>{
   const option=scenarios.find(x=>x.id===scenario);
   const preferred=option.factions.some(f=>f.id===view.game?.player)?view.game.player:option.factions.some(f=>f.id==='shu')?'shu':option.factions[0].id;
@@ -681,7 +680,7 @@ function selectFaction(){
     </span><span class="faction-choice-resources" data-faction-resources="${f.id}">${setupResourceSummary(f.id,option,true)}</span></span>
   </label>`).join('')}</div>
   <p id="setup-summary" class="small" aria-live="polite"></p><details class="setup-options" id="setup-experiments"><summary>${battleText('實驗規則','実験ルール')}</summary>
-  <label class="setup-winter"><input id="winter-weather-option" type="checkbox" ${campaignWinter?'checked':''}> ${battleText('啟用冬季天氣（實驗）','冬季天候を有効にする（実験）')}</label>
+  <label class="setup-winter"><input id="winter-weather-option" type="checkbox" ${campaignWinter?'checked':''}> ${battleText('改用舊版冬季天氣 V2.2.1','旧版の冬季天候 V2.2.1 を使用する')}</label>
   <label class="setup-winter"><input id="winter-climate-option" type="checkbox" ${campaignClimate?'checked':''}> ${battleText('啟用冬季氣候與農業 V2.3（實驗）','冬季気候・農業 V2.3 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('季節預報 V2.3.1（需啟用冬季氣候與農業）','季節予報 V2.3.1（冬季気候・農業が必要）')}</label>
   <label class="setup-winter"><input id="winter-cold-wave-option" type="checkbox" ${campaignColdWave?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('啟用江南異常寒潮（實驗）','江南の異常寒波を有効にする（実験）')}</label>
@@ -802,16 +801,6 @@ function selectFaction(){
        ...(campaignGranary?{strategic_granary_rules_version:campaignGranaryCandidate?3021:302,
          strategic_granary_options:{proactive:campaignGranaryDispatch,winter:campaignGranaryWinter,relay:campaignGranaryRelay,
           ...(campaignGranaryCandidate?{coordination:true,return_safety:true}:{})}}:{})})){
-    campaignWinter=campaignClimate=campaignForecast=campaignColdWave=false;
-    campaignEmergency=false;
-    campaignRoadSafety='off';
-    campaignArmyRations=campaignNodeRefill=campaignNodeWait=false;
-    campaignRegional=campaignRegionalTrade=false;
-    campaignGranary=campaignGranaryCandidate=campaignGranaryDispatch=campaignGranaryWinter=campaignGranaryRelay=false;
-    campaignTransportCapacity=false;
-    campaignTransshipment=false;
-    campaignInfrastructure=0;
-    campaignTransportCoordination=0;
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);

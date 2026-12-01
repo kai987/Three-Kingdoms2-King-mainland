@@ -109,8 +109,8 @@ try{
   await page.locator('#game-loading-cover').waitFor({state:'hidden'});
   await page.locator('#setup-experiments > summary').click();
   const option=page.locator('#transport-capacity-option');
-  assert.equal(await option.isChecked(),false);
-  await option.check();
+  assert.equal(await option.isChecked(),true);
+  await page.locator('#strategic-granary-option').uncheck();
   await page.locator('#begin').click();
   await option.waitFor({state:'hidden',timeout:120000});
   await idle(page);
