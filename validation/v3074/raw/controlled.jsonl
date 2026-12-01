@@ -1,0 +1,23 @@
+{"event": "runner", "label": "python-buy3", "seq": 1, "pid": 16556, "at": 1796133549696169000}
+{"event": "runner", "label": "python-move3", "seq": 2, "pid": 16870, "at": 1796133575666076000}
+{"event": "runner", "label": "buy4", "seq": 3, "pid": 16870, "at": 1796133576502665000}
+{"event": "runner", "label": "dispatch-error", "seq": 4, "pid": 16870, "at": 1796133577392272000}
+{"event": "failed", "label": "dispatch-error", "seq": 5, "pid": 16870, "at": 1796133578276591000, "error": "{'id': 1, 'owner': 'shu', 'source': 'xiangyang', 'target': 'nanjun', 'actor': 999, 'purpose': 'procurement', 'auto': True, 'status': 'failed', 'created': 1, 'purchased': 3015, 'purchase_rate': 7, 'purchase_gold': 22, 'estimated_net': 3000, 'quoted_arrival': 2, 'landed_cents': 765, 'quoted_rations': 82, 'reference_price': 13, 'convoy': None, 'delivered': 0, 'delivered_turn': None, 'sold': 0, 'sale_gold': 0, 'sale_rate': None, 'sale_turn': None, 'closed': None, 'destination': None, 'returned_cargo': 0, 'actual_extra_rations': None, 'rations_used': None, 'expiry': 11, 'reason': 'controlled dispatch rejection'}"}
+{"event": "runner", "label": "dispatch-error", "seq": 6, "pid": 17296, "at": 1796133597705420000}
+{"event": "runner", "label": "quiet", "seq": 7, "pid": 17296, "at": 1796133598539767000}
+{"event": "entered", "label": "quiet", "seq": 8, "pid": 17296, "at": 1796133598806345000, "action": "end_turn"}
+{"event": "committed", "label": "quiet", "seq": 9, "pid": 17296, "at": 1796133598847158000, "action": "end_turn"}
+{"event": "entered", "label": "quiet", "seq": 10, "pid": 17296, "at": 1796133598847736000, "action": "ai"}
+{"event": "committed", "label": "quiet", "seq": 11, "pid": 17296, "at": 1796133598884113000, "action": "ai"}
+{"event": "runner", "label": "traced", "seq": 12, "pid": 17296, "at": 1796133598893150000}
+{"event": "entered", "label": "traced", "seq": 13, "pid": 17296, "at": 1796133599162852000, "action": "end_turn"}
+{"event": "committed", "label": "traced", "seq": 14, "pid": 17296, "at": 1796133599206796000, "action": "end_turn"}
+{"event": "entered", "label": "traced", "seq": 15, "pid": 17296, "at": 1796133599207176000, "action": "ai"}
+{"event": "committed", "label": "traced", "seq": 16, "pid": 17296, "at": 1796133599238969000, "action": "ai"}
+{"event": "runner", "label": "rollback", "seq": 17, "pid": 17821, "at": 1796133630399321000}
+{"event": "entered", "label": "rollback", "seq": 18, "pid": 17821, "at": 1796133630692879000, "action": "end_turn"}
+{"event": "rolled_back", "label": "rollback", "seq": 19, "pid": 17821, "at": 1796133630719952000}
+{"event": "runner", "label": "rust-buy3", "seq": 20, "pid": 20947, "at": 1796133812677491000}
+{"event": "runner", "label": "rust-move3", "seq": 21, "pid": 20947, "at": 1796133813571071000}
+{"event": "runner", "label": "python-move3", "seq": 22, "pid": 21688, "at": 1796133856712932000}
+{"event": "runner", "label": "rust-move3", "seq": 23, "pid": 21690, "at": 1796133858063693000}

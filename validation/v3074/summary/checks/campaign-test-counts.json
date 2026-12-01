@@ -1,0 +1,75 @@
+{
+  "verify / campaign-rules (rust, 3)": {
+    "tests": 440,
+    "statuses": {
+      "ok": 440
+    }
+  },
+  "verify / campaign-rules (rust, 5)": {
+    "tests": 426,
+    "statuses": {
+      "ok": 426
+    }
+  },
+  "verify / campaign-rules (python, 1)": {
+    "tests": 247,
+    "statuses": {
+      "ok": 247
+    }
+  },
+  "verify / campaign-rules (rust, 6)": {
+    "tests": 368,
+    "statuses": {
+      "ok": 368
+    }
+  },
+  "verify / campaign-rules (rust, 1)": {
+    "tests": 163,
+    "statuses": {
+      "ok": 163
+    }
+  },
+  "verify / campaign-rules (python, 4)": {
+    "tests": 403,
+    "statuses": {
+      "ok": 402,
+      "skipped": 1
+    }
+  },
+  "verify / campaign-rules (python, 2)": {
+    "tests": 325,
+    "statuses": {
+      "ok": 325
+    }
+  },
+  "verify / campaign-rules (python, 3)": {
+    "tests": 470,
+    "statuses": {
+      "ok": 470
+    }
+  },
+  "verify / campaign-rules (rust, 4)": {
+    "tests": 355,
+    "statuses": {
+      "ok": 355
+    }
+  },
+  "verify / campaign-rules (python, 5)": {
+    "tests": 333,
+    "statuses": {
+      "ok": 333
+    }
+  },
+  "verify / campaign-rules (rust, 2)": {
+    "tests": 302,
+    "statuses": {
+      "ok": 302
+    }
+  },
+  "verify / campaign-rules (python, 6)": {
+    "tests": 276,
+    "statuses": {
+      "ok": 276
+    }
+  }
+}

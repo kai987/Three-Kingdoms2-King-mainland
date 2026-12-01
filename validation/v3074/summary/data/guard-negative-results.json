@@ -1,0 +1,58 @@
+[
+  {
+    "target": "rng.next",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game.command",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game._queue_march",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game._complete_turn",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game.load_save",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game._end_turn",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game._ai",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game._arrivals",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "game._emit_event",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "logistics.dispatch",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "logistics._auto_transfer_city",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "market.procure",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "market.start",
+    "outcome": "rejected_before_execution"
+  },
+  {
+    "target": "books.spend",
+    "outcome": "rejected_before_execution"
+  }
+]

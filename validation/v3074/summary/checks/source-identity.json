@@ -1,0 +1,13 @@
+{
+  "development": "1bd25611cb0fb4ddd64c02c37acaf0e7a04fdb97",
+  "archive_input": "560f3abdfb3ccceb78b55894b018addb051450af",
+  "source": "f3cf3cc89e9580677a68ec958e94920f0392da59",
+  "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+  "actual_main": "663780b933e44df3c86bd585191d7fb63f8fb9b7",
+  "contract": "96d32a58cadfeaa6296d7f1413247af9640102a4",
+  "producer": "afff0fe5558a3ef9948b7769a3283d42a1951fc1",
+  "source_equal": true,
+  "branch_point": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+  "original_retained": "rejected D/P and D/B; 3073 off in new games; original T on",
+  "default_3074_field": null
+}

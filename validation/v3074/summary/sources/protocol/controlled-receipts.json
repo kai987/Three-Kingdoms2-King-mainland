@@ -1,0 +1,50 @@
+{
+  "001-python-buy3.json.gz": {
+    "bytes": 21288,
+    "sha256": "9d50f8cc4fa961a173a174183150922e52efe08ab69f756f2c675badf60465b5"
+  },
+  "002-python-move3.json.gz": {
+    "bytes": 21292,
+    "sha256": "70a6f6ac812e018d3c58cf2bd67dc443272ea38690d5e393a29f41838872b1ee"
+  },
+  "003-buy4.json.gz": {
+    "bytes": 24808,
+    "sha256": "172fb8cbb4f0a6f4b85bbd0dab26bdc4056c996edcefa81b69dd8a102596c281"
+  },
+  "004-dispatch-error.json.gz.failure.gz": {
+    "bytes": 23253,
+    "sha256": "d5eca029588a3960b3f666e1d7caad386bbe262a0cad659b9bf228096aa0ffe5"
+  },
+  "006-dispatch-error.json.gz": {
+    "bytes": 21501,
+    "sha256": "79666984bb076d9dd068e1c4b7d5b0394ade3ea28b5325247775dea4c94dd5b7"
+  },
+  "007-quiet.json.gz": {
+    "bytes": 21302,
+    "sha256": "e255234d7c3c6b7c0d372c57cdeb1b8a94c62d44807a1f47bfe37cea61d798bf"
+  },
+  "012-traced.json.gz": {
+    "bytes": 27496,
+    "sha256": "0dfe51ae5aab76749a4c47b9a3c776a35f5077cf91eafa8e4423aaf4ce49bc09"
+  },
+  "017-rollback.json.gz": {
+    "bytes": 16205,
+    "sha256": "f104ba62706ef7d5372dcfcfb94327b1ac32efb366148b50a106837a88adffd7"
+  },
+  "020-rust-buy3.json.gz": {
+    "bytes": 21293,
+    "sha256": "641c961415297b9a2026cdc51795b6ba84753ceb2b0e4b294ce7ab3c5f40c120"
+  },
+  "021-rust-move3.json.gz": {
+    "bytes": 21310,
+    "sha256": "9bef477cf7a9a88fac18df4a84a01932023f77594832ccaed68df9bb0f67f745"
+  },
+  "022-python-move3.json.gz": {
+    "bytes": 15416,
+    "sha256": "49a8c45d481ac6cb0d2fe32889e6ff25f53837f65d991bc1e53746a68ece9d32"
+  },
+  "023-rust-move3.json.gz": {
+    "bytes": 15416,
+    "sha256": "6088c23efdb79bdd0f0efd762ff1e6e1b33a58ad155f57c57d3d0f1c7c9235b6"
+  }
+}

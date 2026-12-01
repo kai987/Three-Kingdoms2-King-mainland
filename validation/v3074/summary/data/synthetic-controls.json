@@ -1,0 +1,93 @@
+{
+  "paired": [
+    {
+      "backend": "python",
+      "s0": "da6480421c88ed5e9a60fb0de147d6ab63d71953e3d2d6a8fef7e7be634205a1",
+      "selection": {
+        "selection_gate": 7,
+        "estimated_load": 7,
+        "actual_load": 7,
+        "crew": [
+          146
+        ]
+      },
+      "paid_gold": 22,
+      "purchased": 3015,
+      "escort_bag": 82,
+      "escort": 999,
+      "buy_first_books": 2,
+      "move_first_books": 1,
+      "requote_rejections": {
+        "no_escorts": 1
+      }
+    },
+    {
+      "backend": "rust",
+      "s0": "da6480421c88ed5e9a60fb0de147d6ab63d71953e3d2d6a8fef7e7be634205a1",
+      "selection": {
+        "selection_gate": 7,
+        "estimated_load": 7,
+        "actual_load": 7,
+        "crew": [
+          146
+        ]
+      },
+      "paid_gold": 22,
+      "purchased": 3015,
+      "escort_bag": 82,
+      "escort": 999,
+      "buy_first_books": 2,
+      "move_first_books": 1,
+      "requote_rejections": {
+        "no_escorts": 1
+      }
+    }
+  ],
+  "four_person": {
+    "escort": 999,
+    "cargo": 3015,
+    "bag": 82,
+    "transfer": {
+      "selection_gate": 7,
+      "estimated_load": 7,
+      "actual_load": 7,
+      "crew": [
+        146
+      ]
+    },
+    "books": 3
+  },
+  "failed_dispatch": {
+    "paid": 22,
+    "warehouse_grain": 3015,
+    "books": 1,
+    "order_convoy": null
+  },
+  "transparency": {
+    "domain": "c9ecff8ed4a8cceb1e83cbb99e8788bf6e022e98e5d2e7811130a5c7e061ac68",
+    "save": "d7abf4621632fba56cc5ecd91bb015fb397ddb905f99eb002d1a149080aa8264",
+    "rng": {
+      "state": 1276769379,
+      "draws": 10
+    },
+    "events": 47,
+    "meal_rows": 0
+  },
+  "rollback": {
+    "command": 1,
+    "stage": "game_and_legacy_output",
+    "type": "GameError",
+    "before": {
+      "revision": 2,
+      "turn": 1
+    },
+    "after": {
+      "revision": 2,
+      "turn": 1
+    },
+    "game_advanced": false,
+    "last_verified_command": 0,
+    "counts": {},
+    "buffers_cleared": true
+  }
+}

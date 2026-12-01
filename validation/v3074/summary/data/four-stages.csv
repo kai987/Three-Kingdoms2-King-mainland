@@ -1,0 +1,5 @@
+stage,formal_anchor,reference_anchor,current,retain,slots,target,wanted,room,inbound,books,gold,grain,roster,absent,candidate,selection_estimate,service_estimate,shadow_status,actual_transfer_load,world_sha256
+S0,34,5207,3,2,1,wuling,8,97,0,28,1269,125369,"[""clerk-000095"",679,""clerk-000260""]",[],"[""clerk-000260""]",1909,1909,feasible,null,df72fc5b43a9d97da7809612f7500d3d14ed95f0a7414d60abeff2fff5dc4420
+S1,37,5210,3,2,1,wuling,8,97,0,27,1168,135438,"[""clerk-000095"",679,""clerk-000260""]",[],"[""clerk-000260""]",1909,1909,feasible,null,00a5301752f4824ceddef8c01b85b0916da50d7265b5cbfc2721bb0382bb79f4
+S2,42,5215,2,2,0,wuling,8,97,0,26,1168,113223,"[""clerk-000095"",679,""clerk-000260""]","[""clerk-000095""]",[],null,null,infeasible,null,60b1d7adc35ccacc521a5db47e2ea4280df231319bdd377641837c16fbdc3f5b
+S3,239,5412,2,2,0,wuling,8,97,0,7,1168,113223,"[""clerk-000095"",679,""clerk-000260""]","[""clerk-000095""]",[],null,null,infeasible,null,17c350adbf6d8e8b1917fd4b960f5489d8d3074ee179dc52825980a2be8f835f

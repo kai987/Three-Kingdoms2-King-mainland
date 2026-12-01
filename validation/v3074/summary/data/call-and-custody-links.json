@@ -1,0 +1,516 @@
+{
+  "linked_stages": [
+    {
+      "stage": "S0",
+      "actual_function": "remake.regional_market.procure",
+      "caller": "prioritize_grain",
+      "caller_line": 769,
+      "call_id": 1213,
+      "parent": 256,
+      "trace_sequence": 1660,
+      "formal_anchor": 34
+    },
+    {
+      "stage": "S1",
+      "actual_function": "remake.logistics.dispatch",
+      "caller": "start",
+      "caller_line": 98,
+      "call_id": 1730,
+      "parent": 1661,
+      "trace_sequence": 1730,
+      "formal_anchor": 37
+    },
+    {
+      "stage": "S2",
+      "actual_function": "remake.regional_market.start",
+      "caller": "procure",
+      "caller_line": 310,
+      "call_id": 1661,
+      "parent": 1213,
+      "trace_sequence": 1830,
+      "formal_anchor": 42
+    },
+    {
+      "stage": "S3",
+      "actual_function": "remake.logistics.auto_dispatch_city",
+      "caller": "run_automatic",
+      "caller_line": 886,
+      "call_id": 6636,
+      "parent": 3947,
+      "trace_sequence": 6636,
+      "formal_anchor": 239
+    }
+  ],
+  "history_close": {
+    "convoy": 92,
+    "order": 17,
+    "end_status": "outbound",
+    "crew": [
+      "clerk-000095"
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 9877,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "initial": {
+      "gold": 0,
+      "grain": 10069,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_ledger": [
+      {
+        "kind": "route_loss",
+        "day": 671,
+        "before": {
+          "gold": 0,
+          "grain": 10069,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 10047,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 671
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 672,
+        "before": {
+          "gold": 0,
+          "grain": 10047,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 10036,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 672
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 673,
+        "before": {
+          "gold": 0,
+          "grain": 10036,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 10016,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 673
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 674,
+        "before": {
+          "gold": 0,
+          "grain": 10016,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9996,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 674
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 675,
+        "before": {
+          "gold": 0,
+          "grain": 9996,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9976,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 675
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 676,
+        "before": {
+          "gold": 0,
+          "grain": 9976,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9956,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 676
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 677,
+        "before": {
+          "gold": 0,
+          "grain": 9956,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9936,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 677
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 678,
+        "before": {
+          "gold": 0,
+          "grain": 9936,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9916,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 678
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 679,
+        "before": {
+          "gold": 0,
+          "grain": 9916,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9897,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 679
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 680,
+        "before": {
+          "gold": 0,
+          "grain": 9897,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9877,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 680
+        }
+      }
+    ],
+    "journey_accounts": [
+      {
+        "schema": "tk2-segment-supply-v3",
+        "troops": 10000,
+        "officers": 1,
+        "reserves": 0,
+        "elapsed_days": 10,
+        "route_days": 10,
+        "loaded": 12146,
+        "received": 0,
+        "consumed": 2322,
+        "remaining": 9824,
+        "from_cargo": 0,
+        "returned_to_cargo": 0,
+        "credit_units": 1363000,
+        "start_tick": 670,
+        "clock_tick": 680,
+        "closed_tick": null,
+        "last_turn": 69,
+        "waiting": false,
+        "shortage_days": 0,
+        "shortage_streak": 0,
+        "lost": 0,
+        "retreat_requested": false,
+        "refills": [],
+        "starvation": [],
+        "periods": [
+          {
+            "turn": 69,
+            "days": [
+              [
+                10100,
+                236,
+                644000,
+                0,
+                116555,
+                21850
+              ],
+              [
+                10100,
+                228,
+                644000,
+                0,
+                112815,
+                11260
+              ],
+              [
+                10100,
+                232,
+                644000,
+                0,
+                115000,
+                20000
+              ],
+              [
+                10100,
+                232,
+                644000,
+                0,
+                115000,
+                20000
+              ],
+              [
+                10100,
+                233,
+                644000,
+                0,
+                115000,
+                20000
+              ],
+              [
+                10100,
+                232,
+                644000,
+                0,
+                115000,
+                20000
+              ],
+              [
+                10100,
+                232,
+                644000,
+                0,
+                115000,
+                20000
+              ],
+              [
+                10100,
+                233,
+                644000,
+                0,
+                115000,
+                20000
+              ],
+              [
+                10100,
+                232,
+                644000,
+                0,
+                115000,
+                20000
+              ],
+              [
+                10100,
+                232,
+                644000,
+                0,
+                115000,
+                20000
+              ]
+            ]
+          }
+        ],
+        "ration_manifests": [
+          {
+            "tick": 671,
+            "troops": {
+              "clerk-000095": 10000
+            },
+            "reserves": 0
+          }
+        ],
+        "initial_credit": 0,
+        "base_consumed": 2020,
+        "winter": {
+          "work": 6440000,
+          "blocked": null
+        }
+      }
+    ],
+    "transfer": {
+      "actual": "not_created",
+      "conditional_cities": [
+        "bajun",
+        "fuling",
+        "badong",
+        "yidu",
+        "wuling"
+      ],
+      "quoted_days": 34,
+      "selected": [
+        "clerk-000260"
+      ],
+      "troops": 10000
+    }
+  },
+  "controlled_transfers": [
+    {
+      "receipt": "003-buy4.json.gz",
+      "crew": [
+        146
+      ],
+      "march_id": 1,
+      "grain": [
+        49918,
+        49911
+      ],
+      "gold": [
+        1178,
+        1178
+      ],
+      "actual_loaded": 7,
+      "span": 353,
+      "created": true
+    },
+    {
+      "receipt": "022-python-move3.json.gz",
+      "crew": [
+        146
+      ],
+      "march_id": 1,
+      "grain": [
+        50000,
+        49993
+      ],
+      "gold": [
+        1200,
+        1200
+      ],
+      "actual_loaded": 7,
+      "span": 146,
+      "created": true
+    },
+    {
+      "receipt": "023-rust-move3.json.gz",
+      "crew": [
+        146
+      ],
+      "march_id": 1,
+      "grain": [
+        50000,
+        49993
+      ],
+      "gold": [
+        1200,
+        1200
+      ],
+      "actual_loaded": 7,
+      "span": 146,
+      "created": true
+    }
+  ],
+  "query_counts": {
+    "_target": 4,
+    "_safe_quote": 2,
+    "_rations": 2,
+    "service_path": 2,
+    "estimate:ordinary": 2
+  },
+  "historical_live_service_counts": {
+    "remake.strategic_ai.run": 1,
+    "remake.command_books.remaining": 1124,
+    "remake.facilities._ready": 335,
+    "remake.facilities.emergency_quote": 321,
+    "remake.command_books.can_spend": 957,
+    "remake.domestic.prioritize_grain": 1,
+    "remake.transport_capacity.ai_policy": 189,
+    "remake.transport_capacity.dispatch_limit": 115,
+    "remake.transport_capacity.active_limit": 110,
+    "remake.transport_capacity.dispatch_blocker": 9,
+    "remake.transport_capacity.dispatch_count": 11,
+    "remake.transport_capacity.active_count": 6,
+    "remake.historical_campaigns.hold_longyou_garrison": 5,
+    "remake.logistics._dangerous": 21,
+    "remake.command_books.spend": 29,
+    "remake.regional_market.procure": 1,
+    "remake.regional_procurement.Planner.options": 1,
+    "remake.regional_procurement._entity": 25,
+    "remake.regional_market.conflicts": 2,
+    "remake.regional_market.start": 1,
+    "remake.facilities._settle_grain_trade": 1,
+    "remake.logistics.dispatch": 1,
+    "remake.logistics._eligible": 1,
+    "remake.travel.TravelCampaign._travel_path": 1,
+    "remake.logistics._present_count": 2,
+    "remake.transport_capacity.record_dispatch": 1,
+    "remake.domestic.finish_faction_turn": 1,
+    "remake.domestic.run_automatic": 1,
+    "remake.logistics.auto_dispatch_city": 1,
+    "remake.logistics.preview": 1,
+    "remake.logistics._auto_transfer_city": 1,
+    "remake.logistics._target": 1,
+    "remake.logistics._inbound": 83,
+    "remake.regional_market.automatic_trade": 1
+  }
+}

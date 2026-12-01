@@ -1,0 +1,635 @@
+{
+  "anchors": [
+    34,
+    37,
+    42,
+    239
+  ],
+  "old_anchors": [
+    5207,
+    5210,
+    5215,
+    5412
+  ],
+  "confirmed_postings": [
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "bajun",
+      "owner": "liu_zhang",
+      "action": "trade_grain",
+      "ordinal": 2,
+      "amount": 1,
+      "before": 28,
+      "after": 27,
+      "sequence": 35,
+      "commit": 68
+    },
+    {
+      "kind": "warehouse_posting",
+      "command": "observe_turn",
+      "turn": 68,
+      "year": 210,
+      "month": 8,
+      "day": 11,
+      "command_seq": 68,
+      "city": "bajun",
+      "owner": "liu_zhang",
+      "resource": "gold",
+      "balance_before": 1269,
+      "balance_after": 1168,
+      "delta": -101,
+      "category": "facilities._charge",
+      "site": "facilities._charge",
+      "event_turn": 68,
+      "event_year": 210,
+      "event_month": 8,
+      "event_day": 11,
+      "phase": "ai",
+      "posting_seq": 3,
+      "sequence": 36,
+      "commit": 68
+    },
+    {
+      "kind": "warehouse_posting",
+      "command": "observe_turn",
+      "turn": 68,
+      "year": 210,
+      "month": 8,
+      "day": 11,
+      "command_seq": 68,
+      "city": "bajun",
+      "owner": "liu_zhang",
+      "resource": "grain",
+      "balance_before": 125369,
+      "balance_after": 135438,
+      "delta": 10069,
+      "category": "market_exchange",
+      "site": "facilities._settle_grain_trade",
+      "supply_channel": "local_market",
+      "event_turn": 68,
+      "event_year": 210,
+      "event_month": 8,
+      "event_day": 11,
+      "phase": "ai",
+      "posting_seq": 4,
+      "sequence": 37,
+      "commit": 68
+    },
+    {
+      "kind": "warehouse_posting",
+      "command": "observe_turn",
+      "turn": 68,
+      "year": 210,
+      "month": 8,
+      "day": 11,
+      "command_seq": 68,
+      "city": "bajun",
+      "owner": "liu_zhang",
+      "resource": "grain",
+      "balance_before": 135438,
+      "balance_after": 125369,
+      "delta": -10069,
+      "category": "convoy_load",
+      "site": "logistics.dispatch",
+      "event_turn": 68,
+      "event_year": 210,
+      "event_month": 8,
+      "event_day": 11,
+      "phase": "ai",
+      "convoy_id": 92,
+      "posting_seq": 5,
+      "sequence": 38,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "bajun",
+      "owner": "liu_zhang",
+      "action": "dispatch_transport",
+      "ordinal": 3,
+      "amount": 1,
+      "before": 27,
+      "after": 26,
+      "sequence": 39,
+      "commit": 68
+    },
+    {
+      "kind": "warehouse_posting",
+      "command": "observe_turn",
+      "turn": 68,
+      "year": 210,
+      "month": 8,
+      "day": 11,
+      "command_seq": 68,
+      "city": "bajun",
+      "owner": "liu_zhang",
+      "resource": "grain",
+      "balance_before": 125369,
+      "balance_after": 113223,
+      "delta": -12146,
+      "category": "convoy_load",
+      "site": "logistics.dispatch",
+      "event_turn": 68,
+      "event_year": 210,
+      "event_month": 8,
+      "event_day": 11,
+      "phase": "ai",
+      "convoy_id": 92,
+      "posting_seq": 6,
+      "sequence": 40,
+      "commit": 68
+    },
+    {
+      "kind": "convoy_event",
+      "unit_kind": "convoy",
+      "unit_id": 92,
+      "owner": "liu_zhang",
+      "officers": [
+        "clerk-000095"
+      ],
+      "state": "outbound",
+      "city": "bajun",
+      "source": "bajun",
+      "target": "jiameng",
+      "roads": [
+        "baxi:bajun:river",
+        "jiameng:baxi:river"
+      ],
+      "work": 0,
+      "clock": 670,
+      "bag": 12146,
+      "cargo": {
+        "gold": 0,
+        "grain": 10069,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "required_missing_days": 0,
+      "losses": 0,
+      "consumed": 0,
+      "event": "transport_departed",
+      "reason": "outbound",
+      "receipt_tick": null,
+      "amounts": null,
+      "valid_owner": "liu_zhang",
+      "sequence": 41,
+      "commit": 68
+    },
+    {
+      "kind": "convoy_departure",
+      "turn": 68,
+      "year": 210,
+      "month": 8,
+      "day": 11,
+      "id": 92,
+      "source": "bajun",
+      "target": "jiameng",
+      "owner": "liu_zhang",
+      "officers": [
+        "clerk-000095"
+      ],
+      "escort_troops": 10000,
+      "cargo": {
+        "gold": 0,
+        "grain": 10069,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "rations": 12146,
+      "profile": {
+        "mode": "mixed",
+        "physical_capacity": 50000,
+        "bottleneck": {
+          "route": "baxi:bajun:river",
+          "source": "bajun",
+          "target": "baxi",
+          "mode": "plain",
+          "stage": "leading",
+          "percent": 100
+        }
+      },
+      "policy_grain": 50000,
+      "active": 1,
+      "dispatch_count": 1,
+      "route_mode": "fastest",
+      "path": [
+        "bajun",
+        "baxi",
+        "jiameng"
+      ],
+      "route_ids": [
+        "baxi:bajun:river",
+        "jiameng:baxi:river"
+      ],
+      "legs": [
+        {
+          "id": "baxi:bajun:river",
+          "from": "bajun",
+          "to": "baxi",
+          "mode": "river",
+          "terrain": "river",
+          "days": 16
+        },
+        {
+          "id": "jiameng:baxi:river",
+          "from": "baxi",
+          "to": "jiameng",
+          "mode": "river",
+          "terrain": "river",
+          "days": 7
+        }
+      ],
+      "outbound_days": 23,
+      "estimated_net": 9597,
+      "command_books": 1,
+      "purpose": "regional",
+      "sequence": 42,
+      "commit": 68
+    }
+  ],
+  "later_orders": [
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 4,
+      "amount": 1,
+      "before": 26,
+      "after": 25,
+      "sequence": 185,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 5,
+      "amount": 1,
+      "before": 25,
+      "after": 24,
+      "sequence": 188,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 6,
+      "amount": 1,
+      "before": 24,
+      "after": 23,
+      "sequence": 191,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 7,
+      "amount": 1,
+      "before": 23,
+      "after": 22,
+      "sequence": 194,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 8,
+      "amount": 1,
+      "before": 22,
+      "after": 21,
+      "sequence": 197,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 9,
+      "amount": 1,
+      "before": 21,
+      "after": 20,
+      "sequence": 200,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 10,
+      "amount": 1,
+      "before": 20,
+      "after": 19,
+      "sequence": 203,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 11,
+      "amount": 1,
+      "before": 19,
+      "after": 18,
+      "sequence": 206,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 12,
+      "amount": 1,
+      "before": 18,
+      "after": 17,
+      "sequence": 209,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 13,
+      "amount": 1,
+      "before": 17,
+      "after": 16,
+      "sequence": 212,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 14,
+      "amount": 1,
+      "before": 16,
+      "after": 15,
+      "sequence": 215,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 15,
+      "amount": 1,
+      "before": 15,
+      "after": 14,
+      "sequence": 218,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 16,
+      "amount": 1,
+      "before": 14,
+      "after": 13,
+      "sequence": 221,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 17,
+      "amount": 1,
+      "before": 13,
+      "after": 12,
+      "sequence": 224,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 18,
+      "amount": 1,
+      "before": 12,
+      "after": 11,
+      "sequence": 227,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "qianwei",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 19,
+      "amount": 1,
+      "before": 11,
+      "after": 10,
+      "sequence": 230,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 20,
+      "amount": 1,
+      "before": 10,
+      "after": 9,
+      "sequence": 233,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 21,
+      "amount": 1,
+      "before": 9,
+      "after": 8,
+      "sequence": 236,
+      "commit": 68
+    },
+    {
+      "kind": "book_spend",
+      "turn": 68,
+      "city": "fuxian",
+      "owner": "liu_zhang",
+      "action": "recruit",
+      "ordinal": 22,
+      "amount": 1,
+      "before": 8,
+      "after": 7,
+      "sequence": 239,
+      "commit": 68
+    }
+  ],
+  "actual_s3": {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 2,
+    "city": "bajun",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 239,
+        "outcome": "normal",
+        "reason": "already_dispatched"
+      }
+    ],
+    "transfers": [
+      {
+        "entry_anchor": 239,
+        "invoked_at": 1212,
+        "calculations": [
+          {
+            "function": "remake.logistics._present_count",
+            "line": 483,
+            "anchor": 239,
+            "outcome": "normal",
+            "value": 2,
+            "absent_from_source": [
+              "clerk-000095"
+            ]
+          }
+        ],
+        "marks": {
+          "target": {
+            "line": 1484,
+            "anchor": 239
+          },
+          "inbound": {
+            "line": 1487,
+            "anchor": 239,
+            "target": "wuling"
+          },
+          "slots": {
+            "line": 1492,
+            "anchor": 239,
+            "inbound": 0,
+            "wanted": 8,
+            "room": 97,
+            "slots": 0,
+            "reserve_officers": 2
+          }
+        },
+        "result": {
+          "line": 1492,
+          "anchor": 239,
+          "outcome": "normal",
+          "value": false
+        }
+      }
+    ],
+    "entry_anchor": 239,
+    "candidate": {
+      "line": 1208,
+      "anchor": 239,
+      "before": {
+        "gold": 1168,
+        "grain": 113223,
+        "reserves": 2132,
+        "orders": 22,
+        "march_counter": 169,
+        "convoy_count": 22,
+        "roster": [
+          "clerk-000095",
+          679,
+          "clerk-000260"
+        ],
+        "dispatch_mark": 68,
+        "rng": [
+          2054015629,
+          3238
+        ]
+      },
+      "floors": {
+        "gold": [
+          1168,
+          200
+        ],
+        "grain": [
+          113223,
+          5000
+        ],
+        "reserves": [
+          2132,
+          500
+        ]
+      },
+      "passed_floors": {
+        "line": 1212,
+        "anchor": 239
+      },
+      "after": {
+        "gold": 1168,
+        "grain": 113223,
+        "reserves": 2132,
+        "orders": 22,
+        "march_counter": 169,
+        "convoy_count": 22,
+        "roster": [
+          "clerk-000095",
+          679,
+          "clerk-000260"
+        ],
+        "dispatch_mark": 68,
+        "rng": [
+          2054015629,
+          3238
+        ]
+      }
+    },
+    "result": {
+      "line": 1212,
+      "anchor": 239,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  "producer": "afff0fe5558a3ef9948b7769a3283d42a1951fc1"
+}

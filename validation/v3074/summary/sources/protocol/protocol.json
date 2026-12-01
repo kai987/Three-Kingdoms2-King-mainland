@@ -1,0 +1,90 @@
+{
+  "schema": "tk2-personnel-competition/1",
+  "base": "5378f051fad471aff178c4cbf1f559673af2f095",
+  "source": "f3cf3cc89e9580677a68ec958e94920f0392da59",
+  "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+  "previous_producer": "fb8c1840d97cbc71e75a08639b5d7019d3e1200d",
+  "live": "663780b933e44df3c86bd585191d7fb63f8fb9b7",
+  "inputs": {
+    "bytes": 8545,
+    "sha256": "9500e8e5285cd735782932678d5b52bc5ae917f3b1f6b110b93aac0a4d380818"
+  },
+  "bindings": {
+    "bytes": 3296,
+    "sha256": "1b58a2562faf1522c4657d6aeb023c4827115713fe6b383cbebc58532779118e"
+  },
+  "native": {
+    "bytes": 724880,
+    "sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "python": "3.13.16",
+  "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "history": {
+    "command": 68,
+    "scenario": "208-10",
+    "seed": 3,
+    "strategy": 211,
+    "backend": "rust",
+    "hashseed": "0",
+    "opening": 67,
+    "revision": [
+      1,
+      2
+    ],
+    "old_revision": [
+      4,
+      5
+    ],
+    "event_delta": 5173,
+    "posting_delta": 2045,
+    "old_sidecar_sequence_delta": 27435,
+    "events": 1413,
+    "meals": 222,
+    "normal": 1,
+    "limit": 2
+  },
+  "controlled": {
+    "seed": 4059,
+    "catalog": "tests/campaign_fixtures.py:controlled_catalog",
+    "source": "xiangyang",
+    "target": "nanjun",
+    "owner": "shu",
+    "people": "V3073 positive_people; 3 omits Zhuge Liang",
+    "phase": "city",
+    "reserve_officers": 2,
+    "target_officers": "opening occupancy + 1",
+    "offices": "vacant manual civil and military",
+    "land_days": 1,
+    "gold": 1200,
+    "source_grain": 50000,
+    "target_grain": 0,
+    "market_stock": [
+      25000,
+      0
+    ],
+    "supply": 10000,
+    "resource_floors": [
+      0,
+      500,
+      0
+    ],
+    "market": 301,
+    "transfer": 3073,
+    "max_grain": 20000,
+    "controlled_demand": "fixed synthetic forecast due 3, gap 3000 at turn 3; actual Planner.options and procure selection; recompute real plan after transfer",
+    "normal": 9,
+    "limit": 12,
+    "calendar_limit": 16,
+    "labels": [
+      "python-buy3",
+      "rust-buy3",
+      "python-move3",
+      "rust-move3",
+      "buy4",
+      "dispatch-error",
+      "quiet",
+      "traced",
+      "rollback"
+    ]
+  }
+}

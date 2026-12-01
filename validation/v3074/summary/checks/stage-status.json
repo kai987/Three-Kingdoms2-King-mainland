@@ -1,0 +1,55 @@
+{
+  "production_trees": "passed",
+  "new_3074_rule": false,
+  "default_3073": false,
+  "historical_3073": true,
+  "four_decision_points": "passed",
+  "quoted_without_domain_or_rng_changes": "passed",
+  "controlled_shared_people_and_actual_postings": "passed",
+  "both_controlled_backends": "passed",
+  "expected_shipping_failure": "passed",
+  "actual_transaction_rollback": "passed",
+  "H68_equivalence": "passed",
+  "archive_reader": "passed",
+  "pre_purchase_transfer": "feasible",
+  "first_actual_block": "no_departure_slot_after_convoy",
+  "historical_transfer": "not_created",
+  "procurement_escort_is_transfer_candidate_selected": false,
+  "competition": "one_shared_departure_slot",
+  "opportunity_cost": "located",
+  "candidate": "one_conditional_reservation_for_next_study",
+  "historical_counterfactual": "not_run",
+  "natural_observation": "not_run",
+  "performance": "not_run",
+  "full_economic_acceptance": "not_evaluated",
+  "historical_outcome_if_reordered": "not_evaluated",
+  "antecedent_experiments": {
+    "D/P": "rejected",
+    "D/B": "rejected",
+    "earlier_economic_rng_propagation": "partial"
+  },
+  "technical_acceptance": "passed",
+  "github_actions": {
+    "run": 46665289710,
+    "sha": "1bd25611cb0fb4ddd64c02c37acaf0e7a04fdb97",
+    "attempt": 1,
+    "conclusion": "success",
+    "jobs": {
+      "success": 33,
+      "skipped": 2
+    },
+    "campaign": {
+      "python": 2054,
+      "rust": 2054
+    },
+    "actual_offline_ids": 42,
+    "controlled": {
+      "runner": 9,
+      "entered": 5,
+      "rolled_back": 1,
+      "committed": 4
+    }
+  },
+  "release": false,
+  "deploy": false
+}

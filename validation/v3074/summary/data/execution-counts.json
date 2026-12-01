@@ -1,0 +1,38 @@
+{
+  "local": {
+    "controlled": {
+      "runner": 12,
+      "failed": 1,
+      "entered": 5,
+      "committed": 4,
+      "rolled_back": 1
+    },
+    "history": {
+      "entered": 1,
+      "committed": 1,
+      "sealed": 1
+    }
+  },
+  "prefix": {
+    "open_episodes": [],
+    "serial": {
+      "159": 1,
+      "161": 2,
+      "160": 3
+    },
+    "winter_transports": [],
+    "planning_seen": "cleared by after_command",
+    "new_requests": [
+      168,
+      169
+    ],
+    "events": 1413,
+    "meals": 222
+  },
+  "history_retry": 0,
+  "unrun": [
+    "historical counterfactual",
+    "natural observation",
+    "performance benchmark"
+  ]
+}

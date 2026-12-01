@@ -1,0 +1,21 @@
+{
+  "run": 46665289710,
+  "sha": "1bd25611cb0fb4ddd64c02c37acaf0e7a04fdb97",
+  "attempt": 1,
+  "conclusion": "success",
+  "jobs": {
+    "success": 33,
+    "skipped": 2
+  },
+  "campaign": {
+    "python": 2054,
+    "rust": 2054
+  },
+  "actual_offline_ids": 42,
+  "controlled": {
+    "runner": 9,
+    "entered": 5,
+    "rolled_back": 1,
+    "committed": 4
+  }
+}
