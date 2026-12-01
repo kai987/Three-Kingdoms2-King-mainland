@@ -168,27 +168,26 @@ jobs:
     needs: [scope, native-rules]
     if: needs.scope.outputs.rules == 'true' && needs.scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
-    # The longest measured module (the 217 and 263 office replays) starts shard 1.
-    timeout-minutes: ${{ matrix.shard == 1 && 30 || 20 }}
+    timeout-minutes: ${{ matrix.shard <= 2 && 30 || 20 }}
     strategy:
       # Leave runner capacity for browser shards while the build finishes.
       max-parallel: 8
       fail-fast: false
       matrix:
-        # Longest first by median job duration from runs 46509980626, 46576067676 and 46609874799.
+        # Start both long shards per backend before their paired half-sized jobs.
         include:
-          - {backend: rust, shard: 3}
+          - {backend: rust, shard: 1}
+          - {backend: python, shard: 1}
           - {backend: rust, shard: 2}
           - {backend: python, shard: 2}
-          - {backend: rust, shard: 5}
-          - {backend: rust, shard: 6}
-          - {backend: python, shard: 5}
+          - {backend: rust, shard: 3}
           - {backend: python, shard: 3}
           - {backend: rust, shard: 4}
           - {backend: python, shard: 4}
+          - {backend: rust, shard: 5}
+          - {backend: python, shard: 5}
+          - {backend: rust, shard: 6}
           - {backend: python, shard: 6}
-          - {backend: python, shard: 1}
-          - {backend: rust, shard: 1}
     env:
       MARCH_CORE_BACKEND: ${{ matrix.backend }}
     steps:

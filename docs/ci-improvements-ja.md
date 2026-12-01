@@ -1,5 +1,13 @@
 # 表示変更のCIとブラウザ検証時間
 
+## PR の最終チェックを早める実験
+
+比較元は [PR #99 の全体検証](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46624637509)です。最初のジョブ開始からゲート完了まで21分56秒でした。今回の候補は同じゲームと受入用例で、全体の完了が1分以上早まり、必須ジョブが初回で成功することを目標にします。
+
+戦役は12ジョブを8枠で実行します。各バックエンドの第1・2組に長い仕事をまとめ、第3～6組をその半分の長さにすると、先発の第3・4組が終了した枠で第5・6組を早く開始できます。各188モジュールには [#98](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46615153856) と #99 の各 `campaign-timings-*` 成果物の `module_ms` を使います。バックエンド別、モジュール別の重みは `(ms98 + ms99 + 1) // 2` です。生成した [設定](../tools/ci/campaign-durations.json) の SHA-256 は `26fbfa02b3383080e977e55f1fb94794ce6463bb114dd750d9a95d766150bb49` です。
+
+GitHub の全体ブラウザ検証では1台の runner に2つの Playwright worker を割り当てます。端末ごとに59件が各1回、再試行なしで通り、WASM・CPU照合、両バックエンドの回放、成果物検証がすべて成功した実行を比較します。ローカルと範囲指定のブラウザ検証は従来の1 workerです。
+
 ## 2026-12-01 の全体検証
 
 PR [#95](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46509980626)、[#96](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46576067676)、[#97](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46609874799)の変更前の実測は、最初のジョブ開始から最終ゲート完了まで順に21分35秒、24分02秒、29分48秒でした。最後に待ったジョブは順にPython戦役第5組、デスクトップ第2組、タッチ第1組です。

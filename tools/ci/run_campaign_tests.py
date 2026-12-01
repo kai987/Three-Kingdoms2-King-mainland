@@ -88,7 +88,7 @@ def load_durations(backend, path=DURATIONS):
     return {ROOT / path: ms for path, ms in timings.items()}
 
 
-def partition_modules(files, shards, *, durations=None):
+def partition_modules(files, shards, *, durations=None, weights=None):
     """Validate a closed partition before any test module is imported."""
     complete = list(files)
     if len(complete) != len(set(complete)):
@@ -96,9 +96,10 @@ def partition_modules(files, shards, *, durations=None):
     if durations is None:
         groups = [select_shard(complete, index, shards) for index in range(1, shards + 1)]
     else:
+        weights = weights or (1,) * shards
         groups, totals = [[] for _ in range(shards)], [0] * shards
         for path in sorted(complete, key=lambda path: (-durations.get(path, UNMEASURED_MS), path)):
-            index = min(range(shards), key=lambda i: (totals[i], len(groups[i]), i))
+            index = min(range(shards), key=lambda i: (totals[i] / weights[i], len(groups[i]), i))
             groups[index].append(path)
             totals[index] += durations.get(path, UNMEASURED_MS)
         for group in groups:
@@ -112,7 +113,8 @@ def partition_modules(files, shards, *, durations=None):
 def partition_files(files, shards=SHARD_COUNT, *, durations=None):
     if shards != SHARD_COUNT:
         raise ValueError(f'Full CI requires exactly {SHARD_COUNT} campaign shards per backend')
-    return partition_modules(files, shards, durations=durations)
+    # Each backend starts four jobs. The two shorter ones free slots for 5 and 6.
+    return partition_modules(files, shards, durations=durations, weights=(2, 2, 1, 1, 1, 1))
 
 
 class TimedModule(unittest.TestSuite):
