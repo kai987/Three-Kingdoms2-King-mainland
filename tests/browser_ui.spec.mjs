@@ -657,6 +657,8 @@ test('new campaigns select the latest experiments and localize the observer tran
  }
  const experiments=page.locator('#setup-experiments');
  await expect(experiments.locator('input[type=checkbox]:not(:checked)')).toHaveCount(1);
+ await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
+ await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
  await expect(page.locator('#winter-weather-option')).not.toBeChecked();
  await expect(page.locator('#infrastructure-option')).toHaveValue('3043');
  await expect(page.locator('#road-safety-option')).toHaveValue('full');
@@ -676,10 +678,11 @@ test('new campaigns select the latest experiments and localize the observer tran
   weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
   transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
   strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
-  transport_capacity_rules_version:303,transport_capacity:{features:{concurrency:true,double_dispatch:false}},
+  transport_capacity_rules_version:303,transport_capacity:{features:{concurrency:true,double_dispatch:true}},
   transshipment_rules_version:304,transport_infrastructure_rules_version:3043,transport_coordination_rules_version:30412,
   route_safety_rules_version:3053,route_safety_mode:'full',army_ration_budget_rules_version:306,
-  node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:211
+  node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:212,
+  ai_logistics_policy:{occupation:true,after_six:60,no_source:55}
  });
  expect(saved.state.extension.transport_coordination.features.pagination).toBe(true);
  expect(saved.state.extension.transport_coordination.features.meal_priority).toBe(true);
@@ -731,6 +734,7 @@ test('city intelligence shows the development figures and uses the map name for 
 
  // The personnel decision report below belongs to ordinary domestic dispatch.
  await page.locator('#setup-experiments > summary').click();
+ await page.locator('#ai-logistics-212-option').uncheck();
  await page.locator('#transport-coordination-option').selectOption('0');
  await page.locator('#begin-observation').click();await waitIdle(page);await tacticalDismiss(page);
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
@@ -3988,7 +3992,11 @@ test('wharf facilities default to current routing and dispatch a real river rela
  const option=page.locator('#infrastructure-option');
  await expect(option).toHaveValue('3043');
  await expect(option.locator('option')).toHaveCount(3);
+ const doubleDispatch=page.locator('#transport-double-dispatch-option');
  await page.locator('#transport-capacity-option').uncheck();
+ await expect(doubleDispatch).toBeDisabled();
+ await expect(doubleDispatch).not.toBeChecked();
+ await page.locator('#ai-logistics-212-option').uncheck();
  await page.locator('input[name=faction][value=shu]').check();
  await expect(page.locator('#seed')).toHaveValue('2026');
  await page.locator('#begin').click();
@@ -4034,6 +4042,8 @@ test('wharf facilities default to current routing and dispatch a real river rela
  await page.locator('#main-menu').click();
  await page.locator('#setup-experiments > summary').click();
  await expect(page.locator('#transport-capacity-option')).toBeChecked();
+ await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
+ await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
  await page.locator('#cancel-setup').click();
  expect((await tacticalSave(page)).state.extension.transport_capacity_rules_version).toBeUndefined();
  expect(errors.get(page)).toEqual([]);

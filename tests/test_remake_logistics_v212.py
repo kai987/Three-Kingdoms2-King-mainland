@@ -257,9 +257,20 @@ class LogisticsV212Tests(TestCase):
             self.assertTrue(0<=row['local_risk']<=20)
             self.assertEqual(before,(city.grain,city.gold,city.reserves,state.rng.draws))
 
-    def test_unchanged_211_default_and_212_policy_save(self):
+    def test_explicit_212_policy_and_legacy_openings_survive_save(self):
         self.assertEqual(self.game(False).state.extension[strategy.FIELD],211)
-        game=self.game()
+        game=previous.Headless(self.catalog,record_journal=False)
+        game.command('new',dict(faction='shu',seed=2026,ai_logistics_strategy_version=212),0)
+        self.assertEqual(game.state.extension[strategy.FIELD],212)
         self.assertEqual(game.state.extension[strategy.POLICY],SETTINGS)
         for compact in (False,True):
             self.roundtrip(game,compact)
+        before=game.export_save()
+        for invalid in (True, '212', 213):
+            with self.subTest(invalid=invalid), self.assertRaises(GameError):
+                game.command('new',dict(faction='shu',seed=2026,ai_logistics_strategy_version=invalid),game.revision)
+        self.assertEqual(game.export_save(),before)
+        game.command('new',dict(faction='shu',seed=2026,ai_logistics_strategy_version=211),game.revision)
+        self.assertEqual(game.state.extension[strategy.FIELD],211)
+        self.assertNotIn(strategy.POLICY,game.state.extension)
+        self.roundtrip(game,True)

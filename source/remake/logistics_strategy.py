@@ -1,8 +1,9 @@
-"""Versioned AI policy. Experimental stages are scoped to validation runs."""
+"""Saved AI policy and scoped overrides for validation runs."""
 from contextlib import contextmanager
 from contextvars import ContextVar
 
 from . import logistics_rules
+from .errors import GameError
 
 FIELD = 'ai_logistics_strategy_version'
 PRESSURE = 'ai_logistics_pressure'
@@ -32,6 +33,18 @@ def initialize(state):
         state.extension.update({FIELD:CANDIDATE, POLICY:dict(candidate)})
     elif stage:
         state.extension[FIELD] = CURRENT if army or recovery else V21
+
+
+def configure_new(state, version):
+    """Apply an explicit new-campaign selection before the first AI turn."""
+    if (type(version) is not int or version not in (CURRENT, CANDIDATE)
+            or logistics_rules.version(state) != logistics_rules.CURRENT):
+        raise GameError('操作参数无效。')
+    state.extension[FIELD] = version
+    if version == CANDIDATE:
+        state.extension[POLICY] = dict(occupation=True, after_six=60, no_source=55)
+    else:
+        state.extension.pop(POLICY, None)
 
 
 def enabled(state, stage=RELIEF):

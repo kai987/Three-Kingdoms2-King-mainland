@@ -516,6 +516,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    if logistics_strategy.FIELD in payload:
+                        logistics_strategy.configure_new(candidate, payload[logistics_strategy.FIELD])
                     if winter_weather.FIELD in payload or winter_climate.OPTIONS in payload:
                         requested = payload.get(winter_weather.FIELD, 0)
                         weather_versions = (0, winter_weather.VERSION, winter_weather.CORRECTED, winter_climate.VERSION)

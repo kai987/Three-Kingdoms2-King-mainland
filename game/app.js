@@ -643,7 +643,8 @@ function selectFaction(){
  let campaignWinter=false, campaignClimate=true, campaignForecast=true, campaignColdWave=true, campaignEmergency=true;
  let campaignRegional=true, campaignRegionalTrade=true;
  let campaignGranary=true, campaignGranaryCandidate=true, campaignGranaryDispatch=true, campaignGranaryWinter=true, campaignGranaryRelay=true;
- let campaignTransportCapacity=true, campaignTransshipment=true;
+ let campaignTransportCapacity=true, campaignDoubleDispatch=true, campaignTransshipment=true;
+ let campaignLogistics212=true;
  let campaignTransportCoordination=30412, campaignInfrastructure=3043, campaignRoadSafety='full';
  let campaignArmyRations=true, campaignNodeRefill=true, campaignNodeWait=true;
  const draw=(scenario)=>{
@@ -694,7 +695,9 @@ function selectFaction(){
   <label class="setup-winter"><input id="regional-auto-trade-option" type="checkbox" ${campaignRegionalTrade?'checked':''} ${campaignRegional?'':'disabled'}> ${battleText('啟用 AI 自動商業貿易（實驗）','AIの自動商業取引を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="strategic-granary-option" type="checkbox" ${campaignGranary?'checked':''}> ${battleText('啟用戰略糧倉 V3.0.2（實驗）','戦略備蓄 V3.0.2 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="strategic-granary-candidate-option" type="checkbox" ${campaignGranaryCandidate?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('使用 V3.0.2.1 候選調糧規則','V3.0.2.1 の候補ルールを使用する')}</label>
+  <label class="setup-winter"><input id="ai-logistics-212-option" type="checkbox" ${campaignLogistics212?'checked':''}> ${battleText('使用 AI 後勤策略 V2.1.2','AI 兵站方針 V2.1.2 を使用する')}</label>
   <label class="setup-winter"><input id="transport-capacity-option" type="checkbox" ${campaignTransportCapacity?'checked':''}> ${battleText('啟用水陸運輸容量 V3.0.3（實驗）','水陸輸送容量 V3.0.3 を有効にする（実験）')}</label>
+  <label class="setup-winter"><input id="transport-double-dispatch-option" type="checkbox" ${campaignTransportCapacity&&campaignDoubleDispatch?'checked':''} ${campaignTransportCapacity?'':'disabled'}> ${battleText('每城每旬最多派出兩支運輸隊','各都市で1旬に輸送隊を2隊まで派遣する')}</label>
   <label class="field setup-winter">${battleText('河埠接駁（實驗）','河港での積み替え（実験）')}
    <select id="infrastructure-option">${[
     [0,'關閉','無効'],[3042,'V3.0.4.2 舊選路','V3.0.4.2 従来の経路選択'],
@@ -770,7 +773,14 @@ function selectFaction(){
    for(const id of ['#strategic-granary-candidate-option','#strategic-dispatch-option','#strategic-winter-option','#strategic-relay-option'])$(id).disabled=!campaignGranary;
   };
   $('#strategic-granary-candidate-option').onchange=event=>{campaignGranaryCandidate=event.target.checked;};
-  $('#transport-capacity-option').onchange=event=>{campaignTransportCapacity=event.target.checked;};
+  $('#ai-logistics-212-option').onchange=event=>{campaignLogistics212=event.target.checked;};
+  const doubleDispatchOption=$('#transport-double-dispatch-option');
+  $('#transport-capacity-option').onchange=event=>{
+   campaignTransportCapacity=event.target.checked;
+   doubleDispatchOption.disabled=!campaignTransportCapacity;
+   doubleDispatchOption.checked=campaignTransportCapacity&&campaignDoubleDispatch;
+  };
+  doubleDispatchOption.onchange=event=>{campaignDoubleDispatch=event.target.checked;};
   $('#transshipment-option').onchange=event=>{campaignTransshipment=event.target.checked;};
   $('#infrastructure-option').onchange=event=>{campaignInfrastructure=Number(event.target.value);};
   $('#transport-coordination-option').onchange=event=>{campaignTransportCoordination=Number(event.target.value);};
@@ -784,6 +794,7 @@ function selectFaction(){
    const pending=setupPreview;setupPreview=null;
    weatherLayerVisible=false;
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
+       ...(campaignLogistics212?{ai_logistics_strategy_version:212}:{}),
        ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},
           ...(campaignForecast?{weather_forecast_version:231}:{})}:
           campaignWinter?{weather_rules_version:221}:{}),
@@ -793,7 +804,8 @@ function selectFaction(){
        ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3053,route_safety_mode:campaignRoadSafety}:{}),
        ...(campaignEmergency?{transport_emergency_rules_version:222}:{}),
        ...(campaignRegional?{regional_market_rules_version:301}:{}),
-       ...(campaignTransportCapacity?{transport_capacity_rules_version:303}:{}),
+       ...(campaignTransportCapacity?{transport_capacity_rules_version:303,
+         transport_capacity_options:{double_dispatch:campaignDoubleDispatch}}:{}),
        ...(campaignTransshipment?{transshipment_rules_version:304}:{}),
        ...(campaignInfrastructure?{transport_infrastructure_rules_version:campaignInfrastructure}:{}),
        ...(campaignTransportCoordination?{transport_coordination_rules_version:campaignTransportCoordination}:{}),
