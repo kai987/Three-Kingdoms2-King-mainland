@@ -1155,7 +1155,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
 
 
 def auto_dispatch_city(game,state,city_id,*,plans=None,relief_planner=None,non_grain=False):
-    from . import transport_emergency
+    from . import domestic_transfer, transport_coordination, transport_emergency
     if (not _pool(state)['cities'][city_id]['policy']['enabled']
             or historical_campaigns.hold_longyou_garrison(game, state, state.cities[city_id])):
         return False
@@ -1203,6 +1203,13 @@ def auto_dispatch_city(game,state,city_id,*,plans=None,relief_planner=None,non_g
     if reason:
         if reason=='no_surplus':
             return _auto_transfer_city(game,state,city_id)
+        if (reason == 'already_dispatched' and domestic_transfer.enabled(state) and not non_grain
+                and not transport_capacity.enabled(state) and not transport_coordination.enabled(state)):
+            source = state.cities[city_id]
+            policy = _pool(state)['cities'][city_id]['policy']
+            if any(getattr(source, field) < policy['reserve_' + field] for field in _CITY_FIELDS):
+                return False
+            return _auto_transfer_city(game, state, city_id)
         return False
     from . import military_budget
     city=state.cities[city_id]

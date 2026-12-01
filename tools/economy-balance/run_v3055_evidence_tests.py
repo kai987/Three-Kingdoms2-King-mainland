@@ -8,9 +8,16 @@ from test_v3056_observation import ObservationEvidenceTests
 from test_v3056_quotes import QuoteEvidenceTests
 from test_v3071_attribution import AttributionEvidenceTests
 from test_v3072_attribution import DomesticTransferEvidenceTests
+from test_v3073_evidence import DomesticTransferEligibilityEvidenceTests
 
 
 EXPECTED = {
+    DomesticTransferEligibilityEvidenceTests: {
+        'test_off_legacy_binding_is_fixed_and_sha_mismatch_rejected',
+        'test_transparent_actual_paid_turn_and_rejected_turn',
+        'test_ordered_actual_and_missing_global_coverage_fail_closed',
+        'test_queue_snapshot_preserves_actual_mutable_inputs',
+    },
     DomesticTransferEvidenceTests: {
         'test_live_commands_preserve_world_save_rng_order_and_call_counts_after_rollback',
         'test_real_services_scope_parent_short_circuit_and_exception',

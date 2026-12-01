@@ -735,6 +735,10 @@
         "boot"
       ]
     },
+    "tests/test_remake_domestic_transfer.py": {
+      "tier": "related",
+      "groups": ["economy", "logistics", "save"]
+    },
     "tests/test_remake_logistics.py": {
       "tier": "related",
       "groups": [

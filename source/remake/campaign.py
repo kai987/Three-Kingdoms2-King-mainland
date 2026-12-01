@@ -22,7 +22,7 @@ from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
-from . import army_ration_budget, node_refill, node_wait, transshipment
+from . import army_ration_budget, domestic_transfer, node_refill, node_wait, transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
 from .difficulty import DIFFICULTIES, catalog_choices, get_settings
@@ -566,6 +566,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         node_refill.configure(candidate, payload[node_refill.FIELD])
                     if node_wait.FIELD in payload:
                         node_wait.configure(candidate,payload[node_wait.FIELD])
+                    if domestic_transfer.FIELD in payload:
+                        domestic_transfer.configure(candidate, payload[domestic_transfer.FIELD])
                     if transshipment.FIELD in payload:
                         transshipment.initialize(candidate,payload[transshipment.FIELD])
                     if campaign_id is not None:
@@ -1003,6 +1005,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 # new presentation/AI preferences without replaying past events.
                 extension = raw['extension']
                 node_wait.normalize(extension)
+                domestic_transfer.normalize(extension)
                 legacy = content['version'] == 1
                 extension.setdefault('difficulty', 'normal')
                 extension.setdefault('ai_strategy', {})
@@ -1088,6 +1091,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         army_ration_budget.validate(state)
         node_refill.validate(state)
         node_wait.validate(state)
+        domestic_transfer.validate(state)
         grain_market.validate(state)
         market_pricing.validate(state)
         command_books.validate(self, state)

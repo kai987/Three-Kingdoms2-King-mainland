@@ -1363,8 +1363,10 @@ class ExpandedCampaign:
         occupation_budget.validate(self,state)
         if grain_market.FIELD in x:fields.add(grain_market.FIELD)
         fields.update({market_pricing.FIELD, market_pricing.STAGE, market_pricing.AUTOMATION, market_pricing.POOL} & x.keys())
-        from . import army_ration_budget, node_refill, node_wait, strategic_granary, transport_capacity, transport_coordination, transshipment
-        fields.update({army_ration_budget.FIELD, node_refill.FIELD, node_wait.FIELD, strategic_granary.FIELD, strategic_granary.POOL} & x.keys())
+        from . import army_ration_budget, domestic_transfer, node_refill, node_wait, strategic_granary
+        from . import transport_capacity, transport_coordination, transshipment
+        fields.update({army_ration_budget.FIELD, domestic_transfer.FIELD, node_refill.FIELD,
+                       node_wait.FIELD, strategic_granary.FIELD, strategic_granary.POOL} & x.keys())
         fields.update({transport_capacity.FIELD, transport_capacity.POOL} & x.keys())
         fields.update({transshipment.FIELD, transshipment.POOL} & x.keys())
         fields.update({transport_coordination.FIELD, transport_coordination.POOL} & x.keys())

@@ -16,9 +16,10 @@ from v3055_capture import Capture
 from v3056_observation import ObservationAttempt
 from v305_observe import strategy
 from v3071_inputs import canonical
-from v3072_evidence import Advancement, child_spans, compare_command, config, edge_status, encode_rows, save_mirror, spans
+from v3072_evidence import Advancement, child_spans, compare_command, edge_status, encode_rows, save_mirror, spans
 from v3072_run import PreservedRecorder
 from v3072_trace import Trace
+from v3073_protocol import controlled_event, legacy_binding
 
 FIXTURE_SCOPE = dict(owner='shu', source='xiangyang', target='nanjun', purchase_target='nanjun', officers=[])
 TESTS = TOOL_ROOT / 'tests'
@@ -162,10 +163,13 @@ def control_services(protocol, count):
 
 class DomesticTransferEvidenceTests(unittest.TestCase):
     def test_live_commands_preserve_world_save_rng_order_and_call_counts_after_rollback(self):
-        protocol, _ = config()
-        quiet, _ = control_run(protocol, False, False, lambda _: None)
-        observed, covered = control_run(protocol, True, False, lambda _: None)
-        rejected, failed = control_run(protocol, True, True, lambda _: None)
+        protocol, _ = legacy_binding()
+
+        def count(kind):
+            controlled_event('runner' if kind == 'runners' else kind, 'v3072-legacy-command')
+        quiet, _ = control_run(protocol, False, False, count)
+        observed, covered = control_run(protocol, True, False, count)
+        rejected, failed = control_run(protocol, True, True, count)
         self.assertEqual(quiet, observed)
         self.assertTrue(covered['counts']['remake.domestic.finish_faction_turn:entered'])
         self.assertTrue(failed['counts']['remake.strategic_ai.run:entered'])
@@ -173,8 +177,11 @@ class DomesticTransferEvidenceTests(unittest.TestCase):
         self.assertEqual(rejected['events'], '')
 
     def test_real_services_scope_parent_short_circuit_and_exception(self):
-        protocol, _ = config()
-        index, covered = control_services(protocol, lambda _: None)
+        protocol, mapping = legacy_binding()
+
+        def count(kind):
+            controlled_event('runner' if kind == 'runners' else kind, 'v3072-legacy-services')
+        index, covered = control_services(protocol, count)
         options = labeled(index, 'Planner.options')
         self.assertEqual([r['call']['params']['target']['id'] for r in options], ['nanjun', 'xiangyang'])
         self.assertEqual([r['call']['planner']['owner'] for r in options], ['shu', 'shu'])
@@ -191,9 +198,9 @@ class DomesticTransferEvidenceTests(unittest.TestCase):
         self.assertEqual(limited['returned']['value'], [None, 'already_dispatched'])
         blocker, = child_spans(index, limited, 'remake.transport_capacity.dispatch_blocker')
         self.assertEqual(edge_status(index, covered, blocker, 'remake.transport_capacity.active_count',
-                                     skipped_markers=(110,)), 'not_called')
+                                     skipped_markers=(mapping['remake.transport_capacity.dispatch_blocker']['markers']['110'],)), 'not_called')
         self.assertEqual(edge_status(index, covered, second, 'remake.logistics._auto_transfer_city',
-                                     skipped_markers=(1206,)), 'not_called')
+                                     skipped_markers=(mapping['remake.logistics.auto_dispatch_city']['markers']['1206'],)), 'not_called')
         self.assertEqual(edge_status(index, covered, second, 'remake.logistics._auto_transfer_city'), 'not_observed')
         self.assertEqual(edge_status(index, dict(covered, failure='write'), second,
                                      'remake.logistics._auto_transfer_city'), 'instrumentation_failed')
