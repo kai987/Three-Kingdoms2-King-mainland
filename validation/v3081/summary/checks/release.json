@@ -1,0 +1,303 @@
+{
+  "repository": "kai987/Three-Kingdoms2-King-mainland",
+  "pr": {
+    "headRefOid": "ed871a7a90ca2a076f9a7df07f88170c46ea0ff2",
+    "mergeCommit": {
+      "oid": "381f713dc558f96255aeb0604632e66ba539133f"
+    },
+    "mergedAt": "2026-12-01T20:38:01Z",
+    "number": 105,
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/105"
+  },
+  "workflows": {
+    "pr_ci": {
+      "conclusion": "success",
+      "createdAt": "2026-12-01T20:05:50Z",
+      "event": "pull_request",
+      "headSha": "ed871a7a90ca2a076f9a7df07f88170c46ea0ff2",
+      "status": "completed",
+      "updatedAt": "2026-12-01T20:37:24Z",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46733796822",
+      "workflowName": "Web campaign checks",
+      "jobs": [
+        {
+          "name": "verify / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / web-build",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / source-and-browser",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / resupply-ui",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / native-rules",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / docs-check",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / campaign-soak-replay (late, 3, both)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak-replay (middle, 2026, python)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak-replay (middle, 3, rust)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak-replay (middle, 3, python)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak-replay (early, 2026, both)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak-replay (early, 3, both)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak-replay (late, 2026, both)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (python, 1)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (rust, 2)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (rust, 1)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (python, 3)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (python, 2)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (python, 6)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (rust, 6)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (rust, 4)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (rust, 3)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (python, 5)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (python, 4)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-rules (rust, 5)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / scoped-tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / wasm-parity",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / browser-ui (touch-chromium, 2)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / browser-ui (desktop-chromium, 2)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / browser-ui (touch-chromium, 1)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / browser-ui (desktop-chromium, 3)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / browser-ui (desktop-chromium, 1)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / browser-ui (touch-chromium, 3)",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / campaign-soak",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / gate",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "main_ci": {
+      "conclusion": "success",
+      "createdAt": "2026-12-01T20:38:05Z",
+      "event": "push",
+      "headSha": "381f713dc558f96255aeb0604632e66ba539133f",
+      "status": "completed",
+      "updatedAt": "2026-12-01T20:47:04Z",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46739895716",
+      "workflowName": "Web campaign checks",
+      "jobs": [
+        {
+          "name": "verify / scope",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / web-build",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / native-rules",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / resupply-ui",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / docs-check",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / campaign-rules",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / source-and-browser",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / scoped-tests",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / campaign-soak",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / campaign-soak-replay",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / gate",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify / wasm-parity",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "verify / browser-ui",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    "pages": {
+      "conclusion": "success",
+      "createdAt": "2026-12-01T20:47:09Z",
+      "event": "workflow_run",
+      "headSha": "381f713dc558f96255aeb0604632e66ba539133f",
+      "status": "completed",
+      "updatedAt": "2026-12-01T20:50:46Z",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46741577391",
+      "workflowName": "Deploy playable Web campaign",
+      "jobs": [
+        {
+          "name": "prepare",
+          "conclusion": "success"
+        },
+        {
+          "name": "verify-manual",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "deploy",
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "public_verification": {
+    "default": {
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "title": "\u4e09\u570b\u00b7\u5927\u9678\u6230\u5f79",
+      "commit": "381f713dc558f96255aeb0604632e66ba539133f",
+      "content_sha256": "7b904508dabab1cfad4afebdbef92f78c443b8cdac14eca4dace69e59d84845a",
+      "scenario": "mainland184-02",
+      "turn_before": 1,
+      "turn_after": 2,
+      "wharf": 3043,
+      "ai_strategy": 212,
+      "double_dispatch": true,
+      "coordination": 30412,
+      "personnel_reservation": false,
+      "save_reload_checksum_equal": true,
+      "browser_errors": [],
+      "network_errors": []
+    },
+    "v308": {
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "title": "\u4e09\u570b\u00b7\u5927\u9678\u6230\u5f79",
+      "commit": "381f713dc558f96255aeb0604632e66ba539133f",
+      "content_sha256": "7b904508dabab1cfad4afebdbef92f78c443b8cdac14eca4dace69e59d84845a",
+      "scenario": "mainland184-02",
+      "turn_before": 1,
+      "turn_after": 2,
+      "wharf": 308,
+      "ai_strategy": 212,
+      "double_dispatch": true,
+      "coordination": 30412,
+      "personnel_reservation": false,
+      "save_reload_checksum_equal": true,
+      "browser_errors": [],
+      "network_errors": []
+    },
+    "package-proof": {
+      "build": "381f713dc558f96255aeb0604632e66ba539133f",
+      "engine": "381f713dc558f96255aeb0604632e66ba539133f",
+      "artifact": "7b904508dabab1cfad4afebdbef92f78c443b8cdac14eca4dace69e59d84845a",
+      "bundle_sha256": "05a03122cddd0591aa396bea03f8fa6b6da901f3758ef8500580168a61eb1f38",
+      "module": "source/remake/transport_infrastructure.py",
+      "module_matches_merge": true
+    }
+  }
+}

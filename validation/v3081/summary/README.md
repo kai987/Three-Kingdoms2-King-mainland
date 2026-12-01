@@ -45,3 +45,5 @@
 判据事前要求两个阶段分别至少有两个剧本真实启用河埠，并观察到供餐或重复调粮改善。这次结果适用于当前规则下的三年自然战局；手动派遣、受控缺口及更长战役仍属于不同场景。
 
 [各局结果](data/runs.csv) · [配对差异](data/paired.csv) · [分城与势力](data/city-factions.csv) · [追加订单核算](data/overlapping-orders.csv) · [河埠方向检查](data/wharf-decisions.csv) · [计量方法与复算](docs/method.md) · [模拟清单](checks/simulation-manifest.json) · [原账](../raw/) · [SHA-256](../SHA256SUMS)
+
+[公开版](https://kai987.github.io/Three-Kingdoms2-King-mainland/)已核对合并提交 `381f713dc558f96255aeb0604632e66ba539133f`。两次独立浏览器开局分别使用默认 3043 和手选 308，均实际推进一旬，下载并恢复了同校验值的存档。见 [PR、CI、部署和公开版实测记录](checks/release.json)。
