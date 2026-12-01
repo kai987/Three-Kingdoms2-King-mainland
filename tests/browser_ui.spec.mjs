@@ -662,6 +662,7 @@ test('new campaigns select the latest experiments and localize the observer tran
  await expect(page.locator('#winter-weather-option')).not.toBeChecked();
  await expect(page.locator('#infrastructure-option')).toHaveValue('3043');
  await expect(page.locator('#road-safety-option')).toHaveValue('full');
+ await page.locator('#infrastructure-option').selectOption('308');
  await page.locator('#begin-observation').click();
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
  await page.locator('#observer-toggle').click();
@@ -679,7 +680,7 @@ test('new campaigns select the latest experiments and localize the observer tran
   transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
   strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
   transport_capacity_rules_version:303,transport_capacity:{features:{concurrency:true,double_dispatch:true}},
-  transshipment_rules_version:304,transport_infrastructure_rules_version:3043,transport_coordination_rules_version:30412,
+  transshipment_rules_version:304,transport_infrastructure_rules_version:308,transport_coordination_rules_version:30412,
   route_safety_rules_version:3053,route_safety_mode:'full',army_ration_budget_rules_version:306,
   node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:212,
   ai_logistics_policy:{occupation:true,after_six:60,no_source:55}
@@ -4000,7 +4001,8 @@ test('wharf facilities default to current routing and dispatch a real river rela
  await page.locator('#setup-experiments > summary').click();
  const option=page.locator('#infrastructure-option');
  await expect(option).toHaveValue('3043');
- await expect(option.locator('option')).toHaveCount(3);
+ await expect(option.locator('option')).toHaveCount(4);
+ await expect(option.locator('option[value="308"]')).toContainText('V3.0.8');
  const doubleDispatch=page.locator('#transport-double-dispatch-option');
  await page.locator('#transport-capacity-option').uncheck();
  await expect(doubleDispatch).toBeDisabled();

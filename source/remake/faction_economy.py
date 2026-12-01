@@ -139,15 +139,18 @@ class Forecast:
     conditional_receipts: dict = field(default_factory=dict)
     convoy_receipts: list = field(default_factory=list)
     agricultural_risk: tuple[int, int] | None = None
+    wharf_receipts: dict = field(default_factory=dict)
 
 
-def balance(stock, timeline, deliveries=()):
+def balance(stock, timeline, deliveries=(), *, before_meals=None):
     """Deliveries arrive after the ration installment at the same turn."""
     extra = defaultdict(int)
     for eta, amount in deliveries:
         extra[eta] += amount
     gaps, balances, settled = [], [], []
     for ahead, (harvest, due, inbound) in enumerate(timeline, 1):
+        if before_meals:
+            stock = min(logistics.LIMIT, stock + before_meals.get(ahead, 0))
         available = min(logistics.LIMIT, stock + harvest)
         gaps.append((ahead, max(0, due - available)))
         remaining = max(0, available - due)
@@ -157,7 +160,7 @@ def balance(stock, timeline, deliveries=()):
     return gaps, balances, settled
 
 
-def _forecast(game, state, city, row, inbound, booked, turns, next_income):
+def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf_receipts=None):
     data = game.catalog.data
     reserve_troops = city.reserves
     rations = row['residents'] + row['garrison']
@@ -195,7 +198,7 @@ def _forecast(game, state, city, row, inbound, booked, turns, next_income):
         running += due - harvest
         daily_reserve = max(daily_reserve, running)
     stock = max(0, city.grain - booked)
-    gaps, balances, settled = balance(stock, timeline)
+    gaps, balances, settled = balance(stock, timeline, before_meals=wharf_receipts)
     zero = (0 if not city.grain and row['fixed'] else
             next((ahead for ahead, amount in gaps if amount), None))
     due_now = gaps[0][1] if gaps else 0
@@ -206,10 +209,12 @@ def _forecast(game, state, city, row, inbound, booked, turns, next_income):
     tail = max(0, tail - sum(amount for ago, amount in inbound.items() if ago > turns))
     forecast = Forecast(row['fixed'], zero, gaps, daily_reserve, tail, settled,
                         receipts, tuple(timeline), max(0, logistics.LIMIT - stock), due_now)
+    if wharf_receipts:
+        forecast.wharf_receipts = wharf_receipts
     if climate_losses:
         weaker = [(income-climate_losses.get(ahead, 0), due, inbound)
                   for ahead, (income, due, inbound) in enumerate(timeline, 1)]
-        adverse, _, _ = balance(stock, weaker)
+        adverse, _, _ = balance(stock, weaker, before_meals=wharf_receipts)
         additional = [(when, loss - normal) for (when, loss), (_, normal) in zip(adverse, gaps) if loss > normal]
         if additional and row['fixed']:
             deadline = additional[0][0]
@@ -353,6 +358,9 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             away.update(march['officers'])
     away.update(ident for ident in city_economy.absent_troops(game, state)
                 if state.officers[ident].faction_id == owner and state.officers[ident].alive)
+    from . import transport_infrastructure as wharf
+    wharf_inbound = (wharf.planned_receipts(game, state, owner, turns)
+                     if (granary or coordinated) and state.extension.get(wharf.FIELD) == wharf.COORDINATED_VERSION else {})
     staged, held_grain = defaultdict(int), defaultdict(int)
     for item in book.held.values():
         if item.plan_id.startswith('march:'):
@@ -377,14 +385,16 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                    safety_reserve=safety, reserved_grain=held, next_natural_reserves=natural)
         if staged:
             row['staging_grain'] = staged[key]
+        docks = wharf_inbound.get(key)
         if forecast_memo is None:
-            projected = _forecast(game, state, city, row, shipments[key], held, turns, next_income)
+            projected = _forecast(game, state, city, row, shipments[key], held, turns, next_income, docks)
         else:
             inputs = (city.grain, city.reserves, held, row['active'], row['residents'], row['garrison'],
-                      row['wage_grain'], minimum, safety, tuple(sorted(shipments[key].items())))
+                      row['wage_grain'], minimum, safety, tuple(sorted(shipments[key].items())),
+                      tuple(sorted(docks.items())) if docks else ())
             if cached is None or cached[1] != inputs:
                 cached = next_income, inputs, _forecast(game, state, city, row, shipments[key], held,
-                                                       turns, next_income)
+                                                       turns, next_income, docks)
                 forecast_memo[key] = cached
             projected = replace(cached[2])
         if granary or coordinated:
@@ -400,6 +410,8 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
         first = projected.zero_in
         timely = sum(amount for eta, amount in shipments[key].items()
                      if (first is None and eta <= turns) or first is not None and eta < first)
+        if docks:
+            timely += sum(amount for ahead, amount in docks.items() if ahead <= (first or turns))
         row.update(current_shortfall=projected.first_missing, zero_in=first, inbound=due[key],
                    timely_grain=timely, minimum_export_floor=reserve,
                    above_minimum=max(0, city.grain-held-minimum),
