@@ -30,7 +30,7 @@ def free_stock(state, city, plan):
     free = max(0, city.grain - plan.budgets[city.id]['reserved_grain'])
     if strategic_granary.enabled(state, 'coordination'):
         return min(free, strategic_granary.protection(state, city, book=plan.commitments)['free'])
-    return min(free, strategic_granary.available(state, city))
+    return min(free, strategic_granary.available(state, city), staging_supply.available(state, city))
 
 
 def compare(game, state, regional, choices, plan, now, books):
@@ -43,7 +43,10 @@ def compare(game, state, regional, choices, plan, now, books):
         return None
     local = next((row for row in choices if row.channel == 'local' and row.demand == demand
                   and row.source == city.id == row.target and row.load >= demand.remaining
-                  and row.arrival == now and row.escorts and row.gold <= city.gold - plan.budgets[city.id]['wage_gold']), None)
+                  and row.arrival == now and row.escorts), None)
+    gold_floor = plan.budgets[city.id]['wage_gold'] + plan.commitments.amount(city.id, 'gold')
+    if local and local.gold > city.gold - gold_floor:
+        return None
     if not local or books < local.command_books + command_books.cost('transfer'):
         return None
 
@@ -54,7 +57,8 @@ def compare(game, state, regional, choices, plan, now, books):
     if not now < last <= now + len(timeline) * 10 or (last - now) % 10:
         return None
     due = sum(bill for _, bill, _ in timeline[:(last-now)//10])
-    if not due or free_stock(state, city, plan) + local.load < due:
+    surplus = free_stock(state, city, plan) + local.load - due
+    if not due or surplus < 0:
         return None
     policy = logistics._pool(state)['cities'][source.id]['policy']
     if (not policy['enabled'] or plan.budgets[source.id]['threatened']
@@ -79,6 +83,20 @@ def compare(game, state, regional, choices, plan, now, books):
     bag = march_supply.estimate(state, crew, route, game=game, ordinary=True,
                                 stock=staging_supply.available(state, source))
     floor = max(policy['reserve_grain'], plan.budgets[source.id]['minimum_export_floor'])
+    if plan.budgets[source.id]['front']:
+        floor = max(floor, plan.budgets[source.id]['safety_reserve'])
     if free_stock(state, source, plan) - bag < floor:
         return None
+    # Preserve the other urgent action for which the allocator may have preferred
+    # a regional bid. An ordinary shipment spends warehouse stock and travel food.
+    busy = set(crew).union(local.escorts)
+    for peer in choices:
+        if peer.demand.key == demand.key or peer.demand.priority > 2 or not peer.original_effect:
+            continue
+        if (busy.intersection(peer.escorts)
+                or peer.command_books + local.command_books + command_books.cost('transfer') > books):
+            return None
+        if peer.source == city.id and (peer.channel != 'ordinary'
+                or peer.load + peer.rations > surplus or local.gold + peer.gold > city.gold - gold_floor):
+            return None
     return local, front, crew, mode
