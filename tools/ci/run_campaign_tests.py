@@ -6,11 +6,14 @@ only; every selected module is loaded by the standard unittest loader.
 --list-only reads filenames without importing campaign modules or running tests.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 from time import perf_counter
 import unittest
 
@@ -154,6 +157,54 @@ def load_suite(files, tests=TESTS, source=SOURCE, *, timings=None):
     return suite
 
 
+def run_worker(root, worker, args, directory):
+    report = directory / f'worker-{worker}.json'
+    log = directory / f'worker-{worker}.log'
+    command = [sys.executable, '-B', 'tools/ci/run_campaign_tests.py',
+               '--shard', str(args.shard), '--shards', str(args.shards),
+               '--worker', str(worker), '--timings', str(report)]
+    start = perf_counter()
+    with log.open('w') as stream:
+        result = subprocess.run(command, cwd=root, stdout=stream, stderr=subprocess.STDOUT)
+    return result.returncode, round((perf_counter() - start) * 1000), report, log
+
+
+def run_pair(args, summary, groups):
+    """Run both suites to completion and publish only their verified, disjoint timings."""
+    args.timings.unlink(missing_ok=True)
+    roots = (ROOT, args.peer_checkout.resolve())
+    if roots[0] == roots[1] or not (roots[1] / 'tools/ci/run_campaign_tests.py').is_file():
+        raise ValueError('A separate campaign checkout is required')
+    timings, workers = {}, []
+    passed = True
+    with TemporaryDirectory() as scratch, ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(run_worker, root, worker, args, Path(scratch))
+                   for worker, root in enumerate(roots, 1)]
+        for worker, (group, future) in enumerate(zip(groups, futures), 1):
+            code, elapsed, report, log = future.result()
+            print(f'::group::Campaign worker {worker}', flush=True)
+            with log.open() as stream:
+                for line in stream:
+                    print(line, end='')
+            print('::endgroup::', flush=True)
+            if not report.is_file():
+                raise ValueError(f'Campaign worker {worker} did not report timings (exit {code})')
+            row = json.loads(report.read_text())
+            expected = {p.relative_to(ROOT).as_posix() for p in group}
+            measured = row['module_ms']
+            if (row['worker'] != worker or row['files'] != sorted(expected)
+                    or any(row[k] != summary[k] for k in ('backend', 'shard', 'shards', 'registry_sha256'))
+                    or set(measured) != expected or any(type(ms) is not int or ms < 1 for ms in measured.values())):
+                raise ValueError(f'Campaign worker {worker} reported inconsistent coverage')
+            timings.update(measured)
+            workers.append(dict(worker=worker, elapsed_ms=elapsed, files=row['files']))
+            passed = passed and code == 0 and row['passed'] is True
+    args.timings.parent.mkdir(parents=True, exist_ok=True)
+    args.timings.write_text(json.dumps(dict(summary, passed=passed, workers=workers,
+                                            module_ms=timings), sort_keys=True) + '\n')
+    return 0 if passed else 1
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shard', required=True, type=int)
@@ -161,6 +212,9 @@ def main(argv=None):
     parser.add_argument('--list-only', action='store_true')
     parser.add_argument('--registry', type=Path, default=REGISTRY)
     parser.add_argument('--timings', type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--peer-checkout', type=Path, help='Run two workers in separate checkouts')
+    mode.add_argument('--worker', type=int, choices=(1, 2), help='Run one half of a full CI shard')
     args = parser.parse_args(argv)
     files = discover_files()
     backend = os.environ.get('MARCH_CORE_BACKEND', 'auto')
@@ -170,6 +224,12 @@ def main(argv=None):
         groups = partition_files(files, args.shards, durations=durations)
         select_shard([], args.shard, args.shards)
         selected = groups[args.shard - 1]
+        if args.peer_checkout or args.worker:
+            if durations is None or args.registry != REGISTRY:
+                raise ValueError('Campaign workers require a named backend and the checkout registry')
+            worker_groups = partition_modules(selected, 2, durations=durations)
+            if args.worker:
+                selected = worker_groups[args.worker - 1]
     except ValueError as error:
         parser.error(str(error))
     if not selected:
@@ -180,9 +240,15 @@ def main(argv=None):
                    files=[path.relative_to(ROOT).as_posix() for path in selected])
     if durations is not None:
         summary['estimated_ms'] = sum(durations.get(path, UNMEASURED_MS) for path in selected)
+    if args.worker:
+        summary['worker'] = args.worker
     print(json.dumps(summary, ensure_ascii=False, sort_keys=True), flush=True)
     if args.list_only:
         return 0
+    if args.peer_checkout:
+        if not args.timings:
+            parser.error('--peer-checkout requires --timings')
+        return run_pair(args, summary, worker_groups)
     timings = {} if args.timings else None
     suite = load_suite(selected, timings=timings)
     print(f'Campaign shard {args.shard}/{args.shards}: '

@@ -215,7 +215,13 @@ jobs:
       - name: Campaign behavior with ${{ matrix.backend }} marching, shard ${{ matrix.shard }}/6
         env:
           TEST_SHARD: ${{ matrix.shard }}
-        run: python -B tools/ci/run_campaign_tests.py --shard "$TEST_SHARD" --shards 6 --timings build/ci/campaign-timings.json
+        run: |
+          peer="$RUNNER_TEMP/campaign-peer"
+          git worktree add --quiet --detach "$peer" "$GITHUB_SHA"
+          mkdir -p "$peer/build"
+          tar -xf build/native-reference.tar -C "$peer/build"
+          cp -R tools/web-runtime/node_modules "$peer/tools/web-runtime/"
+          python -B tools/ci/run_campaign_tests.py --shard "$TEST_SHARD" --shards 6 --peer-checkout "$peer" --timings build/ci/campaign-timings.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
