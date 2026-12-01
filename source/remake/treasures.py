@@ -399,15 +399,16 @@ def auto_turn(game, state, owner, *, food_priority=()):
     if not policy['enabled']:
         return []
     budget, results = policy['gold_budget'], []
+    away = game._march_ids(state) | _battle_ids(state)
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
         for key, city in sorted(state.cities.items()):
             if city.owner != owner or not command_books.can_spend(state, owner):
                 continue
-            actor = _governor(game, state, city, pool['cities'][key])
-            if not _present(game, state, city, actor, unused=True):
+            actor = _governor(game, state, city, pool['cities'][key], away=away)
+            if not _present(game, state, city, actor, unused=True, away=away):
                 continue
-            targets = [i for i in city.roster.officer_ids if _present(game, state, city, i)
+            targets = [i for i in city.roster.officer_ids if _present(game, state, city, i, away=away)
                 and i not in state.extension['leaders'].values()
                 and state.officers[i].loyalty < policy['target_loyalty']]
             if not targets:
@@ -450,13 +451,14 @@ def ai_idle_turn(game, state, owner, *, food_priority=()):
     if owner not in pool['factions'] or not _ready(state, owner):
         return []
     policy, results = pool['factions'][owner], []
+    away = game._march_ids(state) | _battle_ids(state)
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
         for key, city in sorted(state.cities.items()):
             if city.owner != owner or not command_books.can_spend(state, owner):
                 continue
             actors = [ident for ident in city.roster.officer_ids
-                      if _present(game, state, city, ident, unused=True)]
+                      if _present(game, state, city, ident, unused=True, away=away)]
             if not actors:
                 continue
             actor = min(actors, key=lambda ident: (-state.officers[ident].profile.intellect,

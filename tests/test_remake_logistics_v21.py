@@ -41,6 +41,38 @@ class LogisticsV21Tests(TestCase):
         pool['cities']['xiangyang']['policy']['reserve_officers'] = 0
         return game
 
+    def test_ai_neighbors_share_direction_checks_until_the_route_set_changes(self):
+        from remake import route_hazards
+        game = self.start()
+        state = game.state
+        expected = {city: game._neighbors(city, state) for city in state.cities}
+        game._ai_routes = game.catalog.data, {}
+        with patch.object(route_hazards, '_python_route_allowed', wraps=route_hazards._python_route_allowed) as allowed:
+            self.assertEqual({city: game._neighbors(city, state) for city in state.cities}, expected)
+            first = allowed.call_count
+            self.assertEqual(first, 2 * len(game._known_routes(state)))
+            for city in state.cities:
+                game._neighbors(city, state)
+            self.assertEqual(allowed.call_count, first)
+            state.month = state.month % 12 + 1
+            game._neighbors(next(iter(state.cities)), state)
+            self.assertEqual(allowed.call_count, first + 2 * len(game._known_routes(state)))
+
+    def test_load_search_preserves_the_first_qualifying_load_and_capped_net(self):
+        from remake.logistics_rules import minimum_shipment
+        for f in (lambda n: n, lambda n: n * 7 // 13, lambda n: n // 50,
+                  lambda n: min(n, 19), lambda n: 0):
+            for room in (0, 1, 19, 99):
+                for need in range(105):
+                    expected = next((n for n in range(room + 1) if f(n) >= need), room)
+                    self.assertEqual(minimum_shipment(need, room, f), (expected, f(expected)))
+        calls = []
+        def route(amount):
+            calls.append(amount)
+            return amount * 963 // 1000
+        self.assertEqual(minimum_shipment(9100, 100_000, route), (9450, 9100))
+        self.assertLessEqual(len(calls), 4)
+
     def test_granary_supplies_a_city_using_one_physical_convoy(self):
         game = self.start()
         state = game.state

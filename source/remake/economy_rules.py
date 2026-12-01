@@ -1,4 +1,5 @@
 """Versioned agricultural and market parameters and deterministic production arithmetic."""
+from functools import lru_cache
 from typing import NamedTuple
 
 FIELD = 'economy_rules_version'
@@ -67,6 +68,7 @@ def land_stage(land):
                 if land < end or end == LAND_SEGMENTS[-1][1])
 
 
+@lru_cache(maxsize=4096)
 def adjusted_grain(base, population, town, land, opening_land, tax, opening_tax):
     """Floor the combined multiplier exactly, including integral edge cases.
 

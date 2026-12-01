@@ -4,9 +4,11 @@ import {chromium} from 'playwright';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 
-const [url, turnsArg, ...files] = process.argv.slice(2);
+const detailed = process.argv[2] === '--decisions';
+const decisionNames = ['aiDiplomacy', 'aiOffense', 'aiReinforce', 'aiTransport', 'aiEconomy', 'aiPersonnel', 'aiDomestic', 'aiSettlement', 'aiOther'];
+const [url, turnsArg, ...files] = process.argv.slice(detailed ? 3 : 2);
 if (!url || !['127.0.0.1', 'localhost'].includes(new URL(url).hostname) || !files.length)
-  throw Error('Usage: node tools/browser-tests/profile-observer.mjs LOCAL_URL TURNS OBSERVER_SAVE ...');
+  throw Error('Usage: node tools/browser-tests/profile-observer.mjs [--decisions] LOCAL_URL TURNS OBSERVER_SAVE ...');
 const turns = Number(turnsArg);
 if (!Number.isSafeInteger(turns) || turns < 1) throw Error('A positive turn count is required');
 
@@ -40,13 +42,15 @@ _measure(ai_core, 'routes', 'routes')
 _measure(campaign.Campaign, '_travel_path', 'routes')
 _measure(campaign.Campaign, 'view', 'view')
 _measure(CampaignSession, '_decorate_view', 'view')
-`;
+` + (detailed ? await readFile(new URL('./decision-hooks.py', import.meta.url), 'utf8') + '\ninstall_decision_hooks(_totals)' : '');
 const browser = await chromium.launch({channel:'chromium'});
 try {
  for (const file of files) {
   const bytes = await readFile(file);
   const receipts = [];
+  const viewHashes = [];
   let samples;
+  const controlTimes=[];
   // An independent uninstrumented replay checks every committed save digest.
   for (const measured of [true, false]) {
    const context = await browser.newContext();
@@ -99,20 +103,29 @@ try {
      return {turn,year,month,day,total:performance.now()-start,...window.turnTimings};
     });
     if(measured)Object.assign(row,await worker.evaluate(()=>self.takeTurnTimings()));
-    const hash=await page.evaluate(async()=>(await request('/api/save')).checksum);
-    if(!hash || (!measured && receipts[index]!==hash))throw Error('Replay mismatch at '+row.turn);
-    if(measured){receipts.push(hash);samples.push(row);}
+    const {hash,viewHash}=await page.evaluate(async detailed=>{
+     const hash=(await request('/api/save')).checksum;
+     if(!detailed)return {hash};
+     const sorted=JSON.stringify(view,(_,value)=>value && typeof value==='object' && !Array.isArray(value)
+       ? Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]])) : value);
+     const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sorted));
+     return {hash,viewHash:Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')};
+    },detailed);
+    if(!hash || (!measured && (receipts[index]!==hash || (detailed && viewHashes[index]!==viewHash))))
+     throw Error('Replay mismatch at '+row.turn);
+    if(measured){receipts.push(hash);viewHashes.push(viewHash);samples.push(row);}
+    else controlTimes.push(row.total);
     // Exclude the QA save/read from the next turn.
     if(measured)await worker.evaluate(()=>self.takeTurnTimings());
    }
    await context.close();
   }
   const summary={};
-  for(const key of ['total','commandRequest','strategicAI','routes','copy','validation','view','render','map','autosave']){
-   const values=samples.map(row=>row[key]).filter(Number.isFinite).sort((a,b)=>a-b);
+  for(const key of ['total','commandRequest','strategicAI','routes','copy','validation','view','render','map','autosave',...(detailed ? decisionNames : [])]){
+   const values=samples.map(row=>row[key] ?? (decisionNames.includes(key) ? 0 : undefined)).filter(Number.isFinite).sort((a,b)=>a-b);
    if(values.length)summary[key]={count:values.length,p50:values[Math.ceil(.50*values.length)-1],p95:values[Math.ceil(.95*values.length)-1]};
   }
   console.log(JSON.stringify({browser:browser.version(),save_sha256:createHash('sha256').update(bytes).digest('hex'),
-    parity_turns:receipts.length,summary,samples},null,0));
+    parity_turns:receipts.length,summary,samples,...(detailed ? {control_ms:controlTimes,save_checksums:receipts,view_checksums:viewHashes} : {})},null,0));
  }
 } finally {await browser.close();}

@@ -266,7 +266,7 @@ class Pass:
         else:
             network, strategic = None, {}
         regional = ((self.regional or regional_market.Planner(game, state, owner, decision=plan, automatic=True,
-                                             include_routes=True, coordinated=True))
+                                             include_routes=True, coordinated=True, reuse_sources=self.features.get('incremental', False)))
                     if regional_market.pricing.stage(state) >= regional_market.pricing.PROCUREMENT
                     and command_books.can_spend(state, owner, BUY + BOOK) else None)
         if regional is not None:

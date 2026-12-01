@@ -87,6 +87,14 @@ node tools/browser-tests/profile-observer.mjs http://127.0.0.1:18917/Three-Kingd
 
 `commandRequest` 包含 Worker 往返、戰略 AI、候選狀態複製、校驗和視圖產生。`routes` 是批量選路與單路徑查詢耗時，可能包含在 AI 內。`map` 包含在 `render` 內。這些計時有重疊，請分別比較。跨年自動存檔的分位數只計入實際執行次數。效能改動應使用相同存檔、機器及瀏覽器配對複驗。
 
+加上 `--decisions` 可量測外交、出征、增援、糧食預算、運輸、內政、人事與結算。子決策時間自外層扣除，同一旬內重複執行的決策計入同一項。輸出另含未掛計時器的每旬總耗時、存檔及完整視圖校驗值。
+
+```sh
+node tools/browser-tests/profile-observer.mjs --decisions http://127.0.0.1:18917/Three-Kingdoms2-King-mainland/ 21 "/path/to/observer-save.json" > decisions.jsonl
+```
+
+比較版本時，兩版應載入 SHA-256 相同的輸入，逐旬核對 `save_checksums`、`view_checksums`，再比較 `control_ms` 與各項決策耗時。[官渡與黃巾觀戰實測](observer-strategic-ai-performance.md)
+
 ## 真實瀏覽器操作
 
 [瀏覽器驗收](../tests/browser_ui.spec.mjs)使用固定Playwright `1.64.1`與其對應的Chromium，在實際頁面載入同一份`build/web/`、Worker、Pyodide與戰役核心。桌面為1280×800，觸控模擬為390×844；本機預設循序執行，CI則拆成兩個獨立工作，在相同發布包上並行驗收。觸控Chromium模擬不等同於已驗收實體手機或Safari。
