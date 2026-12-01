@@ -2,6 +2,8 @@
 from collections import Counter
 from contextlib import ExitStack, nullcontext
 from hashlib import sha256
+from importlib import import_module
+from inspect import getsourcelines
 from io import StringIO
 from pathlib import Path
 import sys
@@ -22,6 +24,34 @@ from v3072_trace import Trace
 
 FIXTURE_SCOPE = dict(owner='shu', source='xiangyang', target='nanjun', purchase_target='nanjun', officers=[])
 TESTS = TOOL_ROOT / 'tests'
+
+
+def live_fixture_protocol():
+    """Bind the synthetic regression to the checked-out engine, never to a historical run."""
+    frozen, _ = config()
+    markers = {
+        'remake.logistics.auto_dispatch_city': "if reason=='no_surplus':",
+        'remake.transport_capacity.dispatch_blocker': "return 'already_dispatched'",
+    }
+    observers, branch_lines = [], {}
+    for spec in frozen['observers']:
+        function = import_module(spec['module'])
+        for part in spec['qualname'].split('.'):
+            function = getattr(function, part)
+        code = function.__code__
+        lines, start = getsourcelines(function)
+        name = f"{spec['module']}.{spec['qualname']}"
+        source = Path(code.co_filename)
+        if source.resolve() != (TOOL_ROOT / spec['file']).resolve():
+            raise AssertionError(f'Unexpected fixture source for {name}: {source}')
+        rows = {}
+        if name in markers:
+            line, = (number for number, row in enumerate(lines, start) if row.strip() == markers[name])
+            branch_lines[name] = line
+            rows[str(line)] = dict(statement=markers[name], locals=[])
+        observers.append(dict(spec, sha256=sha256(source.read_bytes()).hexdigest(),
+                              first=code.co_firstlineno, markers=rows))
+    return dict(observers=observers), branch_lines
 
 
 def fixture():
@@ -162,7 +192,7 @@ def control_services(protocol, count):
 
 class DomesticTransferEvidenceTests(unittest.TestCase):
     def test_live_commands_preserve_world_save_rng_order_and_call_counts_after_rollback(self):
-        protocol, _ = config()
+        protocol, _ = live_fixture_protocol()
         quiet, _ = control_run(protocol, False, False, lambda _: None)
         observed, covered = control_run(protocol, True, False, lambda _: None)
         rejected, failed = control_run(protocol, True, True, lambda _: None)
@@ -173,7 +203,7 @@ class DomesticTransferEvidenceTests(unittest.TestCase):
         self.assertEqual(rejected['events'], '')
 
     def test_real_services_scope_parent_short_circuit_and_exception(self):
-        protocol, _ = config()
+        protocol, branch_lines = live_fixture_protocol()
         index, covered = control_services(protocol, lambda _: None)
         options = labeled(index, 'Planner.options')
         self.assertEqual([r['call']['params']['target']['id'] for r in options], ['nanjun', 'xiangyang'])
@@ -187,13 +217,14 @@ class DomesticTransferEvidenceTests(unittest.TestCase):
         self.assertEqual(queue['returned']['outcome'], 'normal')
         self.assertIsNone(queue['returned']['value'])
         self.assertEqual(labeled(index, 'TravelCampaign._queue_march')[-1]['returned']['outcome'], 'exception')
+        self.assertFalse(second['returned']['value'])
         limited, = child_spans(index, second, 'remake.logistics.preview')
         self.assertEqual(limited['returned']['value'], [None, 'already_dispatched'])
         blocker, = child_spans(index, limited, 'remake.transport_capacity.dispatch_blocker')
         self.assertEqual(edge_status(index, covered, blocker, 'remake.transport_capacity.active_count',
-                                     skipped_markers=(110,)), 'not_called')
+                                     skipped_markers=(branch_lines['remake.transport_capacity.dispatch_blocker'],)), 'not_called')
         self.assertEqual(edge_status(index, covered, second, 'remake.logistics._auto_transfer_city',
-                                     skipped_markers=(1206,)), 'not_called')
+                                     skipped_markers=(branch_lines['remake.logistics.auto_dispatch_city'],)), 'not_called')
         self.assertEqual(edge_status(index, covered, second, 'remake.logistics._auto_transfer_city'), 'not_observed')
         self.assertEqual(edge_status(index, dict(covered, failure='write'), second,
                                      'remake.logistics._auto_transfer_city'), 'instrumentation_failed')
