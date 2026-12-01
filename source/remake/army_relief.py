@@ -352,17 +352,7 @@ def net_cargo(game, quote, grain, *, progress=0, remainder=0, risks=None, parts=
 def shipment(game,route,need,room,parts,risks,*,state=None):
     def after(amount):
         return net_cargo(game,route,amount,parts=parts,risks=risks,state=state)
-    high=room
-    if after(high)<need:
-        return high,after(high)
-    low=need
-    while low<high:
-        middle=(low+high)//2
-        if after(middle)>=need:
-            high=middle
-        else:
-            low=middle+1
-    return low,after(low)
+    return rules.minimum_shipment(need, room, after)
 
 
 def escort_band(troops):

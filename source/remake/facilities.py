@@ -773,6 +773,8 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     if not policy['enabled']:
         return []
     routine_development = policy['auto_develop'] and not _ai_uses_population_cap(game, state, owner)
+    # Facility services can change funds, health and equipment, but never move people.
+    absent = game._march_ids(state) | _battle_ids(state)
     budget, results = policy['gold_budget'], []
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
@@ -780,7 +782,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
             if city.owner != owner or key in food_priority or not command_books.can_spend(state, owner):
                 continue
             actors = [i for i in city.roster.officer_ids
-                if _resident(game, state, city, i, working=True, unused=True, healthy=True)]
+                if _resident(game, state, city, i, working=True, unused=True, healthy=True, absent=absent)]
             if not actors:
                 continue
             actor = min(actors, key=lambda i: (-state.officers[i].profile.intellect,
@@ -800,7 +802,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                     and prevention['gold_max'] <= available
                     and (prevention['gain_max'] > 0 or row['damage'])):
                 choice = (prevent, dict(city=key, actor=actor))
-            patients = [i for i in city.roster.officer_ids if _resident(game, state, city, i)
+            patients = [i for i in city.roster.officer_ids if _resident(game, state, city, i, absent=absent)
                 and state.officers[i].health < min(policy['heal_below'], state.officers[i].profile.health_max)]
             if choice is None and command_books.can_spend(state, owner, 'treat_officer') and policy['auto_treat'] and patients and _rule(game, 'medical_gold') <= available:
                 patient = min(patients, key=lambda i: (state.officers[i].health, ref_sort_key(i)))
@@ -813,7 +815,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                 if batches:
                     choice = (trade, dict(city=key, actor=actor, direction='sell', batches=batches))
             if choice is None and policy['auto_equip'] and row['town'] >= 2:
-                people = sorted((i for i in city.roster.officer_ids if _resident(game,state,city,i)),
+                people = sorted((i for i in city.roster.officer_ids if _resident(game,state,city,i,absent=absent)),
                     key=lambda i: (-state.officers[i].profile.martial_strength, ref_sort_key(i)))
                 for target in people:
                     for slot in ('weapon','armor'):
@@ -870,12 +872,13 @@ def view(game, state):
     if state is None:
         return result
     pool = _pool(state)
+    absent = game._march_ids(state) | _battle_ids(state)
     result['rules'].update(deepcopy(game.catalog.data.get('facility_rules',{})))
     result['factions'] = {owner: dict(policy=deepcopy(policy)) for owner,policy in pool['factions'].items()}
     for key, city in state.cities.items():
         row = pool['cities'][key]
-        residents = sorted((i for i in city.roster.officer_ids if _resident(game,state,city,i)),key=ref_sort_key)
-        actors = [i for i in residents if _resident(game,state,city,i,working=True,unused=True,healthy=True)]
+        residents = sorted((i for i in city.roster.officer_ids if _resident(game,state,city,i,absent=absent)),key=ref_sort_key)
+        actors = [i for i in residents if _resident(game,state,city,i,working=True,unused=True,healthy=True,absent=absent)]
         ready = _ready(state,city.owner) and command_books.can_spend(state,city.owner) and bool(actors)
         patients = [dict(id=i,before=state.officers[i].health,
             heal_min=_rule(game,'medical_heal_min'),heal_max=_rule(game,'medical_heal_max'),

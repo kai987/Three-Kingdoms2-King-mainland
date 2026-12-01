@@ -183,10 +183,9 @@ def synchronize(game, state):
             # earned income cannot be paid to a conquering faction.
             row.update(owner=city.owner, last_income_month=_month(state), last_work_turn=0, last_auto_turn=0)
             _reset_income(row, _month(state))
-    travelling = {str(i) for i in away}
+    travelling = {str(i) for i in away if i in state.officers and state.officers[i].alive}
     for ident in list(pool['unit_morale']):
-        ref = next((key for key in state.officers if str(key) == ident), None)
-        if ref is None or not state.officers[ref].alive or ident not in travelling:
+        if ident not in travelling:
             pool['unit_morale'].pop(ident)
             pool.get('march_spirit', {}).pop(ident, None)
     cutoff = max(0, state.turn - 12)
@@ -562,7 +561,16 @@ def _target_key(state, policy, choice, city_id):
             _ref_key(choice['id']), choice['method'], city_id)
 
 
-def personnel_targets(game, state, city_id):
+def _personnel_officials(game, state, owner, post):
+    officials = {post['civil'], post['policy']['envoy']}
+    working = {i for i in officials if _working(state, owner, i)}
+    if working:
+        working.intersection_update(_owned_ids(state, owner))
+        working.difference_update(_away_officers(game, state))
+    return working
+
+
+def personnel_targets(game, state, city_id, *, officials=None):
     from .historical_campaigns import allied
 
     city = state.cities[city_id]
@@ -570,20 +578,22 @@ def personnel_targets(game, state, city_id):
     if not row or not command_books.can_spend(state, city.owner) or game._city_occupancy(state, city) >= game.catalog.rules.city_officer_capacity:
         return []
     policy = row['policy']
-    if row['civil'] is None or not _present(game, state, city, row['civil']):
+    if officials is None:
+        officials = _personnel_officials(game, state, city.owner, row)
+    if row['civil'] not in officials:
         return []
     choices = []
     attempts = _pool(state)['attempts'].get(city.owner, {})
     for method, enabled, candidates, actor_id, fee in (
-            ('recruit_officer', policy['auto_recruit'], game._free_candidates(state, city), row['civil'], game.catalog.data['rules']['recruit_officer_gold']),
-            ('persuade_officer', policy['auto_persuade'], game._persuadable(state, city),
+            ('recruit_officer', policy['auto_recruit'], game._free_candidates, row['civil'], game.catalog.data['rules']['recruit_officer_gold']),
+            ('persuade_officer', policy['auto_persuade'], game._persuadable,
              row['civil'] if policy['envoy'] is None else policy['envoy'], game.catalog.data['rules']['persuade_officer_gold'])):
         if not enabled or not command_books.can_spend(state, city.owner, method) or fee > policy['budget'] or city.gold - fee < policy['gold_floor']:
             continue
-        if not _present(game, state, city, actor_id, unused=True):
+        if actor_id not in officials:
             continue
         actor = state.officers[actor_id]
-        for ident in candidates:
+        for ident in candidates(state, city):
             if ident in policy['excluded_targets']:
                 continue
             if (method == 'persuade_officer' and city.owner != state.player
@@ -599,11 +609,17 @@ def personnel_targets(game, state, city_id):
 
 
 def faction_personnel_targets(game, state, owner, city_ids=None):
-    policy = appointments(state, owner).get('policy', DEFAULT_POLICY)
+    post = appointments(state, owner)
+    if not post or not command_books.can_spend(state, owner):
+        return []
+    policy = post['policy']
+    officials = _personnel_officials(game, state, owner, post)
+    if post['civil'] not in officials:
+        return []
     allowed = set(city_ids) if city_ids is not None else None
     choices = [dict(choice, city=key) for key, city in state.cities.items()
                if city.owner == owner and (allowed is None or key in allowed)
-               for choice in personnel_targets(game, state, key)]
+               for choice in personnel_targets(game, state, key, officials=officials)]
     if choices and owner != state.player:
         # A captive returned this turn should have time to rejoin their faction.
         returned = {event['person_ids'][-1] for event in state.extension['events']['items']

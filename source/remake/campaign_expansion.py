@@ -162,8 +162,22 @@ class ExpandedCampaign:
         from .route_hazards import _python_route_allowed
         # Neighbor scans only need the directional predicate. Keep this cheap
         # check on the host instead of serializing the same rules for each edge.
-        neighbors=set()
-        routes=self._known_routes(state)
+        routes = self._known_routes(state)
+        phase = getattr(self, '_ai_routes', None)
+        if state is not None and phase is not None and phase[0] is self.catalog.data:
+            # _known_routes retains each dated, discovered and ice-filtered list for
+            # this AI phase. Ownership is checked live by callers, not by this index.
+            key = ('neighbors', id(routes))
+            if key not in phase[1]:
+                adjacent = {}
+                for route in routes:
+                    a, b = route['from'], route['to']
+                    for source, target in ((a, b), (b, a)):
+                        if _python_route_allowed(self.catalog.data, route, source, target):
+                            adjacent.setdefault(source, set()).add(target)
+                phase[1][key] = {node: tuple(sorted(ends)) for node, ends in adjacent.items()}
+            return list(phase[1][key].get(city, ()))
+        neighbors = set()
         for route in routes:
             if city not in (route['from'],route['to']):continue
             target=route['to'] if city==route['from'] else route['from']
@@ -180,9 +194,9 @@ class ExpandedCampaign:
     def _free_candidates(self, state, city):
         near = {city.id} | {k for k in self._neighbors(city.id,state) if k in state.cities and state.cities[k].owner in {city.owner, 'neutral'}}
         return [i for i, o in state.officers.items() if o.alive and o.faction_id is None
+                and state.extension['free_locations'].get(str(i)) in near
                 and self._runtime_year_state(state, self.person_definition(state, i))
-                in {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW}
-                and state.extension['free_locations'].get(str(i)) in near]
+                in {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW}]
 
     def _recruit_officer(self, state, payload):
         city = self._owned_city(state, payload.get('city'), action=True)
@@ -234,13 +248,16 @@ class ExpandedCampaign:
         actor_name = self.person_name(state, actor.runtime_id)
         self._note(state,f'{actor_name}寻访{self.person_name(state, ident)}，招募{"成功" if success else "未获应允"}，花费{fee}金。')
 
-    def _persuadable(self,state,city):
-        neighbors=set(self._neighbors(city.id,state)) & set(state.cities)
-        return [ident for key in sorted(neighbors) for ident in state.cities[key].roster.officer_ids
-                if state.cities[key].owner not in {city.owner,'neutral'}
-                and state.officers[ident].alive and state.officers[ident].loyalty<100
-                and ident not in self._march_ids(state)
-                and ident not in state.extension['leaders'].values()]
+    def _persuadable(self, state, city):
+        enemies = [state.cities[key] for key in sorted(set(self._neighbors(city.id, state)))
+                   if key in state.cities and state.cities[key].owner not in (city.owner, 'neutral')]
+        if not enemies:
+            return []
+        marching = self._march_ids(state)
+        rulers = set(state.extension['leaders'].values())
+        return [ident for enemy in enemies for ident in enemy.roster.officer_ids
+                if state.officers[ident].alive and state.officers[ident].loyalty < 100
+                and ident not in marching and ident not in rulers]
 
     def _persuade_officer(self,state,payload):
         city=self._owned_city(state,payload.get('city'),action=True)

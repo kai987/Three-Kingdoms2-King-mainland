@@ -113,7 +113,7 @@ class Planner:
     """One demand pass. Path books are scoped to the unchanged route state."""
 
     def __init__(self, game, state, owner, *, decision=None, automatic=False, include_routes=False,
-                 coordinated=False):
+                 coordinated=False, reuse_sources=False):
         self.game, self.state, self.owner = game,state,owner
         self.decision, self.automatic = decision,automatic
         self.holdings=[c for c in state.cities.values() if c.owner==owner]
@@ -125,6 +125,7 @@ class Planner:
         self.work=Counter()
         self.route_details = {} if include_routes else None
         self.coordinated = coordinated
+        self._source_offers = {} if reuse_sources else None
 
     def _route_book(self, target, candidates):
         groups=defaultdict(list)
@@ -146,6 +147,31 @@ class Planner:
                 self.work['cache_hits']+=1
         return {k: self.routes[k if self.coordinated else (target.id, k)][0] for k in groups}
 
+    def _source_offer(self, city, purpose, protect_stock, recovery_reserve):
+        game, state, owner = self.game, self.state, self.owner
+        forecast=self.decision.cities.get(city.id) if self.decision is not None else None
+        if self.automatic and forecast is not None and forecast.zero_in is not None:
+            return None, 'source_demand'
+        prices=market_pricing.snapshot(game,state,city.id)
+        data=grain_market.row(state,city.id)
+        floor=data['monthly_supply'] if self.automatic and (purpose=='trade' or protect_stock) else 0
+        cap=facilities._rule(game,'trade_max_batches') * facilities._rule(game,'trade_batch_grain')
+        gold_floor = self.decision.budgets[city.id]['wage_gold'] if self.coordinated else 0
+        available_gold = max(0, city.gold - gold_floor)
+        amount=min(data['stock']-floor,available_gold*BASE//prices['buy'],logistics.LIMIT-city.grain,cap)
+        if self.automatic and purpose=='trade':
+            amount=min(amount,quota_left(state,city.id,'buy'))
+        if amount<=0:
+            return None, ('source_stock' if data['stock'] <= floor else
+                          'source_gold' if available_gold * BASE < prices['buy'] else 'source_capacity')
+        entity,reason=_entity(game,state,owner,city,self.active,self.absent,self.decision,self.posts,
+                              automatic=self.automatic,coordinated=self.coordinated,
+                              recovery_reserve=recovery_reserve)
+        if reason:
+            return None, reason
+        _,policy,escort,ration_stock=entity
+        return (city, policy, escort, ration_stock, amount, prices), None
+
     def options(self, target, requested, *, source=None, purpose='procurement', deadline=None,
                 coordination_safety=None, recovery_reserve=False):
         game,state,owner=self.game,self.state,self.owner
@@ -154,37 +180,24 @@ class Planner:
                 or target.owner!=owner or not command_books.can_spend(state,owner,2)):
             return [], {'city_or_orders':1}
         candidates=[]
+        protect_stock = deadline is None or deadline > 30
         for city in self.holdings:
-            if city.id==target.id or source is not None and city.id!=source:
+            if city.id == target.id or source is not None and city.id != source:
                 continue
-            prices=market_pricing.snapshot(game,state,city.id)
-            data=grain_market.row(state,city.id)
-            forecast=self.decision.cities.get(city.id) if self.decision is not None else None
-            if self.automatic and forecast is not None and forecast.zero_in is not None:
-                failures['source_demand']+=1
-                continue
-            floor=data['monthly_supply'] if self.automatic and (purpose=='trade' or deadline is None or deadline>30) else 0
-            cap=facilities._rule(game,'trade_max_batches') * facilities._rule(game,'trade_batch_grain')
-            gold_floor = self.decision.budgets[city.id]['wage_gold'] if self.coordinated else 0
-            available_gold = max(0, city.gold - gold_floor)
-            amount=min(data['stock']-floor,available_gold*BASE//prices['buy'],logistics.LIMIT-city.grain,cap)
-            if self.automatic and purpose=='trade':
-                amount=min(amount,quota_left(state,city.id,'buy'))
-            if amount<=0:
-                failures['source_stock' if data['stock']<=floor else
-                         'source_gold' if available_gold*BASE<prices['buy'] else 'source_capacity']+=1
-                continue
-            entity,reason=_entity(game,state,owner,city,self.active,self.absent,self.decision,self.posts,
-                                  automatic=self.automatic,coordinated=self.coordinated,
-                                  recovery_reserve=recovery_reserve)
+            if self._source_offers is None:
+                offer, reason = self._source_offer(city, purpose, protect_stock, recovery_reserve)
+            else:
+                # The scheduler discards this planner after any order changes resources.
+                key = (city.id, purpose, protect_stock, recovery_reserve)
+                if key not in self._source_offers:
+                    self._source_offers[key] = self._source_offer(city, purpose, protect_stock, recovery_reserve)
+                offer, reason = self._source_offers[key]
             if reason:
-                failures[reason]+=1
-                continue
-            _,policy,escort,ration_stock=entity
-            if policy['target_city'] not in (None,target.id):
-                failures['source_policy']+=1
-                continue
-            candidates.append((city,policy,escort,ration_stock,amount,prices))
+                failures[reason] += 1
+            elif offer[1]['target_city'] not in (None, target.id):
+                failures['source_policy'] += 1
+            else:
+                candidates.append(offer)
         self.work['candidate_sources']+=len(candidates)
         if not candidates:
             return [],dict(failures)

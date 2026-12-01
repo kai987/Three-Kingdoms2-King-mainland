@@ -250,6 +250,18 @@ class DomesticTests(unittest.TestCase):
         self.assertNotIn(chosen['id'], [r['id'] for r in domestic.personnel_targets(game, game.state, 'xiangyang')])
         game.validate(game.state)
 
+    def test_personnel_pass_skips_disabled_searches_and_refreshes_staff_after_departure(self):
+        game = self.game()
+        civil, _ = self.appoint(game, dict(auto_recruit=True, auto_persuade=False))
+        state = game.state
+        with (patch.object(game, '_persuadable', side_effect=AssertionError('persuasion is disabled')),
+              patch.object(domestic, '_away_officers', wraps=domestic._away_officers) as away):
+            self.assertTrue(domestic.faction_personnel_targets(game, state, 'shu'))
+            self.assertEqual(away.call_count, 1)
+            state.extension['travel']['marches'].append({'officers': [civil]})
+            self.assertEqual(domestic.faction_personnel_targets(game, state, 'shu'), [])
+            self.assertEqual(away.call_count, 2)
+
     def test_manual_order_leaves_only_the_remaining_shared_budget_for_automatic_work(self):
         game = self.game()
         self.appoint(game, dict(auto_recruit=True, recruit_enabled=True, training_enabled=False))

@@ -300,18 +300,8 @@ def inbound_grain(game,row,state=None):
 
 def gross_shipment(game, quote, needed, capacity, *, state=None):
     """Smallest legal load expected to reach the quota, or the full capacity."""
-    if not needed or not capacity:
-        return 0
-    if projected_grain(game,quote,capacity,state=state)<needed:
-        return capacity
-    low,high=needed,capacity
-    while low<high:
-        candidate=(low+high)//2
-        if projected_grain(game,quote,candidate,state=state)>=needed:
-            high=candidate
-        else:
-            low=candidate+1
-    return low
+    return logistics_rules.minimum_shipment(
+        needed, capacity, lambda amount: projected_grain(game, quote, amount, state=state))[0]
 
 
 def _inbound(state, key, *, game=None):

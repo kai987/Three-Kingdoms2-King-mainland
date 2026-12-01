@@ -224,6 +224,22 @@ class RegionalMarketTests(TestCase):
         restored.load_save(legacy.export_save(compact=True),0)
         self.assertEqual(restored.to_dict(),legacy.to_dict())
 
+    def test_scheduler_reuses_sources_only_for_the_current_decision(self):
+        game = controlled()
+        state = game.state
+        target = state.cities[TARGET]
+        planner = Planner(game, state, OWNER, reuse_sources=True)
+        with patch.object(planner, '_source_offer', wraps=planner._source_offer) as offer:
+            first = planner.options(target, 1200, source=SOURCE, deadline=20)
+            second = planner.options(target, 2400, source=SOURCE, deadline=30)
+            self.assertEqual(offer.call_count, 1)
+            self.assertNotEqual(first[0][0]['cargo'], second[0][0]['cargo'])
+            planner.options(target, 1200, source=SOURCE, deadline=31)
+            self.assertEqual(offer.call_count, 2)
+        state.cities[SOURCE].gold = 0
+        current = Planner(game, state, OWNER)
+        self.assertEqual(current.options(target, 1200, source=SOURCE), ([], {'source_gold': 1}))
+
     def test_battle_uses_target_snapshot_and_competes_for_the_last_batch(self):
         game, _, player=objectives.CoalitionBattleTests().ready()
         state,battle=game.state,game.state.battle

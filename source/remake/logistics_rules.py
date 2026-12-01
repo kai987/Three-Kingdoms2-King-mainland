@@ -191,6 +191,41 @@ def estimate_cargo(grain, parts, days, *, start=0, remainder=0, rates=CARGO_GRAI
     return grain, remainder
 
 
+def minimum_shipment(need, room, delivered):
+    """First gross load meeting need, or the entire hold when that falls short."""
+    if not need or not room:
+        return 0, 0
+    high, high_net = room, delivered(room)
+    if high_net < need or need == room:
+        return high, high_net
+    low = need
+    # Losses are close to proportional, but each day's integer rounding matters.
+    # Try the proportional load and its neighbour, then bisect any remaining range.
+    guess = min(room, ceil_div(need * room, high_net))
+    value = high_net if guess == room else delivered(guess)
+    if value >= need:
+        if guess == low:
+            return guess, value
+        previous = delivered(guess - 1)
+        if previous < need:
+            return guess, value
+        high, high_net = guess - 1, previous
+    else:
+        low = guess + 1
+        value = high_net if low == room else delivered(low)
+        if value >= need:
+            return low, value
+        low += 1
+    while low < high:
+        middle = (low + high) // 2
+        value = delivered(middle)
+        if value >= need:
+            high, high_net = middle, value
+        else:
+            low = middle + 1
+    return high, high_net
+
+
 def cargo_loss(grain, weighted_bps, remainder):
     lost, remainder = divmod(grain * weighted_bps + remainder, LOSS_SCALE)
     return min(grain, lost), remainder
