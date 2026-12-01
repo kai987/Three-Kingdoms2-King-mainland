@@ -43,21 +43,21 @@ class CampaignCiShardTests(unittest.TestCase):
         for index in range(3):
             self.assertEqual(sorted(groups[index] + groups[index + 3]), complete[index::3])
 
-    def test_weighted_partitions_keep_all_files_and_reduce_each_backend_tail(self):
+    def test_weighted_partitions_cover_all_files_and_balance_two_waves(self):
         complete = runner.discover_files()
         for backend in runner.BACKENDS:
             durations = runner.load_durations(backend)
-            old = runner.partition_files(complete)
             new = runner.partition_files(complete, durations=durations)
             self.assertEqual(new, runner.partition_files(reversed(complete), durations=durations))
             self.assertEqual(sorted(path for group in new for path in group), complete)
-            def longest(groups):
-                return max(sum(durations.get(path, runner.UNMEASURED_MS) for path in group) for group in groups)
-            self.assertLess(longest(new), longest(old))
             self.assertIn(max(durations, key=durations.get), new[0])
             unmeasured = ROOT / 'tests/test_remake_new_unmeasured.py'
             future = runner.partition_files([*complete, unmeasured], durations=durations)
             self.assertEqual(sum(unmeasured in group for group in future), 1)
+        files = list(range(100))
+        times = dict.fromkeys(files, 1)
+        self.assertEqual([len(group) for group in runner.partition_files(files, durations=times)],
+                         [20, 20, 20, 20, 10, 10])
 
     def test_partition_contract_rejects_changed_count_duplicates_and_empty_shards(self):
         complete = runner.discover_files()
@@ -100,9 +100,11 @@ class CampaignCiShardTests(unittest.TestCase):
             for shard in range(1, runner.SHARD_COUNT + 1)
         ]
         self.assertCountEqual(entries, expected)
-        self.assertIn('      max-parallel: 8\n', rules)
+        self.assertCountEqual(entries[:10], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 6)])
+        self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
+        self.assertIn('      max-parallel: 10\n', rules)
         self.assertIn('--shards 6', rules)
-        self.assertIn('timeout-minutes: ${{ matrix.shard == 1 && 30 || 20 }}', rules)
+        self.assertIn('timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}', rules)
 
     def test_loader_retains_standard_module_hooks_and_source_imports(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(sys, 'path', sys.path[:]):

@@ -3415,9 +3415,10 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?107:updates.length);
+ expect(result).toHaveLength(fullInventory?110:updates.length);
  if(fullInventory){
   const scenes=['city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
+   'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',
    'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
   expect(result.map(([path])=>path)).toEqual(expect.arrayContaining(scenes.map(name=>'assets/event-scenes/'+name+'.webp')));

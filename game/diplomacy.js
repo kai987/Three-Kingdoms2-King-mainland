@@ -51,7 +51,8 @@
   const modern=()=>data()?.version===2;
   const stage=target=>target.stage==='normal'&&modern()?text('普通','普通'):
    Object.hasOwn(stages,target.stage)?text(...stages[target.stage]):'—';
-  const alliance=target=>!target.alliance?text('無','なし'):target.alliance.historical?
+  const alliance=target=>!target.alliance?text('無','なし'):target.alliance.defensive?
+   text('共同防禦同盟','共同防衛同盟'):target.alliance.historical?
    text('史實同盟','史実同盟'):text(`剩餘 ${target.alliance.turns} 旬`,`残り ${target.alliance.turns} 旬`);
   const envoyLabel=envoy=>`${translate(envoy.name)} · 知 ${envoy.intellect} · ${text('德','徳')} ${envoy.virtue}`;
   const native=value=>`<span data-l10n-native="${locale()}">${escape(value)}</span>`;

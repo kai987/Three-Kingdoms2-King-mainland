@@ -630,6 +630,8 @@ EXACT.update(pairs('''
 
 # Group1 always preserves the date; message-specific captures start at2.
 PATTERNS = [runtime_pattern(*row) for row in [
+    (r'(.+?)最早於第([0-9]+)旬對(.+)發動攻勢，守方開始備戰。',
+     '$2の攻勢は早ければ第$3ターンからです。標的となった$4が防衛準備を開始しました。'),
     (r'(.+?)向(.+?)提出(親善|同盟|歸還俘虜|請求攻擊|請求糧援|勸告投降)，結果：(達成|遭拒|未成)。',
      '$2が$3に「$4」を提案。結果：$5。'),
     (r'(.+?)已出發親善，預計([0-9]+)日抵達對方君主所在都市。',

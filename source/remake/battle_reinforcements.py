@@ -325,6 +325,38 @@ def arrive(game, state, battle):
         battle['log'].append(f'{game.catalog.map_cities[source]["name"]}援軍{len(ids)}名武將已抵達戰場。')
 
 
+def _displaced_home(state, row):
+    from . import runan_campaign
+    if not runan_campaign.displaced(state, row['owner'], row['source']) or state.cities[row['source']].owner == row['owner']:
+        return None
+    return next((city.id for city in state.cities.values() if city.owner == row['owner']
+                 and set(row['officers']) <= set(city.roster.officer_ids)), None)
+
+
+def _return_from_yiyang(game, state, row, grain, credit):
+    """Continue from the old muster point on a real road. Hold the column if cut off."""
+    from . import runan_campaign
+    owner = row['owner']
+    ids = [i for i in row['officers'] if state.officers[i].alive and state.officers[i].faction_id == owner]
+    if not ids:
+        return
+    options = runan_campaign._receivers(game, state, row['source'], owner, {row['source']})
+    homes = {i:c for c in state.cities.values() for i in c.roster.officer_ids if i in ids}
+    for key in options:
+        city = state.cities[key]
+        newcomers = [i for i in ids if homes.get(i) is not city]
+        if len(homes) < len(ids) or game._city_occupancy(state, city) + len(newcomers) > game.catalog.rules.city_officer_capacity:
+            continue
+        from .officers import transfer_officers
+        for ident in newcomers:
+            transfer_officers(homes[ident].roster, city.roster, [ident])
+        quote = game._travel_path(state, row['source'], key, owner)
+        game._field_return(state, row['source'], key, owner, ids, quote, grain, credit, recall=True)
+        return
+    state.extension.setdefault(RETURNS, []).append(dict(source=row['source'], target=row['target'],
+        owner=owner, officers=ids, remaining=0, grain=grain, runan_home=row['runan_home'], waiting_credit=credit))
+
+
 def withdraw(state, battle, *, game=None):
     """Reverse the distance actually covered, retaining the original home roster."""
     for row in _pending(battle):
@@ -347,10 +379,15 @@ def withdraw(state, battle, *, game=None):
                     month=state.month, meals=[])
             if winter:
                 returning['winter'] = dict(limit=work, work=0, weights=[], blocked=None)
+            if home := _displaced_home(state, row):
+                returning['runan_home'] = home
             state.extension.setdefault(RETURNS, []).append(returning)
         else:
-            city = state.cities[row['source']]
-            city.grain = min(march_supply.LIMIT, city.grain + grain)
+            if home := _displaced_home(state, row):
+                _return_from_yiyang(game, state, dict(row, target=battle['target'], runan_home=home), grain, book['credit'] if book else 0)
+            else:
+                city = state.cities[row['source']]
+                city.grain = min(march_supply.LIMIT, city.grain + grain)
 
 
 def advance_returns(game, state):
@@ -359,6 +396,18 @@ def advance_returns(game, state):
     if not returning:
         return
     for row in returning[:]:
+        if 'waiting_credit' in row:
+            book = dict(remaining=row['grain'], credit=row['waiting_credit'], meals=[])
+            ids = [i for i in row['officers'] if state.officers[i].alive and state.officers[i].faction_id == row['owner']]
+            for _ in range(10):
+                if _meal(book, march_supply.ration_units(state, ids), logistics_rules.RATION_SCALE):
+                    for i in ids:
+                        lost = (state.officers[i].troops + 99) // 100
+                        state.officers[i].troops -= lost
+                        state.soldiers['lost'] += lost
+            returning.remove(row)
+            _return_from_yiyang(game, state, row, book['remaining'], book['credit'])
+            continue
         book = row.get('rations')
         if 'winter' in row:
             if row['winter']['work']<row['winter']['limit']:
@@ -378,6 +427,10 @@ def advance_returns(game, state):
             row['grain'] = book['remaining']
         row['remaining'] -= 10
         if row['remaining'] > 0:
+            continue
+        if 'runan_home' in row:
+            _return_from_yiyang(game, state, row, row['grain'], book['credit'] if book else 0)
+            returning.remove(row)
             continue
         city = state.cities[row['source']]
         if city.owner == row['owner']:
@@ -540,6 +593,26 @@ def validate_returns(game, state):
         weighted = logistics_rules.version(state) == logistics_rules.CURRENT
         dynamic=winter_weather.stage(state)>=2
         if dynamic:fields.add('winter')
+        if 'waiting_credit' in row:
+            from . import runan_campaign
+            if (set(row) != {'source','target','owner','officers','remaining','grain','runan_home','waiting_credit'}
+                    or row['source'] != runan_campaign.REFUGE_CITY or row['owner'] != 'liu_biao'
+                    or not runan_campaign.displaced(state, row['owner'], row['source'])
+                    or row['target'] not in state.cities or row['runan_home'] not in state.cities
+                    or not isinstance(row['officers'], list) or not row['officers']
+                    or not set(row['officers']) <= set(state.officers) or len(set(row['officers'])) != len(row['officers'])
+                    or seen.intersection(row['officers']) or row['remaining'] != 0):
+                raise ValueError('Waiting Yiyang reinforcements')
+            integer(row['grain'], 0, march_supply.LIMIT, 'waiting grain')
+            integer(row['waiting_credit'], 0, march_supply.denominator()*logistics_rules.RATION_SCALE-1, 'waiting credit')
+            seen.update(row['officers'])
+            continue
+        if 'runan_home' in row:
+            from . import runan_campaign
+            if (not runan_campaign.displaced(state, row['owner'], row['source'])
+                    or row['runan_home'] not in state.cities):
+                raise ValueError('Rebased reinforcement return')
+            fields.add('runan_home')
         if (set(row) != (fields | {'rations'} if weighted else fields)
                 or row['source'] not in state.cities or row['target'] not in game.catalog.map_cities
                 or row['source'] == row['target'] or row['owner'] not in game.catalog.factions

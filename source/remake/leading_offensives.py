@@ -245,7 +245,7 @@ class OffensiveTurn:
                 self.priority_fronts[city.id] = max(self.priority_fronts[city.id], row.grain)
                 if self.supply(row, city, target):
                     prepared.add(target.owner)
-            elif ai_rally.stage(self.ai, city, target, row.required-row.soldiers, self.cities, self.marching):
+            elif ai_rally.stage(self.ai, city, target.owner, row.required-row.soldiers, self.cities, self.marching):
                 self.marching = self.game._march_ids(self.state)
                 prepared.add(target.owner)
             elif domestic.persuade_frontline(self.game, self.state, city, self.defenders[target.id]):

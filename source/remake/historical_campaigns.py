@@ -370,10 +370,14 @@ def _relocate_court(state, cities):
     state.soldiers['lost'] += lost['reserves']
 
     town = state.extension['facilities']['cities'][source.id]
+    aftermath = capital_openings.LUOYANG_AFTER_FIRE
+    for field in ('land', 'industry', 'governance'):
+        source_development[field] = min(source_development[field], aftermath[field])
+    town['preparedness'] = min(town['preparedness'], aftermath['preparedness'])
     details = dict(moved=moved, lost=lost,
                    loot=dict(gold=loot_gold, grain=loot_grain, treasure=loot_treasure),
-                   town_before=town['town'], town_after=1,
-                   damage_before=town['damage'], damage_after=facilities.RULES['damage_cap'])
+                   town_before=town['town'], town_after=aftermath['town'],
+                   damage_before=town['damage'], damage_after=aftermath['damage'])
     town.update(town=details['town_after'], damage=details['damage_after'])
     return details
 
@@ -653,7 +657,7 @@ def validate_state(catalog, state):
         return
     receipts = state.extension[RECEIPTS]
     if (not _historical(catalog) or not isinstance(receipts, dict)
-            or not receipts or not set(receipts) <= {*EVENT_FACTIONS, ALLIANCE_CONTINUING, runan_campaign.CAI_SENT}):
+            or not receipts or not set(receipts) <= {*EVENT_FACTIONS, ALLIANCE_CONTINUING, runan_campaign.CAI_SENT, runan_campaign.PENDING}):
         raise ValueError('Historical campaign receipts')
     for kind, turn in receipts.items():
         if type(turn) is not int or not 1 <= turn <= state.turn:
@@ -677,7 +681,7 @@ def validate_state(catalog, state):
                     or city not in state.cities or any(person not in catalog.ids for person in _event_people(kind))):
                 raise ValueError('Historical battle receipt')
             continue
-        if kind in runan_campaign.PEOPLE or kind == runan_campaign.CAI_SENT:
+        if kind in runan_campaign.PEOPLE or kind in (runan_campaign.CAI_SENT, runan_campaign.PENDING):
             if not runan_campaign.valid_receipt(catalog, kind, turn, date, receipts):
                 raise ValueError('Runan campaign receipt')
             continue

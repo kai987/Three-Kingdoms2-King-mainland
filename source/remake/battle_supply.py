@@ -263,6 +263,14 @@ def _return_city(state, battle, side):
     return sorted(homes, key=lambda city: city.id)[0] if homes else None
 
 
+def _recalled(state, battle, owner):
+    from . import runan_campaign
+    origins = battle['extended'].get('runan_columns', {})
+    return [u['id'] for u in battle['attackers'] if str(u['id']) in origins
+            and state.officers[u['id']].faction_id == owner
+            and runan_campaign.displaced(state, owner, origins[str(u['id'])])]
+
+
 def _settle_coalition_grain(game,state,battle,row,winner_city,returns):
     """Allocate remaining grain by each faction's contribution to the shared pool."""
     contributions = dict(battle['extended']['coalition']['provisions'])
@@ -277,9 +285,11 @@ def _settle_coalition_grain(game,state,battle,row,winner_city,returns):
     ally_credit = row['credit_units'] * contributions[ally] // total if total else 0
     reports = []
     for owner, grain in ((primary, row['remaining'] - ally_grain), (ally, ally_grain)):
-        if credit_scale(battle['extended']['supply'])>1 and winner_city.owner!=owner:
+        recalled = _recalled(state, battle, owner)
+        if recalled or credit_scale(battle['extended']['supply'])>1 and winner_city.owner!=owner:
             credit=ally_credit if owner==ally else row['credit_units']-ally_credit
-            withdrawal=game._battle_withdrawal(state,battle,'attackers',grain,credit,owner=owner)
+            withdrawal=game._battle_withdrawal(state,battle,'attackers',grain,credit,owner=owner,
+                                              detachment=recalled or None)
             if withdrawal is not None:
                 reports.append(dict(withdrawal,owner=owner))
                 continue
@@ -325,6 +335,13 @@ def settle(game, state, battle, *, coalition_returns=None, refuge_members=None):
                                credit_units=row['credit_units'], in_transit=grain))
             row['remaining'] = row['credit_units'] = 0
             continue
+        recalled = _recalled(state, battle, battle['attacker']) if side == 'attackers' else []
+        if recalled:
+            withdrawal = game._battle_withdrawal(state, battle, side, row['remaining'], row['credit_units'], detachment=recalled)
+            if withdrawal is not None:
+                report.append(withdrawal)
+                row['remaining'] = row['credit_units'] = 0
+                continue
         if (supply['schema']==EXACT_SCHEMA and
                 (side=='attackers' and battle['outcome'] in ('retreat','defeat') or
                  side=='defenders' and battle['outcome']=='victory')):

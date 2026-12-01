@@ -12,7 +12,7 @@ export default defineConfig({
  timeout:240_000,
  expect:{timeout:30_000},
  fullyParallel:false,
- workers:1,
+ workers:process.env.GITHUB_ACTIONS==='true' && process.env.BROWSER_SHARD && selection.full ? 2 : 1,
  retries:0,
  reporter:[['list'],['html',{outputFolder:root+'build/browser-report',open:'never'}],[fileURLToPath(new URL('./timing-reporter.cjs',import.meta.url))]],
  use:{

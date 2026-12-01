@@ -64,6 +64,12 @@ def stocked_for_turns(game, state, cities, turns):
     return stock >= due
 
 
+def frontline_stocks(troops, officers):
+    """Gold and grain for a defended front, including a battle and two turns of movement."""
+    from .battle_supply import BUDGET_DAYS
+    return 1500, max(grain_units.amount(3000), march_supply.required_grain(troops, officers, BUDGET_DAYS + 20))
+
+
 def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
     """Only one absent-person, front and shipment scan for this faction quote."""
     from . import domestic, facilities, grain_market, logistics
@@ -74,8 +80,8 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
     if not cities:
         return {}
     absent=city_economy.absent_troops(game,state)
-    stationed=city_economy.stationed_troops(game,state,absent) if stationed is None else stationed
-    front={city.id for city in logistics._fronts(game,state,owner)}
+    stationed=city_economy.stationed_troops(game,state,absent,cities=cities) if stationed is None else stationed
+    front={city.id for city in logistics._fronts(game,state,owner,holdings=cities)}
     data=game.catalog.data
     granaries=set(data.get('logistics_granary_cities',()))
     in_transit=defaultdict(int)

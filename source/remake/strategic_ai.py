@@ -12,7 +12,7 @@ from .difficulty import attack_budget, faction_attack_budget, get_settings
 from .errors import GameError
 from . import command_books, diplomacy, diplomacy_ai, historical_campaigns, officer_relations
 from .officers import integer, recruitment_loyalty, ref_sort_key
-from . import civil_staff
+from . import civil_staff, defensive_coalitions
 from . import grain_relief, grain_units
 from . import army_ration_budget, node_refill
 from .march_supply import (denominator, OFFICER_UNITS, estimate as march_grain, next_supply_days,
@@ -484,15 +484,17 @@ class StrategicAI:
                 return orders
         return []
 
-    def attack_approaches(self, owner, *, sources=None):
+    def attack_approaches(self, owner, *, sources=None, include_warnings=False):
         approaches = defaultdict(list)
+        respect_notice = not include_warnings and defensive_coalitions.campaigns(self.state)
         reserved = historical_campaigns.reserved_sortie_targets(self.game, self.state, owner)
         if sources is None:
             sources = (city for city in self.state.cities.values() if city.owner == owner)
         for source in sources:
             for target in self.neighbors(source):
                 if (target.id not in reserved and target.owner != owner
-                        and not historical_campaigns.allied(self.state, owner, target.owner)):
+                        and not historical_campaigns.allied(self.state, owner, target.owner)
+                        and (not respect_notice or not defensive_coalitions.waiting(self.state, owner, target.owner))):
                     approaches[target.id].append(source)
         return approaches
 
@@ -684,8 +686,6 @@ class StrategicAI:
         self.front_supply_checked.add(owner)
 
         from . import logistics
-        from .battle_supply import BUDGET_DAYS
-
         requests = []
         recovery = {row['city']:row for row in self.recovery_wait.get(owner,()) if row['grain_gap'] or row['gold_gap']}
         occupied={row['city']:row for row in self.occupation.get(owner,()) if row['next_grain_gap']}
@@ -695,9 +695,7 @@ class StrategicAI:
                 continue
             ids = self.defenders(city)
             troops = sum(self.state.officers[ident].troops for ident in ids)
-            # Stock one full battle plus two turns of movement for a large army.
-            grain_goal = max(grain_units.amount(3000), required_grain(troops, len(ids), BUDGET_DAYS + 20))
-            gold_goal = 1500
+            gold_goal, grain_goal = military_budget.frontline_stocks(troops, len(ids))
             if city.id in recovery:
                 grain_goal=max(grain_goal,city.grain+recovery[city.id]['grain_gap'])
                 gold_goal=max(gold_goal,city.gold+recovery[city.id]['gold_gap'])
@@ -820,13 +818,14 @@ class StrategicAI:
                 details=dict(target=target.id, sources=[city.id], arrival_turn=march['arrival_turn'], coordinated=False))
         self.game._report_ai(self.state, city, 'attack', target.id)
 
-    def leading_attack(self, owner, cities):
+    def leading_attack(self, owner, cities, targets):
         """Handle this faction's eligible fronts once in the strategic phase."""
         if not military_budget.stocked_for_turns(self.game, self.state, cities, LEADING_FACTION_SUPPLY_TURNS):
             return None
         fronts = self.attack_approaches(owner, sources=cities)
         opponents = {self.state.cities[key].owner for key in fronts}
-        rivals = {opponent for opponent in opponents if leading_attack_allowed(self.state, owner, opponent)}
+        rivals = {opponent for opponent in opponents if targets.get(opponent, self.state.turn+1) <= self.state.turn
+                  and leading_attack_allowed(self.state, owner, opponent)}
         approaches = {key: sources for key, sources in fronts.items() if self.state.cities[key].owner in rivals}
         if not approaches:
             return None
@@ -856,6 +855,7 @@ class StrategicAI:
             quote = self.quote(city, target, order['mode'], adjacent=True) if target else None
             usable = (ids and target and target.owner != city.owner
                       and not historical_campaigns.allied(self.state, city.owner, target.owner)
+                      and not defensive_coalitions.waiting(self.state, city.owner, target.owner)
                       and all(i in self.army(city,target.id) for i in ids))
             budget=self.war_budget(city,target,ids,quote) if usable and quote is not None else None
             if (not usable or not self.safe(quote,ids) or not self.provisioned(city, ids, quote)
@@ -1127,11 +1127,14 @@ def run(campaign, state, payload):
             return
     x = state.extension
     ai = StrategicAI(campaign,state)
-    leading = leading_faction_cities(state) if ai.budget and not ai._resuming_shared_attack_budget() else {}
+    campaigns = defensive_coalitions.campaigns(state)
+    leading = leading_faction_cities(state) if campaigns and ai.budget and not ai._resuming_shared_attack_budget() else {}
     offensive_fronts = {}
     has_domestic = 'domestic' in x
     escort_checked = set()
     relief_done = {state.cities[key].owner for key in x['ai_queue'][:x['ai_cursor']] if key in state.cities}
+    defended = set(relief_done)
+    defence_fronts = {}
     shadow = transport_coordination.shadowing(state)
     shadow_done = set(relief_done)
     road_done = set(relief_done) if x.get('route_safety_mode')=='full' else None
@@ -1177,9 +1180,19 @@ def run(campaign, state, payload):
                 ai.economy_plans.pop(city.owner,None)
                 ai.grain_outlooks.pop(city.owner,None)
                 outlook=ai.grain_outlook(city.owner)
+        if campaigns and city.owner not in defended:
+            defended.add(city.owner)
+            threats = {attacker: row['targets'].get(city.owner, min(row['targets'].values()))
+                       for attacker, row in campaigns.items() if city.owner in row['members']}
+            if threats:
+                books = command_books.remaining(state, city.owner)
+                defence_fronts[city.owner] = defensive_coalitions.defend(ai, city.owner, threats)
+                if command_books.remaining(state, city.owner) != books:
+                    ai.grain_outlooks.pop(city.owner, None)
+                    outlook = ai.grain_outlook(city.owner)
         holdings = leading.pop(city.owner, None)
-        if holdings:
-            fronts = ai.leading_attack(city.owner, holdings)
+        if holdings and city.owner in campaigns and any(t <= state.turn for t in campaigns[city.owner]['targets'].values()):
+            fronts = ai.leading_attack(city.owner, holdings, campaigns[city.owner]['targets'])
             if state.phase != 'ai':
                 return
             if fronts is not None:
@@ -1222,9 +1235,12 @@ def run(campaign, state, payload):
                   if ai.v21 else sorted(campaign.catalog.factions))
         for owner in owners:
             if owner != state.player:
+                fronts = dict(defence_fronts.get(owner, {}))
+                for key, amount in offensive_fronts.get(owner, {}).items():
+                    fronts[key] = max(fronts.get(key, 0), amount)
                 finish_faction_turn(campaign, state, owner,
                                     outlook=None if ai.coordinated_transport else ai.grain_outlook(owner),
-                                    priority_fronts=offensive_fronts.get(owner))
+                                    priority_fronts=fronts)
                 if 'transport_infrastructure' in x or transport_infrastructure.is_observed():
                     transport_infrastructure.consider_ai(campaign,state,owner)
                 if ai.adaptive:

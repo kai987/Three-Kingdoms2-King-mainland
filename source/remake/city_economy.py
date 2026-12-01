@@ -108,10 +108,29 @@ def opening_monthly_income(game, city_id, *, development=None, facility=None):
 def _normal_income(game, city_id, state, date, town):
     from . import city_development, facilities
 
+    # AI quotes revisit the same city's forecast months after unrelated orders.
+    # The authored base changes only at a dated size change. Weather adjustments
+    # are applied by the caller for the specific forecast month.
+    phase = getattr(game, '_ai_routes', None)
+    row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
+    cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
+    if cache is not None:
+        base = row['baseline']
+        facility = state.extension.get('facilities', {}).get('cities', {}).get(city_id, {})
+        town = town_level(game, state, city_id) if town is None else town
+        key = ('income', city_id, tier_at(game.catalog.data, city_id, *date), town, facility.get('damage', 0),
+               row['land'], row['industry'], row['population'], row['governance'],
+               base['land'], base['industry'], base['population'], base['governance'],
+               economy_rules.version(state), grain_units.scale(), grain_units.current_rations())
+        if key in cache:
+            return cache[key].copy()
     income = _monthly_base_income(game.catalog.data, city_id, date)
     if city_id in state.cities:
         income = city_development.adjust_income(game, state, city_id, income, town=town)
-    return scale_monthly_grain(facilities.adjusted_income(state, city_id, income))
+    income = scale_monthly_grain(facilities.adjusted_income(state, city_id, income))
+    if cache is not None:
+        cache[key] = income.copy()
+    return income
 
 
 def monthly_income(game, city_id, state, *, date=None, town=None):
@@ -238,17 +257,19 @@ def absent_troops(game, state):
 
     from .diplomacy_envoys import busy as diplomatic_envoys
     absent = _marching(game, state) - diplomatic_envoys(state)
+    if visit := state.extension.get('runan_yuan_audience'):
+        absent.discard(visit['officer'])  # Only Liu Bei visits the court; his soldiers remain in garrison.
     if state.battle:
         absent.update(unit['id'] for side in ('attackers', 'defenders') for unit in state.battle[side])
     return absent
 
 
-def stationed_troops(game, state, absent=None):
+def stationed_troops(game, state, absent=None, *, cities=None):
     if absent is None:
         absent = absent_troops(game, state)
     return {key: sum(state.officers[i].troops for i in city.roster.officer_ids
                      if i not in absent and state.officers[i].alive)
-            for key, city in state.cities.items() if city.owner != 'neutral'}
+            for key, city in (state.cities if cities is None else cities).items() if city.owner != 'neutral'}
 
 
 def garrison_grain(game, state, absent=None, *, stationed=None):

@@ -640,6 +640,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 record_events(self, self.state, candidate, kind, payload)
                 historical_campaigns.process(self,candidate)
                 southern_mission.process(self,candidate)
+                if kind != 'new' and candidate.turn != self.state.turn:
+                    from . import defensive_coalitions
+                    defensive_coalitions.open_turn(self, candidate)
                 diplomacy.synchronize(self,candidate)
                 civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
                 logistics.synchronize(self,candidate)
@@ -1222,6 +1225,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             if not isinstance(battle['log'], list) or len(battle['log']) > 80 or any(not isinstance(t, str) or len(t) > 500 for t in battle['log']):
                 raise ValueError('battle log')
             connected = battle['target'] in self._neighbors(battle['source'], state)
+            if not connected and battle['extended'].get('runan_columns'):
+                connected = all(battle['target'] in self._neighbors(origin, state)
+                                for origin in battle['extended']['runan_columns'].values())
             if battle['source'] == battle['target'] or not connected or battle['id'] in state.settled_battles:
                 raise ValueError('battle location/receipt')
             if battle['attacker'] not in self.catalog.factions or state.cities[battle['source']].owner != battle['attacker'] or state.cities[battle['target']].owner != battle['defender']:

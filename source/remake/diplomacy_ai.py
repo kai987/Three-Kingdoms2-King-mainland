@@ -116,6 +116,9 @@ def orders(ai, owner):
     active = {(march['owner'], march['target']) for march in state.extension['travel']['marches']
               if march['kind'] == 'attack' and march['status'] == 'outbound'}
     hostile_pairs = {(attacker, state.cities[key].owner) for attacker, key in active}
+    from .defensive_coalitions import campaigns
+    for attacker, campaign in campaigns(state).items():
+        hostile_pairs.update((attacker, target) for target in campaign['targets'])
     own_borders = border_owners.get(owner, set())
     discretionary = command_books.remaining(state, owner) > command_books.cost('diplomacy')
     proposals = []

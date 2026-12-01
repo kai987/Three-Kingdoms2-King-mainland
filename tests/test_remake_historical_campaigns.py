@@ -212,10 +212,37 @@ class HistoricalCampaignTests(unittest.TestCase):
         history.process(game, alternate)
         self.assertEqual(game.to_dict(alternate), before)
 
+    def stage_cao_ren_at_runan(self, game):
+        from remake import runan_campaign as runan
+        state = game.state
+        ren = state.officers[game.catalog.ids[runan.CAO_REN]]
+        old = next(c for c in state.cities.values() if ren.runtime_id in c.roster.officer_ids)
+        target = state.cities['runan']
+        transfer_officers(old.roster, target.roster, [ren.runtime_id])
+        state.soldiers['recruited'] += 9999 - ren.troops
+        ren.troops = 9999
+        return ren.runtime_id
+
+    def finish_yuan_audience(self, game):
+        from remake import runan_campaign as runan
+        self.assertTrue(self.events(game, runan.REPULSE))
+        with patch.object(strategic_ai, '_open_ai_queue'):
+            for _ in range(30):
+                if self.events(game, runan.SECOND_ORDER) and runan.AUDIENCE not in game.state.extension:
+                    return
+                if runan.AUDIENCE in game.state.extension:
+                    self.assertIn(game.catalog.ids[runan.LIU_BEI], game._march_ids(game.state))
+                    self.resume(game)
+                self.advance(game)
+                self.arrivals(game)
+                self.finish_pending_battles(game)
+        self.fail('Liu Bei did not complete his audience and rejoin his troops')
+
     def test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore(self):
         from remake import runan_campaign as runan
 
         game = self.opening('200-01', 'shu', start_month=7)
+        self.stage_cao_ren_at_runan(game)
         game.command('set_domestic', dict(faction='shu', military=None), game.revision)
         liu_bei, liu_pi, gong_du = (game.catalog.ids[person]
                                     for person in (runan.LIU_BEI, runan.LIU_PI, runan.GONG_DU))
@@ -249,28 +276,31 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.advance(game)
         self.arrivals(game)
         self.finish_pending_battles(game)
+        self.finish_yuan_audience(game)
         self.assertNotIn(liu_bei, game._march_ids(game.state))
         self.assertFalse(self.events(game, runan.SECOND_JOIN))
 
         troops = min(400, game.state.cities['qiao'].reserves)
         self.assertGreater(troops, 0)
         game.command('allocate', {'city': 'qiao', 'officer': liu_bei, 'troops': troops}, game.revision)
-        game.command('depart', {'source': 'qiao', 'target': 'runan', 'officers': [liu_bei]}, game.revision)
         self.advance(game)
         before = game.state.soldiers.copy()
         self.arrivals(game)
         self.assert_unresolved_battle(game, 'shu', 'wei', 'qiao', 'runan')
         second, = self.events(game, runan.SECOND_JOIN)
         self.assertGreater(second['turn'], first['turn'])
-        self.assertEqual({unit['id'] for unit in game.state.battle['attackers']}, {liu_bei, gong_du})
+        self.assertTrue({liu_bei, gong_du} <= {u['id'] for u in game.state.battle['attackers']})
         self.assertEqual(game.state.officers[gong_du].faction_id, 'shu')
         self.assertEqual(game.state.soldiers['recruited'], before['recruited'] + runan.LOCAL_RECRUITS)
         packed = game.export_save(compact=True)
         restored = Headless(game.catalog)
         restored.load_save(packed, 0)
         self.assertEqual(restored.export_save(compact=True), packed)
-        for kind in (runan.UPRISING, runan.FIRST_JOIN, runan.SECOND_JOIN):
-            self.assertEqual(len(self.events(restored, kind)), 1)
+        for kind in (runan.UPRISING, runan.FIRST_ORDER, runan.FIRST_JOIN, runan.REPULSE, runan.SECOND_ORDER, runan.SECOND_JOIN):
+            self.assertIn(kind, restored.state.extension[history.RECEIPTS])
+        ordered = [restored.state.extension[history.RECEIPTS][kind] for kind in
+                   (runan.UPRISING, runan.FIRST_ORDER, runan.FIRST_JOIN, runan.REPULSE, runan.SECOND_ORDER, runan.SECOND_JOIN)]
+        self.assertEqual(ordered, sorted(ordered))
 
     def test_runan_rendezvous_respects_battle_slots_and_friendly_return(self):
         from remake import runan_campaign as runan
@@ -278,6 +308,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         # Exercise the rendezvous and player orders without unrelated conquests.
         self.enterContext(patch.object(strategic_ai, '_open_ai_queue'))
         game = self.opening('200-01', 'shu', start_month=7)
+        self.stage_cao_ren_at_runan(game)
         liu_bei, liu_pi, gong_du = (game.catalog.ids[person]
                                     for person in (runan.LIU_BEI, runan.LIU_PI, runan.GONG_DU))
         cities = game.state.cities
@@ -298,6 +329,7 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.advance(game)
         self.arrivals(game)
         self.finish_pending_battles(game)
+        self.finish_yuan_audience(game)
         # A friendly Runan must also support the later rendezvous.
         cities = game.state.cities
         runan_roster = cities['runan'].roster
@@ -316,6 +348,13 @@ class HistoricalCampaignTests(unittest.TestCase):
 
         game = self.opening('200-01', 'shu', start_month=6)
         self.assertFalse(self.events(game, runan.UPRISING))
+        allied = deepcopy(game.state)
+        allied.month, allied.turn = 7, 4
+        diplomacy.reconcile_treaty(allied, 'shu', 'wei', duration=6)
+        history.process(game, allied)
+        self.assertIn(runan.UPRISING, allied.extension[history.RECEIPTS])
+        self.assertIn(runan.FIRST_ORDER, allied.extension[history.RECEIPTS])
+        self.assertTrue(history.allied(allied, 'shu', 'wei'))
         for reason in ('changed_holder', 'treaty', 'liu_pi_left', 'yuan_shao_replaced'):
             with self.subTest(reason=reason):
                 alternate = deepcopy(game.state)
@@ -330,6 +369,106 @@ class HistoricalCampaignTests(unittest.TestCase):
                     alternate.extension['leaders']['yuan_shao'] = None
                 history.process(game, alternate)
                 self.assertNotIn(runan.UPRISING, alternate.extension.get(history.RECEIPTS, {}))
+
+    def check_yiyang_handover(self, game, *, last_city):
+        from remake import runan_campaign as runan
+        state = game.state
+        cities = state.cities
+        liu, gong = (game.catalog.ids[k] for k in (runan.LIU_BEI, runan.GONG_DU))
+        refuge = cities['yiyang']
+        # Test both an empty holding and a city defended by another Shu officer.
+        if not last_city:
+            substitute = cities['qiao'].roster.officer_ids[0]
+            transfer_officers(cities['qiao'].roster, cities['runan'].roster, [substitute])
+        transfer_officers(cities['runan'].roster, cities['qiao'].roster, [liu, gong])
+        for city in cities.values():
+            if city.owner == 'liu_biao' and city != refuge and (last_city or city.id == 'xiangyang'):
+                transfer_officers(city.roster, refuge.roster, list(city.roster.officer_ids))
+                city.owner = 'neutral'
+        # Start the expedition at the ordinary AI boundary with neither historical defender present.
+        for _ in range(10):
+            self.advance(game)
+            self.arrivals(game)
+            if game.state.battle or runan.PENDING in game.state.extension[history.RECEIPTS]:
+                break
+        self.assertTrue(self.events(game, runan.CAO_EXPEDITION))
+        if game.state.battle:
+            self.assertIn(game.catalog.ids[runan.CAO_CAO], [u['id'] for u in game.state.battle['attackers']])
+        state = game.state
+        away = state.cities['yiyang'].roster.officer_ids[0]
+        if not last_city:
+            # An actual paid sortie already under way when the grant is settled.
+            game._queue_march(state, state.cities['yiyang'], state.cities['nanyang'], [away], 'attack')
+            army = next(m for m in state.extension['travel']['marches'] if away in m['officers'])
+            original = deepcopy(army)
+        self.finish_pending_battles(game)
+        game = self.resume(game)
+        state = game.state
+        self.assertEqual(state.cities['runan'].owner, 'wei')
+        if last_city:
+            self.assertIn(runan.PENDING, state.extension[history.RECEIPTS])
+            self.assertNotIn(runan.REFUGE, state.extension[history.RECEIPTS])
+            self.assertEqual(state.cities['yiyang'].owner, 'liu_biao')
+            history.process(game, state)
+            self.assertEqual(state.cities['yiyang'].owner, 'liu_biao')
+            state.cities['jiangxia'].owner = 'liu_biao'
+            self.advance(game)
+            self.arrivals(game)
+            state = game.state
+            history.process(game, state)
+            self.assertEqual(len(self.events(game, runan.REFUGE)), 1)
+            self.assertEqual(state.cities['yiyang'].owner, 'shu')
+            self.resume(game)
+            return
+        self.assertEqual(state.cities['yiyang'].owner, 'shu')
+        self.assertEqual(state.cities['xiangyang'].owner, 'neutral')
+        self.assertIn(liu, state.cities['qiao'].roster.officer_ids)
+        # An interrupted reinforcement that has retraced its road cannot deposit
+        # men or supplies in the ceded city. An unavailable onward road is retryable.
+        support = self.resume(game)
+        c = support.state.cities['jiangxia']
+        escort = next(i for i in c.roster.officer_ids if i not in support._march_ids(support.state))
+        c.grain -= 1000
+        stop = dict(source='yiyang', target='nanyang', owner='liu_biao', officers=[escort], runan_home=c.id)
+        with patch.object(support, '_travel_path', return_value=None):
+            battle_reinforcements._return_from_yiyang(support, support.state, stop, 1000, 0)
+        support._reconcile_factions(support.state)
+        support = self.resume(support)
+        self.assertIn(escort, support._march_ids(support.state))
+        battle_reinforcements.advance_returns(support, support.state)
+        onward, = [m for m in support.state.extension['travel']['marches'] if escort in m['officers']]
+        self.assertEqual(onward['journey_source'], 'yiyang')
+        self.assertEqual(support.state.cities[onward['target']].owner, 'liu_biao')
+        self.assertLess(onward['supply']['remaining'], 1000)
+        support._reconcile_factions(support.state)
+        self.resume(support)
+        army = next(m for m in state.extension['travel']['marches'] if away in m['officers'])
+        for key in ('quote','journey_source','mission','supply','officers','departure_turn','arrival_turn'):
+            self.assertEqual(army[key], original[key], key)
+        self.assertNotEqual(army['source'], 'yiyang')
+        self.assertEqual(state.cities[army['source']].owner, 'liu_biao')
+        for _ in range(16):
+            self.advance(game)
+            self.arrivals(game)
+            self.finish_pending_battles(game)
+            rows = [m for m in game.state.extension['travel']['marches'] if away in m['officers']]
+            if rows and rows[0].get('runan_recall'):
+                break
+        self.assertTrue(rows and rows[0].get('runan_recall'))
+        field_return = rows[0]
+        self.assertEqual(field_return['journey_source'], 'nanyang')
+        nearest = runan._receivers(game, game.state, 'nanyang', 'liu_biao', {'nanyang'})[0]
+        self.assertEqual(field_return['target'], nearest)
+        game = self.resume(game)
+        for _ in range(field_return['quote']['turns'] + 5):
+            self.advance(game)
+            self.arrivals(game)
+            self.finish_pending_battles(game)
+            if away not in game._march_ids(game.state):
+                break
+        self.assertNotIn(away, game._march_ids(game.state))
+        self.assertIn(away, game.state.cities[nearest].roster.officer_ids)
+        self.resume(game)
 
     def test_runan_counterattacks_and_refuge_commit_once(self):
         from campaign_fixtures import stage_battle_troops
@@ -357,6 +496,9 @@ class HistoricalCampaignTests(unittest.TestCase):
         state.soldiers['recruited'] += 500
         history._record(game, state, receipts, runan.SECOND_JOIN, ('runan',),
                         details=dict(troops=500, deployed=False))
+        defender = cities['qiao'].roster.officer_ids[0]
+        transfer_officers(cities['qiao'].roster, cities['runan'].roster, [defender])
+        transfer_officers(cities['runan'].roster, cities['qiao'].roster, [liu, gong])
         self.arrivals(game)
         with (patch('remake.strategic_ai._open_ai_queue'),
               patch('remake.domestic.prepare_ai'), patch('remake.domestic.finish_faction_turn')):
@@ -377,11 +519,18 @@ class HistoricalCampaignTests(unittest.TestCase):
             self.assertEqual(len(self.events(game, runan.CAI_DEFEATED)), 1)
             self.assertFalse(game.state.officers[cai].alive)
             self.assertEqual(game.state.cities['runan'].owner, 'shu')
+            cities = game.state.cities
+            transfer_officers(cities['runan'].roster, cities['qiao'].roster, [defender])
+            transfer_officers(cities['qiao'].roster, cities['runan'].roster, [liu, gong])
+            game._reconcile_factions(game.state)
             game = self.resume(game)
             while (game.state.year, game.state.month) < runan.SEPTEMBER:
                 self.advance(game)
                 self.arrivals(game)
             self.assertTrue(game.state.officers[gong].alive)
+            for last_city in (True, False):
+                with self.subTest(last_city=last_city):
+                    self.check_yiyang_handover(self.resume(game), last_city=last_city)
             observing = self.resume(game)
             observing.state.player = 'observer'
             for _ in range(8):
@@ -396,7 +545,8 @@ class HistoricalCampaignTests(unittest.TestCase):
                 self.arrivals(game)
                 if game.state.battle:
                     break
-            self.assertEqual([unit['id'] for unit in game.state.battle['attackers']], [cao])
+            self.assertIn(cao, [unit['id'] for unit in game.state.battle['attackers']])
+            self.assertGreater(len(game.state.battle['attackers']), 1)
             expedition, = self.events(game, runan.CAO_EXPEDITION)
             self.assertEqual((expedition['year'], expedition['month']), (201, 9))
             self.place(game)
@@ -1187,7 +1337,13 @@ class HistoricalCampaignTests(unittest.TestCase):
                          {ident: officer.troops for ident, officer in legacy.state.officers.items()})
         original_town = legacy.state.extension['facilities']['cities']['henan']
         damaged_town = game.state.extension['facilities']['cities']['henan']
-        self.assertEqual(damaged_town, dict(original_town, town=1, damage=50))
+        self.assertEqual(damaged_town, dict(original_town, town=1, damage=50, preparedness=14))
+        development = city_development.view(game, game.state)['cities']['henan']
+        self.assertEqual((development['land'], development['industry'], development['governance']),
+                         (95, 67, 26))
+        self.assertEqual(facilities.view(game, game.state)['cities']['henan']['preparedness'], 14)
+        self.assertEqual(development['baseline'],
+                         legacy.state.extension['city_development']['cities']['henan']['baseline'])
         self.assertEqual(event['details']['town_before'], original_town['town'])
         self.assertEqual(event['details']['damage_before'], original_town['damage'])
         self.assertEqual(event['details']['town_after'], 1)
@@ -1232,6 +1388,12 @@ class HistoricalCampaignTests(unittest.TestCase):
         history.process(legacy, legacy.state)
         self.assertEqual(legacy.export_save(), before_legacy_replay)
         game = self.resume(game)
+        rebuilt = deepcopy(game.state)
+        rebuilt.extension['city_development']['cities']['henan']['land'] = 110
+        rebuilt.extension['facilities']['cities']['henan']['preparedness'] = 20
+        history.process(game, rebuilt)
+        self.assertEqual(rebuilt.extension['city_development']['cities']['henan']['land'], 110)
+        self.assertEqual(rebuilt.extension['facilities']['cities']['henan']['preparedness'], 20)
 
         # Taking the destination blocks the chapter even while Dong Zhuo holds Luoyang.
         state = deepcopy(game.state)
@@ -1255,7 +1417,12 @@ class HistoricalCampaignTests(unittest.TestCase):
         destination.gold, destination.grain = facilities.LIMIT - 23, facilities.LIMIT - 23
         development = state.extension['city_development']['cities']
         development['henan']['population'] = 15_999
+        # Fire must not improve a city already worse off than the dated aftermath.
+        development['henan'].update(land=9, industry=7, governance=5)
+        state.extension['facilities']['cities']['henan']['preparedness'] = 3
         development['jingzhao']['population'] = 1_999_700
+        destination_before = development['jingzhao'].copy()
+        target_town_before = state.extension['facilities']['cities']['jingzhao'].copy()
         treasures.debit(state, destination.id, treasures.count(state, destination.id), reason='spent')
         target_reserves = facilities.LIMIT - 237
         state.soldiers['recruited'] += target_reserves - destination.reserves
@@ -1279,6 +1446,11 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertEqual(state.extension['treasury']['ledger']['found'], 99)
         self.assertTrue(city_development.valid_population(development['henan']['population']))
         self.assertTrue(city_development.valid_population(development['jingzhao']['population']))
+        self.assertEqual(tuple(development['henan'][field] for field in ('land', 'industry', 'governance')),
+                         (9, 7, 5))
+        self.assertEqual(state.extension['facilities']['cities']['henan']['preparedness'], 3)
+        self.assertEqual(development['jingzhao'], dict(destination_before, population=1_999_900))
+        self.assertEqual(state.extension['facilities']['cities']['jingzhao'], target_town_before)
         history.validate_event(game.catalog, state, event)
         active = sum(officer.troops for officer in state.officers.values())
         self.assertEqual(active + sum(city.reserves for city in state.cities.values()) + state.soldiers['lost'],
@@ -1504,7 +1676,9 @@ class HistoricalCampaignTests(unittest.TestCase):
                   if army['owner'] == 'wei' and army['kind'] == 'attack']
         historical_front = [army for army in armies if army['target'] in ('hanzhong', 'wudu')]
         self.assertTrue(historical_front)
-        self.assertTrue(any(game.state.cities[army['target']].owner == 'wu' for army in armies))
+        # The dated invasion still attacks Shu. The leading-power offensive
+        # that could open a second front against Wu is not active on turn one.
+        self.assertFalse(any(game.state.cities[army['target']].owner == 'wu' for army in armies))
         self.assertTrue(all(army['supply']['loaded'] > 0
                             and army['arrival_turn'] > army['departure_turn'] for army in armies))
         self.assertEqual(game.state.cities['shujun'].owner, 'shu')

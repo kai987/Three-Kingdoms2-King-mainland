@@ -1,5 +1,13 @@
 # 表示変更のCIとブラウザ検証時間
 
+## PR の最終チェックを早める実験
+
+比較元は [PR #99 の全体検証](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46624637509)です。最初のジョブ開始からゲート完了まで21分56秒でした。今回の候補は同じゲームと受入用例で、全体の完了が1分以上早まり、必須ジョブが初回で成功することを目標にします。
+
+[最初の候補](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46643800245) は全件成功し、ブラウザ完了が21分34秒から15分10秒になりました。8枠で動く戦役のRust第1組が最後まで残り、全体は21分53秒でした。次の候補では戦役12ジョブに最大10枠を使い、各バックエンドの第1～4組を先行させます。第5・6組の仕事量は各先行組の半分です。各188モジュールには [#98](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46615153856) と #99 の各 `campaign-timings-*` 成果物の `module_ms` を使います。バックエンド別、モジュール別の重みは `(ms98 + ms99 + 1) // 2` です。生成した [設定](../tools/ci/campaign-durations.json) の SHA-256 は `26fbfa02b3383080e977e55f1fb94794ce6463bb114dd750d9a95d766150bb49` です。
+
+GitHub の全体ブラウザ検証では1台の runner に2つの Playwright worker を割り当てます。端末ごとに59件が各1回、再試行なしで通り、WASM・CPU照合、両バックエンドの回放、成果物検証がすべて成功した実行を比較します。ローカルと範囲指定のブラウザ検証は従来の1 workerです。
+
 ## 2026-12-01 の全体検証
 
 PR [#95](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46509980626)、[#96](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46576067676)、[#97](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46609874799)の変更前の実測は、最初のジョブ開始から最終ゲート完了まで順に21分35秒、24分02秒、29分48秒でした。最後に待ったジョブは順にPython戦役第5組、デスクトップ第2組、タッチ第1組です。
@@ -241,3 +249,49 @@ PR #20、直前のPR、同一ツリーでの分割数比較を含む11実行の�
 
 24件すべてが再試行なしで成功しました。干ばつ・施設の終端保存と幻術のイベント証跡は、ケース・端末ごとに4回とも一致しました。表はローカルのケース時間で、組全体や正式CIの実測時間とは分けています。
 成果物のハッシュ照合、各端末46ケースの分割確認、各端末29劇本の実Worker開局、CIのPython回帰84件にも通りました。
+
+## PR #44の固定成果物を使ったCI比較（2026年11月15〜16日、日本時間）
+
+[PR #44の全体CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43703007190)で検証したゲームのソースツリー `4b047659` とWeb成果物（ID `14157446631`）を固定し、実験ブランチで比較しました。全体CIではデスクトップ・タッチ各3組、各46ケース、開局の2組、Python・Rust各6組の戦役テストを維持しました。ケースの割り当てと重みは同じで、ブラウザは各runnerで `workers: 1`、戦役マトリクスは `max-parallel: 8` です。
+
+### 戦場ブラウザテストの旧版と現行版
+
+現行版は `siege_step` の応答を反映した戦場ビューでラウンドの進行、交戦終了、決闘への移行を確認します。配置前後の `tacticalRead` では、断言に使うビューの項目だけをPlaywrightへ返します。独立した `/api/state` の取得、アニメーション前後の完全な保存内容、乱数の断言は維持しました。旧版はこの二つの変更だけを戻した構成です。
+
+全体CIは6回とも成功しました。右端は `battle-movement`、`battle-layout`、`battle-siege` を両端末で実行した6件のケース時間の合計で、他のジョブと並行して実行された時間も含みます。
+
+| 比較 | 旧版の全体CI | 現行版の全体CI | 全体の差 | 対象ケースの短縮 |
+| --- | ---: | ---: | ---: | ---: |
+| 初回、旧版 → 現行版 | [20:05](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43712233962) | [20:38](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43713964492) | 33秒増 | 1:11 |
+| 再測定1、旧版 → 現行版 | [19:35](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43719254677) | [19:21](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43721007076) | 14秒減 | 1:06 |
+| 再測定2、現行版 → 旧版 | [20:33](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43724694137) | [20:44](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43722764945) | 11秒増 | 1:46 |
+
+現行版の対象ケースは3組とも短縮しました。全体CIの短縮は1組だけでした。[再測定2の現行版](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43722764945/job/132838687859)では、Pythonの戦役第3組が最後に完了しました。作成から開始までの8:12のうち、同時実行枠を待った時間は約8:11で、枠が空いてから開始までは1秒でした。
+
+### Python戦役テスト第3組と第4組の順序比較
+
+現行の戦場テストを使い、戦役マトリクス内でPythonの第3組と第4組だけを入れ替えました。同時実行枠の待ち時間は、マトリクスの作成時刻と先行ジョブの完了時刻から見積もりました。
+
+| 実行 | 第3組の枠待ち | 第4組の枠待ち | 最後に終わった戦役テスト | 最終ゲート直前のジョブ | 全体CI |
+| --- | ---: | ---: | --- | --- | ---: |
+| [従来の順序](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43727716680) | 6:15 | 0:00 | Python第3組 | タッチ第2組 | 19:50 |
+| [第3組と第4組を入れ替え](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43729619529) | 0:00 | 7:47 | Python第4組 | デスクトップ第1組 | 20:49 |
+
+枠が利用可能になってから両組が開始するまでの時間は、両実行を通じて1〜2秒でした。マトリクスの作成から数えると第3組は5:24早く完了し、戦役マトリクス全体の完了は1:10遅くなりました。入れ替え後は第4組の完了からさらに1:38後にデスクトップ第1組が完了し、その後に最終ゲートへ進みました。全体CIは59秒長くなりました。[入れ替え後のPython第4組](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43729619529/job/132859522794)
+
+### デスクトップ第1組のrunner比較
+
+順序比較では、デスクトップ第1組のrunner待ちは両回とも2秒でした。入れ替え後はCI全体の開始からWebビルドが完了して同組がキューに入るまでが53秒、runnerを得てからテストが始まるまでの準備が32秒、テストステップが3:04長くなりました。従来の順序での実行と比べて16ケースすべてが長くかかりました。各ケースの時間は過去の同一条件での実測範囲に収まっています。[従来の順序のデスクトップ第1組](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43727716680/job/132853811786)・[入れ替え後のデスクトップ第1組](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43729619529/job/132859817897)
+
+[runner比較](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43733446345)では、同じデスクトップ第1組を4台で各2回実行しました。各回16ケース、計128件が再試行なしで成功しました。CPU使用率、メモリ、I/Oは5秒間隔で採取し、各ケースの時間とともに各ジョブの成果物に保存しました。
+
+| runner | CPU | 1回目 | 2回目 |
+| --- | --- | ---: | ---: |
+| [初回](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43733446345/job/132870766441) | AMD EPYC 9V45 | 9:29 | 9:24 |
+| [比較A](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43733446345/job/132876785747) | Intel Xeon Platinum 8370C | 14:26 | 14:30 |
+| [比較B](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43733446345/job/132876785804) | AMD EPYC 7763 | 15:33 | 15:49 |
+| [比較C](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/43733446345/job/132876785704) | AMD EPYC 7763 | 15:15 | 15:14 |
+
+同じrunner内での差は最大16秒、runner間では最大6:25でした。比較3台では、すべてのケースが初回runnerの2回より長くかかりました。実行前の同じ単一スレッド計算も初回runnerが157〜170ミリ秒、比較3台が239〜293ミリ秒でした。テスト中に利用可能なメモリは最低でも約8 GiBあり、比較3台のI/O待ちの割合は初回runnerより小さくなりました。実行時間の差はrunner間の持続的な性能差と整合します。過去の全体CIではCPU型番を採取していないため、当時の遅い実行の機種は特定できません。
+
+通常CIは従来の戦役テスト順序と現行の戦場テストを採用します。分割の割り当てと重み、検証範囲、戦役テストの同時実行上限8も維持します。

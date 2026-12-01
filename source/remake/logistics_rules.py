@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 from fractions import Fraction
+from functools import lru_cache
 from math import ceil
 from types import MappingProxyType
 
@@ -61,6 +62,17 @@ def _share(days, parts):
     return edges
 
 
+@lru_cache(maxsize=2048)
+def _river_shares(days, segments):
+    return tuple(_share(days, [(mode, Fraction(str(distance)) / Fraction(str(speed)))
+                               for mode, distance, speed in segments]))
+
+
+@lru_cache(maxsize=2048)
+def _daily_cargo_weights(parts, start, days):
+    return tuple(weight(parts, day, 1, rates=CARGO_GRAIN_LOSS_BPS) for day in range(start, start + days))
+
+
 def _land_access(leg, days, reverse):
     geometry = leg.get('timing_geometry', {}).get('parts', ())
     if not geometry:
@@ -94,9 +106,9 @@ def leg_parts(leg, rules=None, *, locations=False):
         reaches = leg['river_segments']
         if reverse:
             reaches = reversed(reaches)
-        parts = [(('river_' + reach['flow'], reach.get('reach_id')) if locations else 'river_' + reach['flow'],
-                  Fraction(str(reach['distance_km'])) / Fraction(str(reach['speed_km_per_day'])))
-                 for reach in reaches]
+        segments = tuple((('river_' + reach['flow'], reach.get('reach_id')) if locations else 'river_' + reach['flow'],
+                          reach['distance_km'], reach['speed_km_per_day']) for reach in reaches)
+        water_parts = _river_shares(water, segments)
     else:
         # Calm sea quotes retain the calibrated days from the catalog.
         # A monsoon changes that total at departure, while access and embark
@@ -104,16 +116,16 @@ def leg_parts(leg, rules=None, *, locations=False):
         land = min(land, days)
         embark = min(embark, days - land)
         water = days - land - embark
-        parts = [(('sea', 'sea') if locations else 'sea', 1)]
+        water_parts = [((('sea', 'sea') if locations else 'sea'), water * DAY_TICKS)] if water else []
     start, end = _land_access(leg, land, reverse)
     if locations:
-        water_parts = [(mode, ticks, place) for (mode, place), ticks in _share(water, parts)]
+        water_parts = [(mode, ticks, place) for (mode, place), ticks in water_parts]
         return [(mode, ticks, place) for mode, ticks, place in [
             ('plain', start, 'leading'), ('embark', embark*DAY_TICKS, 'embark'),
             *water_parts, ('plain', end, 'trailing'),
         ] if ticks]
     return [(kind, ticks) for kind, ticks in [
-        ('plain', start), ('embark', embark * DAY_TICKS), *_share(water, parts), ('plain', end)
+        ('plain', start), ('embark', embark * DAY_TICKS), *water_parts, ('plain', end)
     ] if ticks]
 
 
@@ -184,7 +196,8 @@ def estimate_cargo(grain, parts, days, *, start=0, remainder=0, rates=CARGO_GRAI
             weights = tuple(weight(key[0], day, 1, rates=rates) for day in turn_weights)
             cache[key] = weights
     if weights is None:
-        weights = (weight(parts, day, 1, rates=rates) for day in turn_weights)
+        weights = (_daily_cargo_weights(tuple(map(tuple, parts)), start, days) if rates is CARGO_GRAIN_LOSS_BPS
+                   else (weight(parts, day, 1, rates=rates) for day in turn_weights))
     for weighted_bps in weights:
         lost, remainder = cargo_loss(grain, weighted_bps, remainder)
         grain -= lost

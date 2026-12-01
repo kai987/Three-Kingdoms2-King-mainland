@@ -528,6 +528,12 @@ def leg_cargo(game,state,leg,grain,remainder):
 
 
 def _apply_cargo(grain,remainder,rates):
+    # The evidence recorder observes every quote, including cache hits.
+    return _cached_cargo(grain, remainder, tuple(rates))
+
+
+@lru_cache(maxsize=4096)
+def _cached_cargo(grain, remainder, rates):
     for weight in rates:
         lost,remainder=rules.cargo_loss(grain,weight,remainder)
         grain-=lost

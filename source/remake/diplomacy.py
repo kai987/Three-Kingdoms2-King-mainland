@@ -3,6 +3,7 @@ from copy import deepcopy
 
 from . import command_books, grain_relief, logistics, officer_relations, succession, treasures
 from . import grain_units
+from . import defensive_coalitions
 from .errors import GameError
 from .officers import deserialize_officer_ref, parse_officer_ref, ref_sort_key, recruitment_loyalty
 
@@ -106,12 +107,15 @@ def expiry(state, first, second):
 
 
 def allied(state, first, second):
-    return expiry(state, first, second) is not None
+    return expiry(state, first, second) is not None or defensive_coalitions.partners(state, first, second)
 
 
 def alliances(state):
-    return [key.split('|') for key in sorted(_section(state, 'treaties'))
-            if allied(state, *key.split('|'))]
+    from itertools import combinations
+    pairs = {key for key in _section(state, 'treaties') if expiry(state, *key.split('|'))}
+    for row in defensive_coalitions.campaigns(state).values():
+        pairs.update(_pair(a, b) for a, b in combinations(row['members'], 2))
+    return [key.split('|') for key in sorted(pairs)]
 
 
 def _change_relation(state, first, second, delta):
@@ -145,7 +149,7 @@ def battle_relations(game, state, battle):
     factions = game.catalog.factions.keys() - {'neutral'}
     for first in sorted(attackers & factions):
         for second in sorted(defenders & factions):
-            if first == second:
+            if first == second or defensive_coalitions.partners(state, first, second):
                 continue
             if current:
                 _section(state, 'treaties').pop(_pair(first, second), None)
@@ -165,6 +169,7 @@ def synchronize(game, state):
     if data is None:
         return
     ended = state.extension['ended_factions']
+    defensive_coalitions.prune(state)
     for key in list(data['treaties']):
         pair = key.split('|')
         if not expiry(state, *pair) or _rupture_now(state, key):
@@ -238,6 +243,8 @@ def _options(game, state, owner, target, own, other, aid_cities=()):
     historical = historical_campaigns.historical_allied(state, owner, target)
     end = expiry(state, owner, target)
     pact = dict(historical=historical, turns=end-state.turn if end else None) if historical or end else None
+    if defensive_coalitions.partners(state, owner, target):
+        pact = dict(historical=historical, turns=None, defensive=True)
     score = max(historic_floor(state), relation(state, owner, target)) if historical else relation(state, owner, target)
     prisoners = _prisoners(game, state, owner, target)
     attacks = set()
@@ -631,13 +638,14 @@ def validate(game, state):
     data = state.extension[KEY]
     factions = set(game.catalog.factions) - {'neutral'}
     required = {'relations', 'treaties', 'prisoners', 'requests'}
-    sections = {'grain_aid'}
+    sections = {'grain_aid', defensive_coalitions.FIELD}
     if modern(state):
         from . import diplomacy_envoys
         sections.update((diplomacy_envoys.MISSIONS, diplomacy_envoys.REFUNDS, 'version'))
     if (not isinstance(data, dict) or set(data) - sections != required
             or any(not isinstance(section, dict) for name, section in data.items() if name != 'version')):
         raise ValueError('Invalid diplomacy records')
+    defensive_coalitions.validate(data.get(defensive_coalitions.FIELD, {}), factions, state)
     for key, count in data.get('grain_aid', {}).items():
         pair = key.split('|')
         if len(pair) != 2 or len(set(pair)) != 2 or not set(pair) <= factions or type(count) is not int or count < 1:
