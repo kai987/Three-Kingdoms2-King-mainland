@@ -93,7 +93,8 @@ def calculate(stock, forecast, *, holds=()):
     baseline = tuple((income, due, 0) for income, due, _ in forecast.timeline)
     baseline_gaps, _, _ = faction_economy.balance(stock, baseline)
     possible = (*forecast.conditional_receipts.items(), *holds)
-    gaps, closing, _ = faction_economy.balance(stock, forecast.timeline, possible)
+    gaps, closing, _ = faction_economy.balance(stock, forecast.timeline, possible,
+            before_meals=getattr(forecast, 'wharf_receipts', None))
     return Demand(baseline_gaps, forecast.gaps, gaps, closing, sum(amount for _, amount in holds))
 
 

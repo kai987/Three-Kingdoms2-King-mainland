@@ -70,11 +70,19 @@ def initialize(game, state, *, legacy=False):
         schema=schema, turn=state.turn, factions=factions)
 
 
-def remaining(state, owner):
+def unspent(state, owner):
     row = state.extension.get('command_books', {}).get('factions', {}).get(owner)
     if row is None or owner in state.extension.get('ended_factions', []):
         return 0
     return max(0, row['total'] - row['used'])
+
+
+def remaining(state, owner):
+    available = unspent(state, owner)
+    if available and state.extension.get('transport_infrastructure_rules_version') == 308 and owner != state.player:
+        from . import transport_infrastructure
+        return max(0, available - transport_infrastructure.outstanding_books(state, owner))
+    return available
 
 
 def can_spend(state, owner, kind=1):
@@ -98,12 +106,16 @@ def can_depart(state, city):
     return sum(key == city for key in _departures(state)) < CITY_DEPARTURES
 
 
-def spend(state, city, kind):
+def spend(state, city, kind, *, wharf_continuation=False):
     """Shared service commit point, called once per accepted strategic order."""
     if type(kind) is not str or kind not in COSTS:
         raise ValueError('Unknown strategic order receipt kind')
     amount = cost(kind)
-    require(state, city.owner, amount)
+    if wharf_continuation:
+        if kind != 'dispatch_transport' or unspent(state, city.owner) < amount:
+            raise GameError('本勢力命令書不足。')
+    else:
+        require(state, city.owner, amount)
     if amount:
         row = state.extension['command_books']['factions'][city.owner]
         close_allocation(state, city.owner)

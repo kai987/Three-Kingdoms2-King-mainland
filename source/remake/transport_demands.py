@@ -66,7 +66,8 @@ def city_shortage(game, state, plan, key):
     possible = list(forecast.conditional_receipts.items())
     if strategic_granary.enabled(state):
         possible.extend(granary_demand.held_deliveries(game, state, plan, key))
-    conditional = remaining - sum(n for _, n in faction_economy.balance(stock, forecast.timeline, possible)[0])
+    conditional = remaining - sum(n for _, n in faction_economy.balance(stock, forecast.timeline, possible,
+            before_meals=getattr(forecast, 'wharf_receipts', None))[0])
     return Demand(plan.owner, 'city', key, priority, now + ahead * 10, gross, remaining,
                   gross - remaining, conditional,
                   tuple((now + t * 10, amount) for t, amount in gaps),

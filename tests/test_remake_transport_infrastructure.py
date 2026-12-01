@@ -372,6 +372,54 @@ class InfrastructureTests(unittest.TestCase):
             self.assertEqual(game.state.extension[wharf.POOL]['nodes']['wharf-fuling']['seized'],deposited)
             advance(game)
 
+    def test_coordinated_receipt_is_physical_and_expires_on_cancel_or_capture(self):
+        from remake.transport_demands import city_shortage
+        game = world(
+            version=308, faction='observer', ai_logistics_strategy_version=212,
+            transport_coordination_rules_version=30412, transport_capacity_rules_version=303,
+            transport_capacity_options={'double_dispatch': True})
+        state = game.state
+        source, target = state.cities[SOURCE], state.cities[TARGET]
+        source.grain += target.grain - 900
+        target.grain = 900
+        state.phase = 'ai'
+        with grain_units.using(state):
+            logistics.prepare_ai(game, state, source.owner)
+            policy = logistics._pool(state)['cities'][SOURCE]['policy']
+            policy['enabled'] = True
+            owner = source.owner
+            memo = {}
+            def forecast():
+                return faction_economy.plan(game, state, owner, coordinated=True, forecast_memo=memo)
+            old = forecast()
+            gap = dict(old.cities[TARGET].gaps)[2]
+            self.assertGreater(gap, 0)
+            before = command_books.remaining(state, owner)
+            offer = wharf.quote(game, state, owner, ROUTE, SOURCE, [gap], 40, automatic=True)
+            self.assertIsNone(offer['blocked'])
+            wharf.execute(game, state, dict(action='dispatch', id=1, route=ROUTE, source=SOURCE,
+                          batches=[gap], deadline=40, escort=offer['escort']), owner)
+            state_hash = digest(game.to_dict())
+            with patch.object(wharf, '_remaining_delivery', wraps=wharf._remaining_delivery) as calls:
+                active = forecast()
+                self.assertEqual(calls.call_count, 1)
+            net = active.cities[TARGET].wharf_receipts[2]
+            self.assertEqual(dict(active.cities[TARGET].gaps)[2], gap-net)
+            self.assertLess(city_shortage(game,state,active,TARGET).remaining,
+                            city_shortage(game,state,old,TARGET).remaining)
+            self.assertEqual(wharf.planned_receipts(game,state,owner,9), {TARGET:{2:net}})
+            self.assertEqual(digest(game.to_dict()), state_hash)
+            self.assertEqual(target.grain, 900)
+            self.assertEqual((command_books.unspent(state,owner),command_books.remaining(state,owner)),
+                             (before-1,before-3))
+            target.owner='wei'
+            self.assertEqual(wharf.planned_receipts(game,state,owner,9), {})
+            self.assertEqual(command_books.remaining(state,owner),before-1)
+            target.owner=owner
+            wharf.execute(game,state,dict(action='cancel',id=1),owner)
+            self.assertEqual(forecast().cities[TARGET].gaps, old.cities[TARGET].gaps)
+            self.assertEqual(command_books.remaining(state,owner),before-1)
+
     def test_day_idempotent_and_berth_single_job(self):
         g=world()
         payload,_=order(g,[3000])

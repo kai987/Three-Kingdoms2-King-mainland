@@ -17,6 +17,7 @@ FIELD = 'transport_infrastructure_rules_version'
 POOL = 'transport_infrastructure'
 VERSION = 3042
 COST_VERSION = 3043
+COORDINATED_VERSION = 308
 COMMAND = 'infrastructure_order'
 MAX_PLANS = 12
 PER_OWNER = 2
@@ -90,11 +91,11 @@ def is_observed():
 
 
 def cost_choice(state):
-    return state.extension.get(FIELD) == COST_VERSION
+    return state.extension.get(FIELD) in (COST_VERSION, COORDINATED_VERSION)
 
 
 def initialize(game, state, version):
-    if type(version) is not int or version not in (0, VERSION, COST_VERSION) or (
+    if type(version) is not int or version not in (0, VERSION, COST_VERSION, COORDINATED_VERSION) or (
             version and (rules.version(state) != rules.CURRENT or enabled(state))):
         raise GameError(INVALID)
     if not version:
@@ -324,6 +325,9 @@ def quote(game, state, owner, route, source, batches, deadline, *, escort=None, 
             or any(row['owner']==owner and row['target']==target for row in prior)):
         return dict(blocked='plan_limit')
     blocker=transport_capacity.dispatch_blocker(state,start)
+    if (state.extension[FIELD] == COORDINATED_VERSION and automatic and not books_available(state, owner)
+            and not blocker):
+        return dict(blocked='books')
     if blocker or not command_books.can_spend(state,owner,ORDER):
         return dict(blocked=blocker or 'books')
     if winter_weather.stage(state)>=4:
@@ -412,8 +416,8 @@ def _dispatch(game, state, owner, offer, batches):
                prefix=dict.fromkeys(BALANCES,0), balances=dict.fromkeys(BALANCES,0),
                metrics=dict.fromkeys(('travel','handling','waiting','return_days','hunger_days','hunger_losses'),0))
     ledger['next_id'] += 1
-    ledger['jobs'][str(ident)] = row
     command_books.spend(state,city,ORDER)
+    ledger['jobs'][str(ident)] = row
     transport_capacity.record_dispatch(state,city.id)
     domestic.on_departure(game,state,[row['escort']],city.id)
     state.extension['officer_actions'][str(row['escort'])] = state.turn
@@ -609,10 +613,10 @@ def _handle(game,state,row,tick,berths,outward,backward):
                 return False
     if moving_on and row['stage']+1 not in row['paid']:
         city=state.cities[row['source']]
-        if city.owner!=row['owner'] or not command_books.can_spend(state,city.owner,ORDER):
+        if city.owner!=row['owner'] or command_books.unspent(state,city.owner) < command_books.cost(ORDER):
             row['blocked']='books' if city.owner==row['owner'] else 'permission'
             return False
-        command_books.spend(state,city,ORDER)
+        command_books.spend(state,city,ORDER,wharf_continuation=True)
         row['paid'].append(row['stage']+1)
         if is_observed():
             _observe('book',state,tick,chain=row['id'],owner=row['owner'],city=city.id,
@@ -890,11 +894,88 @@ def compare_costs(relay,direct,need,deadline,*,funded):
 
 def outstanding_books(state,owner):
     return sum(3-len(row['paid']) for row in jobs(state)
-               if row['owner']==owner and not row['cancel'] and not row['returning'])
+               if row['owner']==owner and not row['cancel'] and not row['returning']
+               and (state.extension.get(FIELD) != COORDINATED_VERSION or
+                    (row['blocked'] in (None, 'queue', 'books') and row['phase'] != 'waiting_return'
+                     and all(key in state.cities and state.cities[key].owner == owner
+                             for key in (row['source'], row['target'])))))
 
 
 def books_available(state,owner):
-    return command_books.remaining(state,owner)>=3*command_books.cost(ORDER)+outstanding_books(state,owner)
+    return command_books.unspent(state,owner)>=3*command_books.cost(ORDER)+outstanding_books(state,owner)
+
+
+def planned_receipts(game, state, owner, turns):
+    """Expected physical receipts before city meals. Never spend or post a forecast."""
+    now = (state.turn - 1) * 10
+    active = list(jobs(state))
+    result = {}
+    for row in active:
+        if (row['owner'] != owner or row['returning'] or row['cancel'] or row['arrival'] is not None
+                or row['blocked'] or row['phase'] not in ('moving', 'loading', 'unloading')):
+            continue
+        if _access(game, state, row, row['source'], row['target']):
+            continue
+        if any(other is not row and not other['returning'] and set(other['banks']).intersection(row['banks'])
+               for other in active):
+            continue  # Shared berth timing is unresolved until one chain clears it.
+        due_books = 3 - len(row['paid'])
+        if due_books and command_books.unspent(state, owner) < outstanding_books(state, owner):
+            continue
+        estimate = _remaining_delivery(game, state, row)
+        if estimate is None:
+            continue
+        days, net = estimate
+        installment = max(1, rules.ceil_div(days, 10))
+        if (now + days >= row['deadline'] or days > 31 - state.day or installment > turns
+                or (due_books and owner == state.player and installment == 1)):
+            continue  # Player orders have no automatic reservation for later stages.
+        amount = min(net, logistics.LIMIT - state.cities[row['target']].grain)
+        if amount > 0:
+            by_date = result.setdefault(row['target'], {})
+            by_date[installment] = by_date.get(installment, 0) + amount
+    return result
+
+
+def _remaining_delivery(game, state, row):
+    stages = sections(game, row['route'], row['source'], row['month'])
+    balances = row['balances']
+    cargo = sum(balances[k] for k in CARGO)
+    remainder = row['loss_remainder']
+    rate = grain_units.amount(HANDLING)
+    days = weight = 0
+    policy = logistics._pool(state)['cities'][row['source']]['policy']
+    for i in range(row['stage'], len(stages)):
+        leg = stages[i]
+        current = i == row['stage']
+        moving = not current or row['phase'] == 'moving'
+        if moving:
+            if (not current and transport_capacity.enabled(state, 'physical_capacity')
+                    and cargo + balances['rations'] > _cap(state, (leg,), policy)):
+                return None
+            parts = tuple(winter_travel._segments(leg.parts, row['offset'] if current else 0))
+            work = tuple(size for _, size in parts)
+            rates = _rates(state, tuple(part for part, _ in parts))
+            time, meals, _, blocked = winter_travel._forecast(work, rates, _wait_rate(state, leg.region))
+            if blocked:
+                return None
+            cargo, remainder = winter_travel._apply_cargo(cargo, remainder, winter_travel._cargo_rates(work, rates))
+            days += time
+            weight += meals
+        if i < 2:
+            if moving:
+                handling = 2 * rules.ceil_div(cargo, rate)
+            elif row['phase'] == 'unloading':
+                handling = rules.ceil_div(balances['cargo'], rate) + rules.ceil_div(cargo, rate)
+            else:
+                handling = rules.ceil_div(balances[f'bank{i}'], rate)
+            days += handling
+            weight += handling * _wait_rate(state, leg.region)
+    units = state.officers[row['escort']].troops + 100
+    meals = rules.ceil_div(max(0, units * weight - row['credit']), grain_units.denominator() * rules.RATION_SCALE)
+    if meals > balances['rations']:
+        return None
+    return days, cargo
 
 
 def consider_ai(game,state,owner):
@@ -922,7 +1003,7 @@ def consider_ai(game,state,owner):
             policy=logistics._pool(state)['cities'][source]['policy'] if start else None
             reason=('inactive_endpoint' if start is None else 'permission' if start.owner!=owner
                     else 'source_policy' if not policy['enabled'] or
-                    (version==COST_VERSION and policy['target_city'] not in (None,target)) else None)
+                    (cost_choice(state) and policy['target_city'] not in (None,target)) else None)
             if reason:
                 if traced:
                     _observe('ai_route',state,now,owner=owner,source=source,target=target,route=route,
@@ -942,7 +1023,8 @@ def consider_ai(game,state,owner):
                          outcome='no_books',demand_evaluated=False)
         return False
     from . import faction_economy, granary_demand
-    plan=faction_economy.plan(game,state,owner,granary=True)
+    plan=faction_economy.plan(game,state,owner,granary=True,
+                              coordinated=version==COORDINATED_VERSION and 'transport_coordination' in state.extension)
     absent=game._march_ids(state)
     for index,(route,source,target) in enumerate(owned):
         demand=granary_demand.for_city(game,state,plan,target)
@@ -1146,7 +1228,7 @@ def _validate_events(job,now):
 def validate(game,state):
     if FIELD not in state.extension and POOL not in state.extension:
         return
-    if (type(state.extension.get(FIELD)) is not int or state.extension[FIELD] not in (VERSION,COST_VERSION)
+    if (type(state.extension.get(FIELD)) is not int or state.extension[FIELD] not in (VERSION,COST_VERSION,COORDINATED_VERSION)
             or POOL not in state.extension or rules.version(state)!=rules.CURRENT):
         raise ValueError('Wharf version')
     ledger=state.extension[POOL]

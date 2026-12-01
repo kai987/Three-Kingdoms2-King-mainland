@@ -702,6 +702,7 @@ function selectFaction(){
    <select id="infrastructure-option">${[
     [0,'關閉','無効'],[3042,'V3.0.4.2 舊選路','V3.0.4.2 従来の経路選択'],
     [3043,'V3.0.4.3 比較往返成本','V3.0.4.3 往復費用で比較'],
+    [308,'V3.0.8 河埠與調糧協同','V3.0.8 河港と糧輸送の連携'],
    ].map(([value,zh,ja])=>'<option value="'+value+'" '+(campaignInfrastructure===value?'selected':'')+'>'+battleText(zh,ja)+'</option>').join('')}</select>
   </label>
   <label class="setup-winter"><input id="transshipment-option" type="checkbox" ${campaignTransshipment?'checked':''}> ${battleText('啟用城池中轉 V3.0.4（實驗）','都市間の積み替え V3.0.4 を有効にする（実験）')}</label>

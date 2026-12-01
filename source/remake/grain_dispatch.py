@@ -179,7 +179,8 @@ def dispatch(game, state, owner, *, plan=None):
             if command_books.remaining(state, owner) < command_books.cost('dispatch_transport') + local_orders:
                 issue['reason'] = 'books_reserved_for_immediate_relief'
                 break
-            gaps, balances, _ = faction_economy.balance(stock, forecast.timeline, past)
+            gaps, balances, _ = faction_economy.balance(stock, forecast.timeline, past,
+                before_meals=getattr(forecast, 'wharf_receipts', None))
             priority = []
             for candidate in queue:
                 source, escort, mode, quote, rations, gross, net, minimum, back_days = candidate
