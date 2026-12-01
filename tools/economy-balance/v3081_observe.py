@@ -1,8 +1,7 @@
 """Paired, unassisted campaign observations for the V3.0.8.1 default decision."""
 import argparse
-from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 from functools import partial
 import gzip
 from itertools import count
@@ -122,7 +121,7 @@ def run(scenario, saved, version, directory, *, turns, capture=True):
         for _ in range(turns):
             if game.state.phase=='finished':
                 break
-            with recorder.audit.command(game,'observe_turn'):
+            with recorder.audit.command(game,'observe_turn') if capture else nullcontext():
                 game.command('observe_turn',{},game.revision)
             completed+=1
             if recorder.audit.errors:
