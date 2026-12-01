@@ -1,5 +1,36 @@
 # 表示変更のCIとブラウザ検証時間
 
+## 2026-12-01 の全体検証
+
+PR [#95](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46509980626)、[#96](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46576067676)、[#97](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46609874799)の変更前の実測は、最初のジョブ開始から最終ゲート完了まで順に21分35秒、24分02秒、29分48秒でした。最後に待ったジョブは順にPython戦役第5組、デスクトップ第2組、タッチ第1組です。
+
+両端末の59ケースには端末別の中央値を使います。戦役は各バックエンド6組、同時実行は8組を維持し、ジョブ所要時間の中央値が長い組から開始します。新しい候補のWASM・CPU照合とブラウザ検証は、同じ成果物IDと内容SHAを検証してから並列で実行します。マージ後にPRの証跡を再利用する場合は、従来どおり新しいビルド内で照合します。
+
+[入力CSV](ci-critical-path-20261201.csv)の3列は実行ID順のミリ秒です。ブラウザは各実行の `browser-timing-summary-*/summary.json` の `cases[].duration_ms`、戦役はActions APIの各ジョブの終了時刻と開始時刻の差を使います。CSVのSHA-256は `3bd75da0b500115a12065bb5544632ca0fdfd935db4aaae0ab44fb17d394aa10` です。次のコマンドで端末別の重みを照合し、戦役の起動順を再計算できます。
+
+```sh
+python3 - <<'PY'
+import csv, json, statistics
+from pathlib import Path
+
+baseline = json.loads(Path('tools/browser-tests/case-durations.json').read_text())
+measured = {device: {} for device in baseline['projects']}
+campaign = []
+with Path('docs/ci-critical-path-20261201.csv').open() as stream:
+    rows = csv.reader(stream)
+    next(rows)
+    for suite, name, *samples in rows:
+        duration = statistics.median(map(int, samples))
+        if suite in measured:
+            measured[suite][name] = duration
+        else:
+            campaign.append((duration, suite, name))
+assert measured == baseline['projects']
+for duration, backend, shard in sorted(campaign, reverse=True):
+    print(backend, shard, duration)
+PY
+```
+
 単挑の外観設定、既存の第一・第二版の原画／プロンプト、素材の生成ツールと対応テストは、戦闘表示・人物表示として明示的に分類します。PNGの再構築、SHA、余白、原画保護、実際の装備との対応、全劇本の基本整合性は残します。原画・プロンプトと説明だけを変更した場合は公開しません。未知の兵器、世代、パス、共有ルールやCI自身の変更は、引き続き全体検証になります。
 
 ブラウザはデスクトップ・タッチ各3分割で、各runnerの`workers:1`を維持します。既存の並列実行に加え、[レビュー済みの実測値](../tools/browser-tests/case-durations.json)を用いて、長いケースから予想合計時間の短い組へ配ります。新しいケースは明示的な120秒の仮の重みで必ず含め、所要時間未計測のIDを表示します。

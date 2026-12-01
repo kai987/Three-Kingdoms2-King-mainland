@@ -13,7 +13,7 @@ GROUPS = frozenset(('boot', 'audio', 'map', 'scenarios', 'people', 'economy',
                     'logistics', 'battle', 'cloud', 'save', 'portraits', 'event-scenes'))
 FLAGS = ('full', 'docs_only', 'web', 'native', 'rules', 'soak', 'resupply', 'publish')
 JOBS = ('docs-check', 'source-and-browser', 'native-rules', 'scoped-tests',
-        'campaign-rules', 'campaign-soak', 'web-build', 'browser-ui', 'resupply-ui')
+        'campaign-rules', 'campaign-soak', 'web-build', 'wasm-parity', 'browser-ui', 'resupply-ui')
 SHA = re.compile(r'^[a-f0-9]{40}(?:[a-f0-9]{24})?$')
 
 
@@ -85,6 +85,7 @@ def required_jobs(plan):
         'campaign-rules': plan['rules'],
         'campaign-soak': plan['soak'],
         'web-build': plan['web'],
+        'wasm-parity': plan['web'],
         'browser-ui': plan['web'],
         'resupply-ui': plan['resupply'],
     }
