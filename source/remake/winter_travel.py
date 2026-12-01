@@ -527,6 +527,7 @@ def leg_cargo(game,state,leg,grain,remainder):
     return _apply_cargo(grain,remainder,rates)
 
 
+@lru_cache(maxsize=4096)
 def _apply_cargo(grain,remainder,rates):
     for weight in rates:
         lost,remainder=rules.cargo_loss(grain,weight,remainder)

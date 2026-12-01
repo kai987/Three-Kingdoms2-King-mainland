@@ -52,6 +52,26 @@ class DevelopmentTests(unittest.TestCase):
             development.execute(game, state, payload, owner)
         self.assertEqual(before, state)
 
+    def test_forecast_reuses_production_only_while_all_inputs_match(self):
+        from remake import city_economy
+        game, state = setup()
+        row = state.extension['city_development']['cities']['capital']
+        facility = state.extension['facilities']['cities']['capital']
+        income = lambda: city_economy._normal_income(game, 'capital', state, (217,4), None)
+        with patch.object(game, '_ai_routes', (game.catalog.data, {}), create=True):
+            with patch.object(development, 'adjust_income', wraps=development.adjust_income) as adjust:
+                initial = income()
+                income()['grain'] = -1
+                self.assertEqual(initial, city_economy._normal_income(game, 'capital', state, (217,5), None))
+                self.assertEqual(adjust.call_count, 1)
+                for field in ('population', 'land', 'industry', 'governance'):
+                    row[field] += 1
+                    income()
+                facility['damage'] += 1
+                final = income()
+                self.assertEqual(adjust.call_count, 6)
+        self.assertEqual(final, income())
+
     def test_missing_extension_views_quotes_and_income_are_pure(self):
         game, state = setup()
         del state.extension['city_development']

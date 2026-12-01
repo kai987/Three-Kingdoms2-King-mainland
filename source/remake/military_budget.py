@@ -80,8 +80,8 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
     if not cities:
         return {}
     absent=city_economy.absent_troops(game,state)
-    stationed=city_economy.stationed_troops(game,state,absent) if stationed is None else stationed
-    front={city.id for city in logistics._fronts(game,state,owner)}
+    stationed=city_economy.stationed_troops(game,state,absent,cities=cities) if stationed is None else stationed
+    front={city.id for city in logistics._fronts(game,state,owner,holdings=cities)}
     data=game.catalog.data
     granaries=set(data.get('logistics_granary_cities',()))
     in_transit=defaultdict(int)

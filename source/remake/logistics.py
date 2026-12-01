@@ -312,9 +312,19 @@ def _inbound(state, key, *, game=None):
     return dict(result,grain=sum(inbound_grain(game,r,state) for r in rows),officers=0)
 
 
-def _fronts(game, state, owner):
+def _fronts(game, state, owner, *, holdings=None):
+    routes = game._known_routes(state)
+    phase = getattr(game, '_ai_routes', None)
+    if phase is not None and phase[0] is game.catalog.data:
+        # _neighbors indexes these same dated, directional links once per AI phase.
+        cities = holdings if holdings is not None else (c.id for c in state.cities.values() if c.owner == owner)
+        graph = game._directional_neighbors(routes, phase[1])
+        allies = {owner, 'neutral'}
+        allies.update(f for pair in historical_campaigns.alliances(state) if owner in pair for f in pair)
+        return [state.cities[k] for k in sorted(cities)
+                if any(n in state.cities and state.cities[n].owner not in allies for n in graph.get(k, ()))]
     found = set()
-    for route in game._known_routes(state):
+    for route in routes:
         for a, b in ((route['from'], route['to']), (route['to'], route['from'])):
             if (a in state.cities and b in state.cities and state.cities[a].owner == owner
                     and state.cities[b].owner not in {owner, 'neutral'}
@@ -357,11 +367,23 @@ def _safe_engine(game, policy):
     Rejecting only its fastest answer would miss a longer safe land detour.
     Copies keep the catalog and all published geometry fingerprints unchanged.
     """
+    phase = getattr(game, '_ai_routes', None)
+    cache = phase[1] if phase is not None and phase[0] is game.catalog.data else None
+    key = ('transport-roads', policy['allow_sea'], policy['allow_special'])
+    if cache is None or key not in cache:
+        catalog = copy(game.catalog)
+        catalog.data = dict(catalog.data)
+        for field in ('travel_routes', 'exploration_routes'):
+            catalog.data[field] = [r for r in game.catalog.data.get(field, ()) if _permitted_route(game, policy, r)]
+        scoped = (catalog.data, {})
+        if cache is not None:
+            cache[key] = catalog, scoped
+    else:
+        catalog, scoped = cache[key]
     engine = copy(game)
-    engine.catalog = copy(game.catalog)
-    engine.catalog.data = dict(game.catalog.data,
-        travel_routes=[row for row in game.catalog.data['travel_routes'] if _permitted_route(game, policy, row)],
-        exploration_routes=[row for row in game.catalog.data.get('exploration_routes', []) if _permitted_route(game, policy, row)])
+    engine.catalog = catalog
+    if cache is not None:
+        engine._ai_routes = scoped
     return engine
 
 
@@ -370,11 +392,11 @@ def _safe_path(game, state, source, target, owner, mode, policy, **load):
 
 
 def _supply_routes(game, state, owner, pairs, policy, *, prepared_directions=None):
-    from . import ai_core
+    from . import ai_core, winter_weather
     direct_water=transport_capacity.enabled(state,'mode_aware_ai_policy')
     if direct_water:
         pairs=tuple(pairs)
-    if ai_core.enabled():
+    if ai_core.enabled() and not winter_weather.movement(state):
         data = game.catalog.data
         excluded = [r['id'] for key in ('travel_routes', 'exploration_routes') for r in data.get(key, ())
                     if not _permitted_route(game, policy, r)]

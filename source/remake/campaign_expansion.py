@@ -168,22 +168,26 @@ class ExpandedCampaign:
         if state is not None and phase is not None and phase[0] is self.catalog.data:
             # _known_routes retains each dated, discovered and ice-filtered list for
             # this AI phase. Ownership is checked live by callers, not by this index.
-            key = ('neighbors', id(routes))
-            if key not in phase[1]:
-                adjacent = {}
-                for route in routes:
-                    a, b = route['from'], route['to']
-                    for source, target in ((a, b), (b, a)):
-                        if _python_route_allowed(self.catalog.data, route, source, target):
-                            adjacent.setdefault(source, set()).add(target)
-                phase[1][key] = {node: tuple(sorted(ends)) for node, ends in adjacent.items()}
-            return list(phase[1][key].get(city, ()))
+            return list(self._directional_neighbors(routes, phase[1]).get(city, ()))
         neighbors = set()
         for route in routes:
             if city not in (route['from'],route['to']):continue
             target=route['to'] if city==route['from'] else route['from']
             if _python_route_allowed(self.catalog.data,route,city,target):neighbors.add(target)
         return sorted(neighbors)
+
+    def _directional_neighbors(self, routes, cache):
+        from .route_hazards import _python_route_allowed
+        key = ('neighbors', id(routes))
+        if key not in cache:
+            adjacent = {}
+            for route in routes:
+                a, b = route['from'], route['to']
+                for source, target in ((a, b), (b, a)):
+                    if _python_route_allowed(self.catalog.data, route, source, target):
+                        adjacent.setdefault(source, set()).add(target)
+            cache[key] = {node: tuple(sorted(ends)) for node, ends in adjacent.items()}
+        return cache[key]
 
     def _personnel_actor(self, state, city, ident):
         ident = parse_officer_ref(ident, self.catalog.rules)

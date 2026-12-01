@@ -390,6 +390,18 @@ class LogisticsTests(unittest.TestCase):
                 direct = game._travel_path(game.state, 'yinping', 'shujun', 'shu', 'special')
                 safe = logistics._safe_path(game, game.state, 'yinping', 'shujun', 'shu', 'land',
                                            dict(allow_sea=False, allow_special=False))
+                policy = dict(allow_sea=False, allow_special=False)
+                with patch.object(logistics, '_permitted_route', wraps=logistics._permitted_route) as tested:
+                    first = logistics._safe_engine(game, policy)
+                    second = logistics._safe_engine(game, policy)
+                    self.assertIs(first.catalog.data, second.catalog.data)
+                    self.assertEqual(tested.call_count, 0)
+                    water = logistics._safe_engine(game, dict(policy, allow_sea=True))
+                    self.assertIsNot(first.catalog.data, water.catalog.data)
+                    self.assertGreater(tested.call_count, 0)
+                game.state.cities['shujun'].owner = 'wei'
+                self.assertIsNone(second._travel_path(game.state, 'yinping', 'shujun', 'shu', 'land'))
+                game.state.cities['shujun'].owner = 'shu'
                 self.assertIsNotNone(direct)
                 self.assertIsNotNone(safe)
                 self.assertGreater(len(safe['path']), 2)
