@@ -3882,6 +3882,14 @@ test('road relief is opt-in and settles a real aid delivery and return',async({p
  await opening(page);
  await expect(page.locator('#road-safety-option')).toHaveValue('off');
  await expect(page.locator('#army-ration-budget-option')).not.toBeChecked();
+ const nodeRefill=page.locator('#node-refill-option'),nodeWait=page.locator('#node-wait-option');
+ await expect(nodeWait).toBeDisabled();
+ await expect(nodeWait).not.toBeChecked();
+ await page.locator('#winter-climate-option').check();
+ await nodeRefill.check();await expect(nodeWait).toBeEnabled();
+ await nodeWait.check();await expect(nodeWait).toBeChecked();
+ await nodeRefill.uncheck();await expect(nodeWait).toBeDisabled();await expect(nodeWait).not.toBeChecked();
+ await page.locator('#winter-climate-option').uncheck();
  const fixture=execFileSync(process.env.PYTHON||'python3',['-B','-c',`
 import json, sys
 sys.path[:0]=['source','tests']

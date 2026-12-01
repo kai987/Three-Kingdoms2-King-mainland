@@ -274,7 +274,7 @@
  const EQUIPMENT=new Set(['equipment_acquired']);
  const TREASURY=new Set(['treasure_found','treasure_search_failed','treasure_sold','officer_rewarded','governor_assigned']);
  const SUPPLY=new Set(['march_resupplied','march_starvation','march_retreat']);
- const SUPPLY_REASONS=new Set(['city','convoy','cargo','shortage','route_blocked','no_friendly_city','origin_changed','target_changed','completed']);
+ const SUPPLY_REASONS=new Set(['city','convoy','cargo','shortage','route_blocked','no_friendly_city','origin_changed','target_changed','completed','node_wait_return','node_wait_received','node_wait_rescue','node_wait_no_exit']);
  const BATCH=new Set(['officer_appeared','officer_death','recruit_success','recruit_failure','march_arrived','march_returned']);
  const FOUNDINGS=new Set(['faction_founded','faction_founding_skipped']);
  const COUPS=new Set(['faction_coup','faction_coup_skipped']);
@@ -524,13 +524,19 @@
  }
  function validSupplyEvent(row){
   const d=row.details;
-  if(Object.keys(d).sort().join(',')!=='grain,lost,reason,shortage_days,unit_id,unit_kind'||
+  const rescue=row.kind==='march_retreat'&&d.reason==='node_wait_rescue';
+  const fields=(rescue?'convoy_id,eta_days,':'')+'grain,lost,reason,shortage_days,unit_id,unit_kind';
+  if(Object.keys(d).sort().join(',')!==fields||
    !['march','convoy'].includes(d.unit_kind)||!SUPPLY_REASONS.has(d.reason)||row.audience!=='player'||
    row.factions.length!==1||row.city_ids.length<1||row.city_ids.length>2||
    new Set(row.city_ids).size!==row.city_ids.length||row.person_ids.length>99||
    new Set(row.person_ids).size!==row.person_ids.length)return false;
   for(const [key,min,max]of [['unit_id',1,1000000],['grain',0,100000000],['lost',0,100000000],['shortage_days',0,10000000]])
    if(!Number.isSafeInteger(d[key])||d[key]<min||d[key]>max)return false;
+  if(d.reason.startsWith('node_wait_')&&(row.kind!=='march_retreat'||d.unit_kind!=='march'))return false;
+  if(rescue&&(d.unit_kind!=='march'||row.person_ids.length||row.city_ids.length!==1||
+   !Number.isSafeInteger(d.convoy_id)||d.convoy_id<1||d.convoy_id>1000000||
+   !Number.isSafeInteger(d.eta_days)||d.eta_days<1||d.eta_days>10))return false;
   return row.kind==='march_resupplied'?d.grain>0&&d.lost===0:row.kind==='march_starvation'?d.grain===0&&d.shortage_days>0:d.grain===0&&d.lost===0;
  }
  function validSizeEvent(row){
@@ -832,10 +838,17 @@
      return text(`${c}附近的${unit}兵糧不足，目前缺糧${d.shortage_days}日，本次減員${d.lost}兵。缺糧損失已計入兵員帳本，武將不因這項減員被判定陣亡；請安排途中補給。`,`${c}付近の${unit}で兵糧が不足しています。欠乏日数は${d.shortage_days}日、今回の兵力損失は${d.lost}です。損失は兵力台帳に反映済みで、この減員による武将の戦死はありません。途中補給を手配してください。`);
     }
     case 'march_retreat':{
+     if(d.reason==='node_wait_rescue')return text(
+      `部隊 ${d.unit_id} 在${c}等候補給隊 ${d.convoy_id}，按目前條件預計 ${d.eta_days} 日後會合。糧食會在實際交接後入帳。`,
+      `部隊 ${d.unit_id} は${c}で輸送隊 ${d.convoy_id} を待機しています。現在の条件では ${d.eta_days} 日後に合流する見込みです。兵糧は実際の引き渡し後に加算されます。`);
+     if(d.reason==='node_wait_no_exit')return text(
+      `部隊 ${d.unit_id} 在${c}缺少繼續行軍的口糧，目前沒有能及時送足糧食的補給隊，也找不到能以隨軍糧抵達並接收的退路，請安排補給。`,
+      `部隊 ${d.unit_id} は${c}で次の区間に必要な兵糧が足りず、間に合う補給の見込みがなく、手持ちの兵糧で到達できる受け入れ先もありません。補給を手配してください。`);
      const unit=d.unit_kind==='convoy'?text('運輸隊','輸送隊'):text('部隊','部隊');
      if(d.reason==='no_friendly_city')return text(`${unit}已無可達的本方城池，暫時原地等候。缺糧仍會按實際等候日數結算，請安排救援。`,`${unit}が到達できる自勢力の都市を失い、現地で待機しています。待機中も実際の日数に応じて兵糧不足を処理するため、救援を手配してください。`);
      if(d.reason==='completed')return text(`${unit}已完成撤退並抵達${c}，人員與剩餘物資按實際狀態入城。`,`${unit}は撤退を終えて${c}へ到着し、武将と残る物資を実際の状況に従って収容しました。`);
-     const reason={shortage:text('持續缺糧','兵糧不足の継続'),route_blocked:text('行軍道路中斷','行軍経路の遮断'),origin_changed:text('出發城易主','出発都市の所属変更'),target_changed:text('目的城易主','目的都市の所属変更')}[d.reason]||text('目前補給狀況','現在の補給状況');
+     if(d.reason==='node_wait_received')return text(`${unit}在${c}結束原任務，人員與剩餘隨軍糧已在當地入城。`,`${unit}は元の任務を打ち切り、${c}に入城しました。武将と残る携行兵糧は収容済みです。`);
+     const reason={node_wait_return:text('滯留後缺糧且無可採信的補給','足止め後の兵糧不足と有効な補給の見込みがないこと'),shortage:text('持續缺糧','兵糧不足の継続'),route_blocked:text('行軍道路中斷','行軍経路の遮断'),origin_changed:text('出發城易主','出発都市の所属変更'),target_changed:text('目的城易主','目的都市の所属変更')}[d.reason]||text('目前補給狀況','現在の補給状況');
      return text(`${unit}因${reason}停止原任務，改向${c}撤退。撤退按實際道路與日數行走，不會立即返回原城。`,`${unit}は${reason}により元の任務を中止し、${c}への撤退に移りました。実際の経路と日数を使って移動し、出発都市へ瞬時には戻りません。`);
     }
     case 'route_discovered':return text(`${c}之間的探索航行成功，新航路已顯示於地圖。`,`${c}を結ぶ探索航行が成功し、新航路が地図に表示されました。`);
@@ -988,6 +1001,7 @@
    return `<div class="event-art event-art-scene">${backdrop}${people?`<div class="event-people">${people}</div>`:''}</div>`;
   }
   function eventTitle(row){
+   if(row.kind==='march_retreat'&&['node_wait_rescue','node_wait_no_exit'].includes(row.details.reason))return text('部隊滯留','部隊の足止め');
    return row.kind==='tactic'&&row.details.qimen_phase==='daily'?text('奇門日界效果','奇門の日界効果'):text(...KINDS[row.kind]);
   }
   function eventDate(row){return `${row.year}年${row.month}月${{1:'上旬',11:'中旬',21:'下旬'}[row.day]}`;}

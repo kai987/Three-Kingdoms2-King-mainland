@@ -292,6 +292,28 @@ def estimate(game,state,quote,*,position=0,stop=None,start_in=0,conservative=Fal
                 extra_weight=max(0,extra),reaches=result.reaches,bounded=result.bounded)
 
 
+def stationary_weight(state,region,days,current,*,start_in=0):
+    """Current warmth or the higher published stationary upper-tail charge."""
+    pool = state.extension[weather.POOL]
+    flags = tuple(sorted(pool['options'].items()))
+    ordinal = weather.ordinal((state.year,state.month,state.day))%360
+    total = 0
+    for ahead in range(start_in,start_in+days):
+        slot = (ordinal+ahead)%360//10
+        rows = _normal_rows(flags,'plain',region,None,slot)
+        weights = [(weather.WARMTH[snow]*rules.RATION_SCALE//100,share) for snow,_,share in rows]
+        mean = sum(weight*share for weight,share in weights)//SHARES
+        left,tail = SHARES//4,0
+        for weight,share in sorted(weights,reverse=True):
+            count = min(left,share)
+            tail += weight*count
+            left -= count
+            if not left:
+                break
+        total += max(current,(2*mean+tail*4//SHARES)//3)
+    return total
+
+
 def net_cargo(grain,estimate,remainder=0):
     """Approximate the rolling cargo debit with the mean per-day exposure."""
     days=max(1,estimate['expected_arrival_days'])

@@ -22,7 +22,7 @@ from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
-from . import army_ration_budget, node_refill, transshipment
+from . import army_ration_budget, node_refill, node_wait, transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
 from .difficulty import DIFFICULTIES, catalog_choices, get_settings
@@ -315,6 +315,15 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             return
         self._emit_event(state,kind,city_ids=[city],factions=[owner],details=details)
 
+    def _node_wait_event(self,state,army,city,convoy,eta_days):
+        if army['owner']==state.player:
+            reason = 'node_wait_rescue' if convoy is not None else 'node_wait_no_exit'
+            details = dict(unit_id=army['id'],unit_kind='march',grain=0,lost=0,
+                           shortage_days=army['supply']['shortage_streak'],reason=reason)
+            if convoy is not None:
+                details.update(convoy_id=convoy,eta_days=eta_days)
+            self._emit_event(state,'march_retreat',city_ids=[city],factions=[army['owner']],details=details)
+
     def _civil_staff_view(self, state):
         result = civil_staff.view(self, state)
         if state is None:
@@ -561,6 +570,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         army_ration_budget.configure(candidate, payload[army_ration_budget.FIELD])
                     if node_refill.FIELD in payload:
                         node_refill.configure(candidate, payload[node_refill.FIELD])
+                    if node_wait.FIELD in payload:
+                        node_wait.configure(candidate,payload[node_wait.FIELD])
                     if transshipment.FIELD in payload:
                         transshipment.initialize(candidate,payload[transshipment.FIELD])
                     if transport_infrastructure.FIELD in payload:
@@ -946,6 +957,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         # Annual deaths release their troops to the home city. Remove those
         # officers before a hungry column freezes its next departure manifest.
         self._prune_marches(state)
+        node_wait.settle(self,state)
         self._resolve_supply_retreats(state)
         logistics.synchronize(self,state)
         if route_safety.can_review(state):
@@ -1004,6 +1016,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 # The current catalog's existing campaigns acquire the three
                 # new presentation/AI preferences without replaying past events.
                 extension = raw['extension']
+                node_wait.normalize(extension)
                 legacy = content['version'] == 1
                 extension.setdefault('difficulty', 'normal')
                 extension.setdefault('ai_strategy', {})
@@ -1088,6 +1101,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         route_safety.validate(state)
         army_ration_budget.validate(state)
         node_refill.validate(state)
+        node_wait.validate(state)
         grain_market.validate(state)
         market_pricing.validate(state)
         command_books.validate(self, state)

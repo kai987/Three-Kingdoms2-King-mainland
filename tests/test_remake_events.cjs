@@ -640,6 +640,19 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit}={}){
  assert(!validEvent({...supplyRow(20),details:{...supplyRow(20).details,grain:0}}));
  assert(!validEvent({...supplyRow(20,'march_starvation'),details:{...supplyRow(20,'march_starvation').details,shortage_days:0}}));
  assert(!validEvent({...supplyRow(20,'march_retreat'),details:{...supplyRow(20,'march_retreat').details,lost:1}}));
+ const waitingBase=supplyRow(25,'march_retreat');
+ const fundedWait={...waitingBase,person_ids:[],city_ids:['home'],
+  details:{...waitingBase.details,reason:'node_wait_rescue',convoy_id:2,eta_days:1}};
+ const noExit={...fundedWait,details:{...waitingBase.details,reason:'node_wait_no_exit'}};
+ assert(validEvent(fundedWait));assert(validEvent(noExit));
+ for(const options of [{eta_days:0},{eta_days:11},{convoy_id:0},{convoy_id:null}])
+  assert(!validEvent({...fundedWait,details:{...fundedWait.details,...options}}));
+ const waits=fixture();
+ for(const locale of ['zh-Hant','ja']){
+  waits.i18n.locale=locale;
+  assert(waits.events.description(fundedWait).includes(locale==='ja'?'輸送隊 2':'補給隊 2'));
+  assert(waits.events.description(noExit).includes(locale==='ja'?'受け入れ先':'接收的退路'));
+ }
  const supplies=fixture(),supplyView=view([supplyRow(20),supplyRow(21,'march_starvation'),
   supplyRow(22,'march_resupplied',{details:{...supplyRow(22).details,unit_kind:'convoy',unit_id:8,reason:'convoy'}}),
   supplyRow(23,'march_retreat'),supplyRow(24,'march_starvation',{factions:['wei']})]),supplyBefore=JSON.stringify(supplyView);
