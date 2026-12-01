@@ -2,7 +2,9 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+from contextlib import contextmanager
 import gzip
+import hashlib
 import json
 from pathlib import Path
 
@@ -13,6 +15,34 @@ from remake.campaign import digest, verified_save_content
 def read(path):
     data=path.read_bytes()
     return json.loads(gzip.decompress(data) if path.suffix=='.gz' else data)
+
+
+def variant_bytes(line):
+    if b'"stream":"wharf","event":"ai_entry"' in line:
+        return line.replace(b'"version":3043,',b'"version":308,',1)
+    return line
+
+
+@contextmanager
+def events_at(folder):
+    path=folder/'events.jsonl.gz'
+    if path.exists():
+        with gzip.open(path,'rb') as handle:
+            yield handle
+        return
+    if folder.name!='308':
+        raise FileNotFoundError(path)
+    reference=read(folder/'events.ref.json')
+    h=hashlib.sha256()
+    with gzip.open(folder.parent/'3043/events.jsonl.gz','rb') as handle:
+        def reproduce():
+            for line in handle:
+                value=variant_bytes(line)
+                h.update(value)
+                yield value
+        yield reproduce()
+    if h.hexdigest()!=reference['uncompressed_sha256']:
+        raise ValueError(f'Invalid event reference for {folder}')
 
 
 def table(path, rows, columns):
@@ -48,7 +78,8 @@ def assess_overlap(orders, stocks, meals):
                 continue
             row=dict(city=city,owner=owner,order=order['id'],channel=order['channel'],turn=order['turn'],
                      related='|'.join(p['id'] for p in earlier),wharf_involved=any(p['channel']=='wharf' for p in [order,*earlier]),
-                     confirmed=0,removable_grain=0)
+                     original_deadline=order.get('original'),last_installment=max(order['bills']),
+                     receipt_seq=order.get('receipt_seq'),received=order.get('received'),confirmed=0,removable_grain=0)
             result.append(row)
             common=set().union(*(p['bills'] for p in earlier)) & order['bills']
             last=max(order['bills'])
@@ -62,8 +93,10 @@ def assess_overlap(orders, stocks, meals):
                 row['status']='actual_meal_unpaid'
                 continue
             deadlines=[meals.get((owner,city,t),{}).get('seq',-1) for t in common]
-            timely=[p for p in earlier if 0<p.get('receipt_seq',0)<max(deadlines)
-                    and p.get('received',0)>0]
+            timely=[p for p in earlier if p.get('received',0)>0 and
+                    any(0<p.get('receipt_seq',0)<meals.get((owner,city,t),{}).get('seq',-1) and
+                        order['receipt_seq']<meals.get((owner,city,t),{}).get('seq',-1)
+                        for t in p['bills'] & order['bills'])]
             if order['receipt_seq']>=max(deadlines) or not timely:
                 row['status']='no_two_timely_receipts'
                 continue
@@ -108,7 +141,7 @@ def summarize(folder):
     previous_seq=0
     last_local={}
     physical={}
-    with gzip.open(folder/'events.jsonl.gz','rt',encoding='utf-8') as handle:
+    with events_at(folder) as handle:
         for line in handle:
             item=json.loads(line)
             seq,stream,kind=item['seq'],item['stream'],item['event']
@@ -161,7 +194,7 @@ def summarize(folder):
                     q=r['quote']
                     assert r['chain'] not in wharves
                     order=dict(id=f"w{r['chain']}",owner=r['owner'],city=q['target'],channel='wharf',turn=r['turn'],
-                               ordered=seq,bills={q['original_deadline']},first=q['original_deadline'],start=r['tick'],
+                               ordered=seq,bills={q['original_deadline']},original=q['original_deadline'],start=r['tick'],
                                source=q['source'],dispatched=q['requested'],officers=[r['person']])
                     supply.append(order)
                     wharves[r['chain']]=order
@@ -208,7 +241,7 @@ def summarize(folder):
                 if not bills:
                     bills={r['current_deadline']}
                 order=dict(id=f'c{tag}' if tag is not None else f'l{seq}',owner=r['owner'],city=r['target'],
-                           channel=r['channel'],turn=r['turn'],ordered=seq,bills=bills,first=min(bills))
+                           channel=r['channel'],turn=r['turn'],ordered=seq,bills=bills,original=r['original_deadline'])
                 costs['city_grain_security_books']+=r['books_used']
                 costs['city_scheduled_orders']+=1
                 if r['channel']=='local':
@@ -315,7 +348,7 @@ def analyze(raw, output, stages):
     table(output/'city-factions.csv',gaps,[*gaps[0]])
     table(output/'wharf-decisions.csv',decisions,[*decisions[0]])
     table(output/'overlapping-orders.csv',cases,['stage','scenario','seed','version','owner','city','turn','order','channel',
-          'related','wharf_involved','status','confirmed','removable_grain'])
+          'related','original_deadline','last_installment','receipt_seq','received','wharf_involved','status','confirmed','removable_grain'])
     stages_result={}
     alerts=[]
     for phase in stages:
