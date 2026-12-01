@@ -111,8 +111,26 @@ def capture(saved):
         job=next(iter(wharf.jobs(s)),None) or pool['history'][-1]
         assert job['balances']['delivery']==0
         assert job['balances']['input']==sum(job['balances'][key] for key in wharf.BALANCES[1:])
-        return dict(person=person,phase=job['phase'],reason=job['blocked'],terminal=job['terminal'],
-                    balance=job['balances'],in_custody=person in g._march_ids(s),reload_equal=True),after_capture
+        captured=dict(person=person,phase=job['phase'],reason=job['blocked'],terminal=job['terminal'],
+                      balance=dict(job['balances']),in_custody=person in g._march_ids(s),reload_equal=True)
+        # Independently replay a legal reopening from the same captured state.
+        reopened=restore(after_capture,0)
+        rs=reopened.state
+        rs.cities[TARGET].owner=OWNER
+        for module in (logistics,wharf,domestic,civil_staff,treasures,facilities,city_development):
+            module.synchronize(reopened,rs)
+        strategic_granary.synchronize(rs)
+        transshipment.synchronize(reopened,rs)
+        reopened.validate(rs)
+        for _ in range(24):
+            advance(reopened)
+            if not list(wharf.jobs(rs)):
+                break
+        finished=rs.extension[wharf.POOL]['history'][-1]
+        assert finished['terminal']['city']==ORIGIN and finished['balances']['delivery']==0
+        assert person not in reopened._march_ids(rs)
+        captured['reopened_return']=finished['terminal']
+        return captured,after_capture
 
 
 def main(out):
