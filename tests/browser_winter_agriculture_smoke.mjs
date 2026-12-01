@@ -1,4 +1,4 @@
-/* Exercise the opt-in, city climate display and file roundtrip using the real Worker. */
+/* Exercise new-campaign defaults, the city climate display and file roundtrip using the real Worker. */
 import assert from 'node:assert/strict';
 import {mkdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -70,11 +70,13 @@ try{
   await page.locator('#setup-experiments > summary').click();
   const option=page.locator('#winter-climate-option'),wave=page.locator('#winter-cold-wave-option');
   const forecast=page.locator('#winter-forecast-option');
-  assert.equal(await option.isChecked(),false);
+  assert.equal(await option.isChecked(),true);
+  assert.equal(await wave.isChecked(),true);
+  assert.equal(await forecast.isChecked(),true);
+  await page.locator('#winter-weather-option').check();
   assert.equal(await wave.isEnabled(),false);
   assert.equal(await forecast.isEnabled(),false);
   assert.equal(await forecast.isChecked(),false);
-  await page.locator('#winter-weather-option').check();
   await option.check();
   assert.equal(await page.locator('#winter-weather-option').isChecked(),false);
   assert.equal(await wave.isEnabled(),true);
@@ -111,7 +113,7 @@ try{
   assert.equal(await page.evaluate(()=>view.game.extension.weather_forecast_version),useForecast?231:undefined);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({locale,url:page.url(),title:await page.title(),viewport:page.viewportSize(),
-   optIn:true,forecastOptIn:useForecast,forecastText,coldWaveDefault:false,dailyLedgerRoundtrip:true,consoleErrors:errors}));
+   climateEnabled:true,forecastEnabled:useForecast,forecastText,coldWaveDefault:true,coldWaveSelected:false,dailyLedgerRoundtrip:true,consoleErrors:errors}));
   await page.close();
  }
 }finally{await browser.close();}

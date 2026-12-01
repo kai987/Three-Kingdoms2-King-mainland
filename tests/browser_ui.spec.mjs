@@ -644,20 +644,24 @@ test('faction resources show current allies and large factions receive 40 comman
  expect(errors.get(page)).toEqual([]);
 });
 
-test('transport coordination is opt-in and its observer ledger follows the selected language',async({page})=>{
+test('new campaigns select the latest experiments and localize the observer transport ledger',async({page})=>{
  await opening(page);
  const option=page.locator('#transport-coordination-option');
  await expect(option).toBeHidden();
  await page.locator('#setup-experiments > summary').click();
- await expect(option).toHaveValue('0');
+ await expect(option).toHaveValue('30412');
  await expect(option).toHaveAccessibleName(/AI 輸送統籌/);
  for(const version of ['3041','30411','30412']){
   await option.selectOption(version);
   await expect(option).toHaveValue(version);
  }
- for(const id of ['#transport-capacity-option','#transshipment-option','#winter-forecast-option']){
-  await expect(page.locator(id)).not.toBeChecked();
- }
+ const experiments=page.locator('#setup-experiments');
+ await expect(experiments.locator('input[type=checkbox]:not(:checked)')).toHaveCount(1);
+ await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
+ await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
+ await expect(page.locator('#winter-weather-option')).not.toBeChecked();
+ await expect(page.locator('#infrastructure-option')).toHaveValue('3043');
+ await expect(page.locator('#road-safety-option')).toHaveValue('full');
  await page.locator('#begin-observation').click();
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
  await page.locator('#observer-toggle').click();
@@ -670,7 +674,16 @@ test('transport coordination is opt-in and its observer ledger follows the selec
  }
  await expect(ledger.locator('tbody tr')).not.toHaveCount(0,{timeout:120_000});
  const saved=await tacticalSave(page);
- expect(saved.state.extension.transport_coordination_rules_version).toBe(30412);
+ expect(saved.state.extension).toMatchObject({
+  weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
+  transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
+  strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
+  transport_capacity_rules_version:303,transport_capacity:{features:{concurrency:true,double_dispatch:true}},
+  transshipment_rules_version:304,transport_infrastructure_rules_version:3043,transport_coordination_rules_version:30412,
+  route_safety_rules_version:3053,route_safety_mode:'full',army_ration_budget_rules_version:306,
+  node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:212,
+  ai_logistics_policy:{occupation:true,after_six:60,no_source:55}
+ });
  expect(saved.state.extension.transport_coordination.features.pagination).toBe(true);
  expect(saved.state.extension.transport_coordination.features.meal_priority).toBe(true);
  expect(saved.state.extension.transport_coordination.features.route_reuse).toBe(true);
@@ -719,6 +732,10 @@ test('city intelligence shows the development figures and uses the map name for 
  await closeDialog(page);
  await expect(page.locator(`#setup-summary [data-setup-faction-base="${city}"]`)).toHaveText(await mapLabel());
 
+ // The personnel decision report below belongs to ordinary domestic dispatch.
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#ai-logistics-212-option').uncheck();
+ await page.locator('#transport-coordination-option').selectOption('0');
  await page.locator('#begin-observation').click();await waitIdle(page);await tacticalDismiss(page);
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
  await tacticalControl(page,'observer-toggle');
@@ -2533,13 +2550,17 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  expect(convoy).toMatchObject({owner:'shu',status:'outbound',officers:[595],cargo:{gold:0,grain:0,reserves:0,treasure:6},delivery_done:false});
  const quote=convoy.journeys[0].quote;
  expect(quote.days).toBe(expectedTransport.days);expect(quote.modes).toEqual(expectedTransport.modes);
- // The convoy loads to its first friendly depot over the plain land leg.
+ // With seasonal forecasts the convoy loads the outward and return meals plus 10% safety.
  const firstLeg=quote.routes[0];
  expect(quote.path.slice(0,2)).toEqual(['shujun','guanghan']);
  expect(before.state.cities.guanghan.owner).toBe('shu');
  expect(firstLeg).toMatchObject({mode:'land',terrain:'plain',days:2});
  const units=convoy.officers.reduce((sum,id)=>sum+before.state.officers[id].troops+100,0);
- const rations=Math.ceil(units*firstLeg.days*125/5000);
+ // July 217, seed 2026: the published routes weigh 21.65 and 32.60 standard days.
+ expect(quote.days).toBe(17);
+ const outward=Math.ceil(units*2165000/(50*100000));
+ const returning=Math.ceil(units*3260000/(50*100000));
+ const rations=Math.ceil((outward+returning)*110/100);
  expect(rations).toBe(expectedTransport.cost_grain);
  expect(convoy.journeys[0].supply).toMatchObject({loaded:rations,consumed:0,remaining:rations});
  expect(departing.state.cities[source].grain).toBe(before.state.cities[source].grain-rations);
@@ -3040,6 +3061,8 @@ test('authoritative tactical movement, shared points and contact attacks persist
 });
 
 test('faction command books can all be spent in one city and survive save reload',async({page},testInfo)=>{
+ // These cases exercise a 26-book campaign end to end, including a real save reload.
+ test.setTimeout(360_000);
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();await waitIdle(page);await dismissHistoryOpening(page);
  const dismiss=async()=>{await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));const modal=page.locator('#event-dialog');if(await modal.isVisible()){const skip=modal.locator('[data-event-skip]');await(await skip.count()?skip:modal.locator('[data-event-next]')).click();await expect(modal).toBeHidden();}};
@@ -3056,12 +3079,13 @@ test('faction command books can all be spent in one city and survive save reload
  await closeDialog(page);expect(await read()).toEqual(initial,'Cancellation and language changes cannot spend books or RNG');
  for(let index=0;index<total;index++){
   await clickCityCommand(page,'recruit');await page.locator('#confirm-recruit').click();await waitIdle(page);await expect(page.locator('#allocation-officer')).toBeVisible();await closeDialog(page);await waitIdle(page);
-  const current=await read(),row=budget(current);
-  expect(current.state.turn).toBe(initial.state.turn);expect(row.used).toBe(index+1);expect(row.total).toBe(total);
+  const {turn,rng,city,books:row}=await page.evaluate(()=>({turn:view.game.turn,rng:view.game.rng,
+   city:view.game.cities.shujun,books:view.game.extension.command_books.factions.shu}));
+  expect(turn).toBe(initial.state.turn);expect(row.used).toBe(index+1);expect(row.total).toBe(total);
   expect(row.orders).toHaveLength(index+1);expect(row.orders.every(order=>order.city==='shujun'&&order.kind==='recruit'&&order.cost===1)).toBe(true);
-  expect(current.state.cities.shujun.reserves).toBe(initial.state.cities.shujun.reserves+(index+1)*100);
-  expect(current.state.cities.shujun.gold).toBe(initial.state.cities.shujun.gold-(index+1)*20);expect(current.state.cities.shujun.grain).toBe(initial.state.cities.shujun.grain-(index+1)*300);
-  expect(current.state.rng).toEqual(initial.state.rng);await expect(counter).toHaveAttribute('data-command-books-remaining',String(total-index-1));
+  expect(city.reserves).toBe(initial.state.cities.shujun.reserves+(index+1)*100);
+  expect(city.gold).toBe(initial.state.cities.shujun.gold-(index+1)*20);expect(city.grain).toBe(initial.state.cities.shujun.grain-(index+1)*300);
+  expect(rng).toEqual(initial.state.rng);await expect(counter).toHaveAttribute('data-command-books-remaining',String(total-index-1));
   if(index+1<total)await expect(page.locator('#recruit')).toBeEnabled();
  }
  await expect(page.locator('#recruit')).toBeDisabled();await expect(page.locator('#allocate')).toBeDisabled();await expect(counter).toContainText('使い切りました',{useInnerText:true});
@@ -3086,11 +3110,17 @@ test('faction command books can all be spent in one city and survive save reload
 });
 
 test('command-book confirmations and one paid city allocation flow preserve cancellation and save recovery',async({page},testInfo)=>{
+ // These cases exercise a 26-book campaign end to end, including a real save reload.
+ test.setTimeout(360_000);
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');await page.locator('input[name=faction][value=shu]').check();await page.locator('#begin').click();await waitIdle(page);await tacticalDismiss(page);await page.locator('#city-jump').selectOption('shujun');
  const read=()=>page.evaluate(async()=>{const response=await fetch('/api/save');if(!response.ok)throw Error('Save inspection failed');return response.json();});
  const budget=save=>save.state.extension.command_books.factions.shu,active=save=>budget(save).allocation?.active??null;
  const modal=page.locator('#order-confirm-dialog'),initial=await read(),allocations=[];
- const closeFlow=async()=>{await closeDialog(page);await expect.poll(async()=>active(await read())).toBeNull();await waitIdle(page);};
+ const closeFlow=async()=>{
+  await closeDialog(page);
+  await expect.poll(()=>page.evaluate(()=>view.game.extension.command_books.factions.shu.allocation?.active??null)).toBeNull();
+  await waitIdle(page);
+ };
  const accept=async(kind)=>{await expect(modal).toBeVisible();await expect(modal).toHaveAttribute('data-command-book-kind',kind);await expect(modal).toHaveAttribute('data-command-book-cost','1');await modal.locator('#order-confirm-accept').click();await waitIdle(page);await expect(modal).toBeHidden();};
  await clickCityCommand(page,'recruit');await page.locator('#confirm-recruit').click();await expect(modal).toBeVisible();await expect(modal.locator('#order-confirm-message')).toContainText('成都');
  expect(await read()).toEqual(initial,'A payment prompt cannot spend resources, books or RNG before approval');
@@ -3885,13 +3915,15 @@ test('original development commands keep pure quotes, real costs and portable sa
  await historyScreenshot(page,testInfo,'development-ledger-and-city-controls',{fullPage:false});
 });
 
-test('road relief is opt-in and settles a real aid delivery and return',async({page},testInfo)=>{
+test('road relief starts in full mode and settles a real aid delivery and return',async({page},testInfo)=>{
  const touch=testInfo.project.name==='touch-chromium';
  await opening(page);
  await page.locator('#setup-experiments > summary').click();
- await expect(page.locator('#road-safety-option')).toHaveValue('off');
- await expect(page.locator('#army-ration-budget-option')).not.toBeChecked();
+ await expect(page.locator('#road-safety-option')).toHaveValue('full');
+ await expect(page.locator('#army-ration-budget-option')).toBeChecked();
  const nodeRefill=page.locator('#node-refill-option'),nodeWait=page.locator('#node-wait-option');
+ await expect(nodeWait).toBeChecked();
+ await page.locator('#winter-climate-option').uncheck();
  await expect(nodeWait).toBeDisabled();
  await expect(nodeWait).not.toBeChecked();
  await page.locator('#winter-climate-option').check();
@@ -3961,15 +3993,19 @@ print(json.dumps(game.export_save(compact=True),ensure_ascii=False))
  expect(errors.get(page)).toEqual([]);
 });
 
-test('wharf facilities stay opt-in and dispatch a real river relay in both languages',async({page},testInfo)=>{
+test('wharf facilities default to current routing and dispatch a real river relay in both languages',async({page},testInfo)=>{
  await opening(page);
  await expect(page.locator('[data-map-wharf]')).toHaveCount(0);
  await page.locator('#scenario').selectOption('mainland227-02');
  await page.locator('#setup-experiments > summary').click();
  const option=page.locator('#infrastructure-option');
- await expect(option).toHaveValue('0');
+ await expect(option).toHaveValue('3043');
  await expect(option.locator('option')).toHaveCount(3);
- await option.selectOption('3043');
+ const doubleDispatch=page.locator('#transport-double-dispatch-option');
+ await page.locator('#transport-capacity-option').uncheck();
+ await expect(doubleDispatch).toBeDisabled();
+ await expect(doubleDispatch).not.toBeChecked();
+ await page.locator('#ai-logistics-212-option').uncheck();
  await page.locator('input[name=faction][value=shu]').check();
  await expect(page.locator('#seed')).toHaveValue('2026');
  await page.locator('#begin').click();
@@ -3978,6 +4014,8 @@ test('wharf facilities stay opt-in and dispatch a real river relay in both langu
  const original=await tacticalSave(page);
  expect(original.state.extension.transport_infrastructure_rules_version).toBe(3043);
  expect(original.state.extension.transport_capacity_rules_version).toBeUndefined();
+ expect(original.state.extension).toMatchObject({weather_rules_version:23,transport_coordination_rules_version:30412,
+  route_safety_mode:'full',ai_logistics_strategy_version:211});
  // Keyboard interaction uses the same map marker on desktop and touch layouts.
  await page.locator('[data-map-wharf="wharf-fuling"]').press('Enter');
  const panel=page.locator('#dialog [data-infrastructure]');
@@ -4009,5 +4047,13 @@ test('wharf facilities stay opt-in and dispatch a real river relay in both langu
  expect(sent.state.cities.fuling.grain).toBe(before.state.cities.fuling.grain-row.balances.input);
  expect(sent.state.extension.command_books.factions.shu.used).toBe(before.state.extension.command_books.factions.shu.used+1);
  expect(sent.state.rng).toEqual(before.state.rng);
+ await closeDialog(page);
+ await page.locator('#main-menu').click();
+ await page.locator('#setup-experiments > summary').click();
+ await expect(page.locator('#transport-capacity-option')).toBeChecked();
+ await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
+ await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
+ await page.locator('#cancel-setup').click();
+ expect((await tacticalSave(page)).state.extension.transport_capacity_rules_version).toBeUndefined();
  expect(errors.get(page)).toEqual([]);
 });

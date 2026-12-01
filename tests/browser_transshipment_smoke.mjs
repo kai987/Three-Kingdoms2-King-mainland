@@ -52,7 +52,7 @@ try{
   const response=await page.goto(root);
   assert.equal(response.status(),200);
   await page.locator('#game-loading-start').click({timeout:180000});
-  assert.equal(await page.locator('#transshipment-option').isChecked(),false);
+  assert.equal(await page.locator('#transshipment-option').isChecked(),true);
   await load(page,bytes);
   await panel(page);
   await page.locator('#dialog-language').selectOption(locale);

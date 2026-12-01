@@ -3,7 +3,7 @@
   "cases": [
     {
       "id": "transport-coordination",
-      "title": "transport coordination is opt-in and its observer ledger follows the selected language",
+      "title": "new campaigns select the latest experiments and localize the observer transport ledger",
       "groups": [
         "economy",
         "logistics",
@@ -16,7 +16,7 @@
     },
     {
       "id": "road-relief",
-      "title": "road relief is opt-in and settles a real aid delivery and return",
+      "title": "road relief starts in full mode and settles a real aid delivery and return",
       "groups": ["logistics", "save", "scenarios"],
       "scenario_ids": ["mainland208-10"],
       "scenario_scope": "fixed"
@@ -780,7 +780,7 @@
     },
     {
       "id": "transport-infrastructure",
-      "title": "wharf facilities stay opt-in and dispatch a real river relay in both languages",
+      "title": "wharf facilities default to current routing and dispatch a real river relay in both languages",
       "groups": [
         "logistics",
         "map",

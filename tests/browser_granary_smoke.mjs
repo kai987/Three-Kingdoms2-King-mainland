@@ -60,12 +60,16 @@ try{
   assert.match(await page.title(),/三國·大陸戰役|三国志・大陸戦役/);
   await page.locator('#setup-experiments > summary').click();
   const experiment=page.locator('#strategic-granary-option');
-  assert.equal(await experiment.isChecked(),false);
+  assert.equal(await experiment.isChecked(),true);
+  await experiment.uncheck();
   for(const id of ['strategic-granary-candidate','strategic-dispatch','strategic-winter','strategic-relay']){
    assert.equal(await page.locator(`#${id}-option`).isDisabled(),true);
   }
   await experiment.check();
-  if(candidate)await page.locator('#strategic-granary-candidate-option').check();
+  await page.locator('#strategic-granary-candidate-option').setChecked(candidate);
+  await page.locator('#strategic-relay-option').uncheck();
+  await page.locator('#strategic-winter-option').uncheck();
+  await page.locator('#regional-market-option').uncheck();
   await page.locator('#strategic-dispatch-option').check();
   await page.locator('#begin').click();
   await experiment.waitFor({state:'hidden',timeout:120000});
