@@ -1,0 +1,2638 @@
+{
+  "base_commit": "663780b933e44df3c86bd585191d7fb63f8fb9b7",
+  "comparison": {
+    "equal_coverage": true,
+    "latency_threshold_passed": false,
+    "pairs": [
+      {
+        "campaign_runner_seconds_saved": 2722,
+        "event_to_gate_seconds_saved": -91,
+        "gate_seconds_saved": -92,
+        "pair": "A1 / B1",
+        "runner_seconds_saved": 2180
+      },
+      {
+        "campaign_runner_seconds_saved": 2550,
+        "event_to_gate_seconds_saved": 250,
+        "gate_seconds_saved": 250,
+        "pair": "A2 / B2",
+        "runner_seconds_saved": 3096
+      }
+    ],
+    "runs": {
+      "A1": {
+        "campaign_runner_s": 6800,
+        "critical_job": "browser-ui (desktop-chromium, 1)",
+        "event_to_gate_s": 1145,
+        "gate_s": 1141,
+        "run": 46664349381,
+        "runner_s": 13981
+      },
+      "A2": {
+        "campaign_runner_s": 6364,
+        "critical_job": "browser-ui (desktop-chromium, 1)",
+        "event_to_gate_s": 1267,
+        "gate_s": 1263,
+        "run": 46678830905,
+        "runner_s": 13488
+      },
+      "B1": {
+        "campaign_runner_s": 4078,
+        "critical_job": "browser-ui (touch-chromium, 2)",
+        "event_to_gate_s": 1236,
+        "gate_s": 1233,
+        "run": 46671675915,
+        "runner_s": 11801
+      },
+      "B2": {
+        "campaign_runner_s": 3814,
+        "critical_job": "browser-ui (desktop-chromium, 3)",
+        "event_to_gate_s": 1017,
+        "gate_s": 1013,
+        "run": 46683131121,
+        "runner_s": 10392
+      }
+    },
+    "sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038"
+  },
+  "measured_commit": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+  "metric": "First successful job start to required gate completion in seconds",
+  "required_seconds_per_pair": 60,
+  "samples": {
+    "A1": {
+      "job_timestamps": [
+        {
+          "completed_at": "2026-12-01T14:10:51Z",
+          "conclusion": "success",
+          "id": 142702094578,
+          "name": "verify / scope",
+          "started_at": "2026-12-01T14:10:27Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:19:43Z",
+          "conclusion": "success",
+          "id": 142702388372,
+          "name": "verify / source-and-browser",
+          "started_at": "2026-12-01T14:10:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:12:45Z",
+          "conclusion": "success",
+          "id": 142702388418,
+          "name": "verify / resupply-ui",
+          "started_at": "2026-12-01T14:10:54Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:12:07Z",
+          "conclusion": "success",
+          "id": 142702388526,
+          "name": "verify / web-build",
+          "started_at": "2026-12-01T14:10:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:12:06Z",
+          "conclusion": "success",
+          "id": 142702388554,
+          "name": "verify / native-rules",
+          "started_at": "2026-12-01T14:10:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:10:51Z",
+          "conclusion": "skipped",
+          "id": 142702391056,
+          "name": "verify / docs-check",
+          "started_at": "2026-12-01T14:10:52Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:23:14Z",
+          "conclusion": "success",
+          "id": 142703206572,
+          "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+          "started_at": "2026-12-01T14:17:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:18:13Z",
+          "conclusion": "success",
+          "id": 142703206621,
+          "name": "verify / campaign-soak-replay (early, 2026, both)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:14:49Z",
+          "conclusion": "success",
+          "id": 142703206654,
+          "name": "verify / campaign-soak-replay (middle, 3, python)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:15:29Z",
+          "conclusion": "success",
+          "id": 142703206666,
+          "name": "verify / campaign-soak-replay (early, 3, both)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:18:35Z",
+          "conclusion": "success",
+          "id": 142703206676,
+          "name": "verify / campaign-soak-replay (middle, 3, rust)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:20:05Z",
+          "conclusion": "success",
+          "id": 142703206802,
+          "name": "verify / campaign-soak-replay (middle, 2026, python)",
+          "started_at": "2026-12-01T14:15:31Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:23:27Z",
+          "conclusion": "success",
+          "id": 142703206894,
+          "name": "verify / campaign-rules (python, 1)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:25:33Z",
+          "conclusion": "success",
+          "id": 142703206901,
+          "name": "verify / campaign-soak-replay (late, 2026, both)",
+          "started_at": "2026-12-01T14:21:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:21:30Z",
+          "conclusion": "success",
+          "id": 142703206914,
+          "name": "verify / campaign-rules (rust, 1)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:23:50Z",
+          "conclusion": "success",
+          "id": 142703206916,
+          "name": "verify / campaign-soak-replay (late, 3, both)",
+          "started_at": "2026-12-01T14:20:12Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:21:41Z",
+          "conclusion": "success",
+          "id": 142703206939,
+          "name": "verify / campaign-rules (python, 2)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:24:36Z",
+          "conclusion": "success",
+          "id": 142703206952,
+          "name": "verify / campaign-rules (rust, 3)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:20:00Z",
+          "conclusion": "success",
+          "id": 142703207002,
+          "name": "verify / campaign-rules (python, 3)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:17:51Z",
+          "conclusion": "success",
+          "id": 142703207014,
+          "name": "verify / campaign-rules (python, 5)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:17:50Z",
+          "conclusion": "success",
+          "id": 142703207029,
+          "name": "verify / campaign-rules (rust, 5)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:25:34Z",
+          "conclusion": "success",
+          "id": 142703207045,
+          "name": "verify / campaign-rules (rust, 4)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:24:22Z",
+          "conclusion": "success",
+          "id": 142703207104,
+          "name": "verify / campaign-rules (rust, 6)",
+          "started_at": "2026-12-01T14:18:00Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:23:13Z",
+          "conclusion": "success",
+          "id": 142703207180,
+          "name": "verify / campaign-rules (python, 6)",
+          "started_at": "2026-12-01T14:18:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:22:11Z",
+          "conclusion": "success",
+          "id": 142703207337,
+          "name": "verify / campaign-rules (python, 4)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:28:44Z",
+          "conclusion": "success",
+          "id": 142703207531,
+          "name": "verify / campaign-rules (rust, 2)",
+          "started_at": "2026-12-01T14:12:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:12:06Z",
+          "conclusion": "skipped",
+          "id": 142703209469,
+          "name": "verify / scoped-tests",
+          "started_at": "2026-12-01T14:12:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:14:26Z",
+          "conclusion": "success",
+          "id": 142703221522,
+          "name": "verify / wasm-parity",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:22:08Z",
+          "conclusion": "success",
+          "id": 142703221908,
+          "name": "verify / browser-ui (touch-chromium, 1)",
+          "started_at": "2026-12-01T14:12:10Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:25:19Z",
+          "conclusion": "success",
+          "id": 142703221923,
+          "name": "verify / browser-ui (desktop-chromium, 2)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:23:41Z",
+          "conclusion": "success",
+          "id": 142703221999,
+          "name": "verify / browser-ui (desktop-chromium, 3)",
+          "started_at": "2026-12-01T14:12:48Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:23:10Z",
+          "conclusion": "success",
+          "id": 142703222033,
+          "name": "verify / browser-ui (touch-chromium, 3)",
+          "started_at": "2026-12-01T14:14:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:29:07Z",
+          "conclusion": "success",
+          "id": 142703222048,
+          "name": "verify / browser-ui (desktop-chromium, 1)",
+          "started_at": "2026-12-01T14:14:51Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:22:11Z",
+          "conclusion": "success",
+          "id": 142703222053,
+          "name": "verify / browser-ui (touch-chromium, 2)",
+          "started_at": "2026-12-01T14:12:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:27:34Z",
+          "conclusion": "success",
+          "id": 142712366055,
+          "name": "verify / campaign-soak",
+          "started_at": "2026-12-01T14:27:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:29:28Z",
+          "conclusion": "success",
+          "id": 142714817067,
+          "name": "verify / gate",
+          "started_at": "2026-12-01T14:29:10Z",
+          "status": "completed"
+        }
+      ],
+      "overlapping_workflows": [
+        {
+          "branch": "codex/personnel-competition-v3074",
+          "event": "workflow_dispatch",
+          "id": 46665289710,
+          "intervals": [
+            [
+              "2026-12-01T14:17:51+00:00",
+              "2026-12-01T14:17:58+00:00"
+            ],
+            [
+              "2026-12-01T14:18:36+00:00",
+              "2026-12-01T14:20:11+00:00"
+            ],
+            [
+              "2026-12-01T14:19:45+00:00",
+              "2026-12-01T14:27:06+00:00"
+            ],
+            [
+              "2026-12-01T14:20:07+00:00",
+              "2026-12-01T14:22:10+00:00"
+            ],
+            [
+              "2026-12-01T14:20:02+00:00",
+              "2026-12-01T14:23:13+00:00"
+            ],
+            [
+              "2026-12-01T14:27:36+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:23:16+00:00",
+              "2026-12-01T14:27:39+00:00"
+            ],
+            [
+              "2026-12-01T14:28:46+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:22:10+00:00",
+              "2026-12-01T14:25:34+00:00"
+            ],
+            [
+              "2026-12-01T14:23:15+00:00",
+              "2026-12-01T14:28:44+00:00"
+            ],
+            [
+              "2026-12-01T14:27:41+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:21:43+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:23:15+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:23:43+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:22:13+00:00",
+              "2026-12-01T14:27:53+00:00"
+            ],
+            [
+              "2026-12-01T14:22:12+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:23:28+00:00",
+              "2026-12-01T14:28:31+00:00"
+            ],
+            [
+              "2026-12-01T14:22:13+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:23:52+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:28:33+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:23:12+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:27:55+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:24:24+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:25:36+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:25:36+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:24:38+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:25:22+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ],
+            [
+              "2026-12-01T14:25:36+00:00",
+              "2026-12-01T14:29:28+00:00"
+            ]
+          ],
+          "name": "Web campaign checks"
+        }
+      ],
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-01T14:10:23Z",
+        "event": "workflow_dispatch",
+        "head_sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "id": 46664349381,
+        "run_attempt": 1,
+        "run_started_at": "2026-12-01T14:10:23Z",
+        "updated_at": "2026-12-01T14:29:29Z"
+      },
+      "verification": {
+        "artifacts_sha256": {
+          "browser-timing-summary-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "74c85661c084c1e086acadc6b50ed9fc14fd6a3d505f6d57258e9f637d192684",
+          "campaign-timings-python-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "c2957eca336f4dfd243f763d94a16f3e8dc25b631f2a52801c4814360f2a1273",
+          "campaign-timings-python-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "908275f8d79e69cfda6a354846a242e647b3b5089bfa5174d8a6d55c11df0f10",
+          "campaign-timings-python-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "d05a728178f37d744517ec1d7d015052121c679ce90ca62b7a3272774536ccc7",
+          "campaign-timings-python-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "4d9481293bb398d2013389c3e7e351d3ef0e721802c10fbc644ccee358a9d2ab",
+          "campaign-timings-python-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "0c411c684719119d9712a820b4fdcb0f0707745becff2725d315100f54191d15",
+          "campaign-timings-python-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "79f91314b50647d6efbeda34f0e8366c546325a8b19ae594bcd261f2719f421e",
+          "campaign-timings-rust-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "f8d51a86529d44f43e7ff198f1ff2b1fcce342fd9daad24e68fa853dd6bb84a1",
+          "campaign-timings-rust-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "92986ef79dc13ca7c17fb8fae1ac9049a2792f73581670d83a4839f1a4a61d68",
+          "campaign-timings-rust-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "21024f5a0613cf8f8375a0fda27ed2f8f8b950ed349792380d877b6df0356f52",
+          "campaign-timings-rust-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "6e1e8e18359e81e198062e5b2c6adb392bcab2c35b09fc275060246ad60aec99",
+          "campaign-timings-rust-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "d7a8580ae3a3f600e2d0d7b7bcc40f889ee407713788a7ce8b6cb8c57371223b",
+          "campaign-timings-rust-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "250eec17a2f3b557e11651141755a9374b48677a87b5a9ed595681b418cdaff5",
+          "test-plan-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "557275a8737afcb4b235bdb28445b6d830bafc65ffad0c53b07521e107712941"
+        },
+        "browser_case_sha256": "44b0ad31f2ed712169ff83a8c3a94b6b14b7746baec5423ee1dc60f546bd1dda",
+        "browser_executions": 118,
+        "campaign_runner_s": 6800,
+        "critical_job": "browser-ui (desktop-chromium, 1)",
+        "event_to_gate_s": 1145,
+        "gate_s": 1141,
+        "jobs": {
+          "browser-ui (desktop-chromium, 1)": [
+            264,
+            1120
+          ],
+          "browser-ui (desktop-chromium, 2)": [
+            102,
+            892
+          ],
+          "browser-ui (desktop-chromium, 3)": [
+            141,
+            794
+          ],
+          "browser-ui (touch-chromium, 1)": [
+            103,
+            701
+          ],
+          "browser-ui (touch-chromium, 2)": [
+            102,
+            704
+          ],
+          "browser-ui (touch-chromium, 3)": [
+            241,
+            763
+          ],
+          "campaign-rules (python, 1)": [
+            102,
+            780
+          ],
+          "campaign-rules (python, 2)": [
+            102,
+            674
+          ],
+          "campaign-rules (python, 3)": [
+            102,
+            573
+          ],
+          "campaign-rules (python, 4)": [
+            101,
+            704
+          ],
+          "campaign-rules (python, 5)": [
+            101,
+            444
+          ],
+          "campaign-rules (python, 6)": [
+            468,
+            766
+          ],
+          "campaign-rules (rust, 1)": [
+            101,
+            663
+          ],
+          "campaign-rules (rust, 2)": [
+            101,
+            1097
+          ],
+          "campaign-rules (rust, 3)": [
+            101,
+            849
+          ],
+          "campaign-rules (rust, 4)": [
+            101,
+            907
+          ],
+          "campaign-rules (rust, 5)": [
+            102,
+            443
+          ],
+          "campaign-rules (rust, 6)": [
+            453,
+            835
+          ],
+          "campaign-soak": [
+            1000,
+            1027
+          ],
+          "campaign-soak-replay (early, 2026, both)": [
+            102,
+            466
+          ],
+          "campaign-soak-replay (early, 3, both)": [
+            101,
+            302
+          ],
+          "campaign-soak-replay (late, 2026, both)": [
+            665,
+            906
+          ],
+          "campaign-soak-replay (late, 3, both)": [
+            585,
+            803
+          ],
+          "campaign-soak-replay (middle, 2026, python)": [
+            304,
+            578
+          ],
+          "campaign-soak-replay (middle, 2026, rust)": [
+            446,
+            767
+          ],
+          "campaign-soak-replay (middle, 3, python)": [
+            101,
+            262
+          ],
+          "campaign-soak-replay (middle, 3, rust)": [
+            102,
+            488
+          ],
+          "gate": [
+            1123,
+            1141
+          ],
+          "native-rules": [
+            26,
+            99
+          ],
+          "resupply-ui": [
+            27,
+            138
+          ],
+          "scope": [
+            0,
+            24
+          ],
+          "source-and-browser": [
+            26,
+            556
+          ],
+          "wasm-parity": [
+            102,
+            239
+          ],
+          "web-build": [
+            26,
+            100
+          ]
+        },
+        "mode": "A",
+        "modules": {
+          "python": 188,
+          "rust": 188
+        },
+        "run": 46664349381,
+        "runner_s": 13981,
+        "sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "suites": {
+          "campaign-rules (python, 1)": {
+            "count": 395,
+            "files_sha256": "5c7143a5eb7b10a070cf4a3dae8b1cf9411d3323dc8fc070eeeb178892dda2ea",
+            "log_sha256": "35a410a4082001f3a9cb895923e6a7152a324d2007cc2731ba7b8c7ee143a8ee",
+            "skipped": [
+              "test_restore_with_older_native_library_keeps_scalar_checks (test_remake_hazard_marches.HazardMarchTests.test_restore_with_older_native_library_keeps_scalar_checks) ... skipped 'Native fallback is exercised by the Rust regression job'"
+            ],
+            "test_ids_sha256": "c49a1bbfca1aa21d343d0472a6d0b4464159ca15dc853900448f95bc2226668f"
+          },
+          "campaign-rules (python, 2)": {
+            "count": 345,
+            "files_sha256": "6803a2ad58eaa7e21c74dd9693e11198bf2381a25d683e1ce831cf3a3f63c43b",
+            "log_sha256": "fbbf926274a7d9d77a76b7da5c2f8859d7cc1ad02b4a644f3c4ef021bf0a96df",
+            "skipped": [],
+            "test_ids_sha256": "f39aab4e29fcfa29a946389980c69e81b3b05f4be9699e20c0fd5c3af2d49bbb"
+          },
+          "campaign-rules (python, 3)": {
+            "count": 540,
+            "files_sha256": "f9385e5c6f95acba76a33a49797aea12cfd0205088c258cd8c05236d1a4a761b",
+            "log_sha256": "f54fe1eb87be9b34215731344c84c65182392a63941639e1ffe0955dcb49e05e",
+            "skipped": [],
+            "test_ids_sha256": "31acce04e4e3fedbc2a60ab5f260422ab3fcfcaa984f1e6fb93c83e243947d1a"
+          },
+          "campaign-rules (python, 4)": {
+            "count": 481,
+            "files_sha256": "a59cf856c050d92d4675f1a579d9bf2dacf05689b73b4db94daf68b9c23fdd46",
+            "log_sha256": "0ec17d9fed0cb9cdf7c22183c5b41d5deb37286fe4dbd844881ddd24980ffa23",
+            "skipped": [],
+            "test_ids_sha256": "8f71590a2931a972309297ab7c94485e9626be2061ba3b2002c6368895b93871"
+          },
+          "campaign-rules (python, 5)": {
+            "count": 164,
+            "files_sha256": "f277d5c0702d914d29f105a81626752d7bcb6574b51118023f5a1c0c89a9a33d",
+            "log_sha256": "fbacb9d8800cfab50f9da065376e304fd471e932d670a27b1f9a204b9f9fca9f",
+            "skipped": [],
+            "test_ids_sha256": "f5c8e0af39bc7e347ef66ceeaba900c860cd56975a795da7347159aabe11f0b5"
+          },
+          "campaign-rules (python, 6)": {
+            "count": 177,
+            "files_sha256": "1c06cb43cf810da32f612b2e98a9efa4c5a98832e890faff5e4f743b071241b1",
+            "log_sha256": "80010e05c6d48f353e73ead891eea8928e2bc26ae7f9f33fb3c9febe867c6468",
+            "skipped": [],
+            "test_ids_sha256": "2f937862dc5068c53fa9aa5af3e4895e962fef873d3adbfd62a48b5a52bb3bbb"
+          },
+          "campaign-rules (rust, 1)": {
+            "count": 387,
+            "files_sha256": "e8a6f02e50ea5971dd2f67b24622de9ca7718203140db82536cf345b95a5c786",
+            "log_sha256": "8759a24962dbb65be2b7574adc578d0f764d8828496489afae559886dbc33b97",
+            "skipped": [],
+            "test_ids_sha256": "5976e99cbf7aa5fd3923478faab3dfc3c425cb6faccb2bc3b19246fc09c34018"
+          },
+          "campaign-rules (rust, 2)": {
+            "count": 352,
+            "files_sha256": "0f776db8a571354037c110333b74584cc318346f6f52d6040197f3209378de27",
+            "log_sha256": "25555be9ddb93d2b30c11c769df0c7ed134c16f260837ec5d5972fe4274012f9",
+            "skipped": [],
+            "test_ids_sha256": "7997dfca3c7a93136979863c553bfd33b0a786a72190405452fe2b832a7cf5a1"
+          },
+          "campaign-rules (rust, 3)": {
+            "count": 401,
+            "files_sha256": "294a197890961685318d063d6e4918894ce6a783641e31af3f41bd95c81a0f20",
+            "log_sha256": "b630caefb98fcd1be2cc467c9022b6820d3dbc41102019bfebc5cf1740fbe2a1",
+            "skipped": [],
+            "test_ids_sha256": "0012a10540217f35abff234a47e7ead73aa485bdc962179f886f354fcdb0ff47"
+          },
+          "campaign-rules (rust, 4)": {
+            "count": 502,
+            "files_sha256": "45d441559453ab092c7dd1b0b8275a05d9f984ff0dde8e1c9a8699f800d3a060",
+            "log_sha256": "b99f33f0f02259e3a466388ee3c5f835931b0f4726d521f4cc1644d554d8ca11",
+            "skipped": [],
+            "test_ids_sha256": "a09373d2a5738def8174c7f0cdb960a2e4ea1559d626240e1c30e65ea8805feb"
+          },
+          "campaign-rules (rust, 5)": {
+            "count": 212,
+            "files_sha256": "3351bbf9f26e65d885a95725d422babbc2111c5fa3ecb4b957a5b6880b704ae7",
+            "log_sha256": "2b498a259fb1795606bd9c96763b86c4b6b42621e2a00d9ba9d1f3a5a9a8c825",
+            "skipped": [],
+            "test_ids_sha256": "4872e2933e42975a0de5a7ab1b37eaa1be4faa6af58083f4813bc2136899af4c"
+          },
+          "campaign-rules (rust, 6)": {
+            "count": 248,
+            "files_sha256": "22179e900984f9b1ce835f5646fd87c039fb47d6ba377f58945b8f385155bb8c",
+            "log_sha256": "4561ef534a6107ee94594fc16403cee01d09c0730904c065ed28111078ad65d7",
+            "skipped": [],
+            "test_ids_sha256": "9abbd9f146e349d60c57a147806c04cbd74f7139e46d6bc76bea6c020793e02e"
+          }
+        }
+      }
+    },
+    "A2": {
+      "job_timestamps": [
+        {
+          "completed_at": "2026-12-01T15:25:37Z",
+          "conclusion": "success",
+          "id": 142754182635,
+          "name": "verify / scope",
+          "started_at": "2026-12-01T15:25:15Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:27:05Z",
+          "conclusion": "success",
+          "id": 142754488498,
+          "name": "verify / web-build",
+          "started_at": "2026-12-01T15:25:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:27:31Z",
+          "conclusion": "success",
+          "id": 142754488547,
+          "name": "verify / resupply-ui",
+          "started_at": "2026-12-01T15:25:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:34:11Z",
+          "conclusion": "success",
+          "id": 142754488563,
+          "name": "verify / source-and-browser",
+          "started_at": "2026-12-01T15:25:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:27:01Z",
+          "conclusion": "success",
+          "id": 142754489154,
+          "name": "verify / native-rules",
+          "started_at": "2026-12-01T15:25:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:25:38Z",
+          "conclusion": "skipped",
+          "id": 142754492242,
+          "name": "verify / docs-check",
+          "started_at": "2026-12-01T15:25:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:31:37Z",
+          "conclusion": "success",
+          "id": 142755498995,
+          "name": "verify / campaign-soak-replay (early, 3, both)",
+          "started_at": "2026-12-01T15:27:03Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:31:55Z",
+          "conclusion": "success",
+          "id": 142755499011,
+          "name": "verify / campaign-soak-replay (middle, 3, rust)",
+          "started_at": "2026-12-01T15:27:04Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:38:17Z",
+          "conclusion": "success",
+          "id": 142755499097,
+          "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+          "started_at": "2026-12-01T15:32:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:35:54Z",
+          "conclusion": "success",
+          "id": 142755499108,
+          "name": "verify / campaign-soak-replay (middle, 2026, python)",
+          "started_at": "2026-12-01T15:32:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:30:36Z",
+          "conclusion": "success",
+          "id": 142755499136,
+          "name": "verify / campaign-soak-replay (middle, 3, python)",
+          "started_at": "2026-12-01T15:27:03Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:32:18Z",
+          "conclusion": "success",
+          "id": 142755499205,
+          "name": "verify / campaign-soak-replay (early, 2026, both)",
+          "started_at": "2026-12-01T15:27:33Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:37:46Z",
+          "conclusion": "success",
+          "id": 142755499269,
+          "name": "verify / campaign-soak-replay (late, 2026, both)",
+          "started_at": "2026-12-01T15:33:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:36:40Z",
+          "conclusion": "success",
+          "id": 142755499324,
+          "name": "verify / campaign-rules (python, 3)",
+          "started_at": "2026-12-01T15:27:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:38:48Z",
+          "conclusion": "success",
+          "id": 142755499376,
+          "name": "verify / campaign-rules (rust, 2)",
+          "started_at": "2026-12-01T15:27:21Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:34:05Z",
+          "conclusion": "success",
+          "id": 142755499395,
+          "name": "verify / campaign-rules (rust, 5)",
+          "started_at": "2026-12-01T15:27:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:36:20Z",
+          "conclusion": "success",
+          "id": 142755499415,
+          "name": "verify / campaign-rules (python, 2)",
+          "started_at": "2026-12-01T15:29:54Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:40:32Z",
+          "conclusion": "success",
+          "id": 142755499435,
+          "name": "verify / campaign-rules (rust, 1)",
+          "started_at": "2026-12-01T15:27:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:38:22Z",
+          "conclusion": "success",
+          "id": 142755499458,
+          "name": "verify / campaign-rules (rust, 4)",
+          "started_at": "2026-12-01T15:27:03Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:33:33Z",
+          "conclusion": "success",
+          "id": 142755499466,
+          "name": "verify / campaign-rules (python, 5)",
+          "started_at": "2026-12-01T15:28:17Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:39:07Z",
+          "conclusion": "success",
+          "id": 142755499523,
+          "name": "verify / campaign-rules (rust, 3)",
+          "started_at": "2026-12-01T15:28:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:38:43Z",
+          "conclusion": "success",
+          "id": 142755499567,
+          "name": "verify / campaign-rules (python, 6)",
+          "started_at": "2026-12-01T15:34:40Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:39:59Z",
+          "conclusion": "success",
+          "id": 142755499628,
+          "name": "verify / campaign-rules (rust, 6)",
+          "started_at": "2026-12-01T15:34:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:39:04Z",
+          "conclusion": "success",
+          "id": 142755499674,
+          "name": "verify / campaign-rules (python, 4)",
+          "started_at": "2026-12-01T15:28:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:40:57Z",
+          "conclusion": "success",
+          "id": 142755500471,
+          "name": "verify / campaign-rules (python, 1)",
+          "started_at": "2026-12-01T15:29:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:36:26Z",
+          "conclusion": "success",
+          "id": 142755500798,
+          "name": "verify / campaign-soak-replay (late, 3, both)",
+          "started_at": "2026-12-01T15:33:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:27:01Z",
+          "conclusion": "skipped",
+          "id": 142755501716,
+          "name": "verify / scoped-tests",
+          "started_at": "2026-12-01T15:27:02Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:33:17Z",
+          "conclusion": "success",
+          "id": 142755539933,
+          "name": "verify / wasm-parity",
+          "started_at": "2026-12-01T15:29:57Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:45:44Z",
+          "conclusion": "success",
+          "id": 142755540124,
+          "name": "verify / browser-ui (desktop-chromium, 1)",
+          "started_at": "2026-12-01T15:30:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:39:06Z",
+          "conclusion": "success",
+          "id": 142755540146,
+          "name": "verify / browser-ui (desktop-chromium, 2)",
+          "started_at": "2026-12-01T15:30:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:41:41Z",
+          "conclusion": "success",
+          "id": 142755540151,
+          "name": "verify / browser-ui (desktop-chromium, 3)",
+          "started_at": "2026-12-01T15:31:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:41:05Z",
+          "conclusion": "success",
+          "id": 142755540212,
+          "name": "verify / browser-ui (touch-chromium, 1)",
+          "started_at": "2026-12-01T15:30:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:43:10Z",
+          "conclusion": "success",
+          "id": 142755540226,
+          "name": "verify / browser-ui (touch-chromium, 3)",
+          "started_at": "2026-12-01T15:31:38Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:40:41Z",
+          "conclusion": "success",
+          "id": 142755540241,
+          "name": "verify / browser-ui (touch-chromium, 2)",
+          "started_at": "2026-12-01T15:30:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:38:51Z",
+          "conclusion": "success",
+          "id": 142763696477,
+          "name": "verify / campaign-soak",
+          "started_at": "2026-12-01T15:38:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:46:18Z",
+          "conclusion": "success",
+          "id": 142769100825,
+          "name": "verify / gate",
+          "started_at": "2026-12-01T15:45:46Z",
+          "status": "completed"
+        }
+      ],
+      "overlapping_workflows": [
+        {
+          "branch": "codex/latest-experimental-defaults",
+          "event": "workflow_dispatch",
+          "id": 46676410940,
+          "intervals": [
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:30:18+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:26:21+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:27:59+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:31:07+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:25:59+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:26:16+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:27:43+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:27:19+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:27:43+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:28:15+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:25:33+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:29:43+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:30:45+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:25:27+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:28:15+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:30:14+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:29:53+00:00"
+            ],
+            [
+              "2026-12-01T15:25:11+00:00",
+              "2026-12-01T15:29:55+00:00"
+            ],
+            [
+              "2026-12-01T15:31:57+00:00",
+              "2026-12-01T15:32:43+00:00"
+            ],
+            [
+              "2026-12-01T15:34:07+00:00",
+              "2026-12-01T15:34:38+00:00"
+            ]
+          ],
+          "name": "Web campaign checks"
+        }
+      ],
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-01T15:25:11Z",
+        "event": "workflow_dispatch",
+        "head_sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "id": 46678830905,
+        "run_attempt": 1,
+        "run_started_at": "2026-12-01T15:25:11Z",
+        "updated_at": "2026-12-01T15:46:19Z"
+      },
+      "verification": {
+        "artifacts_sha256": {
+          "browser-timing-summary-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "baa3cdacd7665b77a7bef1aa211714913311a951ba3b933f28fb62205da8e5e6",
+          "campaign-timings-python-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "57145cc6adbc69af5dd20f5e37f96ea2e1573426c2bab392a3c34757b8a2416c",
+          "campaign-timings-python-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "a5aad78860e01bf635b78fd462448470dca5bb08e368327f006234846f9722a9",
+          "campaign-timings-python-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "0ecc5fdc230bbc80145980bebe197a759718d383f7f430fd05e1112207eb20b0",
+          "campaign-timings-python-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "fdc291b83c22787562d51949f7bd7b951ca65f39048049aabafc8664173374d5",
+          "campaign-timings-python-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "f36e6d3a476661d50ba2bf669d633e002ccfa2ebc5d688d1001a51dbf6c1d3f8",
+          "campaign-timings-python-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "77ff43a539a29313e5cbe9f70a54a40a349a653681e0b5215e3de09589aae572",
+          "campaign-timings-rust-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "13adbbbb59ed2bf7f6e4ade3ec8614c7481bbfee9bb412d7225e7afbe79dc05e",
+          "campaign-timings-rust-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "2141fa69357f94edc1fc0450bada8955d96213d742b5d5e78277d708000a82da",
+          "campaign-timings-rust-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "efc6507dae7a5378c43d73b2475a8f701cb1e4a0ac37e5a539c812080eff3cc2",
+          "campaign-timings-rust-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "df2c508b7259e57434b9e39efb41d1c72ad0e09845796187e19fd441ff66e88f",
+          "campaign-timings-rust-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "d706737b1de8f141738c049c09f1b18d92d719a465403850f12bee9ed1c0aa88",
+          "campaign-timings-rust-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "2a7a540861cf9e3f23eb3709a9a00e374a91d8a0c749f7552e708b911fdcbdeb",
+          "test-plan-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "f9bc58538153b613f85d16c1be07227bf612a9c7300996c654d379a3f2ca4850"
+        },
+        "browser_case_sha256": "44b0ad31f2ed712169ff83a8c3a94b6b14b7746baec5423ee1dc60f546bd1dda",
+        "browser_executions": 118,
+        "campaign_runner_s": 6364,
+        "critical_job": "browser-ui (desktop-chromium, 1)",
+        "event_to_gate_s": 1267,
+        "gate_s": 1263,
+        "jobs": {
+          "browser-ui (desktop-chromium, 1)": [
+            323,
+            1229
+          ],
+          "browser-ui (desktop-chromium, 2)": [
+            301,
+            831
+          ],
+          "browser-ui (desktop-chromium, 3)": [
+            354,
+            986
+          ],
+          "browser-ui (touch-chromium, 1)": [
+            331,
+            950
+          ],
+          "browser-ui (touch-chromium, 2)": [
+            304,
+            926
+          ],
+          "browser-ui (touch-chromium, 3)": [
+            383,
+            1075
+          ],
+          "campaign-rules (python, 1)": [
+            270,
+            942
+          ],
+          "campaign-rules (python, 2)": [
+            279,
+            665
+          ],
+          "campaign-rules (python, 3)": [
+            111,
+            685
+          ],
+          "campaign-rules (python, 4)": [
+            166,
+            829
+          ],
+          "campaign-rules (python, 5)": [
+            182,
+            498
+          ],
+          "campaign-rules (python, 6)": [
+            565,
+            808
+          ],
+          "campaign-rules (rust, 1)": [
+            150,
+            917
+          ],
+          "campaign-rules (rust, 2)": [
+            126,
+            813
+          ],
+          "campaign-rules (rust, 3)": [
+            181,
+            832
+          ],
+          "campaign-rules (rust, 4)": [
+            108,
+            787
+          ],
+          "campaign-rules (rust, 5)": [
+            150,
+            530
+          ],
+          "campaign-rules (rust, 6)": [
+            538,
+            884
+          ],
+          "campaign-soak": [
+            785,
+            816
+          ],
+          "campaign-soak-replay (early, 2026, both)": [
+            138,
+            423
+          ],
+          "campaign-soak-replay (early, 3, both)": [
+            108,
+            382
+          ],
+          "campaign-soak-replay (late, 2026, both)": [
+            500,
+            751
+          ],
+          "campaign-soak-replay (late, 3, both)": [
+            483,
+            671
+          ],
+          "campaign-soak-replay (middle, 2026, python)": [
+            424,
+            639
+          ],
+          "campaign-soak-replay (middle, 2026, rust)": [
+            449,
+            782
+          ],
+          "campaign-soak-replay (middle, 3, python)": [
+            108,
+            321
+          ],
+          "campaign-soak-replay (middle, 3, rust)": [
+            109,
+            400
+          ],
+          "gate": [
+            1231,
+            1263
+          ],
+          "native-rules": [
+            25,
+            106
+          ],
+          "resupply-ui": [
+            25,
+            136
+          ],
+          "scope": [
+            0,
+            22
+          ],
+          "source-and-browser": [
+            25,
+            536
+          ],
+          "wasm-parity": [
+            282,
+            482
+          ],
+          "web-build": [
+            25,
+            110
+          ]
+        },
+        "mode": "A",
+        "modules": {
+          "python": 188,
+          "rust": 188
+        },
+        "run": 46678830905,
+        "runner_s": 13488,
+        "sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "suites": {
+          "campaign-rules (python, 1)": {
+            "count": 395,
+            "files_sha256": "5c7143a5eb7b10a070cf4a3dae8b1cf9411d3323dc8fc070eeeb178892dda2ea",
+            "log_sha256": "65cc6c46721d1abce20a05e267b5a57bfe538d19c63fc4873119e06bbc06a79a",
+            "skipped": [
+              "test_restore_with_older_native_library_keeps_scalar_checks (test_remake_hazard_marches.HazardMarchTests.test_restore_with_older_native_library_keeps_scalar_checks) ... skipped 'Native fallback is exercised by the Rust regression job'"
+            ],
+            "test_ids_sha256": "c49a1bbfca1aa21d343d0472a6d0b4464159ca15dc853900448f95bc2226668f"
+          },
+          "campaign-rules (python, 2)": {
+            "count": 345,
+            "files_sha256": "6803a2ad58eaa7e21c74dd9693e11198bf2381a25d683e1ce831cf3a3f63c43b",
+            "log_sha256": "647b1cbbdecd3d4baeba9dc2ca5b94d1dc663e4a2ea41f8916eb8767e1a5ba9e",
+            "skipped": [],
+            "test_ids_sha256": "f39aab4e29fcfa29a946389980c69e81b3b05f4be9699e20c0fd5c3af2d49bbb"
+          },
+          "campaign-rules (python, 3)": {
+            "count": 540,
+            "files_sha256": "f9385e5c6f95acba76a33a49797aea12cfd0205088c258cd8c05236d1a4a761b",
+            "log_sha256": "791d3d3736c160d91791128463850850e755199f2c4c1e0951789492a1350d10",
+            "skipped": [],
+            "test_ids_sha256": "31acce04e4e3fedbc2a60ab5f260422ab3fcfcaa984f1e6fb93c83e243947d1a"
+          },
+          "campaign-rules (python, 4)": {
+            "count": 481,
+            "files_sha256": "a59cf856c050d92d4675f1a579d9bf2dacf05689b73b4db94daf68b9c23fdd46",
+            "log_sha256": "d366af4198b3bc1f2fecd362e251a99d4efff181e246ad7fc843a312adfa561e",
+            "skipped": [],
+            "test_ids_sha256": "8f71590a2931a972309297ab7c94485e9626be2061ba3b2002c6368895b93871"
+          },
+          "campaign-rules (python, 5)": {
+            "count": 164,
+            "files_sha256": "f277d5c0702d914d29f105a81626752d7bcb6574b51118023f5a1c0c89a9a33d",
+            "log_sha256": "8a93e2e6a4a9d5c4db3e3e0b479783c09eac9dce58433663cf63468ab4e4a5c4",
+            "skipped": [],
+            "test_ids_sha256": "f5c8e0af39bc7e347ef66ceeaba900c860cd56975a795da7347159aabe11f0b5"
+          },
+          "campaign-rules (python, 6)": {
+            "count": 177,
+            "files_sha256": "1c06cb43cf810da32f612b2e98a9efa4c5a98832e890faff5e4f743b071241b1",
+            "log_sha256": "51ebffdcb1e270334521bda681e214258fc539b5e9f532ae21ace43e729512cd",
+            "skipped": [],
+            "test_ids_sha256": "2f937862dc5068c53fa9aa5af3e4895e962fef873d3adbfd62a48b5a52bb3bbb"
+          },
+          "campaign-rules (rust, 1)": {
+            "count": 387,
+            "files_sha256": "e8a6f02e50ea5971dd2f67b24622de9ca7718203140db82536cf345b95a5c786",
+            "log_sha256": "14f3aced9e7df90ed6126cd8fecef2047f9ed3799a283886e16ec282cc9c07b1",
+            "skipped": [],
+            "test_ids_sha256": "5976e99cbf7aa5fd3923478faab3dfc3c425cb6faccb2bc3b19246fc09c34018"
+          },
+          "campaign-rules (rust, 2)": {
+            "count": 352,
+            "files_sha256": "0f776db8a571354037c110333b74584cc318346f6f52d6040197f3209378de27",
+            "log_sha256": "b93e1c76b51fd0dc742471981e07e9d2d1a467ed4e0fbdadd316677bf2018a1e",
+            "skipped": [],
+            "test_ids_sha256": "7997dfca3c7a93136979863c553bfd33b0a786a72190405452fe2b832a7cf5a1"
+          },
+          "campaign-rules (rust, 3)": {
+            "count": 401,
+            "files_sha256": "294a197890961685318d063d6e4918894ce6a783641e31af3f41bd95c81a0f20",
+            "log_sha256": "0b25ad6730a84272c99de2952656ef8931542fe48996a6ee701e6917c803342d",
+            "skipped": [],
+            "test_ids_sha256": "0012a10540217f35abff234a47e7ead73aa485bdc962179f886f354fcdb0ff47"
+          },
+          "campaign-rules (rust, 4)": {
+            "count": 502,
+            "files_sha256": "45d441559453ab092c7dd1b0b8275a05d9f984ff0dde8e1c9a8699f800d3a060",
+            "log_sha256": "d44f28f6297ad3555219bba82904cbb860097d44882379989fa9d8364427edaa",
+            "skipped": [],
+            "test_ids_sha256": "a09373d2a5738def8174c7f0cdb960a2e4ea1559d626240e1c30e65ea8805feb"
+          },
+          "campaign-rules (rust, 5)": {
+            "count": 212,
+            "files_sha256": "3351bbf9f26e65d885a95725d422babbc2111c5fa3ecb4b957a5b6880b704ae7",
+            "log_sha256": "b1c78a2faf379a59590a639741a9aa9cd73c2088817d79e01a21762018640fef",
+            "skipped": [],
+            "test_ids_sha256": "4872e2933e42975a0de5a7ab1b37eaa1be4faa6af58083f4813bc2136899af4c"
+          },
+          "campaign-rules (rust, 6)": {
+            "count": 248,
+            "files_sha256": "22179e900984f9b1ce835f5646fd87c039fb47d6ba377f58945b8f385155bb8c",
+            "log_sha256": "89209f55f59857b569e32f3b6d705c084a41006d5cb34877277e16ec108bac09",
+            "skipped": [],
+            "test_ids_sha256": "9abbd9f146e349d60c57a147806c04cbd74f7139e46d6bc76bea6c020793e02e"
+          }
+        }
+      }
+    },
+    "B1": {
+      "job_timestamps": [
+        {
+          "completed_at": "2026-12-01T14:49:05Z",
+          "conclusion": "success",
+          "id": 142728305072,
+          "name": "verify / scope",
+          "started_at": "2026-12-01T14:48:44Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:50:43Z",
+          "conclusion": "success",
+          "id": 142728571569,
+          "name": "verify / web-build",
+          "started_at": "2026-12-01T14:49:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:50:31Z",
+          "conclusion": "success",
+          "id": 142728571624,
+          "name": "verify / resupply-ui",
+          "started_at": "2026-12-01T14:49:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:50:26Z",
+          "conclusion": "success",
+          "id": 142728571632,
+          "name": "verify / native-rules",
+          "started_at": "2026-12-01T14:49:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:56:12Z",
+          "conclusion": "success",
+          "id": 142728571680,
+          "name": "verify / source-and-browser",
+          "started_at": "2026-12-01T14:49:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:49:05Z",
+          "conclusion": "skipped",
+          "id": 142728575165,
+          "name": "verify / docs-check",
+          "started_at": "2026-12-01T14:49:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:56:52Z",
+          "conclusion": "success",
+          "id": 142729508522,
+          "name": "verify / campaign-soak-replay (middle, 3, rust)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:54:18Z",
+          "conclusion": "success",
+          "id": 142729508579,
+          "name": "verify / campaign-soak-replay (early, 2026, both)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:59:47Z",
+          "conclusion": "success",
+          "id": 142729508580,
+          "name": "verify / campaign-soak-replay (late, 2026, both)",
+          "started_at": "2026-12-01T14:56:54Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:58:59Z",
+          "conclusion": "success",
+          "id": 142729508589,
+          "name": "verify / campaign-soak-replay (middle, 2026, python)",
+          "started_at": "2026-12-01T14:54:32Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:54:51Z",
+          "conclusion": "success",
+          "id": 142729508598,
+          "name": "verify / campaign-soak-replay (early, 3, both)",
+          "started_at": "2026-12-01T14:50:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:00:28Z",
+          "conclusion": "success",
+          "id": 142729508629,
+          "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+          "started_at": "2026-12-01T14:55:24Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:58:49Z",
+          "conclusion": "success",
+          "id": 142729508636,
+          "name": "verify / campaign-rules (rust, 3)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:55:58Z",
+          "conclusion": "success",
+          "id": 142729508647,
+          "name": "verify / campaign-rules (rust, 1)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:59:11Z",
+          "conclusion": "success",
+          "id": 142729508656,
+          "name": "verify / campaign-soak-replay (late, 3, both)",
+          "started_at": "2026-12-01T14:55:46Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:57:40Z",
+          "conclusion": "success",
+          "id": 142729508699,
+          "name": "verify / campaign-rules (python, 4)",
+          "started_at": "2026-12-01T14:50:29Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:54:30Z",
+          "conclusion": "success",
+          "id": 142729508753,
+          "name": "verify / campaign-rules (rust, 5)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:58:19Z",
+          "conclusion": "success",
+          "id": 142729508780,
+          "name": "verify / campaign-rules (rust, 2)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:58:03Z",
+          "conclusion": "success",
+          "id": 142729508783,
+          "name": "verify / campaign-rules (rust, 6)",
+          "started_at": "2026-12-01T14:54:20Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:58:03Z",
+          "conclusion": "success",
+          "id": 142729508802,
+          "name": "verify / campaign-rules (python, 6)",
+          "started_at": "2026-12-01T14:54:53Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:56:43Z",
+          "conclusion": "success",
+          "id": 142729508818,
+          "name": "verify / campaign-rules (python, 2)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:55:44Z",
+          "conclusion": "success",
+          "id": 142729508825,
+          "name": "verify / campaign-rules (python, 1)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:57:55Z",
+          "conclusion": "success",
+          "id": 142729508828,
+          "name": "verify / campaign-rules (rust, 4)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:56:13Z",
+          "conclusion": "success",
+          "id": 142729508832,
+          "name": "verify / campaign-rules (python, 3)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:53:55Z",
+          "conclusion": "success",
+          "id": 142729508863,
+          "name": "verify / campaign-rules (python, 5)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:55:22Z",
+          "conclusion": "success",
+          "id": 142729509153,
+          "name": "verify / campaign-soak-replay (middle, 3, python)",
+          "started_at": "2026-12-01T14:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:50:26Z",
+          "conclusion": "skipped",
+          "id": 142729511223,
+          "name": "verify / scoped-tests",
+          "started_at": "2026-12-01T14:50:26Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T14:53:49Z",
+          "conclusion": "success",
+          "id": 142729706733,
+          "name": "verify / wasm-parity",
+          "started_at": "2026-12-01T14:50:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:05:01Z",
+          "conclusion": "success",
+          "id": 142729706859,
+          "name": "verify / browser-ui (desktop-chromium, 3)",
+          "started_at": "2026-12-01T14:50:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:03:31Z",
+          "conclusion": "success",
+          "id": 142729706942,
+          "name": "verify / browser-ui (desktop-chromium, 2)",
+          "started_at": "2026-12-01T14:50:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:04:42Z",
+          "conclusion": "success",
+          "id": 142729706970,
+          "name": "verify / browser-ui (touch-chromium, 1)",
+          "started_at": "2026-12-01T14:50:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:07:45Z",
+          "conclusion": "success",
+          "id": 142729707006,
+          "name": "verify / browser-ui (touch-chromium, 2)",
+          "started_at": "2026-12-01T14:53:52Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:04:44Z",
+          "conclusion": "success",
+          "id": 142729707008,
+          "name": "verify / browser-ui (desktop-chromium, 1)",
+          "started_at": "2026-12-01T14:50:45Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:02:46Z",
+          "conclusion": "success",
+          "id": 142729707065,
+          "name": "verify / browser-ui (touch-chromium, 3)",
+          "started_at": "2026-12-01T14:53:56Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:01:01Z",
+          "conclusion": "success",
+          "id": 142736477758,
+          "name": "verify / campaign-soak",
+          "started_at": "2026-12-01T15:00:34Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:09:17Z",
+          "conclusion": "success",
+          "id": 142741639910,
+          "name": "verify / gate",
+          "started_at": "2026-12-01T15:08:49Z",
+          "status": "completed"
+        }
+      ],
+      "overlapping_workflows": [
+        {
+          "branch": "codex/latest-experimental-defaults",
+          "event": "workflow_dispatch",
+          "id": 46674173644,
+          "intervals": [
+            [
+              "2026-12-01T15:01:40+00:00",
+              "2026-12-01T15:02:00+00:00"
+            ],
+            [
+              "2026-12-01T15:02:03+00:00",
+              "2026-12-01T15:04:03+00:00"
+            ],
+            [
+              "2026-12-01T15:02:02+00:00",
+              "2026-12-01T15:03:56+00:00"
+            ],
+            [
+              "2026-12-01T15:02:02+00:00",
+              "2026-12-01T15:08:47+00:00"
+            ],
+            [
+              "2026-12-01T15:02:03+00:00",
+              "2026-12-01T15:03:41+00:00"
+            ],
+            [
+              "2026-12-01T15:03:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:03:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:03:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:03:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:03:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:03:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:03:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:06+00:00",
+              "2026-12-01T15:08:43+00:00"
+            ],
+            [
+              "2026-12-01T15:04:06+00:00",
+              "2026-12-01T15:09:03+00:00"
+            ],
+            [
+              "2026-12-01T15:04:06+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:05+00:00",
+              "2026-12-01T15:08:58+00:00"
+            ],
+            [
+              "2026-12-01T15:09:05+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:03+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:06+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:06+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:08:45+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:06+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:44+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:07:46+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:06+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:09:01+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:05:03+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ],
+            [
+              "2026-12-01T15:04:46+00:00",
+              "2026-12-01T15:09:17+00:00"
+            ]
+          ],
+          "name": "Web campaign checks"
+        }
+      ],
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-01T14:48:41Z",
+        "event": "workflow_dispatch",
+        "head_sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "id": 46671675915,
+        "run_attempt": 1,
+        "run_started_at": "2026-12-01T14:48:41Z",
+        "updated_at": "2026-12-01T15:09:18Z"
+      },
+      "verification": {
+        "artifacts_sha256": {
+          "browser-timing-summary-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "698cc87031f77984c639a1ae01c3bbf14a8ec48a8377148209a218537f2191fe",
+          "campaign-timings-python-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "886180e976e0dec1a157193c6654e1d33f22e57ccfa02f783d6528aa55202ba7",
+          "campaign-timings-python-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "09e09b5480906bedbdbdfbfcf3fac267aeb6c3a8043ceff3ce3f3983c6b30b54",
+          "campaign-timings-python-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "044c78a0c60480b64071aff54f4b052f6ada6ba23fccf5dfe783a6eee6ecab1f",
+          "campaign-timings-python-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "808653ef634ac01c8090098b43b9be4a7de51187f5b42cebf76212dbe8d17cdf",
+          "campaign-timings-python-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "2dfbb4f9d2316fcb5281763a2feb44d22a55c3b4e674e07713bc777aa6364b1e",
+          "campaign-timings-python-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "cb5eedeb6c3d0fdfe7136af2538121d1c7a127de92496639370d1feb1e94ee7d",
+          "campaign-timings-rust-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "625dc552a77f8e5a391879e9e393358b8a7714e2c4d8b71ed2cae085762826d2",
+          "campaign-timings-rust-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "854b1274ef94ac03b8bc59cd0499bae98b35d6ad53a7e4317a03295b2c37f560",
+          "campaign-timings-rust-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "125f3924afa11961295311f3c8251bb8671c43af0768c86ea2369b7f9da0e58b",
+          "campaign-timings-rust-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "08b7eb600ac3716f3836d27f7b4ea4341fea6e8e02da588afc8e0653f21710d5",
+          "campaign-timings-rust-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "79f2d2751ee0c8395a4aadc637d2e4b81f6720495e4479e725da19a7bca711c9",
+          "campaign-timings-rust-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "3fa3998af1fd945d13f92971dd9d4e385b3cccb5c3d36cd1866255772e78a329",
+          "test-plan-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "3a098bb8f80b18840fe0d0cff08edcac4e6dcd05094c0a1c07ae440fc0677ecc"
+        },
+        "browser_case_sha256": "44b0ad31f2ed712169ff83a8c3a94b6b14b7746baec5423ee1dc60f546bd1dda",
+        "browser_executions": 118,
+        "campaign_runner_s": 4078,
+        "critical_job": "browser-ui (touch-chromium, 2)",
+        "event_to_gate_s": 1236,
+        "gate_s": 1233,
+        "jobs": {
+          "browser-ui (desktop-chromium, 1)": [
+            121,
+            960
+          ],
+          "browser-ui (desktop-chromium, 2)": [
+            121,
+            887
+          ],
+          "browser-ui (desktop-chromium, 3)": [
+            121,
+            977
+          ],
+          "browser-ui (touch-chromium, 1)": [
+            121,
+            958
+          ],
+          "browser-ui (touch-chromium, 2)": [
+            308,
+            1141
+          ],
+          "browser-ui (touch-chromium, 3)": [
+            312,
+            842
+          ],
+          "campaign-rules (python, 1)": [
+            104,
+            420
+          ],
+          "campaign-rules (python, 2)": [
+            104,
+            479
+          ],
+          "campaign-rules (python, 3)": [
+            104,
+            449
+          ],
+          "campaign-rules (python, 4)": [
+            105,
+            536
+          ],
+          "campaign-rules (python, 5)": [
+            104,
+            311
+          ],
+          "campaign-rules (python, 6)": [
+            369,
+            559
+          ],
+          "campaign-rules (rust, 1)": [
+            104,
+            434
+          ],
+          "campaign-rules (rust, 2)": [
+            104,
+            575
+          ],
+          "campaign-rules (rust, 3)": [
+            104,
+            605
+          ],
+          "campaign-rules (rust, 4)": [
+            104,
+            551
+          ],
+          "campaign-rules (rust, 5)": [
+            104,
+            346
+          ],
+          "campaign-rules (rust, 6)": [
+            336,
+            559
+          ],
+          "campaign-soak": [
+            710,
+            737
+          ],
+          "campaign-soak-replay (early, 2026, both)": [
+            104,
+            334
+          ],
+          "campaign-soak-replay (early, 3, both)": [
+            105,
+            367
+          ],
+          "campaign-soak-replay (late, 2026, both)": [
+            490,
+            663
+          ],
+          "campaign-soak-replay (late, 3, both)": [
+            422,
+            627
+          ],
+          "campaign-soak-replay (middle, 2026, python)": [
+            348,
+            615
+          ],
+          "campaign-soak-replay (middle, 2026, rust)": [
+            400,
+            704
+          ],
+          "campaign-soak-replay (middle, 3, python)": [
+            104,
+            398
+          ],
+          "campaign-soak-replay (middle, 3, rust)": [
+            104,
+            488
+          ],
+          "gate": [
+            1205,
+            1233
+          ],
+          "native-rules": [
+            23,
+            102
+          ],
+          "resupply-ui": [
+            23,
+            107
+          ],
+          "scope": [
+            0,
+            21
+          ],
+          "source-and-browser": [
+            23,
+            448
+          ],
+          "wasm-parity": [
+            121,
+            305
+          ],
+          "web-build": [
+            24,
+            119
+          ]
+        },
+        "mode": "B",
+        "modules": {
+          "python": 188,
+          "rust": 188
+        },
+        "run": 46671675915,
+        "runner_s": 11801,
+        "sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "suites": {
+          "campaign-rules (python, 1)": {
+            "count": 395,
+            "files_sha256": "5c7143a5eb7b10a070cf4a3dae8b1cf9411d3323dc8fc070eeeb178892dda2ea",
+            "log_sha256": "ca75f8d93fade449b25ccabe7388b7cbeb772a4b5c9d97685514cfa3e702baa6",
+            "skipped": [
+              "test_restore_with_older_native_library_keeps_scalar_checks (test_remake_hazard_marches.HazardMarchTests.test_restore_with_older_native_library_keeps_scalar_checks) ... skipped 'Native fallback is exercised by the Rust regression job'"
+            ],
+            "test_ids_sha256": "c49a1bbfca1aa21d343d0472a6d0b4464159ca15dc853900448f95bc2226668f"
+          },
+          "campaign-rules (python, 2)": {
+            "count": 345,
+            "files_sha256": "6803a2ad58eaa7e21c74dd9693e11198bf2381a25d683e1ce831cf3a3f63c43b",
+            "log_sha256": "962db169b62a647cecfc473252480dd65e5d2f2b542f6385a8c15d5bc111cdd1",
+            "skipped": [],
+            "test_ids_sha256": "f39aab4e29fcfa29a946389980c69e81b3b05f4be9699e20c0fd5c3af2d49bbb"
+          },
+          "campaign-rules (python, 3)": {
+            "count": 540,
+            "files_sha256": "f9385e5c6f95acba76a33a49797aea12cfd0205088c258cd8c05236d1a4a761b",
+            "log_sha256": "0471e5c431d295b568cb28e42f6cab099a0fea51b10fa7db21cd428ac6ddd62e",
+            "skipped": [],
+            "test_ids_sha256": "31acce04e4e3fedbc2a60ab5f260422ab3fcfcaa984f1e6fb93c83e243947d1a"
+          },
+          "campaign-rules (python, 4)": {
+            "count": 481,
+            "files_sha256": "a59cf856c050d92d4675f1a579d9bf2dacf05689b73b4db94daf68b9c23fdd46",
+            "log_sha256": "554d61276e5aaa261ad0d56e3917027e60c683e55dae1614677fb307a3e26d1a",
+            "skipped": [],
+            "test_ids_sha256": "8f71590a2931a972309297ab7c94485e9626be2061ba3b2002c6368895b93871"
+          },
+          "campaign-rules (python, 5)": {
+            "count": 164,
+            "files_sha256": "f277d5c0702d914d29f105a81626752d7bcb6574b51118023f5a1c0c89a9a33d",
+            "log_sha256": "a6b0f386a42bb452cc96037ffd59b0e0e929b50b56ec78576e0d320cef86dea0",
+            "skipped": [],
+            "test_ids_sha256": "f5c8e0af39bc7e347ef66ceeaba900c860cd56975a795da7347159aabe11f0b5"
+          },
+          "campaign-rules (python, 6)": {
+            "count": 177,
+            "files_sha256": "1c06cb43cf810da32f612b2e98a9efa4c5a98832e890faff5e4f743b071241b1",
+            "log_sha256": "c407552ceb3953f5e9ee3a0c8311955bfc3b2d092757a669c1fc45d459976808",
+            "skipped": [],
+            "test_ids_sha256": "2f937862dc5068c53fa9aa5af3e4895e962fef873d3adbfd62a48b5a52bb3bbb"
+          },
+          "campaign-rules (rust, 1)": {
+            "count": 387,
+            "files_sha256": "e8a6f02e50ea5971dd2f67b24622de9ca7718203140db82536cf345b95a5c786",
+            "log_sha256": "45096d246ab92e6eaf54758dcd93fc7bce8671a4eb25bdc164273e55d26ff9be",
+            "skipped": [],
+            "test_ids_sha256": "5976e99cbf7aa5fd3923478faab3dfc3c425cb6faccb2bc3b19246fc09c34018"
+          },
+          "campaign-rules (rust, 2)": {
+            "count": 352,
+            "files_sha256": "0f776db8a571354037c110333b74584cc318346f6f52d6040197f3209378de27",
+            "log_sha256": "b2864965eed2c436e26acc76d5eeebb7bb257ec0a3c61c67cbd2ef5b37b3eafb",
+            "skipped": [],
+            "test_ids_sha256": "7997dfca3c7a93136979863c553bfd33b0a786a72190405452fe2b832a7cf5a1"
+          },
+          "campaign-rules (rust, 3)": {
+            "count": 401,
+            "files_sha256": "294a197890961685318d063d6e4918894ce6a783641e31af3f41bd95c81a0f20",
+            "log_sha256": "56869ef669d60dabbb4f8f56099c1c17de796035ca94ba5f8a9fd5b9e79f058c",
+            "skipped": [],
+            "test_ids_sha256": "0012a10540217f35abff234a47e7ead73aa485bdc962179f886f354fcdb0ff47"
+          },
+          "campaign-rules (rust, 4)": {
+            "count": 502,
+            "files_sha256": "45d441559453ab092c7dd1b0b8275a05d9f984ff0dde8e1c9a8699f800d3a060",
+            "log_sha256": "2a1ea8c34e52c26aca3d870e26ba5838bbb7cbb3bff9b7aa01084cd3a47e8b23",
+            "skipped": [],
+            "test_ids_sha256": "a09373d2a5738def8174c7f0cdb960a2e4ea1559d626240e1c30e65ea8805feb"
+          },
+          "campaign-rules (rust, 5)": {
+            "count": 212,
+            "files_sha256": "3351bbf9f26e65d885a95725d422babbc2111c5fa3ecb4b957a5b6880b704ae7",
+            "log_sha256": "7ead153d41d640cfc928bbb872564d15b6f1d5f0cce95d3866566c9708910b04",
+            "skipped": [],
+            "test_ids_sha256": "4872e2933e42975a0de5a7ab1b37eaa1be4faa6af58083f4813bc2136899af4c"
+          },
+          "campaign-rules (rust, 6)": {
+            "count": 248,
+            "files_sha256": "22179e900984f9b1ce835f5646fd87c039fb47d6ba377f58945b8f385155bb8c",
+            "log_sha256": "4dcb3d1a1412c2daa4772cc1d4c479d97f1e9c3bb82b384c5e236e92ca7c4e58",
+            "skipped": [],
+            "test_ids_sha256": "9abbd9f146e349d60c57a147806c04cbd74f7139e46d6bc76bea6c020793e02e"
+          }
+        }
+      }
+    },
+    "B2": {
+      "job_timestamps": [
+        {
+          "completed_at": "2026-12-01T15:47:03Z",
+          "conclusion": "success",
+          "id": 142769701158,
+          "name": "verify / scope",
+          "started_at": "2026-12-01T15:46:35Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:48:07Z",
+          "conclusion": "success",
+          "id": 142770065628,
+          "name": "verify / web-build",
+          "started_at": "2026-12-01T15:47:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:48:45Z",
+          "conclusion": "success",
+          "id": 142770065824,
+          "name": "verify / resupply-ui",
+          "started_at": "2026-12-01T15:47:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:48:16Z",
+          "conclusion": "success",
+          "id": 142770065830,
+          "name": "verify / native-rules",
+          "started_at": "2026-12-01T15:47:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:55:45Z",
+          "conclusion": "success",
+          "id": 142770065904,
+          "name": "verify / source-and-browser",
+          "started_at": "2026-12-01T15:47:06Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:47:04Z",
+          "conclusion": "skipped",
+          "id": 142770069773,
+          "name": "verify / docs-check",
+          "started_at": "2026-12-01T15:47:04Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:51:06Z",
+          "conclusion": "success",
+          "id": 142770831026,
+          "name": "verify / wasm-parity",
+          "started_at": "2026-12-01T15:48:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:57:06Z",
+          "conclusion": "success",
+          "id": 142770831197,
+          "name": "verify / browser-ui (touch-chromium, 3)",
+          "started_at": "2026-12-01T15:48:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:37Z",
+          "conclusion": "success",
+          "id": 142770831239,
+          "name": "verify / browser-ui (desktop-chromium, 1)",
+          "started_at": "2026-12-01T15:48:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:55Z",
+          "conclusion": "success",
+          "id": 142770831240,
+          "name": "verify / browser-ui (touch-chromium, 1)",
+          "started_at": "2026-12-01T15:48:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:57:05Z",
+          "conclusion": "success",
+          "id": 142770831336,
+          "name": "verify / browser-ui (touch-chromium, 2)",
+          "started_at": "2026-12-01T15:48:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T16:02:06Z",
+          "conclusion": "success",
+          "id": 142770831389,
+          "name": "verify / browser-ui (desktop-chromium, 3)",
+          "started_at": "2026-12-01T15:48:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:47Z",
+          "conclusion": "success",
+          "id": 142770831407,
+          "name": "verify / browser-ui (desktop-chromium, 2)",
+          "started_at": "2026-12-01T15:48:09Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:52:42Z",
+          "conclusion": "success",
+          "id": 142770934293,
+          "name": "verify / campaign-soak-replay (early, 2026, both)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:51:21Z",
+          "conclusion": "success",
+          "id": 142770934305,
+          "name": "verify / campaign-soak-replay (middle, 3, python)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:58:19Z",
+          "conclusion": "success",
+          "id": 142770934320,
+          "name": "verify / campaign-soak-replay (late, 3, both)",
+          "started_at": "2026-12-01T15:55:08Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:55:53Z",
+          "conclusion": "success",
+          "id": 142770934355,
+          "name": "verify / campaign-soak-replay (middle, 2026, python)",
+          "started_at": "2026-12-01T15:51:41Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:36Z",
+          "conclusion": "success",
+          "id": 142770934444,
+          "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+          "started_at": "2026-12-01T15:53:13Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:59:58Z",
+          "conclusion": "success",
+          "id": 142770934473,
+          "name": "verify / campaign-soak-replay (late, 2026, both)",
+          "started_at": "2026-12-01T15:55:55Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:54:35Z",
+          "conclusion": "success",
+          "id": 142770934481,
+          "name": "verify / campaign-rules (rust, 2)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:55:05Z",
+          "conclusion": "success",
+          "id": 142770934535,
+          "name": "verify / campaign-soak-replay (early, 3, both)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:53:11Z",
+          "conclusion": "success",
+          "id": 142770934536,
+          "name": "verify / campaign-rules (python, 4)",
+          "started_at": "2026-12-01T15:48:19Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:20Z",
+          "conclusion": "success",
+          "id": 142770934537,
+          "name": "verify / campaign-rules (rust, 3)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:04Z",
+          "conclusion": "success",
+          "id": 142770934573,
+          "name": "verify / campaign-rules (rust, 6)",
+          "started_at": "2026-12-01T15:51:23Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:55:04Z",
+          "conclusion": "success",
+          "id": 142770934580,
+          "name": "verify / campaign-rules (rust, 4)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:51:39Z",
+          "conclusion": "success",
+          "id": 142770934586,
+          "name": "verify / campaign-rules (python, 5)",
+          "started_at": "2026-12-01T15:48:47Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:53:28Z",
+          "conclusion": "success",
+          "id": 142770934590,
+          "name": "verify / campaign-rules (python, 2)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:55:00Z",
+          "conclusion": "success",
+          "id": 142770934592,
+          "name": "verify / campaign-rules (python, 1)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:51:05Z",
+          "conclusion": "success",
+          "id": 142770934599,
+          "name": "verify / campaign-rules (rust, 5)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:58:13Z",
+          "conclusion": "success",
+          "id": 142770934603,
+          "name": "verify / campaign-rules (rust, 1)",
+          "started_at": "2026-12-01T15:51:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:53:12Z",
+          "conclusion": "success",
+          "id": 142770934636,
+          "name": "verify / campaign-rules (python, 3)",
+          "started_at": "2026-12-01T15:48:18Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:04Z",
+          "conclusion": "success",
+          "id": 142770934748,
+          "name": "verify / campaign-soak-replay (middle, 3, rust)",
+          "started_at": "2026-12-01T15:51:07Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:56:08Z",
+          "conclusion": "success",
+          "id": 142770935285,
+          "name": "verify / campaign-rules (python, 6)",
+          "started_at": "2026-12-01T15:52:43Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T15:48:16Z",
+          "conclusion": "skipped",
+          "id": 142770937471,
+          "name": "verify / scoped-tests",
+          "started_at": "2026-12-01T15:48:16Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T16:00:44Z",
+          "conclusion": "success",
+          "id": 142779439299,
+          "name": "verify / campaign-soak",
+          "started_at": "2026-12-01T16:00:01Z",
+          "status": "completed"
+        },
+        {
+          "completed_at": "2026-12-01T16:03:28Z",
+          "conclusion": "success",
+          "id": 142781003840,
+          "name": "verify / gate",
+          "started_at": "2026-12-01T16:02:09Z",
+          "status": "completed"
+        }
+      ],
+      "overlapping_workflows": [],
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-01T15:46:31Z",
+        "event": "workflow_dispatch",
+        "head_sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "id": 46683131121,
+        "run_attempt": 1,
+        "run_started_at": "2026-12-01T15:46:31Z",
+        "updated_at": "2026-12-01T16:03:29Z"
+      },
+      "verification": {
+        "artifacts_sha256": {
+          "browser-timing-summary-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "e091b41a84aa9be982928952ba2a2fa3974556fa82e3da2607491a9564f83364",
+          "campaign-timings-python-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "9d38f40bf73eff3002ee4551ae59aefac2c5ade455ce66d9913f1dfea3e24309",
+          "campaign-timings-python-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "21e1dcb1ccf01f7c2fbcf074f48d201ad1fd5950ff2d4f3b94785e4fbf8e4687",
+          "campaign-timings-python-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "668544eaf2c9692b21551eb173b6907039f4a572d82165ffba6952ec7cd118a1",
+          "campaign-timings-python-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "da237ab571e466cb52f8fdb44b9dc302643590a1fe2dab363a85863a7fe77bb7",
+          "campaign-timings-python-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "585253bd865f54aed4a70b0dd633f8bd00bdd82de947abb042d1e1c5e487b72d",
+          "campaign-timings-python-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "ea57120d367660aa1373a86633dec2a9eaaf321c0245be15c0dcf08975293ede",
+          "campaign-timings-rust-1-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "bc0b83cd59c0bb585478bc0df5d61545813c870e7104f1acbe1155d38eb2d0b6",
+          "campaign-timings-rust-2-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "d8efe12e0bf3c5dce67ea2423f548430a8826ebf63453a2c64f35d73de39f67e",
+          "campaign-timings-rust-3-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "da52d9f461f58d3ad493b4a3b835c0c09ef7040a717d9fefbd239533f1754ab6",
+          "campaign-timings-rust-4-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "f1704abf8b6438b0a74200db7d3aaf291c7ea731ba1366db9927bd74ec9c97e3",
+          "campaign-timings-rust-5-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "477c22f000ff7c65f4519dbd95952885a4d777bbfed7cb5abf42155bf8170a98",
+          "campaign-timings-rust-6-df8c2a781e2e805e3e18ad2dc8846fcaa4add038-attempt-1": "b066e314616be1cc57f273452471f91fd4be0e636aa539a374bd06aab7c128ba",
+          "test-plan-df8c2a781e2e805e3e18ad2dc8846fcaa4add038": "f86da7c9cda11c1dec5f0c312aa30c3069c4d35f96af4c6db877cd34faf7408e"
+        },
+        "browser_case_sha256": "44b0ad31f2ed712169ff83a8c3a94b6b14b7746baec5423ee1dc60f546bd1dda",
+        "browser_executions": 118,
+        "campaign_runner_s": 3814,
+        "critical_job": "browser-ui (desktop-chromium, 3)",
+        "event_to_gate_s": 1017,
+        "gate_s": 1013,
+        "jobs": {
+          "browser-ui (desktop-chromium, 1)": [
+            94,
+            602
+          ],
+          "browser-ui (desktop-chromium, 2)": [
+            94,
+            612
+          ],
+          "browser-ui (desktop-chromium, 3)": [
+            94,
+            931
+          ],
+          "browser-ui (touch-chromium, 1)": [
+            94,
+            620
+          ],
+          "browser-ui (touch-chromium, 2)": [
+            94,
+            630
+          ],
+          "browser-ui (touch-chromium, 3)": [
+            94,
+            631
+          ],
+          "campaign-rules (python, 1)": [
+            103,
+            505
+          ],
+          "campaign-rules (python, 2)": [
+            103,
+            413
+          ],
+          "campaign-rules (python, 3)": [
+            103,
+            397
+          ],
+          "campaign-rules (python, 4)": [
+            104,
+            396
+          ],
+          "campaign-rules (python, 5)": [
+            132,
+            304
+          ],
+          "campaign-rules (python, 6)": [
+            368,
+            573
+          ],
+          "campaign-rules (rust, 1)": [
+            272,
+            698
+          ],
+          "campaign-rules (rust, 2)": [
+            103,
+            480
+          ],
+          "campaign-rules (rust, 3)": [
+            103,
+            585
+          ],
+          "campaign-rules (rust, 4)": [
+            103,
+            509
+          ],
+          "campaign-rules (rust, 5)": [
+            103,
+            270
+          ],
+          "campaign-rules (rust, 6)": [
+            288,
+            569
+          ],
+          "campaign-soak": [
+            806,
+            849
+          ],
+          "campaign-soak-replay (early, 2026, both)": [
+            103,
+            367
+          ],
+          "campaign-soak-replay (early, 3, both)": [
+            103,
+            510
+          ],
+          "campaign-soak-replay (late, 2026, both)": [
+            560,
+            803
+          ],
+          "campaign-soak-replay (late, 3, both)": [
+            513,
+            704
+          ],
+          "campaign-soak-replay (middle, 2026, python)": [
+            306,
+            558
+          ],
+          "campaign-soak-replay (middle, 2026, rust)": [
+            398,
+            601
+          ],
+          "campaign-soak-replay (middle, 3, python)": [
+            103,
+            286
+          ],
+          "campaign-soak-replay (middle, 3, rust)": [
+            272,
+            569
+          ],
+          "gate": [
+            934,
+            1013
+          ],
+          "native-rules": [
+            31,
+            101
+          ],
+          "resupply-ui": [
+            31,
+            130
+          ],
+          "scope": [
+            0,
+            28
+          ],
+          "source-and-browser": [
+            31,
+            550
+          ],
+          "wasm-parity": [
+            94,
+            271
+          ],
+          "web-build": [
+            31,
+            92
+          ]
+        },
+        "mode": "B",
+        "modules": {
+          "python": 188,
+          "rust": 188
+        },
+        "run": 46683131121,
+        "runner_s": 10392,
+        "sha": "df8c2a781e2e805e3e18ad2dc8846fcaa4add038",
+        "suites": {
+          "campaign-rules (python, 1)": {
+            "count": 395,
+            "files_sha256": "5c7143a5eb7b10a070cf4a3dae8b1cf9411d3323dc8fc070eeeb178892dda2ea",
+            "log_sha256": "37a9f574be5f9013221e596a452aed54c12f3ec3766fce67aadf2e32a5704d7d",
+            "skipped": [
+              "test_restore_with_older_native_library_keeps_scalar_checks (test_remake_hazard_marches.HazardMarchTests.test_restore_with_older_native_library_keeps_scalar_checks) ... skipped 'Native fallback is exercised by the Rust regression job'"
+            ],
+            "test_ids_sha256": "c49a1bbfca1aa21d343d0472a6d0b4464159ca15dc853900448f95bc2226668f"
+          },
+          "campaign-rules (python, 2)": {
+            "count": 345,
+            "files_sha256": "6803a2ad58eaa7e21c74dd9693e11198bf2381a25d683e1ce831cf3a3f63c43b",
+            "log_sha256": "5c17e1afb67af8669056fcc58c4d741bc516c2b086a60c8c2dbd864e0ef28e6f",
+            "skipped": [],
+            "test_ids_sha256": "f39aab4e29fcfa29a946389980c69e81b3b05f4be9699e20c0fd5c3af2d49bbb"
+          },
+          "campaign-rules (python, 3)": {
+            "count": 540,
+            "files_sha256": "f9385e5c6f95acba76a33a49797aea12cfd0205088c258cd8c05236d1a4a761b",
+            "log_sha256": "e5b6346057fa41c21839a321d754370ac9b6b95edca8ff2d4da612b724f89aa0",
+            "skipped": [],
+            "test_ids_sha256": "31acce04e4e3fedbc2a60ab5f260422ab3fcfcaa984f1e6fb93c83e243947d1a"
+          },
+          "campaign-rules (python, 4)": {
+            "count": 481,
+            "files_sha256": "a59cf856c050d92d4675f1a579d9bf2dacf05689b73b4db94daf68b9c23fdd46",
+            "log_sha256": "ee4c7fdf2720a3a0bc41d66dcb44d9e649709ebfb3c48c5640a1c2deee8d032e",
+            "skipped": [],
+            "test_ids_sha256": "8f71590a2931a972309297ab7c94485e9626be2061ba3b2002c6368895b93871"
+          },
+          "campaign-rules (python, 5)": {
+            "count": 164,
+            "files_sha256": "f277d5c0702d914d29f105a81626752d7bcb6574b51118023f5a1c0c89a9a33d",
+            "log_sha256": "d6833a92a508c2f9bccf44b5b8e4cbea43ce224a42f269fe645cf54ace33661a",
+            "skipped": [],
+            "test_ids_sha256": "f5c8e0af39bc7e347ef66ceeaba900c860cd56975a795da7347159aabe11f0b5"
+          },
+          "campaign-rules (python, 6)": {
+            "count": 177,
+            "files_sha256": "1c06cb43cf810da32f612b2e98a9efa4c5a98832e890faff5e4f743b071241b1",
+            "log_sha256": "64dc503eac903f7d9fe53e34c34d05620e184f95882c952b806a7de9ac49d500",
+            "skipped": [],
+            "test_ids_sha256": "2f937862dc5068c53fa9aa5af3e4895e962fef873d3adbfd62a48b5a52bb3bbb"
+          },
+          "campaign-rules (rust, 1)": {
+            "count": 387,
+            "files_sha256": "e8a6f02e50ea5971dd2f67b24622de9ca7718203140db82536cf345b95a5c786",
+            "log_sha256": "2af1ec34bcda0a9b4119029a19b3ec850ca70c15ed4e96959aa33e168b284c88",
+            "skipped": [],
+            "test_ids_sha256": "5976e99cbf7aa5fd3923478faab3dfc3c425cb6faccb2bc3b19246fc09c34018"
+          },
+          "campaign-rules (rust, 2)": {
+            "count": 352,
+            "files_sha256": "0f776db8a571354037c110333b74584cc318346f6f52d6040197f3209378de27",
+            "log_sha256": "03bff27b77dcb11a5dc1009ffd8f5ffd80209d1c406d874c82c600d3fc50162f",
+            "skipped": [],
+            "test_ids_sha256": "7997dfca3c7a93136979863c553bfd33b0a786a72190405452fe2b832a7cf5a1"
+          },
+          "campaign-rules (rust, 3)": {
+            "count": 401,
+            "files_sha256": "294a197890961685318d063d6e4918894ce6a783641e31af3f41bd95c81a0f20",
+            "log_sha256": "c4d4a2d9eaf890d9e5a1ed6a6e085ec2fa95bd3ec1c7bf68d22eecea9181173f",
+            "skipped": [],
+            "test_ids_sha256": "0012a10540217f35abff234a47e7ead73aa485bdc962179f886f354fcdb0ff47"
+          },
+          "campaign-rules (rust, 4)": {
+            "count": 502,
+            "files_sha256": "45d441559453ab092c7dd1b0b8275a05d9f984ff0dde8e1c9a8699f800d3a060",
+            "log_sha256": "5b7c4d03ed631a47a933950f45bdb913657aa03e6f76747863e24479b05ad862",
+            "skipped": [],
+            "test_ids_sha256": "a09373d2a5738def8174c7f0cdb960a2e4ea1559d626240e1c30e65ea8805feb"
+          },
+          "campaign-rules (rust, 5)": {
+            "count": 212,
+            "files_sha256": "3351bbf9f26e65d885a95725d422babbc2111c5fa3ecb4b957a5b6880b704ae7",
+            "log_sha256": "faa9911ea913b48a8816c47f03b65e5672cc0f2749aca9e46c4e7f622f3f970d",
+            "skipped": [],
+            "test_ids_sha256": "4872e2933e42975a0de5a7ab1b37eaa1be4faa6af58083f4813bc2136899af4c"
+          },
+          "campaign-rules (rust, 6)": {
+            "count": 248,
+            "files_sha256": "22179e900984f9b1ce835f5646fd87c039fb47d6ba377f58945b8f385155bb8c",
+            "log_sha256": "badb5c73f68e91eb8b3f34fdaa5a485bc9d25cb19ae703bc506c824576f4c365",
+            "skipped": [],
+            "test_ids_sha256": "9abbd9f146e349d60c57a147806c04cbd74f7139e46d6bc76bea6c020793e02e"
+          }
+        }
+      }
+    }
+  }
+}
