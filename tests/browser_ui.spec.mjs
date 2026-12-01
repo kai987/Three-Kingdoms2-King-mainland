@@ -729,6 +729,9 @@ test('city intelligence shows the development figures and uses the map name for 
  await closeDialog(page);
  await expect(page.locator(`#setup-summary [data-setup-faction-base="${city}"]`)).toHaveText(await mapLabel());
 
+ // The personnel decision report below belongs to ordinary domestic dispatch.
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#transport-coordination-option').selectOption('0');
  await page.locator('#begin-observation').click();await waitIdle(page);await tacticalDismiss(page);
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
  await tacticalControl(page,'observer-toggle');
@@ -2543,13 +2546,17 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  expect(convoy).toMatchObject({owner:'shu',status:'outbound',officers:[595],cargo:{gold:0,grain:0,reserves:0,treasure:6},delivery_done:false});
  const quote=convoy.journeys[0].quote;
  expect(quote.days).toBe(expectedTransport.days);expect(quote.modes).toEqual(expectedTransport.modes);
- // The convoy loads to its first friendly depot over the plain land leg.
+ // With seasonal forecasts the convoy loads the outward and return meals plus 10% safety.
  const firstLeg=quote.routes[0];
  expect(quote.path.slice(0,2)).toEqual(['shujun','guanghan']);
  expect(before.state.cities.guanghan.owner).toBe('shu');
  expect(firstLeg).toMatchObject({mode:'land',terrain:'plain',days:2});
  const units=convoy.officers.reduce((sum,id)=>sum+before.state.officers[id].troops+100,0);
- const rations=Math.ceil(units*firstLeg.days*125/5000);
+ // July 217, seed 2026: the published routes weigh 21.65 and 32.60 standard days.
+ expect(quote.days).toBe(17);
+ const outward=Math.ceil(units*2165000/(50*100000));
+ const returning=Math.ceil(units*3260000/(50*100000));
+ const rations=Math.ceil((outward+returning)*110/100);
  expect(rations).toBe(expectedTransport.cost_grain);
  expect(convoy.journeys[0].supply).toMatchObject({loaded:rations,consumed:0,remaining:rations});
  expect(departing.state.cities[source].grain).toBe(before.state.cities[source].grain-rations);

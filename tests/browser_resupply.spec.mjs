@@ -16,6 +16,15 @@ test.beforeEach(async({page})=>{
  await expect(page.locator('#game-loading-start')).toBeEnabled();
  await page.locator('#game-loading-start').click();
  await expect(page.locator('#game-loading-cover')).not.toBeVisible();
+ // This controlled V2.1/V2.1.1 itinerary has fixed meal and return dates.
+ const setup=page.locator('#setup-experiments');
+ await setup.locator('summary').click();
+ for(const checkbox of (await setup.locator('input[type=checkbox]').all()).reverse()){
+  if(await checkbox.isChecked())await checkbox.uncheck();
+ }
+ await page.locator('#road-safety-option').selectOption('off');
+ await page.locator('#infrastructure-option').selectOption('0');
+ await page.locator('#transport-coordination-option').selectOption('0');
  await page.locator('input[name=faction][value=shu]').check();await page.locator('#begin').click();
  await expect(page.locator('#end-turn')).toBeEnabled();await expect(page.locator('#event-dialog')).toBeVisible();await dismissEvents(page);
  // Keep the warehouse stock available for manual rescue and the no-rescue control.
