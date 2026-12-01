@@ -17,14 +17,17 @@ _MOVED_POPULATION, _DISPERSED_POPULATION = relocation_amounts(
     LUOYANG_OPENING_POPULATION, LUOYANG_OPENING_POPULATION)
 _FIELDS = ('population', 'gold', 'grain', 'troop_percent', 'land', 'industry',
            'governance', 'preparedness', 'town', 'damage')
+LUOYANG_AFTER_FIRE = dict(
+    population=LUOYANG_OPENING_POPULATION - _MOVED_POPULATION - _DISPERSED_POPULATION,
+    gold=170, grain=325, troop_percent=100, land=95, industry=67,
+    governance=26, preparedness=14, town=1, damage=50)
 
 # Game estimates anchored to the relocation and fire, the post-192 struggle
 # and 195 famine in Chang'an, and the later restoration of Luoyang under Wei.
 # Stocks fall between the move and the later openings as resources are used.
 _OPENINGS = {
     'henan': (
-        ((190, 2), (LUOYANG_OPENING_POPULATION - _MOVED_POPULATION - _DISPERSED_POPULATION,
-                    170, 325, 100,  95,  67, 26, 14, 1, 50)),
+        ((190, 2), tuple(LUOYANG_AFTER_FIRE[field] for field in _FIELDS)),
         ((191,10), (  6_900,   500,  1_100, 100, 112,  84, 32, 18, 1, 42)),
         ((196, 6), ( 15_700,   800,  1_850,  45, 139, 100, 44, 24, 1, 31)),
         ((200, 1), ( 25_900, 1_900,  6_100,  75, 215, 171, 55, 31, 1, 20)),

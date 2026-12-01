@@ -1187,7 +1187,13 @@ class HistoricalCampaignTests(unittest.TestCase):
                          {ident: officer.troops for ident, officer in legacy.state.officers.items()})
         original_town = legacy.state.extension['facilities']['cities']['henan']
         damaged_town = game.state.extension['facilities']['cities']['henan']
-        self.assertEqual(damaged_town, dict(original_town, town=1, damage=50))
+        self.assertEqual(damaged_town, dict(original_town, town=1, damage=50, preparedness=14))
+        development = city_development.view(game, game.state)['cities']['henan']
+        self.assertEqual((development['land'], development['industry'], development['governance']),
+                         (95, 67, 26))
+        self.assertEqual(facilities.view(game, game.state)['cities']['henan']['preparedness'], 14)
+        self.assertEqual(development['baseline'],
+                         legacy.state.extension['city_development']['cities']['henan']['baseline'])
         self.assertEqual(event['details']['town_before'], original_town['town'])
         self.assertEqual(event['details']['damage_before'], original_town['damage'])
         self.assertEqual(event['details']['town_after'], 1)
@@ -1232,6 +1238,12 @@ class HistoricalCampaignTests(unittest.TestCase):
         history.process(legacy, legacy.state)
         self.assertEqual(legacy.export_save(), before_legacy_replay)
         game = self.resume(game)
+        rebuilt = deepcopy(game.state)
+        rebuilt.extension['city_development']['cities']['henan']['land'] = 110
+        rebuilt.extension['facilities']['cities']['henan']['preparedness'] = 20
+        history.process(game, rebuilt)
+        self.assertEqual(rebuilt.extension['city_development']['cities']['henan']['land'], 110)
+        self.assertEqual(rebuilt.extension['facilities']['cities']['henan']['preparedness'], 20)
 
         # Taking the destination blocks the chapter even while Dong Zhuo holds Luoyang.
         state = deepcopy(game.state)
@@ -1255,7 +1267,12 @@ class HistoricalCampaignTests(unittest.TestCase):
         destination.gold, destination.grain = facilities.LIMIT - 23, facilities.LIMIT - 23
         development = state.extension['city_development']['cities']
         development['henan']['population'] = 15_999
+        # Fire must not improve a city already worse off than the dated aftermath.
+        development['henan'].update(land=9, industry=7, governance=5)
+        state.extension['facilities']['cities']['henan']['preparedness'] = 3
         development['jingzhao']['population'] = 1_999_700
+        destination_before = development['jingzhao'].copy()
+        target_town_before = state.extension['facilities']['cities']['jingzhao'].copy()
         treasures.debit(state, destination.id, treasures.count(state, destination.id), reason='spent')
         target_reserves = facilities.LIMIT - 237
         state.soldiers['recruited'] += target_reserves - destination.reserves
@@ -1279,6 +1296,11 @@ class HistoricalCampaignTests(unittest.TestCase):
         self.assertEqual(state.extension['treasury']['ledger']['found'], 99)
         self.assertTrue(city_development.valid_population(development['henan']['population']))
         self.assertTrue(city_development.valid_population(development['jingzhao']['population']))
+        self.assertEqual(tuple(development['henan'][field] for field in ('land', 'industry', 'governance')),
+                         (9, 7, 5))
+        self.assertEqual(state.extension['facilities']['cities']['henan']['preparedness'], 3)
+        self.assertEqual(development['jingzhao'], dict(destination_before, population=1_999_900))
+        self.assertEqual(state.extension['facilities']['cities']['jingzhao'], target_town_before)
         history.validate_event(game.catalog, state, event)
         active = sum(officer.troops for officer in state.officers.values())
         self.assertEqual(active + sum(city.reserves for city in state.cities.values()) + state.soldiers['lost'],

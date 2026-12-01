@@ -370,10 +370,14 @@ def _relocate_court(state, cities):
     state.soldiers['lost'] += lost['reserves']
 
     town = state.extension['facilities']['cities'][source.id]
+    aftermath = capital_openings.LUOYANG_AFTER_FIRE
+    for field in ('land', 'industry', 'governance'):
+        source_development[field] = min(source_development[field], aftermath[field])
+    town['preparedness'] = min(town['preparedness'], aftermath['preparedness'])
     details = dict(moved=moved, lost=lost,
                    loot=dict(gold=loot_gold, grain=loot_grain, treasure=loot_treasure),
-                   town_before=town['town'], town_after=1,
-                   damage_before=town['damage'], damage_after=facilities.RULES['damage_cap'])
+                   town_before=town['town'], town_after=aftermath['town'],
+                   damage_before=town['damage'], damage_after=aftermath['damage'])
     town.update(town=details['town_after'], damage=details['damage_after'])
     return details
 
