@@ -13,6 +13,8 @@ from .officers import parse_officer_ref, deserialize_officer_ref, ref_sort_key, 
 from .city_economy import tier_at
 
 SCHEMA = 'tk2-facilities-v1'
+AI_DEVELOPMENT_FIELD = 'ai_development_version'
+AI_DEVELOPMENT_VERSION = 1
 LIMIT = 100000000
 TOWN_UPGRADE_COSTS = {1: (500, 2_000), 2: (1_000, 4_000)}
 # Keep the old development fee field for compatibility with existing catalogues.
@@ -138,6 +140,9 @@ def empty(game, state):
         auto_turns={owner: 0 for owner in sorted(game.catalog.factions) if owner != 'neutral'})
     if _rule(game, 'disasters_enabled'):
         pool['harvest'] = dict(first_year=state.year, settled_year=0, disasters={})
+    # Loaded campaigns retain the AI policy selected at their opening.
+    if economy_rules.version(state) == economy_rules.CURRENT and game.catalog.data.get('facility_ai_default', True):
+        pool[AI_DEVELOPMENT_FIELD] = AI_DEVELOPMENT_VERSION
     return pool
 
 
@@ -170,12 +175,13 @@ def _battle_ids(state):
         for unit in (state.battle or {}).get(side, [])}
 
 
-def _resident(game, state, city, ident, *, working=False, unused=False, healthy=False):
+def _resident(game, state, city, ident, *, working=False, unused=False, healthy=False, absent=None):
     officer = state.officers.get(ident)
     return bool(officer is not None and ident in city.roster.officer_ids
         and officer.alive and city.owner != 'neutral' and officer.faction_id == city.owner
-        and (not healthy or officer.health > 0) and ident not in game._march_ids(state)
-        and ident not in _battle_ids(state)
+        and (not healthy or officer.health > 0)
+        and (ident not in absent if absent is not None
+             else ident not in game._march_ids(state) and ident not in _battle_ids(state))
         and (not working or state.extension.get('civil_staff', {}).get('people', {}).get(ident, {}).get('working', True)))
 
 
@@ -673,6 +679,59 @@ def month_rollover(game, state):
     return results
 
 
+def _ai_uses_population_cap(game, state, owner):
+    from .city_development import _rules
+
+    return (owner != state.player and _pool(state).get(AI_DEVELOPMENT_FIELD) == AI_DEVELOPMENT_VERSION
+            and economy_rules.version(state) == economy_rules.CURRENT
+            and _rules(game)['enabled'])
+
+
+def develop_at_population_cap(game, state, owner, city_ids, *, hold_grain=(), budgets=None):
+    """Use city surplus for AI construction before ordinary domestic work."""
+    pool = _pool(state)
+    policy = pool['factions'].get(owner)
+    if (not policy or not policy['enabled'] or not policy['auto_develop'] or not _ready(state, owner)
+            or not _ai_uses_population_cap(game, state, owner)):
+        return []
+    from . import military_budget
+
+    development = state.extension.get('city_development', {}).get('cities', {})
+    results, absent = [], None
+
+    def funded(city, town, population):
+        cost = TOWN_UPGRADE_COSTS.get(town)
+        return (cost is not None and population >= economy_rules.TOWN_AGRICULTURE[town].population_cap
+                and city.gold >= cost[0] + policy['gold_floor'] and city.grain >= cost[1] + policy['grain_floor'])
+
+    for key in city_ids:
+        if not command_books.can_spend(state, owner, 'develop_town'):
+            break
+        if key in hold_grain or key not in pool['cities']:
+            continue
+        city, town = state.cities[key], pool['cities'][key]
+        population = development.get(key, {}).get('population', 0)
+        if city.owner != owner or not funded(city, town['town'], population):
+            continue
+        if budgets is None:
+            budgets = military_budget.budgets(game, state, owner)
+        reserve = budgets.get(key, {})
+        if reserve.get('deficit') or reserve.get('reserved_grain'):
+            continue
+        if absent is None:
+            absent = game._march_ids(state) | _battle_ids(state)
+        actor = min((ident for ident in city.roster.officer_ids
+                     if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)),
+                    key=lambda ident: (-state.officers[ident].profile.intellect,
+                                       -state.officers[ident].profile.virtue, ref_sort_key(ident)), default=None)
+        if actor is None:
+            continue
+        while funded(city, town['town'], population) and command_books.can_spend(state, owner, 'develop_town'):
+            receipt = develop(game, state, dict(city=key, actor=actor), owner)
+            results.append(dict(city=key, **receipt))
+    return results
+
+
 def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stockpiling=True):
     pool = _pool(state)
     if owner not in pool['factions'] or not _ready(state, owner) or pool['auto_turns'][owner] == state.turn:
@@ -681,6 +740,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     policy = pool['factions'][owner]
     if not policy['enabled']:
         return []
+    routine_development = policy['auto_develop'] and not _ai_uses_population_cap(game, state, owner)
     budget, results = policy['gold_budget'], []
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
@@ -750,7 +810,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                             break
                     if choice:
                         break
-            if (choice is None and policy['auto_develop'] and key not in hold_grain and row['town'] < 3
+            if (choice is None and routine_development and key not in hold_grain and row['town'] < 3
                     and command_books.can_spend(state, owner, 'develop_town')):
                 gold, grain = TOWN_UPGRADE_COSTS[row['town']]
                 if gold <= available and grain + policy['grain_floor'] <= city.grain:
@@ -833,8 +893,13 @@ def view(game, state):
 def validate(game, state):
     _validate_rules(game)
     pool = _pool(state)
-    if not isinstance(pool,dict) or set(pool)-{'harvest'}!=_FIELDS or pool['schema']!=SCHEMA:
+    if not isinstance(pool,dict) or set(pool)-{'harvest', AI_DEVELOPMENT_FIELD}!=_FIELDS or pool['schema']!=SCHEMA:
         raise ValueError('Facilities schema')
+    if AI_DEVELOPMENT_FIELD in pool:
+        ai_version = pool[AI_DEVELOPMENT_FIELD]
+        if (type(ai_version) is not int or ai_version != AI_DEVELOPMENT_VERSION
+                or economy_rules.version(state) != economy_rules.CURRENT):
+            raise ValueError('Facilities AI development version')
     if not isinstance(pool['cities'],dict) or set(pool['cities'])!=set(state.cities):
         raise ValueError('Facilities city domain')
     owners=set(game.catalog.factions)-{'neutral'}
