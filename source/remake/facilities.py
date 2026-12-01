@@ -14,7 +14,7 @@ from .city_economy import tier_at
 
 SCHEMA = 'tk2-facilities-v1'
 AI_DEVELOPMENT_FIELD = 'ai_development_version'
-AI_DEVELOPMENT_VERSION = 1
+AI_DEVELOPMENT_VERSION = 2
 LIMIT = 100000000
 TOWN_UPGRADE_COSTS = {1: (500, 2_000), 2: (1_000, 4_000)}
 # Keep the old development fee field for compatibility with existing catalogues.
@@ -682,7 +682,7 @@ def month_rollover(game, state):
 def _ai_uses_population_cap(game, state, owner):
     from .city_development import _rules
 
-    return (owner != state.player and _pool(state).get(AI_DEVELOPMENT_FIELD) == AI_DEVELOPMENT_VERSION
+    return (owner != state.player and _pool(state).get(AI_DEVELOPMENT_FIELD) in (1, AI_DEVELOPMENT_VERSION)
             and economy_rules.version(state) == economy_rules.CURRENT
             and _rules(game)['enabled'])
 
@@ -694,41 +694,73 @@ def develop_at_population_cap(game, state, owner, city_ids, *, hold_grain=(), bu
     if (not policy or not policy['enabled'] or not policy['auto_develop'] or not _ready(state, owner)
             or not _ai_uses_population_cap(game, state, owner)):
         return []
-    from . import military_budget
+    from functools import cache
+    from fractions import Fraction
+    from . import city_economy, domestic, military_budget
 
+    ranked = pool[AI_DEVELOPMENT_FIELD] >= 2
     development = state.extension.get('city_development', {}).get('cities', {})
-    results, absent = [], None
+    candidates = {}
+    absent = None
 
-    def funded(city, town, population):
+    def funded(key):
+        city = state.cities[key]
+        town = pool['cities'][key]['town']
         cost = TOWN_UPGRADE_COSTS.get(town)
-        return (cost is not None and population >= economy_rules.TOWN_AGRICULTURE[town].population_cap
-                and city.gold >= cost[0] + policy['gold_floor'] and city.grain >= cost[1] + policy['grain_floor'])
+        if cost is None or development.get(key, {}).get('population', 0) < economy_rules.TOWN_AGRICULTURE[town].population_cap:
+            return False
+        return city.gold - cost[0] >= policy['gold_floor'] and city.grain - cost[1] >= policy['grain_floor']
+
+    def protected_after_payment(key):
+        reserve = budgets.get(key, {})
+        if reserve.get('deficit') or reserve.get('reserved_grain'):
+            return False
+        town = pool['cities'][key]['town']
+        return (not ranked or state.cities[key].grain - TOWN_UPGRADE_COSTS[town][1]
+                >= reserve.get('target', 0) - reserve.get('timely', 0))
+
+    @cache
+    def monthly_net(key, level):
+        income = city_economy.monthly_income(game, key, state, town=level)
+        return (income['grain'] + domestic.earned_grain(state, key, income)
+                - city_economy.civilian_grain(development[key]['population'], level, state=state))
+
+    @cache
+    def priority(key, level):
+        # The two prices have the same gold/grain ratio and each costs one order.
+        # Garrison and payroll are identical on both sides of this projection.
+        gain = monthly_net(key, level + 1) - monthly_net(key, level)
+        gold, grain = TOWN_UPGRADE_COSTS[level]
+        return (-Fraction(max(gain, 0), grain), -gain, gold, key)
 
     for key in city_ids:
         if not command_books.can_spend(state, owner, 'develop_town'):
             break
-        if key in hold_grain or key not in pool['cities']:
-            continue
-        city, town = state.cities[key], pool['cities'][key]
-        population = development.get(key, {}).get('population', 0)
-        if city.owner != owner or not funded(city, town['town'], population):
+        if key in hold_grain or key not in pool['cities'] or state.cities[key].owner != owner or not funded(key):
             continue
         if budgets is None:
             budgets = military_budget.budgets(game, state, owner)
-        reserve = budgets.get(key, {})
-        if reserve.get('deficit') or reserve.get('reserved_grain'):
+        if not protected_after_payment(key):
             continue
         if absent is None:
             absent = game._march_ids(state) | _battle_ids(state)
+        city = state.cities[key]
         actor = min((ident for ident in city.roster.officer_ids
                      if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)),
                     key=lambda ident: (-state.officers[ident].profile.intellect,
                                        -state.officers[ident].profile.virtue, ref_sort_key(ident)), default=None)
-        if actor is None:
-            continue
-        while funded(city, town['town'], population) and command_books.can_spend(state, owner, 'develop_town'):
-            receipt = develop(game, state, dict(city=key, actor=actor), owner)
-            results.append(dict(city=key, **receipt))
+        if actor is not None:
+            candidates[key] = actor
+
+    results = []
+    while candidates and command_books.can_spend(state, owner, 'develop_town'):
+        key = (min(candidates, key=lambda k: priority(k, pool['cities'][k]['town']))
+               if ranked and len(candidates) > 1 else next(iter(candidates)))
+        receipt = develop(game, state, dict(city=key, actor=candidates[key]), owner)
+        results.append(dict(city=key, **receipt))
+        # This order only changes the paying city's level, stocks and the shared books.
+        if not funded(key) or not protected_after_payment(key):
+            del candidates[key]
     return results
 
 
@@ -897,7 +929,7 @@ def validate(game, state):
         raise ValueError('Facilities schema')
     if AI_DEVELOPMENT_FIELD in pool:
         ai_version = pool[AI_DEVELOPMENT_FIELD]
-        if (type(ai_version) is not int or ai_version != AI_DEVELOPMENT_VERSION
+        if (type(ai_version) is not int or ai_version not in (1, AI_DEVELOPMENT_VERSION)
                 or economy_rules.version(state) != economy_rules.CURRENT):
             raise ValueError('Facilities AI development version')
     if not isinstance(pool['cities'],dict) or set(pool['cities'])!=set(state.cities):

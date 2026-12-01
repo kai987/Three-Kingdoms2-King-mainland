@@ -67,6 +67,7 @@ try{
   const response=await page.goto(address);
   assert.equal(response.status(),200);
   await page.locator('#game-loading-start').click({timeout:180_000});
+  await page.locator('#setup-experiments > summary').click();
   const option=page.locator('#winter-climate-option'),wave=page.locator('#winter-cold-wave-option');
   const forecast=page.locator('#winter-forecast-option');
   assert.equal(await option.isChecked(),false);

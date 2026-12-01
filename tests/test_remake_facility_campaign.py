@@ -177,6 +177,29 @@ class FacilityCampaignTests(unittest.TestCase):
         self.assertEqual(restored['cities'][city_id]['town'], 2)
         self.assertEqual(restored[facilities.AI_DEVELOPMENT_FIELD], facilities.AI_DEVELOPMENT_VERSION)
 
+    def test_one_book_ranks_next_level_by_net_return_and_preserves_old_save_order(self):
+        catalog = facility_catalog()
+        catalog.data['facility_ai_default'] = True
+        game = Campaign(catalog)
+        game.command('new', dict(faction='observer', seed=2026), 0)
+        original = game.state
+        cities = ['nanjun', 'xiangyang']
+        for key, population in zip(cities, (50_000, 85_000)):
+            original.extension['facilities']['cities'][key]['town'] = 1
+            original.extension['city_development']['cities'][key]['population'] = population
+        original.phase = 'ai'
+        original.extension['command_books']['factions']['shu']['total'] = 1
+        for version, order, expected in [(2, cities, 'xiangyang'), (2, cities[::-1], 'xiangyang'),
+                                         (1, cities, 'nanjun')]:
+            state = deepcopy(original)
+            state.extension['facilities'][facilities.AI_DEVELOPMENT_FIELD] = version
+            result, = facilities.develop_at_population_cap(game, state, 'shu', order, budgets={})
+            self.assertEqual(result['city'], expected)
+            self.assertEqual(state.extension['command_books']['factions']['shu']['used'], 1)
+        budget = {'xiangyang': {'target': original.cities['xiangyang'].grain - 1, 'timely': 0}}
+        result, = facilities.develop_at_population_cap(game, original, 'shu', cities, budgets=budget)
+        self.assertEqual(result['city'], 'nanjun')
+
     def test_observer_upgrades_xiapi_before_discretionary_recruitment_in_184(self):
         game = Campaign(Catalog(ROOT / 'game/data/campaigns/184-02.json'), record_journal=False)
         game.command('new', dict(faction='observer', seed=2026), 0)

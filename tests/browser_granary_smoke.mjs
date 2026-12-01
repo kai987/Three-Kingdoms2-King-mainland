@@ -58,6 +58,7 @@ try{
   await page.locator('#game-loading-cover').waitFor({state:'hidden'});
   assert.equal(page.url(),url);
   assert.match(await page.title(),/三國·大陸戰役|三国志・大陸戦役/);
+  await page.locator('#setup-experiments > summary').click();
   const experiment=page.locator('#strategic-granary-option');
   assert.equal(await experiment.isChecked(),false);
   for(const id of ['strategic-granary-candidate','strategic-dispatch','strategic-winter','strategic-relay']){

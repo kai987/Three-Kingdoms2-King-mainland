@@ -187,6 +187,33 @@ function coordinationOverview(standings,names){
    <tbody>${rows}</tbody></table></div>`:`<p class="small">${pending}</p>`}</details>`;
 }
 
+function transferDecision(cityId){
+ const row=view.catalog.logistics?.personnel_decisions?.[cityId];
+ if(!row)return '';
+ const describe=lang=>{
+  const t=(tc,ja)=>lang==='ja'?ja:tc;
+  const reasons={
+   already_dispatched:t('本旬已派出貨運隊，未啟動調兵','今旬は物資を発送済みのため、人員移動を見送り'),
+   in_transit:t('運輸隊仍在途，未啟動調兵','輸送隊が移動中のため、人員移動を見送り'),
+   retain_staff:t('須留守本城','都市の守備人員を確保'),target_full:t('目的城已滿員','目的都市の定員に到達'),
+   target_satisfied:t('目的城人手已足','目的都市の必要人数を確保済み'),wrong_phase:t('目前無法調兵','現在の段階では移動不可'),
+   command_books:t('命令書不足','命令書が不足'),no_target:t('沒有可用的友方目的城','移動先となる味方都市なし'),
+   insufficient_resources:t('貨運保留量不足，未啟動調兵','輸送元の備蓄不足のため、人員移動を見送り'),
+   no_safe_route:t('沒有符合方針的路線','方針を満たす経路なし'),insufficient_grain:t('可用行糧不足','携行できる食糧が不足'),
+   no_spare_officer:t('沒有符合資格的武將','派遣条件を満たす武将なし'),sent:t('已派出人員','人員を派遣済み')
+  };
+  const fields=[reasons[row.reason] || row.reason];
+  if(row.target)fields.push(GameI18n.t(cityName(row.target),lang)+' '+t('尚缺','不足')+' '+row.wanted+t(' 人','人'));
+  if(row.present!=null)fields.push(t('在城','在城')+' '+row.present+' / '+t('須留守','必要留守人数')+' '+row.retained+
+   ' / '+t('留守以外','留守を除く人数')+' '+row.spare);
+  fields.push(t('押運中','護送中')+' '+row.escorts);
+  if(row.sent)fields.push(t('派出','派遣')+' '+row.sent+t(' 人','人'));
+  if(!row.route_checked)fields.push(t('路線與行糧尚未評估','経路・携行糧は未評価'));
+  else if(!row.rations_checked)fields.push(t('行糧尚未評估','携行糧は未評価'));
+  return '第'+row.turn+t('旬調兵','旬の人員移動')+' · '+fields.join(' · ');
+ };
+ return `<p class="small" data-transfer-decision>${battleText(describe('zh-Hant'),describe('ja'))}</p>`;
+}
 function factionLedger({observer=false}={}){
  const standings=view.catalog.factions.map(f=>({f,r:factionResources(f.id,null)}));
  if(observer)standings.sort((a,b)=>b.r.cities-a.r.cities);
@@ -497,24 +524,21 @@ function openDialog(title,body,actions,{allocation=null}={}){
  dialog.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>dialog.close());
  return generation;
 }
-function refreshRoadSafetyLabels(){
- const select=$('#road-safety-option');
- if(!select)return;
- for(const option of select.options){
-  option.dataset.l10nNative=GameI18n.locale;
-  option.textContent=roadSafetyModes[option.value][GameI18n.locale==='ja'?1:0];
- }
-}
 function refreshLifespanLabels(){
- refreshRoadSafetyLabels();
- const select=$('#lifespan');
- if(!select)return;
- for(const option of select.options){
-  option.dataset.l10nNative=GameI18n.locale;
-  option.textContent=lifespanLabels[option.value][GameI18n.locale==='ja'?1:0];
+ for(const [id,labels] of [['lifespan',lifespanLabels],['road-safety-option',roadSafetyModes],
+                           ['transport-coordination-option',coordinationModes]]){
+  for(const option of $('#'+id)?.options||[]){
+   option.dataset.l10nNative=GameI18n.locale;
+   option.textContent=battlePlain(...labels[option.value]);
+  }
  }
 }
 
+const coordinationModes={
+ 0:['關閉','無効'],3041:['V3.0.4.1 任務統籌','V3.0.4.1 任務調整'],
+ 30411:['V3.0.4.1.1 需求覆蓋','V3.0.4.1.1 需要の充足'],
+ 30412:['V3.0.4.1.2 城內口糧優先','V3.0.4.1.2 都市の食糧を優先']
+};
 const roadSafetyModes={
  off:['關閉','無効'],safety:['安全撤離','安全な撤収'],full:['安全撤離與道路接濟','安全な撤収と道路上の救援']
 };
@@ -647,9 +671,19 @@ function selectFaction(){
   <label class="field" for="difficulty">游戏难度<select id="difficulty">${['easy','normal','hard'].map(id=>`<option value="${id}" ${campaignDifficulty===id?'selected':''}>${difficultyName(id)}</option>`).join('')}</select></label>
   <label class="field" for="lifespan">${battleText('武將壽命','武将の寿命')}<select id="lifespan" aria-describedby="lifespan-help">${lifespanOptions}</select></label></div>
   <p id="lifespan-help" class="small">${battleText('選「無」時，武將不會因年齡自然死亡。','「なし」では、武将は加齢による自然死を迎えません。')}</p>
+  ${catalogSummary}${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
+  <div class="choice-list">${option.factions.map(f=>`<label class="faction-choice">
+    <input type="radio" name="faction" value="${f.id}" ${f.id===preferred?'checked':''}>
+    <svg class="faction-city-icon" width="24" height="18" viewBox="-16 -8 32 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id))}</svg>
+    <span class="faction-choice-body"><span class="faction-choice-heading">
+      <span class="faction-choice-name">${escapeHtml(factionDisplayName(f))}</span>
+      <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
+    </span><span class="faction-choice-resources" data-faction-resources="${f.id}">${setupResourceSummary(f.id,option,true)}</span></span>
+  </label>`).join('')}</div>
+  <p id="setup-summary" class="small" aria-live="polite"></p><details class="setup-options" id="setup-experiments"><summary>${battleText('實驗規則','実験ルール')}</summary>
   <label class="setup-winter"><input id="winter-weather-option" type="checkbox" ${campaignWinter?'checked':''}> ${battleText('啟用冬季天氣（實驗）','冬季天候を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="winter-climate-option" type="checkbox" ${campaignClimate?'checked':''}> ${battleText('啟用冬季氣候與農業 V2.3（實驗）','冬季気候・農業 V2.3 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('啟用季節預報 V2.3.1（實驗）','季節予報 V2.3.1 を有効にする（実験）')}</label>
+  <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('季節預報 V2.3.1（需啟用冬季氣候與農業）','季節予報 V2.3.1（冬季気候・農業が必要）')}</label>
   <label class="setup-winter"><input id="winter-cold-wave-option" type="checkbox" ${campaignColdWave?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('啟用江南異常寒潮（實驗）','江南の異常寒波を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="transport-emergency-option" type="checkbox" ${campaignEmergency?'checked':''}> ${battleText('啟用運輸應急 V2.2.2（實驗）','輸送の緊急対応 V2.2.2 を有効にする（実験）')}</label>
   <label class="field" for="road-safety-option">${battleText('糧道安全 V3.0.5（實驗）','補給路の安全 V3.0.5（実験）')}
@@ -669,22 +703,13 @@ function selectFaction(){
    ].map(([value,zh,ja])=>'<option value="'+value+'" '+(campaignInfrastructure===value?'selected':'')+'>'+battleText(zh,ja)+'</option>').join('')}</select>
   </label>
   <label class="setup-winter"><input id="transshipment-option" type="checkbox" ${campaignTransshipment?'checked':''}> ${battleText('啟用城池中轉 V3.0.4（實驗）','都市間の積み替え V3.0.4 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="transport-coordination-option" type="checkbox" ${campaignTransportCoordination===3041?'checked':''}> ${battleText('啟用 AI 輸送統籌 V3.0.4.1（實驗）','AIの輸送調整 V3.0.4.1 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="transport-coordination-recovery-option" type="checkbox" ${campaignTransportCoordination===30411?'checked':''}> ${battleText('啟用 AI 輸送統籌 V3.0.4.1.1（實驗）','AIの輸送調整 V3.0.4.1.1 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="transport-coordination-consumption-option" type="checkbox" ${campaignTransportCoordination===30412?'checked':''}> ${battleText('啟用 AI 輸送統籌 V3.0.4.1.2（實驗，AI 過境補糧優先保障城內口糧）','AIの輸送調整 V3.0.4.1.2 を有効にする（実験、AIの途中補給時に都市の食糧を優先）')}</label>
+  <label class="field" for="transport-coordination-option">${battleText('AI 輸送統籌','AIの輸送調整')}
+   <select id="transport-coordination-option">${Object.entries(coordinationModes).map(([value,labels])=>
+    `<option value="${value}" data-l10n-native="${GameI18n.locale}" ${campaignTransportCoordination===Number(value)?'selected':''}>${battlePlain(...labels)}</option>`).join('')}</select></label>
   <label class="setup-winter"><input id="strategic-dispatch-option" type="checkbox" ${campaignGranaryDispatch?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('啟用 AI 主動調糧','AIの事前輸送を有効にする')}</label>
   <label class="setup-winter"><input id="strategic-winter-option" type="checkbox" ${campaignGranaryWinter?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('啟用冬季戰略儲備','冬季備蓄を有効にする')}</label>
   <label class="setup-winter"><input id="strategic-relay-option" type="checkbox" ${campaignGranaryRelay?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('啟用單站中轉（實驗）','1都市での積み替えを有効にする（実験）')}</label>
-  ${catalogSummary}${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
-  <div class="choice-list">${option.factions.map(f=>`<label class="faction-choice">
-    <input type="radio" name="faction" value="${f.id}" ${f.id===preferred?'checked':''}>
-    <svg class="faction-city-icon" width="24" height="18" viewBox="-16 -8 32 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id))}</svg>
-    <span class="faction-choice-body"><span class="faction-choice-heading">
-      <span class="faction-choice-name">${escapeHtml(factionDisplayName(f))}</span>
-      <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
-    </span><span class="faction-choice-resources" data-faction-resources="${f.id}">${setupResourceSummary(f.id,option,true)}</span></span>
-  </label>`).join('')}</div>
-  <p id="setup-summary" class="small" aria-live="polite"></p><details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
+  </details><details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
   $('#inspector').classList.add('setup-menu');
@@ -749,12 +774,7 @@ function selectFaction(){
   $('#transport-capacity-option').onchange=event=>{campaignTransportCapacity=event.target.checked;};
   $('#transshipment-option').onchange=event=>{campaignTransshipment=event.target.checked;};
   $('#infrastructure-option').onchange=event=>{campaignInfrastructure=Number(event.target.value);};
-  const coordinationOptions={3041:$('#transport-coordination-option'),30411:$('#transport-coordination-recovery-option'),
-   30412:$('#transport-coordination-consumption-option')};
-  for(const [version,control] of Object.entries(coordinationOptions))control.onchange=()=>{
-   campaignTransportCoordination=control.checked?Number(version):0;
-   for(const [other,option] of Object.entries(coordinationOptions))option.checked=Number(other)===campaignTransportCoordination;
-  };
+  $('#transport-coordination-option').onchange=event=>{campaignTransportCoordination=Number(event.target.value);};
   $('#strategic-dispatch-option').onchange=event=>{campaignGranaryDispatch=event.target.checked;};
   $('#strategic-winter-option').onchange=event=>{campaignGranaryWinter=event.target.checked;};
   $('#strategic-relay-option').onchange=event=>{campaignGranaryRelay=event.target.checked;};
@@ -1194,6 +1214,7 @@ async function showCityInformation(id){
    <p class="small">${escapeHtml(cityTypeLabel(c.profile,'旧版城市'))} · 地形：${{plain:'平地',mountain:'山地',water:'水地'}[c.terrain]||'未配置'}</p>
    ${c.frontier_outpost?frontierOutpostNote(c.frontier_outpost,c.owner):cityEconomyNote(c.profile)}
    ${!preview&&typeof GameDomestic!=='undefined'?GameDomestic.summary(view,id):''}${!preview&&typeof GameDomestic!=='undefined'?GameDomestic.logisticsSummary(view,id):''}
+   ${!preview?transferDecision(id):''}
    ${!preview&&typeof GameFacilities!=='undefined'?GameFacilities.summary(view,id):''}
    ${!preview&&view.catalog.regional_market?.cities[id]?`<p><button type="button" id="city-information-regional-market">${battleText('區域市場與調糧','地域市場・兵糧輸送')}</button></p>`:''}
    ${!preview&&view.catalog.strategic_granary?.cities[id]?`<p><button type="button" id="city-information-strategic-granary">${battleText('戰略糧倉','戦略備蓄')}</button></p>`:''}
@@ -3464,6 +3485,7 @@ function renderObserver(){
  $('#observer-details').innerHTML=`${active?'':
  `<p role="status">${winner?battleText(GameI18n.t(faction(winner),'zh-Hant')+'完成天下統一。',GameI18n.t(faction(winner),'ja')+'が天下を統一しました。'):battleText('觀戰已結束。','観戦が終了しました。')}</p>`}
  <div class="actions observer-actions"><button id="observer-city">${battleText('查看城池','都市情報')} · ${escapeHtml(cityName(city.id))}</button></div>
+ ${transferDecision(city.id)}
  <h3>${battleText('近期戰果','最近の戦闘結果')}</h3>${recent}${renderMarches()}${roadSafetyPanel()}${factionLedger({observer:true})}`;
  for(const node of inspector.querySelectorAll('details'))node.open=open.includes(node.id||node.className);
  if(ledgerScroll){

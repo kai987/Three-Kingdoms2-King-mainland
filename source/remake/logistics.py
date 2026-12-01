@@ -1203,6 +1203,13 @@ def auto_dispatch_city(game,state,city_id,*,plans=None,relief_planner=None,non_g
     if reason:
         if reason=='no_surplus':
             return _auto_transfer_city(game,state,city_id)
+        source = state.cities[city_id]
+        if reason in ('already_dispatched', 'in_transit', 'no_spare_officer', 'insufficient_resources') and state.player in (source.owner, 'observer'):
+            policy = _pool(state)['cities'][city_id]['policy']
+            # The cargo gate never selected a personnel route. Only an explicitly
+            # configured destination is known without running another AI search.
+            target = state.cities.get(policy['target_city'])
+            _transfer_report(state, source, reason, staffing=_transfer_staffing(game, state, source, target, policy))
         return False
     from . import military_budget
     city=state.cities[city_id]
@@ -1490,32 +1497,73 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
     return False
 
 
-def _auto_transfer_city(game,state,city_id):
+def _transfer_staffing(game, state, source, target, policy):
+    present = _present_count(game, state, source)
+    retained = policy['reserve_officers']
+    result = dict(present=present, retained=retained, spare=max(0, present - retained))
+    if target is not None and target.owner == source.owner and target.id != source.id:
+        inbound = sum(len(row['officers']) for row in state.extension['travel']['marches']
+                      if row['kind'] == 'transfer' and row['target'] == target.id and row['owner'] == source.owner)
+        occupied = game._city_occupancy(state, target) + inbound
+        wanted = max(0, policy['target_officers'] - occupied)
+        room = max(0, game.catalog.rules.city_officer_capacity - occupied)
+        result.update(target=target.id, wanted=wanted, room=room, inbound=inbound,
+                      slots=min(3, wanted, room, result['spare']))
+    return result
+
+
+def _transfer_report(state, source, reason, *, staffing=None, route_checked=False, rations_checked=False, sent=0):
+    # Attached only to the candidate object. dataclass serialization omits it;
+    # a rejected command drops its report together with its candidate.
+    if state.player not in (source.owner, 'observer'):
+        return
+    if getattr(state, '_transfer_report_turn', None) != state.turn:
+        state._transfer_report_turn = state.turn
+        state._transfer_reports = {}
+    escorts = marching_ids(state).intersection(source.roster.officer_ids)
+    state._transfer_reports[source.id] = dict(owner=source.owner, turn=state.turn, reason=reason,
+        escorts=len(escorts), route_checked=route_checked, rations_checked=rations_checked,
+        sent=sent, **(staffing or {}))
+
+
+def _auto_transfer_city(game, state, city_id):
     """Permanent front personnel use the ordinary movement service, not cargo."""
-    source=state.cities[city_id];policy=_pool(state)['cities'][city_id]['policy']
-    if not command_books.can_spend(state, source.owner, 'transfer') or state.phase not in {'city','ai'}:
+    source = state.cities[city_id]
+    policy = _pool(state)['cities'][city_id]['policy']
+    if not command_books.can_spend(state, source.owner, 'transfer') or state.phase not in {'city', 'ai'}:
+        _transfer_report(state, source, 'wrong_phase' if state.phase not in {'city', 'ai'} else 'command_books')
         return False
-    target=_target(game,state,source,policy)
-    if target is None or target.owner!=source.owner or target.id==source.id:
+    target = _target(game, state, source, policy)
+    if target is None or target.owner != source.owner or target.id == city_id:
+        _transfer_report(state, source, 'no_target')
         return False
-    inbound=sum(len(r['officers']) for r in state.extension['travel']['marches']
-        if r['kind']=='transfer' and r['target']==target.id and r['owner']==source.owner)
-    wanted=max(0,policy['target_officers']-game._city_occupancy(state,target)-inbound)
-    room=game.catalog.rules.city_officer_capacity-game._city_occupancy(state,target)-inbound
-    slots=min(3,wanted,room,max(0,_present_count(game,state,source)-policy['reserve_officers']))
-    if slots<1:return False
-    selected=_safe_quote(game,state,source,target,policy)
-    if selected is None:return False
-    mode,_=selected
-    quote=game._travel_path(state,source.id,target.id,source.owner,mode)
-    if quote is None or _dangerous(quote,policy):return False
-    chosen=[]
-    for ident in sorted(_eligible(game,state,source),key=lambda i:(-state.officers[i].profile.martial_strength,_key(i))):
-        if len(chosen)>=slots:break
-        if _rations(game, state,quote,[*chosen,ident],dict(reserves=0))<=max(0,source.grain-policy['reserve_grain']):
+    staffing = _transfer_staffing(game, state, source, target, policy)
+    if not staffing['slots']:
+        reason = 'retain_staff' if not staffing['spare'] else 'target_full' if not staffing['room'] else 'target_satisfied'
+        _transfer_report(state, source, reason, staffing=staffing)
+        return False
+    selected = _safe_quote(game, state, source, target, policy)
+    if selected is None:
+        _transfer_report(state, source, 'no_safe_route', staffing=staffing, route_checked=True)
+        return False
+    mode, _ = selected
+    quote = game._travel_path(state, source.id, target.id, source.owner, mode)
+    if quote is None or _dangerous(quote, policy):
+        _transfer_report(state, source, 'no_safe_route', staffing=staffing, route_checked=True)
+        return False
+    chosen = []
+    eligible = sorted(_eligible(game, state, source), key=lambda i: (-state.officers[i].profile.martial_strength, _key(i)))
+    for ident in eligible:
+        if len(chosen) >= staffing['slots']:
+            break
+        if _rations(game, state, quote, [*chosen, ident], dict(reserves=0)) <= max(0, source.grain - policy['reserve_grain']):
             chosen.append(ident)
-    if not chosen:return False
-    game._queue_march(state,source,target,chosen,'transfer',mode)
+    if not chosen:
+        _transfer_report(state, source, 'insufficient_grain' if eligible else 'no_spare_officer',
+                         staffing=staffing, route_checked=True, rations_checked=bool(eligible))
+        return False
+    game._queue_march(state, source, target, chosen, 'transfer', mode)
+    _transfer_report(state, source, 'sent', staffing=staffing, route_checked=True, rations_checked=True, sent=len(chosen))
     return True
 
 
@@ -2139,6 +2187,9 @@ def view(game, state, *, travel_quotes=None):
     result['convoys'] = deepcopy(pool['convoys'])
     result['marching_officers'] = sorted(marching_ids(state), key=_key)
     result['reports'] = deepcopy([row for row in pool['reports'] if row['owner'] == state.player])
+    result['personnel_decisions'] = {key: dict(report) for key, report in getattr(state, '_transfer_reports', {}).items()
+        if report['turn'] >= state.turn - 1 and state.cities[key].owner == report['owner']
+        and state.player in (report['owner'], 'observer')}
     treasure_quote_cache = dict(quotes=travel_quotes,engines={})
     for key, city in state.cities.items():
         policy = pool['cities'][key]['policy']
