@@ -1538,6 +1538,26 @@ def _transfer_report(state, source, reason, *, staffing=None, route_checked=Fals
         sent=sent, **(staffing or {}))
 
 
+def transfer_party(game, state, source, target, policy, slots):
+    selected = _safe_quote(game, state, source, target, policy)
+    if selected is None:
+        return None, [], 'no_safe_route'
+    mode, _ = selected
+    quote = game._travel_path(state, source.id, target.id, source.owner, mode)
+    if quote is None or _dangerous(quote, policy):
+        return None, [], 'no_safe_route'
+    chosen = []
+    eligible = sorted(_eligible(game, state, source), key=lambda i: (-state.officers[i].profile.martial_strength, _key(i)))
+    for ident in eligible:
+        if len(chosen) >= slots:
+            break
+        if _rations(game, state, quote, [*chosen, ident], dict(reserves=0)) <= max(0, source.grain - policy['reserve_grain']):
+            chosen.append(ident)
+    if not chosen:
+        return mode, [], 'insufficient_grain' if eligible else 'no_spare_officer'
+    return mode, chosen, None
+
+
 def _auto_transfer_city(game, state, city_id):
     """Permanent front personnel use the ordinary movement service, not cargo."""
     source = state.cities[city_id]
@@ -1554,25 +1574,10 @@ def _auto_transfer_city(game, state, city_id):
         reason = 'retain_staff' if not staffing['spare'] else 'target_full' if not staffing['room'] else 'target_satisfied'
         _transfer_report(state, source, reason, staffing=staffing)
         return False
-    selected = _safe_quote(game, state, source, target, policy)
-    if selected is None:
-        _transfer_report(state, source, 'no_safe_route', staffing=staffing, route_checked=True)
-        return False
-    mode, _ = selected
-    quote = game._travel_path(state, source.id, target.id, source.owner, mode)
-    if quote is None or _dangerous(quote, policy):
-        _transfer_report(state, source, 'no_safe_route', staffing=staffing, route_checked=True)
-        return False
-    chosen = []
-    eligible = sorted(_eligible(game, state, source), key=lambda i: (-state.officers[i].profile.martial_strength, _key(i)))
-    for ident in eligible:
-        if len(chosen) >= staffing['slots']:
-            break
-        if _rations(game, state, quote, [*chosen, ident], dict(reserves=0)) <= max(0, source.grain - policy['reserve_grain']):
-            chosen.append(ident)
-    if not chosen:
-        _transfer_report(state, source, 'insufficient_grain' if eligible else 'no_spare_officer',
-                         staffing=staffing, route_checked=True, rations_checked=bool(eligible))
+    mode, chosen, reason = transfer_party(game, state, source, target, policy, staffing['slots'])
+    if reason:
+        _transfer_report(state, source, reason, staffing=staffing, route_checked=True,
+                         rations_checked=reason == 'insufficient_grain')
         return False
     game._queue_march(state, source, target, chosen, 'transfer', mode)
     _transfer_report(state, source, 'sent', staffing=staffing, route_checked=True, rations_checked=True, sent=len(chosen))

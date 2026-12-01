@@ -8,7 +8,7 @@ from time import process_time
 
 from . import army_relief, command_books, convoy_relief, faction_economy, logistics
 from . import logistics_rules, logistics_strategy, strategic_granary, transport_emergency, transshipment
-from . import transport_candidates, transport_demands
+from . import personnel_reservation, transport_candidates, transport_demands
 from .errors import GameError
 from .transport_allocation import select
 from .transport_demands import Demand
@@ -336,8 +336,26 @@ def _defer_city_quote(row, now):
                         for due, _ in row.demand.installments))
 
 
-def _try_recovery(game, state, choices, books, reserve, operation, work, refused):
+def _try_recovery(game, state, choices, books, reserve, operation, work, refused, plan):
     while (row := select(choices, books, efficient=operation.efficient, reserve_for_orders=reserve)) is not None:
+        if state.extension.get(personnel_reservation.FIELD) == personnel_reservation.VERSION and row.channel == 'regional':
+            alternative = personnel_reservation.compare(game, state, row, choices, plan, operation.now, books - reserve)
+            if alternative:
+                local, front, crew, mode = alternative
+                city = state.cities[local.target]
+                before = city.grain
+                paid, spent, _ = _commit(game, state, local)
+                if paid:
+                    if city.grain - before != local.load:
+                        raise GameError('替代糧未足額入庫。')
+                    game._queue_march(state, state.cities[row.source], front, crew, 'transfer', mode)
+                    observe('personnel_reservation', state, owner=row.demand.owner, source=row.source,
+                            grain_city=local.target, front=front.id, grain=local.load, gold=local.gold,
+                            officers=crew, march=state.extension['travel']['counter'], deadline=row.demand.original_deadline)
+                    work['committed'] += 1
+                    return True
+                if spent:
+                    return True
         success, spent, failure = _commit(game, state, row)
         work['committed' if success else 'failed'] += 1
         if failure:
@@ -388,7 +406,7 @@ def _run_recovery(game, state, owner, phase):
         if not outcome:
             for page in _pages(actionable, features['pagination']):
                 if deferred and page[0].priority > 4:
-                    changed = _try_recovery(game, state, deferred, books, reserve, operation, work, refused)
+                    changed = _try_recovery(game, state, deferred, books, reserve, operation, work, refused, plan)
                     deferred.clear()
                     if changed:
                         break
@@ -422,11 +440,11 @@ def _run_recovery(game, state, owner, phase):
                                 donor_stock=stock, blockers=dict(operation.failures.get(demand.key, {})))
                     for row in choices:
                         observe('candidate', state, owner=owner, phase=phase, **_row_view(row))
-                changed = _try_recovery(game, state, kept, books, reserve, operation, work, refused)
+                changed = _try_recovery(game, state, kept, books, reserve, operation, work, refused, plan)
                 if changed:
                     break
             if not changed and deferred:
-                changed = _try_recovery(game, state, deferred, books, reserve, operation, work, refused)
+                changed = _try_recovery(game, state, deferred, books, reserve, operation, work, refused, plan)
         if recorder is not None:
             for demand in actionable:
                 if demand.key not in checked:
