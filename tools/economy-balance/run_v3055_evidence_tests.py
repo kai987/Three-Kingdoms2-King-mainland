@@ -8,9 +8,17 @@ from test_v3056_observation import ObservationEvidenceTests
 from test_v3056_quotes import QuoteEvidenceTests
 from test_v3071_attribution import AttributionEvidenceTests
 from test_v3072_attribution import DomesticTransferEvidenceTests
+from test_v3081_analysis import OverlapTests
 
 
 EXPECTED = {
+    OverlapTests: {
+        'test_full_duplicate_requires_actual_earlier_coverage',
+        'test_followup_and_unsettled_shipments_are_not_proofs',
+        'test_owner_change_and_missing_meal_bar_credit',
+        'test_multiple_orders_do_not_reuse_the_same_slack',
+        'test_different_installments_are_not_duplicate_orders',
+    },
     DomesticTransferEvidenceTests: {
         'test_live_commands_preserve_world_save_rng_order_and_call_counts_after_rollback',
         'test_real_services_scope_parent_short_circuit_and_exception',
