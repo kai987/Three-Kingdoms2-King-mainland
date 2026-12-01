@@ -2207,6 +2207,7 @@ def view(game, state, *, travel_quotes=None):
     result['personnel_decisions'] = {key: dict(report) for key, report in getattr(state, '_transfer_reports', {}).items()
         if report['turn'] >= state.turn - 1 and state.cities[key].owner == report['owner']
         and state.player in (report['owner'], 'observer')}
+    # Build treasure previews against the current view state.
     treasure_quote_cache = dict(quotes=travel_quotes,engines={})
     for key, city in state.cities.items():
         policy = pool['cities'][key]['policy']
