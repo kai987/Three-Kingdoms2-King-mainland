@@ -77,7 +77,7 @@ def shadow(catalog, detached, key):
     calls=[]
     with ExitStack() as guard, grain_units.using(state):
         for obj,name in [(SeedRng,'next'),(game,'command'),(game,'_queue_march'),(game,'_complete_turn'),
-                         (game,'_arrivals'),(game,'_emit_event'),(logistics,'dispatch'),(logistics,'_auto_transfer_city'),
+                         (game,'load_save'),(game,'_end_turn'),(game,'_ai'),(game,'_arrivals'),(game,'_emit_event'),(logistics,'dispatch'),(logistics,'_auto_transfer_city'),
                          (regional_market,'procure'),(regional_market,'start'),(command_books,'spend')]:
             guard.enter_context(patch.object(obj,name,side_effect=AssertionError('Forbidden shadow call '+name)))
         result=transfer(game,state,state.cities[key],calls)

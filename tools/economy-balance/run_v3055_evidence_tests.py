@@ -17,7 +17,7 @@ from test_v3074_evidence import CompetitionEvidenceTests
 EXPECTED = {
     CompetitionEvidenceTests: {
         "test_enough_people","test_failed_shipping","test_transaction_pair","test_rollback_after_payment",
-        "test_mapping_is_narrow",
+        "test_mapping_is_narrow","test_selection_cannot_stand_for_formal_loading","test_missing_or_unsealed_history_rejected",
     },
     DomesticTransferEligibilityEvidenceTests: {
         'test_off_legacy_binding_is_fixed_and_sha_mismatch_rejected',

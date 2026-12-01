@@ -22,7 +22,6 @@ class DecisionTrace(EligibilityTrace):
         super().__init__(config()[2],scope=scope,anchor=anchor)
         self.points=[]
         self.images=[]
-        self.context={}
         self.actual_entities=[]
         self.reviews=[]
         self.purchase=None
@@ -82,6 +81,16 @@ class DecisionTrace(EligibilityTrace):
         extra=self._capture(frame,event,value)
         inherited=super()._trace(frame,event,value)
         return self._trace if extra or inherited else None
+
+    def discard(self):
+        """Keep failed provenance separately; release uncommitted detached states."""
+        points, self.points = self.points, []
+        self.images.clear()
+        self.actual_entities.clear()
+        self.reviews.clear()
+        self.purchase = None
+        self.command = None
+        return points
 
     def materialize(self,game):
         require(self.command is None,'shadow before seal')

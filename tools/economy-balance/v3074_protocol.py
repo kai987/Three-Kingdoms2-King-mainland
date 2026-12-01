@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 from time import time_ns
+import sys
 
 from v3073_bindings import ROOT, git
 from v3073_protocol import exclusive, file_identity, identity, read, read_rows, require
@@ -61,4 +62,8 @@ def log(group, event, label, **extra):
         record=dict(event=event,label=label,seq=len(rows)+1,pid=os.getpid(),at=time_ns(),**extra)
         with path.open('a') as f:
             f.write(json.dumps(record)+'\n'); f.flush(); os.fsync(f.fileno())
+        if os.environ.get('GITHUB_ACTIONS')=='true':
+            print('V3074 invocation '+json.dumps(dict(record,run=os.environ['GITHUB_RUN_ID'],
+                    job=os.environ['GITHUB_JOB'],attempt=os.environ.get('GITHUB_RUN_ATTEMPT'))),
+                  file=sys.stderr,flush=True)
         return directory,record['seq']

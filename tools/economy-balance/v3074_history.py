@@ -30,7 +30,13 @@ def run(retry=False):
     require(git('merge-base','HEAD',P['base']).decode().strip()==P['base'],'ancestry')
     prior=read_rows(BASE/'history.jsonl')
     count=sum(r['event']=='entered' for r in prior)
-    require(count==int(retry) and (not retry or (BASE/'retry-authorization.json').exists()),'historical budget')
+    require(count==int(retry) and not any(r['event']=='sealed' for r in prior),'historical budget closed')
+    if retry:
+        auth=get(BASE/'retry-authorization.json')
+        previous=[r for r in prior if r['event']=='failed']
+        require(len(previous)==1 and auth['failure']==previous[0] and auth['producer']==env['commit']
+                and auth['category'] in {'capture','infrastructure'} and auth['root_cause'].strip(),
+                'technical retry provenance')
     controls=[get(p) for p in sorted((BASE/'controlled').glob('*.json.gz'))]
     require(set(r['label'] for r in controls)==set(P['controlled']['labels']),'incomplete preflight')
     for backend in ('python','rust'):
@@ -78,7 +84,7 @@ def run(retry=False):
         except BaseException as exc:
             log('history','failed','H',error=repr(exc))
             if game.revision==1:log('history','rolled_back','H')
-            save('failure',dict(error=repr(exc),attempt=attempt.failure,points=trace.points,events=rec.unsealed,meals=cap.unsealed))
+            save('failure',dict(error=repr(exc),attempt=attempt.failure,points=trace.discard(),events=rec.unsealed,meals=cap.unsealed))
             raise
     try:
         save('events',list(map(json.loads,stream.getvalue().splitlines())))

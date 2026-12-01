@@ -32,8 +32,7 @@ SOURCE,TARGET,OWNER='xiangyang','nanjun','shu'
 SCOPE=dict(owner=OWNER,source=SOURCE,target=TARGET,purchase_target=TARGET,officers=[])
 
 
-def setup(label,people):
-    directory,number=log('controlled','runner',label)
+def fixture_catalog(people):
     data=controlled_catalog().data
     data['initial_owners'][TARGET]=OWNER
     if people==3:
@@ -43,7 +42,12 @@ def setup(label,people):
     with TemporaryDirectory() as tmp:
         path=Path(tmp)/'catalog.json'
         path.write_text(json.dumps(data))
-        game=HeadlessCampaign(Catalog(path),record_journal=False)
+        return Catalog(path)
+
+
+def setup(label,people):
+    directory,number=log('controlled','runner',label)
+    game=HeadlessCampaign(fixture_catalog(people),record_journal=False)
     game.command('new',dict(faction=OWNER,seed=4059,regional_market_rules_version=301,
                             domestic_transfer_rules_version=3073),0)
     state=game.state
@@ -148,7 +152,7 @@ def run_case(label,*,people=3,move=False,fail=False,transaction=False,quiet=Fals
                         require(before==game.export_save() and initial_revision==game.revision and not stream.getvalue()
                                 and attempt.failure['buffers_cleared'] and rec.unsealed,'rollback incomplete')
                         log('controlled','rolled_back',label)
-                        facts.update(failure=attempt.failure,unsealed=rec.unsealed,failed_points=trace.points)
+                        facts.update(failure=attempt.failure,unsealed=rec.unsealed,failed_points=trace.discard())
                         break
                     log('controlled','committed',label,action=act)
             else:
