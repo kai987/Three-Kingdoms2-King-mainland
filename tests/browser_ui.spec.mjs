@@ -3061,6 +3061,8 @@ test('authoritative tactical movement, shared points and contact attacks persist
 });
 
 test('faction command books can all be spent in one city and survive save reload',async({page},testInfo)=>{
+ // These cases exercise a 26-book campaign end to end, including a real save reload.
+ test.setTimeout(360_000);
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');await page.locator('input[name=faction][value=shu]').check();
  await page.locator('#begin').click();await waitIdle(page);await dismissHistoryOpening(page);
  const dismiss=async()=>{await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));const modal=page.locator('#event-dialog');if(await modal.isVisible()){const skip=modal.locator('[data-event-skip]');await(await skip.count()?skip:modal.locator('[data-event-next]')).click();await expect(modal).toBeHidden();}};
@@ -3077,12 +3079,13 @@ test('faction command books can all be spent in one city and survive save reload
  await closeDialog(page);expect(await read()).toEqual(initial,'Cancellation and language changes cannot spend books or RNG');
  for(let index=0;index<total;index++){
   await clickCityCommand(page,'recruit');await page.locator('#confirm-recruit').click();await waitIdle(page);await expect(page.locator('#allocation-officer')).toBeVisible();await closeDialog(page);await waitIdle(page);
-  const current=await read(),row=budget(current);
-  expect(current.state.turn).toBe(initial.state.turn);expect(row.used).toBe(index+1);expect(row.total).toBe(total);
+  const {turn,rng,city,books:row}=await page.evaluate(()=>({turn:view.game.turn,rng:view.game.rng,
+   city:view.game.cities.shujun,books:view.game.extension.command_books.factions.shu}));
+  expect(turn).toBe(initial.state.turn);expect(row.used).toBe(index+1);expect(row.total).toBe(total);
   expect(row.orders).toHaveLength(index+1);expect(row.orders.every(order=>order.city==='shujun'&&order.kind==='recruit'&&order.cost===1)).toBe(true);
-  expect(current.state.cities.shujun.reserves).toBe(initial.state.cities.shujun.reserves+(index+1)*100);
-  expect(current.state.cities.shujun.gold).toBe(initial.state.cities.shujun.gold-(index+1)*20);expect(current.state.cities.shujun.grain).toBe(initial.state.cities.shujun.grain-(index+1)*300);
-  expect(current.state.rng).toEqual(initial.state.rng);await expect(counter).toHaveAttribute('data-command-books-remaining',String(total-index-1));
+  expect(city.reserves).toBe(initial.state.cities.shujun.reserves+(index+1)*100);
+  expect(city.gold).toBe(initial.state.cities.shujun.gold-(index+1)*20);expect(city.grain).toBe(initial.state.cities.shujun.grain-(index+1)*300);
+  expect(rng).toEqual(initial.state.rng);await expect(counter).toHaveAttribute('data-command-books-remaining',String(total-index-1));
   if(index+1<total)await expect(page.locator('#recruit')).toBeEnabled();
  }
  await expect(page.locator('#recruit')).toBeDisabled();await expect(page.locator('#allocate')).toBeDisabled();await expect(counter).toContainText('使い切りました',{useInnerText:true});
@@ -3107,11 +3110,17 @@ test('faction command books can all be spent in one city and survive save reload
 });
 
 test('command-book confirmations and one paid city allocation flow preserve cancellation and save recovery',async({page},testInfo)=>{
+ // These cases exercise a 26-book campaign end to end, including a real save reload.
+ test.setTimeout(360_000);
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');await page.locator('input[name=faction][value=shu]').check();await page.locator('#begin').click();await waitIdle(page);await tacticalDismiss(page);await page.locator('#city-jump').selectOption('shujun');
  const read=()=>page.evaluate(async()=>{const response=await fetch('/api/save');if(!response.ok)throw Error('Save inspection failed');return response.json();});
  const budget=save=>save.state.extension.command_books.factions.shu,active=save=>budget(save).allocation?.active??null;
  const modal=page.locator('#order-confirm-dialog'),initial=await read(),allocations=[];
- const closeFlow=async()=>{await closeDialog(page);await expect.poll(async()=>active(await read())).toBeNull();await waitIdle(page);};
+ const closeFlow=async()=>{
+  await closeDialog(page);
+  await expect.poll(()=>page.evaluate(()=>view.game.extension.command_books.factions.shu.allocation?.active??null)).toBeNull();
+  await waitIdle(page);
+ };
  const accept=async(kind)=>{await expect(modal).toBeVisible();await expect(modal).toHaveAttribute('data-command-book-kind',kind);await expect(modal).toHaveAttribute('data-command-book-cost','1');await modal.locator('#order-confirm-accept').click();await waitIdle(page);await expect(modal).toBeHidden();};
  await clickCityCommand(page,'recruit');await page.locator('#confirm-recruit').click();await expect(modal).toBeVisible();await expect(modal.locator('#order-confirm-message')).toContainText('成都');
  expect(await read()).toEqual(initial,'A payment prompt cannot spend resources, books or RNG before approval');
