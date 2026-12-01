@@ -3,6 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'source'), str(ROOT / 'tests')]
@@ -193,6 +194,41 @@ class TreasureTransportTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(GameError):
                 game.load_save(bad, game.revision)
             self.assertEqual(game.export_save(), saved)
+
+    def test_treasure_view_filtered_roads_and_policy_changes(self):
+        game = Campaign(transport_catalog(sea=True))
+        game.command('new', dict(faction='shu', seed=2026, transport_capacity_rules_version=303), 0)
+        self.stock(game, 'xiangyang', 9)
+        safe_engine = logistics._safe_engine
+        previous_roads = None
+        for allow_sea in (True, False, True):
+            with self.subTest(allow_sea=allow_sea):
+                game.command('set_logistics', dict(city='xiangyang', policy=dict(allow_sea=allow_sea)),
+                             game.revision)
+                expected = logistics.treasure_transport(game, game.state, 'xiangyang')
+                before = game.export_save()
+                filtered_roads = []
+
+                def record_roads(view_game, policy):
+                    engine = safe_engine(view_game, policy)
+                    filtered_roads.append(engine.catalog.data)
+                    return engine
+
+                with patch.object(logistics, '_safe_engine', side_effect=record_roads):
+                    cities = logistics.view(game, game.state)['cities']
+                actual = cities['xiangyang']['treasure_transport']
+                self.assertEqual(actual, expected)
+                target = next(row for row in actual['targets'] if row['target'] == 'nanjun')
+                self.assertEqual(target['can_dispatch'], allow_sea)
+                self.assertEqual(target['blocked_reason'], None if allow_sea else 'no_route')
+                if allow_sea:
+                    self.assertGreaterEqual(len(filtered_roads), 2)
+                self.assertTrue(filtered_roads)
+                self.assertTrue(all(roads is filtered_roads[0] for roads in filtered_roads))
+                self.assertIsNot(filtered_roads[0], previous_roads)
+                previous_roads = filtered_roads[0]
+                self.assertFalse(hasattr(game, '_ai_routes'))
+                self.assertEqual(game.export_save(), before)
 
     def test_treasure_view_and_automatic_preview_never_spend_or_autotransport_it(self):
         game = self.game()

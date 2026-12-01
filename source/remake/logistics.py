@@ -2207,6 +2207,10 @@ def view(game, state, *, travel_quotes=None):
     result['personnel_decisions'] = {key: dict(report) for key, report in getattr(state, '_transfer_reports', {}).items()
         if report['turn'] >= state.turn - 1 and state.cities[key].owner == report['owner']
         and state.player in (report['owner'], 'observer')}
+    # All treasure quotes below see one state. Reuse the policy-filtered roads
+    # and prepared directions for this view only, including the return trips.
+    treasure_game = copy(game)
+    treasure_game._ai_routes = (game.catalog.data, {})
     treasure_quote_cache = dict(quotes=travel_quotes,engines={})
     for key, city in state.cities.items():
         policy = pool['cities'][key]['policy']
@@ -2216,7 +2220,7 @@ def view(game, state, *, travel_quotes=None):
             inbound=_inbound(state, key), can_dispatch=reason is None and city.owner == state.player,
             blocked_reason='not_owned' if city.owner != state.player else reason, preview=proposed,
             rescue_targets=rescue_targets(game,state,key) if city.owner==state.player else [],
-            treasure_transport=treasure_transport(game,state,key,quote_cache=treasure_quote_cache) if city.owner==state.player
+            treasure_transport=treasure_transport(treasure_game,state,key,quote_cache=treasure_quote_cache) if city.owner==state.player
                 else dict(available=0,targets=[]))
         if capacity_enabled and city.owner==state.player:
             limit=transport_capacity.dispatch_limit(state)
