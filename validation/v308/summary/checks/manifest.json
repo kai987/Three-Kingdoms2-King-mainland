@@ -1,0 +1,36 @@
+{
+  "backends": [
+    "python",
+    "rust"
+  ],
+  "baseline": "48e449da2300026fe81a2b14e03954f27db5ad7f",
+  "baseline_source": "1ffcad066f34c1ae04f24c474bf2a1ce7b464396",
+  "default_wharf": 3043,
+  "explicit_wharf": 308,
+  "files": {
+    "build/march-core/libmarch_core.dylib": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985",
+    "docs/personnel-competition-v3075/opening.json": "afc52121d3d5d98acc1698ad07d9c359bb0afb45378704b250755d1a6b2453e8",
+    "game/assets/map-presentation.json": "242e4349f6952057d242219a48b3b0447266c30194e8043c3b28c24223c5b6ca",
+    "game/config/river-network.json": "1d013d7c41c2c08b4de52f36f257a6ea37e45394faffcf8a48f4dfaaec0fce90",
+    "game/config/route-geometry.json": "1a553b38df834823a08a2febe752dc3e0523d7c22fec8d15056336a191108199",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8"
+  },
+  "final": "3e2e02f9ee21e7407af3ff5f97ffe7c0e8ea30a1",
+  "hash_seed": 0,
+  "local_tests_per_backend": 72,
+  "long_term": "not measured",
+  "natural_wharf_departures": 0,
+  "paired_corridor_arms": 18,
+  "plan_commit": "e7945bcda511f7c866ad23cf11be02082db6ac13",
+  "prior_arms_checked": 12,
+  "scenario": "227-02",
+  "seed": 2026,
+  "selected_rules": {
+    "ai": 212,
+    "double_dispatch": true,
+    "personnel_reservation": 0,
+    "scheduler": 30412
+  },
+  "source": "2658834095858a4f198f82dadcc272c6cc4df7b5",
+  "world_turns_per_arm": 12
+}

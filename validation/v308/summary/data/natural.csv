@@ -1,0 +1,10 @@
+version,source,target,turns,due,paid,wharf_dispatches,wharf_entry_outcomes
+0,fuling,badong,12,12856,12856,0,[]
+0,cangwu,nanhai,12,4945,4945,0,[]
+0,wei,dongjun,12,4361,4361,0,[]
+3043,fuling,badong,12,12856,12856,0,"[""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books""]"
+3043,cangwu,nanhai,12,4945,4945,0,"[""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books""]"
+3043,wei,dongjun,12,4361,4361,0,"[""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books""]"
+308,fuling,badong,12,12856,12856,0,"[""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books""]"
+308,cangwu,nanhai,12,4945,4945,0,"[""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books""]"
+308,wei,dongjun,12,4361,4361,0,"[""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books"", ""no_books""]"
