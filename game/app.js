@@ -300,7 +300,7 @@ MarchCore.subscribe(()=>{
 function renderMarches(){
  const rows=view.game?.extension?.travel?.marches||[],observing=isObserver();
  const returns=(view.game?.extension?.battle_reinforcement_returns||[]).filter(row=>observing||row.owner===view.game.player);
- const returning=returns.map(row=>`<p data-battle-reinforcement-return><strong>${escapeHtml(cityName(row.source))}</strong> · ${battleText(`援軍沿原路返回，尚需 ${row.remaining} 日`,`援軍は元の経路で帰還中・残り ${row.remaining} 日`)}<br>${row.officers.map(id=>escapeHtml(name(id))).join('、')}</p>`).join('');
+ const returning=returns.map(row=>`<p data-battle-reinforcement-return><strong>${escapeHtml(cityName(row.source))}</strong> · ${'waiting_credit' in row ? battleText('援軍已回到義陽，等待通往劉表領地的道路','援軍は義陽に着き、劉表領への道が開くのを待っています') : battleText(`援軍沿原路返回，尚需 ${row.remaining} 日`,`援軍は元の経路で帰還中・残り ${row.remaining} 日`)}<br>${row.officers.map(id=>escapeHtml(name(id))).join('、')}</p>`).join('');
  const visible=rows.filter(r=>observing||r.owner===view.game.player);
  const entries=visible.map(r=>`<p data-march="${r.id}">${observing?escapeHtml(faction(r.owner))+' · ':''}${escapeHtml(cityName(r.journey_source||r.source))} → ${escapeHtml(cityName(r.target))}<br>${r.officers.map(i=>`<button type="button" class="person-detail" data-march-officer="${escapeHtml(i)}">${escapeHtml(name(i))}</button>`).join('、')} · ${r.quote.distance_km}公里<br>${marchStatusHtml(r)}${marchPositionHtml(r)}${r.supply?'<br>'+marchSupplyHtml(r.supply,r.history):''}</p>`).join('');
  if(observing){

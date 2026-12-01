@@ -257,6 +257,8 @@ def absent_troops(game, state):
 
     from .diplomacy_envoys import busy as diplomatic_envoys
     absent = _marching(game, state) - diplomatic_envoys(state)
+    if visit := state.extension.get('runan_yuan_audience'):
+        absent.discard(visit['officer'])  # Only Liu Bei visits the court; his soldiers remain in garrison.
     if state.battle:
         absent.update(unit['id'] for side in ('attackers', 'defenders') for unit in state.battle[side])
     return absent

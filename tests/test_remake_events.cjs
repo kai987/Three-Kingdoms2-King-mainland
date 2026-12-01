@@ -47,10 +47,10 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit}={}){
 }
 (async()=>{
  const sceneIds=Object.keys(KINDS).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,106);
+ assert.equal(sceneIds.length,109);
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));
- assert.equal(new Set(sceneIds).size,107,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,110,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
@@ -160,6 +160,21 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit}={}){
  assert(observerDiplomacy.modal.innerHTML.includes('曹操を劉備勢力に返還'));
  observerDiplomacy.events.dispose();
  const runanBase={year:200,month:7,audience:'world',factions:['yuan_shao','shu','wei'],city_ids:['runan']};
+ for(const [kind,people,zh,ja] of [
+  ['first_mission',['san14-candidate-0035',liuBei],'袁紹初遣劉備','劉備を汝南へ派遣'],
+  ['cao_ren',['san14-candidate-0518',liuBei],'曹仁擊退劉備','劉備を退ける'],
+  ['second_mission',[liuBei,'san14-candidate-0035'],'袁紹再遣劉備','劉備再び汝南へ']
+ ]){
+  const event=row(1,'historical_runan_'+kind,{...runanBase,person_ids:people});
+  assert(validEvent(event));
+  const popup=fixture(),v=view([event]);
+  popup.setView(v);popup.events.observe(v,{newGame:true});popup.drain();
+  assertScene(popup.modal.innerHTML,'historical-runan-'+kind.replaceAll('_','-'));
+  assert(popup.modal.innerHTML.includes(zh));
+  popup.i18n.locale='ja';popup.doc.emit('game-language-change');
+  assert(popup.modal.innerHTML.includes(ja));
+  popup.events.dispose();
+ }
  const runanRows=[
   row(1,'historical_runan_uprising',{...runanBase,person_ids:['san14-candidate-0958','san14-candidate-0035',liuBei]}),
   row(2,'historical_runan_liu_pi_joins',{...runanBase,person_ids:[liuBei,'san14-candidate-0958'],details:{troops:500,deployed:true}}),
@@ -773,5 +788,5 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit}={}){
   assert(line.includes('劉禪'));assert(!line.includes('劉備'),'Event faction labels follow the live ruler, not the opening name');
  }
  assert.equal(JSON.stringify(inheritedView),inheritedBefore,'Bilingual event display never changes faction identity or state');inherited.events.dispose();
- console.log('events: 106 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed');
+ console.log('events: 109 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed');
 })().catch(error=>{console.error(error);process.exitCode=1});

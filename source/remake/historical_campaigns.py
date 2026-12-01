@@ -657,7 +657,7 @@ def validate_state(catalog, state):
         return
     receipts = state.extension[RECEIPTS]
     if (not _historical(catalog) or not isinstance(receipts, dict)
-            or not receipts or not set(receipts) <= {*EVENT_FACTIONS, ALLIANCE_CONTINUING, runan_campaign.CAI_SENT}):
+            or not receipts or not set(receipts) <= {*EVENT_FACTIONS, ALLIANCE_CONTINUING, runan_campaign.CAI_SENT, runan_campaign.PENDING}):
         raise ValueError('Historical campaign receipts')
     for kind, turn in receipts.items():
         if type(turn) is not int or not 1 <= turn <= state.turn:
@@ -681,7 +681,7 @@ def validate_state(catalog, state):
                     or city not in state.cities or any(person not in catalog.ids for person in _event_people(kind))):
                 raise ValueError('Historical battle receipt')
             continue
-        if kind in runan_campaign.PEOPLE or kind == runan_campaign.CAI_SENT:
+        if kind in runan_campaign.PEOPLE or kind in (runan_campaign.CAI_SENT, runan_campaign.PENDING):
             if not runan_campaign.valid_receipt(catalog, kind, turn, date, receipts):
                 raise ValueError('Runan campaign receipt')
             continue

@@ -41,6 +41,7 @@ EVENT_SCENE_IDS = ('ai-campaign', 'battle-result', 'battle-started', 'battle-sup
                    'historical-memorial', 'historical-nanzhong', 'historical-runan-cai-yang-defeated',
                    'historical-runan-cao-expedition', 'historical-runan-gong-du-joins',
                    'historical-runan-liu-biao-refuge', 'historical-runan-liu-pi-joins',
+                   'historical-runan-first-mission', 'historical-runan-cao-ren', 'historical-runan-second-mission',
                    'historical-runan-uprising', 'historical-sun-jian-jingzhou',
                    'historical-sun-liu-alliance', 'historical-sun-liu-alliance-ended',
                    'historical-tongguan', 'historical-wei-invades-shu',

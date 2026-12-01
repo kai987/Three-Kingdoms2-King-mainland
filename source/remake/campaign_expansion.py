@@ -1117,13 +1117,16 @@ class ExpandedCampaign:
             owner_city.reserves+=amount;owner_city.roster.officer_ids.remove(ident)
             o=state.officers[ident];o.faction_id=None;o.loyalty=0;o.troops=0
             state.extension['free_locations'][key]=owner_city.id
+        withdrawing = None
         if b['outcome']=='victory':
             selected=[u['id'] for u in b['attackers'] if str(u['id']) not in x['surrenders']]
             defeated={u['id'] for u in b['defenders']} if x['withdrawn']!='defenders' else set()
             if captor == 'wei':
                 runan_refuge = runan_refuge or runan_campaign.refuge_plan(self, state, b)
                 if runan_refuge is not None:
-                    runan_campaign.settle_refuge(self, state, runan_refuge)
+                    withdrawing = runan_campaign.settle_refuge(self, state, runan_refuge)
+                elif runan_campaign.refuge_leader(self, state, b) is not None:
+                    state.extension[historical_campaigns.RECEIPTS][runan_campaign.PENDING] = state.turn
             # Defenders escape to the nearest adjacent friendly city with room.
             for ident in list(target.roster.officer_ids):
                 o=state.officers[ident]
@@ -1136,7 +1139,9 @@ class ExpandedCampaign:
                     target.reserves+=o.troops;o.troops=0;o.faction_id=None;o.loyalty=0
                     if not held:
                         state.extension['free_locations'][str(ident)]=target.id
-            occupiers=[ident for ident in selected if state.officers[ident].faction_id==captor]
+            recalled = x.get('runan_columns', {})
+            occupiers=[ident for ident in selected if state.officers[ident].faction_id==captor
+                       and not (str(ident) in recalled and runan_campaign.displaced(state, captor, recalled[str(ident)]))]
             target.roster.officer_ids[:]=occupiers
             for city in state.cities.values():
                 if city.id!=target.id:
@@ -1147,15 +1152,16 @@ class ExpandedCampaign:
                 distribution=allied_assault.settle_capture(self,state,b,target,captor,selected)
                 claimants=[occupant] if occupant is not None else occupiers[:1]
             else:
-                claimants=occupiers[:1]
+                claimants=occupiers[:1] or selected[:1]
             self._note(state,f'{self.faction_name(state,captor)}攻占{self.catalog.map_cities[target.id]["name"]}。')
             self._emit_event(state,'city_captured',person_ids=[state.officers[i].person_id for i in claimants],
                 city_ids=[target.id],factions=[captor,b['defender']],
                 details=dict(previous_owner=b['defender']),audience='world')
         coalition_returns={distribution['ally']: distribution['returns']} if distribution else None
+        runan_campaign.settle_repulse(self, state, b)
         runan_campaign.settle_cai_defeat(self, state, b)
         battle_supply.settle(self,state,b,coalition_returns=coalition_returns,
-                             refuge_members=runan_refuge[1] if runan_refuge else None)
+                             refuge_members=withdrawing)
         battle_reinforcements.withdraw(state,b,game=self)
         state.settled_battles.append(b['id'])
         incoming=state.player not in attackers
@@ -1402,6 +1408,14 @@ class ExpandedCampaign:
         from . import dated_events, succession
         if dated_events.enabled(self.catalog):fields.add('dated_events')
         if historical_campaigns.RECEIPTS in x:fields.add(historical_campaigns.RECEIPTS)
+        from . import runan_campaign
+        if runan_campaign.SOUTHWARD in x:
+            fields.add(runan_campaign.SOUTHWARD)
+            if x[runan_campaign.SOUTHWARD] is not True or runan_campaign.REFUGE not in x.get(historical_campaigns.RECEIPTS, {}):
+                raise ValueError('Runan relocation order')
+        if runan_campaign.AUDIENCE in x:
+            fields.add(runan_campaign.AUDIENCE)
+            runan_campaign.validate_audience(self, state)
         if three_visits.COMMAND in x:fields.add(three_visits.COMMAND)
         if southern_mission.COMMAND in x:fields.add(southern_mission.COMMAND)
         if 'diplomacy' in x:fields.add('diplomacy')
@@ -1500,7 +1514,22 @@ class ExpandedCampaign:
         if not b:return
         e=b['extended']
         expected={'support','duel','duel_history','ambush','surrenders','withdrawn','tactical'}
-        if not expected<=set(e) or set(e)-expected-{'siege','defections','occupation','supply','deployment','conditions','placement','auto_deployment','coalition','capture_actor',battle_experience.FIELD,battle_experience.V1_FIELD,battle_reinforcements.FIELD}:raise ValueError('battle extended fields')
+        if not expected<=set(e) or set(e)-expected-{'siege','defections','occupation','supply','deployment','conditions','placement','auto_deployment','coalition','capture_actor','runan_columns',battle_experience.FIELD,battle_experience.V1_FIELD,battle_reinforcements.FIELD}:raise ValueError('battle extended fields')
+        if 'runan_columns' in e:
+            from . import runan_campaign
+            columns = e['runan_columns']
+            original_owners = {}
+            for side in ('attackers','defenders'):
+                for unit in b[side]:
+                    key = str(unit['id'])
+                    origin = e.get('defections', {}).get(key, {})
+                    if origin.get('original_side', side) == 'attackers':
+                        original_owners[key] = (state.cities[origin['original_city']].owner if origin
+                                                else state.officers[unit['id']].faction_id)
+            if (not isinstance(columns, dict) or not columns or not columns.keys() <= original_owners.keys()
+                    or any(not runan_campaign.displaced(state, original_owners[key], origin)
+                           or b['target'] not in self._neighbors(origin, state) for key, origin in columns.items())):
+                raise ValueError('Displaced Runan attack column')
         battle_reinforcements.validate(self,state,b)
         battle_grid.validate(self,state,b)
         battle_conditions.validate(b)
@@ -1565,7 +1594,8 @@ class ExpandedCampaign:
         owners=set()
         for city_id in set(sources.values()):
             city=state.cities.get(city_id)
-            if not city or battle['target'] not in self._neighbors(city_id,state):
+            if not city or (battle['target'] not in self._neighbors(city_id,state)
+                            and not all(i in ext.get('runan_columns', {}) for i, source in sources.items() if source == city_id)):
                 raise ValueError('Invalid coalition starting city')
             owners.add(city.owner)
         if (len(owners)!=2 or battle['attacker'] not in owners or battle['defender'] in owners

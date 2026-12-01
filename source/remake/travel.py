@@ -58,6 +58,8 @@ class TravelCampaign:
     def _march_ids(self, state):
         from . import battle_reinforcements, diplomacy_envoys
         ids = {i for r in state.extension.get('travel', {}).get('marches', []) for i in r['officers']}
+        if visit := state.extension.get(runan_campaign.AUDIENCE):
+            ids.add(visit['officer'])
         if 'logistics' in state.extension:
             from .logistics import marching_ids
             ids.update(marching_ids(state))
@@ -529,36 +531,45 @@ class TravelCampaign:
         return 'return_started'
 
     def _queue_runan_refuge(self, state, battle, members, grain, credit):
-        from .march_supply import create
-
         origin, home = runan_campaign.RUNAN, runan_campaign.REFUGE_CITY
-        quote = self._travel_path(state, origin, home, 'shu')
+        quote = runan_campaign.refuge_route(self, state, 'shu')
         if quote is None:
             raise GameError('汝南撤離路線已中斷。')
+        self._field_return(state, origin, home, 'shu', members, quote, grain, credit, battle_id=battle['id'])
+
+    def _field_return(self, state, origin, home, owner, members, quote, grain, credit, *, battle_id=None, recall=False):
+        from .march_supply import create
         travel = state.extension['travel']
         travel['counter'] += 1
-        row = dict(id=travel['counter'], source=home, target=home, owner='shu', officers=members,
+        row = dict(id=travel['counter'], source=home, target=quote['path'][-1], owner=owner, officers=members,
                    kind='transfer', mode='fastest', status='returning', reason='battle_retreat',
                    departure_turn=state.turn, arrival_turn=state.turn + quote['turns'], checked_turn=0,
-                   quote=quote, journey_source=origin, history=[], battle_return=battle['id'],
+                   quote=quote, journey_source=origin, history=[],
                    departure_year=state.year, departure_month=state.month, departure_day=state.day,
                    departure_troops={str(ident):state.officers[ident].troops for ident in members},
                    risks=self._march_risks(quote, state.rng),
                    supply=create(state, members, quote, game=self, initial_grain=grain, credit=credit))
+        if battle_id is not None:
+            row['battle_return'] = battle_id
+        if recall:
+            row['runan_recall'] = True
         winter_travel.set_eta(self,state,row)
         row['mission'] = {key:row[key] for key in ('source','target','kind','mode','departure_turn','arrival_turn')}
         travel['marches'].append(row)
-        route_observation.march(state,row,'battle_return_departed',battle=battle['id'])
+        route_observation.march(state,row,'battle_return_departed',battle=battle_id)
 
-    def _battle_withdrawal(self,state,battle,side,grain,credit,*,owner=None):
+    def _battle_withdrawal(self,state,battle,side,grain,credit,*,owner=None,detachment=None):
         """Keep roster slots, then move surviving field troops on legal roads."""
         from .logistics import _safe_path
-        from .march_supply import create, ration_units
+        from .march_supply import ration_units
         origin=battle['target']
         owner=owner or (battle['attacker'] if side=='attackers' else battle['defender'])
         homes={}
         officers={unit['id'] for unit in battle[side] if state.officers[unit['id']].alive
                   and state.officers[unit['id']].faction_id==owner}
+        if detachment is not None and (state.cities[origin].owner == owner
+                                       or logistics_rules.version(state) != logistics_rules.CURRENT):
+            officers.intersection_update(detachment)
         for city in state.cities.values():
             ids=[ident for ident in city.roster.officer_ids if ident in officers]
             if ids and city.owner==owner and city.id!=origin:
@@ -571,8 +582,15 @@ class TravelCampaign:
             def route(destination):
                 return _safe_path(self,state,origin,destination,owner,'fastest',
                                   dict(allow_sea=True,allow_special=False))
-            quote=route(key)
-            if quote is None:
+            recalled = detachment is not None and any(i in detachment for i in ids)
+            quote = None if recalled else route(key)
+            if recalled:
+                choices = [(winter_travel.quote_days(self,state,candidate), city.id, candidate)
+                           for city in all_homes
+                           if (city.id == key or self._city_occupancy(state,city)+len(ids)<=self.catalog.rules.city_officer_capacity)
+                           and (candidate := route(city.id))]
+                quote = min(choices)[2] if choices else None
+            elif quote is None:
                 options=[(winter_travel.quote_days(self,state,candidate),city.id,candidate) for city in all_homes if city.id!=key
                          and self._city_occupancy(state,city)+len(ids)<=self.catalog.rules.city_officer_capacity
                          and (candidate:=route(city.id))]
@@ -580,26 +598,13 @@ class TravelCampaign:
                     quote=min(options)[2]
             if quote is None:
                 return None  # The result's existing refuge assignment still applies.
-            plans.append((key,ids,quote))
-        total=sum(ration_units(state,ids) for _,ids,_ in plans)
+            plans.append((key,ids,quote,recalled))
+        total=sum(ration_units(state,ids) for _,ids,_,_ in plans)
         left=grain
-        travel=state.extension['travel']
-        for index,(home,ids,quote) in enumerate(plans):
+        for index,(home,ids,quote,recalled) in enumerate(plans):
             carried=left if index==len(plans)-1 else grain*ration_units(state,ids)//total
-            travel['counter']+=1
-            row=dict(id=travel['counter'],source=home,target=quote['path'][-1],owner=owner,
-                     officers=ids,kind='transfer',mode='fastest',status='returning',reason='battle_retreat',
-                     departure_turn=state.turn,arrival_turn=state.turn+quote['turns'],checked_turn=0,
-                     quote=quote,journey_source=origin,history=[],battle_return=battle['id'],
-                     departure_year=state.year,departure_month=state.month,departure_day=state.day,
-                     departure_troops={str(i):state.officers[i].troops for i in ids},
-                     risks=self._march_risks(quote,state.rng),
-                     supply=create(state,ids,quote,game=self,initial_grain=carried,
-                                   credit=credit if index==len(plans)-1 else 0))
-            winter_travel.set_eta(self,state,row)
-            row['mission']={k:row[k] for k in ('source','target','kind','mode','departure_turn','arrival_turn')}
-            travel['marches'].append(row)
-            route_observation.march(state,row,'battle_return_departed',battle=battle['id'])
+            self._field_return(state, origin, home, owner, ids, quote, carried,
+                               credit if index==len(plans)-1 else 0, battle_id=battle['id'], recall=recalled)
             left-=carried
         return dict(side=side,city=None,grain=grain,stored=0,lost=0,credit_units=credit,in_transit=grain)
 
@@ -752,6 +757,11 @@ class TravelCampaign:
         self._start_expanded_battle(state, state.cities[primary['source']], target, ids, paid=True,
             march_supply=supply, arrival_city=primary['quote']['path'][-2], manual_deployment=True,
             coalition=coalition, empty_capture_actor=empty_capture_actor)
+        displaced = {str(i): col['mission']['source'] for col in columns
+                     if col['source'] != col['mission']['source'] and runan_campaign.displaced(state, col['owner'], col['mission']['source'])
+                     for i in self._attack_members(state, col)}
+        if displaced:
+            state.battle['extended']['runan_columns'] = displaced
         if route_observation.observing():
             for column in columns:
                 route_observation.march(state,column,'entered_battle',city=target.id,
@@ -1017,7 +1027,8 @@ class TravelCampaign:
         known={r['id']:r for r in variants(self.catalog.data['travel_routes']+self.catalog.data.get('exploration_routes',[]))}
         chain=[*row['history'],row]
         for index,old in enumerate(row['history']):
-            if not isinstance(old,dict) or set(old)!=fields or old['source']!=row['source']:
+            if (not isinstance(old,dict) or set(old)!=fields or (old['source']!=row['source']
+                    and not (old['source'] == row['mission']['source'] and runan_campaign.displaced(state, row['owner'], old['source'])))):
                 raise ValueError('March journey history fields')
             following=chain[index+1];quote=old['quote'];path=quote['path']
             if (not isinstance(path,list) or len(path)<2 or len(path)!=len(set(path))
@@ -1043,12 +1054,12 @@ class TravelCampaign:
                 raise ValueError('March cannot start inside a road')
             validate(old['supply'],quote,old['departure_turn'],state.turn,game=self,version=logistics_rules.version(state),
                      allow_road=state.extension.get('route_safety_mode')=='full')
-            validate_departures(old['supply'],quote,returning=index>0 or 'battle_return' in row,game=self)
+            validate_departures(old['supply'],quote,returning=index>0 or 'battle_return' in row or row.get('runan_recall') is True,game=self)
             if (old['supply']['closed_tick']!=(following['departure_turn']-1)*10
                     or current_city(old)!=following['journey_source']
                     or old['supply']['remaining'] or old['supply']['returned_to_cargo']!=following['supply']['loaded']
                     or 'initial_credit' in old['supply'] and (
-                        index==0 and 'battle_return' not in row and old['supply']['initial_credit']
+                        index==0 and 'battle_return' not in row and 'runan_recall' not in row and old['supply']['initial_credit']
                         or following['supply'].get('initial_credit')!=old['supply']['credit_units'])):
                 raise ValueError('March history transition')
             manifest=old['departure_troops']
@@ -1125,7 +1136,7 @@ class TravelCampaign:
                 'departure_year','departure_month','departure_day','departure_troops','risks','supply',
                 'status','reason','mission','history','journey_source'}
         for row in x['marches']:
-            if not isinstance(row,dict) or set(row)-{'battle_return'}!=fields:
+            if not isinstance(row,dict) or set(row)-{'battle_return','runan_recall'}!=fields:
                 raise ValueError('hazard march fields')
             battle_return='battle_return' in row
             if battle_return and (type(row['battle_return']) is not str or row['battle_return'] not in state.settled_battles
@@ -1135,10 +1146,12 @@ class TravelCampaign:
             if row['id'] in serials:
                 raise ValueError('duplicate march id')
             serials.add(row['id'])
-            returning_trip=(battle_return or row['kind']=='transfer' and isinstance(row['history'],list)
+            returning_trip=(battle_return or row.get('runan_recall') is True or row['kind']=='transfer' and isinstance(row['history'],list)
                             and bool(row['history']) and row['status'] in {'returning','waiting'})
             if (any(row[k] not in state.cities for k in ('source','target'))
-                    or row['source']==row['target'] and not returning_trip):
+                    or row['source']==row['target'] and not returning_trip
+                    and not (row['kind'] == 'transfer' and row['journey_source'] != row['target']
+                             and runan_campaign.displaced(state, row['owner'], row['journey_source']))):
                 raise ValueError('march city')
             if (row['journey_source'] not in state.cities or row['status'] not in {'outbound','waiting','returning'}
                     or row['reason'] not in {'outbound','shortage','route_blocked','target_changed','no_return_route',
@@ -1148,20 +1161,29 @@ class TravelCampaign:
                     or not isinstance(row['history'],list) or len(row['history'])>16):
                 raise ValueError('march mission fields')
             original=row['history'][0] if row['history'] else row
-            if battle_return and logistics_rules.version(state)!=logistics_rules.CURRENT:
+            recall = 'runan_recall' in row
+            if recall and (row['runan_recall'] is not True or row['owner'] not in ('liu_biao','shu')
+                           or original['kind'] != 'transfer' or row['status'] not in ('returning','waiting')
+                           or (not battle_return and (row['owner'] != 'liu_biao' or original['journey_source'] != runan_campaign.REFUGE_CITY))
+                           or runan_campaign.REFUGE not in state.extension.get(historical_campaigns.RECEIPTS, {})):
+                raise ValueError('Runan field return')
+            if battle_return and not recall and logistics_rules.version(state)!=logistics_rules.CURRENT:
                 refuge_turn = state.extension.get(historical_campaigns.RECEIPTS, {}).get(runan_campaign.REFUGE)
                 if (not returning_trip or row['battle_return'] not in state.settled_battles or row['owner'] != 'shu'
                         or original['journey_source'] != runan_campaign.RUNAN
                         or original['target'] != runan_campaign.REFUGE_CITY or row['source'] != runan_campaign.REFUGE_CITY
                         or refuge_turn != original['departure_turn']):
                     raise ValueError('Runan withdrawal receipt')
-            elif not battle_return and row['reason'] == 'battle_retreat':
+            if not (battle_return or recall) and row['reason'] == 'battle_retreat':
                 raise ValueError('The battle retreat requires a settlement receipt')
             mission=row['mission']
             normal=original['departure_turn']+original['quote']['turns']
             latest=normal+original['quote']['turns']+len(original['quote']['routes']) if 'winter' in original['supply'] else normal
-            if (mission['source']!=row['source'] or any(mission[k]!=original[k] for k in
-                    ('source','target','kind','mode','departure_turn'))
+            rebased = mission['source'] != row['source'] and runan_campaign.displaced(state, row['owner'], mission['source'])
+            if ((rebased and mission['departure_turn'] > state.extension[historical_campaigns.RECEIPTS][runan_campaign.REFUGE])
+                    or (mission['source'] != row['source'] and not rebased)
+                    or (mission['source'] != original['source'] and not (rebased and mission['source'] == original['journey_source']))
+                    or any(mission[k]!=original[k] for k in ('target','kind','mode','departure_turn'))
                     or type(mission['arrival_turn']) is not int or not normal<=mission['arrival_turn']<=latest):
                 raise ValueError('altered original march mission')
             source=state.cities[row['source']]
@@ -1259,7 +1281,7 @@ class TravelCampaign:
                     or row['supply']['officers'] != len(manifest) or row['supply']['reserves']
                     or row['supply']['from_cargo'] or row['supply']['returned_to_cargo']
                     or row['supply']['closed_tick'] is not None
-                    or not battle_return and not row['history'] and row['supply'].get('initial_credit',0)):
+                    or not (battle_return or recall) and not row['history'] and row['supply'].get('initial_credit',0)):
                 raise ValueError('March supply departure manifest')
             for receipt in row['supply']['refills']:
                 if receipt['kind']=='cargo' or receipt['kind']=='city' and receipt['source'] not in path:
