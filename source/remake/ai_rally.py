@@ -20,10 +20,10 @@ def _strongest(columns, limit):
     return sorted(columns, key=lambda row: (-row['survivors'], row['quote']['days'], row['source']))[:limit]
 
 
-def stage(ai, front, target, gap, holdings, marching):
+def stage(ai, front, opponent, gap, holdings, marching):
     """Transfer living troops into the friendly launch city, even in stages."""
     game, state, owner = ai.game, ai.state, front.owner
-    if target.owner in (owner, 'neutral') or not command_books.can_spend(state, owner, 'transfer'):
+    if opponent in (owner, 'neutral') or not command_books.can_spend(state, owner, 'transfer'):
         return False
     incoming = [ident for row in state.extension['travel']['marches']
                 if row['owner'] == owner and row['target'] == front.id and row['kind'] == 'transfer'

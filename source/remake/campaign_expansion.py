@@ -3,6 +3,7 @@
 Names/capacities reference the research; effects and balance below are explicit
 remake designs. No original engine, ROM tables or control IR are loaded.
 """
+from contextlib import contextmanager
 from dataclasses import replace
 from .errors import GameError
 from . import grain_units, historical_campaigns, observer, southern_mission, three_visits
@@ -1314,15 +1315,20 @@ class ExpandedCampaign:
         state.extension['ai_reports'].append({'turn':state.turn,'city':city.id,'faction':city.owner,'action':action,'target':target})
         state.extension['ai_reports'][:]=state.extension['ai_reports'][-200:]
 
-    def _expanded_ai(self,state,payload):
-        from .strategic_ai import run
+    @contextmanager
+    def _strategy_routes(self):
         # Every faction scans the same road network many times in one AI phase.
         # Keep it local to this transaction, including on rejected commands.
         self._ai_routes = (self.catalog.data, {})
         try:
-            return run(self,state,payload)
+            yield
         finally:
             del self._ai_routes
+
+    def _expanded_ai(self,state,payload):
+        from .strategic_ai import run
+        with self._strategy_routes():
+            return run(self,state,payload)
 
     def _expanded_catalog_view(self,state):
         from . import runan_campaign, troop_types

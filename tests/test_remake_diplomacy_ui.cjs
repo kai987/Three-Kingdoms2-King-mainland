@@ -76,6 +76,10 @@ async function test(){
 
  i18n.locale='ja';relations.open=true;listeners.get('game-language-change')();
  assert.match(current.body,/残り 8 旬/);assert.match(current.body,/交渉相手/);
+ target.alliance={historical:false,turns:null,defensive:true};
+ listeners.get('game-language-change')();assert.match(current.body,/共同防衛同盟/);
+ i18n.locale='zh-Hant';listeners.get('game-language-change')();assert.match(current.body,/共同防禦同盟/);
+ i18n.locale='ja';listeners.get('game-language-change')();
  assert.match(current.actions,/降伏勧告/);assert.equal(relations.open,true);
  assert.match(orders.quote(view,'diplomacy',{city:'chengdu',action:'surrender'},{
   books:{cost:()=>1},locale:'ja',cityName:()=> '成都'

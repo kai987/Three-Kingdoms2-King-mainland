@@ -1526,7 +1526,9 @@ class HistoricalCampaignTests(unittest.TestCase):
                   if army['owner'] == 'wei' and army['kind'] == 'attack']
         historical_front = [army for army in armies if army['target'] in ('hanzhong', 'wudu')]
         self.assertTrue(historical_front)
-        self.assertTrue(any(game.state.cities[army['target']].owner == 'wu' for army in armies))
+        # The dated invasion still attacks Shu. The leading-power offensive
+        # that could open a second front against Wu is not active on turn one.
+        self.assertFalse(any(game.state.cities[army['target']].owner == 'wu' for army in armies))
         self.assertTrue(all(army['supply']['loaded'] > 0
                             and army['arrival_turn'] > army['departure_turn'] for army in armies))
         self.assertEqual(game.state.cities['shujun'].owner, 'shu')

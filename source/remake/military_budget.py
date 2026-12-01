@@ -64,6 +64,12 @@ def stocked_for_turns(game, state, cities, turns):
     return stock >= due
 
 
+def frontline_stocks(troops, officers):
+    """Gold and grain for a defended front, including a battle and two turns of movement."""
+    from .battle_supply import BUDGET_DAYS
+    return 1500, max(grain_units.amount(3000), march_supply.required_grain(troops, officers, BUDGET_DAYS + 20))
+
+
 def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
     """Only one absent-person, front and shipment scan for this faction quote."""
     from . import domestic, facilities, grain_market, logistics

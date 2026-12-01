@@ -640,6 +640,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 record_events(self, self.state, candidate, kind, payload)
                 historical_campaigns.process(self,candidate)
                 southern_mission.process(self,candidate)
+                if kind != 'new' and candidate.turn != self.state.turn:
+                    from . import defensive_coalitions
+                    defensive_coalitions.open_turn(self, candidate)
                 diplomacy.synchronize(self,candidate)
                 civil_staff.synchronize(self, candidate, opening=kind == 'new', monthly=candidate.day == 1)
                 logistics.synchronize(self,candidate)
