@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -104,6 +105,12 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
         self.assertIn('      max-parallel: 10\n', rules)
         self.assertIn('--shards 6', rules)
+        self.assertIn('--peer-checkout "$peer"', rules)
+        self.assertIn('if [[ "$PAIRED_CAMPAIGN" == "true" ]]', rules)
+        self.assertIn('PAIRED_CAMPAIGN: ${{ inputs.paired_campaign }}', rules)
+        caller = (ROOT / '.github/workflows/remake.yml').read_text()
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.force_full && inputs.paired_campaign",
+                      caller)
         self.assertIn('timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}', rules)
 
     def test_loader_retains_standard_module_hooks_and_source_imports(self):
@@ -128,6 +135,53 @@ class CampaignCiShardTests(unittest.TestCase):
             finally:
                 sys.modules.pop('test_remake_ci_loader_fixture', None)
                 sys.modules.pop('ci_shard_source_marker', None)
+
+    def test_two_real_workers_isolate_outputs_and_propagate_failure_or_missing_coverage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            first, peer = base / 'first', base / 'peer'
+            ci = first / 'tools/ci'
+            ci.mkdir(parents=True)
+            shutil.copy(RUNNER, ci)
+            tests = first / 'tests'
+            tests.mkdir()
+            files = [f'tests/test_remake_fixture_{i:02d}.py' for i in range(24)]
+            for filename in files:
+                (first / filename).write_text(
+                    'from pathlib import Path\nimport unittest\n'
+                    'class Example(unittest.TestCase):\n'
+                    ' def test_checkout(self):\n'
+                    '  assert Path.cwd() == Path(__file__).resolve().parents[1]\n'
+                    '  Path("executed").touch()\n'
+                    '  self.assertFalse(Path("fail").exists())\n')
+            (ci / 'test-groups.json').write_text(json.dumps(dict(
+                schema='tk2-ci-python-groups-v1', modules={f: dict(tier='full') for f in files})))
+            (ci / 'campaign-durations.json').write_text(json.dumps(dict(
+                schema='tk2-campaign-module-durations-v1',
+                backends={b: dict.fromkeys(files, 1) for b in runner.BACKENDS})))
+            shutil.copytree(first, peer)
+            artifact = base / 'timings.json'
+            command = [sys.executable, '-B', 'tools/ci/run_campaign_tests.py', '--shard', '1',
+                       '--shards', '6', '--peer-checkout', str(peer), '--timings', str(artifact)]
+            def run():
+                return subprocess.run(command, cwd=first, capture_output=True, text=True,
+                                      env={**os.environ, 'MARCH_CORE_BACKEND': 'rust'})
+            result = run()
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            row = json.loads(artifact.read_text())
+            self.assertTrue(row['passed'])
+            self.assertTrue(all((root / 'executed').exists() for root in (first, peer)))
+            self.assertEqual([w['worker'] for w in row['workers']], [1, 2])
+            self.assertCountEqual([f for w in row['workers'] for f in w['files']], row['files'])
+            self.assertEqual(set(row['module_ms']), set(row['files']))
+            (peer / 'fail').touch()
+            self.assertNotEqual(run().returncode, 0)
+            self.assertFalse(json.loads(artifact.read_text())['passed'])
+            (peer / files[0]).unlink()
+            result = run()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('did not report timings', result.stderr)
+            self.assertFalse(artifact.exists())
 
 
 if __name__ == '__main__':

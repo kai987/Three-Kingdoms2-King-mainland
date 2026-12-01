@@ -10,6 +10,10 @@ on:
         description: Run every regression group
         type: boolean
         default: true
+      paired_campaign:
+        description: Measure two isolated workers per full campaign shard
+        type: boolean
+        default: false
   schedule:
     # Daily full regression at 03:00 Japan time; verification only.
     - cron: '0 18 * * *'
@@ -28,3 +32,4 @@ jobs:
     uses: ./.github/workflows/web-checks.yml
     with:
       force_full: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.force_full) }}
+      paired_campaign: ${{ github.event_name == 'workflow_dispatch' && inputs.force_full && inputs.paired_campaign }}
