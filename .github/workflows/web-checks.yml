@@ -91,7 +91,7 @@ jobs:
           MARCH_CORE_BACKEND: python
           PYTHONPATH: source:tests:tools/economy-balance
         run: |
-          git sparse-checkout add --no-cone '/source/' '/tests/' '/game/data/' '/game/locales/' '/game/config/' '/tools/economy-balance/' '/docs/domestic-transfer-attribution-v3072/' '/docs/node-wait-decision-v307/' '/game/assets/map-presentation.json'
+          git sparse-checkout add '/source/' '/tests/' '/game/data/' '/game/locales/' '/game/config/' '/tools/economy-balance/' '/docs/domestic-transfer-attribution-v3072/' '/docs/node-wait-decision-v307/' '/game/assets/map-presentation.json'
           python -B -m unittest -v \
             test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation \
             test_remake_save_transfer.SaveTransferTests.test_compact_header_round_trip_and_corrupt_body_are_atomic \
