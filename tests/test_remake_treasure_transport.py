@@ -224,7 +224,7 @@ class TreasureTransportTests(unittest.TestCase):
                 if allow_sea:
                     self.assertGreaterEqual(len(filtered_roads), 2)
                 self.assertTrue(filtered_roads)
-                self.assertEqual(len({id(roads) for roads in filtered_roads}), len(filtered_roads))
+                self.assertTrue(all(roads is filtered_roads[0] for roads in filtered_roads))
                 self.assertIsNot(filtered_roads[0], previous_roads)
                 previous_roads = filtered_roads[0]
                 self.assertFalse(hasattr(game, '_ai_routes'))
