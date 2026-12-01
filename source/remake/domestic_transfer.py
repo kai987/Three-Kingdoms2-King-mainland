@@ -8,7 +8,7 @@ VERSION = 3073
 
 def configure(state, version):
     if type(version) is not int or version not in (0, VERSION):
-        raise GameError('調動武將規則版本無效。')
+        raise GameError('操作参数无效。')
     if version:
         state.extension[FIELD] = version
 
