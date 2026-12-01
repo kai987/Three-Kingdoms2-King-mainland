@@ -168,13 +168,13 @@ jobs:
     needs: [scope, native-rules]
     if: needs.scope.outputs.rules == 'true' && needs.scope.outputs.reuse != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: ${{ matrix.shard <= 2 && 30 || 20 }}
+    timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}
     strategy:
       # Leave runner capacity for browser shards while the build finishes.
-      max-parallel: 8
+      max-parallel: 10
       fail-fast: false
       matrix:
-        # Start both long shards per backend before their paired half-sized jobs.
+        # Start the four long shards per backend before their two half-sized jobs.
         include:
           - {backend: rust, shard: 1}
           - {backend: python, shard: 1}

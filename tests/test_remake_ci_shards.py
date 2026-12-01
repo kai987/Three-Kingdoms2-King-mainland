@@ -54,10 +54,10 @@ class CampaignCiShardTests(unittest.TestCase):
             unmeasured = ROOT / 'tests/test_remake_new_unmeasured.py'
             future = runner.partition_files([*complete, unmeasured], durations=durations)
             self.assertEqual(sum(unmeasured in group for group in future), 1)
-        files = list(range(80))
+        files = list(range(100))
         times = dict.fromkeys(files, 1)
         self.assertEqual([len(group) for group in runner.partition_files(files, durations=times)],
-                         [20, 20, 10, 10, 10, 10])
+                         [20, 20, 20, 20, 10, 10])
 
     def test_partition_contract_rejects_changed_count_duplicates_and_empty_shards(self):
         complete = runner.discover_files()
@@ -100,10 +100,11 @@ class CampaignCiShardTests(unittest.TestCase):
             for shard in range(1, runner.SHARD_COUNT + 1)
         ]
         self.assertCountEqual(entries, expected)
+        self.assertCountEqual(entries[:10], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 6)])
         self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
-        self.assertIn('      max-parallel: 8\n', rules)
+        self.assertIn('      max-parallel: 10\n', rules)
         self.assertIn('--shards 6', rules)
-        self.assertIn('timeout-minutes: ${{ matrix.shard <= 2 && 30 || 20 }}', rules)
+        self.assertIn('timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}', rules)
 
     def test_loader_retains_standard_module_hooks_and_source_imports(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(sys, 'path', sys.path[:]):
