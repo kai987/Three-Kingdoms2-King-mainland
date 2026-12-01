@@ -1,0 +1,5 @@
+command,complete_comparable_state_equal,rng_equal,ordered_events_equal,actual_meals_equal,eligible_entries,creations
+65,True,True,True,True,0,0
+66,True,True,True,True,0,0
+67,True,True,True,True,0,0
+68,True,True,True,True,1,0

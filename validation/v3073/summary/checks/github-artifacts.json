@@ -1,0 +1,782 @@
+[
+  {
+    "id": 15460425817,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ2MDQyNTgxNw==",
+    "name": "browser-desktop-chromium-shard-2-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 23912978,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460425817",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460425817/zip",
+    "expired": false,
+    "digest": "sha256:739eb4a314139b2bc41611cbf3d09b4885526d03337ade3be9f3abe9b9fd90c8",
+    "created_at": "2026-12-01T06:36:28Z",
+    "updated_at": "2026-12-01T06:36:28Z",
+    "expires_at": "2026-12-08T06:36:26Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15460320132,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ2MDMyMDEzMg==",
+    "name": "campaign-timings-rust-2-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 988,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460320132",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460320132/zip",
+    "expired": false,
+    "digest": "sha256:f90c616eeb3bf5daddcd976e2817d235093cfad59163f1179cfb48fd164bdcc3",
+    "created_at": "2026-12-01T06:37:05Z",
+    "updated_at": "2026-12-01T06:37:05Z",
+    "expires_at": "2026-12-08T06:37:04Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15460250285,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ2MDI1MDI4NQ==",
+    "name": "browser-timing-touch-chromium-shard-1-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 1681,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460250285",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460250285/zip",
+    "expired": false,
+    "digest": "sha256:38dc5501f592bb16b1a3735791785807821b0a726ee1dce6f15563e73d319222",
+    "created_at": "2026-12-01T06:37:54Z",
+    "updated_at": "2026-12-01T06:37:54Z",
+    "expires_at": "2026-12-08T06:37:53Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15460156241,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ2MDE1NjI0MQ==",
+    "name": "browser-timing-summary-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 18290,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460156241",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460156241/zip",
+    "expired": false,
+    "digest": "sha256:b51d3261016ba867f1ed4625b4d81ea7981c16b8db3ee288cbe58b7f87f553ca",
+    "created_at": "2026-12-01T06:40:58Z",
+    "updated_at": "2026-12-01T06:40:58Z",
+    "expires_at": "2026-12-08T06:40:57Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15460115739,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ2MDExNTczOQ==",
+    "name": "browser-timing-touch-chromium-shard-2-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 1797,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460115739",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15460115739/zip",
+    "expired": false,
+    "digest": "sha256:96952b59e28fd13f7e1a0c8a546292c89304655ccaf475bb1526d00145145f41",
+    "created_at": "2026-12-01T06:39:37Z",
+    "updated_at": "2026-12-01T06:39:37Z",
+    "expires_at": "2026-12-08T06:39:36Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459990287,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTk5MDI4Nw==",
+    "name": "browser-timing-desktop-chromium-shard-3-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 1648,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459990287",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459990287/zip",
+    "expired": false,
+    "digest": "sha256:ae7785ad2b071e1c4f7156f2ee5df7a7160594a6947289023ac96281789b5008",
+    "created_at": "2026-12-01T06:32:47Z",
+    "updated_at": "2026-12-01T06:32:47Z",
+    "expires_at": "2026-12-08T06:32:46Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459726792,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTcyNjc5Mg==",
+    "name": "browser-desktop-chromium-shard-1-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 33020470,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459726792",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459726792/zip",
+    "expired": false,
+    "digest": "sha256:e68e397df0cb56f47785821d7d0d0e9e92ce7fc13a0d5f13874225a2a84cd622",
+    "created_at": "2026-12-01T06:40:42Z",
+    "updated_at": "2026-12-01T06:40:42Z",
+    "expires_at": "2026-12-08T06:40:40Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459681204,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTY4MTIwNA==",
+    "name": "campaign-timings-python-5-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 966,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459681204",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459681204/zip",
+    "expired": false,
+    "digest": "sha256:1668f18c5fb8e5a74c934862972241f2f3fa2c4d03f194b235ca91e96a7013dc",
+    "created_at": "2026-12-01T06:37:12Z",
+    "updated_at": "2026-12-01T06:37:12Z",
+    "expires_at": "2026-12-08T06:37:12Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459635504,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTYzNTUwNA==",
+    "name": "campaign-timings-python-2-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 850,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459635504",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459635504/zip",
+    "expired": false,
+    "digest": "sha256:9c92d19ec43f392afe2a566cae965d9a52a7324207479900fb9fc75ffcf0305d",
+    "created_at": "2026-12-01T06:27:49Z",
+    "updated_at": "2026-12-01T06:27:49Z",
+    "expires_at": "2026-12-08T06:27:49Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459576091,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTU3NjA5MQ==",
+    "name": "campaign-soak-execution-middle-2026-rust-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 12116,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459576091",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459576091/zip",
+    "expired": false,
+    "digest": "sha256:a1589d62468758e2488da1e4ef200e63ec6cf523769fa16c5e35d46564d0f80e",
+    "created_at": "2026-12-01T06:30:13Z",
+    "updated_at": "2026-12-01T06:30:13Z",
+    "expires_at": "2026-12-08T06:30:12Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459486357,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTQ4NjM1Nw==",
+    "name": "campaign-timings-rust-5-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 921,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459486357",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459486357/zip",
+    "expired": false,
+    "digest": "sha256:c5b0ef44be98757d12742e6579384757061a717cd92adc0a590fc8f48f64288c",
+    "created_at": "2026-12-01T06:30:45Z",
+    "updated_at": "2026-12-01T06:30:45Z",
+    "expires_at": "2026-12-08T06:30:45Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459448415,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTQ0ODQxNQ==",
+    "name": "verified-candidate-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 381,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459448415",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459448415/zip",
+    "expired": false,
+    "digest": "sha256:ad0bcfb6aeead0990276bb8f93aa940ab3b67593c61dcc9405b7fda13d6004be",
+    "created_at": "2026-12-01T06:41:24Z",
+    "updated_at": "2026-12-01T06:41:24Z",
+    "expires_at": "2026-12-08T06:41:24Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459430251,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTQzMDI1MQ==",
+    "name": "campaign-soak-execution-middle-3-rust-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 11956,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459430251",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459430251/zip",
+    "expired": false,
+    "digest": "sha256:3608313010154ecd4a50d29489d5cfe9ccc0017b47f0f292b3fc550e859ede38",
+    "created_at": "2026-12-01T06:23:38Z",
+    "updated_at": "2026-12-01T06:23:38Z",
+    "expires_at": "2026-12-08T06:23:37Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459367132,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTM2NzEzMg==",
+    "name": "browser-desktop-chromium-shard-3-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 34138957,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459367132",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459367132/zip",
+    "expired": false,
+    "digest": "sha256:8e6fa628fc288b21bcef5d0f02292fc62d740668a01d5589ccb4f4f905e3fe52",
+    "created_at": "2026-12-01T06:32:49Z",
+    "updated_at": "2026-12-01T06:32:49Z",
+    "expires_at": "2026-12-08T06:32:47Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459282981,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTI4Mjk4MQ==",
+    "name": "campaign-timings-rust-3-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 983,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459282981",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459282981/zip",
+    "expired": false,
+    "digest": "sha256:9c19ce326b0e5a174c70e61cb90c32a7134be4b79683cd0491d2d7afc89c77d9",
+    "created_at": "2026-12-01T06:35:54Z",
+    "updated_at": "2026-12-01T06:35:54Z",
+    "expires_at": "2026-12-08T06:35:54Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459186340,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTE4NjM0MA==",
+    "name": "campaign-soak-execution-middle-2026-python-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 12123,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459186340",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459186340/zip",
+    "expired": false,
+    "digest": "sha256:b6e8a45b5fb048d291d1a76a4db124a27dc9f2035168ad0ed11e8bc828bbf134",
+    "created_at": "2026-12-01T06:27:02Z",
+    "updated_at": "2026-12-01T06:27:02Z",
+    "expires_at": "2026-12-08T06:27:02Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459146584,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTE0NjU4NA==",
+    "name": "campaign-timings-python-4-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 983,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459146584",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459146584/zip",
+    "expired": false,
+    "digest": "sha256:103ad2d22d27e51836a3466ac46a434e43421b54a17eaf97ce165431607f061c",
+    "created_at": "2026-12-01T06:27:30Z",
+    "updated_at": "2026-12-01T06:27:30Z",
+    "expires_at": "2026-12-08T06:27:30Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459119142,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTExOTE0Mg==",
+    "name": "browser-timing-desktop-chromium-shard-2-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 1743,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459119142",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459119142/zip",
+    "expired": false,
+    "digest": "sha256:b1da33049c3392ee62fa864463c23b2d46f72fd5b37f436863e3ed1b9e56872a",
+    "created_at": "2026-12-01T06:36:26Z",
+    "updated_at": "2026-12-01T06:36:26Z",
+    "expires_at": "2026-12-08T06:36:25Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459111145,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTExMTE0NQ==",
+    "name": "candidate-web-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 633254199,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459111145",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459111145/zip",
+    "expired": false,
+    "digest": "sha256:a5a8dd91fc02ddf2374103f61ef3c641b0783e8f4a1ceef0fa930d4214b3150f",
+    "created_at": "2026-12-01T06:20:01Z",
+    "updated_at": "2026-12-01T06:20:01Z",
+    "expires_at": "2026-12-08T06:19:39Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459057865,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTA1Nzg2NQ==",
+    "name": "campaign-soak-execution-late-2026-both-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 7736,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459057865",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459057865/zip",
+    "expired": false,
+    "digest": "sha256:d765f01c5369eaaf38e9673992e31b715f41a3d62576c7536a4c1aefa5989dea",
+    "created_at": "2026-12-01T06:28:42Z",
+    "updated_at": "2026-12-01T06:28:42Z",
+    "expires_at": "2026-12-08T06:28:41Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15459003083,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTAwMzA4Mw==",
+    "name": "campaign-timings-rust-6-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 991,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459003083",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459003083/zip",
+    "expired": false,
+    "digest": "sha256:db3eed5866f986bd9daebdefa3f95c17840dff410fbb0e7b3105edf0f73cadc1",
+    "created_at": "2026-12-01T06:29:05Z",
+    "updated_at": "2026-12-01T06:29:05Z",
+    "expires_at": "2026-12-08T06:29:04Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458977262,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODk3NzI2Mg==",
+    "name": "campaign-soak-execution-early-3-both-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 15382,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458977262",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458977262/zip",
+    "expired": false,
+    "digest": "sha256:6e4fa588c3fa87b4ebbc43a382e3bc706807b7737437adc95fef90372e0a9c96",
+    "created_at": "2026-12-01T06:23:45Z",
+    "updated_at": "2026-12-01T06:23:45Z",
+    "expires_at": "2026-12-08T06:23:45Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458968991,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODk2ODk5MQ==",
+    "name": "browser-touch-chromium-shard-2-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 42571164,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458968991",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458968991/zip",
+    "expired": false,
+    "digest": "sha256:67622bde9b6cbc85aaac2fdca5e0cb1a6608d170d71ef64e8b23411274038f4e",
+    "created_at": "2026-12-01T06:39:39Z",
+    "updated_at": "2026-12-01T06:39:39Z",
+    "expires_at": "2026-12-08T06:39:37Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458949434,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODk0OTQzNA==",
+    "name": "browser-timing-desktop-chromium-shard-1-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 1839,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458949434",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458949434/zip",
+    "expired": false,
+    "digest": "sha256:e29e1f84fad568d459b78505f8dafd54f18715bc1de7df240eb772daadcfa08c",
+    "created_at": "2026-12-01T06:40:39Z",
+    "updated_at": "2026-12-01T06:40:39Z",
+    "expires_at": "2026-12-08T06:40:39Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458934094,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODkzNDA5NA==",
+    "name": "browser-touch-chromium-shard-1-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 38315850,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458934094",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458934094/zip",
+    "expired": false,
+    "digest": "sha256:0dc4aadd5f4df6c86a4253398df0aec8fa0d752ee38e5db93716dfbf2380e280",
+    "created_at": "2026-12-01T06:37:56Z",
+    "updated_at": "2026-12-01T06:37:56Z",
+    "expires_at": "2026-12-08T06:37:54Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458837757,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODgzNzc1Nw==",
+    "name": "campaign-soak-execution-late-3-both-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 7697,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458837757",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458837757/zip",
+    "expired": false,
+    "digest": "sha256:e3a53037091d286c17f843be16507af6422fc2fc528646bea63a64fcbaef0851",
+    "created_at": "2026-12-01T06:27:22Z",
+    "updated_at": "2026-12-01T06:27:22Z",
+    "expires_at": "2026-12-08T06:27:22Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458802292,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODgwMjI5Mg==",
+    "name": "campaign-timings-python-1-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 723,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458802292",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458802292/zip",
+    "expired": false,
+    "digest": "sha256:a9f880ca7a4965ef9c101350f42406b839b4735226bce5ea60dca340e5b8226f",
+    "created_at": "2026-12-01T06:23:39Z",
+    "updated_at": "2026-12-01T06:23:39Z",
+    "expires_at": "2026-12-08T06:23:38Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458749275,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODc0OTI3NQ==",
+    "name": "campaign-soak-parity-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 63588,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458749275",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458749275/zip",
+    "expired": false,
+    "digest": "sha256:2d0b792323e138798c2537074f011a645f09ba41326e0efa2bb6efd1ae3448fe",
+    "created_at": "2026-12-01T06:30:54Z",
+    "updated_at": "2026-12-01T06:30:54Z",
+    "expires_at": "2026-12-08T06:30:53Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458603768,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODYwMzc2OA==",
+    "name": "browser-touch-chromium-shard-3-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 50922809,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458603768",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458603768/zip",
+    "expired": false,
+    "digest": "sha256:81d659b1079593cd3145124439728701ed80c183ab08d4c033e886bb93dc386b",
+    "created_at": "2026-12-01T06:31:35Z",
+    "updated_at": "2026-12-01T06:31:35Z",
+    "expires_at": "2026-12-08T06:31:33Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458587213,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODU4NzIxMw==",
+    "name": "test-plan-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 475,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458587213",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458587213/zip",
+    "expired": false,
+    "digest": "sha256:eaf69a617be3a2b4c7f7bcb3b8cc6b4dd0d0250dba6e0b88bc3e41d680ac6c2a",
+    "created_at": "2026-12-01T06:17:15Z",
+    "updated_at": "2026-12-01T06:17:15Z",
+    "expires_at": "2026-12-08T06:17:14Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458583916,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODU4MzkxNg==",
+    "name": "browser-timing-touch-chromium-shard-3-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 1739,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458583916",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458583916/zip",
+    "expired": false,
+    "digest": "sha256:a0817030f60b4f2d7828a53e559892de39dac4d7cd135b0902225e9b5f0f4088",
+    "created_at": "2026-12-01T06:31:33Z",
+    "updated_at": "2026-12-01T06:31:33Z",
+    "expires_at": "2026-12-08T06:31:32Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458489496,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODQ4OTQ5Ng==",
+    "name": "campaign-timings-python-3-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 971,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458489496",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458489496/zip",
+    "expired": false,
+    "digest": "sha256:a2200d49ae40b2c987f5d747a13a6fba3c7b9845ff490792ae92ce5933787fa1",
+    "created_at": "2026-12-01T06:34:51Z",
+    "updated_at": "2026-12-01T06:34:51Z",
+    "expires_at": "2026-12-08T06:34:50Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458299204,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODI5OTIwNA==",
+    "name": "campaign-soak-execution-middle-3-python-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 11963,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458299204",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458299204/zip",
+    "expired": false,
+    "digest": "sha256:505dfd19fe08d1452efac876e0d42a51ad98409c379185f6f2d9532201729f23",
+    "created_at": "2026-12-01T06:24:22Z",
+    "updated_at": "2026-12-01T06:24:22Z",
+    "expires_at": "2026-12-08T06:24:21Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458219622,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODIxOTYyMg==",
+    "name": "campaign-timings-rust-1-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 562,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458219622",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458219622/zip",
+    "expired": false,
+    "digest": "sha256:eb98927f38dbad90be34f7185a1da2eb4e5b050f9e71c4c9245a851e84d58cc2",
+    "created_at": "2026-12-01T06:22:15Z",
+    "updated_at": "2026-12-01T06:22:15Z",
+    "expires_at": "2026-12-08T06:22:14Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15458099997,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1ODA5OTk5Nw==",
+    "name": "campaign-timings-python-6-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 943,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458099997",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15458099997/zip",
+    "expired": false,
+    "digest": "sha256:35d5d39aee9bbbe4c70aacf6cd4ccfa5d8839acd5acb34dc519c93b184e6f436",
+    "created_at": "2026-12-01T06:34:16Z",
+    "updated_at": "2026-12-01T06:34:16Z",
+    "expires_at": "2026-12-08T06:34:15Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15457963436,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1Nzk2MzQzNg==",
+    "name": "campaign-soak-execution-early-2026-both-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 13812,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457963436",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457963436/zip",
+    "expired": false,
+    "digest": "sha256:03d08875cb3d577bba537bd4a201bae3f98cb678faa6e172114609e8a315e362",
+    "created_at": "2026-12-01T06:22:59Z",
+    "updated_at": "2026-12-01T06:22:59Z",
+    "expires_at": "2026-12-08T06:22:58Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15457889912,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1Nzg4OTkxMg==",
+    "name": "campaign-timings-rust-4-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 926,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457889912",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457889912/zip",
+    "expired": false,
+    "digest": "sha256:cd2fa14d28253d1a45a7c8c86b06ee40bc211303155b290520affc585aa6f104",
+    "created_at": "2026-12-01T06:30:25Z",
+    "updated_at": "2026-12-01T06:30:25Z",
+    "expires_at": "2026-12-08T06:30:24Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15457864586,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1Nzg2NDU4Ng==",
+    "name": "resupply-5378f051fad471aff178c4cbf1f559673af2f095-attempt-1",
+    "size_in_bytes": 1915929,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457864586",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457864586/zip",
+    "expired": false,
+    "digest": "sha256:8df36e907ca49bdf87981e2b1fd22e68d13d81f76963053351762abf1b83943e",
+    "created_at": "2026-12-01T06:18:58Z",
+    "updated_at": "2026-12-01T06:18:58Z",
+    "expires_at": "2026-12-08T06:18:57Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  },
+  {
+    "id": 15457673387,
+    "node_id": "MDg6QXJ0aWZhY3QxNTQ1NzY3MzM4Nw==",
+    "name": "native-reference-5378f051fad471aff178c4cbf1f559673af2f095",
+    "size_in_bytes": 803171,
+    "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457673387",
+    "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457673387/zip",
+    "expired": false,
+    "digest": "sha256:806041ccc61541cead3e61a2ac6c1b7363d2bc757cbbc5d76ed9a62932492317",
+    "created_at": "2026-12-01T06:18:44Z",
+    "updated_at": "2026-12-01T06:18:44Z",
+    "expires_at": "2026-12-04T06:18:44Z",
+    "workflow_run": {
+      "id": 46589113753,
+      "repository_id": 1427458451,
+      "head_repository_id": 1427458451,
+      "head_branch": "codex/domestic-transfer-eligibility-v3073",
+      "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+    }
+  }
+]

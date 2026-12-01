@@ -1,0 +1,36 @@
+{
+  "source_commit": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+  "archive": "17aab9b1d5925323c07f0bcaa092c5e9fe9c2949",
+  "files": {
+    "ordered-equivalence.json": {
+      "frozen_path": "checks/ordered-equivalence.json",
+      "bytes": 17205,
+      "sha256": "6ff7a1d3608526cb1f9f9a873edd0c3226ac763f3b4e262eaafc5cde0b41f05c",
+      "equal": true
+    },
+    "domestic-branches.json": {
+      "frozen_path": "data/domestic-branches.json",
+      "bytes": 55185,
+      "sha256": "e7404642860f7edb47a20d8568374d869220d1730a73d055ec357c5be5fc9219",
+      "equal": true
+    },
+    "domestic-branches.csv": {
+      "frozen_path": "data/domestic-branches.csv",
+      "bytes": 235,
+      "sha256": "9146378aa88b23e056625fcca71e4fe199214562d96ad9befbc086a263c70329",
+      "equal": true
+    },
+    "purchase-and-dispatch.json": {
+      "frozen_path": "data/purchase-and-dispatch.json",
+      "bytes": 29110,
+      "sha256": "83389633322f143ef25036af340dc8d2bb8956c1814be0dd72d3edeffe84f676",
+      "equal": true
+    },
+    "procurement-candidates.json": {
+      "frozen_path": "data/procurement-candidates.json",
+      "bytes": 435817,
+      "sha256": "c7504a807f7ad1233a5dc918196c0aeffe3b1ebcedfcd8ead1839831032956fe",
+      "equal": true
+    }
+  }
+}

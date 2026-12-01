@@ -1,0 +1,130 @@
+{"at": 1796104623413718000, "kind": "runner", "label": "python-off4", "operation": "new", "pid": 40791}
+{"at": 1796104623649433000, "kind": "service", "label": "python-off4", "pid": 40791, "service": "dispatch_transport"}
+{"at": 1796104623775909000, "kind": "service", "label": "python-off4", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104623800587000, "kind": "runner", "label": "python-on4", "operation": "new", "pid": 40791}
+{"at": 1796104624022689000, "kind": "service", "label": "python-on4", "pid": 40791, "service": "dispatch_transport"}
+{"at": 1796104624143314000, "kind": "service", "label": "python-on4", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104624266020000, "kind": "service", "label": "python-on4", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104624283055000, "kind": "runner", "label": "python-on4", "operation": "restore", "pid": 40791, "version": 2}
+{"at": 1796104624299081000, "kind": "runner", "label": "python-on4", "operation": "restore", "pid": 40791, "version": 2}
+{"at": 1796104624423678000, "kind": "service", "label": "python-on4-floor-gold", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104624541853000, "kind": "service", "label": "python-on4-floor-grain", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104624664264000, "kind": "service", "label": "python-on4-floor-reserves", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104624787426000, "kind": "service", "label": "python-on4-equal-floors-then-rations", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104624909473000, "kind": "service", "label": "python-on4-books", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104625028773000, "kind": "service", "label": "python-on4-hostile-target", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104625149723000, "kind": "service", "label": "python-on4-fulfilled-demand", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104625273809000, "kind": "service", "label": "python-on4-full-target", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104625394452000, "kind": "service", "label": "python-on4-no-eligible", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104625515340000, "kind": "service", "label": "python-on4-no-route", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104625636141000, "kind": "service", "label": "python-on4-risk", "pid": 40791, "service": "auto_dispatch_city"}
+{"at": 1796104686914409000, "kind": "fixture_failure", "label": "python-on4", "pid": 42070, "reason": "The synthetic risk quote also affected the safe route selection"}
+{"at": 1796104686923320000, "kind": "runner", "label": "python-on4-retry1", "operation": "new", "pid": 42070}
+{"at": 1796104687141408000, "kind": "service", "label": "python-on4-retry1", "pid": 42070, "service": "dispatch_transport"}
+{"at": 1796104687264978000, "kind": "service", "label": "python-on4-retry1", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104687389037000, "kind": "service", "label": "python-on4-retry1", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104687405032000, "kind": "runner", "label": "python-on4-retry1", "operation": "restore", "pid": 42070, "version": 2}
+{"at": 1796104687420728000, "kind": "runner", "label": "python-on4-retry1", "operation": "restore", "pid": 42070, "version": 2}
+{"at": 1796104687539234000, "kind": "service", "label": "python-on4-retry1-floor-gold", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104687657160000, "kind": "service", "label": "python-on4-retry1-floor-grain", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104687780040000, "kind": "service", "label": "python-on4-retry1-floor-reserves", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104687902184000, "kind": "service", "label": "python-on4-retry1-equal-floors-then-rations", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688024780000, "kind": "service", "label": "python-on4-retry1-books", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688144283000, "kind": "service", "label": "python-on4-retry1-hostile-target", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688262461000, "kind": "service", "label": "python-on4-retry1-fulfilled-demand", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688385181000, "kind": "service", "label": "python-on4-retry1-full-target", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688504193000, "kind": "service", "label": "python-on4-retry1-no-eligible", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688626058000, "kind": "service", "label": "python-on4-retry1-no-route", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688750485000, "kind": "service", "label": "python-on4-retry1-risk", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688873861000, "kind": "service", "label": "python-on4-retry1-non-grain", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104688992533000, "kind": "service", "label": "python-on4-retry1-coordination", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104689005346000, "kind": "service", "label": "python-on4-retry1", "pid": 42070, "service": "dispatch_303"}
+{"at": 1796104689123545000, "kind": "service", "label": "python-on4-retry1-capacity", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104689136339000, "kind": "rejected_input", "label": "python-on4-retry1", "pid": 42070, "variant": "True"}
+{"at": 1796104689152507000, "kind": "rejected_input", "label": "python-on4-retry1", "pid": 42070, "variant": "False"}
+{"at": 1796104689168704000, "kind": "rejected_input", "label": "python-on4-retry1", "pid": 42070, "variant": "None"}
+{"at": 1796104689185477000, "kind": "rejected_input", "label": "python-on4-retry1", "pid": 42070, "variant": "'3073'"}
+{"at": 1796104689202471000, "kind": "rejected_input", "label": "python-on4-retry1", "pid": 42070, "variant": "-1"}
+{"at": 1796104689219328000, "kind": "rejected_input", "label": "python-on4-retry1", "pid": 42070, "variant": "3072"}
+{"at": 1796104689236616000, "kind": "rejected_input", "label": "python-on4-retry1", "pid": 42070, "variant": "3073.0"}
+{"action": "end_turn", "at": 1796104689254286000, "kind": "entered", "label": "python-on4-retry1", "pid": 42070, "turn": 1}
+{"action": "end_turn", "at": 1796104689269260000, "kind": "committed", "label": "python-on4-retry1", "pid": 42070, "turn": 1}
+{"action": "ai", "at": 1796104689278950000, "kind": "entered", "label": "python-on4-retry1", "pid": 42070, "turn": 1}
+{"action": "ai", "at": 1796104689296738000, "kind": "committed", "label": "python-on4-retry1", "pid": 42070, "turn": 2}
+{"action": "arrivals", "at": 1796104689306741000, "kind": "entered", "label": "python-on4-retry1", "pid": 42070, "turn": 2}
+{"action": "arrivals", "at": 1796104689320538000, "kind": "committed", "label": "python-on4-retry1", "pid": 42070, "turn": 2}
+{"at": 1796104689341450000, "kind": "runner", "label": "python-off3", "operation": "new", "pid": 42070}
+{"at": 1796104689550967000, "kind": "service", "label": "python-off3", "pid": 42070, "service": "dispatch_transport"}
+{"at": 1796104689673896000, "kind": "service", "label": "python-off3", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104689701028000, "kind": "runner", "label": "python-on3", "operation": "new", "pid": 42070}
+{"at": 1796104689913639000, "kind": "service", "label": "python-on3", "pid": 42070, "service": "dispatch_transport"}
+{"at": 1796104690039076000, "kind": "service", "label": "python-on3", "pid": 42070, "service": "auto_dispatch_city"}
+{"at": 1796104718251773000, "kind": "runner", "label": "rust-off4", "operation": "new", "pid": 42601}
+{"at": 1796104718475412000, "kind": "service", "label": "rust-off4", "pid": 42601, "service": "dispatch_transport"}
+{"at": 1796104718595378000, "kind": "service", "label": "rust-off4", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104718618603000, "kind": "runner", "label": "rust-on4", "operation": "new", "pid": 42601}
+{"at": 1796104718831390000, "kind": "service", "label": "rust-on4", "pid": 42601, "service": "dispatch_transport"}
+{"at": 1796104718948388000, "kind": "service", "label": "rust-on4", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719067617000, "kind": "service", "label": "rust-on4", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719085027000, "kind": "runner", "label": "rust-on4", "operation": "restore", "pid": 42601, "version": 3}
+{"at": 1796104719101742000, "kind": "runner", "label": "rust-on4", "operation": "restore", "pid": 42601, "version": 3}
+{"at": 1796104719219090000, "kind": "service", "label": "rust-on4-floor-gold", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719337264000, "kind": "service", "label": "rust-on4-floor-grain", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719451796000, "kind": "service", "label": "rust-on4-floor-reserves", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719569185000, "kind": "service", "label": "rust-on4-equal-floors-then-rations", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719685761000, "kind": "service", "label": "rust-on4-books", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719801083000, "kind": "service", "label": "rust-on4-hostile-target", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104719915235000, "kind": "service", "label": "rust-on4-fulfilled-demand", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720028693000, "kind": "service", "label": "rust-on4-full-target", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720145702000, "kind": "service", "label": "rust-on4-no-eligible", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720262245000, "kind": "service", "label": "rust-on4-no-route", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720381719000, "kind": "service", "label": "rust-on4-risk", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720497861000, "kind": "service", "label": "rust-on4-non-grain", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720612955000, "kind": "service", "label": "rust-on4-coordination", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720624901000, "kind": "service", "label": "rust-on4", "pid": 42601, "service": "dispatch_303"}
+{"at": 1796104720739290000, "kind": "service", "label": "rust-on4-capacity", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104720752354000, "kind": "rejected_input", "label": "rust-on4", "pid": 42601, "variant": "True"}
+{"at": 1796104720770315000, "kind": "rejected_input", "label": "rust-on4", "pid": 42601, "variant": "False"}
+{"at": 1796104720787884000, "kind": "rejected_input", "label": "rust-on4", "pid": 42601, "variant": "None"}
+{"at": 1796104720806409000, "kind": "rejected_input", "label": "rust-on4", "pid": 42601, "variant": "'3073'"}
+{"at": 1796104720824594000, "kind": "rejected_input", "label": "rust-on4", "pid": 42601, "variant": "-1"}
+{"at": 1796104720841951000, "kind": "rejected_input", "label": "rust-on4", "pid": 42601, "variant": "3072"}
+{"at": 1796104720859383000, "kind": "rejected_input", "label": "rust-on4", "pid": 42601, "variant": "3073.0"}
+{"action": "end_turn", "at": 1796104720877226000, "kind": "entered", "label": "rust-on4", "pid": 42601, "turn": 1}
+{"action": "end_turn", "at": 1796104720893319000, "kind": "committed", "label": "rust-on4", "pid": 42601, "turn": 1}
+{"action": "ai", "at": 1796104720904523000, "kind": "entered", "label": "rust-on4", "pid": 42601, "turn": 1}
+{"action": "ai", "at": 1796104720924451000, "kind": "committed", "label": "rust-on4", "pid": 42601, "turn": 2}
+{"action": "arrivals", "at": 1796104720934386000, "kind": "entered", "label": "rust-on4", "pid": 42601, "turn": 2}
+{"action": "arrivals", "at": 1796104720950635000, "kind": "committed", "label": "rust-on4", "pid": 42601, "turn": 2}
+{"at": 1796104720972482000, "kind": "runner", "label": "rust-off3", "operation": "new", "pid": 42601}
+{"at": 1796104721171933000, "kind": "service", "label": "rust-off3", "pid": 42601, "service": "dispatch_transport"}
+{"at": 1796104721289243000, "kind": "service", "label": "rust-off3", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104721312335000, "kind": "runner", "label": "rust-on3", "operation": "new", "pid": 42601}
+{"at": 1796104721525649000, "kind": "service", "label": "rust-on3", "pid": 42601, "service": "dispatch_transport"}
+{"at": 1796104721642883000, "kind": "service", "label": "rust-on3", "pid": 42601, "service": "auto_dispatch_city"}
+{"at": 1796104935566842000, "kind": "runner", "label": "transaction-quiet", "operation": "new", "pid": 44620}
+{"at": 1796104935778822000, "kind": "service", "label": "transaction-quiet", "pid": 44620, "service": "dispatch_transport"}
+{"action": "end_turn", "at": 1796104935902387000, "kind": "entered", "label": "transaction-quiet", "pid": 44620, "turn": 1}
+{"action": "end_turn", "at": 1796104935931116000, "kind": "committed", "label": "transaction-quiet", "pid": 44620, "turn": 1}
+{"at": 1796104935948689000, "kind": "stale_rejected", "label": "transaction-quiet", "pid": 44620, "status": 409}
+{"action": "ai", "at": 1796104935967677000, "kind": "entered", "label": "transaction-quiet", "pid": 44620, "turn": 1}
+{"action": "ai", "at": 1796104936012105000, "kind": "committed", "label": "transaction-quiet", "pid": 44620, "turn": 2}
+{"at": 1796104936035713000, "kind": "runner", "label": "transaction-traced", "operation": "new", "pid": 44620}
+{"at": 1796104936248984000, "kind": "service", "label": "transaction-traced", "pid": 44620, "service": "dispatch_transport"}
+{"action": "end_turn", "at": 1796104936374806000, "kind": "entered", "label": "transaction-traced", "pid": 44620, "turn": 1}
+{"action": "end_turn", "at": 1796104936456774000, "kind": "committed", "label": "transaction-traced", "pid": 44620, "turn": 1}
+{"at": 1796104936475915000, "kind": "stale_rejected", "label": "transaction-traced", "pid": 44620, "status": 409}
+{"action": "ai", "at": 1796104936494530000, "kind": "entered", "label": "transaction-traced", "pid": 44620, "turn": 1}
+{"action": "ai", "at": 1796104936566524000, "kind": "committed", "label": "transaction-traced", "pid": 44620, "turn": 2}
+{"at": 1796104936594173000, "kind": "runner", "label": "transaction-rollback", "operation": "new", "pid": 44620}
+{"at": 1796104936805929000, "kind": "service", "label": "transaction-rollback", "pid": 44620, "service": "dispatch_transport"}
+{"action": "end_turn", "at": 1796104936930648000, "kind": "entered", "label": "transaction-rollback", "pid": 44620, "turn": 1}
+{"at": 1796104936960002000, "kind": "failed", "label": "transaction-rollback", "message": "controlled V3073 fault after paid transfer", "pid": 44620, "position": "paid transfer"}
+{"at": 1796104936971610000, "kind": "rolled_back", "label": "transaction-rollback", "pid": 44620, "sequence": 1}
+{"at": 1796104937001031000, "kind": "runner", "label": "v3072-legacy-services", "pid": 44620}
+{"at": 1796104937200682000, "kind": "service_calls", "label": "v3072-legacy-services", "pid": 44620}
+{"at": 1796104937212264000, "kind": "service_calls", "label": "v3072-legacy-services", "pid": 44620}
+{"at": 1796104937224307000, "kind": "service_calls", "label": "v3072-legacy-services", "pid": 44620}
+{"at": 1796104937240536000, "kind": "service_calls", "label": "v3072-legacy-services", "pid": 44620}
+{"at": 1796104937252047000, "kind": "service_calls", "label": "v3072-legacy-services", "pid": 44620}
+{"at": 1796104937263093000, "kind": "expected_service_errors", "label": "v3072-legacy-services", "pid": 44620}

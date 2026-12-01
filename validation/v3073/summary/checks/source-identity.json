@@ -1,0 +1,40 @@
+{
+  "contract_commit": "bb8945624ab591313ace2bf9377d0d3e3a3341d8",
+  "development_base": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+  "producer": "fb8c1840d97cbc71e75a08639b5d7019d3e1200d",
+  "final": "5378f051fad471aff178c4cbf1f559673af2f095",
+  "production": {
+    "source": "f3cf3cc89e9580677a68ec958e94920f0392da59",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511"
+  },
+  "environment": {
+    "commit": "fb8c1840d97cbc71e75a08639b5d7019d3e1200d",
+    "source": "a7ce8eb791d808134485fd407edba60ce523a4e9",
+    "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "producer_to_final": [
+    "source/remake/domestic_transfer.py",
+    "tools/economy-balance/test_v3072_attribution.py"
+  ],
+  "references": {
+    "original_archive": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+    "previous_archive": "17aab9b1d5925323c07f0bcaa092c5e9fe9c2949",
+    "legacy_capture": "aa923a0079f868a727b3d679e2ba5380ab63d753",
+    "source_inputs": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc"
+  },
+  "ci_run": 46589113753,
+  "first_ci_run": 46587823231,
+  "second_ci_run": 46588069641,
+  "producer_source": "a7ce8eb791d808134485fd407edba60ce523a4e9",
+  "transition": {
+    "production_change": "invalid input translation only",
+    "historical_runner_or_legal_rule_changed": false,
+    "scope": "The replay loads valid absence and 3073, and never rejects a new-game rule value."
+  }
+}

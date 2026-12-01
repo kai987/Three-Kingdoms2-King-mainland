@@ -1,0 +1,42 @@
+{
+  "case": "N3",
+  "arm": "D0",
+  "turn": 65,
+  "revision": 1,
+  "seed": 3,
+  "world": "0500ceb4bc7dd75dd518044e907c793fa4b7ff2162d04b23c5a35402c6246cec",
+  "comparable_state": "0500ceb4bc7dd75dd518044e907c793fa4b7ff2162d04b23c5a35402c6246cec",
+  "rule_diff": {},
+  "original_checksum": "dfa0584087ab42eea9a565f4a8f5ae830dff2ffd7d25fbce0b63f296f05b9a9d",
+  "loaded_checksum": "dfa0584087ab42eea9a565f4a8f5ae830dff2ffd7d25fbce0b63f296f05b9a9d",
+  "expanded_rule_values": {
+    "ai_logistics_strategy_version": 211,
+    "army_ration_budget_rules_version": 306,
+    "economy_rules_version": 2,
+    "logistics_rules_version": 2,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307,
+    "regional_market_rules_version": 301,
+    "route_safety_mode": "full",
+    "route_safety_rules_version": 3053,
+    "strategic_granary_rules_version": 302,
+    "transport_emergency_rules_version": 222,
+    "weather_forecast_version": 231,
+    "weather_rules_version": 23
+  },
+  "absent_capacity_and_coordination": true,
+  "container": {
+    "from_version": 3,
+    "to_version": 3
+  },
+  "files": {
+    "original.save.json.gz": {
+      "bytes": 167501,
+      "sha256": "2420558a551135f173f772529a03c018b2141bf24a96c8b2b4515227d1288f7f"
+    },
+    "loaded.save.json.gz": {
+      "bytes": 167501,
+      "sha256": "2420558a551135f173f772529a03c018b2141bf24a96c8b2b4515227d1288f7f"
+    }
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "test_v3073_evidence.DomesticTransferEligibilityEvidenceTests.test_off_legacy_binding_is_fixed_and_sha_mismatch_rejected",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3073_evidence.DomesticTransferEligibilityEvidenceTests.test_ordered_actual_and_missing_global_coverage_fail_closed",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3073_evidence.DomesticTransferEligibilityEvidenceTests.test_queue_snapshot_preserves_actual_mutable_inputs",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3073_evidence.DomesticTransferEligibilityEvidenceTests.test_transparent_actual_paid_turn_and_rejected_turn",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3072_attribution.DomesticTransferEvidenceTests.test_live_commands_preserve_world_save_rng_order_and_call_counts_after_rollback",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3072_attribution.DomesticTransferEvidenceTests.test_real_services_scope_parent_short_circuit_and_exception",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3072_attribution.DomesticTransferEvidenceTests.test_replayed_mirror_must_exist_and_match_arm_command_order_state_and_rng",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3072_attribution.DomesticTransferEvidenceTests.test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3071_attribution.AttributionEvidenceTests.test_completion_and_same_case_effect_gate",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3071_attribution.AttributionEvidenceTests.test_controlled_wait_paid_meal_exact_custody_and_motion",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3071_attribution.AttributionEvidenceTests.test_fractional_credit_and_inherited_rights",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3071_attribution.AttributionEvidenceTests.test_historical_wait_requires_scope_selected_journey_and_unique_ordered_debit",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3071_attribution.AttributionEvidenceTests.test_live_trace_transparency_and_transaction_failure",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3071_attribution.AttributionEvidenceTests.test_n2_frozen_rollup_and_ambiguous_identity",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3071_attribution.AttributionEvidenceTests.test_weather_is_a_component_of_the_actual_posting",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3054_journeys.JourneyEvidenceTests.test_actual_multi_withdrawals_and_city_defender_with_no_own_entrance",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3054_journeys.JourneyEvidenceTests.test_cycle_is_detected_and_signature_ambiguity_has_no_fallback",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3054_journeys.JourneyEvidenceTests.test_duplicates_and_invalid_explicit_reference_fail",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3054_journeys.JourneyEvidenceTests.test_genuine_inheritance_chain_policy_preserves_explicit_journey_order",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3054_journeys.JourneyEvidenceTests.test_missing_real_predecessor_and_missing_settlement_have_distinct_reasons",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3054_journeys.JourneyEvidenceTests.test_real_delayed_battle_settlement_and_no_field_shortage",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3054_journeys.JourneyEvidenceTests.test_wrong_scope_commit_tick_and_conflicting_actor_fail",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3055_evidence.DecisionEvidenceTests.test_actual_refill_with_protection_off_and_later_nonzero_city_meal",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3055_evidence.DecisionEvidenceTests.test_capture_snapshot_survives_same_command_resource_changes",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3055_evidence.DecisionEvidenceTests.test_observer_request_is_not_an_ai_plan_or_road_offer",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3055_evidence.DecisionEvidenceTests.test_original_record_receipts_detect_serialization_or_order_mismatch",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3055_evidence.DecisionEvidenceTests.test_real_failed_transaction_rolls_back_buffer_and_call_counts",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3055_evidence.DecisionEvidenceTests.test_road_target_can_hit_same_condition_twice",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3056_observation.ObservationEvidenceTests.test_existing_episode_mutation_can_only_recover_from_clean_prefix",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3056_observation.ObservationEvidenceTests.test_new_request_rejection_invalidates_complete_composition",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3056_observation.ObservationEvidenceTests.test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3056_observation.ObservationEvidenceTests.test_real_hook_lifetime_on_success_and_failure",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3056_quotes.QuoteEvidenceTests.test_both_observed_arms_reconcile_route_and_food",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3056_quotes.QuoteEvidenceTests.test_incomplete_attempt_cannot_be_used_as_success",
+    "status": "passed"
+  },
+  {
+    "id": "test_v3056_quotes.QuoteEvidenceTests.test_missing_core_inputs_and_wrong_parent_direction_offset_fee_fail",
+    "status": "passed"
+  }
+]

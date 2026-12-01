@@ -1,0 +1,65 @@
+{
+  "schema": "tk2-v3073-eligibility-acceptance-v1",
+  "engineering": "passed",
+  "statuses": {
+    "default_off_and_save_compatibility": "passed",
+    "controlled_creation_and_receipt": "passed",
+    "resource_floors_and_shared_retention": "passed",
+    "same_turn_revision_rollback_observer": "passed",
+    "legacy_binding_and_offline_recomputation": "passed",
+    "D0_strict_equivalence": "passed",
+    "T_bounded_trial": "completed",
+    "final_exact_ci": "passed"
+  },
+  "history": {
+    "entered": 8,
+    "committed": 8,
+    "sealed": 8,
+    "failed": 0,
+    "rolled_back": 0,
+    "retried": 0,
+    "first_entry": {
+      "command": 68,
+      "owner": "liu_zhang",
+      "city": "bajun",
+      "outcome": "no_slots"
+    },
+    "first_creation": "none_observed",
+    "first_business_difference": "none_observed",
+    "original_task": "not_created",
+    "original_task_reception": "not_observed",
+    "ends_after": 68
+  },
+  "controlled": {
+    "runners": 19,
+    "calendar_entered": 11,
+    "committed": 10,
+    "rolled_back": 1,
+    "fixture_test_failures": 1
+  },
+  "old_effect": {
+    "D/P": "rejected",
+    "D/B": "rejected",
+    "earlier_economy_rng_causation": "partial"
+  },
+  "natural": "not_run",
+  "performance": "not_run",
+  "complete_economic_admission": "not_evaluated",
+  "default_3073": false,
+  "publication": "not_run",
+  "deployment": "not_run",
+  "pull_request": "not_created",
+  "producer": "fb8c1840d97cbc71e75a08639b5d7019d3e1200d",
+  "final": "5378f051fad471aff178c4cbf1f559673af2f095",
+  "ci": {
+    "run": 46589113753,
+    "attempt": 1,
+    "completed_jobs": {
+      "success": 33,
+      "skipped": 2
+    },
+    "failed": 0,
+    "cancelled": 0,
+    "missing": 0
+  }
+}

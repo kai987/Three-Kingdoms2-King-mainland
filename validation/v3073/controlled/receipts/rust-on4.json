@@ -1,0 +1,3769 @@
+{
+  "opening": {
+    "gold": 1200,
+    "grain": 38000,
+    "reserves": 1200,
+    "orders": 0,
+    "march_counter": 0,
+    "convoy_count": 0,
+    "roster": [
+      951,
+      146,
+      999,
+      439
+    ],
+    "dispatch_mark": 0,
+    "rng": [
+      4059,
+      0
+    ]
+  },
+  "after_dispatch": {
+    "gold": 1100,
+    "grain": 37790,
+    "reserves": 1100,
+    "orders": 1,
+    "march_counter": 0,
+    "convoy_count": 1,
+    "roster": [
+      951,
+      146,
+      999,
+      439
+    ],
+    "dispatch_mark": 1,
+    "rng": [
+      4059,
+      0
+    ]
+  },
+  "convoy": {
+    "id": 1,
+    "owner": "shu",
+    "source": "xiangyang",
+    "target": "nanjun",
+    "original_target": "nanjun",
+    "officers": [
+      146
+    ],
+    "original_officers": [
+      146
+    ],
+    "cargo": {
+      "gold": 100,
+      "grain": 200,
+      "reserves": 100,
+      "treasure": 0
+    },
+    "initial_cargo": {
+      "gold": 100,
+      "grain": 200,
+      "reserves": 100,
+      "treasure": 0
+    },
+    "morale": 70,
+    "status": "outbound",
+    "journeys": [
+      {
+        "source": "xiangyang",
+        "target": "nanjun",
+        "mode": "land",
+        "quote": {
+          "days": 1,
+          "distance_km": 30,
+          "grain_per_officer": 5,
+          "modes": [
+            "land"
+          ],
+          "months": 1,
+          "path": [
+            "xiangyang",
+            "nanjun"
+          ],
+          "routes": [
+            {
+              "base_days": 1,
+              "days": 1,
+              "distance_km": 30,
+              "from": "xiangyang",
+              "hazard": null,
+              "id": "controlled:xiangyang:nanjun",
+              "land_km": 30,
+              "mode": "land",
+              "sea_km": 0,
+              "terrain": "plain",
+              "to": "nanjun"
+            }
+          ],
+          "turns": 1
+        },
+        "departure_turn": 1,
+        "arrival_turn": 2,
+        "departure_year": 217,
+        "departure_month": 11,
+        "departure_day": 1,
+        "risks": [],
+        "departure_troops": {
+          "146": 180
+        },
+        "supply": {
+          "schema": "tk2-segment-supply-v3",
+          "troops": 180,
+          "officers": 1,
+          "reserves": 100,
+          "elapsed_days": 0,
+          "route_days": 0,
+          "loaded": 10,
+          "received": 0,
+          "consumed": 0,
+          "remaining": 10,
+          "from_cargo": 0,
+          "returned_to_cargo": 0,
+          "credit_units": 0,
+          "start_tick": 0,
+          "clock_tick": 0,
+          "closed_tick": null,
+          "last_turn": 1,
+          "waiting": false,
+          "shortage_days": 0,
+          "shortage_streak": 0,
+          "lost": 0,
+          "retreat_requested": false,
+          "refills": [],
+          "starvation": [],
+          "periods": [],
+          "ration_manifests": [
+            {
+              "tick": 1,
+              "troops": {
+                "146": 180
+              },
+              "reserves": 100
+            }
+          ],
+          "initial_credit": 0,
+          "base_consumed": 0
+        }
+      }
+    ],
+    "checked_turn": 0,
+    "reason": "outbound",
+    "target_march": null,
+    "delivery_done": false,
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_ledger": [],
+    "route_policy": {
+      "allow_sea": false,
+      "allow_special": false
+    },
+    "cargo_loss_remainder": 0
+  },
+  "comparable_post_dispatch": "1fa88334637b31476779a7959d26cc2f49ff37ec17c7cea5e1f341800e098a75",
+  "auto": {
+    "case": "controlled",
+    "arm": "rust-on4",
+    "command": 1,
+    "turn": 1,
+    "phase": "city",
+    "ordinal": 1,
+    "city": "xiangyang",
+    "owner": "shu",
+    "parent": {
+      "module": "test_remake_domestic_transfer",
+      "name": "traced_automatic",
+      "line": 95
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 0,
+        "outcome": "normal",
+        "reason": "already_dispatched"
+      }
+    ],
+    "transfers": [
+      {
+        "entry_anchor": 0,
+        "invoked_at": 1212,
+        "calculations": [
+          {
+            "function": "remake.logistics._present_count",
+            "line": 483,
+            "anchor": 0,
+            "outcome": "normal",
+            "value": 3,
+            "absent_from_source": [
+              146
+            ]
+          },
+          {
+            "function": "remake.logistics._safe_quote",
+            "line": 456,
+            "anchor": 0,
+            "outcome": "normal",
+            "value": true
+          },
+          {
+            "function": "remake.logistics._dangerous",
+            "line": 345,
+            "anchor": 0,
+            "outcome": "normal",
+            "value": false
+          },
+          {
+            "function": "remake.logistics._eligible",
+            "line": 468,
+            "anchor": 0,
+            "outcome": "normal",
+            "value": [
+              951,
+              999,
+              439
+            ]
+          },
+          {
+            "function": "remake.logistics._rations",
+            "line": 516,
+            "anchor": 0,
+            "outcome": "normal",
+            "value": 12,
+            "people": [
+              951
+            ]
+          }
+        ],
+        "marks": {
+          "target": {
+            "line": 1484,
+            "anchor": 0
+          },
+          "inbound": {
+            "line": 1487,
+            "anchor": 0,
+            "target": "nanjun"
+          },
+          "slots": {
+            "line": 1492,
+            "anchor": 0,
+            "inbound": 0,
+            "wanted": 9,
+            "room": 98,
+            "slots": 1,
+            "reserve_officers": 2
+          },
+          "travel": {
+            "line": 1496,
+            "anchor": 0,
+            "target": "nanjun"
+          },
+          "risk": {
+            "line": 1497,
+            "anchor": 0,
+            "target": "nanjun"
+          },
+          "crew": {
+            "line": 1503,
+            "anchor": 0,
+            "chosen": [
+              951
+            ]
+          }
+        },
+        "created": {
+          "line": 411,
+          "anchor": 0,
+          "id": 1,
+          "owner": "shu",
+          "source": "xiangyang",
+          "target": "nanjun",
+          "officers": [
+            951
+          ],
+          "kind": "transfer",
+          "departure_turn": 1,
+          "arrival_turn": 2,
+          "departure_troops": {
+            "951": 380
+          },
+          "path": [
+            "xiangyang",
+            "nanjun"
+          ],
+          "tick": 0,
+          "loaded": 12
+        },
+        "result": {
+          "line": 1505,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": true
+        }
+      }
+    ],
+    "entry_anchor": 0,
+    "candidate": {
+      "line": 1208,
+      "anchor": 0,
+      "before": {
+        "gold": 1100,
+        "grain": 37790,
+        "reserves": 1100,
+        "orders": 1,
+        "march_counter": 0,
+        "convoy_count": 1,
+        "roster": [
+          951,
+          146,
+          999,
+          439
+        ],
+        "dispatch_mark": 1,
+        "rng": [
+          4059,
+          0
+        ]
+      },
+      "floors": {
+        "gold": [
+          1100,
+          200
+        ],
+        "grain": [
+          37790,
+          500
+        ],
+        "reserves": [
+          1100,
+          500
+        ]
+      },
+      "passed_floors": {
+        "line": 1212,
+        "anchor": 0
+      },
+      "after": {
+        "gold": 1100,
+        "grain": 37778,
+        "reserves": 1100,
+        "orders": 2,
+        "march_counter": 1,
+        "convoy_count": 1,
+        "roster": [
+          951,
+          146,
+          999,
+          439
+        ],
+        "dispatch_mark": 1,
+        "rng": [
+          4059,
+          0
+        ]
+      }
+    },
+    "result": {
+      "line": 1212,
+      "anchor": 0,
+      "outcome": "normal",
+      "value": true
+    }
+  },
+  "coverage": {
+    "case": "controlled",
+    "arm": "rust-on4",
+    "command": 1,
+    "counts": {
+      "remake.logistics.auto_dispatch_city:seen": 1,
+      "remake.logistics.auto_dispatch_city:entered": 1,
+      "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+      "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+      "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+      "remake.logistics.preview:seen": 1,
+      "remake.logistics.preview:entered": 1,
+      "remake.transport_capacity.ai_policy:seen": 1,
+      "remake.transport_capacity.ai_policy:entered": 1,
+      "remake.transport_capacity.ai_policy:normal": 1,
+      "remake.command_books.can_spend:seen": 4,
+      "remake.command_books.can_spend:entered": 4,
+      "remake.command_books.remaining:seen": 4,
+      "remake.command_books.remaining:entered": 4,
+      "remake.command_books.remaining:normal": 4,
+      "remake.command_books.can_spend:normal": 4,
+      "remake.transport_capacity.dispatch_blocker:seen": 1,
+      "remake.transport_capacity.dispatch_blocker:entered": 1,
+      "remake.transport_capacity.dispatch_count:seen": 1,
+      "remake.transport_capacity.dispatch_count:entered": 1,
+      "remake.transport_capacity.dispatch_count:normal": 1,
+      "remake.transport_capacity.dispatch_limit:seen": 1,
+      "remake.transport_capacity.dispatch_limit:entered": 1,
+      "remake.transport_capacity.dispatch_limit:normal": 1,
+      "remake.transport_capacity.dispatch_blocker:normal": 1,
+      "remake.logistics.preview:normal": 1,
+      "remake.logistics._auto_transfer_city:seen": 1,
+      "remake.logistics._auto_transfer_city:entered": 1,
+      "remake.logistics._target:seen": 1,
+      "remake.logistics._target:entered": 1,
+      "remake.logistics._target:normal": 1,
+      "remake.logistics._present_count:seen": 1,
+      "remake.logistics._present_count:entered": 1,
+      "remake.logistics._present_count:normal": 1,
+      "remake.logistics._safe_quote:seen": 1,
+      "remake.logistics._safe_quote:entered": 1,
+      "remake.travel.TravelCampaign._travel_path:seen": 4,
+      "remake.travel.TravelCampaign._travel_path:entered": 4,
+      "remake.travel.TravelCampaign._travel_path:normal": 4,
+      "remake.logistics._dangerous:seen": 2,
+      "remake.logistics._dangerous:entered": 2,
+      "remake.logistics._dangerous:normal": 2,
+      "remake.logistics._safe_quote:normal": 1,
+      "remake.logistics._eligible:seen": 1,
+      "remake.logistics._eligible:entered": 1,
+      "remake.logistics._eligible:normal": 1,
+      "remake.logistics._rations:seen": 1,
+      "remake.logistics._rations:entered": 1,
+      "remake.logistics._rations:normal": 1,
+      "remake.travel.TravelCampaign._queue_march:seen": 1,
+      "remake.travel.TravelCampaign._queue_march:entered": 1,
+      "remake.command_books.spend:seen": 1,
+      "remake.command_books.spend:entered": 1,
+      "remake.command_books.spend:normal": 1,
+      "remake.travel.TravelCampaign._queue_march:normal": 1,
+      "remake.logistics._auto_transfer_city:normal": 1,
+      "remake.logistics.auto_dispatch_city:normal": 1
+    },
+    "registered": [
+      "remake.strategic_ai.run",
+      "remake.domestic.prioritize_grain",
+      "remake.domestic.finish_faction_turn",
+      "remake.domestic.run_automatic",
+      "remake.logistics.auto_dispatch_city",
+      "remake.logistics.preview",
+      "remake.logistics._auto_transfer_city",
+      "remake.logistics._target",
+      "remake.logistics._safe_quote",
+      "remake.logistics._dangerous",
+      "remake.logistics._eligible",
+      "remake.logistics._present_count",
+      "remake.logistics._inbound",
+      "remake.logistics._rations",
+      "remake.logistics.dispatch",
+      "remake.travel.TravelCampaign._queue_march",
+      "remake.travel.TravelCampaign._travel_path",
+      "remake.transport_capacity.dispatch_blocker",
+      "remake.transport_capacity.dispatch_count",
+      "remake.transport_capacity.active_count",
+      "remake.transport_capacity.record_dispatch",
+      "remake.transport_capacity.active_limit",
+      "remake.transport_capacity.dispatch_limit",
+      "remake.transport_capacity.ai_policy",
+      "remake.command_books.can_spend",
+      "remake.command_books.remaining",
+      "remake.command_books.spend",
+      "remake.historical_campaigns.hold_longyou_garrison",
+      "remake.regional_market.procure",
+      "remake.regional_market.automatic_trade",
+      "remake.regional_market.start",
+      "remake.regional_market.conflicts",
+      "remake.regional_procurement.Planner.options",
+      "remake.regional_procurement._entity",
+      "remake.facilities._settle_grain_trade",
+      "remake.facilities.emergency_quote",
+      "remake.facilities._ready"
+    ],
+    "spans_open": 0,
+    "failure": null,
+    "eligibility_counts": {
+      "remake.logistics.auto_dispatch_city:entered": 1,
+      "remake.logistics.preview:entered": 1,
+      "remake.logistics.preview:normal": 1,
+      "remake.logistics._auto_transfer_city:entered": 1,
+      "remake.logistics._present_count:entered": 1,
+      "remake.logistics._present_count:normal": 1,
+      "remake.logistics._safe_quote:entered": 1,
+      "remake.logistics._safe_quote:normal": 1,
+      "remake.logistics._dangerous:entered": 1,
+      "remake.logistics._dangerous:normal": 1,
+      "remake.logistics._eligible:entered": 1,
+      "remake.logistics._eligible:normal": 1,
+      "remake.logistics._rations:entered": 1,
+      "remake.logistics._rations:normal": 1,
+      "remake.travel.TravelCampaign._queue_march:entered": 1,
+      "remake.travel.TravelCampaign._queue_march:normal": 1,
+      "remake.logistics._auto_transfer_city:normal": 1,
+      "remake.logistics.auto_dispatch_city:normal": 1
+    },
+    "eligibility_registered": [
+      "remake.logistics.auto_dispatch_city",
+      "remake.logistics.preview",
+      "remake.logistics._auto_transfer_city",
+      "remake.logistics._safe_quote",
+      "remake.logistics._dangerous",
+      "remake.logistics._eligible",
+      "remake.logistics._present_count",
+      "remake.logistics._rations",
+      "remake.travel.TravelCampaign._queue_march"
+    ]
+  },
+  "same_turn_retry": {
+    "case": "controlled",
+    "arm": "rust-on4",
+    "command": 1,
+    "turn": 1,
+    "phase": "city",
+    "ordinal": 1,
+    "city": "xiangyang",
+    "owner": "shu",
+    "parent": {
+      "module": "test_remake_domestic_transfer",
+      "name": "traced_automatic",
+      "line": 95
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 0,
+        "outcome": "normal",
+        "reason": "already_dispatched"
+      }
+    ],
+    "transfers": [
+      {
+        "entry_anchor": 0,
+        "invoked_at": 1212,
+        "calculations": [
+          {
+            "function": "remake.logistics._present_count",
+            "line": 483,
+            "anchor": 0,
+            "outcome": "normal",
+            "value": 2,
+            "absent_from_source": [
+              951,
+              146
+            ]
+          }
+        ],
+        "marks": {
+          "target": {
+            "line": 1484,
+            "anchor": 0
+          },
+          "inbound": {
+            "line": 1487,
+            "anchor": 0,
+            "target": "nanjun"
+          },
+          "slots": {
+            "line": 1492,
+            "anchor": 0,
+            "inbound": 1,
+            "wanted": 8,
+            "room": 97,
+            "slots": 0,
+            "reserve_officers": 2
+          }
+        },
+        "result": {
+          "line": 1492,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      }
+    ],
+    "entry_anchor": 0,
+    "candidate": {
+      "line": 1208,
+      "anchor": 0,
+      "before": {
+        "gold": 1100,
+        "grain": 37778,
+        "reserves": 1100,
+        "orders": 2,
+        "march_counter": 1,
+        "convoy_count": 1,
+        "roster": [
+          951,
+          146,
+          999,
+          439
+        ],
+        "dispatch_mark": 1,
+        "rng": [
+          4059,
+          0
+        ]
+      },
+      "floors": {
+        "gold": [
+          1100,
+          200
+        ],
+        "grain": [
+          37778,
+          500
+        ],
+        "reserves": [
+          1100,
+          500
+        ]
+      },
+      "passed_floors": {
+        "line": 1212,
+        "anchor": 0
+      },
+      "after": {
+        "gold": 1100,
+        "grain": 37778,
+        "reserves": 1100,
+        "orders": 2,
+        "march_counter": 1,
+        "convoy_count": 1,
+        "roster": [
+          951,
+          146,
+          999,
+          439
+        ],
+        "dispatch_mark": 1,
+        "rng": [
+          4059,
+          0
+        ]
+      }
+    },
+    "result": {
+      "line": 1212,
+      "anchor": 0,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  "save_format": "compact",
+  "boundaries": {
+    "floor-gold": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-floor-gold",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 199,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              199,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "after": {
+            "gold": 199,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1211,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-floor-gold",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 1,
+          "remake.command_books.can_spend:entered": 1,
+          "remake.command_books.remaining:seen": 1,
+          "remake.command_books.remaining:entered": 1,
+          "remake.command_books.remaining:normal": 1,
+          "remake.command_books.can_spend:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "floor-grain": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-floor-grain",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 499,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              499,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 499,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1211,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-floor-grain",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 1,
+          "remake.command_books.can_spend:entered": 1,
+          "remake.command_books.remaining:seen": 1,
+          "remake.command_books.remaining:entered": 1,
+          "remake.command_books.remaining:normal": 1,
+          "remake.command_books.can_spend:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "floor-reserves": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-floor-reserves",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 499,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              499,
+              500
+            ]
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 499,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1211,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-floor-reserves",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 1,
+          "remake.command_books.can_spend:entered": 1,
+          "remake.command_books.remaining:seen": 1,
+          "remake.command_books.remaining:entered": 1,
+          "remake.command_books.remaining:normal": 1,
+          "remake.command_books.can_spend:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "equal-floors-then-rations": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-equal-floors-then-rations",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 0,
+            "invoked_at": 1212,
+            "calculations": [
+              {
+                "function": "remake.logistics._present_count",
+                "line": 483,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "absent_from_source": [
+                  146
+                ]
+              },
+              {
+                "function": "remake.logistics._safe_quote",
+                "line": 456,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": true
+              },
+              {
+                "function": "remake.logistics._dangerous",
+                "line": 345,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": false
+              },
+              {
+                "function": "remake.logistics._eligible",
+                "line": 468,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": [
+                  951,
+                  999,
+                  439
+                ]
+              },
+              {
+                "function": "remake.logistics._rations",
+                "line": 516,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 12,
+                "people": [
+                  951
+                ]
+              },
+              {
+                "function": "remake.logistics._rations",
+                "line": 516,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "people": [
+                  439
+                ]
+              },
+              {
+                "function": "remake.logistics._rations",
+                "line": 516,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "people": [
+                  999
+                ]
+              }
+            ],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 0
+              },
+              "inbound": {
+                "line": 1487,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "slots": {
+                "line": 1492,
+                "anchor": 0,
+                "inbound": 0,
+                "wanted": 9,
+                "room": 98,
+                "slots": 1,
+                "reserve_officers": 2
+              },
+              "travel": {
+                "line": 1496,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "risk": {
+                "line": 1497,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "crew": {
+                "line": 1503,
+                "anchor": 0,
+                "chosen": []
+              }
+            },
+            "result": {
+              "line": 1503,
+              "anchor": 0,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 200,
+            "grain": 500,
+            "reserves": 500,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              200,
+              200
+            ],
+            "grain": [
+              500,
+              500
+            ],
+            "reserves": [
+              500,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 0
+          },
+          "after": {
+            "gold": 200,
+            "grain": 500,
+            "reserves": 500,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1212,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-equal-floors-then-rations",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 2,
+          "remake.command_books.can_spend:entered": 2,
+          "remake.command_books.remaining:seen": 2,
+          "remake.command_books.remaining:entered": 2,
+          "remake.command_books.remaining:normal": 2,
+          "remake.command_books.can_spend:normal": 2,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:seen": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._target:seen": 1,
+          "remake.logistics._target:entered": 1,
+          "remake.logistics._target:normal": 1,
+          "remake.logistics._present_count:seen": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:seen": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.travel.TravelCampaign._travel_path:seen": 3,
+          "remake.travel.TravelCampaign._travel_path:entered": 3,
+          "remake.travel.TravelCampaign._travel_path:normal": 3,
+          "remake.logistics._dangerous:seen": 2,
+          "remake.logistics._dangerous:entered": 2,
+          "remake.logistics._dangerous:normal": 2,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.logistics._eligible:seen": 1,
+          "remake.logistics._eligible:entered": 1,
+          "remake.logistics._eligible:normal": 1,
+          "remake.logistics._rations:seen": 3,
+          "remake.logistics._rations:entered": 3,
+          "remake.logistics._rations:normal": 3,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.logistics._dangerous:entered": 1,
+          "remake.logistics._dangerous:normal": 1,
+          "remake.logistics._eligible:entered": 1,
+          "remake.logistics._eligible:normal": 1,
+          "remake.logistics._rations:entered": 3,
+          "remake.logistics._rations:normal": 3,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "books": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-books",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 716,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "command_books"
+          }
+        ],
+        "transfers": [],
+        "entry_anchor": 0,
+        "result": {
+          "line": 1213,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-books",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 1,
+          "remake.command_books.can_spend:entered": 1,
+          "remake.command_books.remaining:seen": 1,
+          "remake.command_books.remaining:entered": 1,
+          "remake.command_books.remaining:normal": 1,
+          "remake.command_books.can_spend:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "hostile-target": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-hostile-target",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 0,
+            "invoked_at": 1212,
+            "calculations": [],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 0
+              }
+            },
+            "result": {
+              "line": 1486,
+              "anchor": 0,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 0
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1212,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-hostile-target",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 2,
+          "remake.command_books.can_spend:entered": 2,
+          "remake.command_books.remaining:seen": 2,
+          "remake.command_books.remaining:entered": 2,
+          "remake.command_books.remaining:normal": 2,
+          "remake.command_books.can_spend:normal": 2,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:seen": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._target:seen": 1,
+          "remake.logistics._target:entered": 1,
+          "remake.logistics._target:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "fulfilled-demand": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-fulfilled-demand",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 0,
+            "invoked_at": 1212,
+            "calculations": [
+              {
+                "function": "remake.logistics._present_count",
+                "line": 483,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "absent_from_source": [
+                  146
+                ]
+              }
+            ],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 0
+              },
+              "inbound": {
+                "line": 1487,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "slots": {
+                "line": 1492,
+                "anchor": 0,
+                "inbound": 0,
+                "wanted": 0,
+                "room": 98,
+                "slots": 0,
+                "reserve_officers": 2
+              }
+            },
+            "result": {
+              "line": 1492,
+              "anchor": 0,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 0
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1212,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-fulfilled-demand",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 2,
+          "remake.command_books.can_spend:entered": 2,
+          "remake.command_books.remaining:seen": 2,
+          "remake.command_books.remaining:entered": 2,
+          "remake.command_books.remaining:normal": 2,
+          "remake.command_books.can_spend:normal": 2,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:seen": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._target:seen": 1,
+          "remake.logistics._target:entered": 1,
+          "remake.logistics._target:normal": 1,
+          "remake.logistics._present_count:seen": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "full-target": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-full-target",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 0,
+            "invoked_at": 1212,
+            "calculations": [
+              {
+                "function": "remake.logistics._present_count",
+                "line": 483,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "absent_from_source": [
+                  146
+                ]
+              }
+            ],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 0
+              },
+              "inbound": {
+                "line": 1487,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "slots": {
+                "line": 1492,
+                "anchor": 0,
+                "inbound": 0,
+                "wanted": 9,
+                "room": 0,
+                "slots": 0,
+                "reserve_officers": 2
+              }
+            },
+            "result": {
+              "line": 1492,
+              "anchor": 0,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 0
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1212,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-full-target",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 2,
+          "remake.command_books.can_spend:entered": 2,
+          "remake.command_books.remaining:seen": 2,
+          "remake.command_books.remaining:entered": 2,
+          "remake.command_books.remaining:normal": 2,
+          "remake.command_books.can_spend:normal": 2,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:seen": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._target:seen": 1,
+          "remake.logistics._target:entered": 1,
+          "remake.logistics._target:normal": 1,
+          "remake.logistics._present_count:seen": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "no-eligible": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-no-eligible",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 0,
+            "invoked_at": 1212,
+            "calculations": [
+              {
+                "function": "remake.logistics._present_count",
+                "line": 483,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "absent_from_source": [
+                  146
+                ]
+              },
+              {
+                "function": "remake.logistics._safe_quote",
+                "line": 456,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": true
+              },
+              {
+                "function": "remake.logistics._dangerous",
+                "line": 345,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": false
+              },
+              {
+                "function": "remake.logistics._eligible",
+                "line": 468,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": []
+              }
+            ],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 0
+              },
+              "inbound": {
+                "line": 1487,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "slots": {
+                "line": 1492,
+                "anchor": 0,
+                "inbound": 0,
+                "wanted": 9,
+                "room": 98,
+                "slots": 1,
+                "reserve_officers": 2
+              },
+              "travel": {
+                "line": 1496,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "risk": {
+                "line": 1497,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "crew": {
+                "line": 1503,
+                "anchor": 0,
+                "chosen": []
+              }
+            },
+            "result": {
+              "line": 1503,
+              "anchor": 0,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 0
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1212,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-no-eligible",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 2,
+          "remake.command_books.can_spend:entered": 2,
+          "remake.command_books.remaining:seen": 2,
+          "remake.command_books.remaining:entered": 2,
+          "remake.command_books.remaining:normal": 2,
+          "remake.command_books.can_spend:normal": 2,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:seen": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._target:seen": 1,
+          "remake.logistics._target:entered": 1,
+          "remake.logistics._target:normal": 1,
+          "remake.logistics._present_count:seen": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:seen": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.travel.TravelCampaign._travel_path:seen": 3,
+          "remake.travel.TravelCampaign._travel_path:entered": 3,
+          "remake.travel.TravelCampaign._travel_path:normal": 3,
+          "remake.logistics._dangerous:seen": 2,
+          "remake.logistics._dangerous:entered": 2,
+          "remake.logistics._dangerous:normal": 2,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.logistics._eligible:seen": 1,
+          "remake.logistics._eligible:entered": 1,
+          "remake.logistics._eligible:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.logistics._dangerous:entered": 1,
+          "remake.logistics._dangerous:normal": 1,
+          "remake.logistics._eligible:entered": 1,
+          "remake.logistics._eligible:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "no-route": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-no-route",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 0,
+            "invoked_at": 1212,
+            "calculations": [
+              {
+                "function": "remake.logistics._present_count",
+                "line": 483,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "absent_from_source": [
+                  146
+                ]
+              },
+              {
+                "function": "remake.logistics._safe_quote",
+                "line": 456,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": false
+              }
+            ],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 0
+              },
+              "inbound": {
+                "line": 1487,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "slots": {
+                "line": 1492,
+                "anchor": 0,
+                "inbound": 0,
+                "wanted": 9,
+                "room": 98,
+                "slots": 1,
+                "reserve_officers": 2
+              }
+            },
+            "result": {
+              "line": 1494,
+              "anchor": 0,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 0
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1212,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-no-route",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 2,
+          "remake.command_books.can_spend:entered": 2,
+          "remake.command_books.remaining:seen": 2,
+          "remake.command_books.remaining:entered": 2,
+          "remake.command_books.remaining:normal": 2,
+          "remake.command_books.can_spend:normal": 2,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:seen": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._target:seen": 1,
+          "remake.logistics._target:entered": 1,
+          "remake.logistics._target:normal": 1,
+          "remake.logistics._present_count:seen": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:seen": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "risk": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-risk",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 0,
+            "invoked_at": 1212,
+            "calculations": [
+              {
+                "function": "remake.logistics._present_count",
+                "line": 483,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": 3,
+                "absent_from_source": [
+                  146
+                ]
+              },
+              {
+                "function": "remake.logistics._safe_quote",
+                "line": 456,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": true
+              },
+              {
+                "function": "remake.logistics._dangerous",
+                "line": 345,
+                "anchor": 0,
+                "outcome": "normal",
+                "value": true
+              }
+            ],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 0
+              },
+              "inbound": {
+                "line": 1487,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "slots": {
+                "line": 1492,
+                "anchor": 0,
+                "inbound": 0,
+                "wanted": 9,
+                "room": 98,
+                "slots": 1,
+                "reserve_officers": 2
+              },
+              "travel": {
+                "line": 1496,
+                "anchor": 0,
+                "target": "nanjun"
+              },
+              "risk": {
+                "line": 1497,
+                "anchor": 0,
+                "target": "nanjun"
+              }
+            },
+            "result": {
+              "line": 1497,
+              "anchor": 0,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "entry_anchor": 0,
+        "candidate": {
+          "line": 1208,
+          "anchor": 0,
+          "before": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          },
+          "floors": {
+            "gold": [
+              1100,
+              200
+            ],
+            "grain": [
+              37790,
+              500
+            ],
+            "reserves": [
+              1100,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 0
+          },
+          "after": {
+            "gold": 1100,
+            "grain": 37790,
+            "reserves": 1100,
+            "orders": 1,
+            "march_counter": 0,
+            "convoy_count": 1,
+            "roster": [
+              951,
+              146,
+              999,
+              439
+            ],
+            "dispatch_mark": 1,
+            "rng": [
+              4059,
+              0
+            ]
+          }
+        },
+        "result": {
+          "line": 1212,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-risk",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 2,
+          "remake.command_books.can_spend:entered": 2,
+          "remake.command_books.remaining:seen": 2,
+          "remake.command_books.remaining:entered": 2,
+          "remake.command_books.remaining:normal": 2,
+          "remake.command_books.can_spend:normal": 2,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:seen": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._target:seen": 1,
+          "remake.logistics._target:entered": 1,
+          "remake.logistics._target:normal": 1,
+          "remake.logistics._present_count:seen": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:seen": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.travel.TravelCampaign._travel_path:seen": 1,
+          "remake.travel.TravelCampaign._travel_path:entered": 1,
+          "remake.travel.TravelCampaign._travel_path:normal": 1,
+          "remake.logistics._dangerous:seen": 1,
+          "remake.logistics._dangerous:entered": 1,
+          "remake.logistics._dangerous:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics._auto_transfer_city:entered": 1,
+          "remake.logistics._present_count:entered": 1,
+          "remake.logistics._present_count:normal": 1,
+          "remake.logistics._safe_quote:entered": 1,
+          "remake.logistics._safe_quote:normal": 1,
+          "remake.logistics._dangerous:entered": 1,
+          "remake.logistics._dangerous:normal": 1,
+          "remake.logistics._auto_transfer_city:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "non-grain": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-non-grain",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": true,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [],
+        "entry_anchor": 0,
+        "result": {
+          "line": 1213,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-non-grain",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 1,
+          "remake.command_books.can_spend:entered": 1,
+          "remake.command_books.remaining:seen": 1,
+          "remake.command_books.remaining:entered": 1,
+          "remake.command_books.remaining:normal": 1,
+          "remake.command_books.can_spend:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "coordination": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-coordination",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [],
+        "entry_anchor": 0,
+        "result": {
+          "line": 1213,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-coordination",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 1,
+          "remake.command_books.can_spend:entered": 1,
+          "remake.command_books.remaining:seen": 1,
+          "remake.command_books.remaining:entered": 1,
+          "remake.command_books.remaining:normal": 1,
+          "remake.command_books.can_spend:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    },
+    "capacity": {
+      "call": {
+        "case": "controlled",
+        "arm": "rust-on4-capacity",
+        "command": 1,
+        "turn": 1,
+        "phase": "city",
+        "ordinal": 1,
+        "city": "xiangyang",
+        "owner": "shu",
+        "parent": {
+          "module": "test_remake_domestic_transfer",
+          "name": "traced_automatic",
+          "line": 95
+        },
+        "non_grain": false,
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 0,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [],
+        "entry_anchor": 0,
+        "result": {
+          "line": 1213,
+          "anchor": 0,
+          "outcome": "normal",
+          "value": false
+        }
+      },
+      "coverage": {
+        "case": "controlled",
+        "arm": "rust-on4-capacity",
+        "command": 1,
+        "counts": {
+          "remake.logistics.auto_dispatch_city:seen": 1,
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:seen": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:entered": 1,
+          "remake.historical_campaigns.hold_longyou_garrison:normal": 1,
+          "remake.logistics.preview:seen": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.transport_capacity.ai_policy:seen": 1,
+          "remake.transport_capacity.ai_policy:entered": 1,
+          "remake.transport_capacity.ai_policy:normal": 1,
+          "remake.command_books.can_spend:seen": 1,
+          "remake.command_books.can_spend:entered": 1,
+          "remake.command_books.remaining:seen": 1,
+          "remake.command_books.remaining:entered": 1,
+          "remake.command_books.remaining:normal": 1,
+          "remake.command_books.can_spend:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:seen": 1,
+          "remake.transport_capacity.dispatch_blocker:entered": 1,
+          "remake.transport_capacity.dispatch_count:seen": 1,
+          "remake.transport_capacity.dispatch_count:entered": 1,
+          "remake.transport_capacity.dispatch_count:normal": 1,
+          "remake.transport_capacity.dispatch_limit:seen": 1,
+          "remake.transport_capacity.dispatch_limit:entered": 1,
+          "remake.transport_capacity.dispatch_limit:normal": 1,
+          "remake.transport_capacity.dispatch_blocker:normal": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "registered": [
+          "remake.strategic_ai.run",
+          "remake.domestic.prioritize_grain",
+          "remake.domestic.finish_faction_turn",
+          "remake.domestic.run_automatic",
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._target",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._inbound",
+          "remake.logistics._rations",
+          "remake.logistics.dispatch",
+          "remake.travel.TravelCampaign._queue_march",
+          "remake.travel.TravelCampaign._travel_path",
+          "remake.transport_capacity.dispatch_blocker",
+          "remake.transport_capacity.dispatch_count",
+          "remake.transport_capacity.active_count",
+          "remake.transport_capacity.record_dispatch",
+          "remake.transport_capacity.active_limit",
+          "remake.transport_capacity.dispatch_limit",
+          "remake.transport_capacity.ai_policy",
+          "remake.command_books.can_spend",
+          "remake.command_books.remaining",
+          "remake.command_books.spend",
+          "remake.historical_campaigns.hold_longyou_garrison",
+          "remake.regional_market.procure",
+          "remake.regional_market.automatic_trade",
+          "remake.regional_market.start",
+          "remake.regional_market.conflicts",
+          "remake.regional_procurement.Planner.options",
+          "remake.regional_procurement._entity",
+          "remake.facilities._settle_grain_trade",
+          "remake.facilities.emergency_quote",
+          "remake.facilities._ready"
+        ],
+        "spans_open": 0,
+        "failure": null,
+        "eligibility_counts": {
+          "remake.logistics.auto_dispatch_city:entered": 1,
+          "remake.logistics.preview:entered": 1,
+          "remake.logistics.preview:normal": 1,
+          "remake.logistics.auto_dispatch_city:normal": 1
+        },
+        "eligibility_registered": [
+          "remake.logistics.auto_dispatch_city",
+          "remake.logistics.preview",
+          "remake.logistics._auto_transfer_city",
+          "remake.logistics._safe_quote",
+          "remake.logistics._dangerous",
+          "remake.logistics._eligible",
+          "remake.logistics._present_count",
+          "remake.logistics._rations",
+          "remake.travel.TravelCampaign._queue_march"
+        ]
+      }
+    }
+  },
+  "march": {
+    "id": 1,
+    "owner": "shu",
+    "source": "xiangyang",
+    "target": "nanjun",
+    "officers": [
+      951
+    ],
+    "kind": "transfer",
+    "departure_turn": 1,
+    "arrival_turn": 2,
+    "departure_troops": {
+      "951": 380
+    },
+    "path": [
+      "xiangyang",
+      "nanjun"
+    ],
+    "tick": 0,
+    "loaded": 12
+  },
+  "result_events": [
+    {
+      "event_turn": 1,
+      "event_year": 217,
+      "event_month": 11,
+      "event_day": 1,
+      "tick": 1,
+      "unit_kind": "march",
+      "unit_id": 1,
+      "owner": "shu",
+      "current_city": "xiangyang",
+      "source": "xiangyang",
+      "target": "nanjun",
+      "route": [
+        "xiangyang",
+        "nanjun"
+      ],
+      "next_legal_supply_node": null,
+      "refill": null,
+      "remaining_rations": 0,
+      "required_grain": 12,
+      "paid_grain": 12,
+      "missing_grain": 0,
+      "unserved_scaled": 0,
+      "hunger_day": false,
+      "losses": 0,
+      "reached_route_endpoint": true,
+      "retreat_requested": false,
+      "unit_status": "outbound",
+      "event": "unit_meal_settled"
+    },
+    {
+      "event_turn": 1,
+      "event_year": 217,
+      "event_month": 11,
+      "event_day": 1,
+      "tick": 1,
+      "unit_kind": "convoy",
+      "unit_id": 1,
+      "owner": "shu",
+      "current_city": "xiangyang",
+      "source": "xiangyang",
+      "target": "nanjun",
+      "route": [
+        "xiangyang",
+        "nanjun"
+      ],
+      "next_legal_supply_node": null,
+      "refill": null,
+      "remaining_rations": 0,
+      "required_grain": 10,
+      "paid_grain": 10,
+      "missing_grain": 0,
+      "unserved_scaled": 0,
+      "hunger_day": false,
+      "losses": 0,
+      "reached_route_endpoint": true,
+      "retreat_requested": false,
+      "unit_status": "outbound",
+      "event": "unit_meal_settled"
+    },
+    {
+      "event_turn": 1,
+      "event_year": 217,
+      "event_month": 11,
+      "event_day": 11,
+      "owner": "wei",
+      "city": "nanyang",
+      "settlement_tick": 10,
+      "population": 68500,
+      "active_garrison": 1680,
+      "reserve_troops": 0,
+      "resident_due": 548,
+      "garrison_due": 101,
+      "required_grain": 649,
+      "paid_grain": 649,
+      "missing_grain": 0,
+      "grain_before_settlement": 37960,
+      "grain_after_settlement": 37311,
+      "event": "city_meal_settled"
+    },
+    {
+      "event_turn": 1,
+      "event_year": 217,
+      "event_month": 11,
+      "event_day": 11,
+      "owner": "shu",
+      "city": "xiangyang",
+      "settlement_tick": 10,
+      "population": 68500,
+      "active_garrison": 1100,
+      "reserve_troops": 0,
+      "resident_due": 548,
+      "garrison_due": 66,
+      "required_grain": 614,
+      "paid_grain": 614,
+      "missing_grain": 0,
+      "grain_before_settlement": 37778,
+      "grain_after_settlement": 37164,
+      "event": "city_meal_settled"
+    },
+    {
+      "event_turn": 1,
+      "event_year": 217,
+      "event_month": 11,
+      "event_day": 11,
+      "owner": "shu",
+      "city": "nanjun",
+      "settlement_tick": 10,
+      "population": 68500,
+      "active_garrison": 1320,
+      "reserve_troops": 0,
+      "resident_due": 548,
+      "garrison_due": 79,
+      "required_grain": 627,
+      "paid_grain": 627,
+      "missing_grain": 0,
+      "grain_before_settlement": 38000,
+      "grain_after_settlement": 37373,
+      "event": "city_meal_settled"
+    },
+    {
+      "event_turn": 1,
+      "event_year": 217,
+      "event_month": 11,
+      "event_day": 11,
+      "owner": "wu",
+      "city": "jiangxia",
+      "settlement_tick": 10,
+      "population": 48500,
+      "active_garrison": 560,
+      "reserve_troops": 1200,
+      "resident_due": 291,
+      "garrison_due": 69,
+      "required_grain": 360,
+      "paid_grain": 360,
+      "missing_grain": 0,
+      "grain_before_settlement": 38000,
+      "grain_after_settlement": 37640,
+      "event": "city_meal_settled"
+    },
+    {
+      "event_turn": 2,
+      "event_year": 217,
+      "event_month": 11,
+      "event_day": 11,
+      "event_schema": 2,
+      "rule": 0,
+      "mode": "off",
+      "action": "city_received",
+      "unit_kind": "march",
+      "unit_id": 1,
+      "owner": "shu",
+      "birth_turn": 1,
+      "source": "xiangyang",
+      "original_target": "nanjun",
+      "journey_index": 0,
+      "departure_turn": 1,
+      "journey_source": "xiangyang",
+      "target": "nanjun",
+      "path": [
+        "xiangyang",
+        "nanjun"
+      ],
+      "city": "nanjun",
+      "battle_id": null,
+      "location": "nanjun",
+      "work": 644000,
+      "clock": 10,
+      "tick": 10,
+      "bag": 0,
+      "credit_units": 0,
+      "hunger_losses": 0,
+      "stored_grain": 0,
+      "discarded_grain": 0,
+      "predecessor": null,
+      "people": [
+        {
+          "id": 951,
+          "owner": "shu",
+          "alive": true,
+          "troops": 380
+        }
+      ],
+      "event": "road_march_transition"
+    }
+  ],
+  "summary": {
+    "result": "received",
+    "physical_tick": 1,
+    "received_tick": 10,
+    "remaining_grain": 0,
+    "member": 951,
+    "bag_grain": 12
+  }
+}

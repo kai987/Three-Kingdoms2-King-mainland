@@ -1,0 +1,128 @@
+{
+  "schema": "tk2-v3073-evidence/1",
+  "development_base": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+  "source_base": "ca194d5ea83f40b5a919117e18793f1ce4d82098",
+  "game": "51dddfeb0ace863c50c75c52dc2014243464e511",
+  "previous_producer": "2f4d1f010b6891ff7b2d555de35d4467471329f3",
+  "environment": {
+    "python": "3.13.16",
+    "host": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "backend": "rust",
+    "hash_seed": "0",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985"
+  },
+  "candidate": {
+    "field": "domestic_transfer_rules_version",
+    "enabled": 3073,
+    "defaults_to": false,
+    "preview_reason": "already_dispatched",
+    "capacity": false,
+    "coordination": false,
+    "non_grain": false,
+    "city_fields": [
+      "gold",
+      "grain",
+      "reserves"
+    ],
+    "below": "strictly less"
+  },
+  "inputs_sha256": "d5f4bea168a6789dfc8a3a24f1a9ba877c8e8dbbf7a793062723d759dc576683",
+  "bindings_sha256": "96e088769b74ec2185d308d629497efb4a9827ec0060ad1753bde9900e303810",
+  "history": {
+    "arms": [
+      "D0",
+      "T"
+    ],
+    "original_arm": "D",
+    "action": "observe_turn",
+    "commands": [
+      65,
+      66,
+      67,
+      68
+    ],
+    "scenario": "game/data/campaigns/208-10.json",
+    "seed": 3,
+    "strategy": 211,
+    "normal": 8,
+    "hard": 12,
+    "retry_arm_max": 4,
+    "retries": 1,
+    "original_departure_position": 670,
+    "comparable_state_exclusions": [
+      "extension.domestic_transfer_rules_version"
+    ]
+  },
+  "controlled": {
+    "catalog": "tests/campaign_fixtures.py",
+    "seed": 4059,
+    "source": "xiangyang",
+    "target": "nanjun",
+    "owner": "shu",
+    "positive_people": [
+      [
+        "san14-candidate-0952",
+        180
+      ],
+      [
+        "san14-candidate-0147",
+        180
+      ],
+      [
+        "san14-candidate-0005",
+        80
+      ],
+      [
+        "san14-candidate-0440",
+        120
+      ]
+    ],
+    "negative_omits": "san14-candidate-0440",
+    "escort": "san14-candidate-0147",
+    "reserve_officers": 2,
+    "reserve_gold": 200,
+    "reserve_grain": 500,
+    "reserve_reserves": 500,
+    "target_officers": 10,
+    "mode": "land",
+    "expected_quote": {
+      "days": 1,
+      "path": [
+        "xiangyang",
+        "nanjun"
+      ]
+    },
+    "cargo": {
+      "gold": 100,
+      "grain": 200,
+      "reserves": 100
+    },
+    "backends": [
+      "python",
+      "rust"
+    ],
+    "cases": [
+      "off4",
+      "on4",
+      "off3",
+      "on3"
+    ],
+    "local_runners_max": 20,
+    "local_entered_max": 64,
+    "positive_calendar_cycles_max": 3,
+    "plan": {
+      "core_runners": 8,
+      "save_restore_runners": 4,
+      "observer_runners": 3,
+      "old_services_runners": 1,
+      "planned_entered_max": 21
+    }
+  },
+  "ci": {
+    "workflow": "remake.yml",
+    "event": "workflow_dispatch",
+    "force_full": true,
+    "publish": false
+  }
+}

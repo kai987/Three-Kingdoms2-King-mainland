@@ -1,0 +1,947 @@
+{
+  "arm": "T",
+  "command": 68,
+  "convoy_id": 92,
+  "source": "bajun",
+  "target": "jiameng",
+  "status": "outbound",
+  "officers": [
+    "clerk-000095"
+  ],
+  "cargo": {
+    "gold": 0,
+    "grain": 9877,
+    "reserves": 0,
+    "treasure": 0
+  },
+  "supply_remaining": 9824,
+  "arrival_turn": 71,
+  "actual_convoy": {
+    "id": 92,
+    "owner": "liu_zhang",
+    "source": "bajun",
+    "target": "jiameng",
+    "original_target": "jiameng",
+    "officers": [
+      "clerk-000095"
+    ],
+    "original_officers": [
+      "clerk-000095"
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 9877,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "initial_cargo": {
+      "gold": 0,
+      "grain": 10069,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "morale": 82,
+    "status": "outbound",
+    "journeys": [
+      {
+        "source": "bajun",
+        "target": "jiameng",
+        "mode": "fastest",
+        "quote": {
+          "days": 23,
+          "distance_km": 376.3,
+          "grain_per_officer": 10,
+          "modes": [
+            "river"
+          ],
+          "months": 1,
+          "path": [
+            "bajun",
+            "baxi",
+            "jiameng"
+          ],
+          "routes": [
+            {
+              "base_days": 10,
+              "days": 16,
+              "distance_km": 280.8,
+              "draw": [
+                {
+                  "access_id": "baxi",
+                  "mode": "land",
+                  "points": [
+                    [
+                      382,
+                      450
+                    ],
+                    [
+                      349,
+                      449
+                    ]
+                  ]
+                },
+                {
+                  "mode": "river",
+                  "points": [
+                    [
+                      349,
+                      449
+                    ],
+                    [
+                      346,
+                      450
+                    ],
+                    [
+                      346,
+                      453
+                    ],
+                    [
+                      345,
+                      456
+                    ],
+                    [
+                      345,
+                      459
+                    ],
+                    [
+                      344,
+                      462
+                    ],
+                    [
+                      344,
+                      465
+                    ],
+                    [
+                      345,
+                      468
+                    ],
+                    [
+                      347,
+                      471
+                    ],
+                    [
+                      349,
+                      474
+                    ],
+                    [
+                      351,
+                      477
+                    ],
+                    [
+                      353,
+                      480
+                    ],
+                    [
+                      355,
+                      483
+                    ],
+                    [
+                      358,
+                      486
+                    ],
+                    [
+                      359,
+                      489
+                    ],
+                    [
+                      362,
+                      492
+                    ],
+                    [
+                      364,
+                      495
+                    ],
+                    [
+                      366,
+                      498
+                    ],
+                    [
+                      369,
+                      500
+                    ],
+                    [
+                      372,
+                      502
+                    ],
+                    [
+                      375,
+                      503
+                    ],
+                    [
+                      378,
+                      506
+                    ],
+                    [
+                      379,
+                      509
+                    ],
+                    [
+                      378,
+                      512
+                    ],
+                    [
+                      378,
+                      515
+                    ],
+                    [
+                      376,
+                      518
+                    ],
+                    [
+                      376,
+                      521
+                    ],
+                    [
+                      375,
+                      524
+                    ],
+                    [
+                      373,
+                      527
+                    ],
+                    [
+                      372,
+                      530
+                    ],
+                    [
+                      371,
+                      533
+                    ],
+                    [
+                      370,
+                      536
+                    ]
+                  ],
+                  "reach_id": "jialing:baxi:dianjiang",
+                  "river_id": "jialing"
+                },
+                {
+                  "mode": "river",
+                  "points": [
+                    [
+                      370,
+                      536
+                    ],
+                    [
+                      370,
+                      539
+                    ],
+                    [
+                      370,
+                      542
+                    ],
+                    [
+                      371,
+                      545
+                    ],
+                    [
+                      371,
+                      548
+                    ],
+                    [
+                      371,
+                      551
+                    ],
+                    [
+                      371,
+                      554
+                    ],
+                    [
+                      371,
+                      557
+                    ],
+                    [
+                      372,
+                      560
+                    ],
+                    [
+                      375,
+                      563
+                    ],
+                    [
+                      377,
+                      566
+                    ],
+                    [
+                      379,
+                      569
+                    ],
+                    [
+                      381,
+                      572
+                    ],
+                    [
+                      384,
+                      575
+                    ],
+                    [
+                      387,
+                      575
+                    ],
+                    [
+                      390,
+                      575
+                    ],
+                    [
+                      393,
+                      575
+                    ],
+                    [
+                      396,
+                      576
+                    ],
+                    [
+                      399,
+                      577
+                    ],
+                    [
+                      402,
+                      577
+                    ],
+                    [
+                      404,
+                      578
+                    ]
+                  ],
+                  "reach_id": "jialing:dianjiang:bajun",
+                  "river_id": "jialing"
+                },
+                {
+                  "access_id": "bajun",
+                  "mode": "land",
+                  "points": [
+                    [
+                      404,
+                      578
+                    ],
+                    [
+                      398,
+                      553
+                    ]
+                  ]
+                }
+              ],
+              "embark_days": 1,
+              "flow": "upstream",
+              "from": "bajun",
+              "geo": [
+                [
+                  105.96,
+                  31.56
+                ],
+                [
+                  106.28,
+                  29.97
+                ],
+                [
+                  106.58,
+                  29.55
+                ]
+              ],
+              "hazard": null,
+              "history": {
+                "basis": "共用河段與城池接岸道路的遊戲概化；河道沿現有像素河流，港點與地理校準不是考證復原的古港。新河段沿用既有方向航速，內河不適用海路季風與海上風暴減員。",
+                "classification": "historical_water_system_authorial_game_calibration",
+                "sources": [
+                  "https://zh.wikisource.org/zh-hant/三國志/卷36",
+                  "https://zh.wikisource.org/wiki/水經注/33"
+                ]
+              },
+              "id": "baxi:bajun:river",
+              "land_access_days": 1,
+              "land_km": 7.4,
+              "mode": "river",
+              "river_km": 273.4,
+              "river_segments": [
+                {
+                  "distance_km": 208.6,
+                  "downstream_from": "baxi",
+                  "flow": "upstream",
+                  "name_ja": "嘉陵水",
+                  "name_tc": "嘉陵水",
+                  "reach_id": "jialing:baxi:dianjiang",
+                  "river_id": "jialing",
+                  "speed_key": "yangtze",
+                  "speed_km_per_day": 20
+                },
+                {
+                  "distance_km": 64.8,
+                  "downstream_from": "baxi",
+                  "flow": "upstream",
+                  "name_ja": "嘉陵水",
+                  "name_tc": "嘉陵水",
+                  "reach_id": "jialing:dianjiang:bajun",
+                  "river_id": "jialing",
+                  "speed_key": "yangtze",
+                  "speed_km_per_day": 20
+                }
+              ],
+              "sea_km": 0,
+              "speed_km_per_day": 20,
+              "terrain": "river",
+              "timing_geometry": {
+                "parts": [
+                  {
+                    "chord_px": 33.015148,
+                    "length_px": 33.015148,
+                    "mode": "land",
+                    "shape_ratio": 1
+                  },
+                  {
+                    "chord_px": 89.498603,
+                    "length_px": 104.067383,
+                    "mode": "river",
+                    "shape_ratio": 1.162782206
+                  },
+                  {
+                    "chord_px": 54.037024,
+                    "length_px": 63.741173,
+                    "mode": "river",
+                    "shape_ratio": 1.179583335
+                  },
+                  {
+                    "chord_px": 25.70992,
+                    "length_px": 25.709921,
+                    "mode": "land",
+                    "shape_ratio": 1.000000039
+                  }
+                ],
+                "schema": "tk2-route-timing-v1"
+              },
+              "to": "baxi",
+              "water_days": 14
+            },
+            {
+              "base_days": 4,
+              "days": 7,
+              "distance_km": 95.5,
+              "draw": [
+                {
+                  "access_id": "jiameng",
+                  "mode": "land",
+                  "points": [
+                    [
+                      360,
+                      414
+                    ],
+                    [
+                      353,
+                      413
+                    ]
+                  ]
+                },
+                {
+                  "mode": "river",
+                  "points": [
+                    [
+                      353,
+                      413
+                    ],
+                    [
+                      350,
+                      414
+                    ],
+                    [
+                      350,
+                      417
+                    ],
+                    [
+                      349,
+                      420
+                    ],
+                    [
+                      349,
+                      423
+                    ],
+                    [
+                      348,
+                      426
+                    ],
+                    [
+                      348,
+                      429
+                    ],
+                    [
+                      348,
+                      432
+                    ],
+                    [
+                      348,
+                      435
+                    ],
+                    [
+                      348,
+                      438
+                    ],
+                    [
+                      348,
+                      441
+                    ],
+                    [
+                      348,
+                      444
+                    ],
+                    [
+                      348,
+                      447
+                    ],
+                    [
+                      349,
+                      449
+                    ]
+                  ],
+                  "reach_id": "jialing:jiameng:baxi",
+                  "river_id": "jialing"
+                },
+                {
+                  "access_id": "baxi",
+                  "mode": "land",
+                  "points": [
+                    [
+                      349,
+                      449
+                    ],
+                    [
+                      382,
+                      450
+                    ]
+                  ]
+                }
+              ],
+              "embark_days": 1,
+              "flow": "upstream",
+              "from": "baxi",
+              "geo": [
+                [
+                  105.72,
+                  32.3
+                ],
+                [
+                  105.96,
+                  31.56
+                ]
+              ],
+              "hazard": null,
+              "history": {
+                "basis": "共用河段與城池接岸道路的遊戲概化；河道沿現有像素河流，港點與地理校準不是考證復原的古港。新河段沿用既有方向航速，內河不適用海路季風與海上風暴減員。",
+                "classification": "historical_water_system_authorial_game_calibration",
+                "sources": [
+                  "https://zh.wikisource.org/zh-hant/三國志/卷36",
+                  "https://zh.wikisource.org/wiki/水經注/33"
+                ]
+              },
+              "id": "jiameng:baxi:river",
+              "land_access_days": 1,
+              "land_km": 5.5,
+              "mode": "river",
+              "river_km": 90,
+              "river_segments": [
+                {
+                  "distance_km": 90,
+                  "downstream_from": "jiameng",
+                  "flow": "upstream",
+                  "name_ja": "嘉陵水",
+                  "name_tc": "嘉陵水",
+                  "reach_id": "jialing:jiameng:baxi",
+                  "river_id": "jialing",
+                  "speed_key": "yangtze",
+                  "speed_km_per_day": 20
+                }
+              ],
+              "sea_km": 0,
+              "speed_km_per_day": 20,
+              "terrain": "river",
+              "timing_geometry": {
+                "parts": [
+                  {
+                    "chord_px": 7.071068,
+                    "length_px": 7.071068,
+                    "mode": "land",
+                    "shape_ratio": 1
+                  },
+                  {
+                    "chord_px": 36.221541,
+                    "length_px": 38.192047,
+                    "mode": "river",
+                    "shape_ratio": 1.054401496
+                  },
+                  {
+                    "chord_px": 33.015148,
+                    "length_px": 33.015148,
+                    "mode": "land",
+                    "shape_ratio": 1
+                  }
+                ],
+                "schema": "tk2-route-timing-v1"
+              },
+              "to": "jiameng",
+              "water_days": 5
+            }
+          ],
+          "turns": 3
+        },
+        "departure_turn": 68,
+        "arrival_turn": 71,
+        "departure_year": 210,
+        "departure_month": 8,
+        "departure_day": 11,
+        "risks": [],
+        "departure_troops": {
+          "clerk-000095": 10000
+        },
+        "supply": {
+          "schema": "tk2-segment-supply-v3",
+          "troops": 10000,
+          "officers": 1,
+          "reserves": 0,
+          "elapsed_days": 10,
+          "route_days": 10,
+          "loaded": 12146,
+          "received": 0,
+          "consumed": 2322,
+          "remaining": 9824,
+          "from_cargo": 0,
+          "returned_to_cargo": 0,
+          "credit_units": 1363000,
+          "start_tick": 670,
+          "clock_tick": 680,
+          "closed_tick": null,
+          "last_turn": 69,
+          "waiting": false,
+          "shortage_days": 0,
+          "shortage_streak": 0,
+          "lost": 0,
+          "retreat_requested": false,
+          "refills": [],
+          "starvation": [],
+          "periods": [
+            {
+              "turn": 69,
+              "days": [
+                [
+                  10100,
+                  236,
+                  644000,
+                  0,
+                  116555,
+                  21850
+                ],
+                [
+                  10100,
+                  228,
+                  644000,
+                  0,
+                  112815,
+                  11260
+                ],
+                [
+                  10100,
+                  232,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ],
+                [
+                  10100,
+                  232,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ],
+                [
+                  10100,
+                  233,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ],
+                [
+                  10100,
+                  232,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ],
+                [
+                  10100,
+                  232,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ],
+                [
+                  10100,
+                  233,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ],
+                [
+                  10100,
+                  232,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ],
+                [
+                  10100,
+                  232,
+                  644000,
+                  0,
+                  115000,
+                  20000
+                ]
+              ]
+            }
+          ],
+          "ration_manifests": [
+            {
+              "tick": 671,
+              "troops": {
+                "clerk-000095": 10000
+              },
+              "reserves": 0
+            }
+          ],
+          "initial_credit": 0,
+          "base_consumed": 2020,
+          "winter": {
+            "work": 6440000,
+            "blocked": null
+          }
+        }
+      }
+    ],
+    "checked_turn": 0,
+    "reason": "outbound",
+    "target_march": null,
+    "delivery_done": false,
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "cargo_ledger": [
+      {
+        "kind": "route_loss",
+        "day": 671,
+        "before": {
+          "gold": 0,
+          "grain": 10069,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 10047,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 671
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 672,
+        "before": {
+          "gold": 0,
+          "grain": 10047,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 10036,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 672
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 673,
+        "before": {
+          "gold": 0,
+          "grain": 10036,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 10016,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 673
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 674,
+        "before": {
+          "gold": 0,
+          "grain": 10016,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9996,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 674
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 675,
+        "before": {
+          "gold": 0,
+          "grain": 9996,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9976,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 675
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 676,
+        "before": {
+          "gold": 0,
+          "grain": 9976,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9956,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 676
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 677,
+        "before": {
+          "gold": 0,
+          "grain": 9956,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9936,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 677
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 678,
+        "before": {
+          "gold": 0,
+          "grain": 9936,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9916,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 678
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 679,
+        "before": {
+          "gold": 0,
+          "grain": 9916,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9897,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 679
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 680,
+        "before": {
+          "gold": 0,
+          "grain": 9897,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 9877,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 680
+        }
+      }
+    ],
+    "route_policy": {
+      "allow_sea": false,
+      "allow_special": false
+    },
+    "cargo_loss_remainder": 7716870,
+    "regional": {
+      "id": 17,
+      "cargo": 9877,
+      "bag": 0,
+      "consumed": 0
+    },
+    "original_eta": 71
+  }
+}

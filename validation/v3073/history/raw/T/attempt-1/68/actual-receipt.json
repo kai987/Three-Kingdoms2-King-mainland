@@ -1,0 +1,21 @@
+{
+  "case": "N3",
+  "arm": "T",
+  "command": 68,
+  "producer": "fb8c1840d97cbc71e75a08639b5d7019d3e1200d",
+  "actual": {
+    "index": 68,
+    "diagnostic_rows": 222,
+    "action": "observe_turn",
+    "turn": 69,
+    "state": "5815a34b170760c4ec670f2e4e903c7bb6db5b6b8ae1d5cd043eca1f27a6e809",
+    "rng": {
+      "state": 1219374221,
+      "draws": 3255
+    }
+  },
+  "comparable_state": "39fb0ee3cb421b1d84a489bf7029740e2df096038faf6c2d447fd507d04b19b8",
+  "save_checksum": "6888d8c0133222663affaa58d243cbb8987136b0cbac0443390f3d4f9d2b51ca",
+  "before_revision": 4,
+  "after_revision": 5
+}

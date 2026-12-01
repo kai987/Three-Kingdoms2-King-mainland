@@ -1,0 +1,132 @@
+{
+  "state": "not_created",
+  "observed": [],
+  "bajun_command_68": [
+    {
+      "ordinal": 2,
+      "owner": "liu_zhang",
+      "city": "bajun",
+      "parent": {
+        "module": "remake.domestic",
+        "name": "run_automatic",
+        "line": 886
+      },
+      "preview": [
+        {
+          "line": 718,
+          "anchor": 5412,
+          "outcome": "normal",
+          "reason": "already_dispatched"
+        }
+      ],
+      "transfers": [
+        {
+          "entry_anchor": 5412,
+          "invoked_at": 1212,
+          "calculations": [
+            {
+              "function": "remake.logistics._present_count",
+              "line": 483,
+              "anchor": 5412,
+              "outcome": "normal",
+              "value": 2,
+              "absent_from_source": [
+                "clerk-000095"
+              ]
+            }
+          ],
+          "marks": {
+            "target": {
+              "line": 1484,
+              "anchor": 5412
+            },
+            "inbound": {
+              "line": 1487,
+              "anchor": 5412,
+              "target": "wuling"
+            },
+            "slots": {
+              "line": 1492,
+              "anchor": 5412,
+              "inbound": 0,
+              "wanted": 8,
+              "room": 97,
+              "slots": 0,
+              "reserve_officers": 2
+            }
+          },
+          "result": {
+            "line": 1492,
+            "anchor": 5412,
+            "outcome": "normal",
+            "value": false
+          }
+        }
+      ],
+      "result": {
+        "line": 1212,
+        "anchor": 5412,
+        "outcome": "normal",
+        "value": false
+      },
+      "candidate": {
+        "line": 1208,
+        "anchor": 5412,
+        "before": {
+          "gold": 1168,
+          "grain": 113223,
+          "reserves": 2132,
+          "orders": 22,
+          "march_counter": 169,
+          "convoy_count": 22,
+          "roster": [
+            "clerk-000095",
+            679,
+            "clerk-000260"
+          ],
+          "dispatch_mark": 68,
+          "rng": [
+            2054015629,
+            3238
+          ]
+        },
+        "floors": {
+          "gold": [
+            1168,
+            200
+          ],
+          "grain": [
+            113223,
+            5000
+          ],
+          "reserves": [
+            2132,
+            500
+          ]
+        },
+        "passed_floors": {
+          "line": 1212,
+          "anchor": 5412
+        },
+        "after": {
+          "gold": 1168,
+          "grain": 113223,
+          "reserves": 2132,
+          "orders": 22,
+          "march_counter": 169,
+          "convoy_count": 22,
+          "roster": [
+            "clerk-000095",
+            679,
+            "clerk-000260"
+          ],
+          "dispatch_mark": 68,
+          "rng": [
+            2054015629,
+            3238
+          ]
+        }
+      }
+    }
+  ]
+}

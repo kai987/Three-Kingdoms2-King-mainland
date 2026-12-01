@@ -1,0 +1,131 @@
+{
+  "head": "5378f051fad471aff178c4cbf1f559673af2f095",
+  "run": 46589113753,
+  "attempt": 1,
+  "jobs": {
+    "success": 33,
+    "skipped": 2
+  },
+  "offline_tests_completed": 35,
+  "campaign_cases_by_backend": {
+    "python": {
+      "tests": 2052,
+      "skipped": 1
+    },
+    "rust": {
+      "tests": 2052,
+      "skipped": 0
+    }
+  },
+  "browser": {
+    "selected_cases": 58,
+    "executions": {
+      "desktop-chromium": 58,
+      "touch-chromium": 58
+    },
+    "actual_attempt_statuses": {
+      "passed": 116
+    }
+  },
+  "soak": {
+    "replay_jobs": 8,
+    "paired_scenarios": 6,
+    "per_case": [
+      {
+        "case": "early",
+        "seed": 3,
+        "completed_turns": [
+          71,
+          72
+        ]
+      },
+      {
+        "case": "early",
+        "seed": 2026,
+        "completed_turns": [
+          42,
+          72
+        ]
+      },
+      {
+        "case": "middle",
+        "seed": 3,
+        "completed_turns": [
+          144
+        ]
+      },
+      {
+        "case": "middle",
+        "seed": 2026,
+        "completed_turns": [
+          144
+        ]
+      },
+      {
+        "case": "late",
+        "seed": 3,
+        "completed_turns": [
+          72
+        ]
+      },
+      {
+        "case": "late",
+        "seed": 2026,
+        "completed_turns": [
+          72
+        ]
+      }
+    ]
+  },
+  "verified_candidate": {
+    "schema": "tk2-verified-candidate-v1",
+    "commit": "5378f051fad471aff178c4cbf1f559673af2f095",
+    "run_id": 46589113753,
+    "attempt": 1,
+    "artifact_id": 15459111145,
+    "archive_sha256": "a5a8dd91fc02ddf2374103f61ef3c641b0783e8f4a1ceef0fa930d4214b3150f",
+    "content_sha256": "6334a556bd1f50708fc9e522c9941c3127bc39a00104e062173b26559b56a988"
+  },
+  "binary_artifacts": [
+    {
+      "id": 15459111145,
+      "node_id": "MDg6QXJ0aWZhY3QxNTQ1OTExMTE0NQ==",
+      "name": "candidate-web-5378f051fad471aff178c4cbf1f559673af2f095",
+      "size_in_bytes": 633254199,
+      "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459111145",
+      "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15459111145/zip",
+      "expired": false,
+      "digest": "sha256:a5a8dd91fc02ddf2374103f61ef3c641b0783e8f4a1ceef0fa930d4214b3150f",
+      "created_at": "2026-12-01T06:20:01Z",
+      "updated_at": "2026-12-01T06:20:01Z",
+      "expires_at": "2026-12-08T06:19:39Z",
+      "workflow_run": {
+        "id": 46589113753,
+        "repository_id": 1427458451,
+        "head_repository_id": 1427458451,
+        "head_branch": "codex/domestic-transfer-eligibility-v3073",
+        "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+      }
+    },
+    {
+      "id": 15457673387,
+      "node_id": "MDg6QXJ0aWZhY3QxNTQ1NzY3MzM4Nw==",
+      "name": "native-reference-5378f051fad471aff178c4cbf1f559673af2f095",
+      "size_in_bytes": 803171,
+      "url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457673387",
+      "archive_download_url": "https://api.github.com/repos/kai987/Three-Kingdoms2-King-mainland/actions/artifacts/15457673387/zip",
+      "expired": false,
+      "digest": "sha256:806041ccc61541cead3e61a2ac6c1b7363d2bc757cbbc5d76ed9a62932492317",
+      "created_at": "2026-12-01T06:18:44Z",
+      "updated_at": "2026-12-01T06:18:44Z",
+      "expires_at": "2026-12-04T06:18:44Z",
+      "workflow_run": {
+        "id": 46589113753,
+        "repository_id": 1427458451,
+        "head_repository_id": 1427458451,
+        "head_branch": "codex/domestic-transfer-eligibility-v3073",
+        "head_sha": "5378f051fad471aff178c4cbf1f559673af2f095"
+      }
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "verify / campaign-rules (python, 3)": {
+    "tests": 419,
+    "skipped": 1,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (python, 5)": {
+    "tests": 378,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (rust, 4)": {
+    "tests": 314,
+    "skipped": 0,
+    "candidate_test": true,
+    "controlled_scenarios": [
+      {
+        "label": "rust-off4",
+        "people": 4,
+        "result": "disabled"
+      },
+      {
+        "bag_grain": 12,
+        "label": "rust-on4",
+        "member": 951,
+        "physical_tick": 1,
+        "received_tick": 10,
+        "remaining_grain": 0,
+        "result": "received"
+      },
+      {
+        "label": "rust-off3",
+        "people": 3,
+        "result": "disabled"
+      },
+      {
+        "label": "rust-on3",
+        "people": 3,
+        "result": "retained"
+      }
+    ]
+  },
+  "verify / campaign-rules (python, 1)": {
+    "tests": 239,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (rust, 6)": {
+    "tests": 352,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (rust, 5)": {
+    "tests": 345,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (rust, 3)": {
+    "tests": 546,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (python, 2)": {
+    "tests": 287,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (python, 6)": {
+    "tests": 367,
+    "skipped": 0,
+    "candidate_test": true,
+    "controlled_scenarios": [
+      {
+        "label": "python-off4",
+        "people": 4,
+        "result": "disabled"
+      },
+      {
+        "bag_grain": 12,
+        "label": "python-on4",
+        "member": 951,
+        "physical_tick": 1,
+        "received_tick": 10,
+        "remaining_grain": 0,
+        "result": "received"
+      },
+      {
+        "label": "python-off3",
+        "people": 3,
+        "result": "disabled"
+      },
+      {
+        "label": "python-on3",
+        "people": 3,
+        "result": "retained"
+      }
+    ]
+  },
+  "verify / campaign-rules (python, 4)": {
+    "tests": 362,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (rust, 2)": {
+    "tests": 350,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  },
+  "verify / campaign-rules (rust, 1)": {
+    "tests": 145,
+    "skipped": 0,
+    "candidate_test": false,
+    "controlled_scenarios": []
+  }
+}

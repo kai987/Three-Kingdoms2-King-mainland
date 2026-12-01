@@ -1,0 +1,70 @@
+{
+  "case": "N3",
+  "arm": "D",
+  "command": 68,
+  "actual": {
+    "index": 68,
+    "diagnostic_rows": 222,
+    "action": "observe_turn",
+    "turn": 69,
+    "state": "39fb0ee3cb421b1d84a489bf7029740e2df096038faf6c2d447fd507d04b19b8",
+    "rng": {
+      "state": 1219374221,
+      "draws": 3255
+    }
+  },
+  "original": {
+    "index": 68,
+    "diagnostic_rows": 222,
+    "action": "observe_turn",
+    "turn": 69,
+    "state": "39fb0ee3cb421b1d84a489bf7029740e2df096038faf6c2d447fd507d04b19b8",
+    "rng": {
+      "state": 1219374221,
+      "draws": 3255
+    }
+  },
+  "streams": {
+    "events": {
+      "status": "ready",
+      "file": {
+        "bytes": 47667,
+        "sha256": "d5ed62abd19dc6fb838c3c22cf071152449e77c9cf8077dfeee5000367ffb7c9"
+      },
+      "original_full_file": {
+        "bytes": 495776,
+        "sha256": "5acff33a73a9c9faa98f2f8381120fe5d777cd3df04c99bd590fd50d60195b86"
+      },
+      "actual": {
+        "count": 1413,
+        "sha256": "94ee28ab8077be7d6587d044cd57c60832fde9fe25f9a3a67e2de8c82dfad967"
+      },
+      "original": {
+        "count": 1413,
+        "sha256": "94ee28ab8077be7d6587d044cd57c60832fde9fe25f9a3a67e2de8c82dfad967"
+      },
+      "equivalent": true
+    },
+    "actual-meals": {
+      "status": "ready",
+      "file": {
+        "bytes": 11187,
+        "sha256": "d31ee0d2ad87a1d69c08c5e10bda24fa7aa4b93310e5e476601ff0eac9d1ad90"
+      },
+      "original_full_file": {
+        "bytes": 95522,
+        "sha256": "4c6f4188e43757795f2f6da7671a2df0111a9ff3511d475fc0e84fd78a2cb876"
+      },
+      "actual": {
+        "count": 222,
+        "sha256": "b31d214771c537ffb89be635716a42d9a08f233b8cb3a539dad9fecda1b06fd1"
+      },
+      "original": {
+        "count": 222,
+        "sha256": "b31d214771c537ffb89be635716a42d9a08f233b8cb3a539dad9fecda1b06fd1"
+      },
+      "equivalent": true
+    }
+  },
+  "status": "passed"
+}

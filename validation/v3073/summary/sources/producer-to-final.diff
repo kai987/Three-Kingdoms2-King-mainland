@@ -1,0 +1,42 @@
+diff --git a/source/remake/domestic_transfer.py b/source/remake/domestic_transfer.py
+index 056f6f6b..c20a3600 100644
+--- a/source/remake/domestic_transfer.py
++++ b/source/remake/domestic_transfer.py
+@@ -8,7 +8,7 @@ VERSION = 3073
+ 
+ def configure(state, version):
+     if type(version) is not int or version not in (0, VERSION):
+-        raise GameError('調動武將規則版本無效。')
++        raise GameError('操作参数无效。')
+     if version:
+         state.extension[FIELD] = version
+ 
+diff --git a/tools/economy-balance/test_v3072_attribution.py b/tools/economy-balance/test_v3072_attribution.py
+index 738c4c41..0719e005 100644
+--- a/tools/economy-balance/test_v3072_attribution.py
++++ b/tools/economy-balance/test_v3072_attribution.py
+@@ -16,7 +16,8 @@ from v3055_capture import Capture
+ from v3056_observation import ObservationAttempt
+ from v305_observe import strategy
+ from v3071_inputs import canonical
+-from v3072_evidence import Advancement, child_spans, compare_command, edge_status, encode_rows, save_mirror, spans
++from v3072_evidence import (Advancement, child_spans, compare_command, config, edge_status,
++                            encode_rows, save_mirror, spans)
+ from v3072_run import PreservedRecorder
+ from v3072_trace import Trace
+ from v3073_protocol import controlled_event, legacy_binding
+@@ -197,10 +198,12 @@ class DomesticTransferEvidenceTests(unittest.TestCase):
+         limited, = child_spans(index, second, 'remake.logistics.preview')
+         self.assertEqual(limited['returned']['value'], [None, 'already_dispatched'])
+         blocker, = child_spans(index, limited, 'remake.transport_capacity.dispatch_blocker')
++        advance_limit = mapping['remake.transport_capacity.dispatch_blocker']['markers']['110']
++        ordinary_stop = mapping['remake.logistics.auto_dispatch_city']['markers']['1206']
+         self.assertEqual(edge_status(index, covered, blocker, 'remake.transport_capacity.active_count',
+-                                     skipped_markers=(mapping['remake.transport_capacity.dispatch_blocker']['markers']['110'],)), 'not_called')
++                                     skipped_markers=(advance_limit,)), 'not_called')
+         self.assertEqual(edge_status(index, covered, second, 'remake.logistics._auto_transfer_city',
+-                                     skipped_markers=(mapping['remake.logistics.auto_dispatch_city']['markers']['1206'],)), 'not_called')
++                                     skipped_markers=(ordinary_stop,)), 'not_called')
+         self.assertEqual(edge_status(index, covered, second, 'remake.logistics._auto_transfer_city'), 'not_observed')
+         self.assertEqual(edge_status(index, dict(covered, failure='write'), second,
+                                      'remake.logistics._auto_transfer_city'), 'instrumentation_failed')

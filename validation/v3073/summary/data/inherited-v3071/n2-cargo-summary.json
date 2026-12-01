@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "original_totals": {
+    "B": 17590,
+    "P": 16881,
+    "D": 17827
+  },
+  "delta": 946,
+  "relative_to_B": {
+    "P": -709,
+    "D": 237
+  },
+  "operations": {
+    "B": {
+      "route_loss": -17590,
+      "delivered": -40096,
+      "bag_return": 6961,
+      "rations": -6961
+    },
+    "P": {
+      "route_loss": -16881,
+      "delivered": -35401,
+      "bag_return": 5413,
+      "rations": -5413
+    },
+    "D": {
+      "route_loss": -17827,
+      "delivered": -41586,
+      "bag_return": 5369,
+      "rations": -5369
+    }
+  },
+  "scope": "N2 commands 65–72",
+  "upstream_attribution": "partial",
+  "cause_limit": "Actual deployments and losses are recorded. Historical AI candidate, cache and RNG branch causes are unavailable in N2."
+}

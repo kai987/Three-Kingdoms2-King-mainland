@@ -1,0 +1,52 @@
+{
+  "controlled-python-first.log": {
+    "bytes": 2360,
+    "sha256": "9aaf42d818b412fa57acce97e758aa5a8e72e3b5ce23c1a3b6f8b613e3be18c4",
+    "workspace_path_normalized": true
+  },
+  "controlled-python-continuation.log": {
+    "bytes": 309,
+    "sha256": "92c64a47cc865e77331b4b15a9d62e36a2728e5cb579c1a80f4d332b8e06735a",
+    "workspace_path_normalized": false
+  },
+  "controlled-rust.log": {
+    "bytes": 665,
+    "sha256": "0fcfea7045fffe9da406eda8dfd12023ef479d0ff6da95e5e1c46625de517cc1",
+    "workspace_path_normalized": false
+  },
+  "controlled-observer-and-legacy.log": {
+    "bytes": 1610,
+    "sha256": "a4375504b494ddd06150c1c0ed3d9cf26287e0806970eb8ad2625d2d0b778062",
+    "workspace_path_normalized": false
+  },
+  "legacy-budget-final.log": {
+    "bytes": 307,
+    "sha256": "e4d5ef220b6d137fd89a576412e6193af69e88be7d087e8a5a5a3c9688c62c46",
+    "workspace_path_normalized": false
+  },
+  "producer-freeze.log": {
+    "bytes": 605,
+    "sha256": "c43fa588d1ff5ccccaa5f9f799b3470ab043647024c586b0307e72e8fb5c2fa0",
+    "workspace_path_normalized": false
+  },
+  "historical-D0.log": {
+    "bytes": 955,
+    "sha256": "a98ebb56a8583df8af0acd13d7ad6e9848ed5a7de483d94347e06c90d90d68d0",
+    "workspace_path_normalized": false
+  },
+  "historical-T.log": {
+    "bytes": 954,
+    "sha256": "a6d3990117b218b9941ebf8a6277f17412b63151e2c5462b227ce3de5ad92b1e",
+    "workspace_path_normalized": false
+  },
+  "inherited-v3071.log": {
+    "bytes": 74,
+    "sha256": "becf5efd4ce813f72da8b766d942ad39cf51d4d5decddf5d4c3386cc95c66afd",
+    "workspace_path_normalized": false
+  },
+  "recomputed-v3072.log": {
+    "bytes": 106,
+    "sha256": "89402b51682caeab8aa0a892742f9087086200ab186a2dc4fe3971792d81fe1d",
+    "workspace_path_normalized": false
+  }
+}

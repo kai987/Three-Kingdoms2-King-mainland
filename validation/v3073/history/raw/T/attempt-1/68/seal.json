@@ -1,0 +1,40 @@
+{
+  "case": "N3",
+  "arm": "T",
+  "command": 68,
+  "producer": "fb8c1840d97cbc71e75a08639b5d7019d3e1200d",
+  "files": {
+    "actual-receipt.json": {
+      "bytes": 589,
+      "sha256": "25e3cf7ed69f4140d81e0ba64df82e93903234dee3f34893d8646b1adc8969a5"
+    },
+    "state.save.json.gz": {
+      "bytes": 146810,
+      "sha256": "364543e73a29f889b69f38d5eb455314bdc21e64e8238032039c6a33de64e409"
+    },
+    "coverage.json": {
+      "bytes": 7841,
+      "sha256": "a7790225fd3789a1f22ab8a8e107b4e77da0e03758eec918d947d3960c985f03"
+    },
+    "sidecar.jsonl.gz": {
+      "bytes": 368595,
+      "sha256": "a1e65a0d5e5b828700c2744e58ca2ed441e17db6a0953ee21803c4d650f4209f"
+    },
+    "eligibility.json": {
+      "bytes": 23447,
+      "sha256": "2073a83f037a18e302d9bd65cf07f03227d0910b60537cf5cfc8e42915c12a84"
+    },
+    "execution-files.json": {
+      "bytes": 21845,
+      "sha256": "df4e1d43399f3a350137a295783c8dbde13924c7a08865e1a8d6cebeb00e6621"
+    },
+    "events.jsonl.gz": {
+      "bytes": 47667,
+      "sha256": "d5ed62abd19dc6fb838c3c22cf071152449e77c9cf8077dfeee5000367ffb7c9"
+    },
+    "actual-meals.jsonl.gz": {
+      "bytes": 11187,
+      "sha256": "d31ee0d2ad87a1d69c08c5e10bda24fa7aa4b93310e5e476601ff0eac9d1ad90"
+    }
+  }
+}

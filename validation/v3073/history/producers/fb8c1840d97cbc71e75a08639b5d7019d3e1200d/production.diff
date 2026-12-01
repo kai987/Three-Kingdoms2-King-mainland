@@ -1,0 +1,118 @@
+diff --git a/source/remake/campaign.py b/source/remake/campaign.py
+index 807d0211..261e099b 100644
+--- a/source/remake/campaign.py
++++ b/source/remake/campaign.py
+@@ -22,7 +22,7 @@ from .campaign_expansion import ExpandedCampaign
+ from .travel import TravelCampaign
+ from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
+ from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
+-from . import army_ration_budget, node_refill, node_wait, transshipment
++from . import army_ration_budget, domestic_transfer, node_refill, node_wait, transshipment
+ from .city_economy import frontier_maintenance
+ from .starting_garrisons import resolve as resolve_opening_garrisons
+ from .difficulty import DIFFICULTIES, catalog_choices, get_settings
+@@ -566,6 +566,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
+                         node_refill.configure(candidate, payload[node_refill.FIELD])
+                     if node_wait.FIELD in payload:
+                         node_wait.configure(candidate,payload[node_wait.FIELD])
++                    if domestic_transfer.FIELD in payload:
++                        domestic_transfer.configure(candidate, payload[domestic_transfer.FIELD])
+                     if transshipment.FIELD in payload:
+                         transshipment.initialize(candidate,payload[transshipment.FIELD])
+                     if campaign_id is not None:
+@@ -1003,6 +1005,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
+                 # new presentation/AI preferences without replaying past events.
+                 extension = raw['extension']
+                 node_wait.normalize(extension)
++                domestic_transfer.normalize(extension)
+                 legacy = content['version'] == 1
+                 extension.setdefault('difficulty', 'normal')
+                 extension.setdefault('ai_strategy', {})
+@@ -1088,6 +1091,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
+         army_ration_budget.validate(state)
+         node_refill.validate(state)
+         node_wait.validate(state)
++        domestic_transfer.validate(state)
+         grain_market.validate(state)
+         market_pricing.validate(state)
+         command_books.validate(self, state)
+diff --git a/source/remake/campaign_expansion.py b/source/remake/campaign_expansion.py
+index 1329760e..17e4cfc1 100644
+--- a/source/remake/campaign_expansion.py
++++ b/source/remake/campaign_expansion.py
+@@ -1363,8 +1363,10 @@ class ExpandedCampaign:
+         occupation_budget.validate(self,state)
+         if grain_market.FIELD in x:fields.add(grain_market.FIELD)
+         fields.update({market_pricing.FIELD, market_pricing.STAGE, market_pricing.AUTOMATION, market_pricing.POOL} & x.keys())
+-        from . import army_ration_budget, node_refill, node_wait, strategic_granary, transport_capacity, transport_coordination, transshipment
+-        fields.update({army_ration_budget.FIELD, node_refill.FIELD, node_wait.FIELD, strategic_granary.FIELD, strategic_granary.POOL} & x.keys())
++        from . import army_ration_budget, domestic_transfer, node_refill, node_wait, strategic_granary
++        from . import transport_capacity, transport_coordination, transshipment
++        fields.update({army_ration_budget.FIELD, domestic_transfer.FIELD, node_refill.FIELD,
++                       node_wait.FIELD, strategic_granary.FIELD, strategic_granary.POOL} & x.keys())
+         fields.update({transport_capacity.FIELD, transport_capacity.POOL} & x.keys())
+         fields.update({transshipment.FIELD, transshipment.POOL} & x.keys())
+         fields.update({transport_coordination.FIELD, transport_coordination.POOL} & x.keys())
+diff --git a/source/remake/domestic_transfer.py b/source/remake/domestic_transfer.py
+new file mode 100644
+index 00000000..056f6f6b
+--- /dev/null
++++ b/source/remake/domestic_transfer.py
+@@ -0,0 +1,30 @@
++"""Opt-in independent personnel transfer after an ordinary cargo dispatch."""
++
++from .errors import GameError
++
++FIELD = 'domestic_transfer_rules_version'
++VERSION = 3073
++
++
++def configure(state, version):
++    if type(version) is not int or version not in (0, VERSION):
++        raise GameError('調動武將規則版本無效。')
++    if version:
++        state.extension[FIELD] = version
++
++
++def normalize(extension):
++    value = extension.get(FIELD)
++    if type(value) is int and value == 0:
++        del extension[FIELD]
++
++
++def validate(state):
++    if FIELD in state.extension:
++        value = state.extension[FIELD]
++        if type(value) is not int or value != VERSION:
++            raise ValueError('Invalid domestic transfer rules')
++
++
++def enabled(state):
++    return state.extension.get(FIELD) == VERSION
+diff --git a/source/remake/logistics.py b/source/remake/logistics.py
+index 4ecec86f..6bdbf944 100644
+--- a/source/remake/logistics.py
++++ b/source/remake/logistics.py
+@@ -1155,7 +1155,7 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
+ 
+ 
+ def auto_dispatch_city(game,state,city_id,*,plans=None,relief_planner=None,non_grain=False):
+-    from . import transport_emergency
++    from . import domestic_transfer, transport_coordination, transport_emergency
+     if (not _pool(state)['cities'][city_id]['policy']['enabled']
+             or historical_campaigns.hold_longyou_garrison(game, state, state.cities[city_id])):
+         return False
+@@ -1203,6 +1203,13 @@ def auto_dispatch_city(game,state,city_id,*,plans=None,relief_planner=None,non_g
+     if reason:
+         if reason=='no_surplus':
+             return _auto_transfer_city(game,state,city_id)
++        if (reason == 'already_dispatched' and domestic_transfer.enabled(state) and not non_grain
++                and not transport_capacity.enabled(state) and not transport_coordination.enabled(state)):
++            source = state.cities[city_id]
++            policy = _pool(state)['cities'][city_id]['policy']
++            if any(getattr(source, field) < policy['reserve_' + field] for field in _CITY_FIELDS):
++                return False
++            return _auto_transfer_city(game, state, city_id)
+         return False
+     from . import military_budget
+     city=state.cities[city_id]

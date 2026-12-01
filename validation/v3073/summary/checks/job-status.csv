@@ -1,0 +1,36 @@
+job,database_id,status,conclusion,log
+verify / scope,142442663251,completed,success,github-job-logs/142442663251.log.gz
+verify / source-and-browser,142442750158,completed,success,github-job-logs/142442750158.log.gz
+verify / web-build,142442750177,completed,success,github-job-logs/142442750177.log.gz
+verify / native-rules,142442750181,completed,success,github-job-logs/142442750181.log.gz
+verify / resupply-ui,142442750262,completed,success,github-job-logs/142442750262.log.gz
+verify / docs-check,142442753155,completed,skipped,
+"verify / campaign-soak-replay (middle, 2026, rust)",142443379060,completed,success,github-job-logs/142443379060.log.gz
+"verify / campaign-soak-replay (middle, 2026, python)",142443379064,completed,success,github-job-logs/142443379064.log.gz
+"verify / campaign-soak-replay (late, 2026, both)",142443379068,completed,success,github-job-logs/142443379068.log.gz
+"verify / campaign-soak-replay (late, 3, both)",142443379085,completed,success,github-job-logs/142443379085.log.gz
+"verify / campaign-soak-replay (middle, 3, python)",142443379090,completed,success,github-job-logs/142443379090.log.gz
+"verify / campaign-soak-replay (early, 2026, both)",142443379105,completed,success,github-job-logs/142443379105.log.gz
+"verify / campaign-soak-replay (middle, 3, rust)",142443379111,completed,success,github-job-logs/142443379111.log.gz
+"verify / campaign-soak-replay (early, 3, both)",142443379131,completed,success,github-job-logs/142443379131.log.gz
+"verify / campaign-rules (python, 3)",142443379191,completed,success,github-job-logs/142443379191.log.gz
+"verify / campaign-rules (python, 5)",142443379197,completed,success,github-job-logs/142443379197.log.gz
+"verify / campaign-rules (rust, 4)",142443379232,completed,success,github-job-logs/142443379232.log.gz
+"verify / campaign-rules (python, 1)",142443379240,completed,success,github-job-logs/142443379240.log.gz
+"verify / campaign-rules (rust, 6)",142443379248,completed,success,github-job-logs/142443379248.log.gz
+"verify / campaign-rules (rust, 5)",142443379251,completed,success,github-job-logs/142443379251.log.gz
+"verify / campaign-rules (rust, 3)",142443379255,completed,success,github-job-logs/142443379255.log.gz
+"verify / campaign-rules (python, 2)",142443379270,completed,success,github-job-logs/142443379270.log.gz
+"verify / campaign-rules (python, 6)",142443379282,completed,success,github-job-logs/142443379282.log.gz
+"verify / campaign-rules (python, 4)",142443379285,completed,success,github-job-logs/142443379285.log.gz
+"verify / campaign-rules (rust, 2)",142443379316,completed,success,github-job-logs/142443379316.log.gz
+"verify / campaign-rules (rust, 1)",142443379346,completed,success,github-job-logs/142443379346.log.gz
+verify / scoped-tests,142443380510,completed,skipped,
+"verify / browser-ui (desktop-chromium, 2)",142443917665,completed,success,github-job-logs/142443917665.log.gz
+"verify / browser-ui (touch-chromium, 2)",142443917698,completed,success,github-job-logs/142443917698.log.gz
+"verify / browser-ui (desktop-chromium, 1)",142443917701,completed,success,github-job-logs/142443917701.log.gz
+"verify / browser-ui (touch-chromium, 3)",142443917704,completed,success,github-job-logs/142443917704.log.gz
+"verify / browser-ui (desktop-chromium, 3)",142443917721,completed,success,github-job-logs/142443917721.log.gz
+"verify / browser-ui (touch-chromium, 1)",142443917748,completed,success,github-job-logs/142443917748.log.gz
+verify / campaign-soak,142448335891,completed,success,github-job-logs/142448335891.log.gz
+verify / gate,142452887247,completed,success,github-job-logs/142452887247.log.gz

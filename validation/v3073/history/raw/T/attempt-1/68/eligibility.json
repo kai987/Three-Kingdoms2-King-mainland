@@ -1,0 +1,1231 @@
+[
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 1,
+    "city": "badong",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1161,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 2,
+    "city": "bajun",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "already_dispatched"
+      }
+    ],
+    "transfers": [
+      {
+        "entry_anchor": 5412,
+        "invoked_at": 1212,
+        "calculations": [
+          {
+            "function": "remake.logistics._present_count",
+            "line": 483,
+            "anchor": 5412,
+            "outcome": "normal",
+            "value": 2,
+            "absent_from_source": [
+              "clerk-000095"
+            ]
+          }
+        ],
+        "marks": {
+          "target": {
+            "line": 1484,
+            "anchor": 5412
+          },
+          "inbound": {
+            "line": 1487,
+            "anchor": 5412,
+            "target": "wuling"
+          },
+          "slots": {
+            "line": 1492,
+            "anchor": 5412,
+            "inbound": 0,
+            "wanted": 8,
+            "room": 97,
+            "slots": 0,
+            "reserve_officers": 2
+          }
+        },
+        "result": {
+          "line": 1492,
+          "anchor": 5412,
+          "outcome": "normal",
+          "value": false
+        }
+      }
+    ],
+    "entry_anchor": 5412,
+    "candidate": {
+      "line": 1208,
+      "anchor": 5412,
+      "before": {
+        "gold": 1168,
+        "grain": 113223,
+        "reserves": 2132,
+        "orders": 22,
+        "march_counter": 169,
+        "convoy_count": 22,
+        "roster": [
+          "clerk-000095",
+          679,
+          "clerk-000260"
+        ],
+        "dispatch_mark": 68,
+        "rng": [
+          2054015629,
+          3238
+        ]
+      },
+      "floors": {
+        "gold": [
+          1168,
+          200
+        ],
+        "grain": [
+          113223,
+          5000
+        ],
+        "reserves": [
+          2132,
+          500
+        ]
+      },
+      "passed_floors": {
+        "line": 1212,
+        "anchor": 5412
+      },
+      "after": {
+        "gold": 1168,
+        "grain": 113223,
+        "reserves": 2132,
+        "orders": 22,
+        "march_counter": 169,
+        "convoy_count": 22,
+        "roster": [
+          "clerk-000095",
+          679,
+          "clerk-000260"
+        ],
+        "dispatch_mark": 68,
+        "rng": [
+          2054015629,
+          3238
+        ]
+      }
+    },
+    "result": {
+      "line": 1212,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 3,
+    "city": "baxi",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 4,
+    "city": "dangqu",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 5,
+    "city": "fuling",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 6,
+    "city": "fuxian",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 7,
+    "city": "guanghan",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "in_transit"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 8,
+    "city": "hanjia",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 9,
+    "city": "hanzhong",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1161,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 10,
+    "city": "jiameng",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 11,
+    "city": "jiangyang",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 12,
+    "city": "jianning",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "in_transit"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 13,
+    "city": "jingzhao",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1161,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 14,
+    "city": "nanguang",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 15,
+    "city": "nanjun",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1161,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 16,
+    "city": "qianwei",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 17,
+    "city": "shujun",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 18,
+    "city": "wenshan",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 19,
+    "city": "wudu",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 20,
+    "city": "wuling",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1161,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 21,
+    "city": "xinggu",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 22,
+    "city": "yidu",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 23,
+    "city": "yiling",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 24,
+    "city": "yinping",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "in_transit"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 25,
+    "city": "yongchang",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 26,
+    "city": "yuexi",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 27,
+    "city": "yunnan",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 736,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "no_spare_officer"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 28,
+    "city": "zangke",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 29,
+    "city": "zhuti",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 30,
+    "city": "zitong",
+    "owner": "liu_zhang",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 718,
+        "anchor": 5412,
+        "outcome": "normal",
+        "reason": "in_transit"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5412,
+    "result": {
+      "line": 1213,
+      "anchor": 5412,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 31,
+    "city": "guangwei",
+    "owner": "ma_teng",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5432,
+    "result": {
+      "line": 1161,
+      "anchor": 5432,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 32,
+    "city": "jincheng",
+    "owner": "ma_teng",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5432,
+    "result": {
+      "line": 1161,
+      "anchor": 5432,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 33,
+    "city": "longxi",
+    "owner": "ma_teng",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5432,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5432,
+    "result": {
+      "line": 1213,
+      "anchor": 5432,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 34,
+    "city": "nanan",
+    "owner": "ma_teng",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5432,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5432,
+    "result": {
+      "line": 1213,
+      "anchor": 5432,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 35,
+    "city": "tianshui",
+    "owner": "ma_teng",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [],
+    "transfers": [],
+    "entry_anchor": 5432,
+    "result": {
+      "line": 1161,
+      "anchor": 5432,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 36,
+    "city": "wuwei",
+    "owner": "ma_teng",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5432,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5432,
+    "result": {
+      "line": 1213,
+      "anchor": 5432,
+      "outcome": "normal",
+      "value": false
+    }
+  },
+  {
+    "case": "N3",
+    "arm": "T",
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "ordinal": 37,
+    "city": "xiping",
+    "owner": "ma_teng",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    },
+    "non_grain": false,
+    "preview": [
+      {
+        "line": 720,
+        "anchor": 5432,
+        "outcome": "normal",
+        "reason": "insufficient_resources"
+      }
+    ],
+    "transfers": [],
+    "entry_anchor": 5432,
+    "result": {
+      "line": 1213,
+      "anchor": 5432,
+      "outcome": "normal",
+      "value": false
+    }
+  }
+]

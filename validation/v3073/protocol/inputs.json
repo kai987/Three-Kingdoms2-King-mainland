@@ -1,0 +1,337 @@
+{
+  "original_archive": {
+    "commit": "edef0b42427ae3dcb4300fa4777faa14896b358d",
+    "root": "validation/v307",
+    "members": {
+      "raw/execution-freeze.json": {
+        "sha256": "d5348702f9a511966597ff6e224985d61c3661c0a34895b7066ad6fc84a73da3",
+        "bytes": 4944,
+        "git_blob": "a4977f3cfd6e01e171fdeeadf093398e1e13fa3c"
+      },
+      "raw/local/N3/D/opening.save.json.gz": {
+        "sha256": "2420558a551135f173f772529a03c018b2141bf24a96c8b2b4515227d1288f7f",
+        "bytes": 167501,
+        "git_blob": "81fd247af6598142500914610b137465baf923df"
+      },
+      "raw/local/N3/D/opening-assets.json": {
+        "sha256": "933b041c7089d638315fb96850ebe4b154652860623a65e0508332c13883eb4b",
+        "bytes": 106685,
+        "git_blob": "18c314d977f28fe77bb39ec7baa3944901cccefa"
+      },
+      "raw/local/N3/D/events.jsonl.gz": {
+        "sha256": "5acff33a73a9c9faa98f2f8381120fe5d777cd3df04c99bd590fd50d60195b86",
+        "bytes": 495776,
+        "git_blob": "6022abae24f4b45a1a0823d0f7d72f6c327e9e00"
+      },
+      "raw/local/N3/D/actual-meals.jsonl.gz": {
+        "sha256": "4c6f4188e43757795f2f6da7671a2df0111a9ff3511d475fc0e84fd78a2cb876",
+        "bytes": 95522,
+        "git_blob": "3e4d93ffe4b744fc2bd12b90b9d20b23b1bf9a72"
+      },
+      "raw/local/N3/D/receipt.json": {
+        "sha256": "db4c867bdaeb28971e7580a52ae7322b19b544727e4a1f8047db6aaf7d269fc9",
+        "bytes": 2943,
+        "git_blob": "096d2ffa1a5e9a1975c87248c441925361256bb8"
+      }
+    }
+  },
+  "previous_archive": {
+    "commit": "17aab9b1d5925323c07f0bcaa092c5e9fe9c2949",
+    "root": "validation/v3072",
+    "members": {
+      "summary/checks/source-identity.json": {
+        "sha256": "cfeb234798ba144184c7860720405f15c087a3b88685639a3f15fd0739ed1d2f",
+        "bytes": 1159,
+        "git_blob": "d9e9dda75cb4b0256ffe5f378c7889e1f9226eff"
+      },
+      "summary/checks/stage-status.json": {
+        "sha256": "f59d38fe2f958707eba17bd34c8e006a94a291853219756cac08a90d1bd1fa7c",
+        "bytes": 3996,
+        "git_blob": "a115c30781067c6e4dcf41edf840b5b1edc9b162"
+      },
+      "summary/checks/decoded-opening-rules.json": {
+        "sha256": "270b11320c36cd65f236f4ee907bec3d84c4d2b6e00bff60301c946a00849394",
+        "bytes": 3346,
+        "git_blob": "a2aea939591b3fd4b9bd3d31096766fa6f30d03d"
+      },
+      "summary/checks/ordered-equivalence.json": {
+        "sha256": "6ff7a1d3608526cb1f9f9a873edd0c3226ac763f3b4e262eaafc5cde0b41f05c",
+        "bytes": 17205,
+        "git_blob": "0b2f6562df2f12c17fac7cd8e67c47229130aeb9"
+      },
+      "summary/data/n3-original-task.json": {
+        "sha256": "af74fb7d5321a2b5e05306d3398eb22a8f7b932cb4a8ed767b939266a026c054",
+        "bytes": 339362,
+        "git_blob": "d2aa69d6f53a0d931a42085d72ae527170773b34"
+      },
+      "summary/data/purchase-and-dispatch.json": {
+        "sha256": "83389633322f143ef25036af340dc8d2bb8956c1814be0dd72d3edeffe84f676",
+        "bytes": 29110,
+        "git_blob": "c8cb44912faa794e28e4759a30986304f39a0714"
+      },
+      "summary/data/domestic-branches.json": {
+        "sha256": "e7404642860f7edb47a20d8568374d869220d1730a73d055ec357c5be5fc9219",
+        "bytes": 55185,
+        "git_blob": "65b5cad22ea91b0a188d5e0c50f50e27a883d4f6"
+      },
+      "summary/data/n2-cargo-summary.json": {
+        "sha256": "087c35baf947f140a5daeb9d8144fc3d3624bfce10682638542679fed2c43a26",
+        "bytes": 769,
+        "git_blob": "baa7294253f86f103ba8b97f79483b1907f6ed0c"
+      },
+      "summary/data/six-arm-comparison.json": {
+        "sha256": "03f49768a99857188037d30a3320c1e191919988c10f9fc0accdeb7936f25206",
+        "bytes": 100392,
+        "git_blob": "91e9c3199431424f15ef3042cd7c3c4ce3cba685"
+      },
+      "summary/data/terminal-credit-bridges.json": {
+        "sha256": "7e338b29450f54583a8baeb16c25e909e2599010f1fdb7d1575ee73477ffc14d",
+        "bytes": 238457,
+        "git_blob": "687e4689ce7313bf229e3bc0655b928d4d4f5c3a"
+      },
+      "raw/D/attempt-1/65/actual-receipt.json": {
+        "sha256": "a25c65531ba9329e42f3e3c851a0f7ab4fd620d758029cb18fc429dd4f3398cf",
+        "bytes": 307,
+        "git_blob": "6315251d22d55e28791530aa56d59bbdb562e9e8"
+      },
+      "raw/D/attempt-1/65/events.jsonl.gz": {
+        "sha256": "8f5bf1ef3dcc2a393ac6b90d16417bb9b534e4af554d16af05959727c8cfacad",
+        "bytes": 41874,
+        "git_blob": "3204ff0b1c75a5c8dc82238f98f04812b30c4ac6"
+      },
+      "raw/D/attempt-1/65/actual-meals.jsonl.gz": {
+        "sha256": "27cfac711555ed088b247d8e51e14d09b156a9f86ffc417dbdf92c15f511ad8b",
+        "bytes": 10306,
+        "git_blob": "1c42cd7fee7af36c8f675b76882b53da91b0a262"
+      },
+      "raw/D/attempt-1/65/coverage.json": {
+        "sha256": "5496abb655a39f32a27821c67764d1ced52fb2d185882f9a34ac0f5f95019a91",
+        "bytes": 5933,
+        "git_blob": "19d00cc500aa63d62fc14b20b7b2ec848de79408"
+      },
+      "raw/D/attempt-1/65/sidecar.jsonl.gz": {
+        "sha256": "6a37ef132725509d1f7d54b5ec9707624f9b3762d1b3521ba549d7b5209c7d88",
+        "bytes": 407089,
+        "git_blob": "a517a93075e980196ddd3bfad865b429b9c95077"
+      },
+      "raw/D/attempt-1/66/actual-receipt.json": {
+        "sha256": "204578734f135cc8f48381fb16e947f74a6f86d09ca64d9cffaf5ad83cd5b733",
+        "bytes": 306,
+        "git_blob": "3d7fc8912f3fc662881164761eb9e16c165ad8da"
+      },
+      "raw/D/attempt-1/66/events.jsonl.gz": {
+        "sha256": "b16802d86147d2ca806ecdbdd5b20b589c5ae3893ca089ca501e27ec5e3c2f19",
+        "bytes": 64367,
+        "git_blob": "1bbf74c525a89ba53dbd928a5dcfac4fd92427b3"
+      },
+      "raw/D/attempt-1/66/actual-meals.jsonl.gz": {
+        "sha256": "b7ebfb5e2a9fefb27d0ae9449304342438afad9c670a9f84089743a59570d200",
+        "bytes": 11074,
+        "git_blob": "857c57495883522b8e8da696bb31aba376420296"
+      },
+      "raw/D/attempt-1/66/coverage.json": {
+        "sha256": "67e079b112ea7a7faaf8b77aa20023645861e76e2eba794335e5291f49fcf0a3",
+        "bytes": 6001,
+        "git_blob": "423bccec20c0afa191d7669c31a1d0a68ecfc5d2"
+      },
+      "raw/D/attempt-1/66/sidecar.jsonl.gz": {
+        "sha256": "e7df7b9f588d54e7d9cc6db6bad77f58bf0a1b5c75b430727040b0a8cb00d008",
+        "bytes": 454446,
+        "git_blob": "7b3a11bcbf6228bb8f6712d8d0ed2949c26eb5e2"
+      },
+      "raw/D/attempt-1/67/actual-receipt.json": {
+        "sha256": "ce5e584abb82cd65490771de20111bccb7a0c47d4e2b9cf3403123aaea69e2c1",
+        "bytes": 307,
+        "git_blob": "069557befe24c84e4c51d8d6480e5530ab78717d"
+      },
+      "raw/D/attempt-1/67/events.jsonl.gz": {
+        "sha256": "5d5b71baba271491b523322cffcf0d4f7e58e45bb98bb70e185497da97a91138",
+        "bytes": 60056,
+        "git_blob": "3d7c0333aedb759c112ff3c0c8adf81aa1da9e0a"
+      },
+      "raw/D/attempt-1/67/actual-meals.jsonl.gz": {
+        "sha256": "36647305478e47670b0ec6ab0a34200ad0d5e5dd08eae935a98b0df0e2866fa6",
+        "bytes": 12556,
+        "git_blob": "708b4a88b94933ced835d6c3b67328b427ec32a9"
+      },
+      "raw/D/attempt-1/67/coverage.json": {
+        "sha256": "8aafa599e46ee57a527d54580f8ddd480a3ee453987134509bbf76baf44c921b",
+        "bytes": 5589,
+        "git_blob": "8842fa17096b570a9688c9a98c1915fde1fcf255"
+      },
+      "raw/D/attempt-1/67/sidecar.jsonl.gz": {
+        "sha256": "61e03d3c5554022d0106cbac1e8eae617e7f9d2f1637261a477d1b1e905f6791",
+        "bytes": 197081,
+        "git_blob": "72844fd91438531a7c6abe157eae0b00c3928d53"
+      },
+      "raw/D/attempt-1/68/actual-receipt.json": {
+        "sha256": "9399abd7ed5be9529f70fbdaf2b6465294836d58eaeb623c5392692f9230b6f7",
+        "bytes": 307,
+        "git_blob": "5465e73a1316ef3c2d37e7fb32db99c8469ba107"
+      },
+      "raw/D/attempt-1/68/events.jsonl.gz": {
+        "sha256": "d5ed62abd19dc6fb838c3c22cf071152449e77c9cf8077dfeee5000367ffb7c9",
+        "bytes": 47667,
+        "git_blob": "504d553f4157f4d8d2a72dbe4d09c11eb2ceef76"
+      },
+      "raw/D/attempt-1/68/actual-meals.jsonl.gz": {
+        "sha256": "d31ee0d2ad87a1d69c08c5e10bda24fa7aa4b93310e5e476601ff0eac9d1ad90",
+        "bytes": 11187,
+        "git_blob": "7025dc2dce64abdb6534a04c17d42002b6d8c50a"
+      },
+      "raw/D/attempt-1/68/coverage.json": {
+        "sha256": "ba6ed78c5f33f0f7ecfe48c9ad1811ff7e0ff897e8caf8c22e168faa6e7c2df2",
+        "bytes": 6782,
+        "git_blob": "917a1220df4edc7537cbbfdeb86d02eca22153bb"
+      },
+      "raw/D/attempt-1/68/sidecar.jsonl.gz": {
+        "sha256": "75421e9f782f013445f69b78ab18cb1dd63344dacc50546a2f7d36b68373290e",
+        "bytes": 367708,
+        "git_blob": "935c04fda362bff29d9b63db60c2c521c7080e0f"
+      }
+    }
+  },
+  "legacy_capture": {
+    "commit": "aa923a0079f868a727b3d679e2ba5380ab63d753",
+    "root": "validation/v3062",
+    "members": {
+      "summary/sources/v3062_run.py": {
+        "bytes": 23715,
+        "sha256": "63969be85f445cc9a231b06719ba1484d81f5ca98e03f2e2e0d62e25412ec086",
+        "git_blob": "613d743696409e1a3666fc72f61a09dea9c6a499"
+      }
+    }
+  },
+  "source_inputs": {
+    "commit": "22cef809dc0383b495a95d2ecfee7a5e9277c2dc",
+    "root": "",
+    "members": {
+      "game/data/campaigns/208-10.json": {
+        "sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+        "bytes": 6415768,
+        "git_blob": "48bf031c7275ed7558fc45d7046d28b4a7b1349f"
+      },
+      "tests/campaign_fixtures.py": {
+        "sha256": "3ecd3250424f47310518caeeb8fe6f19795248229239fe11fdc452bd706b0ca8",
+        "bytes": 19448,
+        "git_blob": "952853862e447aa0a79df57b65de452595bbcdc5"
+      }
+    }
+  },
+  "openings": {
+    "D": {
+      "version": 3,
+      "catalog": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "checksum": "dfa0584087ab42eea9a565f4a8f5ae830dff2ffd7d25fbce0b63f296f05b9a9d",
+      "world": "0500ceb4bc7dd75dd518044e907c793fa4b7ff2162d04b23c5a35402c6246cec",
+      "scenario": "mainland208-10",
+      "turn": 65,
+      "phase": "city",
+      "seed": 3,
+      "rng": {
+        "state": 1270425141,
+        "draws": 2994
+      },
+      "extension_keys": [
+        "ai_attacks",
+        "ai_cursor",
+        "ai_logistics_pressure",
+        "ai_logistics_strategy_version",
+        "ai_queue",
+        "ai_reports",
+        "ai_strategy",
+        "ai_war_recovery",
+        "army_ration_budget_rules_version",
+        "city_development",
+        "civil_staff",
+        "command_books",
+        "dated_events",
+        "difficulty",
+        "diplomacy",
+        "domestic",
+        "economy_rules_version",
+        "ended_factions",
+        "equipment",
+        "events",
+        "facilities",
+        "free_locations",
+        "grain_market",
+        "grain_rations",
+        "grain_scale",
+        "historical_campaigns",
+        "leaders",
+        "logistics",
+        "logistics_rules_version",
+        "node_refill_rules_version",
+        "node_wait_rules_version",
+        "officer_actions",
+        "outcome",
+        "payroll",
+        "pending_succession",
+        "regional_market",
+        "regional_market_rules_version",
+        "route_safety",
+        "route_safety_mode",
+        "route_safety_rules_version",
+        "strategic_granary",
+        "strategic_granary_rules_version",
+        "transport_emergency_rules_version",
+        "travel",
+        "treasury",
+        "weather_forecast_version",
+        "weather_rules_version",
+        "winter_weather"
+      ],
+      "missing": [
+        "transport_capacity_rules_version",
+        "transport_coordination_rules_version"
+      ],
+      "versions": {
+        "ai_logistics_strategy_version": 211,
+        "army_ration_budget_rules_version": 306,
+        "economy_rules_version": 2,
+        "logistics_rules_version": 2,
+        "node_refill_rules_version": 3062,
+        "node_wait_rules_version": 307,
+        "regional_market_rules_version": 301,
+        "route_safety_mode": "full",
+        "route_safety_rules_version": 3053,
+        "strategic_granary_rules_version": 302,
+        "transport_emergency_rules_version": 222,
+        "weather_forecast_version": 231,
+        "weather_rules_version": 23
+      },
+      "rule_features": {
+        "strategic_granary": {
+          "features": {
+            "proactive": true,
+            "relay": false,
+            "winter": true
+          }
+        }
+      },
+      "logistics_bajun": {
+        "owner": "liu_zhang",
+        "policy": {
+          "enabled": true,
+          "target_city": null,
+          "reserve_gold": 200,
+          "reserve_grain": 5000,
+          "reserve_reserves": 500,
+          "reserve_officers": 2,
+          "target_gold": 600,
+          "target_grain": 18000,
+          "target_reserves": 2000,
+          "target_officers": 10,
+          "allow_sea": false,
+          "allow_special": false,
+          "max_gold": 2000,
+          "max_grain": 50000,
+          "max_reserves": 1000,
+          "max_officers": 3
+        },
+        "last_dispatch_turn": 59
+      }
+    }
+  }
+}

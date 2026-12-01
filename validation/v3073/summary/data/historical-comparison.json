@@ -1,0 +1,638 @@
+{
+  "controls": [
+    {
+      "command": 65,
+      "state_equal": true,
+      "rng_equal": true,
+      "streams_equal": {
+        "events": true,
+        "actual-meals": true
+      },
+      "entries": 0,
+      "creations": 0
+    },
+    {
+      "command": 66,
+      "state_equal": true,
+      "rng_equal": true,
+      "streams_equal": {
+        "events": true,
+        "actual-meals": true
+      },
+      "entries": 0,
+      "creations": 0
+    },
+    {
+      "command": 67,
+      "state_equal": true,
+      "rng_equal": true,
+      "streams_equal": {
+        "events": true,
+        "actual-meals": true
+      },
+      "entries": 0,
+      "creations": 0
+    },
+    {
+      "command": 68,
+      "state_equal": true,
+      "rng_equal": true,
+      "streams_equal": {
+        "events": true,
+        "actual-meals": true
+      },
+      "entries": 1,
+      "creations": 0
+    }
+  ],
+  "decisions": {
+    "no_slots": 1
+  },
+  "first_entry": {
+    "command": 68,
+    "turn": 68,
+    "phase": "ai",
+    "owner": "liu_zhang",
+    "city": "bajun",
+    "ordinal": 2,
+    "decision": "no_slots",
+    "parent": {
+      "module": "remake.domestic",
+      "name": "run_automatic",
+      "line": 886
+    }
+  },
+  "first_creation": null,
+  "first_difference": null,
+  "original_task": {
+    "state": "not_created",
+    "observed": [],
+    "bajun_command_68": [
+      {
+        "ordinal": 2,
+        "owner": "liu_zhang",
+        "city": "bajun",
+        "parent": {
+          "module": "remake.domestic",
+          "name": "run_automatic",
+          "line": 886
+        },
+        "preview": [
+          {
+            "line": 718,
+            "anchor": 5412,
+            "outcome": "normal",
+            "reason": "already_dispatched"
+          }
+        ],
+        "transfers": [
+          {
+            "entry_anchor": 5412,
+            "invoked_at": 1212,
+            "calculations": [
+              {
+                "function": "remake.logistics._present_count",
+                "line": 483,
+                "anchor": 5412,
+                "outcome": "normal",
+                "value": 2,
+                "absent_from_source": [
+                  "clerk-000095"
+                ]
+              }
+            ],
+            "marks": {
+              "target": {
+                "line": 1484,
+                "anchor": 5412
+              },
+              "inbound": {
+                "line": 1487,
+                "anchor": 5412,
+                "target": "wuling"
+              },
+              "slots": {
+                "line": 1492,
+                "anchor": 5412,
+                "inbound": 0,
+                "wanted": 8,
+                "room": 97,
+                "slots": 0,
+                "reserve_officers": 2
+              }
+            },
+            "result": {
+              "line": 1492,
+              "anchor": 5412,
+              "outcome": "normal",
+              "value": false
+            }
+          }
+        ],
+        "result": {
+          "line": 1212,
+          "anchor": 5412,
+          "outcome": "normal",
+          "value": false
+        },
+        "candidate": {
+          "line": 1208,
+          "anchor": 5412,
+          "before": {
+            "gold": 1168,
+            "grain": 113223,
+            "reserves": 2132,
+            "orders": 22,
+            "march_counter": 169,
+            "convoy_count": 22,
+            "roster": [
+              "clerk-000095",
+              679,
+              "clerk-000260"
+            ],
+            "dispatch_mark": 68,
+            "rng": [
+              2054015629,
+              3238
+            ]
+          },
+          "floors": {
+            "gold": [
+              1168,
+              200
+            ],
+            "grain": [
+              113223,
+              5000
+            ],
+            "reserves": [
+              2132,
+              500
+            ]
+          },
+          "passed_floors": {
+            "line": 1212,
+            "anchor": 5412
+          },
+          "after": {
+            "gold": 1168,
+            "grain": 113223,
+            "reserves": 2132,
+            "orders": 22,
+            "march_counter": 169,
+            "convoy_count": 22,
+            "roster": [
+              "clerk-000095",
+              679,
+              "clerk-000260"
+            ],
+            "dispatch_mark": 68,
+            "rng": [
+              2054015629,
+              3238
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "candidate_entries": [
+    {
+      "case": "N3",
+      "arm": "T",
+      "command": 68,
+      "turn": 68,
+      "phase": "ai",
+      "ordinal": 2,
+      "city": "bajun",
+      "owner": "liu_zhang",
+      "parent": {
+        "module": "remake.domestic",
+        "name": "run_automatic",
+        "line": 886
+      },
+      "non_grain": false,
+      "preview": [
+        {
+          "line": 718,
+          "anchor": 5412,
+          "outcome": "normal",
+          "reason": "already_dispatched"
+        }
+      ],
+      "transfers": [
+        {
+          "entry_anchor": 5412,
+          "invoked_at": 1212,
+          "calculations": [
+            {
+              "function": "remake.logistics._present_count",
+              "line": 483,
+              "anchor": 5412,
+              "outcome": "normal",
+              "value": 2,
+              "absent_from_source": [
+                "clerk-000095"
+              ]
+            }
+          ],
+          "marks": {
+            "target": {
+              "line": 1484,
+              "anchor": 5412
+            },
+            "inbound": {
+              "line": 1487,
+              "anchor": 5412,
+              "target": "wuling"
+            },
+            "slots": {
+              "line": 1492,
+              "anchor": 5412,
+              "inbound": 0,
+              "wanted": 8,
+              "room": 97,
+              "slots": 0,
+              "reserve_officers": 2
+            }
+          },
+          "result": {
+            "line": 1492,
+            "anchor": 5412,
+            "outcome": "normal",
+            "value": false
+          }
+        }
+      ],
+      "entry_anchor": 5412,
+      "candidate": {
+        "line": 1208,
+        "anchor": 5412,
+        "before": {
+          "gold": 1168,
+          "grain": 113223,
+          "reserves": 2132,
+          "orders": 22,
+          "march_counter": 169,
+          "convoy_count": 22,
+          "roster": [
+            "clerk-000095",
+            679,
+            "clerk-000260"
+          ],
+          "dispatch_mark": 68,
+          "rng": [
+            2054015629,
+            3238
+          ]
+        },
+        "floors": {
+          "gold": [
+            1168,
+            200
+          ],
+          "grain": [
+            113223,
+            5000
+          ],
+          "reserves": [
+            2132,
+            500
+          ]
+        },
+        "passed_floors": {
+          "line": 1212,
+          "anchor": 5412
+        },
+        "after": {
+          "gold": 1168,
+          "grain": 113223,
+          "reserves": 2132,
+          "orders": 22,
+          "march_counter": 169,
+          "convoy_count": 22,
+          "roster": [
+            "clerk-000095",
+            679,
+            "clerk-000260"
+          ],
+          "dispatch_mark": 68,
+          "rng": [
+            2054015629,
+            3238
+          ]
+        }
+      },
+      "result": {
+        "line": 1212,
+        "anchor": 5412,
+        "outcome": "normal",
+        "value": false
+      },
+      "decision": "no_slots",
+      "route_not_evaluated": true,
+      "transfer_observation": "observed"
+    }
+  ],
+  "producer": "fb8c1840d97cbc71e75a08639b5d7019d3e1200d",
+  "history": {
+    "D0": {
+      "entered": 4,
+      "committed": 4,
+      "sealed": 4,
+      "failed": 0,
+      "rolled_back": 0,
+      "retried": 0
+    },
+    "T": {
+      "entered": 4,
+      "committed": 4,
+      "sealed": 4,
+      "failed": 0,
+      "rolled_back": 0,
+      "retried": 0
+    }
+  },
+  "d0_equivalence": [
+    {
+      "case": "N3",
+      "arm": "D",
+      "command": 65,
+      "actual": {
+        "index": 65,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 66,
+        "state": "f696029312b60171ebdc5c77612174a03aa4151835b3766b73cb0aac11a497b5",
+        "rng": {
+          "state": 2389787112,
+          "draws": 3022
+        }
+      },
+      "original": {
+        "index": 65,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 66,
+        "state": "f696029312b60171ebdc5c77612174a03aa4151835b3766b73cb0aac11a497b5",
+        "rng": {
+          "state": 2389787112,
+          "draws": 3022
+        }
+      },
+      "streams": {
+        "events": {
+          "status": "ready",
+          "file": {
+            "bytes": 41874,
+            "sha256": "8f5bf1ef3dcc2a393ac6b90d16417bb9b534e4af554d16af05959727c8cfacad"
+          },
+          "original_full_file": {
+            "bytes": 495776,
+            "sha256": "5acff33a73a9c9faa98f2f8381120fe5d777cd3df04c99bd590fd50d60195b86"
+          },
+          "actual": {
+            "count": 1337,
+            "sha256": "7743a4de1188d650248082d247c595b654d82152e302a1dbb1f4d670bec55299"
+          },
+          "original": {
+            "count": 1337,
+            "sha256": "7743a4de1188d650248082d247c595b654d82152e302a1dbb1f4d670bec55299"
+          },
+          "equivalent": true
+        },
+        "actual-meals": {
+          "status": "ready",
+          "file": {
+            "bytes": 10306,
+            "sha256": "27cfac711555ed088b247d8e51e14d09b156a9f86ffc417dbdf92c15f511ad8b"
+          },
+          "original_full_file": {
+            "bytes": 95522,
+            "sha256": "4c6f4188e43757795f2f6da7671a2df0111a9ff3511d475fc0e84fd78a2cb876"
+          },
+          "actual": {
+            "count": 206,
+            "sha256": "6d64002e63ad67498cd6d52f8755a77eda33bfabd1411bf76a3d1db3dc169378"
+          },
+          "original": {
+            "count": 206,
+            "sha256": "6d64002e63ad67498cd6d52f8755a77eda33bfabd1411bf76a3d1db3dc169378"
+          },
+          "equivalent": true
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "case": "N3",
+      "arm": "D",
+      "command": 66,
+      "actual": {
+        "index": 66,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 67,
+        "state": "e1d15e19fab9e2b6b4ecbf1e649cdc9b97387f501ebf751147d811d646ebad9a",
+        "rng": {
+          "state": 497757157,
+          "draws": 3204
+        }
+      },
+      "original": {
+        "index": 66,
+        "diagnostic_rows": 206,
+        "action": "observe_turn",
+        "turn": 67,
+        "state": "e1d15e19fab9e2b6b4ecbf1e649cdc9b97387f501ebf751147d811d646ebad9a",
+        "rng": {
+          "state": 497757157,
+          "draws": 3204
+        }
+      },
+      "streams": {
+        "events": {
+          "status": "ready",
+          "file": {
+            "bytes": 64367,
+            "sha256": "b16802d86147d2ca806ecdbdd5b20b589c5ae3893ca089ca501e27ec5e3c2f19"
+          },
+          "original_full_file": {
+            "bytes": 495776,
+            "sha256": "5acff33a73a9c9faa98f2f8381120fe5d777cd3df04c99bd590fd50d60195b86"
+          },
+          "actual": {
+            "count": 2216,
+            "sha256": "4a2172acfb13a35b38775bc8f6c8902da2e5a1922ee9417261ebd2155d050612"
+          },
+          "original": {
+            "count": 2216,
+            "sha256": "4a2172acfb13a35b38775bc8f6c8902da2e5a1922ee9417261ebd2155d050612"
+          },
+          "equivalent": true
+        },
+        "actual-meals": {
+          "status": "ready",
+          "file": {
+            "bytes": 11074,
+            "sha256": "b7ebfb5e2a9fefb27d0ae9449304342438afad9c670a9f84089743a59570d200"
+          },
+          "original_full_file": {
+            "bytes": 95522,
+            "sha256": "4c6f4188e43757795f2f6da7671a2df0111a9ff3511d475fc0e84fd78a2cb876"
+          },
+          "actual": {
+            "count": 206,
+            "sha256": "bbd8933ea0f4b7065bc9a785d78e03f5dd04cc1d9e159f77e6a698400524bc12"
+          },
+          "original": {
+            "count": 206,
+            "sha256": "bbd8933ea0f4b7065bc9a785d78e03f5dd04cc1d9e159f77e6a698400524bc12"
+          },
+          "equivalent": true
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "case": "N3",
+      "arm": "D",
+      "command": 67,
+      "actual": {
+        "index": 67,
+        "diagnostic_rows": 242,
+        "action": "observe_turn",
+        "turn": 68,
+        "state": "832859c041daeb06297a282a395843a2a7ddd36607456363ba9dfda490ee0dc0",
+        "rng": {
+          "state": 4012212874,
+          "draws": 3234
+        }
+      },
+      "original": {
+        "index": 67,
+        "diagnostic_rows": 242,
+        "action": "observe_turn",
+        "turn": 68,
+        "state": "832859c041daeb06297a282a395843a2a7ddd36607456363ba9dfda490ee0dc0",
+        "rng": {
+          "state": 4012212874,
+          "draws": 3234
+        }
+      },
+      "streams": {
+        "events": {
+          "status": "ready",
+          "file": {
+            "bytes": 60056,
+            "sha256": "5d5b71baba271491b523322cffcf0d4f7e58e45bb98bb70e185497da97a91138"
+          },
+          "original_full_file": {
+            "bytes": 495776,
+            "sha256": "5acff33a73a9c9faa98f2f8381120fe5d777cd3df04c99bd590fd50d60195b86"
+          },
+          "actual": {
+            "count": 1620,
+            "sha256": "96dd139dbcd376e3b4ce9a986be8c04d2f7ed23bc085757531ece0b8993cdf22"
+          },
+          "original": {
+            "count": 1620,
+            "sha256": "96dd139dbcd376e3b4ce9a986be8c04d2f7ed23bc085757531ece0b8993cdf22"
+          },
+          "equivalent": true
+        },
+        "actual-meals": {
+          "status": "ready",
+          "file": {
+            "bytes": 12556,
+            "sha256": "36647305478e47670b0ec6ab0a34200ad0d5e5dd08eae935a98b0df0e2866fa6"
+          },
+          "original_full_file": {
+            "bytes": 95522,
+            "sha256": "4c6f4188e43757795f2f6da7671a2df0111a9ff3511d475fc0e84fd78a2cb876"
+          },
+          "actual": {
+            "count": 242,
+            "sha256": "0161f4e5e135c9e8906227a6cef9fe8e392def574c17e00be6a63428ea4dd7a0"
+          },
+          "original": {
+            "count": 242,
+            "sha256": "0161f4e5e135c9e8906227a6cef9fe8e392def574c17e00be6a63428ea4dd7a0"
+          },
+          "equivalent": true
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "case": "N3",
+      "arm": "D",
+      "command": 68,
+      "actual": {
+        "index": 68,
+        "diagnostic_rows": 222,
+        "action": "observe_turn",
+        "turn": 69,
+        "state": "39fb0ee3cb421b1d84a489bf7029740e2df096038faf6c2d447fd507d04b19b8",
+        "rng": {
+          "state": 1219374221,
+          "draws": 3255
+        }
+      },
+      "original": {
+        "index": 68,
+        "diagnostic_rows": 222,
+        "action": "observe_turn",
+        "turn": 69,
+        "state": "39fb0ee3cb421b1d84a489bf7029740e2df096038faf6c2d447fd507d04b19b8",
+        "rng": {
+          "state": 1219374221,
+          "draws": 3255
+        }
+      },
+      "streams": {
+        "events": {
+          "status": "ready",
+          "file": {
+            "bytes": 47667,
+            "sha256": "d5ed62abd19dc6fb838c3c22cf071152449e77c9cf8077dfeee5000367ffb7c9"
+          },
+          "original_full_file": {
+            "bytes": 495776,
+            "sha256": "5acff33a73a9c9faa98f2f8381120fe5d777cd3df04c99bd590fd50d60195b86"
+          },
+          "actual": {
+            "count": 1413,
+            "sha256": "94ee28ab8077be7d6587d044cd57c60832fde9fe25f9a3a67e2de8c82dfad967"
+          },
+          "original": {
+            "count": 1413,
+            "sha256": "94ee28ab8077be7d6587d044cd57c60832fde9fe25f9a3a67e2de8c82dfad967"
+          },
+          "equivalent": true
+        },
+        "actual-meals": {
+          "status": "ready",
+          "file": {
+            "bytes": 11187,
+            "sha256": "d31ee0d2ad87a1d69c08c5e10bda24fa7aa4b93310e5e476601ff0eac9d1ad90"
+          },
+          "original_full_file": {
+            "bytes": 95522,
+            "sha256": "4c6f4188e43757795f2f6da7671a2df0111a9ff3511d475fc0e84fd78a2cb876"
+          },
+          "actual": {
+            "count": 222,
+            "sha256": "b31d214771c537ffb89be635716a42d9a08f233b8cb3a539dad9fecda1b06fd1"
+          },
+          "original": {
+            "count": 222,
+            "sha256": "b31d214771c537ffb89be635716a42d9a08f233b8cb3a539dad9fecda1b06fd1"
+          },
+          "equivalent": true
+        }
+      },
+      "status": "passed"
+    }
+  ]
+}
