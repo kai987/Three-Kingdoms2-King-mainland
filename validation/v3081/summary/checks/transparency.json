@@ -1,0 +1,20 @@
+{
+  "3043": {
+    "scenario": "227-02",
+    "seed": 2026,
+    "unobserved_backend": "python",
+    "observed_backend": "rust",
+    "identical_turns": 108,
+    "terminal_save_equal": true,
+    "terminal_save_checksum": "4806904259c988434d615c08cdac0870e5b9fdd07c9b3857a9c5ded378de06e9"
+  },
+  "308": {
+    "scenario": "227-02",
+    "seed": 2026,
+    "unobserved_backend": "python",
+    "observed_backend": "rust",
+    "identical_turns": 108,
+    "terminal_save_equal": true,
+    "terminal_save_checksum": "403944a8407fccbe7a534434bef93aff38a7b53f64f8abbb46147ac7cb2939dc"
+  }
+}

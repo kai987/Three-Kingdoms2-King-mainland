@@ -1,0 +1,7 @@
+{
+  "base": "../3043/events.jsonl.gz",
+  "transformation": "v3081_analysis.variant_bytes",
+  "uncompressed_sha256": "b2f8e13a04b43fe35a20a2ae397d44b8f65262c3c71cb728a9a38f717e1df6d1",
+  "uncompressed_bytes": 44593911,
+  "original_gzip_sha256": "41c3473b6117adacb907848a936a720bb8ae5c51cc0ee9be0f02853496ccfaab"
+}
