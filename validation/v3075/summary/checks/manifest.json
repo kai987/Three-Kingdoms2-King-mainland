@@ -1,0 +1,90 @@
+{
+  "archive_branch": "codex/personnel-competition-v3075-validation-archives",
+  "baseline": "c535688168fa151f66560856ff4dd8b43320a1b6",
+  "baseline_arms": {
+    "184-02": {
+      "catalog_sha256": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+      "counts": {},
+      "date": "184-02",
+      "final": "bdc63c906fb43f28e0c28d1c1fc8058de47c101dcd6f2ae8f99ddf41c1274a33",
+      "seed": 2026,
+      "turns": 72
+    },
+    "208-10": {
+      "catalog_sha256": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+      "counts": {},
+      "date": "208-10",
+      "final": "9853fa9984dbd943ad4f08a8653a5e735534dfde6cbcf73e0194a9e29952f65b",
+      "seed": 3,
+      "turns": 72
+    },
+    "227-02": {
+      "catalog_sha256": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+      "counts": {
+        "competition": 2,
+        "selected": 2,
+        "urgent": 1
+      },
+      "date": "227-02",
+      "final": "59bfaa53d3c1ca04d6b1ed597f02ef0eca68141f86272b74a571e236b68040e3",
+      "seed": 2026,
+      "turns": 72
+    }
+  },
+  "baseline_observer": "6ed68d40d8872ac73723be897a5e3d59c34f2642",
+  "baseline_source_tree": "e035fe31721b6b4ba0055fb7d94edf19ef8392cd",
+  "candidate_field": "personnel_reservation_rules_version",
+  "candidate_value": 3075,
+  "default": "absent",
+  "deployed": false,
+  "development_branch": "codex/personnel-competition-v3075",
+  "files": {
+    "game/app.js": "5af4777c8e6fee02632a35bf157827cbaba4848569f769f8c9b3819cafadfc5d",
+    "game/assets/map-presentation.json": "242e4349f6952057d242219a48b3b0447266c30194e8043c3b28c24223c5b6ca",
+    "game/config/map-source.json": "055d22bbab4cebf587d20cf2a34ca74b184b21580a70bb12dffacff67da00c2f",
+    "game/config/route-geometry.json": "1a553b38df834823a08a2febe752dc3e0523d7c22fec8d15056336a191108199",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8"
+  },
+  "final_source": "c6d9003ab3429b3b2dfb0daa7d8f92773c5e0a71",
+  "final_source_tree": "1ffcad066f34c1ae04f24c474bf2a1ce7b464396",
+  "freeze": "542ecbc971648f0ffba1d5bfaa388de081a89e74",
+  "initial_domain": "1a696a4e3016bbe7a59a9fadce18d215b4b1d657",
+  "merged": false,
+  "opening": "summary/sources/opening.json",
+  "paired": {
+    "backends": [
+      "python",
+      "rust"
+    ],
+    "changed_fields": [
+      "extension.personnel_reservation_rules_version"
+    ],
+    "phase": "committed boundary immediately preceding the observer command",
+    "scenario": "227-02",
+    "seed": 2026,
+    "selective_sampling": "first conflict and first urgent conflict from one campaign; windows overlap",
+    "start_turns": [
+      50,
+      53
+    ],
+    "turns_per_arm": 12
+  },
+  "screening_scope": "three listed seeds, 72 observer turns per opening",
+  "simulation_build_same_source_as_tip": true,
+  "system": {
+    "hashseed": 0,
+    "machine": "arm64",
+    "native_sha256": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985",
+    "os": "Darwin",
+    "python": "3.13.16"
+  },
+  "unchanged_game_source_during_initial_screen": true,
+  "unexecuted": [
+    "multiyear economic matrix",
+    "natural holdouts",
+    "global economic benefit",
+    "deployment"
+  ]
+}

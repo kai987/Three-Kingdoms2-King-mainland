@@ -1,0 +1,4 @@
+scenario,seed,turns,selected,conflicts,urgent,actual_substitutions,equal_domain_and_rng
+184-02,2026,72,0,0,0,0,72
+208-10,3,72,0,0,0,0,72
+227-02,2026,72,2,2,1,0,72

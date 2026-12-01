@@ -1,0 +1,5 @@
+backend,arm,channel,actual_food_receipt,purchase_cost_gold,books,source_officers,meals,due,paid,opening_grain,closing_grain,front_officers_received,front_troops_received
+python,disabled,regional,1574,14,2,13,2,2948,2948,1484,110,0,0
+python,enabled,local,1574,18,2,13,2,2948,2948,1484,110,1,2926
+rust,disabled,regional,1574,14,2,13,2,2948,2948,1484,110,0,0
+rust,enabled,local,1574,18,2,13,2,2948,2948,1484,110,1,2926

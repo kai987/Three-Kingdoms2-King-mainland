@@ -1,0 +1,52 @@
+{
+  "acceptance": {
+    "controlled_substitution": "passed",
+    "deployment": "not requested",
+    "long_term": "not executed",
+    "natural_competition": "observed 2",
+    "natural_economic_gain": "unestablished",
+    "natural_substitution": "not observed"
+  },
+  "ci": {
+    "conclusion": "success",
+    "createdAt": "2026-12-01T17:30:39Z",
+    "event": "workflow_dispatch",
+    "headSha": "c6d9003ab3429b3b2dfb0daa7d8f92773c5e0a71",
+    "name": "Web campaign checks",
+    "status": "completed",
+    "updatedAt": "2026-12-01T17:53:32Z",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46703974673"
+  },
+  "default": "off",
+  "job_inventory": "ci-jobs.json",
+  "local": {
+    "boundary_checks_per_backend": 15,
+    "controlled_save_arms_per_backend": 2,
+    "final_replays_byte_identical": true,
+    "localization": 12,
+    "natural_turn_hashes": 216,
+    "paired_windows_per_backend": 4,
+    "python_domain_tests": 67,
+    "rust_domain_tests": 67,
+    "turns_per_window": 12
+  },
+  "main_at_seal": "c535688168fa151f66560856ff4dd8b43320a1b6",
+  "previous_verification_runs": [
+    {
+      "conclusion": "cancelled",
+      "fix": "2a7129d5",
+      "headSha": "1a696a4e3016bbe7a59a9fadce18d215b4b1d657",
+      "issue": "new Japanese runtime message missing",
+      "run": 46702882872,
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46702882872"
+    },
+    {
+      "conclusion": "cancelled",
+      "fix": "c6d9003a",
+      "headSha": "2a7129d5b74dd2b27ddebb7c6c424f21da70b3f9",
+      "issue": "localization fingerprint in generated affiliation audit stale",
+      "run": 46703168957,
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46703168957"
+    }
+  ]
+}
