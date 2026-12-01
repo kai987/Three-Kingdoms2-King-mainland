@@ -47,17 +47,19 @@ class ScopeGateTests(unittest.TestCase):
             gate.verify_jobs(value, outcomes(value))
         expected = gate.required_jobs(plan())
         self.assertTrue(expected['browser-ui'])
+        self.assertTrue(expected['wasm-parity'])
         self.assertTrue(expected['scoped-tests'])
         self.assertFalse(expected['campaign-soak'])
         self.assertEqual([name for name, run in gate.required_jobs(plan('docs')).items() if run], ['docs-check'])
 
     def test_required_failure_cancel_skip_and_missing_result_all_fail(self):
         value = plan()
-        for result in ('failure', 'cancelled', 'skipped', None):
-            needs = outcomes(value)
-            needs['browser-ui']['result'] = result
-            with self.subTest(result=result), self.assertRaises(ValueError):
-                gate.verify_jobs(value, needs)
+        for name in ('browser-ui', 'wasm-parity'):
+            for result in ('failure', 'cancelled', 'skipped', None):
+                needs = outcomes(value)
+                needs[name]['result'] = result
+                with self.subTest(name=name, result=result), self.assertRaises(ValueError):
+                    gate.verify_jobs(value, needs)
         for mutation in ('missing', 'extra', 'scope'):
             needs = outcomes(value)
             if mutation == 'missing': del needs['browser-ui']
@@ -65,6 +67,22 @@ class ScopeGateTests(unittest.TestCase):
             else: needs['scope']['result'] = 'failure'
             with self.subTest(mutation=mutation), self.assertRaises(ValueError):
                 gate.verify_jobs(value, needs)
+
+    def test_browser_and_replay_verify_one_build_before_publication(self):
+        workflow = (ROOT / '.github/workflows/web-checks.yml').read_text()
+        build = workflow.split('  web-build:\n', 1)[1].split('  wasm-parity:\n', 1)[0]
+        replay = workflow.split('  wasm-parity:\n', 1)[1].split('  browser-ui:\n', 1)[0]
+        browser = workflow.split('  browser-ui:\n', 1)[1].split('  resupply-ui:\n', 1)[0]
+        smoke = 'node tests/browser_engine_smoke.mjs build/web'
+        self.assertIn("if: needs.scope.outputs.reuse == 'true'\n        run: " + smoke, build)
+        for job in (replay, browser):
+            self.assertIn('needs: [scope, web-build]', job)
+            self.assertIn("if: needs.scope.outputs.web == 'true' && needs.scope.outputs.reuse != 'true'", job)
+            self.assertIn('artifact-ids: ${{ needs.web-build.outputs.artifact_id }}', job)
+            self.assertIn('CONTENT_SHA: ${{ needs.web-build.outputs.content_sha256 }}', job)
+        self.assertLess(replay.index('--content-sha256 "$CONTENT_SHA"'), replay.index(smoke))
+        needs = workflow.split('  gate:\n    needs: [', 1)[1].split(']', 1)[0]
+        self.assertEqual(set(needs.split(', ')), {'scope', *gate.JOBS})
 
     def test_plan_cannot_remove_full_checks_or_publish_documentation(self):
         bad = [plan('full', rules=False), plan('full', groups=['boot']),
