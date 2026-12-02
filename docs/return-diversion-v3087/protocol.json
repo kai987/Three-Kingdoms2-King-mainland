@@ -1,0 +1,43 @@
+{
+  "base": "7d4054c757e8b5780fad0796f88b46fac6058819",
+  "source_archives": {
+    "original": "de4a8a9242291d878a3074c415ec4a98c6388220",
+    "closure": "be3abb600240d68259e27675add3b9584c904f73"
+  },
+  "case": {
+    "scenario": "227-02",
+    "seed": 850502,
+    "convoy": 1638,
+    "original_anchor": 360,
+    "incident_start": 407,
+    "incident_end": 411
+  },
+  "independent": [
+    {
+      "scenario": "227-02",
+      "seed": 870701,
+      "turns": 180
+    },
+    {
+      "scenario": "208-10",
+      "seed": 870702,
+      "turns": 180
+    }
+  ],
+  "decision": "Only implement an off-by-default diversion when a legal, funded route is demonstrated after the return destination changes hands and at a real decision node in the incident. Preserve current day geometry.",
+  "metrics": [
+    "physical receptions",
+    "convoy waiting days",
+    "hunger losses",
+    "convoy ration expenditure and paired difference",
+    "actual grain delivered to original target"
+  ],
+  "gates": [
+    "Match reconstructed 407 state and RNG to published hashes",
+    "Identify capture boundary, actual convoy daily travel and first physical decision node",
+    "Requote with then-current receivers, directional access, weather, receiving capacity, provisions and protected local stock",
+    "Compare uninterrupted, compact and full reloads across the relevant travel and settlement, including 188/402/160",
+    "Compare independent seeds with identical opening and RNG; distinguish absence of a legal diversion from actual recovery",
+    "Publish only generated materials; merge through head-specific successful required checks; verify deployed assets and real browser save progression"
+  ]
+}
