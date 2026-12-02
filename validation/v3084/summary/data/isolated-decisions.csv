@@ -1,0 +1,6 @@
+scenario,index,turn,actor,city,first_tick,wait_at_first,now_at_first,first_loss_delta_tick,city_delta,owner_delta,single_arm_formation,different_active_days,changed_journey,changed_location,changed_node_owner,matched_route_day,ambiguous
+227-02,0,26,wei,wuyuan,473,0,0,611,-20681,-6507,-6507,0,0,0,0,0,0
+227-02,1,28,wei,wudu,473,0,0,375,17762,-5918,-5918,0,0,0,0,0,0
+227-02,2,34,shu,xincheng,473,200,0,375,-10091,-1037,-1037,0,0,0,0,0,0
+221-07,0,17,shu,badong,252,100,0,252,-275,26,26,0,0,0,0,0,0
+200-01,0,22,yuan_shao,xihe,352,0,203,352,-4561,4203,4203,0,0,0,0,0,0

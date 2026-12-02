@@ -1,0 +1,4 @@
+scenario,owner,first_loss_tick,first_shortfall_tick,off_first,on_first,first_domain_turn,off_losses,on_losses,single_arm_formation,different_active_days,changed_journey,changed_location,changed_node_owner,matched_route_day,ambiguous,off_unit_days,off_hungry_unit_days,off_hungry_days_per_100,off_due,off_paid,off_missing,on_unit_days,on_hungry_unit_days,on_hungry_days_per_100,on_due,on_paid,on_missing
+227-02,wu,473,473,0,200,27,9121,23434,14313,0,0,0,0,0,0,3700,151,4.081081081081081,760990,740055,20935,3229,225,6.968101579436358,746064,692204,53860
+221-07,wei,252,252,0,100,18,17044,26485,9441,0,0,0,0,0,0,4173,234,5.607476635514018,776461,732659,43802,4452,377,8.468104222821204,850278,783290,66988
+200-01,yuan_shao,352,352,203,0,23,9148,5836,-3312,0,0,0,0,0,0,2128,137,6.43796992481203,354086,333953,20133,2045,66,3.227383863080685,394351,382249,12102
