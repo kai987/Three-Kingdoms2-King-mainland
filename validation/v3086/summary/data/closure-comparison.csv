@@ -1,0 +1,7 @@
+case,checkpoint,convoy,steps,delivered,terminals_before,terminals_after,source_slots_before,source_slots_after,initial_crew,initial_cargo,initial_bag,held_in_control,held_in_release,formats
+184-02-850501,180,160,3,0,0,0,null,null,[36],"{""gold"":0,""grain"":3477,""reserves"":0,""treasure"":0}",0,true,true,"[""compact"",""plain"",""continuous""]"
+227-02-850502,713,1638,3,945,0,0,null,null,"[""clerk-000918""]","{""gold"":0,""grain"":0,""reserves"":0,""treasure"":0}",0,true,true,"[""compact"",""plain"",""continuous""]"
+208-10-850502,167,188,3,1355,0,1,1,0,[495],"{""gold"":0,""grain"":0,""reserves"":0,""treasure"":0}",0,true,false,"[""compact"",""plain"",""continuous""]"
+208-10-850502,180,188,2,1355,0,1,1,0,[],"{""gold"":0,""grain"":0,""reserves"":0,""treasure"":0}",0,true,false,"[""compact"",""plain"",""continuous""]"
+227-02-850501,338,402,3,230,0,1,1,0,[1039],"{""gold"":0,""grain"":0,""reserves"":0,""treasure"":0}",0,true,false,"[""compact"",""plain"",""continuous""]"
+227-02-850501,353,402,2,230,0,1,1,0,[],"{""gold"":0,""grain"":0,""reserves"":0,""treasure"":0}",0,true,false,"[""compact"",""plain"",""continuous""]"

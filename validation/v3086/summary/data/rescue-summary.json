@@ -1,0 +1,44 @@
+{
+  "wait_ticks": 311,
+  "unique_observations": 1551,
+  "phases": {
+    "first_scheduler_elective": 310,
+    "first_scheduler_followup": 310,
+    "first_scheduler_urgent": 310,
+    "road_ai": 310,
+    "settled": 311
+  },
+  "city_owners": {
+    "wei": 236,
+    "wu": 75
+  },
+  "settled_reasons": {
+    "no_friendly_far_node": 1555,
+    "not_legal_symmetric_road": 622
+  },
+  "direct_requotes": 621,
+  "viable": 0,
+  "last": {
+    "clock": 7200,
+    "decision_phase": "settled",
+    "here": "yiyang",
+    "owner": "shu",
+    "city_owner": "wu",
+    "officers": [
+      "clerk-000918"
+    ],
+    "bag": 0,
+    "books": 30,
+    "ordinary_request": false,
+    "road_eligible": false,
+    "eligible_roads": 0,
+    "quotes": 0,
+    "last_exit_budget": 37,
+    "last_legal_local_stock": 0,
+    "donor_candidates": 0,
+    "reasons": {
+      "no_friendly_far_node": 5,
+      "not_legal_symmetric_road": 2
+    }
+  }
+}

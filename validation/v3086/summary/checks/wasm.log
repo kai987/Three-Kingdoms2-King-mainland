@@ -1,0 +1,1 @@
+Rust/WASM parity: 24689Python reference vectors passed; raw ABI buffers reused; no RNG/state access.

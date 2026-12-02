@@ -1,0 +1,11 @@
+{
+  "seed": 860602,
+  "scenario": "227-02",
+  "control_completed": 360,
+  "release_completed": 360,
+  "paired_turns": 360,
+  "identical": 360,
+  "first_difference": null,
+  "closures": [],
+  "replay": null
+}

@@ -1,0 +1,250 @@
+{
+  "case": "208-10-850502",
+  "step": 167,
+  "formats": [
+    "compact",
+    "plain",
+    "continuous"
+  ],
+  "initial": {
+    "owner": "wei",
+    "source": "wuchang",
+    "original_target": "linhe",
+    "officers": [
+      495
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 0,
+    "delivered": {
+      "gold": 0,
+      "grain": 1355,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivery_done": true,
+    "order": {
+      "id": 160,
+      "owner": "wei",
+      "source": "wuchang",
+      "target": "linhe",
+      "status": "delivered",
+      "priority": "proactive",
+      "reserved_turn": 120,
+      "dispatch_turn": 120,
+      "load": 2438,
+      "rations": 432,
+      "expected_grain": 1355,
+      "expected_turn": 128,
+      "deadline": 128,
+      "escort": 495,
+      "mode": "land",
+      "path": [
+        "wuchang",
+        "qichun",
+        "yuzhang",
+        "luling",
+        "guiyang",
+        "linhe"
+      ],
+      "convoy_id": 188,
+      "delivered_grain": 1355,
+      "delivered_turn": 127,
+      "completed_turn": null,
+      "reason": null,
+      "reception": null,
+      "actual_cost": null,
+      "reference_price": 15
+    },
+    "source_owner": "wei"
+  },
+  "worlds": [
+    "815fa16941613efb7826f71ae53191d1109f7219d298a99edab0eb43bfc10187",
+    "5610aa06e95296e928877cdd5bee44f927480614853e9df85cdb418a41ce8e34",
+    "b658276d495bc91a8ad3fdffd2b38444cbbac87d1d32309e987a676f11a7f256"
+  ],
+  "rng": [
+    {
+      "state": 742663731,
+      "draws": 14728
+    },
+    {
+      "state": 1089900315,
+      "draws": 14804
+    },
+    {
+      "state": 1762092416,
+      "draws": 14917
+    }
+  ],
+  "posted": [],
+  "terminals": [],
+  "after": [
+    {
+      "owner": "wei",
+      "source": "wuchang",
+      "original_target": "linhe",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 1355,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 160,
+        "owner": "wei",
+        "source": "wuchang",
+        "target": "linhe",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 120,
+        "dispatch_turn": 120,
+        "load": 2438,
+        "rations": 432,
+        "expected_grain": 1355,
+        "expected_turn": 128,
+        "deadline": 128,
+        "escort": 495,
+        "mode": "land",
+        "path": [
+          "wuchang",
+          "qichun",
+          "yuzhang",
+          "luling",
+          "guiyang",
+          "linhe"
+        ],
+        "convoy_id": 188,
+        "delivered_grain": 1355,
+        "delivered_turn": 127,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 15
+      },
+      "source_owner": "wu"
+    },
+    {
+      "owner": "wei",
+      "source": "wuchang",
+      "original_target": "linhe",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 1355,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 160,
+        "owner": "wei",
+        "source": "wuchang",
+        "target": "linhe",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 120,
+        "dispatch_turn": 120,
+        "load": 2438,
+        "rations": 432,
+        "expected_grain": 1355,
+        "expected_turn": 128,
+        "deadline": 128,
+        "escort": 495,
+        "mode": "land",
+        "path": [
+          "wuchang",
+          "qichun",
+          "yuzhang",
+          "luling",
+          "guiyang",
+          "linhe"
+        ],
+        "convoy_id": 188,
+        "delivered_grain": 1355,
+        "delivered_turn": 127,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 15
+      },
+      "source_owner": "wu"
+    },
+    {
+      "owner": "wei",
+      "source": "wuchang",
+      "original_target": "linhe",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 1355,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 160,
+        "owner": "wei",
+        "source": "wuchang",
+        "target": "linhe",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 120,
+        "dispatch_turn": 120,
+        "load": 2438,
+        "rations": 432,
+        "expected_grain": 1355,
+        "expected_turn": 128,
+        "deadline": 128,
+        "escort": 495,
+        "mode": "land",
+        "path": [
+          "wuchang",
+          "qichun",
+          "yuzhang",
+          "luling",
+          "guiyang",
+          "linhe"
+        ],
+        "convoy_id": 188,
+        "delivered_grain": 1355,
+        "delivered_turn": 127,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 15
+      },
+      "source_owner": "wu"
+    }
+  ]
+}

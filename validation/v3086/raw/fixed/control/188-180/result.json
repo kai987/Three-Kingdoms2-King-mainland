@@ -1,0 +1,189 @@
+{
+  "case": "208-10-850502",
+  "step": 180,
+  "formats": [
+    "compact",
+    "plain",
+    "continuous"
+  ],
+  "initial": {
+    "owner": "wei",
+    "source": "wuchang",
+    "original_target": "linhe",
+    "officers": [],
+    "cargo": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 0,
+    "delivered": {
+      "gold": 0,
+      "grain": 1355,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivery_done": true,
+    "order": {
+      "id": 160,
+      "owner": "wei",
+      "source": "wuchang",
+      "target": "linhe",
+      "status": "delivered",
+      "priority": "proactive",
+      "reserved_turn": 120,
+      "dispatch_turn": 120,
+      "load": 2438,
+      "rations": 432,
+      "expected_grain": 1355,
+      "expected_turn": 128,
+      "deadline": 128,
+      "escort": 495,
+      "mode": "land",
+      "path": [
+        "wuchang",
+        "qichun",
+        "yuzhang",
+        "luling",
+        "guiyang",
+        "linhe"
+      ],
+      "convoy_id": 188,
+      "delivered_grain": 1355,
+      "delivered_turn": 127,
+      "completed_turn": null,
+      "reason": null,
+      "reception": null,
+      "actual_cost": null,
+      "reference_price": 15
+    },
+    "source_owner": "wu"
+  },
+  "worlds": [
+    "bb0a527d9e67c47d18cd3280d5d050961fa09c583d471bdde1fb9bf84bbb8f62",
+    "3d42beb5794ef13f335a5c12c49386bcb59831750e05d34c135d5dde38fa1c9f"
+  ],
+  "rng": [
+    {
+      "state": 3894863376,
+      "draws": 16407
+    },
+    {
+      "state": 186894950,
+      "draws": 16447
+    }
+  ],
+  "posted": [],
+  "terminals": [],
+  "after": [
+    {
+      "owner": "wei",
+      "source": "wuchang",
+      "original_target": "linhe",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 1355,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 160,
+        "owner": "wei",
+        "source": "wuchang",
+        "target": "linhe",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 120,
+        "dispatch_turn": 120,
+        "load": 2438,
+        "rations": 432,
+        "expected_grain": 1355,
+        "expected_turn": 128,
+        "deadline": 128,
+        "escort": 495,
+        "mode": "land",
+        "path": [
+          "wuchang",
+          "qichun",
+          "yuzhang",
+          "luling",
+          "guiyang",
+          "linhe"
+        ],
+        "convoy_id": 188,
+        "delivered_grain": 1355,
+        "delivered_turn": 127,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 15
+      },
+      "source_owner": "wu"
+    },
+    {
+      "owner": "wei",
+      "source": "wuchang",
+      "original_target": "linhe",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 1355,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 160,
+        "owner": "wei",
+        "source": "wuchang",
+        "target": "linhe",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 120,
+        "dispatch_turn": 120,
+        "load": 2438,
+        "rations": 432,
+        "expected_grain": 1355,
+        "expected_turn": 128,
+        "deadline": 128,
+        "escort": 495,
+        "mode": "land",
+        "path": [
+          "wuchang",
+          "qichun",
+          "yuzhang",
+          "luling",
+          "guiyang",
+          "linhe"
+        ],
+        "convoy_id": 188,
+        "delivered_grain": 1355,
+        "delivered_turn": 127,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 15
+      },
+      "source_owner": "wu"
+    }
+  ]
+}

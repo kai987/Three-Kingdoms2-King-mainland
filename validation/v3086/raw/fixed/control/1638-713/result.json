@@ -1,0 +1,244 @@
+{
+  "case": "227-02-850502",
+  "step": 713,
+  "formats": [
+    "compact",
+    "plain",
+    "continuous"
+  ],
+  "initial": {
+    "owner": "shu",
+    "source": "yiyang",
+    "original_target": "yidu",
+    "officers": [
+      "clerk-000918"
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 0,
+    "delivered": {
+      "gold": 0,
+      "grain": 945,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivery_done": true,
+    "order": {
+      "id": 1828,
+      "owner": "shu",
+      "source": "yiyang",
+      "target": "yidu",
+      "status": "delivered",
+      "priority": "proactive",
+      "reserved_turn": 407,
+      "dispatch_turn": 407,
+      "load": 1023,
+      "rations": 88,
+      "expected_grain": 945,
+      "expected_turn": 409,
+      "deadline": 410,
+      "escort": "clerk-000918",
+      "mode": "land",
+      "path": [
+        "yiyang",
+        "nanjun",
+        "yidu"
+      ],
+      "convoy_id": 1638,
+      "delivered_grain": 945,
+      "delivered_turn": 409,
+      "completed_turn": null,
+      "reason": null,
+      "reception": null,
+      "actual_cost": null,
+      "reference_price": 11
+    },
+    "source_owner": "wu"
+  },
+  "worlds": [
+    "0dfbc3ef166881a2a9872970f880c44c81319650cdd82e1f012ed7990b318367",
+    "a3de9b97b05e3321b6db143ec9fcf4795b84de332f2fd53c7a79c680e5e3a3f9",
+    "29f4d044442444fb8db416575758a7ad737b5919f361d8db8c249e8b1fe4222e"
+  ],
+  "rng": [
+    {
+      "state": 1840395499,
+      "draws": 62290
+    },
+    {
+      "state": 3546486488,
+      "draws": 62334
+    },
+    {
+      "state": 528026655,
+      "draws": 62370
+    }
+  ],
+  "posted": [],
+  "terminals": [],
+  "after": [
+    {
+      "owner": "shu",
+      "source": "yiyang",
+      "original_target": "yidu",
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 945,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 1828,
+        "owner": "shu",
+        "source": "yiyang",
+        "target": "yidu",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 407,
+        "dispatch_turn": 407,
+        "load": 1023,
+        "rations": 88,
+        "expected_grain": 945,
+        "expected_turn": 409,
+        "deadline": 410,
+        "escort": "clerk-000918",
+        "mode": "land",
+        "path": [
+          "yiyang",
+          "nanjun",
+          "yidu"
+        ],
+        "convoy_id": 1638,
+        "delivered_grain": 945,
+        "delivered_turn": 409,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "wu"
+    },
+    {
+      "owner": "shu",
+      "source": "yiyang",
+      "original_target": "yidu",
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 945,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 1828,
+        "owner": "shu",
+        "source": "yiyang",
+        "target": "yidu",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 407,
+        "dispatch_turn": 407,
+        "load": 1023,
+        "rations": 88,
+        "expected_grain": 945,
+        "expected_turn": 409,
+        "deadline": 410,
+        "escort": "clerk-000918",
+        "mode": "land",
+        "path": [
+          "yiyang",
+          "nanjun",
+          "yidu"
+        ],
+        "convoy_id": 1638,
+        "delivered_grain": 945,
+        "delivered_turn": 409,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "wu"
+    },
+    {
+      "owner": "shu",
+      "source": "yiyang",
+      "original_target": "yidu",
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 945,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 1828,
+        "owner": "shu",
+        "source": "yiyang",
+        "target": "yidu",
+        "status": "delivered",
+        "priority": "proactive",
+        "reserved_turn": 407,
+        "dispatch_turn": 407,
+        "load": 1023,
+        "rations": 88,
+        "expected_grain": 945,
+        "expected_turn": 409,
+        "deadline": 410,
+        "escort": "clerk-000918",
+        "mode": "land",
+        "path": [
+          "yiyang",
+          "nanjun",
+          "yidu"
+        ],
+        "convoy_id": 1638,
+        "delivered_grain": 945,
+        "delivered_turn": 409,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "wu"
+    }
+  ]
+}

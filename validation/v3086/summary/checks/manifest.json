@@ -1,0 +1,29 @@
+{
+  "source": "015d72062317b2b063e766d8b7a8298aa7f39446",
+  "engine": "210d2d6944194e825dc8debc108f1c68e418b922",
+  "base": "9451b9af8251e750914122bc0a107a63edb8ac29",
+  "source_archive": "de4a8a9242291d878a3074c415ec4a98c6388220",
+  "checkpoint_sha256": {
+    "validation/v3085/raw/screen/208-10-850502/turn-152.json.gz": "b27baeb9df8f8d915cda9659281cc0225ad450ad73be3bf43911676994db6d1b",
+    "validation/v3085/raw/long/227-02-850501/turn-180.json.gz": "27f89e892305ae43db2c4bacf56e4ad50412da2d238048a49821aca0600f88f4",
+    "validation/v3085/raw/screen/184-02-850501/turn-176.json.gz": "eafce1bcac0ad301b7ab69a5e2d7a27ac81ad4cf8ca9b9b64436325817905b6c",
+    "validation/v3085/raw/long/227-02-850502/turn-360.json.gz": "dd9f15b3768b7921ed1bb98a9450f90aa6d4c3d770567b0ccaa11d787501928a",
+    "validation/v3085/raw/long/227-02-850502/turn-540.json.gz": "7a6dd61f0272f39acd715ebb32c39209bfe0e19a13390c1e3eff1b16533797b2",
+    "validation/v3085/raw/long/227-02-850502/turn-713.json.gz": "3dcd67e71156230ab5ef22af5189bdc82791618d10ed114918d85e7fb2f43a7d",
+    "validation/v3085/raw/long/227-02-850501/turn-353.json.gz": "d6317cf2ae2719772da7aa11a5943e40cf3f3ea3145262a6499096a6360a9271",
+    "validation/v3085/raw/screen/208-10-850502/turn-180.json.gz": "63d5f06446d20037bf70838afe93128b357f9fdd2eb2d3a009bdf7d97954f896",
+    "validation/v3085/raw/screen/184-02-850501/turn-180.json.gz": "fc78e1fe44ce4cee0288bac1ed7e03751508f7aea2ece94eec4ad1861d4894f9"
+  },
+  "catalogs": {
+    "208-10": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "184-02": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "227-02": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8"
+  },
+  "wasm_sha256": "b2fc9be871e2512f3861a32aec4a05c988caafb31b71e5b7fa0484b41ff62f75",
+  "native_sha256": "30fc9f6477938af2b7bdfc47ede297329fd119df7b7c283ce8429cc4cb640dd1",
+  "default_ai_policy_added": false,
+  "full_and_compact_reload": true,
+  "scope": "Only generated public campaign checkpoints, accounting receipts, technical results and game-window screenshots.",
+  "qa": "Browser plugin not available; pinned Playwright, isolated Chromium profiles. Desktop zh-Hant and touch ja. No cloud data.",
+  "observation_correction": "An early probe measured an entire synchronization, including unrelated cooldown expiry. Published fixed comparisons bracket the individual terminal posting."
+}

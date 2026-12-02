@@ -1,0 +1,234 @@
+{
+  "case": "227-02-850501",
+  "step": 338,
+  "formats": [
+    "compact",
+    "plain",
+    "continuous"
+  ],
+  "initial": {
+    "owner": "wei",
+    "source": "donglai",
+    "original_target": "liaodong",
+    "officers": [
+      1039
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 0,
+    "delivered": {
+      "gold": 0,
+      "grain": 230,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivery_done": true,
+    "order": {
+      "id": 475,
+      "owner": "wei",
+      "source": "donglai",
+      "target": "liaodong",
+      "status": "partially_delivered",
+      "priority": "proactive",
+      "reserved_turn": 165,
+      "dispatch_turn": 165,
+      "load": 1331,
+      "rations": 175,
+      "expected_grain": 1278,
+      "expected_turn": 167,
+      "deadline": 171,
+      "escort": 1039,
+      "mode": "fastest",
+      "path": [
+        "donglai",
+        "liaodong"
+      ],
+      "convoy_id": 402,
+      "delivered_grain": 230,
+      "delivered_turn": 167,
+      "completed_turn": null,
+      "reason": null,
+      "reception": null,
+      "actual_cost": null,
+      "reference_price": 11
+    },
+    "source_owner": "wu"
+  },
+  "worlds": [
+    "99bb0c540c284162ec271c93b1f6a41b1b3aa16807922bb6f41be78e1883a59e",
+    "081795183fdcb4f19257cf7c9a648f8d8ab9bb962d79a5641ce83f3e2120d612",
+    "4f5ffa34d95c010d16d254b9831b65e840694e41fddc7b9a6c7f194078f9c456"
+  ],
+  "rng": [
+    {
+      "state": 663093682,
+      "draws": 26541
+    },
+    {
+      "state": 1941970934,
+      "draws": 26557
+    },
+    {
+      "state": 796733685,
+      "draws": 26626
+    }
+  ],
+  "posted": [],
+  "terminals": [],
+  "after": [
+    {
+      "owner": "wei",
+      "source": "donglai",
+      "original_target": "liaodong",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 230,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 475,
+        "owner": "wei",
+        "source": "donglai",
+        "target": "liaodong",
+        "status": "partially_delivered",
+        "priority": "proactive",
+        "reserved_turn": 165,
+        "dispatch_turn": 165,
+        "load": 1331,
+        "rations": 175,
+        "expected_grain": 1278,
+        "expected_turn": 167,
+        "deadline": 171,
+        "escort": 1039,
+        "mode": "fastest",
+        "path": [
+          "donglai",
+          "liaodong"
+        ],
+        "convoy_id": 402,
+        "delivered_grain": 230,
+        "delivered_turn": 167,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "wu"
+    },
+    {
+      "owner": "wei",
+      "source": "donglai",
+      "original_target": "liaodong",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 230,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 475,
+        "owner": "wei",
+        "source": "donglai",
+        "target": "liaodong",
+        "status": "partially_delivered",
+        "priority": "proactive",
+        "reserved_turn": 165,
+        "dispatch_turn": 165,
+        "load": 1331,
+        "rations": 175,
+        "expected_grain": 1278,
+        "expected_turn": 167,
+        "deadline": 171,
+        "escort": 1039,
+        "mode": "fastest",
+        "path": [
+          "donglai",
+          "liaodong"
+        ],
+        "convoy_id": 402,
+        "delivered_grain": 230,
+        "delivered_turn": 167,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "wu"
+    },
+    {
+      "owner": "wei",
+      "source": "donglai",
+      "original_target": "liaodong",
+      "officers": [],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 230,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": true,
+      "order": {
+        "id": 475,
+        "owner": "wei",
+        "source": "donglai",
+        "target": "liaodong",
+        "status": "partially_delivered",
+        "priority": "proactive",
+        "reserved_turn": 165,
+        "dispatch_turn": 165,
+        "load": 1331,
+        "rations": 175,
+        "expected_grain": 1278,
+        "expected_turn": 167,
+        "deadline": 171,
+        "escort": 1039,
+        "mode": "fastest",
+        "path": [
+          "donglai",
+          "liaodong"
+        ],
+        "convoy_id": 402,
+        "delivered_grain": 230,
+        "delivered_turn": 167,
+        "completed_turn": null,
+        "reason": null,
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "wu"
+    }
+  ]
+}
