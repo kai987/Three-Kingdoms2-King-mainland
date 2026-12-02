@@ -1,0 +1,11 @@
+✔ tests/test_remake_autosave.cjs (81.953833ms)
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed
+✔ tests/test_remake_save_transfer.cjs (46.659917ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90.825167

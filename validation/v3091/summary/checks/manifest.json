@@ -1,0 +1,132 @@
+{
+  "base": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+  "source": "4812c30ca8df16fed1ae03cf103d57563429e9e1",
+  "preregistration": "3a2c0ee0e16b7f112de2aaeb7157f933bcc4fbfa",
+  "engine_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
+  "runtime_changed": [],
+  "map_tree": "6f1c5c7bbc6c03b758c418efe1554e4e876dc9d2",
+  "scenarios": {
+    "208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "235-01.json": "8e150191a9957296c4bccf3d33bd8a3acf2f1ca2c37183e8d9743c7725c5dba8",
+    "215-08.json": "8b51331cebd069a756803d79408663ccdcc7008d58b69bfe54737dcc3f60686a",
+    "219-07.json": "6562a758571aad5d285758be5d732f77c896049eb6d02e02e711348a0a5b1be6",
+    "210-11.json": "7272fe2fcaa911d4cc444c7d19ffc450e789902bfa78a08c7474b43c5d330762",
+    "184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "190-01.json": "5b79c8dcca15cb542b823eeae2a4b4c2699068b6d41a5c261477ee0389bb5610",
+    "211-07-tongguan.json": "195dac335055509ffb36ea8b78841f6cb9ace4f034a19761a455bfa834073b9c",
+    "209-06.json": "e92c1ea1c50e4036d01b4c138643df565023c195758cfa820322ce9ae5d3f3fb",
+    "202-06.json": "4455518219a681bfda2833da75ad90025eb9217ec2e96f8378a03a0c00a0a783",
+    "212-06.json": "20d6f7c5589432a3b3c7d9252e343f51c57ee38e48e48b32d46c59f429f6f148",
+    "200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60",
+    "225-07.json": "09678281bce9c669fb0968aba165f659eb23a7a6273b2568eb2ffff3954d0d6e",
+    "207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "188-06.json": "47a2befe11315e84474a90ec3f7b4412b6c12efe2ad257bc7f46bf9c06e2ddbc",
+    "191-10.json": "160d8833a76c70883a6e719300fe3c80fc44aa3d3d130323b9278072da9b7026",
+    "217-07.json": "f09ec6459b1f11ee1d979ba0abf63b1807d604f2a17e6b9ccf8d6891bffd01eb",
+    "194-06.json": "fe3a6a48bbeaf4b8cc32045dadbd2e3e8b062a23f546afc79bc2d9b704d804b7",
+    "249-01.json": "24c2385c8f739fb463190dff95f9b3e98f76de8c83ca450ad7b95ecce2cdf6e9",
+    "212-12.json": "4cf23d78c069376236abdd71ad6555ad3145ea2ae53c628960dee6881c180f23",
+    "227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "221-07.json": "b2c57117aed0744898419336bf02bf9e49884ea0ba7947a0635e5de51e044f62",
+    "234-02.json": "1e2fe4d33f641459b8911f0d1f77f7f8e80031cd4ca289d8dfdb41fb6cd3f598",
+    "198-03.json": "04b91b99b34b9a2bd131425a56f2be87cc202adc4b4010968713496987bb4541",
+    "238-01.json": "35a2b26d69eb44dc7afff7f62ec69ebfac42167e84884dfc9b101f11c39010e6",
+    "index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "201-05.json": "d3e3b0deae1bf3f5cc382abd1339ad4ee62b62481a8f70b29a027bc3ecde4dd0",
+    "196-06.json": "35966476dfce77d0b2cd6f06de126f0acdf57c6c0da45fd6519b06be306c2882",
+    "263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "197-07.json": "a236a3bde6107980bf24a5fdf6d5df28fe6d0a183bfd95ec8b76c74f74a407bf"
+  },
+  "inputs": [
+    {
+      "commit": "1dcbc8e2645b458ba02f462e12794f95f01d2220",
+      "path": "validation/v30810/raw/checkpoints/208-10-890902/release/before-113.json.gz",
+      "sha256": "de916165b4e3e3a1ba727d2239a82d8706a3a29589fba269cb0082b6a4b9ad5f"
+    },
+    {
+      "commit": "1dcbc8e2645b458ba02f462e12794f95f01d2220",
+      "path": "validation/v30810/raw/fixed/0-release-normal.json.gz",
+      "sha256": "726b7a5a3ff990f90795919095fcc525b42ab49cb73956c1500b58890dea1025"
+    },
+    {
+      "commit": "1dcbc8e2645b458ba02f462e12794f95f01d2220",
+      "path": "validation/v30810/raw/fixed/0-candidate-normal.json.gz",
+      "sha256": "53e7f003acc710627abbac24705be031ad0a32aa1b21bb69fa3aa24ce1fdd634"
+    },
+    {
+      "commit": "1dcbc8e2645b458ba02f462e12794f95f01d2220",
+      "path": "validation/v30810/raw/fixed/0-candidate-followup.json.gz",
+      "sha256": "405195b74f90dca9bef06920188dfc4f16ecbaef9091946e6588519a9406cb63"
+    },
+    {
+      "commit": "5cab4db5d2b638113b6e1006189d837ebbe91b26",
+      "path": "validation/v309/raw/fixed/official-normal/result.json",
+      "sha256": "31b0145c837ceae9fcb30832c66c34597691ffec78d29f1aedc82954fbadb3bb",
+      "matched_turns": 8
+    },
+    {
+      "commit": "5cab4db5d2b638113b6e1006189d837ebbe91b26",
+      "path": "validation/v309/raw/fixed/3089-normal/result.json",
+      "sha256": "a4d1c4c77a0532a3f429c2ce59a4e249584618109c05fbb2e8508c9941e99600",
+      "matched_turns": 8
+    },
+    {
+      "commit": "5cab4db5d2b638113b6e1006189d837ebbe91b26",
+      "path": "validation/v309/raw/fixed/30810-normal/result.json",
+      "sha256": "adc17293e93607c153d8a3338613b00747b517617e7e6e558abc66452d8c6d33",
+      "matched_turns": 8
+    }
+  ],
+  "original_reference": {
+    "art/original-ui-study/2026-10-24/screenshots/13-city-command-menu.png": "a8ca50e5e6e1a55b4604ef99b55ba16d9f9a7e4264ab9ea220eda4ef0a6597bf",
+    "art/original-ui-study/2026-10-24/screenshots/20-market-trade-event.png": "fba2d113a94675cf532ae33c4f5a4d8f1224010ba998cde9809091bf3317df08"
+  },
+  "rules": {
+    "faction": "observer",
+    "difficulty": "normal",
+    "lifespan": "historical",
+    "ai_logistics_strategy_version": 212,
+    "weather_rules_version": 23,
+    "weather_options": {
+      "exceptional_cold_wave": true
+    },
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transport_coordination_rules_version": 30412,
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 3043,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307
+  },
+  "independent": [
+    {
+      "scenario": "208-10",
+      "seed": 931101,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 931102,
+      "turns": 180
+    }
+  ],
+  "local_downloads": 27,
+  "prices_and_approvals": "all evidence from real original/campaign inputs"
+}

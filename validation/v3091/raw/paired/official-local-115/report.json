@@ -1,0 +1,345 @@
+{
+  "lane": "official",
+  "policy": "local",
+  "minimum_turn": 115,
+  "transfers": [
+    {
+      "turn": 115,
+      "id": 326,
+      "people": [
+        517
+      ],
+      "soldiers": 10000,
+      "load": 3485,
+      "eta": 117
+    },
+    {
+      "turn": 116,
+      "id": 327,
+      "people": [
+        617
+      ],
+      "soldiers": 10000,
+      "load": 3485,
+      "eta": 118
+    },
+    {
+      "turn": 120,
+      "id": 337,
+      "people": [
+        517
+      ],
+      "soldiers": 10000,
+      "load": 3485,
+      "eta": 122
+    },
+    {
+      "turn": 121,
+      "id": 338,
+      "people": [
+        617
+      ],
+      "soldiers": 10000,
+      "load": 3485,
+      "eta": 123
+    }
+  ],
+  "movements": [
+    {
+      "turn": 115,
+      "id": 326,
+      "action": "departed",
+      "where": null,
+      "people": [
+        517
+      ],
+      "troops": 10000,
+      "bag": 3485,
+      "losses": 0
+    },
+    {
+      "turn": 116,
+      "id": 327,
+      "action": "departed",
+      "where": null,
+      "people": [
+        617
+      ],
+      "troops": 10000,
+      "bag": 3485,
+      "losses": 0
+    },
+    {
+      "turn": 117,
+      "id": 326,
+      "action": "city_received",
+      "where": "lingling",
+      "people": [
+        517
+      ],
+      "troops": 10000,
+      "bag": 202,
+      "losses": 0
+    },
+    {
+      "turn": 118,
+      "id": 327,
+      "action": "city_received",
+      "where": "lingling",
+      "people": [
+        617
+      ],
+      "troops": 10000,
+      "bag": 202,
+      "losses": 0
+    },
+    {
+      "turn": 120,
+      "id": 337,
+      "action": "departed",
+      "where": null,
+      "people": [
+        517
+      ],
+      "troops": 10000,
+      "bag": 3485,
+      "losses": 0
+    },
+    {
+      "turn": 121,
+      "id": 338,
+      "action": "departed",
+      "where": null,
+      "people": [
+        617
+      ],
+      "troops": 10000,
+      "bag": 3485,
+      "losses": 0
+    },
+    {
+      "turn": 122,
+      "id": 337,
+      "action": "city_received",
+      "where": "lingling",
+      "people": [
+        517
+      ],
+      "troops": 10000,
+      "bag": 202,
+      "losses": 0
+    },
+    {
+      "turn": 123,
+      "id": 338,
+      "action": "city_received",
+      "where": "lingling",
+      "people": [
+        617
+      ],
+      "troops": 10000,
+      "bag": 202,
+      "losses": 0
+    }
+  ],
+  "attempts": [
+    {
+      "turn": 115,
+      "phase": "approved_transfer",
+      "pre": "d2e1ac4bbf97792900d4d8a0add73e2966fcba4f96b04b11f478bd39c191aa14",
+      "offer": {
+        "demand_id": "wei/city/wuling/115",
+        "target_kind": "city",
+        "demand_target": "wuling",
+        "priority": 1,
+        "channel": "local",
+        "source": "wuling",
+        "target": "wuling",
+        "escorts": [
+          "clerk-000394"
+        ],
+        "mode": "",
+        "arrival": 1140,
+        "conservative_arrival": 1140,
+        "net": 1079,
+        "conservative_net": 1079,
+        "load": 1079,
+        "rations": 0,
+        "gold": 12,
+        "outward_days": 0,
+        "return_days": 0,
+        "occupation_days": 0,
+        "books": 1,
+        "original_deadline": 1150,
+        "timely_net": 1079
+      },
+      "grain_delta": 1079,
+      "gold_delta": -12,
+      "books": 1,
+      "convoy_id": null,
+      "effective": true
+    }
+  ],
+  "turns": [
+    {
+      "turn": 113,
+      "world": "b895900c971d28c71edfe33858d44694b30c7c9776d00b49ae60c5dde50a9e08",
+      "rng": {
+        "state": 189416121,
+        "draws": 7453
+      },
+      "lingling_received": false,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 114,
+      "world": "ff9678f346ccffd56da6e4534f4ebf9a9e46e671b57526305618f318627a2f8d",
+      "rng": {
+        "state": 4101697674,
+        "draws": 7458
+      },
+      "lingling_received": false,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 115,
+      "world": "1b4a8b6b1554ec8dc5d2c674dc16f96177f74d1591a01532736532fef15700d5",
+      "rng": {
+        "state": 3305240480,
+        "draws": 7473
+      },
+      "lingling_received": false,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 116,
+      "world": "fc2c63c5d3ccc13dff7e5ba7627e86aa7e39073fa8133f607f31b133f3bac943",
+      "rng": {
+        "state": 385000352,
+        "draws": 7497
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 117,
+      "world": "fbfa0bf4129b554f7ec0ef6660e669c3d81c4fea547a725b1e9ff8feed5b5387",
+      "rng": {
+        "state": 3844703543,
+        "draws": 7530
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 118,
+      "world": "7bfff2174bfc8f3caf977f03f63f234004d33cb874c6f26ae3e06ccf7a1694e8",
+      "rng": {
+        "state": 3801874406,
+        "draws": 7545
+      },
+      "lingling_received": false,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 119,
+      "world": "dfb37859ac44faf374d451cded64e944e7b83e8ce7bdaf35423a3c8aa6190213",
+      "rng": {
+        "state": 388634811,
+        "draws": 7599
+      },
+      "lingling_received": false,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 120,
+      "world": "8dc212acb4bee3a53926ffa7e0fccde99129f0e26292501be44a8f39c2cdc2b8",
+      "rng": {
+        "state": 1077603888,
+        "draws": 7644
+      },
+      "lingling_received": false,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 121,
+      "world": "476c10305377cb7daea2f3a51949cd9d8e4d796b7a1af69d11335383dd6ba95d",
+      "rng": {
+        "state": 3411229638,
+        "draws": 7657
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 122,
+      "world": "b8a5b95473c2c6735b62b01342e9b4c9ba280a8443aa66cfdaceba46441765a8",
+      "rng": {
+        "state": 2226184188,
+        "draws": 7693
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 123,
+      "world": "317b9988757e39c30b04775b2b22dac2b5ede9663ac61eb3912fcada5a16d2fb",
+      "rng": {
+        "state": 2054805156,
+        "draws": 7728
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 124,
+      "world": "7285a90af50d3f4b39a6c3a2731369d4ecb035f28f497153c12d6b1a94f378b1",
+      "rng": {
+        "state": 1202902339,
+        "draws": 7744
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 10000
+    },
+    {
+      "turn": 125,
+      "world": "6085f5308baf1a508e68d19b13b0b392e3e6fe60852c679d8848dd503c5c0f4e",
+      "rng": {
+        "state": 1835612309,
+        "draws": 7794
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 9954
+    },
+    {
+      "turn": 126,
+      "world": "14016a16467c0cf31cbec65d3a6e4dcc994a40b5f772b89330251e5a91cde5a1",
+      "rng": {
+        "state": 1887025107,
+        "draws": 7863
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 9664
+    },
+    {
+      "turn": 127,
+      "world": "06ba931165c9f3c20f146eb6affd9f6d7dae54e81e4992cf37e795634aeb5f27",
+      "rng": {
+        "state": 4132038411,
+        "draws": 7882
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 8698
+    },
+    {
+      "turn": 128,
+      "world": "2b837f17749bd2beb72fb33904c26031b5d0d25d58d69559a3bc3c9cb407fb62",
+      "rng": {
+        "state": 805075486,
+        "draws": 7935
+      },
+      "lingling_received": true,
+      "cao_ren_troops": 7829
+    }
+  ]
+}

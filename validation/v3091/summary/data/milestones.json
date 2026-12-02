@@ -1,0 +1,62 @@
+[
+  {
+    "lane": "30810",
+    "notice_city": 113,
+    "first_visible_1200": 118,
+    "named_turn": 120,
+    "named_tick": 1190,
+    "late_receipts": [
+      {
+        "convoy": 221,
+        "actual": 4548,
+        "seq": 8734
+      },
+      {
+        "convoy": 223,
+        "actual": 3,
+        "seq": 8737
+      }
+    ],
+    "meal_seq": 8535
+  },
+  {
+    "lane": "3089",
+    "notice_city": 113,
+    "first_visible_1200": 118,
+    "named_turn": 120,
+    "named_tick": 1190,
+    "late_receipts": [
+      {
+        "convoy": 221,
+        "actual": 4548,
+        "seq": 8735
+      },
+      {
+        "convoy": 223,
+        "actual": 3,
+        "seq": 8738
+      }
+    ],
+    "meal_seq": 8533
+  },
+  {
+    "lane": "official",
+    "notice_city": 113,
+    "first_visible_1200": 118,
+    "named_turn": 120,
+    "named_tick": 1190,
+    "late_receipts": [
+      {
+        "convoy": 221,
+        "actual": 4548,
+        "seq": 8731
+      },
+      {
+        "convoy": 223,
+        "actual": 3,
+        "seq": 8734
+      }
+    ],
+    "meal_seq": 8532
+  }
+]
