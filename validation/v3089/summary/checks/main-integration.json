@@ -1,0 +1,18 @@
+{
+  "latest_main": "a19add87e5ee6238a9605a2df4d6cb40d42aae54",
+  "development_base": "3bf6598919139e40ee3a231172896fcb594e41d5",
+  "intervening_files": [
+    "game/build_portrait_manifest.py",
+    "game/map-source/terrain-art-render.json",
+    "tests/test_remake_portraits.py"
+  ],
+  "integrated_revision": "ce10fe8c19e484283c654c190a4a07b027595f21",
+  "conflicts": 0,
+  "all_four_fixed_replays": "identical",
+  "unchanged_domains": [
+    "source and crates between base versions",
+    "campaign config, compiled campaigns and map assets between base versions"
+  ],
+  "generated_receipt": "Locale checksum in the existing historical audit updated using the official generator; all 29 ruler and retainer audits checked.",
+  "superseded_ci": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46927874283"
+}

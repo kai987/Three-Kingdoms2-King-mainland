@@ -9,6 +9,6 @@
   ],
   "superseded_full_run": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46926956707",
   "corrections": "Verified all three default-off ids and their dependency, and regenerated the locale dictionary.",
-  "verified_revision": "bf44d072912bd35b33f800910c87ae8fb62300c5",
+  "verified_revision": "ce10fe8c19e484283c654c190a4a07b027595f21",
   "registry_sha256": "b81d18f8f039604f424781c13e733b19360062d11ea93e0be9d88313d78e7e04"
 }
