@@ -1,0 +1,209 @@
+{
+  "policy": "normal",
+  "case": {
+    "name": "shi-346",
+    "scenario": "208-10",
+    "seed": 931101,
+    "lane": "advance",
+    "checkpoint": 93,
+    "decision": 95,
+    "id": 346,
+    "end": 116
+  },
+  "turns": [
+    {
+      "turn": 94,
+      "world": "425455d6ec632e377c2792165d239db1a33259988f1b39746c3dbb9c27fcd39c",
+      "rng": {
+        "state": 3636588531,
+        "draws": 6929
+      }
+    },
+    {
+      "turn": 95,
+      "world": "7954bc50f8c7df0f367b817829713f1ea5d215730e8c6fcbe99c031332be369e",
+      "rng": {
+        "state": 3044610823,
+        "draws": 7018
+      }
+    },
+    {
+      "turn": 96,
+      "world": "44cd07ee5d26a377fcfaf8082c580929c2b146fbd44e1d28a05e6f5d48b76d09",
+      "rng": {
+        "state": 4247094154,
+        "draws": 7113
+      }
+    },
+    {
+      "turn": 97,
+      "world": "e9b6e843ea13acd0db7c420e96734d3d16b4aa15738a66ba1db2d39e4704a7c4",
+      "rng": {
+        "state": 2720549271,
+        "draws": 7342
+      }
+    },
+    {
+      "turn": 98,
+      "world": "90307a8c318725ff7ff1479231d6c1430b1dfdb13e98d138a373ebf3ae90e584",
+      "rng": {
+        "state": 1777049997,
+        "draws": 7396
+      }
+    },
+    {
+      "turn": 99,
+      "world": "c24cd06181a690729bdd0d080ce6911ce973a2a96b3d7583dd389856ef236bdf",
+      "rng": {
+        "state": 361499788,
+        "draws": 7476
+      }
+    },
+    {
+      "turn": 100,
+      "world": "1573ffe4213140f17931a20869878d973fa348f5b5e1482ebf49dcd81c291f79",
+      "rng": {
+        "state": 2714802287,
+        "draws": 7734
+      }
+    },
+    {
+      "turn": 101,
+      "world": "bd1b41fb6bf5d5a430d8a803530a727d06fef72c0eca31bf61ba04ef51b18d2e",
+      "rng": {
+        "state": 3954924040,
+        "draws": 7787
+      }
+    },
+    {
+      "turn": 102,
+      "world": "158b56c6546712047ab23c64f05b0d98f017014fb41a58fb39a3eeb837412eb1",
+      "rng": {
+        "state": 3246920953,
+        "draws": 7864
+      }
+    },
+    {
+      "turn": 103,
+      "world": "8c1356dfabfd849a68b19523b7e0136645a2f19fadb6700b216ebdea5da248cb",
+      "rng": {
+        "state": 2775050217,
+        "draws": 8136
+      }
+    },
+    {
+      "turn": 104,
+      "world": "53fe09353de0025470fd074c8fcc9af42cc7a1e4c9c187b4b1a845eb6fdf4c8d",
+      "rng": {
+        "state": 547182310,
+        "draws": 8158
+      }
+    },
+    {
+      "turn": 105,
+      "world": "955f542a229a3ff355745e735c170b207d4376aa43d05b52958c39afc640cbf0",
+      "rng": {
+        "state": 4108180500,
+        "draws": 8230
+      }
+    },
+    {
+      "turn": 106,
+      "world": "355e25df3e93ea5be2586cddf177058f931225d844f4b38d8c92d1bb0b989940",
+      "rng": {
+        "state": 3078551814,
+        "draws": 8539
+      }
+    },
+    {
+      "turn": 107,
+      "world": "70bae0b6eb95abd4686dc70ecfae3a3cf40a3da0c9b0158c53038d5aa095e8eb",
+      "rng": {
+        "state": 1516721807,
+        "draws": 8624
+      }
+    },
+    {
+      "turn": 108,
+      "world": "a6468c9f9a807e2502f4ee542fc7580a04756628a1d00a6b1ee36d4a19997b54",
+      "rng": {
+        "state": 427446913,
+        "draws": 8758
+      }
+    },
+    {
+      "turn": 109,
+      "world": "3c036de2fe9176c6e3c22f6cfd0aadd62d6829854b19c79c62149f8050d0d750",
+      "rng": {
+        "state": 1564291944,
+        "draws": 8893
+      }
+    },
+    {
+      "turn": 110,
+      "world": "1654df449199b6f96b4cf251777be149c1ad20ac00782996f343b2fe0f554984",
+      "rng": {
+        "state": 1956075383,
+        "draws": 8946
+      }
+    },
+    {
+      "turn": 111,
+      "world": "2bb4de269754126955b533ac5a70faa3aea07073c0759b0874f62e914c5a5d79",
+      "rng": {
+        "state": 1143530187,
+        "draws": 9129
+      }
+    },
+    {
+      "turn": 112,
+      "world": "52d08bf116152e3e150fbc8dfb51cc92fea70483525205881c95d83689b2eaf3",
+      "rng": {
+        "state": 2866747210,
+        "draws": 9241
+      }
+    },
+    {
+      "turn": 113,
+      "world": "f07eda21aa8051045616efcd57fe0b6aa8868a98f715966f3c302924981a6c10",
+      "rng": {
+        "state": 175202055,
+        "draws": 9287
+      }
+    },
+    {
+      "turn": 114,
+      "world": "008d3b975182546883be567c824d1d318a80c749b474c94d556dc5eb6a7ef0b3",
+      "rng": {
+        "state": 3369942023,
+        "draws": 9401
+      }
+    },
+    {
+      "turn": 115,
+      "world": "82cea864f4daaf78344da228c3f52ba4ad3df3681bfae8f3609d3fe8b35348da",
+      "rng": {
+        "state": 727086736,
+        "draws": 9466
+      }
+    },
+    {
+      "turn": 116,
+      "world": "29c7c497ed28d20eb8b7c0a4b9ca6b3c4b63d688db4d267f5c2e8eb5d54abc15",
+      "rng": {
+        "state": 4119798882,
+        "draws": 9498
+      }
+    },
+    {
+      "turn": 117,
+      "world": "8b2c510fd576dc214022863c97793a200d41ee5bcae4d2215fe402337711bf70",
+      "rng": {
+        "state": 927547403,
+        "draws": 9612
+      }
+    }
+  ],
+  "changes": [],
+  "battles": 238
+}

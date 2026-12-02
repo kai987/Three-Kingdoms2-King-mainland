@@ -1,0 +1,8 @@
+case,city,day,next_meal,next_due,next_paid,donor_window_unpaid,actual_allowed_refill,actual_received_grain,city_essential_rations,other_reserved_grain,own_reserved_grain,requested_refill,warehouse_after,warehouse_before
+shu-221,zhuti,659,660,193,193,0,1577,1577,193,0,0,7328,193,1770
+shu-221,nanguang,669,670,283,283,0,15645,15645,283,0,0,15645,9019,24664
+shu-221,qianwei,693,700,368,368,0,6342,6342,368,0,0,6342,59362,65704
+shu-221-advance,zhuti,659,660,131,131,0,1130,1130,131,0,0,7328,131,1261
+shu-221-advance,nanguang,669,670,282,282,0,15489,15489,282,0,0,15489,10522,26011
+shu-221-advance,qianwei,693,700,666,666,0,6280,6280,666,0,0,6280,45379,51659
+shi-346,nanhai,1117,1120,1052,1052,0,483,483,1052,0,0,483,14852,15335

@@ -1,0 +1,12 @@
+case,allowed,available,blocked,days,minimum_grain,mode,owner,route,target
+shu-221,false,0,null,23,20907,land,wu,jianning:xinggu:land,xinggu
+shu-221,true,18126,null,43,39087,land,shu,jianning:yunnan:land,yunnan
+shu-221,true,2442,null,28,25452,land,shu,jianning:zhuti:land,zhuti
+shu-221-advance,false,0,null,23,20907,land,wu,jianning:xinggu:land,xinggu
+shu-221-advance,true,23606,null,43,39087,land,shu,jianning:yunnan:land,yunnan
+shu-221-advance,true,2571,null,28,25452,land,shu,jianning:zhuti:land,zhuti
+shi-346,false,0,null,8,2020,land,wu,kuaiji:wujun:land,wujun
+shi-346,false,0,null,8,2020,land,wu,kuaiji:xindu:land,xindu
+shi-346,true,15547,null,176,39319,sea,shi_xie,kuaiji:nanhai:sea,nanhai
+shi-346,true,10823,null,273,60964,sea,shi_xie,kuaiji:jiaozhi:sea,jiaozhi
+shi-346,false,0,null,87,19544,sea,wu,kuaiji:yizhou:sea,yizhou

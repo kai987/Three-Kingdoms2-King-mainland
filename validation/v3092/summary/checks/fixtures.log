@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<worktree>/tools/economy-balance/v3092_browser.py", line 84, in <module>
+    if a.action=='make':fixtures(a.source,a.output)
+                        ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/tools/economy-balance/v3092_browser.py", line 55, in fixtures
+    assert expected[-1]['march'] is None and sum(r[1] for r in expected[-1]['crew'])==sum(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        p['troops'] for p in received['people'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

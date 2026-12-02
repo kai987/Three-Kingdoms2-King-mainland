@@ -1,0 +1,29 @@
+[
+  {
+    "case": "shu-221",
+    "archive": "e04c8ba38e1a6daa8523ded128839d63e74891d1",
+    "file": "raw/holdouts/227-02-931102/events.json.gz",
+    "matched_daily_meals": 72,
+    "matched_final_troops": 20841,
+    "arrival": 72,
+    "city": "shujun"
+  },
+  {
+    "case": "shu-221-advance",
+    "archive": "e04c8ba38e1a6daa8523ded128839d63e74891d1",
+    "file": "raw/holdouts/227-02-931102/advance/events.json.gz",
+    "matched_daily_meals": 72,
+    "matched_final_troops": 20631,
+    "arrival": 72,
+    "city": "shujun"
+  },
+  {
+    "case": "shi-346",
+    "archive": "e04c8ba38e1a6daa8523ded128839d63e74891d1",
+    "file": "raw/holdouts/208-10-931101/advance/events.json.gz",
+    "matched_daily_meals": 185,
+    "matched_final_troops": 2045,
+    "arrival": 114,
+    "city": "cangwu"
+  }
+]

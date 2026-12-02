@@ -1,0 +1,13 @@
+✔ tests/test_remake_autosave.cjs (95.820083ms)
+march supply: 270 real Python/JS budgets, positions, forecasts against engine refills, allied transit, reserve consumption, and read-only bilingual shortage notices passed
+✔ tests/test_remake_march_supply.cjs (539.050666ms)
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed
+✔ tests/test_remake_save_transfer.cjs (58.46325ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 553.309125

@@ -1,0 +1,11 @@
+case,to,days,due,paid,missing,losses
+shu-221,zhuti,28,22322,0,22322,7401
+shu-221,nanguang,10,6687,1577,5110,1758
+shu-221,qianwei,24,15222,15222,0,0
+shu-221,shujun,10,6342,6342,0,0
+shu-221-advance,zhuti,28,22322,0,22322,7401
+shu-221-advance,nanguang,10,6635,1130,5505,1968
+shu-221-advance,qianwei,24,15071,15071,0,0
+shu-221-advance,shujun,10,6279,6279,0,0
+shi-346,nanhai,176,22314,4596,17718,7955
+shi-346,cangwu,9,483,483,0,0

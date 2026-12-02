@@ -1,0 +1,1592 @@
+[
+  {
+    "stage": "departure_suffix",
+    "turn": 64,
+    "tick": 630,
+    "unit": 221,
+    "owner": "shu",
+    "source": "zhuti",
+    "destination": "shujun",
+    "crew": [
+      160,
+      648,
+      871
+    ],
+    "troops": 30000,
+    "bag": 0,
+    "credit": 0,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "legs": [
+        {
+          "origin": "zhuti",
+          "city": "nanguang",
+          "id": "nanguang:zhuti:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        },
+        {
+          "origin": "nanguang",
+          "city": "qianwei",
+          "id": "nanguang:qianwei:land",
+          "mode": "land",
+          "days": 24,
+          "weight": 3600000,
+          "blocked": null,
+          "permitted": true
+        },
+        {
+          "origin": "qianwei",
+          "city": "shujun",
+          "id": "qianwei:shujun:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "zhuti",
+          "target": "nanguang",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 9090,
+          "bag_at_start": 0,
+          "needed_refill": 9090,
+          "can_draw": 2571,
+          "missing": 6519
+        },
+        {
+          "origin": "nanguang",
+          "target": "qianwei",
+          "days": 24,
+          "weight": 3600000,
+          "total_rations": 21816,
+          "bag_at_start": 0,
+          "needed_refill": 21816,
+          "can_draw": 21816,
+          "missing": 0
+        },
+        {
+          "origin": "qianwei",
+          "target": "shujun",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 9090,
+          "bag_at_start": 0,
+          "needed_refill": 9090,
+          "can_draw": 9090,
+          "missing": 0
+        }
+      ],
+      "payable": false,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "zhuti",
+      "owner": "shu",
+      "own": true,
+      "transit": true,
+      "warehouse": 2693,
+      "meal": 122,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 732,
+      "breakdown": {},
+      "available": 2571,
+      "above_strategic_label": 1839
+    },
+    "reason": "no_funded_return_path",
+    "labels": 1,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "nanguang",
+      "path": [
+        "zhuti",
+        "nanguang"
+      ],
+      "days": 10,
+      "need": 9090,
+      "missing": 6519,
+      "available": 27931
+    },
+    "nearest_by_rations": {
+      "city": "nanguang",
+      "path": [
+        "zhuti",
+        "nanguang"
+      ],
+      "days": 10,
+      "need": 9090,
+      "missing": 6519,
+      "available": 27931
+    },
+    "exits": [
+      {
+        "target": "jiangyang",
+        "route": "jiangyang:zhuti:land",
+        "mode": "land",
+        "days": 36,
+        "minimum_grain": 32724,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 69574
+      },
+      {
+        "target": "jianning",
+        "route": "jianning:zhuti:land",
+        "mode": "land",
+        "days": 28,
+        "minimum_grain": 25452,
+        "blocked": null,
+        "allowed": false,
+        "owner": "wu",
+        "available": 0
+      },
+      {
+        "target": "yuexi",
+        "route": "yuexi:zhuti:land",
+        "mode": "land",
+        "days": 23,
+        "minimum_grain": 20907,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 49805
+      },
+      {
+        "target": "nanguang",
+        "route": "nanguang:zhuti:land",
+        "mode": "land",
+        "days": 10,
+        "minimum_grain": 9090,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 27931
+      }
+    ],
+    "stores": {
+      "qianwei": {
+        "city": "qianwei",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 61306,
+        "meal": 467,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1339,
+        "breakdown": {},
+        "available": 60839,
+        "above_strategic_label": 59500
+      },
+      "shujun": {
+        "city": "shujun",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 80640,
+        "meal": 3200,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 9691,
+        "breakdown": {},
+        "available": 77440,
+        "above_strategic_label": 67749
+      },
+      "jiangyang": {
+        "city": "jiangyang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 69975,
+        "meal": 401,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1140,
+        "breakdown": {},
+        "available": 69574,
+        "above_strategic_label": 68434
+      },
+      "jianning": {
+        "city": "jianning",
+        "owner": "wu",
+        "own": false,
+        "transit": false,
+        "warehouse": 47552,
+        "meal": 1223,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 0,
+        "breakdown": {},
+        "available": 0,
+        "above_strategic_label": 0
+      },
+      "yuexi": {
+        "city": "yuexi",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 50065,
+        "meal": 260,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 717,
+        "breakdown": {},
+        "available": 49805,
+        "above_strategic_label": 49088
+      },
+      "zhuti": {
+        "city": "zhuti",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 2693,
+        "meal": 122,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 732,
+        "breakdown": {},
+        "available": 2571,
+        "above_strategic_label": 1839
+      },
+      "nanguang": {
+        "city": "nanguang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 28193,
+        "meal": 262,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 724,
+        "breakdown": {},
+        "available": 27931,
+        "above_strategic_label": 27207
+      }
+    }
+  },
+  {
+    "stage": "departure_suffix",
+    "turn": 64,
+    "tick": 630,
+    "unit": 221,
+    "owner": "shu",
+    "source": "nanguang",
+    "destination": "shujun",
+    "crew": [
+      160,
+      648,
+      871
+    ],
+    "troops": 30000,
+    "bag": 0,
+    "credit": 0,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "legs": [
+        {
+          "origin": "nanguang",
+          "city": "qianwei",
+          "id": "nanguang:qianwei:land",
+          "mode": "land",
+          "days": 24,
+          "weight": 3600000,
+          "blocked": null,
+          "permitted": true
+        },
+        {
+          "origin": "qianwei",
+          "city": "shujun",
+          "id": "qianwei:shujun:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "nanguang",
+          "target": "qianwei",
+          "days": 24,
+          "weight": 3600000,
+          "total_rations": 21816,
+          "bag_at_start": 0,
+          "needed_refill": 21816,
+          "can_draw": 21816,
+          "missing": 0
+        },
+        {
+          "origin": "qianwei",
+          "target": "shujun",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 9090,
+          "bag_at_start": 0,
+          "needed_refill": 9090,
+          "can_draw": 9090,
+          "missing": 0
+        }
+      ],
+      "payable": true,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "nanguang",
+      "owner": "shu",
+      "own": true,
+      "transit": true,
+      "warehouse": 28193,
+      "meal": 262,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 724,
+      "breakdown": {},
+      "available": 27931,
+      "above_strategic_label": 27207
+    },
+    "reason": "original_route_funded",
+    "labels": 0,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "jiangyang",
+      "path": [
+        "nanguang",
+        "jiangyang"
+      ],
+      "days": 10,
+      "need": 7242,
+      "missing": 0,
+      "available": 69574
+    },
+    "nearest_by_rations": {
+      "city": "jiangyang",
+      "path": [
+        "nanguang",
+        "jiangyang"
+      ],
+      "days": 10,
+      "need": 7242,
+      "missing": 0,
+      "available": 69574
+    },
+    "exits": [
+      {
+        "target": "qianwei",
+        "route": "nanguang:qianwei:land",
+        "mode": "land",
+        "days": 24,
+        "minimum_grain": 21816,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 60839
+      },
+      {
+        "target": "zhuti",
+        "route": "nanguang:zhuti:land",
+        "mode": "land",
+        "days": 10,
+        "minimum_grain": 9090,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 2571
+      },
+      {
+        "target": "qianwei",
+        "route": "qianwei:nanguang:river",
+        "mode": "river",
+        "days": 14,
+        "minimum_grain": 9969,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 60839
+      },
+      {
+        "target": "jiangyang",
+        "route": "nanguang:jiangyang:river",
+        "mode": "river",
+        "days": 10,
+        "minimum_grain": 7242,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 69574
+      }
+    ],
+    "stores": {
+      "jiangyang": {
+        "city": "jiangyang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 69975,
+        "meal": 401,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1140,
+        "breakdown": {},
+        "available": 69574,
+        "above_strategic_label": 68434
+      },
+      "qianwei": {
+        "city": "qianwei",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 61306,
+        "meal": 467,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1339,
+        "breakdown": {},
+        "available": 60839,
+        "above_strategic_label": 59500
+      },
+      "zhuti": {
+        "city": "zhuti",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 2693,
+        "meal": 122,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 732,
+        "breakdown": {},
+        "available": 2571,
+        "above_strategic_label": 1839
+      },
+      "nanguang": {
+        "city": "nanguang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 28193,
+        "meal": 262,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 724,
+        "breakdown": {},
+        "available": 27931,
+        "above_strategic_label": 27207
+      },
+      "shujun": {
+        "city": "shujun",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 80640,
+        "meal": 3200,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 9691,
+        "breakdown": {},
+        "available": 77440,
+        "above_strategic_label": 67749
+      }
+    }
+  },
+  {
+    "stage": "departure_suffix",
+    "turn": 64,
+    "tick": 630,
+    "unit": 221,
+    "owner": "shu",
+    "source": "qianwei",
+    "destination": "shujun",
+    "crew": [
+      160,
+      648,
+      871
+    ],
+    "troops": 30000,
+    "bag": 0,
+    "credit": 0,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "qianwei",
+        "shujun"
+      ],
+      "legs": [
+        {
+          "origin": "qianwei",
+          "city": "shujun",
+          "id": "qianwei:shujun:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "qianwei",
+          "target": "shujun",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 9090,
+          "bag_at_start": 0,
+          "needed_refill": 9090,
+          "can_draw": 9090,
+          "missing": 0
+        }
+      ],
+      "payable": true,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "qianwei",
+      "owner": "shu",
+      "own": true,
+      "transit": true,
+      "warehouse": 61306,
+      "meal": 467,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 1339,
+      "breakdown": {},
+      "available": 60839,
+      "above_strategic_label": 59500
+    },
+    "reason": "original_route_funded",
+    "labels": 0,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "shujun",
+      "path": [
+        "qianwei",
+        "shujun"
+      ],
+      "days": 6,
+      "need": 4212,
+      "missing": 0,
+      "available": 77440
+    },
+    "nearest_by_rations": {
+      "city": "shujun",
+      "path": [
+        "qianwei",
+        "shujun"
+      ],
+      "days": 6,
+      "need": 4212,
+      "missing": 0,
+      "available": 77440
+    },
+    "exits": [
+      {
+        "target": "hanjia",
+        "route": "hanjia:qianwei:land",
+        "mode": "land",
+        "days": 12,
+        "minimum_grain": 10908,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 41358
+      },
+      {
+        "target": "jiangyang",
+        "route": "jiangyang:qianwei:land",
+        "mode": "land",
+        "days": 16,
+        "minimum_grain": 14544,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 69574
+      },
+      {
+        "target": "shujun",
+        "route": "qianwei:shujun:land",
+        "mode": "land",
+        "days": 10,
+        "minimum_grain": 9090,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 77440
+      },
+      {
+        "target": "nanguang",
+        "route": "nanguang:qianwei:land",
+        "mode": "land",
+        "days": 24,
+        "minimum_grain": 21816,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 27931
+      },
+      {
+        "target": "shujun",
+        "route": "shujun:qianwei:river",
+        "mode": "river",
+        "days": 6,
+        "minimum_grain": 4212,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 77440
+      },
+      {
+        "target": "nanguang",
+        "route": "qianwei:nanguang:river",
+        "mode": "river",
+        "days": 9,
+        "minimum_grain": 6242,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 27931
+      }
+    ],
+    "stores": {
+      "jiangyang": {
+        "city": "jiangyang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 69975,
+        "meal": 401,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1140,
+        "breakdown": {},
+        "available": 69574,
+        "above_strategic_label": 68434
+      },
+      "qianwei": {
+        "city": "qianwei",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 61306,
+        "meal": 467,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1339,
+        "breakdown": {},
+        "available": 60839,
+        "above_strategic_label": 59500
+      },
+      "hanjia": {
+        "city": "hanjia",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 41670,
+        "meal": 312,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 839,
+        "breakdown": {},
+        "available": 41358,
+        "above_strategic_label": 40519
+      },
+      "nanguang": {
+        "city": "nanguang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 28193,
+        "meal": 262,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 724,
+        "breakdown": {},
+        "available": 27931,
+        "above_strategic_label": 27207
+      },
+      "shujun": {
+        "city": "shujun",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 80640,
+        "meal": 3200,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 9691,
+        "breakdown": {},
+        "available": 77440,
+        "above_strategic_label": 67749
+      }
+    }
+  },
+  {
+    "stage": "successor_relief",
+    "turn": 64,
+    "phase": "arrivals",
+    "deadline": 631,
+    "required": 25452,
+    "existing": [],
+    "offers": [],
+    "blocked": {
+      "anding": "disabled",
+      "jingzhao": "wrong_phase",
+      "jincheng": "disabled",
+      "yiyang": "disabled",
+      "hanzhong": "wrong_phase",
+      "shujun": "wrong_phase",
+      "bajun": "wrong_phase",
+      "yunnan": "disabled",
+      "yongchang": "wrong_phase",
+      "xincheng": "disabled",
+      "tianshui": "wrong_phase",
+      "wudu": "wrong_phase",
+      "zitong": "wrong_phase",
+      "guanghan": "wrong_phase",
+      "wenshan": "wrong_phase",
+      "baxi": "wrong_phase",
+      "qianwei": "wrong_phase",
+      "jiangyang": "wrong_phase",
+      "hanjia": "wrong_phase",
+      "zhuti": "disabled",
+      "yuexi": "wrong_phase",
+      "zangke": "disabled",
+      "yinping": "wrong_phase",
+      "fuling": "disabled",
+      "hongnong": "disabled",
+      "fengyi": "wrong_phase",
+      "fufeng": "wrong_phase",
+      "longxi": "wrong_phase",
+      "xiangyang": "disabled",
+      "jiameng": "wrong_phase",
+      "fuxian": "wrong_phase",
+      "dangqu": "wrong_phase",
+      "nanguang": "wrong_phase",
+      "xicheng": "wrong_phase",
+      "shangyong": "wrong_phase",
+      "nanan": "wrong_phase",
+      "xinping": "wrong_phase",
+      "beidi": "wrong_phase",
+      "nanxiang": "disabled",
+      "guangwei": "wrong_phase"
+    }
+  },
+  {
+    "stage": "next_legal_AI_pass",
+    "turn": 64,
+    "phase": "ai",
+    "deadline": 631,
+    "required": 25452,
+    "existing": [],
+    "offers": [],
+    "blocked": {
+      "anding": "disabled",
+      "jingzhao": "no_spare_officer",
+      "jincheng": "disabled",
+      "yiyang": "disabled",
+      "hanzhong": "no_route",
+      "shujun": "no_spare_officer",
+      "bajun": "no_spare_officer",
+      "yunnan": "disabled",
+      "yongchang": "no_spare_officer",
+      "xincheng": "disabled",
+      "nanyang": "disabled",
+      "tianshui": "no_spare_officer",
+      "wudu": "no_spare_officer",
+      "zitong": "no_route",
+      "guanghan": "in_transit",
+      "wenshan": "no_route",
+      "baxi": "no_route",
+      "qianwei": "no_spare_officer",
+      "jiangyang": "no_spare_officer",
+      "hanjia": "no_spare_officer",
+      "zhuti": "disabled",
+      "yuexi": "no_spare_officer",
+      "zangke": "disabled",
+      "yinping": "no_route",
+      "fuling": "disabled",
+      "hongnong": "disabled",
+      "fengyi": "no_spare_officer",
+      "fufeng": "no_spare_officer",
+      "longxi": "no_spare_officer",
+      "xiangyang": "disabled",
+      "jiameng": "no_spare_officer",
+      "fuxian": "no_spare_officer",
+      "dangqu": "no_spare_officer",
+      "nanguang": "no_spare_officer",
+      "xicheng": "no_route",
+      "shangyong": "no_route",
+      "nanan": "no_route",
+      "xinping": "in_transit",
+      "beidi": "in_transit",
+      "nanxiang": "no_spare_officer",
+      "guangwei": "no_route"
+    }
+  },
+  {
+    "stage": "actual_relay",
+    "turn": 66,
+    "tick": 650,
+    "unit": 221,
+    "owner": "shu",
+    "source": "zhuti",
+    "destination": "shujun",
+    "crew": [
+      160,
+      648,
+      871
+    ],
+    "troops": 22599,
+    "bag": 0,
+    "credit": 0,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "legs": [
+        {
+          "origin": "zhuti",
+          "city": "nanguang",
+          "id": "nanguang:zhuti:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        },
+        {
+          "origin": "nanguang",
+          "city": "qianwei",
+          "id": "nanguang:qianwei:land",
+          "mode": "land",
+          "days": 24,
+          "weight": 3600000,
+          "blocked": null,
+          "permitted": true
+        },
+        {
+          "origin": "qianwei",
+          "city": "shujun",
+          "id": "qianwei:shujun:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "zhuti",
+          "target": "nanguang",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 6870,
+          "bag_at_start": 0,
+          "needed_refill": 6870,
+          "can_draw": 1130,
+          "missing": 5740
+        },
+        {
+          "origin": "nanguang",
+          "target": "qianwei",
+          "days": 24,
+          "weight": 3600000,
+          "total_rations": 16488,
+          "bag_at_start": 0,
+          "needed_refill": 16488,
+          "can_draw": 16488,
+          "missing": 0
+        },
+        {
+          "origin": "qianwei",
+          "target": "shujun",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 6870,
+          "bag_at_start": 0,
+          "needed_refill": 6869,
+          "can_draw": 6869,
+          "missing": 0
+        }
+      ],
+      "payable": false,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "zhuti",
+      "owner": "shu",
+      "own": true,
+      "transit": true,
+      "warehouse": 1261,
+      "meal": 131,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 778,
+      "breakdown": {},
+      "available": 1130,
+      "above_strategic_label": 352
+    },
+    "reason": "no_funded_return_path",
+    "labels": 1,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "nanguang",
+      "path": [
+        "zhuti",
+        "nanguang"
+      ],
+      "days": 10,
+      "need": 6870,
+      "missing": 5740,
+      "available": 24820
+    },
+    "nearest_by_rations": {
+      "city": "nanguang",
+      "path": [
+        "zhuti",
+        "nanguang"
+      ],
+      "days": 10,
+      "need": 6870,
+      "missing": 5740,
+      "available": 24820
+    },
+    "exits": [
+      {
+        "target": "jiangyang",
+        "route": "jiangyang:zhuti:land",
+        "mode": "land",
+        "days": 36,
+        "minimum_grain": 24731,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 61766
+      },
+      {
+        "target": "jianning",
+        "route": "jianning:zhuti:land",
+        "mode": "land",
+        "days": 28,
+        "minimum_grain": 19236,
+        "blocked": null,
+        "allowed": false,
+        "owner": "wu",
+        "available": 0
+      },
+      {
+        "target": "yuexi",
+        "route": "yuexi:zhuti:land",
+        "mode": "land",
+        "days": 23,
+        "minimum_grain": 15801,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 31751
+      },
+      {
+        "target": "nanguang",
+        "route": "nanguang:zhuti:land",
+        "mode": "land",
+        "days": 10,
+        "minimum_grain": 6870,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 24820
+      }
+    ],
+    "stores": {
+      "qianwei": {
+        "city": "qianwei",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 54106,
+        "meal": 587,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1626,
+        "breakdown": {},
+        "available": 53519,
+        "above_strategic_label": 51893
+      },
+      "shujun": {
+        "city": "shujun",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 39101,
+        "meal": 3203,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 10516,
+        "breakdown": {},
+        "available": 35898,
+        "above_strategic_label": 25382
+      },
+      "jiangyang": {
+        "city": "jiangyang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 62299,
+        "meal": 533,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1428,
+        "breakdown": {},
+        "available": 61766,
+        "above_strategic_label": 60338
+      },
+      "jianning": {
+        "city": "jianning",
+        "owner": "wu",
+        "own": false,
+        "transit": false,
+        "warehouse": 14638,
+        "meal": 624,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 0,
+        "breakdown": {},
+        "available": 0,
+        "above_strategic_label": 0
+      },
+      "yuexi": {
+        "city": "yuexi",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 44097,
+        "meal": 327,
+        "staging": 12019,
+        "other_promises": 0,
+        "strategic_reserve_label": 1145,
+        "breakdown": {
+          "military": 12019
+        },
+        "available": 31751,
+        "above_strategic_label": 30606
+      },
+      "zhuti": {
+        "city": "zhuti",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 1261,
+        "meal": 131,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 778,
+        "breakdown": {},
+        "available": 1130,
+        "above_strategic_label": 352
+      },
+      "nanguang": {
+        "city": "nanguang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 25103,
+        "meal": 283,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 854,
+        "breakdown": {},
+        "available": 24820,
+        "above_strategic_label": 23966
+      }
+    },
+    "actual_allowed_stock": 1130
+  },
+  {
+    "stage": "actual_relay",
+    "turn": 67,
+    "tick": 660,
+    "unit": 221,
+    "owner": "shu",
+    "source": "nanguang",
+    "destination": "shujun",
+    "crew": [
+      160,
+      648,
+      871
+    ],
+    "troops": 20631,
+    "bag": 0,
+    "credit": 0,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "legs": [
+        {
+          "origin": "nanguang",
+          "city": "qianwei",
+          "id": "nanguang:qianwei:land",
+          "mode": "land",
+          "days": 24,
+          "weight": 3600000,
+          "blocked": null,
+          "permitted": true
+        },
+        {
+          "origin": "qianwei",
+          "city": "shujun",
+          "id": "qianwei:shujun:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "nanguang",
+          "target": "qianwei",
+          "days": 24,
+          "weight": 3600000,
+          "total_rations": 15071,
+          "bag_at_start": 0,
+          "needed_refill": 15071,
+          "can_draw": 15071,
+          "missing": 0
+        },
+        {
+          "origin": "qianwei",
+          "target": "shujun",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 6280,
+          "bag_at_start": 0,
+          "needed_refill": 6279,
+          "can_draw": 6279,
+          "missing": 0
+        }
+      ],
+      "payable": true,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "nanguang",
+      "owner": "shu",
+      "own": true,
+      "transit": true,
+      "warehouse": 26011,
+      "meal": 282,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 857,
+      "breakdown": {},
+      "available": 25729,
+      "above_strategic_label": 24872
+    },
+    "reason": "original_route_funded",
+    "labels": 0,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "jiangyang",
+      "path": [
+        "nanguang",
+        "jiangyang"
+      ],
+      "days": 10,
+      "need": 5003,
+      "missing": 0,
+      "available": 61560
+    },
+    "nearest_by_rations": {
+      "city": "jiangyang",
+      "path": [
+        "nanguang",
+        "jiangyang"
+      ],
+      "days": 10,
+      "need": 5003,
+      "missing": 0,
+      "available": 61560
+    },
+    "exits": [
+      {
+        "target": "qianwei",
+        "route": "nanguang:qianwei:land",
+        "mode": "land",
+        "days": 24,
+        "minimum_grain": 15071,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 53412
+      },
+      {
+        "target": "zhuti",
+        "route": "nanguang:zhuti:land",
+        "mode": "land",
+        "days": 10,
+        "minimum_grain": 6280,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 1286
+      },
+      {
+        "target": "qianwei",
+        "route": "qianwei:nanguang:river",
+        "mode": "river",
+        "days": 14,
+        "minimum_grain": 6887,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 53412
+      },
+      {
+        "target": "jiangyang",
+        "route": "nanguang:jiangyang:river",
+        "mode": "river",
+        "days": 10,
+        "minimum_grain": 5003,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 61560
+      }
+    ],
+    "stores": {
+      "jiangyang": {
+        "city": "jiangyang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 62140,
+        "meal": 580,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1608,
+        "breakdown": {},
+        "available": 61560,
+        "above_strategic_label": 59952
+      },
+      "qianwei": {
+        "city": "qianwei",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 54046,
+        "meal": 634,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1769,
+        "breakdown": {},
+        "available": 53412,
+        "above_strategic_label": 51643
+      },
+      "zhuti": {
+        "city": "zhuti",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 1416,
+        "meal": 130,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 782,
+        "breakdown": {},
+        "available": 1286,
+        "above_strategic_label": 504
+      },
+      "nanguang": {
+        "city": "nanguang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 26011,
+        "meal": 282,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 857,
+        "breakdown": {},
+        "available": 25729,
+        "above_strategic_label": 24872
+      },
+      "shujun": {
+        "city": "shujun",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 61916,
+        "meal": 3203,
+        "staging": 10928,
+        "other_promises": 0,
+        "strategic_reserve_label": 9709,
+        "breakdown": {
+          "military": 10928
+        },
+        "available": 47785,
+        "above_strategic_label": 38076
+      }
+    },
+    "actual_allowed_stock": 25729
+  },
+  {
+    "stage": "actual_relay",
+    "turn": 70,
+    "tick": 690,
+    "unit": 221,
+    "owner": "shu",
+    "source": "qianwei",
+    "destination": "shujun",
+    "crew": [
+      160,
+      648,
+      871
+    ],
+    "troops": 20631,
+    "bag": 418,
+    "credit": 3400000,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "qianwei",
+        "shujun"
+      ],
+      "legs": [
+        {
+          "origin": "qianwei",
+          "city": "shujun",
+          "id": "qianwei:shujun:land",
+          "mode": "land",
+          "days": 10,
+          "weight": 1500000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "qianwei",
+          "target": "shujun",
+          "days": 10,
+          "weight": 1500000,
+          "total_rations": 6280,
+          "bag_at_start": 418,
+          "needed_refill": 5861,
+          "can_draw": 5861,
+          "missing": 0
+        }
+      ],
+      "payable": true,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "qianwei",
+      "owner": "shu",
+      "own": true,
+      "transit": true,
+      "warehouse": 51659,
+      "meal": 666,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 2009,
+      "breakdown": {},
+      "available": 50993,
+      "above_strategic_label": 48984
+    },
+    "reason": "original_route_funded",
+    "labels": 0,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "shujun",
+      "path": [
+        "qianwei",
+        "shujun"
+      ],
+      "days": 6,
+      "need": 2909,
+      "missing": 0,
+      "available": 61847
+    },
+    "nearest_by_rations": {
+      "city": "shujun",
+      "path": [
+        "qianwei",
+        "shujun"
+      ],
+      "days": 6,
+      "need": 2909,
+      "missing": 0,
+      "available": 61847
+    },
+    "exits": [
+      {
+        "target": "hanjia",
+        "route": "hanjia:qianwei:land",
+        "mode": "land",
+        "days": 12,
+        "minimum_grain": 7535,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 40088
+      },
+      {
+        "target": "jiangyang",
+        "route": "jiangyang:qianwei:land",
+        "mode": "land",
+        "days": 16,
+        "minimum_grain": 10047,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 58971
+      },
+      {
+        "target": "shujun",
+        "route": "qianwei:shujun:land",
+        "mode": "land",
+        "days": 10,
+        "minimum_grain": 6279,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 61847
+      },
+      {
+        "target": "nanguang",
+        "route": "nanguang:qianwei:land",
+        "mode": "land",
+        "days": 24,
+        "minimum_grain": 15070,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 632
+      },
+      {
+        "target": "shujun",
+        "route": "shujun:qianwei:river",
+        "mode": "river",
+        "days": 6,
+        "minimum_grain": 2909,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 61847
+      },
+      {
+        "target": "nanguang",
+        "route": "qianwei:nanguang:river",
+        "mode": "river",
+        "days": 9,
+        "minimum_grain": 4312,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shu",
+        "available": 632
+      }
+    ],
+    "stores": {
+      "jiangyang": {
+        "city": "jiangyang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 59603,
+        "meal": 632,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1907,
+        "breakdown": {},
+        "available": 58971,
+        "above_strategic_label": 57064
+      },
+      "qianwei": {
+        "city": "qianwei",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 51659,
+        "meal": 666,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 2009,
+        "breakdown": {},
+        "available": 50993,
+        "above_strategic_label": 48984
+      },
+      "hanjia": {
+        "city": "hanjia",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 40426,
+        "meal": 338,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1537,
+        "breakdown": {},
+        "available": 40088,
+        "above_strategic_label": 38551
+      },
+      "nanguang": {
+        "city": "nanguang",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 915,
+        "meal": 283,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 629,
+        "breakdown": {},
+        "available": 632,
+        "above_strategic_label": 3
+      },
+      "shujun": {
+        "city": "shujun",
+        "owner": "shu",
+        "own": true,
+        "transit": true,
+        "warehouse": 65993,
+        "meal": 4146,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 12333,
+        "breakdown": {},
+        "available": 61847,
+        "above_strategic_label": 49514
+      }
+    },
+    "actual_allowed_stock": 50993
+  }
+]

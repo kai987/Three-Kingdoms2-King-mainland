@@ -1,0 +1,517 @@
+[
+  {
+    "stage": "departure_suffix",
+    "turn": 95,
+    "tick": 940,
+    "unit": 346,
+    "owner": "shi_xie",
+    "source": "nanhai",
+    "destination": "cangwu",
+    "crew": [
+      331
+    ],
+    "troops": 10000,
+    "bag": 0,
+    "credit": 0,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "nanhai",
+        "cangwu"
+      ],
+      "legs": [
+        {
+          "origin": "nanhai",
+          "city": "cangwu",
+          "id": "cangwu:nanhai:land",
+          "mode": "land",
+          "days": 9,
+          "weight": 1125000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "nanhai",
+          "target": "cangwu",
+          "days": 9,
+          "weight": 1125000,
+          "total_rations": 2273,
+          "bag_at_start": 0,
+          "needed_refill": 2273,
+          "can_draw": 2273,
+          "missing": 0
+        }
+      ],
+      "payable": true,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "nanhai",
+      "owner": "shi_xie",
+      "own": true,
+      "transit": true,
+      "warehouse": 16595,
+      "meal": 1048,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 7910,
+      "breakdown": {},
+      "available": 15547,
+      "above_strategic_label": 7637
+    },
+    "reason": "original_route_funded",
+    "labels": 0,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "gaoliang",
+      "path": [
+        "nanhai",
+        "gaoliang"
+      ],
+      "days": 8,
+      "need": 2020,
+      "missing": 0,
+      "available": 9095
+    },
+    "nearest_by_rations": {
+      "city": "gaoliang",
+      "path": [
+        "nanhai",
+        "gaoliang"
+      ],
+      "days": 8,
+      "need": 2020,
+      "missing": 0,
+      "available": 9095
+    },
+    "exits": [
+      {
+        "target": "cangwu",
+        "route": "cangwu:nanhai:land",
+        "mode": "land",
+        "days": 9,
+        "minimum_grain": 2273,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 2298
+      },
+      {
+        "target": "gaoliang",
+        "route": "gaoliang:nanhai:land",
+        "mode": "land",
+        "days": 8,
+        "minimum_grain": 2020,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 9095
+      },
+      {
+        "target": "linhe",
+        "route": "linhe:nanhai:land",
+        "mode": "land",
+        "days": 9,
+        "minimum_grain": 2273,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 4633
+      },
+      {
+        "target": "kuaiji",
+        "route": "kuaiji:nanhai:sea",
+        "mode": "sea",
+        "days": 20,
+        "minimum_grain": 4657,
+        "blocked": null,
+        "allowed": false,
+        "owner": "wu",
+        "available": 0
+      },
+      {
+        "target": "gaoliang",
+        "route": "nanhai:gaoliang:sea",
+        "mode": "sea",
+        "days": 48,
+        "minimum_grain": 10878,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 9095
+      },
+      {
+        "target": "cangwu",
+        "route": "cangwu:nanhai:river",
+        "mode": "river",
+        "days": 14,
+        "minimum_grain": 3263,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 2298
+      }
+    ],
+    "stores": {
+      "kuaiji": {
+        "city": "kuaiji",
+        "owner": "wu",
+        "own": false,
+        "transit": false,
+        "warehouse": 12117,
+        "meal": 1218,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 0,
+        "breakdown": {},
+        "available": 0,
+        "above_strategic_label": 0
+      },
+      "nanhai": {
+        "city": "nanhai",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 16595,
+        "meal": 1048,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 7910,
+        "breakdown": {},
+        "available": 15547,
+        "above_strategic_label": 7637
+      },
+      "gaoliang": {
+        "city": "gaoliang",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 9551,
+        "meal": 456,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 2071,
+        "breakdown": {},
+        "available": 9095,
+        "above_strategic_label": 7024
+      },
+      "cangwu": {
+        "city": "cangwu",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 2798,
+        "meal": 500,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1451,
+        "breakdown": {},
+        "available": 2298,
+        "above_strategic_label": 847
+      },
+      "linhe": {
+        "city": "linhe",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 4954,
+        "meal": 321,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1476,
+        "breakdown": {},
+        "available": 4633,
+        "above_strategic_label": 3157
+      }
+    }
+  },
+  {
+    "stage": "successor_relief",
+    "turn": 95,
+    "phase": "ai",
+    "deadline": 961,
+    "required": 34925,
+    "existing": [],
+    "offers": [],
+    "blocked": {
+      "yuzhang": "disabled",
+      "jiaozhi": "disabled",
+      "yulin": "command_books",
+      "jiangxia": "disabled",
+      "cangwu": "command_books",
+      "changsha": "command_books",
+      "lingling": "command_books",
+      "lujiang": "disabled",
+      "guiyang": "command_books",
+      "wuling": "command_books",
+      "luling": "command_books",
+      "linhe": "command_books",
+      "nanhai": "disabled",
+      "gaoliang": "command_books",
+      "hepu": "command_books",
+      "jiuzhen": "command_books",
+      "rinan": "command_books",
+      "zhuya": "command_books"
+    }
+  },
+  {
+    "stage": "next_legal_AI_pass",
+    "turn": 95,
+    "phase": "ai",
+    "deadline": 961,
+    "required": 34925,
+    "existing": [],
+    "offers": [],
+    "blocked": {
+      "yuzhang": "disabled",
+      "jiaozhi": "disabled",
+      "yulin": "no_spare_officer",
+      "jiangxia": "disabled",
+      "cangwu": "no_spare_officer",
+      "changsha": "no_spare_officer",
+      "lingling": "disabled",
+      "lujiang": "disabled",
+      "guiyang": "no_spare_officer",
+      "wuling": "disabled",
+      "luling": "no_spare_officer",
+      "linhe": "no_spare_officer",
+      "nanhai": "disabled",
+      "gaoliang": "no_spare_officer",
+      "hepu": "no_spare_officer",
+      "jiuzhen": "no_spare_officer",
+      "rinan": "no_spare_officer",
+      "zhuya": "no_spare_officer"
+    }
+  },
+  {
+    "stage": "actual_relay",
+    "turn": 112,
+    "tick": 1110,
+    "unit": 346,
+    "owner": "shi_xie",
+    "source": "nanhai",
+    "destination": "cangwu",
+    "crew": [
+      331
+    ],
+    "troops": 2045,
+    "bag": 0,
+    "credit": 0,
+    "divisor": 5000000,
+    "primary": {
+      "path": [
+        "nanhai",
+        "cangwu"
+      ],
+      "legs": [
+        {
+          "origin": "nanhai",
+          "city": "cangwu",
+          "id": "cangwu:nanhai:land",
+          "mode": "land",
+          "days": 9,
+          "weight": 1125000,
+          "blocked": null,
+          "permitted": true
+        }
+      ],
+      "stops": [
+        {
+          "origin": "nanhai",
+          "target": "cangwu",
+          "days": 9,
+          "weight": 1125000,
+          "total_rations": 483,
+          "bag_at_start": 0,
+          "needed_refill": 483,
+          "can_draw": 483,
+          "missing": 0
+        }
+      ],
+      "payable": true,
+      "blocked": null
+    },
+    "start_store": {
+      "city": "nanhai",
+      "owner": "shi_xie",
+      "own": true,
+      "transit": true,
+      "warehouse": 15335,
+      "meal": 1052,
+      "staging": 0,
+      "other_promises": 0,
+      "strategic_reserve_label": 7940,
+      "breakdown": {},
+      "available": 14283,
+      "above_strategic_label": 6343
+    },
+    "reason": "original_route_funded",
+    "labels": 0,
+    "alternative": null,
+    "nearest_by_days": {
+      "city": "gaoliang",
+      "path": [
+        "nanhai",
+        "gaoliang"
+      ],
+      "days": 8,
+      "need": 429,
+      "missing": 0,
+      "available": 5203
+    },
+    "nearest_by_rations": {
+      "city": "gaoliang",
+      "path": [
+        "nanhai",
+        "gaoliang"
+      ],
+      "days": 8,
+      "need": 429,
+      "missing": 0,
+      "available": 5203
+    },
+    "exits": [
+      {
+        "target": "cangwu",
+        "route": "cangwu:nanhai:land",
+        "mode": "land",
+        "days": 9,
+        "minimum_grain": 483,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 4603
+      },
+      {
+        "target": "gaoliang",
+        "route": "gaoliang:nanhai:land",
+        "mode": "land",
+        "days": 8,
+        "minimum_grain": 429,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 5203
+      },
+      {
+        "target": "linhe",
+        "route": "linhe:nanhai:land",
+        "mode": "land",
+        "days": 9,
+        "minimum_grain": 483,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 6083
+      },
+      {
+        "target": "kuaiji",
+        "route": "kuaiji:nanhai:sea",
+        "mode": "sea",
+        "days": 176,
+        "minimum_grain": 8351,
+        "blocked": null,
+        "allowed": false,
+        "owner": "wu",
+        "available": 0
+      },
+      {
+        "target": "gaoliang",
+        "route": "nanhai:gaoliang:sea",
+        "mode": "sea",
+        "days": 12,
+        "minimum_grain": 612,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 5203
+      },
+      {
+        "target": "cangwu",
+        "route": "cangwu:nanhai:river",
+        "mode": "river",
+        "days": 14,
+        "minimum_grain": 693,
+        "blocked": null,
+        "allowed": true,
+        "owner": "shi_xie",
+        "available": 4603
+      }
+    ],
+    "stores": {
+      "kuaiji": {
+        "city": "kuaiji",
+        "owner": "wu",
+        "own": false,
+        "transit": false,
+        "warehouse": 19260,
+        "meal": 1014,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 0,
+        "breakdown": {},
+        "available": 0,
+        "above_strategic_label": 0
+      },
+      "nanhai": {
+        "city": "nanhai",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 15335,
+        "meal": 1052,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 7940,
+        "breakdown": {},
+        "available": 14283,
+        "above_strategic_label": 6343
+      },
+      "gaoliang": {
+        "city": "gaoliang",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 5775,
+        "meal": 572,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 2604,
+        "breakdown": {},
+        "available": 5203,
+        "above_strategic_label": 2599
+      },
+      "cangwu": {
+        "city": "cangwu",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 5289,
+        "meal": 686,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 2006,
+        "breakdown": {},
+        "available": 4603,
+        "above_strategic_label": 2597
+      },
+      "linhe": {
+        "city": "linhe",
+        "owner": "shi_xie",
+        "own": true,
+        "transit": true,
+        "warehouse": 6452,
+        "meal": 369,
+        "staging": 0,
+        "other_promises": 0,
+        "strategic_reserve_label": 1690,
+        "breakdown": {},
+        "available": 6083,
+        "above_strategic_label": 4393
+      }
+    },
+    "actual_allowed_stock": 14283
+  }
+]
