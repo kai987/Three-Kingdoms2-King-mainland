@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import replace
 from itertools import groupby
+from . import monsoon_followup
 from time import process_time
 
 from . import army_relief, command_books, convoy_relief, faction_economy, logistics
@@ -338,6 +339,8 @@ def _defer_city_quote(row, now):
 
 def _try_recovery(game, state, choices, books, reserve, operation, work, refused, plan):
     while (row := select(choices, books, efficient=operation.efficient, reserve_for_orders=reserve)) is not None:
+        if row.followup_bounds:
+            row = monsoon_followup.alternative(row, choices, efficient=operation.efficient)
         if grain_timing.POOL in state.extension and grain_timing.defer(
                 state, row, choices, plan, operation.now, books, reserve):
             choices[:] = [other for other in choices if other.demand.key != row.demand.key]

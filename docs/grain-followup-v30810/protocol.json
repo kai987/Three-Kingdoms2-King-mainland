@@ -1,0 +1,45 @@
+{
+  "base": "f295a767ac7b367b8f44a8933a38f6d04bbdcf02",
+  "archive": "d331090d9bb1406960457021026e631f2efcf29c",
+  "case_scope": "A new supplemental shipment or local purchase after a publicly risky sea shipment is already on the way to the same city. Re-evaluate using only current warehouse, outstanding commitments, known route risks, exact settlement order, eligible crews, books, market and treasury.",
+  "shu": {
+    "scenario": "227-02",
+    "seed": 890901,
+    "convoys": [
+      264,
+      265,
+      338,
+      373,
+      394,
+      452
+    ]
+  },
+  "chibi": {
+    "scenario": "208-10",
+    "seed": 890902,
+    "city": "wuling",
+    "tick": 1200,
+    "missing": 308
+  },
+  "xuantu": {
+    "scenario": "227-02",
+    "seed": 870701,
+    "convoy": 260,
+    "order": 289
+  },
+  "holdouts": [
+    {
+      "scenario": "208-10",
+      "seed": 891001,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 891002,
+      "turns": 180
+    }
+  ],
+  "control": "Official default and existing 3089. Use a pre-order checkpoint and one altered decision. Both arms settle through the last originally billed installment. Trace city ownership, alternative purchases and shipments, escort and command costs. Same-day unloading follows the city meal.",
+  "admission": "Only introduce a default-off rule if an identifiable at-order alternative lowers unpaid meals or saves escort costs with no extra unpaid meals and a payable action. Keep normal food risks and independent campaign behavior. Report adverse effects, outstanding escort responsibility and unmatched states separately. No tuning on holdout outcomes.",
+  "release": "Close the 308 series even if experimental or inconclusive. Do not promote a candidate with inconsistent shortage or escort outcomes."
+}

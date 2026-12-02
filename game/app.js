@@ -648,6 +648,7 @@ function selectFaction(){
  let campaignTransportCoordination=30412, campaignInfrastructure=3043, campaignRoadSafety='full';
  let campaignGrainTiming=false;
  let campaignMonsoonCargo=false;
+ let campaignMonsoonFollowup=false;
  let campaignArmyRations=true, campaignNodeRefill=true, campaignNodeWait=true;
  const draw=(scenario)=>{
   const option=scenarios.find(x=>x.id===scenario);
@@ -709,6 +710,7 @@ function selectFaction(){
   </label>
   <label class="setup-winter"><input id="transshipment-option" type="checkbox" ${campaignTransshipment?'checked':''}> ${battleText('啟用城池中轉 V3.0.4（實驗）','都市間の積み替え V3.0.4 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="monsoon-cargo-option" type="checkbox" ${campaignMonsoonCargo&&campaignTransportCoordination===30412?'checked':''} ${campaignTransportCoordination===30412?'':'disabled'}> ${battleText('季風海運按到貨下限估算缺糧（實驗）','季節風航路は到着量の下限で食糧不足を予測する（実験）')}</label>
+  <label class="setup-winter"><input id="monsoon-followup-option" type="checkbox" ${campaignMonsoonFollowup&&campaignMonsoonCargo&&campaignTransportCoordination===30412?'checked':''} ${campaignMonsoonCargo&&campaignTransportCoordination===30412?'':'disabled'}> ${battleText('季風海運追加補給時比較陸路（實驗）','季節風下の追加補給で陸路と比較する（実験）')}</label>
   <label class="setup-winter"><input id="grain-timing-option" type="checkbox" ${campaignGrainTiming&&campaignTransportCoordination===30412?'checked':''} ${campaignTransportCoordination===30412?'':'disabled'}> ${battleText('遠期追加調糧可延一旬複核（實驗）','先の追加調達を1旬後に再評価する（実験）')}</label>
   <label class="field" for="transport-coordination-option">${battleText('AI 輸送統籌','AIの輸送調整')}
    <select id="transport-coordination-option">${Object.entries(coordinationModes).map(([value,labels])=>
@@ -789,13 +791,20 @@ function selectFaction(){
   $('#transshipment-option').onchange=event=>{campaignTransshipment=event.target.checked;};
   $('#infrastructure-option').onchange=event=>{campaignInfrastructure=Number(event.target.value);};
   const monsoonCargoOption=$('#monsoon-cargo-option');
-  monsoonCargoOption.onchange=event=>{campaignMonsoonCargo=event.target.checked;};
+  const followupOption=$('#monsoon-followup-option');
+  const refreshFollowup=()=>{
+   followupOption.disabled=!monsoonCargoOption.checked;
+   followupOption.checked=!followupOption.disabled&&campaignMonsoonFollowup;
+  };
+  followupOption.onchange=event=>{campaignMonsoonFollowup=event.target.checked;};
+  monsoonCargoOption.onchange=event=>{campaignMonsoonCargo=event.target.checked;refreshFollowup();};
   const grainTimingOption=$('#grain-timing-option');
   grainTimingOption.onchange=event=>{campaignGrainTiming=event.target.checked;};
   $('#transport-coordination-option').onchange=event=>{
    campaignTransportCoordination=Number(event.target.value);
    monsoonCargoOption.disabled=campaignTransportCoordination!==30412;
    monsoonCargoOption.checked=!monsoonCargoOption.disabled&&campaignMonsoonCargo;
+   refreshFollowup();
    grainTimingOption.disabled=campaignTransportCoordination!==30412;
    grainTimingOption.checked=!grainTimingOption.disabled&&campaignGrainTiming;
   };
@@ -823,6 +832,7 @@ function selectFaction(){
          transport_capacity_options:{double_dispatch:campaignDoubleDispatch}}:{}),
        ...(campaignTransshipment?{transshipment_rules_version:304}:{}),
        ...(campaignInfrastructure?{transport_infrastructure_rules_version:campaignInfrastructure}:{}),
+       ...(campaignMonsoonFollowup&&campaignMonsoonCargo&&campaignTransportCoordination===30412?{monsoon_followup_rules_version:30810}:{}),
        ...(campaignMonsoonCargo&&campaignTransportCoordination===30412?{monsoon_cargo_rules_version:3089}:{}),
        ...(campaignGrainTiming&&campaignTransportCoordination===30412?{grain_timing_rules_version:3083}:{}),
        ...(campaignTransportCoordination?{transport_coordination_rules_version:campaignTransportCoordination}:{}),
