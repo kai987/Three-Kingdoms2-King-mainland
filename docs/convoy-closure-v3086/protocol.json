@@ -49,7 +49,8 @@
   "independent": {
     "scenario": "208-10",
     "seed": 860601,
-    "turns": 180
+    "turns": 180,
+    "if_no_empty_at_180": "Continue the same independent campaign to its first eligible closure plus three turns or 720 turns, whichever comes first."
   },
   "gates": [
     "Exactly one terminal with no city, stock, troop, personnel or cooldown credit for fully discharged empty consignments",
