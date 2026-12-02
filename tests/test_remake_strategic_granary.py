@@ -145,7 +145,7 @@ class StrategicGranaryTests(TestCase):
                 self.assertFalse(logistics._discharged_empty(state, row))
         with patch.dict(row['journeys'][-1]['supply'], remaining=1):
             self.assertFalse(logistics._discharged_empty(state, row))
-        with patch.dict(row, officers=[178]):
+        with patch.dict(row, officers=row['original_officers']):
             self.assertFalse(logistics._discharged_empty(state, row))
         with patch.dict(row, delivery_done=False):
             self.assertFalse(logistics._discharged_empty(state, row))
@@ -153,6 +153,15 @@ class StrategicGranaryTests(TestCase):
         with patch.dict(order, delivered_turn=None):
             self.assertFalse(logistics._discharged_empty(state, row))
         with patch.dict(state.extension, transport_coordination={'convoys': {str(row['id']): {}}}):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        from remake import convoy_relief, regional_market, transshipment
+        with patch.object(convoy_relief, 'missions', return_value=[{'convoy_relief': {'target': row['id']}}]):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        with patch.dict(row, regional={'id': 1}), patch.object(regional_market, '_order',
+                return_value={'status': 'awaiting_sale', 'delivered_turn': state.turn}):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        with patch.dict(state.extension, transshipment={}), patch.object(transshipment, '_lookup',
+                return_value=({}, {'receipt': {'grain': 10}, 'available': 10})):
             self.assertFalse(logistics._discharged_empty(state, row))
         task={'sender': 99, 'kind': 'convoy', 'target': row['id'], 'phase': 'approach'}
         with patch.dict(state.extension, route_safety={'missions': {'9': task}}):

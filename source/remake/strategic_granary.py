@@ -341,7 +341,9 @@ def transport_closed(state, convoy, outcome, city):
             remaining_troops=sum(state.officers[ident].troops for ident in convoy['officers']),
             hunger_losses=casualty, escort_food=spent, **receipt)
     order.update(reception=city, actual_cost=landed_cents(0, spent, order['reference_price'], order['delivered_grain']))
-    status = 'settled' if outcome == 'empty_closed' else 'returned' if city else 'failed'
+    status = 'returned' if city else 'failed'
+    if outcome == 'empty_closed':
+        status = 'settled'
     _finish(state, order, status, outcome)
     if enabled(state,'relay'):
         from . import granary_relay

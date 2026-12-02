@@ -19,7 +19,7 @@ from v308_pairs import write
 def physical(state):
     return dict(warehouses=digest({key:[c.gold,c.grain,c.reserves, c.roster.officer_ids] for key,c in state.cities.items()}),
                 soldiers=dict(state.soldiers),personnel=digest({str(k):asdict(v) for k,v in state.officers.items()}),
-                treasures=digest(state.extension.get('treasures')),books=digest(state.extension.get('command_books')),
+                treasures=digest(state.extension['treasury']),books=digest(state.extension.get('command_books')),
                 cooldowns=digest(state.extension['logistics']['receipts']),rng=asdict(state.rng))
 
 
@@ -51,10 +51,16 @@ def simulate(saved, ident, count, mode, dest=None):
         before=capture(state,ident)
         key=transport_capacity.origin_key(state,before['source'],before['owner'])
         prior=physical(state)
-        slots=transport_capacity.activity(state)[key]
+        active_before=transport_capacity.activity(state)
+        slots=active_before[key]
         close(g,state,row)
-        sample=dict(turn=state.turn,before=before,physical=prior,slots=slots,slots_after=transport_capacity.activity(state)[key])
-        assert not unit(state,ident) and prior==physical(state)
+        active_after=transport_capacity.activity(state)
+        physical_after=physical(state)
+        sample=dict(turn=state.turn,before=before,physical=prior,physical_after=physical_after,
+                    slots=slots,slots_after=active_after[key])
+        active_before[key]-=1
+        assert +active_after==+active_before
+        assert not unit(state,ident) and prior==physical_after
         assert sample['slots_after']==slots-1
         if before['order']:
             match=[o for o in strategic_granary.pool(state)['history'] if o['id']==before['order']['id']]

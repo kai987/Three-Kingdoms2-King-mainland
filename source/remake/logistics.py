@@ -207,8 +207,9 @@ def _discharged_empty(state, row):
     ident = row['id']
     if str(ident) in state.extension.get(transport_coordination.POOL, {}).get('convoys', {}):
         return False
+    missions = state.extension.get(route_safety.POOL, {}).get('missions', {}).values()
     if any(task['phase'] == 'approach' and (task['sender'] == ident or
-           task['kind'] == 'convoy' and task['target'] == ident) for task in state.extension.get(route_safety.POOL, {}).get('missions', {}).values()):
+           task['kind'] == 'convoy' and task['target'] == ident) for task in missions):
         return False
     if any(sender['convoy_relief']['target'] == ident for sender in convoy_relief.missions(state, row['owner'])):
         return False
