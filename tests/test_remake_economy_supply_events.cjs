@@ -62,6 +62,9 @@ try{
    assert(text.length&&!text.includes('undefined'));assert.equal(lines.length,2);assert(lines.every(line=>line.text&&!line.text.includes('undefined')));
    if(language==='ja')assert(/[ぁ-ゖァ-ヶ]/u.test(text)&&lines.every(line=>/[ぁ-ゖァ-ヶ]/u.test(line.text)));
   }
+  const emptyConvoy=row('transport_returned',{convoy_id:188,gold:0,grain:0,reserves:0,treasure:0,lost:0,reason:'empty_closed'});
+  assert(events.validEvent(emptyConvoy));
+  assert(describer.description(emptyConvoy).includes(language==='ja'?'出発枠を解放':'運輸名額已釋放'));
   assert(describer.description(developed).includes('950 → 990'));
   assert(describer.description(unrest).includes(language==='ja'?'都市の所属は変わりません':'城池歸屬未變'));
   assert(describer.description(exhausted).includes('2.5'));

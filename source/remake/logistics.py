@@ -197,6 +197,47 @@ def _home(state, ident):
     return next((city for city in state.cities.values() if ident in city.roster.officer_ids), None)
 
 
+def _discharged_empty(state, row):
+    """Delivery is posted; only a carrier with no outstanding custody may close."""
+    if (row['officers'] or any(row['cargo'].values()) or row['journeys'][-1]['supply']['remaining']
+            or not row['delivery_done']):
+        return False
+    from . import convoy_relief, granary_relay, regional_market, route_safety
+    from . import strategic_granary, transport_coordination, transshipment
+    ident = row['id']
+    if str(ident) in state.extension.get(transport_coordination.POOL, {}).get('convoys', {}):
+        return False
+    missions = state.extension.get(route_safety.POOL, {}).get('missions', {}).values()
+    if any(task['phase'] == 'approach' and (task['sender'] == ident or
+           task['kind'] == 'convoy' and task['target'] == ident) for task in missions):
+        return False
+    if any(sender['convoy_relief']['target'] == ident for sender in convoy_relief.missions(state, row['owner'])):
+        return False
+    if 'strategic' in row:
+        order = strategic_granary._order(state, row['strategic'])
+        if (not order or order['convoy_id'] != ident or order['delivered_turn'] is None
+                or order['delivered_grain'] != row['delivered']['grain']
+                or str(order['id']) in granary_relay.entries(state)):
+            return False
+    if 'regional' in row:
+        order = regional_market._order(state, row)
+        if order['status'] not in regional_market.CLOSED or order['delivered_turn'] is None:
+            return False
+    if transshipment.enabled(state):
+        linked = transshipment._lookup(state, ident)
+        if linked and (linked[1]['receipt'] is None or linked[1]['available']):
+            return False
+    return True
+
+
+def _close_discharged(game, state, row):
+    from . import route_safety
+    route_safety.discharged(state, row['id'])
+    _event(game, state, 'transport_returned', row, reason='empty_closed')
+    _trace_terminal(game, state, row, 'empty_closed')
+    _pool(state)['convoys'].remove(row)
+
+
 def synchronize(game, state):
     pool = _pool(state)
     for key, city in state.cities.items():
@@ -221,7 +262,9 @@ def synchronize(game, state):
                     state.extension['free_locations'][str(ident)]=home.id
         row['officers'] = [i for i in row['officers'] if i in state.officers and state.officers[i].alive
             and state.officers[i].faction_id == row['owner'] and _home(state, i) is not None]
-        if not any(c.owner == row['owner'] for c in state.cities.values()):
+        if _discharged_empty(state, row):
+            _close_discharged(game, state, row)
+        elif not any(c.owner == row['owner'] for c in state.cities.values()):
             lost = row['cargo']['reserves']
             state.soldiers['lost'] += lost
             _treasure_loss(state,row['cargo']['treasure'])
@@ -2649,7 +2692,9 @@ def validate(game, state):
                                           | ({'grain_receipt'} if weighted else set()))
                 or weighted and not valid_grain_receipt(row['details']['grain_receipt'])
                 or not _int(row['details']['convoy_id'], 1, pool['next_id'] - 1)
-                or row['details']['reason'] not in _REASONS
+                or (row['details']['reason'] not in _REASONS
+                    and (row['details']['reason'] != 'empty_closed' or row['kind'] != 'transport_returned'
+                         or any(row['details'][key] for key in (*_CARGO_FIELDS, 'lost'))))
                 or any(not _int(row['details'][field], 0, LIMIT) for field in ('gold', 'grain', 'reserves', 'lost'))
                 or not _int(row['details']['treasure'],0,99)):
             raise ValueError('Logistics report')

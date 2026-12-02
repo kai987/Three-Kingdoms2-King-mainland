@@ -22,7 +22,7 @@ FEATURES = frozenset({'proactive', 'winter', 'relay'})
 CANDIDATE_FEATURES = FEATURES | {'coordination', 'return_safety'}
 ACTIVE = {'reserved', 'dispatched', 'in_transit', 'delayed', 'diverted',
           'partially_delivered', 'delivered'}
-TERMINAL = {'cancelled', 'returned', 'failed'}
+TERMINAL = {'cancelled', 'returned', 'failed', 'settled'}
 REASONS = {'civilian_and_garrison', 'military_or_urgent', 'manual', 'policy', 'ownership',
            'expired', 'source_safety', 'warehouse', 'scheduled', 'cross_city_urgent'}
 INVALID = '戰略糧倉操作無效。'
@@ -341,7 +341,10 @@ def transport_closed(state, convoy, outcome, city):
             remaining_troops=sum(state.officers[ident].troops for ident in convoy['officers']),
             hunger_losses=casualty, escort_food=spent, **receipt)
     order.update(reception=city, actual_cost=landed_cents(0, spent, order['reference_price'], order['delivered_grain']))
-    _finish(state, order, 'returned' if city else 'failed', outcome)
+    status = 'returned' if city else 'failed'
+    if outcome == 'empty_closed':
+        status = 'settled'
+    _finish(state, order, status, outcome)
     if enabled(state,'relay'):
         from . import granary_relay
         granary_relay.terminal(state,order)
@@ -489,6 +492,9 @@ def validate(state):
                     or row['delivered_grain'] != convoy['delivered']['grain']):
                 raise ValueError('Strategic convoy link')
             linked.add(row['convoy_id'])
+        elif row['status'] == 'settled' and (row['reason'] != 'empty_closed' or row['reception'] is not None
+                or row['delivered_turn'] is None or row['completed_turn'] is None):
+            raise ValueError('Unsettled delivery on empty convoy closure')
         elif row['completed_turn'] is None:
             raise ValueError('Strategic order without completion')
     if linked != convoys.keys():

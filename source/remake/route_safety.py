@@ -714,6 +714,16 @@ def managed(state,row):
                                      for task in _pool(state)['missions'].values()))
 
 
+def discharged(state, ident):
+    """Close this party's remaining receipt after the physical handoff or recall."""
+    for task in state.extension.get(POOL, {}).get('missions', {}).values():
+        if task['sender'] == ident and task['returned'] is None:
+            task['returned'] = dict(tick=emergency.tick_now(state), city=None, reason='empty_closed')
+        if task['kind'] == 'convoy' and task['target'] == ident and task['receiver_end'] is None:
+            task['receiver_end'] = dict(tick=emergency.tick_now(state), city=None, reason='empty_closed')
+            _report(state, 'receiver_end', mission=task['id'], officers=[], reusable_turn=None, **task['receiver_end'])
+
+
 def docked(state,row,city,tick):
     if mode(state)!='full':
         return

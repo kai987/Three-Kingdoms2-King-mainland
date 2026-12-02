@@ -464,12 +464,15 @@ def _validate_terminal(value, batch, game, state):
             'spent_rations','returned_rations'}
             or not logistics._int(value['tick'],(batch['turn']-1)*10,(state.turn-1)*10)
             or value['city'] is not None and value['city'] not in game.catalog.map_cities
-            or value['outcome'] not in {'returned_home','received_elsewhere','surrender_settlement','no_friendly_city'}
+            or value['outcome'] not in {'returned_home','received_elsewhere','surrender_settlement','no_friendly_city','empty_closed'}
             or any(not logistics._int(value[key],0,16*logistics.LIMIT)
                    for key in ('external_rations','spent_rations','returned_rations'))
             or not logistics.valid_grain_receipt(value['cargo'])):
         raise ValueError('Transshipment terminal receipt')
     receipt = batch['receipt']
+    if value['outcome'] == 'empty_closed' and (value['city'] is not None or receipt is None
+            or value['returned_rations'] or value['cargo']['cargo_returned'] or value['cargo']['cargo_abandoned']):
+        raise ValueError('Empty convoy terminal receipt')
     cargo = value['cargo']
     destinations = ('cargo_delivered','cargo_route_loss','cargo_weather_loss','cargo_abandoned','cargo_returned')
     if (cargo['cargo_dispatched'] != batch['grain'] or cargo['cargo_remaining']
