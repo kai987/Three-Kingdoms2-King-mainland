@@ -200,8 +200,10 @@ class TravelCampaign:
             if (source != target and source in state.cities and target in state.cities
                     and state.cities[target].owner == owner):
                 targets.setdefault(source, set()).add(target)
-        directions = {} if prepared_directions is None else prepared_directions
-        graph = self._python_route_graph(state, scoped=(directions, {}))
+        # Unfiltered AI batches can share weather-adjusted legs and adjacency
+        # within the current route phase. Access and paths are still per query.
+        scoped = None if prepared_directions is None else (prepared_directions, {})
+        graph = self._python_route_graph(state, scoped=scoped)
         allowed = {}
         answers = {(source, mode): self._python_path_search(state, graph, source, cities, owner, mode, allowed)
                    for source, cities in targets.items() for mode in ('land', 'fastest')}

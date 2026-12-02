@@ -3,7 +3,7 @@ from random import Random
 from unittest import TestCase
 from unittest.mock import patch
 
-from remake import logistics, march_core, winter_weather
+from remake import logistics, march_core, route_hazards, winter_weather
 from test_remake_regional_market import OWNER, SOURCE, TARGET, controlled
 
 
@@ -49,3 +49,24 @@ class SupplyRouteBatchTests(TestCase):
             actual = game._python_supply_paths(state, OWNER, pairs)
         self.assertEqual(search.call_count, 2)
         self.assertTrue(any(quote is not None for quote in actual.values()))
+
+    def test_phase_reuses_physical_legs_but_rechecks_access_and_weather(self):
+        with winter_weather.experiment(5, adjustments=winter_weather.CORRECTIONS):
+            game = controlled()
+        state = game.state
+        pairs = [(SOURCE, TARGET)]
+        game._ai_routes = (game.catalog.data, {})
+        for region in state.extension[winter_weather.POOL]['regions'].values():
+            region['severity'] = 1
+        with patch.object(route_hazards, 'evaluate_leg', wraps=route_hazards.evaluate_leg) as evaluate:
+            first = game._python_supply_paths(state, OWNER, pairs)
+            evaluated = evaluate.call_count
+            self.assertGreater(evaluated, 0)
+            self.assertEqual(game._python_supply_paths(state, OWNER, pairs), first)
+            self.assertEqual(evaluate.call_count, evaluated)
+            state.cities[TARGET].owner = 'neutral'
+            self.assertTrue(all(q is None for q in game._python_supply_paths(state, OWNER, pairs).values()))
+            state.cities[TARGET].owner = OWNER
+            state.extension[winter_weather.POOL]['tick'] += 1
+            self.assertEqual(game._python_supply_paths(state, OWNER, pairs), first)
+            self.assertGreater(evaluate.call_count, evaluated)
