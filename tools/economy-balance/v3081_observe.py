@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from common import Catalog, HeadlessCampaign, ROOT
-from remake import logistics, logistics_strategy, march_supply, transport_capacity
+from remake import grain_timing, logistics, logistics_strategy, march_supply, transport_capacity
 from remake import transport_coordination as scheduler, transport_infrastructure as wharf
 from remake.campaign import digest
 from remake.march_core import backend_status
@@ -41,7 +41,7 @@ class Recorder:
 
     def record(self, stream, event, row):
         if stream == 'schedule':
-            if event not in ('dispatch','dispatch_failed','receipt'):
+            if event not in ('dispatch','dispatch_failed','receipt','grain_deferred'):
                 return
             if event == 'dispatch' and self.demand is not None:
                 row = dict(row, installments=self.demand.installments, remaining=self.demand.remaining,
@@ -101,10 +101,12 @@ def opening(scenario, seed):
     return game.export_save(compact=True)
 
 
-def run(scenario, saved, version, directory, *, turns, capture=True):
+def run(scenario, saved, version, directory, *, turns, capture=True, timing=0):
     game=engine(scenario)
     game.load_save(saved,0)
     wharf.initialize(game,game.state,version)
+    if timing:
+        grain_timing.configure(game.state, timing)
     game.validate(game.state)
     extension=game.state.extension
     assert extension[scheduler.FIELD]==30412 and extension['ai_logistics_strategy_version']==212
@@ -113,6 +115,8 @@ def run(scenario, saved, version, directory, *, turns, capture=True):
     recorder=Recorder()
     normalized=game.to_dict()
     normalized['extension'].pop(wharf.FIELD)
+    if timing:
+        del normalized['extension'][grain_timing.FIELD], normalized['extension'][grain_timing.POOL]
     initial=digest(normalized)
     completed=0
     with (ExitStack() as stack, gzip.open(directory/'events.jsonl.gz','wt',encoding='utf-8',compresslevel=3) as output):
@@ -130,13 +134,16 @@ def run(scenario, saved, version, directory, *, turns, capture=True):
             # Exclude only the wharf rule selector when comparing campaign domains.
             domain=game.to_dict()
             domain['extension'].pop(wharf.FIELD)
+            if timing:
+                domain['extension'].pop(grain_timing.FIELD)
+                domain['extension'].pop(grain_timing.POOL)
             recorder.append('run','turn',dict(turn=state.turn,year=state.year,month=state.month,day=state.day,
                             world=digest(domain),rng=domain['rng'],battles=state.battle_counter))
             recorder.flush(output)
     write(directory/'terminal.json.gz',game.export_save(compact=True))
     write(directory/'run.json',dict(scenario=scenario,seed=game.state.seed,version=version,
             opening_checksum=saved['checksum'],initial_world=initial,turns=completed,terminal_phase=game.state.phase,
-            catalog_sha256=game.catalog.sha256,backend=backend_status()['engine'],audit=recorder.audit.metrics()))
+            **({'grain_timing':timing} if timing else {}), catalog_sha256=game.catalog.sha256,backend=backend_status()['engine'],audit=recorder.audit.metrics()))
 
 
 def pair(arguments):
