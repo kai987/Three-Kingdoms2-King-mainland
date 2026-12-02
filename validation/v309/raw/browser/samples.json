@@ -1,0 +1,476 @@
+[
+  {
+    "name": "official-normal",
+    "march": 337,
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 120,
+        "world": "1fb199348d29315e04f24e5307dfac3173c47486f925759590b9e98dfacd97ca",
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 4892,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      },
+      {
+        "turn": 121,
+        "world": "ce8ad1fed4cbd7badb2ef50958fb5a8040b622b387adcb45cf565299574bf7c8",
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 5708,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 122,
+        "world": "0bf3d32d09bfed5f26b71a4b74db35ee4e3c4c0f9b43a435ee3b7e7228b0563e",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 4183,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "official-delay-same",
+    "march": 339,
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 122,
+        "world": "52f9eae8c29b225a161981ff2dc8418f056f537be8bbb2fa83ad8f2aeeb1f3b1",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 6468,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 123,
+        "world": "37df2e5b48f954bcd1f2d73bf4436a97a0e463c43759b444d54d8ea4fe81749d",
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2336,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "official-delay",
+    "march": 339,
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 122,
+        "world": "094a425cf4d06ed4ec4f6d3e0c76e9f66bd5e4c2f0a999efd06c17676f430fa2",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3584,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": {
+          "people": [
+            517,
+            617
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 1919
+        }
+      },
+      {
+        "turn": 123,
+        "world": "543c723d73b88133195954c0a65cbe140b5425bd6ab2b288838b97f07e3b2d97",
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2937,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "3089-normal",
+    "march": 337,
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 120,
+        "world": "0912e3f915f0190c2ee9f060933d9dc9720ce1b697150e081fd19b27acd4718c",
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 3526,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      },
+      {
+        "turn": 121,
+        "world": "46c535a5f7e3fda60f1cb7260c745799c17bd9e4786379d9c170cd31ad9b73be",
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 4652,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 122,
+        "world": "1be1dcd70f967567c730cf3397ff3eca65372b6df1d2b1b18a2a3f5167cb6f2f",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3155,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "3089-delay-same",
+    "march": 339,
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 122,
+        "world": "68710188a3e7b4695f792fa47cf60dafa1772808c379e846f86b1494d25a332c",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 5102,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 123,
+        "world": "fce876c60dc681766921c769e617c1079331a33106f451fbc3af79c499c6fbe5",
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2008,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "3089-delay",
+    "march": 339,
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 122,
+        "world": "1c54027f10cada89073eacdc77f4333c8a1fb833bfb7ca23c328c6fbda394ba4",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 2944,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": {
+          "people": [
+            517,
+            617
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 1919
+        }
+      },
+      {
+        "turn": 123,
+        "world": "2bfe9cb587a59c859e420f51f815b12779ee0b0a7b547003403ad47e7e2d2f93",
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2365,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "30810-normal",
+    "march": 337,
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 120,
+        "world": "7b826e837863a1dc97dce99315c8d408965eb3dfab54ca512acfef3e4fc8dde9",
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 3664,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      },
+      {
+        "turn": 121,
+        "world": "fa0b1f4fd59d1a2df9266e7942dd04067c4062cfcb9589a46c4d6084a301c00c",
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 4652,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 122,
+        "world": "b19fe6b0b7ca9500589da5c5ec041586b64df0617c2ea6b5aeedd4c0f6b10b1e",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3141,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "30810-delay-same",
+    "march": 339,
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 122,
+        "world": "6d5f6859390fb27fb91ec560d4f1c8e89c5497ead389c5d09bdd72f4e93340be",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 5240,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 123,
+        "world": "0a5002cdad01675f8587dcba31fc031a8489a2168a96070b0a218b37664eb8ed",
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2008,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      }
+    ]
+  },
+  {
+    "name": "30810-delay",
+    "march": 339,
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 122,
+        "world": "612b398989bc58e137b356b4343fdb39bb94244e257d50fd69a219b8f015a5ee",
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 2944,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": {
+          "people": [
+            517,
+            617
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 1919
+        }
+      },
+      {
+        "turn": 123,
+        "world": "9690f51faf25686e0475be35cac86fa7d60b4d841cc44f833b2a433af82afa44",
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2352,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      }
+    ]
+  }
+]

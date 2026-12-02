@@ -1,0 +1,13 @@
+case,turn,source,target,crew,reference_eta,outgoing_troops,depart_gap,stay_gap,options
+208-10-930901,88,tianshui,guangwei,[196],89,10000,509,0,[]
+208-10-930901,92,tianshui,guangwei,[1024],93,10000,243,0,[]
+208-10-930901,92,guangwei,tianshui,[196],93,10000,34,0,[]
+208-10-930901,126,guangwei,tianshui,[177],127,10000,24,0,[]
+208-10-930901,128,guangwei,tianshui,[177],129,10000,5,0,[]
+227-02-930902,127,daifang,lelang,[787],128,10000,745,385,[]
+227-02-930902,130,daifang,lelang,[787],131,9330,588,252,[]
+227-02-930902,133,daifang,lelang,[261],134,10000,397,37,[]
+227-02-930902,136,daifang,lelang,[261],137,10000,276,0,[]
+227-02-930902,139,daifang,lelang,[261],140,9219,689,356,[]
+227-02-930902,142,daifang,lelang,[444],143,10000,632,199,[]
+227-02-930902,149,shanyang,dongjun,[545],150,10000,630,0,[]

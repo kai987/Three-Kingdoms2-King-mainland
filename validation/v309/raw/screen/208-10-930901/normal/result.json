@@ -1,0 +1,270 @@
+{
+  "policy": "normal",
+  "screen": [
+    {
+      "turn": 88,
+      "city": "tianshui",
+      "target": "guangwei",
+      "owner": "ma_teng",
+      "crew": [
+        196
+      ],
+      "soldiers": 10000,
+      "eta": 89,
+      "budget": {
+        "before": 2731,
+        "held": 0,
+        "load": 2626,
+        "after": 105,
+        "active_before": 16357,
+        "active_after": 6357,
+        "population": 34900,
+        "reserves": 765,
+        "projected_reserves": 765,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 614,
+        "projected_uncommitted": 105,
+        "projected_gap": 509
+      },
+      "stay": {
+        "before": 2731,
+        "held": 0,
+        "load": 0,
+        "after": 2731,
+        "active_before": 16357,
+        "active_after": 16357,
+        "population": 34900,
+        "reserves": 765,
+        "projected_reserves": 765,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 1214,
+        "projected_uncommitted": 2731,
+        "projected_gap": 0
+      },
+      "options": [],
+      "world": "ec35874f9aa26ca8738ec8630d3353adcaa7afff3a2f20c2e2c641919834c54e",
+      "rng": {
+        "state": 2201024282,
+        "draws": 5868
+      }
+    },
+    {
+      "turn": 92,
+      "city": "tianshui",
+      "target": "guangwei",
+      "owner": "ma_teng",
+      "crew": [
+        1024
+      ],
+      "soldiers": 10000,
+      "eta": 93,
+      "budget": {
+        "before": 3199,
+        "held": 0,
+        "load": 2626,
+        "after": 573,
+        "active_before": 20018,
+        "active_after": 10018,
+        "population": 32100,
+        "reserves": 727,
+        "projected_reserves": 727,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 816,
+        "projected_uncommitted": 573,
+        "projected_gap": 243
+      },
+      "stay": {
+        "before": 3199,
+        "held": 0,
+        "load": 0,
+        "after": 3199,
+        "active_before": 20018,
+        "active_after": 20018,
+        "population": 32100,
+        "reserves": 727,
+        "projected_reserves": 727,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 1416,
+        "projected_uncommitted": 3199,
+        "projected_gap": 0
+      },
+      "options": [],
+      "world": "c3d4085b593bcd197d3aafec24c1d3172532b914604a37f5e112b9961fd9e641",
+      "rng": {
+        "state": 711281728,
+        "draws": 6125
+      }
+    },
+    {
+      "turn": 92,
+      "city": "guangwei",
+      "target": "tianshui",
+      "owner": "ma_teng",
+      "crew": [
+        196
+      ],
+      "soldiers": 10000,
+      "eta": 93,
+      "budget": {
+        "before": 3226,
+        "held": 0,
+        "load": 2626,
+        "after": 600,
+        "active_before": 18679,
+        "active_after": 8679,
+        "population": 13100,
+        "reserves": 1139,
+        "projected_reserves": 1139,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 634,
+        "projected_uncommitted": 600,
+        "projected_gap": 34
+      },
+      "stay": {
+        "before": 3226,
+        "held": 0,
+        "load": 0,
+        "after": 3226,
+        "active_before": 18679,
+        "active_after": 18679,
+        "population": 13100,
+        "reserves": 1139,
+        "projected_reserves": 1139,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 1234,
+        "projected_uncommitted": 3226,
+        "projected_gap": 0
+      },
+      "options": [],
+      "world": "7bdf3d3ce97229e0d1e32de3e4affa322cf945685b917b3161325e33451c849c",
+      "rng": {
+        "state": 711281728,
+        "draws": 6125
+      }
+    },
+    {
+      "turn": 126,
+      "city": "guangwei",
+      "target": "tianshui",
+      "owner": "ma_teng",
+      "crew": [
+        177
+      ],
+      "soldiers": 10000,
+      "eta": 127,
+      "budget": {
+        "before": 3260,
+        "held": 0,
+        "load": 3136,
+        "after": 124,
+        "active_before": 18633,
+        "active_after": 8633,
+        "population": 13100,
+        "reserves": 1410,
+        "projected_reserves": 1435,
+        "projected_production": 428,
+        "earned_bonus": 64,
+        "projected_due": 640,
+        "projected_uncommitted": 616,
+        "projected_gap": 24
+      },
+      "stay": {
+        "before": 3260,
+        "held": 0,
+        "load": 0,
+        "after": 3260,
+        "active_before": 18633,
+        "active_after": 18633,
+        "population": 13100,
+        "reserves": 1410,
+        "projected_reserves": 1435,
+        "projected_production": 428,
+        "earned_bonus": 64,
+        "projected_due": 1240,
+        "projected_uncommitted": 3752,
+        "projected_gap": 0
+      },
+      "options": [],
+      "world": "8a68395e69607fb11e11b0f95a0800d6d81336ba40ec3d6126c784c8ea06f374",
+      "rng": {
+        "state": 1852361199,
+        "draws": 9699
+      }
+    },
+    {
+      "turn": 128,
+      "city": "guangwei",
+      "target": "tianshui",
+      "owner": "ma_teng",
+      "crew": [
+        177
+      ],
+      "soldiers": 10000,
+      "eta": 129,
+      "budget": {
+        "before": 3261,
+        "held": 0,
+        "load": 2626,
+        "after": 635,
+        "active_before": 18633,
+        "active_after": 8633,
+        "population": 13100,
+        "reserves": 1435,
+        "projected_reserves": 1435,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 640,
+        "projected_uncommitted": 635,
+        "projected_gap": 5
+      },
+      "stay": {
+        "before": 3261,
+        "held": 0,
+        "load": 0,
+        "after": 3261,
+        "active_before": 18633,
+        "active_after": 18633,
+        "population": 13100,
+        "reserves": 1435,
+        "projected_reserves": 1435,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 1240,
+        "projected_uncommitted": 3261,
+        "projected_gap": 0
+      },
+      "options": [],
+      "world": "85bfdff55e8c8b076c7aeada169f1aef73b2fb9d94e2ddc35b8f45c7523560ff",
+      "rng": {
+        "state": 2640850893,
+        "draws": 9800
+      }
+    }
+  ],
+  "override": null,
+  "metrics": {
+    "attack_departures": 353,
+    "transfer_departures": 238,
+    "march_due": 1885187,
+    "march_paid": 1789467,
+    "march_hunger_losses": 38525,
+    "march_hungry_days": 634,
+    "due": 16419072,
+    "paid": 16346529,
+    "missing": 72543,
+    "short_city_turns": 190,
+    "reinforcements": 238,
+    "received": 196,
+    "on_time": 195,
+    "late": 1,
+    "due_unreceived": 42
+  },
+  "battles": 328,
+  "turns": 180
+}

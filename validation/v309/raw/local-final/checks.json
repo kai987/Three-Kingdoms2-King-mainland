@@ -1,0 +1,492 @@
+[
+  {
+    "name": "official-normal",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 120,
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 4892,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      },
+      {
+        "turn": 121,
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 5708,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 4183,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "official-delay-same",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 6468,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 123,
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2336,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "official-delay",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3584,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": {
+          "people": [
+            517,
+            617
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 1919
+        }
+      },
+      {
+        "turn": 123,
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2937,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "3089-normal",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 120,
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 3526,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      },
+      {
+        "turn": 121,
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 4652,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3155,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "3089-delay-same",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 5102,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 123,
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2008,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "3089-delay",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 2944,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": {
+          "people": [
+            517,
+            617
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 1919
+        }
+      },
+      {
+        "turn": 123,
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2365,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "30810-normal",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 120,
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 3664,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      },
+      {
+        "turn": 121,
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 4652,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3141,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "30810-delay-same",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 5240,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 960
+        }
+      },
+      {
+        "turn": 123,
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2008,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "30810-delay",
+    "commit": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 2944,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": {
+          "people": [
+            517,
+            617
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 123,
+          "remaining": 1919
+        }
+      },
+      {
+        "turn": 123,
+        "rng": {
+          "state": 555405014,
+          "draws": 7684
+        },
+        "stock": 2352,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null
+      }
+    ],
+    "errors": []
+  }
+]

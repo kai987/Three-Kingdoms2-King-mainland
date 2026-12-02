@@ -1,0 +1,23 @@
+{
+  "scenario": "208-10",
+  "seed": 930901,
+  "turns": 180,
+  "mode": "30810",
+  "actual_turns": 180,
+  "battles": 332,
+  "attack_departures": 354,
+  "transfer_departures": 256,
+  "march_due": 1980684,
+  "march_paid": 1873616,
+  "march_hunger_losses": 43512,
+  "march_hungry_days": 677,
+  "due": 16397964,
+  "paid": 16335869,
+  "missing": 62095,
+  "short_city_turns": 176,
+  "reinforcements": 256,
+  "received": 217,
+  "on_time": 216,
+  "late": 1,
+  "due_unreceived": 39
+}

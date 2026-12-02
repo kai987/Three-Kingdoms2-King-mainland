@@ -1,0 +1,123 @@
+{
+  "policy": "delay",
+  "screen": [
+    {
+      "turn": 127,
+      "city": "daifang",
+      "target": "lelang",
+      "owner": "wu",
+      "crew": [
+        787
+      ],
+      "soldiers": 10000,
+      "eta": 128,
+      "budget": {
+        "before": 1214,
+        "held": 0,
+        "load": 960,
+        "after": 254,
+        "active_before": 25764,
+        "active_after": 15764,
+        "population": 7600,
+        "reserves": 266,
+        "projected_reserves": 266,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 999,
+        "projected_uncommitted": 254,
+        "projected_gap": 745
+      },
+      "stay": {
+        "before": 1214,
+        "held": 0,
+        "load": 0,
+        "after": 1214,
+        "active_before": 25764,
+        "active_after": 25764,
+        "population": 7600,
+        "reserves": 266,
+        "projected_reserves": 266,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 1599,
+        "projected_uncommitted": 1214,
+        "projected_gap": 385
+      },
+      "options": [],
+      "world": "5229f5f0b4356deb0365e4c640f077efad5b951ad0e4029070fb7e373c97badf",
+      "rng": {
+        "state": 1556250485,
+        "draws": 9296
+      }
+    }
+  ],
+  "override": {
+    "turn": 127,
+    "city": "daifang",
+    "target": "lelang",
+    "owner": "wu",
+    "crew": [
+      787
+    ],
+    "soldiers": 10000,
+    "eta": 128,
+    "budget": {
+      "before": 1214,
+      "held": 0,
+      "load": 960,
+      "after": 254,
+      "active_before": 25764,
+      "active_after": 15764,
+      "population": 7600,
+      "reserves": 266,
+      "projected_reserves": 266,
+      "projected_production": 0,
+      "earned_bonus": 0,
+      "projected_due": 999,
+      "projected_uncommitted": 254,
+      "projected_gap": 745
+    },
+    "stay": {
+      "before": 1214,
+      "held": 0,
+      "load": 0,
+      "after": 1214,
+      "active_before": 25764,
+      "active_after": 25764,
+      "population": 7600,
+      "reserves": 266,
+      "projected_reserves": 266,
+      "projected_production": 0,
+      "earned_bonus": 0,
+      "projected_due": 1599,
+      "projected_uncommitted": 1214,
+      "projected_gap": 385
+    },
+    "options": [],
+    "world": "5229f5f0b4356deb0365e4c640f077efad5b951ad0e4029070fb7e373c97badf",
+    "rng": {
+      "state": 1556250485,
+      "draws": 9296
+    },
+    "substitute": null
+  },
+  "metrics": {
+    "attack_departures": 349,
+    "transfer_departures": 278,
+    "march_due": 2486146,
+    "march_paid": 2378104,
+    "march_hunger_losses": 43126,
+    "march_hungry_days": 659,
+    "due": 17347429,
+    "paid": 17282300,
+    "missing": 65129,
+    "short_city_turns": 71,
+    "reinforcements": 278,
+    "received": 225,
+    "on_time": 213,
+    "late": 12,
+    "due_unreceived": 53
+  },
+  "battles": 330,
+  "turns": 180
+}

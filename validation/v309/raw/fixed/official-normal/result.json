@@ -1,0 +1,4559 @@
+{
+  "lane": "official",
+  "policy": "normal",
+  "worlds": [
+    {
+      "turn": 120,
+      "world": "ce8ad1fed4cbd7badb2ef50958fb5a8040b622b387adcb45cf565299574bf7c8",
+      "rng": {
+        "state": 2451571666,
+        "draws": 7626
+      },
+      "battles": 121
+    },
+    {
+      "turn": 121,
+      "world": "0bf3d32d09bfed5f26b71a4b74db35ee4e3c4c0f9b43a435ee3b7e7228b0563e",
+      "rng": {
+        "state": 91559142,
+        "draws": 7640
+      },
+      "battles": 122
+    },
+    {
+      "turn": 122,
+      "world": "b5886f3208d96d665f8b24264d17b0cefac0d0cc77c3f8f2c09e420b88bddc76",
+      "rng": {
+        "state": 555405014,
+        "draws": 7684
+      },
+      "battles": 122
+    },
+    {
+      "turn": 123,
+      "world": "d2d2ad7b4f26e573eb44aaf64e6c7243994e4ee25f2919640d207adbc7b8ab4e",
+      "rng": {
+        "state": 2015010675,
+        "draws": 7706
+      },
+      "battles": 122
+    },
+    {
+      "turn": 124,
+      "world": "09cf3ec79acdec2820adf86f5d5633126b7ec09c4bf1a8714f1b83043cf97a82",
+      "rng": {
+        "state": 1983572176,
+        "draws": 7722
+      },
+      "battles": 122
+    },
+    {
+      "turn": 125,
+      "world": "fa9ca2f212e3ca804235d3a17417f03147b92ea3923ec434b89e47c7f85158c9",
+      "rng": {
+        "state": 3981415066,
+        "draws": 7791
+      },
+      "battles": 123
+    },
+    {
+      "turn": 126,
+      "world": "073f04016a68cacb78c4968a429c8204ea6d0c8a95582507b56b7996fadbefea",
+      "rng": {
+        "state": 3067644456,
+        "draws": 7840
+      },
+      "battles": 123
+    },
+    {
+      "turn": 127,
+      "world": "94408e0208e6f0ccb46677b57b77d0c303f979cd2ac16a4b5fba7fd4360f87ed",
+      "rng": {
+        "state": 1520077681,
+        "draws": 7853
+      },
+      "battles": 123
+    }
+  ],
+  "opportunities": [
+    {
+      "turn": 120,
+      "opponent": "shi_xie",
+      "gap": 13355,
+      "world": "ded80e587b256d8b32662fa772d474bda5307678f29c2f1e62e1776f2c40e5f6",
+      "rng": {
+        "state": 3019164596,
+        "draws": 7583
+      },
+      "donors": [
+        {
+          "source": "liaodong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "taiyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wei",
+          "eligible": [
+            938
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "wei",
+                "dongjun",
+                "chenliu",
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 61
+            },
+            {
+              "check": "safety",
+              "crew": [
+                938
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                938
+              ],
+              "passes": false,
+              "stock": 173434,
+              "load": 1212,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 22,
+                  "arrival": 1216,
+                  "required": 1515,
+                  "reserved": 0,
+                  "expires": 1226
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 28,
+                  "arrival": 1223,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1233
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 41,
+                  "arrival": 1237,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1247
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 48,
+                  "arrival": 1245,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1255
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "wei",
+                "dongjun",
+                "chenliu",
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 61
+            },
+            {
+              "check": "safety",
+              "crew": [
+                938
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                938
+              ],
+              "passes": false,
+              "stock": 173434,
+              "load": 1212,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 22,
+                  "arrival": 1216,
+                  "required": 1515,
+                  "reserved": 0,
+                  "expires": 1226
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 28,
+                  "arrival": 1223,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1233
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 41,
+                  "arrival": 1237,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1247
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 48,
+                  "arrival": 1245,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1255
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "xihe",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "anding",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jingzhao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "donghai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "henan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yiyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yingchuan",
+          "eligible": [
+            384
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 47
+            },
+            {
+              "check": "safety",
+              "crew": [
+                384
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                384
+              ],
+              "passes": false,
+              "stock": 1007699,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 8,
+                  "arrival": 1199,
+                  "required": 1515,
+                  "reserved": 0,
+                  "expires": 1209
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 14,
+                  "arrival": 1206,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1216
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 27,
+                  "arrival": 1220,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1230
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 34,
+                  "arrival": 1228,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1238
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 47
+            },
+            {
+              "check": "safety",
+              "crew": [
+                384
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                384
+              ],
+              "passes": false,
+              "stock": 1007699,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 8,
+                  "arrival": 1199,
+                  "required": 1515,
+                  "reserved": 0,
+                  "expires": 1209
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 14,
+                  "arrival": 1206,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1216
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 27,
+                  "arrival": 1220,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1230
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 34,
+                  "arrival": 1228,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1238
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "danyang",
+          "eligible": [
+            188,
+            246
+          ],
+          "troops": 20000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 53
+            },
+            {
+              "check": "safety",
+              "crew": [
+                188
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                188
+              ],
+              "passes": false,
+              "stock": 4283,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1198,
+                  "required": 1010,
+                  "reserved": 0,
+                  "expires": 1208
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1203,
+                  "required": 3030,
+                  "reserved": 0,
+                  "expires": 1213
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1216,
+                  "required": 2525,
+                  "reserved": 1226,
+                  "expires": 1226
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 33,
+                  "arrival": 1227,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1237
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 40,
+                  "arrival": 1235,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1245
+                }
+              ]
+            },
+            {
+              "check": "safety",
+              "crew": [
+                246
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                246
+              ],
+              "passes": false,
+              "stock": 4283,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1198,
+                  "required": 1010,
+                  "reserved": 0,
+                  "expires": 1208
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1203,
+                  "required": 3030,
+                  "reserved": 0,
+                  "expires": 1213
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1216,
+                  "required": 2525,
+                  "reserved": 1226,
+                  "expires": 1226
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 33,
+                  "arrival": 1227,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1237
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 40,
+                  "arrival": 1235,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1245
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "changsha",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 53
+            },
+            {
+              "check": "safety",
+              "crew": [
+                188
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                188
+              ],
+              "passes": false,
+              "stock": 4283,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1198,
+                  "required": 1010,
+                  "reserved": 0,
+                  "expires": 1208
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1203,
+                  "required": 3030,
+                  "reserved": 0,
+                  "expires": 1213
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1216,
+                  "required": 3788,
+                  "reserved": 1226,
+                  "expires": 1226
+                }
+              ]
+            },
+            {
+              "check": "safety",
+              "crew": [
+                246
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                246
+              ],
+              "passes": false,
+              "stock": 4283,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1198,
+                  "required": 1010,
+                  "reserved": 0,
+                  "expires": 1208
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1203,
+                  "required": 3030,
+                  "reserved": 0,
+                  "expires": 1213
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1216,
+                  "required": 3788,
+                  "reserved": 1226,
+                  "expires": 1226
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "jiujiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yuzhang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jiangxia",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanjun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "changsha",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xincheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "bohai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lujiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guiyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "beihai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongjun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chenliu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "runan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qiao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xiapi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "badong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wujun",
+          "eligible": [
+            381
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "wujun",
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 63
+            },
+            {
+              "check": "safety",
+              "crew": [
+                381
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                381
+              ],
+              "passes": false,
+              "stock": 6736,
+              "load": 2727,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "danyang",
+                  "route_day": 10,
+                  "arrival": 1201,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1211
+                },
+                {
+                  "city": "hefei",
+                  "route_day": 17,
+                  "arrival": 1209,
+                  "required": 1010,
+                  "reserved": 0,
+                  "expires": 1219
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 21,
+                  "arrival": 1214,
+                  "required": 3030,
+                  "reserved": 0,
+                  "expires": 1224
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 33,
+                  "arrival": 1227,
+                  "required": 2525,
+                  "reserved": 1226,
+                  "expires": 1237
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 43,
+                  "arrival": 1238,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1248
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 50,
+                  "arrival": 1246,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1256
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "wujun",
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "changsha",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 63
+            },
+            {
+              "check": "safety",
+              "crew": [
+                381
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                381
+              ],
+              "passes": false,
+              "stock": 6736,
+              "load": 2727,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "danyang",
+                  "route_day": 10,
+                  "arrival": 1201,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1211
+                },
+                {
+                  "city": "hefei",
+                  "route_day": 17,
+                  "arrival": 1209,
+                  "required": 1010,
+                  "reserved": 0,
+                  "expires": 1219
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 21,
+                  "arrival": 1214,
+                  "required": 3030,
+                  "reserved": 0,
+                  "expires": 1224
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 33,
+                  "arrival": 1227,
+                  "required": 3788,
+                  "reserved": 1226,
+                  "expires": 1237
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "wuling",
+          "eligible": [
+            517,
+            617
+          ],
+          "troops": 20000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 13
+            },
+            {
+              "check": "safety",
+              "crew": [
+                517
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                517
+              ],
+              "passes": true
+            },
+            {
+              "check": "safety",
+              "crew": [
+                517,
+                617
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                517,
+                617
+              ],
+              "passes": false,
+              "stock": 4892,
+              "load": 6565,
+              "missing_at_source": 1673,
+              "unpaid_stops": []
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 13
+            },
+            {
+              "check": "safety",
+              "crew": [
+                517
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                517
+              ],
+              "passes": true
+            },
+            {
+              "check": "safety",
+              "crew": [
+                517,
+                617
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                517,
+                617
+              ],
+              "passes": false,
+              "stock": 4892,
+              "load": 6565,
+              "missing_at_source": 1673,
+              "unpaid_stops": []
+            }
+          ],
+          "selected": {
+            "people": [
+              517
+            ],
+            "troops": 10000,
+            "route": [
+              "wuling",
+              "lingling"
+            ],
+            "mode": "fastest",
+            "days": 13,
+            "eta": 122,
+            "load": 3485
+          },
+          "reason": "eligible"
+        },
+        {
+          "source": "kuaiji",
+          "eligible": [
+            178
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "kuaiji",
+                "xindu",
+                "poyang",
+                "qichun",
+                "jiangxia",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 62
+            },
+            {
+              "check": "safety",
+              "crew": [
+                178
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                178
+              ],
+              "passes": false,
+              "stock": 2299,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "xindu",
+                  "route_day": 8,
+                  "arrival": 1199,
+                  "required": 2525,
+                  "reserved": 0,
+                  "expires": 1209
+                },
+                {
+                  "city": "poyang",
+                  "route_day": 18,
+                  "arrival": 1210,
+                  "required": 2273,
+                  "reserved": 0,
+                  "expires": 1220
+                },
+                {
+                  "city": "qichun",
+                  "route_day": 27,
+                  "arrival": 1220,
+                  "required": 1263,
+                  "reserved": 0,
+                  "expires": 1230
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 32,
+                  "arrival": 1226,
+                  "required": 2525,
+                  "reserved": 1226,
+                  "expires": 1236
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 42,
+                  "arrival": 1237,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1247
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 49,
+                  "arrival": 1245,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1255
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "kuaiji",
+                "xindu",
+                "poyang",
+                "qichun",
+                "jiangxia",
+                "changsha",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 62
+            },
+            {
+              "check": "safety",
+              "crew": [
+                178
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                178
+              ],
+              "passes": false,
+              "stock": 2299,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "xindu",
+                  "route_day": 8,
+                  "arrival": 1199,
+                  "required": 2525,
+                  "reserved": 0,
+                  "expires": 1209
+                },
+                {
+                  "city": "poyang",
+                  "route_day": 18,
+                  "arrival": 1210,
+                  "required": 2273,
+                  "reserved": 0,
+                  "expires": 1220
+                },
+                {
+                  "city": "qichun",
+                  "route_day": 27,
+                  "arrival": 1220,
+                  "required": 1263,
+                  "reserved": 0,
+                  "expires": 1230
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 32,
+                  "arrival": 1226,
+                  "required": 3788,
+                  "reserved": 1226,
+                  "expires": 1236
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "lelang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "daifang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xindu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "poyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "luling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yidu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qichun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yuyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shanggu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liaoxi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "changshan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "zhongshan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "anping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "pingyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jinan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jiyin",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "henei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hedong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hongnong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fengyi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fufeng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shangdang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xiangyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "zhao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "julu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hejian",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qinghe",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yanmen",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wuchang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hefei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guangling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chaisang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yiling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liucheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wuyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yunzhong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "donglai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "langya",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "taishan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xuantu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guonei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xinping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "pengcheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanxiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "youbeiping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lean",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chengyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongguan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        }
+      ]
+    },
+    {
+      "turn": 121,
+      "opponent": "liu_zhang",
+      "gap": 28598,
+      "world": "6b18f258f1645f3c579a4ebf2e9d0cab2e49c093997f1c3fecadc3870ef71684",
+      "rng": {
+        "state": 2451571666,
+        "draws": 7626
+      },
+      "donors": [
+        {
+          "source": "liaodong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "taiyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wei",
+          "eligible": [
+            938
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "wei",
+                "dongjun",
+                "chenliu",
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 62
+            },
+            {
+              "check": "safety",
+              "crew": [
+                938
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                938
+              ],
+              "passes": false,
+              "stock": 181219,
+              "load": 1285,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 22,
+                  "arrival": 1226,
+                  "required": 1515,
+                  "reserved": 1176,
+                  "expires": 1236
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 28,
+                  "arrival": 1233,
+                  "required": 3283,
+                  "reserved": 945,
+                  "expires": 1243
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 41,
+                  "arrival": 1247,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1257
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 48,
+                  "arrival": 1254,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1264
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "wei",
+                "dongjun",
+                "chenliu",
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 62
+            },
+            {
+              "check": "safety",
+              "crew": [
+                938
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                938
+              ],
+              "passes": false,
+              "stock": 181219,
+              "load": 1285,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 22,
+                  "arrival": 1226,
+                  "required": 1515,
+                  "reserved": 1176,
+                  "expires": 1236
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 28,
+                  "arrival": 1233,
+                  "required": 3283,
+                  "reserved": 945,
+                  "expires": 1243
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 41,
+                  "arrival": 1247,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1257
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 48,
+                  "arrival": 1254,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1264
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "xihe",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "anding",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jingzhao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "donghai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "henan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yiyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yingchuan",
+          "eligible": [
+            384
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 47
+            },
+            {
+              "check": "safety",
+              "crew": [
+                384
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                384
+              ],
+              "passes": false,
+              "stock": 1028213,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 8,
+                  "arrival": 1209,
+                  "required": 1515,
+                  "reserved": 1176,
+                  "expires": 1219
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 14,
+                  "arrival": 1216,
+                  "required": 3283,
+                  "reserved": 945,
+                  "expires": 1226
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 27,
+                  "arrival": 1230,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1240
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 34,
+                  "arrival": 1238,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1248
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "yingchuan",
+                "nanyang",
+                "yiyang",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 47
+            },
+            {
+              "check": "safety",
+              "crew": [
+                384
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                384
+              ],
+              "passes": false,
+              "stock": 1028213,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "nanyang",
+                  "route_day": 8,
+                  "arrival": 1209,
+                  "required": 1515,
+                  "reserved": 1176,
+                  "expires": 1219
+                },
+                {
+                  "city": "yiyang",
+                  "route_day": 14,
+                  "arrival": 1216,
+                  "required": 3283,
+                  "reserved": 945,
+                  "expires": 1226
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 27,
+                  "arrival": 1230,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1240
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 34,
+                  "arrival": 1238,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1248
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "danyang",
+          "eligible": [
+            188,
+            246
+          ],
+          "troops": 20000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 53
+            },
+            {
+              "check": "safety",
+              "crew": [
+                188
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                188
+              ],
+              "passes": false,
+              "stock": 8802,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1208,
+                  "required": 1010,
+                  "reserved": 936,
+                  "expires": 1218
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1213,
+                  "required": 3030,
+                  "reserved": 757,
+                  "expires": 1223
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1226,
+                  "required": 2525,
+                  "reserved": 2282,
+                  "expires": 1236
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 33,
+                  "arrival": 1237,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1247
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 40,
+                  "arrival": 1245,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1255
+                }
+              ]
+            },
+            {
+              "check": "safety",
+              "crew": [
+                246
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                246
+              ],
+              "passes": false,
+              "stock": 8802,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1208,
+                  "required": 1010,
+                  "reserved": 936,
+                  "expires": 1218
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1213,
+                  "required": 3030,
+                  "reserved": 757,
+                  "expires": 1223
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1226,
+                  "required": 2525,
+                  "reserved": 2282,
+                  "expires": 1236
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 33,
+                  "arrival": 1237,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1247
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 40,
+                  "arrival": 1245,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1255
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "changsha",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 53
+            },
+            {
+              "check": "safety",
+              "crew": [
+                188
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                188
+              ],
+              "passes": false,
+              "stock": 8802,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1208,
+                  "required": 1010,
+                  "reserved": 936,
+                  "expires": 1218
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1213,
+                  "required": 3030,
+                  "reserved": 757,
+                  "expires": 1223
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1226,
+                  "required": 3788,
+                  "reserved": 2282,
+                  "expires": 1236
+                }
+              ]
+            },
+            {
+              "check": "safety",
+              "crew": [
+                246
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                246
+              ],
+              "passes": false,
+              "stock": 8802,
+              "load": 1970,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "hefei",
+                  "route_day": 7,
+                  "arrival": 1208,
+                  "required": 1010,
+                  "reserved": 936,
+                  "expires": 1218
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 11,
+                  "arrival": 1213,
+                  "required": 3030,
+                  "reserved": 757,
+                  "expires": 1223
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 23,
+                  "arrival": 1226,
+                  "required": 3788,
+                  "reserved": 2282,
+                  "expires": 1236
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "jiujiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yuzhang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jiangxia",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanjun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "changsha",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xincheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "bohai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lujiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guiyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "beihai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongjun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chenliu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "runan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qiao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xiapi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "badong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wujun",
+          "eligible": [
+            381
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "wujun",
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 63
+            },
+            {
+              "check": "safety",
+              "crew": [
+                381
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                381
+              ],
+              "passes": false,
+              "stock": 12155,
+              "load": 2727,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "danyang",
+                  "route_day": 10,
+                  "arrival": 1211,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1221
+                },
+                {
+                  "city": "hefei",
+                  "route_day": 17,
+                  "arrival": 1219,
+                  "required": 1010,
+                  "reserved": 936,
+                  "expires": 1229
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 21,
+                  "arrival": 1224,
+                  "required": 3030,
+                  "reserved": 757,
+                  "expires": 1234
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 33,
+                  "arrival": 1237,
+                  "required": 2525,
+                  "reserved": 2282,
+                  "expires": 1247
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 43,
+                  "arrival": 1248,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1258
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 50,
+                  "arrival": 1255,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1265
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "wujun",
+                "danyang",
+                "hefei",
+                "lujiang",
+                "jiangxia",
+                "changsha",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 63
+            },
+            {
+              "check": "safety",
+              "crew": [
+                381
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                381
+              ],
+              "passes": false,
+              "stock": 12155,
+              "load": 2727,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "danyang",
+                  "route_day": 10,
+                  "arrival": 1211,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1221
+                },
+                {
+                  "city": "hefei",
+                  "route_day": 17,
+                  "arrival": 1219,
+                  "required": 1010,
+                  "reserved": 936,
+                  "expires": 1229
+                },
+                {
+                  "city": "lujiang",
+                  "route_day": 21,
+                  "arrival": 1224,
+                  "required": 3030,
+                  "reserved": 757,
+                  "expires": 1234
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 33,
+                  "arrival": 1237,
+                  "required": 3788,
+                  "reserved": 2282,
+                  "expires": 1247
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "wuling",
+          "eligible": [
+            617,
+            643
+          ],
+          "troops": 20000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 13
+            },
+            {
+              "check": "safety",
+              "crew": [
+                617
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                617
+              ],
+              "passes": true
+            },
+            {
+              "check": "safety",
+              "crew": [
+                617,
+                643
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                617,
+                643
+              ],
+              "passes": false,
+              "stock": 5708,
+              "load": 6565,
+              "missing_at_source": 857,
+              "unpaid_stops": []
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 13
+            },
+            {
+              "check": "safety",
+              "crew": [
+                617
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                617
+              ],
+              "passes": true
+            },
+            {
+              "check": "safety",
+              "crew": [
+                617,
+                643
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                617,
+                643
+              ],
+              "passes": false,
+              "stock": 5708,
+              "load": 6565,
+              "missing_at_source": 857,
+              "unpaid_stops": []
+            }
+          ],
+          "selected": {
+            "people": [
+              617
+            ],
+            "troops": 10000,
+            "route": [
+              "wuling",
+              "lingling"
+            ],
+            "mode": "fastest",
+            "days": 13,
+            "eta": 123,
+            "load": 3485
+          },
+          "reason": "eligible"
+        },
+        {
+          "source": "kuaiji",
+          "eligible": [
+            178
+          ],
+          "troops": 10000,
+          "route_tests": [
+            {
+              "mode": "land",
+              "path": [
+                "kuaiji",
+                "xindu",
+                "poyang",
+                "qichun",
+                "jiangxia",
+                "nanjun",
+                "wuling",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 62
+            },
+            {
+              "check": "safety",
+              "crew": [
+                178
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                178
+              ],
+              "passes": false,
+              "stock": 6523,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "xindu",
+                  "route_day": 8,
+                  "arrival": 1209,
+                  "required": 2525,
+                  "reserved": 0,
+                  "expires": 1219
+                },
+                {
+                  "city": "poyang",
+                  "route_day": 18,
+                  "arrival": 1220,
+                  "required": 2273,
+                  "reserved": 0,
+                  "expires": 1230
+                },
+                {
+                  "city": "qichun",
+                  "route_day": 27,
+                  "arrival": 1230,
+                  "required": 1263,
+                  "reserved": 0,
+                  "expires": 1240
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 32,
+                  "arrival": 1236,
+                  "required": 2525,
+                  "reserved": 2282,
+                  "expires": 1246
+                },
+                {
+                  "city": "nanjun",
+                  "route_day": 42,
+                  "arrival": 1247,
+                  "required": 1768,
+                  "reserved": 0,
+                  "expires": 1257
+                },
+                {
+                  "city": "wuling",
+                  "route_day": 49,
+                  "arrival": 1254,
+                  "required": 3283,
+                  "reserved": 0,
+                  "expires": 1264
+                }
+              ]
+            },
+            {
+              "mode": "fastest",
+              "path": [
+                "kuaiji",
+                "xindu",
+                "poyang",
+                "qichun",
+                "jiangxia",
+                "changsha",
+                "lingling"
+              ],
+              "hazardous": false,
+              "days": 62
+            },
+            {
+              "check": "safety",
+              "crew": [
+                178
+              ],
+              "passes": true
+            },
+            {
+              "check": "supply",
+              "crew": [
+                178
+              ],
+              "passes": false,
+              "stock": 6523,
+              "load": 2222,
+              "missing_at_source": 0,
+              "unpaid_stops": [
+                {
+                  "city": "xindu",
+                  "route_day": 8,
+                  "arrival": 1209,
+                  "required": 2525,
+                  "reserved": 0,
+                  "expires": 1219
+                },
+                {
+                  "city": "poyang",
+                  "route_day": 18,
+                  "arrival": 1220,
+                  "required": 2273,
+                  "reserved": 0,
+                  "expires": 1230
+                },
+                {
+                  "city": "qichun",
+                  "route_day": 27,
+                  "arrival": 1230,
+                  "required": 1263,
+                  "reserved": 0,
+                  "expires": 1240
+                },
+                {
+                  "city": "jiangxia",
+                  "route_day": 32,
+                  "arrival": 1236,
+                  "required": 3788,
+                  "reserved": 2282,
+                  "expires": 1246
+                }
+              ]
+            }
+          ],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "lelang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "daifang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xindu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "poyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "luling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yidu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qichun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yuyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shanggu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liaoxi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "changshan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "zhongshan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "anping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "pingyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jinan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jiyin",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "henei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hedong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hongnong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fengyi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fufeng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shangdang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xiangyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "zhao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "julu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hejian",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qinghe",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yanmen",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wuchang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hefei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guangling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chaisang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yiling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liucheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wuyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yunzhong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "donglai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "langya",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "taishan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xuantu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guonei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xinping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "pengcheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanxiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "youbeiping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lean",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chengyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongguan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        }
+      ]
+    },
+    {
+      "turn": 121,
+      "opponent": "shi_xie",
+      "gap": 13355,
+      "world": "a6c8b192119bd684f13210b65486b0baf63ab803f1e69bd827d7eb9b918392e6",
+      "rng": {
+        "state": 2451571666,
+        "draws": 7626
+      },
+      "donors": [
+        {
+          "source": "liaodong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "taiyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wei",
+          "eligible": [
+            938
+          ],
+          "troops": 10000,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "xihe",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "anding",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jingzhao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "donghai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "henan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yiyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yingchuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "danyang",
+          "eligible": [
+            188,
+            246
+          ],
+          "troops": 20000,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "jiujiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yuzhang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jiangxia",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanjun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "changsha",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xincheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "bohai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lujiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guiyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "beihai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongjun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chenliu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "runan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qiao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xiapi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "badong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wujun",
+          "eligible": [
+            381
+          ],
+          "troops": 10000,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "wuling",
+          "eligible": [
+            643
+          ],
+          "troops": 10000,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "kuaiji",
+          "eligible": [
+            178
+          ],
+          "troops": 10000,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_executable_stage_quote"
+        },
+        {
+          "source": "lelang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "daifang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xindu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "poyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "luling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yidu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qichun",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yuyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shanggu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liaoxi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "changshan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "zhongshan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "anping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "pingyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jinan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "jiyin",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "henei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hedong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hongnong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fengyi",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "fufeng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "shangdang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xiangyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "zhao",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "julu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hejian",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "qinghe",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yanmen",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wuchang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "hefei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guangling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chaisang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yiling",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liucheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "wuyuan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "yunzhong",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "donglai",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "langya",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "taishan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xuantu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "guonei",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "xinping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "liang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "pengcheng",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "nanxiang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lu",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "youbeiping",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "lean",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "chengyang",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        },
+        {
+          "source": "dongguan",
+          "eligible": [],
+          "troops": 0,
+          "route_tests": [],
+          "selected": null,
+          "reason": "no_transferable_troops_after_duties_and_guard"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 120,
+      "world": "ded80e587b256d8b32662fa772d474bda5307678f29c2f1e62e1776f2c40e5f6",
+      "rng": {
+        "state": 3019164596,
+        "draws": 7583
+      },
+      "crew": [
+        517
+      ],
+      "march": 337,
+      "destination": "lingling",
+      "books_before": 35,
+      "books_after": 34,
+      "budget": {
+        "before": 4892,
+        "held": 0,
+        "load": 3485,
+        "after": 1407,
+        "active_before": 51199,
+        "active_after": 41199,
+        "population": 28900,
+        "reserves": 273,
+        "projected_reserves": 297,
+        "projected_production": 1676,
+        "earned_bonus": 377,
+        "projected_due": 2655,
+        "projected_uncommitted": 3460,
+        "projected_gap": 0
+      },
+      "officers": {
+        "517": 10000
+      },
+      "eta": 122,
+      "route": [
+        "wuling",
+        "lingling"
+      ]
+    },
+    {
+      "turn": 121,
+      "world": "6b18f258f1645f3c579a4ebf2e9d0cab2e49c093997f1c3fecadc3870ef71684",
+      "rng": {
+        "state": 2451571666,
+        "draws": 7626
+      },
+      "crew": [
+        617
+      ],
+      "march": 338,
+      "destination": "lingling",
+      "books_before": 39,
+      "books_after": 38,
+      "budget": {
+        "before": 5708,
+        "held": 0,
+        "load": 3485,
+        "after": 2223,
+        "active_before": 51199,
+        "active_after": 41199,
+        "population": 28900,
+        "reserves": 297,
+        "projected_reserves": 297,
+        "projected_production": 0,
+        "earned_bonus": 0,
+        "projected_due": 2654,
+        "projected_uncommitted": 2223,
+        "projected_gap": 431
+      },
+      "officers": {
+        "617": 10000
+      },
+      "eta": 123,
+      "route": [
+        "wuling",
+        "lingling"
+      ]
+    }
+  ],
+  "transfers": [
+    {
+      "id": 333,
+      "owner": "liu_zhang",
+      "source": "jiangyang",
+      "target": "fuling",
+      "purpose": "offensive_staging",
+      "start": 120,
+      "people": [
+        "clerk-000119"
+      ],
+      "troops": 10000,
+      "eta": 122,
+      "arrival": 122,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 334,
+      "owner": "liu_zhang",
+      "source": "qianwei",
+      "target": "zangke",
+      "purpose": "offensive_staging",
+      "start": 120,
+      "people": [
+        "clerk-000228"
+      ],
+      "troops": 10000,
+      "eta": 128,
+      "arrival": 128,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 335,
+      "owner": "wei",
+      "source": "changsha",
+      "target": "wuling",
+      "purpose": "offensive_staging",
+      "start": 120,
+      "people": [
+        653
+      ],
+      "troops": 10000,
+      "eta": 121,
+      "arrival": 121,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 336,
+      "owner": "wei",
+      "source": "henan",
+      "target": "jingzhao",
+      "purpose": "offensive_staging",
+      "start": 120,
+      "people": [
+        769
+      ],
+      "troops": 10000,
+      "eta": 122,
+      "arrival": 122,
+      "received_troops": 9801,
+      "last_action": "city_received"
+    },
+    {
+      "id": 337,
+      "owner": "wei",
+      "source": "wuling",
+      "target": "lingling",
+      "purpose": "offensive_staging",
+      "start": 120,
+      "people": [
+        517
+      ],
+      "troops": 10000,
+      "eta": 122,
+      "arrival": 122,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 338,
+      "owner": "wei",
+      "source": "wuling",
+      "target": "lingling",
+      "purpose": "offensive_staging",
+      "start": 121,
+      "people": [
+        617
+      ],
+      "troops": 10000,
+      "eta": 123,
+      "arrival": 123,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 339,
+      "owner": "wei",
+      "source": "yingchuan",
+      "target": "xincheng",
+      "purpose": "offensive_staging",
+      "start": 121,
+      "people": [
+        384
+      ],
+      "troops": 10000,
+      "eta": 124,
+      "arrival": 123,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 341,
+      "owner": "shi_xie",
+      "source": "jiaozhi",
+      "target": "nanhai",
+      "purpose": "offensive_staging",
+      "start": 122,
+      "people": [
+        372
+      ],
+      "troops": 10000,
+      "eta": 126,
+      "arrival": 126,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 342,
+      "owner": "wei",
+      "source": "yuzhang",
+      "target": "guiyang",
+      "purpose": "offensive_staging",
+      "start": 122,
+      "people": [
+        136
+      ],
+      "troops": 10000,
+      "eta": 126,
+      "arrival": 126,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 343,
+      "owner": "wei",
+      "source": "lingling",
+      "target": "wuling",
+      "purpose": "offensive_staging",
+      "start": 123,
+      "people": [
+        617
+      ],
+      "troops": 10000,
+      "eta": 125,
+      "arrival": 125,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 345,
+      "owner": "liu_zhang",
+      "source": "shujun",
+      "target": "fuling",
+      "purpose": "offensive_staging",
+      "start": 124,
+      "people": [
+        "clerk-000476"
+      ],
+      "troops": 10000,
+      "eta": 127,
+      "arrival": 127,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 346,
+      "owner": "wei",
+      "source": "wuling",
+      "target": "lingling",
+      "purpose": "offensive_staging",
+      "start": 124,
+      "people": [
+        643
+      ],
+      "troops": 10000,
+      "eta": 126,
+      "arrival": 126,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 347,
+      "owner": "liu_zhang",
+      "source": "zitong",
+      "target": "fuling",
+      "purpose": "offensive_staging",
+      "start": 125,
+      "people": [
+        240
+      ],
+      "troops": 10000,
+      "eta": 128,
+      "arrival": 128,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    },
+    {
+      "id": 348,
+      "owner": "wei",
+      "source": "wuling",
+      "target": "lingling",
+      "purpose": "offensive_staging",
+      "start": 125,
+      "people": [
+        617
+      ],
+      "troops": 10000,
+      "eta": 127,
+      "arrival": 127,
+      "received_troops": 10000,
+      "last_action": "city_received"
+    }
+  ],
+  "summary": {
+    "attack_departures": 2,
+    "transfer_departures": 14,
+    "march_due": 114001,
+    "march_paid": 111386,
+    "march_hunger_losses": 1106,
+    "march_hungry_days": 12,
+    "due": 818699,
+    "paid": 811293,
+    "missing": 7406,
+    "short_city_turns": 8,
+    "reinforcements": 14,
+    "received": 14,
+    "on_time": 14,
+    "late": 0
+  },
+  "audit": {
+    "city_resource_mismatches": 0,
+    "city_postings": 5387,
+    "posting_rows": 5388,
+    "audited_commands": 8,
+    "non_account_writes": {
+      "strategic_ai.war_budget:owner": 78
+    },
+    "city_resource_accounts_checked": 1913,
+    "categories": [
+      {
+        "category": "battle_reinforcements._order",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 3695
+      },
+      {
+        "category": "battle_reinforcements.withdraw",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 3695
+      },
+      {
+        "category": "battle_supply._new_side",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 6162
+      },
+      {
+        "category": "battle_supply.settle",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 24990
+      },
+      {
+        "category": "campaign_expansion._attempt_defection",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 300
+      },
+      {
+        "category": "campaign_expansion._attempt_recruitment",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 480
+      },
+      {
+        "category": "city_consumption",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 811293
+      },
+      {
+        "category": "city_development.execute",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 1858
+      },
+      {
+        "category": "civil_bonus",
+        "resource": "gold",
+        "direction": "credit",
+        "amount": 5056
+      },
+      {
+        "category": "civil_bonus",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 313208
+      },
+      {
+        "category": "civil_staff.hire",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 660
+      },
+      {
+        "category": "convoy_delivery",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 70837
+      },
+      {
+        "category": "convoy_emergency_refill",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 10
+      },
+      {
+        "category": "convoy_load",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 182545
+      },
+      {
+        "category": "convoy_receipt",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 10865
+      },
+      {
+        "category": "diplomacy._request_grain",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 17213
+      },
+      {
+        "category": "diplomacy._request_grain",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 17213
+      },
+      {
+        "category": "domestic.finish_faction_turn",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 2481
+      },
+      {
+        "category": "domestic.finish_faction_turn",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 49620
+      },
+      {
+        "category": "domestic.run_automatic",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 1891
+      },
+      {
+        "category": "domestic.run_automatic",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 180303
+      },
+      {
+        "category": "facilities._charge",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 1352
+      },
+      {
+        "category": "march_supply.advance_unit",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 55979
+      },
+      {
+        "category": "market_exchange",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 55210
+      },
+      {
+        "category": "payroll.pay_city",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 6936
+      },
+      {
+        "category": "payroll.pay_city",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 16099
+      },
+      {
+        "category": "regular_income",
+        "resource": "gold",
+        "direction": "credit",
+        "amount": 16022
+      },
+      {
+        "category": "regular_income",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 943594
+      },
+      {
+        "category": "travel._arrivals",
+        "resource": "grain",
+        "direction": "credit",
+        "amount": 15298
+      },
+      {
+        "category": "travel._queue_march",
+        "resource": "grain",
+        "direction": "debit",
+        "amount": 85176
+      },
+      {
+        "category": "treasures.reward",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 736
+      },
+      {
+        "category": "treasures.search",
+        "resource": "gold",
+        "direction": "debit",
+        "amount": 140
+      },
+      {
+        "category": "treasures.sell",
+        "resource": "gold",
+        "direction": "credit",
+        "amount": 100
+      }
+    ]
+  }
+}
