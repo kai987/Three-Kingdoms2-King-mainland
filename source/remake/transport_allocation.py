@@ -22,6 +22,7 @@ class Candidate:
     command_books: int
     offer: object
     gold: int = 0
+    followup_bounds: tuple[bool, int, int] | None = None
 
     @property
     def period(self):

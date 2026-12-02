@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 
 from . import army_relief, command_books, facilities, grain_dispatch, granary_planning, logistics
 from . import logistics_rules, logistics_strategy, regional_market, strategic_granary, transport_capacity, transshipment
+from . import monsoon_followup
 from . import winter_climate, winter_forecast, winter_transport, winter_travel
 from .errors import GameError
 from .officers import ref_sort_key
@@ -33,6 +34,7 @@ class Pass:
 
     def next_plan(self):
         self.donors = self.network = self.regional = None
+        self.followup_targets = None
         self.failures.clear()
 
     def _search_routes(self, game, state, owner, pairs, policy):
@@ -188,9 +190,16 @@ class Pass:
         lower = min(net, winter_forecast.net_cargo(cargo, pressure)) if pressure is not None else net
         gold = min(demand.gold, policy['max_gold'], max(0, city.gold -
                    max(policy['reserve_gold'], plan.budgets[source]['wage_gold'])))
-        return Candidate(demand, 'ordinary', source, target.id, ids, mode, arrival,
+        candidate = Candidate(demand, 'ordinary', source, target.id, ids, mode, arrival,
                          conservative_arrival, net, lower, cargo, rations, days, returning, BOOK,
                          dict(floor=floor, path=quote['path']), gold)
+        return self._followup_quote(candidate, quote)
+
+    def _followup_quote(self, candidate, route):
+        if (candidate and self.followup_targets and candidate.demand.kind == 'city'
+                and candidate.demand.priority >= 4 and candidate.target in self.followup_targets):
+            return monsoon_followup.describe(self.game, self.state, candidate, route)
+        return candidate
 
     def _market_route(self, demand, quote, trip, *, channel, mode, cargo, rations, books, officer):
         days, returning, worst, required, forecast, pressure = trip
@@ -308,7 +317,7 @@ class Pass:
                               cargo=quote['load'], rations=quote['rations'], books=BOOK, officer=quote['escort'])
                               if trip else None)
                     if result and self._usable(result):
-                        yield result
+                        yield self._followup_quote(result, row['route'])
             if regional is not None and 'regional' in demand.channels and demand.remaining:
                 requested = min(plan.cities[key].monthly * 2, demand.remaining)
                 safety = None
@@ -408,6 +417,8 @@ class Pass:
                                      officer=option['officer'], grain=amount))
 
     def build(self, demands, plan, army, convoys, rejected):
+        if self.state.extension.get(monsoon_followup.FIELD) and self.followup_targets is None:
+            self.followup_targets = monsoon_followup.receiving_targets(self.state, self.owner, plan)
         results = defaultdict(list)
         if self.features:
             for demand in demands:

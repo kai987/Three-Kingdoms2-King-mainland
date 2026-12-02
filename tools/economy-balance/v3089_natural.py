@@ -18,13 +18,17 @@ SPEC=json.loads((TOOL_ROOT/'docs/monsoon-grain-v3089/protocol.json').read_text()
 
 def execute(output,index,candidate=False):
     case=SPEC['holdouts'][index]
+    replay_opening(output, case, candidate)
+
+
+def replay_opening(output, case, candidate=False, *, extra_rules=None):
     game=opened(case['scenario'],case['seed'])
     if candidate:
         from v3081_observe import engine
         from remake import monsoon_cargo
         game=engine(case['scenario'])
         rules=json.loads((TOOL_ROOT/'docs/personnel-competition-v3075/opening.json').read_text())
-        game.command('new',dict(rules,seed=case['seed'],monsoon_cargo_rules_version=monsoon_cargo.VERSION),0)
+        game.command('new',dict(rules,seed=case['seed'],monsoon_cargo_rules_version=monsoon_cargo.VERSION, **(extra_rules or {})),0)
         assert game.state.extension[monsoon_cargo.FIELD]==monsoon_cargo.VERSION
     directory=output/f"{case['scenario']}-{case['seed']}"
     directory.mkdir(parents=True,exist_ok=False)
