@@ -1,11 +1,12 @@
 """Build replay windows for published browser controls and verify downloaded state."""
 import argparse
+import gzip
+import json
 from pathlib import Path
 from common import to_json
 from remake.campaign import digest, verified_save_content
 from v3081_observe import engine
 from v3086_results import read
-from v308_pairs import write
 
 
 def snapshot(payload, march):
@@ -39,9 +40,24 @@ def fixtures(fixed,out):
                 game=engine('208-10')
                 game.load_save(before,0)
                 before=game.export_save()
-            write(folder/'before.json.gz',before)
-            expected=[snapshot(before,march)]+[snapshot(read(case/f'after-{turn}.json.gz'),march)
-                                              for turn in range(start,end+1)]
+            # Plain saves retain the game export order, including the order of city reports.
+            input_file = folder / 'before.json.gz'
+            encoded = json.dumps(before, ensure_ascii=False, separators=(',', ':')).encode()
+            input_file.write_bytes(gzip.compress(encoded, mtime=0))
+
+            # The browser and the native reference must start from exactly the same file.
+            serialized = read(input_file)
+            native = engine('208-10')
+            native.load_save(serialized, 0)
+            expected = [snapshot(serialized, march)]
+            for turn in range(start, end + 1):
+                native.command('observe_turn', {}, native.revision)
+                saved = native.export_save(compact=True)
+                step = snapshot(saved, march)
+                historical = snapshot(read(case/f'after-{turn}.json.gz'), march)
+                assert step == historical, (name, turn, 'input differs from historical replay')
+                expected.append(step)
+                native.load_save(saved, native.revision)
             assert not expected[0]['received'] and expected[-1]['received'] and expected[-1]['unit'] is None
             samples.append(dict(name=name,march=march,input_version=before['version'],expected=expected))
     to_json(out/'samples.json',samples)
@@ -55,7 +71,10 @@ def verify(suite, actual):
         assert record['name']==s['name'] and not record['errors']
         for want in s['expected'][1:]:
             downloaded=read(actual/f"{s['name']}-{want['turn']}.json")
-            assert snapshot(downloaded,s['march'])==want
+            got = snapshot(downloaded, s['march'])
+            assert got == want, (s['name'], want['turn'], {
+                key: (want[key], got[key]) for key in want if want[key] != got[key]
+            })
     return len(records)
 
 

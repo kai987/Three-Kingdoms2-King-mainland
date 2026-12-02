@@ -1,0 +1,21 @@
+{
+  "conclusion": "success",
+  "event": "workflow_run",
+  "headSha": "448d61b7ebff61762709ff1099661254fd05927b",
+  "jobs": [
+    [
+      "prepare",
+      "success"
+    ],
+    [
+      "verify-manual",
+      "skipped"
+    ],
+    [
+      "deploy",
+      "success"
+    ]
+  ],
+  "status": "completed",
+  "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46971895954"
+}

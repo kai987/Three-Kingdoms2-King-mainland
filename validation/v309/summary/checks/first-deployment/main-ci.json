@@ -1,0 +1,61 @@
+{
+  "conclusion": "success",
+  "event": "push",
+  "headSha": "448d61b7ebff61762709ff1099661254fd05927b",
+  "jobs": [
+    [
+      "verify / scope",
+      "success"
+    ],
+    [
+      "verify / web-build",
+      "success"
+    ],
+    [
+      "verify / native-rules",
+      "skipped"
+    ],
+    [
+      "verify / source-and-browser",
+      "skipped"
+    ],
+    [
+      "verify / docs-check",
+      "skipped"
+    ],
+    [
+      "verify / campaign-rules",
+      "skipped"
+    ],
+    [
+      "verify / resupply-ui",
+      "skipped"
+    ],
+    [
+      "verify / campaign-soak",
+      "skipped"
+    ],
+    [
+      "verify / campaign-soak-replay",
+      "skipped"
+    ],
+    [
+      "verify / scoped-tests",
+      "skipped"
+    ],
+    [
+      "verify / gate",
+      "success"
+    ],
+    [
+      "verify / wasm-parity",
+      "skipped"
+    ],
+    [
+      "verify / browser-ui",
+      "skipped"
+    ]
+  ],
+  "status": "completed",
+  "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46971008896"
+}

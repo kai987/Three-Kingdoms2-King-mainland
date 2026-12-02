@@ -1,0 +1,86 @@
+[
+  {
+    "case": "official-normal",
+    "turn": 121,
+    "native_full_hash": "ec9ebb07e77357e143faf1e4b23cef380926005798734b1e719dfaa61aa6dab5",
+    "public_full_hash": "ec9ebb07e77357e143faf1e4b23cef380926005798734b1e719dfaa61aa6dab5",
+    "original_full_hash": "ce8ad1fed4cbd7badb2ef50958fb5a8040b622b387adcb45cf565299574bf7c8",
+    "rng": {
+      "state": 2451571666,
+      "draws": 7626
+    },
+    "original_rng": {
+      "state": 2451571666,
+      "draws": 7626
+    },
+    "differing_paths": [
+      {
+        "path": "/extension/domestic/reports",
+        "sorted_input_hash": "aeefc5c27ecd61cea08d2af149ccfe8f6b6e20899c3a228cc49ca3ecd85fa697",
+        "original_hash": "95a94fc06d262a7a09db6fc2af8e6b48d4b67edb8bf3199314785116bbe2a888",
+        "lengths": [
+          100,
+          100
+        ]
+      }
+    ],
+    "input_sha256": "9a687f326495ee583dca152e8d731185b83d235503b562d1bd88ccc3a40a3caa",
+    "download_sha256": "17c331d37c90459916aee8c5bfbaa2ced85ac8a8f75f8145288656e66f4bfb67"
+  },
+  {
+    "case": "official-normal",
+    "turn": 122,
+    "native_full_hash": "57ec50e75675c4b0d1f0cb15fe52a502ede646a815778902b88766375768b3ca",
+    "public_full_hash": "57ec50e75675c4b0d1f0cb15fe52a502ede646a815778902b88766375768b3ca",
+    "original_full_hash": "0bf3d32d09bfed5f26b71a4b74db35ee4e3c4c0f9b43a435ee3b7e7228b0563e",
+    "rng": {
+      "state": 91559142,
+      "draws": 7640
+    },
+    "original_rng": {
+      "state": 91559142,
+      "draws": 7640
+    },
+    "differing_paths": [
+      {
+        "path": "/extension/domestic/reports",
+        "sorted_input_hash": "306ea72cb9bf2f2276237d3d8816b7fc0475596eabffa5bcad2ff2f045049eb2",
+        "original_hash": "2d7c7ca32dfc2fcf75e1d0d162540a0909c353c1409fd1fa2ac42e12c24f693d",
+        "lengths": [
+          100,
+          100
+        ]
+      }
+    ],
+    "input_sha256": "9a687f326495ee583dca152e8d731185b83d235503b562d1bd88ccc3a40a3caa",
+    "download_sha256": "9b649bf3cf62bbfc79c95c3a19ccef3eed40936308d8765250827a59d966ed67"
+  },
+  {
+    "case": "30810-delay-same",
+    "turn": 123,
+    "native_full_hash": "132a4f759f6250497d14b9de29090c96c8c0610952e56f71daf484d2388a559b",
+    "public_full_hash": "132a4f759f6250497d14b9de29090c96c8c0610952e56f71daf484d2388a559b",
+    "original_full_hash": "0a5002cdad01675f8587dcba31fc031a8489a2168a96070b0a218b37664eb8ed",
+    "rng": {
+      "state": 555405014,
+      "draws": 7684
+    },
+    "original_rng": {
+      "state": 555405014,
+      "draws": 7684
+    },
+    "differing_paths": [
+      {
+        "path": "/extension/domestic/reports",
+        "sorted_input_hash": "cf10ece7758a51992517441812ad3545480cf9cde1b7b92958b89ddd20bc6eaa",
+        "original_hash": "64e599d938347ddbce67d39edd96c347cbb03b81471facb430a14b3ea6b52886",
+        "lengths": [
+          100,
+          100
+        ]
+      }
+    ],
+    "input_sha256": "327e68d5b46de01ed45a621f0f7266a30146750bb74dbffbe7f34de181179b4b",
+    "download_sha256": "ebead4c35c390f46ae3b4e6ec22e2843a38e8d452ffb7d945d0987171afee147"
+  }
+]

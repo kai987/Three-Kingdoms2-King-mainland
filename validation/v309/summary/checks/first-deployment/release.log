@@ -1,0 +1,84 @@
+https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/119 c822522b915b658706a28f7f90c98c7cf8c34ba3
+46967446737 (0, [])
+46967446737 (1, [])
+46967446737 (3, [])
+46967446737 (4, [])
+46967446737 (5, [])
+46967446737 (6, [])
+46967446737 (7, [])
+46967446737 (8, [])
+46967446737 (9, [])
+46967446737 (10, [])
+46967446737 (11, [])
+46967446737 (14, [])
+46967446737 (15, [])
+46967446737 (16, [])
+46967446737 (17, [])
+46967446737 (20, [])
+46967446737 (22, [])
+46967446737 (24, [])
+46967446737 (25, [])
+46967446737 (26, [])
+46967446737 (28, [])
+46967446737 (29, [])
+46967446737 (30, [])
+46967446737 (31, [])
+46967446737 (33, [])
+46967446737 (34, [])
+merged 448d61b7ebff61762709ff1099661254fd05927b
+From https://github.com/kai987/Three-Kingdoms2-King-mainland
+ * branch                main       -> FETCH_HEAD
+   23d11f52b..448d61b7e  main       -> origin/main
+46971008896 (0, [])
+46971008896 (1, [])
+46971008896 (2, [])
+46971008896 (3, [])
+46971895954 (0, [])
+46971895954 (1, [])
+46971895954 (2, [])
+live engine 448d61b7ebff61762709ff1099661254fd05927b
+Traceback (most recent call last):
+  File "<worktree>/tools/economy-balance/v309_browser.py", line 67, in <module>
+    else:print('Verified browser windows:',verify(a.input,a.out))
+                                           ~~~~~~^^^^^^^^^^^^^^^
+  File "<worktree>/tools/economy-balance/v309_browser.py", line 58, in verify
+    assert snapshot(downloaded,s['march'])==want
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "<worktree>/tools/economy-balance/v309_browser.py", line 67, in <module>
+    else:print('Verified browser windows:',verify(a.input,a.out))
+                                           ~~~~~~^^^^^^^^^^^^^^^
+  File "<worktree>/tools/economy-balance/v309_browser.py", line 58, in verify
+    assert snapshot(downloaded,s['march'])==want
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "<worktree>/tools/economy-balance/v309_browser.py", line 67, in <module>
+    else:print('Verified browser windows:',verify(a.input,a.out))
+                                           ~~~~~~^^^^^^^^^^^^^^^
+  File "<worktree>/tools/economy-balance/v309_browser.py", line 58, in verify
+    assert snapshot(downloaded,s['march'])==want
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "<worktree>/build/v309/release.py", line 85, in <module>
+    pub=run_public('public-saves',saves)
+  File "<worktree>/build/v309/release.py", line 76, in run_public
+    run(target)
+    ~~~^^^^^^^^
+  File "<worktree>/build/v309/release.py", line 84, in saves
+    call(sys.executable,'-B','tools/economy-balance/v309_browser.py','verify',suite,out)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/build/v309/release.py", line 7, in call
+    def call(*args):return subprocess.check_output(args,text=True).strip()
+                           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '('/Library/Frameworks/Python.framework/Versions/3.13/bin/python3', '-B', 'tools/economy-balance/v309_browser.py', 'verify', PosixPath('build/v309/browser'), PosixPath('build/v309/public-saves-2'))' returned non-zero exit status 1.

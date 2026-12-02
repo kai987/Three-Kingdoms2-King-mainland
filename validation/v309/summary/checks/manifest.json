@@ -1,7 +1,7 @@
 {
   "base": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
   "engine_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
-  "source": "c822522b915b658706a28f7f90c98c7cf8c34ba3",
+  "source": "1553795cddf66111e652b76c6b7dee58167149f9",
   "preregistration": "248f3081a70460a4f92ee689ffa1983077db1773",
   "archive_input": "1dcbc8e2645b458ba02f462e12794f95f01d2220",
   "input_sha256": {
@@ -99,10 +99,11 @@
   ],
   "fixed_seed": 890902,
   "runtime_files_changed": [],
-  "local_browser_revision": "8eb720ac6516e8f65a35863f236e24ef586d6bcb",
+  "local_browser_revision": "1553795cddf66111e652b76c6b7dee58167149f9",
   "original_sources": {
     "art/original-ui-study/2026-10-24/capture-manifest.json": "03fcc80d23e2bed08c6f7e8aefc7a16548960e1ab0a369f66ce124e78af101aa",
     "art/original-ui-study/2026-10-24/screenshots/13-city-command-menu.png": "a8ca50e5e6e1a55b4604ef99b55ba16d9f9a7e4264ab9ea220eda4ef0a6597bf",
     "art/original-ui-study/2026-10-24/screenshots/20-market-trade-event.png": "fba2d113a94675cf532ae33c4f5a4d8f1224010ba998cde9809091bf3317df08"
-  }
+  },
+  "integration_base": "448d61b7ebff61762709ff1099661254fd05927b"
 }
