@@ -646,6 +646,7 @@ function selectFaction(){
  let campaignTransportCapacity=true, campaignDoubleDispatch=true, campaignTransshipment=true;
  let campaignLogistics212=true;
  let campaignTransportCoordination=30412, campaignInfrastructure=3043, campaignRoadSafety='full';
+ let campaignGrainTiming=false;
  let campaignArmyRations=true, campaignNodeRefill=true, campaignNodeWait=true;
  const draw=(scenario)=>{
   const option=scenarios.find(x=>x.id===scenario);
@@ -706,6 +707,7 @@ function selectFaction(){
    ].map(([value,zh,ja])=>'<option value="'+value+'" '+(campaignInfrastructure===value?'selected':'')+'>'+battleText(zh,ja)+'</option>').join('')}</select>
   </label>
   <label class="setup-winter"><input id="transshipment-option" type="checkbox" ${campaignTransshipment?'checked':''}> ${battleText('啟用城池中轉 V3.0.4（實驗）','都市間の積み替え V3.0.4 を有効にする（実験）')}</label>
+  <label class="setup-winter"><input id="grain-timing-option" type="checkbox" ${campaignGrainTiming&&campaignTransportCoordination===30412?'checked':''} ${campaignTransportCoordination===30412?'':'disabled'}> ${battleText('遠期追加調糧可延一旬複核（實驗）','先の追加調達を1旬後に再評価する（実験）')}</label>
   <label class="field" for="transport-coordination-option">${battleText('AI 輸送統籌','AIの輸送調整')}
    <select id="transport-coordination-option">${Object.entries(coordinationModes).map(([value,labels])=>
     `<option value="${value}" data-l10n-native="${GameI18n.locale}" ${campaignTransportCoordination===Number(value)?'selected':''}>${battlePlain(...labels)}</option>`).join('')}</select></label>
@@ -784,7 +786,13 @@ function selectFaction(){
   doubleDispatchOption.onchange=event=>{campaignDoubleDispatch=event.target.checked;};
   $('#transshipment-option').onchange=event=>{campaignTransshipment=event.target.checked;};
   $('#infrastructure-option').onchange=event=>{campaignInfrastructure=Number(event.target.value);};
-  $('#transport-coordination-option').onchange=event=>{campaignTransportCoordination=Number(event.target.value);};
+  const grainTimingOption=$('#grain-timing-option');
+  grainTimingOption.onchange=event=>{campaignGrainTiming=event.target.checked;};
+  $('#transport-coordination-option').onchange=event=>{
+   campaignTransportCoordination=Number(event.target.value);
+   grainTimingOption.disabled=campaignTransportCoordination!==30412;
+   grainTimingOption.checked=!grainTimingOption.disabled&&campaignGrainTiming;
+  };
   $('#strategic-dispatch-option').onchange=event=>{campaignGranaryDispatch=event.target.checked;};
   $('#strategic-winter-option').onchange=event=>{campaignGranaryWinter=event.target.checked;};
   $('#strategic-relay-option').onchange=event=>{campaignGranaryRelay=event.target.checked;};
@@ -809,6 +817,7 @@ function selectFaction(){
          transport_capacity_options:{double_dispatch:campaignDoubleDispatch}}:{}),
        ...(campaignTransshipment?{transshipment_rules_version:304}:{}),
        ...(campaignInfrastructure?{transport_infrastructure_rules_version:campaignInfrastructure}:{}),
+       ...(campaignGrainTiming&&campaignTransportCoordination===30412?{grain_timing_rules_version:3083}:{}),
        ...(campaignTransportCoordination?{transport_coordination_rules_version:campaignTransportCoordination}:{}),
        ...(campaignRegionalTrade?{regional_trade_automation:true}:{}),
        ...(campaignGranary?{strategic_granary_rules_version:campaignGranaryCandidate?3021:302,
