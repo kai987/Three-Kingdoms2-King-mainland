@@ -69,7 +69,9 @@ def summarize(directory, reports):
                 end_events[key]=move
         assert live == set(row['convoys']), (case,row['step'],live.symmetric_difference(row['convoys']))
         escorts = [i for convoy in row['convoys'].values() for i in convoy['escorts']]
-        assert len(escorts)==len(set(escorts))
+        assigned = escorts + [w['escort'] for w in row['wharves']] + [
+            officer for march in row['marches'] for officer in march['officers']]
+        assert len(assigned)==len(set(assigned)), (case,row['step'],'duplicate personnel')
         assert all(p['army'] in {m['id'] for m in row['marches']} for p in row['staging'])
         current = {}
         open_ages = []
