@@ -81,6 +81,11 @@ class CampaignCiShardTests(unittest.TestCase):
                 record = json.loads(result.stdout)
                 self.assertEqual((record['backend'], record['shard'], record['shards']), (backend, index, 6))
                 self.assertEqual(record['file_count'], len(record['files']))
+                full_matrix = subprocess.run([*result.args, '--portraits-in-source-job'],
+                                             cwd=ROOT, text=True, capture_output=True, check=True,
+                                             env={**os.environ, 'MARCH_CORE_BACKEND': backend})
+                self.assertEqual(json.loads(full_matrix.stdout)['files'],
+                                 [path for path in record['files'] if path != 'tests/test_remake_portraits.py'])
                 records.extend(record['files'])
             self.assertEqual(sorted(records), expected)
             self.assertEqual(len(records), len(set(records)))
@@ -103,7 +108,10 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertCountEqual(entries[:10], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 6)])
         self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
         self.assertIn('      max-parallel: 10\n', rules)
-        self.assertIn('--shards 6', rules)
+        self.assertIn('--shards 6 --portraits-in-source-job', rules)
+        source = workflow.split('  source-and-browser:\n', 1)[1].split('  scoped-tests:\n', 1)[0]
+        self.assertIn("if: needs.scope.outputs.full == 'true'", source)
+        self.assertEqual(source.count('run: python -B -m unittest -v test_remake_portraits\n'), 1)
         self.assertIn('timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}', rules)
 
     def test_loader_retains_standard_module_hooks_and_source_imports(self):

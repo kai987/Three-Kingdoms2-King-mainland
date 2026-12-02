@@ -159,6 +159,8 @@ def main(argv=None):
     parser.add_argument('--shard', required=True, type=int)
     parser.add_argument('--shards', required=True, type=int)
     parser.add_argument('--list-only', action='store_true')
+    parser.add_argument('--portraits-in-source-job', action='store_true',
+                        help='The required source job runs the backend-independent portrait suite.')
     parser.add_argument('--registry', type=Path, default=REGISTRY)
     parser.add_argument('--timings', type=Path)
     args = parser.parse_args(argv)
@@ -172,6 +174,9 @@ def main(argv=None):
         selected = groups[args.shard - 1]
     except ValueError as error:
         parser.error(str(error))
+    if args.portraits_in_source_job:
+        # Preserve the measured assignment of all other modules.
+        selected = [path for path in selected if path != TESTS / 'test_remake_portraits.py']
     if not selected:
         parser.error('This shard has no campaign test files; refusing an empty test run')
     summary = dict(backend=backend,

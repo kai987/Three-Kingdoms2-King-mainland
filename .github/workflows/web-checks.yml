@@ -1,4 +1,3 @@
-# Timing control for the portrait CI verification PR.
 name: Shared Web campaign verification
 on:
   workflow_call:
@@ -216,7 +215,7 @@ jobs:
       - name: Campaign behavior with ${{ matrix.backend }} marching, shard ${{ matrix.shard }}/6
         env:
           TEST_SHARD: ${{ matrix.shard }}
-        run: python -B tools/ci/run_campaign_tests.py --shard "$TEST_SHARD" --shards 6 --timings build/ci/campaign-timings.json
+        run: python -B tools/ci/run_campaign_tests.py --shard "$TEST_SHARD" --shards 6 --portraits-in-source-job --timings build/ci/campaign-timings.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -357,6 +356,11 @@ jobs:
           python tools/battlefields/build.py --check
           node tools/civil-portraits/build.cjs --check
           node tools/battle-enhancement/build.cjs --check
+      - name: Portrait identity and deterministic rebuilds
+        if: needs.scope.outputs.full == 'true'
+        env:
+          PYTHONPATH: tests
+        run: python -B -m unittest -v test_remake_portraits
       - name: Offline source collector tests and whitespace
         run: |
           python -m unittest discover -s tools/officer-placement -p 'test_*.py' -v
