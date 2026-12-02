@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 from common import to_json
 from remake.campaign import digest, verified_save_content
+from v3081_observe import engine
 from v3086_results import read
 from v308_pairs import write
 
@@ -34,11 +35,15 @@ def fixtures(fixed,out):
             name=f'{lane}-{policy}'
             folder=out/name
             folder.mkdir(exist_ok=True)
+            if lane=='official' and policy=='normal' or lane=='30810' and policy=='delay-same':
+                game=engine('208-10')
+                game.load_save(before,0)
+                before=game.export_save()
             write(folder/'before.json.gz',before)
             expected=[snapshot(before,march)]+[snapshot(read(case/f'after-{turn}.json.gz'),march)
                                               for turn in range(start,end+1)]
             assert not expected[0]['received'] and expected[-1]['received'] and expected[-1]['unit'] is None
-            samples.append(dict(name=name,march=march,expected=expected))
+            samples.append(dict(name=name,march=march,input_version=before['version'],expected=expected))
     to_json(out/'samples.json',samples)
 
 
