@@ -1,0 +1,876 @@
+{
+  "pr": {
+    "mergeCommit": {
+      "oid": "a8cec964012be8de361c260aa75ccae88abc2fd5"
+    },
+    "mergedAt": "2026-12-02T14:26:59Z",
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/114"
+  },
+  "base": "7d4054c757e8b5780fad0796f88b46fac6058819",
+  "source": "6ee2be667907b2ddde890552982562ba28bff038",
+  "archive_before_release": "1f5f2f6a83a0f8e1fc0e3b10e5e1fdc66f591f6e",
+  "pr_ci": {
+    "conclusion": "success",
+    "headSha": "6ee2be667907b2ddde890552982562ba28bff038",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46898496431"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "headSha": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "skipped"
+      ],
+      [
+        "verify / native-rules",
+        "skipped"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / source-and-browser",
+        "skipped"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / campaign-rules",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "skipped"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ],
+      [
+        "verify / wasm-parity",
+        "skipped"
+      ],
+      [
+        "verify / browser-ui",
+        "skipped"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46902714873"
+  },
+  "pages": {
+    "conclusion": "success",
+    "headSha": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46903698290"
+  },
+  "package": {
+    "build": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+    "engine": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+    "bundle_sha256": "bd5c687adc6da1c34b0f878fd9634853d88cdbaf14e6186b5c1fb823e9b17628",
+    "matched": {
+      "source/remake/logistics.py": "97964818e9d370944c18e2ba2779a110b36433562514136045d09c5751c6ed6b",
+      "source/remake/strategic_granary.py": "0637f8f5001931ceca1d6325d790b5d8389b15aa12e30f06a3ab65b5064b9317",
+      "source/remake/transshipment.py": "3617176f911bf009dab7134e2d3b1583fc4bab627a2aabadac51019bf4dd0430",
+      "source/remake/route_safety.py": "afe95124c695b25f6cff2d958c4747f3863515eb6c313270d0b7905f10951678",
+      "source/remake/transport_emergency.py": "ae7985806863f6edd7baf5422187a5b7a64fa932549f8757d7e46df06bc1f99e",
+      "source/remake/march_supply.py": "fc1345c251ef4fc1a78e8953f6f583d3697c77085528dd1834d7290e71e69a03",
+      "source/remake/winter_travel.py": "506dc5a5c91afa1a9c57660d23e74ec88a26f7b454b1cd4fc33447ffd1c236e3",
+      "app.js": "a967edba2aefcb6886de45808c64d67162560b531710639e3af558bccea1d452",
+      "domestic.js": "21d447222f57c87ab57138d863c60e976935cb3f3343d0dcc40222e271a1fa01",
+      "events.js": "ff1b09efc34260650d3e603710604d877bfbd90666316ad7e01d86425379c2da"
+    }
+  },
+  "online_checkpoints": [
+    {
+      "name": "1638-407",
+      "id": 1638,
+      "commit": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+      "mobile": false,
+      "initial": {
+        "checksum": "11d6c6e63d63984af809874e610c1f49a8be4df10837eb40e6048b1494203b8a",
+        "turn": 408,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "yidu",
+          "owner": "shu",
+          "route": [
+            "yiyang",
+            "nanjun",
+            "yidu"
+          ],
+          "status": "outbound",
+          "progress": 10
+        },
+        "active": {
+          "officers": [
+            "clerk-000918"
+          ],
+          "cargo": {
+            "grain": 973,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 63
+        },
+        "orders": [],
+        "rng": {
+          "state": 4097183258,
+          "draws": 35048
+        }
+      },
+      "steps": [
+        {
+          "checksum": "4a7379ebbed5e442994f38515acd91d07ed1fb2d04388f48de3a6f27e728cf6c",
+          "turn": 409,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "yiyang",
+            "owner": "shu",
+            "route": [
+              "yidu",
+              "nanjun",
+              "yiyang"
+            ],
+            "status": "returning",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              "clerk-000918"
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 48
+          },
+          "orders": [],
+          "rng": {
+            "state": 848392978,
+            "draws": 35349
+          }
+        },
+        {
+          "checksum": "8e9d60ffd05ee09a89dbbb49458772f489b58c3f57e03db87a08a743c0b451b3",
+          "turn": 410,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "yiyang",
+            "owner": "wei",
+            "route": [
+              "yidu",
+              "nanjun",
+              "yiyang"
+            ],
+            "status": "returning",
+            "progress": 10
+          },
+          "active": {
+            "officers": [
+              "clerk-000918"
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 23
+          },
+          "orders": [],
+          "rng": {
+            "state": 2998833865,
+            "draws": 35478
+          }
+        },
+        {
+          "checksum": "cd2e8b4fe3de3a93a3923529e70cb84b373fdb1d09ea68de4a8318875e2e3f5a",
+          "turn": 411,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "yiyang",
+            "owner": "wei",
+            "route": [
+              "yidu",
+              "nanjun",
+              "yiyang"
+            ],
+            "status": "waiting",
+            "progress": 16
+          },
+          "active": {
+            "officers": [
+              "clerk-000918"
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 8
+          },
+          "orders": [],
+          "rng": {
+            "state": 180710278,
+            "draws": 35501
+          }
+        },
+        {
+          "checksum": "7440b7b8e4016ee127aef370c8e1bf0a71501e238fa5160a0e8b288553e2b1c9",
+          "turn": 412,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "yiyang",
+            "owner": "wei",
+            "route": [
+              "yidu",
+              "nanjun",
+              "yiyang"
+            ],
+            "status": "waiting",
+            "progress": 16
+          },
+          "active": {
+            "officers": [
+              "clerk-000918"
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 0
+          },
+          "orders": [],
+          "rng": {
+            "state": 3931356122,
+            "draws": 35753
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "226-114",
+      "id": 226,
+      "commit": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+      "mobile": true,
+      "initial": {
+        "checksum": "ec441909d05fb241fc6f0797fd74dd06d1447e1ff094649daf5f709683e0227c",
+        "turn": 115,
+        "locale": "ja",
+        "movement": {
+          "target": "beidi",
+          "owner": "wei",
+          "route": [
+            "wudu",
+            "hanzhong",
+            "fufeng",
+            "jingzhao",
+            "beidi"
+          ],
+          "status": "returning",
+          "progress": 0
+        },
+        "active": {
+          "officers": [
+            558
+          ],
+          "cargo": {
+            "gold": 0,
+            "grain": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 141
+        },
+        "orders": [],
+        "rng": {
+          "state": 448105409,
+          "draws": 6645
+        }
+      },
+      "steps": [
+        {
+          "checksum": "960a07ea5c753fefc22eb6528cd2c8db45f08bb10498a58a2919c5d3d43888f3",
+          "turn": 116,
+          "locale": "ja",
+          "movement": {
+            "target": "beidi",
+            "owner": "wu",
+            "route": [
+              "wudu",
+              "hanzhong",
+              "fufeng",
+              "jingzhao",
+              "beidi"
+            ],
+            "status": "returning",
+            "progress": 10
+          },
+          "active": {
+            "officers": [
+              558
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 111
+          },
+          "orders": [],
+          "rng": {
+            "state": 2951486112,
+            "draws": 6681
+          }
+        },
+        {
+          "checksum": "d91ca7df1b1314c9794100109b1e1595fbc665534a6de96beef2c2655d20930a",
+          "turn": 117,
+          "locale": "ja",
+          "movement": {
+            "target": "wudu",
+            "owner": "wei",
+            "route": [
+              "hanzhong",
+              "wudu"
+            ],
+            "status": "returning",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              558
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 86
+          },
+          "orders": [],
+          "rng": {
+            "state": 1158924486,
+            "draws": 6845
+          }
+        },
+        {
+          "checksum": "d48718d533db9843c3b7c68a96a7127cdf930eb7a1e768394381ca36b941dd58",
+          "turn": 118,
+          "locale": "ja",
+          "movement": {
+            "target": "wudu",
+            "owner": "wei",
+            "route": [
+              "hanzhong",
+              "wudu"
+            ],
+            "status": "returning",
+            "progress": 10
+          },
+          "active": {
+            "officers": [
+              558
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 56
+          },
+          "orders": [],
+          "rng": {
+            "state": 2852520332,
+            "draws": 7070
+          }
+        },
+        {
+          "checksum": "1bc9b3d85e06489fa05439e6ad3ac130011e7b3839120619a5ddae9637780e2b",
+          "turn": 119,
+          "locale": "ja",
+          "movement": null,
+          "active": null,
+          "orders": [],
+          "rng": {
+            "state": 2281717407,
+            "draws": 7106
+          }
+        },
+        {
+          "checksum": "e99c39de7e92bfae7dc55716bbcb88d02b63a884e1f72a926e2ee890736eaa2f",
+          "turn": 120,
+          "locale": "ja",
+          "movement": null,
+          "active": null,
+          "orders": [],
+          "rng": {
+            "state": 3620773026,
+            "draws": 7138
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    },
+    {
+      "name": "188-167",
+      "id": 188,
+      "commit": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+      "mobile": false,
+      "initial": {
+        "checksum": "18da1b4a75f7f53545126fcaac5fd61b76c55d849b1712f6f9e387ef1c80cd1c",
+        "turn": 168,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "wuchang",
+          "owner": "wei",
+          "route": [
+            "linhe",
+            "guiyang",
+            "luling",
+            "yuzhang",
+            "qichun",
+            "wuchang"
+          ],
+          "status": "waiting",
+          "progress": 48
+        },
+        "active": {
+          "officers": [
+            495
+          ],
+          "cargo": {
+            "gold": 0,
+            "grain": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 0
+        },
+        "orders": [],
+        "rng": {
+          "state": 1883264699,
+          "draws": 14399
+        }
+      },
+      "steps": [
+        {
+          "checksum": "675dfe9c4b081747b53e9fae51c715731d9749417b35088542fb14e51c956d85",
+          "turn": 169,
+          "locale": "zh-Hant",
+          "movement": null,
+          "active": null,
+          "orders": [
+            {
+              "status": "settled",
+              "city": null,
+              "delivered": 1355
+            }
+          ],
+          "rng": {
+            "state": 742663731,
+            "draws": 14728
+          }
+        },
+        {
+          "checksum": "3c0b7a6515bb574b999cbc6f00e5aa01c97d34c50fe4d03e364ce11f2e978316",
+          "turn": 170,
+          "locale": "zh-Hant",
+          "movement": null,
+          "active": null,
+          "orders": [
+            {
+              "status": "settled",
+              "city": null,
+              "delivered": 1355
+            }
+          ],
+          "rng": {
+            "state": 1089900315,
+            "draws": 14804
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "402-338",
+      "id": 402,
+      "commit": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+      "mobile": true,
+      "initial": {
+        "checksum": "4ef7909590fa14e2884a10c2c136c7a87045106e8860c12c387374d65db60220",
+        "turn": 339,
+        "locale": "ja",
+        "movement": {
+          "target": "donglai",
+          "owner": "wu",
+          "route": [
+            "liaodong",
+            "donglai"
+          ],
+          "status": "waiting",
+          "progress": 56
+        },
+        "active": {
+          "officers": [
+            1039
+          ],
+          "cargo": {
+            "gold": 0,
+            "grain": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 0
+        },
+        "orders": [],
+        "rng": {
+          "state": 3932781609,
+          "draws": 26231
+        }
+      },
+      "steps": [
+        {
+          "checksum": "9611e6c3c21b2e33acb25032ac767b9afbddca08806cab99c229e44fd9b551b3",
+          "turn": 340,
+          "locale": "ja",
+          "movement": null,
+          "active": null,
+          "orders": [
+            {
+              "status": "settled",
+              "city": null,
+              "delivered": 230
+            }
+          ],
+          "rng": {
+            "state": 663093682,
+            "draws": 26541
+          }
+        },
+        {
+          "checksum": "cc6fc09c83e36fb194c50389e2f3bb4ea493f2f27492e4b99f33d7fece1a91b1",
+          "turn": 341,
+          "locale": "ja",
+          "movement": null,
+          "active": null,
+          "orders": [
+            {
+              "status": "settled",
+              "city": null,
+              "delivered": 230
+            }
+          ],
+          "rng": {
+            "state": 1941970934,
+            "draws": 26557
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    },
+    {
+      "name": "160-180",
+      "id": 160,
+      "commit": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+      "mobile": false,
+      "initial": {
+        "checksum": "2b7636a9776dfe62eed92849f28cf39f71dee8e7749ae0fe3d26cef701e017b8",
+        "turn": 181,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "jiujiang",
+          "owner": "shi_xie",
+          "route": [
+            "qichun",
+            "lujiang",
+            "jiujiang"
+          ],
+          "status": "waiting",
+          "progress": 0
+        },
+        "active": {
+          "officers": [
+            36
+          ],
+          "cargo": {
+            "grain": 3477,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 0
+        },
+        "orders": [],
+        "rng": {
+          "state": 1348113063,
+          "draws": 13365
+        }
+      },
+      "steps": [
+        {
+          "checksum": "ef412a29e2c4c1718d396c9085f52376781cf5f66f2c5c4fec2ef2621b6ab234",
+          "turn": 182,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "jiujiang",
+            "owner": "shi_xie",
+            "route": [
+              "qichun",
+              "lujiang",
+              "jiujiang"
+            ],
+            "status": "waiting",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              36
+            ],
+            "cargo": {
+              "grain": 3457,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 0
+          },
+          "orders": [],
+          "rng": {
+            "state": 771502216,
+            "draws": 13371
+          }
+        },
+        {
+          "checksum": "c3c3262f8e95e6fccc2c438cc7a59abe4c5bca9c3958a0569df268204c4d0da9",
+          "turn": 183,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "jiujiang",
+            "owner": "shi_xie",
+            "route": [
+              "qichun",
+              "lujiang",
+              "jiujiang"
+            ],
+            "status": "waiting",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              36
+            ],
+            "cargo": {
+              "grain": 3437,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 0
+          },
+          "orders": [],
+          "rng": {
+            "state": 720564134,
+            "draws": 13427
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    }
+  ]
+}

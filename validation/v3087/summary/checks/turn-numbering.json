@@ -1,0 +1,71 @@
+{
+  "note": "Archive filenames count completed observer turns. The save displays the next strategic turn. Daily movement has its own clock.",
+  "rows": [
+    {
+      "convoy": 1638,
+      "archive_completed_turns": 407,
+      "displayed_game_turn": 408,
+      "input": "turn-407.json.gz"
+    },
+    {
+      "convoy": 1638,
+      "archive_completed_turns": 408,
+      "displayed_game_turn": 409,
+      "input": "turn-408.json.gz"
+    },
+    {
+      "convoy": 1638,
+      "archive_completed_turns": 409,
+      "displayed_game_turn": 410,
+      "input": "turn-409.json.gz"
+    },
+    {
+      "convoy": 1638,
+      "archive_completed_turns": 410,
+      "displayed_game_turn": 411,
+      "input": "turn-410.json.gz"
+    },
+    {
+      "convoy": 1638,
+      "archive_completed_turns": 411,
+      "displayed_game_turn": 412,
+      "input": "turn-411.json.gz"
+    },
+    {
+      "convoy": 226,
+      "archive_completed_turns": 114,
+      "displayed_game_turn": 115,
+      "input": "turn-114.json.gz"
+    },
+    {
+      "convoy": 226,
+      "archive_completed_turns": 115,
+      "displayed_game_turn": 116,
+      "input": "turn-115.json.gz"
+    },
+    {
+      "convoy": 226,
+      "archive_completed_turns": 116,
+      "displayed_game_turn": 117,
+      "input": "turn-116.json.gz"
+    },
+    {
+      "convoy": 226,
+      "archive_completed_turns": 117,
+      "displayed_game_turn": 118,
+      "input": "turn-117.json.gz"
+    },
+    {
+      "convoy": 226,
+      "archive_completed_turns": 118,
+      "displayed_game_turn": 119,
+      "input": "turn-118.json.gz"
+    },
+    {
+      "convoy": 226,
+      "archive_completed_turns": 119,
+      "displayed_game_turn": 120,
+      "input": "turn-119.json.gz"
+    }
+  ]
+}

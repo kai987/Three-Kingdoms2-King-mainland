@@ -1,0 +1,39 @@
+{
+  "208-10-870702": {
+    "all_open": {
+      "count": 35,
+      "by_status": {
+        "returning": 22,
+        "outbound": 13
+      },
+      "at_waiting_node": []
+    },
+    "exposed_open": {
+      "count": 0,
+      "by_status": {},
+      "at_waiting_node": []
+    }
+  },
+  "227-02-870701": {
+    "all_open": {
+      "count": 10,
+      "by_status": {
+        "waiting": 1,
+        "returning": 6,
+        "outbound": 3
+      },
+      "at_waiting_node": [
+        260
+      ]
+    },
+    "exposed_open": {
+      "count": 1,
+      "by_status": {
+        "waiting": 1
+      },
+      "at_waiting_node": [
+        260
+      ]
+    }
+  }
+}
