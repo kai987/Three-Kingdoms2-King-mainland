@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
+      covers_manual_tree: ${{ steps.overlap.outputs.eligible }}
       mode: ${{ steps.plan.outputs.mode }}
       full: ${{ steps.plan.outputs.full }}
       docs_only: ${{ steps.plan.outputs.docs_only }}
@@ -104,6 +105,52 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 7
+      - name: Match the registered full PR plan to the standalone source tree
+        id: overlap
+        if: github.event_name == 'pull_request' && steps.plan.outputs.full == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+        continue-on-error: true
+        run: python -B tools/ci/dispatch_route.py eligible
+
+  find-manual:
+    needs: scope
+    if: needs.scope.outputs.covers_manual_tree == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      attempts: ${{ steps.find.outputs.attempts }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          sparse-checkout: /tools/ci/
+          sparse-checkout-cone-mode: false
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/ci/dispatch_route.py covered
+
+  retire-manual:
+    needs: find-manual
+    if: needs.find-manual.outputs.attempts != '' && needs.find-manual.outputs.attempts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        attempt: ${{ fromJSON(needs.find-manual.outputs.attempts) }}
+    # The matching dispatch holds this group at workflow level. No write token is required.
+    concurrency:
+      group: web-manual-attempt-${{ matrix.attempt }}
+      cancel-in-progress: true
+    steps:
+      - run: echo "Full PR verification covers this standalone attempt." >> "$GITHUB_STEP_SUMMARY"
+
   docs-check:
     needs: scope
     if: needs.scope.outputs.docs_only == 'true'

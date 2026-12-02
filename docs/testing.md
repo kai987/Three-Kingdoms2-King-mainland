@@ -207,6 +207,8 @@ TK2_TEST_PLAN=build/ci/full-plan.json node tools/browser-tests/node_modules/@pla
 
 完整模式使用Python／Rust各6分片、6組跨年種子、Rust格式／lint／原生／WASM差分，以及全部現有素材與瀏覽器驗收；桌面／觸控各拆2分片，啟動前驗證各裝置的用例並集無缺漏、無重複。瀏覽器依[`case-durations.json`](../tools/browser-tests/case-durations.json)中經審查的各用例實測時間，把長用例優先放進預估較短的分片，不提高單機的`workers:1`。缺少歷史的新用例使用明列的120秒預估，仍保留在覆蓋中；極小範圍的空分片會明列零用例，不虛構執行。可在GitHub Actions的`Web campaign checks`手動選`force_full`；每天日本時間03:00另跑一次完整回歸，定期／手動驗證不取消main推送的發布CI，也不自動發布網站。
 
+開發分支已有開放 PR 時，手動執行只在摘要列出 PR 檢查連結。需要全量驗證時，在 PR 加上 `ci-full` 標籤；後續推送也會保持全量。若倉庫尚無此標籤，有標籤管理權限的人可先建立它。沒有 PR 的開發分支仍可獨立測試。若先手動執行、之後才開 PR，只有 PR 的全量計畫已登記、來源提交與測試樹一致，且能確認手動工作已獲准獨立執行時，才取消該次手動工作。
+
 [`verify-shards.mjs`](../tools/browser-tests/verify-shards.mjs)以真正的固定版Playwright執行`--list`，核對時間分配後的每片與完整所選用例。CI使用[`run-shard.mjs`](../tools/browser-tests/run-shard.mjs)執行相同分片，不能再同時套用Playwright的`--shard`二次篩選。每片的`tk2-browser-case-timings-v1`報告記錄用例ID、裝置、每次重試狀態與時間，不包含遊戲存檔或私人輸入。最終閘門在所有必要工作成功後，檢查四份報告都屬於目前commit、每個所選用例每裝置恰好一次，產生可讀摘要與`suggested-case-durations.json`。更新候選只保存在產物，不會自動改選擇器或時間基準；維護者審查後才更新倉庫基準。上述時間是用例累計，不等同安裝、下載與上傳在內的runner總時間。
 
 ## CI發布門檻

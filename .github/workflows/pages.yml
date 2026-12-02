@@ -19,6 +19,11 @@ concurrency:
 jobs:
   # Manual publication uses the same gates. Pushes reuse the checked artifact.
   verify-manual:
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pull-requests: read
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     uses: ./.github/workflows/web-checks.yml
     with:

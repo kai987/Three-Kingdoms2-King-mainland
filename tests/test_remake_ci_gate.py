@@ -17,6 +17,7 @@ spec = importlib.util.spec_from_file_location('ci_gate', ROOT / 'tools/ci/gate.p
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 with patch.object(sys, 'path', [str(ROOT / 'tools/ci'), *sys.path]):
+    import dispatch_route
     import pr_reuse
     import verified_web
 HEAD = 'a' * 40
@@ -333,6 +334,101 @@ class PRVerificationTests(unittest.TestCase):
         self.assertTrue(fallback['publish'])
         self.assertNotIn('pr_reuse', fallback)
         self.assertTrue(gate.required_jobs(fallback)['browser-ui'])
+
+    def test_takeover_requires_full_plan_matching_both_parents_and_source_tree(self):
+        repo = {'full_name': 'kai987/game'}
+        head = dict(ref='feature', sha=self.head, repo=repo)
+        base = dict(ref='main', sha=self.base, repo=repo)
+        pr = dict(number=3, head=head, base=base)
+        event = dict(pull_request=pr, repository={'default_branch': 'main'})
+
+        def matches(tested, mode='full', **changes):
+            scope = plan(mode, head=tested, publish=False)
+            scope.update(changes)
+            return dispatch_route.eligible_tree(self.root, repo['full_name'], event, scope, tested)
+
+        tested = self.git('commit-tree', self.tree, '-p', self.base, '-p', self.head, '-m', 'merge')
+        self.assertTrue(matches(tested))
+        self.assertFalse(matches(self.tested))  # Single parent, even though the tree matches.
+        different = self.git('commit-tree', self.base + '^{tree}', '-p', self.base, '-p', self.head, '-m', 'other')
+        self.assertFalse(matches(different))
+        for mode in ('scoped', 'docs'):
+            self.assertFalse(matches(tested, mode))
+        self.assertFalse(matches(tested, publish=True))
+        for changes in ({'ref': 'main'}, {'sha': self.base}, {'repo': {'full_name': 'fork/game'}}):
+            with self.subTest(changes=changes), patch.dict(head, changes):
+                self.assertFalse(matches(tested))
+        with self.assertRaises(ValueError):
+            matches(tested, head=self.head)
+
+
+class DispatchRouteTests(unittest.TestCase):
+    repository = 'kai987/game'
+    branch = 'ci/test+route'
+
+    def setUp(self):
+        same_repo = {'full_name': self.repository}
+        self.pr = dict(number=5, state='open',
+                       head=dict(ref=self.branch, sha='a' * 40, repo=same_repo),
+                       base=dict(ref='main', sha='b' * 40, repo=same_repo))
+        self.row = dict(id=16, run_attempt=2, event='workflow_dispatch', status='in_progress',
+                        path=pr_reuse.WORKFLOW, head_sha=self.pr['head']['sha'],
+                        head_branch=self.branch, head_repository=same_repo)
+        self.step = dict(name='Admit standalone verification', conclusion='success')
+        self.job = dict(name='route', conclusion='success', run_id=16, run_attempt=2, steps=[self.step])
+
+    def api(self, endpoint):
+        if '/workflows/remake.yml/runs?' in endpoint:
+            self.assertIn('branch=ci%2Ftest%2Broute', endpoint)
+            return {'workflow_runs': [self.row]}
+        if endpoint.endswith('/attempts/2/jobs?per_page=100'):
+            return {'jobs': [self.job]}
+        self.assertEqual(endpoint, 'repos/kai987/game/pulls/5')
+        return self.pr
+
+    def test_targets_only_admitted_live_manual_attempt(self):
+        pr = deepcopy(self.pr)
+        def attempts():
+            return dispatch_route.covered_attempts(self.repository, pr, self.api)
+        self.assertEqual(attempts(), ['16-2'])
+        for target, changes in (
+                (self.row, {'event': 'pull_request'}), (self.row, {'event': 'schedule'}),
+                (self.row, {'path': '.github/workflows/pages.yml'}), (self.row, {'head_branch': 'other'}),
+                (self.row, {'head_sha': 'b' * 40}), (self.row, {'status': 'completed'}),
+                (self.row, {'head_repository': {'full_name': 'fork/game'}}),
+                (self.job, {'conclusion': None}), (self.job, {'run_attempt': 1}),
+                (self.step, {'conclusion': 'skipped'}), (self.pr, {'state': 'closed'}),
+                (self.pr['head'], {'sha': 'c' * 40}), (self.pr['base'], {'ref': 'other'})):
+            with self.subTest(changes=changes), patch.dict(target, changes):
+                self.assertEqual(attempts(), [])
+
+    def test_manual_clicks_link_to_pr_before_any_check_registers(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            gh = path / 'gh'
+            gh.write_text('#!/bin/sh\ncat "$CI_PULL_FIXTURE"\n')
+            gh.chmod(0o755)
+            output, summary, fixture = (path / name for name in ('outputs', 'summary', 'pulls.json'))
+            other = deepcopy(self.pr)
+            other['head']['repo']['full_name'] = 'fork/game'
+            fixture.write_text(json.dumps([other, self.pr]))
+            env = {**os.environ, 'GITHUB_REPOSITORY': self.repository, 'GITHUB_REF_NAME': self.branch,
+                   'GITHUB_SERVER_URL': 'https://github.com', 'GITHUB_OUTPUT': str(output),
+                   'GITHUB_STEP_SUMMARY': str(summary), 'CI_PULL_FIXTURE': str(fixture),
+                   'PATH': str(path) + os.pathsep + os.environ['PATH']}
+            command = [sys.executable, '-B', str(ROOT / 'tools/ci/dispatch_route.py'), 'route']
+            for _ in range(3):
+                subprocess.run(command, check=True, env=env)
+            self.assertEqual(output.read_text().count('standalone=false'), 3)
+            self.assertEqual(summary.read_text().count('https://github.com/kai987/game/pull/5/checks'), 3)
+            self.assertEqual(summary.read_text().count('ci-full'), 3)
+            fixture.write_text(json.dumps([other]))
+            subprocess.run(command, check=True, env=env)
+            self.assertEqual(output.read_text().count('standalone=true'), 1)
+            fixture.write_text('invalid API response')
+            before = output.read_bytes()
+            self.assertNotEqual(subprocess.run(command, env=env, capture_output=True).returncode, 0)
+            self.assertEqual(output.read_bytes(), before)
 
 
 if __name__ == '__main__':
