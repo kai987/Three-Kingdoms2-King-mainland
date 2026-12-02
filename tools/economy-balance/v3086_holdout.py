@@ -11,13 +11,14 @@ from v3086_replay import PROTOCOL
 from v308_pairs import write
 
 
-def run(directory, control):
-    rule=PROTOCOL['independent']
+def run(directory, control, supplement=False):
+    rule=PROTOCOL['supplement' if supplement else 'independent']
     game=opened(rule['scenario'],rule['seed'])
     dest=directory/('control' if control else 'release')
     dest.mkdir(parents=True,exist_ok=False)
     write(dest/'opening.json.gz',game.export_save(compact=True))
-    cutoff=720
+    maximum=rule.get('maximum',720)
+    cutoff=maximum
     found=None
     steps=0
     marker=directory/'cutoff.json'
@@ -42,7 +43,7 @@ def run(directory, control):
                 found=steps
                 write(dest/'before-first.json.gz',before)
                 write(dest/'after-first.json.gz',game.export_save(compact=True))
-                cutoff=max(180,min(720,found+3))
+                cutoff=max(rule['turns'],min(maximum,found+3))
                 tmp=directory/'cutoff.tmp'
                 to_json(tmp,dict(limit=cutoff,first=found))
                 tmp.replace(marker)
@@ -57,4 +58,5 @@ def run(directory, control):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path);parser.add_argument('--control',action='store_true')
-    opts=parser.parse_args();run(opts.output,opts.control)
+    parser.add_argument('--supplement',action='store_true')
+    opts=parser.parse_args();run(opts.output,opts.control,opts.supplement)

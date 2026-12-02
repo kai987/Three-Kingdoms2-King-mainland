@@ -59,5 +59,12 @@
     "Match each observation-only replay to the original world and RNG; trace actual rescue decision windows, donor and receiver costs",
     "Any new AI dispatch policy gated off; public build and browser checkpoint match the merge"
   ],
-  "original_reference": "Reproduce mainland game baseline and consult documented original-game parity limits; no ROM or playthrough evidence inferred."
+  "original_reference": "Reproduce mainland game baseline and consult documented original-game parity limits; no ROM or playthrough evidence inferred.",
+  "supplement": {
+    "scenario": "227-02",
+    "seed": 860602,
+    "turns": 180,
+    "maximum": 360,
+    "reason": "Second unseen scenario to check natural empty closure, registered before opening; first positive plus three turns, at least 180."
+  }
 }
