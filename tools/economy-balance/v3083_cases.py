@@ -53,7 +53,7 @@ def controls(archive):
     return list(selected.values())
 
 
-def fork(saved,scenario,spec,ident,expected,end, enabled):
+def fork(saved,scenario,spec,ident,expected,end, enabled, *, force_wait=False):
     game=engine(scenario)
     game.load_save(saved,0)
     original_select=scheduler.select
@@ -108,7 +108,14 @@ def fork(saved,scenario,spec,ident,expected,end, enabled):
         with patch.object(scheduler,'select',choose):
             return recovery(live,state,choices,books,reserve,operation,work,refused,plan)
     def focal(state,row,*args):
-        return row.demand.episode==spec['demand_id'] and actual_defer(state,row,*args)
+        if row.demand.episode!=spec['demand_id']:
+            return False
+        if force_wait:
+            if state.turn!=spec['turn']:
+                return False
+            state.extension[grain_timing.POOL][row.target]=[row.demand.owner,row.demand.created,state.turn]
+            return True
+        return actual_defer(state,row,*args)
     with ExitStack() as stack:
         stack.enter_context(patch.object(scheduler,'_try_recovery',wrapped))
         stack.enter_context(patch.object(grain_timing,'defer',focal))
