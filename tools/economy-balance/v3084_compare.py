@@ -18,6 +18,7 @@ def identity(row):
 class Ledger:
     def __init__(self,path):
         self.run=read(path/'run.json')
+        self.decisions=[]
         self.meals=defaultdict(list)
         self.force=defaultdict(list)
         self.lifecycle=defaultdict(list)
@@ -29,6 +30,8 @@ class Ledger:
             for line in stream:
                 r=json.loads(line)
                 kind=r['event']
+                if kind in ('order','dispatch','dispatch_failed','grain_deferred','changed'):
+                    self.decisions.append(r)
                 if kind=='meal':
                     if r['paid_grain']+r['missing_grain']!=r['required_grain']:
                         raise ValueError('Broken daily meal')
@@ -77,11 +80,19 @@ def decompose(a,b,start,end):
             else:
                 equal_path=(xt[t]['route'],xt[t]['status'],xt[t]['crew'],xt[t]['journey'])==(
                             yt[t]['route'],yt[t]['status'],yt[t]['crew'],yt[t]['journey'])
-                groups['matched_route_day' if equal_path else 'changed_journey']+=yt[t]['losses']-xt[t]['losses']
+                if not equal_path:
+                    bucket='changed_journey'
+                elif (xt[t].get('current_city'),xt[t].get('last_city'))!=(yt[t].get('current_city'),yt[t].get('last_city')):
+                    bucket='changed_location'
+                elif xt[t].get('city_owner')!=yt[t].get('city_owner'):
+                    bucket='changed_node_owner'
+                else:
+                    bucket='matched_route_day'
+                groups[bucket]+=yt[t]['losses']-xt[t]['losses']
     expected=b.total('losses',start,end)-a.total('losses',start,end)
     if sum(groups.values())!=expected:
         raise ValueError('Unreconciled paired exposure')
-    return {k:groups[k] for k in ('single_arm_formation','different_active_days','changed_journey','matched_route_day','ambiguous')}
+    return {k:groups[k] for k in ('single_arm_formation','different_active_days','changed_journey','changed_location','changed_node_owner','matched_route_day','ambiguous')}
 
 
 def alternatives(r,other):
@@ -112,6 +123,27 @@ def focal_meals(a,b,tick):
                 first_meal=series[0],last_meal=series[-1],lifecycle=chain,
                 endpoint=chain[-1]['action'] if chain else 'unobserved', last_refill=row['last_draw']))
     return result
+
+
+def matched_loss_receipts(left,right,start,end):
+    """All same-birth armies with different casualties on a common date."""
+    facts=[]
+    for key in sorted(left.force.keys() & right.force.keys()):
+        series=[ledger.force[key] for ledger in (left,right)]
+        if any(len({r['unit_id'] for r in rows})!=1 for rows in series):
+            continue
+        x,y=({r['tick']:r for r in rows} for rows in series)
+        common=sorted(t for t in x.keys() & y.keys() if start<=t<=end)
+        differences=[t for t in common if x[t]['losses']!=y[t]['losses']]
+        if not differences:
+            continue
+        first=differences[0]
+        supply_keys=('initial_bag','route','crew','status','city_owner','work','required_grain','paid_grain','received','remaining_rations')
+        before=next(t for t in common if t==first or any(x[t][k]!=y[t][k] for k in supply_keys))
+        facts.append(dict(formation=x[first]['formation'],first_different_supply_tick=before,
+                          differing_loss_days=len(differences),first_loss_tick=first,
+                          left_supply=x[before],right_supply=y[before],left_meal=x[first],right_meal=y[first]))
+    return facts
 
 
 def funded_shortfalls(a,b,decision,start,end):
@@ -147,9 +179,19 @@ def funded_shortfalls(a,b,decision,start,end):
     return signals
 
 
+def decision_receipts(ledger,decision,*,changed):
+    def match(r):
+        if changed:
+            return r['event']=='changed' and r['prestate']==decision['prestate']
+        return (r['event']=='grain_deferred' and
+                all(r[k]==decision[k] for k in ('turn','owner','target','opened','source','channel')))
+    index=next(i for i,r in enumerate(ledger.decisions) if match(r))
+    return [r for r in ledger.decisions[index+1:] if r['turn']==decision['turn'] and r['owner']==decision['owner']]
+
+
 def compare(raw,archive,out):
     out.mkdir(parents=True,exist_ok=True)
-    pairs,interventions,screen,isolated=[],[],[],[]
+    pairs,interventions,screen,isolated,receipts,matched=[],[],[],[],[],[]
     for sc,owner in CONFIG['cases'].items():
         folder=raw/f"{sc}-{CONFIG['seed']}"
         off,on=Ledger(folder/'0'),Ledger(folder/'3083')
@@ -177,12 +219,17 @@ def compare(raw,archive,out):
                           tag+'_hungry_days_per_100':100*hungry/days,tag+'_due':arm.total('required_grain',1,end),
                           tag+'_paid':arm.total('paid_grain',1,end),tag+'_missing':arm.total('missing_grain',1,end)})
         pairs.append(facts)
+        matched.extend(dict(case=sc,mode='natural',index=None,**r) for r in matched_loss_receipts(off,on,1,end))
         write(out/(sc+'-first-meals.json'),bills)
         for i,d in enumerate(on.run['decisions']):
             other=Ledger(folder/f'single-{i:02}')
             start=(other.run['start']-1)*10+1
             assert other.run['prestate']==d['prestate'] and other.run['veto_calls']>=1
+            receipts.append(dict(scenario=sc,index=i,turn=d['turn'],actor=d['owner'],target=d['target'],
+                                 waiting=decision_receipts(on,d,changed=False),
+                                 immediate=decision_receipts(other,d,changed=True)))
             gd=first_gap(on,other,start,end,'losses')
+            matched.extend(dict(case=sc,mode='single',index=i,**r) for r in matched_loss_receipts(on,other,start,end))
             signals=funded_shortfalls(on,other,d,start,end)
             screen.extend(dict(scenario=sc,intervention=i,**r) for r in signals)
             interventions.append(dict(scenario=sc,owner=owner,index=i,turn=d['turn'],actor=d['owner'],source=d['source'],
@@ -203,8 +250,11 @@ def compare(raw,archive,out):
                          owner_delta=now.total('losses',start,end)-wait.total('losses',start,end),
                          **decompose(wait,now,start,end))
                 isolated.append(row)
+                matched.extend(dict(case=sc,mode='isolated',index=i,**r) for r in matched_loss_receipts(wait,now,start,end))
                 for sig in funded_shortfalls(wait,now,d,start,end):
                     screen.append(dict(scenario=sc,intervention=i,isolated=True,**sig))
+    write(out/'matched-loss-receipts.json',matched)
+    write(out/'decision-actions.json.gz',receipts)
     table(out/'isolated-decisions.csv',isolated,list(isolated[0]))
     table(out/'natural-pairs.csv',pairs,list(pairs[0]))
     table(out/'single-decisions.csv',interventions,list(interventions[0]))

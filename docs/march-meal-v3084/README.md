@@ -17,3 +17,5 @@ python3 -B tools/economy-balance/v3084_replay.py "$ARCHIVE" "$RAW" isolated
 python3 -B tools/economy-balance/v3084_focus.py "$ARCHIVE" "$RAW" "$OUT/focus"
 python3 -B tools/economy-balance/v3084_compare.py "$RAW" "$ARCHIVE" "$OUT/data"
 ~~~
+
+[查看复放结果](results.md) · [原始记录、干预存档和复算数据](https://github.com/kai987/Three-Kingdoms2-King-mainland/tree/codex/march-meal-v3084-validation-archives/validation/v3084/summary)
