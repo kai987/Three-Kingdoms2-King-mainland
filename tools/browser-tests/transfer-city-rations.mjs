@@ -54,9 +54,17 @@ try {
         await page.waitForFunction(([rev,t])=>!busy && !dialog.open && view.revision>rev && view.game.turn===t,
           [previous,turn],{timeout:120000});
       }
-      const state=()=>page.evaluate(async ({id,cities})=>{
+      const state=()=>page.evaluate(async ({id,cities,returning})=>{
         const save=await request('/api/save'),s=save.state,c=s.cities,ext=s.extension;
         const march=ext.travel.marches.find(r=>r.id===id);
+        if (returning) {
+          const home = c[returning.home];
+          return {turn:s.turn, rng:s.rng,
+            stores:Object.fromEntries(cities.map(key=>[key,[c[key].owner,c[key].grain]])),
+            crew:returning.people.map(i=>[i,s.officers[i].troops,home.roster.officer_ids.includes(i)]),
+            march:march ? {status:march.status, path:march.quote.path, eta:march.arrival_turn,
+              remaining:march.supply.remaining, lost:march.supply.lost, life:march.history.length} : null};
+        }
         const warehouses=cities ? Object.fromEntries(cities.map(city=>[city,{
           grain:c[city].grain,gold:c[city].gold,market:ext.grain_market[city].stock
         }])) : null;
@@ -65,7 +73,7 @@ try {
           old_rules:[ext.monsoon_cargo_rules_version||0,ext.monsoon_followup_rules_version||0],
           unit:march?{people:march.officers,source:march.source,target:march.target,
             eta:march.arrival_turn,remaining:march.supply.remaining}:null};
-      },{id:sample.march,cities:sample.cities});
+      },{id:sample.march,cities:sample.cities,returning:sample.returning});
       const before=gunzipSync(await readFile(join(suite,sample.name,'before.json.gz')));
       await load(before,sample.expected[0].turn);
       await page.locator('#observer-speed').selectOption('instant');
