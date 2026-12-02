@@ -1,0 +1,899 @@
+{
+  "pr": {
+    "headRefOid": "1553795cddf66111e652b76c6b7dee58167149f9",
+    "mergeCommit": {
+      "oid": "ce0153cabbafa7fd70a5e1815661181ca96cb89c"
+    },
+    "mergedAt": "2026-12-02T21:45:00Z",
+    "number": 120,
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/120"
+  },
+  "source": "1553795cddf66111e652b76c6b7dee58167149f9",
+  "integration_base": "448d61b7ebff61762709ff1099661254fd05927b",
+  "study_base": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+  "production": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+  "pr_ci": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "headSha": "1553795cddf66111e652b76c6b7dee58167149f9",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46974093315"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "event": "push",
+    "headSha": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / source-and-browser",
+        "skipped"
+      ],
+      [
+        "verify / resupply-ui",
+        "skipped"
+      ],
+      [
+        "verify / native-rules",
+        "skipped"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay",
+        "skipped"
+      ],
+      [
+        "verify / campaign-rules",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "skipped"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ],
+      [
+        "verify / browser-ui",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "skipped"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46977691686"
+  },
+  "pages": {
+    "conclusion": "success",
+    "event": "workflow_run",
+    "headSha": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46978560720"
+  },
+  "package": {
+    "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+    "build": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+    "engine": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+    "bundle": "37dea295de1bb30616ff6aa4130221eb8a861b2b912cd71a99b21ce33fef8f2d",
+    "files": {
+      "source/remake/travel.py": "abc55922981b0742b77e996ac3f34b73cde3e5857c1d6a36c84bcfcd90843e40",
+      "source/remake/city_economy.py": "0b367d8ce366959b307703cdcdac7909ca31a24d46c9b642294cfc266a61a538",
+      "source/remake/leading_offensives.py": "886db507d0234d018d925f1b21bef165080c5deb7a68613d404d478179d97694",
+      "source/remake/ai_rally.py": "5ef1dc7adf9c41d5c57fe43eb83cda33cd1e5f03372df6ad27071bf4460de0d5",
+      "source/remake/strategic_ai.py": "93f109ae0443e8812d290d11208ea22803d5d0e032f90deff2790f55eef76324",
+      "source/remake/military_budget.py": "bbf7843eb6fd6280d1dc6cbbd8e78cb76500e0ebdc201dd684728a0802c23a82",
+      "source/remake/staging_supply.py": "f651479556ca41ecf5b57685d1011ba2b5db1d21553dfc350caf154c4434219b",
+      "source/remake/march_supply.py": "fc1345c251ef4fc1a78e8953f6f583d3697c77085528dd1834d7290e71e69a03",
+      "source/remake/faction_economy.py": "f03d58668df9e52203389858cf3b344fcaf558a2ced446f0232a2718fd475153",
+      "source/remake/domestic.py": "1d4a6baac7c0a95a3aff506f5565cdbb60af5ca1079965813d9e82caa42cc7ce",
+      "source/remake/route_observation.py": "6e184893bdae55721f9fde6ef28432dfae1eb38b3fbf9bae6d22085c9dd5babe",
+      "game/app.js": "75ce0c1ebe6dc305400bc256750ec1ae35abac60af3f3a1ac1f9dd530850d5c2",
+      "game/domestic.js": "fc0d76928e8fff6cdf5aa4ec86a673cdffe338e6e7c1ddc2e90aaabaaee64b3b"
+    }
+  },
+  "public_saves": [
+    {
+      "name": "official-normal",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 120,
+          "rng": {
+            "state": 4163945062,
+            "draws": 7581
+          },
+          "stock": 4892,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            0,
+            0
+          ],
+          "unit": null
+        },
+        {
+          "turn": 121,
+          "rng": {
+            "state": 2451571666,
+            "draws": 7626
+          },
+          "stock": 5708,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            0,
+            0
+          ],
+          "unit": {
+            "people": [
+              517
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 122,
+            "remaining": 960
+          }
+        },
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 4183,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            0,
+            0
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "official-delay-same",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 6468,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            0,
+            0
+          ],
+          "unit": {
+            "people": [
+              517
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 123,
+            "remaining": 960
+          }
+        },
+        {
+          "turn": 123,
+          "rng": {
+            "state": 555405014,
+            "draws": 7684
+          },
+          "stock": 2336,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            0,
+            0
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "official-delay",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 3584,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            0,
+            0
+          ],
+          "unit": {
+            "people": [
+              517,
+              617
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 123,
+            "remaining": 1919
+          }
+        },
+        {
+          "turn": 123,
+          "rng": {
+            "state": 555405014,
+            "draws": 7684
+          },
+          "stock": 2937,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            0,
+            0
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "3089-normal",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 120,
+          "rng": {
+            "state": 4163945062,
+            "draws": 7581
+          },
+          "stock": 3526,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            0
+          ],
+          "unit": null
+        },
+        {
+          "turn": 121,
+          "rng": {
+            "state": 2451571666,
+            "draws": 7626
+          },
+          "stock": 4652,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            0
+          ],
+          "unit": {
+            "people": [
+              517
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 122,
+            "remaining": 960
+          }
+        },
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 3155,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            0
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "3089-delay-same",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 5102,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            0
+          ],
+          "unit": {
+            "people": [
+              517
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 123,
+            "remaining": 960
+          }
+        },
+        {
+          "turn": 123,
+          "rng": {
+            "state": 555405014,
+            "draws": 7684
+          },
+          "stock": 2008,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            0
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "3089-delay",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 2944,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            0
+          ],
+          "unit": {
+            "people": [
+              517,
+              617
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 123,
+            "remaining": 1919
+          }
+        },
+        {
+          "turn": 123,
+          "rng": {
+            "state": 555405014,
+            "draws": 7684
+          },
+          "stock": 2365,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            0
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "30810-normal",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 120,
+          "rng": {
+            "state": 4163945062,
+            "draws": 7581
+          },
+          "stock": 3664,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            30810
+          ],
+          "unit": null
+        },
+        {
+          "turn": 121,
+          "rng": {
+            "state": 2451571666,
+            "draws": 7626
+          },
+          "stock": 4652,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            30810
+          ],
+          "unit": {
+            "people": [
+              517
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 122,
+            "remaining": 960
+          }
+        },
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 3141,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            30810
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "30810-delay-same",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 5240,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            30810
+          ],
+          "unit": {
+            "people": [
+              517
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 123,
+            "remaining": 960
+          }
+        },
+        {
+          "turn": 123,
+          "rng": {
+            "state": 555405014,
+            "draws": 7684
+          },
+          "stock": 2008,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            30810
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "30810-delay",
+      "commit": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 122,
+          "rng": {
+            "state": 91559142,
+            "draws": 7640
+          },
+          "stock": 2944,
+          "received": false,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            30810
+          ],
+          "unit": {
+            "people": [
+              517,
+              617
+            ],
+            "source": "wuling",
+            "target": "lingling",
+            "eta": 123,
+            "remaining": 1919
+          }
+        },
+        {
+          "turn": 123,
+          "rng": {
+            "state": 555405014,
+            "draws": 7684
+          },
+          "stock": 2352,
+          "received": true,
+          "troops": 10000,
+          "old_rules": [
+            3089,
+            30810
+          ],
+          "unit": null
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "verified_full_states": [
+    {
+      "case": "official-normal",
+      "format": 2,
+      "turn": 121,
+      "matched_native_and_historical_world_sha256": "ce8ad1fed4cbd7badb2ef50958fb5a8040b622b387adcb45cf565299574bf7c8",
+      "rng": {
+        "state": 2451571666,
+        "draws": 7626
+      },
+      "public_download_sha256": "b3896484a77863814f4022c46dcb9ee738a74e9bc9b3b99f88dbf7eb8d326bfc"
+    },
+    {
+      "case": "official-normal",
+      "format": 2,
+      "turn": 122,
+      "matched_native_and_historical_world_sha256": "0bf3d32d09bfed5f26b71a4b74db35ee4e3c4c0f9b43a435ee3b7e7228b0563e",
+      "rng": {
+        "state": 91559142,
+        "draws": 7640
+      },
+      "public_download_sha256": "3289a224af7c96b1b8a18077e20d5526b0268fdb789ed9e94599933e662e7eb1"
+    },
+    {
+      "case": "official-delay-same",
+      "format": 3,
+      "turn": 123,
+      "matched_native_and_historical_world_sha256": "37df2e5b48f954bcd1f2d73bf4436a97a0e463c43759b444d54d8ea4fe81749d",
+      "rng": {
+        "state": 555405014,
+        "draws": 7684
+      },
+      "public_download_sha256": "719878b0b7ef586b1fe4ac23b7e76a4778122605bcb9ea3dd12d1935f03d49f9"
+    },
+    {
+      "case": "official-delay",
+      "format": 3,
+      "turn": 123,
+      "matched_native_and_historical_world_sha256": "543c723d73b88133195954c0a65cbe140b5425bd6ab2b288838b97f07e3b2d97",
+      "rng": {
+        "state": 555405014,
+        "draws": 7684
+      },
+      "public_download_sha256": "c9c4bf9f4930997a9831f24d3b4ad0edb1ad8635d1a06823267421e4b1f9fa87"
+    },
+    {
+      "case": "3089-normal",
+      "format": 3,
+      "turn": 121,
+      "matched_native_and_historical_world_sha256": "46c535a5f7e3fda60f1cb7260c745799c17bd9e4786379d9c170cd31ad9b73be",
+      "rng": {
+        "state": 2451571666,
+        "draws": 7626
+      },
+      "public_download_sha256": "c4f5ece046dcedc0940e9bc351cb55a88b9b5d4c2eaeddd4323881cd8293d5f3"
+    },
+    {
+      "case": "3089-normal",
+      "format": 3,
+      "turn": 122,
+      "matched_native_and_historical_world_sha256": "1be1dcd70f967567c730cf3397ff3eca65372b6df1d2b1b18a2a3f5167cb6f2f",
+      "rng": {
+        "state": 91559142,
+        "draws": 7640
+      },
+      "public_download_sha256": "dab2913f256539db9f601ba2e44477954a570e36de4d5c17b43fa15a0cd4590f"
+    },
+    {
+      "case": "3089-delay-same",
+      "format": 3,
+      "turn": 123,
+      "matched_native_and_historical_world_sha256": "fce876c60dc681766921c769e617c1079331a33106f451fbc3af79c499c6fbe5",
+      "rng": {
+        "state": 555405014,
+        "draws": 7684
+      },
+      "public_download_sha256": "8f9f88bd2344339146f37dcaac3ed2f3a36bd4d5c44fe5ac3d204b1186d2d317"
+    },
+    {
+      "case": "3089-delay",
+      "format": 3,
+      "turn": 123,
+      "matched_native_and_historical_world_sha256": "2bfe9cb587a59c859e420f51f815b12779ee0b0a7b547003403ad47e7e2d2f93",
+      "rng": {
+        "state": 555405014,
+        "draws": 7684
+      },
+      "public_download_sha256": "7fdb7cd906f6315bb800c7142596d742f56a0d6ed83a93a9e2dfbbd8e9132b48"
+    },
+    {
+      "case": "30810-normal",
+      "format": 3,
+      "turn": 121,
+      "matched_native_and_historical_world_sha256": "fa0b1f4fd59d1a2df9266e7942dd04067c4062cfcb9589a46c4d6084a301c00c",
+      "rng": {
+        "state": 2451571666,
+        "draws": 7626
+      },
+      "public_download_sha256": "0745ad53bb510bf56ed413006942e941bb108510360d2aa787298bbfa8c5eda8"
+    },
+    {
+      "case": "30810-normal",
+      "format": 3,
+      "turn": 122,
+      "matched_native_and_historical_world_sha256": "b19fe6b0b7ca9500589da5c5ec041586b64df0617c2ea6b5aeedd4c0f6b10b1e",
+      "rng": {
+        "state": 91559142,
+        "draws": 7640
+      },
+      "public_download_sha256": "1905713bf2957a7346e143dc4868166b2cadf983a9d1e753472856660ce35b31"
+    },
+    {
+      "case": "30810-delay-same",
+      "format": 2,
+      "turn": 123,
+      "matched_native_and_historical_world_sha256": "0a5002cdad01675f8587dcba31fc031a8489a2168a96070b0a218b37664eb8ed",
+      "rng": {
+        "state": 555405014,
+        "draws": 7684
+      },
+      "public_download_sha256": "ce4a7a2908c3e8b8ed564845dab7bf64397c31d1640fa98d8f36934e34586f65"
+    },
+    {
+      "case": "30810-delay",
+      "format": 3,
+      "turn": 123,
+      "matched_native_and_historical_world_sha256": "9690f51faf25686e0475be35cac86fa7d60b4d841cc44f833b2a433af82afa44",
+      "rng": {
+        "state": 555405014,
+        "draws": 7684
+      },
+      "public_download_sha256": "1cb2ca37a74732a616ddd6fb7ac3e5700341b576332d1f42de0e468b09da51e3"
+    }
+  ],
+  "first_deployment_pr": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/119"
+}
