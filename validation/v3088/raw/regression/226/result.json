@@ -1,0 +1,2227 @@
+{
+  "initial": {
+    "owner": "wei",
+    "source": "beidi",
+    "original_target": "wudu",
+    "officers": [
+      558
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 141,
+    "delivered": {
+      "gold": 0,
+      "grain": 1629,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivery_done": true,
+    "order": {
+      "id": 215,
+      "owner": "wei",
+      "source": "beidi",
+      "target": "wudu",
+      "status": "delivered",
+      "priority": "proactive",
+      "reserved_turn": 109,
+      "dispatch_turn": 109,
+      "load": 3326,
+      "rations": 325,
+      "expected_grain": 1445,
+      "expected_turn": 115,
+      "deadline": 116,
+      "escort": 558,
+      "mode": "land",
+      "path": [
+        "beidi",
+        "jingzhao",
+        "fufeng",
+        "hanzhong",
+        "wudu"
+      ],
+      "convoy_id": 226,
+      "delivered_grain": 1629,
+      "delivered_turn": 115,
+      "completed_turn": null,
+      "reason": null,
+      "reception": null,
+      "actual_cost": null,
+      "reference_price": 9
+    },
+    "source_owner": "wei"
+  },
+  "changes": [
+    {
+      "quote": {
+        "at": {
+          "clock": 1160,
+          "turn": 117,
+          "calendar": [
+            230,
+            4,
+            21
+          ],
+          "home_owner": "wu",
+          "owner": "wei",
+          "id": 226,
+          "status": "returning",
+          "here": "hanzhong",
+          "previous": "hanzhong",
+          "next": "fufeng",
+          "route": [
+            "wudu",
+            "hanzhong",
+            "fufeng",
+            "jingzhao",
+            "beidi"
+          ],
+          "leg_days": [
+            15,
+            23,
+            3,
+            3
+          ],
+          "progress": 15,
+          "work": 9660000,
+          "bag": 86,
+          "credit": 2252100,
+          "officers": [
+            558
+          ],
+          "cargo": {
+            "gold": 0,
+            "grain": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "delivered": {
+            "gold": 0,
+            "grain": 1629,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "disposition": "target_changed",
+          "journeys": 2
+        },
+        "result": "node",
+        "local_owner": "shu",
+        "local_warehouse": 35118,
+        "local_drawable": 0,
+        "funds": 86,
+        "local_reception": false,
+        "receivers": [
+          "dai",
+          "daifang",
+          "dongjun",
+          "donglai",
+          "dunhuang",
+          "fanyang",
+          "fufeng",
+          "guangping",
+          "guangwei",
+          "jincheng",
+          "jingzhao",
+          "jiuquan",
+          "lelang",
+          "leping",
+          "liaodong",
+          "liaoxi",
+          "liucheng",
+          "longxi",
+          "nanan",
+          "shangdang",
+          "shanggu",
+          "shuofang",
+          "taiyuan",
+          "tianshui",
+          "wei",
+          "wudu",
+          "wuwei",
+          "wuyuan",
+          "xihai",
+          "xihe",
+          "xijun",
+          "xinping",
+          "xinxing",
+          "xiping",
+          "yan",
+          "yanmen",
+          "yinping",
+          "youbeiping",
+          "yunzhong",
+          "yuyang",
+          "zhangwu",
+          "zhangye",
+          "zhongshan"
+        ],
+        "allowed": [
+          "anding",
+          "anping",
+          "bajun",
+          "baxi",
+          "bohai",
+          "changshan",
+          "dai",
+          "daifang",
+          "dangqu",
+          "dongjun",
+          "donglai",
+          "dongping",
+          "dunhuang",
+          "fanyang",
+          "fufeng",
+          "fuling",
+          "fuxian",
+          "guanghan",
+          "guangping",
+          "guangwei",
+          "hanjia",
+          "hanzhong",
+          "hejian",
+          "jiameng",
+          "jiangyang",
+          "jianning",
+          "jincheng",
+          "jingzhao",
+          "jiuquan",
+          "julu",
+          "lelang",
+          "leping",
+          "liaodong",
+          "liaoxi",
+          "liucheng",
+          "longxi",
+          "luzon",
+          "nanan",
+          "nanguang",
+          "nanxiang",
+          "pingyuan",
+          "qianwei",
+          "qinghe",
+          "shangdang",
+          "shanggu",
+          "shangyong",
+          "shujun",
+          "shuofang",
+          "taiyuan",
+          "tianshui",
+          "wei",
+          "wenshan",
+          "wudu",
+          "wuwei",
+          "wuyuan",
+          "xicheng",
+          "xihai",
+          "xihe",
+          "xijun",
+          "xincheng",
+          "xinggu",
+          "xinping",
+          "xinxing",
+          "xiping",
+          "yan",
+          "yanmen",
+          "yinping",
+          "yiyang",
+          "yizhou",
+          "yongchang",
+          "youbeiping",
+          "yuexi",
+          "yunnan",
+          "yunzhong",
+          "yuyang",
+          "zangke",
+          "zhangwu",
+          "zhangye",
+          "zhao",
+          "zhongshan",
+          "zhuti",
+          "zhuya",
+          "zitong"
+        ],
+        "weather_tick": 1160,
+        "weather_conditions": [
+          4,
+          [
+            [
+              "liaodong",
+              0,
+              0,
+              0
+            ],
+            [
+              "northern_frontier",
+              0,
+              0,
+              0
+            ],
+            [
+              "northwest",
+              0,
+              0,
+              0
+            ],
+            [
+              "qinling_highlands",
+              0,
+              0,
+              0
+            ],
+            [
+              "north_china",
+              0,
+              0,
+              0
+            ],
+            [
+              "central_plains",
+              0,
+              0,
+              0
+            ],
+            [
+              "huai_north_jing",
+              0,
+              0,
+              0
+            ],
+            [
+              "southern_basins",
+              0,
+              0,
+              0
+            ],
+            [
+              "southern_highlands",
+              0,
+              0,
+              0
+            ],
+            [
+              "lingnan",
+              0,
+              0,
+              0
+            ],
+            [
+              "tropical_islands",
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              "huai:runan:wo",
+              0
+            ],
+            [
+              "wei:fengyi:tongguan",
+              0
+            ],
+            [
+              "wei:fufeng:jingzhao",
+              0
+            ],
+            [
+              "wei:jingzhao:fengyi",
+              0
+            ],
+            [
+              "wo:qiao:huai",
+              0
+            ],
+            [
+              "yellow:dongjun:qinghe",
+              0
+            ],
+            [
+              "yellow:hedong:henan",
+              0
+            ],
+            [
+              "yellow:henan:henei",
+              0
+            ],
+            [
+              "yellow:henei:wei",
+              0
+            ],
+            [
+              "yellow:hongnong:hedong",
+              0
+            ],
+            [
+              "yellow:jincheng:shuofang",
+              0
+            ],
+            [
+              "yellow:pingyuan:jinan",
+              0
+            ],
+            [
+              "yellow:qinghe:pingyuan",
+              0
+            ],
+            [
+              "yellow:tongguan:hongnong",
+              0
+            ],
+            [
+              "yellow:wei:dongjun",
+              0
+            ]
+          ]
+        ],
+        "route_policy": {
+          "allow_sea": true,
+          "allow_special": false
+        },
+        "journey_limit": 16,
+        "options": [
+          {
+            "receiver": "wudu",
+            "path": [
+              "hanzhong",
+              "wudu"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land"
+            ],
+            "forecast_days": 15,
+            "weight": 2250000,
+            "components": {
+              "outbound": 45,
+              "wait": 0,
+              "returning": 0,
+              "safety": 5
+            },
+            "total": 50,
+            "shortfall": 0,
+            "travel_only": 45
+          },
+          {
+            "receiver": "fufeng",
+            "path": [
+              "hanzhong",
+              "fufeng"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land"
+            ],
+            "forecast_days": 23,
+            "weight": 3450000,
+            "components": {
+              "outbound": 69,
+              "wait": 0,
+              "returning": 0,
+              "safety": 7
+            },
+            "total": 76,
+            "shortfall": 0,
+            "travel_only": 69
+          },
+          {
+            "receiver": "jingzhao",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "jingzhao"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:jingzhao:river"
+            ],
+            "forecast_days": 26,
+            "weight": 3790000,
+            "components": {
+              "outbound": 76,
+              "wait": 0,
+              "returning": 0,
+              "safety": 8
+            },
+            "total": 84,
+            "shortfall": 0,
+            "travel_only": 76
+          },
+          {
+            "receiver": "xinping",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land"
+            ],
+            "forecast_days": 30,
+            "weight": 4325000,
+            "components": {
+              "outbound": 87,
+              "wait": 0,
+              "returning": 0,
+              "safety": 9
+            },
+            "total": 96,
+            "shortfall": 10,
+            "travel_only": 87
+          },
+          {
+            "receiver": "nanan",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2"
+            ],
+            "forecast_days": 30,
+            "weight": 4500000,
+            "components": {
+              "outbound": 90,
+              "wait": 0,
+              "returning": 0,
+              "safety": 9
+            },
+            "total": 99,
+            "shortfall": 13,
+            "travel_only": 90
+          },
+          {
+            "receiver": "yinping",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "yinping"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "wudu:yinping:land"
+            ],
+            "forecast_days": 30,
+            "weight": 4500000,
+            "components": {
+              "outbound": 90,
+              "wait": 0,
+              "returning": 0,
+              "safety": 9
+            },
+            "total": 99,
+            "shortfall": 13,
+            "travel_only": 90
+          },
+          {
+            "receiver": "longxi",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1"
+            ],
+            "forecast_days": 32,
+            "weight": 4800000,
+            "components": {
+              "outbound": 96,
+              "wait": 0,
+              "returning": 0,
+              "safety": 10
+            },
+            "total": 106,
+            "shortfall": 20,
+            "travel_only": 96
+          },
+          {
+            "receiver": "tianshui",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "tianshui"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@1-2"
+            ],
+            "forecast_days": 36,
+            "weight": 5400000,
+            "components": {
+              "outbound": 108,
+              "wait": 0,
+              "returning": 0,
+              "safety": 11
+            },
+            "total": 119,
+            "shortfall": 33,
+            "travel_only": 108
+          },
+          {
+            "receiver": "jincheng",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land"
+            ],
+            "forecast_days": 43,
+            "weight": 6450000,
+            "components": {
+              "outbound": 129,
+              "wait": 0,
+              "returning": 0,
+              "safety": 13
+            },
+            "total": 142,
+            "shortfall": 56,
+            "travel_only": 129
+          },
+          {
+            "receiver": "guangwei",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "tianshui",
+              "guangwei"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@1-2",
+              "tianshui:guangwei:land"
+            ],
+            "forecast_days": 44,
+            "weight": 6600000,
+            "components": {
+              "outbound": 132,
+              "wait": 0,
+              "returning": 0,
+              "safety": 14
+            },
+            "total": 146,
+            "shortfall": 60,
+            "travel_only": 132
+          },
+          {
+            "receiver": "shuofang",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river"
+            ],
+            "forecast_days": 58,
+            "weight": 8050000,
+            "components": {
+              "outbound": 161,
+              "wait": 0,
+              "returning": 0,
+              "safety": 17
+            },
+            "total": 178,
+            "shortfall": 92,
+            "travel_only": 161
+          },
+          {
+            "receiver": "wuyuan",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land"
+            ],
+            "forecast_days": 68,
+            "weight": 9300000,
+            "components": {
+              "outbound": 186,
+              "wait": 0,
+              "returning": 0,
+              "safety": 19
+            },
+            "total": 205,
+            "shortfall": 119,
+            "travel_only": 186
+          },
+          {
+            "receiver": "xiping",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "xiping"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "xiping:jincheng:land"
+            ],
+            "forecast_days": 71,
+            "weight": 10650000,
+            "components": {
+              "outbound": 213,
+              "wait": 0,
+              "returning": 0,
+              "safety": 22
+            },
+            "total": 235,
+            "shortfall": 149,
+            "travel_only": 213
+          },
+          {
+            "receiver": "wuwei",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "wuwei"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:wuwei:land"
+            ],
+            "forecast_days": 72,
+            "weight": 10800000,
+            "components": {
+              "outbound": 216,
+              "wait": 0,
+              "returning": 0,
+              "safety": 22
+            },
+            "total": 238,
+            "shortfall": 152,
+            "travel_only": 216
+          },
+          {
+            "receiver": "yunzhong",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land"
+            ],
+            "forecast_days": 74,
+            "weight": 10050000,
+            "components": {
+              "outbound": 201,
+              "wait": 0,
+              "returning": 0,
+              "safety": 21
+            },
+            "total": 222,
+            "shortfall": 136,
+            "travel_only": 201
+          },
+          {
+            "receiver": "xijun",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "wuwei",
+              "xijun"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:wuwei:land",
+              "wuwei:xijun:land"
+            ],
+            "forecast_days": 80,
+            "weight": 11800000,
+            "components": {
+              "outbound": 236,
+              "wait": 0,
+              "returning": 0,
+              "safety": 24
+            },
+            "total": 260,
+            "shortfall": 174,
+            "travel_only": 236
+          },
+          {
+            "receiver": "xihe",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land"
+            ],
+            "forecast_days": 82,
+            "weight": 11950000,
+            "components": {
+              "outbound": 239,
+              "wait": 0,
+              "returning": 0,
+              "safety": 24
+            },
+            "total": 263,
+            "shortfall": 177,
+            "travel_only": 239
+          },
+          {
+            "receiver": "zhangye",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "wuwei",
+              "zhangye"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:wuwei:land",
+              "wuwei:zhangye:land"
+            ],
+            "forecast_days": 82,
+            "weight": 12050000,
+            "components": {
+              "outbound": 241,
+              "wait": 0,
+              "returning": 0,
+              "safety": 25
+            },
+            "total": 266,
+            "shortfall": 180,
+            "travel_only": 241
+          },
+          {
+            "receiver": "shangdang",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2"
+            ],
+            "forecast_days": 90,
+            "weight": 12950000,
+            "components": {
+              "outbound": 259,
+              "wait": 0,
+              "returning": 0,
+              "safety": 26
+            },
+            "total": 285,
+            "shortfall": 199,
+            "travel_only": 259
+          },
+          {
+            "receiver": "taiyuan",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "taiyuan"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "taiyuan:xihe:land"
+            ],
+            "forecast_days": 95,
+            "weight": 13900000,
+            "components": {
+              "outbound": 278,
+              "wait": 0,
+              "returning": 0,
+              "safety": 28
+            },
+            "total": 306,
+            "shortfall": 220,
+            "travel_only": 278
+          },
+          {
+            "receiver": "jiuquan",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "wuwei",
+              "zhangye",
+              "jiuquan"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:wuwei:land",
+              "wuwei:zhangye:land",
+              "zhangye:jiuquan:land"
+            ],
+            "forecast_days": 95,
+            "weight": 14000000,
+            "components": {
+              "outbound": 280,
+              "wait": 0,
+              "returning": 0,
+              "safety": 28
+            },
+            "total": 308,
+            "shortfall": 222,
+            "travel_only": 280
+          },
+          {
+            "receiver": "yanmen",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land"
+            ],
+            "forecast_days": 96,
+            "weight": 13350000,
+            "components": {
+              "outbound": 267,
+              "wait": 0,
+              "returning": 0,
+              "safety": 27
+            },
+            "total": 294,
+            "shortfall": 208,
+            "travel_only": 267
+          },
+          {
+            "receiver": "xihai",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "wuwei",
+              "zhangye",
+              "xihai"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:wuwei:land",
+              "wuwei:zhangye:land",
+              "zhangye:xihai:land"
+            ],
+            "forecast_days": 96,
+            "weight": 13800000,
+            "components": {
+              "outbound": 276,
+              "wait": 0,
+              "returning": 0,
+              "safety": 28
+            },
+            "total": 304,
+            "shortfall": 218,
+            "travel_only": 276
+          },
+          {
+            "receiver": "xinxing",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "taiyuan",
+              "xinxing"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "taiyuan:xihe:land",
+              "xinxing:taiyuan:land"
+            ],
+            "forecast_days": 99,
+            "weight": 14400000,
+            "components": {
+              "outbound": 288,
+              "wait": 0,
+              "returning": 0,
+              "safety": 29
+            },
+            "total": 317,
+            "shortfall": 231,
+            "travel_only": 288
+          },
+          {
+            "receiver": "wei",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang",
+              "wei"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2",
+              "shangdang:wei:land"
+            ],
+            "forecast_days": 102,
+            "weight": 14750000,
+            "components": {
+              "outbound": 295,
+              "wait": 0,
+              "returning": 0,
+              "safety": 30
+            },
+            "total": 325,
+            "shortfall": 239,
+            "travel_only": 295
+          },
+          {
+            "receiver": "guangping",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang",
+              "wei",
+              "guangping"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2",
+              "shangdang:wei:land",
+              "wei:guangping:land"
+            ],
+            "forecast_days": 105,
+            "weight": 15125000,
+            "components": {
+              "outbound": 303,
+              "wait": 0,
+              "returning": 0,
+              "safety": 31
+            },
+            "total": 334,
+            "shortfall": 248,
+            "travel_only": 303
+          },
+          {
+            "receiver": "dongjun",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang",
+              "wei",
+              "dongjun"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2",
+              "shangdang:wei:land",
+              "dongjun:wei:land"
+            ],
+            "forecast_days": 106,
+            "weight": 15250000,
+            "components": {
+              "outbound": 305,
+              "wait": 0,
+              "returning": 0,
+              "safety": 31
+            },
+            "total": 336,
+            "shortfall": 250,
+            "travel_only": 305
+          },
+          {
+            "receiver": "leping",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang",
+              "leping"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2",
+              "shangdang:leping:land"
+            ],
+            "forecast_days": 110,
+            "weight": 15950000,
+            "components": {
+              "outbound": 319,
+              "wait": 0,
+              "returning": 0,
+              "safety": 32
+            },
+            "total": 351,
+            "shortfall": 265,
+            "travel_only": 319
+          },
+          {
+            "receiver": "dai",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land"
+            ],
+            "forecast_days": 114,
+            "weight": 16050000,
+            "components": {
+              "outbound": 321,
+              "wait": 0,
+              "returning": 0,
+              "safety": 33
+            },
+            "total": 354,
+            "shortfall": 268,
+            "travel_only": 321
+          },
+          {
+            "receiver": "zhongshan",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang",
+              "wei",
+              "changshan",
+              "zhongshan"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2",
+              "shangdang:wei:land",
+              "changshan:wei:land",
+              "changshan:zhongshan:land"
+            ],
+            "forecast_days": 115,
+            "weight": 16375000,
+            "components": {
+              "outbound": 328,
+              "wait": 0,
+              "returning": 0,
+              "safety": 33
+            },
+            "total": 361,
+            "shortfall": 275,
+            "travel_only": 328
+          },
+          {
+            "receiver": "dunhuang",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "wuwei",
+              "zhangye",
+              "jiuquan",
+              "dunhuang"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:wuwei:land",
+              "wuwei:zhangye:land",
+              "zhangye:jiuquan:land",
+              "jiuquan:dunhuang:land"
+            ],
+            "forecast_days": 117,
+            "weight": 17300000,
+            "components": {
+              "outbound": 346,
+              "wait": 0,
+              "returning": 0,
+              "safety": 35
+            },
+            "total": 381,
+            "shortfall": 295,
+            "travel_only": 346
+          },
+          {
+            "receiver": "shanggu",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1"
+            ],
+            "forecast_days": 120,
+            "weight": 16800000,
+            "components": {
+              "outbound": 336,
+              "wait": 0,
+              "returning": 0,
+              "safety": 34
+            },
+            "total": 370,
+            "shortfall": 284,
+            "travel_only": 336
+          },
+          {
+            "receiver": "fanyang",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang",
+              "wei",
+              "changshan",
+              "zhongshan",
+              "fanyang"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2",
+              "shangdang:wei:land",
+              "changshan:wei:land",
+              "changshan:zhongshan:land",
+              "fanyang:zhongshan:land"
+            ],
+            "forecast_days": 121,
+            "weight": 17125000,
+            "components": {
+              "outbound": 343,
+              "wait": 0,
+              "returning": 0,
+              "safety": 35
+            },
+            "total": 378,
+            "shortfall": 292,
+            "travel_only": 343
+          },
+          {
+            "receiver": "zhangwu",
+            "path": [
+              "hanzhong",
+              "fufeng",
+              "xinping",
+              "anding",
+              "xihe",
+              "shangdang",
+              "wei",
+              "zhao",
+              "julu",
+              "anping",
+              "bohai",
+              "zhangwu"
+            ],
+            "route_ids": [
+              "fufeng:hanzhong:land",
+              "fufeng:xinping:land",
+              "anding:xinping:land",
+              "anding:xihe:land",
+              "hedong:xihe:land@1-2",
+              "shangdang:wei:land",
+              "anping:wei:land@2-3",
+              "anping:wei:land@1-2",
+              "anping:wei:land@0-1",
+              "anping:bohai:land",
+              "bohai:zhangwu:land"
+            ],
+            "forecast_days": 122,
+            "weight": 17250000,
+            "components": {
+              "outbound": 345,
+              "wait": 0,
+              "returning": 0,
+              "safety": 35
+            },
+            "total": 380,
+            "shortfall": 294,
+            "travel_only": 345
+          },
+          {
+            "receiver": "yan",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2"
+            ],
+            "forecast_days": 124,
+            "weight": 17300000,
+            "components": {
+              "outbound": 346,
+              "wait": 0,
+              "returning": 0,
+              "safety": 35
+            },
+            "total": 381,
+            "shortfall": 295,
+            "travel_only": 346
+          },
+          {
+            "receiver": "yuyang",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2"
+            ],
+            "forecast_days": 128,
+            "weight": 17800000,
+            "components": {
+              "outbound": 356,
+              "wait": 0,
+              "returning": 0,
+              "safety": 36
+            },
+            "total": 392,
+            "shortfall": 306,
+            "travel_only": 356
+          },
+          {
+            "receiver": "liaoxi",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang",
+              "liaoxi"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2",
+              "liaoxi:yuyang:land"
+            ],
+            "forecast_days": 137,
+            "weight": 18925000,
+            "components": {
+              "outbound": 379,
+              "wait": 0,
+              "returning": 0,
+              "safety": 38
+            },
+            "total": 417,
+            "shortfall": 331,
+            "travel_only": 379
+          },
+          {
+            "receiver": "youbeiping",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang",
+              "liaoxi",
+              "youbeiping"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2",
+              "liaoxi:yuyang:land",
+              "youbeiping:liaoxi:land"
+            ],
+            "forecast_days": 141,
+            "weight": 19425000,
+            "components": {
+              "outbound": 389,
+              "wait": 0,
+              "returning": 0,
+              "safety": 39
+            },
+            "total": 428,
+            "shortfall": 342,
+            "travel_only": 389
+          },
+          {
+            "receiver": "liaodong",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang",
+              "liaoxi",
+              "liaodong"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2",
+              "liaoxi:yuyang:land",
+              "liaodong:liaoxi:land@0-2"
+            ],
+            "forecast_days": 154,
+            "weight": 21050000,
+            "components": {
+              "outbound": 421,
+              "wait": 0,
+              "returning": 0,
+              "safety": 43
+            },
+            "total": 464,
+            "shortfall": 378,
+            "travel_only": 421
+          },
+          {
+            "receiver": "liucheng",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang",
+              "liaoxi",
+              "liucheng"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2",
+              "liaoxi:yuyang:land",
+              "liaoxi:liucheng:land"
+            ],
+            "forecast_days": 159,
+            "weight": 22225000,
+            "components": {
+              "outbound": 445,
+              "wait": 0,
+              "returning": 0,
+              "safety": 45
+            },
+            "total": 490,
+            "shortfall": 404,
+            "travel_only": 445
+          },
+          {
+            "receiver": "donglai",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang",
+              "liaoxi",
+              "liaodong",
+              "donglai"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2",
+              "liaoxi:yuyang:land",
+              "liaodong:liaoxi:land@0-2",
+              "liaodong:donglai:sea"
+            ],
+            "forecast_days": 169,
+            "weight": 22805000,
+            "components": {
+              "outbound": 456,
+              "wait": 0,
+              "returning": 0,
+              "safety": 46
+            },
+            "total": 502,
+            "shortfall": 416,
+            "travel_only": 456
+          },
+          {
+            "receiver": "lelang",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang",
+              "liaoxi",
+              "liaodong",
+              "lelang"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2",
+              "liaoxi:yuyang:land",
+              "liaodong:liaoxi:land@0-2",
+              "lelang:liaodong:land"
+            ],
+            "forecast_days": 169,
+            "weight": 22925000,
+            "components": {
+              "outbound": 459,
+              "wait": 0,
+              "returning": 0,
+              "safety": 46
+            },
+            "total": 505,
+            "shortfall": 419,
+            "travel_only": 459
+          },
+          {
+            "receiver": "daifang",
+            "path": [
+              "hanzhong",
+              "wudu",
+              "nanan",
+              "longxi",
+              "jincheng",
+              "shuofang",
+              "wuyuan",
+              "yunzhong",
+              "yanmen",
+              "dai",
+              "shanggu",
+              "yan",
+              "yuyang",
+              "liaoxi",
+              "liaodong",
+              "lelang",
+              "daifang"
+            ],
+            "route_ids": [
+              "hanzhong:wudu:land",
+              "longxi:wudu:land@1-2",
+              "longxi:tianshui:land@0-1",
+              "jincheng:longxi:land",
+              "jincheng:shuofang:river",
+              "shuofang:wuyuan:land",
+              "wuyuan:yunzhong:land",
+              "yunzhong:yanmen:land",
+              "yanmen:dai:land",
+              "dai:fanyang:land@0-1",
+              "dai:yan:land@1-2",
+              "shanggu:yuyang:land@1-2",
+              "liaoxi:yuyang:land",
+              "liaodong:liaoxi:land@0-2",
+              "lelang:liaodong:land",
+              "daifang:lelang:land"
+            ],
+            "forecast_days": 172,
+            "weight": 23300000,
+            "components": {
+              "outbound": 466,
+              "wait": 0,
+              "returning": 0,
+              "safety": 47
+            },
+            "total": 513,
+            "shortfall": 427,
+            "travel_only": 466
+          }
+        ],
+        "staged_target": null
+      },
+      "selected": "wudu",
+      "committed": true,
+      "prepaid": 50,
+      "after": {
+        "clock": 1160,
+        "turn": 117,
+        "calendar": [
+          230,
+          4,
+          21
+        ],
+        "home_owner": "wu",
+        "owner": "wei",
+        "id": 226,
+        "status": "returning",
+        "here": "hanzhong",
+        "previous": "hanzhong",
+        "next": "wudu",
+        "route": [
+          "hanzhong",
+          "wudu"
+        ],
+        "leg_days": [
+          15
+        ],
+        "progress": 0,
+        "work": 0,
+        "bag": 86,
+        "credit": 2252100,
+        "officers": [
+          558
+        ],
+        "cargo": {
+          "gold": 0,
+          "grain": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "delivered": {
+          "gold": 0,
+          "grain": 1629,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "disposition": "target_changed",
+        "journeys": 3
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "event": "reroute",
+      "turn": 117,
+      "year": 230,
+      "month": 4,
+      "day": 21,
+      "id": 226,
+      "city": "hanzhong",
+      "target": "wudu",
+      "reason": "target_changed",
+      "from_route": [
+        "hanzhong:wudu:land",
+        "fufeng:hanzhong:land",
+        "fufeng:jingzhao:river",
+        "jingzhao:beidi:land"
+      ],
+      "route": [
+        "hanzhong:wudu:land"
+      ],
+      "days": 15,
+      "total": 86,
+      "capacity": 40000
+    },
+    {
+      "event": "terminal",
+      "turn": 119,
+      "year": 230,
+      "month": 5,
+      "day": 11,
+      "id": 226,
+      "outcome": "received_elsewhere",
+      "owner": "wei",
+      "source": "beidi",
+      "target": "wudu",
+      "city": "wudu",
+      "end_tick": 1180,
+      "reusable_turn": 122,
+      "original_officers": [
+        558
+      ],
+      "received_officers": [
+        558
+      ],
+      "delivered": {
+        "gold": 0,
+        "grain": 1629,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "cargo_receipt": {
+        "cargo_dispatched": 3326,
+        "cargo_received": 227,
+        "cargo_rations": 229,
+        "cargo_route_loss": 1695,
+        "cargo_weather_loss": 0,
+        "cargo_delivered": 1629,
+        "cargo_returned": 0,
+        "cargo_abandoned": 0,
+        "cargo_remaining": 0,
+        "cargo_loss_remainder": 1715678,
+        "escort_base_grain": 182,
+        "escort_extra_grain": 104
+      },
+      "waiting_days": 17,
+      "ration_spent": 286,
+      "hunger_losses": 0,
+      "rations": {
+        "loaded": 325,
+        "received": 229,
+        "consumed": 286,
+        "to_cargo": 227,
+        "remaining": 41
+      },
+      "troops_received": 0
+    }
+  ],
+  "reception": [
+    {
+      "before": {
+        "clock": 1180,
+        "turn": 119,
+        "calendar": [
+          230,
+          5,
+          11
+        ],
+        "home_owner": "wu",
+        "owner": "wei",
+        "id": 226,
+        "status": "returning",
+        "here": "wudu",
+        "previous": "wudu",
+        "next": null,
+        "route": [
+          "hanzhong",
+          "wudu"
+        ],
+        "leg_days": [
+          15
+        ],
+        "progress": 15,
+        "work": 9660000,
+        "bag": 41,
+        "credit": 2252100,
+        "officers": [
+          558
+        ],
+        "cargo": {
+          "gold": 0,
+          "grain": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "delivered": {
+          "gold": 0,
+          "grain": 1629,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "disposition": "target_changed",
+        "journeys": 3
+      },
+      "received": true,
+      "city": "wudu",
+      "receiver_owner": "wei",
+      "physical_tick": 1175,
+      "stock_before": 2618,
+      "stock_after": 2659,
+      "slots_before": 1,
+      "slots_after": 0,
+      "roster": [
+        558
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "step": 115,
+      "world": "7288755c9980cb96d44e9d7b438ffa0f65f03504dffce68990d4a6e2882798f9",
+      "checksum": "960a07ea5c753fefc22eb6528cd2c8db45f08bb10498a58a2919c5d3d43888f3",
+      "rng": {
+        "state": 2951486112,
+        "draws": 6681
+      },
+      "convoy": {
+        "owner": "wei",
+        "source": "beidi",
+        "original_target": "wudu",
+        "officers": [
+          558
+        ],
+        "cargo": {
+          "gold": 0,
+          "grain": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "bag": 111,
+        "delivered": {
+          "gold": 0,
+          "grain": 1629,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "delivery_done": true,
+        "order": {
+          "id": 215,
+          "owner": "wei",
+          "source": "beidi",
+          "target": "wudu",
+          "status": "delivered",
+          "priority": "proactive",
+          "reserved_turn": 109,
+          "dispatch_turn": 109,
+          "load": 3326,
+          "rations": 325,
+          "expected_grain": 1445,
+          "expected_turn": 115,
+          "deadline": 116,
+          "escort": 558,
+          "mode": "land",
+          "path": [
+            "beidi",
+            "jingzhao",
+            "fufeng",
+            "hanzhong",
+            "wudu"
+          ],
+          "convoy_id": 226,
+          "delivered_grain": 1629,
+          "delivered_turn": 115,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 9
+        },
+        "source_owner": "wu"
+      }
+    },
+    {
+      "step": 116,
+      "world": "4620f182b4c9a50069310f1c3a78088fcb822821e8d0cd46496b9e09fcf4f5cf",
+      "checksum": "d91ca7df1b1314c9794100109b1e1595fbc665534a6de96beef2c2655d20930a",
+      "rng": {
+        "state": 1158924486,
+        "draws": 6845
+      },
+      "convoy": {
+        "owner": "wei",
+        "source": "beidi",
+        "original_target": "wudu",
+        "officers": [
+          558
+        ],
+        "cargo": {
+          "gold": 0,
+          "grain": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "bag": 86,
+        "delivered": {
+          "gold": 0,
+          "grain": 1629,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "delivery_done": true,
+        "order": {
+          "id": 215,
+          "owner": "wei",
+          "source": "beidi",
+          "target": "wudu",
+          "status": "delivered",
+          "priority": "proactive",
+          "reserved_turn": 109,
+          "dispatch_turn": 109,
+          "load": 3326,
+          "rations": 325,
+          "expected_grain": 1445,
+          "expected_turn": 115,
+          "deadline": 116,
+          "escort": 558,
+          "mode": "land",
+          "path": [
+            "beidi",
+            "jingzhao",
+            "fufeng",
+            "hanzhong",
+            "wudu"
+          ],
+          "convoy_id": 226,
+          "delivered_grain": 1629,
+          "delivered_turn": 115,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 9
+        },
+        "source_owner": "wu"
+      }
+    },
+    {
+      "step": 117,
+      "world": "dacf9f5a075c49135739f301d47284e0ce2411fd94d177ef0513396d04bd8697",
+      "checksum": "d48718d533db9843c3b7c68a96a7127cdf930eb7a1e768394381ca36b941dd58",
+      "rng": {
+        "state": 2852520332,
+        "draws": 7070
+      },
+      "convoy": {
+        "owner": "wei",
+        "source": "beidi",
+        "original_target": "wudu",
+        "officers": [
+          558
+        ],
+        "cargo": {
+          "gold": 0,
+          "grain": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "bag": 56,
+        "delivered": {
+          "gold": 0,
+          "grain": 1629,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "delivery_done": true,
+        "order": {
+          "id": 215,
+          "owner": "wei",
+          "source": "beidi",
+          "target": "wudu",
+          "status": "delivered",
+          "priority": "proactive",
+          "reserved_turn": 109,
+          "dispatch_turn": 109,
+          "load": 3326,
+          "rations": 325,
+          "expected_grain": 1445,
+          "expected_turn": 115,
+          "deadline": 116,
+          "escort": 558,
+          "mode": "land",
+          "path": [
+            "beidi",
+            "jingzhao",
+            "fufeng",
+            "hanzhong",
+            "wudu"
+          ],
+          "convoy_id": 226,
+          "delivered_grain": 1629,
+          "delivered_turn": 115,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 9
+        },
+        "source_owner": "wu"
+      }
+    },
+    {
+      "step": 118,
+      "world": "60e7689a36ad9422edde9b300723a72b94576ec8d16da45076089909902e5f57",
+      "checksum": "1bc9b3d85e06489fa05439e6ad3ac130011e7b3839120619a5ddae9637780e2b",
+      "rng": {
+        "state": 2281717407,
+        "draws": 7106
+      },
+      "convoy": null
+    },
+    {
+      "step": 119,
+      "world": "033d2aba641330f94b5ec3a6549d92512447279ee0521e687fd58355188168d8",
+      "checksum": "e99c39de7e92bfae7dc55716bbcb88d02b63a884e1f72a926e2ee890736eaa2f",
+      "rng": {
+        "state": 3620773026,
+        "draws": 7138
+      },
+      "convoy": null
+    }
+  ]
+}

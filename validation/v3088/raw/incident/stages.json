@@ -1,0 +1,827 @@
+[
+  {
+    "phase": "dispatch",
+    "at": {
+      "clock": 1250,
+      "turn": 126,
+      "calendar": [
+        230,
+        7,
+        21
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "outbound",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": "liaodong",
+      "route": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "leg_days": [
+        12,
+        10
+      ],
+      "progress": 0,
+      "work": 0,
+      "bag": 241,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "grain": 5617,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "outbound",
+      "journeys": 1
+    },
+    "before": {
+      "grain": 31304,
+      "books": 32,
+      "roster": [
+        1038,
+        1045,
+        1040,
+        11,
+        1044,
+        1039,
+        1042,
+        1043,
+        1041,
+        1062
+      ]
+    },
+    "after": {
+      "donglai": {
+        "owner": "wei",
+        "grain": 25446,
+        "drawable": 20446,
+        "roster_count": 10,
+        "escort_in_city": [
+          11
+        ],
+        "can_receive": true
+      },
+      "liaodong": {
+        "owner": "wei",
+        "grain": 4037,
+        "drawable": 0,
+        "roster_count": 3,
+        "escort_in_city": [],
+        "can_receive": true
+      },
+      "xuantu": {
+        "owner": "wei",
+        "grain": 3808,
+        "drawable": 0,
+        "roster_count": 2,
+        "escort_in_city": [],
+        "can_receive": true
+      },
+      "beihai": {
+        "owner": "wei",
+        "grain": 13197,
+        "drawable": 8197,
+        "roster_count": 0,
+        "escort_in_city": [],
+        "can_receive": true
+      }
+    },
+    "books_after": 31,
+    "quote": {
+      "out": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "back": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "out_base_days": 22,
+      "back_base_days": 66,
+      "out_forecast": {
+        "base_days": 22,
+        "expected_arrival_days": 23,
+        "visible_weather_extra_days": 0,
+        "seasonal_extra_days": 1,
+        "predicted_ice_wait_days": 0,
+        "currently_blocked": null,
+        "seasonal_freeze_risk": 0,
+        "base_ration_weight": 2925000,
+        "total_ration_weight": 3025010,
+        "visible_weather_extra_weight": 0,
+        "seasonal_extra_weight": 100010,
+        "waiting_ration_weight": 0,
+        "cargo_loss_weight": 1410020,
+        "extra_days": 1,
+        "extra_weight": 100010,
+        "reaches": [],
+        "bounded": false
+      },
+      "back_forecast": {
+        "base_days": 66,
+        "expected_arrival_days": 67,
+        "visible_weather_extra_days": 0,
+        "seasonal_extra_days": 1,
+        "predicted_ice_wait_days": 0,
+        "currently_blocked": null,
+        "seasonal_freeze_risk": 0,
+        "base_ration_weight": 7765000,
+        "total_ration_weight": 7865010,
+        "visible_weather_extra_weight": 0,
+        "seasonal_extra_weight": 100010,
+        "waiting_ration_weight": 0,
+        "cargo_loss_weight": 2290020,
+        "extra_days": 1,
+        "extra_weight": 100010,
+        "reaches": [],
+        "bounded": false
+      },
+      "out_meal": 61,
+      "back_meal": 158,
+      "total_with_safety": 241,
+      "live_round_trip": 241
+    }
+  },
+  {
+    "phase": "unload",
+    "before": {
+      "clock": 1280,
+      "turn": 129,
+      "calendar": [
+        230,
+        8,
+        21
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "outbound",
+      "here": "xuantu",
+      "previous": "xuantu",
+      "next": null,
+      "route": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "leg_days": [
+        12,
+        10
+      ],
+      "progress": 22,
+      "work": 14168000,
+      "bag": 182,
+      "credit": 2500000,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "grain": 536,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "outbound",
+      "journeys": 1
+    },
+    "after": {
+      "clock": 1280,
+      "turn": 129,
+      "calendar": [
+        230,
+        8,
+        21
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "outbound",
+      "here": "xuantu",
+      "previous": "xuantu",
+      "next": null,
+      "route": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "leg_days": [
+        12,
+        10
+      ],
+      "progress": 22,
+      "work": 14168000,
+      "bag": 182,
+      "credit": 2500000,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "outbound",
+      "journeys": 1
+    },
+    "city_before": 2058,
+    "city_after": 2594,
+    "ledger": [
+      {
+        "kind": "route_loss",
+        "day": 1251,
+        "before": {
+          "grain": 5617,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5589,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1251
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1252,
+        "before": {
+          "grain": 5589,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5589,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1252
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1254,
+        "before": {
+          "grain": 5589,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5578,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1254
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1255,
+        "before": {
+          "grain": 5578,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5567,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1255
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1256,
+        "before": {
+          "grain": 5567,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5556,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1256
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1257,
+        "before": {
+          "grain": 5556,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5528,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1257
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1258,
+        "before": {
+          "grain": 5528,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5501,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1258
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1259,
+        "before": {
+          "grain": 5501,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5473,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1259
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1260,
+        "before": {
+          "grain": 5473,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5446,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1260
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1261,
+        "before": {
+          "grain": 5446,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5418,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1261
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1262,
+        "before": {
+          "grain": 5418,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5391,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1262
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1263,
+        "before": {
+          "grain": 5391,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5337,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1263
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1264,
+        "before": {
+          "grain": 5337,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5284,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1264
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1265,
+        "before": {
+          "grain": 5284,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5231,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1265
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1266,
+        "before": {
+          "grain": 5231,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5179,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1266
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1267,
+        "before": {
+          "grain": 5179,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5127,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1267
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1268,
+        "before": {
+          "grain": 5127,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5076,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1268
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1269,
+        "before": {
+          "grain": 5076,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 5025,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1269
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1270,
+        "before": {
+          "grain": 5025,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 4975,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1270
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1271,
+        "before": {
+          "grain": 4975,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 4925,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1271
+        }
+      },
+      {
+        "kind": "route_loss",
+        "day": 1272,
+        "before": {
+          "grain": 4925,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 4876,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "tick": 1272
+        }
+      },
+      {
+        "kind": "weather",
+        "day": 1272,
+        "before": {
+          "grain": 4876,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "grain": 536,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "journey": 0,
+          "risk": 0
+        }
+      },
+      {
+        "kind": "delivered",
+        "day": 1280,
+        "before": {
+          "grain": 536,
+          "gold": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "after": {
+          "gold": 0,
+          "grain": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "reference": {
+          "city": "xuantu"
+        }
+      }
+    ]
+  },
+  {
+    "phase": "return_quote",
+    "before": {
+      "clock": 1280,
+      "turn": 129,
+      "calendar": [
+        230,
+        8,
+        21
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "outbound",
+      "here": "xuantu",
+      "previous": "xuantu",
+      "next": null,
+      "route": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "leg_days": [
+        12,
+        10
+      ],
+      "progress": 22,
+      "work": 14168000,
+      "bag": 182,
+      "credit": 2500000,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "outbound",
+      "journeys": 1
+    },
+    "after": {
+      "clock": 1280,
+      "turn": 129,
+      "calendar": [
+        230,
+        8,
+        21
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "returning",
+      "here": "xuantu",
+      "previous": "xuantu",
+      "next": "liaodong",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 0,
+      "work": 0,
+      "bag": 182,
+      "credit": 2500000,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "escort_return",
+      "journeys": 2
+    },
+    "path": [
+      "xuantu",
+      "liaodong",
+      "donglai"
+    ],
+    "base_days": 66,
+    "prepaid": 171,
+    "live_cost": {
+      "days": 66,
+      "blocked": null,
+      "meal": 155,
+      "safety": 16
+    },
+    "accepted": true
+  }
+]

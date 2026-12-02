@@ -1,0 +1,691 @@
+tick,turn,phase,source_owner,receiver,path,days,carried,all_in,shortfall,bare_shortfall,quotes,staged
+1346,135,physical_arrival,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1346,135,before_settlement_day,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1347,135,before_settlement_day,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1348,135,before_settlement_day,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1349,135,before_settlement_day,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1350,136,settled,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1350,136,scheduler_urgent,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1350,136,road_ai,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1350,136,scheduler_followup,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1350,136,scheduler_elective,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1350,136,before_wait_day,wu,liaodong,donglai > liaodong,56,27,139,112,99,57,null
+1351,136,before_wait_day,wu,liaodong,donglai > liaodong,56,25,139,114,101,57,null
+1352,136,before_wait_day,wu,liaodong,donglai > liaodong,56,23,139,116,103,57,null
+1353,136,before_wait_day,wu,liaodong,donglai > liaodong,56,21,139,118,105,57,null
+1354,136,before_wait_day,wu,liaodong,donglai > liaodong,56,19,140,121,108,57,null
+1355,136,before_wait_day,wu,liaodong,donglai > liaodong,56,17,140,123,110,57,null
+1356,136,before_wait_day,wu,liaodong,donglai > liaodong,56,15,139,124,111,57,null
+1357,136,before_wait_day,wu,liaodong,donglai > liaodong,62,13,206,193,174,57,null
+1358,136,before_wait_day,wu,liaodong,donglai > liaodong,62,11,206,195,176,57,null
+1359,136,before_wait_day,wu,liaodong,donglai > liaodong,62,9,206,197,178,57,null
+1360,137,city_captured,wu,beihai,donglai > beihai,8,7,22,15,13,60,null
+1360,137,settled,wu,beihai,donglai > beihai,8,7,22,15,13,60,null
+1360,137,scheduler_urgent,wu,beihai,donglai > beihai,8,7,22,15,13,60,null
+1360,137,road_ai,wu,beihai,donglai > beihai,8,7,22,15,13,60,null
+1360,137,scheduler_followup,wu,beihai,donglai > beihai,8,7,22,15,13,60,null
+1360,137,scheduler_elective,wu,beihai,donglai > beihai,8,7,22,15,13,60,null
+1360,137,before_wait_day,wu,beihai,donglai > beihai,8,7,22,15,13,60,null
+1361,137,before_wait_day,wu,beihai,donglai > beihai,8,5,22,17,15,60,null
+1362,137,before_wait_day,wu,beihai,donglai > beihai,8,3,22,19,17,60,null
+1363,137,before_wait_day,wu,beihai,donglai > beihai,8,1,22,21,19,60,null
+1364,137,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1365,137,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1366,137,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1367,137,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1368,137,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1369,137,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1370,138,settled,wu,beihai,donglai > beihai,8,0,22,22,20,62,null
+1370,138,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,62,null
+1370,138,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,62,null
+1370,138,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,62,null
+1370,138,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,62,null
+1370,138,before_wait_day,wu,beihai,donglai > beihai,10,0,30,30,27,62,null
+1371,138,before_wait_day,wu,beihai,donglai > beihai,10,0,30,30,27,62,null
+1372,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,62,null
+1373,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,62,null
+1374,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1375,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1376,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1377,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1378,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1379,138,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1380,139,city_captured,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1380,139,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1380,139,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1380,139,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1380,139,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1380,139,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1380,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1381,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1382,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1383,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1384,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1385,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1386,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1387,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1388,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1389,139,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1390,140,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1390,140,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1390,140,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1390,140,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1390,140,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1390,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1391,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1392,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1393,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1394,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,151,151,137,57,null
+1395,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1396,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1397,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1398,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1399,140,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1400,141,settled,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1400,141,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1400,141,road_ai,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1400,141,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1400,141,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1400,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1401,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,154,154,140,59,null
+1402,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,154,154,140,59,null
+1403,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1404,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1405,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1406,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1407,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1408,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1409,141,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1410,142,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1410,142,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1410,142,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1410,142,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1410,142,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1410,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1411,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1412,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1413,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1414,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1415,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,54,null
+1416,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,54,null
+1417,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,150,150,136,54,null
+1418,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,150,150,136,54,null
+1419,142,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,54,null
+1420,143,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1420,143,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1420,143,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1420,143,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1420,143,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1420,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1421,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1422,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,150,150,136,56,null
+1423,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1424,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1425,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1426,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1427,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1428,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1429,143,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1430,144,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1430,144,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1430,144,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1430,144,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1430,144,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1430,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,56,null
+1431,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,60,null
+1432,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,60,null
+1433,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1434,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1435,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1436,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,158,158,143,59,null
+1437,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,158,158,143,59,null
+1438,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1439,144,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,56,null
+1440,145,city_captured,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1440,145,settled,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1440,145,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1440,145,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1440,145,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1440,145,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1440,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1441,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1442,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1443,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1444,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1445,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1446,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1447,145,before_wait_day,wu,beihai,donglai > beihai,10,0,30,30,27,61,null
+1448,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1449,145,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1450,146,settled,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1450,146,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1450,146,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1450,146,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1450,146,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1450,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1451,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,60,null
+1452,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1453,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1454,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1455,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1456,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1457,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1458,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1459,146,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1460,147,settled,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1460,147,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1460,147,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1460,147,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1460,147,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1460,147,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1461,147,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1462,147,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1463,147,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,63,null
+1464,147,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,63,null
+1465,147,before_wait_day,wu,beihai,donglai > beihai,10,0,29,29,26,61,null
+1466,147,before_wait_day,wu,beihai,donglai > beihai,10,0,29,29,26,61,null
+1467,147,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1468,147,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1469,147,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,61,null
+1470,148,city_captured,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1470,148,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1470,148,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1470,148,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1470,148,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1470,148,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1470,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1471,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,151,151,137,58,null
+1472,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,152,152,138,57,null
+1473,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,172,172,156,57,null
+1474,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,57,null
+1475,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,57,null
+1476,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1477,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1478,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1479,148,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1480,149,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1480,149,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1480,149,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1480,149,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1480,149,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1480,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1481,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,57,null
+1482,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,57,null
+1483,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,57,null
+1484,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,57,null
+1485,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1486,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1487,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1488,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1489,149,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,57,null
+1490,150,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1490,150,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1490,150,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1490,150,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1490,150,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1490,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,58,null
+1491,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,58,null
+1492,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,169,169,153,58,null
+1493,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1494,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1495,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1496,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1497,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1498,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1499,150,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,58,null
+1500,151,settled,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1500,151,scheduler_urgent,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1500,151,road_ai,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1500,151,scheduler_followup,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1500,151,scheduler_elective,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1500,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1501,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1502,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1503,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1504,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1505,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1506,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1507,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1508,151,before_wait_day,wu,liaodong,donglai > liaodong,18,0,50,50,45,59,null
+1509,151,before_wait_day,wu,liaodong,donglai > liaodong,16,0,43,43,39,59,null
+1510,152,settled,wu,liaodong,donglai > liaodong,16,0,43,43,39,59,null
+1510,152,scheduler_urgent,wu,liaodong,donglai > liaodong,16,0,43,43,39,59,null
+1510,152,road_ai,wu,liaodong,donglai > liaodong,16,0,43,43,39,59,null
+1510,152,scheduler_followup,wu,liaodong,donglai > liaodong,16,0,43,43,39,59,null
+1510,152,scheduler_elective,wu,liaodong,donglai > liaodong,16,0,43,43,39,59,null
+1510,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1511,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1512,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1513,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1514,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1515,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1516,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1517,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1518,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1519,152,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1520,153,settled,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1520,153,scheduler_urgent,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1520,153,road_ai,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1520,153,scheduler_followup,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1520,153,scheduler_elective,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1520,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1521,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1522,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1523,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1524,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1525,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1526,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1527,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1528,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1529,153,before_wait_day,wu,liaodong,donglai > liaodong,15,0,40,40,36,59,null
+1530,154,settled,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1530,154,scheduler_urgent,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1530,154,road_ai,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1530,154,scheduler_followup,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1530,154,scheduler_elective,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1530,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1531,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1532,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1533,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1534,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1535,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1536,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1537,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1538,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1539,154,before_wait_day,wu,liaodong,donglai > liaodong,12,0,32,32,29,58,null
+1540,155,city_captured,wu,null,null,null,0,null,null,null,0,null
+1540,155,settled,wu,null,null,null,0,null,null,null,0,null
+1540,155,scheduler_urgent,wu,null,null,null,0,null,null,null,0,null
+1540,155,road_ai,wu,null,null,null,0,null,null,null,0,null
+1540,155,scheduler_followup,wu,null,null,null,0,null,null,null,0,null
+1540,155,scheduler_elective,wu,null,null,null,0,null,null,null,0,null
+1540,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1541,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1542,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1543,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1544,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1545,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1546,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1547,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1548,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1549,155,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1550,156,settled,wu,null,null,null,0,null,null,null,0,null
+1550,156,scheduler_urgent,wu,null,null,null,0,null,null,null,0,null
+1550,156,road_ai,wu,null,null,null,0,null,null,null,0,null
+1550,156,scheduler_followup,wu,null,null,null,0,null,null,null,0,null
+1550,156,scheduler_elective,wu,null,null,null,0,null,null,null,0,null
+1550,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1551,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1552,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1553,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1554,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1555,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1556,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1557,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1558,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1559,156,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1560,157,city_captured,wu,null,null,null,0,null,null,null,0,null
+1560,157,settled,wu,null,null,null,0,null,null,null,0,null
+1560,157,scheduler_urgent,wu,null,null,null,0,null,null,null,0,null
+1560,157,road_ai,wu,null,null,null,0,null,null,null,0,null
+1560,157,scheduler_followup,wu,null,null,null,0,null,null,null,0,null
+1560,157,scheduler_elective,wu,null,null,null,0,null,null,null,0,null
+1560,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1561,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1562,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1563,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1564,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1565,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1566,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1567,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1568,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1569,157,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1570,158,settled,wu,null,null,null,0,null,null,null,0,null
+1570,158,scheduler_urgent,wu,null,null,null,0,null,null,null,0,null
+1570,158,road_ai,wu,null,null,null,0,null,null,null,0,null
+1570,158,scheduler_followup,wu,null,null,null,0,null,null,null,0,null
+1570,158,scheduler_elective,wu,null,null,null,0,null,null,null,0,null
+1570,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1571,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1572,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1573,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1574,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1575,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1576,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1577,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1578,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1579,158,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1580,159,settled,wu,null,null,null,0,null,null,null,0,null
+1580,159,scheduler_urgent,wu,null,null,null,0,null,null,null,0,null
+1580,159,road_ai,wu,null,null,null,0,null,null,null,0,null
+1580,159,scheduler_followup,wu,null,null,null,0,null,null,null,0,null
+1580,159,scheduler_elective,wu,null,null,null,0,null,null,null,0,null
+1580,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1581,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1582,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1583,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1584,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1585,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1586,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1587,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1588,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1589,159,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1590,160,settled,wu,null,null,null,0,null,null,null,0,null
+1590,160,scheduler_urgent,wu,null,null,null,0,null,null,null,0,null
+1590,160,road_ai,wu,null,null,null,0,null,null,null,0,null
+1590,160,scheduler_followup,wu,null,null,null,0,null,null,null,0,null
+1590,160,scheduler_elective,wu,null,null,null,0,null,null,null,0,null
+1590,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1591,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1592,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1593,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1594,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1595,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1596,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1597,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1598,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1599,160,before_wait_day,wu,null,null,null,0,null,null,null,0,null
+1600,161,city_captured,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1600,161,settled,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1600,161,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1600,161,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1600,161,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1600,161,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1600,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1601,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1602,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1603,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1604,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1605,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1606,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1607,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1608,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1609,161,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1610,162,settled,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1610,162,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1610,162,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1610,162,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1610,162,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1610,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1611,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1612,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1613,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1614,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1615,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1616,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1617,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1618,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1619,162,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1620,163,settled,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1620,163,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1620,163,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1620,163,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1620,163,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1620,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1621,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1622,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1623,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1624,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1625,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1626,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1627,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1628,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1629,163,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1630,164,city_captured,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1630,164,settled,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1630,164,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1630,164,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1630,164,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1630,164,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1630,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1631,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1632,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1633,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1634,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1635,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1636,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1637,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1638,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1639,164,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,74,null
+1640,165,settled,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1640,165,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1640,165,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1640,165,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1640,165,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1640,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1641,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1642,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1643,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1644,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1645,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1646,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1647,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1648,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1649,165,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1650,166,settled,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1650,166,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1650,166,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1650,166,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1650,166,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1650,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1651,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1652,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1653,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1654,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1655,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1656,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1657,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1658,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1659,166,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1660,167,settled,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1660,167,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1660,167,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1660,167,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1660,167,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1660,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1661,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1662,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1663,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1664,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1665,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1666,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1667,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1668,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1669,167,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,71,null
+1670,168,settled,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1670,168,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1670,168,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1670,168,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1670,168,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1670,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1671,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1672,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1673,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1674,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1675,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1676,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1677,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1678,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1679,168,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,72,null
+1680,169,settled,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1680,169,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1680,169,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1680,169,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1680,169,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1680,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1681,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1682,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1683,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1684,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1685,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1686,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1687,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1688,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1689,169,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1690,170,settled,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1690,170,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1690,170,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1690,170,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1690,170,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1690,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1691,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1692,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1693,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1694,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1695,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1696,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1697,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1698,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1699,170,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1700,171,settled,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1700,171,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1700,171,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1700,171,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1700,171,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1700,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1701,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1702,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1703,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1704,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1705,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1706,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1707,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1708,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1709,171,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1710,172,settled,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1710,172,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1710,172,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1710,172,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1710,172,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1710,172,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1711,172,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1712,172,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1713,172,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1714,172,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1715,172,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1716,172,before_wait_day,wu,beihai,donglai > beihai,10,0,30,30,27,68,null
+1717,172,before_wait_day,wu,beihai,donglai > beihai,10,0,30,30,27,69,null
+1718,172,before_wait_day,wu,beihai,donglai > beihai,10,0,30,30,27,69,null
+1719,172,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1720,173,settled,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1720,173,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1720,173,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1720,173,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1720,173,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1720,173,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1721,173,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1722,173,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1723,173,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1724,173,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1725,173,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1726,173,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,69,null
+1727,173,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1728,173,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1729,173,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1730,174,settled,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1730,174,scheduler_urgent,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1730,174,road_ai,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1730,174,scheduler_followup,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1730,174,scheduler_elective,wu,beihai,donglai > beihai,12,0,42,42,38,71,null
+1730,174,before_wait_day,wu,beihai,donglai > beihai,12,0,37,37,33,68,null
+1731,174,before_wait_day,wu,beihai,donglai > beihai,10,0,29,29,26,69,null
+1732,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1733,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1734,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1735,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1736,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1737,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1738,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1739,174,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1740,175,settled,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1740,175,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1740,175,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1740,175,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1740,175,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1740,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1741,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1742,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1743,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1744,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1745,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1746,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,69,null
+1747,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1748,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1749,175,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,68,null
+1750,176,settled,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1750,176,scheduler_urgent,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1750,176,road_ai,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1750,176,scheduler_followup,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1750,176,scheduler_elective,wu,beihai,donglai > beihai,8,0,22,22,20,66,null
+1750,176,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1751,176,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1752,176,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,70,null
+1753,176,before_wait_day,wu,beihai,donglai > beihai,12,0,42,42,38,70,null
+1754,176,before_wait_day,wu,beihai,donglai > beihai,10,0,29,29,26,67,null
+1755,176,before_wait_day,wu,beihai,donglai > beihai,10,0,29,29,26,67,null
+1756,176,before_wait_day,wu,beihai,donglai > beihai,10,0,29,29,26,67,null
+1757,176,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1758,176,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1759,176,before_wait_day,wu,beihai,donglai > beihai,8,0,22,22,20,67,null
+1760,177,city_captured,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1760,177,settled,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1760,177,scheduler_urgent,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1760,177,road_ai,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1760,177,scheduler_followup,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1760,177,scheduler_elective,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1760,177,before_wait_day,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1761,177,before_wait_day,wu,liaodong,donglai > liaodong,57,0,142,142,129,62,null
+1762,177,before_wait_day,wu,liaodong,donglai > liaodong,62,0,208,208,189,62,null
+1763,177,before_wait_day,wu,liaodong,donglai > liaodong,62,0,206,206,187,62,null
+1764,177,before_wait_day,wu,liaodong,donglai > liaodong,62,0,206,206,187,62,null
+1765,177,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1766,177,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1767,177,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1768,177,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1769,177,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1770,178,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1770,178,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1770,178,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1770,178,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1770,178,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1770,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1771,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1772,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,156,156,141,62,null
+1773,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1774,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1775,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1776,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1777,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1778,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1779,178,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,62,null
+1780,179,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1780,179,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1780,179,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1780,179,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1780,179,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1780,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,154,154,140,61,null
+1781,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,154,154,140,61,null
+1782,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,154,154,140,61,null
+1783,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,150,150,136,61,null
+1784,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,170,170,154,61,null
+1785,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,170,170,154,61,null
+1786,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1787,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1788,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1789,179,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,61,null
+1790,180,settled,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1790,180,scheduler_urgent,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1790,180,road_ai,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1790,180,scheduler_followup,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1790,180,scheduler_elective,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1790,180,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1791,180,before_wait_day,wu,liaodong,donglai > liaodong,59,0,149,149,135,59,null
+1792,180,before_wait_day,wu,liaodong,donglai > liaodong,60,0,163,163,148,64,null
+1793,180,before_wait_day,wu,liaodong,donglai > liaodong,60,0,183,183,166,64,null
+1794,180,before_wait_day,wu,liaodong,donglai > liaodong,60,0,183,183,166,64,null
+1795,180,before_wait_day,wu,liaodong,donglai > liaodong,59,0,171,171,155,59,null
+1796,180,before_wait_day,wu,liaodong,donglai > liaodong,59,0,171,171,155,59,null
+1797,180,before_wait_day,wu,liaodong,donglai > liaodong,59,0,150,150,136,60,null
+1798,180,before_wait_day,wu,liaodong,donglai > liaodong,59,0,150,150,136,60,null
+1799,180,before_wait_day,wu,liaodong,donglai > liaodong,59,0,150,150,136,60,null
+1800,181,settled,wu,liaodong,donglai > liaodong,59,0,150,150,136,62,null

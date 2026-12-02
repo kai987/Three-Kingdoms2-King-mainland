@@ -1,0 +1,72 @@
+{
+  "source": "2fdc09dac8ad68a91bfb71f238f4168391268d2e",
+  "base": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+  "paired_control": "6ee2be667907b2ddde890552982562ba28bff038",
+  "runtime_trees": {
+    "game": "ebbd9c035fe266b242afe1bf470d6c9d51dbfabb",
+    "source": "60515156de1d5fb73945c00da7468efc5bd3a5f1",
+    "crates": "776389ecb9fbe69acfb83dbfb494c1505932b6a9"
+  },
+  "config_sha256": {
+    "game/config/map-source.json": "055d22bbab4cebf587d20cf2a34ca74b184b21580a70bb12dffacff67da00c2f",
+    "game/config/campaigns/city-expansion-map.json": "7d830029f79e2d2237d62886bc8ab03836fc9585bba120ce4ffe7b008800ac65",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "docs/personnel-competition-v3075/opening.json": "afc52121d3d5d98acc1698ad07d9c359bb0afb45378704b250755d1a6b2453e8"
+  },
+  "sources": [
+    {
+      "commit": "d6d0bfa18d10edb823a16fcecc4f21508297e74f",
+      "path": "validation/v3087/raw/paired/release/227-02-870701/opening.json.gz",
+      "sha256": "eea560385957d8ca66ff59214f7357230f79b5c352e1692a5848e058a707d361"
+    },
+    {
+      "commit": "d6d0bfa18d10edb823a16fcecc4f21508297e74f",
+      "path": "validation/v3087/raw/paired/release/227-02-870701/turns.jsonl.gz",
+      "sha256": "81963537685cd01a4ad3840de3bae02bc1d0b32e210f57169fa9ff62e945b998"
+    },
+    {
+      "commit": "d6d0bfa18d10edb823a16fcecc4f21508297e74f",
+      "path": "validation/v3087/raw/paired/release/227-02-870701/end.json.gz",
+      "sha256": "c9af23e4a3004d4ede459d52202b58a9dc6826cc1dce9036dc7f77e11b362eaf"
+    },
+    {
+      "commit": "d6d0bfa18d10edb823a16fcecc4f21508297e74f",
+      "path": "validation/v3087/SHA256SUMS",
+      "sha256": "d4e80e09098bc1af146fc955816dedac7e979d6754865d823d66dc0553dd0fb6"
+    }
+  ],
+  "experimental_candidate": false,
+  "protocol": {
+    "base": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+    "input_archive": "d6d0bfa18d10edb823a16fcecc4f21508297e74f",
+    "original": "raw/paired/release/227-02-870701",
+    "convoy": 260,
+    "original_delivered": 536,
+    "turns": 180,
+    "holdouts": [
+      {
+        "scenario": "227-02",
+        "seed": 880801,
+        "turns": 180
+      },
+      {
+        "scenario": "208-10",
+        "seed": 880802,
+        "turns": 180
+      }
+    ],
+    "opening": "docs/personnel-competition-v3075/opening.json",
+    "gate": "Only implement an off-by-default rule for an actionable, payable missed opportunity with information at that point. Respect original delivery, protected stores, officers, land and sea permissions, travel time and receiving limits. Separate ordinary pre-capture navigation from a later rescue opportunity. Never use later ownership to recommend early docking.",
+    "checks": [
+      "Verify all original 180 post-command world/RNG records",
+      "Audit both direction quotes and actual expense, loading, transit, delivery and capture",
+      "Review the 450 stationary days and each real AI decision; retain all costs and blockers",
+      "Check ordinary and compact saves crossing the sea and waiting, and previous 188, 402, 160, 1638 and 226 cases",
+      "Compare registered independent seeds per real receipt, waiting, hunger, rations, original delivery, and report sample limits",
+      "Gate release on exact PR and main, verify published code and real save-file interaction"
+    ]
+  }
+}

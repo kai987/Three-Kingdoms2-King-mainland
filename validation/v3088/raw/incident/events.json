@@ -1,0 +1,992 @@
+[
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "clerk-000479"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 3606,
+    "at": {
+      "clock": 1260,
+      "turn": 127,
+      "calendar": [
+        230,
+        8,
+        1
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "outbound",
+      "here": null,
+      "previous": "donglai",
+      "next": "liaodong",
+      "route": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "leg_days": [
+        12,
+        10
+      ],
+      "progress": 10,
+      "work": 6440000,
+      "bag": 217,
+      "credit": 2500000,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "grain": 5446,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "outbound",
+      "journeys": 1
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "historical-sun-zong-liaodong"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wei",
+        "wu"
+      ],
+      "details": {
+        "previous_owner": "wu"
+      },
+      "audience": "world"
+    },
+    "event_id": 3631,
+    "at": {
+      "clock": 1270,
+      "turn": 128,
+      "calendar": [
+        230,
+        8,
+        11
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "outbound",
+      "here": null,
+      "previous": "liaodong",
+      "next": "xuantu",
+      "route": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "leg_days": [
+        12,
+        10
+      ],
+      "progress": 20,
+      "work": 12880000,
+      "bag": 188,
+      "credit": 2500000,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "grain": 4975,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "outbound",
+      "journeys": 1
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0756"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 3824,
+    "at": {
+      "clock": 1300,
+      "turn": 131,
+      "calendar": [
+        230,
+        9,
+        11
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "returning",
+      "here": null,
+      "previous": "liaodong",
+      "next": "donglai",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 20,
+      "work": 12880000,
+      "bag": 128,
+      "credit": 3537500,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "escort_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0083"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wei",
+        "wu"
+      ],
+      "details": {
+        "previous_owner": "wu"
+      },
+      "audience": "world"
+    },
+    "event_id": 3845,
+    "at": {
+      "clock": 1310,
+      "turn": 132,
+      "calendar": [
+        230,
+        9,
+        21
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "returning",
+      "here": null,
+      "previous": "liaodong",
+      "next": "donglai",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 30,
+      "work": 19320000,
+      "bag": 106,
+      "credit": 3537500,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "escort_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0833"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 3952,
+    "at": {
+      "clock": 1330,
+      "turn": 134,
+      "calendar": [
+        230,
+        10,
+        11
+      ],
+      "home_owner": "wei",
+      "owner": "wei",
+      "id": 260,
+      "status": "returning",
+      "here": null,
+      "previous": "liaodong",
+      "next": "donglai",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 50,
+      "work": 32200000,
+      "bag": 62,
+      "credit": 3537500,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "escort_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0833"
+      ],
+      "city_ids": [
+        "donglai"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 4014,
+    "at": {
+      "clock": 1340,
+      "turn": 135,
+      "calendar": [
+        230,
+        10,
+        21
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "returning",
+      "here": null,
+      "previous": "liaodong",
+      "next": "donglai",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 60,
+      "work": 38640000,
+      "bag": 40,
+      "credit": 3537500,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "escort_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0756"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wei",
+        "wu"
+      ],
+      "details": {
+        "previous_owner": "wu"
+      },
+      "audience": "world"
+    },
+    "event_id": 4078,
+    "at": {
+      "clock": 1360,
+      "turn": 137,
+      "calendar": [
+        230,
+        11,
+        11
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 7,
+      "credit": 1000000,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "unsafe_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "clerk-000439"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 4211,
+    "at": {
+      "clock": 1380,
+      "turn": 139,
+      "calendar": [
+        230,
+        12,
+        1
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "unsafe_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "clerk-000454"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wei",
+        "wu"
+      ],
+      "details": {
+        "previous_owner": "wu"
+      },
+      "audience": "world"
+    },
+    "event_id": 4467,
+    "at": {
+      "clock": 1440,
+      "turn": 145,
+      "calendar": [
+        231,
+        2,
+        1
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "unsafe_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0152"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 4588,
+    "at": {
+      "clock": 1470,
+      "turn": 148,
+      "calendar": [
+        231,
+        3,
+        1
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "unsafe_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0541"
+      ],
+      "city_ids": [
+        "liaodong"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 4882,
+    "at": {
+      "clock": 1540,
+      "turn": 155,
+      "calendar": [
+        231,
+        5,
+        11
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "unsafe_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0541"
+      ],
+      "city_ids": [
+        "xuantu"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 5044,
+    "at": {
+      "clock": 1560,
+      "turn": 157,
+      "calendar": [
+        231,
+        6,
+        1
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "no_return_route",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0452"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wei",
+        "wu"
+      ],
+      "details": {
+        "previous_owner": "wu"
+      },
+      "audience": "world"
+    },
+    "event_id": 5232,
+    "at": {
+      "clock": 1600,
+      "turn": 161,
+      "calendar": [
+        231,
+        7,
+        11
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "no_return_route",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "clerk-000381"
+      ],
+      "city_ids": [
+        "liaodong"
+      ],
+      "factions": [
+        "wei",
+        "wu"
+      ],
+      "details": {
+        "previous_owner": "wu"
+      },
+      "audience": "world"
+    },
+    "event_id": 5385,
+    "at": {
+      "clock": 1630,
+      "turn": 164,
+      "calendar": [
+        231,
+        8,
+        11
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "unsafe_return",
+      "journeys": 2
+    }
+  },
+  {
+    "kind": "city_captured",
+    "data": {
+      "person_ids": [
+        "san14-candidate-0152"
+      ],
+      "city_ids": [
+        "beihai"
+      ],
+      "factions": [
+        "wu",
+        "wei"
+      ],
+      "details": {
+        "previous_owner": "wei"
+      },
+      "audience": "world"
+    },
+    "event_id": 6054,
+    "at": {
+      "clock": 1760,
+      "turn": 177,
+      "calendar": [
+        231,
+        12,
+        21
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 260,
+      "status": "waiting",
+      "here": "donglai",
+      "previous": "donglai",
+      "next": null,
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "leg_days": [
+        10,
+        56
+      ],
+      "progress": 66,
+      "work": 42504000,
+      "bag": 0,
+      "credit": 0,
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 536,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "unsafe_return",
+      "journeys": 2
+    }
+  }
+]

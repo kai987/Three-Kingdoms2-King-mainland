@@ -1,0 +1,254 @@
+{
+  "case": "227-02-850501",
+  "step": 338,
+  "formats": [
+    "compact",
+    "plain",
+    "continuous"
+  ],
+  "initial": {
+    "owner": "wei",
+    "source": "donglai",
+    "original_target": "liaodong",
+    "officers": [
+      1039
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 0,
+    "delivered": {
+      "gold": 0,
+      "grain": 230,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivery_done": true,
+    "order": {
+      "id": 475,
+      "owner": "wei",
+      "source": "donglai",
+      "target": "liaodong",
+      "status": "partially_delivered",
+      "priority": "proactive",
+      "reserved_turn": 165,
+      "dispatch_turn": 165,
+      "load": 1331,
+      "rations": 175,
+      "expected_grain": 1278,
+      "expected_turn": 167,
+      "deadline": 171,
+      "escort": 1039,
+      "mode": "fastest",
+      "path": [
+        "donglai",
+        "liaodong"
+      ],
+      "convoy_id": 402,
+      "delivered_grain": 230,
+      "delivered_turn": 167,
+      "completed_turn": null,
+      "reason": null,
+      "reception": null,
+      "actual_cost": null,
+      "reference_price": 11
+    },
+    "source_owner": "wu"
+  },
+  "worlds": [
+    "447eb035a82ded7113b005d5d763dcbc7b0b634cc0406891d41d15e91aa53762",
+    "cd9000612b4a5fe9ac0a31d16a9a1ac4db647e5d04f5b9ef8849ca13af848f01",
+    "0fd29fa19e6095486229ad6fa9d62af84303de70177242163f03c919c47f2cc0"
+  ],
+  "rng": [
+    {
+      "state": 663093682,
+      "draws": 26541
+    },
+    {
+      "state": 1941970934,
+      "draws": 26557
+    },
+    {
+      "state": 796733685,
+      "draws": 26626
+    }
+  ],
+  "posted": [
+    {
+      "turn": 340,
+      "before": {
+        "owner": "wei",
+        "source": "donglai",
+        "original_target": "liaodong",
+        "officers": [],
+        "cargo": {
+          "gold": 0,
+          "grain": 0,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "bag": 0,
+        "delivered": {
+          "gold": 0,
+          "grain": 230,
+          "reserves": 0,
+          "treasure": 0
+        },
+        "delivery_done": true,
+        "order": {
+          "id": 475,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "liaodong",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 165,
+          "dispatch_turn": 165,
+          "load": 1331,
+          "rations": 175,
+          "expected_grain": 1278,
+          "expected_turn": 167,
+          "deadline": 171,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong"
+          ],
+          "convoy_id": 402,
+          "delivered_grain": 230,
+          "delivered_turn": 167,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 11
+        },
+        "source_owner": "wu"
+      },
+      "physical": {
+        "warehouses": "0d67f2424c923e710c5ae06b4cacf66233144a1df689d83720befec2faf6e491",
+        "soldiers": {
+          "initial": 680716,
+          "recruited": 3797381,
+          "lost": 2475544
+        },
+        "personnel": "4d65b19e032cdc598b02f70bc291d6278120531af5be1aaf5546cb6e4df0b2bb",
+        "treasures": "ffc230e363e48ff18a189be29626d7f0246b8c8989dc4048128da9fecd4e432a",
+        "books": "eb42167c0302dd155867638d73c9ee494a831ff8addeffce5ce27f067ba83fc2",
+        "cooldowns": "24d74586e638eb196f6a2a6af1f1ca1c542fd152e78942157958bb11ad3c0131",
+        "rng": {
+          "state": 663093682,
+          "draws": 26541
+        }
+      },
+      "physical_after": {
+        "warehouses": "0d67f2424c923e710c5ae06b4cacf66233144a1df689d83720befec2faf6e491",
+        "soldiers": {
+          "initial": 680716,
+          "recruited": 3797381,
+          "lost": 2475544
+        },
+        "personnel": "4d65b19e032cdc598b02f70bc291d6278120531af5be1aaf5546cb6e4df0b2bb",
+        "treasures": "ffc230e363e48ff18a189be29626d7f0246b8c8989dc4048128da9fecd4e432a",
+        "books": "eb42167c0302dd155867638d73c9ee494a831ff8addeffce5ce27f067ba83fc2",
+        "cooldowns": "24d74586e638eb196f6a2a6af1f1ca1c542fd152e78942157958bb11ad3c0131",
+        "rng": {
+          "state": 663093682,
+          "draws": 26541
+        }
+      },
+      "slots": 1,
+      "slots_after": 0,
+      "order_after": {
+        "id": 475,
+        "owner": "wei",
+        "source": "donglai",
+        "target": "liaodong",
+        "status": "settled",
+        "priority": "proactive",
+        "reserved_turn": 165,
+        "dispatch_turn": 165,
+        "load": 1331,
+        "rations": 175,
+        "expected_grain": 1278,
+        "expected_turn": 167,
+        "deadline": 171,
+        "escort": 1039,
+        "mode": "fastest",
+        "path": [
+          "donglai",
+          "liaodong"
+        ],
+        "convoy_id": 402,
+        "delivered_grain": 230,
+        "delivered_turn": 167,
+        "completed_turn": 340,
+        "reason": "empty_closed",
+        "reception": null,
+        "actual_cost": 837,
+        "reference_price": 11
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "turn": 340,
+      "year": 236,
+      "month": 7,
+      "day": 1,
+      "id": 402,
+      "outcome": "empty_closed",
+      "owner": "wei",
+      "source": "donglai",
+      "target": "liaodong",
+      "city": null,
+      "end_tick": 3390,
+      "reusable_turn": null,
+      "original_officers": [
+        1039
+      ],
+      "received_officers": [],
+      "delivered": {
+        "gold": 0,
+        "grain": 230,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "cargo_receipt": {
+        "cargo_dispatched": 1331,
+        "cargo_received": 146,
+        "cargo_rations": 146,
+        "cargo_route_loss": 53,
+        "cargo_weather_loss": 1048,
+        "cargo_delivered": 230,
+        "cargo_returned": 0,
+        "cargo_abandoned": 0,
+        "cargo_remaining": 0,
+        "cargo_loss_remainder": 6025760,
+        "escort_base_grain": 157,
+        "escort_extra_grain": 18
+      },
+      "waiting_days": 1670,
+      "ration_spent": 175,
+      "hunger_losses": 0,
+      "rations": {
+        "loaded": 175,
+        "received": 146,
+        "consumed": 175,
+        "to_cargo": 146,
+        "remaining": 0
+      },
+      "troops_received": 0
+    }
+  ],
+  "after": [
+    null,
+    null,
+    null
+  ]
+}

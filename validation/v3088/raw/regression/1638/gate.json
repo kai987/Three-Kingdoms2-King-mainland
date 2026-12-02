@@ -1,0 +1,135 @@
+{
+  "event": {
+    "kind": "city_captured",
+    "battle": "battle-675",
+    "phase": "result",
+    "event_id": 17731,
+    "details": {
+      "previous_owner": "shu"
+    },
+    "factions": [
+      "wei",
+      "shu"
+    ],
+    "at": {
+      "clock": 4090,
+      "turn": 410,
+      "calendar": [
+        238,
+        6,
+        11
+      ],
+      "home_owner": "wei",
+      "owner": "shu",
+      "id": 1638,
+      "status": "returning",
+      "here": null,
+      "previous": "nanjun",
+      "next": "yiyang",
+      "route": [
+        "yidu",
+        "nanjun",
+        "yiyang"
+      ],
+      "leg_days": [
+        3,
+        13
+      ],
+      "progress": 10,
+      "work": 6440000,
+      "bag": 23,
+      "credit": 0,
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 945,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "escort_return",
+      "journeys": 2
+    }
+  },
+  "first_node": {
+    "clock": 4096,
+    "turn": 410,
+    "calendar": [
+      238,
+      6,
+      11
+    ],
+    "home_owner": "wei",
+    "owner": "shu",
+    "id": 1638,
+    "status": "returning",
+    "here": "yiyang",
+    "previous": "yiyang",
+    "next": null,
+    "route": [
+      "yidu",
+      "nanjun",
+      "yiyang"
+    ],
+    "leg_days": [
+      3,
+      13
+    ],
+    "progress": 16,
+    "work": 10304000,
+    "bag": 8,
+    "credit": 0,
+    "officers": [
+      "clerk-000918"
+    ],
+    "cargo": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivered": {
+      "gold": 0,
+      "grain": 945,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "disposition": "escort_return",
+    "journeys": 2
+  },
+  "physical_tick": 4096,
+  "offered_paths": 31,
+  "least_cost": {
+    "receiver": "nanjun",
+    "path": [
+      "yiyang",
+      "nanjun"
+    ],
+    "route_ids": [
+      "nanjun:xiangyang:land@0-1"
+    ],
+    "forecast_days": 13,
+    "weight": 1625000,
+    "components": {
+      "outbound": 33,
+      "wait": 0,
+      "returning": 0,
+      "safety": 4
+    },
+    "total": 37,
+    "shortfall": 29,
+    "travel_only": 33
+  },
+  "drawable": 8,
+  "admissible": 0,
+  "staged": null,
+  "minimum_excluding_safety": 33,
+  "rng_and_reloads_match": true
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "sample": "260-126",
+    "turns": 3,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  },
+  {
+    "sample": "260-133",
+    "turns": 4,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  },
+  {
+    "sample": "260-179",
+    "turns": 1,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  },
+  {
+    "sample": "1638-407",
+    "turns": 4,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  },
+  {
+    "sample": "226-114",
+    "turns": 5,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  },
+  {
+    "sample": "188-167",
+    "turns": 2,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  },
+  {
+    "sample": "402-338",
+    "turns": 2,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  },
+  {
+    "sample": "160-180",
+    "turns": 2,
+    "formats": [
+      "continuous",
+      "compact",
+      "plain"
+    ]
+  }
+]

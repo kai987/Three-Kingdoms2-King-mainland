@@ -1,0 +1,129 @@
+{
+  "after": [
+    {
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 48
+    },
+    {
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 23
+    },
+    {
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 8
+    },
+    {
+      "officers": [
+        "clerk-000918"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0
+    }
+  ],
+  "movement": [
+    {
+      "target": "yiyang",
+      "owner": "shu",
+      "route": [
+        "yidu",
+        "nanjun",
+        "yiyang"
+      ],
+      "status": "returning",
+      "progress": 0
+    },
+    {
+      "target": "yiyang",
+      "owner": "wei",
+      "route": [
+        "yidu",
+        "nanjun",
+        "yiyang"
+      ],
+      "status": "returning",
+      "progress": 10
+    },
+    {
+      "target": "yiyang",
+      "owner": "wei",
+      "route": [
+        "yidu",
+        "nanjun",
+        "yiyang"
+      ],
+      "status": "waiting",
+      "progress": 16
+    },
+    {
+      "target": "yiyang",
+      "owner": "wei",
+      "route": [
+        "yidu",
+        "nanjun",
+        "yiyang"
+      ],
+      "status": "waiting",
+      "progress": 16
+    }
+  ],
+  "rng": [
+    {
+      "state": 848392978,
+      "draws": 35349
+    },
+    {
+      "state": 2998833865,
+      "draws": 35478
+    },
+    {
+      "state": 180710278,
+      "draws": 35501
+    },
+    {
+      "state": 3931356122,
+      "draws": 35753
+    }
+  ],
+  "worlds": [
+    "efacd7691305d505a9e977b92297a50107a289c768d9fefd598985957fdd9ac9",
+    "2fe6bf5666e4fba3ad67bc5be2ae19286b85a64fb328f5803c63e1c6e3534c0e",
+    "5838e5871c9c2bc49257c21433f4ce28494d61177ccf824b8c1cc170e08cf8e6",
+    "6a39ab32411dc27a226ee53fcae0c7832c377115ad4b8cd73c693e037e291123"
+  ],
+  "checksums": [
+    "4a7379ebbed5e442994f38515acd91d07ed1fb2d04388f48de3a6f27e728cf6c",
+    "8e9d60ffd05ee09a89dbbb49458772f489b58c3f57e03db87a08a743c0b451b3",
+    "cd2e8b4fe3de3a93a3923529e70cb84b373fdb1d09ea68de4a8318875e2e3f5a",
+    "7440b7b8e4016ee127aef370c8e1bf0a71501e238fa5160a0e8b288553e2b1c9"
+  ],
+  "posted": []
+}

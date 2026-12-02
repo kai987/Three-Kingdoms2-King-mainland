@@ -1,0 +1,42 @@
+{
+  "after": [
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0
+    }
+  ],
+  "movement": [
+    {
+      "target": "donglai",
+      "owner": "wu",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "status": "waiting",
+      "progress": 66
+    }
+  ],
+  "rng": [
+    {
+      "state": 969008391,
+      "draws": 13553
+    }
+  ],
+  "worlds": [
+    "30f371d50b6f20a46b14dd9f186c9db40d0651e9893668ecb530548e09d72ab0"
+  ],
+  "checksums": [
+    "94ae7d49f21bc0d088bb3c35a10ed6bc51e7bfed11b5e138872fdff85a00d5ce"
+  ],
+  "posted": []
+}

@@ -1,0 +1,4 @@
+phase,first_tick,last_tick,calendar_days,moving_days,grain_paid,hunger_losses
+outward,1251,1280,30,22,59,0
+return,1281,1350,70,66,155,0
+stranded,1351,1800,450,0,27,0

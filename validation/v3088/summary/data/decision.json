@@ -1,0 +1,78 @@
+{
+  "candidate": false,
+  "base": "a8cec964012be8de361c260aa75ccae88abc2fd5",
+  "matched_original_turns": 180,
+  "waiting_days": 450,
+  "direct_observations": 690,
+  "rescue_observations": 235,
+  "phase_counts": {
+    "settled": 46,
+    "scheduler_urgent": 45,
+    "road_ai": 45,
+    "scheduler_followup": 45,
+    "scheduler_elective": 45,
+    "capture_beihai": 6,
+    "capture_liaodong": 2,
+    "capture_xuantu": 1
+  },
+  "corridor_checks": {
+    "no_friendly_far_node": 126,
+    "geometry_passed": 109
+  },
+  "arrival": {
+    "tick": 1346,
+    "turn": 135,
+    "phase": "physical_arrival",
+    "source_owner": "wu",
+    "receiver": "liaodong",
+    "path": "donglai > liaodong",
+    "days": 56,
+    "carried": 27,
+    "all_in": 139,
+    "shortfall": 112,
+    "bare_shortfall": 99,
+    "quotes": 57,
+    "staged": null
+  },
+  "no_route_observations": 92,
+  "minimum_funded_gap": {
+    "tick": 1360,
+    "turn": 137,
+    "phase": "city_captured",
+    "source_owner": "wu",
+    "receiver": "beihai",
+    "path": "donglai > beihai",
+    "days": 8,
+    "carried": 7,
+    "all_in": 22,
+    "shortfall": 15,
+    "bare_shortfall": 13,
+    "quotes": 60,
+    "staged": null
+  },
+  "minimum_travel_only_gap": 13,
+  "minimum_receiver_half_gap": {
+    "tick": 1360,
+    "phase": "capture_beihai",
+    "home": "beihai",
+    "days": 4,
+    "carried": 7,
+    "half_meal": 10,
+    "gap": 3,
+    "donor_warehouse": 28642,
+    "road": "beihai:donglai:land",
+    "donor_gates": [
+      [
+        "donor_policy",
+        "transport_disabled",
+        "wrong_phase",
+        []
+      ]
+    ]
+  },
+  "open_original_slots": 1,
+  "executable_rescue_quotes": 0,
+  "escort": [
+    11
+  ]
+}

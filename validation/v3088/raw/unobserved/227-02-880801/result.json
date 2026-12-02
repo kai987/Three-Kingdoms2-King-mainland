@@ -1,0 +1,9 @@
+{
+  "case": {
+    "scenario": "227-02",
+    "seed": 880801,
+    "turns": 180
+  },
+  "matched_steps": 180,
+  "terminal_checksum": "5fcd459e4c54c2162225040590de2f70e2a230784c003b4ec1363f7788183c4e"
+}

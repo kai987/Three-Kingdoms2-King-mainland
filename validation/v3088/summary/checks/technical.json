@@ -1,0 +1,20 @@
+{
+  "browser": "Browser plugin not available; repository Playwright",
+  "browser_samples": 8,
+  "browser_steps": 23,
+  "independent_paired_turns": 360,
+  "unobserved_state_rng_matches": 360,
+  "matched_original_turns": 180,
+  "previous_cases": [
+    1638,
+    226,
+    188,
+    402,
+    160
+  ],
+  "fixed_native_formats": [
+    "continuous",
+    "plain",
+    "compact"
+  ]
+}
