@@ -656,13 +656,20 @@ test('new campaigns select the latest experiments and localize the observer tran
   await expect(option).toHaveValue(version);
  }
  const experiments=page.locator('#setup-experiments');
- await expect(experiments.locator('input[type=checkbox]:not(:checked)')).toHaveCount(2);
+ const defaultOff=experiments.locator('input[type=checkbox]:not(:checked)');
+ await expect(defaultOff).toHaveCount(3);
+ expect(await defaultOff.evaluateAll(nodes=>nodes.map(node=>node.id).sort())).toEqual([
+  'grain-timing-option','monsoon-cargo-option','winter-weather-option']);
+ const monsoon=experiments.locator('#monsoon-cargo-option');
+ await expect(monsoon).toHaveAccessibleName(/季風海運/);
  const timing=experiments.locator('#grain-timing-option');
  await expect(timing).not.toBeChecked();
  await expect(timing).toHaveAccessibleName(/遠期追加調糧/);
  await option.selectOption('30411');
  await expect(timing).toBeDisabled();
+ await expect(monsoon).toBeDisabled();
  await option.selectOption('30412');
+ await expect(monsoon).toBeEnabled();
  await timing.check();
  await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
  await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
@@ -693,6 +700,7 @@ test('new campaigns select the latest experiments and localize the observer tran
   ai_logistics_policy:{occupation:true,after_six:60,no_source:55}
  });
  expect(saved.state.extension.grain_timing_rules_version).toBe(3083);
+ expect(saved.state.extension.monsoon_cargo_rules_version).toBeUndefined();
  expect(saved.state.extension.transport_coordination.features.pagination).toBe(true);
  expect(saved.state.extension.transport_coordination.features.meal_priority).toBe(true);
  expect(saved.state.extension.transport_coordination.features.route_reuse).toBe(true);

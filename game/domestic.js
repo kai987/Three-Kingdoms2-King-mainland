@@ -424,7 +424,8 @@
       `平時${weather.normal_days}日／現在の天候で${weather.days}日・冬季の追加兵糧${weather.extra_grain}`):'';
      display.textContent=path+' · '+quote.distance_km+'km · '+days(quote)+text('日','日')+' · '+text('基礎 ','基本 ')+details.base_grain+
       ' · '+text('後勤 ','追加補給 ')+details.extra_grain+' · '+text('途耗 ','輸送損失 ')+details.cargo_loss+
-      ' · '+text('預計送達 ','到着見込み ')+details.delivered_grain+' · '+text('返程 ','帰路 ')+(details.return_grain??'—')+' · '+comparison+outlook;
+      ' · '+(details.monsoon_range?text('季風風險下預計送達 ','季節風を考慮した到着見込み ')+details.monsoon_range.low+'–'+details.monsoon_range.high:
+       text('預計送達 ','到着見込み ')+details.delivered_grain)+' · '+text('返程 ','帰路 ')+(details.return_grain??'—')+' · '+comparison+outlook;
      dispatchButton.disabled=!canWrite()||!bookReady('dispatch_transport')||!state.can_dispatch;
     };
     routeSelect.onchange=update;

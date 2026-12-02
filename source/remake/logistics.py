@@ -341,6 +341,27 @@ def inbound_grain(game,row,state=None):
                            remainder=row[LOSS_FIELD],state=state,position=work(journey['supply']))
 
 
+def pending_monsoon(row, projected):
+    if row['delivery_done'] or row['status'] != 'outbound' or not row['cargo']['grain']:
+        return None
+    journey = row['journeys'][-1]
+    if _arrived(journey):
+        return None
+    from .monsoon_cargo import arrival_range
+    return arrival_range(journey['quote'], projected)
+
+
+def planning_inbound(game, row, state):
+    """The optional accounting adjustment applies only to forecast city receipts."""
+    from . import monsoon_cargo
+    projected = inbound_grain(game, row, state)
+    if projected and state.extension.get(monsoon_cargo.FIELD) == monsoon_cargo.VERSION:
+        interval = pending_monsoon(row, projected)
+        if interval:
+            return interval['low']
+    return projected
+
+
 def gross_shipment(game, quote, needed, capacity, *, state=None):
     """Smallest legal load expected to reach the quota, or the full capacity."""
     return logistics_rules.minimum_shipment(
@@ -2244,6 +2265,8 @@ def view(game, state, *, travel_quotes=None):
         result['rules'].update(max_convoys_per_origin=transport_capacity.active_limit(state),
                                max_dispatches_per_turn=transport_capacity.dispatch_limit(state))
         result['capacity_version']=transport_capacity.VERSION
+    from .monsoon_cargo import shipment_view
+    result['monsoon_shipments'] = [facts for row in pool['convoys'] if (facts := shipment_view(game, state, row))]
     result['convoys'] = deepcopy(pool['convoys'])
     result['marching_officers'] = sorted(marching_ids(state), key=_key)
     result['reports'] = deepcopy([row for row in pool['reports'] if row['owner'] == state.player])

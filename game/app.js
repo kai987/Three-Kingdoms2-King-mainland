@@ -647,6 +647,7 @@ function selectFaction(){
  let campaignLogistics212=true;
  let campaignTransportCoordination=30412, campaignInfrastructure=3043, campaignRoadSafety='full';
  let campaignGrainTiming=false;
+ let campaignMonsoonCargo=false;
  let campaignArmyRations=true, campaignNodeRefill=true, campaignNodeWait=true;
  const draw=(scenario)=>{
   const option=scenarios.find(x=>x.id===scenario);
@@ -707,6 +708,7 @@ function selectFaction(){
    ].map(([value,zh,ja])=>'<option value="'+value+'" '+(campaignInfrastructure===value?'selected':'')+'>'+battleText(zh,ja)+'</option>').join('')}</select>
   </label>
   <label class="setup-winter"><input id="transshipment-option" type="checkbox" ${campaignTransshipment?'checked':''}> ${battleText('啟用城池中轉 V3.0.4（實驗）','都市間の積み替え V3.0.4 を有効にする（実験）')}</label>
+  <label class="setup-winter"><input id="monsoon-cargo-option" type="checkbox" ${campaignMonsoonCargo&&campaignTransportCoordination===30412?'checked':''} ${campaignTransportCoordination===30412?'':'disabled'}> ${battleText('季風海運按到貨下限估算缺糧（實驗）','季節風航路は到着量の下限で食糧不足を予測する（実験）')}</label>
   <label class="setup-winter"><input id="grain-timing-option" type="checkbox" ${campaignGrainTiming&&campaignTransportCoordination===30412?'checked':''} ${campaignTransportCoordination===30412?'':'disabled'}> ${battleText('遠期追加調糧可延一旬複核（實驗）','先の追加調達を1旬後に再評価する（実験）')}</label>
   <label class="field" for="transport-coordination-option">${battleText('AI 輸送統籌','AIの輸送調整')}
    <select id="transport-coordination-option">${Object.entries(coordinationModes).map(([value,labels])=>
@@ -786,10 +788,14 @@ function selectFaction(){
   doubleDispatchOption.onchange=event=>{campaignDoubleDispatch=event.target.checked;};
   $('#transshipment-option').onchange=event=>{campaignTransshipment=event.target.checked;};
   $('#infrastructure-option').onchange=event=>{campaignInfrastructure=Number(event.target.value);};
+  const monsoonCargoOption=$('#monsoon-cargo-option');
+  monsoonCargoOption.onchange=event=>{campaignMonsoonCargo=event.target.checked;};
   const grainTimingOption=$('#grain-timing-option');
   grainTimingOption.onchange=event=>{campaignGrainTiming=event.target.checked;};
   $('#transport-coordination-option').onchange=event=>{
    campaignTransportCoordination=Number(event.target.value);
+   monsoonCargoOption.disabled=campaignTransportCoordination!==30412;
+   monsoonCargoOption.checked=!monsoonCargoOption.disabled&&campaignMonsoonCargo;
    grainTimingOption.disabled=campaignTransportCoordination!==30412;
    grainTimingOption.checked=!grainTimingOption.disabled&&campaignGrainTiming;
   };
@@ -817,6 +823,7 @@ function selectFaction(){
          transport_capacity_options:{double_dispatch:campaignDoubleDispatch}}:{}),
        ...(campaignTransshipment?{transshipment_rules_version:304}:{}),
        ...(campaignInfrastructure?{transport_infrastructure_rules_version:campaignInfrastructure}:{}),
+       ...(campaignMonsoonCargo&&campaignTransportCoordination===30412?{monsoon_cargo_rules_version:3089}:{}),
        ...(campaignGrainTiming&&campaignTransportCoordination===30412?{grain_timing_rules_version:3083}:{}),
        ...(campaignTransportCoordination?{transport_coordination_rules_version:campaignTransportCoordination}:{}),
        ...(campaignRegionalTrade?{regional_trade_automation:true}:{}),
@@ -1182,6 +1189,20 @@ function cityWeatherHtml(id){
    </p>${seasonal.reaches.length?`<p>${battleText('有冰封風險的河段','結氷のおそれのある区間')} ${escapeHtml(seasonal.reaches.join('、'))}</p>`:''}</details>`:''}</div>`;
 }
 
+function monsoonRangeText(range){
+ const amount=n=>n.toLocaleString(GameI18n.locale);
+ return battleText(`季風風險下預計到貨 ${amount(range.low)}–${amount(range.high)} 糧`,
+                  `季節風を考慮した到着見込み ${amount(range.low)}–${amount(range.high)} 糧`);
+}
+
+function cityMonsoonShipments(id){
+ const rows=view.catalog.logistics?.monsoon_shipments||[];
+ return rows.filter(row=>row.target===id).map(row=>`<p data-monsoon-convoy="${row.convoy}">${battleText(
+  `運隊 #${row.convoy} · 風險折算前 ${row.before_hazards.toLocaleString(GameI18n.locale)} 糧`,
+  `輸送隊 #${row.convoy}・リスク反映前 ${row.before_hazards.toLocaleString(GameI18n.locale)} 糧`)} ·
+  ${monsoonRangeText(row.interval)}${row.credit_cap==null?'':` · ${battleText('在途計入上限','輸送中の算入上限')} ${row.credit_cap.toLocaleString(GameI18n.locale)}`}${row.received===null?'':` · ${battleText('實際入倉','実際の入庫量')} ${row.received}`}</p>`).join('');
+}
+
 async function showCityInformation(id){
  const preview=setupPreview,title=cityName(id)+' · 城池资料',close='<button data-cancel autofocus>关闭资料</button>';
  const generation=openDialog(title,'<p>正在读取城池资料……</p>',close);
@@ -1228,6 +1249,7 @@ async function showCityInformation(id){
    ${!preview?transferDecision(id):''}
    ${!preview&&typeof GameFacilities!=='undefined'?GameFacilities.summary(view,id):''}
    ${!preview&&view.catalog.regional_market?.cities[id]?`<p><button type="button" id="city-information-regional-market">${battleText('區域市場與調糧','地域市場・兵糧輸送')}</button></p>`:''}
+   ${preview?'':cityMonsoonShipments(id)}
    ${!preview&&view.catalog.strategic_granary?.cities[id]?`<p><button type="button" id="city-information-strategic-granary">${battleText('戰略糧倉','戦略備蓄')}</button></p>`:''}
    ${!preview&&view.catalog.transport_infrastructure?.nodes.some(n=>n.anchor===id)?`<p><button type="button" id="city-infrastructure">${battleText('交通設施','交通施設')}</button></p>`:''}
    ${!preview&&view.catalog.transshipment?.cities.includes(id)?`<p><button type="button" id="city-information-transshipment">${battleText('水陸中轉運輸','水陸中継輸送')}</button></p>`:''}
@@ -1606,16 +1628,17 @@ function openStrategicGranary(id,back){
   ['官倉總糧','官倉の総量',city.total],['普通可動用','通常の使用可能量',city.available],
   ['戰略儲備','戦略備蓄',city.strategic],['儲備目標','備蓄目標',city.target],['儲備容量','備蓄容量',city.capacity],
   ['已承諾調出','輸送確保量',city.committed],['行軍預留','行軍の確保量',city.military],
-  ['九旬內可靠到貨','9旬以内の到着見込み',city.inbound],['九旬內風險到貨','9旬以内の到着不確実分',city.inbound_risk],
+  ['九旬內規劃計入的到貨','9旬以内の計画算入量',city.inbound],['九旬內風險到貨','9旬以内の到着不確実分',city.inbound_risk],
   ['冬季儲備目標增額','冬季備蓄の上積み',city.winter]];
  if(city.demand){
   facts.push(['到貨前九旬缺口','到着分を加える前の9旬の不足量',city.demand.baseline],
-   ['可靠到貨已覆蓋','到着見込みで補える量',city.demand.covered],
+   ['按計入量可覆蓋','計画算入量で補える量',city.demand.covered],
    ['未覆蓋缺口','補給後も残る不足量',city.demand.uncovered],
    ['視到貨條件可補','条件付きで補える量',city.demand.contingent_coverage],
    ['未發運承諾','発送前の確保量',city.demand.committed_inbound]);
  }else facts.push(['九旬預計缺口','9旬の見込み不足量',city.shortfall]);
  const receipts=city.receipts||[];
+ const sea=new Map((view.catalog.logistics?.monsoon_shipments||[]).map(r=>[r.convoy,r]));
  const receiptStatus={reliable:['可靠到貨','到着見込み'],seasonal:['有延誤風險','遅延のおそれ'],
   blocked:['暫無可靠抵達時間','到着時期は未定']};
  const orders=ledger.orders.filter(row=>row.source===id||row.target===id).toReversed();
@@ -1629,11 +1652,11 @@ function openStrategicGranary(id,back){
     city.first===0?t('官倉目前已無糧。','官倉の兵糧は既にありません。'):
     t(`預計第 ${city.first} 旬首次缺糧。`,`${city.first}旬後に最初の不足が見込まれます。`)}</p>
   <div class="roster-scroll"><table class="roster-table"><thead><tr>
-   ${[['旬','旬'],['產糧','生産'],['應付','消費'],['可靠到貨','到着'],['期末庫存','期末在庫'],['缺口','不足']].map(label=>`<th scope="col">${t(...label)}</th>`).join('')}
+   ${[['旬','旬'],['產糧','生産'],['應付','消費'],['計入到貨','算入する到着量'],['期末庫存','期末在庫'],['缺口','不足']].map(label=>`<th scope="col">${t(...label)}</th>`).join('')}
    </tr></thead><tbody>${city.forecast.map(row=>`<tr><th scope="row">${row.ahead}</th>${['harvest','due','reliable','ending','missing'].map(key=>`<td>${number(row[key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   ${receipts.length?`<h3>${t('在途到貨','輸送中の荷糧')}</h3><ul class="regional-market-list">
    ${receipts.map(row=>`<li>${cityLabel(row.source)} · ${t(...receiptStatus[row.status])} ·
-    ${row.net?t(`預計淨到 ${number(row.net)} 糧`,`到着見込み ${number(row.net)} 糧`):
+    ${sea.has(row.convoy)?monsoonRangeText(sea.get(row.convoy).interval)+' · '+t(`規劃計入 ${number(row.net)} 糧`,`計画算入量 ${number(row.net)} 糧`):row.net?t(`預計淨到 ${number(row.net)} 糧`,`到着見込み ${number(row.net)} 糧`):
      t(`在途載糧 ${number(row.cargo)}`,`積荷 ${number(row.cargo)} 糧`)}
     ${row.expected_date?` · ${arrivalDate(row.expected_date)}`:''}</li>`).join('')}</ul>`:''}
   ${interactive?`<form id="granary-reserve-form"><fieldset><legend>${t('本城儲備管理','備蓄管理')}</legend><div class="granary-actions">
@@ -1711,10 +1734,10 @@ function openStrategicGranary(id,back){
        t('目前沒有可執行的方案。','実行可能な経路がありません。'));
     list.innerHTML=result.quotes.map((q,index)=>`<li><strong>${pathLabel(q.path)}</strong>
      <p>${t('返程','復路')} ${pathLabel(q.return_path)}</p>
-     <p>${t(`去程 ${q.days} 日 · 返程 ${q.return_days} 日 · 預計淨到貨 ${number(q.net)} 糧`,
-       `往路 ${q.days} 日・復路 ${q.return_days} 日・到着見込み ${number(q.net)} 糧`)}</p>
-     <p>${t(`來源可輸出 ${number(q.free)} 糧 · 來回備糧 ${number(q.rations)}（返程基礎 ${number(q.return_rations)}） · 每千糧到岸估計 ${(q.landed_cents/100).toFixed(2)} 金`,
-       `出発都市の輸送可能量 ${number(q.free)} 糧・往復の準備口糧 ${number(q.rations)}（復路基本 ${number(q.return_rations)}）・千糧当たりの到着費用 ${(q.landed_cents/100).toFixed(2)} 金`)}</p>
+     <p>${t(`去程 ${q.days} 日 · 返程 ${q.return_days} 日`,`往路 ${q.days} 日・復路 ${q.return_days} 日`)} ·
+      ${q.monsoon_range?monsoonRangeText(q.monsoon_range):t(`預計淨到貨 ${number(q.net)} 糧`,`到着見込み ${number(q.net)} 糧`)}</p>
+     <p>${t(`來源可輸出 ${number(q.free)} 糧 · 來回備糧 ${number(q.rations)}（返程基礎 ${number(q.return_rations)}） · 每千糧到岸估計${q.monsoon_range?'（風險折算前）':''} ${(q.landed_cents/100).toFixed(2)} 金`,
+       `出発都市の輸送可能量 ${number(q.free)} 糧・往復の準備口糧 ${number(q.rations)}（復路基本 ${number(q.return_rations)}）・千糧当たりの到着費用${q.monsoon_range?'（リスク反映前）':''} ${(q.landed_cents/100).toFixed(2)} 金`)}</p>
      ${q.risk||q.ice.length?`<p>${t('有冬季延誤或結冰風險。','冬季の遅延または結氷の恐れがあります。')}</p>`:''}
      <button type="button" data-granary-quote="${index}">${t('預留這筆調糧','この輸送を確保')}</button></li>`).join('');
     for(const button of list.querySelectorAll('[data-granary-quote]')){

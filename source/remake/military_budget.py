@@ -96,7 +96,7 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
         if (row['status']=='outbound' and row['target_march'] is None
                 and 'convoy_relief' not in row and not row['delivery_done']):
             arrival=journey['arrival_turn']-state.turn
-            projected=logistics.inbound_grain(game,row,state)
+            projected=logistics.planning_inbound(game,row,state)
             if inbound_cache is not None:
                 inbound_cache[row['id']] = projected
             in_transit[row['target']]+=projected

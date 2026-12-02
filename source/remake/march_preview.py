@@ -260,6 +260,11 @@ def logistics_cost(game, state, ids, quote, *, cargo=0, reserves=0, back=None, o
                 delivered_grain=estimated_cargo,refills=stops,time_ticks=rules.time_by_mode(parts),
                 ticks_per_day=rules.DAY_TICKS,percent=dict(rules.MARCH_SUPPLY_PERCENT) if weighted else {},
                 hazards=[leg['hazard'] for leg in quote['routes'] if leg.get('hazard')])
+    if cargo:
+        from .monsoon_cargo import arrival_range
+        interval = arrival_range(quote, estimated_cargo)
+        if interval:
+            result['monsoon_range'] = interval
     if ordinary and army_ration_budget.supported(state):
         segments = army_ration_budget.plan(game, state, quote, owner, units, divisor, available)
         if segments:
