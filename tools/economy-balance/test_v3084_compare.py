@@ -40,3 +40,12 @@ class MarchMealTests(TestCase):
         self.assertEqual(decompose(a,b,1,40)['changed_journey'],2)
         c=Arm(b.rows+[meal(10,2,31,1)])
         self.assertEqual(decompose(a,c,1,40)['ambiguous'],3)
+
+    def test_same_route_with_captured_or_different_node(self):
+        first=meal(1,2,31,0)
+        second=meal(2,2,31,100)
+        first.update(current_city='qiao',city_owner='wu')
+        second.update(current_city='qiao',city_owner='wei')
+        self.assertEqual(decompose(Arm([first]),Arm([second]),1,40)['changed_node_owner'],100)
+        second['current_city']='henan'
+        self.assertEqual(decompose(Arm([first]),Arm([second]),1,40)['changed_location'],100)

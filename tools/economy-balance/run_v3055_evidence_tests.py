@@ -16,6 +16,7 @@ from test_v3084_compare import MarchMealTests
 EXPECTED = {
     MarchMealTests: {
         'test_local_id_reuse_does_not_pair_different_departures',
+        'test_same_route_with_captured_or_different_node',
         'test_equal_orders_different_ids_and_active_days',
         'test_changed_journey_and_ambiguous_identity',
     },
