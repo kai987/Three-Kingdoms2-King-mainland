@@ -45,6 +45,16 @@ def opportunity(game,state,row,phase):
     demand=convoy_relief.request(game,state,row)
     result.update(ordinary_request=demand is not None, local_receiving=emergency.can_receive(game,state,row,state.cities[here]),
                   last_exit={k:row.get('emergency',{}).get(k) for k in ('status','target','route_budget','local_supply')})
+    if phase in ('settled','road_ai'):
+        review=emergency.Review(game,state)
+        receiving=sorted(k for k,c in state.cities.items() if emergency.can_receive(game,state,row,c))
+        exits=review.options(row,here,receiving)
+        cash=emergency.available(row)+(emergency.stock(game,state,state.cities[here]) if state.cities[here].owner==owner else 0)
+        staged=review.staged(row,here,exits,cash,review.access_signature(owner))[0] if exits else None
+        result['direct_requote']=dict(receivers=len(receiving),quotes=len(exits),stock=cash,
+            minimum=min((o.budget.total for o in exits),default=None),
+            minimum_without_safety=min((o.budget.total-o.budget.safety for o in exits),default=None),
+            funded=sum(o.budget.total<=cash for o in exits),staged=staged.target if staged else None)
     if demand:
         planner=convoy_relief.Planner(game,state,owner)
         result['ordinary_sources']={c.id:(q['relief']['net'] if q else reason)
@@ -110,9 +120,11 @@ def replay(args):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive',type=Path);parser.add_argument('output',type=Path)
+    parser.add_argument('--rescue-only',action='store_true')
     opts=parser.parse_args()
     args=[(opts.archive,opts.output,stage,case,i,start,end,{point,point+1,end},False)
           for stage,case,i,start,point,end in PROTOCOL['cases']]
+    if opts.rescue_only:args=[]
     r=PROTOCOL['rescue']
     args += [(opts.archive,opts.output,r['stage'],r['case'],r['convoy'],a,b,{410,540,720},True)
              for a,b in r['segments']]

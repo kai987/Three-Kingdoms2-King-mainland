@@ -1023,6 +1023,7 @@
    return `<div class="event-art event-art-scene">${backdrop}${people?`<div class="event-people">${people}</div>`:''}</div>`;
   }
   function eventTitle(row){
+   if(row.kind==='transport_returned'&&row.details.reason==='empty_closed')return text('空運隊結案','空の輸送隊の任務終了');
    if(row.kind==='march_retreat'&&['node_wait_rescue','node_wait_no_exit'].includes(row.details.reason))return text('部隊滯留','部隊の足止め');
    return row.kind==='tactic'&&row.details.qimen_phase==='daily'?text('奇門日界效果','奇門の日界効果'):text(...KINDS[row.kind]);
   }
