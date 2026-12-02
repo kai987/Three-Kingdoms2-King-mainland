@@ -121,13 +121,15 @@ def fixed(root,out):
 
 
 def independent(root,out):
-    aggregate,paired,city_bills,all_trips=[],[],[],[]
+    aggregate,paired,city_bills,all_trips,policy_bills=[],[],[],[],[]
     for opening in sorted((root/'holdouts').iterdir()):
         plain=read(opening/'plain/run.json')['turns']
         normal=read(opening/'normal/run.json')
         base_events=read(opening/'normal/events.json.gz')
         base_quotes=read(opening/'normal/quotes.json.gz')
-        for policy in ('normal','refill','route','route-only','primary-load'):
+        policies = ['normal','refill','route','route-only','primary-load','all-routes']
+        policies.extend(sorted(d.name for d in opening.glob('route-only-*-*')))
+        for policy in policies:
             d=opening/policy
             run=read(d/'run.json')
             quotes=read(d/'quotes.json.gz')
@@ -146,7 +148,26 @@ def independent(root,out):
                 losses=sum(t['hunger_losses'] for t in trips),paid=sum(t['paid'] for t in trips),
                 unmet=sum(t['missing'] for t in trips),all_city_due=sum(r['required_grain'] for r in city),
                 all_city_missing=sum(r['missing_grain'] for r in city),inconclusive=sum(q['reason']=='search_limit' for q in quotes),
-                world=run['turns'][-1]['world']))
+                battles=run['battles'],world=run['turns'][-1]['world']))
+            if policy=='all-routes':
+                if run['changes']:
+                    first=run['changes'][0]
+                    assert any(r['world']==first['world'] for r in base_quotes)
+                    donor_keys=set()
+                    start=(first['turn']-1)*10
+                    originals=summarize(base_events,read(opening/'normal/terminal.json.gz'),[])
+                    for change in run['changes']:
+                        for t in [*trips,*originals]:
+                            if (t['id']==change['unit'] and t['home']==change['destination']
+                                    and t['departure']<=change['turn'] and (t['arrival'] or plain[-1]['turn'])>=change['turn']):
+                                donor_keys.update(t['donor_draws'])
+                    for key in sorted(donor_keys):
+                        for label,rows in [('baseline',base_events),('all-routes',events)]:
+                            meals=[r for r in rows if r['event']=='city' and r['city']==key and start<r['settlement_tick']]
+                            policy_bills.append(dict(case=opening.name,mode=label,city=key,after_tick=start,
+                                due=sum(r['required_grain'] for r in meals),paid=sum(r['paid_grain'] for r in meals),
+                                unpaid=sum(r['missing_grain'] for r in meals)))
+                continue
             if policy=='normal':continue
             q=next((q for q in quotes if q['alternative']),None) if policy!='refill' else None
             if run['changes']:
@@ -188,6 +209,7 @@ def independent(root,out):
     to_csv(out/'paired-return-receipts.csv',paired)
     to_csv(out/'matched-donor-meals.csv',city_bills)
     to_csv(out/'return-outcomes.csv',all_trips)
+    to_csv(out/'whole-policy-donor-meals.csv',policy_bills)
 
 
 if __name__=='__main__':
