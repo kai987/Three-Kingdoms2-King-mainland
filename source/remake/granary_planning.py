@@ -373,8 +373,15 @@ def preview(game,state,owner,target,quantity,source=None,*,except_id=None):
     deadline = state.turn+(plan.cities[target].zero_in if plan.cities[target].zero_in is not None
                            else faction_economy.HORIZON+1)
     prior = reserve._order(state,except_id) if except_id is not None else None
-    quotes = [quote for option in choices.get(target,())
-              if (quote := network.shipment(option,quantity,deadline,exact=prior['load'] if prior else None))]
+    from .monsoon_cargo import arrival_range
+    quotes = []
+    for option in choices.get(target, ()):
+        quote = network.shipment(option, quantity, deadline, exact=prior['load'] if prior else None)
+        if quote:
+            interval = arrival_range(option['route'], quote['net'])
+            if interval:
+                quote['monsoon_range'] = interval
+            quotes.append(quote)
     return dict(quotes=sorted(quotes,key=_rank), reasons=dict(network.rejected[target]), target=target,
                 quantity=quantity, turn=state.turn)
 

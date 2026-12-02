@@ -321,7 +321,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             from . import granary_demand
             projected = projected_convoys.get(row['id']) if projected_convoys is not None else None
             if projected is None:
-                projected = logistics.inbound_grain(game,row,state)
+                projected = logistics.planning_inbound(game,row,state)
             fact = granary_demand.inbound(game, state, row, projected)
             target, eta = row['target'], fact['eta']
             if fact['status'] == 'reliable':
@@ -339,7 +339,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             eta = max(1, journey['arrival_turn'] - state.turn)
             projected = projected_convoys.get(row['id']) if granary else None
             if projected is None:
-                projected = logistics.inbound_grain(game,row,state)
+                projected = logistics.planning_inbound(game,row,state)
             if granary:
                 from . import winter_travel, winter_weather
                 supply = journey['supply']

@@ -22,7 +22,7 @@ from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
-from . import army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, transshipment
+from . import army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
 from .difficulty import DIFFICULTIES, catalog_choices, get_settings
@@ -578,6 +578,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         transshipment.initialize(candidate,payload[transshipment.FIELD])
                     if transport_infrastructure.FIELD in payload:
                         transport_infrastructure.initialize(self,candidate,payload[transport_infrastructure.FIELD])
+                    if monsoon_cargo.FIELD in payload:
+                        monsoon_cargo.configure(candidate, payload[monsoon_cargo.FIELD])
                     if grain_timing.FIELD in payload:
                         grain_timing.configure(candidate, payload[grain_timing.FIELD])
                     if personnel_reservation.FIELD in payload:
@@ -1111,6 +1113,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         army_ration_budget.validate(state)
         node_refill.validate(state)
         node_wait.validate(state)
+        monsoon_cargo.validate(state)
         grain_timing.validate(state)
         personnel_reservation.validate(state)
         grain_market.validate(state)
