@@ -15,47 +15,62 @@ METRICS=('departures','transport_receptions','escort_receptions','waiting_convoy
          'hunger_losses','convoy_rations','extra_above_base','grain_at_original_target')
 
 
-def pairs(root,out):
-    rows=[]
+def accounts(directory, raw):
+    awarded = defaultdict(Counter)
+    exposed = set()
+    active = set()
+    for row in raw:
+        totals = Counter()
+        for ident, values in row['by_convoy'].items():
+            awarded[int(ident)].update(values)
+            totals.update(values)
+        assert dict(totals) == row['balances']
+        for move in row['moves']:
+            event = move['event']
+            if event == 'observed_capture_during_return':
+                exposed.add(move['convoy'])
+            elif event == 'departure':
+                assert move['id'] not in active
+                active.add(move['id'])
+            elif event == 'terminal':
+                active.remove(move['id'])
+                assert valid_grain_receipt(move['cargo_receipt'])
+    end = verified_save_content(read(directory / 'end.json.gz'))['state']
+    assert active == {c['id'] for c in end['extension']['logistics']['convoys']}
+    groups = {}
+    for group, ids in [('all', set(awarded)), ('destination_captured_during_return', exposed)]:
+        ledger = Counter()
+        for ident in ids:
+            ledger.update(awarded[ident])
+        if group == 'all':
+            assert ledger == Counter(read(directory / 'run.json')['totals'])
+        groups[group] = (ledger, len(ids), len(ids & active))
+    return groups
+
+
+def pairs(raw_root, out):
+    rows = []
     for case in PROTOCOL['independent']:
-        name=f"{case['scenario']}-{case['seed']}"
-        before=root/'control'/name
-        after=root/'release'/name
-        assert read(before/'opening.json.gz')==read(after/'opening.json.gz')
-        raw=list(lines(after/'turns.jsonl.gz'))
-        assert raw==list(lines(before/'turns.jsonl.gz')) and len(raw)==case['turns']
-        awarded=defaultdict(Counter)
-        exposed=set()
-        active=set()
-        for r in raw:
-            totals=Counter()
-            for ident,values in r['by_convoy'].items():
-                awarded[int(ident)].update(values)
-                totals.update(values)
-            assert dict(totals)==r['balances']
-            for move in r['moves']:
-                event=move['event']
-                if event=='observed_capture_during_return':
-                    exposed.add(move['convoy'])
-                elif event=='departure':
-                    assert move['id'] not in active
-                    active.add(move['id'])
-                elif event=='terminal':
-                    active.remove(move['id'])
-                    assert valid_grain_receipt(move['cargo_receipt'])
-        end=verified_save_content(read(after/'end.json.gz'))['state']
-        assert active=={c['id'] for c in end['extension']['logistics']['convoys']}
-        assert read(after/'end.json.gz')==read(before/'end.json.gz')
-        for group,ids in [('all',set(awarded)),('destination_captured_during_return',exposed)]:
-            ledger=Counter()
-            for i in ids:ledger.update(awarded[i])
-            if group=='all':
-                assert ledger==Counter(read(after/'run.json')['totals'])
+        name = f"{case['scenario']}-{case['seed']}"
+        before = raw_root / 'paired/control' / name
+        after = raw_root / 'paired/release' / name
+        assert read(before / 'opening.json.gz') == read(after / 'opening.json.gz')
+        left = list(lines(before / 'turns.jsonl.gz'))
+        right = list(lines(after / 'turns.jsonl.gz'))
+        assert left == right and len(right) == case['turns']
+        assert read(after / 'end.json.gz') == read(before / 'end.json.gz')
+        unobserved = read(raw_root / 'unobserved' / name / 'result.json')
+        assert unobserved['case'] == case and unobserved['matched_steps'] == len(right)
+        baseline = accounts(before, left)
+        measured = accounts(after, right)
+        for group, (current, count, open_count) in measured.items():
+            previous, old_count, old_open = baseline[group]
+            assert (old_count, old_open) == (count, open_count)
             for metric in METRICS:
-                rows.append(dict(case=name,cohort=group,metric=metric,baseline=ledger[metric],
-                    release=ledger[metric],difference=0,convoys=len(ids),open_at_end=len(ids&active),
-                    comparable_turns=len(raw)))
-    to_csv(out/'independent-comparison.csv',rows)
+                rows.append(dict(case=name, cohort=group, metric=metric, baseline=previous[metric],
+                    release=current[metric], difference=current[metric]-previous[metric],
+                    convoys=count, open_at_end=open_count, comparable_turns=len(right)))
+    to_csv(out / 'independent-comparison.csv', rows)
 
 
 def movement(state,ident):
@@ -119,7 +134,7 @@ def results(raw,out):
     to_json(out/'funded-comparison.json',dict(convoy=226,from_node=change['quote']['at']['here'],target=change['selected'],
         carried=change['after']['bag'],quoted=change['prepaid'],travel_paid=change['after']['bag']-dock['before']['bag'],
         dock=dock,actual_delivery=end['delivered']['grain'],received=end['received_officers'],reusable_turn=end['reusable_turn']))
-    pairs(raw/'paired',out)
+    pairs(raw,out)
 
 
 if __name__=='__main__':

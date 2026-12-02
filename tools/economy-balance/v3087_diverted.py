@@ -72,6 +72,7 @@ def execute(inputs,out):
     received,=data['reception']
     end,=(r for r in data['receipts'] if r['event']=='terminal')
     assert change['committed'] and change['selected']=='wudu' and change['quote']['at']['here']=='hanzhong'
+    assert 0 < change['prepaid'] <= change['after']['bag'] and received['receiver_owner'] == 'wei'
     assert received['received'] and received['slots_after']==received['slots_before']-1
     assert received['stock_after']-received['stock_before']==received['before']['bag']==41
     assert received['roster']==end['received_officers']==[558] and end['delivered']['grain']==1629

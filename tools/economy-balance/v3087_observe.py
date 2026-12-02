@@ -11,6 +11,7 @@ from common import TOOL_ROOT, to_json
 from remake import logistics, transport_capacity, winter_travel
 from remake.campaign import digest
 from v3085_campaign import opened, encoded
+from v3085_results import lines
 from v308_pairs import write
 
 PROTOCOL=json.loads((TOOL_ROOT/'docs/return-diversion-v3087/protocol.json').read_text())
@@ -92,8 +93,24 @@ def observe(case, directory):
             active_convoys=len(game.state.extension['logistics']['convoys'])))
 
 
+def transparent(case,directory,recorded):
+    """No observers or patches on this run; compare every ordinary command."""
+    game=opened(case['scenario'],case['seed'])
+    steps=0
+    for row in lines(recorded/'turns.jsonl.gz'):
+        game.command('observe_turn',{},game.revision)
+        world=game.to_dict()
+        steps+=1
+        assert row['step']==steps and row['world']==digest(world) and row['rng']==world['rng']
+    assert steps==case['turns']
+    to_json(directory/'result.json',dict(case=case,matched_steps=steps,terminal_checksum=game.export_save()['checksum']))
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path);parser.add_argument('index',type=int,choices=(0,1))
+    parser.add_argument('--verify-unobserved',type=Path)
     opts=parser.parse_args();case=PROTOCOL['independent'][opts.index]
-    observe(case,opts.output/f"{case['scenario']}-{case['seed']}")
+    name=f"{case['scenario']}-{case['seed']}"
+    if opts.verify_unobserved:transparent(case,opts.output/name,opts.verify_unobserved/name)
+    else:observe(case,opts.output/name)
