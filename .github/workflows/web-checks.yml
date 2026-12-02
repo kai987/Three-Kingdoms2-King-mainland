@@ -176,13 +176,13 @@ jobs:
       matrix:
         # Start the four long shards per backend before their two half-sized jobs.
         include:
-          - {backend: rust, shard: 1}
-          - {backend: python, shard: 1}
           - {backend: rust, shard: 2}
-          - {backend: python, shard: 2}
-          - {backend: rust, shard: 3}
-          - {backend: python, shard: 3}
           - {backend: rust, shard: 4}
+          - {backend: rust, shard: 1}
+          - {backend: rust, shard: 3}
+          - {backend: python, shard: 1}
+          - {backend: python, shard: 3}
+          - {backend: python, shard: 2}
           - {backend: python, shard: 4}
           - {backend: rust, shard: 5}
           - {backend: python, shard: 5}
