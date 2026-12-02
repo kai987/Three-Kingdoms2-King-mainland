@@ -3,7 +3,7 @@ import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
 import {appendFile, readFile, writeFile} from 'node:fs/promises';
 import {basename} from 'node:path';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync, gzipSync} from 'node:zlib';
 import os from 'node:os';
 
 const [url, manifestFile, output, publicCommit] = process.argv.slice(2);
@@ -21,7 +21,7 @@ try {
     const input = gunzipSync(await readFile(sample.file));
     const header = JSON.parse(input).state;
     const annual = header.month === 12 && header.day === 21;
-    const prior = histories.get(sample.case);
+    const prior = sample.priorFile ? gunzipSync(await readFile(sample.priorFile)).toString('utf8') : histories.get(sample.case);
     const context = await browser.newContext({locale:'ja-JP',viewport:{width:1440, height:900}});
     try {
       const page = await context.newPage();
@@ -70,7 +70,11 @@ try {
         const file = await (await download).path();
         const downloaded = await readFile(file);
         const exportMs = performance.now()-start;
-        if (annual) histories.set(sample.case, await page.evaluate(()=>localStorage.getItem(GameAutosave.STORAGE_KEY)));
+        if (annual && repeat+1===sample.repeats) {
+          const history=await page.evaluate(()=>localStorage.getItem(GameAutosave.STORAGE_KEY));
+          histories.set(sample.case, history);
+          if (!releaseSmoke) await writeFile(output+'.annual-'+sample.case+'-'+sample.period+'.gz', gzipSync(history));
+        }
         const full = await page.evaluate(async () => (await request('/api/save')).checksum);
         if (!full || (expected && expected!==full)) throw Error('Different result for identical starting file');
         expected = full;
@@ -80,7 +84,7 @@ try {
           throw Error('Downloaded save did not reproduce the committed domain');
         const row={case:sample.case, checkpoint:basename(sample.file), period:sample.period, repeat,
           before:[header.year,header.month,header.day], ...measured, importMs, exportMs, reloadMs,
-          locale:await page.evaluate(()=>GameI18n.locale), priorRecoveryBytes:Buffer.byteLength(prior??''), inputBytes:input.length, exportBytes:downloaded.length, checksum:full, browser:browser.version(),
+          locale:await page.evaluate(()=>GameI18n.locale), priorHash:createHash('sha256').update(prior??'').digest('hex'), priorRecoveryBytes:Buffer.byteLength(prior??''), inputBytes:input.length, exportBytes:downloaded.length, checksum:full, browser:browser.version(),
           inputSha256:createHash('sha256').update(input).digest('hex'), machine:os.cpus()[0].model};
         await appendFile(output, JSON.stringify(row)+'\n');
       }

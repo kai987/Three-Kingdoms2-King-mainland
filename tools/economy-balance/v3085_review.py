@@ -83,7 +83,7 @@ def browser(root, output):
             assert len({r['checksum'] for r in rows})==1
             result=dict(build='release' if file.name=='browser.jsonl' else 'baseline',case=case,year=year,
                         date=list(date),kind='annual' if date[1:]==(12,21) else 'month' if date[2]==21 else 'normal',
-                        samples=len(rows),checksum=rows[0]['checksum'],input_bytes=rows[0]['inputBytes'],
+                        samples=len(rows),prior_hash=rows[0]['priorHash'],checksum=rows[0]['checksum'],input_bytes=rows[0]['inputBytes'],
                         export_bytes=rows[0]['exportBytes'])
             for col in ('ms','importMs','exportMs','reloadMs'):
                 values=[r[col] for r in rows]
@@ -95,7 +95,7 @@ def browser(root, output):
         pairs=[]
         for old in (r for r in results if r['build']=='baseline'):
             new=indexed[old['case'],old['year'],old['kind']]
-            assert old['checksum']==new['checksum'] and old['samples']==new['samples']
+            assert old['checksum']==new['checksum'] and old['samples']==new['samples'] and old['prior_hash']==new['prior_hash']
             pairs.append(dict(case=old['case'],year=old['year'],kind=old['kind'],samples_per_build=old['samples'],
                 before_p50=old['ms_p50'],after_p50=new['ms_p50'],before_p95=old['ms_p95'],after_p95=new['ms_p95'],
                 checksum=new['checksum']))
