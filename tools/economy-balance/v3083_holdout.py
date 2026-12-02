@@ -1,5 +1,6 @@
 """Run and reconcile independent, paired 3043 campaigns with timing off/on."""
 import argparse
+from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import json
 import os
@@ -26,7 +27,7 @@ def pair(job):
 
 
 def report(root, output):
-    rows, pairs, reviews = [], [], []
+    rows, pairs, reviews, armies = [], [], [], []
     output.mkdir(parents=True, exist_ok=True)
     for scenario in CONFIG['scenarios']:
         for seed in CONFIG['holdout_seeds']:
@@ -40,11 +41,22 @@ def report(root, output):
                     scenario,seed,3043,version,'rust')
                 assert not meta['audit']['city_resource_mismatches']
                 count = 0
+                military = defaultdict(Counter)
                 with events_at(arm) as events:
                     for line in events:
-                        if b'"event":"grain_deferred"' in line:
+                        if b'"event":"unit_meal_settled"' in line:
+                            event = json.loads(line)['data']
+                            if event['unit_kind']=='march':
+                                military[event['owner']].update(days=1,due=event['required_grain'],
+                                    paid=event['paid_grain'],missing=event['missing_grain'],
+                                    hunger_days=event['hunger_day'],losses=event['losses'])
+                        elif b'"event":"grain_deferred"' in line:
                             reviews.append(dict(scenario=scenario,seed=seed,**json.loads(line)['data']))
                             count += 1
+                for owner, values in sorted(military.items()):
+                    assert values['paid']+values['missing']==values['due']
+                    armies.append(dict(scenario=scenario,seed=seed,version=version,owner=owner,**values))
+                assert sum(v['losses'] for v in military.values())==costs['march_hunger_losses']
                 assert version or not count
                 rows.append(dict(scenario=scenario,seed=seed,version=version,deferrals=count,
                                  **{key:costs[key] for key in MEASURES}))
@@ -54,7 +66,7 @@ def report(root, output):
             pairs.append(dict(scenario=scenario,seed=seed,opening=a[0]['opening_checksum'],
                               control_turns=len(a[1]),candidate_turns=len(b[1]),equal_world_rng=sum(
                                   x['world']==y['world'] and x['rng']==y['rng'] for x,y in zip(a[1],b[1]))))
-    for name, data in [('runs',rows),('pairs',pairs)]:
+    for name, data in [('runs',rows),('pairs',pairs),('march-meals-by-owner',armies)]:
         table(output / (name+'.csv'),data,list(data[0]))
     write(output / 'deferrals.json',reviews)
 
