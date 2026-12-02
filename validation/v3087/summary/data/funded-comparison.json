@@ -1,0 +1,70 @@
+{
+  "convoy": 226,
+  "from_node": "hanzhong",
+  "target": "wudu",
+  "carried": 86,
+  "quoted": 50,
+  "travel_paid": 45,
+  "dock": {
+    "before": {
+      "clock": 1180,
+      "turn": 119,
+      "calendar": [
+        230,
+        5,
+        11
+      ],
+      "home_owner": "wu",
+      "owner": "wei",
+      "id": 226,
+      "status": "returning",
+      "here": "wudu",
+      "previous": "wudu",
+      "next": null,
+      "route": [
+        "hanzhong",
+        "wudu"
+      ],
+      "leg_days": [
+        15
+      ],
+      "progress": 15,
+      "work": 9660000,
+      "bag": 41,
+      "credit": 2252100,
+      "officers": [
+        558
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivered": {
+        "gold": 0,
+        "grain": 1629,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "disposition": "target_changed",
+      "journeys": 3
+    },
+    "received": true,
+    "city": "wudu",
+    "receiver_owner": "wei",
+    "physical_tick": 1175,
+    "stock_before": 2618,
+    "stock_after": 2659,
+    "slots_before": 1,
+    "slots_after": 0,
+    "roster": [
+      558
+    ]
+  },
+  "actual_delivery": 1629,
+  "received": [
+    558
+  ],
+  "reusable_turn": 122
+}

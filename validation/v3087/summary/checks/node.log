@@ -1,0 +1,12 @@
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
+✔ tests/test_remake_economy_supply_events.cjs (79.362541ms)
+events: 109 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+✔ tests/test_remake_events.cjs (91.76525ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.29175

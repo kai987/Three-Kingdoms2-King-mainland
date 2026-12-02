@@ -1,0 +1,94 @@
+{
+  "source": "6ee2be667907b2ddde890552982562ba28bff038",
+  "base": "7d4054c757e8b5780fad0796f88b46fac6058819",
+  "control_checkout": "417c6208342a3d8323b853d57a8135f2a56abf41",
+  "runtime_trees": {
+    "game": "ebbd9c035fe266b242afe1bf470d6c9d51dbfabb",
+    "source": "60515156de1d5fb73945c00da7468efc5bd3a5f1",
+    "crates": "776389ecb9fbe69acfb83dbfb494c1505932b6a9"
+  },
+  "config_sha256": {
+    "game/config/map-source.json": "055d22bbab4cebf587d20cf2a34ca74b184b21580a70bb12dffacff67da00c2f",
+    "game/config/campaigns/city-expansion-map.json": "7d830029f79e2d2237d62886bc8ab03836fc9585bba120ce4ffe7b008800ac65",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "docs/personnel-competition-v3075/opening.json": "afc52121d3d5d98acc1698ad07d9c359bb0afb45378704b250755d1a6b2453e8"
+  },
+  "input_archives": [
+    {
+      "commit": "de4a8a9242291d878a3074c415ec4a98c6388220",
+      "path": "validation/v3085/raw/long/227-02-850502/turn-360.json.gz",
+      "sha256": "dd9f15b3768b7921ed1bb98a9450f90aa6d4c3d770567b0ccaa11d787501928a"
+    },
+    {
+      "commit": "de4a8a9242291d878a3074c415ec4a98c6388220",
+      "path": "validation/v3085/raw/long/227-02-850502/turns.jsonl.gz",
+      "sha256": "9d176af5bd920648b0124777f059f199e22e11ffec4efc15ec37321e8a04c432"
+    },
+    {
+      "commit": "de4a8a9242291d878a3074c415ec4a98c6388220",
+      "path": "validation/v3085/raw/screen/227-02-850501/turn-104.json.gz",
+      "sha256": "8540a180ae8858d64de986ddf26575d84ef2751fc8311ed97237fe0e9a9df7a1"
+    },
+    {
+      "commit": "de4a8a9242291d878a3074c415ec4a98c6388220",
+      "path": "validation/v3085/raw/screen/227-02-850501/turns.jsonl.gz",
+      "sha256": "29bb3c62a9371911f0a26ccafa3aa3553e030672ced217ea004bc02d28f45203"
+    },
+    {
+      "commit": "be3abb600240d68259e27675add3b9584c904f73",
+      "path": "validation/v3086/raw/original/188-152/turn-167.json.gz",
+      "sha256": "2680dad0ea1d5fadab84bd34316f608ccac350ae256cabce924e4f25c6492387"
+    },
+    {
+      "commit": "be3abb600240d68259e27675add3b9584c904f73",
+      "path": "validation/v3086/raw/original/402-180/turn-338.json.gz",
+      "sha256": "5f6ed6024b4d09666bba071776e2738fc6904cd5abee2c8ba3e69e9a2e1f2498"
+    }
+  ],
+  "protocol": {
+    "base": "7d4054c757e8b5780fad0796f88b46fac6058819",
+    "source_archives": {
+      "original": "de4a8a9242291d878a3074c415ec4a98c6388220",
+      "closure": "be3abb600240d68259e27675add3b9584c904f73"
+    },
+    "case": {
+      "scenario": "227-02",
+      "seed": 850502,
+      "convoy": 1638,
+      "original_anchor": 360,
+      "incident_start": 407,
+      "incident_end": 411
+    },
+    "independent": [
+      {
+        "scenario": "227-02",
+        "seed": 870701,
+        "turns": 180
+      },
+      {
+        "scenario": "208-10",
+        "seed": 870702,
+        "turns": 180
+      }
+    ],
+    "decision": "Only implement an off-by-default diversion when a legal, funded route is demonstrated after the return destination changes hands and at a real decision node in the incident. Preserve current day geometry.",
+    "metrics": [
+      "physical receptions",
+      "convoy waiting days",
+      "hunger losses",
+      "convoy ration expenditure and paired difference",
+      "actual grain delivered to original target"
+    ],
+    "gates": [
+      "Match reconstructed 407 state and RNG to published hashes",
+      "Identify capture boundary, actual convoy daily travel and first physical decision node",
+      "Requote with then-current receivers, directional access, weather, receiving capacity, provisions and protected local stock",
+      "Compare uninterrupted, compact and full reloads across the relevant travel and settlement, including 188/402/160",
+      "Compare independent seeds with identical opening and RNG; distinguish absence of a legal diversion from actual recovery",
+      "Publish only generated materials; merge through head-specific successful required checks; verify deployed assets and real browser save progression"
+    ]
+  }
+}

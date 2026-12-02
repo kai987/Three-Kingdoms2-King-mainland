@@ -1,0 +1,19 @@
+{
+  "scenario": "208-10",
+  "seed": 870702,
+  "turns": 180,
+  "completed": 180,
+  "totals": {
+    "departures": 449,
+    "convoy_rations": 86197,
+    "extra_above_base": 19886,
+    "hunger_losses": 0,
+    "transport_receptions": 414,
+    "escort_receptions": 412,
+    "waiting_convoy_days": 62,
+    "grain_unloaded": 616713,
+    "grain_at_original_target": 616713
+  },
+  "phase": "city",
+  "active_convoys": 35
+}

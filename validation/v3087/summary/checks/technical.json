@@ -1,0 +1,9 @@
+{
+  "browser": "Browser plugin not available; repository Playwright",
+  "browser_steps": 15,
+  "native_and_browser_checkpoints": 5,
+  "independent_paired_turns": 360,
+  "unobserved_matched_turns": 360,
+  "checks": "Each saved browser state independently decoded and compared to native full state and RNG",
+  "candidate_implemented": false
+}
