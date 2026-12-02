@@ -1,0 +1,8 @@
+{
+  "first_run": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46925324176",
+  "first_revision": "28f783b917a984ed35a830ab3db1f5fd34ecc3c8",
+  "message": "Python test inventory differs: unregistered=['tests/test_remake_monsoon_cargo.py']; missing=[]",
+  "resolution": "Registered in the economy, logistics, map and save groups. Enumerated all six shards on both supported backends.",
+  "verified_revision": "caf8f44af1184326191c801efd7684791918d9fd",
+  "registry_sha256": "b81d18f8f039604f424781c13e733b19360062d11ea93e0be9d88313d78e7e04"
+}
