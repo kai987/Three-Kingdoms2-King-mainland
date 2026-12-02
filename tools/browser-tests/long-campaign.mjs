@@ -70,6 +70,8 @@ try {
         const file = await (await download).path();
         const downloaded = await readFile(file);
         const exportMs = performance.now()-start;
+        if (repeat===0 && !releaseSmoke)
+          await writeFile(output+'.after-'+sample.case+'-'+measured.turn+'.gz', gzipSync(downloaded));
         if (annual && repeat+1===sample.repeats) {
           const history=await page.evaluate(()=>localStorage.getItem(GameAutosave.STORAGE_KEY));
           histories.set(sample.case, history);

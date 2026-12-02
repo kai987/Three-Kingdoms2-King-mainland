@@ -7,6 +7,7 @@ from pathlib import Path
 
 from common import to_csv
 from remake import march_supply, staging_supply, strategic_granary, transport_capacity, transport_emergency
+from remake.campaign import digest, verified_save_content
 from v3081_observe import engine
 from v3085_results import compare, lines, percentile
 
@@ -72,6 +73,8 @@ def snapshots(directory, locks, waits):
 
 def browser(root, output):
     results=[]
+    native={}
+    matches=[]
     for file in (root/'browser.jsonl',root/'browser-baseline.jsonl'):
         if not file.is_file():
             continue
@@ -81,6 +84,15 @@ def browser(root, output):
             groups[row['case'],row['period'],tuple(row['before'])].append(row)
         for (case,year,date), rows in groups.items():
             assert len({r['checksum'] for r in rows})==1
+            turn=rows[0]['turn']
+            capture=root/(file.name+f'.after-{case}-{turn}.gz')
+            saved=verified_save_content(json.loads(gzip.decompress(capture.read_bytes())))
+            stage='screen' if turn-1<=180 else 'long'
+            if (case,stage) not in native:
+                native[case,stage]={r['step']:r['world'] for r in lines(root/stage/case/'turns.jsonl.gz')}
+            domain=digest(saved['state'])
+            assert domain==native[case,stage][turn-1], (case,turn,'browser domain differs from native')
+            matches.append(dict(file=capture.name,case=case,turn=turn,world=domain))
             result=dict(build='release' if file.name=='browser.jsonl' else 'baseline',case=case,year=year,
                         date=list(date),kind='annual' if date[1:]==(12,21) else 'month' if date[2]==21 else 'normal',
                         samples=len(rows),prior_hash=rows[0]['priorHash'],checksum=rows[0]['checksum'],input_bytes=rows[0]['inputBytes'],
@@ -90,6 +102,7 @@ def browser(root, output):
                 result.update({col+'_p50':percentile(values,.5),col+'_p95':percentile(values,.95)})
             results.append(result)
     if results:
+        to_csv(output/'browser-native-equivalence.csv',matches)
         to_csv(output/'browser-performance.csv',results)
         indexed={(r['case'],r['year'],r['kind']):r for r in results if r['build']=='release'}
         pairs=[]
