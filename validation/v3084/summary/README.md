@@ -39,3 +39,5 @@
 以上结论限于指定三局、三个势力和 108 旬。其他种子、势力或其他日子的直接断供仍需相应证据。未扩大 3083 适用范围，也没有通过调整耗粮率或敌城领粮权限来消除真实损失。
 
 [三组自然对照](data/natural-pairs.csv) · [29 笔单次干预](data/single-decisions.csv) · [五笔隔离对照](data/isolated-decisions.csv) · [实际成交与书令](data/decision-actions.json.gz) · [同部队差异军餐](data/matched-loss-receipts.json) · [将领位置、路权与救援记录](focus/) · [原始复放和检查点](../raw/) · [文件校验](../SHA256SUMS)
+
+[PR #110](https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/110) 已合并，[公开版](https://kai987.github.io/Three-Kingdoms2-King-mainland/) 已核对提交 `beb133d3b6732bc358225646b3c782cbdf240ec1`。默认关闭与手动开启 3083 两种开局都已推进一旬，下载并恢复同校验值的存档。[上线记录](checks/release.json) · [匹配边界与个案](docs/limits.md)
