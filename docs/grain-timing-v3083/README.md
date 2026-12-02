@@ -9,3 +9,5 @@
 - 存档会保存实验版本和复核记录。原有存档没有这两个字段，读档后继续沿用原规则。一个当前可执行的后备报价不能保证次旬仍有资源，实际结果以重新报价、实际扣粮和真实到货为准。
 
 基线和事前验收条件见 [protocol.json](protocol.json)。历史同存档分叉覆盖 55 笔追加和 14 笔确实用于供餐的后单；独立自然观战使用 3043、AI 212、同旬双发、30412，3075 关闭。两组共同使用最新 main 的地图、剧本及经济参数。
+
+[验收结果](results.md) · [复放存档、逐单记录及独立观战原账](https://github.com/kai987/Three-Kingdoms2-King-mainland/tree/codex/grain-timing-v3083-validation-archives/validation/v3083/summary)
