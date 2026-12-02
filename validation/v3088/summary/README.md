@@ -30,3 +30,5 @@
 既有原作调查支持普通资源账户和运输命令的对照。季风航段标定、粮仓押运员、道路中点救援和名额回收按本项目规则验证。尚无原作针对这一组海路参数和敌城救援的逐帧证据。独立观战只覆盖两个预登记剧本各五年，未估算全部剧本中的发生频率。[运输账户](https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/2fdc09dac8ad68a91bfb71f238f4168391268d2e/docs/logistics-v2/cargo-attrition-rules.md) · [航路标定](https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/2fdc09dac8ad68a91bfb71f238f4168391268d2e/docs/route-time-calibration.md) · [原作实机调查](https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/2fdc09dac8ad68a91bfb71f238f4168391268d2e/docs/original-ui.md)
 
 [独立观战与复算说明](docs/validation.md) · [可直接查看的验收数据](https://github.com/kai987/Three-Kingdoms2-King-mainland/tree/codex/sea-escort-v3088-validation-archives/validation/v3088/summary)
+
+[独立种子的实际跨海返程及接收结果](docs/return-sea.md)

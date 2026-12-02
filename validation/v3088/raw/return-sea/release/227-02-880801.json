@@ -1,0 +1,99 @@
+{
+  "checked_turns": 180,
+  "cohort": "positive physical progress on a sea-coded leg after delivery and while returning",
+  "ids": [
+    236
+  ],
+  "whole_lifecycle": {
+    "departures": 1,
+    "transport_receptions": 1,
+    "escort_receptions": 1,
+    "waiting_convoy_days": 0,
+    "hunger_losses": 0,
+    "convoy_rations": 296,
+    "extra_above_base": 76,
+    "grain_at_original_target": 1385,
+    "open_at_cutoff": 0,
+    "waiting_at_cutoff": 0
+  },
+  "passages": [
+    {
+      "convoy": 236,
+      "tick": 1311,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1312,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1313,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1314,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1315,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1316,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1317,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1318,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1319,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1320,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1321,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1322,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    },
+    {
+      "convoy": 236,
+      "tick": 1323,
+      "road": "hepu:jiaozhi:sea",
+      "work": 644000
+    }
+  ]
+}
