@@ -1,0 +1,302 @@
+{
+  "pr": {
+    "mergeCommit": {
+      "oid": "9451b9af8251e750914122bc0a107a63edb8ac29"
+    },
+    "mergedAt": "2026-12-02T11:44:25Z",
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/112"
+  },
+  "base": "5d205c370e2ca2f7a9c4b2d0467e14a2aaf64023",
+  "source": "5086a7c9ca16b835739c15642a9bb250caca5c3e",
+  "archive_before_release": "a4fd1e07837c1f4e01bedf19a4e45750adb6d591",
+  "pr_ci": {
+    "conclusion": "success",
+    "headSha": "5086a7c9ca16b835739c15642a9bb250caca5c3e",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46871137497"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "headSha": "9451b9af8251e750914122bc0a107a63edb8ac29",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "skipped"
+      ],
+      [
+        "verify / source-and-browser",
+        "skipped"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / resupply-ui",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay",
+        "skipped"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-rules",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "skipped"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ],
+      [
+        "verify / wasm-parity",
+        "skipped"
+      ],
+      [
+        "verify / browser-ui",
+        "skipped"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46874176072"
+  },
+  "pages": {
+    "conclusion": "success",
+    "headSha": "9451b9af8251e750914122bc0a107a63edb8ac29",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46874897232"
+  },
+  "package": {
+    "build": "9451b9af8251e750914122bc0a107a63edb8ac29",
+    "engine": "9451b9af8251e750914122bc0a107a63edb8ac29",
+    "artifact": "64db178a92b8b95f23edf0cb7da90aa30c358cd36ffdba5d580375a3194e65a1",
+    "bundle_sha256": "536a24960cc46043e2e60bbc22a0b85aaac28d8f13982b46121cb0f2116ebcda",
+    "module": "source/remake/travel.py",
+    "module_matches_merge": true
+  },
+  "defaults": {
+    "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+    "title": "三國·大陸戰役",
+    "commit": "9451b9af8251e750914122bc0a107a63edb8ac29",
+    "content_sha256": "64db178a92b8b95f23edf0cb7da90aa30c358cd36ffdba5d580375a3194e65a1",
+    "scenario": "mainland184-02",
+    "turn_before": 1,
+    "turn_after": 2,
+    "wharf": 3043,
+    "grain_timing": 0,
+    "ai_strategy": 212,
+    "double_dispatch": true,
+    "coordination": 30412,
+    "personnel_reservation": false,
+    "save_reload_checksum_equal": true,
+    "browser_errors": [],
+    "network_errors": []
+  },
+  "online_checkpoint": {
+    "case": "227-02-850502",
+    "checkpoint": "turn-716.json.gz",
+    "period": 20,
+    "repeat": 0,
+    "before": [
+      246,
+      12,
+      21
+    ],
+    "ms": 2587.4000000059605,
+    "turn": 718,
+    "date": [
+      247,
+      1,
+      1
+    ],
+    "annual": true,
+    "importMs": 2079.5091250000005,
+    "exportMs": 108.964833,
+    "reloadMs": 1335.8214169999992,
+    "locale": "ja",
+    "priorHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "priorRecoveryBytes": 0,
+    "inputBytes": 333540,
+    "exportBytes": 326986,
+    "checksum": "3109e6db32dcb595c4994e734d5e9c7f2a922cd62620ef1d5642f2c8e5da905a",
+    "browser": "156.0.8078.4",
+    "inputSha256": "893ae826b52fd4c3f2ecfd9dd2327b2adb748ab2fc13e24698e4cfcb3065b114",
+    "machine": "Apple M1 Pro"
+  }
+}
