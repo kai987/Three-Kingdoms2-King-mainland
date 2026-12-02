@@ -1,13 +1,14 @@
 """Same-checkpoint experiments. Diagnostic overrides are confined to the observation process."""
 import argparse
 from collections import Counter
+from copy import deepcopy
 from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch
 
 from common import to_json
-from remake import command_books, facilities, faction_economy, grain_market, grain_units, logistics
-from remake import monsoon_cargo, transport_candidates, transport_coordination as scheduler
+from remake import command_books, facilities, faction_economy, grain_market, logistics
+from remake import monsoon_cargo, monsoon_followup, transport_candidates, transport_coordination as scheduler
 from remake.campaign import digest
 from v3081_observe import Recorder, engine
 from v3086_results import read
@@ -23,7 +24,7 @@ def public_snapshot(game, state, city, plan):
         inbound.append(dict(item, monsoon=monsoon_cargo.shipment_view(game, state, row)))
     budget = plan.budgets[city]
     return dict(grain=target.grain, gold=target.gold, owner=target.owner,
-                market=grain_market.row(state, city), wages=budget['wage_gold'],
+                market=deepcopy(grain_market.row(state, city)), wages=budget['wage_gold'],
                 books=command_books.remaining(state, target.owner), inbound=inbound,
                 timeline=forecast.timeline, gaps=forecast.gaps, next_cost=forecast.timeline[0][1])
 
@@ -37,6 +38,9 @@ def replay(save, out, city, ident, start, end, mode, archive_turns=None):
     saved = read(save)
     game = engine(saved['scenario'].removeprefix('mainland'))
     game.load_save(saved, 0)
+    if mode == 'followup':
+        monsoon_followup.configure(game.state,monsoon_followup.VERSION)
+        game.validate(game.state)
     assert start == game.state.turn
     recorder = Recorder()
     decisions, phases, days = [], [], []
@@ -142,7 +146,7 @@ def replay(save, out, city, ident, start, end, mode, archive_turns=None):
                 game.command('observe_turn', {}, game.revision)
             world = game.to_dict()
             world_hash = digest(world)
-            if archive_turns is not None and (mode == 'normal' or not changed):
+            if archive_turns is not None and mode != 'followup' and not changed:
                 assert world_hash == archive_turns[turn-1]['world'] and world['rng'] == archive_turns[turn-1]['rng'], turn
             ledger = []
             for event in sorted(recorder.rows, key=lambda e:e['seq']):
@@ -150,7 +154,10 @@ def replay(save, out, city, ident, start, end, mode, archive_turns=None):
                 row = event.get('data', event)
                 if kind == 'city_meal_settled':
                     totals['all_unpaid'] += row['missing_grain']
-                    if row['city'] == city:
+                    if row['city'] == city or row['city'] == 'wuling' and city == 'fufeng':
+                        if row['city'] != city:
+                            ledger.append(['wuling_meal', row])
+                            continue
                         ledger.append([kind, row])
                         totals['unpaid'] += row['missing_grain']
                         totals['due'] += row['required_grain']
@@ -182,7 +189,7 @@ def replay(save, out, city, ident, start, end, mode, archive_turns=None):
         assert len(decisions) == 1, (ident, len(decisions))
     out.parent.mkdir(parents=True, exist_ok=True)
     write(out,dict(city=city, id=ident, mode=mode, start=start, end=end, input_checksum=saved['checksum'],
-        changed=changed, decisions=decisions, phases=phases, turns=days, totals=dict(totals), transports=target_convoys))
+        diagnostic_override=changed, decisions=decisions, phases=phases, turns=days, totals=dict(totals), transports=target_convoys))
 
 
 def reference(folder):
@@ -200,7 +207,7 @@ if __name__ == '__main__':
     parser.add_argument('id',type=int)
     parser.add_argument('start',type=int)
     parser.add_argument('end',type=int)
-    parser.add_argument('mode',choices=['normal','wait','local','route'])
+    parser.add_argument('mode',choices=['normal','wait','local','route','followup'])
     parser.add_argument('--reference',type=Path)
     args=parser.parse_args()
     replay(args.save,args.out,args.city,args.id,args.start,args.end,args.mode,

@@ -5,7 +5,7 @@ import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 
-const [url,commit,inputs,out]=process.argv.slice(2);
+const [url,commit,inputs,out,followupMode]=process.argv.slice(2);
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'chromium'});
 const checks=[];
@@ -30,9 +30,19 @@ try {
       await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
       await page.locator('#setup-experiments > summary').click();
       assert.equal(await page.locator('#monsoon-cargo-option').isChecked(),false);
+      const followup=page.locator('#monsoon-followup-option');
+      if(followupMode==='followup'){
+        assert.equal(await followup.isChecked(),false);
+        assert.equal(await followup.isDisabled(),true);
+      }
       await page.locator('#monsoon-cargo-option').check();
+      if(followupMode==='followup')await followup.check();
       await page.locator('#begin').click();
       await page.waitForFunction(()=>!busy&&view.game?.extension?.monsoon_cargo_rules_version===3089,null,{timeout:90000});
+      if(followupMode==='followup'){
+        const enabled=await page.evaluate(async()=> (await request('/api/save')).state.extension.monsoon_followup_rules_version);
+        assert.equal(enabled,30810);
+      }
       const fingerprint=()=>page.evaluate(async()=>{const s=await request('/api/save');return [s.checksum,s.state.rng];});
       async function load(name){
         if(await page.locator('#dialog[open]').count())await page.keyboard.press('Escape');
@@ -89,7 +99,7 @@ try {
       await page.screenshot({path:join(out,locale+'-quote.png')});
       assert.equal(await page.locator('vite-error-overlay,nextjs-portal').count(),0);
       assert.equal(page.url(),url);assert.deepEqual(errors,[]);
-      checks.push({commit,locale,title:await page.title(),outcomes,manual:proof[0],unchanged:before,errors});
+      checks.push({commit,locale,...(followupMode==='followup'?{enabledFollowup:30810}:{}),title:await page.title(),outcomes,manual:proof[0],unchanged:before,errors});
       await writeFile(join(out,'checks.json'),JSON.stringify(checks,null,2)+'\n');
     } finally { await context.close(); }
   }

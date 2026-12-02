@@ -71,3 +71,43 @@ class MonsoonCargoTests(TestCase):
                 other.load_save(saved, 0)
                 self.assertEqual(other.export_save(compact=compact), saved)
                 self.assertEqual(other.state.extension.get(monsoon_cargo.FIELD, 0), version)
+
+    def test_followup_requires_monsoon_and_survives_both_save_formats(self):
+        from remake import monsoon_followup
+
+        g = engine('227-02')
+        rules = json.loads((ROOT / 'docs/personnel-competition-v3075/opening.json').read_text())
+        rules['seed'] = 30810
+        g.command('new', rules, 0)
+        self.assertNotIn(monsoon_followup.FIELD, g.state.extension)
+        with self.assertRaises(GameError):
+            g.command('new', dict(rules, monsoon_followup_rules_version=30810), g.revision)
+        g.command('new', dict(rules, monsoon_cargo_rules_version=3089,
+                              monsoon_followup_rules_version=30810), g.revision)
+        for compact in (True, False):
+            other = engine('227-02')
+            other.load_save(g.export_save(compact=compact), 0)
+            self.assertEqual(other.state.extension[monsoon_followup.FIELD], 30810)
+            self.assertEqual(g.to_dict(), other.to_dict())
+
+    def test_followup_requires_strict_coverage_and_payable_on_time_alternative(self):
+        from dataclasses import replace
+        from remake import monsoon_followup
+        from remake.transport_allocation import Candidate
+        from remake.transport_demands import Demand
+
+        demand = Demand('wei', 'city', 'fufeng', 4, 1210, 1119, 1119, installments=((1210, 1119),))
+        sea = Candidate(demand, 'granary', 'liaodong', 'fufeng', (1,), 'fastest', 1200, 1200,
+                        1089, 1089, 1551, 468, 80, 100, 1, {}, followup_bounds=(True,108,217))
+        land = replace(sea, source='liaoxi', escorts=(2,), load=1528, rations=416, return_days=80,
+                       net=1085, conservative_net=1085, followup_bounds=(False,1085,1085))
+        def pick(first, other):
+            return monsoon_followup.alternative(first, [first,other], efficient=True)
+        self.assertIs(pick(sea,land), land)
+        for adjustments in (dict(conservative_arrival=1210), dict(followup_bounds=(False,217,217)),
+                            dict(gold=1), dict(command_books=2), dict(load=1552), dict(rations=469),
+                            dict(escorts=(2,3)), dict(return_days=120), dict(demand=replace(demand,target='qi'))):
+            with self.subTest(adjustments=adjustments):
+                self.assertIs(pick(sea,replace(land,**adjustments)), sea)
+        for first in (replace(sea,conservative_arrival=1210), replace(sea,followup_bounds=None), land):
+            self.assertIs(pick(first,land),first)
