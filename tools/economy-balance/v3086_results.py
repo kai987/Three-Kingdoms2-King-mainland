@@ -50,7 +50,7 @@ def rescue(raw,out):
             key=row['clock'],row['phase']
             if key in merged:assert merged[key]==row
             merged[key]=row
-    totals=Counter(); windows=[]; roadrows=[]
+    totals=Counter(); windows=[]; roadrows=[]; requotes=[]
     for (clock,phase),row in sorted(merged.items()):
         if row['status']!='waiting':continue
         reasons=Counter(c['result'] for c in row['road_review']['corridor_entries'])
@@ -59,6 +59,8 @@ def rescue(raw,out):
             road_eligible=row['actual_road_eligible'],eligible_roads=len(row['receiver_half_road']),quotes=len(row['viable']),
             last_exit_budget=row['last_exit']['route_budget'],last_legal_local_stock=row['last_exit']['local_supply'],
             donor_candidates=len(row['road_review']['donors']),reasons=dict(reasons)))
+        if 'direct_requote' in row:
+            requotes.append(dict(clock=clock,phase=phase,**row['direct_requote']))
         if phase=='settled':
             totals.update(reasons)
             for entry in row['road_review']['corridor_entries']:
@@ -80,10 +82,12 @@ def rescue(raw,out):
             days.append(dict(road=ident,month=month,out_days=forward['days'],back_days=back['days'],
                              halfway_days=6.5,whole_day_midpoint=False))
     to_csv(out/'rescue-windows.csv',windows);to_csv(out/'neighbour-roads.csv',roadrows)
+    assert len(requotes)==621 and all(not r['funded'] and not r['staged'] for r in requotes)
+    to_csv(out/'direct-exit-requotes.csv',requotes)
     to_csv(out/'road-days.csv',days)
     to_json(out/'rescue-summary.json',dict(wait_ticks=len(end),unique_observations=len(windows),
         phases=dict(Counter(r['decision_phase'] for r in windows)),city_owners=dict(Counter(r['city_owner'] for r in end)),
-        settled_reasons=dict(totals),viable=sum(r['quotes'] for r in windows),last=end[-1]))
+        settled_reasons=dict(totals),direct_requotes=len(requotes),viable=sum(r['quotes'] for r in windows),last=end[-1]))
 
 
 def independent(raw,out,key):
