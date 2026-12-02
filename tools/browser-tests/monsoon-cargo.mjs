@@ -84,6 +84,8 @@ try {
         assert.deepEqual(await fingerprint(),before);
       }
       assert.equal(proof[0],proof[1]);
+      const seaQuote=page.locator('#granary-preview-quotes li').filter({hasText:'100–200'});
+      await seaQuote.scrollIntoViewIfNeeded();
       await page.screenshot({path:join(out,locale+'-quote.png')});
       assert.equal(await page.locator('vite-error-overlay,nextjs-portal').count(),0);
       assert.equal(page.url(),url);assert.deepEqual(errors,[]);

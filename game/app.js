@@ -1736,8 +1736,8 @@ function openStrategicGranary(id,back){
      <p>${t('返程','復路')} ${pathLabel(q.return_path)}</p>
      <p>${t(`去程 ${q.days} 日 · 返程 ${q.return_days} 日`,`往路 ${q.days} 日・復路 ${q.return_days} 日`)} ·
       ${q.monsoon_range?monsoonRangeText(q.monsoon_range):t(`預計淨到貨 ${number(q.net)} 糧`,`到着見込み ${number(q.net)} 糧`)}</p>
-     <p>${t(`來源可輸出 ${number(q.free)} 糧 · 來回備糧 ${number(q.rations)}（返程基礎 ${number(q.return_rations)}） · 每千糧到岸估計 ${(q.landed_cents/100).toFixed(2)} 金`,
-       `出発都市の輸送可能量 ${number(q.free)} 糧・往復の準備口糧 ${number(q.rations)}（復路基本 ${number(q.return_rations)}）・千糧当たりの到着費用 ${(q.landed_cents/100).toFixed(2)} 金`)}</p>
+     <p>${t(`來源可輸出 ${number(q.free)} 糧 · 來回備糧 ${number(q.rations)}（返程基礎 ${number(q.return_rations)}） · 每千糧到岸估計${q.monsoon_range?'（風險折算前）':''} ${(q.landed_cents/100).toFixed(2)} 金`,
+       `出発都市の輸送可能量 ${number(q.free)} 糧・往復の準備口糧 ${number(q.rations)}（復路基本 ${number(q.return_rations)}）・千糧当たりの到着費用${q.monsoon_range?'（リスク反映前）':''} ${(q.landed_cents/100).toFixed(2)} 金`)}</p>
      ${q.risk||q.ice.length?`<p>${t('有冬季延誤或結冰風險。','冬季の遅延または結氷の恐れがあります。')}</p>`:''}
      <button type="button" data-granary-quote="${index}">${t('預留這筆調糧','この輸送を確保')}</button></li>`).join('');
     for(const button of list.querySelectorAll('[data-granary-quote]')){
