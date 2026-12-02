@@ -1,5 +1,6 @@
 """Reduce V3.0.8.2 dated decisions, matched splits and independent controls."""
 import argparse
+import csv
 from collections import Counter
 import gzip
 import json
@@ -37,9 +38,9 @@ def corridor_rows(root):
     return rows
 
 
-def order_rows(root):
+def order_rows(folder):
     rows = []
-    for path in sorted((root / 'orders').glob('*/*.json')):
+    for path in sorted(folder.glob('*/*.json')):
         r = read(path)
         c = r['certificate']
         ctl, skip = r['control'], r['skip_once']
@@ -71,8 +72,8 @@ def order_rows(root):
                          skipped_target_meals=len(skip['target_meals']), baseline_target_gap=ct,
                          skip_target_gap=ex, target_gap_delta=ex-ct, **{
                              'world_delta_'+k:skip['totals'].get(k,0)-ctl['totals'].get(k,0) for k in names}))
-    if len(rows)!=29 or sum(r['channel']=='local' for r in rows)!=9:
-        raise ValueError('Expected all 29 certified orders')
+    if not rows:
+        raise ValueError(f'No isolated order replays in {folder}')
     return rows
 
 
@@ -82,7 +83,17 @@ def main():
     parser.add_argument('output', type=Path)
     args = parser.parse_args()
     args.output.mkdir(exist_ok=True,parents=True)
-    for name, rows in [('corridor-meals',corridor_rows(args.raw)),('order-attribution',order_rows(args.raw))]:
+    original = order_rows(args.raw / 'orders')
+    independent = order_rows(args.raw / 'independent-orders')
+    if len(original) != 29 or sum(r['channel'] == 'local' for r in original) != 9:
+        raise ValueError('Historical certificates missing')
+    with (args.output / 'overlapping-orders.csv').open() as stream:
+        identities = {(r['scenario'], r['seed'], r['order']) for r in csv.DictReader(stream)
+                      if r['version'] == '308' and r['confirmed'] == '1'}
+    if identities != {(r['scenario'], r['seed'], r['order']) for r in independent}:
+        raise ValueError('Independent certificates do not match')
+    for name, rows in [('corridor-meals', corridor_rows(args.raw)),
+                       ('order-attribution', original), ('independent-order-attribution', independent)]:
         table(args.output / f'{name}.csv', rows, list(rows[0]))
 
 
