@@ -8,10 +8,11 @@ from v3092_quotes import ReturnQuotes
 
 
 class ReturnWatch:
-    def __init__(self, game, policy, *, case=None):
+    def __init__(self, game, policy, *, case=None, selected_order=None):
         self.game, self.policy, self.case = game,policy,case
         self.quotes, self.changes, self.events = [],[],[]
         self.actor=None
+        self.selected_order=selected_order
         self.transition=None
         self.tested=False
 
@@ -63,7 +64,9 @@ class ReturnWatch:
         def choose(state,row,here,destination,quote,reason):
             if not quote['days'] or (self.case and (row['id'],state.turn)!=(self.case['id'],self.case['decision'])):
                 return retreat(state,row,here,destination,quote,reason)
-            if not self.case and (self.changes or self.tested):
+            if self.selected_order and (state.turn,row['id'])!=self.selected_order:
+                return retreat(state,row,here,destination,quote,reason)
+            if self.policy!='all-routes' and not self.case and (self.changes or self.tested):
                 return retreat(state,row,here,destination,quote,reason)
             known=ReturnQuotes(game,state,row,here,destination)
             world=game.to_dict(state)
@@ -75,7 +78,7 @@ class ReturnWatch:
             selected=quote
             if self.policy=='refill' and first:
                 load=first[0]['can_draw']
-            elif self.policy in ('route','route-only','primary-load') and alternative and alternative['routes']!=quote['routes']:
+            elif self.policy in ('route','route-only','primary-load','all-routes') and alternative and alternative['routes']!=quote['routes']:
                 self.tested=True
                 if self.policy=='primary-load' and first:
                     load=first[0]['can_draw']

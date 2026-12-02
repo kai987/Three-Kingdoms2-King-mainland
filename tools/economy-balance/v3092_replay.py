@@ -13,10 +13,10 @@ from v3092_inputs import SPEC
 from v3092_watch import ReturnWatch
 
 
-def run(out, game, stop, policy, *, case=None, reference=()):
+def run(out, game, stop, policy, *, case=None, reference=(), selected_order=None):
     out.mkdir(parents=True,exist_ok=True)
     historical={r['turn']:r for r in reference}
-    watch=ReturnWatch(game,policy,case=case)
+    watch=ReturnWatch(game,policy,case=case,selected_order=selected_order)
     turns=[]
     with ExitStack() as hooks:
         if policy!='plain':
@@ -52,7 +52,7 @@ def fixed(inputs,out,case,policy):
     run(out/case['name']/policy,g,case['end'],policy,case=case,reference=ref['replay'])
 
 
-def holdout(out,index,policy):
+def holdout(out,index,policy,selected_order=None):
     case=SPEC['independent'][index]
     folder=out/(case['scenario']+'-'+str(case['seed']))
     folder.mkdir(parents=True,exist_ok=True)
@@ -64,7 +64,8 @@ def holdout(out,index,policy):
         write(file,g.export_save(compact=True))
         return
     g.load_save(read(file),0)
-    run(folder/policy,g,case['turns'],policy)
+    label=policy if not selected_order else f'{policy}-{selected_order[0]}-{selected_order[1]}'
+    run(folder/label,g,case['turns'],policy,selected_order=selected_order)
 
 
 if __name__=='__main__':
@@ -77,9 +78,10 @@ if __name__=='__main__':
     natural=subs.add_parser('holdout')
     natural.add_argument('out',type=Path)
     natural.add_argument('index',type=int,choices=[0,1])
+    natural.add_argument('--order',nargs=2,type=int,metavar=('TURN','UNIT'))
     for sub in (fix,natural):
-        sub.add_argument('policy',choices=['normal','refill','route','route-only','primary-load','plain']+(['prepare'] if sub is natural else []))
+        sub.add_argument('policy',choices=['normal','refill','route','route-only','primary-load','all-routes','plain']+(['prepare'] if sub is natural else []))
     a=parser.parse_args()
     if a.cmd=='fixed':
         fixed(a.inputs,a.out,next(r for r in SPEC['cases'] if r['name']==a.case),a.policy)
-    else:holdout(a.out,a.index,a.policy)
+    else:holdout(a.out,a.index,a.policy,tuple(a.order) if a.order else None)

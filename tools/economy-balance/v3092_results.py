@@ -126,8 +126,6 @@ def independent(root,out):
         plain=read(opening/'plain/run.json')['turns']
         normal=read(opening/'normal/run.json')
         base_events=read(opening/'normal/events.json.gz')
-        base_trips=summarize(base_events,read(opening/'normal/terminal.json.gz'),[])
-        base_by_id={t['id']:t for t in base_trips}
         base_quotes=read(opening/'normal/quotes.json.gz')
         for policy in ('normal','refill','route','route-only','primary-load'):
             d=opening/policy
@@ -158,22 +156,31 @@ def independent(root,out):
             original=next(r for r in base_quotes if r['world']==q['world'])
             assert q['rng']==original['rng']
             matching=q['unit']
-            base=base_by_id[matching]
-            actual=next(t for t in trips if t['id']==matching)
+            def from_order(rows, saved, adjustments):
+                boundary = next(i for i,r in enumerate(rows) if r['event']=='movement'
+                    and r['unit_id']==matching and r['event_turn']==q['turn'] and r['action']=='return_successor'
+                    and r['journey_source']==q['source'] and r['target']==q['destination'])
+                tail = [r for r in rows[boundary:] if r['event']=='city' or r['unit_id']==matching]
+                return summarize(tail,saved,adjustments)[0]
+            base=from_order(base_events,read(opening/'normal/terminal.json.gz'),[])
+            actual=from_order(events,read(d/'terminal.json.gz'),run['changes'])
             assert (base['departed'],base['birth'],base['home'])==(actual['departed'],actual['birth'],actual['home'])
             donors=sorted(set(base['donor_draws'])|set(actual['donor_draws']))
             through=(max(base['arrival'] or plain[-1]['turn'],actual['arrival'] or plain[-1]['turn']))*10
             for key in donors:
-                def bills(rows):
+                def bills(rows, end):
                     return sum(r['missing_grain'] for r in rows if r['event']=='city' and r['city']==key
-                               and q['tick']<r['settlement_tick']<=through)
+                               and q['tick']<r['settlement_tick']<=end)
                 city_bills.append(dict(case=opening.name,policy=policy,unit=matching,city=key,
                     after=q['tick'],through_next_meal=through,original_draw=base['donor_draws'].get(key,0),
-                    actual_draw=actual['donor_draws'].get(key,0),original_unpaid=bills(base_events),actual_unpaid=bills(events)))
+                    actual_draw=actual['donor_draws'].get(key,0),original_unpaid=bills(base_events, through),actual_unpaid=bills(events, through),
+                    original_unpaid_to_end=bills(base_events,plain[-1]['turn']*10),
+                    actual_unpaid_to_end=bills(events,plain[-1]['turn']*10)))
             paired.append(dict(case=opening.name,policy=policy,unit=matching,turn=q['turn'],pair_world=q['world'],
                 original_path=base['path'],actual_path=actual['path'],original_eta=base['eta'],
                 original_receipt_turn=base['arrival'],receipt_turn=actual['arrival'],original_received=base['received'],
-                actual_received=actual['received'],original_hunger=base['hunger_losses'],actual_hunger=actual['hunger_losses'],
+                actual_received=actual['received'],original_received_at=base['actual_city'],actual_received_at=actual['actual_city'],
+                departing_strength=actual['departed'],original_hunger=base['hunger_losses'],actual_hunger=actual['hunger_losses'],
                 original_consumed=base['paid'],actual_consumed=actual['paid'],extra_consumption=actual['paid']-base['paid'],
                 extra_days=10*(actual['arrival']-base['arrival']) if actual['arrival'] and base['arrival'] else None,
                 donor_cities=donors))
