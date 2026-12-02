@@ -1,0 +1,36 @@
+{
+  "version": "3.0.9.1",
+  "base": "ce0153cabbafa7fd70a5e1815661181ca96cb89c",
+  "input": "1dcbc8e2645b458ba02f462e12794f95f01d2220",
+  "reference": "5cab4db5d2b638113b6e1006189d837ebbe91b26",
+  "fixed": {
+    "scenario": "208-10",
+    "seed": 890902,
+    "start": 113,
+    "decision": 120,
+    "horizon": 128,
+    "lanes": [
+      "official",
+      "3089",
+      "30810"
+    ],
+    "unpaid": [
+      0,
+      308,
+      170
+    ]
+  },
+  "independent": [
+    {
+      "scenario": "208-10",
+      "seed": 931101,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 931102,
+      "turns": 180
+    }
+  ],
+  "decision": "At live decision boundaries use current physical and uncommitted grain, dated guaranteed receipts strictly before the meal, no future RNG, no assumed departure before crew and destination are approved. Distinguish standing civilian need from a named transfer. Investigate an honestly forecast city shortage separately from the added transfer need. Nanjun supply must preserve Nanxiang outstanding dated demand, Nanjun own meals and committed resources. Only real affordable local buys or ordinary physical shipments with qualified people and command books. No taking grain from a booked convoy. Observe actual settlement sequence, purchases, shipments, people, command books, Wuling, Nanxiang and Nanjun meals, original full crew and arrival. Reject an intervention that shifts deficits or delays/weakens the force. Preserve default official 0. Confirm any candidate on held-out openings without tuning; if none qualifies, report unchanged rules and the observed costs without counting unchanged simulation as a treatment effect."
+}
