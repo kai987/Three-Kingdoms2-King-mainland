@@ -1,0 +1,1026 @@
+[
+  {
+    "name": "official",
+    "commit": "36cb7c714e8c8995674735e8d21bfea2737d5fb4",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 113,
+        "rng": {
+          "state": 3990629146,
+          "draws": 7433
+        },
+        "stock": 5089,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 5089,
+            "gold": 110,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 6100,
+            "gold": 97,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 5356,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 114,
+        "rng": {
+          "state": 189416121,
+          "draws": 7453
+        },
+        "stock": 4723,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 4723,
+            "gold": 92,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 4828,
+            "gold": 97,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 4013,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 115,
+        "rng": {
+          "state": 4101697674,
+          "draws": 7458
+        },
+        "stock": 5143,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 5143,
+            "gold": 109,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 9171,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 3708,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 116,
+        "rng": {
+          "state": 3305240480,
+          "draws": 7473
+        },
+        "stock": 7136,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 7136,
+            "gold": 89,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 5801,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 2860,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 117,
+        "rng": {
+          "state": 385000352,
+          "draws": 7497
+        },
+        "stock": 1514,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 1514,
+            "gold": 89,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 4528,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 4261,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 118,
+        "rng": {
+          "state": 3844703543,
+          "draws": 7530
+        },
+        "stock": 2062,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 2062,
+            "gold": 115,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 8238,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 5572,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 119,
+        "rng": {
+          "state": 831085557,
+          "draws": 7546
+        },
+        "stock": 1897,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 1897,
+            "gold": 95,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 7002,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 4227,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 120,
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 4892,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 4892,
+            "gold": 95,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3726,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 199,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 121,
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 5708,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        },
+        "warehouses": {
+          "wuling": {
+            "grain": 5708,
+            "gold": 99,
+            "market": 1670
+          },
+          "nanjun": {
+            "grain": 8093,
+            "gold": 87,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 308,
+            "gold": 0,
+            "market": 3837
+          }
+        }
+      },
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 4183,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          0,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 4183,
+            "gold": 80,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3726,
+            "gold": 87,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 3840,
+            "gold": 0,
+            "market": 3837
+          }
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "3089",
+    "commit": "36cb7c714e8c8995674735e8d21bfea2737d5fb4",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 113,
+        "rng": {
+          "state": 3990629146,
+          "draws": 7433
+        },
+        "stock": 5089,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 5089,
+            "gold": 110,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 6100,
+            "gold": 97,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 5356,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 114,
+        "rng": {
+          "state": 189416121,
+          "draws": 7453
+        },
+        "stock": 4723,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 4723,
+            "gold": 92,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 4828,
+            "gold": 97,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 4013,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 115,
+        "rng": {
+          "state": 4101697674,
+          "draws": 7458
+        },
+        "stock": 5143,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 5143,
+            "gold": 109,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 9171,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 3708,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 116,
+        "rng": {
+          "state": 3305240480,
+          "draws": 7473
+        },
+        "stock": 7136,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 7136,
+            "gold": 89,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 4386,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 2860,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 117,
+        "rng": {
+          "state": 385000352,
+          "draws": 7497
+        },
+        "stock": 1514,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 1514,
+            "gold": 89,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3113,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 4261,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 118,
+        "rng": {
+          "state": 3844703543,
+          "draws": 7530
+        },
+        "stock": 2098,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 2098,
+            "gold": 115,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 6823,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 6833,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 119,
+        "rng": {
+          "state": 831085557,
+          "draws": 7546
+        },
+        "stock": 1933,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 1933,
+            "gold": 95,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 5587,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 5488,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 120,
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 3526,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 3526,
+            "gold": 95,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3726,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 905,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 121,
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 4652,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        },
+        "warehouses": {
+          "wuling": {
+            "grain": 4652,
+            "gold": 99,
+            "market": 1672
+          },
+          "nanjun": {
+            "grain": 8093,
+            "gold": 87,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 1199,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3155,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          0
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 3155,
+            "gold": 80,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3726,
+            "gold": 87,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 3891,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "30810",
+    "commit": "36cb7c714e8c8995674735e8d21bfea2737d5fb4",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 113,
+        "rng": {
+          "state": 3990629146,
+          "draws": 7433
+        },
+        "stock": 5089,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 5089,
+            "gold": 110,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 6100,
+            "gold": 97,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 5356,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 114,
+        "rng": {
+          "state": 189416121,
+          "draws": 7453
+        },
+        "stock": 4723,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 4723,
+            "gold": 92,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 4828,
+            "gold": 97,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 4013,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 115,
+        "rng": {
+          "state": 4101697674,
+          "draws": 7458
+        },
+        "stock": 5143,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 5143,
+            "gold": 109,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 9171,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 3708,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 116,
+        "rng": {
+          "state": 3305240480,
+          "draws": 7473
+        },
+        "stock": 7136,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 7136,
+            "gold": 89,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 4529,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 2860,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 117,
+        "rng": {
+          "state": 385000352,
+          "draws": 7497
+        },
+        "stock": 1514,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 1514,
+            "gold": 89,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3256,
+            "gold": 93,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 4261,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 118,
+        "rng": {
+          "state": 3844703543,
+          "draws": 7530
+        },
+        "stock": 2096,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 2096,
+            "gold": 115,
+            "market": 1770
+          },
+          "nanjun": {
+            "grain": 6966,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 6706,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 119,
+        "rng": {
+          "state": 831085557,
+          "draws": 7546
+        },
+        "stock": 1931,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 1931,
+            "gold": 95,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 5730,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 5361,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 120,
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        },
+        "stock": 3664,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 3664,
+            "gold": 95,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3726,
+            "gold": 86,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 977,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 121,
+        "rng": {
+          "state": 2451571666,
+          "draws": 7626
+        },
+        "stock": 4652,
+        "received": false,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": {
+          "people": [
+            517
+          ],
+          "source": "wuling",
+          "target": "lingling",
+          "eta": 122,
+          "remaining": 960
+        },
+        "warehouses": {
+          "wuling": {
+            "grain": 4652,
+            "gold": 99,
+            "market": 1672
+          },
+          "nanjun": {
+            "grain": 8093,
+            "gold": 87,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 1271,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      },
+      {
+        "turn": 122,
+        "rng": {
+          "state": 91559142,
+          "draws": 7640
+        },
+        "stock": 3141,
+        "received": true,
+        "troops": 10000,
+        "old_rules": [
+          3089,
+          30810
+        ],
+        "unit": null,
+        "warehouses": {
+          "wuling": {
+            "grain": 3141,
+            "gold": 80,
+            "market": 0
+          },
+          "nanjun": {
+            "grain": 3726,
+            "gold": 87,
+            "market": 12267
+          },
+          "nanxiang": {
+            "grain": 3892,
+            "gold": 0,
+            "market": 4029
+          }
+        }
+      }
+    ],
+    "errors": []
+  }
+]
