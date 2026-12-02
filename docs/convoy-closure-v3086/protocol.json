@@ -1,0 +1,62 @@
+{
+  "base": "9451b9af8251e750914122bc0a107a63edb8ac29",
+  "archive": "de4a8a9242291d878a3074c415ec4a98c6388220",
+  "cases": [
+    [
+      "screen",
+      "208-10-850502",
+      188,
+      152,
+      167,
+      180
+    ],
+    [
+      "long",
+      "227-02-850501",
+      402,
+      180,
+      338,
+      353
+    ],
+    [
+      "screen",
+      "184-02-850501",
+      160,
+      176,
+      176,
+      180
+    ]
+  ],
+  "rescue": {
+    "stage": "long",
+    "case": "227-02-850502",
+    "convoy": 1638,
+    "segments": [
+      [
+        360,
+        540
+      ],
+      [
+        540,
+        713
+      ],
+      [
+        713,
+        720
+      ]
+    ]
+  },
+  "independent": {
+    "scenario": "208-10",
+    "seed": 860601,
+    "turns": 180
+  },
+  "gates": [
+    "Exactly one terminal with no city, stock, troop, personnel or cooldown credit for fully discharged empty consignments",
+    "Retain all physical or unsettled obligations, including the loaded negative control",
+    "From the same pre-transition save compare uninterrupted, compact and full reloads",
+    "Match each observation-only replay to the original world and RNG; trace actual rescue decision windows, donor and receiver costs",
+    "Any new AI dispatch policy gated off; public build and browser checkpoint match the merge"
+  ],
+  "original_reference": "Reproduce mainland game baseline and consult documented original-game parity limits; no ROM or playthrough evidence inferred."
+}
