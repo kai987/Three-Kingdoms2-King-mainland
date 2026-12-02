@@ -312,14 +312,14 @@ battles end_gold end_grain'''.split()
 CITY = 'meals due paid missing shortage_turns longest resident_due garrison_due population_sum active_sum reserves_sum'.split()
 
 
-def analyze(raw, output, stages):
+def analyze(raw, output, stages, *, protocol=PROTOCOL):
     output.mkdir(parents=True,exist_ok=True)
     runs, pairs, gaps, decisions, cases = [],[],[],[],[]
     for stage in stages:
-        for seed in PROTOCOL[stage+'_seeds']:
-            for scenario in PROTOCOL['scenarios']:
+        for seed in protocol[stage+'_seeds']:
+            for scenario in protocol['scenarios']:
                 arms, traces, starts = [], [], []
-                for version in PROTOCOL['versions']:
+                for version in protocol['versions']:
                     folder=raw/stage/f'{scenario}-{seed}'/str(version)
                     meta=read(folder/'run.json')
                     assert (meta['scenario'],meta['seed'],meta['version'],meta['backend'])==(scenario,seed,version,'rust')
@@ -365,10 +365,10 @@ def analyze(raw, output, stages):
                     or b['confirmed_duplicates']<a['confirmed_duplicates'] and b['missing']<=a['missing']):
                 improvements+=1
             for name,x,y,guard in (
-                ('missing',a['missing'],b['missing'],PROTOCOL['shortage_alert_fraction']),
-                ('shortage_turns',a['shortage_turns'],b['shortage_turns'],PROTOCOL['shortage_alert_fraction']),
-                ('escort_rations',expense(a,'rations'),expense(b,'rations'),PROTOCOL['escort_cost_alert_fraction']),
-                ('escort_person_days',expense(a,'rationed_person_days'),expense(b,'rationed_person_days'),PROTOCOL['escort_cost_alert_fraction'])):
+                ('missing',a['missing'],b['missing'],protocol['shortage_alert_fraction']),
+                ('shortage_turns',a['shortage_turns'],b['shortage_turns'],protocol['shortage_alert_fraction']),
+                ('escort_rations',expense(a,'rations'),expense(b,'rations'),protocol['escort_cost_alert_fraction']),
+                ('escort_person_days',expense(a,'rationed_person_days'),expense(b,'rationed_person_days'),protocol['escort_cost_alert_fraction'])):
                 if y>x*(1+guard):
                     alerts.append([phase,a['scenario'],a['seed'],name,x,y])
         exposed={r['scenario'] for r in candidate if r['wharf_departures']}
@@ -376,7 +376,7 @@ def analyze(raw, output, stages):
             paired_turns=sum(r['common_turns'] for r in checked),equal_domain_and_rng_turns=sum(r['equal_turns'] for r in checked),
             versions={str(arm[0]['version']):{k:sum(r[k] for r in arm) for k in MEASURES if k!='longest_city_shortage'}
                       for arm in (base,candidate)})
-    enough=all(len(r['exposed_scenarios'])>=PROTOCOL['min_exposed_scenarios_per_stage']
+    enough=all(len(r['exposed_scenarios'])>=protocol['min_exposed_scenarios_per_stage']
                for r in stages_result.values())
     result=dict(stages=stages_result,alerts=alerts,sufficient_exposure=enough,
                 decision='interim' if len(stages)!=2 else 'retain_3043_insufficient_exposure' if not enough else

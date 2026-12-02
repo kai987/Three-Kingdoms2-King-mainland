@@ -9,9 +9,15 @@ from test_v3056_quotes import QuoteEvidenceTests
 from test_v3071_attribution import AttributionEvidenceTests
 from test_v3072_attribution import DomesticTransferEvidenceTests
 from test_v3081_analysis import OverlapTests
+from test_v3082_screen import WharfScreenTests
 
 
 EXPECTED = {
+    WharfScreenTests: {
+        'test_unfunded_handling_cannot_be_quoted',
+        'test_smaller_load_can_meet_the_deadline_and_source_budget',
+        'test_zero_freight_after_losses_does_not_cover_a_meal',
+    },
     OverlapTests: {
         'test_full_duplicate_requires_actual_earlier_coverage',
         'test_followup_and_unsettled_shipments_are_not_proofs',
