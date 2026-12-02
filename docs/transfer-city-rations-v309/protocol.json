@@ -1,0 +1,30 @@
+{
+  "base": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+  "archive": "1dcbc8e2645b458ba02f462e12794f95f01d2220",
+  "scenario": "208-10",
+  "seed": 890902,
+  "turn": 120,
+  "march": 337,
+  "source": "wuling",
+  "target": "lingling",
+  "controls": [
+    "official",
+    "3089",
+    "30810"
+  ],
+  "start_common": 113,
+  "holdouts": [
+    {
+      "scenario": "208-10",
+      "seed": 930901,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 930902,
+      "turns": 180
+    }
+  ],
+  "criteria": "On the same actual decision prefix compare normal, one-turn delay with a fresh legal quote, and a real paid substitute source. Require no worse arrival than the on-time control for necessary reinforcement, no reduction in officers or delivered troop strength, no displaced hunger or actionable military loss; preserve already-paid official meals. A new rule requires an identifiable usable improvement under these conditions. Independent comparisons report city meals due/paid/unpaid, unique transfers and actually received on or before the original ETA, hunger, attacks and battles. Keep unresolved and failed arrivals in the denominator and split by outcome. If none qualify, deliver evidence and a reproducible regression tool; no runtime default change.",
+  "limits": "Only information available before the order. Do not use later same-day deliveries or future random draws for choosing. Control goals and incoming candidates are identified separately. No extra book, gold, officer or grain."
+}
