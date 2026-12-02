@@ -1587,7 +1587,7 @@ function openStrategicGranary(id,back){
  const interactive=view.game.phase==='city';
  const statuses={reserved:['已預留','確保済み'],dispatched:['已發運','発送済み'],in_transit:['運輸中','輸送中'],
   delayed:['延誤','遅延'],diverted:['改道','迂回'],delivered:['已交付','到着済み'],partially_delivered:['部分交付','一部到着'],
-  returned:['已實際接收運隊','輸送隊受け入れ済み'],failed:['運輸失敗','輸送失敗'],cancelled:['已取消','取消済み']};
+  settled:['空運隊已結案','空の輸送隊は任務終了'],returned:['已實際接收運隊','輸送隊受け入れ済み'],failed:['運輸失敗','輸送失敗'],cancelled:['已取消','取消済み']};
  const reasons={ownership:['城市易主','所属変更'],expired:['預留逾期','確保期限切れ'],source_safety:['來源城保留量不足','出発都市の必要備蓄不足'],
   no_legal_route:['沒有合法去程','往路を確保できない'],no_legal_return:['沒有合法返程','復路を確保できない'],
   no_eligible_escort:['無合資格的押運武將','護送可能な武将がいない'],source_convoy_limit:['來源城已有運隊','出発都市に輸送隊がいる'],
@@ -1600,7 +1600,7 @@ function openStrategicGranary(id,back){
   no_return_route:['無法返程','帰還経路なし'],journey_limit:['已達改道上限','迂回回数上限'],
   returned_home:['已返回原城','出発都市へ帰還'],received_elsewhere:['由其他城市接收','別の都市で受け入れ'],
   city_full:['接收城市名冊已滿','受け入れ都市の武将枠が満員'],manual:['手動操作','手動操作'],
-  surrender_settlement:['受降時實際接收','降伏時に受け入れ']};
+  empty_closed:['交付後已無人員或物資','引渡後の護送員・積荷なし'],surrender_settlement:['受降時實際接收','降伏時に受け入れ']};
  const stateReason=key=>t(...(reasons[key]||['路況或執行條件已變更','経路または実行条件が変わりました']));
  const facts=[
   ['官倉總糧','官倉の総量',city.total],['普通可動用','通常の使用可能量',city.available],

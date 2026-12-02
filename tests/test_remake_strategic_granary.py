@@ -128,6 +128,49 @@ class StrategicGranaryTests(TestCase):
         self.assertTrue(logistics.valid_grain_receipt({k:receipt[k] for k in logistics.RECEIPT_FIELDS}))
         self.assertEqual(receipt['cargo_delivered'],history[0]['delivered_grain'])
 
+    def test_empty_closure_respects_resources_and_unsettled_orders(self):
+        g = start()
+        book(g)
+        command(g, 'dispatch', order=1)
+        advance(g)
+        state = g.state
+        row, = logistics._pool(state)['convoys']
+        self.assertTrue(row['delivery_done'])
+        row['officers'].clear()
+        row['cargo']['grain'] = 0
+        row['journeys'][-1]['supply']['remaining'] = 0
+        self.assertTrue(logistics._discharged_empty(state, row))
+        for field in ('gold', 'grain', 'reserves', 'treasure'):
+            with self.subTest(field=field), patch.dict(row['cargo'], {field: 1}):
+                self.assertFalse(logistics._discharged_empty(state, row))
+        with patch.dict(row['journeys'][-1]['supply'], remaining=1):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        with patch.dict(row, officers=[178]):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        with patch.dict(row, delivery_done=False):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        order=granary.pool(state)['orders']['1']
+        with patch.dict(order, delivered_turn=None):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        with patch.dict(state.extension, transport_coordination={'convoys': {str(row['id']): {}}}):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        task={'sender': 99, 'kind': 'convoy', 'target': row['id'], 'phase': 'approach'}
+        with patch.dict(state.extension, route_safety={'missions': {'9': task}}):
+            self.assertFalse(logistics._discharged_empty(state, row))
+        with patch.dict(state.extension, route_safety={'missions': {'9': dict(task, id=9, phase='return', receiver_end=None)}}):
+            self.assertTrue(logistics._discharged_empty(state, row))
+            from remake import route_safety
+            route_safety.discharged(state, row['id'])
+            self.assertEqual(state.extension['route_safety']['missions']['9']['receiver_end']['city'], None)
+        grain_before = [c.grain for c in state.cities.values()]
+        logistics.synchronize(g,state)
+        logistics.synchronize(g,state)
+        self.assertEqual([c.grain for c in state.cities.values()],grain_before)
+        self.assertEqual(logistics._pool(state)['convoys'],[])
+        closed=[r for r in logistics._pool(state)['reports'] if r['details']['reason']=='empty_closed']
+        self.assertEqual(len(closed),1)
+        self.assertEqual([(o['status'],o['reception']) for o in granary.pool(state)['history']],[('settled',None)])
+
     def test_ownership_and_safety_preemption_unlock_orders(self):
         for city in (SOURCE,TARGET):
             g = start()

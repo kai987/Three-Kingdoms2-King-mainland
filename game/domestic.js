@@ -103,7 +103,8 @@
   function reportText(report){
    const d=report.details||{};
    if(report.kind?.startsWith('transport_')){
-    const returning=d.reason==='returned'?['已返抵','帰還済み']:
+    const returning=d.reason==='empty_closed'?['空運隊已結案','空の輸送隊は任務終了']:
+     d.reason==='returned'?['已返抵','帰還済み']:
      d.reason==='no_friendly_city'?['無接收城，運輸結束','受入先なし・輸送終了']:['開始返程','帰還を開始'];
     const titles={transport_departed:['運輸出發','輸送出発'],transport_arrived:['運輸抵達','輸送到着'],
      transport_returned:returning,transport_weather:['運輸天候損耗','輸送の天候損耗']};
