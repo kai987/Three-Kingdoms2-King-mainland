@@ -1,0 +1,71 @@
+{
+  "engine_base": "5d62767b7d6dd026f94003a3f6bbb2e6e48f6979",
+  "v3081_archive": "9dfdff44875a16c8bb61249a89957a891ff15312",
+  "opening": "docs/personnel-competition-v3075/opening.json",
+  "corridor_order": [
+    [
+      "cangwu",
+      "nanhai"
+    ],
+    [
+      "fuling",
+      "badong"
+    ],
+    [
+      "wei",
+      "dongjun"
+    ]
+  ],
+  "screen_version": 308,
+  "screen_horizon_turns": 9,
+  "screen_phases": [
+    "urgent",
+    "followup",
+    "elective"
+  ],
+  "holdout": {
+    "seeds": [
+      82300867,
+      82300893
+    ],
+    "scenarios": [
+      "200-01",
+      "208-10",
+      "221-07",
+      "227-02"
+    ],
+    "turns": 108,
+    "reference_versions": [
+      3043,
+      308
+    ]
+  },
+  "pair_alert_fraction": 0.2,
+  "development_head": "47fdbd7d5f4f304739f84267b214091fc5bb55ad",
+  "source_git_trees": {
+    "source": "363e5ae50ae999e4b93c8da466503e926c20365e",
+    "game": "691a557f0f0550ec7da6422199aa65a8de5d84c0",
+    "crates/march-core": "065c187828e6a0743bd31af879df8d27feb31db4"
+  },
+  "input_sha256": {
+    "docs/personnel-competition-v3075/opening.json": "afc52121d3d5d98acc1698ad07d9c359bb0afb45378704b250755d1a6b2453e8",
+    "docs/wharf-scheduling-v3082/protocol.json": "398ab6ae3a65fa655a5312f85ab0019d1991873fc1a04b42559750486166b664",
+    "build/march-core/libmarch_core.dylib": "7e5c0e6810ad1f34a538cf9c3ccba76dad5be0acb69ba9f59f3c1a1a214c4985",
+    "game/config/navigation-geometry.json": "2709e86f84874c6c9681addc2f5fb9e5c421a4774de8d804131c7043cba7c4a1",
+    "game/config/route-geometry.json": "1a553b38df834823a08a2febe752dc3e0523d7c22fec8d15056336a191108199",
+    "game/config/map-source.json": "055d22bbab4cebf587d20cf2a34ca74b184b21580a70bb12dffacff67da00c2f",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/221-07.json": "b2c57117aed0744898419336bf02bf9e49884ea0ba7947a0635e5de51e044f62",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8"
+  },
+  "python": "3.13.16",
+  "hashseed": 0,
+  "backend": "rust",
+  "account_checks_both_arms": {
+    "city_resource_mismatches": 0,
+    "audited_commands": 1728,
+    "city_resource_accounts_checked": 418912
+  }
+}
