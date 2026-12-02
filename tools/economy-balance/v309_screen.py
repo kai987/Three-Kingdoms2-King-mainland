@@ -1,7 +1,6 @@
 """Same-seed diagnostic bounds for a single staging decision, outside the game runtime."""
 import argparse
 from contextlib import ExitStack
-import json
 from pathlib import Path
 from unittest.mock import patch
 
@@ -95,6 +94,7 @@ def run(folder, out, policy):
     if override is None:
         assert game.export_save(compact=True)==read(folder/'terminal.json.gz')
     out.mkdir(parents=True,exist_ok=True)
+    write(out/'terminal.json.gz',game.export_save(compact=True))
     write(out/'events.json.gz',rows)
     write(out/'trips.json.gz',trips)
     write(out/'worlds.json.gz',worlds)

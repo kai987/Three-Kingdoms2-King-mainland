@@ -7,7 +7,7 @@ from pathlib import Path
 from common import to_csv
 from v3086_results import read
 from v309_observe import SPEC, metrics
-from remake.campaign import verified_save_content
+from remake.campaign import digest, verified_save_content
 
 
 def fixed_reports(raw, out):
@@ -86,7 +86,7 @@ def fixed_reports(raw, out):
 
 
 def economic_reports(raw,out):
-    cohort, trials, contexts=[],[],[]
+    cohort, trials, contexts, matched_arrivals=[],[],[],[]
     for case in SPEC['holdouts']:
         label=f"{case['scenario']}-{case['seed']}"
         opening=None
@@ -100,6 +100,8 @@ def economic_reports(raw,out):
             assert opening==state
             assert read(folder/'parity.json')==dict(turns=case['turns'],identical=True)
             ref=read(folder/'result.json')
+            terminal=verified_save_content(read(folder/'terminal.json.gz'))['state']
+            assert terminal['battle_counter']==ref['battles'] and digest(terminal)==read(folder/'worlds.json')[-1][1]
             with gzip.open(folder/'events.jsonl.gz','rt') as stream:
                 totals,trips=metrics(map(json.loads,stream),case['turns']+1)
             assert trips==read(folder/'transfers.json.gz') and all(ref[k]==v for k,v in totals.items())
@@ -113,6 +115,8 @@ def economic_reports(raw,out):
             assert totals==r['metrics'] and trips==read(folder/'trips.json.gz')
             original_worlds=read(raw/'natural'/label/'official/worlds.json')
             worlds=read(folder/'worlds.json.gz')
+            terminal=verified_save_content(read(folder/'terminal.json.gz'))['state']
+            assert terminal['battle_counter']==r['battles'] and digest(terminal)==worlds[-1][1]
             expected=original_worlds[:override['turn']-1] if override else original_worlds
             assert worlds[:len(expected)]==expected and len(worlds)==case['turns']
             if override:
@@ -121,6 +125,18 @@ def economic_reports(raw,out):
             trials.append(dict(**economic_row(case,policy,totals,r['battles']),departures_screened_as_risk=len(r['screen']),
                 substitution_available=sum(any(x['equivalent'] for x in d['options']) for d in r['screen']),
                 original_turn=override['turn'] if override else None))
+        first=impacted[0] if impacted else None
+        if first:
+            for lane in ('normal','delay'):
+                trips=read(raw/'screen'/label/lane/'trips.json.gz')
+                movements=[t for t in trips if t['source']==first['city'] and t['target']==first['target']
+                           and t['owner']==first['owner'] and t['start']>=first['turn'] and t['arrival'] is not None]
+                movements.sort(key=lambda t:(t['arrival'],t['start'],t['id']))
+                focal=next((t for t in movements if set(first['crew'])<=set(t['people'])),None)
+                matched_arrivals.append(dict(case=label,policy=lane,first_order=first['turn'],source=first['city'],
+                    target=first['target'],expected_turn=first['eta'],people=first['crew'],troops=first['soldiers'],
+                    matched=focal,late_days=(focal['arrival']-first['eta'])*10 if focal else None,
+                    first_replacement=movements[0] if movements else None))
         for d in impacted:
             contexts.append(dict(case=label,turn=d['turn'],source=d['city'],target=d['target'],crew=d['crew'],
                 reference_eta=d['eta'],outgoing_troops=d['soldiers'],depart_gap=d['budget']['projected_gap'],
@@ -128,6 +144,7 @@ def economic_reports(raw,out):
     to_csv(out/'independent-campaigns.csv',cohort)
     to_csv(out/'independent-interventions.csv',trials)
     to_csv(out/'independent-donor-opportunities.csv',contexts)
+    to_csv(out/'independent-first-receipts.csv',matched_arrivals)
 
 
 def economic_row(case,lane,values,battles):
