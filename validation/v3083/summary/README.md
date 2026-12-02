@@ -48,3 +48,5 @@
 正式默认配置为 AI 212、同旬双发、30412 调度、3043 河埠和 3075 关闭。实验版本 3083 可在新战役界面手动选择，原存档按已有设置恢复。完整逐局、逐单记录和复算方法见归档。
 
 [独立逐局收支](data/runs.csv) · [配对变化](data/paired-effects.csv) · [逐势力军队供餐](data/march-meals-by-owner.csv) · [69 笔逐单复放](data/same-save-orders.csv) · [保护餐次强制等待对照](data/protected-stress.csv) · [复算说明](docs/reproduce.md) · [固定输入与账户校验](checks/manifest.json) · [原始流水与存档](../raw/) · [文件校验](../SHA256SUMS)
+
+[PR #109](https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/109) 已合并。公开版提交为 `5d78730f9239684ddacdd142be7d3acea276c503`。已用默认关闭和手动开启复核的两种开局推进观战并验证存读档。[公开版验收](checks/release.json) · [保护餐次个案](docs/protected-meals.md)

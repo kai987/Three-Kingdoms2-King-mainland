@@ -20,3 +20,5 @@ python3 -B tools/economy-balance/v3083_report.py "$ARCHIVE/raw" "$OUT/from-archi
 python3 -B tools/economy-balance/v3083_protected.py "$OUT/cases" "$A81" "$A82" "$OUT/stress"
 python3 -B "$ARCHIVE/summary/sources/summary_text.py" "$OUT/from-archive" "$OUT/results.md" "$ARCHIVE/raw/stress"
 ~~~
+
+本机附加的 Node 测试最初在 23.7.0 下遇到既有士兵图像重建压缩哈希差异；切换至项目 CI 使用的 Node 24 后重新执行全部 tests/test_remake_*.cjs。发布过程保留了首次日文提示检查失败和随后更新语言包指纹的记录。

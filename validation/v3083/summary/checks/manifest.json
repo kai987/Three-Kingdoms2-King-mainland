@@ -21,7 +21,7 @@
   "necessary_controls": "First dated meal crossing per historical archive, scenario and purchase/transport channel, in sorted case/order order. Keep every resulting stratum.",
   "candidate": "One-turn repricing of a follow-up city order, only with reliable previous physical supply, a fully funded local fallback, safe stocks and time before the first unpaid installment. One deferral per demand episode; recalculate after resources change.",
   "decision": "Default off. Reject wider use if waiting causes avoidable hunger or systematic cost increases. Report all paired city, march, convoy and command outcomes, including open returns.",
-  "source": "e467690daf7f37372e0e2952ca229323c200ebc4",
+  "source": "58582e27f887f85ce08e922ded3ec1bd6c0e9d2f",
   "protocol_commit": "ca37f61272fd671909f12d4e289889fc379194f7",
   "prior_archives": [
     "9dfdff44875a16c8bb61249a89957a891ff15312",
@@ -45,5 +45,29 @@
   },
   "observed_commands": 2160,
   "checked_accounts": 500963,
-  "account_mismatches": 0
+  "account_mismatches": 0,
+  "first_pr_ci": {
+    "run": 46834795189,
+    "commit": "e467690daf7f37372e0e2952ca229323c200ebc4",
+    "conclusion": "failure",
+    "cause": "Missing Japanese dependency message for 3083",
+    "fix": "58582e27f887f85ce08e922ded3ec1bd6c0e9d2f"
+  },
+  "browser_default_check": {
+    "run": 46836526681,
+    "stale_expectation": "one unchecked control; two after adding 3083",
+    "updated_check": "7cadf83d8170a67ecb7cb8fd45fc30d050c56787",
+    "verified_locally": [
+      "desktop-chromium",
+      "touch-chromium"
+    ]
+  },
+  "local_engine_rules_commit": "a615d866",
+  "final_pr_head": "7cadf83d8170a67ecb7cb8fd45fc30d050c56787",
+  "main_merge": "5d78730f9239684ddacdd142be7d3acea276c503",
+  "intermediate_ci": {
+    "run": 46835460404,
+    "source_check": "stale SHA-256 of updated Japanese catalog in ruler affiliation report",
+    "fix": "d5ec9a41f507e98d7e747376ce4c2c00908e0388"
+  }
 }
