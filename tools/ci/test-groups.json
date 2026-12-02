@@ -1120,6 +1120,15 @@
         "scenarios"
       ]
     },
+    "tests/test_remake_grain_timing.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "map",
+        "save"
+      ]
+    },
     "tests/test_remake_personnel_reservation.py": {
       "tier": "related",
       "groups": [

@@ -8,7 +8,7 @@ from time import process_time
 
 from . import army_relief, command_books, convoy_relief, faction_economy, logistics
 from . import logistics_rules, logistics_strategy, strategic_granary, transport_emergency, transshipment
-from . import personnel_reservation, transport_candidates, transport_demands
+from . import grain_timing, personnel_reservation, transport_candidates, transport_demands
 from .errors import GameError
 from .transport_allocation import select
 from .transport_demands import Demand
@@ -338,6 +338,10 @@ def _defer_city_quote(row, now):
 
 def _try_recovery(game, state, choices, books, reserve, operation, work, refused, plan):
     while (row := select(choices, books, efficient=operation.efficient, reserve_for_orders=reserve)) is not None:
+        if grain_timing.POOL in state.extension and grain_timing.defer(
+                state, row, choices, plan, operation.now, books, reserve):
+            choices[:] = [other for other in choices if other.demand.key != row.demand.key]
+            continue
         if state.extension.get(personnel_reservation.FIELD) == personnel_reservation.VERSION and row.channel == 'regional':
             alternative = personnel_reservation.compare(game, state, row, choices, plan, operation.now, books - reserve)
             if alternative:
@@ -396,7 +400,9 @@ def _run_recovery(game, state, owner, phase):
         demands = sorted(_timers(state, owner, found, phase=phase, shadow=False),
                          key=lambda row: (row.priority, row.deadline if features['preparation']
                                           else row.original_deadline, -row.remaining, row.key))
-        actionable = [row for row in demands if row.priority <= PHASES[phase] and (row.remaining or row.gold)]
+        reviews = state.extension.get(grain_timing.POOL, {})
+        actionable = [row for row in demands if (row.remaining or row.gold) and
+                      (row.priority <= PHASES[phase] or reviews and grain_timing.due(reviews, row, state.turn))]
         books = command_books.remaining(state, owner)
         reserve = _reserved_books(state, owner)
         stock = transport_demands.source_stock(state, plan) if recorder is not None else 0
