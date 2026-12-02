@@ -656,7 +656,14 @@ test('new campaigns select the latest experiments and localize the observer tran
   await expect(option).toHaveValue(version);
  }
  const experiments=page.locator('#setup-experiments');
- await expect(experiments.locator('input[type=checkbox]:not(:checked)')).toHaveCount(1);
+ await expect(experiments.locator('input[type=checkbox]:not(:checked)')).toHaveCount(2);
+ const timing=experiments.locator('#grain-timing-option');
+ await expect(timing).not.toBeChecked();
+ await expect(timing).toHaveAccessibleName(/遠期追加調糧/);
+ await option.selectOption('30411');
+ await expect(timing).toBeDisabled();
+ await option.selectOption('30412');
+ await timing.check();
  await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
  await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
  await expect(page.locator('#winter-weather-option')).not.toBeChecked();
@@ -685,6 +692,7 @@ test('new campaigns select the latest experiments and localize the observer tran
   node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:212,
   ai_logistics_policy:{occupation:true,after_six:60,no_source:55}
  });
+ expect(saved.state.extension.grain_timing_rules_version).toBe(3083);
  expect(saved.state.extension.transport_coordination.features.pagination).toBe(true);
  expect(saved.state.extension.transport_coordination.features.meal_priority).toBe(true);
  expect(saved.state.extension.transport_coordination.features.route_reuse).toBe(true);
