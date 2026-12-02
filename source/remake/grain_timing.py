@@ -23,7 +23,7 @@ def validate(state):
         raise ValueError('Invalid grain timing rules')
     for city, row in reviews.items():
         if (city not in state.cities or not isinstance(row, list) or len(row) != 3
-                or row[0] not in state.extension['command_books']['factions']
+                or not isinstance(row[0], str) or row[0] not in state.extension['command_books']['factions']
                 or any(type(n) is not int for n in row[1:])
                 or not 1 <= row[1] <= row[2] <= state.turn):
             raise ValueError('Invalid grain timing review')

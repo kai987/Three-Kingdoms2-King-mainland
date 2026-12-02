@@ -74,6 +74,7 @@ class GrainTimingTests(unittest.TestCase):
             restored=engine('227-02')
             restored.load_save(saved,0)
             self.assertEqual(restored.export_save(compact=compact),saved)
-        game.state.extension[rule.POOL][city.id][2]=2
-        with self.assertRaises(ValueError):
-            rule.validate(game.state)
+        for invalid in ([city.owner,1,2], [[],1,1], [city.owner,True,1]):
+            game.state.extension[rule.POOL][city.id]=invalid
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                rule.validate(game.state)
