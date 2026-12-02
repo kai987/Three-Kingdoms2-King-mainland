@@ -1,0 +1,10 @@
+{
+  "same_prefix": [
+    "841df3f69b9b3d4a3c6fee3be3e2f9aa57d1f2031ea943cb64c0b873cd2fa547",
+    "85d4a5cf2a10397344dba4229ac178558f8b91cf1077e892ecc55002b9f6e507"
+  ],
+  "additional_load_lower": 5056,
+  "additional_load_upper": 4494,
+  "original_meals_unpaid": 0,
+  "candidate_meals_unpaid": 0
+}

@@ -1,0 +1,5108 @@
+[
+  {
+    "step": 126,
+    "matched": false,
+    "world": "22c5b5ccb070891560d9dd540854fdfe4a2294ca5c1a91055afa2b1b2ac096ad",
+    "rng": {
+      "state": 262459399,
+      "draws": 9046
+    },
+    "before": {
+      "turn": 126,
+      "stock": 2515,
+      "gold": 72,
+      "owner": "wei",
+      "market": {
+        "stock": 1293,
+        "capacity": 4464,
+        "monthly_supply": 1488,
+        "last_restock_month": 2766,
+        "opening_stock": 4464,
+        "restocked": 0,
+        "purchased": 3171,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 39,
+      "orders": [],
+      "timeline": [
+        [
+          1264,
+          1400,
+          0
+        ],
+        [
+          0,
+          1367,
+          0
+        ],
+        [
+          0,
+          1368,
+          0
+        ],
+        [
+          1132,
+          1401,
+          0
+        ],
+        [
+          0,
+          1368,
+          0
+        ],
+        [
+          0,
+          1368,
+          0
+        ],
+        [
+          1332,
+          1402,
+          0
+        ],
+        [
+          0,
+          1369,
+          0
+        ],
+        [
+          0,
+          1369,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          356
+        ],
+        [
+          4,
+          269
+        ],
+        [
+          5,
+          1368
+        ],
+        [
+          6,
+          1368
+        ],
+        [
+          7,
+          70
+        ],
+        [
+          8,
+          1369
+        ],
+        [
+          9,
+          1369
+        ]
+      ]
+    },
+    "after": {
+      "turn": 127,
+      "stock": 3588,
+      "gold": 85,
+      "owner": "wei",
+      "market": {
+        "stock": 1452,
+        "capacity": 4356,
+        "monthly_supply": 1452,
+        "last_restock_month": 2767,
+        "opening_stock": 0,
+        "restocked": 1452,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 37,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          1365,
+          0
+        ],
+        [
+          0,
+          1365,
+          4876
+        ],
+        [
+          1064,
+          1399,
+          0
+        ],
+        [
+          0,
+          1366,
+          0
+        ],
+        [
+          0,
+          1366,
+          0
+        ],
+        [
+          1252,
+          1399,
+          0
+        ],
+        [
+          0,
+          1367,
+          0
+        ],
+        [
+          0,
+          1367,
+          0
+        ],
+        [
+          1252,
+          1400,
+          0
+        ]
+      ],
+      "receipts": [
+        {
+          "convoy": 260,
+          "order": 289,
+          "source": "donglai",
+          "eta": 2,
+          "conditional_eta": null,
+          "net": 975,
+          "cargo": 5446,
+          "status": "reliable"
+        },
+        {
+          "convoy": 261,
+          "order": 290,
+          "source": "donglai",
+          "eta": 2,
+          "conditional_eta": null,
+          "net": 3901,
+          "cargo": 4357,
+          "status": "reliable"
+        }
+      ],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          214
+        ],
+        [
+          9,
+          148
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 2,
+          "original_deadline": 1280,
+          "deadline": 1280,
+          "requested": 6169,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 6169,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "urgent",
+          "outcome": "has_offer",
+          "donor_stock": 2721370,
+          "blockers": {
+            "source_policy": 38,
+            "no_eligible_escort": 86,
+            "source_convoy_limit": 2,
+            "source_minimum_reserve": 10,
+            "too_late_or_already_covered": 2,
+            "source_safety": 7,
+            "no_return_rations": 1,
+            "source_demand": 5,
+            "no_escorts": 39,
+            "source_transport_busy": 1,
+            "source_gold": 5,
+            "after_near_term_meals": 4
+          }
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "urgent",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 2,
+          "channel": "local",
+          "source": "xuantu",
+          "target": "xuantu",
+          "escorts": [
+            120
+          ],
+          "mode": "",
+          "arrival": 1250,
+          "conservative_arrival": 1250,
+          "net": 1293,
+          "conservative_net": 1293,
+          "load": 1293,
+          "rations": 0,
+          "gold": 19,
+          "outward_days": 0,
+          "return_days": 0,
+          "occupation_days": 0,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 1293
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "urgent",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 2,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 5813,
+          "conservative_net": 5813,
+          "load": 6697,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "urgent",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 2,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2128,
+          "rations": 442,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "urgent",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 2,
+          "channel": "granary",
+          "source": "yingchuan",
+          "target": "xuantu",
+          "escorts": [
+            397
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 1958,
+          "rations": 461,
+          "gold": 0,
+          "outward_days": 73,
+          "return_days": 92,
+          "occupation_days": 180,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "urgent",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 2,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2149,
+          "rations": 405,
+          "gold": 0,
+          "outward_days": 80,
+          "return_days": 67,
+          "occupation_days": 150,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "stock_flow",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "city": "xuantu",
+          "owner": "wei",
+          "kind": "buy",
+          "grain": 1293,
+          "gold": 19,
+          "rate": 14,
+          "channel": "emergency",
+          "payer": "xuantu",
+          "opening_stock": 1293,
+          "stock": 0,
+          "capacity": 4464,
+          "monthly_supply": 1488
+        }
+      },
+      {
+        "event": "dispatch",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "convoy": null,
+          "immediate_received": 1293,
+          "retained_purchase": 0,
+          "reason": null,
+          "books_used": 1,
+          "source_grain_before": 2515,
+          "source_grain_after": 3808,
+          "source_gold_before": 72,
+          "source_gold_after": 53,
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 2,
+          "channel": "local",
+          "source": "xuantu",
+          "target": "xuantu",
+          "escorts": [
+            120
+          ],
+          "mode": "",
+          "arrival": 1250,
+          "conservative_arrival": 1250,
+          "net": 1293,
+          "conservative_net": 1293,
+          "load": 1293,
+          "rations": 0,
+          "gold": 19,
+          "outward_days": 0,
+          "return_days": 0,
+          "occupation_days": 0,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 1293
+        }
+      },
+      {
+        "event": "receipt",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "received": 1293,
+          "credited": 1293,
+          "unallocated": 0,
+          "tick": 1250,
+          "channel": "local",
+          "convoy": null,
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "target": "xuantu",
+          "original_deadline": 1280,
+          "timely": 356,
+          "timely_current": 1293,
+          "current_deadline": 1280,
+          "credit_basis": "warehouse_receipt"
+        }
+      },
+      {
+        "event": "actual_decision",
+        "row": {
+          "turn": 126,
+          "sha_before": "841df3f69b9b3d4a3c6fee3be3e2f9aa57d1f2031ea943cb64c0b873cd2fa547",
+          "rng_before": {
+            "state": 3527691229,
+            "draws": 8740
+          },
+          "source": "xuantu",
+          "target": "xuantu",
+          "channel": "local",
+          "escort": [
+            120
+          ],
+          "load": 1293,
+          "buyer_grain_before": 2515,
+          "buyer_gold_before": 72,
+          "books_before": 39,
+          "accepted": true,
+          "posted_reason": null,
+          "buyer_grain_after": 3808,
+          "buyer_gold_after": 53,
+          "books_after": 38
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1300,
+          "requested": 4876,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 4876,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "has_offer",
+          "donor_stock": 2694998,
+          "blockers": {
+            "market_empty": 1,
+            "source_policy": 38,
+            "no_eligible_escort": 87,
+            "source_convoy_limit": 2,
+            "source_minimum_reserve": 10,
+            "too_late_or_already_covered": 2,
+            "source_safety": 8,
+            "source_demand": 5,
+            "no_escorts": 39,
+            "source_transport_busy": 1,
+            "source_gold": 5
+          }
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 4876,
+          "conservative_net": 4876,
+          "load": 5617,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2128,
+          "rations": 437,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "yingchuan",
+          "target": "xuantu",
+          "escorts": [
+            397
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 1958,
+          "rations": 458,
+          "gold": 0,
+          "outward_days": 73,
+          "return_days": 92,
+          "occupation_days": 180,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2149,
+          "rations": 402,
+          "gold": 0,
+          "outward_days": 80,
+          "return_days": 67,
+          "occupation_days": 150,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2171,
+          "rations": 438,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1300,
+          "requested": 4876,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 4876,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "has_offer",
+          "donor_stock": 2696006,
+          "blockers": {
+            "market_empty": 1,
+            "source_policy": 38,
+            "no_eligible_escort": 87,
+            "source_convoy_limit": 2,
+            "source_minimum_reserve": 10,
+            "too_late_or_already_covered": 2,
+            "source_safety": 8,
+            "source_stock": 1,
+            "no_escorts": 39,
+            "source_transport_busy": 1,
+            "source_demand": 4,
+            "source_gold": 5
+          }
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 4876,
+          "conservative_net": 4876,
+          "load": 5617,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2128,
+          "rations": 437,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "yingchuan",
+          "target": "xuantu",
+          "escorts": [
+            397
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 1958,
+          "rations": 458,
+          "gold": 0,
+          "outward_days": 73,
+          "return_days": 92,
+          "occupation_days": 180,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2149,
+          "rations": 402,
+          "gold": 0,
+          "outward_days": 80,
+          "return_days": 67,
+          "occupation_days": 150,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2171,
+          "rations": 438,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1300,
+          "requested": 4876,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 4876,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "has_offer",
+          "donor_stock": 2696464,
+          "blockers": {
+            "market_empty": 1,
+            "source_policy": 39,
+            "no_eligible_escort": 87,
+            "source_convoy_limit": 2,
+            "source_minimum_reserve": 10,
+            "too_late_or_already_covered": 2,
+            "source_safety": 8,
+            "source_stock": 1,
+            "no_escorts": 39,
+            "source_transport_busy": 1,
+            "source_demand": 3,
+            "source_gold": 5
+          }
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 4876,
+          "conservative_net": 4876,
+          "load": 5617,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2128,
+          "rations": 437,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "yingchuan",
+          "target": "xuantu",
+          "escorts": [
+            397
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 1958,
+          "rations": 458,
+          "gold": 0,
+          "outward_days": 73,
+          "return_days": 92,
+          "occupation_days": 180,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2149,
+          "rations": 402,
+          "gold": 0,
+          "outward_days": 80,
+          "return_days": 67,
+          "occupation_days": 150,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2171,
+          "rations": 438,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1300,
+          "requested": 4876,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 4876,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "has_offer",
+          "donor_stock": 2697319,
+          "blockers": {
+            "market_empty": 1,
+            "source_policy": 39,
+            "no_eligible_escort": 87,
+            "source_convoy_limit": 2,
+            "source_minimum_reserve": 10,
+            "too_late_or_already_covered": 2,
+            "source_safety": 8,
+            "source_stock": 2,
+            "no_escorts": 39,
+            "source_transport_busy": 1,
+            "source_demand": 2,
+            "source_gold": 5
+          }
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 4876,
+          "conservative_net": 4876,
+          "load": 5617,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2128,
+          "rations": 437,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "yingchuan",
+          "target": "xuantu",
+          "escorts": [
+            397
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 1958,
+          "rations": 458,
+          "gold": 0,
+          "outward_days": 73,
+          "return_days": 92,
+          "occupation_days": 180,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2149,
+          "rations": 402,
+          "gold": 0,
+          "outward_days": 80,
+          "return_days": 67,
+          "occupation_days": 150,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2171,
+          "rations": 438,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "departure",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "id": 260,
+          "source": "donglai",
+          "target": "xuantu",
+          "owner": "wei",
+          "officers": [
+            11
+          ],
+          "escort_troops": 0,
+          "cargo": {
+            "grain": 5617,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "rations": 241,
+          "profile": {
+            "mode": "mixed",
+            "physical_capacity": 40000,
+            "bottleneck": {
+              "route": "liaodong:xuantu:land",
+              "source": "liaodong",
+              "target": "xuantu",
+              "mode": "mountain",
+              "stage": "road",
+              "percent": 80
+            }
+          },
+          "policy_grain": 50000,
+          "active": 1,
+          "dispatch_count": 1,
+          "route_mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "route_ids": [
+            "liaodong:donglai:sea",
+            "liaodong:xuantu:land"
+          ],
+          "legs": [
+            {
+              "id": "liaodong:donglai:sea",
+              "from": "donglai",
+              "to": "liaodong",
+              "mode": "sea",
+              "terrain": "sea",
+              "days": 12
+            },
+            {
+              "id": "liaodong:xuantu:land",
+              "from": "liaodong",
+              "to": "xuantu",
+              "mode": "land",
+              "terrain": "mountain",
+              "days": 10
+            }
+          ],
+          "outbound_days": 22,
+          "estimated_net": 4876,
+          "command_books": 1,
+          "purpose": "strategic"
+        }
+      },
+      {
+        "event": "dispatch",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "convoy": 260,
+          "immediate_received": 0,
+          "retained_purchase": 0,
+          "reason": null,
+          "books_used": 1,
+          "source_grain_before": 31304,
+          "source_grain_after": 25446,
+          "source_gold_before": 0,
+          "source_gold_after": 0,
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            11
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 4876,
+          "conservative_net": 4876,
+          "load": 5617,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "actual_decision",
+        "row": {
+          "turn": 126,
+          "sha_before": "85d4a5cf2a10397344dba4229ac178558f8b91cf1077e892ecc55002b9f6e507",
+          "rng_before": {
+            "state": 1498651272,
+            "draws": 8788
+          },
+          "source": "donglai",
+          "target": "xuantu",
+          "channel": "granary",
+          "escort": [
+            11
+          ],
+          "load": 5617,
+          "buyer_grain_before": 31304,
+          "buyer_gold_before": 0,
+          "books_before": 32,
+          "accepted": true,
+          "posted_reason": null,
+          "buyer_grain_after": 25446,
+          "buyer_gold_after": 0,
+          "books_after": 31
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1310,
+          "requested": 4876,
+          "reliable": 975,
+          "conditional": 0,
+          "unresolved": 3901,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "has_offer",
+          "donor_stock": 2691461,
+          "blockers": {
+            "market_empty": 1,
+            "source_policy": 39,
+            "no_eligible_escort": 87,
+            "source_convoy_limit": 2,
+            "source_minimum_reserve": 10,
+            "too_late_or_already_covered": 2,
+            "source_safety": 8,
+            "source_stock": 2,
+            "no_escorts": 39,
+            "source_transport_busy": 1,
+            "source_demand": 2,
+            "source_gold": 5
+          }
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            1039
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 3901,
+          "conservative_net": 3901,
+          "load": 4494,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2128,
+          "rations": 437,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "yingchuan",
+          "target": "xuantu",
+          "escorts": [
+            397
+          ],
+          "mode": "fastest",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 1958,
+          "rations": 458,
+          "gold": 0,
+          "outward_days": 73,
+          "return_days": 92,
+          "occupation_days": 180,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            1039
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2149,
+          "rations": 402,
+          "gold": 0,
+          "outward_days": 80,
+          "return_days": 67,
+          "occupation_days": 150,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "candidate",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "phase": "followup",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "taishan",
+          "target": "xuantu",
+          "escorts": [
+            "clerk-000324"
+          ],
+          "mode": "land",
+          "arrival": 1330,
+          "conservative_arrival": 1330,
+          "net": 1369,
+          "conservative_net": 1369,
+          "load": 2171,
+          "rations": 438,
+          "gold": 0,
+          "outward_days": 74,
+          "return_days": 78,
+          "occupation_days": 160,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "departure",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "id": 261,
+          "source": "donglai",
+          "target": "xuantu",
+          "owner": "wei",
+          "officers": [
+            1039
+          ],
+          "escort_troops": 0,
+          "cargo": {
+            "grain": 4494,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "rations": 241,
+          "profile": {
+            "mode": "mixed",
+            "physical_capacity": 40000,
+            "bottleneck": {
+              "route": "liaodong:xuantu:land",
+              "source": "liaodong",
+              "target": "xuantu",
+              "mode": "mountain",
+              "stage": "road",
+              "percent": 80
+            }
+          },
+          "policy_grain": 50000,
+          "active": 2,
+          "dispatch_count": 2,
+          "route_mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "route_ids": [
+            "liaodong:donglai:sea",
+            "liaodong:xuantu:land"
+          ],
+          "legs": [
+            {
+              "id": "liaodong:donglai:sea",
+              "from": "donglai",
+              "to": "liaodong",
+              "mode": "sea",
+              "terrain": "sea",
+              "days": 12
+            },
+            {
+              "id": "liaodong:xuantu:land",
+              "from": "liaodong",
+              "to": "xuantu",
+              "mode": "land",
+              "terrain": "mountain",
+              "days": 10
+            }
+          ],
+          "outbound_days": 22,
+          "estimated_net": 3901,
+          "command_books": 1,
+          "purpose": "strategic"
+        }
+      },
+      {
+        "event": "dispatch",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "owner": "wei",
+          "convoy": 261,
+          "immediate_received": 0,
+          "retained_purchase": 0,
+          "reason": null,
+          "books_used": 1,
+          "source_grain_before": 25446,
+          "source_grain_after": 20711,
+          "source_gold_before": 0,
+          "source_gold_after": 0,
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "demand_target": "xuantu",
+          "priority": 4,
+          "channel": "granary",
+          "source": "donglai",
+          "target": "xuantu",
+          "escorts": [
+            1039
+          ],
+          "mode": "fastest",
+          "arrival": 1280,
+          "conservative_arrival": 1280,
+          "net": 3901,
+          "conservative_net": 3901,
+          "load": 4494,
+          "rations": 241,
+          "gold": 0,
+          "outward_days": 23,
+          "return_days": 67,
+          "occupation_days": 100,
+          "books": 1,
+          "original_deadline": 1280,
+          "timely_net": 0
+        }
+      },
+      {
+        "event": "actual_decision",
+        "row": {
+          "turn": 126,
+          "sha_before": "94dbb5c1a5cc8f4c73ce53e77509ef8388e493fc5c2db074dd511012e3fbac52",
+          "rng_before": {
+            "state": 1783856809,
+            "draws": 8789
+          },
+          "source": "donglai",
+          "target": "xuantu",
+          "channel": "granary",
+          "escort": [
+            1039
+          ],
+          "load": 4494,
+          "buyer_grain_before": 25446,
+          "buyer_gold_before": 0,
+          "books_before": 31,
+          "accepted": true,
+          "posted_reason": null,
+          "buyer_grain_after": 20711,
+          "buyer_gold_after": 0,
+          "books_after": 30
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1300,
+          "requested": 4876,
+          "reliable": 4876,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2686726,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/military_candidate/xuantu/126:military_candidate:guonei/126",
+          "owner": "wei",
+          "target_kind": "military_candidate",
+          "target": "xuantu",
+          "priority": 5,
+          "original_deadline": 1340,
+          "deadline": 1340,
+          "requested": 31558,
+          "reliable": 4876,
+          "conditional": 0,
+          "unresolved": 26682,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "elective",
+          "outcome": "command_books",
+          "donor_stock": 2671819,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 7,
+          "day": 21,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1300,
+          "requested": 4876,
+          "reliable": 4876,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "elective",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2671819,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "stock_flow",
+        "row": {
+          "turn": 126,
+          "year": 230,
+          "month": 8,
+          "day": 1,
+          "city": "xuantu",
+          "owner": "wei",
+          "kind": "restock",
+          "stock": 1452,
+          "capacity": 4356,
+          "monthly_supply": 1452,
+          "last_restock_month": 2767,
+          "opening_stock": 0,
+          "restocked": 1452,
+          "purchased": 0,
+          "sold": 0,
+          "overflow": 0
+        }
+      },
+      {
+        "event": "city_meal_settled",
+        "row": {
+          "event_turn": 126,
+          "event_year": 230,
+          "event_month": 8,
+          "event_day": 1,
+          "owner": "wei",
+          "city": "xuantu",
+          "settlement_tick": 1260,
+          "population": 25800,
+          "active_garrison": 19269,
+          "reserve_troops": 1880,
+          "resident_due": 155,
+          "garrison_due": 1213,
+          "required_grain": 1368,
+          "paid_grain": 1368,
+          "missing_grain": 0,
+          "grain_before_settlement": 5138,
+          "grain_after_settlement": 3770
+        }
+      }
+    ]
+  },
+  {
+    "step": 127,
+    "matched": false,
+    "world": "27c58332c85a2583f405d2cbec09ed03e4c264c67c8e308f1202c6625c529e00",
+    "rng": {
+      "state": 2265959258,
+      "draws": 9072
+    },
+    "before": {
+      "turn": 127,
+      "stock": 3588,
+      "gold": 85,
+      "owner": "wei",
+      "market": {
+        "stock": 1452,
+        "capacity": 4356,
+        "monthly_supply": 1452,
+        "last_restock_month": 2767,
+        "opening_stock": 0,
+        "restocked": 1452,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 37,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          1365,
+          0
+        ],
+        [
+          0,
+          1365,
+          4876
+        ],
+        [
+          1064,
+          1399,
+          0
+        ],
+        [
+          0,
+          1366,
+          0
+        ],
+        [
+          0,
+          1366,
+          0
+        ],
+        [
+          1252,
+          1399,
+          0
+        ],
+        [
+          0,
+          1367,
+          0
+        ],
+        [
+          0,
+          1367,
+          0
+        ],
+        [
+          1252,
+          1400,
+          0
+        ]
+      ],
+      "receipts": [
+        {
+          "convoy": 260,
+          "order": 289,
+          "source": "donglai",
+          "eta": 2,
+          "conditional_eta": null,
+          "net": 975,
+          "cargo": 5446,
+          "status": "reliable"
+        },
+        {
+          "convoy": 261,
+          "order": 290,
+          "source": "donglai",
+          "eta": 2,
+          "conditional_eta": null,
+          "net": 3901,
+          "cargo": 4357,
+          "status": "reliable"
+        }
+      ],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          214
+        ],
+        [
+          9,
+          148
+        ]
+      ]
+    },
+    "after": {
+      "turn": 128,
+      "stock": 2823,
+      "gold": 85,
+      "owner": "wei",
+      "market": {
+        "stock": 1452,
+        "capacity": 4356,
+        "monthly_supply": 1452,
+        "last_restock_month": 2767,
+        "opening_stock": 0,
+        "restocked": 1452,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 36,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          765,
+          4876
+        ],
+        [
+          1126,
+          777,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          1252,
+          777,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          1252,
+          778,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ]
+      ],
+      "receipts": [
+        {
+          "convoy": 260,
+          "order": 289,
+          "source": "donglai",
+          "eta": 1,
+          "conditional_eta": null,
+          "net": 975,
+          "cargo": 4975,
+          "status": "reliable"
+        },
+        {
+          "convoy": 261,
+          "order": 290,
+          "source": "donglai",
+          "eta": 1,
+          "conditional_eta": null,
+          "net": 3901,
+          "cargo": 3980,
+          "status": "reliable"
+        }
+      ],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "demand",
+        "row": {
+          "turn": 127,
+          "year": 230,
+          "month": 8,
+          "day": 1,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 246,
+          "reliable": 246,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2897325,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 127,
+          "year": 230,
+          "month": 8,
+          "day": 1,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 246,
+          "reliable": 246,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2899292,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 127,
+          "year": 230,
+          "month": 8,
+          "day": 1,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 246,
+          "reliable": 246,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2899649,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 127,
+          "year": 230,
+          "month": 8,
+          "day": 1,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 246,
+          "reliable": 246,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2899678,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 127,
+          "year": 230,
+          "month": 8,
+          "day": 1,
+          "demand_id": "wei/military_candidate/xuantu/127:military_candidate:guonei/127",
+          "owner": "wei",
+          "target_kind": "military_candidate",
+          "target": "xuantu",
+          "priority": 5,
+          "original_deadline": 1350,
+          "deadline": 1350,
+          "requested": 31744,
+          "reliable": 4876,
+          "conditional": 0,
+          "unresolved": 26868,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 127,
+          "phase": "elective",
+          "outcome": "command_books",
+          "donor_stock": 2885911,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 127,
+          "year": 230,
+          "month": 8,
+          "day": 1,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 246,
+          "reliable": 246,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "elective",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2885911,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "city_meal_settled",
+        "row": {
+          "event_turn": 127,
+          "event_year": 230,
+          "event_month": 8,
+          "event_day": 11,
+          "owner": "wei",
+          "city": "xuantu",
+          "settlement_tick": 1270,
+          "population": 25800,
+          "active_garrison": 9269,
+          "reserve_troops": 1805,
+          "resident_due": 155,
+          "garrison_due": 610,
+          "required_grain": 765,
+          "paid_grain": 765,
+          "missing_grain": 0,
+          "grain_before_settlement": 3588,
+          "grain_after_settlement": 2823
+        }
+      }
+    ]
+  },
+  {
+    "step": 128,
+    "matched": false,
+    "world": "5ea4fa28191546facbcc872fc45109f31c132d342d1f77649dca36d725a95fd4",
+    "rng": {
+      "state": 2782889844,
+      "draws": 9223
+    },
+    "before": {
+      "turn": 128,
+      "stock": 2823,
+      "gold": 85,
+      "owner": "wei",
+      "market": {
+        "stock": 1452,
+        "capacity": 4356,
+        "monthly_supply": 1452,
+        "last_restock_month": 2767,
+        "opening_stock": 0,
+        "restocked": 1452,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 36,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "in_transit",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 0,
+          "delivered_turn": null,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          765,
+          4876
+        ],
+        [
+          1126,
+          777,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          1252,
+          777,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          1252,
+          778,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ]
+      ],
+      "receipts": [
+        {
+          "convoy": 260,
+          "order": 289,
+          "source": "donglai",
+          "eta": 1,
+          "conditional_eta": null,
+          "net": 975,
+          "cargo": 4975,
+          "status": "reliable"
+        },
+        {
+          "convoy": 261,
+          "order": 290,
+          "source": "donglai",
+          "eta": 1,
+          "conditional_eta": null,
+          "net": 3901,
+          "cargo": 3980,
+          "status": "reliable"
+        }
+      ],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "after": {
+      "turn": 129,
+      "stock": 3335,
+      "gold": 85,
+      "owner": "wei",
+      "market": {
+        "stock": 1452,
+        "capacity": 4356,
+        "monthly_supply": 1452,
+        "last_restock_month": 2767,
+        "opening_stock": 0,
+        "restocked": 1452,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 38,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          1188,
+          777,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          1252,
+          777,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          1252,
+          778,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          768,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 477,
+          "reliable": 477,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "urgent",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2918963,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 477,
+          "reliable": 477,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2911852,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 477,
+          "reliable": 477,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2916642,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 477,
+          "reliable": 477,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2917101,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 477,
+          "reliable": 477,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2917117,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 477,
+          "reliable": 477,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "followup",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2918287,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/storage/xuantu/128",
+          "owner": "wei",
+          "target_kind": "storage",
+          "target": "xuantu",
+          "priority": 6,
+          "original_deadline": 1360,
+          "deadline": 1360,
+          "requested": 6137,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 6137,
+          "channels": [
+            "ordinary",
+            "granary"
+          ],
+          "gold": 0,
+          "created": 128,
+          "phase": "elective",
+          "outcome": "command_books",
+          "donor_stock": 2906008,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "demand",
+        "row": {
+          "turn": 128,
+          "year": 230,
+          "month": 8,
+          "day": 11,
+          "demand_id": "wei/city/xuantu/126",
+          "owner": "wei",
+          "target_kind": "city",
+          "target": "xuantu",
+          "priority": 4,
+          "original_deadline": 1280,
+          "deadline": 1340,
+          "requested": 477,
+          "reliable": 477,
+          "conditional": 0,
+          "unresolved": 0,
+          "channels": [
+            "local",
+            "ordinary",
+            "granary",
+            "regional"
+          ],
+          "gold": 0,
+          "created": 126,
+          "phase": "elective",
+          "outcome": "covered_by_stock_or_expected_receipts",
+          "donor_stock": 2906008,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "city_meal_settled",
+        "row": {
+          "event_turn": 128,
+          "event_year": 230,
+          "event_month": 8,
+          "event_day": 21,
+          "owner": "wei",
+          "city": "xuantu",
+          "settlement_tick": 1280,
+          "population": 25800,
+          "active_garrison": 9269,
+          "reserve_troops": 1805,
+          "resident_due": 155,
+          "garrison_due": 610,
+          "required_grain": 765,
+          "paid_grain": 765,
+          "missing_grain": 0,
+          "grain_before_settlement": 2823,
+          "grain_after_settlement": 2058
+        }
+      },
+      {
+        "event": "receipt",
+        "row": {
+          "turn": 129,
+          "year": 230,
+          "month": 8,
+          "day": 21,
+          "owner": "wei",
+          "convoy": 260,
+          "received": 536,
+          "credited": 536,
+          "unallocated": 0,
+          "tick": 1280,
+          "channel": "granary",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "target": "xuantu",
+          "original_deadline": 1280,
+          "timely": 0,
+          "outcome": "transport_arrived",
+          "final_target": true,
+          "current_deadline": 1300,
+          "timely_current": 536,
+          "credit_basis": "warehouse_receipt"
+        }
+      },
+      {
+        "event": "delivery",
+        "row": {
+          "turn": 129,
+          "year": 230,
+          "month": 8,
+          "day": 21,
+          "id": 260,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "cargo": {
+            "grain": 536,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          }
+        }
+      },
+      {
+        "event": "receipt",
+        "row": {
+          "turn": 129,
+          "year": 230,
+          "month": 8,
+          "day": 21,
+          "owner": "wei",
+          "convoy": 261,
+          "received": 741,
+          "credited": 741,
+          "unallocated": 0,
+          "tick": 1280,
+          "channel": "granary",
+          "demand_id": "wei/city/xuantu/126",
+          "target_kind": "city",
+          "target": "xuantu",
+          "original_deadline": 1280,
+          "timely": 0,
+          "outcome": "transport_arrived",
+          "final_target": true,
+          "current_deadline": 1310,
+          "timely_current": 741,
+          "credit_basis": "warehouse_receipt"
+        }
+      },
+      {
+        "event": "delivery",
+        "row": {
+          "turn": 129,
+          "year": 230,
+          "month": 8,
+          "day": 21,
+          "id": 261,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "cargo": {
+            "grain": 741,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "step": 129,
+    "matched": false,
+    "world": "01c01270ed5afd652164c4e052845fde4069f76b0547224386cacfe08606f757",
+    "rng": {
+      "state": 1515593821,
+      "draws": 9498
+    },
+    "before": {
+      "turn": 129,
+      "stock": 3335,
+      "gold": 85,
+      "owner": "wei",
+      "market": {
+        "stock": 1452,
+        "capacity": 4356,
+        "monthly_supply": 1452,
+        "last_restock_month": 2767,
+        "opening_stock": 0,
+        "restocked": 1452,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 38,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          1188,
+          777,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          1252,
+          777,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          1252,
+          778,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          768,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "after": {
+      "turn": 130,
+      "stock": 3808,
+      "gold": 124,
+      "owner": "wei",
+      "market": {
+        "stock": 2877,
+        "capacity": 4275,
+        "monthly_supply": 1425,
+        "last_restock_month": 2768,
+        "opening_stock": 1452,
+        "restocked": 1425,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 37,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          1252,
+          777,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          1252,
+          778,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          768,
+          0
+        ],
+        [
+          1252,
+          779,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "demand",
+        "row": {
+          "turn": 129,
+          "year": 230,
+          "month": 8,
+          "day": 21,
+          "demand_id": "wei/storage/xuantu/128",
+          "owner": "wei",
+          "target_kind": "storage",
+          "target": "xuantu",
+          "priority": 6,
+          "original_deadline": 1360,
+          "deadline": 1370,
+          "requested": 10501,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 10501,
+          "channels": [
+            "ordinary",
+            "granary"
+          ],
+          "gold": 0,
+          "created": 128,
+          "phase": "elective",
+          "outcome": "command_books",
+          "donor_stock": 2778520,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "stock_flow",
+        "row": {
+          "turn": 129,
+          "year": 230,
+          "month": 9,
+          "day": 1,
+          "city": "xuantu",
+          "owner": "wei",
+          "kind": "restock",
+          "stock": 2877,
+          "capacity": 4275,
+          "monthly_supply": 1425,
+          "last_restock_month": 2768,
+          "opening_stock": 1452,
+          "restocked": 1425,
+          "purchased": 0,
+          "sold": 0,
+          "overflow": 0
+        }
+      },
+      {
+        "event": "city_meal_settled",
+        "row": {
+          "event_turn": 129,
+          "event_year": 230,
+          "event_month": 9,
+          "event_day": 1,
+          "owner": "wei",
+          "city": "xuantu",
+          "settlement_tick": 1290,
+          "population": 25800,
+          "active_garrison": 9269,
+          "reserve_troops": 1830,
+          "resident_due": 155,
+          "garrison_due": 612,
+          "required_grain": 767,
+          "paid_grain": 767,
+          "missing_grain": 0,
+          "grain_before_settlement": 4585,
+          "grain_after_settlement": 3818
+        }
+      }
+    ]
+  },
+  {
+    "step": 130,
+    "matched": false,
+    "world": "555b7e8ec88ebf5ba33bd4ea00eee6e521bee8b569681dcad7941fd11e5ea7f6",
+    "rng": {
+      "state": 663152987,
+      "draws": 9546
+    },
+    "before": {
+      "turn": 130,
+      "stock": 3808,
+      "gold": 124,
+      "owner": "wei",
+      "market": {
+        "stock": 2877,
+        "capacity": 4275,
+        "monthly_supply": 1425,
+        "last_restock_month": 2768,
+        "opening_stock": 1452,
+        "restocked": 1425,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 37,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          0,
+          766,
+          0
+        ],
+        [
+          1252,
+          777,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          1252,
+          778,
+          0
+        ],
+        [
+          0,
+          767,
+          0
+        ],
+        [
+          0,
+          768,
+          0
+        ],
+        [
+          1252,
+          779,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "after": {
+      "turn": 131,
+      "stock": 3119,
+      "gold": 111,
+      "owner": "wei",
+      "market": {
+        "stock": 2877,
+        "capacity": 4275,
+        "monthly_supply": 1425,
+        "last_restock_month": 2768,
+        "opening_stock": 1452,
+        "restocked": 1425,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 36,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          214,
+          0
+        ],
+        [
+          1325,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          1252,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          1252,
+          217,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "demand",
+        "row": {
+          "turn": 130,
+          "year": 230,
+          "month": 9,
+          "day": 1,
+          "demand_id": "wei/storage/xuantu/128",
+          "owner": "wei",
+          "target_kind": "storage",
+          "target": "xuantu",
+          "priority": 6,
+          "original_deadline": 1360,
+          "deadline": 1380,
+          "requested": 485,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 485,
+          "channels": [
+            "ordinary",
+            "granary"
+          ],
+          "gold": 0,
+          "created": 128,
+          "phase": "elective",
+          "outcome": "command_books",
+          "donor_stock": 2848200,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "city_meal_settled",
+        "row": {
+          "event_turn": 130,
+          "event_year": 230,
+          "event_month": 9,
+          "event_day": 11,
+          "owner": "wei",
+          "city": "xuantu",
+          "settlement_tick": 1300,
+          "population": 25800,
+          "active_garrison": 0,
+          "reserve_troops": 1975,
+          "resident_due": 155,
+          "garrison_due": 59,
+          "required_grain": 214,
+          "paid_grain": 214,
+          "missing_grain": 0,
+          "grain_before_settlement": 3333,
+          "grain_after_settlement": 3119
+        }
+      }
+    ]
+  },
+  {
+    "step": 131,
+    "matched": false,
+    "world": "8f5fe3b8b1bbbc7065a3b54ebd5235d8c761efec7097fb7d4995e37ea186d0a3",
+    "rng": {
+      "state": 2223629940,
+      "draws": 9605
+    },
+    "before": {
+      "turn": 131,
+      "stock": 3119,
+      "gold": 111,
+      "owner": "wei",
+      "market": {
+        "stock": 2877,
+        "capacity": 4275,
+        "monthly_supply": 1425,
+        "last_restock_month": 2768,
+        "opening_stock": 1452,
+        "restocked": 1425,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 36,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          214,
+          0
+        ],
+        [
+          1325,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          1252,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          1252,
+          217,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "after": {
+      "turn": 132,
+      "stock": 2905,
+      "gold": 111,
+      "owner": "wei",
+      "market": {
+        "stock": 2877,
+        "capacity": 4275,
+        "monthly_supply": 1425,
+        "last_restock_month": 2768,
+        "opening_stock": 1452,
+        "restocked": 1425,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 39,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          1398,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          1252,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          1252,
+          217,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          217,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "demand",
+        "row": {
+          "turn": 131,
+          "year": 230,
+          "month": 9,
+          "day": 11,
+          "demand_id": "wei/storage/xuantu/128",
+          "owner": "wei",
+          "target_kind": "storage",
+          "target": "xuantu",
+          "priority": 6,
+          "original_deadline": 1360,
+          "deadline": 1390,
+          "requested": 739,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 739,
+          "channels": [
+            "ordinary",
+            "granary"
+          ],
+          "gold": 0,
+          "created": 128,
+          "phase": "elective",
+          "outcome": "command_books",
+          "donor_stock": 2809538,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "city_meal_settled",
+        "row": {
+          "event_turn": 131,
+          "event_year": 230,
+          "event_month": 9,
+          "event_day": 21,
+          "owner": "wei",
+          "city": "xuantu",
+          "settlement_tick": 1310,
+          "population": 25800,
+          "active_garrison": 0,
+          "reserve_troops": 1975,
+          "resident_due": 155,
+          "garrison_due": 59,
+          "required_grain": 214,
+          "paid_grain": 214,
+          "missing_grain": 0,
+          "grain_before_settlement": 3119,
+          "grain_after_settlement": 2905
+        }
+      }
+    ]
+  },
+  {
+    "step": 132,
+    "matched": false,
+    "world": "7bfac0dd417819900008b159372cce25df17058e668e07dd5a42c4426c869cb1",
+    "rng": {
+      "state": 1153497518,
+      "draws": 9678
+    },
+    "before": {
+      "turn": 132,
+      "stock": 2905,
+      "gold": 111,
+      "owner": "wei",
+      "market": {
+        "stock": 2877,
+        "capacity": 4275,
+        "monthly_supply": 1425,
+        "last_restock_month": 2768,
+        "opening_stock": 1452,
+        "restocked": 1425,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 39,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          1398,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          1252,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          1252,
+          217,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          217,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "after": {
+      "turn": 133,
+      "stock": 4234,
+      "gold": 157,
+      "owner": "wei",
+      "market": {
+        "stock": 4377,
+        "capacity": 4500,
+        "monthly_supply": 1500,
+        "last_restock_month": 2769,
+        "opening_stock": 2877,
+        "restocked": 1500,
+        "purchased": 0,
+        "sold": 0,
+        "overflow": 0
+      },
+      "books": 40,
+      "orders": [
+        {
+          "id": 289,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 5617,
+          "rations": 241,
+          "expected_grain": 4876,
+          "expected_turn": 129,
+          "deadline": 131,
+          "escort": 11,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 260,
+          "delivered_grain": 536,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        },
+        {
+          "id": 290,
+          "owner": "wei",
+          "source": "donglai",
+          "target": "xuantu",
+          "status": "partially_delivered",
+          "priority": "proactive",
+          "reserved_turn": 126,
+          "dispatch_turn": 126,
+          "load": 4494,
+          "rations": 241,
+          "expected_grain": 3901,
+          "expected_turn": 129,
+          "deadline": 132,
+          "escort": 1039,
+          "mode": "fastest",
+          "path": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "convoy_id": 261,
+          "delivered_grain": 741,
+          "delivered_turn": 129,
+          "completed_turn": null,
+          "reason": null,
+          "reception": null,
+          "actual_cost": null,
+          "reference_price": 14
+        }
+      ],
+      "timeline": [
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          0,
+          215,
+          0
+        ],
+        [
+          1252,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          1252,
+          217,
+          0
+        ],
+        [
+          0,
+          216,
+          0
+        ],
+        [
+          0,
+          217,
+          0
+        ],
+        [
+          1252,
+          218,
+          0
+        ]
+      ],
+      "receipts": [],
+      "missing": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          9,
+          0
+        ]
+      ]
+    },
+    "events": [
+      {
+        "event": "demand",
+        "row": {
+          "turn": 132,
+          "year": 230,
+          "month": 9,
+          "day": 21,
+          "demand_id": "wei/storage/xuantu/128",
+          "owner": "wei",
+          "target_kind": "storage",
+          "target": "xuantu",
+          "priority": 6,
+          "original_deadline": 1360,
+          "deadline": 1400,
+          "requested": 953,
+          "reliable": 0,
+          "conditional": 0,
+          "unresolved": 953,
+          "channels": [
+            "ordinary",
+            "granary"
+          ],
+          "gold": 0,
+          "created": 128,
+          "phase": "elective",
+          "outcome": "command_books",
+          "donor_stock": 2843597,
+          "blockers": {}
+        }
+      },
+      {
+        "event": "stock_flow",
+        "row": {
+          "turn": 132,
+          "year": 230,
+          "month": 10,
+          "day": 1,
+          "city": "xuantu",
+          "owner": "wei",
+          "kind": "restock",
+          "stock": 4377,
+          "capacity": 4500,
+          "monthly_supply": 1500,
+          "last_restock_month": 2769,
+          "opening_stock": 2877,
+          "restocked": 1500,
+          "purchased": 0,
+          "sold": 0,
+          "overflow": 0
+        }
+      },
+      {
+        "event": "city_meal_settled",
+        "row": {
+          "event_turn": 132,
+          "event_year": 230,
+          "event_month": 10,
+          "event_day": 1,
+          "owner": "wei",
+          "city": "xuantu",
+          "settlement_tick": 1320,
+          "population": 25800,
+          "active_garrison": 0,
+          "reserve_troops": 2000,
+          "resident_due": 155,
+          "garrison_due": 60,
+          "required_grain": 215,
+          "paid_grain": 215,
+          "missing_grain": 0,
+          "grain_before_settlement": 4449,
+          "grain_after_settlement": 4234
+        }
+      }
+    ]
+  }
+]

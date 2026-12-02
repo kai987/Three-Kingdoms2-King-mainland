@@ -1,0 +1,244 @@
+{
+  "case": "184-02-850501",
+  "step": 180,
+  "formats": [
+    "compact",
+    "plain",
+    "continuous"
+  ],
+  "initial": {
+    "owner": "gongsun_zan",
+    "source": "jiujiang",
+    "original_target": "qichun",
+    "officers": [
+      36
+    ],
+    "cargo": {
+      "grain": 3477,
+      "gold": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "bag": 0,
+    "delivered": {
+      "gold": 0,
+      "grain": 0,
+      "reserves": 0,
+      "treasure": 0
+    },
+    "delivery_done": false,
+    "order": {
+      "id": 155,
+      "owner": "gongsun_zan",
+      "source": "jiujiang",
+      "target": "qichun",
+      "status": "diverted",
+      "priority": "proactive",
+      "reserved_turn": 154,
+      "dispatch_turn": 154,
+      "load": 4213,
+      "rations": 84,
+      "expected_grain": 3928,
+      "expected_turn": 156,
+      "deadline": 157,
+      "escort": 36,
+      "mode": "land",
+      "path": [
+        "jiujiang",
+        "lujiang",
+        "qichun"
+      ],
+      "convoy_id": 160,
+      "delivered_grain": 0,
+      "delivered_turn": null,
+      "completed_turn": null,
+      "reason": "no_return_route",
+      "reception": null,
+      "actual_cost": null,
+      "reference_price": 11
+    },
+    "source_owner": "shi_xie"
+  },
+  "worlds": [
+    "e8b7f69a2fb67cb98b81262f19ece731e9a0617544d3b6863add92e8ed3d4daf",
+    "5f8d9d2556f7f5799744d07e47f4e7e574179bfdbdaa7c6a5efd12741f04decb",
+    "6964258b6567c081ba680fcd5f4572d2251d27156f9408cc38b8838cca14bdff"
+  ],
+  "rng": [
+    {
+      "state": 771502216,
+      "draws": 13371
+    },
+    {
+      "state": 720564134,
+      "draws": 13427
+    },
+    {
+      "state": 3883243769,
+      "draws": 13559
+    }
+  ],
+  "posted": [],
+  "terminals": [],
+  "after": [
+    {
+      "owner": "gongsun_zan",
+      "source": "jiujiang",
+      "original_target": "qichun",
+      "officers": [
+        36
+      ],
+      "cargo": {
+        "grain": 3457,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": false,
+      "order": {
+        "id": 155,
+        "owner": "gongsun_zan",
+        "source": "jiujiang",
+        "target": "qichun",
+        "status": "diverted",
+        "priority": "proactive",
+        "reserved_turn": 154,
+        "dispatch_turn": 154,
+        "load": 4213,
+        "rations": 84,
+        "expected_grain": 3928,
+        "expected_turn": 156,
+        "deadline": 157,
+        "escort": 36,
+        "mode": "land",
+        "path": [
+          "jiujiang",
+          "lujiang",
+          "qichun"
+        ],
+        "convoy_id": 160,
+        "delivered_grain": 0,
+        "delivered_turn": null,
+        "completed_turn": null,
+        "reason": "no_return_route",
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "shi_xie"
+    },
+    {
+      "owner": "gongsun_zan",
+      "source": "jiujiang",
+      "original_target": "qichun",
+      "officers": [
+        36
+      ],
+      "cargo": {
+        "grain": 3437,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": false,
+      "order": {
+        "id": 155,
+        "owner": "gongsun_zan",
+        "source": "jiujiang",
+        "target": "qichun",
+        "status": "diverted",
+        "priority": "proactive",
+        "reserved_turn": 154,
+        "dispatch_turn": 154,
+        "load": 4213,
+        "rations": 84,
+        "expected_grain": 3928,
+        "expected_turn": 156,
+        "deadline": 157,
+        "escort": 36,
+        "mode": "land",
+        "path": [
+          "jiujiang",
+          "lujiang",
+          "qichun"
+        ],
+        "convoy_id": 160,
+        "delivered_grain": 0,
+        "delivered_turn": null,
+        "completed_turn": null,
+        "reason": "no_return_route",
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "shi_xie"
+    },
+    {
+      "owner": "gongsun_zan",
+      "source": "jiujiang",
+      "original_target": "qichun",
+      "officers": [
+        36
+      ],
+      "cargo": {
+        "grain": 3417,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0,
+      "delivered": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "delivery_done": false,
+      "order": {
+        "id": 155,
+        "owner": "gongsun_zan",
+        "source": "jiujiang",
+        "target": "qichun",
+        "status": "diverted",
+        "priority": "proactive",
+        "reserved_turn": 154,
+        "dispatch_turn": 154,
+        "load": 4213,
+        "rations": 84,
+        "expected_grain": 3928,
+        "expected_turn": 156,
+        "deadline": 157,
+        "escort": 36,
+        "mode": "land",
+        "path": [
+          "jiujiang",
+          "lujiang",
+          "qichun"
+        ],
+        "convoy_id": 160,
+        "delivered_grain": 0,
+        "delivered_turn": null,
+        "completed_turn": null,
+        "reason": "no_return_route",
+        "reception": null,
+        "actual_cost": null,
+        "reference_price": 11
+      },
+      "source_owner": "shi_xie"
+    }
+  ]
+}

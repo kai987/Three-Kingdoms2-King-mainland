@@ -1,0 +1,101 @@
+{
+  "source": "28f783b917a984ed35a830ab3db1f5fd34ecc3c8",
+  "base": "3bf6598919139e40ee3a231172896fcb594e41d5",
+  "control_code": "2fdc09dac8ad68a91bfb71f238f4168391268d2e",
+  "protocol": {
+    "base": "3bf6598919139e40ee3a231172896fcb594e41d5",
+    "archive": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+    "case": {
+      "scenario": "227-02",
+      "seed": 870701,
+      "convoy": 260,
+      "order": 289,
+      "target": "xuantu",
+      "start": 125,
+      "end": 132,
+      "deadline": 131
+    },
+    "holdouts": [
+      {
+        "scenario": "227-02",
+        "seed": 890901,
+        "turns": 180
+      },
+      {
+        "scenario": "208-10",
+        "seed": 890902,
+        "turns": 180
+      }
+    ],
+    "decision": "Replay the same original save with reported order and convoy credit vs known-risk bounds for that shipment only. Trace effective forecasts, actually executable changes, local purchases, other shipments, payments and the next meal after the original deadline. A paid alternative displaced by inflated accounting is required for any opt-in AI change. A display discrepancy or a different theoretical gap is insufficient.",
+    "observations": [
+      "monthly/turn shortages and unpaid grain",
+      "same-demand repeated purchases and shipments (distinguish confirmed duplicate from overlap)",
+      "command books, escort rations, officer-days and losses",
+      "single storm per complete journey, display does not read hidden draws or mutate RNG",
+      "ordinary/compact saves and affected public UI in zh-Hant and ja"
+    ]
+  },
+  "origin_inputs": [
+    {
+      "path": "validation/v3088/raw/input/turn-125.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "88e8756d10882902e68978dfa0ba742d170ad1e36d239a510d61d1d1f04b5354"
+    },
+    {
+      "path": "validation/v3088/raw/input/turn-126.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "1530e5511247f40242c8bc4885d240469c1140b75a431fa15955dbdecb5c2906"
+    },
+    {
+      "path": "validation/v3088/raw/input/turn-127.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "10f09adde2e74bda9923b22a74b8f8e0a64b9ffecfc56b511b416540f526afa0"
+    },
+    {
+      "path": "validation/v3088/raw/input/turn-128.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "21cca7b1c468daaa2afc539055c0fbdc561f70f338138b13eef717bbdcbdb356"
+    },
+    {
+      "path": "validation/v3088/raw/input/turn-129.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "e7596db0a86ed2296db87766fe6adadb52b43b6f53a8c532437d48d24f08b630"
+    },
+    {
+      "path": "validation/v3088/raw/input/turn-130.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "48b805ca9967655f78a1ddf3ba8f0d1f8ae2efb87b3d3064e27ba951ef3b24dd"
+    },
+    {
+      "path": "validation/v3088/raw/input/turn-131.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "3b988380dd48328323226e62d785858261290842265c8485477ddd466e0d7568"
+    },
+    {
+      "path": "validation/v3088/raw/input/turn-132.json.gz",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "4777642b39c8b286a8cbdcac1b6875c76ef3aa72114a9054ed526c9009e00188"
+    },
+    {
+      "path": "validation/v3088/raw/input/matched.json",
+      "commit": "a16ab43fbd1c73d9871443ef8d717587ec050436",
+      "sha256": "e706505ebab91121e1f7d68b6e843b2c6e1ff2a0f075de5b7f539552765ff767"
+    }
+  ],
+  "configuration_sha256": {
+    "game/config/map-source.json": "055d22bbab4cebf587d20cf2a34ca74b184b21580a70bb12dffacff67da00c2f",
+    "game/config/campaigns/city-expansion-map.json": "7d830029f79e2d2237d62886bc8ab03836fc9585bba120ce4ffe7b008800ac65",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "game/data/campaigns/263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "game/data/campaigns/index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "docs/personnel-competition-v3075/opening.json": "afc52121d3d5d98acc1698ad07d9c359bb0afb45378704b250755d1a6b2453e8"
+  },
+  "default_rule": 0,
+  "experimental_version": 3089,
+  "enable_by_default": false,
+  "source_tree": "77e9d0a697f2b67f7ff94fd157c49b56c898e14c",
+  "build_tree": "0b7e5cceed3a9ab610e4ead724a4091b785f0554"
+}

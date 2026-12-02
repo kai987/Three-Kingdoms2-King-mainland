@@ -1,0 +1,129 @@
+{
+  "after": [
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 40
+    },
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 27
+    },
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 7
+    },
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 0
+    }
+  ],
+  "movement": [
+    {
+      "target": "donglai",
+      "owner": "wu",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "status": "returning",
+      "progress": 60
+    },
+    {
+      "target": "donglai",
+      "owner": "wu",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "status": "waiting",
+      "progress": 66
+    },
+    {
+      "target": "donglai",
+      "owner": "wu",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "status": "waiting",
+      "progress": 66
+    },
+    {
+      "target": "donglai",
+      "owner": "wu",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "status": "waiting",
+      "progress": 66
+    }
+  ],
+  "rng": [
+    {
+      "state": 1432268306,
+      "draws": 9693
+    },
+    {
+      "state": 3363992301,
+      "draws": 9809
+    },
+    {
+      "state": 994876961,
+      "draws": 9818
+    },
+    {
+      "state": 2317102016,
+      "draws": 9970
+    }
+  ],
+  "worlds": [
+    "9c87e6201898b0364d98e57e7c8b52f9d15b9dd4a90de3ce26378d7d4f2be1e4",
+    "f49bf9afb8917ce6d93ed543ad4b25a033f9680a6c7dd70c01c5b3980c75d62d",
+    "1f7948dc2dfa426e176d1aeaf88ffe2bffad963937ba541df2871451d7abb68a",
+    "e1d513cdf30702644e770c283714fbfc1fdffbf3d3cd8c772bfdf3a7828c7ec3"
+  ],
+  "checksums": [
+    "1e20ffd71d8ffe9cb8104383eca2250c8e68bd7edaff0d1da66b2908210c9e95",
+    "f6af457c6b01058fdf964da4d629b01f0934c82041533e4f82f7372ab1670034",
+    "e94607be6a10e88a89b20d2d3004d7be315cabf11b79a28fb1fb9fbe28fbbb39",
+    "05a86a19f58c176817c888ec39d92acff8945fa6c569cf685d00956c5eb6c007"
+  ],
+  "posted": []
+}

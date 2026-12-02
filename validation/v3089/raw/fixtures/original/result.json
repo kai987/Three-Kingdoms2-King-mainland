@@ -1,0 +1,100 @@
+{
+  "after": [
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "grain": 4975,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 188
+    },
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 182
+    },
+    {
+      "officers": [
+        11
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 152
+    }
+  ],
+  "rng": [
+    {
+      "state": 3726973125,
+      "draws": 9100
+    },
+    {
+      "state": 974932187,
+      "draws": 9168
+    },
+    {
+      "state": 1709076536,
+      "draws": 9439
+    }
+  ],
+  "worlds": [
+    "b4de16ac42725ef9ccdecbdd0b772b0fa53fc7e4d1066e8f30e86ab67a9366ac",
+    "0cc433d7f73361d9dead1a08a50b49a08048543bd881081fa7cced94643e30d1",
+    "0ce0621a81b1f1e12c9b4a35036333050366b32bc57b8595da970aadafcc5ee4"
+  ],
+  "checksums": [
+    "08e9616296b182234d37a4b00cb5fc61e6fafb3782e2ba8255fbba86e9ef2278",
+    "1eb21bc1df9db46e888bcdf858f0431b5da09c64c1a6d36ad70667d33f4dba11",
+    "e6d939291d1424af84b86bebd9b706670b3af43f31dbeee791dd644ecbfd6f64"
+  ],
+  "movement": [
+    {
+      "target": "xuantu",
+      "owner": "wei",
+      "route": [
+        "donglai",
+        "liaodong",
+        "xuantu"
+      ],
+      "status": "outbound",
+      "progress": 20
+    },
+    {
+      "target": "donglai",
+      "owner": "wei",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "status": "returning",
+      "progress": 0
+    },
+    {
+      "target": "donglai",
+      "owner": "wei",
+      "route": [
+        "xuantu",
+        "liaodong",
+        "donglai"
+      ],
+      "status": "returning",
+      "progress": 10
+    }
+  ],
+  "posted": []
+}

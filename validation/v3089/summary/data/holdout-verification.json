@@ -1,0 +1,18 @@
+[
+  {
+    "case": "227-02-890901",
+    "raw_event_sha256": {
+      "control": "a75307a57b9038a6238e5198577eef045d6d2a856940f2a7aa5b73e1cc00f979",
+      "release": "a75307a57b9038a6238e5198577eef045d6d2a856940f2a7aa5b73e1cc00f979",
+      "candidate": "87145c00084225f08a73d11031868ff34f3a2e21435d8466ef7e1e3cbd04713c"
+    }
+  },
+  {
+    "case": "208-10-890902",
+    "raw_event_sha256": {
+      "control": "fcb60a4b226e99bb6c7a5f00fc8a83dd5590d21e65db514a00bceae9f25fdb8e",
+      "release": "fcb60a4b226e99bb6c7a5f00fc8a83dd5590d21e65db514a00bceae9f25fdb8e",
+      "candidate": "f9079953337e22dd958b7ba2f7edd4cb3d7d7ec6538406d45502c211cb0132fa"
+    }
+  }
+]
