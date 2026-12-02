@@ -8,7 +8,7 @@ VERSION = 3089
 def configure(state, version):
     if type(version) is not int or version not in (0, VERSION) or (
             version and state.extension.get('transport_coordination_rules_version') != 30412):
-        raise GameError('季風海運保守估量需要 V3.0.4.1.2 輸送統籌。')
+        raise GameError('操作参数无效。')
     if version:
         state.extension[FIELD] = version
 
@@ -60,9 +60,13 @@ def shipment_view(game, state, row):
         if not any((leg.get('hazard') or {}).get('kind') == 'monsoon_storm' for leg in journey['quote']['routes']):
             return None
         projected = logistics.inbound_grain(game, row, state)
+        if not projected:
+            return None
         target = row['target']
     interval = arrival_range(journey['quote'], projected)
     if interval is None:
         return None
+    credit_cap = interval['low'] if state.extension.get(FIELD) == VERSION else projected
     return dict(convoy=row['id'], target=target, order=row.get('strategic'), before_hazards=projected,
-                interval=interval, received=row['delivered']['grain'] if row['delivery_done'] else None)
+                credit_cap=None if row['delivery_done'] else credit_cap, interval=interval,
+                received=row['delivered']['grain'] if row['delivery_done'] else None)

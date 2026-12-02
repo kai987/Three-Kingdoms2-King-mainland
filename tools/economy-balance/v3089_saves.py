@@ -1,6 +1,7 @@
 """Public original, opt-in control and legal player inputs for file-based UI acceptance."""
 import argparse
 from pathlib import Path
+import shutil
 
 from common import TOOL_ROOT, to_json
 from remake import grain_units, granary_planning, monsoon_cargo
@@ -9,6 +10,7 @@ from v3081_observe import engine
 from v3086_results import read
 from v3087_results import movement
 from v3089_fixed import authentic
+from v3088_fixed import reconcile
 from v308_pairs import write
 
 
@@ -44,6 +46,19 @@ def produce(root,out):
         to_json(folder/'result.json',expected)
         to_json(folder/'browser.json',dict(checksum=expected['checksums'][0]))
         manifest.append([lane,260,3])
+    old=root/'raw/fixed'
+    for name,ident,count in read(old/'samples.json'):
+        if name=='260-126':
+            assert read(out/'original/before.json.gz')==read(old/name/'before.json.gz')
+            assert read(out/'original/result.json')['worlds']==read(old/name/'result.json')['worlds']
+            continue
+        folder=out/name
+        shutil.copytree(old/name,folder)
+        expected=read(folder/'result.json')
+        for mode in ('continuous','plain','compact'):
+            actual=reconcile(folder,ident,count,mode)
+            assert actual['worlds']==expected['worlds'][:count] and actual['rng']==expected['rng'][:count]
+        manifest.append([name,ident,count])
     to_json(out/'samples.json',manifest)
     player=engine('263-05')
     settings=read(TOOL_ROOT/'docs/personnel-competition-v3075/opening.json')

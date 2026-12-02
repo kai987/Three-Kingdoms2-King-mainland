@@ -1200,7 +1200,7 @@ function cityMonsoonShipments(id){
  return rows.filter(row=>row.target===id).map(row=>`<p data-monsoon-convoy="${row.convoy}">${battleText(
   `運隊 #${row.convoy} · 風險折算前 ${row.before_hazards.toLocaleString(GameI18n.locale)} 糧`,
   `輸送隊 #${row.convoy}・リスク反映前 ${row.before_hazards.toLocaleString(GameI18n.locale)} 糧`)} ·
-  ${monsoonRangeText(row.interval)}${row.received===null?'':` · ${battleText('實際入倉','実際の入庫量')} ${row.received}`}</p>`).join('');
+  ${monsoonRangeText(row.interval)}${row.credit_cap==null?'':` · ${battleText('在途計入上限','輸送中の算入上限')} ${row.credit_cap.toLocaleString(GameI18n.locale)}`}${row.received===null?'':` · ${battleText('實際入倉','実際の入庫量')} ${row.received}`}</p>`).join('');
 }
 
 async function showCityInformation(id){

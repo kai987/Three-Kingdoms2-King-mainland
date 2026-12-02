@@ -45,8 +45,8 @@ try {
       }
       async function inspect(city){
         await page.locator('#city-jump').selectOption(city);
-        const btn=page.locator('#city-information');
-        if(!await btn.isVisible())await page.locator('#inspector-toggle').click();
+        const btn=page.locator('#observer-city,#city-information');
+        if(await page.locator('#inspector-toggle[aria-expanded=false]').isVisible())await page.locator('#inspector-toggle').click();
         await btn.click();
         await page.locator('[data-inspected-city="'+city+'"]').waitFor();
         await page.locator('#dialog-language').selectOption(locale);
@@ -60,6 +60,7 @@ try {
         const row=page.locator('[data-monsoon-convoy="260"]');
         const label=(await row.innerText()).replace(/\s+/g,' ');
         assert.match(label,/4,876/);assert.match(label,/487–975/);
+        if(sample.endsWith('126')) assert.match(label,sample.startsWith('candidate')?/(計入上限|算入上限)\s*487(?![\d,])/:/(計入上限|算入上限)\s*4,876/);
         if(sample.endsWith('128'))assert.match(label,/536/);
         assert.deepEqual(await fingerprint(),before);
         if(sample==='original-126'){
