@@ -1,0 +1,1569 @@
+{
+  "pr": {
+    "headRefOid": "48cf261dc71603b428678f807b0e978b57b0b257",
+    "mergeCommit": {
+      "oid": "23d11f52bd0fadd7ba15616b8e8c70866acb911e"
+    },
+    "mergedAt": "2026-12-02T19:31:31Z",
+    "number": 118,
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/118"
+  },
+  "source": "48cf261dc71603b428678f807b0e978b57b0b257",
+  "base": "f295a767ac7b367b8f44a8933a38f6d04bbdcf02",
+  "production": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+  "pr_ci": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "headSha": "48cf261dc71603b428678f807b0e978b57b0b257",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46948390728"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "event": "push",
+    "headSha": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46952893733"
+  },
+  "pages": {
+    "conclusion": "success",
+    "event": "workflow_run",
+    "headSha": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/46958255974"
+  },
+  "package": {
+    "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+    "build": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+    "engine": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+    "bundle": "37dea295de1bb30616ff6aa4130221eb8a861b2b912cd71a99b21ce33fef8f2d",
+    "files": {
+      "source/remake/monsoon_followup.py": "47bf3e3a268aaca206701bc8fb03612508b78d6b73cb26ac168adcec29ceaea2",
+      "source/remake/monsoon_cargo.py": "45084de9e692af8aae0878eb8a16ca94d28d5b7e8b676eb381409fa1c5abb103",
+      "source/remake/campaign.py": "408e8374cfc7386a4c49c22188fbb9acb6a95d09e1a260ee12064cea61d7a46d",
+      "source/remake/campaign_expansion.py": "1e8d4d5a72af0c27c52a1f4613491366bb0b3a0f8f2c0614e57dfbf89b316a60",
+      "source/remake/transport_coordination.py": "0702cf340b25fe8b50929316b2f7e9cd796b5f90bae4c908fe075dd53e6569b2",
+      "source/remake/transport_allocation.py": "470e3389033be144fd683ad8303698d2e2af33a3c2e927ee17045e9222a46d64",
+      "source/remake/transport_candidates.py": "aa101fe1e4867927b83efa6ade7e9070a37771ada78e7b4f9aff25e08e18af2a",
+      "source/remake/faction_economy.py": "f03d58668df9e52203389858cf3b344fcaf558a2ced446f0232a2718fd475153",
+      "source/remake/logistics.py": "7a6bc3aa84f7859682f2291019b6b8df079954d04bb413d104c23c4ae8b13e68",
+      "source/remake/grain_market.py": "dcf3d85cfd82cc2831d6c1da82664eb49a15e58c0d7563dddd22d32dcab9a874",
+      "source/remake/city_economy.py": "0b367d8ce366959b307703cdcdac7909ca31a24d46c9b642294cfc266a61a538",
+      "source/remake/granary_planning.py": "26e0717993bacb9f6cd8c052d5fcd831f03a6880882d3dff88284ae540366931",
+      "source/remake/route_hazards.py": "af44f6639b072873acd1cfe1b8bbe66438b9b8082919bceba24720ee315eed73",
+      "game/app.js": "75ce0c1ebe6dc305400bc256750ec1ae35abac60af3f3a1ac1f9dd530850d5c2",
+      "game/domestic.js": "fc0d76928e8fff6cdf5aa4ec86a673cdffe338e6e7c1ddc2e90aaabaaee64b3b"
+    }
+  },
+  "public_saves": [
+    {
+      "name": "fufeng-3089",
+      "id": 201,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": false,
+      "initial": {
+        "checksum": "ac6e1d8b65b8972411a3c9db63f8857d8a70f9ef867edc92fb789ca13956ba86",
+        "turn": 113,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "fufeng",
+          "owner": "wei",
+          "route": [
+            "liaoxi",
+            "yuyang",
+            "yan",
+            "fanyang",
+            "zhongshan",
+            "changshan",
+            "wei",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "status": "outbound",
+          "progress": 30
+        },
+        "active": {
+          "officers": [
+            219
+          ],
+          "cargo": {
+            "grain": 1326,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 341
+        },
+        "orders": [],
+        "rng": {
+          "state": 3990629146,
+          "draws": 7433
+        }
+      },
+      "steps": [
+        {
+          "checksum": "9b7ed54092a3cefd94857399bb4b1fc01fa2a0e56b664c8a4cc048ac5c4ebd12",
+          "turn": 114,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "fufeng",
+            "owner": "wei",
+            "route": [
+              "liaoxi",
+              "yuyang",
+              "yan",
+              "fanyang",
+              "zhongshan",
+              "changshan",
+              "wei",
+              "henei",
+              "henan",
+              "hongnong",
+              "jingzhao",
+              "fufeng"
+            ],
+            "status": "outbound",
+            "progress": 40
+          },
+          "active": {
+            "officers": [
+              219
+            ],
+            "cargo": {
+              "grain": 1279,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 316
+          },
+          "orders": [],
+          "rng": {
+            "state": 189416121,
+            "draws": 7453
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "wuling-3089",
+      "id": 221,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": true,
+      "initial": {
+        "checksum": "a538a13843b7a0bdae2b380e06103da3428adca9fdd82cc6e6cddb2f11673253",
+        "turn": 120,
+        "locale": "ja",
+        "movement": {
+          "target": "wuling",
+          "owner": "wei",
+          "route": [
+            "wei",
+            "dongjun",
+            "chenliu",
+            "yingchuan",
+            "nanyang",
+            "yiyang",
+            "nanjun",
+            "wuling"
+          ],
+          "status": "outbound",
+          "progress": 38
+        },
+        "active": {
+          "officers": [
+            467
+          ],
+          "cargo": {
+            "grain": 4782,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 18658
+        },
+        "orders": [],
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        }
+      },
+      "steps": [
+        {
+          "checksum": "dfce88f9957950bad3f1d86181ec3a0ecb5017ceec9c822e6b62a2163c682f16",
+          "turn": 121,
+          "locale": "ja",
+          "movement": {
+            "target": "wei",
+            "owner": "wei",
+            "route": [
+              "wuling",
+              "nanjun",
+              "yiyang",
+              "nanyang",
+              "henan",
+              "henei",
+              "wei"
+            ],
+            "status": "returning",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              467
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 16133
+          },
+          "orders": [],
+          "rng": {
+            "state": 2451571666,
+            "draws": 7626
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    },
+    {
+      "name": "fufeng-30810",
+      "id": 201,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": false,
+      "initial": {
+        "checksum": "ccd33a017c52996122a47725b10bd28b49af7f7c0e4ace1adcbdc72b0c251b90",
+        "turn": 113,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "fufeng",
+          "owner": "wei",
+          "route": [
+            "liaoxi",
+            "yuyang",
+            "yan",
+            "fanyang",
+            "zhongshan",
+            "changshan",
+            "wei",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng"
+          ],
+          "status": "outbound",
+          "progress": 30
+        },
+        "active": {
+          "officers": [
+            219
+          ],
+          "cargo": {
+            "grain": 1326,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 341
+        },
+        "orders": [],
+        "rng": {
+          "state": 3990629146,
+          "draws": 7433
+        }
+      },
+      "steps": [
+        {
+          "checksum": "f6df1da51b40ef0b6a59ea60d242e5306c94bea941eb2090fb3cec7da80d28dd",
+          "turn": 114,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "fufeng",
+            "owner": "wei",
+            "route": [
+              "liaoxi",
+              "yuyang",
+              "yan",
+              "fanyang",
+              "zhongshan",
+              "changshan",
+              "wei",
+              "henei",
+              "henan",
+              "hongnong",
+              "jingzhao",
+              "fufeng"
+            ],
+            "status": "outbound",
+            "progress": 40
+          },
+          "active": {
+            "officers": [
+              219
+            ],
+            "cargo": {
+              "grain": 1279,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 316
+          },
+          "orders": [],
+          "rng": {
+            "state": 189416121,
+            "draws": 7453
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "wuling-30810",
+      "id": 221,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": true,
+      "initial": {
+        "checksum": "db128d7e04cddaa40bbbaf7a392241abc4f84085f7f379ccb969ff50c77edf98",
+        "turn": 120,
+        "locale": "ja",
+        "movement": {
+          "target": "wuling",
+          "owner": "wei",
+          "route": [
+            "wei",
+            "dongjun",
+            "chenliu",
+            "yingchuan",
+            "nanyang",
+            "yiyang",
+            "nanjun",
+            "wuling"
+          ],
+          "status": "outbound",
+          "progress": 38
+        },
+        "active": {
+          "officers": [
+            467
+          ],
+          "cargo": {
+            "grain": 4782,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 18658
+        },
+        "orders": [],
+        "rng": {
+          "state": 4163945062,
+          "draws": 7581
+        }
+      },
+      "steps": [
+        {
+          "checksum": "268f07b293f16b2efe4d228e3bf3c061c6e06edef6eb6f05bb38e241db4e19da",
+          "turn": 121,
+          "locale": "ja",
+          "movement": {
+            "target": "wei",
+            "owner": "wei",
+            "route": [
+              "wuling",
+              "nanjun",
+              "yiyang",
+              "nanyang",
+              "henan",
+              "henei",
+              "wei"
+            ],
+            "status": "returning",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              467
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 16133
+          },
+          "orders": [],
+          "rng": {
+            "state": 2451571666,
+            "draws": 7626
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    },
+    {
+      "name": "wenshan-264",
+      "id": 259,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": false,
+      "initial": {
+        "checksum": "ecb48a590ab73ec277f95c52859804f3adbc72698973c4aa5970d750750626d0",
+        "turn": 124,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "wenshan",
+          "owner": "shu",
+          "route": [
+            "hanjia",
+            "wenshan"
+          ],
+          "status": "outbound",
+          "progress": 10
+        },
+        "active": {
+          "officers": [
+            "clerk-000447"
+          ],
+          "cargo": {
+            "grain": 2503,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 89
+        },
+        "orders": [],
+        "rng": {
+          "state": 290157999,
+          "draws": 8841
+        }
+      },
+      "steps": [
+        {
+          "checksum": "285ca4b4a05338971f8fe2e98d2cf2451e9354ca3a37896adfa25f23416c4e0c",
+          "turn": 125,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "hanjia",
+            "owner": "shu",
+            "route": [
+              "wenshan",
+              "hanjia"
+            ],
+            "status": "returning",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              "clerk-000447"
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 65
+          },
+          "orders": [],
+          "rng": {
+            "state": 731189330,
+            "draws": 8929
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "fuling-265",
+      "id": 255,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": true,
+      "initial": {
+        "checksum": "ecb48a590ab73ec277f95c52859804f3adbc72698973c4aa5970d750750626d0",
+        "turn": 124,
+        "locale": "ja",
+        "movement": {
+          "target": "fuling",
+          "owner": "shu",
+          "route": [
+            "nanxiang",
+            "xincheng",
+            "badong",
+            "fuling"
+          ],
+          "status": "outbound",
+          "progress": 30
+        },
+        "active": {
+          "officers": [
+            151
+          ],
+          "cargo": {
+            "grain": 3150,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 187
+        },
+        "orders": [],
+        "rng": {
+          "state": 290157999,
+          "draws": 8841
+        }
+      },
+      "steps": [
+        {
+          "checksum": "285ca4b4a05338971f8fe2e98d2cf2451e9354ca3a37896adfa25f23416c4e0c",
+          "turn": 125,
+          "locale": "ja",
+          "movement": {
+            "target": "fuling",
+            "owner": "shu",
+            "route": [
+              "nanxiang",
+              "xincheng",
+              "badong",
+              "fuling"
+            ],
+            "status": "outbound",
+            "progress": 40
+          },
+          "active": {
+            "officers": [
+              151
+            ],
+            "cargo": {
+              "grain": 3079,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 164
+          },
+          "orders": [],
+          "rng": {
+            "state": 731189330,
+            "draws": 8929
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    },
+    {
+      "name": "leping-338",
+      "id": 333,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": false,
+      "initial": {
+        "checksum": "63458c6b70b1b5755e87c9f86d05b4501b0e48a9134945a15001130a245ad59b",
+        "turn": 141,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "leping",
+          "owner": "wei",
+          "route": [
+            "dongjun",
+            "wei",
+            "shangdang",
+            "leping"
+          ],
+          "status": "outbound",
+          "progress": 7
+        },
+        "active": {
+          "officers": [
+            857
+          ],
+          "cargo": {
+            "grain": 2540,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 233
+        },
+        "orders": [],
+        "rng": {
+          "state": 110449185,
+          "draws": 10228
+        }
+      },
+      "steps": [
+        {
+          "checksum": "2a9823a163b8824716a779756fde5f9a2179402c4bcc4422faf042f88d47ff1c",
+          "turn": 142,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "leping",
+            "owner": "wei",
+            "route": [
+              "dongjun",
+              "wei",
+              "shangdang",
+              "leping"
+            ],
+            "status": "outbound",
+            "progress": 16
+          },
+          "active": {
+            "officers": [
+              857
+            ],
+            "cargo": {
+              "grain": 2270,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 200
+          },
+          "orders": [],
+          "rng": {
+            "state": 3494243362,
+            "draws": 10276
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "guangwei-373",
+      "id": 370,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": true,
+      "initial": {
+        "checksum": "d504daa2757364e7f19d0a484c026ab2ea0c548b1c385bf84d36394c17eb71ef",
+        "turn": 148,
+        "locale": "ja",
+        "movement": {
+          "target": "guangwei",
+          "owner": "wei",
+          "route": [
+            "wei",
+            "henei",
+            "henan",
+            "hongnong",
+            "jingzhao",
+            "fufeng",
+            "guangwei"
+          ],
+          "status": "outbound",
+          "progress": 10
+        },
+        "active": {
+          "officers": [
+            "clerk-000487"
+          ],
+          "cargo": {
+            "grain": 2092,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 331
+        },
+        "orders": [],
+        "rng": {
+          "state": 2823195243,
+          "draws": 10684
+        }
+      },
+      "steps": [
+        {
+          "checksum": "a3aea3ddd482bce06f4c1f65f918262e705c3f9cb222d697728a1ceac28ca3a1",
+          "turn": 149,
+          "locale": "ja",
+          "movement": {
+            "target": "guangwei",
+            "owner": "wei",
+            "route": [
+              "wei",
+              "henei",
+              "henan",
+              "hongnong",
+              "jingzhao",
+              "fufeng",
+              "guangwei"
+            ],
+            "status": "outbound",
+            "progress": 20
+          },
+          "active": {
+            "officers": [
+              "clerk-000487"
+            ],
+            "cargo": {
+              "grain": 1991,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 306
+          },
+          "orders": [],
+          "rng": {
+            "state": 428289543,
+            "draws": 10688
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    },
+    {
+      "name": "leping-394",
+      "id": 391,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": false,
+      "initial": {
+        "checksum": "4faca5bbb519748349bd5bb15274d22208f34bee68a5a4e901c1fada85d63ef4",
+        "turn": 153,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "leping",
+          "owner": "wei",
+          "route": [
+            "anding",
+            "xinping",
+            "fufeng",
+            "jingzhao",
+            "hongnong",
+            "hedong",
+            "shangdang",
+            "leping"
+          ],
+          "status": "outbound",
+          "progress": 10
+        },
+        "active": {
+          "officers": [
+            127
+          ],
+          "cargo": {
+            "grain": 1729,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 327
+        },
+        "orders": [],
+        "rng": {
+          "state": 1011395973,
+          "draws": 10934
+        }
+      },
+      "steps": [
+        {
+          "checksum": "d4017279e1ea8154cdeaa177740924cc6bbee41311101aefead22227b2359faa",
+          "turn": 154,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "leping",
+            "owner": "wei",
+            "route": [
+              "anding",
+              "xinping",
+              "fufeng",
+              "jingzhao",
+              "hongnong",
+              "hedong",
+              "shangdang",
+              "leping"
+            ],
+            "status": "outbound",
+            "progress": 20
+          },
+          "active": {
+            "officers": [
+              127
+            ],
+            "cargo": {
+              "grain": 1659,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 302
+          },
+          "orders": [],
+          "rng": {
+            "state": 4219583747,
+            "draws": 11162
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "liaodong-452",
+      "id": 432,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": true,
+      "initial": {
+        "checksum": "f3da464925bb5a0cda432984ec41870d010f9b74c4d76d2ce2f7bf5cfd9d8d25",
+        "turn": 167,
+        "locale": "ja",
+        "movement": {
+          "target": "liaodong",
+          "owner": "wei",
+          "route": [
+            "beidi",
+            "jingzhao",
+            "hongnong",
+            "henan",
+            "henei",
+            "chenliu",
+            "dongjun",
+            "dongping",
+            "qi",
+            "beihai",
+            "donglai",
+            "liaodong"
+          ],
+          "status": "outbound",
+          "progress": 50
+        },
+        "active": {
+          "officers": [
+            125
+          ],
+          "cargo": {
+            "grain": 4120,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 321
+        },
+        "orders": [],
+        "rng": {
+          "state": 2367034419,
+          "draws": 12645
+        }
+      },
+      "steps": [
+        {
+          "checksum": "2b1f543cca1107ab22fb6a3831eae9a1b546950b473acf4d5e5769c14c11fb6d",
+          "turn": 168,
+          "locale": "ja",
+          "movement": {
+            "target": "liaodong",
+            "owner": "wei",
+            "route": [
+              "beidi",
+              "jingzhao",
+              "hongnong",
+              "henan",
+              "henei",
+              "chenliu",
+              "dongjun",
+              "dongping",
+              "qi",
+              "beihai",
+              "donglai",
+              "liaodong"
+            ],
+            "status": "outbound",
+            "progress": 60
+          },
+          "active": {
+            "officers": [
+              125
+            ],
+            "cargo": {
+              "grain": 3958,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 296
+          },
+          "orders": [],
+          "rng": {
+            "state": 489965931,
+            "draws": 12718
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    },
+    {
+      "name": "xuantu-260",
+      "id": 260,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": false,
+      "initial": {
+        "checksum": "e264cd591e35535769fb4b1fd4044dd7087a9bfaa0d1c9e0c6ca59c2df94506d",
+        "turn": 127,
+        "locale": "zh-Hant",
+        "movement": {
+          "target": "xuantu",
+          "owner": "wei",
+          "route": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "status": "outbound",
+          "progress": 10
+        },
+        "active": {
+          "officers": [
+            11
+          ],
+          "cargo": {
+            "grain": 5446,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 217
+        },
+        "orders": [],
+        "rng": {
+          "state": 4017163233,
+          "draws": 9045
+        }
+      },
+      "steps": [
+        {
+          "checksum": "08e9616296b182234d37a4b00cb5fc61e6fafb3782e2ba8255fbba86e9ef2278",
+          "turn": 128,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "xuantu",
+            "owner": "wei",
+            "route": [
+              "donglai",
+              "liaodong",
+              "xuantu"
+            ],
+            "status": "outbound",
+            "progress": 20
+          },
+          "active": {
+            "officers": [
+              11
+            ],
+            "cargo": {
+              "grain": 4975,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 188
+          },
+          "orders": [],
+          "rng": {
+            "state": 3726973125,
+            "draws": 9100
+          }
+        },
+        {
+          "checksum": "1eb21bc1df9db46e888bcdf858f0431b5da09c64c1a6d36ad70667d33f4dba11",
+          "turn": 129,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "donglai",
+            "owner": "wei",
+            "route": [
+              "xuantu",
+              "liaodong",
+              "donglai"
+            ],
+            "status": "returning",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              11
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 182
+          },
+          "orders": [],
+          "rng": {
+            "state": 974932187,
+            "draws": 9168
+          }
+        },
+        {
+          "checksum": "e6d939291d1424af84b86bebd9b706670b3af43f31dbeee791dd644ecbfd6f64",
+          "turn": 130,
+          "locale": "zh-Hant",
+          "movement": {
+            "target": "donglai",
+            "owner": "wei",
+            "route": [
+              "xuantu",
+              "liaodong",
+              "donglai"
+            ],
+            "status": "returning",
+            "progress": 10
+          },
+          "active": {
+            "officers": [
+              11
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 152
+          },
+          "orders": [],
+          "rng": {
+            "state": 1709076536,
+            "draws": 9439
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三國·大陸戰役"
+    },
+    {
+      "name": "xuantu-followup",
+      "id": 260,
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "mobile": true,
+      "initial": {
+        "checksum": "515ad7776a5d5b86a737e0a1e760ffdb220acbc673f245f3cfc53abb0ee692e3",
+        "turn": 127,
+        "locale": "ja",
+        "movement": {
+          "target": "xuantu",
+          "owner": "wei",
+          "route": [
+            "donglai",
+            "liaodong",
+            "xuantu"
+          ],
+          "status": "outbound",
+          "progress": 10
+        },
+        "active": {
+          "officers": [
+            11
+          ],
+          "cargo": {
+            "grain": 5446,
+            "gold": 0,
+            "reserves": 0,
+            "treasure": 0
+          },
+          "bag": 217
+        },
+        "orders": [],
+        "rng": {
+          "state": 2905509262,
+          "draws": 9044
+        }
+      },
+      "steps": [
+        {
+          "checksum": "9c20801e4becc697b0c144c9a47c0cb24b03179406c4590a1e2b49f27e2adeeb",
+          "turn": 128,
+          "locale": "ja",
+          "movement": {
+            "target": "xuantu",
+            "owner": "wei",
+            "route": [
+              "donglai",
+              "liaodong",
+              "xuantu"
+            ],
+            "status": "outbound",
+            "progress": 20
+          },
+          "active": {
+            "officers": [
+              11
+            ],
+            "cargo": {
+              "grain": 4975,
+              "gold": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 188
+          },
+          "orders": [],
+          "rng": {
+            "state": 2068145923,
+            "draws": 9070
+          }
+        },
+        {
+          "checksum": "e4f05dc1adbbdef069dde6abf86fb5b3f518359eeae6b25d111f27b35326590f",
+          "turn": 129,
+          "locale": "ja",
+          "movement": {
+            "target": "donglai",
+            "owner": "wei",
+            "route": [
+              "xuantu",
+              "liaodong",
+              "donglai"
+            ],
+            "status": "returning",
+            "progress": 0
+          },
+          "active": {
+            "officers": [
+              11
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 182
+          },
+          "orders": [],
+          "rng": {
+            "state": 922671901,
+            "draws": 9199
+          }
+        },
+        {
+          "checksum": "65def9cc3bb7b8de1d537e57c054542274d763c70b008a8585dae210015ef0d9",
+          "turn": 130,
+          "locale": "ja",
+          "movement": {
+            "target": "donglai",
+            "owner": "wei",
+            "route": [
+              "xuantu",
+              "liaodong",
+              "donglai"
+            ],
+            "status": "returning",
+            "progress": 10
+          },
+          "active": {
+            "officers": [
+              11
+            ],
+            "cargo": {
+              "gold": 0,
+              "grain": 0,
+              "reserves": 0,
+              "treasure": 0
+            },
+            "bag": 152
+          },
+          "orders": [],
+          "rng": {
+            "state": 1006140258,
+            "draws": 9462
+          }
+        }
+      ],
+      "errors": [],
+      "title": "三国志・大陸戦役"
+    }
+  ],
+  "public_quotes": [
+    {
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "locale": "zh-Hant",
+      "enabledFollowup": 30810,
+      "title": "三國·大陸戰役",
+      "outcomes": [
+        {
+          "sample": "original-126",
+          "label": "運隊 #260 · 風險折算前 糧4,876 · 季風風險下預計到貨 糧487–975 · 在途計入上限 4,876",
+          "checksum": "e264cd591e35535769fb4b1fd4044dd7087a9bfaa0d1c9e0c6ca59c2df94506d"
+        },
+        {
+          "sample": "candidate-126",
+          "label": "運隊 #260 · 風險折算前 糧4,876 · 季風風險下預計到貨 糧487–975 · 在途計入上限 487",
+          "checksum": "39371daf86ca2bb86782a1213b85e22d9b6cc45fbbc65f2c8250437c7c11775c"
+        },
+        {
+          "sample": "original-128",
+          "label": "運隊 #260 · 風險折算前 糧4,876 · 季風風險下預計到貨 糧487–975 · 實際入倉 536",
+          "checksum": "1eb21bc1df9db46e888bcdf858f0431b5da09c64c1a6d36ad70667d33f4dba11"
+        }
+      ],
+      "manual": "襄平 → 東萊 返程 東萊 → 襄平 去程 57 日 · 返程 13 日 · 季風風險下預計到貨 糧100–200 來源可輸出 糧32,394 · 來回備糧 6,776（返程基礎 1,191） · 每千糧到岸估計（風險折算前） 資金88.09 有冬季延誤或結冰風險。 預留這筆調糧",
+      "unchanged": [
+        "734a40d82f55c67b7f5d6bdf1a71f1f45b9f1df84cf72c6b3fa0dac4c626dacb",
+        {
+          "state": 289,
+          "draws": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "commit": "23d11f52bd0fadd7ba15616b8e8c70866acb911e",
+      "locale": "ja",
+      "enabledFollowup": 30810,
+      "title": "三国志・大陸戦役",
+      "outcomes": [
+        {
+          "sample": "original-126",
+          "label": "輸送隊 #260・リスク反映前 糧4,876 · 季節風を考慮した到着見込み 糧487–975 · 輸送中の算入上限 4,876",
+          "checksum": "e264cd591e35535769fb4b1fd4044dd7087a9bfaa0d1c9e0c6ca59c2df94506d"
+        },
+        {
+          "sample": "candidate-126",
+          "label": "輸送隊 #260・リスク反映前 糧4,876 · 季節風を考慮した到着見込み 糧487–975 · 輸送中の算入上限 487",
+          "checksum": "39371daf86ca2bb86782a1213b85e22d9b6cc45fbbc65f2c8250437c7c11775c"
+        },
+        {
+          "sample": "original-128",
+          "label": "輸送隊 #260・リスク反映前 糧4,876 · 季節風を考慮した到着見込み 糧487–975 · 実際の入庫量 536",
+          "checksum": "1eb21bc1df9db46e888bcdf858f0431b5da09c64c1a6d36ad70667d33f4dba11"
+        }
+      ],
+      "manual": "襄平 → 東莱 復路 東莱 → 襄平 往路 57 日・復路 13 日 · 季節風を考慮した到着見込み 糧100–200 出発都市の輸送可能量 糧32,394・往復の準備口糧 6,776（復路基本 1,191）・千糧当たりの到着費用（リスク反映前） 資金88.09 冬季の遅延または結氷の恐れがあります。 この輸送を確保",
+      "unchanged": [
+        "734a40d82f55c67b7f5d6bdf1a71f1f45b9f1df84cf72c6b3fa0dac4c626dacb",
+        {
+          "state": 289,
+          "draws": 0
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
