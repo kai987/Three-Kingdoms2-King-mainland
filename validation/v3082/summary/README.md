@@ -30,3 +30,5 @@
 此次结论覆盖这些自然战局的三年窗口。现有证据支持继续保留来源授权和已有军需；单次跳过已在部分复放中扩大了其他城市的缺口，缺少全局禁发的依据。
 
 [原 29 笔逐单复放](data/order-attribution.csv) · [独立 26 笔逐单复放](data/independent-order-attribution.csv) · [三线供餐及阻断](data/corridor-meals.csv) · [独立种子各局实绩](data/runs.csv) · [核算口径](docs/accounting.md) · [复算步骤](docs/reproduce.md) · [输入清单](checks/manifest.json) · [原始复放与存档](../raw/) · [哈希清单](../SHA256SUMS)
+
+[PR #107](https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/107) 已合并，[公开版](https://kai987.github.io/Three-Kingdoms2-King-mainland/)已验证合并提交 `88afa937b0b4ab2d015aa066be1f6851f8b25ad4`。默认 3043 和手选 308 两次独立开局均已推进一旬并下载、恢复相同校验值的存档。[线上验证记录](checks/release.json)
