@@ -1,0 +1,41 @@
+{
+  "after": [
+    {
+      "officers": [
+        "clerk-000447"
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 65
+    }
+  ],
+  "movement": [
+    {
+      "target": "hanjia",
+      "owner": "shu",
+      "route": [
+        "wenshan",
+        "hanjia"
+      ],
+      "status": "returning",
+      "progress": 0
+    }
+  ],
+  "rng": [
+    {
+      "state": 731189330,
+      "draws": 8929
+    }
+  ],
+  "worlds": [
+    "13f9f8636a14413f2c2a471f69ab2eb780562221443c27994f360d5ed46cec9f"
+  ],
+  "checksums": [
+    "285ca4b4a05338971f8fe2e98d2cf2451e9354ca3a37896adfa25f23416c4e0c"
+  ],
+  "posted": []
+}

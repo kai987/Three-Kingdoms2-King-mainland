@@ -1,0 +1,46 @@
+{
+  "after": [
+    {
+      "officers": [
+        467
+      ],
+      "cargo": {
+        "gold": 0,
+        "grain": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 16133
+    }
+  ],
+  "movement": [
+    {
+      "target": "wei",
+      "owner": "wei",
+      "route": [
+        "wuling",
+        "nanjun",
+        "yiyang",
+        "nanyang",
+        "henan",
+        "henei",
+        "wei"
+      ],
+      "status": "returning",
+      "progress": 0
+    }
+  ],
+  "rng": [
+    {
+      "state": 2451571666,
+      "draws": 7626
+    }
+  ],
+  "worlds": [
+    "fa0b1f4fd59d1a2df9266e7942dd04067c4062cfcb9589a46c4d6084a301c00c"
+  ],
+  "checksums": [
+    "268f07b293f16b2efe4d228e3bf3c061c6e06edef6eb6f05bb38e241db4e19da"
+  ],
+  "posted": []
+}

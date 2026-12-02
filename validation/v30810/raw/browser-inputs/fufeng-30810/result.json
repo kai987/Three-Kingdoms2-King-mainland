@@ -1,0 +1,51 @@
+{
+  "after": [
+    {
+      "officers": [
+        219
+      ],
+      "cargo": {
+        "grain": 1279,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 316
+    }
+  ],
+  "movement": [
+    {
+      "target": "fufeng",
+      "owner": "wei",
+      "route": [
+        "liaoxi",
+        "yuyang",
+        "yan",
+        "fanyang",
+        "zhongshan",
+        "changshan",
+        "wei",
+        "henei",
+        "henan",
+        "hongnong",
+        "jingzhao",
+        "fufeng"
+      ],
+      "status": "outbound",
+      "progress": 40
+    }
+  ],
+  "rng": [
+    {
+      "state": 189416121,
+      "draws": 7453
+    }
+  ],
+  "worlds": [
+    "8279715f6ef87dc7c1c2c30005165950012f122dd49268c653aeaf77b1c94599"
+  ],
+  "checksums": [
+    "f6df1da51b40ef0b6a59ea60d242e5306c94bea941eb2090fb3cec7da80d28dd"
+  ],
+  "posted": []
+}

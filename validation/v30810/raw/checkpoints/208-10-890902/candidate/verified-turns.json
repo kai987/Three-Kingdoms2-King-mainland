@@ -1,0 +1,1562 @@
+[
+  {
+    "turn": 1,
+    "normalized_world": "597791d47a2ea7b85b7c5383be413aadf1c60015a90545f914bec65a3e400be7",
+    "rng": {
+      "state": 1640774460,
+      "draws": 278
+    },
+    "wuling": [
+      "jin_xuan",
+      28767,
+      800
+    ]
+  },
+  {
+    "turn": 2,
+    "normalized_world": "3be3e30b46ef2bcb9c84d1f47f28768b6c4ca9c8224ed0b2e4cff39eff79b581",
+    "rng": {
+      "state": 3314523812,
+      "draws": 317
+    },
+    "wuling": [
+      "jin_xuan",
+      29913,
+      594
+    ]
+  },
+  {
+    "turn": 3,
+    "normalized_world": "47dfc2cb232b2f91d76ef49f9a5cef9066fdc608655a497b4e1a116d90a8cdd1",
+    "rng": {
+      "state": 1341966671,
+      "draws": 336
+    },
+    "wuling": [
+      "wei",
+      48518,
+      372
+    ]
+  },
+  {
+    "turn": 4,
+    "normalized_world": "ed661f8626d0f95ce894ded9b041b273d0ba35ed73a3c8a5c070f9b20786015c",
+    "rng": {
+      "state": 3830951555,
+      "draws": 413
+    },
+    "wuling": [
+      "wei",
+      38056,
+      363
+    ]
+  },
+  {
+    "turn": 5,
+    "normalized_world": "b921bbef6d081f2fc012a5ee415fdb6600f92e77e9912bc49f636340c8fb0cd1",
+    "rng": {
+      "state": 1618060484,
+      "draws": 435
+    },
+    "wuling": [
+      "wei",
+      40988,
+      354
+    ]
+  },
+  {
+    "turn": 6,
+    "normalized_world": "1c4be21027cf937190c1dc8307b631a9e5326002a76b498eae910f9b6c88963b",
+    "rng": {
+      "state": 1889108467,
+      "draws": 446
+    },
+    "wuling": [
+      "wei",
+      49510,
+      314
+    ]
+  },
+  {
+    "turn": 7,
+    "normalized_world": "7febf35fa2df13b26ee1bc5c21931f8f887eea8f7310e553dfe00039fe1227fb",
+    "rng": {
+      "state": 602347333,
+      "draws": 513
+    },
+    "wuling": [
+      "wei",
+      48661,
+      305
+    ]
+  },
+  {
+    "turn": 8,
+    "normalized_world": "ea2b2c2ea7f4b5e296be6c5b2c219bedb00a948d2e2cd1ff033e1b67fde21fb6",
+    "rng": {
+      "state": 460257597,
+      "draws": 529
+    },
+    "wuling": [
+      "wu",
+      45457,
+      288
+    ]
+  },
+  {
+    "turn": 9,
+    "normalized_world": "eeb673bfd062bbe492c54678daa5840434a08739509d864702242c500096b62b",
+    "rng": {
+      "state": 903211437,
+      "draws": 535
+    },
+    "wuling": [
+      "wu",
+      45825,
+      297
+    ]
+  },
+  {
+    "turn": 10,
+    "normalized_world": "b7fa00b8e88639f680c4c70954bac0d9e97f944ed442f44e94a6b43993046c51",
+    "rng": {
+      "state": 1702283092,
+      "draws": 558
+    },
+    "wuling": [
+      "wu",
+      44868,
+      283
+    ]
+  },
+  {
+    "turn": 11,
+    "normalized_world": "1ac4f9c19d4838f3bb1b1f892ce243e0612a8531655c212097dcd67e277f930b",
+    "rng": {
+      "state": 3302038812,
+      "draws": 561
+    },
+    "wuling": [
+      "wu",
+      44003,
+      269
+    ]
+  },
+  {
+    "turn": 12,
+    "normalized_world": "a500617d17ba4e20a284187330b521773de13ba048000f07ee8ef3e485b1f6db",
+    "rng": {
+      "state": 881583901,
+      "draws": 568
+    },
+    "wuling": [
+      "wu",
+      44822,
+      288
+    ]
+  },
+  {
+    "turn": 13,
+    "normalized_world": "6e932e9332c5f5ee128f5a55edf73a0ae76253adb7bcc372cff7a7aa86f2179b",
+    "rng": {
+      "state": 3449658745,
+      "draws": 575
+    },
+    "wuling": [
+      "wu",
+      43932,
+      274
+    ]
+  },
+  {
+    "turn": 14,
+    "normalized_world": "574ed7ad9d8f9697d2c6f428c24440ae7431e6f42dbf3f04158d1514cb5a4e22",
+    "rng": {
+      "state": 77381824,
+      "draws": 615
+    },
+    "wuling": [
+      "wu",
+      42700,
+      260
+    ]
+  },
+  {
+    "turn": 15,
+    "normalized_world": "3b53ca94b9d9a6ffcc76404351bca2ed115970c67c2a689b7cc06848b692eb73",
+    "rng": {
+      "state": 2840660364,
+      "draws": 618
+    },
+    "wuling": [
+      "wu",
+      43492,
+      279
+    ]
+  },
+  {
+    "turn": 16,
+    "normalized_world": "afca8edaa82f15640b3f1da722f7047ff6dcdef5e1066ff658a5adda5c31be65",
+    "rng": {
+      "state": 629339658,
+      "draws": 630
+    },
+    "wuling": [
+      "wu",
+      42576,
+      265
+    ]
+  },
+  {
+    "turn": 17,
+    "normalized_world": "85b24ebcffae4f37e43fab64cf3770aedb204c6071ed0dedaa9c081eace89f61",
+    "rng": {
+      "state": 2438720185,
+      "draws": 644
+    },
+    "wuling": [
+      "wu",
+      41631,
+      250
+    ]
+  },
+  {
+    "turn": 18,
+    "normalized_world": "aebde9ad887cb062a2fd7b43d164e1187e74a4d66986208f4a2280461eb0dcf3",
+    "rng": {
+      "state": 1125135727,
+      "draws": 665
+    },
+    "wuling": [
+      "liu_zhang",
+      27693,
+      271
+    ]
+  },
+  {
+    "turn": 19,
+    "normalized_world": "21dd9927a19c330350cfaf38d5731c44d015467e506833575112feebabb6b978",
+    "rng": {
+      "state": 1899236806,
+      "draws": 750
+    },
+    "wuling": [
+      "liu_zhang",
+      26963,
+      255
+    ]
+  },
+  {
+    "turn": 20,
+    "normalized_world": "8c644f28ad9452b82d29ffd5527bed65ff8937372d7c3e177c7b9459f40085fc",
+    "rng": {
+      "state": 549750663,
+      "draws": 757
+    },
+    "wuling": [
+      "liu_zhang",
+      26485,
+      251
+    ]
+  },
+  {
+    "turn": 21,
+    "normalized_world": "7e3c092be8fd45de3a0327d5a7b33bfd3c6b2bdc1d623731948012230996ce8d",
+    "rng": {
+      "state": 4284827751,
+      "draws": 942
+    },
+    "wuling": [
+      "liu_zhang",
+      27487,
+      147
+    ]
+  },
+  {
+    "turn": 22,
+    "normalized_world": "615ea9d6ba6ea3414ac6f7270d3fb8be66d5638ad0759d863431f044b3cba516",
+    "rng": {
+      "state": 2725627561,
+      "draws": 996
+    },
+    "wuling": [
+      "liu_zhang",
+      27008,
+      143
+    ]
+  },
+  {
+    "turn": 23,
+    "normalized_world": "2bbb7b275a77cff1cd5ca197b223aa4eac071baa0b21e6fe1398c42ed96323fc",
+    "rng": {
+      "state": 1320165412,
+      "draws": 1039
+    },
+    "wuling": [
+      "liu_zhang",
+      24187,
+      139
+    ]
+  },
+  {
+    "turn": 24,
+    "normalized_world": "fff5f7d705ac014328cf7446a71293fea67ac4f35f31bcb354560c3824e4708c",
+    "rng": {
+      "state": 1244648647,
+      "draws": 1220
+    },
+    "wuling": [
+      "liu_zhang",
+      26413,
+      122
+    ]
+  },
+  {
+    "turn": 25,
+    "normalized_world": "dfce0c2a1bca2a2b640f1184d0cd26c1801a002d06ec42467cae16992e4fbb1d",
+    "rng": {
+      "state": 3717342982,
+      "draws": 1241
+    },
+    "wuling": [
+      "liu_zhang",
+      25878,
+      117
+    ]
+  },
+  {
+    "turn": 26,
+    "normalized_world": "b0fad31e6874923001b9e2e0eec750e136298966038cf8886c71b1286b37d0d9",
+    "rng": {
+      "state": 724098558,
+      "draws": 1256
+    },
+    "wuling": [
+      "liu_zhang",
+      25343,
+      112
+    ]
+  },
+  {
+    "turn": 27,
+    "normalized_world": "799e3814a5f31603e76f6e4c053b28af54973842cb4c122d7ed4321264c27488",
+    "rng": {
+      "state": 2239060531,
+      "draws": 1448
+    },
+    "wuling": [
+      "liu_zhang",
+      23444,
+      122
+    ]
+  },
+  {
+    "turn": 28,
+    "normalized_world": "810c0432253d06a8b5951204032d617aedb14e10770de6d69e21a6e332410088",
+    "rng": {
+      "state": 1237264756,
+      "draws": 1473
+    },
+    "wuling": [
+      "liu_zhang",
+      24950,
+      100
+    ]
+  },
+  {
+    "turn": 29,
+    "normalized_world": "2ca1e347227026bcdd688dfa136169e01e828d6a49d956ed018a2ce17af8670e",
+    "rng": {
+      "state": 1611116972,
+      "draws": 1480
+    },
+    "wuling": [
+      "liu_zhang",
+      27099,
+      100
+    ]
+  },
+  {
+    "turn": 30,
+    "normalized_world": "994b6e2b32573463ad5c2fbccf3887bc377dd2c911030bc06a5491a99ab20914",
+    "rng": {
+      "state": 929059622,
+      "draws": 1651
+    },
+    "wuling": [
+      "liu_zhang",
+      28269,
+      118
+    ]
+  },
+  {
+    "turn": 31,
+    "normalized_world": "e017adf99c5086df69847d30b6acc29e9886ff96a63e038156ad60111b30ad65",
+    "rng": {
+      "state": 1538423518,
+      "draws": 1673
+    },
+    "wuling": [
+      "liu_zhang",
+      27712,
+      113
+    ]
+  },
+  {
+    "turn": 32,
+    "normalized_world": "31b57fdb28f6c8a2afa79945b19cc2a67312bb793b042f5e54c5ea872044c894",
+    "rng": {
+      "state": 4133891091,
+      "draws": 1683
+    },
+    "wuling": [
+      "liu_zhang",
+      27155,
+      108
+    ]
+  },
+  {
+    "turn": 33,
+    "normalized_world": "513906224114e93b5e3846f9ce512bc4752709b4a4102c9651e4a9b87a950c46",
+    "rng": {
+      "state": 3317264078,
+      "draws": 1876
+    },
+    "wuling": [
+      "liu_zhang",
+      28224,
+      121
+    ]
+  },
+  {
+    "turn": 34,
+    "normalized_world": "bad5386f3e58fad7a610ab88896f890c878abf8e483360484a0e2c2e03b992ed",
+    "rng": {
+      "state": 610890489,
+      "draws": 1899
+    },
+    "wuling": [
+      "liu_zhang",
+      27667,
+      116
+    ]
+  },
+  {
+    "turn": 35,
+    "normalized_world": "9670e745703f444fd29dfc318fb652d6ee648073c730e27a6c5e861b4d365561",
+    "rng": {
+      "state": 1652020842,
+      "draws": 1975
+    },
+    "wuling": [
+      "liu_zhang",
+      27109,
+      111
+    ]
+  },
+  {
+    "turn": 36,
+    "normalized_world": "167f4781096825990cd299eb0ba45bbd0aced33b1409cc0bdde07089ba2dbca0",
+    "rng": {
+      "state": 2274446989,
+      "draws": 2018
+    },
+    "wuling": [
+      "liu_zhang",
+      28510,
+      124
+    ]
+  },
+  {
+    "turn": 37,
+    "normalized_world": "614b1cc777bfc757b02c639c4592894ea1e09c5847e8553d5bc92dfd39e64364",
+    "rng": {
+      "state": 1163393712,
+      "draws": 2037
+    },
+    "wuling": [
+      "liu_zhang",
+      27952,
+      119
+    ]
+  },
+  {
+    "turn": 38,
+    "normalized_world": "4b0827ba4c6a0031d4002f4b16918253ac951d204ffefb2f8399939718326666",
+    "rng": {
+      "state": 469087478,
+      "draws": 2068
+    },
+    "wuling": [
+      "liu_zhang",
+      27394,
+      114
+    ]
+  },
+  {
+    "turn": 39,
+    "normalized_world": "84c157bf3deb70b42d250ba4b74d042e6e33ca831efbe1b542d7050ee690a3bf",
+    "rng": {
+      "state": 976142731,
+      "draws": 2099
+    },
+    "wuling": [
+      "liu_zhang",
+      28461,
+      127
+    ]
+  },
+  {
+    "turn": 40,
+    "normalized_world": "2a3a958a2a2b02320383d6a6e471d3d7ca08644d45c0d63d456a1e4f4cacf343",
+    "rng": {
+      "state": 1845145115,
+      "draws": 2127
+    },
+    "wuling": [
+      "liu_zhang",
+      27902,
+      122
+    ]
+  },
+  {
+    "turn": 41,
+    "normalized_world": "cd3e5810a099d0a37015e69d9568544882e17da76d5ff269f54a47d2a4c45dc6",
+    "rng": {
+      "state": 2340946340,
+      "draws": 2165
+    },
+    "wuling": [
+      "liu_zhang",
+      27343,
+      117
+    ]
+  },
+  {
+    "turn": 42,
+    "normalized_world": "92684d653b07b9e22680d4d53ff02eb4d0d1adb905d2cad729032022d646b331",
+    "rng": {
+      "state": 1006422693,
+      "draws": 2181
+    },
+    "wuling": [
+      "liu_zhang",
+      28354,
+      132
+    ]
+  },
+  {
+    "turn": 43,
+    "normalized_world": "fe6e89ef16bc4dc7c66e20c475d1fda0df821e0bc7c320c7ffeec3c8288285c5",
+    "rng": {
+      "state": 2834386265,
+      "draws": 2220
+    },
+    "wuling": [
+      "liu_zhang",
+      27794,
+      127
+    ]
+  },
+  {
+    "turn": 44,
+    "normalized_world": "cb864cc747e6179600fa8e7891f1a91ac5a67c4774b05225d34c971f8f68b1f3",
+    "rng": {
+      "state": 1402150512,
+      "draws": 2229
+    },
+    "wuling": [
+      "liu_zhang",
+      27334,
+      127
+    ]
+  },
+  {
+    "turn": 45,
+    "normalized_world": "39f8eca6b6d6559d8bfe3d9bd79c911dd218ca92b85caf8a9cdc752708dbadc2",
+    "rng": {
+      "state": 225130487,
+      "draws": 2253
+    },
+    "wuling": [
+      "liu_zhang",
+      28344,
+      142
+    ]
+  },
+  {
+    "turn": 46,
+    "normalized_world": "3726670e0563aaad9f036a6bf70111004376cfd48f097722ba2d8b59f81e232e",
+    "rng": {
+      "state": 3917303864,
+      "draws": 2287
+    },
+    "wuling": [
+      "liu_zhang",
+      27783,
+      137
+    ]
+  },
+  {
+    "turn": 47,
+    "normalized_world": "fd2607b5a276db2a8ffb99da42eb76d65ff06093c9b9024a677db1c70e246af7",
+    "rng": {
+      "state": 1830710706,
+      "draws": 2341
+    },
+    "wuling": [
+      "wei",
+      26418,
+      100
+    ]
+  },
+  {
+    "turn": 48,
+    "normalized_world": "d6204544604323ce958814294068f1dc17056c5f8b1686be40a40e51285e4cf6",
+    "rng": {
+      "state": 941744888,
+      "draws": 2361
+    },
+    "wuling": [
+      "wei",
+      27117,
+      126
+    ]
+  },
+  {
+    "turn": 49,
+    "normalized_world": "485427b5c95f1a7b14d7edf59aaab4b859d4d4e761dff7d62ae836028c01bc10",
+    "rng": {
+      "state": 3131624807,
+      "draws": 2387
+    },
+    "wuling": [
+      "wei",
+      26270,
+      117
+    ]
+  },
+  {
+    "turn": 50,
+    "normalized_world": "5390b9da780e489a007383f605a3d1050bc94e9e2d257cf7978eaacb4bf82b5c",
+    "rng": {
+      "state": 820578182,
+      "draws": 2417
+    },
+    "wuling": [
+      "wei",
+      25423,
+      108
+    ]
+  },
+  {
+    "turn": 51,
+    "normalized_world": "31c551b6327f20aac7e41a4cc025a11488c270954a7b7380dcce8ab1e33d8708",
+    "rng": {
+      "state": 2196932912,
+      "draws": 2456
+    },
+    "wuling": [
+      "wei",
+      26392,
+      140
+    ]
+  },
+  {
+    "turn": 52,
+    "normalized_world": "f2040cb7a7a08fa1b4ddee478bfa4aa43a2f9646b7cedf87bc992d195a0c36b4",
+    "rng": {
+      "state": 4089428200,
+      "draws": 2560
+    },
+    "wuling": [
+      "han_xuan",
+      19274,
+      109
+    ]
+  },
+  {
+    "turn": 53,
+    "normalized_world": "c5c9944f3ef44ba6bad72e549c7bd220457d7441801c8f88baad7b995a34a1fe",
+    "rng": {
+      "state": 2891170138,
+      "draws": 2593
+    },
+    "wuling": [
+      "han_xuan",
+      18474,
+      101
+    ]
+  },
+  {
+    "turn": 54,
+    "normalized_world": "86092ca788dad413ae3dca09442e839d60b5249e2b952c755dfdb5c252e67815",
+    "rng": {
+      "state": 213285789,
+      "draws": 2643
+    },
+    "wuling": [
+      "han_xuan",
+      19277,
+      129
+    ]
+  },
+  {
+    "turn": 55,
+    "normalized_world": "c991333c4eef8ba4895a89cb78d7121d66bc2aa459316f8b925a2b82c5cb104c",
+    "rng": {
+      "state": 2208225024,
+      "draws": 2671
+    },
+    "wuling": [
+      "han_xuan",
+      18477,
+      121
+    ]
+  },
+  {
+    "turn": 56,
+    "normalized_world": "49e706fc38a098ee7643f595cc872b4871e7316a6f20bac0f93919dde525b73c",
+    "rng": {
+      "state": 1609553865,
+      "draws": 2739
+    },
+    "wuling": [
+      "han_xuan",
+      17836,
+      105
+    ]
+  },
+  {
+    "turn": 57,
+    "normalized_world": "a28e3f592d1d36247b00d34d665d1722eeaa6e006a0be2f03362e46cbbec7522",
+    "rng": {
+      "state": 2940167192,
+      "draws": 2924
+    },
+    "wuling": [
+      "han_xuan",
+      17536,
+      125
+    ]
+  },
+  {
+    "turn": 58,
+    "normalized_world": "9f7c93d3ea5447116bbfa2e9df00e1f6c3b79326201f2939f878a20101761a22",
+    "rng": {
+      "state": 3614443224,
+      "draws": 2943
+    },
+    "wuling": [
+      "han_xuan",
+      13247,
+      117
+    ]
+  },
+  {
+    "turn": 59,
+    "normalized_world": "385faae7a6be76b5c21493eab5ecc9bfa85c5a24c8922640faeb4297adf52787",
+    "rng": {
+      "state": 1473885474,
+      "draws": 3059
+    },
+    "wuling": [
+      "han_xuan",
+      16173,
+      107
+    ]
+  },
+  {
+    "turn": 60,
+    "normalized_world": "011f7583ae8aa1ffdaa96658cc40a7c561b67346b5c56ccf55825793a6d2beee",
+    "rng": {
+      "state": 1607019767,
+      "draws": 3248
+    },
+    "wuling": [
+      "han_xuan",
+      16881,
+      133
+    ]
+  },
+  {
+    "turn": 61,
+    "normalized_world": "8f89395e5ed2c84907401c60908abaf72569f2b169c21094b22c20b49d10cb9d",
+    "rng": {
+      "state": 3865942423,
+      "draws": 3302
+    },
+    "wuling": [
+      "han_xuan",
+      16079,
+      125
+    ]
+  },
+  {
+    "turn": 62,
+    "normalized_world": "7e718a4850da7fccae2697e0d660d9c01f10b4024b46d84247c47c76deb6b970",
+    "rng": {
+      "state": 2549640599,
+      "draws": 3330
+    },
+    "wuling": [
+      "han_xuan",
+      15437,
+      109
+    ]
+  },
+  {
+    "turn": 63,
+    "normalized_world": "4d0aeab9f5f41cfc8d1743ea091dd965afbd43443c2672e4fdfee12a39dc456f",
+    "rng": {
+      "state": 3816896521,
+      "draws": 3528
+    },
+    "wuling": [
+      "han_xuan",
+      16441,
+      142
+    ]
+  },
+  {
+    "turn": 64,
+    "normalized_world": "944ccd1ad0e0a6d25ae823583e65e035f070b9b02dd41d9f7802d3d51ce42411",
+    "rng": {
+      "state": 748770417,
+      "draws": 3574
+    },
+    "wuling": [
+      "han_xuan",
+      15638,
+      134
+    ]
+  },
+  {
+    "turn": 65,
+    "normalized_world": "c97de723b4ee6909641da602cceceb2498025315700cfb5b3305cc8598e74e3a",
+    "rng": {
+      "state": 1404422604,
+      "draws": 3619
+    },
+    "wuling": [
+      "han_xuan",
+      14995,
+      103
+    ]
+  },
+  {
+    "turn": 66,
+    "normalized_world": "cf2f58f769db31e57fc405d0c940f0a04b25dbb6e481ca1bfb1367d3d4e8a1a6",
+    "rng": {
+      "state": 2861149568,
+      "draws": 3843
+    },
+    "wuling": [
+      "han_xuan",
+      15977,
+      135
+    ]
+  },
+  {
+    "turn": 67,
+    "normalized_world": "7cc53fb500b24e429cfc87d73897b3d12e5bae07e748dcaba32238524a12f813",
+    "rng": {
+      "state": 699869786,
+      "draws": 3893
+    },
+    "wuling": [
+      "han_xuan",
+      15174,
+      107
+    ]
+  },
+  {
+    "turn": 68,
+    "normalized_world": "ce086dcb0b74660f119a81d66b26a328b6430d7b2f327e5efada1f9e911f3629",
+    "rng": {
+      "state": 3241633894,
+      "draws": 3951
+    },
+    "wuling": [
+      "han_xuan",
+      14530,
+      107
+    ]
+  },
+  {
+    "turn": 69,
+    "normalized_world": "6a734b8ac0871d912829e7b6857abc7f9407bcd6632300cbcab34c98cdab5248",
+    "rng": {
+      "state": 2344742621,
+      "draws": 4176
+    },
+    "wuling": [
+      "han_xuan",
+      16187,
+      150
+    ]
+  },
+  {
+    "turn": 70,
+    "normalized_world": "f9b409112e4489e54c92cd51021ea4bb37c7f944ddcc357f02235f50ecd210a2",
+    "rng": {
+      "state": 789124652,
+      "draws": 4229
+    },
+    "wuling": [
+      "han_xuan",
+      15971,
+      149
+    ]
+  },
+  {
+    "turn": 71,
+    "normalized_world": "4b8c97126cfcf12205ec4785c8066bda354116a659a2e08c0eae8cd59d4d03bb",
+    "rng": {
+      "state": 2217178411,
+      "draws": 4302
+    },
+    "wuling": [
+      "han_xuan",
+      14998,
+      100
+    ]
+  },
+  {
+    "turn": 72,
+    "normalized_world": "e243a14bb2107decd0e986f3dff6146f642ab8585170ec92efb1f93d7c6b6a56",
+    "rng": {
+      "state": 581658495,
+      "draws": 4350
+    },
+    "wuling": [
+      "wei",
+      19663,
+      137
+    ]
+  },
+  {
+    "turn": 73,
+    "normalized_world": "72b31a64034d63a5a9a7768213a3798bcff99f84dc84818c204570dd24375017",
+    "rng": {
+      "state": 1518613873,
+      "draws": 4407
+    },
+    "wuling": [
+      "wei",
+      18663,
+      126
+    ]
+  },
+  {
+    "turn": 74,
+    "normalized_world": "a5de3d6a79bcdc8638f2ae1bf7505ae5c2719e35a3db81bd073d90f2c930dd55",
+    "rng": {
+      "state": 3940074530,
+      "draws": 4453
+    },
+    "wuling": [
+      "wei",
+      17663,
+      115
+    ]
+  },
+  {
+    "turn": 75,
+    "normalized_world": "b8a84894998a5faf0a8b58f3c706cb78fbf76e23bb92326851ff1a3d0e844f36",
+    "rng": {
+      "state": 3577010256,
+      "draws": 4509
+    },
+    "wuling": [
+      "wei",
+      19059,
+      155
+    ]
+  },
+  {
+    "turn": 76,
+    "normalized_world": "a74fba2b355d544a82da07a19708a62d8d227772ad0eaf06a53764f5981d8359",
+    "rng": {
+      "state": 3839499841,
+      "draws": 4583
+    },
+    "wuling": [
+      "wei",
+      13439,
+      135
+    ]
+  },
+  {
+    "turn": 77,
+    "normalized_world": "03a3c0eeef8262e7fce606b982843a7f0a701c52c9947eea9bf17d9a405bdd6c",
+    "rng": {
+      "state": 1822832406,
+      "draws": 4657
+    },
+    "wuling": [
+      "han_xuan",
+      13841,
+      131
+    ]
+  },
+  {
+    "turn": 78,
+    "normalized_world": "89d616bddd4e1ed321cc0c0af71a9d3257835941224b63071c39ae854b2f82aa",
+    "rng": {
+      "state": 1765916546,
+      "draws": 4706
+    },
+    "wuling": [
+      "han_xuan",
+      15106,
+      136
+    ]
+  },
+  {
+    "turn": 79,
+    "normalized_world": "afed3af65699e4a2270f5cd3c5602518859e70246a4c1c9ba3f8cb919991d068",
+    "rng": {
+      "state": 448051850,
+      "draws": 4752
+    },
+    "wuling": [
+      "han_xuan",
+      14091,
+      104
+    ]
+  },
+  {
+    "turn": 80,
+    "normalized_world": "1453962676bfd639e41ffb407cc4591a1cf5cef2a97001667f0cd1b669d16925",
+    "rng": {
+      "state": 2490014051,
+      "draws": 4793
+    },
+    "wuling": [
+      "han_xuan",
+      13531,
+      100
+    ]
+  },
+  {
+    "turn": 81,
+    "normalized_world": "03c181210fde9f35e86f6573a7b467f7d877de1edd9b28d30b8818288224e8f3",
+    "rng": {
+      "state": 3329061427,
+      "draws": 4906
+    },
+    "wuling": [
+      "han_xuan",
+      15002,
+      142
+    ]
+  },
+  {
+    "turn": 82,
+    "normalized_world": "932e5aaf8d9cda2452939e1842107b921a85505a550fb815c8b8c529164a3fcf",
+    "rng": {
+      "state": 2314066118,
+      "draws": 4924
+    },
+    "wuling": [
+      "han_xuan",
+      14663,
+      142
+    ]
+  },
+  {
+    "turn": 83,
+    "normalized_world": "e842cb73e41c42e8a67aa0823912023f665179cffbf53309344ae54af55f3686",
+    "rng": {
+      "state": 1617707839,
+      "draws": 5008
+    },
+    "wuling": [
+      "han_xuan",
+      14324,
+      142
+    ]
+  },
+  {
+    "turn": 84,
+    "normalized_world": "cca37386da7b9f203d4a703f4922f35b04013b3b7e0fccec40f722920e57c636",
+    "rng": {
+      "state": 88252479,
+      "draws": 5050
+    },
+    "wuling": [
+      "han_xuan",
+      15961,
+      188
+    ]
+  },
+  {
+    "turn": 85,
+    "normalized_world": "8dce76742b2402e34a39fb656279533e853cb56432098e4971e7ae323ae944c2",
+    "rng": {
+      "state": 2573127876,
+      "draws": 5072
+    },
+    "wuling": [
+      "han_xuan",
+      15341,
+      122
+    ]
+  },
+  {
+    "turn": 86,
+    "normalized_world": "f3c715ba0a97d75d7859cb5c132366d3e8c759178bc81967666d5d6acaf5722c",
+    "rng": {
+      "state": 651798228,
+      "draws": 5156
+    },
+    "wuling": [
+      "wei",
+      15759,
+      100
+    ]
+  },
+  {
+    "turn": 87,
+    "normalized_world": "32eef94aaf7f9c62fb1744fafe3be4821c66fda3b646674b398836ab23604a61",
+    "rng": {
+      "state": 310643442,
+      "draws": 5190
+    },
+    "wuling": [
+      "wei",
+      16894,
+      137
+    ]
+  },
+  {
+    "turn": 88,
+    "normalized_world": "696d0116f68df4c79164113fcdce4db1974c45ec694014600cecdf513977f836",
+    "rng": {
+      "state": 460455425,
+      "draws": 5243
+    },
+    "wuling": [
+      "wei",
+      15964,
+      137
+    ]
+  },
+  {
+    "turn": 89,
+    "normalized_world": "232b92a3a8532f0e618c5c2cc94ba0d1c7b6ef440248b74166c8e9b02e709e33",
+    "rng": {
+      "state": 2101795893,
+      "draws": 5273
+    },
+    "wuling": [
+      "wei",
+      15034,
+      137
+    ]
+  },
+  {
+    "turn": 90,
+    "normalized_world": "e5e20621ab2dcf318ab4cea4f2208913b9b5ffcc0635f5df48e21e9c3866420b",
+    "rng": {
+      "state": 3836546804,
+      "draws": 5344
+    },
+    "wuling": [
+      "wei",
+      16445,
+      174
+    ]
+  },
+  {
+    "turn": 91,
+    "normalized_world": "515e6aa5d4c3b0f756c6c53e911b7a7bd56c41b1199ff61fddab5d041f620471",
+    "rng": {
+      "state": 4263202124,
+      "draws": 5374
+    },
+    "wuling": [
+      "wei",
+      5622,
+      174
+    ]
+  },
+  {
+    "turn": 92,
+    "normalized_world": "fc7f782d5344639f3a822f6a3de416efd3675eef8c5ac7bc0757f21f96c7a2b0",
+    "rng": {
+      "state": 2890877834,
+      "draws": 5475
+    },
+    "wuling": [
+      "wei",
+      8652,
+      174
+    ]
+  },
+  {
+    "turn": 93,
+    "normalized_world": "932cc2dbc46bcf9edbe0d8b6ad8ada9a1d65bd1da544fe8562d264c2386bb9f5",
+    "rng": {
+      "state": 3265992643,
+      "draws": 5726
+    },
+    "wuling": [
+      "wei",
+      3787,
+      150
+    ]
+  },
+  {
+    "turn": 94,
+    "normalized_world": "be8c6f23f47844afd0bb57eac99f2a72beb7154974c2b3da97f24e8dfc4a8602",
+    "rng": {
+      "state": 1309839701,
+      "draws": 5812
+    },
+    "wuling": [
+      "wei",
+      2856,
+      150
+    ]
+  },
+  {
+    "turn": 95,
+    "normalized_world": "a464b47032263dc0b95aa80adffe8069a9788bb016784fcae082dccbbf584c52",
+    "rng": {
+      "state": 2892627853,
+      "draws": 5875
+    },
+    "wuling": [
+      "wei",
+      1924,
+      150
+    ]
+  },
+  {
+    "turn": 96,
+    "normalized_world": "4572bb78c6005a4187bb64d6b92e8fdab9f38ff84799a7162f0baee4f6203bea",
+    "rng": {
+      "state": 3942358997,
+      "draws": 6078
+    },
+    "wuling": [
+      "wei",
+      8620,
+      183
+    ]
+  },
+  {
+    "turn": 97,
+    "normalized_world": "af81f6fb888fea2677f0da36a911e94b92a0c6cf80f4cefd634ec4d8bff54cf4",
+    "rng": {
+      "state": 209885936,
+      "draws": 6113
+    },
+    "wuling": [
+      "wei",
+      7088,
+      183
+    ]
+  },
+  {
+    "turn": 98,
+    "normalized_world": "51a2aa855ac43a938aca677af325d4dcee59e87c0ec2f996856a6f09f66eb486",
+    "rng": {
+      "state": 1832363019,
+      "draws": 6237
+    },
+    "wuling": [
+      "wei",
+      6326,
+      149
+    ]
+  },
+  {
+    "turn": 99,
+    "normalized_world": "e76c550b0d32160ce1a421cc1726686adaa1e1f3996e8878b5a362668177cbdb",
+    "rng": {
+      "state": 2290688955,
+      "draws": 6458
+    },
+    "wuling": [
+      "wei",
+      8475,
+      138
+    ]
+  },
+  {
+    "turn": 100,
+    "normalized_world": "5a99ce21e886403afc81ba46146e013dcbce2b9a55632fe60d0d5a15bd84cdf5",
+    "rng": {
+      "state": 2476409594,
+      "draws": 6558
+    },
+    "wuling": [
+      "wei",
+      11131,
+      65
+    ]
+  },
+  {
+    "turn": 101,
+    "normalized_world": "5d7e6f78b7c79580504798ca7b92d27d9abbe2bccc149c44d8ab8b950041c4ab",
+    "rng": {
+      "state": 201959577,
+      "draws": 6619
+    },
+    "wuling": [
+      "wei",
+      8998,
+      65
+    ]
+  },
+  {
+    "turn": 102,
+    "normalized_world": "bf6794d6514cf609ccf357f7195a03e95157350015886242f1b1f48d88a63436",
+    "rng": {
+      "state": 722439594,
+      "draws": 6837
+    },
+    "wuling": [
+      "wei",
+      6649,
+      99
+    ]
+  },
+  {
+    "turn": 103,
+    "normalized_world": "3b6d7fb8ef26f9610891dc55d89d7026e2c4b3d6b4cf5b2e1d2ab8ce193d426f",
+    "rng": {
+      "state": 1660453863,
+      "draws": 6877
+    },
+    "wuling": [
+      "wei",
+      5188,
+      98
+    ]
+  },
+  {
+    "turn": 104,
+    "normalized_world": "748b9b6f0efe35c9033cc493459e81626e9783d780d0ea621fa51d2b240a6123",
+    "rng": {
+      "state": 924973576,
+      "draws": 6940
+    },
+    "wuling": [
+      "wei",
+      4719,
+      84
+    ]
+  },
+  {
+    "turn": 105,
+    "normalized_world": "f3eeb6a936ca43ecb93c59dfbbc6d0d3706bc0d120bbb491d305b3f2e4b626fd",
+    "rng": {
+      "state": 1037353286,
+      "draws": 7169
+    },
+    "wuling": [
+      "wei",
+      7310,
+      108
+    ]
+  },
+  {
+    "turn": 106,
+    "normalized_world": "7d51a883a31e69c0d4484bb33944f7bcfff17141fad0ae81744c8bd66e32ffb5",
+    "rng": {
+      "state": 2832217275,
+      "draws": 7191
+    },
+    "wuling": [
+      "wei",
+      5776,
+      108
+    ]
+  },
+  {
+    "turn": 107,
+    "normalized_world": "09089d1ff495eedf5d6f6fbfb9269362e3bcf9be39b95384d02e3c5be2d7bfee",
+    "rng": {
+      "state": 180273280,
+      "draws": 7267
+    },
+    "wuling": [
+      "wei",
+      5123,
+      97
+    ]
+  },
+  {
+    "turn": 108,
+    "normalized_world": "4c2511171a5688457ade516bd28b033f091c22959d2607ce12bb856af5236595",
+    "rng": {
+      "state": 626292563,
+      "draws": 7333
+    },
+    "wuling": [
+      "wei",
+      8804,
+      104
+    ]
+  },
+  {
+    "turn": 109,
+    "normalized_world": "bfc105c3f6dbb8712b9a4f2e0d6ca035088306b27ebba6767f2e3505ab5afeff",
+    "rng": {
+      "state": 50792608,
+      "draws": 7350
+    },
+    "wuling": [
+      "wei",
+      8921,
+      83
+    ]
+  },
+  {
+    "turn": 110,
+    "normalized_world": "bbb8d6618f0324c2f8461d12933182c950a1cded1dbff85ee0596ef4bf96eb74",
+    "rng": {
+      "state": 1882622010,
+      "draws": 7406
+    },
+    "wuling": [
+      "wei",
+      6785,
+      83
+    ]
+  },
+  {
+    "turn": 111,
+    "normalized_world": "91528e427eaabc355085af035c854c7c3b74f68e8cb6eb66b6b2bbf69ce31a3d",
+    "rng": {
+      "state": 2919546239,
+      "draws": 7413
+    },
+    "wuling": [
+      "wei",
+      7225,
+      110
+    ]
+  },
+  {
+    "turn": 112,
+    "normalized_world": "afe1bf1f9533d48c1e5b686df0943fdd38b7e1a19b1f903c864f76ad03063936",
+    "rng": {
+      "state": 3990629146,
+      "draws": 7433
+    },
+    "wuling": [
+      "wei",
+      5089,
+      110
+    ]
+  },
+  {
+    "turn": 113,
+    "normalized_world": "ee5e068d6e7e9a6901b050deb73813b280357815d780be1f9c6cc24e5b12fc25",
+    "rng": {
+      "state": 189416121,
+      "draws": 7453
+    },
+    "wuling": [
+      "wei",
+      4723,
+      92
+    ]
+  },
+  {
+    "turn": 114,
+    "normalized_world": "c437cccdd31ee4f39f1c7ba06a32f1bf9c1ea4cd28c54ced203ec95620107ec6",
+    "rng": {
+      "state": 4101697674,
+      "draws": 7458
+    },
+    "wuling": [
+      "wei",
+      5143,
+      109
+    ]
+  },
+  {
+    "turn": 115,
+    "normalized_world": "5a1de792bc3e34a2b8fece08606802b9a18ef3a8e0db5ef510a23c5b7c138c2c",
+    "rng": {
+      "state": 3305240480,
+      "draws": 7473
+    },
+    "wuling": [
+      "wei",
+      7136,
+      89
+    ]
+  },
+  {
+    "turn": 116,
+    "normalized_world": "19dc1ce2b38efae922657666f91260e9916ac4071d6e92a5c4214dd76932ccbc",
+    "rng": {
+      "state": 385000352,
+      "draws": 7497
+    },
+    "wuling": [
+      "wei",
+      1514,
+      89
+    ]
+  },
+  {
+    "turn": 117,
+    "normalized_world": "1d23d03290569b3fd104aa120c394dc0be50ab922ef03234a616038b13412a1c",
+    "rng": {
+      "state": 3844703543,
+      "draws": 7530
+    },
+    "wuling": [
+      "wei",
+      2098,
+      115
+    ]
+  },
+  {
+    "turn": 118,
+    "normalized_world": "51dfcd1f42da443356c646a71aeb5ef44884cc22de59144b4866e5217fd8229f",
+    "rng": {
+      "state": 831085557,
+      "draws": 7546
+    },
+    "wuling": [
+      "wei",
+      1933,
+      95
+    ]
+  },
+  {
+    "turn": 119,
+    "normalized_world": "eb9756ec578b4d07d4057f4e979aba41d76cd8ec57ab26f40817c91f24f59cc9",
+    "rng": {
+      "state": 4163945062,
+      "draws": 7581
+    },
+    "wuling": [
+      "wei",
+      3526,
+      95
+    ]
+  },
+  {
+    "turn": 120,
+    "normalized_world": "5db50d19d0f035145e903da84170298594adb00bca6a7b03e62a08fea4161473",
+    "rng": {
+      "state": 2451571666,
+      "draws": 7626
+    },
+    "wuling": [
+      "wei",
+      4652,
+      99
+    ]
+  }
+]

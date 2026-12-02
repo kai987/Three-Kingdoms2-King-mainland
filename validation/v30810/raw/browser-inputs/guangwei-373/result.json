@@ -1,0 +1,46 @@
+{
+  "after": [
+    {
+      "officers": [
+        "clerk-000487"
+      ],
+      "cargo": {
+        "grain": 1991,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 306
+    }
+  ],
+  "movement": [
+    {
+      "target": "guangwei",
+      "owner": "wei",
+      "route": [
+        "wei",
+        "henei",
+        "henan",
+        "hongnong",
+        "jingzhao",
+        "fufeng",
+        "guangwei"
+      ],
+      "status": "outbound",
+      "progress": 20
+    }
+  ],
+  "rng": [
+    {
+      "state": 428289543,
+      "draws": 10688
+    }
+  ],
+  "worlds": [
+    "e01331d2f11e1d7ef6c09d241fa5e5a514e29b2742e2dc7760746d2b75cd9a53"
+  ],
+  "checksums": [
+    "a3aea3ddd482bce06f4c1f65f918262e705c3f9cb222d697728a1ceac28ca3a1"
+  ],
+  "posted": []
+}

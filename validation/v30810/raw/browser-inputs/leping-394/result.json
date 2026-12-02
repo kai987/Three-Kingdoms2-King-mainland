@@ -1,0 +1,47 @@
+{
+  "after": [
+    {
+      "officers": [
+        127
+      ],
+      "cargo": {
+        "grain": 1659,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 302
+    }
+  ],
+  "movement": [
+    {
+      "target": "leping",
+      "owner": "wei",
+      "route": [
+        "anding",
+        "xinping",
+        "fufeng",
+        "jingzhao",
+        "hongnong",
+        "hedong",
+        "shangdang",
+        "leping"
+      ],
+      "status": "outbound",
+      "progress": 20
+    }
+  ],
+  "rng": [
+    {
+      "state": 4219583747,
+      "draws": 11162
+    }
+  ],
+  "worlds": [
+    "e322ba89fa0ec8cead075ede0e7109dd059703deb3952072bbdfd888cce920fb"
+  ],
+  "checksums": [
+    "d4017279e1ea8154cdeaa177740924cc6bbee41311101aefead22227b2359faa"
+  ],
+  "posted": []
+}

@@ -1,0 +1,78 @@
+{
+  "selections": {
+    "additional_sea_quotes_selected": 27
+  },
+  "changes": [
+    {
+      "turn": 65,
+      "owner": "wei",
+      "city": "liaodong",
+      "original": {
+        "demand_id": "wei/city/liaodong/50",
+        "target_kind": "city",
+        "demand_target": "liaodong",
+        "priority": 4,
+        "channel": "granary",
+        "source": "yidu",
+        "target": "liaodong",
+        "escorts": [
+          6
+        ],
+        "mode": "fastest",
+        "arrival": 720,
+        "conservative_arrival": 720,
+        "net": 1652,
+        "conservative_net": 1652,
+        "load": 2269,
+        "rations": 488,
+        "gold": 0,
+        "outward_days": 74,
+        "return_days": 106,
+        "occupation_days": 190,
+        "books": 1,
+        "original_deadline": 580,
+        "timely_net": 0
+      },
+      "original_bounds": [
+        true,
+        165,
+        330
+      ],
+      "substitute": {
+        "demand_id": "wei/city/liaodong/50",
+        "target_kind": "city",
+        "demand_target": "liaodong",
+        "priority": 4,
+        "channel": "granary",
+        "source": "xiangyang",
+        "target": "liaodong",
+        "escorts": [
+          244
+        ],
+        "mode": "land",
+        "arrival": 720,
+        "conservative_arrival": 720,
+        "net": 827,
+        "conservative_net": 827,
+        "load": 1216,
+        "rations": 443,
+        "gold": 0,
+        "outward_days": 77,
+        "return_days": 84,
+        "occupation_days": 170,
+        "books": 1,
+        "original_deadline": 580,
+        "timely_net": 0
+      },
+      "substitute_bounds": [
+        false,
+        827,
+        827
+      ],
+      "accepted": true,
+      "spent": true,
+      "rejection": null
+    }
+  ],
+  "uncommitted": 0
+}

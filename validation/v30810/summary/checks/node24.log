@@ -1,0 +1,144 @@
+audio: shared page mixer and cover/title scene hold, original music and one-shots, bounded loading, alias caching, fallback, mute/disposal and diagnostics passed
+✔ tests/test_remake_audio.cjs (91.222292ms)
+command audio: 16 original tactic families, duel acceptance/moves, result priority, one turn cue and rejected-command feedback passed
+✔ tests/test_remake_audio_commands.cjs (109.129917ms)
+✔ tests/test_remake_autosave.cjs (188.316084ms)
+battle controls: authoritative positions/targets/costs, repeated same-officer commands, preview-only selection, roster-focused four-key navigation/Enter, modal/editable/busy/native-control guards, bounded cursor and zero local state/RNG writes passed
+✔ tests/test_remake_battle_controls.cjs (79.82175ms)
+battle enhanced art: 1310720 exact original formation pixels, 18 preserved v1 poses, 90 v1 coats; 1248 independently painted action frames, 14750034 protected coat pixels, 39668525 preserved rider/weapon pixels and 484432 untouched red detail pixels
+✔ tests/test_remake_battle_enhancement.cjs (11534.862167ms)
+battle fit: full tactical/close-up aspects, fractional sizing,4x cap, wide roster, mobile collapse and idempotent observer passed
+✔ tests/test_remake_battle_fit.cjs (84.296792ms)
+original markers:132 native frames, exact atlas bounds, separate commander/palette tiles, effective original types and immutable baseline profiles passed
+✔ tests/test_remake_battle_markers.cjs (66.72525ms)
+battle scenes: 30 real current command receipts plus 6 explicit aggregate display-schema compatibility samples; all16effects, troop/team flags, strict schema/assets, read-only playback, revision/baseline lifecycle, skip/cancel/hidden/reduced-motion and RAF cleanup passed
+✔ tests/test_remake_battle_scene.cjs (22091.848542ms)
+battle view: live canvas/roster/control reuse, keyed ordering, focus/scroll/details, mode/new-battle reset, neutral missing-receipt fallback and shared read-only semantic feedback passed
+✔ tests/test_remake_battle_view.cjs (67.090083ms)
+battlefield bindings: 158 explicit city choices, honest source labels, full-grid/path validation, immutable deterministic selection, two metadata reads/no image preload, bilingual labels and bounded failure passed
+✔ tests/test_remake_battlefields.cjs (177.859917ms)
+Browser worker boot: fresh manifest, reusable SHA URLs, actual running version, canonical boundaries, verified parallel startup, bounded retries/streams/LRU and unchanged dispatch passed
+✔ tests/test_remake_browser_boot.cjs (551.38975ms)
+Browser client: prefix/Auth/raw JSON and opt-in compact-token contracts, real-byte bilingual boot feedback, bounded boot, explicit pre-ready retry, stale-worker isolation and one safe observer recovery passed
+✔ tests/test_remake_browser_client.cjs (167.036958ms)
+browser scopes: all 59 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+✔ tests/test_remake_browser_scope.cjs (641.269667ms)
+browser timings: reviewed weighted bins, deterministic membership, complete coverage, new-case fallback, empty scopes, retry cost and hostile/missing report rejection passed
+✔ tests/test_remake_browser_timings.cjs (374.056ms)
+Calendar UI: ten-day periods, monthly/yearly rollover, arrival dates and invalid inputs passed
+✔ tests/test_remake_calendar_ui.cjs (73.871542ms)
+capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed
+✔ tests/test_remake_capacity_ui.cjs (190.801334ms)
+civil portraits: three128x160 variants, original hashes/geometry/ink/palette, fixedclerkIDs, allportraitsurfaces, snapshotfallback, locale/escaping and read-only state passed
+✔ tests/test_remake_civil_portraits.cjs (138.843958ms)
+civil staff UI: separate identities, zero-officer hiring, immutable inspection, salary/attributes, safe portraits, capacity, bilingual drafts, refusal handling and historical recruitment passed
+✔ tests/test_remake_civil_staff.cjs (71.304333ms)
+Password recovery: real SDK PKCE, separate session, email cooldown, verified identity, update/logout, invalid callbacks and URL cleanup passed.
+✔ tests/test_remake_cloud_recovery.cjs (112.192417ms)
+Cloud saves: raw JSON, 5-slot CAS/ABA, cross-device reads, Auth isolation, stale-session and failure checks passed.
+✔ tests/test_remake_cloud_save.cjs (126.496833ms)
+cloud UI: login/registration, native languages and input preservation, explicit raw-text save/load/delete, revision+UUID conflicts, disabled local-game save, Auth-ready and stale-account/modal responses passed
+✔ tests/test_remake_cloud_ui.cjs (152.745541ms)
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+✔ tests/test_remake_command_books.cjs (65.769292ms)
+delegation UI: mixed refs, fictional portraits, loyalty, faction-wide offices, authoritative reserve allocation totals/ordered details/reports, zero and inactive previews, bilingual drafts, bounded budgets, task ordering, support payloads, phase/action guards and read-only review passed
+✔ tests/test_remake_delegation_ui.cjs (89.395292ms)
+development and battle supply UI: segmented quotes, clamp/max, pure reads, bilingual stats, escaped labels, actor quotes, stale and pending guards passed
+✔ tests/test_remake_development_supply_ui.cjs (60.343334ms)
+dialogue: all 109 events, 60 commands, bilingual speakers, refusal receipts, portrait fallbacks, save/RNG immutability, modal queue/locale and central feedback passed
+✔ tests/test_remake_dialogue.cjs (81.668375ms)
+diplomacy UI: bilingual stage and alliance, all six canonical payloads, live eligibility and command-book guards passed
+✔ tests/test_remake_diplomacy_ui.cjs (52.679833ms)
+actual duel equipment: Lü Bu’s real halberd, purchased sword replacement, independent famous horses, inert legacy weapon choices and immutable projection passed
+duel appearance:27 stable-ID profiles,12 weapon/13 horse keys, per-person cosmetic variants, bilingual labels, generic determinism, no RNG/state writes, strict registry and bounded missing-asset fallback passed
+✔ tests/test_remake_duel_appearance.cjs (74.620583ms)
+economy/supply events: strict snapshots, bilingual outcomes, dedicated backdrops and read-only playback passed
+✔ tests/test_remake_economy_supply_events.cjs (68.826417ms)
+equipment UI: icon/name-only lists, accessible hover/touch/keyboard tooltip lifecycle, shared dialog portal, scroll dismissal, language and identity invalidation, viewport positioning, immutable engine projections and escaping passed
+✔ tests/test_remake_equipment.cjs (51.474417ms)
+events: 109 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+✔ tests/test_remake_events.cjs (102.481959ms)
+facilities UI: four accessible service tabs, isolated civic controls, fixed confirmation footer, source-derived costs and effects, command parity, numeric bounds, localized drafts, asset fallbacks, escaping and stale/async context guards passed
+✔ tests/test_remake_facilities.cjs (123.563209ms)
+i18n runtime: 63 translation cases, 11 bilingual resource cases, 29 scenario titles, 11 browser/preference boot cases, atomic bilingual message IDs/variables, native DOM restoration, immutable names/IDs/URLs/form/save and invalid-locale checks passed
+✔ tests/test_remake_i18n_runtime.cjs (3409.22925ms)
+library entry: disjoint actual-roster counts, chronology/pending filters, planned-placement exclusion, locale refresh, and 3 real campaigns passed
+✔ tests/test_remake_library_status.cjs (2890.074584ms)
+loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
+✔ tests/test_remake_loading_cover.cjs (89.131083ms)
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+✔ tests/test_remake_map_actions.cjs (60.642875ms)
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+✔ tests/test_remake_map_bridges.cjs (65.984459ms)
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+✔ tests/test_remake_map_navigation.cjs (48.622167ms)
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+✔ tests/test_remake_map_render_cache.cjs (81.217125ms)
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+✔ tests/test_remake_map_terrain.cjs (57.655708ms)
+march supply: 270 real Python/JS budgets, positions, forecasts against engine refills, allied transit, reserve consumption, and read-only bilingual shortage notices passed
+✔ tests/test_remake_march_supply.cjs (1482.804334ms)
+march Worker: road-input quote caching, in-flight batch reuse, read-only snapshots, month/ownership/active-city/discovery/player/geometry invalidation, bounded LRU/context disposal, pending eviction, stale batches/previews, empty routes, unsupported/error/timeout fallbacks passed
+✔ tests/test_remake_march_worker.cjs (69.026333ms)
+officer choices: name/troops-first labels, full core-stat tie order before troops, virtue recruitment, stable IDs, battle overrides and pure browser/Node interface passed
+✔ tests/test_remake_officer_choices.cjs (54.790792ms)
+officer controls: comparable attributes, deterministic purpose sort, numeric bounds, exact conservation and persistent allocation passed
+✔ tests/test_remake_officer_controls.cjs (77.070875ms)
+officer selection: ten-member limit, checked uncheck, permanent blockers, destination shrink, latest-pick trimming, zero capacity, estimates and browser/Node interface passed
+✔ tests/test_remake_officer_selection.cjs (55.322458ms)
+command confirmation: all paid action labels, exact book/city/operation, cancellation/Escape/stale/hidden rejection, paid-flow continuation, escaping, read-only decisions and actual app request/autosave gating passed
+✔ tests/test_remake_order_confirm.cjs (58.180584ms)
+original UI: original capture mappings, individual remake equipment identities, truthful provenance, bilingual escaping, subpath URLs and image failure fallback passed
+✔ tests/test_remake_original_ui.cjs (83.34225ms)
+placement and biography UI: current TC/JP evidence, first-appearance dates/city, read-only biographies, safe sources, and historical caveats passed
+✔ tests/test_remake_placement_ui.cjs (62.595458ms)
+portraits: stable IDs, original/generated provenance, enhanced variants and native error fallback, strict paths/dimensions, single index load, locale-only refresh, missing assets and read-only roster/profile/battle/duel views passed
+✔ tests/test_remake_portraits.cjs (140.613042ms)
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+✔ tests/test_remake_preview_factions.cjs (573.459792ms)
+resupply UI: actual first-stage budget, authoritative rescue choices, numeric clamps, bilingual drafts, rendezvous payload, escort return, shortage status and stale/phase guards passed
+✔ tests/test_remake_resupply_ui.cjs (80.130416ms)
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+✔ tests/test_remake_road_paths.cjs (82.435333ms)
+route controls: actual app helpers, one-route aliases, real alternatives, explicit exploration, target reset, Worker hydration, source references and immutable saves/RNG passed
+✔ tests/test_remake_route_controls.cjs (69.318916ms)
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+✔ tests/test_remake_route_geometry.cjs (473.807166ms)
+route choices: physical-path aliases, independent alternatives, directed identity, route kinds, stable sorting, explicit exploration, fallback and immutable browser/Node interface passed
+✔ tests/test_remake_route_options.cjs (55.60475ms)
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed
+✔ tests/test_remake_save_transfer.cjs (70.309916ms)
+siege UI: four native formations, fixed fortified layout, group drafts, keyboard/native-control guards, exact commands, bilingual text, escaped names and no speculative state/RNG writes passed
+✔ tests/test_remake_siege_ui.cjs (78.344ms)
+Soldiers: 3visual types/24painted poses/48faction-colored4× frames; 4393explicit uniform-mask pixels; 22003skin/metal/horse pixels unchanged; complete alpha margins, original hashes and deterministic rebuild passed
+✔ tests/test_remake_soldier_assets.cjs (3234.862542ms)
+Soldier combat actions: 40 actual canvas pose selections across all 4 classes/both palettes, strict 4× atlases, four phases, facing, release/contact timing, native fallbacks and immutable state/RNG passed
+Soldier labels: one-line kind/count modes for both armies, button/V parity, bilingual/ARIA hints, native/modifier/repeat/IME/modal guards, replay/skip persistence and controller reset passed
+✔ tests/test_remake_soldier_combat_actions.cjs (494.336458ms)
+soldier combat assets:4-frame pose separation, 64px detail and hard alpha, original 3-color side palettes, shared skin/horse/alpha, unsafe paths and original preservation passed
+✔ tests/test_remake_soldier_combat_assets.cjs (2211.918875ms)
+soldier scene:1000-person marker counts, immutable current-revision receipts, per-piece event bounds, safe surrender side changes and finite playback passed
+✔ tests/test_remake_soldier_scene.cjs (69.182042ms)
+tactic boundaries: 240 current-backend comparisons across all16 tactics, strategic terrain labels, shared AP, stun, troop minimum and existing ambush passed
+✔ tests/test_remake_tactic_boundaries.cjs (8983.763041ms)
+tactic forecasts: original conversion threshold, carried-grain intervals, bilingual cost disclosure, invalid-data rejection, strict committed snapshots and pure reads passed
+chain forecasts: BFS target order, independent side ranges, mixed state clears and strict bilingual event snapshots passed
+Qimen: bilingual enemy forecasts, source pause, high count clears and strict cast/daily receipts passed
+general tactic forecasts: all14 real gates, original signed-byte5% edge, native/legacy source boundaries, range0..30, bilingual shared rules and read-only/no-random rendering passed
+✔ tests/test_remake_tactic_effects_ui.cjs (70.460625ms)
+treasure transport UI: real cargo, numeric maxima, stale stock/campaign/turn, async response, language, ownership, route and phase boundaries passed
+✔ tests/test_remake_treasure_transport_ui.cjs (84.254875ms)
+treasury UI: pure bilingual inventory, server-derived reward intervals, contextual rulers/governors, actor/target sorting, numeric caps, policy drafts, canonical payloads, resource/phase guards, escaped labels and async dialog ownership passed
+✔ tests/test_remake_treasury.cjs (92.537375ms)
+Tutorial: opt-in, committed-action steps, faction-wide posts, preview-only march, three-turn boundary, expiry, load isolation, bilingual IDs and immutable game state passed
+✔ tests/test_remake_tutorial.cjs (51.773958ms)
+View cache: full hydration, immutable metadata/LRU, quote-context reuse, scenario switching, atomic malformed/missing-cache rejection and full recovery passed
+✔ tests/test_remake_view_cache.cjs (56.881875ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22131.702334

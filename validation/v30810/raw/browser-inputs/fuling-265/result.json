@@ -1,0 +1,43 @@
+{
+  "after": [
+    {
+      "officers": [
+        151
+      ],
+      "cargo": {
+        "grain": 3079,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 164
+    }
+  ],
+  "movement": [
+    {
+      "target": "fuling",
+      "owner": "shu",
+      "route": [
+        "nanxiang",
+        "xincheng",
+        "badong",
+        "fuling"
+      ],
+      "status": "outbound",
+      "progress": 40
+    }
+  ],
+  "rng": [
+    {
+      "state": 731189330,
+      "draws": 8929
+    }
+  ],
+  "worlds": [
+    "13f9f8636a14413f2c2a471f69ab2eb780562221443c27994f360d5ed46cec9f"
+  ],
+  "checksums": [
+    "285ca4b4a05338971f8fe2e98d2cf2451e9354ca3a37896adfa25f23416c4e0c"
+  ],
+  "posted": []
+}

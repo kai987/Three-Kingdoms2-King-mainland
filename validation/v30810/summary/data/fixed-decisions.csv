@@ -1,0 +1,10 @@
+id,city,turn,bills,earlier,risky_earlier,source,available_quotes,market_stock,gold,wage_floor,payable_local,confirmed_removable,normal_unpaid,wait_unpaid,wait_change_global_missing,wait_change_global_escort,route_override
+264,wenshan,124,"[[1310,255],[1320,342]]",[259],[],zitong,1,3684,0,55,false,597,0,0,143,7099,false
+265,fuling,124,"[[1280,785],[1290,1284],[1300,1255],[1310,1255],[1320,1284]]",[255],[],nanxiang,1,3267,0,121,false,345,0,0,507,8648,false
+338,leping,141,"[[1480,205],[1490,634]]","[324,333]",[],dongjun,1,3561,0,57,false,944,0,0,0,12,false
+373,guangwei,148,"[[1550,193],[1560,201]]","[352,359,370]",[],xiangyang,2,3828,0,56,false,526,0,0,0,-29,false
+394,leping,153,"[[1600,61],[1610,639]]",[391],[],beidi,2,3561,0,57,false,700,0,0,-767,6,false
+452,liaodong,167,"[[1720,86],[1730,1222],[1740,1532],[1750,1718]]","[432,446,447,450,451]","[432,450,451]",nanyang,2,3534,0,108,false,1635,0,0,0,17,false
+210,fufeng,113,"[[1210,1119]]","[195,201,202,209]",[209],liaodong,5,4278,0,61,false,null,0,0,1825,10999,true
+231,wuling,119,"[[1190,805],[1200,114],[1210,572],[1250,2554],[1260,892],[1270,2740]]","[221,222,223,226,230]",[],nanjun,1,0,95,37,false,null,1113,2056,943,1058,false
+261,xuantu,126,"[[1300,213],[1310,1368],[1320,70],[1330,1369],[1340,1369]]",[260],[260],donglai,5,0,53,15,false,null,0,0,5,3327,false

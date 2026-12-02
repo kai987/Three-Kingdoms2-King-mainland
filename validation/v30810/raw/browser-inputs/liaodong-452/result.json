@@ -1,0 +1,51 @@
+{
+  "after": [
+    {
+      "officers": [
+        125
+      ],
+      "cargo": {
+        "grain": 3958,
+        "gold": 0,
+        "reserves": 0,
+        "treasure": 0
+      },
+      "bag": 296
+    }
+  ],
+  "movement": [
+    {
+      "target": "liaodong",
+      "owner": "wei",
+      "route": [
+        "beidi",
+        "jingzhao",
+        "hongnong",
+        "henan",
+        "henei",
+        "chenliu",
+        "dongjun",
+        "dongping",
+        "qi",
+        "beihai",
+        "donglai",
+        "liaodong"
+      ],
+      "status": "outbound",
+      "progress": 60
+    }
+  ],
+  "rng": [
+    {
+      "state": 489965931,
+      "draws": 12718
+    }
+  ],
+  "worlds": [
+    "82866cfd15bbe6c6aca446f0e4c0052bdd676636d4fb7655c12ea33b153419cc"
+  ],
+  "checksums": [
+    "2b1f543cca1107ab22fb6a3831eae9a1b546950b473acf4d5e5769c14c11fb6d"
+  ],
+  "posted": []
+}

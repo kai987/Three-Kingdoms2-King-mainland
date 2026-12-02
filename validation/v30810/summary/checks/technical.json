@@ -1,0 +1,14 @@
+{
+  "base": "f295a767ac7b367b8f44a8933a38f6d04bbdcf02",
+  "source": "48cf261dc71603b428678f807b0e978b57b0b257",
+  "frozen_engine": "532f62bba4f8dd4f4cc2a44bc13116180d7291e4",
+  "local_browser_commit": "ff7fc446fde7fda9e8b683cfe67d578d0a8497ad",
+  "local_browser_windows": 12,
+  "local_browser_turns": 16,
+  "browser_path": "Browser plugin not available; repository-pinned Playwright via real Chromium",
+  "native_and_python": "33 tests per backend",
+  "node": "66 passed on repository Node 24",
+  "prior_attempt": "Initial local system Node 23.7.0 rendered two soldier PNG hashes differently. Both asset tests and the entire Node suite passed on Node 24. The test setup also now supplies a seed for new campaigns.",
+  "wasm_vectors": 24689,
+  "fixtures": "Archive integrity and normalized game state verified. Public behavior evidence added after deployment."
+}
