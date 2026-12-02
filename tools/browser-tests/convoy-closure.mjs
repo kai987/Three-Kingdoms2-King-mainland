@@ -5,14 +5,14 @@ import {resolve, join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 
-const [url, commit, suite, destination] = process.argv.slice(2);
+const [url, commit, suite, destination, manifest] = process.argv.slice(2);
 if (!/^[0-9a-f]{40}$/.test(commit) || !destination) throw Error('Expected URL COMMIT FIXED_SUITE OUTPUT');
-const samples=[['188-167',188],['402-338',402],['402-353',402],['160-180',160],['1638-713',1638]];
+const samples=manifest ? JSON.parse(await readFile(manifest,'utf8')) : [['188-167',188],['402-338',402],['402-353',402],['160-180',160],['1638-713',1638]];
 await mkdir(destination,{recursive:true});
 const browser=await chromium.launch({channel:'chromium'});
 const results=[];
 try {
-  for (const [index,[name,id]] of samples.entries()) {
+  for (const [index,[name,id,turns=2]] of samples.entries()) {
     const mobile=index%2===1;
     const dir=join(suite,name);
     const [before, expect, first]=await Promise.all([
@@ -46,6 +46,8 @@ try {
         const save=await request('/api/save'); const state=save.state, ext=state.extension;
         const c=ext.logistics.convoys.find(r=>r.id===id);
         return {checksum:save.checksum,turn:state.turn,locale:GameI18n.locale,
+          movement:c?{target:c.target,owner:state.cities[c.target].owner,route:c.journeys.at(-1).quote.path,
+              status:c.status,progress:c.journeys.at(-1).supply.route_days}:null,
           active:c?{officers:c.officers,cargo:c.cargo,bag:c.journeys.at(-1).supply.remaining}:null,
           orders:ext.strategic_granary.history.filter(r=>r.convoy_id===id && r.reason==='empty_closed')
             .map(o=>({status:o.status,city:o.reception,delivered:o.delivered_grain})),rng:state.rng};
@@ -55,12 +57,14 @@ try {
       const initial=await snapshot();
       assert(initial.active);
       const steps=[];
-      for(let i=0;i<2;i++){
+      for(let i=0;i<turns;i++){
         const turn=initial.turn+i;
         await page.locator('#observer-step').click({timeout:120000});
         await page.waitForFunction(t=>!busy && !observerYearSaving && view.game.turn===t+1,turn,{timeout:120000});
         const after=await snapshot(), wanted=expect.after[i];
         if(i===0) assert.equal(after.checksum,first.checksum);
+        if(expect.checksums) assert.equal(after.checksum,expect.checksums[i]);
+        if(expect.movement) assert.deepEqual(after.movement,expect.movement[i]);
         assert.deepEqual(after.rng,expect.rng[i]);
         assert.deepEqual(after.active,wanted?{officers:wanted.officers,cargo:wanted.cargo,bag:wanted.bag}:null);
         if(expect.posted.length) assert.deepEqual(after.orders,[{status:'settled',city:null,delivered:expect.initial.delivered.grain}]);
