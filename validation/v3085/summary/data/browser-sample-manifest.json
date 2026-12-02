@@ -1,0 +1,182 @@
+[
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-029.json.gz",
+    "period": 1,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-031.json.gz",
+    "period": 1,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-032.json.gz",
+    "period": 1,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-101.json.gz",
+    "period": 3,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-103.json.gz",
+    "period": 3,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-104.json.gz",
+    "period": 3,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-173.json.gz",
+    "period": 5,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-175.json.gz",
+    "period": 5,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/screen/227-02-850501/turn-176.json.gz",
+    "period": 5,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/long/227-02-850501/turn-353.json.gz",
+    "period": 10,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/long/227-02-850501/turn-355.json.gz",
+    "period": 10,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/long/227-02-850501/turn-356.json.gz",
+    "period": 10,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/long/227-02-850501/turn-713.json.gz",
+    "period": 20,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/long/227-02-850501/turn-715.json.gz",
+    "period": 20,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850501",
+    "file": "build/v3085/long/227-02-850501/turn-716.json.gz",
+    "period": 20,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-029.json.gz",
+    "period": 1,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-031.json.gz",
+    "period": 1,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-032.json.gz",
+    "period": 1,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-101.json.gz",
+    "period": 3,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-103.json.gz",
+    "period": 3,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-104.json.gz",
+    "period": 3,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-173.json.gz",
+    "period": 5,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-175.json.gz",
+    "period": 5,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-176.json.gz",
+    "period": 5,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-353.json.gz",
+    "period": 10,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-355.json.gz",
+    "period": 10,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-356.json.gz",
+    "period": 10,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-713.json.gz",
+    "period": 20,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-715.json.gz",
+    "period": 20,
+    "repeats": 5
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-716.json.gz",
+    "period": 20,
+    "repeats": 5
+  }
+]

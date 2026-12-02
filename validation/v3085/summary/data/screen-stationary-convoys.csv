@@ -1,0 +1,5 @@
+case,id,opened,consecutive_turns,through_step,source,end_of_leg,city_owner,owner,reason,status,leg,progress,distance,escorts,cargo,terminal,return_city,returned_officers
+184-02-850501,160,154,25,180,jiujiang,jiujiang,shi_xie,gongsun_zan,no_return_route,waiting,2,0,14,[36],3477,open,null,null
+184-02-850502,148,131,34,167,qiao,qiao,gongsun_zan,gongsun_zan,unsafe_return,waiting,2,12,12,"[""clerk-000154""]",0,returned_home,qiao,"[""clerk-000154""]"
+208-10-850501,38,54,39,104,xiangyang,xincheng,liu_zhang,liu_zhang,unsafe_return,waiting,3,11,11,[375],0,received_elsewhere,xincheng,[375]
+208-10-850502,188,120,50,180,wuchang,wuchang,wu,wei,no_return_route,waiting,2,48,66,[],0,open,null,null

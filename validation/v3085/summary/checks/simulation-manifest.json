@@ -1,0 +1,26 @@
+{
+  "code": "5086a7c9ca16b835739c15642a9bb250caca5c3e",
+  "rules_engine_before": "beb133d3b6732bc358225646b3c782cbdf240ec1",
+  "integrated_main": "5d205c370e2ca2f7a9c4b2d0467e14a2aaf64023",
+  "optimized_engine": "3605fa088586de2335973dc72e751e5bfa238d86",
+  "archive_branch": "codex/long-campaign-v3085-validation-archives",
+  "python": "3.13.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "rust_backend": true,
+  "wasm_vectors": 24689,
+  "inputs": {
+    "game/assets/city-positions.json": "e9ebc39f32dc929c9b4215a5991deeb2001ad8c02a6310bebfde3e338c4d8781",
+    "game/assets/map-presentation.json": "242e4349f6952057d242219a48b3b0447266c30194e8043c3b28c24223c5b6ca",
+    "game/assets/map-campaign.png": "0fc790e8c8e87b79bac5bde213a6f047faaf8ec6810ecd8c0c53bc7af7dac2c7",
+    "game/wasm/march_core.wasm": "b2fc9be871e2512f3861a32aec4a05c988caafb31b71e5b7fa0484b41ff62f75",
+    "game/data/campaigns/184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "game/data/campaigns/200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60",
+    "game/data/campaigns/208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "game/data/campaigns/227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8"
+  },
+  "baseline_to_main_changed": [
+    ".github/workflows/web-checks.yml"
+  ],
+  "release_gate": "passed local natural, replay and browser acceptance; see dated release.json after merge",
+  "scope": "Only generated natural observer saves. Copy raw contents to build/v3085 for reproduction."
+}

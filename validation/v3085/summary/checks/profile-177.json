@@ -1,0 +1,910 @@
+{
+  "case": "227-02-850502",
+  "step": 177,
+  "checkpoint": "turn-176.json.gz",
+  "world": "87fb39eb808a7ee4ab1049a74cdad7793a2858c07e00d43f83d4c32fc29b2e7a",
+  "by_total": [
+    {
+      "file": "campaign.py",
+      "line": 497,
+      "function": "command",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 0.0004941230000000001,
+      "total_s": 10.173157292
+    },
+    {
+      "file": "campaign.py",
+      "line": 835,
+      "function": "_observe_turn",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 2.3248000000000002e-05,
+      "total_s": 9.754652416
+    },
+    {
+      "file": "campaign.py",
+      "line": 832,
+      "function": "_ai",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 2.792e-06,
+      "total_s": 9.676441709
+    },
+    {
+      "file": "campaign_expansion.py",
+      "line": 1338,
+      "function": "_expanded_ai",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 0.001981333,
+      "total_s": 9.676438917
+    },
+    {
+      "file": "strategic_ai.py",
+      "line": 1119,
+      "function": "run",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 0.0016259380000000002,
+      "total_s": 9.674070125
+    },
+    {
+      "file": "travel.py",
+      "line": 211,
+      "function": "_python_path_search",
+      "primitive_calls": 630,
+      "calls": 630,
+      "own_s": 0.17053627700000001,
+      "total_s": 8.013322827
+    },
+    {
+      "file": "travel.py",
+      "line": 196,
+      "function": "_python_supply_paths",
+      "primitive_calls": 133,
+      "calls": 133,
+      "own_s": 0.002909389,
+      "total_s": 7.876924281000001
+    },
+    {
+      "file": "travel.py",
+      "line": 148,
+      "function": "prepared",
+      "primitive_calls": 49511,
+      "calls": 49511,
+      "own_s": 0.032029975,
+      "total_s": 7.756387911000001
+    },
+    {
+      "file": "march_core.py",
+      "line": 150,
+      "function": "invoke",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.057917458000000005,
+      "total_s": 7.431432450000001
+    },
+    {
+      "file": "march_core.py",
+      "line": 132,
+      "function": "_call",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.03124897,
+      "total_s": 7.256454667000001
+    },
+    {
+      "file": "strategic_ai.py",
+      "line": 228,
+      "function": "reinforcement_quotes",
+      "primitive_calls": 111,
+      "calls": 111,
+      "own_s": 0.0007147950000000001,
+      "total_s": 7.161755413000001
+    },
+    {
+      "file": "ai_core.py",
+      "line": 43,
+      "function": "routes",
+      "primitive_calls": 97,
+      "calls": 97,
+      "own_s": 0.024590715000000003,
+      "total_s": 7.159842789000001
+    },
+    {
+      "file": "ai_rally.py",
+      "line": 23,
+      "function": "stage",
+      "primitive_calls": 37,
+      "calls": 37,
+      "own_s": 0.002581346,
+      "total_s": 6.78935912
+    },
+    {
+      "file": "defensive_coalitions.py",
+      "line": 166,
+      "function": "defend",
+      "primitive_calls": 3,
+      "calls": 3,
+      "own_s": 0.000542866,
+      "total_s": 6.618249458
+    },
+    {
+      "file": "march_core.py",
+      "line": 96,
+      "function": "_encode_request",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.022929194,
+      "total_s": 4.00098862
+    },
+    {
+      "file": "route_hazards.py",
+      "line": 229,
+      "function": "evaluate_leg",
+      "primitive_calls": 17869,
+      "calls": 17869,
+      "own_s": 0.027781878000000003,
+      "total_s": 3.957201442
+    },
+    {
+      "file": "__init__.py",
+      "line": 185,
+      "function": "dumps",
+      "primitive_calls": 35950,
+      "calls": 35950,
+      "own_s": 0.038980845,
+      "total_s": 3.912342354
+    },
+    {
+      "file": "encoder.py",
+      "line": 185,
+      "function": "encode",
+      "primitive_calls": 35950,
+      "calls": 35950,
+      "own_s": 0.047775483,
+      "total_s": 3.8657500880000004
+    },
+    {
+      "file": "encoder.py",
+      "line": 207,
+      "function": "iterencode",
+      "primitive_calls": 35950,
+      "calls": 35950,
+      "own_s": 3.8034482410000003,
+      "total_s": 3.8034482410000003
+    },
+    {
+      "file": "route_hazards.py",
+      "line": 222,
+      "function": "route_allowed",
+      "primitive_calls": 17969,
+      "calls": 17969,
+      "own_s": 0.039650785,
+      "total_s": 3.6769158450000003
+    },
+    {
+      "file": "march_core.py",
+      "line": 101,
+      "function": "_call_bytes",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 2.7172913050000003,
+      "total_s": 2.7622255570000003
+    },
+    {
+      "file": "transport_coordination.py",
+      "line": 235,
+      "function": "run",
+      "primitive_calls": 94,
+      "calls": 94,
+      "own_s": 0.0006634140000000001,
+      "total_s": 1.660223868
+    },
+    {
+      "file": "transport_coordination.py",
+      "line": 374,
+      "function": "_run_recovery",
+      "primitive_calls": 9,
+      "calls": 9,
+      "own_s": 0.0011856610000000002,
+      "total_s": 1.6594495020000002
+    },
+    {
+      "file": "transport_candidates.py",
+      "line": 410,
+      "function": "build",
+      "primitive_calls": 22,
+      "calls": 22,
+      "own_s": 0.00085512,
+      "total_s": 1.383100543
+    },
+    {
+      "file": "transport_candidates.py",
+      "line": 241,
+      "function": "_city_routes",
+      "primitive_calls": 108,
+      "calls": 108,
+      "own_s": 0.002835909,
+      "total_s": 1.379832674
+    },
+    {
+      "file": "domestic.py",
+      "line": 934,
+      "function": "finish_faction_turn",
+      "primitive_calls": 3,
+      "calls": 3,
+      "own_s": 0.001510854,
+      "total_s": 1.334159083
+    },
+    {
+      "file": "transport_candidates.py",
+      "line": 38,
+      "function": "_search_routes",
+      "primitive_calls": 36,
+      "calls": 36,
+      "own_s": 9.3584e-05,
+      "total_s": 0.750940872
+    },
+    {
+      "file": "logistics.py",
+      "line": 394,
+      "function": "_supply_routes",
+      "primitive_calls": 36,
+      "calls": 36,
+      "own_s": 0.002458825,
+      "total_s": 0.750847288
+    },
+    {
+      "file": "grain_dispatch.py",
+      "line": 64,
+      "function": "_options",
+      "primitive_calls": 22,
+      "calls": 22,
+      "own_s": 0.001725982,
+      "total_s": 0.690448708
+    },
+    {
+      "file": "strategic_ai.py",
+      "line": 873,
+      "function": "reinforce",
+      "primitive_calls": 87,
+      "calls": 87,
+      "own_s": 0.001014711,
+      "total_s": 0.6748522020000001
+    },
+    {
+      "file": "march_core.py",
+      "line": 125,
+      "function": "_decode_reply",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.022923633000000002,
+      "total_s": 0.46199152000000004
+    },
+    {
+      "file": "__init__.py",
+      "line": 304,
+      "function": "loads",
+      "primitive_calls": 35846,
+      "calls": 35846,
+      "own_s": 0.038503584,
+      "total_s": 0.442017782
+    },
+    {
+      "file": "decoder.py",
+      "line": 340,
+      "function": "decode",
+      "primitive_calls": 35846,
+      "calls": 35846,
+      "own_s": 0.041520981000000005,
+      "total_s": 0.33647094
+    },
+    {
+      "file": "faction_economy.py",
+      "line": 290,
+      "function": "plan",
+      "primitive_calls": 40,
+      "calls": 40,
+      "own_s": 0.013778675,
+      "total_s": 0.32837050100000004
+    },
+    {
+      "file": "regional_procurement.py",
+      "line": 175,
+      "function": "options",
+      "primitive_calls": 78,
+      "calls": 78,
+      "own_s": 0.005815326,
+      "total_s": 0.26793187900000004
+    },
+    {
+      "file": "strategic_ai.py",
+      "line": 821,
+      "function": "leading_attack",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 0.00022425,
+      "total_s": 0.2631585
+    },
+    {
+      "file": "decoder.py",
+      "line": 351,
+      "function": "raw_decode",
+      "primitive_calls": 35846,
+      "calls": 35846,
+      "own_s": 0.261950966,
+      "total_s": 0.261950966
+    },
+    {
+      "file": "leading_offensives.py",
+      "line": 261,
+      "function": "run",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 2.5585000000000003e-05,
+      "total_s": 0.25627462500000003
+    },
+    {
+      "file": "copy.py",
+      "line": 119,
+      "function": "deepcopy",
+      "primitive_calls": 2778,
+      "calls": 211186,
+      "own_s": 0.12169175200000001,
+      "total_s": 0.24466968000000003
+    },
+    {
+      "file": "granary_planning.py",
+      "line": 194,
+      "function": "collect",
+      "primitive_calls": 22,
+      "calls": 22,
+      "own_s": 0.004474469,
+      "total_s": 0.24018691900000003
+    },
+    {
+      "file": "copy.py",
+      "line": 218,
+      "function": "_deepcopy_dict",
+      "primitive_calls": 2778,
+      "calls": 13937,
+      "own_s": 0.034197820000000004,
+      "total_s": 0.239979293
+    },
+    {
+      "file": "march_core.py",
+      "line": 86,
+      "function": "enabled",
+      "primitive_calls": 72051,
+      "calls": 72051,
+      "own_s": 0.030042502000000002,
+      "total_s": 0.21605002
+    },
+    {
+      "file": "leading_offensives.py",
+      "line": 233,
+      "function": "prepare",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 0.00011416800000000001,
+      "total_s": 0.214095041
+    },
+    {
+      "file": "copy.py",
+      "line": 248,
+      "function": "_reconstruct",
+      "primitive_calls": 279,
+      "calls": 1801,
+      "own_s": 0.00266482,
+      "total_s": 0.195966889
+    },
+    {
+      "file": "campaign.py",
+      "line": 1093,
+      "function": "validate",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 5.2333e-05,
+      "total_s": 0.186672458
+    },
+    {
+      "file": "campaign.py",
+      "line": 1097,
+      "function": "_validate_state",
+      "primitive_calls": 1,
+      "calls": 1,
+      "own_s": 0.003875143,
+      "total_s": 0.186599167
+    },
+    {
+      "file": "winter_travel.py",
+      "line": 194,
+      "function": "forecast",
+      "primitive_calls": 3986,
+      "calls": 3986,
+      "own_s": 0.021739782000000003,
+      "total_s": 0.18409908400000002
+    },
+    {
+      "file": "logistics.py",
+      "line": 436,
+      "function": "_safe_options",
+      "primitive_calls": 1434,
+      "calls": 1434,
+      "own_s": 0.012177602000000001,
+      "total_s": 0.178523497
+    },
+    {
+      "file": "strategic_ai.py",
+      "line": 265,
+      "function": "provisioned",
+      "primitive_calls": 184,
+      "calls": 184,
+      "own_s": 0.001404457,
+      "total_s": 0.17809850100000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get' of 'dict' objects>",
+      "primitive_calls": 1573869,
+      "calls": 1573869,
+      "own_s": 0.16988498800000001,
+      "total_s": 0.16988498800000001
+    },
+    {
+      "file": "winter_travel.py",
+      "line": 306,
+      "function": "quote_days",
+      "primitive_calls": 2591,
+      "calls": 2591,
+      "own_s": 0.0031434450000000004,
+      "total_s": 0.164686413
+    },
+    {
+      "file": "travel.py",
+      "line": 119,
+      "function": "_travel_path",
+      "primitive_calls": 226,
+      "calls": 226,
+      "own_s": 0.0008176370000000001,
+      "total_s": 0.16344750700000002
+    },
+    {
+      "file": "travel.py",
+      "line": 160,
+      "function": "_python_travel_path",
+      "primitive_calls": 226,
+      "calls": 226,
+      "own_s": 0.0064108690000000005,
+      "total_s": 0.158760163
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sum>",
+      "primitive_calls": 68289,
+      "calls": 68839,
+      "own_s": 0.036739926,
+      "total_s": 0.15735043
+    },
+    {
+      "file": "military_budget.py",
+      "line": 73,
+      "function": "budgets",
+      "primitive_calls": 40,
+      "calls": 40,
+      "own_s": 0.014838942,
+      "total_s": 0.15731941800000002
+    },
+    {
+      "file": "march_core.py",
+      "line": 51,
+      "function": "_mode",
+      "primitive_calls": 72051,
+      "calls": 72051,
+      "own_s": 0.034087838,
+      "total_s": 0.15588099400000002
+    },
+    {
+      "file": "winter_travel.py",
+      "line": 286,
+      "function": "time_rank",
+      "primitive_calls": 17733,
+      "calls": 17733,
+      "own_s": 0.014852954000000002,
+      "total_s": 0.15535912100000002
+    },
+    {
+      "file": "staging_supply.py",
+      "line": 10,
+      "function": "assess",
+      "primitive_calls": 164,
+      "calls": 164,
+      "own_s": 0.0015180880000000001,
+      "total_s": 0.135023332
+    },
+    {
+      "file": "army_ration_budget.py",
+      "line": 133,
+      "function": "plan",
+      "primitive_calls": 164,
+      "calls": 164,
+      "own_s": 0.0033041840000000004,
+      "total_s": 0.131828746
+    },
+    {
+      "file": "logistics.py",
+      "line": 273,
+      "function": "projected_grain",
+      "primitive_calls": 2753,
+      "calls": 2753,
+      "own_s": 0.003643742,
+      "total_s": 0.128036294
+    }
+  ],
+  "by_own": [
+    {
+      "file": "encoder.py",
+      "line": 207,
+      "function": "iterencode",
+      "primitive_calls": 35950,
+      "calls": 35950,
+      "own_s": 3.8034482410000003,
+      "total_s": 3.8034482410000003
+    },
+    {
+      "file": "march_core.py",
+      "line": 101,
+      "function": "_call_bytes",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 2.7172913050000003,
+      "total_s": 2.7622255570000003
+    },
+    {
+      "file": "decoder.py",
+      "line": 351,
+      "function": "raw_decode",
+      "primitive_calls": 35846,
+      "calls": 35846,
+      "own_s": 0.261950966,
+      "total_s": 0.261950966
+    },
+    {
+      "file": "travel.py",
+      "line": 211,
+      "function": "_python_path_search",
+      "primitive_calls": 630,
+      "calls": 630,
+      "own_s": 0.17053627700000001,
+      "total_s": 8.013322827
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'get' of 'dict' objects>",
+      "primitive_calls": 1573869,
+      "calls": 1573869,
+      "own_s": 0.16988498800000001,
+      "total_s": 0.16988498800000001
+    },
+    {
+      "file": "copy.py",
+      "line": 119,
+      "function": "deepcopy",
+      "primitive_calls": 2778,
+      "calls": 211186,
+      "own_s": 0.12169175200000001,
+      "total_s": 0.24466968000000003
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'encode' of 'str' objects>",
+      "primitive_calls": 112427,
+      "calls": 112427,
+      "own_s": 0.080196762,
+      "total_s": 0.080196762
+    },
+    {
+      "file": "winter_travel.py",
+      "line": 100,
+      "function": "medium",
+      "primitive_calls": 84131,
+      "calls": 84131,
+      "own_s": 0.073051104,
+      "total_s": 0.10732711700000001
+    },
+    {
+      "file": "winter_travel.py",
+      "line": 47,
+      "function": "_parts_for_leg",
+      "primitive_calls": 80917,
+      "calls": 80917,
+      "own_s": 0.06851549800000001,
+      "total_s": 0.102344425
+    },
+    {
+      "file": "march_core.py",
+      "line": 150,
+      "function": "invoke",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.057917458000000005,
+      "total_s": 7.431432450000001
+    },
+    {
+      "file": "encoder.py",
+      "line": 185,
+      "function": "encode",
+      "primitive_calls": 35950,
+      "calls": 35950,
+      "own_s": 0.047775483,
+      "total_s": 3.8657500880000004
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.isinstance>",
+      "primitive_calls": 424765,
+      "calls": 424765,
+      "own_s": 0.044293967000000004,
+      "total_s": 0.054129518
+    },
+    {
+      "file": "decoder.py",
+      "line": 340,
+      "function": "decode",
+      "primitive_calls": 35846,
+      "calls": 35846,
+      "own_s": 0.041520981000000005,
+      "total_s": 0.33647094
+    },
+    {
+      "file": "route_hazards.py",
+      "line": 222,
+      "function": "route_allowed",
+      "primitive_calls": 17969,
+      "calls": 17969,
+      "own_s": 0.039650785,
+      "total_s": 3.6769158450000003
+    },
+    {
+      "file": "__init__.py",
+      "line": 185,
+      "function": "dumps",
+      "primitive_calls": 35950,
+      "calls": 35950,
+      "own_s": 0.038980845,
+      "total_s": 3.912342354
+    },
+    {
+      "file": "__init__.py",
+      "line": 304,
+      "function": "loads",
+      "primitive_calls": 35846,
+      "calls": 35846,
+      "own_s": 0.038503584,
+      "total_s": 0.442017782
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.sum>",
+      "primitive_calls": 68289,
+      "calls": 68839,
+      "own_s": 0.036739926,
+      "total_s": 0.15735043
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.max>",
+      "primitive_calls": 405746,
+      "calls": 405746,
+      "own_s": 0.035186943000000005,
+      "total_s": 0.035488039
+    },
+    {
+      "file": "copy.py",
+      "line": 218,
+      "function": "_deepcopy_dict",
+      "primitive_calls": 2778,
+      "calls": 13937,
+      "own_s": 0.034197820000000004,
+      "total_s": 0.239979293
+    },
+    {
+      "file": "march_core.py",
+      "line": 51,
+      "function": "_mode",
+      "primitive_calls": 72051,
+      "calls": 72051,
+      "own_s": 0.034087838,
+      "total_s": 0.15588099400000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'append' of 'list' objects>",
+      "primitive_calls": 361149,
+      "calls": 361149,
+      "own_s": 0.032558432000000005,
+      "total_s": 0.032558432000000005
+    },
+    {
+      "file": "travel.py",
+      "line": 148,
+      "function": "prepared",
+      "primitive_calls": 49511,
+      "calls": 49511,
+      "own_s": 0.032029975,
+      "total_s": 7.756387911000001
+    },
+    {
+      "file": "<frozen os>",
+      "line": 712,
+      "function": "__getitem__",
+      "primitive_calls": 72051,
+      "calls": 72051,
+      "own_s": 0.031604811000000003,
+      "total_s": 0.097132807
+    },
+    {
+      "file": "march_core.py",
+      "line": 58,
+      "function": "_load",
+      "primitive_calls": 107892,
+      "calls": 107892,
+      "own_s": 0.03145672,
+      "total_s": 0.042852175
+    },
+    {
+      "file": "march_core.py",
+      "line": 132,
+      "function": "_call",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.03124897,
+      "total_s": 7.256454667000001
+    },
+    {
+      "file": "march_core.py",
+      "line": 86,
+      "function": "enabled",
+      "primitive_calls": 72051,
+      "calls": 72051,
+      "own_s": 0.030042502000000002,
+      "total_s": 0.21605002
+    },
+    {
+      "file": "__init__.py",
+      "line": 248,
+      "function": "detect_encoding",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.02898059,
+      "total_s": 0.043160833
+    },
+    {
+      "file": "__init__.py",
+      "line": 547,
+      "function": "string_at",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.028652905000000003,
+      "total_s": 0.028652905000000003
+    },
+    {
+      "file": "city_economy.py",
+      "line": 108,
+      "function": "_normal_income",
+      "primitive_calls": 7252,
+      "calls": 7252,
+      "own_s": 0.027986371000000003,
+      "total_s": 0.08217355200000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'decode' of 'bytes' objects>",
+      "primitive_calls": 107892,
+      "calls": 107892,
+      "own_s": 0.027960481000000002,
+      "total_s": 0.027960481000000002
+    },
+    {
+      "file": "route_hazards.py",
+      "line": 229,
+      "function": "evaluate_leg",
+      "primitive_calls": 17869,
+      "calls": 17869,
+      "own_s": 0.027781878000000003,
+      "total_s": 3.957201442
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.len>",
+      "primitive_calls": 287562,
+      "calls": 287568,
+      "own_s": 0.026687856000000003,
+      "total_s": 0.026689398000000003
+    },
+    {
+      "file": "faction_economy.py",
+      "line": 145,
+      "function": "balance",
+      "primitive_calls": 2620,
+      "calls": 2620,
+      "own_s": 0.026235486000000002,
+      "total_s": 0.041829846000000004
+    },
+    {
+      "file": "<frozen importlib._bootstrap>",
+      "line": 645,
+      "function": "parent",
+      "primitive_calls": 97754,
+      "calls": 97754,
+      "own_s": 0.025809527000000002,
+      "total_s": 0.043161342000000005
+    },
+    {
+      "file": "ai_core.py",
+      "line": 43,
+      "function": "routes",
+      "primitive_calls": 97,
+      "calls": 97,
+      "own_s": 0.024590715000000003,
+      "total_s": 7.159842789000001
+    },
+    {
+      "file": "winter_travel.py",
+      "line": 127,
+      "function": "_segments",
+      "primitive_calls": 91256,
+      "calls": 91256,
+      "own_s": 0.024579596000000002,
+      "total_s": 0.03211415
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.min>",
+      "primitive_calls": 210323,
+      "calls": 210323,
+      "own_s": 0.023836262,
+      "total_s": 0.05748774
+    },
+    {
+      "file": "winter_forecast.py",
+      "line": 152,
+      "function": "_project",
+      "primitive_calls": 609,
+      "calls": 609,
+      "own_s": 0.023812763,
+      "total_s": 0.051098046
+    },
+    {
+      "file": "<frozen os>",
+      "line": 794,
+      "function": "encode",
+      "primitive_calls": 72051,
+      "calls": 72051,
+      "own_s": 0.023207253,
+      "total_s": 0.04046555
+    },
+    {
+      "file": "march_core.py",
+      "line": 96,
+      "function": "_encode_request",
+      "primitive_calls": 35841,
+      "calls": 35841,
+      "own_s": 0.022929194,
+      "total_s": 4.00098862
+    }
+  ]
+}

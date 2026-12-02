@@ -1,0 +1,14 @@
+.F.
+======================================================================
+FAIL: test_phase_reuses_physical_legs_but_rechecks_access_and_weather (test_remake_supply_route_batch.SupplyRouteBatchTests.test_phase_reuses_physical_legs_but_rechecks_access_and_weather)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_supply_route_batch.py", line 65, in test_phase_reuses_physical_legs_but_rechecks_access_and_weather
+    self.assertEqual(evaluate.call_count, evaluated)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.713s
+
+FAILED (failures=1)

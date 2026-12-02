@@ -1,0 +1,14 @@
+{
+  "native_library_sha256": "c98b2ee7c77a4a2afa76f6a72f44956aaa8ebb59d6e3a25b78f390daa492cf69",
+  "checked_wasm_sha256": "b2fc9be871e2512f3861a32aec4a05c988caafb31b71e5b7fa0484b41ff62f75",
+  "targeted": {
+    "python": 60,
+    "rust": 60
+  },
+  "wasm_reference_vectors": 24689,
+  "intermediate": "The first cache test used clear weather and failed its winter reuse assertion. Repeated with real non-zero severity; both targeted suites passed.",
+  "domain_equivalence": "../data/optimization-equivalence.csv",
+  "reload_equivalence": "../data/resume-equivalence.csv",
+  "browser_native": "../data/browser-native-equivalence.csv",
+  "browser_pairing": "../data/browser-before-after.csv"
+}

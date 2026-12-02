@@ -1,0 +1,44 @@
+[
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-173.json.gz",
+    "period": 5,
+    "repeats": 5,
+    "priorFile": "build/v3085/browser.jsonl.annual-227-02-850502-3.gz"
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-175.json.gz",
+    "period": 5,
+    "repeats": 5,
+    "priorFile": "build/v3085/browser.jsonl.annual-227-02-850502-3.gz"
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/screen/227-02-850502/turn-176.json.gz",
+    "period": 5,
+    "repeats": 5,
+    "priorFile": "build/v3085/browser.jsonl.annual-227-02-850502-3.gz"
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-713.json.gz",
+    "period": 20,
+    "repeats": 5,
+    "priorFile": "build/v3085/browser.jsonl.annual-227-02-850502-10.gz"
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-715.json.gz",
+    "period": 20,
+    "repeats": 5,
+    "priorFile": "build/v3085/browser.jsonl.annual-227-02-850502-10.gz"
+  },
+  {
+    "case": "227-02-850502",
+    "file": "build/v3085/long/227-02-850502/turn-716.json.gz",
+    "period": 20,
+    "repeats": 5,
+    "priorFile": "build/v3085/browser.jsonl.annual-227-02-850502-10.gz"
+  }
+]

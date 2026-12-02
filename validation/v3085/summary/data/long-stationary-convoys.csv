@@ -1,0 +1,5 @@
+case,id,opened,consecutive_turns,through_step,source,end_of_leg,city_owner,owner,reason,status,leg,progress,distance,escorts,cargo,terminal,return_city,returned_officers
+227-02-850501,402,165,482,670,donglai,donglai,wu,wei,no_return_route,waiting,2,56,56,[],0,received_elsewhere,liaodong,[]
+227-02-850502,621,207,23,245,hedong,hedong,shu,shu,unsafe_return,waiting,2,20,20,[],0,returned_home,hedong,[]
+227-02-850502,1237,345,47,394,jiyin,jiyin,wei,wu,unsafe_return,waiting,2,13,13,[540],0,returned_home,jiyin,[540]
+227-02-850502,1638,407,311,720,yiyang,yiyang,wu,shu,unsafe_return,waiting,2,16,16,"[""clerk-000918""]",0,open,null,null
