@@ -727,6 +727,23 @@ class PortraitIntegrityTests(unittest.TestCase):
                 self.assertEqual(size, (32, 40))
                 self.assertEqual(decoded, pixels)
 
+    def test_paeth_ties_and_repeated_rows_in_rgb_and_rgba(self):
+        # The second row ties up with corner at x=1, and left with corner at x=3.
+        first, second = (1, 3, 1, 0), (0, 1, 3, 2)
+        for color_type, channels in ((2, 3), (6, 4)):
+            with self.subTest(channels=channels):
+                def packed(values):
+                    return b''.join(bytes([value]) * channels for value in values)
+
+                scanlines = (bytes([0]) + packed(first) + bytes([4]) + packed((255, 254, 2, 255))
+                             + bytes([4]) + bytes(4 * channels))
+                header = struct.pack('>IIBBBBB', 4, 3, 8, color_type, 0, 0, 0)
+                raw = (b'\x89PNG\r\n\x1a\n' + png_chunk(b'IHDR', header)
+                       + png_chunk(b'IDAT', zlib.compress(scanlines)) + png_chunk(b'IEND', b''))
+                expected = b''.join(bytes([v, v, v, v if channels == 4 else 255])
+                                    for v in first + second + second)
+                self.assertEqual(builder.png_pixels(raw, (4, 3)), ((4, 3), expected))
+
     def test_asset_paths_and_png_corruption_fail_closed(self):
         row = read('game/config/portrait-originals.json')['by_original_id']['131']
         for path in ('https://invalid.example/a.png', '/assets/portraits/original/../131.png', '/assets/portraits/generated/a.svg', '/assets/portraits/generated/a.png?x=1'):

@@ -90,6 +90,7 @@ def png_pixels(raw, expected_size=NATIVE):
     scanlines = zlib.decompress(image_data)
     if len(scanlines) != (stride + 1) * height:
         raise ValueError('Portrait PNG decoded size mismatch')
+    first_pixel = range(min(channels, stride))
     previous = bytearray(stride)
     output = bytearray()
     for y in range(height):
@@ -98,22 +99,38 @@ def png_pixels(raw, expected_size=NATIVE):
         if kind > 4:
             raise ValueError('Unknown PNG row filter')
         row = bytearray(scanlines[offset + 1:offset + 1 + stride])
-        if kind:
+        if kind == 4:
+            # In the first pixel both left neighbours are zero, so Paeth predicts up.
+            for x in first_pixel:
+                row[x] = (row[x] + previous[x]) & 255
+            for x in range(channels, stride):
+                left, up, corner = row[x - channels], previous[x], previous[x - channels]
+                if left == corner:
+                    nearest = up
+                elif up == corner or left == up:
+                    nearest = left
+                else:
+                    # Distances from left + up - corner, preserving PNG's tie order.
+                    up_delta, left_delta = up - corner, left - corner
+                    corner_distance = abs(up_delta + left_delta)
+                    left_distance, up_distance = abs(up_delta), abs(left_delta)
+                    if left_distance <= up_distance and left_distance <= corner_distance:
+                        nearest = left
+                    elif up_distance <= corner_distance:
+                        nearest = up
+                    else:
+                        nearest = corner
+                row[x] = (row[x] + nearest) & 255
+        elif kind:
             for x in range(stride):
                 left = row[x - channels] if x >= channels else 0
                 up = previous[x]
-                corner = previous[x - channels] if x >= channels else 0
                 if kind == 1:
                     row[x] = (row[x] + left) & 255
                 elif kind == 2:
                     row[x] = (row[x] + up) & 255
-                elif kind == 3:
+                else:
                     row[x] = (row[x] + (left + up) // 2) & 255
-                elif kind == 4:
-                    prediction = left + up - corner
-                    distances = abs(prediction - left), abs(prediction - up), abs(prediction - corner)
-                    nearest = left if distances[0] <= distances[1] and distances[0] <= distances[2] else up if distances[1] <= distances[2] else corner
-                    row[x] = (row[x] + nearest) & 255
         previous = row
         if channels == 4:
             output.extend(row)

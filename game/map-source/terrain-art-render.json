@@ -8,7 +8,7 @@
     "art/map-western-range-v3/manifest.json": "e2ca03db95ea413efe1480af40de92bafe686d6aa1c670db33904b3f89e1bdc1",
     "art/map-western-range-v3/source/road-centers-before-junctions.png": "a5de4d6f09d860a5d0f93479321e4365d5a13c048de38c97c7bbef45ef0336e7",
     "game/assets/map-road-centers.png": "0bb3df1ad7a8507aae55d38b9a1f9e48599936b9d7c720482b58f69623c5c0ba",
-    "game/build_portrait_manifest.py": "af2b17c06ddb656d04f1c0bee90f00a86cca93f346261d8ad50e432c0a281c3d",
+    "game/build_portrait_manifest.py": "29e1266200556781f17b10800e61b44e994931a73729da1a3c1cc21dbe949b8d",
     "game/build_terrain_art.py": "2954ebb68b399a735ff73d99b62ef4ee419b99540db6ca73563b819675989e54",
     "game/config/campaigns/shared.json": "4efd7c72490fd2e182fb1c7e78c95f261fa62fdc3c428ba0165dac0f2ce2b213",
     "game/config/road-centers.json": "d1797224ab37bf826847bff9edcf55d577eca85750d084fff3c51e7d432808a5",
