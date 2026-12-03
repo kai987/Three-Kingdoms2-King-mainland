@@ -1,0 +1,16 @@
+scenario,seed,arm,convoy,city,turn,original_delivery,service,before,after,possible_use_min,possible_use_max,remaining_min,remaining_max
+227-02,936101,10,287,baxi,154,236,remake.payroll.pay_city,1397,1297,0,100,136,236
+227-02,936101,10,287,baxi,154,236,remake.city_economy.settle_turn_grain,1297,550,0,236,0,236
+227-02,936101,10,287,baxi,155,236,remake.logistics._unload,550,3406,0,0,0,236
+227-02,936101,10,287,baxi,155,236,remake.city_economy.settle_turn_grain,3406,2659,0,236,0,236
+227-02,936101,11,287,baxi,154,236,remake.payroll.pay_city,1397,1297,0,100,136,236
+227-02,936101,11,287,baxi,154,236,remake.city_economy.settle_turn_grain,1297,550,0,236,0,236
+227-02,936101,11,287,baxi,155,236,remake.logistics._unload,550,3406,0,0,0,236
+227-02,936101,11,287,baxi,155,236,remake.city_economy.settle_turn_grain,3406,2659,0,236,0,236
+227-02,936101,11,308,fuling,160,580,remake.payroll.pay_city,3182,3014,0,168,412,580
+227-02,936101,11,308,fuling,160,580,remake.diplomacy._request_grain,3014,3666,0,0,412,580
+227-02,936101,11,308,fuling,160,580,remake.city_economy.settle_turn_grain,3666,2197,0,580,0,580
+227-02,936101,1L,287,baxi,154,236,remake.payroll.pay_city,1397,1297,0,100,136,236
+227-02,936101,1L,287,baxi,154,236,remake.city_economy.settle_turn_grain,1297,550,0,236,0,236
+227-02,936101,1L,287,baxi,155,236,remake.logistics._unload,550,3406,0,0,0,236
+227-02,936101,1L,287,baxi,155,236,remake.city_economy.settle_turn_grain,3406,2659,0,236,0,236

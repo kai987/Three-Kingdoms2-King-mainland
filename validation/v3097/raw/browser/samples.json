@@ -1,0 +1,265 @@
+[
+  {
+    "name": "baxi-outbound",
+    "populationCity": "baxi",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 153,
+        "rng": {
+          "state": 1629582323,
+          "draws": 10084
+        },
+        "world": "c1a8cc776d93bac949e6bb1da723c5402cf09cd37644c9a20c2b510e6f804174",
+        "owner": "shu",
+        "grain": 584,
+        "gold": 0,
+        "population": 32700,
+        "market": 4272
+      },
+      {
+        "turn": 154,
+        "rng": {
+          "state": 2331601324,
+          "draws": 10345
+        },
+        "world": "aca29e9125393bdbe0b8e55e2abf94e6ef9deaceca91084271558777eae8bb4b",
+        "owner": "shu",
+        "grain": 1297,
+        "gold": 0,
+        "population": 32700,
+        "market": 4272
+      },
+      {
+        "turn": 155,
+        "rng": {
+          "state": 2390040848,
+          "draws": 10355
+        },
+        "world": "a9746bd32dd857c1be227e8f8f5d1bd3e32a51abab5c5a147e3cbc33ce8df1e5",
+        "owner": "shu",
+        "grain": 3406,
+        "gold": 0,
+        "population": 32700,
+        "market": 4272
+      }
+    ]
+  },
+  {
+    "name": "hanzhong-return",
+    "populationCity": "hanzhong",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 155,
+        "rng": {
+          "state": 2390040848,
+          "draws": 10355
+        },
+        "world": "a9746bd32dd857c1be227e8f8f5d1bd3e32a51abab5c5a147e3cbc33ce8df1e5",
+        "owner": "shu",
+        "grain": 6431,
+        "gold": 100,
+        "population": 44700,
+        "market": 10443
+      },
+      {
+        "turn": 156,
+        "rng": {
+          "state": 488367164,
+          "draws": 10407
+        },
+        "world": "b5027f70db49864c9e9794f9c62d757dab58385da17efced7c6b25efb5e1554e",
+        "owner": "shu",
+        "grain": 5325,
+        "gold": 100,
+        "population": 44700,
+        "market": 10443
+      },
+      {
+        "turn": 157,
+        "rng": {
+          "state": 4170267846,
+          "draws": 10671
+        },
+        "world": "85753de24fa8bbaebd78f4b5d31b7f031347c15ce16129929d1cdac46dc4fc08",
+        "owner": "shu",
+        "grain": 8370,
+        "gold": 142,
+        "population": 44700,
+        "market": 10443
+      }
+    ]
+  },
+  {
+    "name": "fuling-outbound",
+    "populationCity": "fuling",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 158,
+        "rng": {
+          "state": 4138288414,
+          "draws": 10678
+        },
+        "world": "706662a8471be85e01d20f9ff10d9ffa248b8dea1ee4e48fcee4394092cbbc64",
+        "owner": "shu",
+        "grain": 1833,
+        "gold": 0,
+        "population": 19300,
+        "market": 4203
+      },
+      {
+        "turn": 159,
+        "rng": {
+          "state": 2909341955,
+          "draws": 10728
+        },
+        "world": "c4196bf97c548b573d91b2550ff3094945ccd01194f7ca051f96be910f62717f",
+        "owner": "shu",
+        "grain": 1541,
+        "gold": 0,
+        "population": 19300,
+        "market": 4203
+      },
+      {
+        "turn": 160,
+        "rng": {
+          "state": 1100708361,
+          "draws": 10997
+        },
+        "world": "8cd2062c659d4a8a1779c9925a71aad8b3aeb0a68b2a5f3cac1448e6f0e520db",
+        "owner": "shu",
+        "grain": 3014,
+        "gold": 0,
+        "population": 19300,
+        "market": 4092
+      },
+      {
+        "turn": 161,
+        "rng": {
+          "state": 1065366220,
+          "draws": 11003
+        },
+        "world": "3e036c901dd262c14ea393e9854a4a8b95603c8bc6c8f88be1f496055f7015b1",
+        "owner": "shu",
+        "grain": 2197,
+        "gold": 0,
+        "population": 19300,
+        "market": 4092
+      }
+    ]
+  },
+  {
+    "name": "bajun-return",
+    "populationCity": "bajun",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 161,
+        "rng": {
+          "state": 1065366220,
+          "draws": 11003
+        },
+        "world": "3e036c901dd262c14ea393e9854a4a8b95603c8bc6c8f88be1f496055f7015b1",
+        "owner": "shu",
+        "grain": 18062,
+        "gold": 240,
+        "population": 75800,
+        "market": 21633
+      },
+      {
+        "turn": 162,
+        "rng": {
+          "state": 1280091946,
+          "draws": 11081
+        },
+        "world": "68e01b9a2c7cb70193cd4396cabe3cf4ddf58db4e8c30f1a26a9dec3d0a52845",
+        "owner": "shu",
+        "grain": 11783,
+        "gold": 100,
+        "population": 75800,
+        "market": 21633
+      },
+      {
+        "turn": 163,
+        "rng": {
+          "state": 1186650787,
+          "draws": 11356
+        },
+        "world": "4837af8fb37402c1710cde9eb592fad07461da33d511199403a06f4aab489f5a",
+        "owner": "shu",
+        "grain": 15540,
+        "gold": 255,
+        "population": 75800,
+        "market": 21633
+      }
+    ]
+  },
+  {
+    "name": "liucheng-official",
+    "populationCity": "liucheng",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 180,
+        "rng": {
+          "state": 3314813809,
+          "draws": 12732
+        },
+        "world": "b67db3995db818fede2d0ddaa2e0c487ab0dc101fc17227269ff343da2c08302",
+        "owner": "wei",
+        "grain": 42,
+        "gold": 0,
+        "population": 19600,
+        "market": 3852
+      },
+      {
+        "turn": 181,
+        "rng": {
+          "state": 3646695266,
+          "draws": 12838
+        },
+        "world": "85047a490fb2e2e074870947dbd52fcdadaa91d1f0e3900eabc62c76daf3c5b4",
+        "owner": "wei",
+        "grain": 0,
+        "gold": 0,
+        "population": 19000,
+        "market": 3852
+      }
+    ]
+  },
+  {
+    "name": "liucheng-both",
+    "populationCity": "liucheng",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 180,
+        "rng": {
+          "state": 2041423486,
+          "draws": 12657
+        },
+        "world": "5bb170f5c2f5b09dadf9c5622e7e56d0caad8e6c07c38aed6ce919e298d7214c",
+        "owner": "wei",
+        "grain": 632,
+        "gold": 0,
+        "population": 19600,
+        "market": 3852
+      },
+      {
+        "turn": 181,
+        "rng": {
+          "state": 1958208718,
+          "draws": 12741
+        },
+        "world": "0a41d76f3b2d17e99d166d9dd1e45b67fd5e24139b354ab7bd5b38fc8300c301",
+        "owner": "wei",
+        "grain": 1549,
+        "gold": 0,
+        "population": 19600,
+        "market": 3852
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+scenario,seed,control,comparison,matched,unpaired,new_shortages,worse_shortages,missing_change
+227-02,936101,00,10,4219,70,3,3,493
+227-02,936101,10,11,4217,72,0,0,-641
+227-02,936101,00,11,4220,69,0,0,-390
+227-02,937101,normal,neighbour,26114,0,0,0,0
+200-01,937102,normal,neighbour,24145,0,0,0,0
+227-02,937103,normal,neighbour,22858,3163,4,4,-12694
+208-10,937104,normal,neighbour,24761,0,0,0,0

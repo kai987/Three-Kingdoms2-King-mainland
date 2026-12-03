@@ -1,0 +1,139 @@
+{
+  "base": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+  "source": "77d5cd87cbfb3e50ed4644372892bce5cdbba9f1",
+  "archive_parent": "b0865f7def652de6ecd19f3a276b07215009c877",
+  "protocol": {
+    "version": "3.0.9.7",
+    "base": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+    "archive": "b0865f7def652de6ecd19f3a276b07215009c877",
+    "fixed": [
+      "227-02",
+      936101
+    ],
+    "orders": [
+      {
+        "turn": 152,
+        "id": 287,
+        "source": "hanzhong",
+        "target": "baxi"
+      },
+      {
+        "turn": 157,
+        "id": 308,
+        "source": "bajun",
+        "target": "fuling"
+      }
+    ],
+    "holdouts": [
+      [
+        "227-02",
+        937101
+      ],
+      [
+        "200-01",
+        937102
+      ]
+    ],
+    "turns": 180,
+    "design": "Recover every archived prefix hash. Compare leaving each additional order unissued, dispatching the archived order, and using a strictly lighter legal escort from the same origin for the same load. Hold the other order fixed. If unavailable, record roster constraints. Replay local invoices and receipts through the last settlement; inspect Liucheng separately. On fresh openings compare official and the frozen V3096 neighbour diagnostic, checking actual deficits, escort payments, delivered grain, return credits, soldier losses and personnel-days. Adopt an opt-in only if feasible and matched city meals improve on independent seeds without shifting deficits or disproportionate cost.",
+    "supplement": {
+      "trigger": "Both preregistered seeds finished without any additional eligible dispatch. This extension is fixed before opening either additional seed, all four outcomes retained.",
+      "holdouts": [
+        [
+          "227-02",
+          937103
+        ],
+        [
+          "208-10",
+          937104
+        ]
+      ],
+      "turns": 180
+    }
+  },
+  "map_tree": "6f1c5c7bbc6c03b758c418efe1554e4e876dc9d2",
+  "engine_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
+  "scenarios": {
+    "208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "235-01.json": "8e150191a9957296c4bccf3d33bd8a3acf2f1ca2c37183e8d9743c7725c5dba8",
+    "215-08.json": "8b51331cebd069a756803d79408663ccdcc7008d58b69bfe54737dcc3f60686a",
+    "219-07.json": "6562a758571aad5d285758be5d732f77c896049eb6d02e02e711348a0a5b1be6",
+    "210-11.json": "7272fe2fcaa911d4cc444c7d19ffc450e789902bfa78a08c7474b43c5d330762",
+    "184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "190-01.json": "5b79c8dcca15cb542b823eeae2a4b4c2699068b6d41a5c261477ee0389bb5610",
+    "211-07-tongguan.json": "195dac335055509ffb36ea8b78841f6cb9ace4f034a19761a455bfa834073b9c",
+    "209-06.json": "e92c1ea1c50e4036d01b4c138643df565023c195758cfa820322ce9ae5d3f3fb",
+    "202-06.json": "4455518219a681bfda2833da75ad90025eb9217ec2e96f8378a03a0c00a0a783",
+    "212-06.json": "20d6f7c5589432a3b3c7d9252e343f51c57ee38e48e48b32d46c59f429f6f148",
+    "200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60",
+    "225-07.json": "09678281bce9c669fb0968aba165f659eb23a7a6273b2568eb2ffff3954d0d6e",
+    "207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "188-06.json": "47a2befe11315e84474a90ec3f7b4412b6c12efe2ad257bc7f46bf9c06e2ddbc",
+    "191-10.json": "160d8833a76c70883a6e719300fe3c80fc44aa3d3d130323b9278072da9b7026",
+    "217-07.json": "f09ec6459b1f11ee1d979ba0abf63b1807d604f2a17e6b9ccf8d6891bffd01eb",
+    "194-06.json": "fe3a6a48bbeaf4b8cc32045dadbd2e3e8b062a23f546afc79bc2d9b704d804b7",
+    "249-01.json": "24c2385c8f739fb463190dff95f9b3e98f76de8c83ca450ad7b95ecce2cdf6e9",
+    "212-12.json": "4cf23d78c069376236abdd71ad6555ad3145ea2ae53c628960dee6881c180f23",
+    "227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "221-07.json": "b2c57117aed0744898419336bf02bf9e49884ea0ba7947a0635e5de51e044f62",
+    "234-02.json": "1e2fe4d33f641459b8911f0d1f77f7f8e80031cd4ca289d8dfdb41fb6cd3f598",
+    "198-03.json": "04b91b99b34b9a2bd131425a56f2be87cc202adc4b4010968713496987bb4541",
+    "238-01.json": "35a2b26d69eb44dc7afff7f62ec69ebfac42167e84884dfc9b101f11c39010e6",
+    "index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "201-05.json": "d3e3b0deae1bf3f5cc382abd1339ad4ee62b62481a8f70b29a027bc3ecde4dd0",
+    "196-06.json": "35966476dfce77d0b2cd6f06de126f0acdf57c6c0da45fd6519b06be306c2882",
+    "263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "197-07.json": "a236a3bde6107980bf24a5fdf6d5df28fe6d0a183bfd95ec8b76c74f74a407bf"
+  },
+  "rules": {
+    "faction": "observer",
+    "difficulty": "normal",
+    "lifespan": "historical",
+    "ai_logistics_strategy_version": 212,
+    "weather_rules_version": 23,
+    "weather_options": {
+      "exceptional_cold_wave": true
+    },
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transport_coordination_rules_version": 30412,
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 3043,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307
+  },
+  "original": {
+    "SHA256SUMS": "6facbc87ea66d2a1415b8f81ca07d7cf1561a5e4caa135f981fd40f9974b5bbd",
+    "raw/final/holdout/227-02-936101/opening.json.gz": "03bd17edb774350075ab47a3d53fccc6e76d3dc3f2700b315815b1dab5706505",
+    "raw/final/holdout/227-02-936101/plain/run.json": "7c884fa20e52e7283a70a54e72b2c20fca1a969301a10bd5b3c6f7ec2d723e65",
+    "raw/final/holdout/227-02-936101/neighbour/run.json": "1acbef99144bd662818be828c00e9b25887eeede42c75f8efb1d092ef4943ac1"
+  },
+  "source_hashes": {
+    "v3097_run.py": "c52ff24c77de751e6d6c0c6eacf86d48250defdbcb3e5950ef3cb619550f51f3",
+    "v3097_results.py": "95ae9462e1b41750be5b0719e89288a5c3f110bb25951f85386680c82a101a95",
+    "v3097_inputs.py": "ebcb721ed556a8829028691cc51dba12625e044e3e27f6f2854466ae0b15d7de",
+    "v3097_browser.py": "176741c3d4a57050692d6613ce19ae04c4c6b8cbb46a3267387bdc63a7b8c31f",
+    "transfer-city-rations.mjs": "ec0b5d4360cb86ea78b9af63f02e1fcfb0cbdb20054e029fc48f66b6908a8119"
+  },
+  "runtime_modified": false,
+  "actual_recomputed": true,
+  "sample_windows": 6,
+  "downloaded_states": 11
+}

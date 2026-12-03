@@ -1,0 +1,132 @@
+{
+  "original_prefix": 151,
+  "matched_formal": 29,
+  "matched_both": 29,
+  "decision_boundaries": {
+    "00": {
+      "152": {
+        "event": "boundary",
+        "rng": [
+          953992530,
+          10063
+        ],
+        "turn": 152,
+        "world": "bf9881472d1d6c1f50d4fa322621b467f08bee067caa735e2a20915f6b1f86c7"
+      },
+      "157": {
+        "event": "boundary",
+        "rng": [
+          2345108063,
+          10674
+        ],
+        "turn": 157,
+        "world": "56bbf265ceb6f85bdc64cdd68f8f449ed47ee585f147f0d4dc190bf19b0762ca"
+      }
+    },
+    "10": {
+      "152": {
+        "event": "boundary",
+        "rng": [
+          953992530,
+          10063
+        ],
+        "turn": 152,
+        "world": "bf9881472d1d6c1f50d4fa322621b467f08bee067caa735e2a20915f6b1f86c7"
+      },
+      "157": {
+        "event": "boundary",
+        "rng": [
+          1781067343,
+          10673
+        ],
+        "turn": 157,
+        "world": "7ae5c6cd5d870b7e1d14148e6bea6d0f5309a6922330b3cb2c158ad535a183c4"
+      }
+    },
+    "11": {
+      "152": {
+        "event": "boundary",
+        "rng": [
+          953992530,
+          10063
+        ],
+        "turn": 152,
+        "world": "bf9881472d1d6c1f50d4fa322621b467f08bee067caa735e2a20915f6b1f86c7"
+      },
+      "157": {
+        "event": "boundary",
+        "rng": [
+          1781067343,
+          10673
+        ],
+        "turn": 157,
+        "world": "7ae5c6cd5d870b7e1d14148e6bea6d0f5309a6922330b3cb2c158ad535a183c4"
+      }
+    },
+    "01": {
+      "152": {
+        "event": "boundary",
+        "rng": [
+          953992530,
+          10063
+        ],
+        "turn": 152,
+        "world": "bf9881472d1d6c1f50d4fa322621b467f08bee067caa735e2a20915f6b1f86c7"
+      },
+      "157": {
+        "event": "boundary",
+        "rng": [
+          2345108063,
+          10674
+        ],
+        "turn": 157,
+        "world": "56bbf265ceb6f85bdc64cdd68f8f449ed47ee585f147f0d4dc190bf19b0762ca"
+      }
+    },
+    "L0": {
+      "152": {
+        "event": "boundary",
+        "rng": [
+          953992530,
+          10063
+        ],
+        "turn": 152,
+        "world": "bf9881472d1d6c1f50d4fa322621b467f08bee067caa735e2a20915f6b1f86c7"
+      },
+      "157": {
+        "event": "boundary",
+        "rng": [
+          2345108063,
+          10674
+        ],
+        "turn": 157,
+        "world": "56bbf265ceb6f85bdc64cdd68f8f449ed47ee585f147f0d4dc190bf19b0762ca"
+      }
+    },
+    "1L": {
+      "152": {
+        "event": "boundary",
+        "rng": [
+          953992530,
+          10063
+        ],
+        "turn": 152,
+        "world": "bf9881472d1d6c1f50d4fa322621b467f08bee067caa735e2a20915f6b1f86c7"
+      },
+      "157": {
+        "event": "boundary",
+        "rng": [
+          1781067343,
+          10673
+        ],
+        "turn": 157,
+        "world": "7ae5c6cd5d870b7e1d14148e6bea6d0f5309a6922330b3cb2c158ad535a183c4"
+      }
+    }
+  },
+  "no_lighter_equal_control": [
+    "L0=00",
+    "1L=10"
+  ],
+  "absent_second_offer_without_first": true
+}

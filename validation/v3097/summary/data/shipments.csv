@@ -1,0 +1,13 @@
+scenario,seed,arm,convoy,source,destination,turn,officer,escort_troops,physical_debit,cargo,initial_bag,external_refill,actual_paid_through_window,received,returned_bag,end_tick,actual_officer_days,dock_turn,released_for_reuse,route_loss,terminal,hunger_loss,command_books
+227-02,936101,10,287,hanzhong,baxi,152,[790],"{""790"":0}",408,276,132,0,116,236,16,1560,50,157,160,40,returned_home,0,1
+227-02,936101,11,287,hanzhong,baxi,152,[790],"{""790"":0}",408,276,132,0,116,236,16,1560,50,157,160,40,returned_home,0,1
+227-02,936101,11,308,bajun,fuling,157,"[""clerk-000121""]","{""clerk-000121"":10000}",12331,753,11578,0,10525,580,1053,1610,50,162,165,173,returned_home,0,1
+227-02,936101,1L,287,hanzhong,baxi,152,[790],"{""790"":0}",408,276,132,0,116,236,16,1560,50,157,160,40,returned_home,0,1
+227-02,937103,neighbour,14,wujun,liaodong,43,[3],"{""3"":0}",245,102,143,0,63,0,174,450,30,46,49,8,received_elsewhere,0,1
+227-02,937103,neighbour,137,bajun,fuling,95,[108],"{""108"":0}",1052,936,116,0,105,721,11,990,50,100,103,215,returned_home,0,1
+227-02,937103,neighbour,156,bajun,fuling,100,[301],"{""301"":0}",990,872,118,0,105,672,13,1040,50,105,108,200,returned_home,0,1
+227-02,937103,neighbour,202,bajun,fuling,115,[301],"{""301"":0}",983,867,116,0,105,668,11,1190,50,120,123,199,returned_home,0,1
+227-02,937103,neighbour,271,hanzhong,baxi,131,[815],"{""815"":0}",371,201,170,0,152,149,18,1360,60,137,140,52,returned_home,0,1
+227-02,937103,neighbour,282,bajun,baxi,133,[579],"{""579"":0}",421,312,109,0,99,238,10,1360,40,137,140,74,returned_home,0,1
+227-02,937103,neighbour,294,bajun,baxi,136,[108],"{""108"":0}",551,439,112,0,99,335,13,1390,40,140,143,104,returned_home,0,1
+227-02,937103,neighbour,295,bajun,baxi,137,[882],"{""882"":0}",875,760,115,0,99,580,16,1400,40,141,144,180,returned_home,0,1

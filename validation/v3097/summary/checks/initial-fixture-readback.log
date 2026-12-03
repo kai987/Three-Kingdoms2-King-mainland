@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<worktree>/tools/economy-balance/v3097_browser.py", line 49, in <module>
+    (make if a.action == "make" else verify)(a.source, a.out)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "<worktree>/tools/economy-balance/v3095_browser.py", line 117, in verify
+    assert e == result
+           ^^^^^^^^^^^
+AssertionError
