@@ -1,9 +1,8 @@
 """Diagnostic same-month local purchase: only spend physical cash, separately price the payroll floor."""
 
-from remake import city_economy, command_books, domestic, facilities, strategic_granary
+from remake import city_economy, command_books, domestic, facilities
 from remake import (
     transport_coordination as scheduler,
-    transport_candidates,
     transport_demands,
 )
 from remake.officers import ref_sort_key

@@ -1,21 +1,15 @@
 """Dated local and neighbouring-city offers using the actual scheduler and return cost."""
 
-from collections import defaultdict
 from dataclasses import replace
 from remake import (
     command_books,
-    domestic,
     facilities,
     grain_dispatch,
-    grain_market,
-    logistics,
 )
 from remake import (
     transport_candidates as candidates,
     transport_coordination as scheduler,
-    transport_demands,
 )
-from remake import winter_travel, strategic_granary
 from remake.transport_allocation import order
 from remake.transport_demands import Demand
 
@@ -29,7 +23,7 @@ def connected(game, state, target):
     }
 
 
-def inspect_city(game, state, key, *, plan=None, full=True):
+def inspect_city(game, state, key, *, plan=None):
     city = state.cities[key]
     owner = city.owner
     plan = plan if plan is not None else scheduler._routing_plan(game, state, owner)

@@ -1,7 +1,6 @@
 """Account at live city decisions, the real warehouse and actual overdue meals."""
 
 import argparse, sys
-from collections import Counter
 from contextlib import ExitStack
 from pathlib import Path
 from unittest.mock import patch

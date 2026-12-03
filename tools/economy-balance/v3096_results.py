@@ -1,12 +1,11 @@
 """Recompute real settlement outcomes, purchase attribution and donor incidence from archived ledgers."""
 
-import argparse, csv
+import argparse
 from collections import Counter, defaultdict
 from pathlib import Path
 from common import to_csv, to_json
 from remake.campaign import verified_save_content
 from v3086_results import read
-from v3096_inputs import SPEC
 
 
 def streak(meals):
@@ -113,7 +112,6 @@ def export(root, out, parent):
     out.mkdir(parents=True, exist_ok=True)
     tables = defaultdict(list)
     verified = []
-    opportunities = []
 
     def add(t, key, **v):
         tables[t].append(dict(**key, **v))

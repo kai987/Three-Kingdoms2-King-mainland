@@ -1,6 +1,6 @@
 """Rebuild the historical turn starts from archived game-produced saves and per-turn hashes."""
 
-import argparse, hashlib, json
+import argparse, hashlib
 from pathlib import Path
 from common import ROOT, to_json
 from remake.campaign import digest
