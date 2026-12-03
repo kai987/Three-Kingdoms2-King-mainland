@@ -1,0 +1,45 @@
+{
+  "turn": 156,
+  "world": "407aae86d2ddca0a028f54142f29cc873ac88836ca5e0e899a236fa196d82d6c",
+  "owner": "wu",
+  "channel": "local",
+  "source": "yulin",
+  "target": "yulin",
+  "escorts": [
+    "clerk-000292"
+  ],
+  "load": 399,
+  "gold": 5,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 29,
+  "source_stock": 4593,
+  "source_gold": 1198,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 822,
+      "owner": "wu",
+      "kind": "transfer",
+      "people": [
+        705
+      ],
+      "source": "henan",
+      "target": "hanzhong",
+      "born": 148
+    },
+    {
+      "id": 834,
+      "owner": "wu",
+      "kind": "transfer",
+      "people": [
+        261
+      ],
+      "source": "lelang",
+      "target": "yuyang",
+      "born": 151
+    }
+  ]
+}

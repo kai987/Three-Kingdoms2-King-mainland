@@ -1,0 +1,34 @@
+{
+  "turn": 30,
+  "world": "0e64bfb4b52d66127ea17c20776d7c35ff39a6ecd9b637e0b9f5d05b8f8faafa",
+  "owner": "wu",
+  "channel": "granary",
+  "source": "changsha",
+  "target": "jiangxia",
+  "escorts": [
+    14
+  ],
+  "load": 335,
+  "gold": 0,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 32,
+  "source_stock": 25665,
+  "source_gold": 231,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 128,
+      "owner": "wu",
+      "kind": "transfer",
+      "people": [
+        429
+      ],
+      "source": "donghai",
+      "target": "donghai",
+      "born": 30
+    }
+  ]
+}

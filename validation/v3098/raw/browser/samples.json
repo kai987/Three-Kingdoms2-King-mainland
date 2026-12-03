@@ -1,0 +1,402 @@
+[
+  {
+    "name": "formal-garrison",
+    "populationCity": "yulin",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 155,
+        "rng": {
+          "state": 3531356353,
+          "draws": 10988
+        },
+        "world": "e12647f0af09230930dc768b8540120977ec135f992b872491485b5da060e51e",
+        "owner": "wu",
+        "grain": 4076,
+        "gold": 349,
+        "population": 33900,
+        "market": 5250
+      },
+      {
+        "turn": 156,
+        "rng": {
+          "state": 2969004035,
+          "draws": 11046
+        },
+        "world": "63961e100f483fe87ccde98eb66fb9ccebc494b5a817f77ab182740a0c7bfd31",
+        "owner": "wu",
+        "grain": 3803,
+        "gold": 249,
+        "population": 33900,
+        "market": 5250
+      },
+      {
+        "turn": 157,
+        "rng": {
+          "state": 3016723095,
+          "draws": 11415
+        },
+        "world": "ef75e3dfb5d82d59c5edbc405f048fd6451a07a10fa60b089ac3847ce181c73e",
+        "owner": "wu",
+        "grain": 5509,
+        "gold": 262,
+        "population": 33900,
+        "market": 5250
+      },
+      {
+        "turn": 158,
+        "rng": {
+          "state": 1011513312,
+          "draws": 11424
+        },
+        "world": "0992ef7f9bedfb8bf034c34d77f90bb16d7233179f29a08ab03af5c5f47d4584",
+        "owner": "wu",
+        "grain": 5235,
+        "gold": 262,
+        "population": 33900,
+        "market": 5250
+      }
+    ]
+  },
+  {
+    "name": "two-recruits",
+    "populationCity": "yulin",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 155,
+        "rng": {
+          "state": 2100744971,
+          "draws": 10810
+        },
+        "world": "da1bbaf995ce69b84cd4d6dbe9dad4713e38acab58279ffbec0a5f7e05ed6df2",
+        "owner": "wu",
+        "grain": 5381,
+        "gold": 1298,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 156,
+        "rng": {
+          "state": 4044343156,
+          "draws": 10865
+        },
+        "world": "c26273d689094a516de733035973dbc09019e44cfe53e2786b3024f42935ea62",
+        "owner": "wu",
+        "grain": 4593,
+        "gold": 1298,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 157,
+        "rng": {
+          "state": 3460962590,
+          "draws": 11092
+        },
+        "world": "94a2abb7fbb594888739c020bde248fe0bdd9feae3508c8b1497ee6c5dc1e8fb",
+        "owner": "wu",
+        "grain": 4610,
+        "gold": 1140,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 158,
+        "rng": {
+          "state": 433824492,
+          "draws": 11176
+        },
+        "world": "8a8096bb81494c6d5b0ac7fca3d35baaacf83b8f7582b7b51666bbe398eab16e",
+        "owner": "wu",
+        "grain": 6288,
+        "gold": 971,
+        "population": 33900,
+        "market": 987
+      }
+    ]
+  },
+  {
+    "name": "market-receipt",
+    "populationCity": "yulin",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 157,
+        "rng": {
+          "state": 3460962590,
+          "draws": 11092
+        },
+        "world": "333a748c014954e1237677b065521971aa26100a6b2aed7b288c6158c97bb9f0",
+        "owner": "wu",
+        "grain": 4985,
+        "gold": 1136,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 158,
+        "rng": {
+          "state": 433824492,
+          "draws": 11176
+        },
+        "world": "ab3827f09d5b4088b245771b3be4e591b494b22b5a296d7f62bfa6795f48fad1",
+        "owner": "wu",
+        "grain": 6288,
+        "gold": 971,
+        "population": 33900,
+        "market": 1362
+      },
+      {
+        "turn": 159,
+        "rng": {
+          "state": 2925557848,
+          "draws": 11187
+        },
+        "world": "57a82ad6e0a9d3da47a630f00b2750c8fcc29ed5872760e35c925135de4b6dba",
+        "owner": "wu",
+        "grain": 5754,
+        "gold": 926,
+        "population": 33900,
+        "market": 0
+      }
+    ]
+  },
+  {
+    "name": "shortage",
+    "populationCity": "yulin",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 175,
+        "rng": {
+          "state": 3751289669,
+          "draws": 12644
+        },
+        "world": "0e8656f8be2f5ab6185676a6f539e50fac4a09c98ce7b32ed54a8c26be6a8f87",
+        "owner": "wu",
+        "grain": 218,
+        "gold": 613,
+        "population": 33900,
+        "market": 1617
+      },
+      {
+        "turn": 176,
+        "rng": {
+          "state": 2206544924,
+          "draws": 12649
+        },
+        "world": "fc783edf0cb74db59efbf9f34abd166ddd6a48ce0724f99f81b9959bf818653b",
+        "owner": "wu",
+        "grain": 631,
+        "gold": 595,
+        "population": 33800,
+        "market": 0
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 1646115392,
+          "draws": 12724
+        },
+        "world": "ed393fef0edd874b858eea47fb6f9e7f65a8e8a6a88033db517f014eecb87f14",
+        "owner": "wu",
+        "grain": 0,
+        "gold": 595,
+        "population": 31600,
+        "market": 0
+      },
+      {
+        "turn": 178,
+        "rng": {
+          "state": 2371021700,
+          "draws": 12800
+        },
+        "world": "4f56236d942c61a0683f3e264fa7d7fbbc68545ed2e3e89c3cc81d6a1f9ae9ee",
+        "owner": "wu",
+        "grain": 140,
+        "gold": 599,
+        "population": 31300,
+        "market": 1498
+      },
+      {
+        "turn": 179,
+        "rng": {
+          "state": 3263553745,
+          "draws": 12821
+        },
+        "world": "38053d083d2efe9b4c92ce092c30389b389495e2a89618797d81fded4a9f7d87",
+        "owner": "wu",
+        "grain": 2459,
+        "gold": 582,
+        "population": 31200,
+        "market": 0
+      }
+    ]
+  },
+  {
+    "name": "purchase-followup",
+    "populationCity": "yulin",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 175,
+        "rng": {
+          "state": 2979431066,
+          "draws": 12784
+        },
+        "world": "660c95078d9a045cf1294d03ecd32397e503161a3d543721d4a23e61b6051859",
+        "owner": "wu",
+        "grain": 858,
+        "gold": 408,
+        "population": 33900,
+        "market": 1648
+      },
+      {
+        "turn": 176,
+        "rng": {
+          "state": 3475494170,
+          "draws": 12805
+        },
+        "world": "c4efbc1df977b00885ab3966716f659ef0519c27c8eead9bb4f95d103681d44c",
+        "owner": "wu",
+        "grain": 1335,
+        "gold": 269,
+        "population": 33900,
+        "market": 0
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 2223386558,
+          "draws": 12869
+        },
+        "world": "740091c52dc5b8d5f1799cebc89707bae0d037b567ea0cd7210d68449c4e101d",
+        "owner": "wu",
+        "grain": 0,
+        "gold": 269,
+        "population": 32900,
+        "market": 0
+      },
+      {
+        "turn": 178,
+        "rng": {
+          "state": 1036653669,
+          "draws": 12924
+        },
+        "world": "5ad931d0b098e9119f7a3b6be22711d0d64300c41e6f2b31036c5a371bdf4c68",
+        "owner": "wu",
+        "grain": 451,
+        "gold": 281,
+        "population": 32900,
+        "market": 1630
+      },
+      {
+        "turn": 179,
+        "rng": {
+          "state": 1763938982,
+          "draws": 12958
+        },
+        "world": "58ac20356a4dc014fb5d4b52d3609a602de8e3ee8ebfdb7f50f47b0fe05d0457",
+        "owner": "wu",
+        "grain": 2730,
+        "gold": 143,
+        "population": 32900,
+        "market": 0
+      }
+    ]
+  },
+  {
+    "name": "nearby-source",
+    "populationCity": "hepu",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 175,
+        "rng": {
+          "state": 3751289669,
+          "draws": 12644
+        },
+        "world": "0e8656f8be2f5ab6185676a6f539e50fac4a09c98ce7b32ed54a8c26be6a8f87",
+        "owner": "wu",
+        "grain": 5360,
+        "gold": 115,
+        "population": 39600,
+        "market": 5013
+      },
+      {
+        "turn": 176,
+        "rng": {
+          "state": 2206544924,
+          "draws": 12649
+        },
+        "world": "fc783edf0cb74db59efbf9f34abd166ddd6a48ce0724f99f81b9959bf818653b",
+        "owner": "wu",
+        "grain": 3964,
+        "gold": 100,
+        "population": 39600,
+        "market": 5013
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 1646115392,
+          "draws": 12724
+        },
+        "world": "ed393fef0edd874b858eea47fb6f9e7f65a8e8a6a88033db517f014eecb87f14",
+        "owner": "wu",
+        "grain": 3551,
+        "gold": 100,
+        "population": 39600,
+        "market": 5013
+      }
+    ]
+  },
+  {
+    "name": "granary-receipt",
+    "populationCity": "yulin",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 176,
+        "rng": {
+          "state": 2206544924,
+          "draws": 12649
+        },
+        "world": "f0201e51ff73758503f426d228b6d6f86a4d7e8cf4004a72431655826b3cf70b",
+        "owner": "wu",
+        "grain": 631,
+        "gold": 595,
+        "population": 33800,
+        "market": 0
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 1646115392,
+          "draws": 12724
+        },
+        "world": "7b1caec50be796c9e7cbcced1764972e6381bd1d166002960e07644af51ae525",
+        "owner": "wu",
+        "grain": 0,
+        "gold": 595,
+        "population": 31600,
+        "market": 0
+      },
+      {
+        "turn": 178,
+        "rng": {
+          "state": 2371021700,
+          "draws": 12800
+        },
+        "world": "7be7696091245298a25614bb588c3e9433427c0bbede2b80704bf81907caf517",
+        "owner": "wu",
+        "grain": 140,
+        "gold": 599,
+        "population": 31300,
+        "market": 1498
+      }
+    ]
+  }
+]

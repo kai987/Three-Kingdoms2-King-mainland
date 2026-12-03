@@ -1,0 +1,22 @@
+{
+  "turn": 15,
+  "world": "5f7f9b69935ad8172cdd0742b35514dbb1712b49c460d65d33fa4249deadb7bb",
+  "owner": "shi_xie",
+  "channel": "granary",
+  "source": "yulin",
+  "target": "jiaozhi",
+  "escorts": [
+    186
+  ],
+  "load": 274,
+  "gold": 0,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 9,
+  "source_stock": 40787,
+  "source_gold": 852,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": []
+}

@@ -1,0 +1,86 @@
+{
+  "turn": 11,
+  "world": "8faa0c1829cdabfce6411454bfdb1c259288902389c85d3c89811c7c9ff66975",
+  "owner": "wei",
+  "channel": "local",
+  "source": "xincheng",
+  "target": "xincheng",
+  "escorts": [
+    417
+  ],
+  "load": 1635,
+  "gold": 15,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 39,
+  "source_stock": 10104,
+  "source_gold": 702,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 55,
+      "owner": "wei",
+      "kind": "transfer",
+      "people": [
+        617,
+        99,
+        21
+      ],
+      "source": "liaoxi",
+      "target": "yidu",
+      "born": 4
+    },
+    {
+      "id": 56,
+      "owner": "wei",
+      "kind": "transfer",
+      "people": [
+        67,
+        132,
+        446
+      ],
+      "source": "liaoxi",
+      "target": "yidu",
+      "born": 4
+    },
+    {
+      "id": 57,
+      "owner": "wei",
+      "kind": "transfer",
+      "people": [
+        798,
+        970,
+        535
+      ],
+      "source": "liaoxi",
+      "target": "yidu",
+      "born": 4
+    },
+    {
+      "id": 58,
+      "owner": "wei",
+      "kind": "transfer",
+      "people": [
+        695,
+        219,
+        393
+      ],
+      "source": "liaoxi",
+      "target": "yidu",
+      "born": 4
+    },
+    {
+      "id": 59,
+      "owner": "wei",
+      "kind": "transfer",
+      "people": [
+        508
+      ],
+      "source": "liaoxi",
+      "target": "yidu",
+      "born": 4
+    }
+  ]
+}

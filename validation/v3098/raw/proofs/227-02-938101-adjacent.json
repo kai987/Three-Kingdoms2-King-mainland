@@ -1,0 +1,45 @@
+{
+  "turn": 21,
+  "world": "bb33ab21278c7fc59f7bfd7f5771f46735c88e66f88d960ff846b6c5bfb2ac90",
+  "owner": "shu",
+  "channel": "granary",
+  "source": "fuling",
+  "target": "badong",
+  "escorts": [
+    354
+  ],
+  "load": 1321,
+  "gold": 0,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 27,
+  "source_stock": 28601,
+  "source_gold": 1272,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 90,
+      "owner": "shu",
+      "kind": "transfer",
+      "people": [
+        648
+      ],
+      "source": "shujun",
+      "target": "shangyong",
+      "born": 18
+    },
+    {
+      "id": 96,
+      "owner": "shu",
+      "kind": "transfer",
+      "people": [
+        382
+      ],
+      "source": "guanghan",
+      "target": "xiangyang",
+      "born": 20
+    }
+  ]
+}

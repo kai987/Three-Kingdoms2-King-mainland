@@ -1,0 +1,10 @@
+{
+  "fixed-normal": {
+    "identical_world_rng": 180,
+    "matched_prior_invoices": 4350
+  },
+  "fixed-neighbour": {
+    "identical_world_rng": 180,
+    "matched_prior_invoices": 4350
+  }
+}

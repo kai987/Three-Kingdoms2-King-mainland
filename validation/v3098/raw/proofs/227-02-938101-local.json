@@ -1,0 +1,34 @@
+{
+  "turn": 26,
+  "world": "387ac8dd6d8f88525ec48c3ec13d79cacb07f12b66ef1a722f9b8a205ef10de5",
+  "owner": "shu",
+  "channel": "local",
+  "source": "xincheng",
+  "target": "xincheng",
+  "escorts": [
+    795
+  ],
+  "load": 161,
+  "gold": 2,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 27,
+  "source_stock": 2856,
+  "source_gold": 116,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 111,
+      "owner": "shu",
+      "kind": "attack",
+      "people": [
+        510
+      ],
+      "source": "xiangyang",
+      "target": "yingchuan",
+      "born": 25
+    }
+  ]
+}

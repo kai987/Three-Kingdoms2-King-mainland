@@ -1,0 +1,34 @@
+{
+  "turn": 175,
+  "world": "24d82e0ff72af8e9037311638ef7327377f853c6643157070203f0bdc678cdbc",
+  "owner": "wu",
+  "channel": "granary",
+  "source": "hepu",
+  "target": "yulin",
+  "escorts": [
+    "clerk-000273"
+  ],
+  "load": 320,
+  "gold": 0,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 38,
+  "source_stock": 5360,
+  "source_gold": 115,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 904,
+      "owner": "wu",
+      "kind": "attack",
+      "people": [
+        661
+      ],
+      "source": "yuyang",
+      "target": "youbeiping",
+      "born": 174
+    }
+  ]
+}

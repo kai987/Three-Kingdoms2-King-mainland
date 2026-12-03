@@ -1,0 +1,45 @@
+{
+  "turn": 27,
+  "world": "5d87c6ddc465ce2f2368d413a6aeea2e6a5cff7a8c9846a99a2028f60816b3db",
+  "owner": "wei",
+  "channel": "local",
+  "source": "wudu",
+  "target": "wudu",
+  "escorts": [
+    343
+  ],
+  "load": 534,
+  "gold": 4,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 39,
+  "source_stock": 6959,
+  "source_gold": 691,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 101,
+      "owner": "wei",
+      "kind": "transfer",
+      "people": [
+        30
+      ],
+      "source": "jiujiang",
+      "target": "nanyang",
+      "born": 22
+    },
+    {
+      "id": 108,
+      "owner": "wei",
+      "kind": "attack",
+      "people": [
+        866
+      ],
+      "source": "anding",
+      "target": "shuofang",
+      "born": 24
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "base": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+  "source": "d1a7a1b32c0593c7a1e72812089478625aaddbfc",
+  "protocol": {
+    "version": "3.0.9.8",
+    "base": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+    "parent": "97d863e79e42892e29b092ae36b0b21471a56214",
+    "scenario": "227-02",
+    "seed": 937103,
+    "city": "yulin",
+    "holdouts": [
+      [
+        "227-02",
+        938101
+      ],
+      [
+        "208-10",
+        938102
+      ],
+      [
+        "200-01",
+        938103
+      ]
+    ],
+    "turns": 180,
+    "design": "Authenticate both historical arms, including the eight previous diagnostic launches. Rebuild the decision-point before the garrison growth and preserve military plans. Price a single local purchase or a single adjacent physical shipment at the first legally payable forward city-meal risk following concentration, using current protected commitments, payroll, actual personnel, market and arrival-before-meal timing. Compare actual paid city and donor meals, army receipts, cost, days and closed versus outstanding escorts. Separate forecast horizon, risky arrivals and hindsight. Require replicated net benefit, no new donor shortages or delayed/displaced reinforcements for opt-in.",
+    "fixed_start": 151,
+    "lookahead": 9,
+    "concentration_increase": 5000,
+    "watch_turns": 27,
+    "policy": "After realised garrison growth of >=5000 in one settlement interval, review that same-owner city for 27 turns. Check immediately after personnel recruitment resolves and at the urgent scheduler close. First forecasted unpaid resident/garrison meal in nine turns; salaries paid after meals, only reliable physical receipts. One real added local OR neighbouring action per campaign. Fixed diagnostic additionally audits every scheduler boundary, including before the troops are acquired, and repeats after any second arrival if the earlier action disrupts the military task. Fresh seeds use official AI with a single additional action, keep no-trigger seeds. No parameter tuning on holdouts."
+  },
+  "parent": "97d863e79e42892e29b092ae36b0b21471a56214",
+  "engine_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
+  "map_tree": "6f1c5c7bbc6c03b758c418efe1554e4e876dc9d2",
+  "scenario_files": {
+    "227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60"
+  },
+  "opening": {
+    "faction": "observer",
+    "difficulty": "normal",
+    "lifespan": "historical",
+    "ai_logistics_strategy_version": 212,
+    "weather_rules_version": 23,
+    "weather_options": {
+      "exceptional_cold_wave": true
+    },
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transport_coordination_rules_version": 30412,
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 3043,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307
+  },
+  "input_digests": {
+    "SHA256SUMS": "91645944a965c94e2bd5ed9440354ea3727ca0207ed5d590770004ab1ab2b92d",
+    "raw/227-02-937103/neighbour/opening.json.gz": "ae5c38687af48ccad4fc6c6621bcf877718e84e6efdc28e297b6ef23c683efee",
+    "raw/227-02-937103/neighbour/events.json.gz": "921283b78a7e0d0dab3e83146ce0e18b991ca1560c55224dbd5af96513b9ae8b",
+    "raw/227-02-937103/neighbour/run.json": "b129d3ac7c6614cc0e39edd7977c2f7671659280f14b37a70dd44ccff8688725",
+    "raw/227-02-937103/normal/opening.json.gz": "ae5c38687af48ccad4fc6c6621bcf877718e84e6efdc28e297b6ef23c683efee",
+    "raw/227-02-937103/normal/events.json.gz": "3194eaadae88ce409013e139fe9d9992967d094c7bc80af47e3ad978f6aaa4ca",
+    "raw/227-02-937103/normal/run.json": "4da8cf05b6225de8b30ef1f60c5bd32faea78595c7eb0b74eab1cd5593bcf15d"
+  },
+  "tool_hashes": {
+    "v3098_followup.py": "34098ce1f86773f0eb3a16d263a184b94e75401c50d06a92ffa34abfb5814cc3",
+    "v3098_results.py": "46824495a2d25e497ed65f60d65d04ad00cdaf64dfd6df5eedd048b33639f933",
+    "v3098_adjacent.py": "52d999187c06fd35c8ac859b297c7f023abad6c72b19d81950de24761248dde9",
+    "v3098_inputs.py": "5d60d138dc346bd61190ab35152f965be59af2ba3534b346aa8908eb386dc41a",
+    "v3096_offers.py": "c46267b40fb8e73a94353656cc68453041c59ea44e0f428aebf35183766910c0",
+    "test_v3098_forecast.py": "9155bb71514a224ef19863baef071b656d3bec3739126fbb64bfe8e22e1e1092",
+    "v3098_audit.py": "d10ecbbfd8df68fe4ea1ffcbd5bfb66f0e21601a26316af505f059876475491e",
+    "v3098_run.py": "7cc061dc927a62aa0e261e53db74ca880e997f16c562cd8976be648a1b22e611",
+    "v3098_orders.py": "e18e4e9fa4c3205986227b148ec4b5865070cdb08063910345af3cc1695c2b9d",
+    "v3098_forecast.py": "27cc0fb3fd31112d9d1d3f214bc185d3748f818439f25c357a4abd3438244a16",
+    "v3098_browser.py": "db52429a10751370ce45497079cd1ba3a76d26fe0ec33f0baf324cc507524702",
+    "v3098_military.py": "1351f72544f7c5651be1a2d2c70326071a67b052b6d6fb3907b0eba753f7d881",
+    "transfer-city-rations.mjs": "ec0b5d4360cb86ea78b9af63f02e1fcfb0cbdb20054e029fc48f66b6908a8119"
+  },
+  "unmodified_game": true,
+  "recalculation": true,
+  "browser_windows": 7,
+  "downloads": 20,
+  "local_regressions": "scheduler 28 each Python/Rust, logistics 25 Rust, forecast timing 3 each Python/Rust, Node march views and Rust/WASM parity"
+}

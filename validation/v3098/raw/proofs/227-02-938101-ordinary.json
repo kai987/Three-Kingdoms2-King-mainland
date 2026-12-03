@@ -1,0 +1,34 @@
+{
+  "turn": 24,
+  "world": "5805753517924a10667bc1ca74d1bfd19132eede6b8446677a17763362d391da",
+  "owner": "shu",
+  "channel": "ordinary",
+  "source": "fuling",
+  "target": "badong",
+  "escorts": [
+    531
+  ],
+  "load": 2121,
+  "gold": 0,
+  "books": 1,
+  "reserved_books": 0,
+  "available_books": 27,
+  "source_stock": 18140,
+  "source_gold": 1278,
+  "assigned_officers": [],
+  "conflicts": [],
+  "approved": [],
+  "underway": [
+    {
+      "id": 96,
+      "owner": "shu",
+      "kind": "transfer",
+      "people": [
+        382
+      ],
+      "source": "guanghan",
+      "target": "xiangyang",
+      "born": 20
+    }
+  ]
+}

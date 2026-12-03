@@ -1,0 +1,6773 @@
+[
+  {
+    "event": "neighbour",
+    "turn": 151,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 36281,
+    "gold": 1460,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1981,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 151,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 6758,
+    "gold": 142,
+    "troops": 4791,
+    "committed": 0,
+    "floor": 1710,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000188",
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000188",
+        "troops": 4791,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 152,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 35468,
+    "gold": 1452,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1981,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 152,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 1718,
+    "gold": 137,
+    "troops": 771,
+    "committed": 0,
+    "floor": 922,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000188",
+        "troops": 4791,
+        "eligible": false,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 771,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 153,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 34814,
+    "gold": 1452,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1981,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 153,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 1434,
+    "gold": 137,
+    "troops": 771,
+    "committed": 0,
+    "floor": 912,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 771,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 154,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 35105,
+    "gold": 1427,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1984,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 154,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3214,
+    "gold": 150,
+    "troops": 771,
+    "committed": 0,
+    "floor": 915,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 771,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 155,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 34291,
+    "gold": 1419,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1984,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 155,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 2330,
+    "gold": 135,
+    "troops": 987,
+    "committed": 0,
+    "floor": 951,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 987,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 156,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 33636,
+    "gold": 1419,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1984,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 156,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 1700,
+    "gold": 127,
+    "troops": 987,
+    "committed": 0,
+    "floor": 961,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 987,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "before_roll",
+    "turn": 156,
+    "origin": "jiaozhi",
+    "officer": "clerk-000256",
+    "actor": 901,
+    "chance": 54,
+    "troops": 8446,
+    "from_owner": "shu",
+    "stationed": 9532,
+    "grain": 4593,
+    "gold": 1298,
+    "forecasts": [
+      {
+        "ahead": 1,
+        "meal_turn": 156,
+        "before": 6155,
+        "meal": 789,
+        "paid": 789,
+        "missing": 0,
+        "harvest": 1562,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 30,
+        "wage_paid": 30,
+        "closing": 5336
+      },
+      {
+        "ahead": 2,
+        "meal_turn": 157,
+        "before": 5336,
+        "meal": 788,
+        "paid": 788,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 4548
+      },
+      {
+        "ahead": 3,
+        "meal_turn": 158,
+        "before": 4548,
+        "meal": 789,
+        "paid": 789,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 3759
+      },
+      {
+        "ahead": 4,
+        "meal_turn": 159,
+        "before": 5061,
+        "meal": 790,
+        "paid": 790,
+        "missing": 0,
+        "harvest": 1302,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 30,
+        "wage_paid": 30,
+        "closing": 4241
+      },
+      {
+        "ahead": 5,
+        "meal_turn": 160,
+        "before": 4241,
+        "meal": 789,
+        "paid": 789,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 3452
+      },
+      {
+        "ahead": 6,
+        "meal_turn": 161,
+        "before": 3452,
+        "meal": 789,
+        "paid": 789,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 2663
+      },
+      {
+        "ahead": 7,
+        "meal_turn": 162,
+        "before": 3965,
+        "meal": 791,
+        "paid": 791,
+        "missing": 0,
+        "harvest": 1302,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 30,
+        "wage_paid": 30,
+        "closing": 3144
+      },
+      {
+        "ahead": 8,
+        "meal_turn": 163,
+        "before": 3144,
+        "meal": 790,
+        "paid": 790,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 2354
+      },
+      {
+        "ahead": 9,
+        "meal_turn": 164,
+        "before": 2354,
+        "meal": 790,
+        "paid": 790,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 1564
+      }
+    ],
+    "existing_orders": [],
+    "actor_name": "陆逊",
+    "in_transit": false,
+    "rng_draws": 10917
+  },
+  {
+    "event": "after_roll",
+    "turn": 156,
+    "officer": "clerk-000256",
+    "name": "杜德良",
+    "enrolled": true,
+    "stationed": 17978,
+    "troops": 8446,
+    "owner": "wu",
+    "gold": 1198,
+    "rng_draws": 10918
+  },
+  {
+    "event": "neighbour",
+    "turn": 157,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 35250,
+    "gold": 1450,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1986,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 157,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3460,
+    "gold": 140,
+    "troops": 1097,
+    "committed": 0,
+    "floor": 973,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 1097,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "before_roll",
+    "turn": 157,
+    "origin": "jiaozhi",
+    "officer": "clerk-000188",
+    "actor": 901,
+    "chance": 57,
+    "troops": 10000,
+    "from_owner": "shu",
+    "stationed": 17978,
+    "grain": 8183,
+    "gold": 1071,
+    "forecasts": [
+      {
+        "ahead": 1,
+        "meal_turn": 157,
+        "before": 8183,
+        "meal": 1295,
+        "paid": 1295,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 6888
+      },
+      {
+        "ahead": 2,
+        "meal_turn": 158,
+        "before": 6888,
+        "meal": 1296,
+        "paid": 1296,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 5592
+      },
+      {
+        "ahead": 3,
+        "meal_turn": 159,
+        "before": 6794,
+        "meal": 1297,
+        "paid": 1297,
+        "missing": 0,
+        "harvest": 1202,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 40,
+        "wage_paid": 40,
+        "closing": 5457
+      },
+      {
+        "ahead": 4,
+        "meal_turn": 160,
+        "before": 5457,
+        "meal": 1296,
+        "paid": 1296,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 4161
+      },
+      {
+        "ahead": 5,
+        "meal_turn": 161,
+        "before": 4161,
+        "meal": 1296,
+        "paid": 1296,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 2865
+      },
+      {
+        "ahead": 6,
+        "meal_turn": 162,
+        "before": 4067,
+        "meal": 1297,
+        "paid": 1297,
+        "missing": 0,
+        "harvest": 1202,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 40,
+        "wage_paid": 40,
+        "closing": 2730
+      },
+      {
+        "ahead": 7,
+        "meal_turn": 163,
+        "before": 2730,
+        "meal": 1297,
+        "paid": 1297,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 1433
+      },
+      {
+        "ahead": 8,
+        "meal_turn": 164,
+        "before": 1433,
+        "meal": 1297,
+        "paid": 1297,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 136
+      },
+      {
+        "ahead": 9,
+        "meal_turn": 165,
+        "before": 1338,
+        "meal": 1298,
+        "paid": 1298,
+        "missing": 0,
+        "harvest": 1202,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 40,
+        "wage_paid": 40,
+        "closing": 0
+      }
+    ],
+    "existing_orders": [],
+    "actor_name": "陆逊",
+    "in_transit": false,
+    "rng_draws": 11106
+  },
+  {
+    "event": "after_roll",
+    "turn": 157,
+    "officer": "clerk-000188",
+    "name": "史仲信",
+    "enrolled": true,
+    "stationed": 27978,
+    "troops": 10000,
+    "owner": "wu",
+    "gold": 971,
+    "rng_draws": 11107
+  },
+  {
+    "event": "neighbour",
+    "turn": 158,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 34435,
+    "gold": 1442,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1986,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 158,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 1668,
+    "gold": 104,
+    "troops": 1610,
+    "committed": 0,
+    "floor": 1063,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 1610,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 158,
+    "kind": "transport_departed",
+    "id": 385,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 312,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      169
+    ],
+    "issued": 4044,
+    "escort_loaded": 361,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 4044,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 4044,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 361
+  },
+  {
+    "event": "shipment",
+    "turn": 158,
+    "kind": "transport_departed",
+    "id": 386,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 313,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      234
+    ],
+    "issued": 1623,
+    "escort_loaded": 251,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 1623,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 1623,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 251
+  },
+  {
+    "event": "neighbour",
+    "turn": 159,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 33780,
+    "gold": 1442,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1986,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 159,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 1334,
+    "gold": 104,
+    "troops": 1610,
+    "committed": 0,
+    "floor": 1063,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 1610,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 159,
+    "kind": "transport_departed",
+    "id": 390,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 317,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 159,
+    "officers": [
+      209
+    ],
+    "issued": 2897,
+    "escort_loaded": 361,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 2897,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 2897,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 361
+  },
+  {
+    "event": "neighbour",
+    "turn": 160,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 35393,
+    "gold": 1473,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1989,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 160,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3063,
+    "gold": 117,
+    "troops": 1610,
+    "committed": 0,
+    "floor": 1066,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 1610,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 160,
+    "kind": "transport_departed",
+    "id": 396,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 323,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 160,
+    "officers": [
+      438
+    ],
+    "issued": 580,
+    "escort_loaded": 251,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 580,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 580,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 251
+  },
+  {
+    "event": "neighbour",
+    "turn": 161,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 34577,
+    "gold": 1465,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1989,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 161,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 2020,
+    "gold": 100,
+    "troops": 1868,
+    "committed": 0,
+    "floor": 1110,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 1868,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 162,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 33921,
+    "gold": 1465,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1989,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 162,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 1670,
+    "gold": 100,
+    "troops": 1868,
+    "committed": 0,
+    "floor": 1110,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 1868,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 163,
+    "kind": "transport_arrived",
+    "id": 386,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 313,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      234
+    ],
+    "issued": 1623,
+    "escort_loaded": 251,
+    "delivered": 1166,
+    "actual_cargo": {
+      "cargo_dispatched": 1623,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 457,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 1166,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 9200000,
+      "escort_base_grain": 88,
+      "escort_extra_grain": 33
+    },
+    "escort_remaining": 130
+  },
+  {
+    "event": "shipment",
+    "turn": 163,
+    "kind": "transport_returned",
+    "id": 386,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "lingling",
+    "target": "yulin",
+    "strategic": 313,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      234
+    ],
+    "issued": 1623,
+    "escort_loaded": 251,
+    "delivered": 1166,
+    "actual_cargo": {
+      "cargo_dispatched": 1623,
+      "cargo_received": 130,
+      "cargo_rations": 130,
+      "cargo_route_loss": 457,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 1166,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 9200000,
+      "escort_base_grain": 88,
+      "escort_extra_grain": 33
+    },
+    "escort_remaining": 130
+  },
+  {
+    "event": "neighbour",
+    "turn": 163,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 34112,
+    "gold": 1496,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1983,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 163,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3384,
+    "gold": 113,
+    "troops": 1868,
+    "committed": 0,
+    "floor": 1112,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 1868,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 163,
+    "kind": "transport_departed",
+    "id": 408,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 340,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 163,
+    "officers": [
+      153
+    ],
+    "issued": 857,
+    "escort_loaded": 374,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 857,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 857,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 374
+  },
+  {
+    "event": "neighbour",
+    "turn": 164,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 33298,
+    "gold": 1488,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1983,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 164,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 2467,
+    "gold": 100,
+    "troops": 2080,
+    "committed": 0,
+    "floor": 1148,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2080,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 165,
+    "kind": "transport_arrived",
+    "id": 385,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 312,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      169
+    ],
+    "issued": 4044,
+    "escort_loaded": 361,
+    "delivered": 2627,
+    "actual_cargo": {
+      "cargo_dispatched": 4044,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 1417,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 2627,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 8100000,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 43
+    },
+    "escort_remaining": 190
+  },
+  {
+    "event": "shipment",
+    "turn": 165,
+    "kind": "transport_returned",
+    "id": 385,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "nanjun",
+    "target": "yulin",
+    "strategic": 312,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      169
+    ],
+    "issued": 4044,
+    "escort_loaded": 361,
+    "delivered": 2627,
+    "actual_cargo": {
+      "cargo_dispatched": 4044,
+      "cargo_received": 190,
+      "cargo_rations": 190,
+      "cargo_route_loss": 1417,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 2627,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 8100000,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 43
+    },
+    "escort_remaining": 190
+  },
+  {
+    "event": "shipment",
+    "turn": 165,
+    "kind": "transport_arrived",
+    "id": 396,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 323,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 160,
+    "officers": [
+      438
+    ],
+    "issued": 580,
+    "escort_loaded": 251,
+    "delivered": 417,
+    "actual_cargo": {
+      "cargo_dispatched": 580,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 163,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 417,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7250000,
+      "escort_base_grain": 88,
+      "escort_extra_grain": 33
+    },
+    "escort_remaining": 130
+  },
+  {
+    "event": "shipment",
+    "turn": 165,
+    "kind": "transport_returned",
+    "id": 396,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "lingling",
+    "target": "yulin",
+    "strategic": 323,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 160,
+    "officers": [
+      438
+    ],
+    "issued": 580,
+    "escort_loaded": 251,
+    "delivered": 417,
+    "actual_cargo": {
+      "cargo_dispatched": 580,
+      "cargo_received": 130,
+      "cargo_rations": 130,
+      "cargo_route_loss": 163,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 417,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7250000,
+      "escort_base_grain": 88,
+      "escort_extra_grain": 33
+    },
+    "escort_remaining": 130
+  },
+  {
+    "event": "neighbour",
+    "turn": 165,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32644,
+    "gold": 1488,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1983,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 165,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 2104,
+    "gold": 100,
+    "troops": 2080,
+    "committed": 0,
+    "floor": 1148,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2080,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 166,
+    "kind": "transport_arrived",
+    "id": 390,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 317,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 159,
+    "officers": [
+      209
+    ],
+    "issued": 2897,
+    "escort_loaded": 361,
+    "delivered": 1882,
+    "actual_cargo": {
+      "cargo_dispatched": 2897,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 1015,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 1882,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7500000,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 43
+    },
+    "escort_remaining": 190
+  },
+  {
+    "event": "shipment",
+    "turn": 166,
+    "kind": "transport_returned",
+    "id": 390,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "nanjun",
+    "target": "yulin",
+    "strategic": 317,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 159,
+    "officers": [
+      209
+    ],
+    "issued": 2897,
+    "escort_loaded": 361,
+    "delivered": 1882,
+    "actual_cargo": {
+      "cargo_dispatched": 2897,
+      "cargo_received": 190,
+      "cargo_rations": 190,
+      "cargo_route_loss": 1015,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 1882,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7500000,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 43
+    },
+    "escort_remaining": 190
+  },
+  {
+    "event": "neighbour",
+    "turn": 166,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32876,
+    "gold": 1520,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 2042,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 166,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3917,
+    "gold": 115,
+    "troops": 2080,
+    "committed": 0,
+    "floor": 1150,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2080,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 167,
+    "kind": "transport_returned",
+    "id": 386,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "lingling",
+    "target": "yulin",
+    "strategic": 313,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      234
+    ],
+    "issued": 1623,
+    "escort_loaded": 251,
+    "delivered": 1166,
+    "actual_cargo": {
+      "cargo_dispatched": 1623,
+      "cargo_received": 130,
+      "cargo_rations": 130,
+      "cargo_route_loss": 457,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 1166,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 9200000,
+      "escort_base_grain": 166,
+      "escort_extra_grain": 62
+    },
+    "escort_remaining": 23
+  },
+  {
+    "event": "neighbour",
+    "turn": 167,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32064,
+    "gold": 1512,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1977,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 167,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 2932,
+    "gold": 100,
+    "troops": 2310,
+    "committed": 0,
+    "floor": 1189,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2310,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 168,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 31412,
+    "gold": 1512,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1977,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 168,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 2556,
+    "gold": 100,
+    "troops": 2310,
+    "committed": 0,
+    "floor": 1189,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2310,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 169,
+    "kind": "transport_returned",
+    "id": 396,
+    "owner": "wu",
+    "source": "lingling",
+    "here": "lingling",
+    "target": "yulin",
+    "strategic": 323,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 160,
+    "officers": [
+      438
+    ],
+    "issued": 580,
+    "escort_loaded": 251,
+    "delivered": 417,
+    "actual_cargo": {
+      "cargo_dispatched": 580,
+      "cargo_received": 130,
+      "cargo_rations": 130,
+      "cargo_route_loss": 163,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 417,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7250000,
+      "escort_base_grain": 166,
+      "escort_extra_grain": 62
+    },
+    "escort_remaining": 23
+  },
+  {
+    "event": "neighbour",
+    "turn": 169,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32887,
+    "gold": 1542,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 2048,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 169,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 4802,
+    "gold": 115,
+    "troops": 2310,
+    "committed": 0,
+    "floor": 1192,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2310,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 169,
+    "kind": "transport_departed",
+    "id": 433,
+    "owner": "wu",
+    "source": "jiujiang",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 362,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 169,
+    "officers": [
+      43
+    ],
+    "issued": 2981,
+    "escort_loaded": 394,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 2981,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 2981,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 394
+  },
+  {
+    "event": "shipment",
+    "turn": 169,
+    "kind": "transport_departed",
+    "id": 434,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 363,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 169,
+    "officers": [
+      377
+    ],
+    "issued": 684,
+    "escort_loaded": 379,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 684,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 684,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 379
+  },
+  {
+    "event": "neighbour",
+    "turn": 170,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32074,
+    "gold": 1534,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1980,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 170,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3803,
+    "gold": 100,
+    "troops": 2540,
+    "committed": 0,
+    "floor": 1231,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2540,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 170,
+    "kind": "transport_departed",
+    "id": 441,
+    "owner": "wu",
+    "source": "jiyin",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 369,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 170,
+    "officers": [
+      9
+    ],
+    "issued": 2644,
+    "escort_loaded": 484,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 2644,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 2644,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 484
+  },
+  {
+    "event": "shipment",
+    "turn": 171,
+    "kind": "transport_returned",
+    "id": 385,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "nanjun",
+    "target": "yulin",
+    "strategic": 312,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 158,
+    "officers": [
+      169
+    ],
+    "issued": 4044,
+    "escort_loaded": 361,
+    "delivered": 2627,
+    "actual_cargo": {
+      "cargo_dispatched": 4044,
+      "cargo_received": 190,
+      "cargo_rations": 190,
+      "cargo_route_loss": 1417,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 2627,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 8100000,
+      "escort_base_grain": 246,
+      "escort_extra_grain": 82
+    },
+    "escort_remaining": 33
+  },
+  {
+    "event": "shipment",
+    "turn": 171,
+    "kind": "transport_arrived",
+    "id": 408,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 340,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 163,
+    "officers": [
+      153
+    ],
+    "issued": 857,
+    "escort_loaded": 374,
+    "delivered": 395,
+    "actual_cargo": {
+      "cargo_dispatched": 857,
+      "cargo_received": 0,
+      "cargo_rations": 60,
+      "cargo_route_loss": 402,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 395,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 450000,
+      "escort_base_grain": 156,
+      "escort_extra_grain": 63
+    },
+    "escort_remaining": 215
+  },
+  {
+    "event": "shipment",
+    "turn": 171,
+    "kind": "transport_returned",
+    "id": 408,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "poyang",
+    "target": "yulin",
+    "strategic": 340,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 163,
+    "officers": [
+      153
+    ],
+    "issued": 857,
+    "escort_loaded": 374,
+    "delivered": 395,
+    "actual_cargo": {
+      "cargo_dispatched": 857,
+      "cargo_received": 215,
+      "cargo_rations": 275,
+      "cargo_route_loss": 402,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 395,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 450000,
+      "escort_base_grain": 156,
+      "escort_extra_grain": 63
+    },
+    "escort_remaining": 215
+  },
+  {
+    "event": "neighbour",
+    "turn": 171,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 31421,
+    "gold": 1534,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1980,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 171,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3413,
+    "gold": 100,
+    "troops": 2540,
+    "committed": 0,
+    "floor": 1231,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2540,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 172,
+    "kind": "transport_returned",
+    "id": 390,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "nanjun",
+    "target": "yulin",
+    "strategic": 317,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 159,
+    "officers": [
+      209
+    ],
+    "issued": 2897,
+    "escort_loaded": 361,
+    "delivered": 1882,
+    "actual_cargo": {
+      "cargo_dispatched": 2897,
+      "cargo_received": 190,
+      "cargo_rations": 190,
+      "cargo_route_loss": 1015,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 1882,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7500000,
+      "escort_base_grain": 246,
+      "escort_extra_grain": 82
+    },
+    "escort_remaining": 33
+  },
+  {
+    "event": "shipment",
+    "turn": 172,
+    "kind": "transport_departed",
+    "id": 446,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 373,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "run",
+      "_expanded_ai",
+      "_ai",
+      "_observe_turn"
+    ],
+    "planned_departure": 172,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 159,
+    "escort_loaded": 40,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 159,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 159,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 40
+  },
+  {
+    "event": "neighbour",
+    "turn": 172,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32896,
+    "gold": 1564,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 2054,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 172,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 5000,
+    "gold": 115,
+    "troops": 2540,
+    "committed": 0,
+    "floor": 1233,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": true,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2540,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 172,
+    "kind": "transport_departed",
+    "id": 450,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 376,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 172,
+    "officers": [
+      292
+    ],
+    "issued": 3551,
+    "escort_loaded": 373,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 3551,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 3551,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 373
+  },
+  {
+    "event": "shipment",
+    "turn": 173,
+    "kind": "transport_arrived",
+    "id": 446,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 373,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 172,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 159,
+    "escort_loaded": 40,
+    "delivered": 154,
+    "actual_cargo": {
+      "cargo_dispatched": 159,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 5,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 154,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 5000000,
+      "escort_base_grain": 14,
+      "escort_extra_grain": 4
+    },
+    "escort_remaining": 22
+  },
+  {
+    "event": "shipment",
+    "turn": 173,
+    "kind": "transport_returned",
+    "id": 446,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "hepu",
+    "target": "yulin",
+    "strategic": 373,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 172,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 159,
+    "escort_loaded": 40,
+    "delivered": 154,
+    "actual_cargo": {
+      "cargo_dispatched": 159,
+      "cargo_received": 22,
+      "cargo_rations": 22,
+      "cargo_route_loss": 5,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 154,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 5000000,
+      "escort_base_grain": 14,
+      "escort_extra_grain": 4
+    },
+    "escort_remaining": 22
+  },
+  {
+    "event": "neighbour",
+    "turn": 173,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32082,
+    "gold": 1556,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1982,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 173,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3987,
+    "gold": 100,
+    "troops": 2770,
+    "committed": 0,
+    "floor": 1272,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2770,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 174,
+    "kind": "transport_returned",
+    "id": 446,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "hepu",
+    "target": "yulin",
+    "strategic": 373,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 172,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 159,
+    "escort_loaded": 40,
+    "delivered": 154,
+    "actual_cargo": {
+      "cargo_dispatched": 159,
+      "cargo_received": 22,
+      "cargo_rations": 22,
+      "cargo_route_loss": 5,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 154,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 5000000,
+      "escort_base_grain": 28,
+      "escort_extra_grain": 7
+    },
+    "escort_remaining": 5
+  },
+  {
+    "event": "neighbour",
+    "turn": 174,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 31428,
+    "gold": 1556,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1982,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 174,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3588,
+    "gold": 100,
+    "troops": 2770,
+    "committed": 0,
+    "floor": 1272,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": true,
+        "cooldown": 177,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2770,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 175,
+    "kind": "transport_arrived",
+    "id": 434,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 363,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 169,
+    "officers": [
+      377
+    ],
+    "issued": 684,
+    "escort_loaded": 379,
+    "delivered": 53,
+    "actual_cargo": {
+      "cargo_dispatched": 684,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 147,
+      "cargo_weather_loss": 484,
+      "cargo_delivered": 53,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 4424610,
+      "escort_base_grain": 114,
+      "escort_extra_grain": 25
+    },
+    "escort_remaining": 240
+  },
+  {
+    "event": "shipment",
+    "turn": 175,
+    "kind": "transport_returned",
+    "id": 434,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "poyang",
+    "target": "yulin",
+    "strategic": 363,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 169,
+    "officers": [
+      377
+    ],
+    "issued": 684,
+    "escort_loaded": 379,
+    "delivered": 53,
+    "actual_cargo": {
+      "cargo_dispatched": 684,
+      "cargo_received": 240,
+      "cargo_rations": 240,
+      "cargo_route_loss": 147,
+      "cargo_weather_loss": 484,
+      "cargo_delivered": 53,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 4424610,
+      "escort_base_grain": 114,
+      "escort_extra_grain": 25
+    },
+    "escort_remaining": 240
+  },
+  {
+    "event": "neighbour",
+    "turn": 175,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32902,
+    "gold": 1586,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 2060,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 175,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 5360,
+    "gold": 115,
+    "troops": 2770,
+    "committed": 0,
+    "floor": 1275,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": false,
+        "cooldown": 177,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 2770,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 175,
+    "kind": "transport_departed",
+    "id": 466,
+    "owner": "wu",
+    "source": "donghai",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": null,
+    "regional": true,
+    "chain": [
+      "dispatch",
+      "start",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 175,
+    "officers": [
+      456
+    ],
+    "issued": 5428,
+    "escort_loaded": 443,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 5428,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 5428,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 443
+  },
+  {
+    "event": "shipment",
+    "turn": 175,
+    "kind": "transport_departed",
+    "id": 467,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 391,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 175,
+    "officers": [
+      "clerk-000273"
+    ],
+    "issued": 320,
+    "escort_loaded": 40,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 320,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 320,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 40
+  },
+  {
+    "event": "shipment",
+    "turn": 176,
+    "kind": "transport_arrived",
+    "id": 433,
+    "owner": "wu",
+    "source": "jiujiang",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 362,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 169,
+    "officers": [
+      43
+    ],
+    "issued": 2981,
+    "escort_loaded": 394,
+    "delivered": 322,
+    "actual_cargo": {
+      "cargo_dispatched": 2981,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 674,
+      "cargo_weather_loss": 1985,
+      "cargo_delivered": 322,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7590440,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 27
+    },
+    "escort_remaining": 239
+  },
+  {
+    "event": "shipment",
+    "turn": 176,
+    "kind": "transport_returned",
+    "id": 433,
+    "owner": "wu",
+    "source": "jiujiang",
+    "here": "jiujiang",
+    "target": "yulin",
+    "strategic": 362,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 169,
+    "officers": [
+      43
+    ],
+    "issued": 2981,
+    "escort_loaded": 394,
+    "delivered": 322,
+    "actual_cargo": {
+      "cargo_dispatched": 2981,
+      "cargo_received": 239,
+      "cargo_rations": 239,
+      "cargo_route_loss": 674,
+      "cargo_weather_loss": 1985,
+      "cargo_delivered": 322,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7590440,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 27
+    },
+    "escort_remaining": 239
+  },
+  {
+    "event": "shipment",
+    "turn": 176,
+    "kind": "transport_arrived",
+    "id": 467,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 391,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 175,
+    "officers": [
+      "clerk-000273"
+    ],
+    "issued": 320,
+    "escort_loaded": 40,
+    "delivered": 309,
+    "actual_cargo": {
+      "cargo_dispatched": 320,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 11,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 309,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 500000,
+      "escort_base_grain": 14,
+      "escort_extra_grain": 4
+    },
+    "escort_remaining": 22
+  },
+  {
+    "event": "shipment",
+    "turn": 176,
+    "kind": "transport_returned",
+    "id": 467,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "hepu",
+    "target": "yulin",
+    "strategic": 391,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 175,
+    "officers": [
+      "clerk-000273"
+    ],
+    "issued": 320,
+    "escort_loaded": 40,
+    "delivered": 309,
+    "actual_cargo": {
+      "cargo_dispatched": 320,
+      "cargo_received": 22,
+      "cargo_rations": 22,
+      "cargo_route_loss": 11,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 309,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 500000,
+      "escort_base_grain": 14,
+      "escort_extra_grain": 4
+    },
+    "escort_remaining": 22
+  },
+  {
+    "event": "neighbour",
+    "turn": 176,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32088,
+    "gold": 1578,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1984,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 176,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3964,
+    "gold": 100,
+    "troops": 3003,
+    "committed": 0,
+    "floor": 1314,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": false,
+        "cooldown": 177,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": false,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 3003,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 177,
+    "kind": "transport_returned",
+    "id": 467,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "hepu",
+    "target": "yulin",
+    "strategic": 391,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 175,
+    "officers": [
+      "clerk-000273"
+    ],
+    "issued": 320,
+    "escort_loaded": 40,
+    "delivered": 309,
+    "actual_cargo": {
+      "cargo_dispatched": 320,
+      "cargo_received": 22,
+      "cargo_rations": 22,
+      "cargo_route_loss": 11,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 309,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 500000,
+      "escort_base_grain": 28,
+      "escort_extra_grain": 7
+    },
+    "escort_remaining": 5
+  },
+  {
+    "event": "neighbour",
+    "turn": 177,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 31433,
+    "gold": 1578,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1984,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 177,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3551,
+    "gold": 100,
+    "troops": 3003,
+    "committed": 0,
+    "floor": 1314,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000250",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": false,
+        "acted": true,
+        "cooldown": 180,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 3003,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 177,
+    "kind": "transport_departed",
+    "id": 475,
+    "owner": "wu",
+    "source": "donghai",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 399,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 177,
+    "officers": [
+      857
+    ],
+    "issued": 43,
+    "escort_loaded": 444,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 43,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 43,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 444
+  },
+  {
+    "event": "shipment",
+    "turn": 178,
+    "kind": "transport_returned",
+    "id": 408,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "poyang",
+    "target": "yulin",
+    "strategic": 340,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 163,
+    "officers": [
+      153
+    ],
+    "issued": 857,
+    "escort_loaded": 374,
+    "delivered": 395,
+    "actual_cargo": {
+      "cargo_dispatched": 857,
+      "cargo_received": 215,
+      "cargo_rations": 275,
+      "cargo_route_loss": 402,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 395,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 450000,
+      "escort_base_grain": 296,
+      "escort_extra_grain": 118
+    },
+    "escort_remaining": 20
+  },
+  {
+    "event": "shipment",
+    "turn": 178,
+    "kind": "transport_arrived",
+    "id": 441,
+    "owner": "wu",
+    "source": "jiyin",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 369,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 170,
+    "officers": [
+      9
+    ],
+    "issued": 2644,
+    "escort_loaded": 484,
+    "delivered": 190,
+    "actual_cargo": {
+      "cargo_dispatched": 2644,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 744,
+      "cargo_weather_loss": 1710,
+      "cargo_delivered": 190,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7797890,
+      "escort_base_grain": 156,
+      "escort_extra_grain": 34
+    },
+    "escort_remaining": 294
+  },
+  {
+    "event": "shipment",
+    "turn": 178,
+    "kind": "transport_returned",
+    "id": 441,
+    "owner": "wu",
+    "source": "jiyin",
+    "here": "jiyin",
+    "target": "yulin",
+    "strategic": 369,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 170,
+    "officers": [
+      9
+    ],
+    "issued": 2644,
+    "escort_loaded": 484,
+    "delivered": 190,
+    "actual_cargo": {
+      "cargo_dispatched": 2644,
+      "cargo_received": 294,
+      "cargo_rations": 294,
+      "cargo_route_loss": 744,
+      "cargo_weather_loss": 1710,
+      "cargo_delivered": 190,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 7797890,
+      "escort_base_grain": 156,
+      "escort_extra_grain": 34
+    },
+    "escort_remaining": 294
+  },
+  {
+    "event": "shipment",
+    "turn": 178,
+    "kind": "transport_departed",
+    "id": 476,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 400,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "run",
+      "_expanded_ai",
+      "_ai",
+      "_observe_turn"
+    ],
+    "planned_departure": 178,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 157,
+    "escort_loaded": 40,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 157,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 157,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 40
+  },
+  {
+    "event": "neighbour",
+    "turn": 178,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 32798,
+    "gold": 1606,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 2066,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 178,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 5000,
+    "gold": 113,
+    "troops": 3003,
+    "committed": 0,
+    "floor": 1316,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": true,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": false,
+        "acted": false,
+        "cooldown": 180,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 3003,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 178,
+    "kind": "transport_departed",
+    "id": 479,
+    "owner": "wu",
+    "source": "poyang",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 403,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 178,
+    "officers": [
+      106
+    ],
+    "issued": 1276,
+    "escort_loaded": 374,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 1276,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 1276,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 374
+  },
+  {
+    "event": "shipment",
+    "turn": 178,
+    "kind": "transport_departed",
+    "id": 480,
+    "owner": "wu",
+    "source": "wuling",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 404,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 178,
+    "officers": [
+      699
+    ],
+    "issued": 758,
+    "escort_loaded": 330,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 758,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 758,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 330
+  },
+  {
+    "event": "shipment",
+    "turn": 178,
+    "kind": "transport_departed",
+    "id": 481,
+    "owner": "wu",
+    "source": "runan",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 405,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 178,
+    "officers": [
+      317
+    ],
+    "issued": 92,
+    "escort_loaded": 421,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 92,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 92,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 421
+  },
+  {
+    "event": "shipment",
+    "turn": 179,
+    "kind": "transport_arrived",
+    "id": 450,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 376,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 172,
+    "officers": [
+      292
+    ],
+    "issued": 3551,
+    "escort_loaded": 373,
+    "delivered": 2307,
+    "actual_cargo": {
+      "cargo_dispatched": 3551,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 1244,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 2307,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 9950000,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 43
+    },
+    "escort_remaining": 202
+  },
+  {
+    "event": "shipment",
+    "turn": 179,
+    "kind": "transport_returned",
+    "id": 450,
+    "owner": "wu",
+    "source": "nanjun",
+    "here": "nanjun",
+    "target": "yulin",
+    "strategic": 376,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 172,
+    "officers": [
+      292
+    ],
+    "issued": 3551,
+    "escort_loaded": 373,
+    "delivered": 2307,
+    "actual_cargo": {
+      "cargo_dispatched": 3551,
+      "cargo_received": 202,
+      "cargo_rations": 202,
+      "cargo_route_loss": 1244,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 2307,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 9950000,
+      "escort_base_grain": 128,
+      "escort_extra_grain": 43
+    },
+    "escort_remaining": 202
+  },
+  {
+    "event": "shipment",
+    "turn": 179,
+    "kind": "transport_arrived",
+    "id": 476,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 400,
+    "regional": false,
+    "chain": [
+      "_unload",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 178,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 157,
+    "escort_loaded": 40,
+    "delivered": 152,
+    "actual_cargo": {
+      "cargo_dispatched": 157,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 5,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 152,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 4300000,
+      "escort_base_grain": 14,
+      "escort_extra_grain": 4
+    },
+    "escort_remaining": 22
+  },
+  {
+    "event": "shipment",
+    "turn": 179,
+    "kind": "transport_returned",
+    "id": 476,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "hepu",
+    "target": "yulin",
+    "strategic": 400,
+    "regional": false,
+    "chain": [
+      "direct_home",
+      "_return",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 178,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 157,
+    "escort_loaded": 40,
+    "delivered": 152,
+    "actual_cargo": {
+      "cargo_dispatched": 157,
+      "cargo_received": 22,
+      "cargo_rations": 22,
+      "cargo_route_loss": 5,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 152,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 4300000,
+      "escort_base_grain": 14,
+      "escort_extra_grain": 4
+    },
+    "escort_remaining": 22
+  },
+  {
+    "event": "neighbour",
+    "turn": 179,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 31983,
+    "gold": 1598,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1986,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 179,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 4015,
+    "gold": 100,
+    "troops": 3215,
+    "committed": 0,
+    "floor": 1352,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": false,
+        "acted": false,
+        "cooldown": 180,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 3215,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "shipment",
+    "turn": 179,
+    "kind": "transport_departed",
+    "id": 485,
+    "owner": "wu",
+    "source": "changsha",
+    "here": "yulin",
+    "target": "yulin",
+    "strategic": 409,
+    "regional": false,
+    "chain": [
+      "dispatch",
+      "launch",
+      "commit",
+      "_commit",
+      "_try_recovery",
+      "_run_recovery",
+      "run",
+      "phase",
+      "finish_faction_turn",
+      "run",
+      "_expanded_ai",
+      "_ai"
+    ],
+    "planned_departure": 179,
+    "officers": [
+      362
+    ],
+    "issued": 3443,
+    "escort_loaded": 295,
+    "delivered": 0,
+    "actual_cargo": {
+      "cargo_dispatched": 3443,
+      "cargo_received": 0,
+      "cargo_rations": 0,
+      "cargo_route_loss": 0,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 0,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 3443,
+      "cargo_loss_remainder": 0,
+      "escort_base_grain": 0,
+      "escort_extra_grain": 0
+    },
+    "escort_remaining": 295
+  },
+  {
+    "event": "shipment",
+    "turn": 180,
+    "kind": "transport_returned",
+    "id": 476,
+    "owner": "wu",
+    "source": "hepu",
+    "here": "hepu",
+    "target": "yulin",
+    "strategic": 400,
+    "regional": false,
+    "chain": [
+      "_dock",
+      "process_arrivals",
+      "_arrivals",
+      "_observe_turn",
+      "command",
+      "audit",
+      "<module>"
+    ],
+    "planned_departure": 178,
+    "officers": [
+      "clerk-000250"
+    ],
+    "issued": 157,
+    "escort_loaded": 40,
+    "delivered": 152,
+    "actual_cargo": {
+      "cargo_dispatched": 157,
+      "cargo_received": 22,
+      "cargo_rations": 22,
+      "cargo_route_loss": 5,
+      "cargo_weather_loss": 0,
+      "cargo_delivered": 152,
+      "cargo_returned": 0,
+      "cargo_abandoned": 0,
+      "cargo_remaining": 0,
+      "cargo_loss_remainder": 4300000,
+      "escort_base_grain": 28,
+      "escort_extra_grain": 7
+    },
+    "escort_remaining": 5
+  },
+  {
+    "event": "neighbour",
+    "turn": 180,
+    "phase": "urgent",
+    "city": "cangwu",
+    "grain": 31328,
+    "gold": 1598,
+    "troops": 5186,
+    "committed": 0,
+    "floor": 1986,
+    "policy": {
+      "enabled": true,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000234",
+      "clerk-000321"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000234",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000321",
+        "troops": 5186,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  },
+  {
+    "event": "neighbour",
+    "turn": 180,
+    "phase": "urgent",
+    "city": "hepu",
+    "grain": 3589,
+    "gold": 100,
+    "troops": 3215,
+    "committed": 0,
+    "floor": 1352,
+    "policy": {
+      "enabled": false,
+      "target_city": null,
+      "reserve_gold": 200,
+      "reserve_grain": 5000,
+      "reserve_reserves": 500,
+      "reserve_officers": 2,
+      "target_gold": 600,
+      "target_grain": 18000,
+      "target_reserves": 2000,
+      "target_officers": 10,
+      "allow_sea": false,
+      "allow_special": false,
+      "max_gold": 2000,
+      "max_grain": 50000,
+      "max_reserves": 1000,
+      "max_officers": 3
+    },
+    "slot_block": null,
+    "eligible": [
+      "clerk-000273",
+      "clerk-000387",
+      "clerk-000388",
+      "clerk-000346",
+      "clerk-000508"
+    ],
+    "roster": [
+      {
+        "officer": "clerk-000250",
+        "troops": 0,
+        "eligible": false,
+        "acted": true,
+        "cooldown": 183,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000273",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000387",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000388",
+        "troops": 3215,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000346",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      },
+      {
+        "officer": "clerk-000508",
+        "troops": 0,
+        "eligible": true,
+        "acted": false,
+        "cooldown": null,
+        "duty": false
+      }
+    ]
+  }
+]

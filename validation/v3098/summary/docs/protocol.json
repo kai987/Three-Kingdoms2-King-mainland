@@ -1,0 +1,29 @@
+{
+  "version": "3.0.9.8",
+  "base": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+  "parent": "97d863e79e42892e29b092ae36b0b21471a56214",
+  "scenario": "227-02",
+  "seed": 937103,
+  "city": "yulin",
+  "holdouts": [
+    [
+      "227-02",
+      938101
+    ],
+    [
+      "208-10",
+      938102
+    ],
+    [
+      "200-01",
+      938103
+    ]
+  ],
+  "turns": 180,
+  "design": "Authenticate both historical arms, including the eight previous diagnostic launches. Rebuild the decision-point before the garrison growth and preserve military plans. Price a single local purchase or a single adjacent physical shipment at the first legally payable forward city-meal risk following concentration, using current protected commitments, payroll, actual personnel, market and arrival-before-meal timing. Compare actual paid city and donor meals, army receipts, cost, days and closed versus outstanding escorts. Separate forecast horizon, risky arrivals and hindsight. Require replicated net benefit, no new donor shortages or delayed/displaced reinforcements for opt-in.",
+  "fixed_start": 151,
+  "lookahead": 9,
+  "concentration_increase": 5000,
+  "watch_turns": 27,
+  "policy": "After realised garrison growth of >=5000 in one settlement interval, review that same-owner city for 27 turns. Check immediately after personnel recruitment resolves and at the urgent scheduler close. First forecasted unpaid resident/garrison meal in nine turns; salaries paid after meals, only reliable physical receipts. One real added local OR neighbouring action per campaign. Fixed diagnostic additionally audits every scheduler boundary, including before the troops are acquired, and repeats after any second arrival if the earlier action disrupts the military task. Fresh seeds use official AI with a single additional action, keep no-trigger seeds. No parameter tuning on holdouts."
+}
