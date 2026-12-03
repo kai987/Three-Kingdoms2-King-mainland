@@ -10,7 +10,7 @@ from remake.officers import ref_sort_key
 from remake.transport_allocation import Candidate
 
 
-def funds(game, state, plan, city, amount):
+def funds(game, state, plan, city, amount, *, deadline=None, cash_only=False):
     key = city.id
     b = plan.budgets[key]
     close = state.day == 21
@@ -39,6 +39,9 @@ def funds(game, state, plan, city, amount):
             city.gold - hold + income["gold"] + earned - maintenance - b["wage_gold"],
         ),
     )
+    if cash_only:
+        # Fixed sensitivity only: existing cash can buy food, but later payroll is at risk.
+        free = max(0, city.gold - hold)
     batch = facilities._rule(game, "trade_batch_grain")
     full = facilities.emergency_quote(game, state, city, max(1, amount))
     offer = facilities.emergency_quote(
@@ -53,7 +56,7 @@ def funds(game, state, plan, city, amount):
     books = command_books.remaining(state, city.owner) - scheduler._reserved_books(
         state, city.owner
     )
-    ok = close and books > 0 and people and offer["grain"] > 0
+    ok = (close or cash_only) and books > 0 and people and offer["grain"] > 0
     proof = dict(
         cash=city.gold,
         regular_gold=income["gold"],
@@ -78,11 +81,11 @@ def funds(game, state, plan, city, amount):
         "city",
         key,
         1,
-        now + 10,
+        deadline or now + 10,
         amount,
         amount,
         created=state.turn,
-        installments=((now + 10, amount),),
+        installments=((deadline or now + 10, amount),),
         channels=("local",),
     )
     buyer = min(

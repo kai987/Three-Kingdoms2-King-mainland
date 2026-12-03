@@ -118,7 +118,9 @@ class Monitor:
                 if info["gaps"]
                 else info["next_meal_including_due_wages"]
             )
-            proof, cash = funds(self.game, s, plan, s.cities[key], first)
+            proof, cash = funds(
+                self.game, s, plan, s.cities[key], first, deadline=info["deadline"]
+            )
             info["cashflow"] = proof
             info["immediate_core_gap"] = next_gap(s, plan, key)
             if self.acted or self.mode == "normal":
@@ -130,6 +132,16 @@ class Monitor:
             candidate = next((c for c in options if c.channel == self.mode), None)
             if self.mode == "cashflow":
                 candidate = cash
+            elif self.mode == "cash_only":
+                _, candidate = funds(
+                    self.game,
+                    s,
+                    plan,
+                    s.cities[key],
+                    first,
+                    deadline=info["deadline"],
+                    cash_only=True,
+                )
             elif self.mode == "last_meal":
                 if (
                     (phase, side) != ("urgent", "after")
@@ -395,6 +407,7 @@ if __name__ == "__main__":
             "neighbour",
             "cashflow",
             "last_meal",
+            "cash_only",
         ],
     )
     p.add_argument("--at", nargs=3)
