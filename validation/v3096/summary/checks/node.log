@@ -1,0 +1,16 @@
+command books UI: authoritative shared pools/costs, same-city eligibility, allocation spending, faction isolation, exhaustion/free management, bilingual output, invalid/stale data and zero RNG/state writes passed
+✔ tests/test_remake_command_books.cjs (52.345041ms)
+facilities UI: four accessible service tabs, isolated civic controls, fixed confirmation footer, source-derived costs and effects, command parity, numeric bounds, localized drafts, asset fallbacks, escaping and stale/async context guards passed
+✔ tests/test_remake_facilities.cjs (93.571459ms)
+march supply: 270 real Python/JS budgets, positions, forecasts against engine refills, allied transit, reserve consumption, and read-only bilingual shortage notices passed
+✔ tests/test_remake_march_supply.cjs (546.225125ms)
+save transfer: current number spelling, exact JSON payload, UTF-8 bounds and invalid-document rejection passed
+✔ tests/test_remake_save_transfer.cjs (48.395042ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 561.292959

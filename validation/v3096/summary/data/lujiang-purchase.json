@@ -1,0 +1,51 @@
+{
+  "city": "lujiang",
+  "turn": 103,
+  "old_stock": 427,
+  "purchase": 5322,
+  "closing_stock": 0,
+  "uses": [
+    {
+      "turn": 103,
+      "service": "remake.city_economy.settle_turn_grain",
+      "details": {},
+      "before": 5749,
+      "after": 4538,
+      "spent": 1211,
+      "purchased_component_min": 784,
+      "purchased_component_max": 1211,
+      "purchased_left_min": 4111,
+      "purchased_left_max": 4538
+    },
+    {
+      "turn": 104,
+      "service": "remake.travel._queue_march",
+      "details": {
+        "kind": "transfer",
+        "officers": [
+          448
+        ],
+        "target": "yuzhang"
+      },
+      "before": 4538,
+      "after": 498,
+      "spent": 4040,
+      "purchased_component_min": 3613,
+      "purchased_component_max": 4040,
+      "purchased_left_min": 71,
+      "purchased_left_max": 498
+    },
+    {
+      "turn": 104,
+      "service": "remake.city_economy.settle_turn_grain",
+      "details": {},
+      "before": 498,
+      "after": 0,
+      "spent": 498,
+      "purchased_component_min": 71,
+      "purchased_component_max": 498,
+      "purchased_left_min": 0,
+      "purchased_left_max": 0
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "mode": "local",
+  "worlds": [
+    {
+      "turn": 102,
+      "world": "93d5c35ddfc724f8a790b9286800ee6abdee773c9f7ff48fdc974f4834e7cd3c",
+      "rng": {
+        "state": 3967508873,
+        "draws": 8456
+      }
+    },
+    {
+      "turn": 103,
+      "world": "843066da4528629c334194ef098866725d2969af328969aff293a7a2c531b1c8",
+      "rng": {
+        "state": 3277453309,
+        "draws": 8522
+      }
+    },
+    {
+      "turn": 104,
+      "world": "efb902c8c93e89a3e5860a8d16ae3197f59cd2bcf2d3b4db4a965710a4b8d0e6",
+      "rng": {
+        "state": 2488042508,
+        "draws": 8611
+      }
+    },
+    {
+      "turn": 105,
+      "world": "6123381e9e6e050fcc5fa9b58a845e6c93a8f1acb1388f73caa9bea57b3b5050",
+      "rng": {
+        "state": 2959679901,
+        "draws": 8697
+      }
+    },
+    {
+      "turn": 106,
+      "world": "ab2e898327b183b0cf542e739fc0d097768c768f6076e1c6e0ca9aa83e50d827",
+      "rng": {
+        "state": 547140550,
+        "draws": 8842
+      }
+    },
+    {
+      "turn": 107,
+      "world": "90a142955aad784e372470936c0301fcb0303fdc802c62ca51697cc6e8359288",
+      "rng": {
+        "state": 1720435421,
+        "draws": 8891
+      }
+    },
+    {
+      "turn": 108,
+      "world": "35b1a407e2f0926ac6144591f3fff27b20c03475791617b5856a5f43dc2bacb3",
+      "rng": {
+        "state": 1403371590,
+        "draws": 8957
+      }
+    },
+    {
+      "turn": 109,
+      "world": "79715a90192cc89ef32b245c2f4736318dcafa7e5c40fb7d341f12629bb6505b",
+      "rng": {
+        "state": 3511510807,
+        "draws": 9017
+      }
+    },
+    {
+      "turn": 110,
+      "world": "1bdbe161b2f8eddacae09723a9e023cac63a874ea4d96fd09a599dedc009f29e",
+      "rng": {
+        "state": 1049597832,
+        "draws": 9065
+      }
+    },
+    {
+      "turn": 111,
+      "world": "5b3a052fd7349afd00b64f19413061908f2b80677b7b3bdfb7a951ea28f65a9f",
+      "rng": {
+        "state": 2492024021,
+        "draws": 9149
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "turn": 103,
+      "phase": "urgent",
+      "side": "before",
+      "source": "lujiang",
+      "target": "lujiang",
+      "owner": "wu",
+      "channel": "local",
+      "load": 914,
+      "quoted_net": 914,
+      "quoted_rations": 0,
+      "quoted_eta": 1020,
+      "deadline": 1060,
+      "escorts": [
+        673
+      ],
+      "success": true,
+      "reason": null,
+      "books": 1,
+      "source_grain_delta": 914,
+      "gold_spent": 8,
+      "world": "0972f64e836a7ebd4fdd1912b52fd0c0c65e4a32c5a9b360f83f9fb89dba01bf"
+    }
+  ],
+  "case": {
+    "name": "lujiang-104",
+    "scenario": "200-01",
+    "seed": 935104,
+    "city": "lujiang",
+    "start": 101,
+    "miss": 104,
+    "end": 110
+  },
+  "trigger": null
+}

@@ -1,0 +1,124 @@
+{
+  "mode": "cashflow",
+  "worlds": [
+    {
+      "turn": 121,
+      "world": "63097452ab2b5ed304ac2a8b4cf8f3a75a17ea056166e0517b8cbf437b6136f3",
+      "rng": {
+        "state": 518615843,
+        "draws": 7870
+      }
+    },
+    {
+      "turn": 122,
+      "world": "017399352b13add5c831befc08ae4ddebbe1897a89162a2e8a743b256e8d4c32",
+      "rng": {
+        "state": 2515712245,
+        "draws": 7879
+      }
+    },
+    {
+      "turn": 123,
+      "world": "b57495ef2d7340d5287db510e0fb0a859c2cb3c4ccedbe2457a501416b70cf31",
+      "rng": {
+        "state": 3374202515,
+        "draws": 7952
+      }
+    },
+    {
+      "turn": 124,
+      "world": "7822f39a46b4a08d2788f8ff431ce69f8bde31606c8868bdbf6e5e9092c84869",
+      "rng": {
+        "state": 2125534603,
+        "draws": 8227
+      }
+    },
+    {
+      "turn": 125,
+      "world": "87e1bb140230754b075485c0da77e973666cb2234ef47ae6929dd110172d2f42",
+      "rng": {
+        "state": 877497574,
+        "draws": 8261
+      }
+    },
+    {
+      "turn": 126,
+      "world": "722889b49fde062918ab892f489def42830e8554d692d2441536b7a53da37533",
+      "rng": {
+        "state": 3205678825,
+        "draws": 8329
+      }
+    },
+    {
+      "turn": 127,
+      "world": "1e59449f11006acf2e86583b78013c40346931027c56f860149184451255552c",
+      "rng": {
+        "state": 1599873269,
+        "draws": 8540
+      }
+    },
+    {
+      "turn": 128,
+      "world": "c51df393810cfd101af16ed2f955fefb30057a690d826047c0f31fec02314e7e",
+      "rng": {
+        "state": 4113401135,
+        "draws": 8571
+      }
+    },
+    {
+      "turn": 129,
+      "world": "abe4e38733483952891098bbf3e1dafe81b8df3283c760ecc2235b85ad28895f",
+      "rng": {
+        "state": 663077721,
+        "draws": 8647
+      }
+    },
+    {
+      "turn": 130,
+      "world": "5b18889da2d13ec1093b012b6d3597059bb16df8da6066900641ca27df667f7a",
+      "rng": {
+        "state": 1440411494,
+        "draws": 8968
+      }
+    }
+  ],
+  "interventions": [
+    {
+      "turn": 120,
+      "phase": "followup",
+      "side": "before",
+      "source": "zangke",
+      "target": "zangke",
+      "owner": "shu",
+      "channel": "local",
+      "load": 598,
+      "quoted_net": 598,
+      "quoted_rations": 0,
+      "quoted_eta": 1190,
+      "deadline": 1230,
+      "escorts": [
+        "clerk-000491"
+      ],
+      "success": true,
+      "reason": null,
+      "books": 1,
+      "source_grain_delta": 598,
+      "gold_spent": 7,
+      "world": "9cd4cae46f0eeea51b5884f691d70fa86df5381f0c225d104906e096aaf15c61"
+    }
+  ],
+  "case": {
+    "name": "zangke-123",
+    "scenario": "227-02",
+    "seed": 934102,
+    "city": "zangke",
+    "start": 120,
+    "miss": 123,
+    "end": 129
+  },
+  "trigger": [
+    120,
+    "followup",
+    "before"
+  ]
+}

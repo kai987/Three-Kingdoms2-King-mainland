@@ -1,0 +1,96 @@
+{
+  "mode": "local",
+  "worlds": [
+    {
+      "turn": 121,
+      "world": "71f10c045255b080230208d61d2920ffe5ecdd20b459f6fe16838de340c3d3ad",
+      "rng": {
+        "state": 518615843,
+        "draws": 7870
+      }
+    },
+    {
+      "turn": 122,
+      "world": "8428322e111e3874f74210bbbe6ff6cfa0c517f09953ab16cd0dfa3a568cadf7",
+      "rng": {
+        "state": 2515712245,
+        "draws": 7879
+      }
+    },
+    {
+      "turn": 123,
+      "world": "4253cab4277e84f0d721066b79ab999f116201d2c2923a758f3c9f845a38ebaa",
+      "rng": {
+        "state": 3374202515,
+        "draws": 7952
+      }
+    },
+    {
+      "turn": 124,
+      "world": "83f8b03a8b9a8db22d78b20112d949f2fe0136311a44a7644f528486afc75a03",
+      "rng": {
+        "state": 2167710382,
+        "draws": 8238
+      }
+    },
+    {
+      "turn": 125,
+      "world": "841b139c7b77c8bcd6aac971e8b9448601834abae04d1420e74df991d5e0e4d0",
+      "rng": {
+        "state": 2701928835,
+        "draws": 8269
+      }
+    },
+    {
+      "turn": 126,
+      "world": "88c8240fc8747ad6cabc19a68be85da96fea4caeeb361d77e75755ee3c774e62",
+      "rng": {
+        "state": 1845351860,
+        "draws": 8343
+      }
+    },
+    {
+      "turn": 127,
+      "world": "41a3954a82adcf0f17c5e0ea05a6f05fe25b0460ad4533416ed3ec9d286be089",
+      "rng": {
+        "state": 3436063295,
+        "draws": 8604
+      }
+    },
+    {
+      "turn": 128,
+      "world": "452625165f7de3f4048d59b5adab814b6200b4477f6d128e46c63f84db4e08fb",
+      "rng": {
+        "state": 3640918036,
+        "draws": 8665
+      }
+    },
+    {
+      "turn": 129,
+      "world": "faab11be84ba4f0bd3a5fd90621003819d4e1d4cb517bbe0f8445a7f5ba6546e",
+      "rng": {
+        "state": 518894511,
+        "draws": 8742
+      }
+    },
+    {
+      "turn": 130,
+      "world": "45f4ffb9e85624009f29ec76d867666fd7200858fa2010142e8d2a8bdd99f898",
+      "rng": {
+        "state": 308598724,
+        "draws": 9050
+      }
+    }
+  ],
+  "interventions": [],
+  "case": {
+    "name": "zangke-123",
+    "scenario": "227-02",
+    "seed": 934102,
+    "city": "zangke",
+    "start": 120,
+    "miss": 123,
+    "end": 129
+  },
+  "trigger": null
+}

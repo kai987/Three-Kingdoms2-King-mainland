@@ -1,0 +1,25 @@
+[
+  {
+    "case": "lujiang-104",
+    "complete_worlds": 10,
+    "matched_original_city_invoices": 1340
+  },
+  {
+    "case": "zangke-123",
+    "complete_worlds": 10,
+    "matched_original_city_invoices": 1460
+  },
+  {
+    "case": "zangke-85",
+    "complete_worlds": 10,
+    "matched_original_city_invoices": 1450
+  },
+  {
+    "case": "200-01-936102",
+    "unobserved_control_states": 180
+  },
+  {
+    "case": "227-02-936101",
+    "unobserved_control_states": 180
+  }
+]

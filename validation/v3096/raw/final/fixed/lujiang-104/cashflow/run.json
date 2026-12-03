@@ -1,0 +1,96 @@
+{
+  "mode": "cashflow",
+  "worlds": [
+    {
+      "turn": 102,
+      "world": "93d5c35ddfc724f8a790b9286800ee6abdee773c9f7ff48fdc974f4834e7cd3c",
+      "rng": {
+        "state": 3967508873,
+        "draws": 8456
+      }
+    },
+    {
+      "turn": 103,
+      "world": "843066da4528629c334194ef098866725d2969af328969aff293a7a2c531b1c8",
+      "rng": {
+        "state": 3277453309,
+        "draws": 8522
+      }
+    },
+    {
+      "turn": 104,
+      "world": "0f9d4a281cf53360f234bcbf5e932d7111469632ef134c231ed6e1109352066d",
+      "rng": {
+        "state": 2107867752,
+        "draws": 8603
+      }
+    },
+    {
+      "turn": 105,
+      "world": "ef579dfe48097fe7df54f5e5b8286a3de4e2429bcf1d2c2ad80d0ad483a85232",
+      "rng": {
+        "state": 2696711922,
+        "draws": 8686
+      }
+    },
+    {
+      "turn": 106,
+      "world": "5869db08b526c309344de40a1a83950ab9606801b3f4ff397cf5d7f8c882e508",
+      "rng": {
+        "state": 85540325,
+        "draws": 8793
+      }
+    },
+    {
+      "turn": 107,
+      "world": "a937dea31caa6883a256c6c37c2f07f12cef9c21651db9e625adb9d7185b8e4f",
+      "rng": {
+        "state": 1466642141,
+        "draws": 8840
+      }
+    },
+    {
+      "turn": 108,
+      "world": "6a10c9914cefb4ffe118a888e138a0da5ce80e3c972ce79ffefb3a47ce526b8a",
+      "rng": {
+        "state": 731802632,
+        "draws": 8916
+      }
+    },
+    {
+      "turn": 109,
+      "world": "22ca87e2ca303f9d1ffdde846e6648b32a06ad5c2bbcaced809d34c5a982602f",
+      "rng": {
+        "state": 2156231888,
+        "draws": 8988
+      }
+    },
+    {
+      "turn": 110,
+      "world": "7178d075a7cce2d25613e57b6c8e3b0282aa8beb3ff52170228efc4e83877413",
+      "rng": {
+        "state": 3232911489,
+        "draws": 9103
+      }
+    },
+    {
+      "turn": 111,
+      "world": "c157625bed44d62dbfc1f31a6c9795c6699180d024afbc6dacf5d3bfd1464bfd",
+      "rng": {
+        "state": 1791636104,
+        "draws": 9169
+      }
+    }
+  ],
+  "interventions": [],
+  "case": {
+    "name": "lujiang-104",
+    "scenario": "200-01",
+    "seed": 935104,
+    "city": "lujiang",
+    "start": 101,
+    "miss": 104,
+    "end": 110
+  },
+  "trigger": null
+}
