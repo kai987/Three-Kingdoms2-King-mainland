@@ -1,0 +1,36 @@
+{
+  "version": "3.0.9.9",
+  "base": "519129e6f42b983303306184f4e5a4c619a23173",
+  "parent": "a79dd3e775e5b6dc43e33b1cd8b0ca1efd04d921",
+  "fixed": [
+    "227-02",
+    938101,
+    "wudu",
+    903
+  ],
+  "arms": [
+    "control",
+    "local-front"
+  ],
+  "window": [
+    27,
+    60
+  ],
+  "holdouts": [
+    [
+      "227-02",
+      939101
+    ],
+    [
+      "208-10",
+      939102
+    ],
+    [
+      "200-01",
+      939103
+    ]
+  ],
+  "turns": 180,
+  "watch": 9,
+  "design": "Replay both archived histories. Record the added 27th-turn debit separately from the first changed subsequent choice and RNG use. Compare three arms after the actual Li Yan accession using one shared save and an identical in-command resume prefix. After a successful defection with troops, project nine turns of actual meals, respecting salaries, commitments, reliable receipts, city permissions, remaining books, officers and donor floors. One extra affordable local purchase or adjacent ordinary/granary transport at the first actionable forecast. Losing cities: re-evaluate real pending city-food purchases and shipments against the reduced meal requirement and all senior commitments; only trial deferring an unexecuted obsolete order when its originally forecast obligation disappeared and no other forecast meal or wages need that supply. Never cancel existing paid/in-flight supplies or military obligations. Use same-opening holdouts, include no-trigger cases; compare actual city and donor invoices, costs, escort occupation and military receipts. No runtime candidate without replicated safe net gains."
+}
