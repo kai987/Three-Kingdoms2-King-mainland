@@ -12,15 +12,15 @@ from v3092_browser import snapshot
 from v3093_inputs import SPEC
 
 
-def make(root, output):
+def make(root, output, *, paid_modes=("protected-early", "last")):
     samples = []
     for case in SPEC["fixed"]:
         name = case["name"]
         configs = [("normal", None)]
         if name == "shu-221":
-            configs.append(("protected-early", 61))
+            configs.append((paid_modes[0], 61))
         elif name == "shi-346":
-            configs.append(("last", 92))
+            configs.append((paid_modes[1], 92))
         for mode, start in configs:
             source = root / "final/fixed" / name / mode
             events = read(source / "events.json.gz")
