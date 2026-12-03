@@ -1,0 +1,276 @@
+[
+  {
+    "name": "baxi-outbound",
+    "commit": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 153,
+        "rng": {
+          "state": 1629582323,
+          "draws": 10084
+        },
+        "owner": "shu",
+        "grain": 584,
+        "gold": 0,
+        "population": 32700,
+        "market": 4272
+      },
+      {
+        "turn": 154,
+        "rng": {
+          "state": 2331601324,
+          "draws": 10345
+        },
+        "owner": "shu",
+        "grain": 1297,
+        "gold": 0,
+        "population": 32700,
+        "market": 4272
+      },
+      {
+        "turn": 155,
+        "rng": {
+          "state": 2390040848,
+          "draws": 10355
+        },
+        "owner": "shu",
+        "grain": 3406,
+        "gold": 0,
+        "population": 32700,
+        "market": 4272
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "hanzhong-return",
+    "commit": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 155,
+        "rng": {
+          "state": 2390040848,
+          "draws": 10355
+        },
+        "owner": "shu",
+        "grain": 6431,
+        "gold": 100,
+        "population": 44700,
+        "market": 10443
+      },
+      {
+        "turn": 156,
+        "rng": {
+          "state": 488367164,
+          "draws": 10407
+        },
+        "owner": "shu",
+        "grain": 5325,
+        "gold": 100,
+        "population": 44700,
+        "market": 10443
+      },
+      {
+        "turn": 157,
+        "rng": {
+          "state": 4170267846,
+          "draws": 10671
+        },
+        "owner": "shu",
+        "grain": 8370,
+        "gold": 142,
+        "population": 44700,
+        "market": 10443
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "fuling-outbound",
+    "commit": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 158,
+        "rng": {
+          "state": 4138288414,
+          "draws": 10678
+        },
+        "owner": "shu",
+        "grain": 1833,
+        "gold": 0,
+        "population": 19300,
+        "market": 4203
+      },
+      {
+        "turn": 159,
+        "rng": {
+          "state": 2909341955,
+          "draws": 10728
+        },
+        "owner": "shu",
+        "grain": 1541,
+        "gold": 0,
+        "population": 19300,
+        "market": 4203
+      },
+      {
+        "turn": 160,
+        "rng": {
+          "state": 1100708361,
+          "draws": 10997
+        },
+        "owner": "shu",
+        "grain": 3014,
+        "gold": 0,
+        "population": 19300,
+        "market": 4092
+      },
+      {
+        "turn": 161,
+        "rng": {
+          "state": 1065366220,
+          "draws": 11003
+        },
+        "owner": "shu",
+        "grain": 2197,
+        "gold": 0,
+        "population": 19300,
+        "market": 4092
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "bajun-return",
+    "commit": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 161,
+        "rng": {
+          "state": 1065366220,
+          "draws": 11003
+        },
+        "owner": "shu",
+        "grain": 18062,
+        "gold": 240,
+        "population": 75800,
+        "market": 21633
+      },
+      {
+        "turn": 162,
+        "rng": {
+          "state": 1280091946,
+          "draws": 11081
+        },
+        "owner": "shu",
+        "grain": 11783,
+        "gold": 100,
+        "population": 75800,
+        "market": 21633
+      },
+      {
+        "turn": 163,
+        "rng": {
+          "state": 1186650787,
+          "draws": 11356
+        },
+        "owner": "shu",
+        "grain": 15540,
+        "gold": 255,
+        "population": 75800,
+        "market": 21633
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "liucheng-official",
+    "commit": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 180,
+        "rng": {
+          "state": 3314813809,
+          "draws": 12732
+        },
+        "owner": "wei",
+        "grain": 42,
+        "gold": 0,
+        "population": 19600,
+        "market": 3852
+      },
+      {
+        "turn": 181,
+        "rng": {
+          "state": 3646695266,
+          "draws": 12838
+        },
+        "owner": "wei",
+        "grain": 0,
+        "gold": 0,
+        "population": 19000,
+        "market": 3852
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "liucheng-both",
+    "commit": "84a90342393b274c14ee3f24a3bf3ff3cd1faaf2",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 180,
+        "rng": {
+          "state": 2041423486,
+          "draws": 12657
+        },
+        "owner": "wei",
+        "grain": 632,
+        "gold": 0,
+        "population": 19600,
+        "market": 3852
+      },
+      {
+        "turn": 181,
+        "rng": {
+          "state": 1958208718,
+          "draws": 12741
+        },
+        "owner": "wei",
+        "grain": 1549,
+        "gold": 0,
+        "population": 19600,
+        "market": 3852
+      }
+    ],
+    "errors": []
+  }
+]
