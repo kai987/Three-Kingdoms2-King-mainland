@@ -1,0 +1,46 @@
+{
+  "version": "3.0.9.6",
+  "base": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+  "parent": "240a3c5a3ff64a8188f50270956dd0003cc72af6",
+  "fixed": [
+    {
+      "name": "zangke-85",
+      "scenario": "227-02",
+      "seed": 933102,
+      "city": "zangke",
+      "start": 82,
+      "miss": 85,
+      "end": 91
+    },
+    {
+      "name": "zangke-123",
+      "scenario": "227-02",
+      "seed": 934102,
+      "city": "zangke",
+      "start": 120,
+      "miss": 123,
+      "end": 129
+    },
+    {
+      "name": "lujiang-104",
+      "scenario": "200-01",
+      "seed": 935104,
+      "city": "lujiang",
+      "start": 101,
+      "miss": 104,
+      "end": 110
+    }
+  ],
+  "holdout": [
+    {
+      "scenario": "227-02",
+      "seed": 936101
+    },
+    {
+      "scenario": "200-01",
+      "seed": 936102
+    }
+  ],
+  "turns": 180,
+  "design": "Replay from authenticated opening through the turn three before first nonpayment. Compare offers at real faction decision stages, never spend future receipts. Separate physical ability from visible need. Require first-meal deadlines and actual net receipt; record accepted, blocked, late, partial, optional aid, and forgone prior uses. Reconcile all warehouse writes for the identified city, before and after actual city meals and troop/transport receipt. Counterfactuals use at most one additional action for the fixed event, with matched pre-order state. A general diagnostic for independent five-year runs must be frozen before viewing their outcomes; record actual shortage, duration, donor incidence, military, costs and wars. No opt-in without a missed legitimate opportunity and replicated net gains without shifting shortages. Existing experiments do not become production defaults."
+}
