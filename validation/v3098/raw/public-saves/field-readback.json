@@ -1,0 +1,1071 @@
+[
+  {
+    "case": "formal-garrison",
+    "turn": 156,
+    "grain": 3803,
+    "personnel": {
+      "clerk-000256": {
+        "roster": false,
+        "owner": "shu",
+        "troops": 0
+      },
+      "clerk-000188": {
+        "roster": false,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": []
+  },
+  {
+    "case": "formal-garrison",
+    "turn": 157,
+    "grain": 5509,
+    "personnel": {
+      "clerk-000256": {
+        "roster": false,
+        "owner": "shu",
+        "troops": 0
+      },
+      "clerk-000188": {
+        "roster": false,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": []
+  },
+  {
+    "case": "formal-garrison",
+    "turn": 158,
+    "grain": 5235,
+    "personnel": {
+      "clerk-000256": {
+        "roster": false,
+        "owner": "shu",
+        "troops": 0
+      },
+      "clerk-000188": {
+        "roster": false,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": []
+  },
+  {
+    "case": "two-recruits",
+    "turn": 156,
+    "grain": 4593,
+    "personnel": {
+      "clerk-000256": {
+        "roster": false,
+        "owner": "shu",
+        "troops": 8446
+      },
+      "clerk-000188": {
+        "roster": false,
+        "owner": "shu",
+        "troops": 10000
+      }
+    },
+    "inbound_and_returning": []
+  },
+  {
+    "case": "two-recruits",
+    "turn": 157,
+    "grain": 4610,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      },
+      "clerk-000188": {
+        "roster": false,
+        "owner": "shu",
+        "troops": 10000
+      }
+    },
+    "inbound_and_returning": []
+  },
+  {
+    "case": "two-recruits",
+    "turn": 158,
+    "grain": 6288,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7978
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": []
+  },
+  {
+    "case": "market-receipt",
+    "turn": 158,
+    "grain": 6288,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7978
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": []
+  },
+  {
+    "case": "market-receipt",
+    "turn": 159,
+    "grain": 5754,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7978
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 385,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 3847,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 386,
+        "source": "lingling",
+        "target": "yulin",
+        "cargo": 1521,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "shortage",
+    "turn": 176,
+    "grain": 631,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7952
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 408,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 395,
+        "status": "returning"
+      },
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "yulin",
+        "cargo": 2079,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2722,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 466,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 5163,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 467,
+        "source": "hepu",
+        "target": "hepu",
+        "cargo": 0,
+        "delivered": 309,
+        "status": "returning"
+      }
+    ]
+  },
+  {
+    "case": "shortage",
+    "turn": 177,
+    "grain": 0,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7422
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 408,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 395,
+        "status": "returning"
+      },
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "yulin",
+        "cargo": 1977,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2474,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 466,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 4995,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "shortage",
+    "turn": 178,
+    "grain": 140,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7343
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "jiyin",
+        "cargo": 0,
+        "delivered": 190,
+        "status": "returning"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2353,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 466,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 4751,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 475,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 41,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "shortage",
+    "turn": 179,
+    "grain": 2459,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7297
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "jiyin",
+        "cargo": 0,
+        "delivered": 190,
+        "status": "returning"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "nanjun",
+        "cargo": 0,
+        "delivered": 2307,
+        "status": "returning"
+      },
+      {
+        "id": 466,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 4635,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 475,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 40,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 476,
+        "source": "hepu",
+        "target": "hepu",
+        "cargo": 0,
+        "delivered": 152,
+        "status": "returning"
+      },
+      {
+        "id": 479,
+        "source": "poyang",
+        "target": "yulin",
+        "cargo": 1214,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 480,
+        "source": "wuling",
+        "target": "yulin",
+        "cargo": 721,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 481,
+        "source": "runan",
+        "target": "yulin",
+        "cargo": 90,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "purchase-followup",
+    "turn": 176,
+    "grain": 1335,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7978
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 409,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 395,
+        "status": "returning"
+      },
+      {
+        "id": 436,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 315,
+        "status": "returning"
+      },
+      {
+        "id": 437,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 110,
+        "status": "returning"
+      },
+      {
+        "id": 442,
+        "source": "jiyin",
+        "target": "yulin",
+        "cargo": 2059,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 453,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2619,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 460,
+        "source": "badong",
+        "target": "yulin",
+        "cargo": 327,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 470,
+        "source": "hepu",
+        "target": "hepu",
+        "cargo": 0,
+        "delivered": 413,
+        "status": "returning"
+      }
+    ]
+  },
+  {
+    "case": "purchase-followup",
+    "turn": 177,
+    "grain": 0,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7741
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 409,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 395,
+        "status": "returning"
+      },
+      {
+        "id": 436,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 315,
+        "status": "returning"
+      },
+      {
+        "id": 437,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 110,
+        "status": "returning"
+      },
+      {
+        "id": 442,
+        "source": "jiyin",
+        "target": "yulin",
+        "cargo": 1959,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 453,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2380,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 460,
+        "source": "badong",
+        "target": "yulin",
+        "cargo": 302,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 476,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 2406,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 477,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 5,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "purchase-followup",
+    "turn": 178,
+    "grain": 451,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7741
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 436,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 315,
+        "status": "returning"
+      },
+      {
+        "id": 437,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 110,
+        "status": "returning"
+      },
+      {
+        "id": 442,
+        "source": "jiyin",
+        "target": "jiyin",
+        "cargo": 0,
+        "delivered": 244,
+        "status": "returning"
+      },
+      {
+        "id": 453,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2264,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 460,
+        "source": "badong",
+        "target": "yulin",
+        "cargo": 273,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 476,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 2328,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 477,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 5,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "purchase-followup",
+    "turn": 179,
+    "grain": 2730,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7741
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 436,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 315,
+        "status": "returning"
+      },
+      {
+        "id": 437,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 110,
+        "status": "returning"
+      },
+      {
+        "id": 442,
+        "source": "jiyin",
+        "target": "jiyin",
+        "cargo": 0,
+        "delivered": 244,
+        "status": "returning"
+      },
+      {
+        "id": 453,
+        "source": "nanjun",
+        "target": "nanjun",
+        "cargo": 0,
+        "delivered": 2219,
+        "status": "returning"
+      },
+      {
+        "id": 460,
+        "source": "badong",
+        "target": "yulin",
+        "cargo": 252,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 476,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 2214,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 477,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 5,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 485,
+        "source": "poyang",
+        "target": "yulin",
+        "cargo": 1136,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 486,
+        "source": "hepu",
+        "target": "hepu",
+        "cargo": 0,
+        "delivered": 274,
+        "status": "returning"
+      }
+    ]
+  },
+  {
+    "case": "nearby-source",
+    "turn": 176,
+    "grain": 631,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7952
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 408,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 395,
+        "status": "returning"
+      },
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "yulin",
+        "cargo": 2079,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2722,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 466,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 5163,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 467,
+        "source": "hepu",
+        "target": "hepu",
+        "cargo": 0,
+        "delivered": 309,
+        "status": "returning"
+      }
+    ]
+  },
+  {
+    "case": "nearby-source",
+    "turn": 177,
+    "grain": 0,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7422
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 408,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 395,
+        "status": "returning"
+      },
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "yulin",
+        "cargo": 1977,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2474,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 466,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 4995,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "granary-receipt",
+    "turn": 177,
+    "grain": 0,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7422
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 408,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 395,
+        "status": "returning"
+      },
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "yulin",
+        "cargo": 1977,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2474,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 467,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 4995,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  },
+  {
+    "case": "granary-receipt",
+    "turn": 178,
+    "grain": 140,
+    "personnel": {
+      "clerk-000256": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 7343
+      },
+      "clerk-000188": {
+        "roster": true,
+        "owner": "wu",
+        "troops": 0
+      }
+    },
+    "inbound_and_returning": [
+      {
+        "id": 433,
+        "source": "jiujiang",
+        "target": "jiujiang",
+        "cargo": 0,
+        "delivered": 322,
+        "status": "returning"
+      },
+      {
+        "id": 434,
+        "source": "poyang",
+        "target": "poyang",
+        "cargo": 0,
+        "delivered": 53,
+        "status": "returning"
+      },
+      {
+        "id": 441,
+        "source": "jiyin",
+        "target": "jiyin",
+        "cargo": 0,
+        "delivered": 190,
+        "status": "returning"
+      },
+      {
+        "id": 450,
+        "source": "nanjun",
+        "target": "yulin",
+        "cargo": 2353,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 467,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 4751,
+        "delivered": 0,
+        "status": "outbound"
+      },
+      {
+        "id": 475,
+        "source": "donghai",
+        "target": "yulin",
+        "cargo": 41,
+        "delivered": 0,
+        "status": "outbound"
+      }
+    ]
+  }
+]

@@ -1,0 +1,302 @@
+[
+  {
+    "case": "formal-garrison",
+    "sha256": "d1a2c7b1aa4d066a05a2b435a058469f0550b80306a359c88acc1d461e603af1",
+    "turn": 156,
+    "rng": {
+      "state": 2969004035,
+      "draws": 11046
+    },
+    "world": "63961e100f483fe87ccde98eb66fb9ccebc494b5a817f77ab182740a0c7bfd31",
+    "owner": "wu",
+    "grain": 3803,
+    "gold": 249,
+    "population": 33900,
+    "market": 5250
+  },
+  {
+    "case": "formal-garrison",
+    "sha256": "788d2a006775432d477cd3a1aaaf451c8d166a7d4d7acfbab92d7bec39cc2048",
+    "turn": 157,
+    "rng": {
+      "state": 3016723095,
+      "draws": 11415
+    },
+    "world": "ef75e3dfb5d82d59c5edbc405f048fd6451a07a10fa60b089ac3847ce181c73e",
+    "owner": "wu",
+    "grain": 5509,
+    "gold": 262,
+    "population": 33900,
+    "market": 5250
+  },
+  {
+    "case": "formal-garrison",
+    "sha256": "7c79f7cbd8ba6d501a73c0947efab97453d96f4e48bd51f25252af9ca985fd43",
+    "turn": 158,
+    "rng": {
+      "state": 1011513312,
+      "draws": 11424
+    },
+    "world": "0992ef7f9bedfb8bf034c34d77f90bb16d7233179f29a08ab03af5c5f47d4584",
+    "owner": "wu",
+    "grain": 5235,
+    "gold": 262,
+    "population": 33900,
+    "market": 5250
+  },
+  {
+    "case": "two-recruits",
+    "sha256": "485f1affba52d3a5080934dd33b4a10124426ecec2b2c1946c9052947d87a1bb",
+    "turn": 156,
+    "rng": {
+      "state": 4044343156,
+      "draws": 10865
+    },
+    "world": "c26273d689094a516de733035973dbc09019e44cfe53e2786b3024f42935ea62",
+    "owner": "wu",
+    "grain": 4593,
+    "gold": 1298,
+    "population": 33900,
+    "market": 4560
+  },
+  {
+    "case": "two-recruits",
+    "sha256": "49ee1ced73b422ad3356ecccff81726bb61c66b7ce7ec78b773f3f1dd1056932",
+    "turn": 157,
+    "rng": {
+      "state": 3460962590,
+      "draws": 11092
+    },
+    "world": "94a2abb7fbb594888739c020bde248fe0bdd9feae3508c8b1497ee6c5dc1e8fb",
+    "owner": "wu",
+    "grain": 4610,
+    "gold": 1140,
+    "population": 33900,
+    "market": 4560
+  },
+  {
+    "case": "two-recruits",
+    "sha256": "66b17b1d99a7e8f1e459d5528a2ae8f072084e6bca12df00bec24a07b6065db6",
+    "turn": 158,
+    "rng": {
+      "state": 433824492,
+      "draws": 11176
+    },
+    "world": "8a8096bb81494c6d5b0ac7fca3d35baaacf83b8f7582b7b51666bbe398eab16e",
+    "owner": "wu",
+    "grain": 6288,
+    "gold": 971,
+    "population": 33900,
+    "market": 987
+  },
+  {
+    "case": "market-receipt",
+    "sha256": "0264aafa1de59982b7cf317dbc016ef4b09a774152f8bfffd3dd4b3949d058db",
+    "turn": 158,
+    "rng": {
+      "state": 433824492,
+      "draws": 11176
+    },
+    "world": "ab3827f09d5b4088b245771b3be4e591b494b22b5a296d7f62bfa6795f48fad1",
+    "owner": "wu",
+    "grain": 6288,
+    "gold": 971,
+    "population": 33900,
+    "market": 1362
+  },
+  {
+    "case": "market-receipt",
+    "sha256": "62e2361f97de91c7d95c91e89b511c4f1e598b97781c6c6ce9a20d00ef2dcd50",
+    "turn": 159,
+    "rng": {
+      "state": 2925557848,
+      "draws": 11187
+    },
+    "world": "57a82ad6e0a9d3da47a630f00b2750c8fcc29ed5872760e35c925135de4b6dba",
+    "owner": "wu",
+    "grain": 5754,
+    "gold": 926,
+    "population": 33900,
+    "market": 0
+  },
+  {
+    "case": "shortage",
+    "sha256": "2f8559ba9b2271072f69bfe800df101160bf3f6d1dcaf4a5c490e96d2e0da8e0",
+    "turn": 176,
+    "rng": {
+      "state": 2206544924,
+      "draws": 12649
+    },
+    "world": "fc783edf0cb74db59efbf9f34abd166ddd6a48ce0724f99f81b9959bf818653b",
+    "owner": "wu",
+    "grain": 631,
+    "gold": 595,
+    "population": 33800,
+    "market": 0
+  },
+  {
+    "case": "shortage",
+    "sha256": "d9580aadac0e9ba147d4e7893d1522a7ad0e1934f2d1b0dfd81682ad99c9fb1a",
+    "turn": 177,
+    "rng": {
+      "state": 1646115392,
+      "draws": 12724
+    },
+    "world": "ed393fef0edd874b858eea47fb6f9e7f65a8e8a6a88033db517f014eecb87f14",
+    "owner": "wu",
+    "grain": 0,
+    "gold": 595,
+    "population": 31600,
+    "market": 0
+  },
+  {
+    "case": "shortage",
+    "sha256": "8305d3a6a8ce8838be4773de96de31cfd38049fb488f34c0f56cec2e0f5170ac",
+    "turn": 178,
+    "rng": {
+      "state": 2371021700,
+      "draws": 12800
+    },
+    "world": "4f56236d942c61a0683f3e264fa7d7fbbc68545ed2e3e89c3cc81d6a1f9ae9ee",
+    "owner": "wu",
+    "grain": 140,
+    "gold": 599,
+    "population": 31300,
+    "market": 1498
+  },
+  {
+    "case": "shortage",
+    "sha256": "09108d07cb01dc3561496815fca3575933fabdcb08561fe42f73f8345ca229f3",
+    "turn": 179,
+    "rng": {
+      "state": 3263553745,
+      "draws": 12821
+    },
+    "world": "38053d083d2efe9b4c92ce092c30389b389495e2a89618797d81fded4a9f7d87",
+    "owner": "wu",
+    "grain": 2459,
+    "gold": 582,
+    "population": 31200,
+    "market": 0
+  },
+  {
+    "case": "purchase-followup",
+    "sha256": "836eba2b13b30f0e192eea1c0e3c5593f434b5d0e30c67a7cf2b04f3d255ec2d",
+    "turn": 176,
+    "rng": {
+      "state": 3475494170,
+      "draws": 12805
+    },
+    "world": "c4efbc1df977b00885ab3966716f659ef0519c27c8eead9bb4f95d103681d44c",
+    "owner": "wu",
+    "grain": 1335,
+    "gold": 269,
+    "population": 33900,
+    "market": 0
+  },
+  {
+    "case": "purchase-followup",
+    "sha256": "502156c8866b40c052fb7f9336ba9ca5fd9163e68b100df44fede7d3e1fd115e",
+    "turn": 177,
+    "rng": {
+      "state": 2223386558,
+      "draws": 12869
+    },
+    "world": "740091c52dc5b8d5f1799cebc89707bae0d037b567ea0cd7210d68449c4e101d",
+    "owner": "wu",
+    "grain": 0,
+    "gold": 269,
+    "population": 32900,
+    "market": 0
+  },
+  {
+    "case": "purchase-followup",
+    "sha256": "67ee222e5a574b65b6ad86aa3926a33afff1f23b6700b9e56102f148cde20e26",
+    "turn": 178,
+    "rng": {
+      "state": 1036653669,
+      "draws": 12924
+    },
+    "world": "5ad931d0b098e9119f7a3b6be22711d0d64300c41e6f2b31036c5a371bdf4c68",
+    "owner": "wu",
+    "grain": 451,
+    "gold": 281,
+    "population": 32900,
+    "market": 1630
+  },
+  {
+    "case": "purchase-followup",
+    "sha256": "6eae58d40e6da78fdc41c002b419122c67cdacca898255c509d2e4e8c8ce660f",
+    "turn": 179,
+    "rng": {
+      "state": 1763938982,
+      "draws": 12958
+    },
+    "world": "58ac20356a4dc014fb5d4b52d3609a602de8e3ee8ebfdb7f50f47b0fe05d0457",
+    "owner": "wu",
+    "grain": 2730,
+    "gold": 143,
+    "population": 32900,
+    "market": 0
+  },
+  {
+    "case": "nearby-source",
+    "sha256": "2f8559ba9b2271072f69bfe800df101160bf3f6d1dcaf4a5c490e96d2e0da8e0",
+    "turn": 176,
+    "rng": {
+      "state": 2206544924,
+      "draws": 12649
+    },
+    "world": "fc783edf0cb74db59efbf9f34abd166ddd6a48ce0724f99f81b9959bf818653b",
+    "owner": "wu",
+    "grain": 3964,
+    "gold": 100,
+    "population": 39600,
+    "market": 5013
+  },
+  {
+    "case": "nearby-source",
+    "sha256": "d9580aadac0e9ba147d4e7893d1522a7ad0e1934f2d1b0dfd81682ad99c9fb1a",
+    "turn": 177,
+    "rng": {
+      "state": 1646115392,
+      "draws": 12724
+    },
+    "world": "ed393fef0edd874b858eea47fb6f9e7f65a8e8a6a88033db517f014eecb87f14",
+    "owner": "wu",
+    "grain": 3551,
+    "gold": 100,
+    "population": 39600,
+    "market": 5013
+  },
+  {
+    "case": "granary-receipt",
+    "sha256": "130238aba52910e96fb9378bfa6b440eee490cacd8e2d595efb9b6df98d3fdb5",
+    "turn": 177,
+    "rng": {
+      "state": 1646115392,
+      "draws": 12724
+    },
+    "world": "7b1caec50be796c9e7cbcced1764972e6381bd1d166002960e07644af51ae525",
+    "owner": "wu",
+    "grain": 0,
+    "gold": 595,
+    "population": 31600,
+    "market": 0
+  },
+  {
+    "case": "granary-receipt",
+    "sha256": "15afceaa717bc015f93a90a9216fe61207555b5c70313406e5cf931102ee4789",
+    "turn": 178,
+    "rng": {
+      "state": 2371021700,
+      "draws": 12800
+    },
+    "world": "7be7696091245298a25614bb588c3e9433427c0bbede2b80704bf81907caf517",
+    "owner": "wu",
+    "grain": 140,
+    "gold": 599,
+    "population": 31300,
+    "market": 1498
+  }
+]

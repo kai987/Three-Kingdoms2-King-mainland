@@ -1,0 +1,406 @@
+[
+  {
+    "name": "formal-garrison",
+    "commit": "519129e6f42b983303306184f4e5a4c619a23173",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 155,
+        "rng": {
+          "state": 3531356353,
+          "draws": 10988
+        },
+        "owner": "wu",
+        "grain": 4076,
+        "gold": 349,
+        "population": 33900,
+        "market": 5250
+      },
+      {
+        "turn": 156,
+        "rng": {
+          "state": 2969004035,
+          "draws": 11046
+        },
+        "owner": "wu",
+        "grain": 3803,
+        "gold": 249,
+        "population": 33900,
+        "market": 5250
+      },
+      {
+        "turn": 157,
+        "rng": {
+          "state": 3016723095,
+          "draws": 11415
+        },
+        "owner": "wu",
+        "grain": 5509,
+        "gold": 262,
+        "population": 33900,
+        "market": 5250
+      },
+      {
+        "turn": 158,
+        "rng": {
+          "state": 1011513312,
+          "draws": 11424
+        },
+        "owner": "wu",
+        "grain": 5235,
+        "gold": 262,
+        "population": 33900,
+        "market": 5250
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "two-recruits",
+    "commit": "519129e6f42b983303306184f4e5a4c619a23173",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 155,
+        "rng": {
+          "state": 2100744971,
+          "draws": 10810
+        },
+        "owner": "wu",
+        "grain": 5381,
+        "gold": 1298,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 156,
+        "rng": {
+          "state": 4044343156,
+          "draws": 10865
+        },
+        "owner": "wu",
+        "grain": 4593,
+        "gold": 1298,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 157,
+        "rng": {
+          "state": 3460962590,
+          "draws": 11092
+        },
+        "owner": "wu",
+        "grain": 4610,
+        "gold": 1140,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 158,
+        "rng": {
+          "state": 433824492,
+          "draws": 11176
+        },
+        "owner": "wu",
+        "grain": 6288,
+        "gold": 971,
+        "population": 33900,
+        "market": 987
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "market-receipt",
+    "commit": "519129e6f42b983303306184f4e5a4c619a23173",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 157,
+        "rng": {
+          "state": 3460962590,
+          "draws": 11092
+        },
+        "owner": "wu",
+        "grain": 4985,
+        "gold": 1136,
+        "population": 33900,
+        "market": 4560
+      },
+      {
+        "turn": 158,
+        "rng": {
+          "state": 433824492,
+          "draws": 11176
+        },
+        "owner": "wu",
+        "grain": 6288,
+        "gold": 971,
+        "population": 33900,
+        "market": 1362
+      },
+      {
+        "turn": 159,
+        "rng": {
+          "state": 2925557848,
+          "draws": 11187
+        },
+        "owner": "wu",
+        "grain": 5754,
+        "gold": 926,
+        "population": 33900,
+        "market": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "shortage",
+    "commit": "519129e6f42b983303306184f4e5a4c619a23173",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 175,
+        "rng": {
+          "state": 3751289669,
+          "draws": 12644
+        },
+        "owner": "wu",
+        "grain": 218,
+        "gold": 613,
+        "population": 33900,
+        "market": 1617
+      },
+      {
+        "turn": 176,
+        "rng": {
+          "state": 2206544924,
+          "draws": 12649
+        },
+        "owner": "wu",
+        "grain": 631,
+        "gold": 595,
+        "population": 33800,
+        "market": 0
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 1646115392,
+          "draws": 12724
+        },
+        "owner": "wu",
+        "grain": 0,
+        "gold": 595,
+        "population": 31600,
+        "market": 0
+      },
+      {
+        "turn": 178,
+        "rng": {
+          "state": 2371021700,
+          "draws": 12800
+        },
+        "owner": "wu",
+        "grain": 140,
+        "gold": 599,
+        "population": 31300,
+        "market": 1498
+      },
+      {
+        "turn": 179,
+        "rng": {
+          "state": 3263553745,
+          "draws": 12821
+        },
+        "owner": "wu",
+        "grain": 2459,
+        "gold": 582,
+        "population": 31200,
+        "market": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "purchase-followup",
+    "commit": "519129e6f42b983303306184f4e5a4c619a23173",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 175,
+        "rng": {
+          "state": 2979431066,
+          "draws": 12784
+        },
+        "owner": "wu",
+        "grain": 858,
+        "gold": 408,
+        "population": 33900,
+        "market": 1648
+      },
+      {
+        "turn": 176,
+        "rng": {
+          "state": 3475494170,
+          "draws": 12805
+        },
+        "owner": "wu",
+        "grain": 1335,
+        "gold": 269,
+        "population": 33900,
+        "market": 0
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 2223386558,
+          "draws": 12869
+        },
+        "owner": "wu",
+        "grain": 0,
+        "gold": 269,
+        "population": 32900,
+        "market": 0
+      },
+      {
+        "turn": 178,
+        "rng": {
+          "state": 1036653669,
+          "draws": 12924
+        },
+        "owner": "wu",
+        "grain": 451,
+        "gold": 281,
+        "population": 32900,
+        "market": 1630
+      },
+      {
+        "turn": 179,
+        "rng": {
+          "state": 1763938982,
+          "draws": 12958
+        },
+        "owner": "wu",
+        "grain": 2730,
+        "gold": 143,
+        "population": 32900,
+        "market": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "nearby-source",
+    "commit": "519129e6f42b983303306184f4e5a4c619a23173",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 175,
+        "rng": {
+          "state": 3751289669,
+          "draws": 12644
+        },
+        "owner": "wu",
+        "grain": 5360,
+        "gold": 115,
+        "population": 39600,
+        "market": 5013
+      },
+      {
+        "turn": 176,
+        "rng": {
+          "state": 2206544924,
+          "draws": 12649
+        },
+        "owner": "wu",
+        "grain": 3964,
+        "gold": 100,
+        "population": 39600,
+        "market": 5013
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 1646115392,
+          "draws": 12724
+        },
+        "owner": "wu",
+        "grain": 3551,
+        "gold": 100,
+        "population": 39600,
+        "market": 5013
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "granary-receipt",
+    "commit": "519129e6f42b983303306184f4e5a4c619a23173",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 176,
+        "rng": {
+          "state": 2206544924,
+          "draws": 12649
+        },
+        "owner": "wu",
+        "grain": 631,
+        "gold": 595,
+        "population": 33800,
+        "market": 0
+      },
+      {
+        "turn": 177,
+        "rng": {
+          "state": 1646115392,
+          "draws": 12724
+        },
+        "owner": "wu",
+        "grain": 0,
+        "gold": 595,
+        "population": 31600,
+        "market": 0
+      },
+      {
+        "turn": 178,
+        "rng": {
+          "state": 2371021700,
+          "draws": 12800
+        },
+        "owner": "wu",
+        "grain": 140,
+        "gold": 599,
+        "population": 31300,
+        "market": 1498
+      }
+    ],
+    "errors": []
+  }
+]
