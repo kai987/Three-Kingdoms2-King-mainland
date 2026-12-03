@@ -392,6 +392,7 @@ if __name__ == "__main__":
             "prepare",
             "review",
             "shadow",
+            "neighbour",
             "cashflow",
             "last_meal",
         ],
@@ -431,6 +432,8 @@ if __name__ == "__main__":
         else:
             if a.mode in ("review", "shadow"):
                 from v3096_review import review
+            elif a.mode == "neighbour":
+                from v3096_review import neighbour_review as review
             else:
                 review = None
             simulate(

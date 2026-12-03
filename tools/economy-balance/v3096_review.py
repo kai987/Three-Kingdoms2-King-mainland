@@ -159,3 +159,45 @@ def review(m, state, owner, phase, side):
     if options and m.mode == "review":
         choice, info = min(options, key=lambda p: (-p[0].load, p[0].gold, p[0].target))
         m.pay(state, choice, info)
+
+
+def neighbour_review(m, state, owner, phase, side):
+    """Last timely adjacent alternative when the current local offer is unavailable."""
+    if (phase, side) != ("urgent", "after") or not command_books.can_spend(
+        state, owner
+    ):
+        return
+    from v3096_offers import inspect_city
+
+    plan = scheduler._routing_plan(m.game, state, owner)
+    options = []
+    for key, forecast in plan.cities.items():
+        gaps = [
+            (ahead, miss) for ahead, miss in forecast.gaps if ahead <= 4 and miss > 0
+        ]
+        if not gaps or gaps[0][0] <= 1:
+            continue
+        info, choices = inspect_city(m.game, state, key, plan=plan)
+        if info["market_payable"]:
+            continue
+        eligible = [
+            c
+            for c in choices
+            if c.channel == "ordinary"
+            and c.conservative_arrival + 10 >= c.demand.deadline
+        ]
+        if eligible:
+            info.update(phase=phase, side=side)
+            m.quotes.append(info)
+            options.append((eligible[0], info))
+    if options:
+        c, info = min(
+            options,
+            key=lambda p: (
+                p[0].demand.deadline,
+                -p[0].conservative_net,
+                p[0].rations,
+                p[0].target,
+            ),
+        )
+        m.pay(state, c, info)
