@@ -23,14 +23,18 @@ def connected(game, state, target):
     }
 
 
-def inspect_city(game, state, key, *, plan=None):
+def inspect_city(game, state, key, *, plan=None, meal_gaps=None):
     city = state.cities[key]
     owner = city.owner
     plan = plan if plan is not None else scheduler._routing_plan(game, state, owner)
     b = plan.budgets[key]
     forecast = plan.cities[key]
     now = (state.turn - 1) * 10
-    gaps = [(now + i * 10, n) for i, n in forecast.gaps if n and i <= 4]
+    gaps = (
+        [(now + i * 10, n) for i, n in forecast.gaps if n and i <= 4]
+        if meal_gaps is None
+        else [(now + i * 10, n) for i, n in meal_gaps if n]
+    )
     meal = forecast.timeline[0][1]
     # A stock probe prices a physical option even if no forecast demand exists.
     # It is never accepted by the policy. The first real deficit has absolute priority.
