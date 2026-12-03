@@ -85,6 +85,26 @@ class ScopePlanTests(unittest.TestCase):
         self.repo.write(path, value)
         return self.repo.save()
 
+    def test_wudu_evidence_requires_registered_regular_files_and_unchanged_producers(self):
+        for path in PLAN.WUDU_CHECKED | PLAN.WUDU_FROZEN:
+            self.repo.write(path, 'registered')
+        source = self.repo.save()
+        with patch.object(PLAN, 'WUDU_SOURCE', source):
+            self.assertEqual(self.repo.plan()['mode'], 'wudu-evidence')
+            self.assertTrue(self.repo.plan(force_full=True)['full'])
+            self.changed('tools/economy-balance/v3099_results.py', 'new analysis')
+            self.assertEqual(self.repo.plan()['mode'], 'wudu-evidence')
+            for path in ('tools/browser-tests/transfer-city-rations.mjs', 'source/remake/travel.py',
+                         'tools/economy-balance/unregistered.py', 'tools/economy-balance/v3099_browser.py',
+                         'docs/wudu-grain-v3099/protocol.json'):
+                with self.subTest(path=path):
+                    self.changed(path, 'changed')
+                    self.assertTrue(self.repo.plan()['full'])
+                    self.repo.git('reset', '--hard', source)
+            (self.repo.path / 'tools/economy-balance/test_v3099_loss.py').unlink()
+            self.repo.save()
+            self.assertTrue(self.repo.plan()['full'])
+
     def test_docs_allowlist_is_nonvacuous_and_excludes_audit_json(self):
         self.changed('README.zh-TW.md', '說明\n')
         self.changed('docs/nested/design.md', 'Plan\n')

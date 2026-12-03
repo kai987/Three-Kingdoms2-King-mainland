@@ -12,7 +12,7 @@ from urllib.parse import unquote, urlsplit
 GROUPS = frozenset(('boot', 'audio', 'map', 'scenarios', 'people', 'economy',
                     'logistics', 'battle', 'cloud', 'save', 'portraits', 'event-scenes'))
 FLAGS = ('full', 'docs_only', 'web', 'native', 'rules', 'soak', 'resupply', 'publish')
-JOBS = ('docs-check', 'source-and-browser', 'native-rules', 'scoped-tests',
+JOBS = ('wudu-evidence', 'docs-check', 'source-and-browser', 'native-rules', 'scoped-tests',
         'campaign-rules', 'campaign-soak', 'web-build', 'wasm-parity', 'browser-ui', 'resupply-ui')
 SHA = re.compile(r'^[a-f0-9]{40}(?:[a-f0-9]{24})?$')
 
@@ -26,7 +26,7 @@ def validate_plan(plan, head=None):
         raise ValueError('Unknown test plan schema')
     if not SHA.fullmatch(str(plan.get('head', ''))) or head and plan['head'] != head:
         raise ValueError('Test plan belongs to a different commit')
-    if plan.get('mode') not in ('docs', 'scoped', 'full'):
+    if plan.get('mode') not in ('docs', 'scoped', 'full', 'wudu-evidence'):
         raise ValueError('Unknown test plan mode')
     if any(type(plan.get(key)) is not bool for key in FLAGS):
         raise ValueError('Test plan flags must be explicit booleans')
@@ -45,7 +45,10 @@ def validate_plan(plan, head=None):
         raise ValueError('Invalid Python scope groups')
     if plan['docs_only'] != (plan['mode'] == 'docs') or plan['full'] != (plan['mode'] == 'full'):
         raise ValueError('Contradictory plan mode')
-    if plan['docs_only']:
+    if plan['mode'] == 'wudu-evidence':
+        if groups or scenarios or python_groups or any(plan[key] for key in FLAGS):
+            raise ValueError('Offline evidence plans require only the evidence job')
+    elif plan['docs_only']:
         if groups or scenarios or python_groups or any(plan[key] for key in FLAGS if key != 'docs_only'):
             raise ValueError('Documentation plans cannot run or publish a game release')
     elif not plan['web'] or not groups:
@@ -78,6 +81,7 @@ def validate_plan(plan, head=None):
 def required_jobs(plan):
     validate_plan(plan)
     return {
+        'wudu-evidence': plan['mode'] == 'wudu-evidence',
         'docs-check': plan['docs_only'],
         'source-and-browser': plan['web'],
         'native-rules': plan['native'],

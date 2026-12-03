@@ -1,0 +1,32 @@
+name: Wudu offline evidence
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  recompute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
+        with:
+          python-version: '3.13'
+      - name: Check out the registered raw observations and expected tables
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: 5272a3c6d573bd34c4644ba06f39313daad8f57d
+          path: build/wudu-archive
+          sparse-checkout: validation/v3099
+          persist-credentials: false
+      - name: Check out the registered parent evidence
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: a79dd3e775e5b6dc43e33b1cd8b0ca1efd04d921
+          path: build/wudu-parent
+          sparse-checkout: validation/v3098
+          persist-credentials: false
+      - name: Verify the protocol, loss tests and all recomputed tables
+        run: bash tools/ci/verify_wudu.sh build/wudu-archive/validation/v3099 build/wudu-parent/validation/v3098

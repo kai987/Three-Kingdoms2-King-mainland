@@ -52,6 +52,19 @@ class ScopeGateTests(unittest.TestCase):
         self.assertFalse(expected['campaign-soak'])
         self.assertEqual([name for name, run in gate.required_jobs(plan('docs')).items() if run], ['docs-check'])
 
+    def test_wudu_evidence_cannot_be_skipped_or_publish(self):
+        value = dict(plan('docs'), mode='wudu-evidence', docs_only=False)
+        self.assertEqual([k for k, required in gate.required_jobs(value).items() if required],
+                         ['wudu-evidence'])
+        needs = outcomes(value)
+        gate.verify_jobs(value, needs)
+        for result in ('skipped', 'cancelled', 'failure'):
+            needs['wudu-evidence'] = {'result': result}
+            with self.assertRaises(ValueError):
+                gate.verify_jobs(value, needs)
+        with self.assertRaises(ValueError):
+            gate.validate_plan(dict(value, publish=True))
+
     def test_required_failure_cancel_skip_and_missing_result_all_fail(self):
         value = plan()
         for name in ('browser-ui', 'wasm-parity'):
