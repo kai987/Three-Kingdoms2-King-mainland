@@ -2,6 +2,7 @@
 import sys
 import unittest
 
+from test_v3099_loss import LossReview
 from test_v3054_journeys import JourneyEvidenceTests
 from test_v3055_evidence import DecisionEvidenceTests
 from test_v3056_observation import ObservationEvidenceTests
@@ -14,6 +15,10 @@ from test_v3084_compare import MarchMealTests
 
 
 EXPECTED = {
+    LossReview: {
+        'test_exact_covered_old_deadline', 'test_meals_wages_and_resource_commitments',
+        'test_keep_other_purposes',
+    },
     MarchMealTests: {
         'test_local_id_reuse_does_not_pair_different_departures',
         'test_same_route_with_captured_or_different_node',

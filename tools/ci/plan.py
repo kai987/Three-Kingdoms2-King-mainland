@@ -214,6 +214,26 @@ def docs_path(path):
                 or path in (SOLDIER_COMBAT_README, 'tools/battle-enhancement/README.md'))
 
 
+# Only these two modules are exercised directly by the offline job. Producers
+# and the protocol must still match the revision that generated the archive.
+WUDU_SOURCE = '8aefbb16b08f0e33c46bf8d1f6b1ba474358e9e5'
+WUDU_CHECKED = {'tools/economy-balance/test_v3099_loss.py', 'tools/economy-balance/v3099_results.py'}
+WUDU_FROZEN = {'docs/wudu-grain-v3099/protocol.json'} | {
+    'tools/economy-balance/v3099_' + name + '.py'
+    for name in ('anchor', 'browser', 'divergence', 'history', 'loss', 'run')}
+WUDU_DOCS = {'docs/wudu-grain-v3099/README.md', 'docs/wudu-grain-v3099/verification.md'}
+
+
+def wudu_evidence_only(repo, head, rows):
+    if not rows or any(status not in ('A', 'M') or path not in WUDU_CHECKED | WUDU_FROZEN | WUDU_DOCS
+                       for status, paths in rows for path in paths):
+        return False
+    entries = git(repo, 'ls-tree', '-r', head, '--', *sorted(WUDU_CHECKED | WUDU_FROZEN)).splitlines()
+    return (len(entries) == len(WUDU_CHECKED | WUDU_FROZEN)
+            and all(entry.startswith(b'100644 blob ') for entry in entries)
+            and not git(repo, 'diff', '--name-only', WUDU_SOURCE, head, '--', *sorted(WUDU_FROZEN)))
+
+
 def event_scene_replacements(repo, base, head, rows):
     """Select registered, in-place replacements of regular image files."""
     candidates = {paths[0] for status, paths in rows if status == 'M' and EVENT_SCENE.fullmatch(paths[0])}
@@ -361,6 +381,13 @@ def make_plan(repo, base, head='HEAD', *, event_name='local', event=None,
                         python_groups=[],
                         affected_scenario_ids=[], removed_scenario_ids=[],
                         reasons=['Only whitelisted Markdown documentation changed'], changed_files=changed)
+        if not full and not publish and wudu_evidence_only(repo, resolved_head, rows):
+            return dict(schema=SCHEMA, head=resolved_head, base=resolved_base,
+                        mode='wudu-evidence', full=False, docs_only=False, web=False,
+                        native=False, rules=False, soak=False, resupply=False, publish=False,
+                        groups=[], python_groups=[], scenario_ids=[], affected_scenario_ids=[],
+                        removed_scenario_ids=[], reasons=['Registered Wudu archive recomputation and loss tests'],
+                        changed_files=changed)
         base_map = source_index(repo, resolved_base)
         if not head_map:
             raise Uncertain('Unrecognized head scenario index')

@@ -54,7 +54,7 @@ jobs:
           args=()
           if [ "$FORCE_FULL" = true ]; then args+=(--force-full); fi
           if [ "$PUBLISH_REQUESTED" = true ]; then args+=(--publish); fi
-          python -B tools/ci/plan.py --head "$GITHUB_SHA" --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH" --repository "$GITHUB_REPOSITORY" "${args[@]}" > build/ci/test-plan.json
+          python -B tools/ci/plan.py --head "$GITHUB_SHA" --base "$GITHUB_SHA^1" --event-name "$GITHUB_EVENT_NAME" --event-path "$GITHUB_EVENT_PATH" --repository "$GITHUB_REPOSITORY" "${args[@]}" > build/ci/test-plan.json
       - name: Find successful verification of the merged pull request
         id: pr
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.force_full
@@ -104,6 +104,10 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 7
+  wudu-evidence:
+    needs: scope
+    if: needs.scope.outputs.mode == 'wudu-evidence'
+    uses: ./.github/workflows/wudu-evidence.yml
   docs-check:
     needs: scope
     if: needs.scope.outputs.docs_only == 'true'
@@ -591,7 +595,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   gate:
-    needs: [scope, docs-check, native-rules, source-and-browser, scoped-tests, campaign-rules, campaign-soak, web-build, wasm-parity, browser-ui, resupply-ui]
+    needs: [scope, wudu-evidence, docs-check, native-rules, source-and-browser, scoped-tests, campaign-rules, campaign-soak, web-build, wasm-parity, browser-ui, resupply-ui]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
