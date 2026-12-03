@@ -1,0 +1,122 @@
+{
+  "base": "a241061c1260d4054af2e39b27e1344bf5f32ed0",
+  "source": "0c58c86aee6385f8daeadcd74345dcef3a48b434",
+  "preregistration": "c985f17edaeb6c8d8296513cc689161774b1c174",
+  "frozen_experiment": "05d5cf7024d8d108a9af924fda05f3ddbe974d28",
+  "domain_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
+  "map_tree": "6f1c5c7bbc6c03b758c418efe1554e4e876dc9d2",
+  "scenario_files": {
+    "208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "235-01.json": "8e150191a9957296c4bccf3d33bd8a3acf2f1ca2c37183e8d9743c7725c5dba8",
+    "215-08.json": "8b51331cebd069a756803d79408663ccdcc7008d58b69bfe54737dcc3f60686a",
+    "219-07.json": "6562a758571aad5d285758be5d732f77c896049eb6d02e02e711348a0a5b1be6",
+    "210-11.json": "7272fe2fcaa911d4cc444c7d19ffc450e789902bfa78a08c7474b43c5d330762",
+    "184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "190-01.json": "5b79c8dcca15cb542b823eeae2a4b4c2699068b6d41a5c261477ee0389bb5610",
+    "211-07-tongguan.json": "195dac335055509ffb36ea8b78841f6cb9ace4f034a19761a455bfa834073b9c",
+    "209-06.json": "e92c1ea1c50e4036d01b4c138643df565023c195758cfa820322ce9ae5d3f3fb",
+    "202-06.json": "4455518219a681bfda2833da75ad90025eb9217ec2e96f8378a03a0c00a0a783",
+    "212-06.json": "20d6f7c5589432a3b3c7d9252e343f51c57ee38e48e48b32d46c59f429f6f148",
+    "200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60",
+    "225-07.json": "09678281bce9c669fb0968aba165f659eb23a7a6273b2568eb2ffff3954d0d6e",
+    "207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "188-06.json": "47a2befe11315e84474a90ec3f7b4412b6c12efe2ad257bc7f46bf9c06e2ddbc",
+    "191-10.json": "160d8833a76c70883a6e719300fe3c80fc44aa3d3d130323b9278072da9b7026",
+    "217-07.json": "f09ec6459b1f11ee1d979ba0abf63b1807d604f2a17e6b9ccf8d6891bffd01eb",
+    "194-06.json": "fe3a6a48bbeaf4b8cc32045dadbd2e3e8b062a23f546afc79bc2d9b704d804b7",
+    "249-01.json": "24c2385c8f739fb463190dff95f9b3e98f76de8c83ca450ad7b95ecce2cdf6e9",
+    "212-12.json": "4cf23d78c069376236abdd71ad6555ad3145ea2ae53c628960dee6881c180f23",
+    "227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "221-07.json": "b2c57117aed0744898419336bf02bf9e49884ea0ba7947a0635e5de51e044f62",
+    "234-02.json": "1e2fe4d33f641459b8911f0d1f77f7f8e80031cd4ca289d8dfdb41fb6cd3f598",
+    "198-03.json": "04b91b99b34b9a2bd131425a56f2be87cc202adc4b4010968713496987bb4541",
+    "238-01.json": "35a2b26d69eb44dc7afff7f62ec69ebfac42167e84884dfc9b101f11c39010e6",
+    "index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "201-05.json": "d3e3b0deae1bf3f5cc382abd1339ad4ee62b62481a8f70b29a027bc3ecde4dd0",
+    "196-06.json": "35966476dfce77d0b2cd6f06de126f0acdf57c6c0da45fd6519b06be306c2882",
+    "263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "197-07.json": "a236a3bde6107980bf24a5fdf6d5df28fe6d0a183bfd95ec8b76c74f74a407bf"
+  },
+  "independent_seeds": [
+    {
+      "scenario": "208-10",
+      "seed": 934101,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 934102,
+      "turns": 180
+    }
+  ],
+  "configuration": {
+    "faction": "observer",
+    "difficulty": "normal",
+    "lifespan": "historical",
+    "ai_logistics_strategy_version": 212,
+    "weather_rules_version": 23,
+    "weather_options": {
+      "exceptional_cold_wave": true
+    },
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transport_coordination_rules_version": 30412,
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 3043,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307
+  },
+  "campaign_opening_hashes": {
+    "227-02-934102": "16f2c0c29603aedd644c65284b2d938726ddd077278acda74666a7ee71c54814",
+    "208-10-934101": "71208aded97294258f9e36f217dbfc3100f5337a9428835755534b6d8cb53d81"
+  },
+  "original_ui": {
+    "13-city-command-menu.png": "a8ca50e5e6e1a55b4604ef99b55ba16d9f9a7e4264ab9ea220eda4ef0a6597bf",
+    "26-army-menu.png": "7d54151b29af3f4b434b397b6077f315aa45448d02b4085307b48f3e8e650a91",
+    "27-sortie-illustration.png": "6639427e83b22d2b1708f0481bb14f6390303a80db5738cdb0d610a754430afa",
+    "28-occupation-result.png": "baa3937af07617bbfe40a38b9638cb72a65809f92a8413138acd542900ab91a6"
+  },
+  "previous_archive": "918e530ea025bcd43530fd0b29984990436b6b71",
+  "upstream_hashes": {
+    "raw/checkpoints/shu-221/checkpoint.json.gz": "c556038cbca456bd285aadb88c32bbe89683a88bc34bf437efa93bdde0887b90",
+    "raw/checkpoints/shu-221/prefix.json": "24252a4c9adc65e488340d9a84dbba93d37ee6be8c7330bdf21c700078fd5dc5",
+    "raw/checkpoints/shi-346/checkpoint.json.gz": "22e4bcff0943d218b8fca31a8bee915303dc5529560905bf05a1d37ea2380a19",
+    "raw/checkpoints/shi-346/prefix.json": "319a8de06ac11550985877cbcb30ca0a62cb8ad5f4842b1e8a60332aba14c6e7",
+    "raw/checkpoints/shu-221-advance/checkpoint.json.gz": "6a02f34657214d86bd89d2e90958d2b4a6206f512d3773af3c9502469d1d1b15",
+    "raw/checkpoints/shu-221-advance/prefix.json": "3f527c499dfdd2dbce131c59511c5c301bd3e4eabd7153f86aabf498518c3fba",
+    "raw/final/fixed/shu-221/normal/events.json.gz": "65910c02c3178f04e505f9d884fa485b1f719642c9f1dde509775d96f0b7e86a",
+    "raw/final/fixed/shu-221/normal/run.json": "33b3f8e0af7bb1a080d2856029480b2bdba65dd0e467146c32f541a8ac609430",
+    "raw/final/fixed/shu-221/protected-early/events.json.gz": "78e6719d3b6e147152402c726303d0621403cd9a7e7667124a61380a01d2121f",
+    "raw/final/fixed/shu-221/protected-early/run.json": "96ff97c0520353d98d3d3138f097d28a906f026bd64a0921ddaefed97b88590c",
+    "raw/final/fixed/shu-221-advance/normal/events.json.gz": "fc2eaee7b5defbd1bf7be00b29f1010507213b45dc7a5687b7e3581bd6971bb3",
+    "raw/final/fixed/shu-221-advance/normal/run.json": "9aef67fde1d06124fa2a50fc54d0c42104293210bd22ed2c2d409d53edb76319",
+    "raw/final/fixed/shu-221-advance/protected-early/events.json.gz": "f6d56ac29369b52319732d50fa84e9a4d76f58ad2ffbacb5b4b5cb58e7fc618b",
+    "raw/final/fixed/shu-221-advance/protected-early/run.json": "e2fe52b59add01ccddbfa420d9db3bda206237cb96b145091ab0ba525984f82f",
+    "raw/final/fixed/shi-346/normal/events.json.gz": "85c1fd4694434ee2d6fd9af0e66dac1bcf9d37aa7c93f7cd01944d3b902ae25e",
+    "raw/final/fixed/shi-346/normal/run.json": "d3e2397cb9e90a2f930aaf2982395ebb0aa68c5486607f3d92d15c3a79f32eca",
+    "raw/final/fixed/shi-346/protected-early/events.json.gz": "cd4008c36696231be85f8de4bd4df761802ed8b6dd91aa2f7e17bb62e500f4ca",
+    "raw/final/fixed/shi-346/protected-early/run.json": "a5296b32923e2d3bcf08949b2c24d9b86f1b5b2bdce9dc97d111cb51c1a7424d",
+    "summary/docs/validation.md": "ec39d5a27dc00caf8f1a97b7c3479fb638aeef92063db0264ba21598e7879186",
+    "summary/docs/README.md": "0da1ccbf0ab849893bedd72656053d5acec454276556bbbee461a2efd44c25c9"
+  },
+  "legacy_mode_label": "run.json identifies normal/one/two. The nested offer mode is the inherited 3093 dispatch method (normal or protected-early).",
+  "recomputed_every_export": true,
+  "runtime_changed": false
+}

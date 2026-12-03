@@ -1,0 +1,592 @@
+case,mode,owner,order_turn,source,target,crew,receipt_city,old_turn,turn,old_troops,troops
+shu-221,normal,shu,58,shujun,jianning,"((160, 10000), (648, 10000), (871, 10000))",shujun,72,72,20841,20841
+shu-221,one,shu,58,shujun,jianning,"((160, 10000), (648, 10000), (871, 10000))",shujun,72,72,20841,21702
+shu-221,two,shu,58,shujun,jianning,"((160, 10000), (648, 10000), (871, 10000))",shujun,72,72,20841,21702
+shu-221-advance,normal,shu,58,shujun,jianning,"((160, 10000), (648, 10000), (871, 10000))",shujun,72,72,20631,20631
+shu-221-advance,one,shu,58,shujun,jianning,"((160, 10000), (648, 10000), (871, 10000))",shujun,72,72,20631,21702
+shu-221-advance,two,shu,58,shujun,jianning,"((160, 10000), (648, 10000), (871, 10000))",shujun,72,72,20631,21702
+shi-346,normal,shi_xie,91,cangwu,yuzhang,"((331, 10000),)",cangwu,114,114,2045,2045
+shi-346,one,shi_xie,91,cangwu,yuzhang,"((331, 10000),)",cangwu,114,114,2045,2563
+shi-346,two,shi_xie,91,cangwu,yuzhang,"((331, 10000),)",cangwu,114,114,2045,2537
+208-10-934101,normal,goguryeo,58,xuantu,guonei,"((1058, 0),)",guonei,61,61,0,0
+208-10-934101,normal,goguryeo,117,liaodong,xuantu,"((1058, 0),)",xuantu,119,119,0,0
+208-10-934101,normal,goguryeo,119,xuantu,guonei,"(('clerk-000417', 0),)",guonei,123,123,0,0
+208-10-934101,normal,goguryeo,150,liaodong,xuantu,"((711, 0),)",xuantu,151,151,0,0
+208-10-934101,normal,goguryeo,166,liaodong,xuantu,"((711, 6398),)",xuantu,167,167,6398,6398
+208-10-934101,normal,liu_zhang,7,nanan,wudu,"((314, 0),)",wudu,9,9,0,0
+208-10-934101,normal,liu_zhang,8,badong,fuling,"((636, 0),)",fuling,10,10,0,0
+208-10-934101,normal,liu_zhang,11,guanghan,zangke,"((991, 10000),)",guanghan,34,34,5283,5283
+208-10-934101,normal,liu_zhang,11,yinping,zangke,"((885, 3499),)",yinping,38,38,2014,2014
+208-10-934101,normal,liu_zhang,17,bajun,baxi,"((790, 742), (718, 0))",baxi,19,19,742,742
+208-10-934101,normal,liu_zhang,40,jiangxia,wuling,"((600, 10000),)",wuling,42,42,10000,10000
+208-10-934101,normal,liu_zhang,50,xincheng,badong,"((941, 0),)",badong,52,52,0,0
+208-10-934101,normal,liu_zhang,53,linhe,lingling,"((813, 10000),)",lingling,56,56,10000,10000
+208-10-934101,normal,liu_zhang,55,guanghan,wudu,"((991, 10000),)",guanghan,65,65,8592,8592
+208-10-934101,normal,liu_zhang,56,wudu,yinping,"((314, 0), (230, 0))",yinping,58,58,0,0
+208-10-934101,normal,liu_zhang,58,hanzhong,jiameng,"((932, 0),)",jiameng,60,60,0,0
+208-10-934101,normal,liu_zhang,60,xincheng,badong,"((121, 0),)",badong,62,62,0,0
+208-10-934101,normal,liu_zhang,72,xincheng,badong,"((235, 0),)",badong,74,74,0,0
+208-10-934101,normal,liu_zhang,77,nanyang,donghai,"((868, 10000),)",nanyang,85,85,9411,9411
+208-10-934101,normal,liu_zhang,78,donghai,langya,"((798, 0), (132, 0))",langya,79,79,0,0
+208-10-934101,normal,liu_zhang,78,shangdang,hedong,"(('clerk-000318', 0),)",hedong,80,80,0,0
+208-10-934101,normal,liu_zhang,78,shangdang,henei,"((375, 0),)",henei,80,80,0,0
+208-10-934101,normal,liu_zhang,79,hongnong,hedong,"((968, 3289),)",hedong,80,80,3289,3289
+208-10-934101,normal,liu_zhang,86,shanyang,dongjun,"((66, 0),)",dongjun,87,87,0,0
+208-10-934101,normal,liu_zhang,87,qiao,chenliu,"((270, 6153),)",chenliu,88,88,6153,6153
+208-10-934101,normal,liu_zhang,91,jiangxia,dongjun,"((903, 10000),)",jiangxia,97,97,10000,10000
+208-10-934101,normal,liu_zhang,92,dongjun,chenliu,"((766, 1848),)",chenliu,93,93,1848,1848
+208-10-934101,normal,liu_zhang,93,chenliu,henei,"(('clerk-000366', 0), ('clerk-000352', 976), (766, 1848))",henei,94,94,2824,2824
+208-10-934101,normal,liu_zhang,93,langya,chengyang,"((132, 0),)",chengyang,94,94,0,0
+208-10-934101,normal,liu_zhang,97,dongguan,chengyang,"((445, 3682),)",chengyang,98,98,3682,3682
+208-10-934101,normal,liu_zhang,97,jingzhao,fengyi,"((489, 0), (316, 1258))",fengyi,98,98,1258,1258
+208-10-934101,normal,liu_zhang,98,jiyin,liang,"((504, 0), (245, 721))",liang,99,99,721,721
+208-10-934101,normal,liu_zhang,98,langya,chengyang,"((132, 0),)",chengyang,99,99,0,0
+208-10-934101,normal,liu_zhang,99,chenliu,yingchuan,"(('clerk-000391', 7110), (517, 0), (839, 10000), ('clerk-000367', 2479))",yingchuan,100,100,19589,19589
+208-10-934101,normal,liu_zhang,100,henei,hedong,"((101, 0),)",hedong,101,101,0,0
+208-10-934101,normal,liu_zhang,102,hanzhong,wudu,"((230, 0),)",wudu,104,104,0,0
+208-10-934101,normal,liu_zhang,108,wudu,yinping,"((230, 85),)",yinping,110,110,85,85
+208-10-934101,normal,liu_zhang,110,wei,henei,"((66, 2000),)",henei,112,112,2000,2000
+208-10-934101,normal,liu_zhang,110,yinping,guanghan,"((230, 85), (885, 130))",guanghan,114,114,215,215
+208-10-934101,normal,liu_zhang,111,xinggu,jianning,"((848, 9293),)",jianning,114,114,8232,8232
+208-10-934101,normal,liu_zhang,111,yingchuan,henei,"((769, 10000),)",yingchuan,113,113,9507,9507
+208-10-934101,normal,liu_zhang,112,fufeng,jingzhao,"((634, 0),)",jingzhao,113,113,0,0
+208-10-934101,normal,liu_zhang,112,henei,chenliu,"((66, 2000), ('clerk-000303', 2000), (766, 0))",chenliu,113,113,4000,4000
+208-10-934101,normal,liu_zhang,113,henan,hedong,"(('clerk-000338', 3378), (158, 0), (527, 0))",hedong,114,114,3378,3378
+208-10-934101,normal,liu_zhang,114,henan,yingchuan,"((769, 0),)",yingchuan,115,115,0,0
+208-10-934101,normal,liu_zhang,115,hedong,hongnong,"((158, 3742),)",hongnong,116,116,3742,3742
+208-10-934101,normal,liu_zhang,116,chenliu,yingchuan,"((839, 0), (766, 0))",yingchuan,117,117,0,0
+208-10-934101,normal,liu_zhang,117,langya,chengyang,"((798, 0),)",chengyang,118,118,0,0
+208-10-934101,normal,liu_zhang,117,yingchuan,henan,"(('clerk-000367', 0), ('clerk-000303', 0))",henan,118,118,0,0
+208-10-934101,normal,liu_zhang,118,dongguan,chengyang,"(('clerk-000405', 2072),)",chengyang,119,119,2072,2072
+208-10-934101,normal,liu_zhang,119,henan,hedong,"((839, 85),)",hedong,120,120,85,85
+208-10-934101,normal,liu_zhang,119,langya,chengyang,"((132, 0),)",chengyang,120,120,0,0
+208-10-934101,normal,liu_zhang,120,wudu,yinping,"(('clerk-000215', 0),)",yinping,123,123,0,0
+208-10-934101,normal,liu_zhang,120,xiangyang,jiangxia,"((767, 0),)",jiangxia,122,122,0,0
+208-10-934101,normal,liu_zhang,121,henei,hedong,"((206, 0),)",hedong,122,122,0,0
+208-10-934101,normal,liu_zhang,121,nanyang,nanxiang,"((531, 1643),)",nanxiang,122,122,1643,1643
+208-10-934101,normal,liu_zhang,122,hedong,hongnong,"(('clerk-000367', 32), (839, 85))",hongnong,123,123,117,117
+208-10-934101,normal,liu_zhang,122,henan,hongnong,"((158, 0),)",hongnong,123,123,0,0
+208-10-934101,normal,liu_zhang,123,hongnong,fengyi,"((968, 0), ('clerk-000367', 32), (839, 0))",fengyi,124,124,32,32
+208-10-934101,normal,liu_zhang,127,fengyi,jingzhao,"((206, 0),)",jingzhao,128,128,0,0
+208-10-934101,normal,ma_teng,26,fufeng,guangwei,"((90, 0),)",guangwei,29,29,0,0
+208-10-934101,normal,ma_teng,26,fufeng,tianshui,"((765, 0),)",tianshui,29,29,0,0
+208-10-934101,normal,ma_teng,93,wudu,nanan,"((1024, 0),)",nanan,95,95,0,0
+208-10-934101,normal,ma_teng,100,wudu,nanan,"((1024, 2161),)",nanan,102,102,2161,2161
+208-10-934101,normal,ma_teng,108,wudu,nanan,"((1024, 3370),)",nanan,110,110,3370,3370
+208-10-934101,normal,ma_teng,131,fufeng,guangwei,"((765, 2525),)",guangwei,134,134,2327,2327
+208-10-934101,normal,ma_teng,143,guangwei,tianshui,"((765, 0),)",tianshui,144,144,0,0
+208-10-934101,normal,ma_teng,144,tianshui,nanan,"((40, 0),)",nanan,145,145,0,0
+208-10-934101,normal,ma_teng,145,nanan,longxi,"((765, 3692),)",longxi,146,146,3692,3692
+208-10-934101,normal,ma_teng,152,tianshui,guangwei,"((765, 0),)",guangwei,153,153,0,0
+208-10-934101,normal,shi_xie,7,linhe,nanhai,"((333, 0),)",nanhai,8,8,0,0
+208-10-934101,normal,shi_xie,38,guiyang,linhe,"((967, 0),)",linhe,41,41,0,0
+208-10-934101,normal,shi_xie,53,linhe,cangwu,"((339, 2205),)",cangwu,54,54,2205,2205
+208-10-934101,normal,shi_xie,88,linhe,cangwu,"((339, 1167),)",cangwu,89,89,1167,1167
+208-10-934101,normal,song_jian,6,nanan,longxi,"((602, 2787),)",longxi,7,7,2787,2787
+208-10-934101,normal,wei,1,beihai,hefei,"((76, 1286), (1034, 1225))",beihai,8,8,2485,2485
+208-10-934101,normal,wei,2,guangling,xiapi,"((445, 2660),)",xiapi,3,3,2660,2660
+208-10-934101,normal,wei,3,xiapi,donghai,"((943, 0), (445, 0))",donghai,4,4,0,0
+208-10-934101,normal,wei,6,badong,nanjun,"((538, 0),)",nanjun,7,7,0,0
+208-10-934101,normal,wei,6,xincheng,nanxiang,"((591, 0),)",nanxiang,8,8,0,0
+208-10-934101,normal,wei,12,xiapi,donghai,"((132, 0),)",donghai,13,13,0,0
+208-10-934101,normal,wei,12,xiapi,pengcheng,"((617, 0),)",pengcheng,13,13,0,0
+208-10-934101,normal,wei,13,xiapi,pengcheng,"((99, 0),)",pengcheng,14,14,0,0
+208-10-934101,normal,wei,13,xiapi,qiao,"((464, 0),)",qiao,14,14,0,0
+208-10-934101,normal,wei,17,lujiang,hefei,"((15, 0),)",hefei,18,18,0,0
+208-10-934101,normal,wei,21,xihe,hefei,"((514, 1650),)",xihe,31,31,1583,1583
+208-10-934101,normal,wei,22,hefei,jiujiang,"((15, 5755),)",jiujiang,23,23,5755,5755
+208-10-934101,normal,wei,27,xiapi,donghai,"((132, 0),)",donghai,28,28,0,0
+208-10-934101,normal,wei,27,xiapi,pengcheng,"((617, 0),)",pengcheng,28,28,0,0
+208-10-934101,normal,wei,33,lujiang,jiujiang,"((770, 0),)",jiujiang,34,34,0,0
+208-10-934101,normal,wei,33,lujiang,runan,"((70, 0),)",runan,34,34,0,0
+208-10-934101,normal,wei,34,jiujiang,qiao,"((15, 0), (504, 0))",qiao,35,35,0,0
+208-10-934101,normal,wei,35,qiao,chenliu,"((770, 0),)",chenliu,36,36,0,0
+208-10-934101,normal,wei,37,xiangyang,jiangxia,"((244, 0),)",jiangxia,39,39,0,0
+208-10-934101,normal,wei,39,runan,chenliu,"((70, 0),)",chenliu,41,41,0,0
+208-10-934101,normal,wei,39,xiapi,donghai,"((132, 0),)",donghai,40,40,0,0
+208-10-934101,normal,wei,39,xiapi,pengcheng,"((617, 0),)",pengcheng,40,40,0,0
+208-10-934101,normal,wei,40,donghai,beihai,"((446, 0),)",beihai,42,42,0,0
+208-10-934101,normal,wei,40,jiangxia,nanjun,"((912, 0), (88, 0))",nanjun,41,41,0,0
+208-10-934101,normal,wei,41,yiyang,nanjun,"((294, 0),)",nanjun,43,43,0,0
+208-10-934101,normal,wei,44,yidu,nanjun,"((219, 0),)",nanjun,45,45,0,0
+208-10-934101,normal,wei,45,nanjun,yiling,"((913, 7136),)",yiling,46,46,7136,7136
+208-10-934101,normal,wei,51,hedong,henei,"((747, 5838),)",henei,53,53,5838,5838
+208-10-934101,normal,wei,51,qiao,chenliu,"((770, 0),)",chenliu,53,53,0,0
+208-10-934101,normal,wei,56,xincheng,hanzhong,"((206, 8414), (578, 10000))",hanzhong,59,59,18414,18414
+208-10-934101,normal,wei,60,shangdang,henei,"((592, 0),)",henei,62,62,0,0
+208-10-934101,normal,wei,61,chenliu,dongjun,"((15, 4316),)",dongjun,62,62,4316,4316
+208-10-934101,normal,wei,61,danyang,hefei,"((520, 10000), (580, 0))",hefei,62,62,10000,10000
+208-10-934101,normal,wei,62,henei,wei,"((747, 0),)",wei,63,63,0,0
+208-10-934101,normal,wei,63,taiyuan,shanyang,"((839, 10000),)",taiyuan,69,69,10000,10000
+208-10-934101,normal,wei,64,chenliu,dongjun,"((103, 0), (15, 0))",dongjun,65,65,0,0
+208-10-934101,normal,wei,64,chenliu,jiyin,"((120, 0),)",jiyin,65,65,0,0
+208-10-934101,normal,wei,65,dongjun,dongping,"((714, 0), (504, 0))",dongping,66,66,0,0
+208-10-934101,normal,wei,65,jiujiang,hefei,"((82, 0),)",hefei,66,66,0,0
+208-10-934101,normal,wei,66,chenliu,liang,"(('clerk-000290', 0),)",liang,67,67,0,0
+208-10-934101,normal,wei,66,hongnong,fengyi,"((54, 7900),)",fengyi,67,67,7900,7900
+208-10-934101,normal,wei,69,langya,beihai,"(('clerk-000254', 0),)",beihai,70,70,0,0
+208-10-934101,normal,wei,69,taiyuan,chengyang,"((839, 10000),)",taiyuan,79,79,10000,10000
+208-10-934101,normal,wei,70,chenliu,liang,"(('clerk-000290', 0),)",liang,71,71,0,0
+208-10-934101,normal,wei,71,jiyin,dongping,"((120, 0), ('clerk-000252', 2000))",dongping,72,72,2000,2000
+208-10-934101,normal,wei,72,dongguan,beihai,"(('clerk-000284', 4563),)",beihai,73,73,4563,4563
+208-10-934101,normal,wei,75,wuchang,jiangxia,"((188, 10000),)",wuchang,77,77,9702,9702
+208-10-934101,normal,wei,81,henei,wei,"((527, 0), (592, 0))",wei,82,82,0,0
+208-10-934101,normal,wei,87,jingzhao,anding,"((544, 0),)",anding,89,89,0,0
+208-10-934101,normal,wei,88,donghai,qiao,"((636, 10000),)",donghai,92,92,9316,9316
+208-10-934101,normal,wei,92,shangyong,xicheng,"((56, 3065), (235, 10000))",xicheng,94,94,13065,13065
+208-10-934101,normal,wei,92,yinping,wudu,"((314, 0),)",wudu,94,94,0,0
+208-10-934101,normal,wei,95,qinghe,langya,"((66, 10000),)",qinghe,101,101,10000,10000
+208-10-934101,normal,wei,97,jiyin,shanyang,"((467, 0),)",shanyang,98,98,0,0
+208-10-934101,normal,wei,98,beihai,dongguan,"((15, 10000),)",beihai,100,100,9604,9604
+208-10-934101,normal,wei,98,liaodong,liaoxi,"(('clerk-000291', 0), (175, 0))",liaoxi,100,100,0,0
+208-10-934101,normal,wei,99,chenliu,dongjun,"((770, 0),)",dongjun,100,100,0,0
+208-10-934101,normal,wei,99,hanzhong,wudu,"((314, 10000),)",hanzhong,103,103,8592,8592
+208-10-934101,normal,wei,100,beihai,daifang,"(('clerk-000284', 30), (15, 0), (617, 0))",daifang,102,102,3,3
+208-10-934101,normal,wei,100,fufeng,anding,"((122, 0),)",anding,102,102,0,0
+208-10-934101,normal,wei,100,wudu,hanzhong,"((932, 1777),)",hanzhong,102,102,1777,1777
+208-10-934101,normal,wei,102,henei,shangdang,"((759, 0),)",shangdang,104,104,0,0
+208-10-934101,normal,wei,102,liaodong,donglai,"((1032, 6393),)",donglai,108,108,933,933
+208-10-934101,normal,wei,104,shangdang,taiyuan,"((376, 0),)",taiyuan,107,107,0,0
+208-10-934101,normal,wei,106,langya,beihai,"((423, 0),)",beihai,108,108,0,0
+208-10-934101,normal,wei,108,wei,changshan,"((747, 96),)",changshan,109,109,96,96
+208-10-934101,normal,wei,114,chenliu,liang,"((516, 0),)",liang,115,115,0,0
+208-10-934101,normal,wei,114,langya,donghai,"((446, 0),)",donghai,115,115,0,0
+208-10-934101,normal,wei,116,henan,hedong,"((206, 85),)",hedong,117,117,85,85
+208-10-934101,normal,wei,117,hedong,henei,"((206, 0), (876, 32))",henei,118,118,32,32
+208-10-934101,normal,wei,118,henei,chenliu,"((777, 80), (876, 32))",chenliu,119,119,112,112
+208-10-934101,normal,wei,118,langya,beihai,"((1034, 0),)",beihai,120,120,0,0
+208-10-934101,normal,wei,120,shangdang,taiyuan,"((770, 3702),)",taiyuan,123,123,3518,3518
+208-10-934101,normal,wei,127,chenliu,dongjun,"((876, 0),)",dongjun,128,128,0,0
+208-10-934101,normal,wei,127,xincheng,hanzhong,"((578, 0),)",hanzhong,130,130,0,0
+208-10-934101,normal,wei,131,chenliu,yingchuan,"((504, 0),)",yingchuan,132,132,0,0
+208-10-934101,normal,wei,132,chenliu,dongjun,"((876, 0),)",dongjun,133,133,0,0
+208-10-934101,normal,wei,133,qiao,shanyang,"((375, 0),)",shanyang,134,134,0,0
+208-10-934101,normal,wei,134,chenliu,henei,"(('clerk-000452', 0),)",henei,135,135,0,0
+208-10-934101,normal,wei,138,shanyang,donghai,"((979, 6235),)",donghai,139,139,6235,6235
+208-10-934101,normal,wei,139,guonei,xuantu,"(('clerk-000457', 0), (780, 0))",xuantu,142,142,0,0
+208-10-934101,normal,wei,139,jiyin,liang,"((516, 0),)",liang,140,140,0,0
+208-10-934101,normal,wei,141,liang,chenliu,"((516, 1813),)",chenliu,143,143,1813,1813
+208-10-934101,normal,wei,142,shanyang,dongping,"((411, 0),)",dongping,143,143,0,0
+208-10-934101,normal,wei,143,chenliu,dongjun,"((510, 0), (516, 0))",dongjun,144,144,0,0
+208-10-934101,normal,wei,143,xiapi,donghai,"((979, 0),)",donghai,144,144,0,0
+208-10-934101,normal,wei,146,liaoxi,liucheng,"(('clerk-000291', 0),)",liucheng,149,149,0,0
+208-10-934101,normal,wei,146,longxi,nanan,"((123, 0),)",nanan,147,147,0,0
+208-10-934101,normal,wei,147,liucheng,qiao,"((175, 10000),)",liucheng,165,165,6877,6877
+208-10-934101,normal,wei,148,tianshui,fufeng,"((123, 0),)",fufeng,152,152,0,0
+208-10-934101,normal,wei,149,xiangyang,anding,"(('clerk-000447', 2835),)",xiangyang,161,161,2381,2381
+208-10-934101,normal,wei,150,donghai,beihai,"((979, 0),)",beihai,152,152,0,0
+208-10-934101,normal,wei,152,lujiang,runan,"((517, 0),)",runan,153,153,0,0
+208-10-934101,normal,wei,153,fufeng,anding,"((123, 1353),)",anding,155,155,1353,1353
+208-10-934101,normal,wei,154,runan,chenliu,"((517, 657),)",chenliu,156,156,657,657
+208-10-934101,normal,wei,155,qiao,chenliu,"((833, 0),)",chenliu,156,156,0,0
+208-10-934101,normal,wei,158,chenliu,dongjun,"((517, 0),)",dongjun,159,159,0,0
+208-10-934101,normal,wei,161,fufeng,jingzhao,"((868, 0), (383, 0))",jingzhao,162,162,0,0
+208-10-934101,normal,wei,162,chenliu,henei,"(('clerk-000452', 0), (150, 0))",henei,163,163,0,0
+208-10-934101,normal,wei,162,danyang,jiujiang,"((922, 0),)",jiujiang,163,163,0,0
+208-10-934101,normal,wei,162,donghai,beihai,"((979, 0),)",beihai,164,164,0,0
+208-10-934101,normal,wei,163,chenliu,yingchuan,"((1008, 0),)",yingchuan,164,164,0,0
+208-10-934101,normal,wei,167,xiapi,donghai,"((903, 0),)",donghai,168,168,0,0
+208-10-934101,normal,wei,168,chenliu,yingchuan,"((1008, 0),)",yingchuan,169,169,0,0
+208-10-934101,normal,wei,168,jiujiang,hefei,"((922, 0),)",hefei,169,169,0,0
+208-10-934101,normal,wei,173,chenliu,yingchuan,"((1008, 0),)",yingchuan,174,174,0,0
+208-10-934101,normal,wei,175,qiao,chenliu,"((375, 0),)",chenliu,176,176,0,0
+208-10-934101,normal,wei,177,lelang,liaodong,"((987, 10000),)",lelang,181,181,8592,8592
+208-10-934101,normal,wei,177,runan,xiangyang,"((160, 0),)",xiangyang,179,179,0,0
+208-10-934101,normal,wu,1,qichun,wujun,"((147, 846),)",qichun,7,7,846,846
+208-10-934101,normal,wu,1,qichun,wujun,"((287, 910), (985, 895), (483, 877))",qichun,7,7,2682,2682
+208-10-934101,normal,wu,1,qichun,wujun,"((590, 950), (334, 942), (562, 933))",qichun,7,7,2825,2825
+208-10-934101,normal,wu,2,lujiang,chaisang,"((136, 0), (246, 0), (313, 0), (388, 0), (461, 677), (561, 0), (585, 1257), (697, 0), (837, 0), (984, 0))",chaisang,4,4,1934,1934
+208-10-934101,normal,wu,6,guiyang,luling,"((378, 0),)",luling,9,9,0,0
+208-10-934101,normal,wu,6,nanhai,kuaiji,"((1048, 2446), (284, 27))",kuaiji,24,24,99,99
+208-10-934101,normal,wu,10,wuchang,qichun,"((302, 0),)",qichun,11,11,0,0
+208-10-934101,normal,wu,23,jiujiang,hefei,"((411, 0),)",hefei,24,24,0,0
+208-10-934101,normal,wu,51,danyang,jiujiang,"((357, 10000),)",danyang,53,53,9129,9129
+208-10-934101,normal,wu,51,qiao,jiujiang,"((934, 5321),)",jiujiang,52,52,5321,5321
+208-10-934101,normal,wu,52,jiujiang,danyang,"((934, 0),)",danyang,53,53,0,0
+208-10-934101,normal,wu,52,xiapi,guangling,"((536, 0),)",guangling,53,53,0,0
+208-10-934101,normal,wu,53,hefei,danyang,"((411, 0),)",danyang,54,54,0,0
+208-10-934101,normal,wu,54,qichun,chaisang,"((302, 1980),)",chaisang,55,55,1980,1980
+208-10-934101,normal,wu,57,danyang,guangling,"((934, 0), (411, 0))",guangling,58,58,0,0
+208-10-934101,normal,wu,57,linhe,guiyang,"((378, 3565),)",guiyang,60,60,3458,3458
+208-10-934101,normal,wu,74,runan,jiujiang,"((978, 805),)",jiujiang,75,75,805,805
+208-10-934101,normal,wu,77,hefei,jiujiang,"((411, 0),)",jiujiang,78,78,0,0
+208-10-934101,normal,wu,85,changsha,guiyang,"(('clerk-000329', 4579),)",guiyang,87,87,4579,4579
+208-10-934101,normal,wu,97,wuchang,qichun,"((369, 0),)",qichun,98,98,0,0
+208-10-934101,normal,wu,99,lujiang,chenliu,"((146, 10000),)",lujiang,105,105,9037,9037
+208-10-934101,normal,wu,100,liaodong,wujun,"((987, 1559),)",wujun,114,114,87,87
+208-10-934101,normal,wu,134,runan,shanyang,"((883, 10000),)",runan,138,138,9316,9316
+208-10-934101,normal,wu,142,chenliu,qiao,"((851, 0),)",qiao,143,143,0,0
+208-10-934101,normal,wu,142,yuzhang,liang,"(('clerk-000392', 10000),)",yuzhang,148,148,10000,10000
+208-10-934101,normal,wu,144,xiapi,danyang,"((388, 0), (372, 0))",danyang,146,146,0,0
+208-10-934101,normal,wu,145,xiapi,guangling,"((934, 0),)",guangling,146,146,0,0
+208-10-934101,normal,wu,151,jiujiang,danyang,"((978, 8418),)",danyang,152,152,8418,8418
+208-10-934101,normal,wu,158,danyang,hefei,"((662, 10000),)",danyang,160,160,9316,9316
+208-10-934101,normal,wu,159,hefei,danyang,"((922, 0),)",danyang,160,160,0,0
+208-10-934101,normal,wu,160,qiao,xiapi,"((890, 10000),)",qiao,162,162,9222,9222
+208-10-934101,normal,wu,161,xiapi,danyang,"((883, 0),)",danyang,163,163,0,0
+208-10-934101,normal,wu,165,qiao,chenliu,"((388, 0),)",chenliu,166,166,0,0
+208-10-934101,normal,wu,170,runan,chenliu,"((655, 0),)",chenliu,172,172,0,0
+208-10-934101,normal,zhang_lu,4,shangyong,xicheng,"((861, 4194),)",xicheng,6,6,4194,4194
+208-10-934101,one,liu_zhang,7,nanan,wudu,"((314, 0),)",wudu,9,9,0,0
+208-10-934101,one,liu_zhang,8,badong,fuling,"((636, 0),)",fuling,10,10,0,0
+208-10-934101,one,liu_zhang,11,guanghan,zangke,"((991, 10000),)",guanghan,34,34,5283,7844
+208-10-934101,one,shi_xie,7,linhe,nanhai,"((333, 0),)",nanhai,8,8,0,0
+208-10-934101,one,song_jian,6,nanan,longxi,"((602, 2787),)",longxi,7,7,2787,2787
+208-10-934101,one,wei,1,beihai,hefei,"((76, 1286), (1034, 1225))",beihai,8,8,2485,2485
+208-10-934101,one,wei,2,guangling,xiapi,"((445, 2660),)",xiapi,3,3,2660,2660
+208-10-934101,one,wei,3,xiapi,donghai,"((943, 0), (445, 0))",donghai,4,4,0,0
+208-10-934101,one,wei,6,badong,nanjun,"((538, 0),)",nanjun,7,7,0,0
+208-10-934101,one,wei,6,xincheng,nanxiang,"((591, 0),)",nanxiang,8,8,0,0
+208-10-934101,one,wu,1,qichun,wujun,"((147, 846),)",qichun,7,7,846,846
+208-10-934101,one,wu,1,qichun,wujun,"((287, 910), (985, 895), (483, 877))",qichun,7,7,2682,2682
+208-10-934101,one,wu,1,qichun,wujun,"((590, 950), (334, 942), (562, 933))",qichun,7,7,2825,2825
+208-10-934101,one,wu,2,lujiang,chaisang,"((136, 0), (246, 0), (313, 0), (388, 0), (461, 677), (561, 0), (585, 1257), (697, 0), (837, 0), (984, 0))",chaisang,4,4,1934,1934
+208-10-934101,one,wu,6,guiyang,luling,"((378, 0),)",luling,9,9,0,0
+208-10-934101,one,wu,6,nanhai,kuaiji,"((1048, 2446), (284, 27))",kuaiji,24,24,99,99
+208-10-934101,one,wu,10,wuchang,qichun,"((302, 0),)",qichun,11,11,0,0
+208-10-934101,one,wu,23,jiujiang,hefei,"((411, 0),)",hefei,24,24,0,0
+208-10-934101,one,zhang_lu,4,shangyong,xicheng,"((861, 4194),)",xicheng,6,6,4194,4194
+208-10-934101,two,liu_zhang,7,nanan,wudu,"((314, 0),)",wudu,9,9,0,0
+208-10-934101,two,liu_zhang,8,badong,fuling,"((636, 0),)",fuling,10,10,0,0
+208-10-934101,two,liu_zhang,11,guanghan,zangke,"((991, 10000),)",guanghan,34,34,5283,7844
+208-10-934101,two,shi_xie,7,linhe,nanhai,"((333, 0),)",nanhai,8,8,0,0
+208-10-934101,two,song_jian,6,nanan,longxi,"((602, 2787),)",longxi,7,7,2787,2787
+208-10-934101,two,wei,1,beihai,hefei,"((76, 1286), (1034, 1225))",beihai,8,8,2485,2485
+208-10-934101,two,wei,2,guangling,xiapi,"((445, 2660),)",xiapi,3,3,2660,2660
+208-10-934101,two,wei,3,xiapi,donghai,"((943, 0), (445, 0))",donghai,4,4,0,0
+208-10-934101,two,wei,6,badong,nanjun,"((538, 0),)",nanjun,7,7,0,0
+208-10-934101,two,wei,6,xincheng,nanxiang,"((591, 0),)",nanxiang,8,8,0,0
+208-10-934101,two,wu,1,qichun,wujun,"((147, 846),)",qichun,7,7,846,846
+208-10-934101,two,wu,1,qichun,wujun,"((287, 910), (985, 895), (483, 877))",qichun,7,7,2682,2682
+208-10-934101,two,wu,1,qichun,wujun,"((590, 950), (334, 942), (562, 933))",qichun,7,7,2825,2825
+208-10-934101,two,wu,2,lujiang,chaisang,"((136, 0), (246, 0), (313, 0), (388, 0), (461, 677), (561, 0), (585, 1257), (697, 0), (837, 0), (984, 0))",chaisang,4,4,1934,1934
+208-10-934101,two,wu,6,guiyang,luling,"((378, 0),)",luling,9,9,0,0
+208-10-934101,two,wu,6,nanhai,kuaiji,"((1048, 2446), (284, 27))",kuaiji,24,24,99,99
+208-10-934101,two,wu,10,wuchang,qichun,"((302, 0),)",qichun,11,11,0,0
+208-10-934101,two,wu,23,jiujiang,hefei,"((411, 0),)",hefei,24,24,0,0
+208-10-934101,two,zhang_lu,4,shangyong,xicheng,"((861, 4194),)",xicheng,6,6,4194,4194
+227-02-934102,normal,goguryeo,117,liaoxi,liaodong,"((1067, 0),)",liaodong,119,119,0,0
+227-02-934102,normal,goguryeo,119,liaodong,xuantu,"(('clerk-000537', 60),)",xuantu,120,120,60,60
+227-02-934102,normal,goguryeo,130,liaodong,xuantu,"((1062, 0), (839, 0))",xuantu,131,131,0,0
+227-02-934102,normal,shu,26,yiyang,xiangyang,"((441, 10000),)",xiangyang,27,27,10000,10000
+227-02-934102,normal,shu,28,shujun,hongnong,"((229, 1176),)",shujun,48,48,1070,1070
+227-02-934102,normal,shu,29,chenliu,henei,"((391, 0), (795, 0))",henei,30,30,0,0
+227-02-934102,normal,shu,31,fengyi,hongnong,"((578, 0),)",hongnong,32,32,0,0
+227-02-934102,normal,shu,32,hongnong,hedong,"((510, 0),)",hedong,33,33,0,0
+227-02-934102,normal,shu,39,guanghan,hedong,"((99, 981),)",guanghan,58,58,961,961
+227-02-934102,normal,shu,40,hongnong,henan,"((871, 0),)",henan,41,41,0,0
+227-02-934102,normal,shu,41,guanghan,wei,"((71, 31),)",guanghan,59,59,9,9
+227-02-934102,normal,shu,46,guanghan,dongjun,"((967, 31),)",guanghan,62,62,31,31
+227-02-934102,normal,shu,47,guanghan,dongjun,"((516, 31),)",guanghan,63,63,31,31
+227-02-934102,normal,shu,47,henan,hedong,"((59, 0),)",hedong,48,48,0,0
+227-02-934102,normal,shu,47,qinghe,dongjun,"((508, 0),)",dongjun,48,48,0,0
+227-02-934102,normal,shu,48,shujun,dongjun,"((413, 1070),)",shujun,64,64,1015,1015
+227-02-934102,normal,shu,51,hefei,jiujiang,"((124, 0), (382, 0), (719, 0))",jiujiang,52,52,0,0
+227-02-934102,normal,shu,51,yingchuan,chenliu,"((1015, 0),)",chenliu,52,52,0,0
+227-02-934102,normal,shu,52,hedong,henei,"((510, 0), (391, 0))",henei,53,53,0,0
+227-02-934102,normal,shu,54,xiangyang,nanyang,"((681, 0),)",nanyang,55,55,0,0
+227-02-934102,normal,shu,55,changshan,wei,"((953, 0),)",wei,56,56,0,0
+227-02-934102,normal,shu,56,henei,chenliu,"((510, 0),)",chenliu,57,57,0,0
+227-02-934102,normal,shu,57,xincheng,badong,"((922, 0),)",badong,59,59,0,0
+227-02-934102,normal,shu,58,wei,dongjun,"((953, 0),)",dongjun,59,59,0,0
+227-02-934102,normal,shu,59,nanyang,nanxiang,"((681, 5804),)",nanxiang,60,60,5804,5804
+227-02-934102,normal,shu,65,chenliu,dongjun,"((615, 0),)",dongjun,66,66,0,0
+227-02-934102,normal,shu,67,dongping,dongjun,"(('clerk-000376', 0),)",dongjun,68,68,0,0
+227-02-934102,normal,shu,68,nanyang,henan,"((578, 0),)",henan,69,69,0,0
+227-02-934102,normal,shu,69,dongjun,jiyin,"((615, 3853),)",jiyin,70,70,3853,3853
+227-02-934102,normal,shu,75,guanghan,chenliu,"((967, 27),)",guanghan,95,95,0,0
+227-02-934102,normal,shu,76,dongjun,chenliu,"((1007, 5544),)",chenliu,77,77,5544,5544
+227-02-934102,normal,shu,77,guanghan,qinghe,"((516, 27),)",guanghan,90,90,27,27
+227-02-934102,normal,shu,86,qinghe,pingyuan,"(('clerk-000428', 0), ('clerk-000330', 0))",pingyuan,87,87,0,0
+227-02-934102,normal,shu,87,badong,fuling,"((109, 154),)",fuling,89,89,154,154
+227-02-934102,normal,shu,87,runan,chenliu,"((111, 0),)",chenliu,89,89,0,0
+227-02-934102,normal,shu,92,pingyuan,leling,"((481, 0),)",leling,93,93,0,0
+227-02-934102,normal,shu,92,runan,chenliu,"(('clerk-000459', 0),)",chenliu,94,94,0,0
+227-02-934102,normal,shu,93,hanzhong,baxi,"((256, 1812), (524, 0))",baxi,95,95,1812,1812
+227-02-934102,normal,shu,93,nanyang,henan,"((209, 0),)",henan,94,94,0,0
+227-02-934102,normal,shu,94,wei,dongjun,"((953, 0),)",dongjun,95,95,0,0
+227-02-934102,normal,shu,94,xinggu,jianning,"((331, 0),)",jianning,97,97,0,0
+227-02-934102,normal,shu,96,hedong,henan,"((871, 2128),)",henan,97,97,2128,2128
+227-02-934102,normal,shu,96,wuwei,xiping,"(('clerk-000317', 29),)",xiping,98,98,27,27
+227-02-934102,normal,shu,97,hanzhong,jiameng,"(('clerk-000343', 0),)",jiameng,99,99,0,0
+227-02-934102,normal,shu,99,xinggu,jiaozhi,"((336, 6146),)",xinggu,107,107,6146,6146
+227-02-934102,normal,shu,115,yingchuan,xiangyang,"((467, 0), (254, 0))",xiangyang,117,117,0,0
+227-02-934102,normal,shu,117,liang,nanyang,"((380, 10000),)",liang,125,125,10000,10000
+227-02-934102,normal,shu,121,henan,nanyang,"((110, 0),)",nanyang,122,122,0,0
+227-02-934102,normal,shu,133,shanyang,jiyin,"(('clerk-000355', 0),)",jiyin,134,134,0,0
+227-02-934102,normal,shu,138,shanyang,donghai,"(('clerk-000355', 2960),)",donghai,139,139,2960,2960
+227-02-934102,normal,shu,142,lujiang,hefei,"((103, 0),)",hefei,143,143,0,0
+227-02-934102,normal,shu,143,runan,chenliu,"((671, 2666),)",chenliu,145,145,2666,2666
+227-02-934102,normal,shu,144,jiangxia,xiangyang,"((467, 0),)",xiangyang,146,146,0,0
+227-02-934102,normal,shu,145,jiujiang,qiao,"((103, 1884),)",qiao,146,146,1884,1884
+227-02-934102,normal,shu,147,xiapi,pengcheng,"((819, 0),)",pengcheng,148,148,0,0
+227-02-934102,normal,shu,150,jiangxia,xiangyang,"((382, 0),)",xiangyang,152,152,0,0
+227-02-934102,normal,shu,152,yiyang,jiangxia,"((615, 0),)",jiangxia,153,153,0,0
+227-02-934102,normal,shu,153,henei,chenliu,"((671, 0),)",chenliu,154,154,0,0
+227-02-934102,normal,shu,154,henei,chenliu,"(('clerk-000587', 0),)",chenliu,155,155,0,0
+227-02-934102,normal,shu,157,beihai,donghai,"((297, 0), ('clerk-000355', 0))",donghai,159,159,0,0
+227-02-934102,normal,shu,158,dongjun,chenliu,"(('clerk-000585', 0),)",chenliu,159,159,0,0
+227-02-934102,normal,shu,159,beihai,donghai,"(('clerk-000588', 210), (103, 10000))",donghai,161,161,10210,10210
+227-02-934102,normal,shu,160,dongping,jiyin,"((944, 3311),)",jiyin,161,161,3311,3311
+227-02-934102,normal,shu,161,chenliu,dongjun,"(('clerk-000585', 2312),)",dongjun,162,162,2312,2312
+227-02-934102,normal,shu,163,liang,xiangyang,"((382, 10000),)",liang,171,171,8506,8506
+227-02-934102,normal,shu,165,zhao,wei,"((633, 0),)",wei,166,166,0,0
+227-02-934102,normal,shu,166,xiangyang,jiangxia,"((254, 0),)",jiangxia,168,168,0,0
+227-02-934102,normal,shu,167,nanyang,nanxiang,"(('clerk-000545', 0),)",nanxiang,168,168,0,0
+227-02-934102,normal,shu,169,nanyang,xiangyang,"((813, 0),)",xiangyang,170,170,0,0
+227-02-934102,normal,shu,172,chenliu,jiyin,"(('clerk-000585', 0),)",jiyin,173,173,0,0
+227-02-934102,normal,shu,172,dongping,jiyin,"((944, 4625),)",jiyin,173,173,4625,4625
+227-02-934102,normal,shu,174,dongjun,chenliu,"((382, 10000),)",chenliu,175,175,10000,10000
+227-02-934102,normal,shu,179,chenliu,henei,"((129, 33),)",henei,180,180,33,33
+227-02-934102,normal,wei,6,nanjun,yiyang,"((209, 0), (615, 0))",yiyang,8,8,0,0
+227-02-934102,normal,wei,8,beihai,daifang,"((11, 6652),)",daifang,10,10,6652,6652
+227-02-934102,normal,wei,9,xicheng,shangyong,"((454, 0),)",shangyong,10,10,0,0
+227-02-934102,normal,wei,10,daifang,lelang,"((11, 0),)",lelang,11,11,0,0
+227-02-934102,normal,wei,10,shangyong,xincheng,"((795, 3386),)",xincheng,11,11,3386,3386
+227-02-934102,normal,wei,11,xincheng,nanxiang,"((391, 8629), (610, 1258), (848, 0), (795, 3386))",nanxiang,13,13,13273,13273
+227-02-934102,normal,wei,13,nanxiang,nanyang,"((391, 0), (610, 0), (795, 0), (454, 0))",nanyang,14,14,0,0
+227-02-934102,normal,wei,15,xincheng,nanyang,"((512, 0),)",nanyang,16,16,0,0
+227-02-934102,normal,wei,16,yinping,wudu,"((54, 570),)",wudu,18,18,570,570
+227-02-934102,normal,wei,17,lelang,liaodong,"((11, 0),)",liaodong,19,19,0,0
+227-02-934102,normal,wei,17,xiangyang,jiangxia,"((385, 0),)",jiangxia,19,19,0,0
+227-02-934102,normal,wei,18,poyang,lujiang,"((841, 0),)",lujiang,20,20,0,0
+227-02-934102,normal,wei,21,jiangxia,lujiang,"((297, 0),)",lujiang,23,23,0,0
+227-02-934102,normal,wei,22,danyang,hefei,"((819, 4092),)",hefei,23,23,4092,4092
+227-02-934102,normal,wei,22,luling,yuzhang,"((258, 0),)",yuzhang,23,23,0,0
+227-02-934102,normal,wei,24,henan,hedong,"((500, 1833),)",hedong,25,25,1833,1833
+227-02-934102,normal,wei,24,xiapi,jiujiang,"((971, 0),)",jiujiang,25,25,0,0
+227-02-934102,normal,wei,27,hedong,hongnong,"((500, 5976),)",hongnong,28,28,5976,5976
+227-02-934102,normal,wei,28,chenliu,runan,"((505, 0),)",runan,30,30,0,0
+227-02-934102,normal,wei,28,hongnong,fengyi,"((500, 5976),)",fengyi,29,29,5976,5976
+227-02-934102,normal,wei,29,fengyi,beidi,"((500, 0),)",beidi,30,30,0,0
+227-02-934102,normal,wei,30,chenliu,dongjun,"((115, 0),)",dongjun,31,31,0,0
+227-02-934102,normal,wei,32,dongjun,dongping,"((115, 0),)",dongping,33,33,0,0
+227-02-934102,normal,wei,33,dongping,jinan,"((831, 2298),)",jinan,34,34,2298,2298
+227-02-934102,normal,wei,33,henan,hongnong,"((110, 0),)",hongnong,34,34,0,0
+227-02-934102,normal,wei,34,qiao,jiujiang,"((941, 0),)",jiujiang,35,35,0,0
+227-02-934102,normal,wei,35,jinan,leling,"((115, 0),)",leling,36,36,0,0
+227-02-934102,normal,wei,38,runan,jiujiang,"((505, 0),)",jiujiang,39,39,0,0
+227-02-934102,normal,wei,39,lujiang,chaisang,"((297, 0),)",chaisang,41,41,0,0
+227-02-934102,normal,wei,40,shangdang,qinghe,"((391, 10000),)",shangdang,46,46,9900,9900
+227-02-934102,normal,wei,41,qichun,chaisang,"((543, 0),)",chaisang,42,42,0,0
+227-02-934102,normal,wei,41,tianshui,guangwei,"((206, 0), (1055, 0))",guangwei,42,42,0,0
+227-02-934102,normal,wei,43,nanan,longxi,"((1083, 3720), (103, 0))",longxi,44,44,3720,3720
+227-02-934102,normal,wei,44,longxi,jincheng,"((1083, 0), (87, 2078))",jincheng,46,46,2078,2078
+227-02-934102,normal,wei,46,jincheng,anding,"((87, 2078), (407, 1134))",anding,49,49,2896,2896
+227-02-934102,normal,wei,50,jiujiang,hefei,"((648, 0), (978, 0), (454, 1339))",hefei,51,51,1339,1339
+227-02-934102,normal,wei,51,xiapi,pengcheng,"((929, 0),)",pengcheng,52,52,0,0
+227-02-934102,normal,wei,56,liaodong,liaoxi,"((1038, 1814),)",liaoxi,58,58,1814,1814
+227-02-934102,normal,wei,60,chenliu,yingchuan,"((961, 0), (237, 0))",yingchuan,61,61,0,0
+227-02-934102,normal,wei,63,henan,hedong,"((512, 0),)",hedong,64,64,0,0
+227-02-934102,normal,wei,64,henei,hedong,"((391, 0),)",hedong,65,65,0,0
+227-02-934102,normal,wei,70,anding,chenliu,"((206, 10000),)",anding,85,85,7018,7018
+227-02-934102,normal,wei,71,chenliu,dongjun,"((839, 0),)",dongjun,72,72,0,0
+227-02-934102,normal,wei,73,hanzhong,jingzhao,"((980, 0), (240, 0), (724, 0))",jingzhao,76,76,0,0
+227-02-934102,normal,wei,75,jinan,leling,"((813, 0),)",leling,76,76,0,0
+227-02-934102,normal,wei,77,taishan,lean,"((16, 0),)",lean,78,78,0,0
+227-02-934102,normal,wei,78,jiangxia,xiangyang,"((209, 0),)",xiangyang,80,80,0,0
+227-02-934102,normal,wei,83,nanyang,xiangyang,"((973, 0), (610, 0))",xiangyang,84,84,0,0
+227-02-934102,normal,wei,85,xiangyang,yingchuan,"((209, 0), (973, 5973))",yingchuan,87,87,5973,5973
+227-02-934102,normal,wei,88,shangdang,leling,"(('clerk-000473', 2148),)",shangdang,96,96,2040,2040
+227-02-934102,normal,wei,89,anping,leling,"((831, 10000),)",anping,95,95,9507,9507
+227-02-934102,normal,wei,90,shangdang,leling,"((578, 10000),)",shangdang,99,99,9037,9037
+227-02-934102,normal,wei,91,chenliu,yingchuan,"((681, 0),)",yingchuan,92,92,0,0
+227-02-934102,normal,wei,91,henan,yingchuan,"((391, 0), (209, 0))",yingchuan,92,92,0,0
+227-02-934102,normal,wei,92,chenliu,dongjun,"(('clerk-000374', 0),)",dongjun,93,93,0,0
+227-02-934102,normal,wei,92,hongnong,fengyi,"((120, 3924), (961, 29))",fengyi,93,93,3953,3953
+227-02-934102,normal,wei,92,wei,dongjun,"((510, 10000),)",wei,94,94,9604,9604
+227-02-934102,normal,wei,92,wuwei,xijun,"(('clerk-000503', 0),)",xijun,93,93,0,0
+227-02-934102,normal,wei,93,zhangye,jiuquan,"(('clerk-000489', 0),)",jiuquan,95,95,0,0
+227-02-934102,normal,wei,94,qinghe,julu,"(('clerk-000374', 2000),)",julu,95,95,2000,2000
+227-02-934102,normal,wei,95,hedong,hongnong,"((120, 0),)",hongnong,96,96,0,0
+227-02-934102,normal,wei,95,julu,anping,"((99, 0), ('clerk-000499', 1013), ('clerk-000374', 2000))",anping,96,96,3013,3013
+227-02-934102,normal,wei,97,anping,chenliu,"((99, 10000),)",anping,101,101,9411,9411
+227-02-934102,normal,wei,97,henan,henei,"((380, 0),)",henei,98,98,0,0
+227-02-934102,normal,wei,98,jingzhao,liaoxi,"((240, 10000),)",jingzhao,113,113,7687,7687
+227-02-934102,normal,wei,100,liaoxi,liucheng,"((532, 1760),)",liucheng,103,103,1586,1586
+227-02-934102,normal,wei,100,shangdang,dongjun,"((578, 10000),)",shangdang,104,104,9900,9900
+227-02-934102,normal,wei,100,shangdang,yuyang,"((617, 10000),)",shangdang,108,108,10000,10000
+227-02-934102,normal,wei,101,dongjun,qinghe,"((71, 0),)",qinghe,102,102,0,0
+227-02-934102,normal,wei,101,youbeiping,yuyang,"(('clerk-000507', 0),)",yuyang,103,103,0,0
+227-02-934102,normal,wei,103,henan,pingyuan,"((839, 10000),)",henan,109,109,9129,9129
+227-02-934102,normal,wei,103,henei,dongjun,"((380, 10000),)",henei,109,109,8168,8168
+227-02-934102,normal,wei,103,yuyang,liucheng,"(('clerk-000442', 0),)",liucheng,108,108,0,0
+227-02-934102,normal,wei,104,dongjun,qinghe,"((449, 0),)",qinghe,105,105,0,0
+227-02-934102,normal,wei,104,jinan,pingyuan,"(('clerk-000397', 0),)",pingyuan,105,105,0,0
+227-02-934102,normal,wei,107,shangdang,leling,"((578, 10000),)",shangdang,112,112,8592,8592
+227-02-934102,normal,wei,109,dongjun,wei,"((510, 0),)",wei,110,110,0,0
+227-02-934102,normal,wei,110,pingyuan,anping,"(('clerk-000397', 0),)",anping,111,111,0,0
+227-02-934102,normal,wei,111,fufeng,anding,"((150, 0),)",anding,113,113,0,0
+227-02-934102,normal,wei,112,leling,pingyuan,"(('clerk-000322', 0),)",pingyuan,113,113,0,0
+227-02-934102,normal,wei,113,pingyuan,anping,"(('clerk-000330', 7864),)",anping,114,114,7864,7864
+227-02-934102,normal,wei,115,liaodong,liaoxi,"((649, 0),)",liaoxi,117,117,0,0
+227-02-934102,normal,wei,115,pingyuan,anping,"((831, 0),)",anping,116,116,0,0
+227-02-934102,normal,wei,116,liucheng,pingyuan,"((1041, 10000),)",liucheng,128,128,7533,7533
+227-02-934102,normal,wei,116,yingchuan,henan,"((681, 2818),)",henan,117,117,2818,2818
+227-02-934102,normal,wei,118,anping,dongjun,"((578, 10000),)",anping,122,122,9604,9604
+227-02-934102,normal,wei,118,dongping,dongjun,"((510, 0),)",dongjun,119,119,0,0
+227-02-934102,normal,wei,118,yingchuan,henan,"((681, 0), (391, 0))",henan,119,119,0,0
+227-02-934102,normal,wei,119,dongjun,qinghe,"((281, 0), (111, 25))",qinghe,120,120,25,25
+227-02-934102,normal,wei,119,henan,hedong,"((610, 0),)",hedong,120,120,0,0
+227-02-934102,normal,wei,119,jinan,pingyuan,"((857, 3607),)",pingyuan,120,120,3607,3607
+227-02-934102,normal,wei,120,anping,hedong,"((617, 10000),)",anping,131,131,6537,6537
+227-02-934102,normal,wei,120,dongjun,qinghe,"((510, 0),)",qinghe,121,121,0,0
+227-02-934102,normal,wei,120,pingyuan,anping,"((857, 0),)",anping,121,121,0,0
+227-02-934102,normal,wei,121,qinghe,julu,"((111, 25),)",julu,122,122,25,25
+227-02-934102,normal,wei,123,wei,changshan,"(('clerk-000529', 0),)",changshan,124,124,0,0
+227-02-934102,normal,wei,129,xuantu,liaodong,"((524, 0),)",liaodong,130,130,0,0
+227-02-934102,normal,wei,130,jinan,dongping,"((587, 0),)",dongping,131,131,0,0
+227-02-934102,normal,wei,133,jingzhao,jinan,"((645, 233),)",jingzhao,147,147,221,221
+227-02-934102,normal,wei,152,dongjun,wei,"((558, 0),)",wei,153,153,0,0
+227-02-934102,normal,wei,152,henan,hedong,"((397, 0), (110, 0))",hedong,153,153,0,0
+227-02-934102,normal,wei,158,henan,dongping,"((110, 10000),)",henan,172,172,9702,9702
+227-02-934102,normal,wei,160,dongping,dongjun,"((587, 0),)",dongjun,161,161,0,0
+227-02-934102,normal,wei,161,dongjun,qinghe,"((160, 0),)",qinghe,162,162,0,0
+227-02-934102,normal,wei,162,dongjun,wei,"((558, 0),)",wei,163,163,0,0
+227-02-934102,normal,wei,164,wei,changshan,"((558, 2000),)",changshan,165,165,2000,2000
+227-02-934102,normal,wei,168,xiangyang,nanyang,"((142, 4972),)",nanyang,169,169,4972,4972
+227-02-934102,normal,wei,169,jinan,dongping,"(('clerk-000529', 0),)",dongping,170,170,0,0
+227-02-934102,normal,wei,171,dongjun,dongping,"((160, 0),)",dongping,172,172,0,0
+227-02-934102,normal,wei,171,nanyang,henan,"((681, 0),)",henan,172,172,0,0
+227-02-934102,normal,wei,172,dongping,pingyuan,"((115, 0), (973, 10000), ('clerk-000529', 55))",pingyuan,173,173,10055,10055
+227-02-934102,normal,wei,172,leling,pingyuan,"((588, 0),)",pingyuan,173,173,0,0
+227-02-934102,normal,wei,172,qinghe,julu,"((587, 0),)",julu,173,173,0,0
+227-02-934102,normal,wei,175,jiyin,dongping,"((160, 0),)",dongping,176,176,0,0
+227-02-934102,normal,wei,176,henei,hedong,"(('clerk-000672', 648),)",hedong,177,177,648,648
+227-02-934102,normal,wei,176,pingyuan,anping,"((115, 0),)",anping,177,177,0,0
+227-02-934102,normal,wei,176,yingchuan,henan,"((681, 0),)",henan,177,177,0,0
+227-02-934102,normal,wei,177,dongping,dongjun,"((160, 0),)",dongjun,178,178,0,0
+227-02-934102,normal,wei,177,henan,hedong,"((317, 0), ('clerk-000545', 0))",hedong,178,178,0,0
+227-02-934102,normal,wei,178,henei,shangdang,"((610, 139),)",shangdang,180,180,135,135
+227-02-934102,normal,wei,180,shanyang,dongjun,"((973, 0),)",dongjun,181,181,0,0
+227-02-934102,normal,wu,1,lingling,danyang,"((368, 1407), (964, 1357), (69, 1346))",lingling,7,7,3702,3702
+227-02-934102,normal,wu,1,lingling,danyang,"((496, 1337), (234, 1325), (779, 1299))",lingling,7,7,3568,3568
+227-02-934102,normal,wu,1,lingling,danyang,"((678, 1258), (579, 1217))",lingling,7,7,2228,2228
+227-02-934102,normal,wu,1,wuling,danyang,"((387, 1308), (557, 1232))",wuling,5,5,2540,2540
+227-02-934102,normal,wu,1,wuling,danyang,"((888, 1337), (483, 1328), (303, 1308))",wuling,5,5,3973,3973
+227-02-934102,normal,wu,1,wuling,danyang,"((984, 1396), (136, 1357), (609, 1346))",wuling,5,5,4099,4099
+227-02-934102,normal,wu,1,yidu,danyang,"((313, 1161), (488, 1147))",yidu,5,5,2308,2308
+227-02-934102,normal,wu,1,yidu,danyang,"((705, 2229), (561, 1641), (169, 1167))",yidu,5,5,5037,5037
+227-02-934102,normal,wu,2,lujiang,chaisang,"((106, 0), (287, 117), (377, 0), (443, 0), (507, 0), (581, 0), (684, 0), (837, 0), (966, 1088))",chaisang,4,4,1205,1205
+227-02-934102,normal,wu,4,jiangxia,changsha,"((14, 0), (224, 0), (362, 0), (431, 0), (576, 1147), (668, 0), (729, 0), (934, 0))",changsha,6,6,1147,1147
+227-02-934102,normal,wu,5,yidu,xiapi,"((705, 10000),)",yidu,24,24,7018,7018
+227-02-934102,normal,wu,8,lingling,beihai,"((368, 10000),)",lingling,20,20,10000,10000
+227-02-934102,normal,wu,12,danyang,guangling,"((716, 0),)",guangling,13,13,0,0
+227-02-934102,normal,wu,12,lujiang,chaisang,"((507, 0),)",chaisang,14,14,0,0
+227-02-934102,normal,wu,12,lujiang,yuzhang,"((170, 0), (334, 0), (422, 0), (490, 0), (563, 0), (633, 0), (706, 0), (898, 0), (997, 0))",yuzhang,14,14,0,0
+227-02-934102,normal,wu,16,chaisang,poyang,"((507, 0),)",poyang,17,17,0,0
+227-02-934102,normal,wu,20,poyang,jianan,"((507, 0),)",jianan,23,23,0,0
+227-02-934102,normal,wu,21,yuzhang,luling,"((633, 0), (706, 798))",luling,22,22,798,798
+227-02-934102,normal,wu,24,xiapi,donghai,"((133, 0),)",donghai,25,25,0,0
+227-02-934102,normal,wu,30,xiapi,danyang,"((978, 0),)",danyang,32,32,0,0
+227-02-934102,normal,wu,40,qichun,poyang,"((495, 0),)",poyang,41,41,0,0
+227-02-934102,normal,wu,40,qichun,wuchang,"((552, 0),)",wuchang,41,41,0,0
+227-02-934102,normal,wu,46,kuaiji,donghai,"((281, 10000),)",kuaiji,54,54,10000,10000
+227-02-934102,normal,wu,47,xiapi,donghai,"((60, 0),)",donghai,48,48,0,0
+227-02-934102,normal,wu,60,jinan,qi,"((16, 0), ('clerk-000335', 0))",qi,61,61,0,0
+227-02-934102,normal,wu,61,jinan,taishan,"(('clerk-000270', 0), (79, 0))",taishan,62,62,0,0
+227-02-934102,normal,wu,62,nanyang,yiyang,"((973, 0),)",yiyang,63,63,0,0
+227-02-934102,normal,wu,66,qi,beihai,"(('clerk-000335', 0), (380, 0))",beihai,67,67,0,0
+227-02-934102,normal,wu,67,jinan,taishan,"((79, 0),)",taishan,68,68,0,0
+227-02-934102,normal,wu,73,jinan,dongping,"((380, 0),)",dongping,74,74,0,0
+227-02-934102,normal,wu,84,beihai,dongjun,"((819, 10000),)",beihai,88,88,9411,9411
+227-02-934102,normal,wu,84,runan,lujiang,"(('clerk-000452', 2800),)",lujiang,85,85,2800,2800
+227-02-934102,normal,wu,85,dongjun,dongping,"(('clerk-000397', 0),)",dongping,86,86,0,0
+227-02-934102,normal,wu,85,xiangyang,jiangxia,"((661, 0),)",jiangxia,87,87,0,0
+227-02-934102,normal,wu,86,xiapi,danyang,"((25, 0), ('clerk-000461', 0))",danyang,88,88,0,0
+227-02-934102,normal,wu,87,donghai,beihai,"((630, 0), ('clerk-000454', 0))",beihai,89,89,0,0
+227-02-934102,normal,wu,92,jiyin,dongping,"((71, 0),)",dongping,93,93,0,0
+227-02-934102,normal,wu,92,wuling,xiangyang,"((984, 10000),)",wuling,98,98,8946,8946
+227-02-934102,normal,wu,92,yiyang,jiangxia,"((100, 0),)",jiangxia,93,93,0,0
+227-02-934102,normal,wu,93,xiangyang,jiangxia,"((661, 0),)",jiangxia,95,95,0,0
+227-02-934102,normal,wu,97,donghai,langya,"((765, 0),)",langya,98,98,0,0
+227-02-934102,normal,wu,97,jiujiang,danyang,"((298, 0), (545, 0))",danyang,98,98,0,0
+227-02-934102,normal,wu,98,yiyang,nanjun,"((922, 0),)",nanjun,100,100,0,0
+227-02-934102,normal,wu,99,jiujiang,hefei,"((302, 0), (454, 0))",hefei,100,100,0,0
+227-02-934102,normal,wu,102,kuaiji,jinan,"((281, 10000),)",kuaiji,112,112,9900,9900
+227-02-934102,normal,wu,105,jinan,dongping,"(('clerk-000451', 0), ('clerk-000428', 2397))",dongping,106,106,2397,2397
+227-02-934102,normal,wu,110,beihai,pingyuan,"((16, 10000),)",beihai,114,114,9222,9222
+227-02-934102,normal,wu,112,pingyuan,dongping,"(('clerk-000428', 0),)",dongping,113,113,0,0
+227-02-934102,normal,wu,117,dongjun,shanyang,"((111, 0), (16, 0))",shanyang,118,118,0,0
+227-02-934102,normal,wu,117,pingyuan,jinan,"((832, 0),)",jinan,118,118,0,0
+227-02-934102,normal,wu,118,lingling,qi,"((69, 10000),)",lingling,126,126,10000,10000
+227-02-934102,normal,wu,118,wuling,dongping,"((705, 10000),)",wuling,161,161,352,352
+227-02-934102,normal,wu,124,qinghe,pingyuan,"((139, 0),)",pingyuan,125,125,0,0
+227-02-934102,normal,wu,125,donghai,dongping,"((819, 10000),)",donghai,129,129,9604,9604
+227-02-934102,normal,wu,125,pingyuan,dongping,"((115, 0), ('clerk-000186', 259))",dongping,126,126,259,259
+227-02-934102,normal,wu,126,dongping,jinan,"(('clerk-000186', 0), (139, 0))",jinan,127,127,0,0
+227-02-934102,normal,wu,127,dongping,jinan,"((115, 0),)",jinan,128,128,0,0
+227-02-934102,normal,wu,128,jiujiang,hefei,"((454, 0),)",hefei,129,129,0,0
+227-02-934102,normal,wu,128,jiujiang,lujiang,"((978, 0),)",lujiang,129,129,0,0
+227-02-934102,normal,wu,128,shanyang,donghai,"((16, 0),)",donghai,129,129,0,0
+227-02-934102,normal,wu,129,dongping,qi,"(('clerk-000454', 0),)",qi,130,130,0,0
+227-02-934102,normal,wu,130,pingyuan,leling,"(('clerk-000580', 0),)",leling,131,131,0,0
+227-02-934102,normal,wu,131,jinan,leling,"((139, 0),)",leling,132,132,0,0
+227-02-934102,normal,wu,132,xiapi,danyang,"((456, 0),)",danyang,134,134,0,0
+227-02-934102,normal,wu,134,danyang,guangling,"((545, 0),)",guangling,135,135,0,0
+227-02-934102,normal,wu,134,dongguan,qi,"(('clerk-000235', 10000),)",dongguan,136,136,9801,9801
+227-02-934102,normal,wu,134,yiyang,nanjun,"((679, 0), (922, 0))",nanjun,136,136,0,0
+227-02-934102,normal,wu,135,qi,beihai,"(('clerk-000454', 0),)",beihai,136,136,0,0
+227-02-934102,normal,wu,135,shanyang,lu,"((819, 858),)",lu,136,136,840,840
+227-02-934102,normal,wu,136,hefei,lujiang,"((454, 0), (16, 0))",lujiang,137,137,0,0
+227-02-934102,normal,wu,137,lujiang,chaisang,"((978, 0), (302, 0))",chaisang,139,139,0,0
+227-02-934102,normal,wu,139,danyang,guangling,"((545, 0),)",guangling,140,140,0,0
+227-02-934102,normal,wu,140,lujiang,chaisang,"((16, 0),)",chaisang,142,142,0,0
+227-02-934102,normal,wu,142,langya,shanyang,"((765, 10000),)",langya,148,148,7610,7610
+227-02-934102,normal,wu,143,guiyang,danyang,"(('clerk-000242', 10000),)",guiyang,155,155,9604,9604
+227-02-934102,normal,wu,144,jiujiang,danyang,"(('clerk-000599', 0),)",danyang,145,145,0,0
+227-02-934102,normal,wu,146,jiangxia,changsha,"((552, 1375), (661, 8974))",changsha,148,148,10349,10349
+227-02-934102,normal,wu,146,jiujiang,danyang,"((11, 0),)",danyang,147,147,0,0
+227-02-934102,normal,wu,150,wujun,nanjun,"(('clerk-000605', 10000),)",wujun,156,156,10000,10000
+227-02-934102,normal,wu,152,jiangxia,changsha,"((661, 966),)",changsha,154,154,966,966
+227-02-934102,normal,wu,159,dongping,jinan,"((765, 0),)",jinan,160,160,0,0
+227-02-934102,normal,wu,160,jinan,dongping,"(('clerk-000569', 0),)",dongping,161,161,0,0
+227-02-934102,normal,wu,161,dongjun,shanyang,"(('clerk-000460', 10000), ('clerk-000605', 953))",shanyang,162,162,10953,10953
+227-02-934102,normal,wu,161,dongping,qi,"(('clerk-000393', 0), (765, 19))",qi,162,162,19,19
+227-02-934102,normal,wu,162,jinan,qi,"((48, 0),)",qi,163,163,0,0
+227-02-934102,normal,wu,163,qi,beihai,"((264, 10000), (765, 0))",beihai,164,164,9900,9900
+227-02-934102,normal,wu,164,jinan,dongping,"(('clerk-000605', 0),)",dongping,165,165,0,0
+227-02-934102,normal,wu,165,dongping,shanyang,"(('clerk-000460', 0), ('clerk-000242', 982))",shanyang,166,166,982,982
+227-02-934102,normal,wu,172,nanyang,yiyang,"((380, 0),)",yiyang,173,173,0,0
+227-02-934102,normal,wu,173,julu,qinghe,"(('clerk-000460', 0),)",qinghe,174,174,0,0
+227-02-934102,normal,wu,173,pingyuan,leling,"(('clerk-000233', 0),)",leling,174,174,0,0
+227-02-934102,normal,wu,174,dongping,dongjun,"((765, 0),)",dongjun,175,175,0,0
+227-02-934102,normal,wu,175,nanyang,yiyang,"((380, 408),)",yiyang,176,176,408,408
+227-02-934102,normal,wu,177,nanyang,yiyang,"((380, 653),)",yiyang,178,178,653,653
+227-02-934102,normal,wu,177,pingyuan,jinan,"(('clerk-000233', 0),)",jinan,178,178,0,0
+227-02-934102,normal,wu,178,dongping,jinan,"((765, 0),)",jinan,179,179,0,0
+227-02-934102,normal,wu,179,shanyang,lu,"((48, 0),)",lu,180,180,0,0
+227-02-934102,one,wei,6,nanjun,yiyang,"((209, 0), (615, 0))",yiyang,8,8,0,0
+227-02-934102,one,wei,9,xicheng,shangyong,"((454, 0),)",shangyong,10,10,0,0
+227-02-934102,one,wei,10,daifang,lelang,"((11, 0),)",lelang,11,11,0,0
+227-02-934102,one,wu,1,lingling,danyang,"((368, 1407), (964, 1357), (69, 1346))",lingling,7,7,3702,3900
+227-02-934102,one,wu,1,lingling,danyang,"((496, 1337), (234, 1325), (779, 1299))",lingling,7,7,3568,3761
+227-02-934102,one,wu,1,lingling,danyang,"((678, 1258), (579, 1217))",lingling,7,7,2228,2348
+227-02-934102,one,wu,1,wuling,danyang,"((387, 1308), (557, 1232))",wuling,5,5,2540,2540
+227-02-934102,one,wu,1,wuling,danyang,"((888, 1337), (483, 1328), (303, 1308))",wuling,5,5,3973,3973
+227-02-934102,one,wu,1,wuling,danyang,"((984, 1396), (136, 1357), (609, 1346))",wuling,5,5,4099,4099
+227-02-934102,one,wu,1,yidu,danyang,"((313, 1161), (488, 1147))",yidu,5,5,2308,2308
+227-02-934102,one,wu,1,yidu,danyang,"((705, 2229), (561, 1641), (169, 1167))",yidu,5,5,5037,5037
+227-02-934102,one,wu,2,lujiang,chaisang,"((106, 0), (287, 117), (377, 0), (443, 0), (507, 0), (581, 0), (684, 0), (837, 0), (966, 1088))",chaisang,4,4,1205,1205
+227-02-934102,one,wu,4,jiangxia,changsha,"((14, 0), (224, 0), (362, 0), (431, 0), (576, 1147), (668, 0), (729, 0), (934, 0))",changsha,6,6,1147,1147
+227-02-934102,one,wu,5,yidu,xiapi,"((705, 10000),)",yidu,24,19,7018,10000
+227-02-934102,one,wu,8,lingling,beihai,"((368, 10000),)",lingling,20,20,10000,10000
+227-02-934102,one,wu,12,lujiang,chaisang,"((507, 0),)",chaisang,14,14,0,0
+227-02-934102,one,wu,12,lujiang,yuzhang,"((170, 0), (334, 0), (422, 0), (490, 0), (563, 0), (633, 0), (706, 0), (898, 0), (997, 0))",yuzhang,14,14,0,0
+227-02-934102,two,wei,6,nanjun,yiyang,"((209, 0), (615, 0))",yiyang,8,8,0,0
+227-02-934102,two,wei,9,xicheng,shangyong,"((454, 0),)",shangyong,10,10,0,0
+227-02-934102,two,wei,10,daifang,lelang,"((11, 0),)",lelang,11,11,0,0
+227-02-934102,two,wu,1,lingling,danyang,"((368, 1407), (964, 1357), (69, 1346))",lingling,7,7,3702,3900
+227-02-934102,two,wu,1,lingling,danyang,"((496, 1337), (234, 1325), (779, 1299))",lingling,7,7,3568,3761
+227-02-934102,two,wu,1,lingling,danyang,"((678, 1258), (579, 1217))",lingling,7,7,2228,2348
+227-02-934102,two,wu,1,wuling,danyang,"((387, 1308), (557, 1232))",wuling,5,5,2540,2540
+227-02-934102,two,wu,1,wuling,danyang,"((888, 1337), (483, 1328), (303, 1308))",wuling,5,5,3973,3973
+227-02-934102,two,wu,1,wuling,danyang,"((984, 1396), (136, 1357), (609, 1346))",wuling,5,5,4099,4099
+227-02-934102,two,wu,1,yidu,danyang,"((313, 1161), (488, 1147))",yidu,5,5,2308,2308
+227-02-934102,two,wu,1,yidu,danyang,"((705, 2229), (561, 1641), (169, 1167))",yidu,5,5,5037,5037
+227-02-934102,two,wu,2,lujiang,chaisang,"((106, 0), (287, 117), (377, 0), (443, 0), (507, 0), (581, 0), (684, 0), (837, 0), (966, 1088))",chaisang,4,4,1205,1205
+227-02-934102,two,wu,4,jiangxia,changsha,"((14, 0), (224, 0), (362, 0), (431, 0), (576, 1147), (668, 0), (729, 0), (934, 0))",changsha,6,6,1147,1147
+227-02-934102,two,wu,5,yidu,xiapi,"((705, 10000),)",yidu,24,19,7018,10000
+227-02-934102,two,wu,8,lingling,beihai,"((368, 10000),)",lingling,20,20,10000,10000
+227-02-934102,two,wu,12,lujiang,chaisang,"((507, 0),)",chaisang,14,14,0,0
+227-02-934102,two,wu,12,lujiang,yuzhang,"((170, 0), (334, 0), (422, 0), (490, 0), (563, 0), (633, 0), (706, 0), (898, 0), (997, 0))",yuzhang,14,14,0,0

@@ -1,0 +1,311 @@
+[
+  {
+    "mode": "normal",
+    "opening": 9156,
+    "closing": 1526,
+    "entries": [
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.travel._queue_march",
+        "before": 9156,
+        "after": 7620
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 7620,
+        "after": 7068
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 7068,
+        "after": 6516
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 6516,
+        "after": 5964
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 5964,
+        "after": 5499
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.finish_faction_turn",
+        "before": 5499,
+        "after": 5439
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.city_economy.settle_turn_grain",
+        "before": 5439,
+        "after": 5023
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 5023,
+        "after": 4471
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 4471,
+        "after": 3919
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 3919,
+        "after": 3367
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 3367,
+        "after": 2815
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 2815,
+        "after": 2263
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 2263,
+        "after": 2002
+      },
+      {
+        "turn": 92,
+        "event": "city_developed",
+        "details": {
+          "actor": "clerk-000097",
+          "development": "industry",
+          "gold": 14,
+          "before": 116,
+          "after": 118,
+          "gain": 2,
+          "governance_before": 87,
+          "governance_after": 88,
+          "gain_scale": 10
+        }
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.city_economy.settle_turn_grain",
+        "before": 2002,
+        "after": 1526
+      }
+    ]
+  },
+  {
+    "mode": "one",
+    "opening": 9156,
+    "closing": 0,
+    "entries": [
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.travel._queue_march",
+        "before": 9156,
+        "after": 7620
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 7620,
+        "after": 7068
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 7068,
+        "after": 6516
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 6516,
+        "after": 5964
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 5964,
+        "after": 5499
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.finish_faction_turn",
+        "before": 5499,
+        "after": 5439
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "v3093_watch.consider",
+        "before": 5439,
+        "after": 416
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.city_economy.settle_turn_grain",
+        "before": 416,
+        "after": 0
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.facilities._settle_grain_trade",
+        "before": 0,
+        "after": 416
+      },
+      {
+        "turn": 92,
+        "event": "grain_traded",
+        "details": {
+          "actor": "clerk-000097",
+          "direction": "buy",
+          "batches": 1,
+          "grain": 416,
+          "gold": 5,
+          "rate": 10,
+          "market_city": "cangwu",
+          "emergency": true
+        }
+      },
+      {
+        "turn": 92,
+        "event": "city_developed",
+        "details": {
+          "actor": "clerk-000097",
+          "development": "population",
+          "gold": 16,
+          "before": 45100,
+          "after": 46000,
+          "gain": 900,
+          "governance_before": 87,
+          "governance_after": 88
+        }
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.city_economy.settle_turn_grain",
+        "before": 416,
+        "after": 0
+      }
+    ]
+  },
+  {
+    "mode": "two",
+    "opening": 9156,
+    "closing": 0,
+    "entries": [
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.travel._queue_march",
+        "before": 9156,
+        "after": 7620
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 7620,
+        "after": 7068
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 7068,
+        "after": 6516
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 6516,
+        "after": 5964
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.run_automatic",
+        "before": 5964,
+        "after": 5499
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.domestic.finish_faction_turn",
+        "before": 5499,
+        "after": 5439
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "v3093_watch.consider",
+        "before": 5439,
+        "after": 832
+      },
+      {
+        "turn": 91,
+        "event": "warehouse",
+        "service": "remake.city_economy.settle_turn_grain",
+        "before": 832,
+        "after": 416
+      },
+      {
+        "turn": 92,
+        "event": "city_developed",
+        "details": {
+          "actor": "clerk-000097",
+          "development": "population",
+          "gold": 16,
+          "before": 45100,
+          "after": 46000,
+          "gain": 900,
+          "governance_before": 87,
+          "governance_after": 88
+        }
+      },
+      {
+        "turn": 92,
+        "event": "warehouse",
+        "service": "remake.city_economy.settle_turn_grain",
+        "before": 416,
+        "after": 0
+      }
+    ]
+  }
+]

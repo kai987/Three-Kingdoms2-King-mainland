@@ -1,0 +1,38 @@
+[
+  {
+    "case": "shu-221",
+    "mode": "normal",
+    "events": 3279,
+    "daily_meals": 123
+  },
+  {
+    "case": "shu-221",
+    "mode": "one",
+    "events": 3281,
+    "daily_meals": 123
+  },
+  {
+    "case": "shu-221-advance",
+    "mode": "normal",
+    "events": 3233,
+    "daily_meals": 123
+  },
+  {
+    "case": "shu-221-advance",
+    "mode": "one",
+    "events": 3227,
+    "daily_meals": 123
+  },
+  {
+    "case": "shi-346",
+    "mode": "normal",
+    "events": 4594,
+    "daily_meals": 225
+  },
+  {
+    "case": "shi-346",
+    "mode": "one",
+    "events": 4561,
+    "daily_meals": 225
+  }
+]
