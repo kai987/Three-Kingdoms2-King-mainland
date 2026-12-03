@@ -1,0 +1,1217 @@
+{
+  "boundary": {
+    "kind": "same_boundary",
+    "turn": 27,
+    "world": "5d87c6ddc465ce2f2368d413a6aeea2e6a5cff7a8c9846a99a2028f60816b3db",
+    "who": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 691,
+      "grain": 6959,
+      "books": 39,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        3470526703,
+        1681
+      ]
+    },
+    "tape_offset": 1,
+    "rng_offset": 0
+  },
+  "buy_before": {
+    "kind": "extra_before",
+    "turn": 27,
+    "world": "5d87c6ddc465ce2f2368d413a6aeea2e6a5cff7a8c9846a99a2028f60816b3db",
+    "who": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 691,
+      "grain": 6959,
+      "books": 39,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        3470526703,
+        1681
+      ]
+    }
+  },
+  "buy_after": {
+    "kind": "extra_after",
+    "turn": 27,
+    "world": "7e0b4357f7c4a9cb88f43ed766d0c3a6a6f48101336eb45a7fe83766f6cd6253",
+    "who": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 687,
+      "grain": 7493,
+      "books": 38,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": true,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        3470526703,
+        1681
+      ]
+    }
+  },
+  "first_different_commands": [
+    {
+      "choice": {
+        "at": "wudu",
+        "caller": "execute",
+        "order": "develop_land",
+        "owner": "wei",
+        "params": {
+          "actor": 343,
+          "city": "wudu",
+          "field": "land"
+        }
+      },
+      "injected": false,
+      "kind": "book",
+      "turn": 27,
+      "wudu": {
+        "books": 39,
+        "city": "wudu",
+        "gold": 691,
+        "grain": 6959,
+        "owner": "wei",
+        "rng": [
+          4137117789,
+          1683
+        ],
+        "roster": [
+          {
+            "acted": false,
+            "id": 44,
+            "moving": false,
+            "name": "王基",
+            "troops": 10000
+          },
+          {
+            "acted": false,
+            "id": 88,
+            "moving": false,
+            "name": "贾逵",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 117,
+            "moving": false,
+            "name": "夏侯献",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 294,
+            "moving": false,
+            "name": "吴质",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 437,
+            "moving": false,
+            "name": "诸葛诞",
+            "troops": 5243
+          },
+          {
+            "acted": false,
+            "id": 462,
+            "moving": false,
+            "name": "申耽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 672,
+            "moving": false,
+            "name": "陈群",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 793,
+            "moving": false,
+            "name": "毕轨",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 845,
+            "moving": false,
+            "name": "孟建",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 959,
+            "moving": false,
+            "name": "刘放",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 54,
+            "moving": false,
+            "name": "王思",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 343,
+            "moving": false,
+            "name": "司马懿",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 393,
+            "moving": false,
+            "name": "荀恽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 478,
+            "moving": false,
+            "name": "石韬",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 614,
+            "moving": false,
+            "name": "赵俨",
+            "troops": 0
+          }
+        ]
+      }
+    },
+    {
+      "choice": {
+        "at": "wudu",
+        "caller": "_charge",
+        "order": "trade_grain",
+        "owner": "wei",
+        "params": {
+          "actor": 343,
+          "batches": 1,
+          "city": "wudu",
+          "direction": "buy",
+          "gold": 4,
+          "grain": 534,
+          "source": "wudu",
+          "target": "wudu"
+        }
+      },
+      "injected": true,
+      "kind": "book",
+      "turn": 27,
+      "wudu": {
+        "books": 39,
+        "city": "wudu",
+        "gold": 691,
+        "grain": 6959,
+        "owner": "wei",
+        "rng": [
+          3470526703,
+          1681
+        ],
+        "roster": [
+          {
+            "acted": false,
+            "id": 44,
+            "moving": false,
+            "name": "王基",
+            "troops": 10000
+          },
+          {
+            "acted": false,
+            "id": 88,
+            "moving": false,
+            "name": "贾逵",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 117,
+            "moving": false,
+            "name": "夏侯献",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 294,
+            "moving": false,
+            "name": "吴质",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 437,
+            "moving": false,
+            "name": "诸葛诞",
+            "troops": 5243
+          },
+          {
+            "acted": false,
+            "id": 462,
+            "moving": false,
+            "name": "申耽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 672,
+            "moving": false,
+            "name": "陈群",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 793,
+            "moving": false,
+            "name": "毕轨",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 845,
+            "moving": false,
+            "name": "孟建",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 959,
+            "moving": false,
+            "name": "刘放",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 54,
+            "moving": false,
+            "name": "王思",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 343,
+            "moving": false,
+            "name": "司马懿",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 393,
+            "moving": false,
+            "name": "荀恽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 478,
+            "moving": false,
+            "name": "石韬",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 614,
+            "moving": false,
+            "name": "赵俨",
+            "troops": 0
+          }
+        ]
+      }
+    }
+  ],
+  "next_formal_actions": [
+    {
+      "choice": {
+        "at": "wudu",
+        "caller": "execute",
+        "order": "develop_land",
+        "owner": "wei",
+        "params": {
+          "actor": 343,
+          "city": "wudu",
+          "field": "land"
+        }
+      },
+      "injected": false,
+      "kind": "book",
+      "turn": 27,
+      "wudu": {
+        "books": 39,
+        "city": "wudu",
+        "gold": 691,
+        "grain": 6959,
+        "owner": "wei",
+        "rng": [
+          4137117789,
+          1683
+        ],
+        "roster": [
+          {
+            "acted": false,
+            "id": 44,
+            "moving": false,
+            "name": "王基",
+            "troops": 10000
+          },
+          {
+            "acted": false,
+            "id": 88,
+            "moving": false,
+            "name": "贾逵",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 117,
+            "moving": false,
+            "name": "夏侯献",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 294,
+            "moving": false,
+            "name": "吴质",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 437,
+            "moving": false,
+            "name": "诸葛诞",
+            "troops": 5243
+          },
+          {
+            "acted": false,
+            "id": 462,
+            "moving": false,
+            "name": "申耽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 672,
+            "moving": false,
+            "name": "陈群",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 793,
+            "moving": false,
+            "name": "毕轨",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 845,
+            "moving": false,
+            "name": "孟建",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 959,
+            "moving": false,
+            "name": "刘放",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 54,
+            "moving": false,
+            "name": "王思",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 343,
+            "moving": false,
+            "name": "司马懿",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 393,
+            "moving": false,
+            "name": "荀恽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 478,
+            "moving": false,
+            "name": "石韬",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 614,
+            "moving": false,
+            "name": "赵俨",
+            "troops": 0
+          }
+        ]
+      }
+    },
+    {
+      "choice": {
+        "at": "nanyang",
+        "caller": "_queue_march",
+        "order": "depart",
+        "owner": "wu",
+        "params": {
+          "city": "nanyang",
+          "grain": 13332,
+          "mode": "fastest",
+          "source": "nanyang",
+          "target": "henan"
+        }
+      },
+      "injected": false,
+      "kind": "book",
+      "turn": 27,
+      "wudu": {
+        "books": 38,
+        "city": "wudu",
+        "gold": 687,
+        "grain": 7493,
+        "owner": "wei",
+        "rng": [
+          3470526703,
+          1681
+        ],
+        "roster": [
+          {
+            "acted": false,
+            "id": 44,
+            "moving": false,
+            "name": "王基",
+            "troops": 10000
+          },
+          {
+            "acted": false,
+            "id": 88,
+            "moving": false,
+            "name": "贾逵",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 117,
+            "moving": false,
+            "name": "夏侯献",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 294,
+            "moving": false,
+            "name": "吴质",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 437,
+            "moving": false,
+            "name": "诸葛诞",
+            "troops": 5243
+          },
+          {
+            "acted": false,
+            "id": 462,
+            "moving": false,
+            "name": "申耽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 672,
+            "moving": false,
+            "name": "陈群",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 793,
+            "moving": false,
+            "name": "毕轨",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 845,
+            "moving": false,
+            "name": "孟建",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 959,
+            "moving": false,
+            "name": "刘放",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 54,
+            "moving": false,
+            "name": "王思",
+            "troops": 0
+          },
+          {
+            "acted": true,
+            "id": 343,
+            "moving": false,
+            "name": "司马懿",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 393,
+            "moving": false,
+            "name": "荀恽",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 478,
+            "moving": false,
+            "name": "石韬",
+            "troops": 0
+          },
+          {
+            "acted": false,
+            "id": 614,
+            "moving": false,
+            "name": "赵俨",
+            "troops": 0
+          }
+        ]
+      }
+    }
+  ],
+  "first_rng_consumer": [
+    {
+      "after": [
+        3086495471,
+        1682
+      ],
+      "before": [
+        3470526703,
+        1681
+      ],
+      "caller": "remake.city_development.execute",
+      "params": {
+        "actor": 343,
+        "city": "wudu",
+        "field": "land"
+      },
+      "turn": 27
+    },
+    {
+      "after": [
+        3086495471,
+        1682
+      ],
+      "before": [
+        3470526703,
+        1681
+      ],
+      "caller": "remake.campaign_expansion._attempt_defection",
+      "params": {
+        "actor": 1062,
+        "choice_actor": 1062,
+        "choice_city": "xuantu",
+        "choice_id": 150,
+        "choice_method": "persuade_officer",
+        "city": "xuantu",
+        "ident": 150,
+        "target": 150
+      },
+      "turn": 27
+    }
+  ],
+  "executed_development": {
+    "kind": "development",
+    "turn": 27,
+    "order": {
+      "city": "wudu",
+      "actor": 343,
+      "kind": "develop_land"
+    },
+    "before": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 691,
+      "grain": 6959,
+      "books": 39,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        3470526703,
+        1681
+      ]
+    },
+    "after": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 671,
+      "grain": 6959,
+      "books": 38,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": true,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        4137117789,
+        1683
+      ]
+    },
+    "receipt": {
+      "actor": "san14-candidate-0344",
+      "development": "land",
+      "gold": 20,
+      "before": 112,
+      "after": 116,
+      "gain": 4,
+      "governance_before": 70,
+      "governance_after": 72,
+      "gain_scale": 10
+    }
+  }
+}

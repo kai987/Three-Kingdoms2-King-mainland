@@ -1,0 +1,17 @@
+group,arm,role,city,matched,unmatched,new,worse,required_grain,paid_grain,missing_grain
+fixed-local-front,local,target,wudu,22,0,0,0,3536,7295,-3759
+fixed-local-front,local,paying_city,wudu,22,0,0,0,3536,7295,-3759
+fixed-local-front,local-reload,target,wudu,21,0,3,5,3929,3726,203
+fixed-local-front,local-reload,paying_city,wudu,21,0,3,5,3929,3726,203
+227-02-939101,adjacent,target,hanzhong,162,2,0,0,-134999,-133610,-1389
+227-02-939101,adjacent,paying_city,baxi,164,0,2,2,19757,19359,398
+227-02-939101,local,target,anding,89,57,14,16,-2711,-11617,8906
+227-02-939101,local,paying_city,anding,89,57,14,16,-2711,-11617,8906
+208-10-939102,adjacent,target,guangwei,164,0,1,1,72012,71449,563
+208-10-939102,adjacent,paying_city,tianshui,12,152,0,0,-451,-451,0
+208-10-939102,local,target,guangwei,164,0,0,0,0,0,0
+208-10-939102,local,paying_city,guangwei,164,0,0,0,0,0,0
+200-01-939103,adjacent,target,shangdang,156,2,2,2,-69929,-69696,-233
+200-01-939103,adjacent,paying_city,wei,35,123,0,0,13114,13114,0
+200-01-939103,local,target,linhe,162,0,0,0,-35539,-33818,-1721
+200-01-939103,local,paying_city,linhe,162,0,0,0,-35539,-33818,-1721

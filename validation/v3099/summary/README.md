@@ -1,0 +1,15 @@
+# V3.0.9.9 武都转属与补粮验收
+
+- [结项报告](docs/README.md)
+- [复算与边界](docs/verification.md)
+- [首次真实决策分歧](data/first-decision.json)
+- [劝降实际抽签](data/political-decisions.csv)
+- [武都逐餐结算](data/wudu-meals.csv)
+- [预测和合法来源](data/forecasts.csv)
+- [单笔购运、实际耗粮和归队](data/payments.csv)
+- [失兵后的真实买运](data/loss-payments.csv)
+- [独立观战](data/campaigns.csv)
+- [军务配对](data/military-pairs.csv)
+- [源码与哈希](checks/manifest.json)
+- [CI、部署和公开版存读](checks/release.json)
+- [SHA-256 清单](../SHA256SUMS)

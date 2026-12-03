@@ -1,0 +1,20 @@
+{
+  "in_command_world": "1077fa7475da2b04cb83239ab6c99c987494fef888493a664bf127ce1d3d9bd2",
+  "rng": [
+    2845755701,
+    2079
+  ],
+  "resume_turn": {
+    "turn": 40,
+    "world": "ab6e753dfc0220455f952e38bee6bed8f545fecf6c17cd44642597a1abf1f5fa",
+    "rng": {
+      "state": 1086438449,
+      "draws": 2161
+    }
+  },
+  "arms": [
+    "control",
+    "local",
+    "adjacent"
+  ]
+}

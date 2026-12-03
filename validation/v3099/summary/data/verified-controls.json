@@ -1,0 +1,12 @@
+{
+  "control": {
+    "world_rng": 60,
+    "meal_invoices": 8638,
+    "input": "raw/227-02-938101/control"
+  },
+  "local-front": {
+    "world_rng": 60,
+    "meal_invoices": 8638,
+    "input": "raw/227-02-938101/local-front"
+  }
+}

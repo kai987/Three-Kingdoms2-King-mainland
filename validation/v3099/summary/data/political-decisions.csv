@@ -1,0 +1,7 @@
+lane,kind,turn,actor,actor_name,officer,name,origin,target,force,owner,previous,chance,before_rng,gold,books,after_rng,roll,success
+control,political_attempt,39,343,司马懿,903,李严,yinping,wudu,3901,wei,shu,60,"[3512348276,2074]",213,22,"[101213182,2075]",82,false
+control,political_attempt,44,439,诸葛亮,44,王基,wudu,yinping,10000,shu,wei,61,"[2456350647,2275]",299,8,"[2086094712,2276]",12,true
+control,political_attempt,46,439,诸葛亮,437,诸葛诞,wudu,yinping,5243,shu,wei,62,"[699699856,2546]",223,6,"[3342803715,2547]",15,true
+local-front,political_attempt,39,439,诸葛亮,44,王基,wudu,yinping,10000,shu,wei,61,"[3359421708,2064]",248,2,"[2369671682,2065]",82,false
+local-front,political_attempt,39,343,司马懿,903,李严,yinping,wudu,3901,wei,shu,60,"[202474945,2078]",227,16,"[2845755701,2079]",1,true
+local-front,political_attempt,53,439,诸葛亮,903,李严,wudu,yinping,7884,shu,wei,57,"[807219029,3192]",207,18,"[722432110,3193]",10,true

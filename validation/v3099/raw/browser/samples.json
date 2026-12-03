@@ -1,0 +1,435 @@
+[
+  {
+    "name": "original-development",
+    "populationCity": "wudu",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 27,
+        "rng": {
+          "state": 3470526703,
+          "draws": 1681
+        },
+        "world": "86b31b5ee9056a4ebb91858d2bf89f7427eb187a4d57b12a7cecfbefd084820b",
+        "owner": "wei",
+        "grain": 6959,
+        "gold": 691,
+        "population": 10700,
+        "market": 3744
+      },
+      {
+        "turn": 28,
+        "rng": {
+          "state": 2209941164,
+          "draws": 1694
+        },
+        "world": "45a432263da1b000c2b4ae1d806870ba4dfbde1b826727e045d93e5029bb9d0e",
+        "owner": "wei",
+        "grain": 6950,
+        "gold": 641,
+        "population": 10700,
+        "market": 3882
+      }
+    ]
+  },
+  {
+    "name": "original-purchase",
+    "populationCity": "wudu",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 28,
+        "rng": {
+          "state": 1803322103,
+          "draws": 1692
+        },
+        "world": "8c0fd93a07477f072d325271a6357aeb4836691bc0042c4dda7df85ec675120e",
+        "owner": "wei",
+        "grain": 7174,
+        "gold": 652,
+        "population": 10700,
+        "market": 3744
+      },
+      {
+        "turn": 29,
+        "rng": {
+          "state": 1407785043,
+          "draws": 1707
+        },
+        "world": "be1bcc133336837b59aeb8174d81325258f847756f5cf3846c0f126b598bf23a",
+        "owner": "wei",
+        "grain": 6328,
+        "gold": 632,
+        "population": 10700,
+        "market": 3583
+      }
+    ]
+  },
+  {
+    "name": "li-yan-joins",
+    "populationCity": "wudu",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 39,
+        "rng": {
+          "state": 1274916935,
+          "draws": 2052
+        },
+        "world": "898af2608d98f0aad26c4c78c0587eac57a358e045fe41b924f064f0e3699170",
+        "owner": "wei",
+        "grain": 5616,
+        "gold": 245,
+        "population": 10700,
+        "market": 520
+      },
+      {
+        "turn": 40,
+        "rng": {
+          "state": 1086438449,
+          "draws": 2161
+        },
+        "world": "ab6e753dfc0220455f952e38bee6bed8f545fecf6c17cd44642597a1abf1f5fa",
+        "owner": "wei",
+        "grain": 5382,
+        "gold": 95,
+        "population": 10700,
+        "market": 1907
+      },
+      {
+        "turn": 41,
+        "rng": {
+          "state": 3668419931,
+          "draws": 2175
+        },
+        "world": "8c00d646f365bccd76477923a214dc9402ed16a6de923d5a29dbe47fabb4e58e",
+        "owner": "wei",
+        "grain": 5387,
+        "gold": 80,
+        "population": 10700,
+        "market": 657
+      }
+    ]
+  },
+  {
+    "name": "two-departures",
+    "populationCity": "wudu",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 44,
+        "rng": {
+          "state": 2010327915,
+          "draws": 2256
+        },
+        "world": "5c00e8332e674e8140e31c1f557071f5ac7823f6548422d0ddc200fe6d65d96e",
+        "owner": "wei",
+        "grain": 4296,
+        "gold": 60,
+        "population": 10700,
+        "market": 2537
+      },
+      {
+        "turn": 45,
+        "rng": {
+          "state": 1827204418,
+          "draws": 2294
+        },
+        "world": "460815239d4a8399c5df1aa9f21e3a44932305abe8524a8abd94f3e09e708931",
+        "owner": "wei",
+        "grain": 3883,
+        "gold": 60,
+        "population": 10700,
+        "market": 2537
+      },
+      {
+        "turn": 46,
+        "rng": {
+          "state": 1495930680,
+          "draws": 2532
+        },
+        "world": "9de695b82ca1e5fcd306196bfeea44f8750135046fb5afabfb28ab9431aba9a3",
+        "owner": "wei",
+        "grain": 4930,
+        "gold": 54,
+        "population": 10700,
+        "market": 3986
+      },
+      {
+        "turn": 47,
+        "rng": {
+          "state": 3867576916,
+          "draws": 2557
+        },
+        "world": "e94ccb01d99c0eb186e56e602b0488a523981a246dfd3125df20a16bad3cb52c",
+        "owner": "wei",
+        "grain": 4796,
+        "gold": 54,
+        "population": 10700,
+        "market": 3986
+      }
+    ]
+  },
+  {
+    "name": "first-unpaid-meals",
+    "populationCity": "wudu",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 47,
+        "rng": {
+          "state": 2937891740,
+          "draws": 2638
+        },
+        "world": "31cb0085ffc2e27b098a37dca045829f675ae0c0efb0965f156ec73b1ff48aa1",
+        "owner": "wei",
+        "grain": 990,
+        "gold": 19,
+        "population": 10700,
+        "market": 3431
+      },
+      {
+        "turn": 48,
+        "rng": {
+          "state": 2587762386,
+          "draws": 2677
+        },
+        "world": "847c0da3caed7f3183b8dc6bec36510c004ef3d518b6d98e6eed3dcb6919f6a3",
+        "owner": "wei",
+        "grain": 0,
+        "gold": 19,
+        "population": 10500,
+        "market": 3431
+      },
+      {
+        "turn": 49,
+        "rng": {
+          "state": 3436482800,
+          "draws": 2876
+        },
+        "world": "84f66ba7de4646669af3b3f225204bbe4c1d8333c561bf3966ef19f85234a78c",
+        "owner": "wei",
+        "grain": 0,
+        "gold": 0,
+        "population": 10500,
+        "market": 4131
+      },
+      {
+        "turn": 50,
+        "rng": {
+          "state": 2353442294,
+          "draws": 2944
+        },
+        "world": "69aa5f9ea75c705674d25cd9999b11668e7a1672672e7d0ff72208187b4fc624",
+        "owner": "wei",
+        "grain": 0,
+        "gold": 0,
+        "population": 9500,
+        "market": 4131
+      },
+      {
+        "turn": 51,
+        "rng": {
+          "state": 3172971347,
+          "draws": 2984
+        },
+        "world": "0e035f12a420eac14f6c38825dc7ebcdce08dc8792c51e5afc402687161642a3",
+        "owner": "wei",
+        "grain": 1344,
+        "gold": 0,
+        "population": 8600,
+        "market": 4131
+      }
+    ]
+  },
+  {
+    "name": "later-unpaid-meals",
+    "populationCity": "wudu",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 52,
+        "rng": {
+          "state": 64152099,
+          "draws": 3170
+        },
+        "world": "73d21ae87cd1ff6cf2012a2021a38af2ed3ba765e1bcd13ab46af2fa30f37d5d",
+        "owner": "wei",
+        "grain": 938,
+        "gold": 0,
+        "population": 8600,
+        "market": 3660
+      },
+      {
+        "turn": 53,
+        "rng": {
+          "state": 889463497,
+          "draws": 3183
+        },
+        "world": "0ab38fca4cdbf9c4296f8c4d97d20dc1234fcf3b2be15fb71e812b2e80883e0a",
+        "owner": "wei",
+        "grain": 0,
+        "gold": 0,
+        "population": 8600,
+        "market": 3660
+      },
+      {
+        "turn": 54,
+        "rng": {
+          "state": 2372917911,
+          "draws": 3229
+        },
+        "world": "a7f839d46542d07ca265ae631dd16cc4be347b0a1b485e1c14e9e6853c063800",
+        "owner": "wei",
+        "grain": 0,
+        "gold": 0,
+        "population": 7800,
+        "market": 3660
+      },
+      {
+        "turn": 55,
+        "rng": {
+          "state": 2386772326,
+          "draws": 3460
+        },
+        "world": "7f2bcdcb8e55c5535492965b484f5292f25c7d38d89543fac2fba288e1d38e4f",
+        "owner": "wei",
+        "grain": 116,
+        "gold": 0,
+        "population": 7800,
+        "market": 3588
+      },
+      {
+        "turn": 56,
+        "rng": {
+          "state": 3643447329,
+          "draws": 3465
+        },
+        "world": "4124cbfb56dad96080cae29002eb57ee5ef883bfdbdf995d2a33ed6cbce8caa6",
+        "owner": "wei",
+        "grain": 0,
+        "gold": 0,
+        "population": 7300,
+        "market": 3588
+      },
+      {
+        "turn": 57,
+        "rng": {
+          "state": 997100475,
+          "draws": 3491
+        },
+        "world": "6886e20d3f978c18a1b943f66fb14279819bd711a17bdc1354e2c4410f251ddd",
+        "owner": "wei",
+        "grain": 2589,
+        "gold": 0,
+        "population": 6600,
+        "market": 3588
+      }
+    ]
+  },
+  {
+    "name": "post-purchase-meal",
+    "populationCity": "wudu",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 47,
+        "rng": {
+          "state": 163664765,
+          "draws": 2463
+        },
+        "world": "dcbfb5fa8210d3bbc037259516a61fc40be2796709cefff8f9d37bab2c92abdd",
+        "owner": "wei",
+        "grain": 1071,
+        "gold": 25,
+        "population": 10700,
+        "market": 3487
+      },
+      {
+        "turn": 48,
+        "rng": {
+          "state": 3603600174,
+          "draws": 2518
+        },
+        "world": "f80cbe4bddc827a4d0cfe0dbb3bf81e6277181635f91d0939a46e46fa765fdcb",
+        "owner": "wei",
+        "grain": 2953,
+        "gold": 25,
+        "population": 10600,
+        "market": 3487
+      },
+      {
+        "turn": 49,
+        "rng": {
+          "state": 165395508,
+          "draws": 2750
+        },
+        "world": "be8e4607922bb29fdfbf3c4c0d8d96c1573fef3ae7b6fbade1df82ec48de0167",
+        "owner": "wei",
+        "grain": 3059,
+        "gold": 0,
+        "population": 10600,
+        "market": 4143
+      },
+      {
+        "turn": 50,
+        "rng": {
+          "state": 3896396981,
+          "draws": 2863
+        },
+        "world": "6689a7882e23cc4bab7ecf723c277d961aeef4b166941f38445d781e6a2da737",
+        "owner": "wei",
+        "grain": 1828,
+        "gold": 0,
+        "population": 10600,
+        "market": 4143
+      }
+    ]
+  },
+  {
+    "name": "post-accession-reload",
+    "populationCity": "wudu",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 41,
+        "rng": {
+          "state": 4052171619,
+          "draws": 2173
+        },
+        "world": "a786784b2440b46ac30039aa5100f8845fcdcac870bf7d17c0c4497bef1c731b",
+        "owner": "wei",
+        "grain": 5346,
+        "gold": 80,
+        "population": 10700,
+        "market": 698
+      },
+      {
+        "turn": 42,
+        "rng": {
+          "state": 3897115713,
+          "draws": 2205
+        },
+        "world": "d5b621b7a935a3b3799edb3af6cce26d58cde027a588c47bfc0b3632c234a82f",
+        "owner": "wei",
+        "grain": 4100,
+        "gold": 80,
+        "population": 10700,
+        "market": 698
+      },
+      {
+        "turn": 43,
+        "rng": {
+          "state": 2763895964,
+          "draws": 2231
+        },
+        "world": "3a5d33381f2faf9700c2aaacf77145711e6db896648bfd526ca231a7f0d089e1",
+        "owner": "wei",
+        "grain": 3865,
+        "gold": 48,
+        "population": 10700,
+        "market": 2085
+      }
+    ]
+  }
+]

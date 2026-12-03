@@ -1,0 +1,7496 @@
+{
+  "fixed-local-front/local": {
+    "credit": {
+      "after": 5727,
+      "before": 5616,
+      "city": "wudu",
+      "day": 21,
+      "details": {
+        "direction": "buy",
+        "gold": 2,
+        "grain": 111
+      },
+      "event": "wallet",
+      "field": "grain",
+      "owner": "wei",
+      "service": "remake.facilities._settle_grain_trade",
+      "turn": 39
+    },
+    "remaining_min": 0,
+    "remaining_max": 0,
+    "uses": [
+      {
+        "turn": 39,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5727,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 39,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6695,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 39,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6900,
+        "spend": 1246,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 40,
+        "service": "remake.payroll.pay_city",
+        "stock": 5654,
+        "spend": 161,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 40,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 5493,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 40,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6576,
+        "spend": 1245,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 41,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5331,
+        "spend": 1246,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 42,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4085,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5053,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5327,
+        "spend": 1247,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 43,
+        "service": "remake.payroll.pay_city",
+        "stock": 4080,
+        "spend": 161,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 43,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3919,
+        "spend": 1247,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 44,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 2672,
+        "spend": 1247,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 45,
+        "service": "remake.logistics._unload",
+        "stock": 1425,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 2418,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.domestic.month_rollover",
+        "stock": 3386,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3728,
+        "spend": 1248,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 46,
+        "service": "remake.payroll.pay_city",
+        "stock": 2480,
+        "spend": 161,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 46,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 2319,
+        "spend": 1248,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 47,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 1071,
+        "spend": 1071,
+        "min_use": 0,
+        "max_use": 111
+      }
+    ]
+  },
+  "fixed-local-front/local-reload": {
+    "credit": {
+      "after": 5425,
+      "before": 5382,
+      "city": "wudu",
+      "day": 1,
+      "details": {
+        "direction": "buy",
+        "gold": 1,
+        "grain": 43
+      },
+      "event": "wallet",
+      "field": "grain",
+      "owner": "wei",
+      "service": "remake.facilities._settle_grain_trade",
+      "turn": 40
+    },
+    "remaining_min": 0,
+    "remaining_max": 0,
+    "uses": [
+      {
+        "turn": 40,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 5425,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 40,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6591,
+        "spend": 1245,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 41,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5346,
+        "spend": 1246,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 42,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4100,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5068,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5273,
+        "spend": 1247,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 43,
+        "service": "remake.payroll.pay_city",
+        "stock": 4026,
+        "spend": 161,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 43,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3865,
+        "spend": 1247,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 44,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 2618,
+        "spend": 1247,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 45,
+        "service": "remake.logistics._unload",
+        "stock": 1371,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 2364,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.domestic.month_rollover",
+        "stock": 3332,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3537,
+        "spend": 1248,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 46,
+        "service": "remake.payroll.pay_city",
+        "stock": 2289,
+        "spend": 161,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 46,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 2128,
+        "spend": 1248,
+        "min_use": 0,
+        "max_use": 43
+      },
+      {
+        "turn": 47,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 880,
+        "spend": 880,
+        "min_use": 0,
+        "max_use": 43
+      }
+    ]
+  },
+  "227-02-939101/local": {
+    "credit": {
+      "after": 1930,
+      "before": 1852,
+      "city": "anding",
+      "day": 11,
+      "details": {
+        "direction": "buy",
+        "gold": 1,
+        "grain": 78
+      },
+      "event": "wallet",
+      "field": "grain",
+      "owner": "shu",
+      "service": "remake.facilities._settle_grain_trade",
+      "turn": 35
+    },
+    "remaining_min": 0,
+    "remaining_max": 0,
+    "uses": [
+      {
+        "turn": 35,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 1930,
+        "spend": 749,
+        "min_use": 0,
+        "max_use": 78
+      },
+      {
+        "turn": 36,
+        "service": "remake.battle_supply._new_side",
+        "stock": 1181,
+        "spend": 1181,
+        "min_use": 0,
+        "max_use": 78
+      }
+    ]
+  },
+  "208-10-939102/local": {
+    "credit": {
+      "after": 5025,
+      "before": 4340,
+      "city": "guangwei",
+      "day": 11,
+      "details": {
+        "direction": "buy",
+        "gold": 7,
+        "grain": 685
+      },
+      "event": "wallet",
+      "field": "grain",
+      "owner": "ma_teng",
+      "service": "remake.facilities._settle_grain_trade",
+      "turn": 17
+    },
+    "remaining_min": 0,
+    "remaining_max": 685,
+    "uses": [
+      {
+        "turn": 17,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5025,
+        "spend": 742,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 18,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4283,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 18,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5001,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 18,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5567,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 18,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5647,
+        "spend": 743,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 19,
+        "service": "remake.payroll.pay_city",
+        "stock": 4904,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 19,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4884,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 19,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5056,
+        "spend": 742,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 20,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4314,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 20,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5032,
+        "spend": 743,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 21,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4289,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 21,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5007,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 21,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5573,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 21,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5680,
+        "spend": 744,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 22,
+        "service": "remake.payroll.pay_city",
+        "stock": 4936,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 22,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4916,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 22,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5064,
+        "spend": 743,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 23,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4321,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 23,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5041,
+        "spend": 743,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 24,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4298,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 24,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4991,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 24,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5557,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 24,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5663,
+        "spend": 745,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 24,
+        "service": "remake.facilities.month_rollover",
+        "stock": 4918,
+        "spend": 295,
+        "min_use": 0,
+        "max_use": 295
+      },
+      {
+        "turn": 25,
+        "service": "remake.payroll.pay_city",
+        "stock": 4623,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 25,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4603,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 25,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5215,
+        "spend": 744,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 26,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4471,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 26,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5193,
+        "spend": 744,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 27,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4449,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 27,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5171,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 27,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5689,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 27,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5764,
+        "spend": 746,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 28,
+        "service": "remake.payroll.pay_city",
+        "stock": 5018,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 28,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4998,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 28,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5223,
+        "spend": 745,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 29,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4478,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 29,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5201,
+        "spend": 745,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 30,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4456,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 30,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5179,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 30,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5697,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 30,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5797,
+        "spend": 746,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 31,
+        "service": "remake.payroll.pay_city",
+        "stock": 5051,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 31,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 5031,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 31,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5232,
+        "spend": 746,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 32,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4486,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 32,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5184,
+        "spend": 746,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 33,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4438,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 33,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4956,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 33,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5056,
+        "spend": 747,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 34,
+        "service": "remake.logistics._unload",
+        "stock": 4309,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 34,
+        "service": "remake.payroll.pay_city",
+        "stock": 5033,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 34,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 5013,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 34,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5240,
+        "spend": 747,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 35,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4493,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 35,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5192,
+        "spend": 147,
+        "min_use": 0,
+        "max_use": 147
+      },
+      {
+        "turn": 36,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5045,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 36,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5563,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 36,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5688,
+        "spend": 171,
+        "min_use": 0,
+        "max_use": 171
+      },
+      {
+        "turn": 37,
+        "service": "remake.payroll.pay_city",
+        "stock": 5517,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 37,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5507,
+        "spend": 170,
+        "min_use": 0,
+        "max_use": 170
+      },
+      {
+        "turn": 38,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5337,
+        "spend": 170,
+        "min_use": 0,
+        "max_use": 170
+      },
+      {
+        "turn": 39,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5167,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 39,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5685,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 39,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5810,
+        "spend": 172,
+        "min_use": 0,
+        "max_use": 172
+      },
+      {
+        "turn": 40,
+        "service": "remake.payroll.pay_city",
+        "stock": 5638,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 40,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5628,
+        "spend": 171,
+        "min_use": 0,
+        "max_use": 171
+      },
+      {
+        "turn": 41,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5457,
+        "spend": 171,
+        "min_use": 0,
+        "max_use": 171
+      },
+      {
+        "turn": 42,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5286,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5804,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5943,
+        "spend": 172,
+        "min_use": 0,
+        "max_use": 172
+      },
+      {
+        "turn": 43,
+        "service": "remake.payroll.pay_city",
+        "stock": 5771,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 43,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5761,
+        "spend": 172,
+        "min_use": 0,
+        "max_use": 172
+      },
+      {
+        "turn": 44,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5589,
+        "spend": 175,
+        "min_use": 0,
+        "max_use": 175
+      },
+      {
+        "turn": 45,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5414,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5948,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6092,
+        "spend": 176,
+        "min_use": 0,
+        "max_use": 176
+      },
+      {
+        "turn": 46,
+        "service": "remake.payroll.pay_city",
+        "stock": 5916,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 46,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5906,
+        "spend": 175,
+        "min_use": 0,
+        "max_use": 175
+      },
+      {
+        "turn": 47,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5731,
+        "spend": 181,
+        "min_use": 0,
+        "max_use": 181
+      },
+      {
+        "turn": 48,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5550,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 48,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6102,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 48,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6235,
+        "spend": 182,
+        "min_use": 0,
+        "max_use": 182
+      },
+      {
+        "turn": 49,
+        "service": "remake.payroll.pay_city",
+        "stock": 6053,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 49,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6043,
+        "spend": 181,
+        "min_use": 0,
+        "max_use": 181
+      },
+      {
+        "turn": 50,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5862,
+        "spend": 182,
+        "min_use": 0,
+        "max_use": 182
+      },
+      {
+        "turn": 51,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5680,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 51,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6324,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 51,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6479,
+        "spend": 183,
+        "min_use": 0,
+        "max_use": 183
+      },
+      {
+        "turn": 52,
+        "service": "remake.payroll.pay_city",
+        "stock": 6296,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 52,
+        "service": "remake.domestic.run_automatic",
+        "stock": 6286,
+        "spend": 555,
+        "min_use": 0,
+        "max_use": 555
+      },
+      {
+        "turn": 52,
+        "service": "remake.domestic.run_automatic",
+        "stock": 5731,
+        "spend": 366,
+        "min_use": 0,
+        "max_use": 366
+      },
+      {
+        "turn": 52,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5365,
+        "spend": 211,
+        "min_use": 0,
+        "max_use": 211
+      },
+      {
+        "turn": 53,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5154,
+        "spend": 211,
+        "min_use": 0,
+        "max_use": 211
+      },
+      {
+        "turn": 54,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4943,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 54,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5587,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 54,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5773,
+        "spend": 213,
+        "min_use": 0,
+        "max_use": 213
+      },
+      {
+        "turn": 55,
+        "service": "remake.payroll.pay_city",
+        "stock": 5560,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 55,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5550,
+        "spend": 212,
+        "min_use": 0,
+        "max_use": 212
+      },
+      {
+        "turn": 56,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5338,
+        "spend": 212,
+        "min_use": 0,
+        "max_use": 212
+      },
+      {
+        "turn": 57,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5126,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 57,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5770,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 57,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5956,
+        "spend": 214,
+        "min_use": 0,
+        "max_use": 214
+      },
+      {
+        "turn": 58,
+        "service": "remake.payroll.pay_city",
+        "stock": 5742,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 58,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5732,
+        "spend": 213,
+        "min_use": 0,
+        "max_use": 213
+      },
+      {
+        "turn": 59,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5519,
+        "spend": 213,
+        "min_use": 0,
+        "max_use": 213
+      },
+      {
+        "turn": 60,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5306,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 60,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5885,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 60,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6020,
+        "spend": 215,
+        "min_use": 0,
+        "max_use": 215
+      },
+      {
+        "turn": 61,
+        "service": "remake.payroll.pay_city",
+        "stock": 5805,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 61,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5795,
+        "spend": 60,
+        "min_use": 0,
+        "max_use": 60
+      },
+      {
+        "turn": 61,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5735,
+        "spend": 214,
+        "min_use": 0,
+        "max_use": 214
+      },
+      {
+        "turn": 62,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5521,
+        "spend": 214,
+        "min_use": 0,
+        "max_use": 214
+      },
+      {
+        "turn": 63,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5307,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 63,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5886,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 63,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6054,
+        "spend": 216,
+        "min_use": 0,
+        "max_use": 216
+      },
+      {
+        "turn": 64,
+        "service": "remake.payroll.pay_city",
+        "stock": 5838,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 64,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5828,
+        "spend": 60,
+        "min_use": 0,
+        "max_use": 60
+      },
+      {
+        "turn": 64,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5768,
+        "spend": 215,
+        "min_use": 0,
+        "max_use": 215
+      },
+      {
+        "turn": 65,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5553,
+        "spend": 215,
+        "min_use": 0,
+        "max_use": 215
+      },
+      {
+        "turn": 66,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5338,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 66,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5917,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 66,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6085,
+        "spend": 216,
+        "min_use": 0,
+        "max_use": 216
+      },
+      {
+        "turn": 67,
+        "service": "remake.payroll.pay_city",
+        "stock": 5869,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 67,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5859,
+        "spend": 60,
+        "min_use": 0,
+        "max_use": 60
+      },
+      {
+        "turn": 67,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5799,
+        "spend": 216,
+        "min_use": 0,
+        "max_use": 216
+      },
+      {
+        "turn": 68,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5583,
+        "spend": 216,
+        "min_use": 0,
+        "max_use": 216
+      },
+      {
+        "turn": 69,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5367,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 69,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5946,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 69,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6114,
+        "spend": 217,
+        "min_use": 0,
+        "max_use": 217
+      },
+      {
+        "turn": 70,
+        "service": "remake.payroll.pay_city",
+        "stock": 5897,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 70,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5887,
+        "spend": 217,
+        "min_use": 0,
+        "max_use": 217
+      },
+      {
+        "turn": 71,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5670,
+        "spend": 217,
+        "min_use": 0,
+        "max_use": 217
+      },
+      {
+        "turn": 72,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5453,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 72,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6097,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 72,
+        "service": "remake.facilities.settle_harvest",
+        "stock": 6247,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 72,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6389,
+        "spend": 218,
+        "min_use": 0,
+        "max_use": 218
+      },
+      {
+        "turn": 73,
+        "service": "remake.payroll.pay_city",
+        "stock": 6171,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 73,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6161,
+        "spend": 218,
+        "min_use": 0,
+        "max_use": 218
+      },
+      {
+        "turn": 74,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5943,
+        "spend": 218,
+        "min_use": 0,
+        "max_use": 218
+      },
+      {
+        "turn": 75,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5725,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 75,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6369,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 75,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6519,
+        "spend": 219,
+        "min_use": 0,
+        "max_use": 219
+      },
+      {
+        "turn": 76,
+        "service": "remake.payroll.pay_city",
+        "stock": 6300,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 76,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6290,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 76,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6210,
+        "spend": 219,
+        "min_use": 0,
+        "max_use": 219
+      },
+      {
+        "turn": 77,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5991,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 77,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5911,
+        "spend": 219,
+        "min_use": 0,
+        "max_use": 219
+      },
+      {
+        "turn": 78,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5692,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 78,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6428,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 78,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6599,
+        "spend": 220,
+        "min_use": 0,
+        "max_use": 220
+      },
+      {
+        "turn": 79,
+        "service": "remake.payroll.pay_city",
+        "stock": 6379,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 79,
+        "service": "remake.domestic.run_automatic",
+        "stock": 6369,
+        "spend": 588,
+        "min_use": 0,
+        "max_use": 588
+      },
+      {
+        "turn": 79,
+        "service": "remake.domestic.run_automatic",
+        "stock": 5781,
+        "spend": 588,
+        "min_use": 0,
+        "max_use": 588
+      },
+      {
+        "turn": 79,
+        "service": "remake.domestic.run_automatic",
+        "stock": 5193,
+        "spend": 588,
+        "min_use": 0,
+        "max_use": 588
+      },
+      {
+        "turn": 79,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 4605,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 79,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4525,
+        "spend": 242,
+        "min_use": 0,
+        "max_use": 242
+      },
+      {
+        "turn": 80,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4283,
+        "spend": 242,
+        "min_use": 0,
+        "max_use": 242
+      },
+      {
+        "turn": 81,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4041,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 81,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4777,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 81,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4948,
+        "spend": 243,
+        "min_use": 0,
+        "max_use": 243
+      },
+      {
+        "turn": 82,
+        "service": "remake.payroll.pay_city",
+        "stock": 4705,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 82,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 4695,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 82,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4615,
+        "spend": 243,
+        "min_use": 0,
+        "max_use": 243
+      },
+      {
+        "turn": 83,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4372,
+        "spend": 243,
+        "min_use": 0,
+        "max_use": 243
+      },
+      {
+        "turn": 84,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4129,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 84,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4865,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 84,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4993,
+        "spend": 244,
+        "min_use": 0,
+        "max_use": 244
+      },
+      {
+        "turn": 85,
+        "service": "remake.payroll.pay_city",
+        "stock": 4749,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 85,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 4739,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 85,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4659,
+        "spend": 244,
+        "min_use": 0,
+        "max_use": 244
+      },
+      {
+        "turn": 86,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4415,
+        "spend": 244,
+        "min_use": 0,
+        "max_use": 244
+      },
+      {
+        "turn": 87,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4171,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 87,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4907,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 87,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5078,
+        "spend": 245,
+        "min_use": 0,
+        "max_use": 245
+      },
+      {
+        "turn": 88,
+        "service": "remake.payroll.pay_city",
+        "stock": 4833,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 88,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 4823,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 88,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4743,
+        "spend": 245,
+        "min_use": 0,
+        "max_use": 245
+      },
+      {
+        "turn": 89,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 4498,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 89,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4418,
+        "spend": 245,
+        "min_use": 0,
+        "max_use": 245
+      },
+      {
+        "turn": 90,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4173,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 90,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4909,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 90,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5080,
+        "spend": 246,
+        "min_use": 0,
+        "max_use": 246
+      },
+      {
+        "turn": 91,
+        "service": "remake.payroll.pay_city",
+        "stock": 4834,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 91,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 4824,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 91,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4744,
+        "spend": 246,
+        "min_use": 0,
+        "max_use": 246
+      },
+      {
+        "turn": 92,
+        "service": "remake.domestic.run_automatic",
+        "stock": 4498,
+        "spend": 111,
+        "min_use": 0,
+        "max_use": 111
+      },
+      {
+        "turn": 92,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 4387,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 92,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4307,
+        "spend": 273,
+        "min_use": 0,
+        "max_use": 273
+      },
+      {
+        "turn": 93,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4034,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 93,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4862,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 93,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5055,
+        "spend": 274,
+        "min_use": 0,
+        "max_use": 274
+      },
+      {
+        "turn": 94,
+        "service": "remake.payroll.pay_city",
+        "stock": 4781,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 94,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4771,
+        "spend": 273,
+        "min_use": 0,
+        "max_use": 273
+      },
+      {
+        "turn": 95,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4498,
+        "spend": 274,
+        "min_use": 0,
+        "max_use": 274
+      },
+      {
+        "turn": 96,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4224,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 96,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5052,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 96,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5245,
+        "spend": 275,
+        "min_use": 0,
+        "max_use": 275
+      },
+      {
+        "turn": 97,
+        "service": "remake.payroll.pay_city",
+        "stock": 4970,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 97,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4960,
+        "spend": 274,
+        "min_use": 0,
+        "max_use": 274
+      },
+      {
+        "turn": 98,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4686,
+        "spend": 275,
+        "min_use": 0,
+        "max_use": 275
+      },
+      {
+        "turn": 99,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4411,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 99,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5239,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 99,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5480,
+        "spend": 276,
+        "min_use": 0,
+        "max_use": 276
+      },
+      {
+        "turn": 100,
+        "service": "remake.payroll.pay_city",
+        "stock": 5204,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 100,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5194,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 100,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5114,
+        "spend": 275,
+        "min_use": 0,
+        "max_use": 275
+      },
+      {
+        "turn": 101,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4839,
+        "spend": 276,
+        "min_use": 0,
+        "max_use": 276
+      },
+      {
+        "turn": 102,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4563,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 102,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5391,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 102,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5584,
+        "spend": 277,
+        "min_use": 0,
+        "max_use": 277
+      },
+      {
+        "turn": 103,
+        "service": "remake.payroll.pay_city",
+        "stock": 5307,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 103,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5297,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 103,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5217,
+        "spend": 276,
+        "min_use": 0,
+        "max_use": 276
+      },
+      {
+        "turn": 104,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4941,
+        "spend": 277,
+        "min_use": 0,
+        "max_use": 277
+      },
+      {
+        "turn": 105,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4664,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 105,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5492,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 105,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5733,
+        "spend": 278,
+        "min_use": 0,
+        "max_use": 278
+      },
+      {
+        "turn": 106,
+        "service": "remake.payroll.pay_city",
+        "stock": 5455,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 106,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5445,
+        "spend": 80,
+        "min_use": 0,
+        "max_use": 80
+      },
+      {
+        "turn": 106,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5365,
+        "spend": 277,
+        "min_use": 0,
+        "max_use": 277
+      },
+      {
+        "turn": 107,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5088,
+        "spend": 277,
+        "min_use": 0,
+        "max_use": 277
+      },
+      {
+        "turn": 108,
+        "service": "remake.domestic.run_automatic",
+        "stock": 4811,
+        "spend": 375,
+        "min_use": 0,
+        "max_use": 375
+      },
+      {
+        "turn": 108,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4436,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 108,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5356,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 108,
+        "service": "remake.facilities.settle_harvest",
+        "stock": 5570,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 108,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5796,
+        "spend": 305,
+        "min_use": 0,
+        "max_use": 305
+      },
+      {
+        "turn": 109,
+        "service": "remake.payroll.pay_city",
+        "stock": 5491,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 109,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5481,
+        "spend": 304,
+        "min_use": 0,
+        "max_use": 304
+      },
+      {
+        "turn": 110,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5177,
+        "spend": 304,
+        "min_use": 0,
+        "max_use": 304
+      },
+      {
+        "turn": 111,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4873,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 111,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5793,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 111,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6007,
+        "spend": 306,
+        "min_use": 0,
+        "max_use": 306
+      },
+      {
+        "turn": 112,
+        "service": "remake.payroll.pay_city",
+        "stock": 5701,
+        "spend": 10,
+        "min_use": 0,
+        "max_use": 10
+      },
+      {
+        "turn": 112,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5691,
+        "spend": 305,
+        "min_use": 0,
+        "max_use": 305
+      },
+      {
+        "turn": 113,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5386,
+        "spend": 305,
+        "min_use": 0,
+        "max_use": 305
+      },
+      {
+        "turn": 114,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5081,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 114,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6001,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 114,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6215,
+        "spend": 307,
+        "min_use": 0,
+        "max_use": 307
+      },
+      {
+        "turn": 115,
+        "service": "remake.payroll.pay_city",
+        "stock": 5908,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 115,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5888,
+        "spend": 306,
+        "min_use": 0,
+        "max_use": 306
+      },
+      {
+        "turn": 116,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5582,
+        "spend": 306,
+        "min_use": 0,
+        "max_use": 306
+      },
+      {
+        "turn": 117,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5276,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 117,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6196,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 117,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6518,
+        "spend": 308,
+        "min_use": 0,
+        "max_use": 308
+      },
+      {
+        "turn": 118,
+        "service": "remake.payroll.pay_city",
+        "stock": 6210,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 118,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6190,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 118,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6090,
+        "spend": 307,
+        "min_use": 0,
+        "max_use": 307
+      },
+      {
+        "turn": 119,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 5783,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 119,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5683,
+        "spend": 307,
+        "min_use": 0,
+        "max_use": 307
+      },
+      {
+        "turn": 120,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5376,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 120,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6296,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 120,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6564,
+        "spend": 308,
+        "min_use": 0,
+        "max_use": 308
+      },
+      {
+        "turn": 121,
+        "service": "remake.payroll.pay_city",
+        "stock": 6256,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 121,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6236,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 121,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6136,
+        "spend": 308,
+        "min_use": 0,
+        "max_use": 308
+      },
+      {
+        "turn": 122,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5828,
+        "spend": 308,
+        "min_use": 0,
+        "max_use": 308
+      },
+      {
+        "turn": 123,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5520,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 123,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6440,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 123,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6762,
+        "spend": 309,
+        "min_use": 0,
+        "max_use": 309
+      },
+      {
+        "turn": 124,
+        "service": "remake.payroll.pay_city",
+        "stock": 6453,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 124,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6433,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 124,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6333,
+        "spend": 309,
+        "min_use": 0,
+        "max_use": 309
+      },
+      {
+        "turn": 125,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6024,
+        "spend": 309,
+        "min_use": 0,
+        "max_use": 309
+      },
+      {
+        "turn": 126,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5715,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 126,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6635,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 126,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6957,
+        "spend": 310,
+        "min_use": 0,
+        "max_use": 310
+      },
+      {
+        "turn": 127,
+        "service": "remake.payroll.pay_city",
+        "stock": 6647,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 127,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6627,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 127,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6527,
+        "spend": 310,
+        "min_use": 0,
+        "max_use": 310
+      },
+      {
+        "turn": 128,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6217,
+        "spend": 310,
+        "min_use": 0,
+        "max_use": 310
+      },
+      {
+        "turn": 129,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5907,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 129,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6827,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 129,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7041,
+        "spend": 311,
+        "min_use": 0,
+        "max_use": 311
+      },
+      {
+        "turn": 130,
+        "service": "remake.payroll.pay_city",
+        "stock": 6730,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 130,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6710,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 130,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6610,
+        "spend": 311,
+        "min_use": 0,
+        "max_use": 311
+      },
+      {
+        "turn": 131,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6299,
+        "spend": 311,
+        "min_use": 0,
+        "max_use": 311
+      },
+      {
+        "turn": 132,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5988,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 132,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6908,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 132,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7176,
+        "spend": 312,
+        "min_use": 0,
+        "max_use": 312
+      },
+      {
+        "turn": 133,
+        "service": "remake.payroll.pay_city",
+        "stock": 6864,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 133,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6844,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 133,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6744,
+        "spend": 312,
+        "min_use": 0,
+        "max_use": 312
+      },
+      {
+        "turn": 134,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6432,
+        "spend": 312,
+        "min_use": 0,
+        "max_use": 312
+      },
+      {
+        "turn": 135,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6120,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 135,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7040,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 135,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7308,
+        "spend": 313,
+        "min_use": 0,
+        "max_use": 313
+      },
+      {
+        "turn": 136,
+        "service": "remake.payroll.pay_city",
+        "stock": 6995,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 136,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6975,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 136,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6875,
+        "spend": 312,
+        "min_use": 0,
+        "max_use": 312
+      },
+      {
+        "turn": 137,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6563,
+        "spend": 313,
+        "min_use": 0,
+        "max_use": 313
+      },
+      {
+        "turn": 138,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6250,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 138,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7170,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 138,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7438,
+        "spend": 314,
+        "min_use": 0,
+        "max_use": 314
+      },
+      {
+        "turn": 139,
+        "service": "remake.payroll.pay_city",
+        "stock": 7124,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 139,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7104,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 139,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7004,
+        "spend": 313,
+        "min_use": 0,
+        "max_use": 313
+      },
+      {
+        "turn": 140,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6691,
+        "spend": 314,
+        "min_use": 0,
+        "max_use": 314
+      },
+      {
+        "turn": 141,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6377,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 141,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7297,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 141,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7619,
+        "spend": 315,
+        "min_use": 0,
+        "max_use": 315
+      },
+      {
+        "turn": 142,
+        "service": "remake.payroll.pay_city",
+        "stock": 7304,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 142,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7284,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 142,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7184,
+        "spend": 314,
+        "min_use": 0,
+        "max_use": 314
+      },
+      {
+        "turn": 143,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6870,
+        "spend": 315,
+        "min_use": 0,
+        "max_use": 315
+      },
+      {
+        "turn": 144,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6555,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 144,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7475,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 144,
+        "service": "remake.facilities.settle_harvest",
+        "stock": 7797,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 144,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8045,
+        "spend": 316,
+        "min_use": 0,
+        "max_use": 316
+      },
+      {
+        "turn": 145,
+        "service": "remake.payroll.pay_city",
+        "stock": 7729,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 145,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7709,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 145,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7609,
+        "spend": 315,
+        "min_use": 0,
+        "max_use": 315
+      },
+      {
+        "turn": 146,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7294,
+        "spend": 316,
+        "min_use": 0,
+        "max_use": 316
+      },
+      {
+        "turn": 147,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6978,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 147,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7898,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 147,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8220,
+        "spend": 317,
+        "min_use": 0,
+        "max_use": 317
+      },
+      {
+        "turn": 148,
+        "service": "remake.payroll.pay_city",
+        "stock": 7903,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 148,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7883,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 148,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7783,
+        "spend": 316,
+        "min_use": 0,
+        "max_use": 316
+      },
+      {
+        "turn": 149,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7467,
+        "spend": 316,
+        "min_use": 0,
+        "max_use": 316
+      },
+      {
+        "turn": 150,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 7151,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 150,
+        "service": "remake.domestic.month_rollover",
+        "stock": 8071,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 150,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8393,
+        "spend": 318,
+        "min_use": 0,
+        "max_use": 318
+      },
+      {
+        "turn": 151,
+        "service": "remake.payroll.pay_city",
+        "stock": 8075,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 151,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 8055,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 151,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7955,
+        "spend": 317,
+        "min_use": 0,
+        "max_use": 317
+      },
+      {
+        "turn": 152,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7638,
+        "spend": 317,
+        "min_use": 0,
+        "max_use": 317
+      },
+      {
+        "turn": 153,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 7321,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 153,
+        "service": "remake.domestic.month_rollover",
+        "stock": 8241,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 153,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8563,
+        "spend": 319,
+        "min_use": 0,
+        "max_use": 319
+      },
+      {
+        "turn": 154,
+        "service": "remake.payroll.pay_city",
+        "stock": 8244,
+        "spend": 20,
+        "min_use": 0,
+        "max_use": 20
+      },
+      {
+        "turn": 154,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8224,
+        "spend": 318,
+        "min_use": 0,
+        "max_use": 318
+      },
+      {
+        "turn": 155,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7906,
+        "spend": 318,
+        "min_use": 0,
+        "max_use": 318
+      },
+      {
+        "turn": 156,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 7588,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 156,
+        "service": "remake.domestic.month_rollover",
+        "stock": 8508,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 156,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8776,
+        "spend": 320,
+        "min_use": 0,
+        "max_use": 320
+      },
+      {
+        "turn": 157,
+        "service": "remake.payroll.pay_city",
+        "stock": 8456,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 157,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 8426,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 157,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8326,
+        "spend": 319,
+        "min_use": 0,
+        "max_use": 319
+      },
+      {
+        "turn": 158,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8007,
+        "spend": 319,
+        "min_use": 0,
+        "max_use": 319
+      },
+      {
+        "turn": 159,
+        "service": "remake.logistics.dispatch",
+        "stock": 7688,
+        "spend": 1421,
+        "min_use": 0,
+        "max_use": 685
+      },
+      {
+        "turn": 159,
+        "service": "remake.logistics.dispatch",
+        "stock": 6267,
+        "spend": 385,
+        "min_use": 0,
+        "max_use": 385
+      },
+      {
+        "turn": 159,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5882,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 159,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6802,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 159,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7124,
+        "spend": 321,
+        "min_use": 0,
+        "max_use": 321
+      },
+      {
+        "turn": 160,
+        "service": "remake.payroll.pay_city",
+        "stock": 6803,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 160,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6773,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 160,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6673,
+        "spend": 320,
+        "min_use": 0,
+        "max_use": 320
+      },
+      {
+        "turn": 161,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6353,
+        "spend": 320,
+        "min_use": 0,
+        "max_use": 320
+      },
+      {
+        "turn": 162,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6033,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 162,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6953,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 162,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7275,
+        "spend": 321,
+        "min_use": 0,
+        "max_use": 321
+      },
+      {
+        "turn": 163,
+        "service": "remake.payroll.pay_city",
+        "stock": 6954,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 163,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 6924,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 163,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6824,
+        "spend": 321,
+        "min_use": 0,
+        "max_use": 321
+      },
+      {
+        "turn": 164,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6503,
+        "spend": 321,
+        "min_use": 0,
+        "max_use": 321
+      },
+      {
+        "turn": 165,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6182,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 165,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7102,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 165,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7424,
+        "spend": 322,
+        "min_use": 0,
+        "max_use": 322
+      },
+      {
+        "turn": 166,
+        "service": "remake.payroll.pay_city",
+        "stock": 7102,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 166,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7072,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 166,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6972,
+        "spend": 322,
+        "min_use": 0,
+        "max_use": 322
+      },
+      {
+        "turn": 167,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6650,
+        "spend": 322,
+        "min_use": 0,
+        "max_use": 322
+      },
+      {
+        "turn": 168,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6328,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 168,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7248,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 168,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7516,
+        "spend": 323,
+        "min_use": 0,
+        "max_use": 323
+      },
+      {
+        "turn": 169,
+        "service": "remake.payroll.pay_city",
+        "stock": 7193,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 169,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7163,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 169,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7063,
+        "spend": 323,
+        "min_use": 0,
+        "max_use": 323
+      },
+      {
+        "turn": 170,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6740,
+        "spend": 323,
+        "min_use": 0,
+        "max_use": 323
+      },
+      {
+        "turn": 171,
+        "service": "remake.logistics._dock",
+        "stock": 6417,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 171,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6465,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 171,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7385,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 171,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7707,
+        "spend": 324,
+        "min_use": 0,
+        "max_use": 324
+      },
+      {
+        "turn": 172,
+        "service": "remake.payroll.pay_city",
+        "stock": 7383,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 172,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7353,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 172,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7253,
+        "spend": 324,
+        "min_use": 0,
+        "max_use": 324
+      },
+      {
+        "turn": 173,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6929,
+        "spend": 324,
+        "min_use": 0,
+        "max_use": 324
+      },
+      {
+        "turn": 174,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6605,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 174,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7525,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 174,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7793,
+        "spend": 325,
+        "min_use": 0,
+        "max_use": 325
+      },
+      {
+        "turn": 175,
+        "service": "remake.payroll.pay_city",
+        "stock": 7468,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 175,
+        "service": "remake.domestic.finish_faction_turn",
+        "stock": 7438,
+        "spend": 100,
+        "min_use": 0,
+        "max_use": 100
+      },
+      {
+        "turn": 175,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7338,
+        "spend": 325,
+        "min_use": 0,
+        "max_use": 325
+      },
+      {
+        "turn": 176,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7013,
+        "spend": 325,
+        "min_use": 0,
+        "max_use": 325
+      },
+      {
+        "turn": 177,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6688,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 177,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7608,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 177,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7930,
+        "spend": 326,
+        "min_use": 0,
+        "max_use": 326
+      },
+      {
+        "turn": 178,
+        "service": "remake.payroll.pay_city",
+        "stock": 7604,
+        "spend": 30,
+        "min_use": 0,
+        "max_use": 30
+      },
+      {
+        "turn": 178,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7574,
+        "spend": 325,
+        "min_use": 0,
+        "max_use": 325
+      },
+      {
+        "turn": 179,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7249,
+        "spend": 326,
+        "min_use": 0,
+        "max_use": 326
+      },
+      {
+        "turn": 180,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 6923,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 180,
+        "service": "remake.domestic.month_rollover",
+        "stock": 7843,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 180,
+        "service": "remake.facilities.settle_harvest",
+        "stock": 8111,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 180,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8348,
+        "spend": 327,
+        "min_use": 0,
+        "max_use": 327
+      },
+      {
+        "turn": 181,
+        "service": "remake.payroll.pay_city",
+        "stock": 8021,
+        "spend": 42,
+        "min_use": 0,
+        "max_use": 42
+      }
+    ]
+  },
+  "200-01-939103/local": {
+    "credit": {
+      "after": 12925,
+      "before": 11925,
+      "city": "linhe",
+      "day": 1,
+      "details": {
+        "direction": "buy",
+        "gold": 11,
+        "grain": 1000
+      },
+      "event": "wallet",
+      "field": "grain",
+      "owner": "shi_xie",
+      "service": "remake.facilities._settle_grain_trade",
+      "turn": 19
+    },
+    "remaining_min": 0,
+    "remaining_max": 294,
+    "uses": [
+      {
+        "turn": 19,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 12925,
+        "spend": 1840,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 20,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 11085,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 20,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 13843,
+        "spend": 1840,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 21,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 12003,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 21,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 12400,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 21,
+        "service": "remake.domestic.month_rollover",
+        "stock": 13370,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 21,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 13538,
+        "spend": 1841,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 22,
+        "service": "remake.payroll.pay_city",
+        "stock": 11697,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 22,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 11625,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 22,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 12067,
+        "spend": 1841,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 23,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 10226,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 23,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 11172,
+        "spend": 1841,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 24,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 9331,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 24,
+        "service": "remake.domestic.month_rollover",
+        "stock": 10301,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 24,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 10562,
+        "spend": 1842,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 25,
+        "service": "remake.payroll.pay_city",
+        "stock": 8720,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 25,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 8648,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 25,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 10036,
+        "spend": 1842,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 26,
+        "service": "remake.logistics._unload",
+        "stock": 8194,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 26,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 10013,
+        "spend": 1842,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 27,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 8171,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 27,
+        "service": "remake.domestic.month_rollover",
+        "stock": 9141,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 27,
+        "service": "remake.facilities.settle_harvest",
+        "stock": 9402,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 27,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 9648,
+        "spend": 1843,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 28,
+        "service": "remake.payroll.pay_city",
+        "stock": 7805,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 28,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 7733,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 28,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 9121,
+        "spend": 1842,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 29,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7279,
+        "spend": 1843,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 30,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5436,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 30,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6406,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 30,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6667,
+        "spend": 1844,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 31,
+        "service": "remake.payroll.pay_city",
+        "stock": 4823,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 31,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4751,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 31,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6139,
+        "spend": 1843,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 32,
+        "service": "remake.logistics._unload",
+        "stock": 4296,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 32,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4604,
+        "spend": 1844,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 33,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2760,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 33,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4493,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 33,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5463,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 33,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5715,
+        "spend": 1845,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 34,
+        "service": "remake.payroll.pay_city",
+        "stock": 3870,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 34,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3798,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 34,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 4525,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 34,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4635,
+        "spend": 1844,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 35,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2791,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 35,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4582,
+        "spend": 1844,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 36,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2738,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 36,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3953,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 36,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4923,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 36,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5197,
+        "spend": 1845,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 37,
+        "service": "remake.payroll.pay_city",
+        "stock": 3352,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 37,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3280,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 37,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 3825,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 37,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4118,
+        "spend": 1845,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 38,
+        "service": "remake.logistics._unload",
+        "stock": 2273,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 38,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2793,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 38,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4530,
+        "spend": 1845,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 39,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2685,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 39,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4421,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 39,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5391,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 39,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5665,
+        "spend": 1846,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 40,
+        "service": "remake.payroll.pay_city",
+        "stock": 3819,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 40,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3747,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 40,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 4347,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 40,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4641,
+        "spend": 1846,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 41,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2795,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 41,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4587,
+        "spend": 1846,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 42,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2741,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4533,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5503,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 42,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5722,
+        "spend": 1847,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 43,
+        "service": "remake.payroll.pay_city",
+        "stock": 3875,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 43,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3803,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 43,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 4203,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 43,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4643,
+        "spend": 1846,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 44,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2797,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 44,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4535,
+        "spend": 1847,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 45,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2688,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4426,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5396,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 45,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5670,
+        "spend": 1848,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 46,
+        "service": "remake.payroll.pay_city",
+        "stock": 3822,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 46,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3750,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 46,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 4350,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 46,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4646,
+        "spend": 1847,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 47,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2799,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 47,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4593,
+        "spend": 1848,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 48,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2745,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 48,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4483,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 48,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5453,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 48,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5727,
+        "spend": 1849,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 49,
+        "service": "remake.payroll.pay_city",
+        "stock": 3878,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 49,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3806,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 49,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 4351,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 49,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4648,
+        "spend": 1848,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 50,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2800,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 50,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4540,
+        "spend": 1848,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 51,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2692,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 51,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3733,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 51,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4703,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 51,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4977,
+        "spend": 1850,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 52,
+        "service": "remake.payroll.pay_city",
+        "stock": 3127,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 52,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3055,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 52,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 3555,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 52,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3952,
+        "spend": 1849,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 53,
+        "service": "remake.logistics._unload",
+        "stock": 2103,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 53,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2801,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 53,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4597,
+        "spend": 1849,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 54,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2748,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 54,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3845,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 54,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4815,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 54,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4979,
+        "spend": 1850,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 54,
+        "service": "remake.facilities.month_rollover",
+        "stock": 3129,
+        "spend": 187,
+        "min_use": 0,
+        "max_use": 187
+      },
+      {
+        "turn": 55,
+        "service": "remake.payroll.pay_city",
+        "stock": 2942,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 55,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2870,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 55,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4039,
+        "spend": 1850,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 56,
+        "service": "remake.logistics._unload",
+        "stock": 2189,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 56,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2887,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 56,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4687,
+        "spend": 1850,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 57,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2837,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 57,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4638,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 57,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5524,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 57,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5724,
+        "spend": 1851,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 57,
+        "service": "remake.facilities.month_rollover",
+        "stock": 3873,
+        "spend": 232,
+        "min_use": 0,
+        "max_use": 232
+      },
+      {
+        "turn": 58,
+        "service": "remake.payroll.pay_city",
+        "stock": 3641,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 58,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 3569,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 58,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4817,
+        "spend": 1850,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 59,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2967,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 59,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4772,
+        "spend": 1850,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 60,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2922,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 60,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4681,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 60,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5487,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 60,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5715,
+        "spend": 1851,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 61,
+        "service": "remake.payroll.pay_city",
+        "stock": 3864,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 61,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 3792,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 61,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4819,
+        "spend": 1850,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 62,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2969,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 62,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4729,
+        "spend": 1851,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 63,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2878,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 63,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4638,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 63,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5444,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 63,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5718,
+        "spend": 1852,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 64,
+        "service": "remake.payroll.pay_city",
+        "stock": 3866,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 64,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 3794,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 64,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4820,
+        "spend": 1851,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 65,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2969,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 65,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4730,
+        "spend": 1851,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 66,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2879,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 66,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4640,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 66,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5446,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 66,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5720,
+        "spend": 1852,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 67,
+        "service": "remake.payroll.pay_city",
+        "stock": 3868,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 67,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 3796,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 67,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4823,
+        "spend": 1852,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 68,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2971,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 68,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4732,
+        "spend": 1852,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 69,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2880,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 69,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4642,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 69,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5448,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 69,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5722,
+        "spend": 1853,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 70,
+        "service": "remake.payroll.pay_city",
+        "stock": 3869,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 70,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 3797,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 70,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4825,
+        "spend": 1852,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 71,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2973,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 71,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4735,
+        "spend": 1853,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 72,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 2882,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 72,
+        "service": "remake.domestic.month_rollover",
+        "stock": 3688,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 72,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3962,
+        "spend": 1854,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 73,
+        "service": "remake.payroll.pay_city",
+        "stock": 2108,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 73,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 2036,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 73,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 2147,
+        "spend": 1853,
+        "min_use": 0,
+        "max_use": 1000
+      },
+      {
+        "turn": 74,
+        "service": "remake.logistics._unload",
+        "stock": 294,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 74,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 9950,
+        "spend": 1853,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 75,
+        "service": "remake.logistics._unload",
+        "stock": 8097,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 75,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 9861,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 75,
+        "service": "remake.domestic.month_rollover",
+        "stock": 10667,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 75,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 10941,
+        "spend": 1854,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 76,
+        "service": "remake.payroll.pay_city",
+        "stock": 9087,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 76,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 9015,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 76,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 9126,
+        "spend": 1854,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 77,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7272,
+        "spend": 1854,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 78,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5418,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 78,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6224,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 78,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6498,
+        "spend": 1855,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 79,
+        "service": "remake.payroll.pay_city",
+        "stock": 4643,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 79,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 4571,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 79,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4671,
+        "spend": 1854,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 80,
+        "service": "remake.logistics._unload",
+        "stock": 2817,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 80,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 9950,
+        "spend": 1855,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 81,
+        "service": "remake.logistics._unload",
+        "stock": 8095,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 81,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 9222,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 81,
+        "service": "remake.domestic.month_rollover",
+        "stock": 10028,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 81,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 10302,
+        "spend": 1856,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 82,
+        "service": "remake.payroll.pay_city",
+        "stock": 8446,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 82,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 8374,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 82,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8474,
+        "spend": 1855,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 83,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6619,
+        "spend": 1856,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 84,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4763,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 84,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5569,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 84,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5843,
+        "spend": 1857,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 85,
+        "service": "remake.payroll.pay_city",
+        "stock": 3986,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 85,
+        "service": "remake.facilities._settle_grain_trade",
+        "stock": 3914,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 85,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4004,
+        "spend": 1856,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 86,
+        "service": "remake.logistics._unload",
+        "stock": 2148,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 86,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 8085,
+        "spend": 1856,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 87,
+        "service": "remake.travel._queue_march",
+        "stock": 6229,
+        "spend": 2421,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 87,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3808,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 87,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4748,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 87,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5067,
+        "spend": 707,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 87,
+        "service": "remake.facilities.month_rollover",
+        "stock": 4360,
+        "spend": 261,
+        "min_use": 0,
+        "max_use": 261
+      },
+      {
+        "turn": 88,
+        "service": "remake.logistics._unload",
+        "stock": 4099,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 88,
+        "service": "remake.payroll.pay_city",
+        "stock": 7097,
+        "spend": 72,
+        "min_use": 0,
+        "max_use": 72
+      },
+      {
+        "turn": 88,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 7025,
+        "spend": 707,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 89,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6318,
+        "spend": 707,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 90,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 5611,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 90,
+        "service": "remake.domestic.month_rollover",
+        "stock": 6463,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 90,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 6752,
+        "spend": 708,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 91,
+        "service": "remake.payroll.pay_city",
+        "stock": 6044,
+        "spend": 373,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 91,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5671,
+        "spend": 707,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 92,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4964,
+        "spend": 708,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 93,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 4256,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 93,
+        "service": "remake.domestic.month_rollover",
+        "stock": 5108,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 93,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 5397,
+        "spend": 709,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 94,
+        "service": "remake.payroll.pay_city",
+        "stock": 4688,
+        "spend": 373,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 94,
+        "service": "remake.travel._queue_march",
+        "stock": 4315,
+        "spend": 48,
+        "min_use": 0,
+        "max_use": 48
+      },
+      {
+        "turn": 94,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4267,
+        "spend": 708,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 95,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3559,
+        "spend": 708,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 96,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2851,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 96,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3265,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 96,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4117,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 96,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4406,
+        "spend": 1309,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 97,
+        "service": "remake.payroll.pay_city",
+        "stock": 3097,
+        "spend": 383,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 97,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2714,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 97,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3459,
+        "spend": 1309,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 98,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2150,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 98,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3352,
+        "spend": 1309,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 99,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2043,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 99,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3256,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 99,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4108,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 99,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4397,
+        "spend": 1310,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 100,
+        "service": "remake.payroll.pay_city",
+        "stock": 3087,
+        "spend": 372,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 100,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2715,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 100,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3450,
+        "spend": 1309,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 101,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2141,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 101,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3355,
+        "spend": 1310,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 102,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2045,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 102,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3258,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 102,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4110,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 102,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4399,
+        "spend": 1311,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 103,
+        "service": "remake.payroll.pay_city",
+        "stock": 3088,
+        "spend": 372,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 103,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2716,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 103,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3451,
+        "spend": 1310,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 104,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2141,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 104,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3356,
+        "spend": 1310,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 105,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2046,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 105,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3260,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 105,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4112,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 105,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4401,
+        "spend": 1311,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 106,
+        "service": "remake.payroll.pay_city",
+        "stock": 3090,
+        "spend": 372,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 106,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2718,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 106,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3454,
+        "spend": 1311,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 107,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2143,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 107,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3358,
+        "spend": 1311,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 108,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2047,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 108,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3262,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 108,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4114,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 108,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4403,
+        "spend": 1312,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 109,
+        "service": "remake.payroll.pay_city",
+        "stock": 3091,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 109,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2729,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 109,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3445,
+        "spend": 1311,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 110,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2134,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 110,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3350,
+        "spend": 1312,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 111,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2038,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 111,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3302,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 111,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4154,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 111,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4395,
+        "spend": 1312,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 112,
+        "service": "remake.payroll.pay_city",
+        "stock": 3083,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 112,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2721,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 112,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3447,
+        "spend": 1312,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 113,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2135,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 113,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3351,
+        "spend": 1312,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 114,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2039,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 114,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3255,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 114,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4107,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 114,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4396,
+        "spend": 1313,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 115,
+        "service": "remake.payroll.pay_city",
+        "stock": 3083,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 115,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2721,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 115,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3449,
+        "spend": 1312,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 116,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2137,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 116,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3354,
+        "spend": 1313,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 117,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2041,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 117,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3306,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 117,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4158,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 117,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4399,
+        "spend": 1314,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 118,
+        "service": "remake.payroll.pay_city",
+        "stock": 3085,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 118,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2723,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 118,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3450,
+        "spend": 1313,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 119,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2137,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 119,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3355,
+        "spend": 1313,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 120,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2042,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 120,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3308,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 120,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4160,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 120,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4401,
+        "spend": 1314,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 121,
+        "service": "remake.payroll.pay_city",
+        "stock": 3087,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 121,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2725,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 121,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3453,
+        "spend": 1314,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 122,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2139,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 122,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3357,
+        "spend": 1314,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 123,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2043,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 123,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3310,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 123,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4162,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 123,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4403,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 123,
+        "service": "remake.facilities.month_rollover",
+        "stock": 3088,
+        "spend": 185,
+        "min_use": 0,
+        "max_use": 185
+      },
+      {
+        "turn": 124,
+        "service": "remake.payroll.pay_city",
+        "stock": 2903,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 124,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2541,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 124,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3539,
+        "spend": 1314,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 125,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2225,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 125,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3453,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 126,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2138,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 126,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3366,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 126,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4134,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 126,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4395,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 127,
+        "service": "remake.payroll.pay_city",
+        "stock": 3079,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 127,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2717,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 127,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3540,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 128,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2225,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 128,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3454,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 129,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2139,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 129,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3368,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 129,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4136,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 129,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4397,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 130,
+        "service": "remake.payroll.pay_city",
+        "stock": 3081,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 130,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2719,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 130,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3543,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 131,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2227,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 131,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3456,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 132,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2140,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 132,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3370,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 132,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4138,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 132,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4399,
+        "spend": 1317,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 132,
+        "service": "remake.facilities.month_rollover",
+        "stock": 3082,
+        "spend": 184,
+        "min_use": 0,
+        "max_use": 184
+      },
+      {
+        "turn": 133,
+        "service": "remake.payroll.pay_city",
+        "stock": 2898,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 133,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2536,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 133,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3618,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 134,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2303,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 134,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3540,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 135,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2225,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 135,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3462,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 135,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4152,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 135,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4386,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 136,
+        "service": "remake.payroll.pay_city",
+        "stock": 3070,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 136,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2708,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 136,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3618,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 137,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2303,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 137,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3541,
+        "spend": 1315,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 138,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2226,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 138,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3503,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 138,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4193,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 138,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4388,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 139,
+        "service": "remake.payroll.pay_city",
+        "stock": 3072,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 139,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2710,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 139,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3621,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 140,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2305,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 140,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3543,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 141,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2227,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 141,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3466,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 141,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4156,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 141,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4390,
+        "spend": 1317,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 142,
+        "service": "remake.payroll.pay_city",
+        "stock": 3073,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 142,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2711,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 142,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3622,
+        "spend": 1316,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 143,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2306,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 143,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3545,
+        "spend": 1317,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 144,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2228,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 144,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3506,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 144,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4196,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 144,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4391,
+        "spend": 1317,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 145,
+        "service": "remake.payroll.pay_city",
+        "stock": 3074,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 145,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2712,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 145,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3624,
+        "spend": 1317,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 146,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2307,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 146,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3546,
+        "spend": 1317,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 147,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2229,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 147,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3508,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 147,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4198,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 147,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4393,
+        "spend": 1318,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 148,
+        "service": "remake.payroll.pay_city",
+        "stock": 3075,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 148,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2713,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 148,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3625,
+        "spend": 1317,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 149,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2308,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 149,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3548,
+        "spend": 1318,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 150,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2230,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 150,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3509,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 150,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4199,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 150,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4394,
+        "spend": 1318,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 151,
+        "service": "remake.payroll.pay_city",
+        "stock": 3076,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 151,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2714,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 151,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3627,
+        "spend": 1318,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 152,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2309,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 152,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3549,
+        "spend": 1318,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 153,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2231,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 153,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3511,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 153,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4201,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 153,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4396,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 154,
+        "service": "remake.payroll.pay_city",
+        "stock": 3077,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 154,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2715,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 154,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3629,
+        "spend": 1318,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 155,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2311,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 155,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3552,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 156,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2233,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 156,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3513,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 156,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4203,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 156,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4398,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 157,
+        "service": "remake.payroll.pay_city",
+        "stock": 3078,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 157,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2716,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 157,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3630,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 158,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2311,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 158,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3552,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 159,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2233,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 159,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3514,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 159,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4204,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 159,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4399,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 159,
+        "service": "remake.facilities.month_rollover",
+        "stock": 3079,
+        "spend": 184,
+        "min_use": 0,
+        "max_use": 184
+      },
+      {
+        "turn": 160,
+        "service": "remake.payroll.pay_city",
+        "stock": 2895,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 160,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2533,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 160,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3706,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 161,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2387,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 161,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3638,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 162,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2318,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 162,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3603,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 162,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4219,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 162,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4393,
+        "spend": 1321,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 163,
+        "service": "remake.payroll.pay_city",
+        "stock": 3072,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 163,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2710,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 163,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3707,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 164,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2387,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 164,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3638,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 165,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2318,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 165,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3569,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 165,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4185,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 165,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4394,
+        "spend": 1321,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 165,
+        "service": "remake.facilities.month_rollover",
+        "stock": 3073,
+        "spend": 184,
+        "min_use": 0,
+        "max_use": 184
+      },
+      {
+        "turn": 166,
+        "service": "remake.payroll.pay_city",
+        "stock": 2889,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 166,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2527,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 166,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3773,
+        "spend": 1318,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 167,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2455,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 167,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3713,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 168,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2394,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 168,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3651,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 168,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4197,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 168,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4382,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 169,
+        "service": "remake.payroll.pay_city",
+        "stock": 3062,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 169,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2700,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 169,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3774,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 170,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2455,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 170,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3713,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 171,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2394,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 171,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3683,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 171,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4229,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 171,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4383,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 172,
+        "service": "remake.payroll.pay_city",
+        "stock": 3063,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 172,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2701,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 172,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3776,
+        "spend": 1319,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 173,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2457,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 173,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3747,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 174,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2427,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 174,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3685,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 174,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4231,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 174,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4385,
+        "spend": 1321,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 175,
+        "service": "remake.payroll.pay_city",
+        "stock": 3064,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 175,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2702,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 175,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3777,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 176,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2457,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 176,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3716,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 177,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2396,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 177,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3686,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 177,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4232,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 177,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4386,
+        "spend": 1321,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 178,
+        "service": "remake.payroll.pay_city",
+        "stock": 3065,
+        "spend": 362,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 178,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2703,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 178,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3778,
+        "spend": 1320,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 179,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2458,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 179,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 3749,
+        "spend": 1321,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 180,
+        "service": "remake.diplomacy._request_grain",
+        "stock": 2428,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 180,
+        "service": "remake.campaign._monthly_calendar",
+        "stock": 3687,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 180,
+        "service": "remake.domestic.month_rollover",
+        "stock": 4233,
+        "spend": 0,
+        "min_use": 0,
+        "max_use": 0
+      },
+      {
+        "turn": 180,
+        "service": "remake.city_economy.settle_turn_grain",
+        "stock": 4387,
+        "spend": 1321,
+        "min_use": 0,
+        "max_use": 294
+      },
+      {
+        "turn": 181,
+        "service": "remake.payroll.pay_city",
+        "stock": 3066,
+        "spend": 352,
+        "min_use": 0,
+        "max_use": 294
+      }
+    ]
+  }
+}

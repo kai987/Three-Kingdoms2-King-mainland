@@ -1,0 +1,1136 @@
+[
+  {
+    "kind": "purchase_boundary",
+    "turn": 27,
+    "world": "5d87c6ddc465ce2f2368d413a6aeea2e6a5cff7a8c9846a99a2028f60816b3db",
+    "before": {
+      "meals": [
+        {
+          "ahead": 1,
+          "meal_turn": 27,
+          "before": 7754,
+          "meal": 1008,
+          "paid": 1008,
+          "missing": 0,
+          "harvest": 795,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 150,
+          "wage_paid": 150,
+          "closing": 6596
+        },
+        {
+          "ahead": 2,
+          "meal_turn": 28,
+          "before": 6596,
+          "meal": 1007,
+          "paid": 1007,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 5589
+        },
+        {
+          "ahead": 3,
+          "meal_turn": 29,
+          "before": 5589,
+          "meal": 1008,
+          "paid": 1008,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 4581
+        },
+        {
+          "ahead": 4,
+          "meal_turn": 30,
+          "before": 5201,
+          "meal": 1009,
+          "paid": 1009,
+          "missing": 0,
+          "harvest": 620,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 150,
+          "wage_paid": 150,
+          "closing": 4042
+        },
+        {
+          "ahead": 5,
+          "meal_turn": 31,
+          "before": 4042,
+          "meal": 1008,
+          "paid": 1008,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 3034
+        },
+        {
+          "ahead": 6,
+          "meal_turn": 32,
+          "before": 3034,
+          "meal": 1009,
+          "paid": 1009,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 2025
+        },
+        {
+          "ahead": 7,
+          "meal_turn": 33,
+          "before": 2645,
+          "meal": 1010,
+          "paid": 1010,
+          "missing": 0,
+          "harvest": 620,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 150,
+          "wage_paid": 150,
+          "closing": 1485
+        },
+        {
+          "ahead": 8,
+          "meal_turn": 34,
+          "before": 1485,
+          "meal": 1009,
+          "paid": 1009,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 476
+        },
+        {
+          "ahead": 9,
+          "meal_turn": 35,
+          "before": 476,
+          "meal": 1010,
+          "paid": 476,
+          "missing": 534,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 0
+        }
+      ],
+      "zero": 9,
+      "can_develop": {
+        "kind": "develop_land",
+        "development": "land",
+        "actor": 343,
+        "intellect": 96,
+        "governor_bonus_percent": 17,
+        "gold_min": 18,
+        "gold_max": 26,
+        "gain_min": 2,
+        "gain_max": 5,
+        "governance_gain_min": 1,
+        "governance_gain_max": 2,
+        "eligible": true,
+        "reason": null
+      },
+      "who": {
+        "city": "wudu",
+        "owner": "wei",
+        "gold": 691,
+        "grain": 6959,
+        "books": 39,
+        "roster": [
+          {
+            "id": 44,
+            "name": "王基",
+            "troops": 10000,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 88,
+            "name": "贾逵",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 117,
+            "name": "夏侯献",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 294,
+            "name": "吴质",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 437,
+            "name": "诸葛诞",
+            "troops": 5243,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 462,
+            "name": "申耽",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 672,
+            "name": "陈群",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 793,
+            "name": "毕轨",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 845,
+            "name": "孟建",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 959,
+            "name": "刘放",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 54,
+            "name": "王思",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 343,
+            "name": "司马懿",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 393,
+            "name": "荀恽",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 478,
+            "name": "石韬",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 614,
+            "name": "赵俨",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          }
+        ],
+        "rng": [
+          3470526703,
+          1681
+        ]
+      }
+    },
+    "after": {
+      "meals": [
+        {
+          "ahead": 1,
+          "meal_turn": 27,
+          "before": 7754,
+          "meal": 1008,
+          "paid": 1008,
+          "missing": 0,
+          "harvest": 795,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 150,
+          "wage_paid": 150,
+          "closing": 6596
+        },
+        {
+          "ahead": 2,
+          "meal_turn": 28,
+          "before": 6596,
+          "meal": 1007,
+          "paid": 1007,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 5589
+        },
+        {
+          "ahead": 3,
+          "meal_turn": 29,
+          "before": 5589,
+          "meal": 1008,
+          "paid": 1008,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 4581
+        },
+        {
+          "ahead": 4,
+          "meal_turn": 30,
+          "before": 5201,
+          "meal": 1009,
+          "paid": 1009,
+          "missing": 0,
+          "harvest": 620,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 150,
+          "wage_paid": 150,
+          "closing": 4042
+        },
+        {
+          "ahead": 5,
+          "meal_turn": 31,
+          "before": 4042,
+          "meal": 1008,
+          "paid": 1008,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 3034
+        },
+        {
+          "ahead": 6,
+          "meal_turn": 32,
+          "before": 3034,
+          "meal": 1009,
+          "paid": 1009,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 2025
+        },
+        {
+          "ahead": 7,
+          "meal_turn": 33,
+          "before": 2645,
+          "meal": 1010,
+          "paid": 1010,
+          "missing": 0,
+          "harvest": 620,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 150,
+          "wage_paid": 150,
+          "closing": 1485
+        },
+        {
+          "ahead": 8,
+          "meal_turn": 34,
+          "before": 1485,
+          "meal": 1009,
+          "paid": 1009,
+          "missing": 0,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 476
+        },
+        {
+          "ahead": 9,
+          "meal_turn": 35,
+          "before": 476,
+          "meal": 1010,
+          "paid": 476,
+          "missing": 534,
+          "harvest": 0,
+          "wharf_before": 0,
+          "reliable_after": 0,
+          "wages": 0,
+          "wage_paid": 0,
+          "closing": 0
+        }
+      ],
+      "zero": 9,
+      "can_develop": {
+        "kind": "develop_land",
+        "development": "land",
+        "actor": 343,
+        "intellect": 96,
+        "governor_bonus_percent": 17,
+        "gold_min": 18,
+        "gold_max": 26,
+        "gain_min": 2,
+        "gain_max": 5,
+        "governance_gain_min": 1,
+        "governance_gain_max": 2,
+        "eligible": true,
+        "reason": null
+      },
+      "who": {
+        "city": "wudu",
+        "owner": "wei",
+        "gold": 691,
+        "grain": 6959,
+        "books": 39,
+        "roster": [
+          {
+            "id": 44,
+            "name": "王基",
+            "troops": 10000,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 88,
+            "name": "贾逵",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 117,
+            "name": "夏侯献",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 294,
+            "name": "吴质",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 437,
+            "name": "诸葛诞",
+            "troops": 5243,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 462,
+            "name": "申耽",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 672,
+            "name": "陈群",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 793,
+            "name": "毕轨",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 845,
+            "name": "孟建",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 959,
+            "name": "刘放",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 54,
+            "name": "王思",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 343,
+            "name": "司马懿",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 393,
+            "name": "荀恽",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 478,
+            "name": "石韬",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          },
+          {
+            "id": 614,
+            "name": "赵俨",
+            "troops": 0,
+            "acted": false,
+            "moving": false
+          }
+        ],
+        "rng": [
+          3470526703,
+          1681
+        ]
+      }
+    }
+  },
+  {
+    "kind": "grain_investment",
+    "turn": 27,
+    "city_in_later_set": true,
+    "meals": [
+      {
+        "ahead": 1,
+        "meal_turn": 27,
+        "before": 7754,
+        "meal": 1008,
+        "paid": 1008,
+        "missing": 0,
+        "harvest": 795,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 150,
+        "wage_paid": 150,
+        "closing": 6596
+      },
+      {
+        "ahead": 2,
+        "meal_turn": 28,
+        "before": 6596,
+        "meal": 1007,
+        "paid": 1007,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 5589
+      },
+      {
+        "ahead": 3,
+        "meal_turn": 29,
+        "before": 5589,
+        "meal": 1008,
+        "paid": 1008,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 4581
+      },
+      {
+        "ahead": 4,
+        "meal_turn": 30,
+        "before": 5201,
+        "meal": 1009,
+        "paid": 1009,
+        "missing": 0,
+        "harvest": 620,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 150,
+        "wage_paid": 150,
+        "closing": 4042
+      },
+      {
+        "ahead": 5,
+        "meal_turn": 31,
+        "before": 4042,
+        "meal": 1008,
+        "paid": 1008,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 3034
+      },
+      {
+        "ahead": 6,
+        "meal_turn": 32,
+        "before": 3034,
+        "meal": 1009,
+        "paid": 1009,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 2025
+      },
+      {
+        "ahead": 7,
+        "meal_turn": 33,
+        "before": 2645,
+        "meal": 1010,
+        "paid": 1010,
+        "missing": 0,
+        "harvest": 620,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 150,
+        "wage_paid": 150,
+        "closing": 1485
+      },
+      {
+        "ahead": 8,
+        "meal_turn": 34,
+        "before": 1485,
+        "meal": 1009,
+        "paid": 1009,
+        "missing": 0,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 476
+      },
+      {
+        "ahead": 9,
+        "meal_turn": 35,
+        "before": 476,
+        "meal": 1010,
+        "paid": 476,
+        "missing": 534,
+        "harvest": 0,
+        "wharf_before": 0,
+        "reliable_after": 0,
+        "wages": 0,
+        "wage_paid": 0,
+        "closing": 0
+      }
+    ],
+    "zero": 9,
+    "can_develop": {
+      "kind": "develop_land",
+      "development": "land",
+      "actor": 343,
+      "intellect": 96,
+      "governor_bonus_percent": 17,
+      "gold_min": 18,
+      "gold_max": 26,
+      "gain_min": 2,
+      "gain_max": 5,
+      "governance_gain_min": 1,
+      "governance_gain_max": 2,
+      "eligible": true,
+      "reason": null
+    },
+    "who": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 691,
+      "grain": 6959,
+      "books": 39,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        3470526703,
+        1681
+      ]
+    }
+  },
+  {
+    "kind": "development",
+    "turn": 27,
+    "order": {
+      "city": "wudu",
+      "actor": 343,
+      "kind": "develop_land"
+    },
+    "before": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 691,
+      "grain": 6959,
+      "books": 39,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        3470526703,
+        1681
+      ]
+    },
+    "after": {
+      "city": "wudu",
+      "owner": "wei",
+      "gold": 671,
+      "grain": 6959,
+      "books": 38,
+      "roster": [
+        {
+          "id": 44,
+          "name": "王基",
+          "troops": 10000,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 88,
+          "name": "贾逵",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 117,
+          "name": "夏侯献",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 294,
+          "name": "吴质",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 437,
+          "name": "诸葛诞",
+          "troops": 5243,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 462,
+          "name": "申耽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 672,
+          "name": "陈群",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 793,
+          "name": "毕轨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 845,
+          "name": "孟建",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 959,
+          "name": "刘放",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 54,
+          "name": "王思",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 343,
+          "name": "司马懿",
+          "troops": 0,
+          "acted": true,
+          "moving": false
+        },
+        {
+          "id": 393,
+          "name": "荀恽",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 478,
+          "name": "石韬",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        },
+        {
+          "id": 614,
+          "name": "赵俨",
+          "troops": 0,
+          "acted": false,
+          "moving": false
+        }
+      ],
+      "rng": [
+        4137117789,
+        1683
+      ]
+    },
+    "receipt": {
+      "actor": "san14-candidate-0344",
+      "development": "land",
+      "gold": 20,
+      "before": 112,
+      "after": 116,
+      "gain": 4,
+      "governance_before": 70,
+      "governance_after": 72,
+      "gain_scale": 10
+    }
+  },
+  {
+    "kind": "political_attempt",
+    "turn": 39,
+    "actor": 343,
+    "actor_name": "司马懿",
+    "officer": 903,
+    "name": "李严",
+    "origin": "yinping",
+    "target": "wudu",
+    "force": 3901,
+    "owner": "wei",
+    "previous": "shu",
+    "chance": 60,
+    "before_rng": [
+      3512348276,
+      2074
+    ],
+    "gold": 213,
+    "books": 22,
+    "after_rng": [
+      101213182,
+      2075
+    ],
+    "roll": 82,
+    "success": false
+  },
+  {
+    "kind": "political_attempt",
+    "turn": 44,
+    "actor": 439,
+    "actor_name": "诸葛亮",
+    "officer": 44,
+    "name": "王基",
+    "origin": "wudu",
+    "target": "yinping",
+    "force": 10000,
+    "owner": "shu",
+    "previous": "wei",
+    "chance": 61,
+    "before_rng": [
+      2456350647,
+      2275
+    ],
+    "gold": 299,
+    "books": 8,
+    "after_rng": [
+      2086094712,
+      2276
+    ],
+    "roll": 12,
+    "success": true
+  },
+  {
+    "kind": "political_attempt",
+    "turn": 46,
+    "actor": 439,
+    "actor_name": "诸葛亮",
+    "officer": 437,
+    "name": "诸葛诞",
+    "origin": "wudu",
+    "target": "yinping",
+    "force": 5243,
+    "owner": "shu",
+    "previous": "wei",
+    "chance": 62,
+    "before_rng": [
+      699699856,
+      2546
+    ],
+    "gold": 223,
+    "books": 6,
+    "after_rng": [
+      3342803715,
+      2547
+    ],
+    "roll": 15,
+    "success": true
+  }
+]
