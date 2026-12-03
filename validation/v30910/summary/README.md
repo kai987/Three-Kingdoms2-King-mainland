@@ -1,0 +1,17 @@
+# V3.0.9.10 赤壁野战军粮与 V3.0.9 结项
+
+- [结项报告与独立种子结果](docs/README.md)
+- [复算步骤与证据边界](docs/verification.md)
+- [原存档与第一顿欠粮](data/fixed-stage.json)
+- [刘璋军逐旬对照](data/prior-worlds-window.csv)
+- [每队实付、欠付、饥损和实际归队](data/matched-first-window.csv)
+- [逐日同任务新增实付](data/original-day-payment.csv)
+- [邻城报价与会合窗口](data/neighbour-quotes.csv)
+- [真实付款、供粮城下一餐、会合与押运成本](data/actual-source-and-handoff.csv)
+- [供粮城逐餐账本](data/donor-meals.csv)
+- [独立种子与整局成本](data/campaign-outcomes.csv)
+- [同属城市的供餐对照](data/paired-city-meals.csv)
+- [调兵与援军收讫](data/reinforcement-comparison.csv)
+- [基线、配置、检查点与种子](checks/manifest.json)
+- [PR、CI、部署及真实页面存读](checks/release.json)
+- [原始流水及存档](../raw/) · [文件 SHA-256](../SHA256SUMS)

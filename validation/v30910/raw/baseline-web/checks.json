@@ -1,0 +1,252 @@
+[
+  {
+    "name": "original-official",
+    "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 44,
+        "rng": {
+          "state": 1550155961,
+          "draws": 2393
+        },
+        "owner": "liu_zhang",
+        "grain": 19300,
+        "gold": 720,
+        "population": 18200,
+        "market": 4266
+      },
+      {
+        "turn": 45,
+        "rng": {
+          "state": 3015185386,
+          "draws": 2417
+        },
+        "owner": "liu_zhang",
+        "grain": 18601,
+        "gold": 720,
+        "population": 18200,
+        "market": 4266
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "original-transfer",
+    "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 40,
+        "rng": {
+          "state": 929550228,
+          "draws": 2336
+        },
+        "owner": "liu_zhang",
+        "grain": 23573,
+        "gold": 806,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 41,
+        "rng": {
+          "state": 3278348665,
+          "draws": 2353
+        },
+        "owner": "liu_zhang",
+        "grain": 14420,
+        "gold": 806,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "first-unpaid",
+    "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 44,
+        "rng": {
+          "state": 4094865663,
+          "draws": 2447
+        },
+        "owner": "liu_zhang",
+        "grain": 6926,
+        "gold": 820,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 45,
+        "rng": {
+          "state": 3949161670,
+          "draws": 2469
+        },
+        "owner": "liu_zhang",
+        "grain": 6006,
+        "gold": 809,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "second-unpaid",
+    "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 46,
+        "rng": {
+          "state": 3925832496,
+          "draws": 2506
+        },
+        "owner": "liu_zhang",
+        "grain": 6837,
+        "gold": 823,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 47,
+        "rng": {
+          "state": 1697606925,
+          "draws": 2580
+        },
+        "owner": "liu_zhang",
+        "grain": 5917,
+        "gold": 812,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 48,
+        "rng": {
+          "state": 2104556298,
+          "draws": 2663
+        },
+        "owner": "liu_zhang",
+        "grain": 5216,
+        "gold": 812,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "after-both-paid",
+    "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 44,
+        "rng": {
+          "state": 4094865663,
+          "draws": 2447
+        },
+        "owner": "liu_zhang",
+        "grain": 4685,
+        "gold": 820,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 45,
+        "rng": {
+          "state": 3949161670,
+          "draws": 2469
+        },
+        "owner": "liu_zhang",
+        "grain": 3985,
+        "gold": 820,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "actual-returns",
+    "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 52,
+        "rng": {
+          "state": 4061040322,
+          "draws": 2921
+        },
+        "owner": "liu_zhang",
+        "grain": 3580,
+        "gold": 816,
+        "population": 18200,
+        "market": 4392
+      },
+      {
+        "turn": 53,
+        "rng": {
+          "state": 2643606809,
+          "draws": 2951
+        },
+        "owner": "liu_zhang",
+        "grain": 2877,
+        "gold": 816,
+        "population": 18200,
+        "market": 4392
+      },
+      {
+        "turn": 54,
+        "rng": {
+          "state": 371761230,
+          "draws": 2990
+        },
+        "owner": "liu_zhang",
+        "grain": 2174,
+        "gold": 792,
+        "population": 18200,
+        "market": 4392
+      },
+      {
+        "turn": 55,
+        "rng": {
+          "state": 202126083,
+          "draws": 3043
+        },
+        "owner": "liu_zhang",
+        "grain": 3471,
+        "gold": 777,
+        "population": 18200,
+        "market": 4419
+      }
+    ],
+    "errors": []
+  }
+]

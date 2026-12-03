@@ -1,0 +1,504 @@
+[
+  {
+    "name": "original-official",
+    "populationCity": "jiameng",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 44,
+        "rng": {
+          "state": 1550155961,
+          "draws": 2393
+        },
+        "world": "ce7ae681b01beda4052b0196cb6aa3d955ee0f21ee6fdce9f87e521d5e24b7d3",
+        "owner": "liu_zhang",
+        "grain": 19300,
+        "gold": 720,
+        "population": 18200,
+        "market": 4266
+      },
+      {
+        "turn": 45,
+        "rng": {
+          "state": 3015185386,
+          "draws": 2417
+        },
+        "world": "b863e86e1896fec5fed6f4687bb828ae6c164edf27304c248cd5c180105a8b87",
+        "owner": "liu_zhang",
+        "grain": 18601,
+        "gold": 720,
+        "population": 18200,
+        "market": 4266
+      }
+    ],
+    "receipts": [
+      {
+        "turn": 44,
+        "donor": 19300,
+        "troops": {
+          "230": 10000,
+          "314": 9606
+        },
+        "marches": []
+      },
+      {
+        "turn": 45,
+        "donor": 18601,
+        "troops": {
+          "230": 10000,
+          "314": 9606
+        },
+        "marches": []
+      }
+    ]
+  },
+  {
+    "name": "original-transfer",
+    "populationCity": "jiameng",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 40,
+        "rng": {
+          "state": 929550228,
+          "draws": 2336
+        },
+        "world": "df382f658614211ff9ba1abac273f1ef01a31c6b0a77d2dc4bfb21aac114ed45",
+        "owner": "liu_zhang",
+        "grain": 23573,
+        "gold": 806,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 41,
+        "rng": {
+          "state": 3278348665,
+          "draws": 2353
+        },
+        "world": "1fb9cc4187ee357140024b54dcc63cc978e91c522fd8241a07e37efda485c82b",
+        "owner": "liu_zhang",
+        "grain": 14420,
+        "gold": 806,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "receipts": [
+      {
+        "turn": 40,
+        "donor": 23573,
+        "troops": {
+          "230": 10000,
+          "314": 10000
+        },
+        "marches": []
+      },
+      {
+        "turn": 41,
+        "donor": 14420,
+        "troops": {
+          "230": 10000,
+          "314": 10000
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 7676,
+            "status": "outbound",
+            "target": "xincheng"
+          },
+          {
+            "id": 190,
+            "bag": 1818,
+            "status": "outbound",
+            "target": "xincheng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "first-unpaid",
+    "populationCity": "jiameng",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 44,
+        "rng": {
+          "state": 4094865663,
+          "draws": 2447
+        },
+        "world": "225b194afa7d5e94cda7c9939fb7eeef4e02daf324ad91f9917b4d877b159370",
+        "owner": "liu_zhang",
+        "grain": 6926,
+        "gold": 820,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 45,
+        "rng": {
+          "state": 3949161670,
+          "draws": 2469
+        },
+        "world": "cc9e0c7656d4f934a4e7209a59ae724cc953767dc0585a39ecefdd0a3b2968b6",
+        "owner": "liu_zhang",
+        "grain": 6006,
+        "gold": 809,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "receipts": [
+      {
+        "turn": 44,
+        "donor": 6926,
+        "troops": {
+          "230": 10000,
+          "314": 10000
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 1428,
+            "status": "returning",
+            "target": "baxi"
+          },
+          {
+            "id": 190,
+            "bag": 6828,
+            "status": "outbound",
+            "target": "xincheng"
+          }
+        ]
+      },
+      {
+        "turn": 45,
+        "donor": 6006,
+        "troops": {
+          "230": 9411,
+          "314": 10000
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 0,
+            "status": "returning",
+            "target": "baxi"
+          },
+          {
+            "id": 190,
+            "bag": 3648,
+            "status": "outbound",
+            "target": "xincheng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "second-unpaid",
+    "populationCity": "jiameng",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 46,
+        "rng": {
+          "state": 3925832496,
+          "draws": 2506
+        },
+        "world": "5e86e5acc71278aed29937466deb49ed39240e3fbbeb9e68bab7725a21e29fa7",
+        "owner": "liu_zhang",
+        "grain": 6837,
+        "gold": 823,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 47,
+        "rng": {
+          "state": 1697606925,
+          "draws": 2580
+        },
+        "world": "519ed2aac0d7c39d0c45c8ccf37078521d5e26a85a5a6879ec27eb5192257659",
+        "owner": "liu_zhang",
+        "grain": 5917,
+        "gold": 812,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 48,
+        "rng": {
+          "state": 2104556298,
+          "draws": 2663
+        },
+        "world": "966eec1951d2319d655a83a6dac64515da6564aed4578f1a248b29719e97e68f",
+        "owner": "liu_zhang",
+        "grain": 5216,
+        "gold": 812,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "receipts": [
+      {
+        "turn": 46,
+        "donor": 6837,
+        "troops": {
+          "230": 8506,
+          "314": 10000
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 0,
+            "status": "returning",
+            "target": "baxi"
+          },
+          {
+            "id": 190,
+            "bag": 801,
+            "status": "outbound",
+            "target": "xincheng"
+          }
+        ]
+      },
+      {
+        "turn": 47,
+        "donor": 5917,
+        "troops": {
+          "230": 7687,
+          "314": 9316
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 0,
+            "status": "returning",
+            "target": "baxi"
+          },
+          {
+            "id": 190,
+            "bag": 0,
+            "status": "outbound",
+            "target": "xincheng"
+          }
+        ]
+      },
+      {
+        "turn": 48,
+        "donor": 5216,
+        "troops": {
+          "230": 6947,
+          "314": 8420
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 0,
+            "status": "returning",
+            "target": "baxi"
+          },
+          {
+            "id": 190,
+            "bag": 0,
+            "status": "returning",
+            "target": "wenshan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "after-both-paid",
+    "populationCity": "jiameng",
+    "input_version": 2,
+    "expected": [
+      {
+        "turn": 44,
+        "rng": {
+          "state": 4094865663,
+          "draws": 2447
+        },
+        "world": "3fb10803de544af136c0be52c9f1876ce2f12efe33046c00a88091d00e386a71",
+        "owner": "liu_zhang",
+        "grain": 4685,
+        "gold": 820,
+        "population": 18200,
+        "market": 4374
+      },
+      {
+        "turn": 45,
+        "rng": {
+          "state": 3949161670,
+          "draws": 2469
+        },
+        "world": "a95883e436a709a2d285741f72951e16381d27bbf59788242b56a727ca419d68",
+        "owner": "liu_zhang",
+        "grain": 3985,
+        "gold": 820,
+        "population": 18200,
+        "market": 4374
+      }
+    ],
+    "receipts": [
+      {
+        "turn": 44,
+        "donor": 4685,
+        "troops": {
+          "230": 10000,
+          "314": 10000
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 2950,
+            "status": "returning",
+            "target": "baxi"
+          },
+          {
+            "id": 190,
+            "bag": 7547,
+            "status": "outbound",
+            "target": "xincheng"
+          }
+        ]
+      },
+      {
+        "turn": 45,
+        "donor": 3985,
+        "troops": {
+          "230": 9900,
+          "314": 10000
+        },
+        "marches": [
+          {
+            "id": 189,
+            "bag": 0,
+            "status": "returning",
+            "target": "baxi"
+          },
+          {
+            "id": 190,
+            "bag": 4367,
+            "status": "outbound",
+            "target": "xincheng"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "actual-returns",
+    "populationCity": "jiameng",
+    "input_version": 3,
+    "expected": [
+      {
+        "turn": 52,
+        "rng": {
+          "state": 4061040322,
+          "draws": 2921
+        },
+        "world": "9627e2c5d4ea12d1df181812ee149e3ca88134880b0e13642aa79e5086a6eaca",
+        "owner": "liu_zhang",
+        "grain": 3580,
+        "gold": 816,
+        "population": 18200,
+        "market": 4392
+      },
+      {
+        "turn": 53,
+        "rng": {
+          "state": 2643606809,
+          "draws": 2951
+        },
+        "world": "c18820e5ca76d8629853b834695621cb0040e6cb5cb8e7eeba0589ec380081e8",
+        "owner": "liu_zhang",
+        "grain": 2877,
+        "gold": 816,
+        "population": 18200,
+        "market": 4392
+      },
+      {
+        "turn": 54,
+        "rng": {
+          "state": 371761230,
+          "draws": 2990
+        },
+        "world": "3fe7bdca5c5eaf4efb6e3493733be4f3a76b5e8e317b105d8f2d539952c03348",
+        "owner": "liu_zhang",
+        "grain": 2174,
+        "gold": 792,
+        "population": 18200,
+        "market": 4392
+      },
+      {
+        "turn": 55,
+        "rng": {
+          "state": 202126083,
+          "draws": 3043
+        },
+        "world": "1bb8b86bc0a2e5baf8d750b7850508a29db17b55f4ef15c223a79eef1c16a8e3",
+        "owner": "liu_zhang",
+        "grain": 3471,
+        "gold": 777,
+        "population": 18200,
+        "market": 4419
+      }
+    ],
+    "receipts": [
+      {
+        "turn": 52,
+        "donor": 3580,
+        "troops": {
+          "230": 10000,
+          "314": 7089
+        },
+        "marches": [
+          {
+            "id": 190,
+            "bag": 323,
+            "status": "returning",
+            "target": "wenshan"
+          }
+        ]
+      },
+      {
+        "turn": 53,
+        "donor": 2877,
+        "troops": {
+          "230": 10000,
+          "314": 7089
+        },
+        "marches": [
+          {
+            "id": 190,
+            "bag": 1653,
+            "status": "returning",
+            "target": "wenshan"
+          }
+        ]
+      },
+      {
+        "turn": 54,
+        "donor": 2174,
+        "troops": {
+          "230": 10000,
+          "314": 10000
+        },
+        "marches": []
+      },
+      {
+        "turn": 55,
+        "donor": 3471,
+        "troops": {
+          "230": 10000,
+          "314": 10000
+        },
+        "marches": []
+      }
+    ]
+  }
+]

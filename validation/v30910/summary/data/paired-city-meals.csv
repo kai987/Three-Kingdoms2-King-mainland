@@ -1,0 +1,17 @@
+case,matched,unmatched,new,worse,required_grain,paid_grain,missing_grain,same_final_world
+fixed-both/normal,5796,0,0,0,0,0,0,true
+fixed-189/neighbour,5796,0,0,0,0,0,0,true
+fixed-189/node,5517,279,0,0,-35950,-35950,0,false
+fixed-190/neighbour,5796,0,0,0,0,0,0,true
+fixed-190/node,5504,292,0,0,-5631,-5631,0,false
+fixed-both/neighbour,5796,0,0,0,0,0,0,true
+fixed-both/node,5515,281,0,0,-31301,-31301,0,false
+208-10-9310101/normal,24771,0,0,0,0,0,0,true
+208-10-9310101/node,22829,1942,78,102,-900162,-929988,29826,false
+208-10-9310101/neighbour,24771,0,0,0,0,0,0,true
+227-02-9310102/normal,26281,0,0,0,0,0,0,true
+227-02-9310102/node,25363,920,79,87,325182,295013,30169,false
+227-02-9310102/neighbour,26281,0,0,0,0,0,0,true
+200-01-9310103/normal,24247,0,0,0,0,0,0,true
+200-01-9310103/node,23627,620,1,1,421396,424938,-3542,false
+200-01-9310103/neighbour,24247,0,0,0,0,0,0,true

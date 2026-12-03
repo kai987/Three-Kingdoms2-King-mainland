@@ -1,0 +1,135 @@
+{
+  "base": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+  "source": "4e125073ab17d83a6a5f9d134c58dc27f5773385",
+  "protocol": {
+    "version": "3.0.9.10",
+    "base": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "parent": "5272a3c6d573bd34c4644ba06f39313daad8f57d",
+    "scenario": "208-10",
+    "seed": 939102,
+    "window": [
+      44,
+      50
+    ],
+    "owner": "liu_zhang",
+    "holdouts": [
+      [
+        "208-10",
+        9310101
+      ],
+      [
+        "227-02",
+        9310102
+      ],
+      [
+        "200-01",
+        9310103
+      ]
+    ],
+    "turns": 180,
+    "design": "Authenticate the original official and diagnostic paths including the real turn-17 additional order. Locate each actually unpaid unit/day and compare truly matching missions by birth turn, origin, target and original personnel. Replay identical pre-departure state: unchanged, physically debited food at a reachable own node, or paid adjacent convoy with legal crew, round trip, and real handoff. No changed force size, mission, order to stand down, borrowed RNG, virtual food or retrospective delivery dates. Compare first formation and joint window of historical episodes; report conservative attributable coverage in original meal units, raw changes in demand, new losses, military arrivals, hunger, donor meals and escort costs. Independent fixed seeds start with official rules. Only replicated net gains without harm warrant opt-in. End the V3.0.9 series here.",
+    "independent_policy": "For each fresh campaign compare 180 turns from the identical official opening. Each treatment can pay at most once per campaign. Transfers crossing a currently foreign intermediate city qualify. Node: first payable outward owned stop after launch just before foreign territory; price through the next owned endpoint and its currently traversable contingency return; protect two city meals, wages, held claims and strategic reserves. Convoy: after a regular scheduler pass, a normal dated army request, directly neighbouring paid escort and actual service handoff. Preserve all later divergences and no-action runs."
+  },
+  "archive_parent": "5272a3c6d573bd34c4644ba06f39313daad8f57d",
+  "map_tree": "6f1c5c7bbc6c03b758c418efe1554e4e876dc9d2",
+  "engine_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
+  "scenarios": {
+    "208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60"
+  },
+  "opening": {
+    "faction": "observer",
+    "difficulty": "normal",
+    "lifespan": "historical",
+    "ai_logistics_strategy_version": 212,
+    "weather_rules_version": 23,
+    "weather_options": {
+      "exceptional_cold_wave": true
+    },
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transport_coordination_rules_version": 30412,
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 3043,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307
+  },
+  "inputs": {
+    "SHA256SUMS": "7586fb4ce15327e2aaff9a9f6161b7985e28ded323236eee548d113f7bba2847",
+    "raw/208-10-939102/control/opening.json.gz": "7653ebd34c965ff28bf715d07167dfc79b4782bd80d8bfc9f00a3297ee6a71e5",
+    "raw/208-10-939102/control/events.json.gz": "99d2a91c968b1f2adf269217920b183e88aa4a744be13f5b7c563489255ef11d",
+    "raw/208-10-939102/control/terminal.json.gz": "8a68e945547d220d7b798321ad4914a2319c341637dc55a8a058ebaa360f0bbe",
+    "raw/208-10-939102/control/run.json": "74e333e3c9cca4e6fb0f2700c37446dac49048ad23dc6d36325000577201b62c",
+    "raw/208-10-939102/control/offers.json.gz": "4c5214b05b58662187caf8bfe4cb9d79358674011c96c49bedbd320391b244e9",
+    "raw/208-10-939102/adjacent/opening.json.gz": "7653ebd34c965ff28bf715d07167dfc79b4782bd80d8bfc9f00a3297ee6a71e5",
+    "raw/208-10-939102/adjacent/events.json.gz": "23f4aa53d7f18e13121dd9de8ef45d9ca196aba3fdf9d70c8ce29a2ea96fd13c",
+    "raw/208-10-939102/adjacent/terminal.json.gz": "1b986bc50bdf9c777401a95181167d1d476e61c156ee2c833dbaea062700469a",
+    "raw/208-10-939102/adjacent/run.json": "38cc4c202a95f5e73cb0baf078b3c2d2be896965f536b5c7b29537543bbe99e3",
+    "raw/208-10-939102/adjacent/offers.json.gz": "0de262506b3752bccb7586f752acc16c3cb54ad088a2fb1601c3df337610c93b"
+  },
+  "tools": {
+    "v30910_browser.py": "7d33eae58fd521c1389b4fec99a3b2e568d5c76a27c50c54ca14d3bebd4b32cf",
+    "v30910_history.py": "7c9e7793152d3b69ad503508d7de35d83551c1398b9f30d7741fdd92544b53b4",
+    "v30910_run.py": "7b97f93bdb4c0bcf734bafbe84f9b79c106c2b52e6f5bea09caceb81eff489e9",
+    "v30910_results.py": "6594699b5a71209b9db81e448666e7296c0481fe1960c884d192c4580276affa",
+    "transfer-city-rations.mjs": "ec0b5d4360cb86ea78b9af63f02e1fcfb0cbdb20054e029fc48f66b6908a8119"
+  },
+  "runtime_changed": false,
+  "evidence_scope": "synthetic campaign saves and game receipts only",
+  "recomputed_from_archive": true,
+  "runs": {
+    "fixed-190/neighbour": "b4c5170bef413932e17ebfb18acb7e656d5cabb86de47c83619b1ede26d1b024",
+    "fixed-190/node": "26d5e389587cd89129007e350f60e775aefa86bea6a1db6831f64e21eb3c0694",
+    "fixed-both/neighbour": "9f39fb31cdcdc9cb145850cd82fa94eb914d83cb1a6b0c9322a2757075924b80",
+    "fixed-both/normal": "da67c067aec2c80f77b8574f296e730845eb780db0337be2dcfceba787f9599d",
+    "fixed-both/node": "25e05db84fb9942239fecb99ead3ce9ceef56a6a4a9e153ec34b538d5e303647",
+    "200-01-9310103/neighbour": "698d5157e055dbfb8181cb6b4f828b7fd8a13a394cb24b74cfd8435d8a6a77dc",
+    "200-01-9310103/normal": "0df204e749ed03750bacd8708e158eba1c864caa8649b87a3970d6525d367c10",
+    "200-01-9310103/node": "d5bff5bb10eb03ed5eedf0d866af3ab5bea0ebb5c70b7dc5af68403fa00ea277",
+    "history/control": "040239cb2b52bee7c9f2374f2816a04169626d93f313ea9dc53e2520fb7247e7",
+    "history/adjacent": "af50cc75b50389879fb2a244db294e552de48808a1944a8e92ba56055ab5dbd3",
+    "208-10-9310101/neighbour": "79f74df3473c9106dc07498ad1794d0eb588cadba73811910b821d83c35d4f5a",
+    "208-10-9310101/normal": "6ea76de53bc0044887e89dd62cd36a34cd2f09cb4fdc531550438ab1b245fdd1",
+    "208-10-9310101/node": "16fdca4d2cf9bd294dea76a72ee5d3ede43cb28f2c2b1438a8ad02f9bfd00913",
+    "227-02-9310102/neighbour": "de365c573f0a740f5a5e7e2d6a1036b0e6ff652bdb842fdb6c616f54b6cf2f1a",
+    "227-02-9310102/normal": "e673efdc2c7380ef594ced3594521024070a09f04e61fa6a4c0a1e6a285365d5",
+    "227-02-9310102/node": "4f2a5d0ebc553c9495e7cae6bd1759d8fb314a8474b958768454836570e4ac07",
+    "fixed-189/neighbour": "955921ba976a58eb5f7a42a489726b574e45fbacb251787842ecc6ecb51335d7",
+    "fixed-189/node": "2b4fa11ce0882c42112663993d802fc16cb9cddd325d7956d4f8f7afea9e1443"
+  },
+  "independent_seeds": [
+    [
+      "208-10",
+      9310101
+    ],
+    [
+      "227-02",
+      9310102
+    ],
+    [
+      "200-01",
+      9310103
+    ]
+  ],
+  "independent_turns": 180,
+  "public_suite_cases": 6,
+  "downloaded_turns": 9
+}

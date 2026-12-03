@@ -1,0 +1,78 @@
+{
+  "original_turns_verified_per_arm": 80,
+  "same_state_turns_verified": 42,
+  "first_unpaid_meal": {
+    "city_owner": null,
+    "current_city": null,
+    "event_day": 11,
+    "event_month": 12,
+    "event_turn": 44,
+    "event_year": 209,
+    "hunger_day": true,
+    "identity": {
+      "born": 40,
+      "goal": "xincheng",
+      "home": "baxi",
+      "id": 189,
+      "leg": 1,
+      "mission": "transfer",
+      "owner": "liu_zhang",
+      "people": [
+        230
+      ],
+      "segment_source": "xincheng",
+      "segment_target": "baxi"
+    },
+    "last": "xincheng",
+    "losses": 100,
+    "missing_grain": 124,
+    "next": "shangyong",
+    "next_legal_supply_node": null,
+    "owner": "liu_zhang",
+    "paid_grain": 216,
+    "path": [
+      "xincheng",
+      "shangyong",
+      "xicheng",
+      "hanzhong",
+      "baxi"
+    ],
+    "reached_route_endpoint": false,
+    "refill": null,
+    "remaining_rations": 0,
+    "required_grain": 340,
+    "retreat_requested": false,
+    "route": [
+      "xincheng",
+      "shangyong",
+      "xicheng",
+      "hanzhong",
+      "baxi"
+    ],
+    "source": "baxi",
+    "target": "baxi",
+    "tick": 435,
+    "troops": 9900,
+    "unit_id": 189,
+    "unit_kind": "march",
+    "unit_status": "returning",
+    "unserved_scaled": 616134300
+  },
+  "original_unpaid": 22486,
+  "observed_added_payments": 2203,
+  "original_unpaid_without_verified_extra_payment": 20283,
+  "net_unpaid_reduction": 1220,
+  "matched_without_receipt": 0,
+  "fixed_arms": [
+    "fixed-189/neighbour",
+    "fixed-189/node",
+    "fixed-190/neighbour",
+    "fixed-190/node",
+    "fixed-both/neighbour",
+    "fixed-both/node",
+    "fixed-both/normal"
+  ],
+  "additional_node_withdrawal": 2241,
+  "change_in_live_soldier_demand": 1142,
+  "window_hunger_losses_prevented": 559
+}

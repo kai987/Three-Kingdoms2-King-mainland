@@ -1,0 +1,365 @@
+{
+  "scenario": "208-10",
+  "seed": 939102,
+  "mode": "node",
+  "scope": "190",
+  "opening": {
+    "turn": 39,
+    "world": "a5c69c45b1b43032855c8bf9b8d2ad49698cf4a795ff62a84ab3397ad0ace66a",
+    "rng": {
+      "state": 2946522401,
+      "draws": 2327
+    }
+  },
+  "worlds": [
+    {
+      "turn": 40,
+      "world": "df382f658614211ff9ba1abac273f1ef01a31c6b0a77d2dc4bfb21aac114ed45",
+      "rng": {
+        "state": 929550228,
+        "draws": 2336
+      }
+    },
+    {
+      "turn": 41,
+      "world": "1fb9cc4187ee357140024b54dcc63cc978e91c522fd8241a07e37efda485c82b",
+      "rng": {
+        "state": 3278348665,
+        "draws": 2353
+      }
+    },
+    {
+      "turn": 42,
+      "world": "4e008e260d9658ccc3fe1759a01508ae7a86449d9bffb6285107322444dc8697",
+      "rng": {
+        "state": 2082857912,
+        "draws": 2401
+      }
+    },
+    {
+      "turn": 43,
+      "world": "70a990cd9b9f0673c75e4061b15c1ca645ad92829f06e75394df1d74975fb16d",
+      "rng": {
+        "state": 3094248832,
+        "draws": 2421
+      }
+    },
+    {
+      "turn": 44,
+      "world": "a4086cf76876a9fef03d7168c8ad73da85f2c4f2c6c87d0babfdcb16d9981952",
+      "rng": {
+        "state": 4094865663,
+        "draws": 2447
+      }
+    },
+    {
+      "turn": 45,
+      "world": "3a231d4afac8926ddde48967f8c1480d8f851e60627701f729ca282decd75146",
+      "rng": {
+        "state": 3949161670,
+        "draws": 2469
+      }
+    },
+    {
+      "turn": 46,
+      "world": "e76805c7953dbe2b8bce4bafc0ad73acd1c28803d7ca35d51c150473ee51278e",
+      "rng": {
+        "state": 3925832496,
+        "draws": 2506
+      }
+    },
+    {
+      "turn": 47,
+      "world": "12d64a2784dd1cd0ad7a36b4db10e7dd505201d8366de0c44627eda8a7838893",
+      "rng": {
+        "state": 1697606925,
+        "draws": 2580
+      }
+    },
+    {
+      "turn": 48,
+      "world": "3a6b7cca87050b5948691f8b4204b518b45575675723d66dd3500a8064462b60",
+      "rng": {
+        "state": 2104556298,
+        "draws": 2663
+      }
+    },
+    {
+      "turn": 49,
+      "world": "d212aadd4acca916784ead9b57d664a3c16dfbd9d0a0f90125dc59f13dead981",
+      "rng": {
+        "state": 3125846033,
+        "draws": 2784
+      }
+    },
+    {
+      "turn": 50,
+      "world": "2e8827968e6a21c7b6ab9e70d780fb844d977627983b3307a94d427e83a2058e",
+      "rng": {
+        "state": 3284335489,
+        "draws": 2823
+      }
+    },
+    {
+      "turn": 51,
+      "world": "a573c7aa4ec52cca75671eaf7113f4b553f1befd5319556407ab3721e0215816",
+      "rng": {
+        "state": 3460509332,
+        "draws": 2898
+      }
+    },
+    {
+      "turn": 52,
+      "world": "e234f4e3911d037ae402e95d9174764ddefebe3f2a656bda217f921ba35c6aea",
+      "rng": {
+        "state": 2510343350,
+        "draws": 2932
+      }
+    },
+    {
+      "turn": 53,
+      "world": "c7af86d204aff74fb92d5e397a172d56ece12445f14a391bc70e55a3ea83b63c",
+      "rng": {
+        "state": 4032381414,
+        "draws": 2962
+      }
+    },
+    {
+      "turn": 54,
+      "world": "75edcc8992c77fd8f22fdd6772a5a93350e82b3b9528d1db2606fb40b01febac",
+      "rng": {
+        "state": 1373774377,
+        "draws": 3011
+      }
+    },
+    {
+      "turn": 55,
+      "world": "c0344530d862c77bbd2a0f06c934cdf31777da96583bbe7db5c5176124c9c8a8",
+      "rng": {
+        "state": 310006616,
+        "draws": 3067
+      }
+    },
+    {
+      "turn": 56,
+      "world": "7d6e3ba86021e1d2ddd63b646e2eb0bedea37816c62e0559f9dcb53016091fd6",
+      "rng": {
+        "state": 2693088295,
+        "draws": 3084
+      }
+    },
+    {
+      "turn": 57,
+      "world": "72523d2897a6a8223c3727ac0eb68e2711b121489c489033ace40d93a84ae4fd",
+      "rng": {
+        "state": 3364252147,
+        "draws": 3184
+      }
+    },
+    {
+      "turn": 58,
+      "world": "3760db7bbd4a15c2daa656b1a90e87028c85bbd646563a96ae8a0e840c7b1c1f",
+      "rng": {
+        "state": 2004634087,
+        "draws": 3477
+      }
+    },
+    {
+      "turn": 59,
+      "world": "e4cc78ea9271ebe0a75bf444c9d6967e5daff20afc94576de317437ef739ec8f",
+      "rng": {
+        "state": 2999064023,
+        "draws": 3548
+      }
+    },
+    {
+      "turn": 60,
+      "world": "df482da5c99b8edd9f3a88ca6f997d4984d813b8b44c9c62a9ea40e64a947701",
+      "rng": {
+        "state": 948912369,
+        "draws": 3680
+      }
+    },
+    {
+      "turn": 61,
+      "world": "e9753adcd4216298c5b7f4eb70dab554eb61b422944c7a2e46ab77e6fae843b6",
+      "rng": {
+        "state": 1116379671,
+        "draws": 3901
+      }
+    },
+    {
+      "turn": 62,
+      "world": "f1c030713d6310d97efbbfcd1b9858bb53fa105357065a3ff2611828ee457609",
+      "rng": {
+        "state": 1834099368,
+        "draws": 3971
+      }
+    },
+    {
+      "turn": 63,
+      "world": "f4cfd2c89bae654c2ae8010324fc0528e43e4210bed9cb5dee0f3a52f78eedec",
+      "rng": {
+        "state": 579648925,
+        "draws": 4021
+      }
+    },
+    {
+      "turn": 64,
+      "world": "05f966071e050b54b68859703e232ecdd9c76c90a38ab0f1e6906c149603201c",
+      "rng": {
+        "state": 2499178166,
+        "draws": 4221
+      }
+    },
+    {
+      "turn": 65,
+      "world": "d17b2ca58e0b86da7944e2522ebc73691df82d5bb40dd0316c34c3800d7ad848",
+      "rng": {
+        "state": 3465291233,
+        "draws": 4271
+      }
+    },
+    {
+      "turn": 66,
+      "world": "e5b0649bc4b8751ad8052002fa7589ea72a0047c210acf07f710b32cdf3800ae",
+      "rng": {
+        "state": 1534240597,
+        "draws": 4332
+      }
+    },
+    {
+      "turn": 67,
+      "world": "5848f8914f808ceef6a616783985bec240ef847885e7226949751c56dde24a3b",
+      "rng": {
+        "state": 3846851820,
+        "draws": 4552
+      }
+    },
+    {
+      "turn": 68,
+      "world": "cdc9657d64c4e2028d8f3bf1c378272a9f3b14a7597560213d09429894abf4f5",
+      "rng": {
+        "state": 1165049285,
+        "draws": 4577
+      }
+    },
+    {
+      "turn": 69,
+      "world": "a6f987f615611834d4ad8d19411ad3dad8f56a308db37907d5d876883f7a346b",
+      "rng": {
+        "state": 1621357256,
+        "draws": 4660
+      }
+    },
+    {
+      "turn": 70,
+      "world": "4c0aa0010b6cd53103aa0b43c3d36722a4efe438c548481580a6f20ce28a9760",
+      "rng": {
+        "state": 1913577446,
+        "draws": 4886
+      }
+    },
+    {
+      "turn": 71,
+      "world": "24f86274ace1d4b83982d801574a9eade2d50fe11bc8bb74159269d41d611085",
+      "rng": {
+        "state": 3034881393,
+        "draws": 4934
+      }
+    },
+    {
+      "turn": 72,
+      "world": "f027fb2ce78b73db162527f3c2ba9685f091cca6dd511189a10b7b8ebe3899d7",
+      "rng": {
+        "state": 3646047258,
+        "draws": 5005
+      }
+    },
+    {
+      "turn": 73,
+      "world": "7bf018389b33fcd5ee143ae3f22a96abeb434c732c725aec21dcef0bd660f1fe",
+      "rng": {
+        "state": 3641038216,
+        "draws": 5060
+      }
+    },
+    {
+      "turn": 74,
+      "world": "c4f80215d65daf36de88a838e9aba7426211f497f9161dcca361a2d651ec031d",
+      "rng": {
+        "state": 2829928689,
+        "draws": 5100
+      }
+    },
+    {
+      "turn": 75,
+      "world": "1fe85ae6002738a1e2f903322c9a420e663814ae85f5d893df1876a412d8ee0c",
+      "rng": {
+        "state": 4126737133,
+        "draws": 5162
+      }
+    },
+    {
+      "turn": 76,
+      "world": "5b75d793afb30317a09fd11227806dddf33801c35980b80aac466f9e783168cb",
+      "rng": {
+        "state": 3185840608,
+        "draws": 5293
+      }
+    },
+    {
+      "turn": 77,
+      "world": "66dcd1f6d4ece6c8a46dbf27d65258f065ec1190334263ba31e605538bd0f390",
+      "rng": {
+        "state": 3875474710,
+        "draws": 5353
+      }
+    },
+    {
+      "turn": 78,
+      "world": "f5a218ae84603241ed8bacbe5a140e4d9eefe2b1c67c0c6b8eba0b0254c0a31b",
+      "rng": {
+        "state": 1841283946,
+        "draws": 5444
+      }
+    },
+    {
+      "turn": 79,
+      "world": "7129b8ec770fcfd2184539d51e320b03112b5085fb0bd6e920a3388247d1a7ad",
+      "rng": {
+        "state": 2581119801,
+        "draws": 5508
+      }
+    },
+    {
+      "turn": 80,
+      "world": "ae53f026efe92f4478744d0524ed630f3070887364d4fa7ece57e6acb9dda27f",
+      "rng": {
+        "state": 2982987680,
+        "draws": 5539
+      }
+    },
+    {
+      "turn": 81,
+      "world": "2ed6cb2066dba83b5b526e81ce315588e14b49da0d6eb49f8983a6f6ac0672b3",
+      "rng": {
+        "state": 851041132,
+        "draws": 5626
+      }
+    }
+  ],
+  "actions": [
+    {
+      "unit": 190,
+      "turn": 43,
+      "tick": 430,
+      "owner": "liu_zhang",
+      "source": "jiameng",
+      "channel": "node",
+      "amount": 946,
+      "stock_after": 6679,
+      "bag_after": 8077
+    }
+  ]
+}
