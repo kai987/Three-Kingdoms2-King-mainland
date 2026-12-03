@@ -1,0 +1,4192 @@
+[
+  {
+    "case": "shu-221-normal",
+    "sha256": "9ebd26b53be63191caa2e702211984cf0f1670ee445948e18fdd3c68c1bfde5b",
+    "turn": 59,
+    "rng": {
+      "state": 1239576830,
+      "draws": 3743
+    },
+    "world": "05de9d5a6a584ff775cef0653eef20047d793de2c9a4884c64676fa1f8c7a60a",
+    "stores": {
+      "jianning": [
+        "shu",
+        38367
+      ],
+      "nanguang": [
+        "shu",
+        43253
+      ],
+      "shujun": [
+        "shu",
+        74594
+      ],
+      "zhuti": [
+        "shu",
+        45256
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 2110,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "d4d5d8c029a8932eb0be8eea1e871d1a955d4aa74c8f8c862a46803da3f29b0e",
+    "turn": 60,
+    "rng": {
+      "state": 3660874639,
+      "draws": 3784
+    },
+    "world": "dbdbc038ce51961d6fa0e507024df8d2c3227503a6363a67c9d377d7cd17e9b8",
+    "stores": {
+      "jianning": [
+        "wu",
+        49995
+      ],
+      "nanguang": [
+        "shu",
+        27942
+      ],
+      "shujun": [
+        "shu",
+        50310
+      ],
+      "zhuti": [
+        "shu",
+        43302
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 2727,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "9105e292e15a872d439afc813eaaa2472ff272690653cc2119b91cbeeaaed654",
+    "turn": 61,
+    "rng": {
+      "state": 3516963647,
+      "draws": 3816
+    },
+    "world": "d51667012ab34c2d029d15ab5ee4b487edc9d9f680464eeed0ebaf1eb573f9b1",
+    "stores": {
+      "jianning": [
+        "wu",
+        50264
+      ],
+      "nanguang": [
+        "shu",
+        29085
+      ],
+      "shujun": [
+        "shu",
+        69789
+      ],
+      "zhuti": [
+        "shu",
+        1949
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 19089,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "1af78e391ff3b8e495adfc0b9fafeddef2d5ab9e17b4047ce896b488174fec7d",
+    "turn": 62,
+    "rng": {
+      "state": 119623387,
+      "draws": 3932
+    },
+    "world": "b33b4e6acebfd75ba62ffc54e552e1257daeef948bbfd7335b748f66aebdaa7c",
+    "stores": {
+      "jianning": [
+        "wu",
+        49174
+      ],
+      "nanguang": [
+        "shu",
+        28787
+      ],
+      "shujun": [
+        "shu",
+        66152
+      ],
+      "zhuti": [
+        "shu",
+        1758
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 9999,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "dd89b6f7c386b9e5b7e048aaff39cc791d82df1f237262239c3a92b9892c90b5",
+    "turn": 63,
+    "rng": {
+      "state": 119623387,
+      "draws": 3932
+    },
+    "world": "3a6ee5c56a748bbe642928c7af911ea85ba00ac840141c91de9ba6b7d8f62f98",
+    "stores": {
+      "jianning": [
+        "wu",
+        17997
+      ],
+      "nanguang": [
+        "shu",
+        24898
+      ],
+      "shujun": [
+        "shu",
+        62515
+      ],
+      "zhuti": [
+        "shu",
+        1567
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 909,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "8d8ddaffd18666f3c544454f607cc144658578591d9aa072aab1c80540bc86fb",
+    "turn": 64,
+    "rng": {
+      "state": 1787176001,
+      "draws": 3977
+    },
+    "world": "52de4d6c9f48944013ae3b6a4a72def3fc90a29862a36ae94f50b9f067d1c89e",
+    "stores": {
+      "jianning": [
+        "wu",
+        19274
+      ],
+      "nanguang": [
+        "shu",
+        25663
+      ],
+      "shujun": [
+        "shu",
+        81991
+      ],
+      "zhuti": [
+        "shu",
+        2633
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "bf64fec5657a215f629987068178f1a9b0522127fa0ff33c2242316d3a946b4a",
+    "turn": 65,
+    "rng": {
+      "state": 3130608587,
+      "draws": 3985
+    },
+    "world": "a3e1dca0464e56a1c2274824d3fba7078d95b1630377ae40cb2fefea6595ef99",
+    "stores": {
+      "jianning": [
+        "wu",
+        18922
+      ],
+      "nanguang": [
+        "shu",
+        25301
+      ],
+      "shujun": [
+        "shu",
+        78331
+      ],
+      "zhuti": [
+        "shu",
+        2442
+      ]
+    },
+    "crew": [
+      [
+        160,
+        9037,
+        true
+      ],
+      [
+        648,
+        9037,
+        true
+      ],
+      [
+        871,
+        9037,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 2889,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "b0001a5904cbd0cece0a18d6b8c62762d870b43d3e9ed3b4908b6d9fe54791d3",
+    "turn": 66,
+    "rng": {
+      "state": 1351508830,
+      "draws": 4030
+    },
+    "world": "b28039c31e04ec19a750951a0a767bbabe628af9b66dd82f08650a05b1f34d29",
+    "stores": {
+      "jianning": [
+        "wu",
+        12497
+      ],
+      "nanguang": [
+        "shu",
+        24939
+      ],
+      "shujun": [
+        "shu",
+        60182
+      ],
+      "zhuti": [
+        "shu",
+        1770
+      ]
+    },
+    "crew": [
+      [
+        160,
+        8168,
+        true
+      ],
+      [
+        648,
+        8168,
+        true
+      ],
+      [
+        871,
+        8168,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 5496,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "057e882b249b7cbf388050dd63e0dd07e4d9c4d6d2565f482b55fadf5dfa2a0e",
+    "turn": 67,
+    "rng": {
+      "state": 2648104508,
+      "draws": 4110
+    },
+    "world": "2913ad4d42171f30db7f2e65d253dbfde7042170b88d1eb4d082cd0b1d4a1124",
+    "stores": {
+      "jianning": [
+        "wu",
+        9633
+      ],
+      "nanguang": [
+        "shu",
+        24744
+      ],
+      "shujun": [
+        "shu",
+        79094
+      ],
+      "zhuti": [
+        "shu",
+        1416
+      ]
+    },
+    "crew": [
+      [
+        160,
+        7533,
+        true
+      ],
+      [
+        648,
+        7533,
+        true
+      ],
+      [
+        871,
+        7533,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 203,
+      "lost": 7401,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "b3540a8a11fd13e8ce8c0e09f7e78e56db599cb94bc54853708fb543f2ae829b",
+    "turn": 68,
+    "rng": {
+      "state": 1035081839,
+      "draws": 4123
+    },
+    "world": "42c28f4dd383492f40aaaa3d4100634702c36b3a414f8beef7ae7ac971f4e0ea",
+    "stores": {
+      "jianning": [
+        "wu",
+        9083
+      ],
+      "nanguang": [
+        "shu",
+        0
+      ],
+      "shujun": [
+        "shu",
+        70736
+      ],
+      "zhuti": [
+        "shu",
+        1224
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6947,
+        true
+      ],
+      [
+        648,
+        6947,
+        true
+      ],
+      [
+        871,
+        6947,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 14376,
+      "lost": 9159,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "b34c4aff27fb0c814e04fce328e65ad9cae2dc09d4ce583ea8f41a64d6515410",
+    "turn": 69,
+    "rng": {
+      "state": 957928476,
+      "draws": 4137
+    },
+    "world": "518ff9e3b9657d28a854eb434abe813172ff06ab9d9afa2a8a2ede8abbd04ea0",
+    "stores": {
+      "jianning": [
+        "wu",
+        8533
+      ],
+      "nanguang": [
+        "shu",
+        0
+      ],
+      "shujun": [
+        "shu",
+        64892
+      ],
+      "zhuti": [
+        "shu",
+        1032
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6947,
+        true
+      ],
+      [
+        648,
+        6947,
+        true
+      ],
+      [
+        871,
+        6947,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 8034,
+      "lost": 9159,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "9429c8cfb995a2f4ad28e78eea859dc7a9a3809a49da5db9d8ce70098b16e8c8",
+    "turn": 70,
+    "rng": {
+      "state": 2661346359,
+      "draws": 4217
+    },
+    "world": "5113b8a6a882291193a26b98e2c292d050f12670fba36f848a7eb5d882b6fb19",
+    "stores": {
+      "jianning": [
+        "wu",
+        9699
+      ],
+      "nanguang": [
+        "shu",
+        844
+      ],
+      "shujun": [
+        "shu",
+        83676
+      ],
+      "zhuti": [
+        "shu",
+        2097
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6947,
+        true
+      ],
+      [
+        648,
+        6947,
+        true
+      ],
+      [
+        871,
+        6947,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 1691,
+      "lost": 9159,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "eff3fa8875886f7ac8e887169f113519c30411637763aa3f8718a89da3238e56",
+    "turn": 71,
+    "rng": {
+      "state": 1136600600,
+      "draws": 4364
+    },
+    "world": "48b1b8ec2eb92f311ce71918ff8f1c3bd072699f16622123e46e754e6e1c2a97",
+    "stores": {
+      "jianning": [
+        "wu",
+        9409
+      ],
+      "nanguang": [
+        "shu",
+        560
+      ],
+      "shujun": [
+        "shu",
+        73888
+      ],
+      "zhuti": [
+        "shu",
+        1704
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6947,
+        true
+      ],
+      [
+        648,
+        6947,
+        true
+      ],
+      [
+        871,
+        6947,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 1691,
+      "lost": 9159,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-normal",
+    "sha256": "53aa984382f15b1de6f8020627c07b032ba499c8ca2308ef4006f5d54d5a4354",
+    "turn": 72,
+    "rng": {
+      "state": 1691858916,
+      "draws": 4409
+    },
+    "world": "bf996c1a7684b62d81c0e907b4378b0abbf30f2997d3d2eb8890abac328c62ce",
+    "stores": {
+      "jianning": [
+        "wu",
+        9118
+      ],
+      "nanguang": [
+        "shu",
+        276
+      ],
+      "shujun": [
+        "shu",
+        69612
+      ],
+      "zhuti": [
+        "shu",
+        1311
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": null
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "dd86d15f39a83fb8fbc3fbb8e5de2e1485a9921e898fe45085ca9762999b94f3",
+    "turn": 62,
+    "rng": {
+      "state": 119623387,
+      "draws": 3932
+    },
+    "world": "471b88801e8ec68eb63dab96754544e3aa57b0c308e5015434700feea3c0b2e1",
+    "stores": {
+      "jianning": [
+        "wu",
+        49174
+      ],
+      "nanguang": [
+        "shu",
+        3335
+      ],
+      "shujun": [
+        "shu",
+        66152
+      ],
+      "zhuti": [
+        "shu",
+        1758
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 35451,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "83f852d7fbf7c39ccb2491583de3f0700e6bbdf335fc8c31ddcc8171eaee8ab7",
+    "turn": 63,
+    "rng": {
+      "state": 119623387,
+      "draws": 3932
+    },
+    "world": "3d64d2f490b24b1664c49f3d8196b014e2a859fa0b00bd231752565bae16cda5",
+    "stores": {
+      "jianning": [
+        "wu",
+        17997
+      ],
+      "nanguang": [
+        "shu",
+        1735
+      ],
+      "shujun": [
+        "shu",
+        62515
+      ],
+      "zhuti": [
+        "shu",
+        1567
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 26361,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "2cc2845f21d9a54068af906c3ecc53cda781e76d6249ca7faf93783071be05a7",
+    "turn": 64,
+    "rng": {
+      "state": 1787176001,
+      "draws": 3977
+    },
+    "world": "6cf2bc79566b5d296fb34ae0882cb41b2d5f2e38f85600956d7b8d332b7b5d39",
+    "stores": {
+      "jianning": [
+        "wu",
+        19274
+      ],
+      "nanguang": [
+        "shu",
+        2597
+      ],
+      "shujun": [
+        "shu",
+        81991
+      ],
+      "zhuti": [
+        "shu",
+        2633
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 25452,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "1c3ca97d955fbc02544737ecf43d4e6e6168dce65905a69c854e78be237e7c38",
+    "turn": 65,
+    "rng": {
+      "state": 3130608587,
+      "draws": 3985
+    },
+    "world": "1eba44d6aad944b2d560d061dcb6a2f595ed0e4d70c4666d98881238e2234a5b",
+    "stores": {
+      "jianning": [
+        "wu",
+        18922
+      ],
+      "nanguang": [
+        "shu",
+        1957
+      ],
+      "shujun": [
+        "shu",
+        78331
+      ],
+      "zhuti": [
+        "shu",
+        2442
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 16362,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "7be97ee75b3c8dee8c35fe5e1ad464a6460b2bc899a1092ebe0f6cd09bbc4615",
+    "turn": 66,
+    "rng": {
+      "state": 1351508830,
+      "draws": 4030
+    },
+    "world": "63e28dbee8f80c2e7f862a70ca9adafd182b3c02b89b833f7a5c8b5680052daf",
+    "stores": {
+      "jianning": [
+        "wu",
+        12497
+      ],
+      "nanguang": [
+        "shu",
+        1685
+      ],
+      "shujun": [
+        "shu",
+        60182
+      ],
+      "zhuti": [
+        "shu",
+        1770
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 7272,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "f60ba2882dea0120f2e2968c275dadde2ba39da2e43b557deb808a3fe428b1c4",
+    "turn": 67,
+    "rng": {
+      "state": 2648104508,
+      "draws": 4110
+    },
+    "world": "1cb2f8a9d80e0f7ac361c1720167e14fe55ed796870f5106e79864a09f49b110",
+    "stores": {
+      "jianning": [
+        "wu",
+        9633
+      ],
+      "nanguang": [
+        "shu",
+        1501
+      ],
+      "shujun": [
+        "shu",
+        79094
+      ],
+      "zhuti": [
+        "shu",
+        1416
+      ]
+    },
+    "crew": [
+      [
+        160,
+        9900,
+        true
+      ],
+      [
+        648,
+        9900,
+        true
+      ],
+      [
+        871,
+        9900,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 300,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "bb97991afa4ab9118f773808fcc7becb657b5307263be4ab87611b4974f0b985",
+    "turn": 68,
+    "rng": {
+      "state": 1035081839,
+      "draws": 4123
+    },
+    "world": "6b0d555a4f2d73239db3cd2187528e6d9b189f04f884a547c6b91332eae55f73",
+    "stores": {
+      "jianning": [
+        "wu",
+        9083
+      ],
+      "nanguang": [
+        "shu",
+        0
+      ],
+      "shujun": [
+        "shu",
+        70736
+      ],
+      "zhuti": [
+        "shu",
+        1224
+      ]
+    },
+    "crew": [
+      [
+        160,
+        9037,
+        true
+      ],
+      [
+        648,
+        9037,
+        true
+      ],
+      [
+        871,
+        9037,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 2889,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "8dd29e6121875f58e40e38027489fa289577fd1addaf6a908f9610c7af4af904",
+    "turn": 69,
+    "rng": {
+      "state": 957928476,
+      "draws": 4137
+    },
+    "world": "3ce559e92c599769e5451f9cb8e83fef16c7ab00eddecb7f92af3e010d615859",
+    "stores": {
+      "jianning": [
+        "wu",
+        8533
+      ],
+      "nanguang": [
+        "shu",
+        0
+      ],
+      "shujun": [
+        "shu",
+        64892
+      ],
+      "zhuti": [
+        "shu",
+        1032
+      ]
+    },
+    "crew": [
+      [
+        160,
+        8168,
+        true
+      ],
+      [
+        648,
+        8168,
+        true
+      ],
+      [
+        871,
+        8168,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 5496,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "304ff59f04b4f02e5da5030556f2f424d1330d559f99aa09b6882d4270bb536b",
+    "turn": 70,
+    "rng": {
+      "state": 2661346359,
+      "draws": 4217
+    },
+    "world": "9ce2f58c22eb046df8177eda738426c417a0e2dacc73ba0247c807a1ee7950f5",
+    "stores": {
+      "jianning": [
+        "wu",
+        9699
+      ],
+      "nanguang": [
+        "shu",
+        854
+      ],
+      "shujun": [
+        "shu",
+        83676
+      ],
+      "zhuti": [
+        "shu",
+        2097
+      ]
+    },
+    "crew": [
+      [
+        160,
+        7382,
+        true
+      ],
+      [
+        648,
+        7382,
+        true
+      ],
+      [
+        871,
+        7382,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 7854,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "00582abc3fe0ef6a4afcf5c9cbf8084dd963ebecd22a9aa759811c5d8bc3c9f3",
+    "turn": 71,
+    "rng": {
+      "state": 1717222939,
+      "draws": 4251
+    },
+    "world": "95f4fb91043944d28085d7a6d3da0d79e8cc50b9f54bc4897af8df586641af83",
+    "stores": {
+      "jianning": [
+        "wu",
+        9409
+      ],
+      "nanguang": [
+        "shu",
+        580
+      ],
+      "shujun": [
+        "shu",
+        73888
+      ],
+      "zhuti": [
+        "shu",
+        1704
+      ]
+    },
+    "crew": [
+      [
+        160,
+        7234,
+        true
+      ],
+      [
+        648,
+        7234,
+        true
+      ],
+      [
+        871,
+        7234,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 1760,
+      "lost": 8298,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-protected-early",
+    "sha256": "657f8142ccc52b8ca9609304f4a4aca45a7b7d183cf25e26f5871b03f20c4781",
+    "turn": 72,
+    "rng": {
+      "state": 3544812635,
+      "draws": 4299
+    },
+    "world": "4d163b155732ff0849701945adf8f189a63c0feae999381c519146a5c3a7007d",
+    "stores": {
+      "jianning": [
+        "wu",
+        9118
+      ],
+      "nanguang": [
+        "shu",
+        306
+      ],
+      "shujun": [
+        "shu",
+        69578
+      ],
+      "zhuti": [
+        "shu",
+        1311
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": null
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "9cd460b7879249becc0e72743244473ec214d95346dd5896d565af6016cffa51",
+    "turn": 59,
+    "rng": {
+      "state": 1696244149,
+      "draws": 3751
+    },
+    "world": "64023b5a3db5654aa512d001d9ed3cef11f69cee00baa68f65450f6ad4e2eab4",
+    "stores": {
+      "jianning": [
+        "shu",
+        38367
+      ],
+      "nanguang": [
+        "shu",
+        43253
+      ],
+      "shujun": [
+        "shu",
+        74594
+      ],
+      "zhuti": [
+        "shu",
+        45256
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 2110,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "cb9671b0e7774cf55bbdff5510ad3be5f23f6486efbe3ff9e98d73d8e9402bf3",
+    "turn": 60,
+    "rng": {
+      "state": 2701197867,
+      "draws": 3786
+    },
+    "world": "9cf1f00207cd640551bccff9bbd7479733703a538a52c10f831d331256c03874",
+    "stores": {
+      "jianning": [
+        "wu",
+        49995
+      ],
+      "nanguang": [
+        "shu",
+        27942
+      ],
+      "shujun": [
+        "shu",
+        50310
+      ],
+      "zhuti": [
+        "shu",
+        43302
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 2727,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "b960ca24063575533cf2532f5064603ead0155032933baa56917878923819917",
+    "turn": 61,
+    "rng": {
+      "state": 3516963647,
+      "draws": 3816
+    },
+    "world": "c4e441e6144379d9f0015c51086eebc5cca70768b02d4c4e220206e4a424e26f",
+    "stores": {
+      "jianning": [
+        "wu",
+        50264
+      ],
+      "nanguang": [
+        "shu",
+        29085
+      ],
+      "shujun": [
+        "shu",
+        69789
+      ],
+      "zhuti": [
+        "shu",
+        1949
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 19089,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "f90f92d284dc63748745f5d79ee97b47a11935f69c24b920a328a23f513785ea",
+    "turn": 62,
+    "rng": {
+      "state": 2103891895,
+      "draws": 3828
+    },
+    "world": "00968d52bdcc807fca7680b7ea1f717b304f5e4fe032dc7ccfcefd7081491f0e",
+    "stores": {
+      "jianning": [
+        "wu",
+        49174
+      ],
+      "nanguang": [
+        "shu",
+        28863
+      ],
+      "shujun": [
+        "shu",
+        66152
+      ],
+      "zhuti": [
+        "shu",
+        1758
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 9999,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "1083c8848e9f99ca539849c3db51a58ab365ce36f0ee64b5447df2c30b52d9d1",
+    "turn": 63,
+    "rng": {
+      "state": 4072362931,
+      "draws": 3861
+    },
+    "world": "4c76975bea6035a8fae947da505f9f28a3e046f4db806c46fde0e4c0f960b36c",
+    "stores": {
+      "jianning": [
+        "wu",
+        47572
+      ],
+      "nanguang": [
+        "shu",
+        28625
+      ],
+      "shujun": [
+        "shu",
+        62515
+      ],
+      "zhuti": [
+        "shu",
+        1636
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "shujun",
+        "qianwei",
+        "nanguang",
+        "zhuti",
+        "jianning"
+      ],
+      "eta": 64,
+      "remaining": 909,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "d14316c6ee4908ddcb4ba1aa214ea13a9d01123ae17645f43bd19312bab24ee5",
+    "turn": 64,
+    "rng": {
+      "state": 1779626763,
+      "draws": 3896
+    },
+    "world": "cb6c57ca6ebf607e925d73fff8c549045a27cbc85150a23808e253dc2575d787",
+    "stores": {
+      "jianning": [
+        "wu",
+        47512
+      ],
+      "nanguang": [
+        "shu",
+        28183
+      ],
+      "shujun": [
+        "shu",
+        80540
+      ],
+      "zhuti": [
+        "shu",
+        2693
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "2608eccb0340f212b5c213f8409241f48e1936c27cfa2cd84c039571a017adee",
+    "turn": 65,
+    "rng": {
+      "state": 740746174,
+      "draws": 3900
+    },
+    "world": "1443579bf82d15aadb952865a3b23e2b5f9536aa148e6890fed8d152a247044b",
+    "stores": {
+      "jianning": [
+        "wu",
+        15621
+      ],
+      "nanguang": [
+        "shu",
+        26646
+      ],
+      "shujun": [
+        "shu",
+        76880
+      ],
+      "zhuti": [
+        "shu",
+        1871
+      ]
+    },
+    "crew": [
+      [
+        160,
+        9037,
+        true
+      ],
+      [
+        648,
+        9037,
+        true
+      ],
+      [
+        871,
+        9037,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 2889,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "0fea2d9c39fcf4d8b14f944c3ba78f481830dd7bdfc90510f69be1f8b001825e",
+    "turn": 66,
+    "rng": {
+      "state": 119623387,
+      "draws": 3932
+    },
+    "world": "0914459fa06626448b9ff10a1226a5d705246fb5f82a6c657a5d968879ccb5b6",
+    "stores": {
+      "jianning": [
+        "wu",
+        14818
+      ],
+      "nanguang": [
+        "shu",
+        26285
+      ],
+      "shujun": [
+        "shu",
+        45648
+      ],
+      "zhuti": [
+        "shu",
+        1261
+      ]
+    },
+    "crew": [
+      [
+        160,
+        8168,
+        true
+      ],
+      [
+        648,
+        8168,
+        true
+      ],
+      [
+        871,
+        8168,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 5496,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "550dc0ec0381c646cdaa5d712d8239081045d3e89539b3b15bc479882027f5f9",
+    "turn": 67,
+    "rng": {
+      "state": 3129372096,
+      "draws": 3961
+    },
+    "world": "135aef389ae1586f0116d7646a4c860e1b35fc70b230dc08a4cf920b21b4e269",
+    "stores": {
+      "jianning": [
+        "wu",
+        15755
+      ],
+      "nanguang": [
+        "shu",
+        26091
+      ],
+      "shujun": [
+        "shu",
+        61916
+      ],
+      "zhuti": [
+        "shu",
+        1416
+      ]
+    },
+    "crew": [
+      [
+        160,
+        7457,
+        true
+      ],
+      [
+        648,
+        7457,
+        true
+      ],
+      [
+        871,
+        7457,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 0,
+      "lost": 7629,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "0b5ebf053c5a0c507986e810db3f7bca91c5221ab9864f13664af9ad081906e1",
+    "turn": 68,
+    "rng": {
+      "state": 1849684757,
+      "draws": 3964
+    },
+    "world": "7e14ae0c20c599d8cbf5b246ca2ee6ce116935ba7f41448d0cbdee331d435ea3",
+    "stores": {
+      "jianning": [
+        "wu",
+        14952
+      ],
+      "nanguang": [
+        "shu",
+        16
+      ],
+      "shujun": [
+        "shu",
+        58713
+      ],
+      "zhuti": [
+        "shu",
+        1286
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6877,
+        true
+      ],
+      [
+        648,
+        6877,
+        true
+      ],
+      [
+        871,
+        6877,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 14233,
+      "lost": 9369,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "f3ee12b00a064eb1b6cdd2cd9c9295f53bc978bb8226a8c99ebbf29db706805a",
+    "turn": 69,
+    "rng": {
+      "state": 3130608587,
+      "draws": 3985
+    },
+    "world": "f01be7d330042cdf0012575a2e20e3b985634b1cf09f260d4529b3c000bf61fa",
+    "stores": {
+      "jianning": [
+        "wu",
+        14328
+      ],
+      "nanguang": [
+        "shu",
+        0
+      ],
+      "shujun": [
+        "shu",
+        45975
+      ],
+      "zhuti": [
+        "shu",
+        1156
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6877,
+        true
+      ],
+      [
+        648,
+        6877,
+        true
+      ],
+      [
+        871,
+        6877,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 7953,
+      "lost": 9369,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "d5b4dac318c251d507092838a639fa9bf8990b6e71b41955aa4af2490d801fe3",
+    "turn": 70,
+    "rng": {
+      "state": 605597671,
+      "draws": 4049
+    },
+    "world": "ddd6a9be63aca04b28eab967119796fc0cbb71986ecf630b95f6cd99c3f9fb2c",
+    "stores": {
+      "jianning": [
+        "wu",
+        15514
+      ],
+      "nanguang": [
+        "shu",
+        915
+      ],
+      "shujun": [
+        "shu",
+        66733
+      ],
+      "zhuti": [
+        "shu",
+        2362
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6877,
+        true
+      ],
+      [
+        648,
+        6877,
+        true
+      ],
+      [
+        871,
+        6877,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 1674,
+      "lost": 9369,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "1bc73c61eee4d7404fd47531163b6aef013fc923127c7bb3ccfb9bbc7a656f5f",
+    "turn": 71,
+    "rng": {
+      "state": 4214316320,
+      "draws": 4097
+    },
+    "world": "992ab944007ddcdf188a60d5cbe63b9b05d6716f55277421f0ecafc3816ef490",
+    "stores": {
+      "jianning": [
+        "wu",
+        15158
+      ],
+      "nanguang": [
+        "shu",
+        632
+      ],
+      "shujun": [
+        "shu",
+        61879
+      ],
+      "zhuti": [
+        "shu",
+        1464
+      ]
+    },
+    "crew": [
+      [
+        160,
+        6877,
+        true
+      ],
+      [
+        648,
+        6877,
+        true
+      ],
+      [
+        871,
+        6877,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "jianning",
+        "zhuti",
+        "nanguang",
+        "qianwei",
+        "shujun"
+      ],
+      "eta": 72,
+      "remaining": 1675,
+      "lost": 9369,
+      "life": 1
+    }
+  },
+  {
+    "case": "shu-221-advance-normal",
+    "sha256": "247971332fb7e4eb8c3703ab24d5850f4300f23474d3ec5ffb675aef1a5405e6",
+    "turn": 72,
+    "rng": {
+      "state": 2809315387,
+      "draws": 4119
+    },
+    "world": "83287f860de655dfe39065053dc337d733f4f1fc805ab21ced1bac62eedaab66",
+    "stores": {
+      "jianning": [
+        "wu",
+        8354
+      ],
+      "nanguang": [
+        "shu",
+        349
+      ],
+      "shujun": [
+        "shu",
+        51688
+      ],
+      "zhuti": [
+        "shu",
+        1216
+      ]
+    },
+    "crew": [
+      [
+        160,
+        10000,
+        true
+      ],
+      [
+        648,
+        10000,
+        true
+      ],
+      [
+        871,
+        10000,
+        true
+      ]
+    ],
+    "march": null
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "3b50faa82503be086929e002109ca7c664a3ce06d65ed15744c7e87981dc26fa",
+    "turn": 92,
+    "rng": {
+      "state": 3040268135,
+      "draws": 6503
+    },
+    "world": "561194f573c01e66daea4ab13734afd2b980767367a9e99cce4c77fb73648ce7",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        5023
+      ],
+      "kuaiji": [
+        "wu",
+        6490
+      ],
+      "nanhai": [
+        "shi_xie",
+        17418
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "cangwu",
+        "nanhai",
+        "kuaiji",
+        "xindu",
+        "poyang",
+        "yuzhang"
+      ],
+      "eta": 97,
+      "remaining": 11262,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "851a9b40c1803e28e7ef1f6eb265a8d2acd06c2a9b572a5b5d0a8d0f45789e85",
+    "turn": 93,
+    "rng": {
+      "state": 826000882,
+      "draws": 6675
+    },
+    "world": "3eeebd5797cf9c5d837d3ed0f1d96d914b7fdf17851585611f544a070be02f2d",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        1526
+      ],
+      "kuaiji": [
+        "wu",
+        5276
+      ],
+      "nanhai": [
+        "shi_xie",
+        16371
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "cangwu",
+        "nanhai",
+        "kuaiji",
+        "xindu",
+        "poyang",
+        "yuzhang"
+      ],
+      "eta": 97,
+      "remaining": 9007,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "11498d95bc8a0c671eafaa3b6ba2fc634c2fbf47797a8e58b2f5cb12c833a85f",
+    "turn": 94,
+    "rng": {
+      "state": 3636588531,
+      "draws": 6929
+    },
+    "world": "425455d6ec632e377c2792165d239db1a33259988f1b39746c3dbb9c27fcd39c",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4482
+      ],
+      "kuaiji": [
+        "wu",
+        13334
+      ],
+      "nanhai": [
+        "shi_xie",
+        17643
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "cangwu",
+        "nanhai",
+        "kuaiji",
+        "xindu",
+        "poyang",
+        "yuzhang"
+      ],
+      "eta": 97,
+      "remaining": 6785,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "2b4ce092fb713801ec72952357126906cc1c6f20049980b26e411099f87b18f9",
+    "turn": 95,
+    "rng": {
+      "state": 3044610823,
+      "draws": 7018
+    },
+    "world": "7954bc50f8c7df0f367b817829713f1ea5d215730e8c6fcbe99c031332be369e",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2798
+      ],
+      "kuaiji": [
+        "wu",
+        12117
+      ],
+      "nanhai": [
+        "shi_xie",
+        16595
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 4596,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "d69c922ce9fd4805f50cb7d977a80088b4fc6aa53aff9306e1c15aa73f4d1a8a",
+    "turn": 96,
+    "rng": {
+      "state": 4247094154,
+      "draws": 7113
+    },
+    "world": "44cd07ee5d26a377fcfaf8082c580929c2b146fbd44e1d28a05e6f5d48b76d09",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        1607
+      ],
+      "kuaiji": [
+        "wu",
+        10899
+      ],
+      "nanhai": [
+        "shi_xie",
+        15547
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 2286,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "30f88a1e779178f7520016409ffd79672d9402612aa9d5ad762c9a125743a2fc",
+    "turn": 97,
+    "rng": {
+      "state": 2720549271,
+      "draws": 7342
+    },
+    "world": "e9b6e843ea13acd0db7c420e96734d3d16b4aa15738a66ba1db2d39e4704a7c4",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4532
+      ],
+      "kuaiji": [
+        "wu",
+        18953
+      ],
+      "nanhai": [
+        "shi_xie",
+        17504
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 64,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "f3e0d7b7adaba20511854c40661b8a398b39a761a5fadf0d9307029a2dbb51a6",
+    "turn": 98,
+    "rng": {
+      "state": 1777049997,
+      "draws": 7396
+    },
+    "world": "90307a8c318725ff7ff1479231d6c1430b1dfdb13e98d138a373ebf3ae90e584",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2910
+      ],
+      "kuaiji": [
+        "wu",
+        17732
+      ],
+      "nanhai": [
+        "shi_xie",
+        16455
+      ]
+    },
+    "crew": [
+      [
+        331,
+        9037,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 963,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "5c8975ae895b7e4366e4cc5e4c2a3d8be2f76b0bf6039408d201f0a118402712",
+    "turn": 99,
+    "rng": {
+      "state": 361499788,
+      "draws": 7476
+    },
+    "world": "c24cd06181a690729bdd0d080ce6911ce973a2a96b3d7583dd389856ef236bdf",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2022
+      ],
+      "kuaiji": [
+        "wu",
+        16270
+      ],
+      "nanhai": [
+        "shi_xie",
+        15186
+      ]
+    },
+    "crew": [
+      [
+        331,
+        8168,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 1832,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "2a357d3707a8ba297d387ce283b3fa81ceb92df4aa785b7ef5f3317040c31b38",
+    "turn": 100,
+    "rng": {
+      "state": 2714802287,
+      "draws": 7734
+    },
+    "world": "1573ffe4213140f17931a20869878d973fa348f5b5e1482ebf49dcd81c291f79",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        5258
+      ],
+      "kuaiji": [
+        "wu",
+        23604
+      ],
+      "nanhai": [
+        "shi_xie",
+        17428
+      ]
+    },
+    "crew": [
+      [
+        331,
+        7382,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 2618,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "3fb86f910a30da76877dd785149df772111a399fb1d178922f76526da8e5398f",
+    "turn": 101,
+    "rng": {
+      "state": 3954924040,
+      "draws": 7787
+    },
+    "world": "bd1b41fb6bf5d5a430d8a803530a727d06fef72c0eca31bf61ba04ef51b18d2e",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3486
+      ],
+      "kuaiji": [
+        "wu",
+        22139
+      ],
+      "nanhai": [
+        "shi_xie",
+        16159
+      ]
+    },
+    "crew": [
+      [
+        331,
+        6671,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 3329,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "89b9dd2bd3ffe46bc1328cace1ca273c9b314dff6a4af5d431313d064ec231a8",
+    "turn": 102,
+    "rng": {
+      "state": 3246920953,
+      "draws": 7864
+    },
+    "world": "158b56c6546712047ab23c64f05b0d98f017014fb41a58fb39a3eeb837412eb1",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2548
+      ],
+      "kuaiji": [
+        "wu",
+        20749
+      ],
+      "nanhai": [
+        "shi_xie",
+        15109
+      ]
+    },
+    "crew": [
+      [
+        331,
+        6028,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 3972,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "aa66a649c21e2789c169836bfc9c25e1436c57c183f3612bc3fac7cb73bb3bf2",
+    "turn": 103,
+    "rng": {
+      "state": 2775050217,
+      "draws": 8136
+    },
+    "world": "8c1356dfabfd849a68b19523b7e0136645a2f19fadb6700b216ebdea5da248cb",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        5408
+      ],
+      "kuaiji": [
+        "wu",
+        26899
+      ],
+      "nanhai": [
+        "shi_xie",
+        17064
+      ]
+    },
+    "crew": [
+      [
+        331,
+        5446,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 4554,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "774aba6f56fd1e7f494c328643e858bf535563dd875062556179177d56c8d42f",
+    "turn": 104,
+    "rng": {
+      "state": 547182310,
+      "draws": 8158
+    },
+    "world": "53fe09353de0025470fd074c8fcc9af42cc7a1e4c9c187b4b1a845eb6fdf4c8d",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3585
+      ],
+      "kuaiji": [
+        "wu",
+        19644
+      ],
+      "nanhai": [
+        "shi_xie",
+        15794
+      ]
+    },
+    "crew": [
+      [
+        331,
+        4921,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 5079,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "dc04b1c8abc5496a0e7b990c5eff81a797f62f83e9223dc3cc0acc8f1bf4ea6e",
+    "turn": 105,
+    "rng": {
+      "state": 4108180500,
+      "draws": 8230
+    },
+    "world": "955f542a229a3ff355745e735c170b207d4376aa43d05b52958c39afc640cbf0",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2819
+      ],
+      "kuaiji": [
+        "wu",
+        12529
+      ],
+      "nanhai": [
+        "shi_xie",
+        14743
+      ]
+    },
+    "crew": [
+      [
+        331,
+        4446,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 5554,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "c5961a60cfcc73c611936c62f6d96e44d6c181577a63f8d93f9a4c1d7847f843",
+    "turn": 106,
+    "rng": {
+      "state": 3078551814,
+      "draws": 8539
+    },
+    "world": "355e25df3e93ea5be2586cddf177058f931225d844f4b38d8c92d1bb0b989940",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        5813
+      ],
+      "kuaiji": [
+        "wu",
+        18113
+      ],
+      "nanhai": [
+        "shi_xie",
+        16166
+      ]
+    },
+    "crew": [
+      [
+        331,
+        4016,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 5984,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "f0d1a44e148070c89b3ed382fd83bef8e220c856143fe1e38efae667b959edfe",
+    "turn": 107,
+    "rng": {
+      "state": 1516721807,
+      "draws": 8624
+    },
+    "world": "70bae0b6eb95abd4686dc70ecfae3a3cf40a3da0c9b0158c53038d5aa095e8eb",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3608
+      ],
+      "kuaiji": [
+        "wu",
+        17129
+      ],
+      "nanhai": [
+        "shi_xie",
+        14896
+      ]
+    },
+    "crew": [
+      [
+        331,
+        3627,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 6373,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "6fda7b5c82993bae0405e69162ed0842d096ef26fd7c279e33205d6df81c735c",
+    "turn": 108,
+    "rng": {
+      "state": 427446913,
+      "draws": 8758
+    },
+    "world": "a6468c9f9a807e2502f4ee542fc7580a04756628a1d00a6b1ee36d4a19997b54",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2972
+      ],
+      "kuaiji": [
+        "wu",
+        12254
+      ],
+      "nanhai": [
+        "shi_xie",
+        13846
+      ]
+    },
+    "crew": [
+      [
+        331,
+        3275,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 6725,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "9fab73b192e4aa8ecd9bc544c1d64529748864e8bc027aba90d57c20df63445f",
+    "turn": 109,
+    "rng": {
+      "state": 1564291944,
+      "draws": 8893
+    },
+    "world": "3c036de2fe9176c6e3c22f6cfd0aadd62d6829854b19c79c62149f8050d0d750",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        6458
+      ],
+      "kuaiji": [
+        "wu",
+        16488
+      ],
+      "nanhai": [
+        "shi_xie",
+        15752
+      ]
+    },
+    "crew": [
+      [
+        331,
+        2957,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 7043,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "041406f9baa867274ec385a3a6d2fc5f98798bb61a6f680bf2ef04d2c9eb910f",
+    "turn": 110,
+    "rng": {
+      "state": 1956075383,
+      "draws": 8946
+    },
+    "world": "1654df449199b6f96b4cf251777be149c1ad20ac00782996f343b2fe0f554984",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4555
+      ],
+      "kuaiji": [
+        "wu",
+        13873
+      ],
+      "nanhai": [
+        "shi_xie",
+        14481
+      ]
+    },
+    "crew": [
+      [
+        331,
+        2670,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 7330,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "3b02a148e0395fd31803f553063503ff43d5245628cbc37e7e0e10beab076775",
+    "turn": 111,
+    "rng": {
+      "state": 1143530187,
+      "draws": 9129
+    },
+    "world": "2bb4de269754126955b533ac5a70faa3aea07073c0759b0874f62e914c5a5d79",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3762
+      ],
+      "kuaiji": [
+        "wu",
+        12702
+      ],
+      "nanhai": [
+        "shi_xie",
+        13430
+      ]
+    },
+    "crew": [
+      [
+        331,
+        2410,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 7590,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "da7582c32b93b2060a12be7b3620611587b25d8a404d8db41fc89f621126e763",
+    "turn": 112,
+    "rng": {
+      "state": 2866747210,
+      "draws": 9241
+    },
+    "world": "52d08bf116152e3e150fbc8dfb51cc92fea70483525205881c95d83689b2eaf3",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        6533
+      ],
+      "kuaiji": [
+        "wu",
+        19420
+      ],
+      "nanhai": [
+        "shi_xie",
+        15335
+      ]
+    },
+    "crew": [
+      [
+        331,
+        2175,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 7825,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "3f2fb60fea43b074a117ff98756be0c26249a572f9f4a885f8b4ea6281959195",
+    "turn": 113,
+    "rng": {
+      "state": 175202055,
+      "draws": 9287
+    },
+    "world": "f07eda21aa8051045616efcd57fe0b6aa8868a98f715966f3c302924981a6c10",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4603
+      ],
+      "kuaiji": [
+        "wu",
+        18246
+      ],
+      "nanhai": [
+        "shi_xie",
+        13800
+      ]
+    },
+    "crew": [
+      [
+        331,
+        2045,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 268,
+      "lost": 7955,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-normal",
+    "sha256": "83f3b16468d9ef9fe3147b0dc19f83acc2a3cdcf33ec2ed4cb3490716d1d4bf0",
+    "turn": 114,
+    "rng": {
+      "state": 3369942023,
+      "draws": 9401
+    },
+    "world": "008d3b975182546883be567c824d1d318a80c749b474c94d556dc5eb6a7ef0b3",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3784
+      ],
+      "kuaiji": [
+        "wu",
+        17231
+      ],
+      "nanhai": [
+        "shi_xie",
+        12748
+      ]
+    },
+    "crew": [
+      [
+        331,
+        8967,
+        true
+      ]
+    ],
+    "march": null
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "4d6bd8373ef622ad684f696ae07ca84a65c5b7d700a6b0ac99fa2b6e0d046e0a",
+    "turn": 93,
+    "rng": {
+      "state": 1293600926,
+      "draws": 6701
+    },
+    "world": "9210601924b4a3f82290d886cb5bad76721b192a7cc02ccff40c9ee27f7b1609",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        1526
+      ],
+      "kuaiji": [
+        "wu",
+        5276
+      ],
+      "nanhai": [
+        "shi_xie",
+        1198
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "cangwu",
+        "nanhai",
+        "kuaiji",
+        "xindu",
+        "poyang",
+        "yuzhang"
+      ],
+      "eta": 97,
+      "remaining": 26425,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "ee7aeb84b728b2936e3588f20e3a499061c19e9ae769cf59e3b92461f27d3383",
+    "turn": 94,
+    "rng": {
+      "state": 4264059127,
+      "draws": 6997
+    },
+    "world": "a88aa9c980a0e61731e7a88170508beef3f4849e4e419f30f4c5f5a1721bcd97",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4482
+      ],
+      "kuaiji": [
+        "wu",
+        12824
+      ],
+      "nanhai": [
+        "shi_xie",
+        3589
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "outbound",
+      "path": [
+        "cangwu",
+        "nanhai",
+        "kuaiji",
+        "xindu",
+        "poyang",
+        "yuzhang"
+      ],
+      "eta": 97,
+      "remaining": 24203,
+      "lost": 0,
+      "life": 0
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "f2e7e8e9639684994e3613bfe5f1835a90b79968fb40208274acddc548060c12",
+    "turn": 95,
+    "rng": {
+      "state": 795880418,
+      "draws": 7041
+    },
+    "world": "d2e921fdea5e0e217423ed79ddf7abee5563d65d59c8545c1bd310e54f13ab7d",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2215
+      ],
+      "kuaiji": [
+        "wu",
+        11607
+      ],
+      "nanhai": [
+        "shi_xie",
+        2541
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 22014,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "823c6a1d97d44237164bbe5a95429f6f5152e2a613f27dbcd8b5cbf84d35eb72",
+    "turn": 96,
+    "rng": {
+      "state": 3001644962,
+      "draws": 7116
+    },
+    "world": "82130938b2e7b7ee075d676c0ee78dd8d74eedb176ea50f9442b0b0b64c9561a",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        1604
+      ],
+      "kuaiji": [
+        "wu",
+        10149
+      ],
+      "nanhai": [
+        "shi_xie",
+        1493
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 19704,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "b89bdd46dee50084bca548d472eb0ff813cdcba3c8c6522f9e123c958a8a4639",
+    "turn": 97,
+    "rng": {
+      "state": 2314310637,
+      "draws": 7449
+    },
+    "world": "2af13d77047531eaab403ffa6dbfcad73d5f2de4b583613720d99444e8855048",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4343
+      ],
+      "kuaiji": [
+        "wu",
+        16494
+      ],
+      "nanhai": [
+        "shi_xie",
+        3596
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 17482,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "b1cf1fa0f377a56b8ed6e1099cce4fea2019ee6caa78eba6d8912b79ebc877ad",
+    "turn": 98,
+    "rng": {
+      "state": 463515917,
+      "draws": 7493
+    },
+    "world": "2254dcbe26170e13cee166445ef2f2601e4c070da933c3c88873211e3525afbe",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2715
+      ],
+      "kuaiji": [
+        "wu",
+        15273
+      ],
+      "nanhai": [
+        "shi_xie",
+        2547
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 15260,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "295bc86b228ce9d147750936f1aa66b7352886bd4a4396b018c67dbd39878f9b",
+    "turn": 99,
+    "rng": {
+      "state": 1927282340,
+      "draws": 7555
+    },
+    "world": "82a7619b6ce1b64a99afffd1e56fd3fd7b443832bd6202f1ec10ffa2e7a2014c",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2024
+      ],
+      "kuaiji": [
+        "wu",
+        14051
+      ],
+      "nanhai": [
+        "shi_xie",
+        1498
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 13038,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "cdc707c0bc648f3e2a4b1ecba7c1547e48ae2698d0c7418b23cc6f0b3f90e89b",
+    "turn": 100,
+    "rng": {
+      "state": 3650856233,
+      "draws": 7874
+    },
+    "world": "23b4881ec457ef7a718af02c2ea14be180feadaabc16f691ee210c5c2778094c",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4720
+      ],
+      "kuaiji": [
+        "wu",
+        21051
+      ],
+      "nanhai": [
+        "shi_xie",
+        3943
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 10816,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "3784cb2b36f4534d7624e56c4164d8fdf70393b0efc83b5ca95fdf6248c93605",
+    "turn": 101,
+    "rng": {
+      "state": 938316269,
+      "draws": 7927
+    },
+    "world": "b5d6493f15d727b3604309725f3b366c4d59b035ef572f9f07b5264031d223c8",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3079
+      ],
+      "kuaiji": [
+        "wu",
+        19826
+      ],
+      "nanhai": [
+        "shi_xie",
+        2894
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 8594,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "f7ed1f27ea226acb0273caeee83d71080bcbcc6b3eb2c836db9c7ec9d5f4a25a",
+    "turn": 102,
+    "rng": {
+      "state": 3132707704,
+      "draws": 8012
+    },
+    "world": "259c4950ab9c45b61073b258f3b6da83917184e38a7c3a6a4172d1dd5c66076a",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2308
+      ],
+      "kuaiji": [
+        "wu",
+        18677
+      ],
+      "nanhai": [
+        "shi_xie",
+        1844
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 6372,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "a4f65ca349a3a9641e5801bcdc0b8ab0b1c708523b33ba8d16599196bbeddaae",
+    "turn": 103,
+    "rng": {
+      "state": 769788079,
+      "draws": 8329
+    },
+    "world": "a7f4c4c3496f68a24f516c86af2eee323693d0c501e326164b3205f584c3cf42",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        5144
+      ],
+      "kuaiji": [
+        "wu",
+        25673
+      ],
+      "nanhai": [
+        "shi_xie",
+        4454
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 4150,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "a203ddcc6e04979a0156238471a5558c8747bdd818a896a67770c526ae9b12e7",
+    "turn": 104,
+    "rng": {
+      "state": 4000808467,
+      "draws": 8408
+    },
+    "world": "d8981829622138f5ab312c3e7bbdf5ecc4f1962ff895a27f29cb19f4d03b106a",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3109
+      ],
+      "kuaiji": [
+        "wu",
+        24204
+      ],
+      "nanhai": [
+        "shi_xie",
+        3404
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 1928,
+      "lost": 0,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "41f89e39cc601cbd3442755c22c14148d176667437ec748e90d1232a622ea45e",
+    "turn": 105,
+    "rng": {
+      "state": 4056505768,
+      "draws": 8549
+    },
+    "world": "f7c9efcf1dd8cee60120138a2cdf2194d8ed6ced0308af33fd43252f40615339",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2510
+      ],
+      "kuaiji": [
+        "wu",
+        22129
+      ],
+      "nanhai": [
+        "shi_xie",
+        2353
+      ]
+    },
+    "crew": [
+      [
+        331,
+        9801,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 199,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "6d5b8348d6f48895bc7cdae53bad998451ed5cd1a36ebe042bc8a7545cba683d",
+    "turn": 106,
+    "rng": {
+      "state": 3728925143,
+      "draws": 8849
+    },
+    "world": "a865c9d034bd5171bd7f9056c79207621c54d356541f5a56903dae906ce87c28",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        4780
+      ],
+      "kuaiji": [
+        "wu",
+        28631
+      ],
+      "nanhai": [
+        "shi_xie",
+        4629
+      ]
+    },
+    "crew": [
+      [
+        331,
+        8856,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 1144,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "dbb54b1a57b283adfb8305310612608f661444d63bc42a13b24e35fc5dba7682",
+    "turn": 107,
+    "rng": {
+      "state": 2224813855,
+      "draws": 8925
+    },
+    "world": "c70192a4399976f32007cd737111f0274884e278b343c1096335e71ec846d810",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3066
+      ],
+      "kuaiji": [
+        "wu",
+        27146
+      ],
+      "nanhai": [
+        "shi_xie",
+        3578
+      ]
+    },
+    "crew": [
+      [
+        331,
+        8005,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 1995,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "ddd032babab7ebadc7bb539babac042bd8b2ab576684ad3620da1680401172fc",
+    "turn": 108,
+    "rng": {
+      "state": 734986684,
+      "draws": 9030
+    },
+    "world": "d6c2d9e9b30e8d47924a9d6a2c1716bbedd4113124ee952645dd5d199b37a4de",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2456
+      ],
+      "kuaiji": [
+        "wu",
+        25661
+      ],
+      "nanhai": [
+        "shi_xie",
+        2527
+      ]
+    },
+    "crew": [
+      [
+        331,
+        7234,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 2766,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "8e495df0f67a8d9e246f557df10c39304363be1913d25397ab83f32049aaafd6",
+    "turn": 109,
+    "rng": {
+      "state": 3590521330,
+      "draws": 9138
+    },
+    "world": "7ac79e6d4761522ba14677fb4094bbfa4bdc6b8afd70da3cd166ffb3632afa4c",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        5017
+      ],
+      "kuaiji": [
+        "wu",
+        32876
+      ],
+      "nanhai": [
+        "shi_xie",
+        5872
+      ]
+    },
+    "crew": [
+      [
+        331,
+        6537,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 3463,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "0394cececadd3ca4ae43c85cdb9b465eaf7f6538a9fee7bbff7a4601d1a98aa0",
+    "turn": 110,
+    "rng": {
+      "state": 3872337207,
+      "draws": 9168
+    },
+    "world": "20e7070eee3313c31d2971722a977512516120f6404f267026eb4045ff568052",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3291
+      ],
+      "kuaiji": [
+        "wu",
+        31388
+      ],
+      "nanhai": [
+        "shi_xie",
+        4820
+      ]
+    },
+    "crew": [
+      [
+        331,
+        5907,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 4093,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "399bd2de5bd54b73ef412ace9d4060acd991e0502028f60c41861146dffb3f7a",
+    "turn": 111,
+    "rng": {
+      "state": 1332594830,
+      "draws": 9272
+    },
+    "world": "8c160f76ef1c765857f20098356d146a9086c5a240606f39eb2876c9cfcf6898",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2669
+      ],
+      "kuaiji": [
+        "wu",
+        29899
+      ],
+      "nanhai": [
+        "shi_xie",
+        3768
+      ]
+    },
+    "crew": [
+      [
+        331,
+        5337,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 4663,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "601e0ed5e96d1e0b1b6837afc4826a2478711948e84548c901420b2534843a9e",
+    "turn": 112,
+    "rng": {
+      "state": 1754750255,
+      "draws": 9333
+    },
+    "world": "ab05ab7241256017d9fe1e47904998391ec3cf32747e54e5e1c34080c85d38d0",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        5074
+      ],
+      "kuaiji": [
+        "wu",
+        36163
+      ],
+      "nanhai": [
+        "shi_xie",
+        6200
+      ]
+    },
+    "crew": [
+      [
+        331,
+        4822,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 0,
+      "lost": 5178,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "a781e79e86eb2455d741ef0794e7ed499acf0d1d3465159f93fc8fa693d9f4a7",
+    "turn": 113,
+    "rng": {
+      "state": 3878276870,
+      "draws": 9383
+    },
+    "world": "3611cd3b31ef3004d89b705a5a6ddada2d63636b6fb6fb001ca8421247090ca7",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        3421
+      ],
+      "kuaiji": [
+        "wu",
+        34671
+      ],
+      "nanhai": [
+        "shi_xie",
+        4103
+      ]
+    },
+    "crew": [
+      [
+        331,
+        4537,
+        true
+      ]
+    ],
+    "march": {
+      "status": "returning",
+      "path": [
+        "kuaiji",
+        "nanhai",
+        "cangwu"
+      ],
+      "eta": 114,
+      "remaining": 580,
+      "lost": 5463,
+      "life": 1
+    }
+  },
+  {
+    "case": "shi-346-last",
+    "sha256": "5786907a3d3b43f18590d3eb8306a4bb0f1abde03e3160c8eb1334afdb0d330f",
+    "turn": 114,
+    "rng": {
+      "state": 3873673202,
+      "draws": 9519
+    },
+    "world": "4e4f21b772bbe9731f5c200e91253495a38bd964cccf3c4461b2d569adfd987f",
+    "stores": {
+      "cangwu": [
+        "shi_xie",
+        2788
+      ],
+      "kuaiji": [
+        "wu",
+        33179
+      ],
+      "nanhai": [
+        "shi_xie",
+        3050
+      ]
+    },
+    "crew": [
+      [
+        331,
+        10000,
+        true
+      ]
+    ],
+    "march": null
+  }
+]
