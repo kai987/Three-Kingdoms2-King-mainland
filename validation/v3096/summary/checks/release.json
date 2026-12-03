@@ -1,0 +1,1171 @@
+{
+  "pr": {
+    "headRefOid": "65945918ebb0e64d70a0563eb6d12a10d050d4f7",
+    "mergeCommit": {
+      "oid": "41c5576e53a474273c86611d73e3e59cc1ce6c8b"
+    },
+    "mergedAt": "2026-12-03T04:21:09Z",
+    "number": 126,
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/126"
+  },
+  "source": "65945918ebb0e64d70a0563eb6d12a10d050d4f7",
+  "base": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+  "production": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+  "pr_ci": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "headSha": "65945918ebb0e64d70a0563eb6d12a10d050d4f7",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47032130206"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "event": "push",
+    "headSha": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "skipped"
+      ],
+      [
+        "verify / source-and-browser",
+        "skipped"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / resupply-ui",
+        "skipped"
+      ],
+      [
+        "verify / campaign-rules",
+        "skipped"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay",
+        "skipped"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ],
+      [
+        "verify / browser-ui",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "skipped"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47034608638"
+  },
+  "pages": {
+    "conclusion": "success",
+    "event": "workflow_run",
+    "headSha": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47035053318"
+  },
+  "package": {
+    "commit": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+    "build": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+    "engine": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+    "bundle": "37dea295de1bb30616ff6aa4130221eb8a861b2b912cd71a99b21ce33fef8f2d",
+    "files": {
+      "source/remake/diplomacy.py": "627e82c83bed27f10c6cd89f8597dd44dcdf06a5b8c8be281f5e7f458dbbfdf2",
+      "source/remake/transport_allocation.py": "470e3389033be144fd683ad8303698d2e2af33a3c2e927ee17045e9222a46d64",
+      "source/remake/civil_staff.py": "b43660268e26ffa9ab0e58135650aaf5c053c975b023604cdf7b1752c2c9319a",
+      "source/remake/transport_capacity.py": "4bfae693cc6695b548d50fc074b1f8e0ede2f1b6566d3f71f1e6d0db8cefcf3d",
+      "source/remake/city_development.py": "c0770d242050f358d65dc8c9d8da7a921c871b2defc3b3aede045e888cf2ac7b",
+      "source/remake/payroll.py": "b76b5aa04fdc535eb92f24b4a45cadcc3ac4dbd5de411aa022a6e62f67be2dfa",
+      "source/remake/command_books.py": "4caf8f532609c0d0eebfc341dadf562ef43b84e6c5d520eab2cee261c0c7c06a",
+      "source/remake/market_pricing.py": "11252fea2feadbf5bd9e8f67f03fc894f9bd604cfc937afe1973b505840e327e",
+      "source/remake/travel.py": "abc55922981b0742b77e996ac3f34b73cde3e5857c1d6a36c84bcfcd90843e40",
+      "source/remake/city_economy.py": "0b367d8ce366959b307703cdcdac7909ca31a24d46c9b642294cfc266a61a538",
+      "source/remake/leading_offensives.py": "886db507d0234d018d925f1b21bef165080c5deb7a68613d404d478179d97694",
+      "source/remake/ai_rally.py": "5ef1dc7adf9c41d5c57fe43eb83cda33cd1e5f03372df6ad27071bf4460de0d5",
+      "source/remake/strategic_ai.py": "93f109ae0443e8812d290d11208ea22803d5d0e032f90deff2790f55eef76324",
+      "source/remake/army_relief.py": "6bdceaeaa064b6d0cdca957c774de73fa71bf7815f54dcd593c09aefdd092a35",
+      "source/remake/node_refill.py": "4411519598574aa3e85009846f1f692bb706d775e4b6c73860faa1beca6dc059",
+      "source/remake/route_observation.py": "6e184893bdae55721f9fde6ef28432dfae1eb38b3fbf9bae6d22085c9dd5babe",
+      "source/remake/winter_travel.py": "506dc5a5c91afa1a9c57660d23e74ec88a26f7b454b1cd4fc33447ffd1c236e3",
+      "source/remake/transfer_supply.py": "ab5b98fcb85494987cda92a64fe41eeadaf9b7caeb2f12cb92ec6411b3761161",
+      "source/remake/army_ration_budget.py": "661e63a5be7e207881ab6f9c7ff954d0ad0cdcf365546810731be7b101007917",
+      "source/remake/transport_coordination.py": "0702cf340b25fe8b50929316b2f7e9cd796b5f90bae4c908fe075dd53e6569b2",
+      "source/remake/transport_candidates.py": "aa101fe1e4867927b83efa6ade7e9070a37771ada78e7b4f9aff25e08e18af2a",
+      "source/remake/grain_dispatch.py": "0f08474ced1d13c79ccd2093e98b2baea4962b9d4120353e9dd3d5bae08844e6",
+      "source/remake/granary_planning.py": "26e0717993bacb9f6cd8c052d5fcd831f03a6880882d3dff88284ae540366931",
+      "source/remake/facilities.py": "eeab597b54804309f956852f86aa7759b92e970b28c671f0bd3d6315bc4b3ab7",
+      "source/remake/grain_market.py": "dcf3d85cfd82cc2831d6c1da82664eb49a15e58c0d7563dddd22d32dcab9a874",
+      "source/remake/logistics.py": "7a6bc3aa84f7859682f2291019b6b8df079954d04bb413d104c23c4ae8b13e68",
+      "source/remake/military_budget.py": "bbf7843eb6fd6280d1dc6cbbd8e78cb76500e0ebdc201dd684728a0802c23a82",
+      "source/remake/staging_supply.py": "f651479556ca41ecf5b57685d1011ba2b5db1d21553dfc350caf154c4434219b",
+      "source/remake/march_supply.py": "fc1345c251ef4fc1a78e8953f6f583d3697c77085528dd1834d7290e71e69a03",
+      "source/remake/faction_economy.py": "f03d58668df9e52203389858cf3b344fcaf558a2ced446f0232a2718fd475153",
+      "source/remake/domestic.py": "1d4a6baac7c0a95a3aff506f5565cdbb60af5ca1079965813d9e82caa42cc7ce",
+      "game/app.js": "75ce0c1ebe6dc305400bc256750ec1ae35abac60af3f3a1ac1f9dd530850d5c2",
+      "game/domestic.js": "fc0d76928e8fff6cdf5aa4ec86a673cdffe338e6e7c1ddc2e90aaabaaee64b3b"
+    }
+  },
+  "public_saves": [
+    {
+      "name": "zangke-85-normal",
+      "commit": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 82,
+          "rng": {
+            "state": 3619344930,
+            "draws": 5051
+          },
+          "owner": "shu",
+          "grain": 2164,
+          "gold": 0,
+          "population": 21300,
+          "market": 4422
+        },
+        {
+          "turn": 83,
+          "rng": {
+            "state": 1532063056,
+            "draws": 5093
+          },
+          "owner": "shu",
+          "grain": 1089,
+          "gold": 0,
+          "population": 21300,
+          "market": 4422
+        },
+        {
+          "turn": 84,
+          "rng": {
+            "state": 1527850749,
+            "draws": 5130
+          },
+          "owner": "shu",
+          "grain": 13,
+          "gold": 0,
+          "population": 21300,
+          "market": 4422
+        },
+        {
+          "turn": 85,
+          "rng": {
+            "state": 2046786759,
+            "draws": 5400
+          },
+          "owner": "shu",
+          "grain": 496,
+          "gold": 0,
+          "population": 21300,
+          "market": 4422
+        },
+        {
+          "turn": 86,
+          "rng": {
+            "state": 3262072827,
+            "draws": 5412
+          },
+          "owner": "shu",
+          "grain": 0,
+          "gold": 0,
+          "population": 20200,
+          "market": 4422
+        },
+        {
+          "turn": 87,
+          "rng": {
+            "state": 2198631223,
+            "draws": 5489
+          },
+          "owner": "shu",
+          "grain": 2166,
+          "gold": 0,
+          "population": 18200,
+          "market": 4422
+        },
+        {
+          "turn": 88,
+          "rng": {
+            "state": 4208242856,
+            "draws": 5671
+          },
+          "owner": "shu",
+          "grain": 2111,
+          "gold": 0,
+          "population": 18200,
+          "market": 4011
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "zangke-123-normal",
+      "commit": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 120,
+          "rng": {
+            "state": 143786235,
+            "draws": 7643
+          },
+          "owner": "shu",
+          "grain": 2229,
+          "gold": 19,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 121,
+          "rng": {
+            "state": 518615843,
+            "draws": 7870
+          },
+          "owner": "shu",
+          "grain": 3515,
+          "gold": 12,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 122,
+          "rng": {
+            "state": 2515712245,
+            "draws": 7879
+          },
+          "owner": "shu",
+          "grain": 1800,
+          "gold": 12,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 123,
+          "rng": {
+            "state": 3374202515,
+            "draws": 7952
+          },
+          "owner": "shu",
+          "grain": 85,
+          "gold": 12,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 124,
+          "rng": {
+            "state": 2167710382,
+            "draws": 8238
+          },
+          "owner": "shu",
+          "grain": 0,
+          "gold": 9,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 125,
+          "rng": {
+            "state": 2701928835,
+            "draws": 8269
+          },
+          "owner": "shu",
+          "grain": 2313,
+          "gold": 9,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 126,
+          "rng": {
+            "state": 1845351860,
+            "draws": 8343
+          },
+          "owner": "shu",
+          "grain": 2230,
+          "gold": 9,
+          "population": 21300,
+          "market": 4437
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "zangke-123-last_meal",
+      "commit": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 124,
+          "rng": {
+            "state": 2167710382,
+            "draws": 8238
+          },
+          "owner": "shu",
+          "grain": 5,
+          "gold": 7,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 125,
+          "rng": {
+            "state": 2701928835,
+            "draws": 8269
+          },
+          "owner": "shu",
+          "grain": 2315,
+          "gold": 7,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 126,
+          "rng": {
+            "state": 1845351860,
+            "draws": 8343
+          },
+          "owner": "shu",
+          "grain": 2231,
+          "gold": 7,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 127,
+          "rng": {
+            "state": 3436063295,
+            "draws": 8604
+          },
+          "owner": "shu",
+          "grain": 3518,
+          "gold": 0,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 128,
+          "rng": {
+            "state": 3640918036,
+            "draws": 8665
+          },
+          "owner": "shu",
+          "grain": 2317,
+          "gold": 0,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 129,
+          "rng": {
+            "state": 518894511,
+            "draws": 8742
+          },
+          "owner": "shu",
+          "grain": 2233,
+          "gold": 0,
+          "population": 21300,
+          "market": 4437
+        },
+        {
+          "turn": 130,
+          "rng": {
+            "state": 308598724,
+            "draws": 9050
+          },
+          "owner": "shu",
+          "grain": 3519,
+          "gold": 0,
+          "population": 21300,
+          "market": 4437
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "lujiang-104-normal",
+      "commit": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 101,
+          "rng": {
+            "state": 1040952959,
+            "draws": 8365
+          },
+          "owner": "wu",
+          "grain": 4691,
+          "gold": 243,
+          "population": 27300,
+          "market": 5164
+        },
+        {
+          "turn": 102,
+          "rng": {
+            "state": 3967508873,
+            "draws": 8456
+          },
+          "owner": "wu",
+          "grain": 4523,
+          "gold": 183,
+          "population": 27300,
+          "market": 5164
+        },
+        {
+          "turn": 103,
+          "rng": {
+            "state": 3277453309,
+            "draws": 8522
+          },
+          "owner": "wu",
+          "grain": 4467,
+          "gold": 196,
+          "population": 27300,
+          "market": 5322
+        },
+        {
+          "turn": 104,
+          "rng": {
+            "state": 2107867752,
+            "draws": 8603
+          },
+          "owner": "wu",
+          "grain": 4538,
+          "gold": 127,
+          "population": 27300,
+          "market": 0
+        },
+        {
+          "turn": 105,
+          "rng": {
+            "state": 2696711922,
+            "draws": 8686
+          },
+          "owner": "wu",
+          "grain": 182,
+          "gold": 101,
+          "population": 26800,
+          "market": 0
+        },
+        {
+          "turn": 106,
+          "rng": {
+            "state": 85540325,
+            "draws": 8793
+          },
+          "owner": "wu",
+          "grain": 1860,
+          "gold": 118,
+          "population": 26800,
+          "market": 1772
+        },
+        {
+          "turn": 107,
+          "rng": {
+            "state": 1466642141,
+            "draws": 8840
+          },
+          "owner": "wu",
+          "grain": 1258,
+          "gold": 118,
+          "population": 26800,
+          "market": 1772
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "lujiang-104-ordinary",
+      "commit": "41c5576e53a474273c86611d73e3e59cc1ce6c8b",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 104,
+          "rng": {
+            "state": 2107867752,
+            "draws": 8603
+          },
+          "owner": "wu",
+          "grain": 3806,
+          "gold": 133,
+          "population": 27300,
+          "market": 732
+        },
+        {
+          "turn": 105,
+          "rng": {
+            "state": 2696711922,
+            "draws": 8686
+          },
+          "owner": "wu",
+          "grain": 3844,
+          "gold": 102,
+          "population": 27300,
+          "market": 393
+        },
+        {
+          "turn": 106,
+          "rng": {
+            "state": 2070011276,
+            "draws": 8858
+          },
+          "owner": "wu",
+          "grain": 4956,
+          "gold": 115,
+          "population": 27300,
+          "market": 2183
+        },
+        {
+          "turn": 107,
+          "rng": {
+            "state": 2829487890,
+            "draws": 8911
+          },
+          "owner": "wu",
+          "grain": 1157,
+          "gold": 115,
+          "population": 27300,
+          "market": 2183
+        },
+        {
+          "turn": 108,
+          "rng": {
+            "state": 1335717674,
+            "draws": 8978
+          },
+          "owner": "wu",
+          "grain": 543,
+          "gold": 115,
+          "population": 27300,
+          "market": 2183
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "full_states": [
+    {
+      "case": "zangke-85-normal",
+      "sha256": "a4e3cc0b36465f1dc2c449c1fde43bb9acb560cd152cdc640f1957819cb8c989",
+      "turn": 83,
+      "rng": {
+        "state": 1532063056,
+        "draws": 5093
+      },
+      "world": "535fe0e8885d10d62d617147b88c02754adb4aa1e4ed4733c4fdbd5774f70100",
+      "owner": "shu",
+      "grain": 1089,
+      "gold": 0,
+      "population": 21300,
+      "market": 4422
+    },
+    {
+      "case": "zangke-85-normal",
+      "sha256": "29206036fe8f7c73d581ab1c2f357dd7030fbc0650a149c9fa349eed4b26e284",
+      "turn": 84,
+      "rng": {
+        "state": 1527850749,
+        "draws": 5130
+      },
+      "world": "87ecde4adebc6f6abb635e6d0a0c12ec44bcba7a17c245429d926b13774bd532",
+      "owner": "shu",
+      "grain": 13,
+      "gold": 0,
+      "population": 21300,
+      "market": 4422
+    },
+    {
+      "case": "zangke-85-normal",
+      "sha256": "af40ef5d28799e283fdff7562bc79b651f1542d344befe169d40224f181d64f3",
+      "turn": 85,
+      "rng": {
+        "state": 2046786759,
+        "draws": 5400
+      },
+      "world": "b1cbfbe76a52f0cebeed736fc39473d41e0bf5c089551b7bc6b5a774f498b6d5",
+      "owner": "shu",
+      "grain": 496,
+      "gold": 0,
+      "population": 21300,
+      "market": 4422
+    },
+    {
+      "case": "zangke-85-normal",
+      "sha256": "b6f986e01fcf597c3bafb79e7c3e1f6e70809b9180ffd2781e61cb343590372d",
+      "turn": 86,
+      "rng": {
+        "state": 3262072827,
+        "draws": 5412
+      },
+      "world": "9420f85df19fca60125bc07b917b9ae69c9f9c588c615e6d54fdf05c19b9463d",
+      "owner": "shu",
+      "grain": 0,
+      "gold": 0,
+      "population": 20200,
+      "market": 4422
+    },
+    {
+      "case": "zangke-85-normal",
+      "sha256": "5617475bf17a21a5363db7f7fefb521d65cca27c6032a037100c1b1be5117f65",
+      "turn": 87,
+      "rng": {
+        "state": 2198631223,
+        "draws": 5489
+      },
+      "world": "069e4071699cc45c29d5c0c7cb6316e2671a9a955275fc47d67f4bb91a68cdb9",
+      "owner": "shu",
+      "grain": 2166,
+      "gold": 0,
+      "population": 18200,
+      "market": 4422
+    },
+    {
+      "case": "zangke-85-normal",
+      "sha256": "c48c1b5bf0737d2472b197473b9214474be4aac8e3201b21d1c2acc3ff638da4",
+      "turn": 88,
+      "rng": {
+        "state": 4208242856,
+        "draws": 5671
+      },
+      "world": "ca36ba71c6474294e7937bd4ca2df3403cc308b8765d3b6c3de841fee31a7e95",
+      "owner": "shu",
+      "grain": 2111,
+      "gold": 0,
+      "population": 18200,
+      "market": 4011
+    },
+    {
+      "case": "zangke-123-normal",
+      "sha256": "0c921be6e2c879d2fe968cb830e6296bfa334f2ebdbf829a3119394a6f233487",
+      "turn": 121,
+      "rng": {
+        "state": 518615843,
+        "draws": 7870
+      },
+      "world": "71f10c045255b080230208d61d2920ffe5ecdd20b459f6fe16838de340c3d3ad",
+      "owner": "shu",
+      "grain": 3515,
+      "gold": 12,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-normal",
+      "sha256": "c5ae875493a2c378bb3f327dc2a0febae6a9ccf3702f4016048240800bfc654e",
+      "turn": 122,
+      "rng": {
+        "state": 2515712245,
+        "draws": 7879
+      },
+      "world": "8428322e111e3874f74210bbbe6ff6cfa0c517f09953ab16cd0dfa3a568cadf7",
+      "owner": "shu",
+      "grain": 1800,
+      "gold": 12,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-normal",
+      "sha256": "af9f581c0c47b65812d3d4ac033ff3fffd8312be943edd97331d386d37ac1240",
+      "turn": 123,
+      "rng": {
+        "state": 3374202515,
+        "draws": 7952
+      },
+      "world": "4253cab4277e84f0d721066b79ab999f116201d2c2923a758f3c9f845a38ebaa",
+      "owner": "shu",
+      "grain": 85,
+      "gold": 12,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-normal",
+      "sha256": "4ea7815e7255ed23b89c01f23aaba5f34b7429ce276a89388034783ae2c35e57",
+      "turn": 124,
+      "rng": {
+        "state": 2167710382,
+        "draws": 8238
+      },
+      "world": "83f8b03a8b9a8db22d78b20112d949f2fe0136311a44a7644f528486afc75a03",
+      "owner": "shu",
+      "grain": 0,
+      "gold": 9,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-normal",
+      "sha256": "8ab8c199c3285a8becb70f69432eef3dc84b986db1277acd97c846740939f25a",
+      "turn": 125,
+      "rng": {
+        "state": 2701928835,
+        "draws": 8269
+      },
+      "world": "841b139c7b77c8bcd6aac971e8b9448601834abae04d1420e74df991d5e0e4d0",
+      "owner": "shu",
+      "grain": 2313,
+      "gold": 9,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-normal",
+      "sha256": "8dfc357c70d03543a4e7288363d58bc4694afdbf4bed1fac697019862288bc87",
+      "turn": 126,
+      "rng": {
+        "state": 1845351860,
+        "draws": 8343
+      },
+      "world": "88c8240fc8747ad6cabc19a68be85da96fea4caeeb361d77e75755ee3c774e62",
+      "owner": "shu",
+      "grain": 2230,
+      "gold": 9,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-last_meal",
+      "sha256": "1ffefc48028ac8675fcbd74be5d7938f3a51779ba0d212aeefff5c9c6ccb949e",
+      "turn": 125,
+      "rng": {
+        "state": 2701928835,
+        "draws": 8269
+      },
+      "world": "85c4d4176bc0c3f0b5155b395174ac6d055ced08990c3332c849255a6b90a611",
+      "owner": "shu",
+      "grain": 2315,
+      "gold": 7,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-last_meal",
+      "sha256": "497b979ca01273701442b7e010039f92a8319005d5580620ffd82a73ed485b99",
+      "turn": 126,
+      "rng": {
+        "state": 1845351860,
+        "draws": 8343
+      },
+      "world": "a27fcb630b6d2206fedf7947d653a221bf8ca5a5e44800c423f45f676d97e9c7",
+      "owner": "shu",
+      "grain": 2231,
+      "gold": 7,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-last_meal",
+      "sha256": "8dd5d27da30cf8af5b2f4f9f158859ca4653fa1ed9bb18644f783e9ff6630ce1",
+      "turn": 127,
+      "rng": {
+        "state": 3436063295,
+        "draws": 8604
+      },
+      "world": "2787bcd7c8db8e92504731b1c92a64f009b3089e9d1a1c279ef34e7a10f708f3",
+      "owner": "shu",
+      "grain": 3518,
+      "gold": 0,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-last_meal",
+      "sha256": "c2fbe5b61c6c875a6cc6fe7175ece993e9cc15f55d5ae68cbba2aa9e49fe799d",
+      "turn": 128,
+      "rng": {
+        "state": 3640918036,
+        "draws": 8665
+      },
+      "world": "f181f0b1ed28a0f950fd54094b394f5f290fae6d38f42a63d2e696ca508512a4",
+      "owner": "shu",
+      "grain": 2317,
+      "gold": 0,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-last_meal",
+      "sha256": "de7842b6256d8ef8105174ee2089485f66b53314385c32a94ec0f2ec7bdf903b",
+      "turn": 129,
+      "rng": {
+        "state": 518894511,
+        "draws": 8742
+      },
+      "world": "048d00378e2c0c99ca4d54d8b8492df070e5594bd1ca0bda7e1cf58f476d54b6",
+      "owner": "shu",
+      "grain": 2233,
+      "gold": 0,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "zangke-123-last_meal",
+      "sha256": "77873a4ea5663a8dc7064378ae5a6fa4b440818db9a9fd2e7b6e2352a03dd62b",
+      "turn": 130,
+      "rng": {
+        "state": 308598724,
+        "draws": 9050
+      },
+      "world": "8b3ec152806e898f72879eba2be277954c8bc90a0a7693736a2573abf8491523",
+      "owner": "shu",
+      "grain": 3519,
+      "gold": 0,
+      "population": 21300,
+      "market": 4437
+    },
+    {
+      "case": "lujiang-104-normal",
+      "sha256": "ac11556a3e94b66f0bb78e5b50f45195a8cc803a04b6855a883d395265f12cba",
+      "turn": 102,
+      "rng": {
+        "state": 3967508873,
+        "draws": 8456
+      },
+      "world": "93d5c35ddfc724f8a790b9286800ee6abdee773c9f7ff48fdc974f4834e7cd3c",
+      "owner": "wu",
+      "grain": 4523,
+      "gold": 183,
+      "population": 27300,
+      "market": 5164
+    },
+    {
+      "case": "lujiang-104-normal",
+      "sha256": "727b9fe63509b3c72aaaa590d14804f88cdf297e4ba956ab40669cc844440fa5",
+      "turn": 103,
+      "rng": {
+        "state": 3277453309,
+        "draws": 8522
+      },
+      "world": "843066da4528629c334194ef098866725d2969af328969aff293a7a2c531b1c8",
+      "owner": "wu",
+      "grain": 4467,
+      "gold": 196,
+      "population": 27300,
+      "market": 5322
+    },
+    {
+      "case": "lujiang-104-normal",
+      "sha256": "42f2f0dc5a78b9a98944be331cc0903db8db26e6e3e48760b16b42338c2008fa",
+      "turn": 104,
+      "rng": {
+        "state": 2107867752,
+        "draws": 8603
+      },
+      "world": "0f9d4a281cf53360f234bcbf5e932d7111469632ef134c231ed6e1109352066d",
+      "owner": "wu",
+      "grain": 4538,
+      "gold": 127,
+      "population": 27300,
+      "market": 0
+    },
+    {
+      "case": "lujiang-104-normal",
+      "sha256": "b7662877567e3d0035094802f5a8bdef86d66e175f80a53b130663db7c285249",
+      "turn": 105,
+      "rng": {
+        "state": 2696711922,
+        "draws": 8686
+      },
+      "world": "ef579dfe48097fe7df54f5e5b8286a3de4e2429bcf1d2c2ad80d0ad483a85232",
+      "owner": "wu",
+      "grain": 182,
+      "gold": 101,
+      "population": 26800,
+      "market": 0
+    },
+    {
+      "case": "lujiang-104-normal",
+      "sha256": "8579ca90526300a07592c06086b0e0d6aafe42520a6f8579d4175a8507caa3b1",
+      "turn": 106,
+      "rng": {
+        "state": 85540325,
+        "draws": 8793
+      },
+      "world": "5869db08b526c309344de40a1a83950ab9606801b3f4ff397cf5d7f8c882e508",
+      "owner": "wu",
+      "grain": 1860,
+      "gold": 118,
+      "population": 26800,
+      "market": 1772
+    },
+    {
+      "case": "lujiang-104-normal",
+      "sha256": "745c1f09d6cbf8dc5c38b1f0f488b2c475ba20755890949362f54cd00d56110b",
+      "turn": 107,
+      "rng": {
+        "state": 1466642141,
+        "draws": 8840
+      },
+      "world": "a937dea31caa6883a256c6c37c2f07f12cef9c21651db9e625adb9d7185b8e4f",
+      "owner": "wu",
+      "grain": 1258,
+      "gold": 118,
+      "population": 26800,
+      "market": 1772
+    },
+    {
+      "case": "lujiang-104-ordinary",
+      "sha256": "edb2d8e4e17322f3c3e68d93a19977d1326b0d875fb013c5f58a2c149009454b",
+      "turn": 105,
+      "rng": {
+        "state": 2696711922,
+        "draws": 8686
+      },
+      "world": "03e3bfc3dbfa97ab70a8787f8d17cba4f0d7d7c5d1c57c401942185200f7fba5",
+      "owner": "wu",
+      "grain": 3844,
+      "gold": 102,
+      "population": 27300,
+      "market": 393
+    },
+    {
+      "case": "lujiang-104-ordinary",
+      "sha256": "3f670b19ba38da14e07b9296067a97b1d3a2bd3b9cbd9b545f89130a44a63e0f",
+      "turn": 106,
+      "rng": {
+        "state": 2070011276,
+        "draws": 8858
+      },
+      "world": "2bc6bc52a1547648885851226aca88a27d0cd01e656a5b0f423d6a94d500fdf5",
+      "owner": "wu",
+      "grain": 4956,
+      "gold": 115,
+      "population": 27300,
+      "market": 2183
+    },
+    {
+      "case": "lujiang-104-ordinary",
+      "sha256": "fda04f2f81d3a7c5cac06521e8cd0780f5b3f63252dc3ec9046d4fa123351968",
+      "turn": 107,
+      "rng": {
+        "state": 2829487890,
+        "draws": 8911
+      },
+      "world": "3241ebc7db6ee0c07cc52c5d5678bb823c074b45f477ca65785c3659f86a2ebb",
+      "owner": "wu",
+      "grain": 1157,
+      "gold": 115,
+      "population": 27300,
+      "market": 2183
+    },
+    {
+      "case": "lujiang-104-ordinary",
+      "sha256": "fcffa5322aee98ace4d1b19e25cd55457eaf34c1181d37438879db172e9eafe4",
+      "turn": 108,
+      "rng": {
+        "state": 1335717674,
+        "draws": 8978
+      },
+      "world": "4ee09662243efaacb0d806aa76f3cc99447bf056be2b534cde9861609b713120",
+      "owner": "wu",
+      "grain": 543,
+      "gold": 115,
+      "population": 27300,
+      "market": 2183
+    }
+  ]
+}
