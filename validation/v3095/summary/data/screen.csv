@@ -1,0 +1,9 @@
+group,case,mode,orders,paid,basic,turns,settlements,matched_development_meals,those_unpaid,actual_shortages,forecast_risks,potentially_causal
+screen,184-02-935103,normal,87,87,0,180,20971,76,0,55,0,0
+screen,200-01-935104,normal,99,98,1,180,24017,93,0,1,0,0
+screen,208-10-933101,normal,117,117,0,180,25068,99,0,46,0,0
+screen,208-10-934101,normal,44,44,0,180,24821,42,0,30,0,0
+screen,227-02-933102,normal,38,38,0,180,26018,38,0,64,0,0
+screen,227-02-934102,normal,0,0,0,180,26026,0,0,76,0,0
+holdout,208-10-935201,normal,156,156,0,180,24973,147,0,107,0,0
+holdout,227-02-935202,normal,46,46,0,180,26228,46,0,132,0,0

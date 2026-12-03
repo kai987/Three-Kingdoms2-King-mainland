@@ -1,0 +1,9 @@
+group,case,mode,turns,orders,paid_orders,basic_organization,developed,added_population,at_risk,arithmetic_city_crossovers,deferred,completed_retries,retry_turns,unresolved,linked_purchases,direct_extra_buy_gold,direct_extra_buy_books,development_gold,all_market_gold,all_market_grain,books_used,trade_books,city_due,city_paid,city_missing,city_shortage_turns,march_due,march_missing,hunger_losses,exercised_claims,unpaid_claims,attacks,battles,end_population,treasury
+holdout,208-10-935201,defer,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+holdout,208-10-935201,buy,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+holdout,227-02-935202,defer,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+holdout,227-02-935202,buy,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fixed,experiment,defer,0,1,0,0,0,-600,0,-1,1,1,4,0,0,0,0,-6,0,0,0,0,-97,-92,-5,-1,0,0,0,0,0,0,0,-600,-1
+fixed,experiment,buy,0,-12,-12,0,-12,-15500,0,-1,0,0,0,0,1,10,1,-260,91,7722,-9,3,-18329,-17112,-1217,-2,9434,11539,5752,9104,0,1,6,-12000,2100
+fixed,formal,defer,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+fixed,formal,buy,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

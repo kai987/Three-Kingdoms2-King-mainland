@@ -1,0 +1,137 @@
+{
+  "mode": "normal",
+  "focus": [
+    "cangwu",
+    92
+  ],
+  "forced": null,
+  "worlds": [
+    {
+      "turn": 93,
+      "world": "5742a7862e938e1cf08b75867fc75478fc2cc10dcbda232a5e1e13059e4d95e0",
+      "rng": {
+        "state": 141610832,
+        "draws": 6711
+      }
+    },
+    {
+      "turn": 94,
+      "world": "a32b61deb9f2251dc2cbb2a7a866a1881a2ea17177c3aa4e225079cb0908b3c8",
+      "rng": {
+        "state": 2513138591,
+        "draws": 7001
+      }
+    },
+    {
+      "turn": 95,
+      "world": "305265021d9dc3de9205d8c7690d6a3770d840a8d83efae95791a846a9148a7c",
+      "rng": {
+        "state": 3222173728,
+        "draws": 7076
+      }
+    },
+    {
+      "turn": 96,
+      "world": "d2a6085ee29d1447e367e9424144507dfc2c63b62b5373e16e439fa1c231fef2",
+      "rng": {
+        "state": 3459214267,
+        "draws": 7205
+      }
+    },
+    {
+      "turn": 97,
+      "world": "b17fe10f217309d9c93e8fd1d43a706b51949f3f754e3a8431409c6eaa53626f",
+      "rng": {
+        "state": 1962115921,
+        "draws": 7443
+      }
+    },
+    {
+      "turn": 98,
+      "world": "b6dffdcd69975a42aff292c61dc4eb554fb8821817182a28694337fb4e828f66",
+      "rng": {
+        "state": 520576095,
+        "draws": 7499
+      }
+    },
+    {
+      "turn": 99,
+      "world": "4a285d8a7655342c63a018709123297327d49a0974820c36f68eae0d8be30e75",
+      "rng": {
+        "state": 3122218973,
+        "draws": 7585
+      }
+    },
+    {
+      "turn": 100,
+      "world": "76a2dc189e631be97b6c1d159dd4ccd529ac4ed6733246c7eb2d3334cba7e4b4",
+      "rng": {
+        "state": 1657657493,
+        "draws": 7858
+      }
+    },
+    {
+      "turn": 101,
+      "world": "020869d28bea08628a253c06bb27d8e7a75fb47972044bc4ec76fe2c981a108c",
+      "rng": {
+        "state": 2938936384,
+        "draws": 7925
+      }
+    },
+    {
+      "turn": 102,
+      "world": "aa3051dbf1f3ab237dbfc0cc364294930359c3cb07f202a8cdc2756dc8a5d302",
+      "rng": {
+        "state": 1072575477,
+        "draws": 7997
+      }
+    },
+    {
+      "turn": 103,
+      "world": "3d429bde21a849d67d60f40f6ce30f3b6052089d71ba8dfde5fea7e7daba8727",
+      "rng": {
+        "state": 3372301804,
+        "draws": 8277
+      }
+    },
+    {
+      "turn": 104,
+      "world": "cb8d626ef7be898ba3b26f5745e712d7d9fb4a892eaa6c45e48f0435158a395b",
+      "rng": {
+        "state": 877665056,
+        "draws": 8332
+      }
+    },
+    {
+      "turn": 105,
+      "world": "977d6ffddc54f5455fb120e11d02045a88b14dbc62399dfb2a7b278e4037b248",
+      "rng": {
+        "state": 2837353163,
+        "draws": 8463
+      }
+    }
+  ],
+  "matches": [
+    {
+      "city": "cangwu",
+      "turn": 92,
+      "owner": "shi_xie",
+      "tick": 920,
+      "population": 46000,
+      "indices": [
+        1
+      ],
+      "charged_population_gain": 900,
+      "due_without_gain": 416,
+      "indices_individually_sufficient": [
+        1
+      ],
+      "due": 421,
+      "stock": 416,
+      "unpaid": 5,
+      "same_owner": true,
+      "continuous_population": true
+    }
+  ],
+  "remaining_retries": []
+}

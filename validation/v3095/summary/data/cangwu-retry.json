@@ -1,0 +1,145 @@
+{
+  "phases": [
+    {
+      "turn": 92,
+      "books_left": 7,
+      "ready": true,
+      "gold": 243,
+      "in_shortages": false,
+      "already_processed": false
+    },
+    {
+      "turn": 93,
+      "books_left": 17,
+      "ready": true,
+      "gold": 225,
+      "in_shortages": true,
+      "already_processed": false
+    },
+    {
+      "turn": 94,
+      "books_left": 0,
+      "ready": true,
+      "gold": 239,
+      "in_shortages": false,
+      "already_processed": false
+    },
+    {
+      "turn": 95,
+      "books_left": 0,
+      "ready": true,
+      "gold": 239,
+      "in_shortages": false,
+      "already_processed": false
+    },
+    {
+      "turn": 96,
+      "books_left": 16,
+      "ready": true,
+      "gold": 239,
+      "in_shortages": false,
+      "already_processed": false
+    }
+  ],
+  "retries": [
+    {
+      "turn": 93,
+      "owner": "shi_xie",
+      "city": "cangwu",
+      "from_turn": 92,
+      "still_owned": true,
+      "paid_actor_available": false,
+      "books": 17,
+      "in_shortages": true,
+      "urgent": true
+    },
+    {
+      "turn": 96,
+      "owner": "shi_xie",
+      "city": "cangwu",
+      "from_turn": 92,
+      "still_owned": true,
+      "paid_actor_available": true,
+      "books": 16,
+      "in_shortages": false,
+      "urgent": false
+    }
+  ],
+  "decisions": [
+    {
+      "turn": 92,
+      "city": "cangwu",
+      "owner": "shi_xie",
+      "actor": "clerk-000097",
+      "index": 1,
+      "population": 45100,
+      "gain_min": 500,
+      "gain_max": 1200,
+      "gold_bound": 22,
+      "town": 1,
+      "pre_due": 416,
+      "low_due": 419,
+      "high_due": 423,
+      "stock": 416,
+      "held": 0,
+      "wages": 0,
+      "imminent_receipts": 0,
+      "projected_unposted_income": 0,
+      "available": 416,
+      "risk": true,
+      "gold": 243,
+      "books": 5,
+      "rng": [
+        1323194105,
+        6556
+      ],
+      "world": "bc8f58ad842c48d9d37321573469db0d50f7bfca258575b84cd72c16bd39ae7e",
+      "market": {
+        "buyer": "clerk-000097",
+        "batches": 1,
+        "grain": 1000,
+        "gold": 10,
+        "rate": 10,
+        "market_stock": 6360,
+        "book_cost": 2,
+        "gold_floor": 100,
+        "held_gold": 0,
+        "blocking": []
+      },
+      "outcome": "deferred"
+    },
+    {
+      "turn": 96,
+      "city": "cangwu",
+      "owner": "shi_xie",
+      "actor": "clerk-000097",
+      "index": 1,
+      "population": 45100,
+      "gain_min": 500,
+      "gain_max": 1200,
+      "gold_bound": 22,
+      "town": 1,
+      "pre_due": 427,
+      "low_due": 430,
+      "high_due": 434,
+      "stock": 1150,
+      "held": 0,
+      "wages": 20,
+      "imminent_receipts": 0,
+      "projected_unposted_income": 2820,
+      "available": 1130,
+      "risk": false,
+      "gold": 239,
+      "books": 16,
+      "rng": [
+        694166605,
+        7233
+      ],
+      "world": null,
+      "outcome": "developed",
+      "actual_gain": 1000,
+      "actual_gold": 20,
+      "retry_from": 92
+    }
+  ]
+}

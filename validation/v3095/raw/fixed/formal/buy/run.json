@@ -1,0 +1,116 @@
+{
+  "mode": "buy",
+  "focus": [
+    "cangwu",
+    92
+  ],
+  "forced": null,
+  "worlds": [
+    {
+      "turn": 93,
+      "world": "3eeebd5797cf9c5d837d3ed0f1d96d914b7fdf17851585611f544a070be02f2d",
+      "rng": {
+        "state": 826000882,
+        "draws": 6675
+      }
+    },
+    {
+      "turn": 94,
+      "world": "425455d6ec632e377c2792165d239db1a33259988f1b39746c3dbb9c27fcd39c",
+      "rng": {
+        "state": 3636588531,
+        "draws": 6929
+      }
+    },
+    {
+      "turn": 95,
+      "world": "7954bc50f8c7df0f367b817829713f1ea5d215730e8c6fcbe99c031332be369e",
+      "rng": {
+        "state": 3044610823,
+        "draws": 7018
+      }
+    },
+    {
+      "turn": 96,
+      "world": "44cd07ee5d26a377fcfaf8082c580929c2b146fbd44e1d28a05e6f5d48b76d09",
+      "rng": {
+        "state": 4247094154,
+        "draws": 7113
+      }
+    },
+    {
+      "turn": 97,
+      "world": "e9b6e843ea13acd0db7c420e96734d3d16b4aa15738a66ba1db2d39e4704a7c4",
+      "rng": {
+        "state": 2720549271,
+        "draws": 7342
+      }
+    },
+    {
+      "turn": 98,
+      "world": "90307a8c318725ff7ff1479231d6c1430b1dfdb13e98d138a373ebf3ae90e584",
+      "rng": {
+        "state": 1777049997,
+        "draws": 7396
+      }
+    },
+    {
+      "turn": 99,
+      "world": "c24cd06181a690729bdd0d080ce6911ce973a2a96b3d7583dd389856ef236bdf",
+      "rng": {
+        "state": 361499788,
+        "draws": 7476
+      }
+    },
+    {
+      "turn": 100,
+      "world": "1573ffe4213140f17931a20869878d973fa348f5b5e1482ebf49dcd81c291f79",
+      "rng": {
+        "state": 2714802287,
+        "draws": 7734
+      }
+    },
+    {
+      "turn": 101,
+      "world": "bd1b41fb6bf5d5a430d8a803530a727d06fef72c0eca31bf61ba04ef51b18d2e",
+      "rng": {
+        "state": 3954924040,
+        "draws": 7787
+      }
+    },
+    {
+      "turn": 102,
+      "world": "158b56c6546712047ab23c64f05b0d98f017014fb41a58fb39a3eeb837412eb1",
+      "rng": {
+        "state": 3246920953,
+        "draws": 7864
+      }
+    },
+    {
+      "turn": 103,
+      "world": "8c1356dfabfd849a68b19523b7e0136645a2f19fadb6700b216ebdea5da248cb",
+      "rng": {
+        "state": 2775050217,
+        "draws": 8136
+      }
+    },
+    {
+      "turn": 104,
+      "world": "53fe09353de0025470fd074c8fcc9af42cc7a1e4c9c187b4b1a845eb6fdf4c8d",
+      "rng": {
+        "state": 547182310,
+        "draws": 8158
+      }
+    },
+    {
+      "turn": 105,
+      "world": "955f542a229a3ff355745e735c170b207d4376aa43d05b52958c39afc640cbf0",
+      "rng": {
+        "state": 4108180500,
+        "draws": 8230
+      }
+    }
+  ],
+  "matches": [],
+  "remaining_retries": []
+}

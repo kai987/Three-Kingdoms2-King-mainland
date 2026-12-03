@@ -1,0 +1,104 @@
+[
+  {
+    "group": "screen",
+    "case": "184-02-935103",
+    "turns": 180,
+    "source": "same_unobserved_control"
+  },
+  {
+    "group": "screen",
+    "case": "200-01-935104",
+    "turns": 180,
+    "source": "same_unobserved_control"
+  },
+  {
+    "group": "screen",
+    "case": "208-10-933101",
+    "turns": 180,
+    "source": "previous_version"
+  },
+  {
+    "group": "screen",
+    "case": "208-10-934101",
+    "turns": 180,
+    "source": "previous_version"
+  },
+  {
+    "group": "screen",
+    "case": "227-02-933102",
+    "turns": 180,
+    "source": "previous_version"
+  },
+  {
+    "group": "screen",
+    "case": "227-02-934102",
+    "turns": 180,
+    "source": "previous_version"
+  },
+  {
+    "group": "holdout",
+    "case": "208-10-935201",
+    "turns": 180,
+    "source": "same_unobserved_control"
+  },
+  {
+    "group": "holdout",
+    "case": "208-10-935201",
+    "mode": "defer",
+    "turns": 180,
+    "source": "no_intervention_full_state"
+  },
+  {
+    "group": "holdout",
+    "case": "208-10-935201",
+    "mode": "buy",
+    "turns": 180,
+    "source": "no_intervention_full_state"
+  },
+  {
+    "group": "holdout",
+    "case": "227-02-935202",
+    "turns": 180,
+    "source": "same_unobserved_control"
+  },
+  {
+    "group": "holdout",
+    "case": "227-02-935202",
+    "mode": "defer",
+    "turns": 180,
+    "source": "no_intervention_full_state"
+  },
+  {
+    "group": "holdout",
+    "case": "227-02-935202",
+    "mode": "buy",
+    "turns": 180,
+    "source": "no_intervention_full_state"
+  },
+  {
+    "group": "fixed",
+    "case": "experiment",
+    "turns": 13,
+    "source": "previous_version"
+  },
+  {
+    "group": "fixed",
+    "case": "formal",
+    "turns": 13,
+    "source": "previous_version"
+  },
+  {
+    "group": "fixed",
+    "case": "formal",
+    "mode": "defer",
+    "turns": 13,
+    "source": "no_intervention_full_state"
+  },
+  {
+    "group": "fixed",
+    "case": "formal",
+    "mode": "buy",
+    "turns": 13,
+    "source": "no_intervention_full_state"
+  }
+]

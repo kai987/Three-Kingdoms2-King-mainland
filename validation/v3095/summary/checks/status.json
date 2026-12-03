@@ -1,0 +1,8 @@
+{
+  "decision": "retain current AI; research only",
+  "fixed": "Cangwu paid 416 of 421 in the prior experimental lane; both alternatives paid the full meal.",
+  "formal_screen": "385 positive development orders, 348 corresponding paid meals, zero attributable misses",
+  "holdouts": "202 developments, 193 corresponding paid meals; no intervention, RNG and domain unchanged.",
+  "late_development": "Turn 93 was in shortage, turns 94 and 95 had no remaining books at the development stage. Actual retry was turn 96.",
+  "cases_not_run": "No authentic qualifying formal city to suppress; the empty attribution file is intentional."
+}
