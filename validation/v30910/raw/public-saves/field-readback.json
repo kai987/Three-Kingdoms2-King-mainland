@@ -1,0 +1,164 @@
+[
+  {
+    "case": "original-official",
+    "turn": 45,
+    "donor": 18601,
+    "troops": {
+      "230": 10000,
+      "314": 9606
+    },
+    "marches": []
+  },
+  {
+    "case": "original-transfer",
+    "turn": 41,
+    "donor": 14420,
+    "troops": {
+      "230": 10000,
+      "314": 10000
+    },
+    "marches": [
+      {
+        "id": 189,
+        "bag": 7676,
+        "status": "outbound",
+        "target": "xincheng"
+      },
+      {
+        "id": 190,
+        "bag": 1818,
+        "status": "outbound",
+        "target": "xincheng"
+      }
+    ]
+  },
+  {
+    "case": "first-unpaid",
+    "turn": 45,
+    "donor": 6006,
+    "troops": {
+      "230": 9411,
+      "314": 10000
+    },
+    "marches": [
+      {
+        "id": 189,
+        "bag": 0,
+        "status": "returning",
+        "target": "baxi"
+      },
+      {
+        "id": 190,
+        "bag": 3648,
+        "status": "outbound",
+        "target": "xincheng"
+      }
+    ]
+  },
+  {
+    "case": "second-unpaid",
+    "turn": 47,
+    "donor": 5917,
+    "troops": {
+      "230": 7687,
+      "314": 9316
+    },
+    "marches": [
+      {
+        "id": 189,
+        "bag": 0,
+        "status": "returning",
+        "target": "baxi"
+      },
+      {
+        "id": 190,
+        "bag": 0,
+        "status": "outbound",
+        "target": "xincheng"
+      }
+    ]
+  },
+  {
+    "case": "second-unpaid",
+    "turn": 48,
+    "donor": 5216,
+    "troops": {
+      "230": 6947,
+      "314": 8420
+    },
+    "marches": [
+      {
+        "id": 189,
+        "bag": 0,
+        "status": "returning",
+        "target": "baxi"
+      },
+      {
+        "id": 190,
+        "bag": 0,
+        "status": "returning",
+        "target": "wenshan"
+      }
+    ]
+  },
+  {
+    "case": "after-both-paid",
+    "turn": 45,
+    "donor": 3985,
+    "troops": {
+      "230": 9900,
+      "314": 10000
+    },
+    "marches": [
+      {
+        "id": 189,
+        "bag": 0,
+        "status": "returning",
+        "target": "baxi"
+      },
+      {
+        "id": 190,
+        "bag": 4367,
+        "status": "outbound",
+        "target": "xincheng"
+      }
+    ]
+  },
+  {
+    "case": "actual-returns",
+    "turn": 53,
+    "donor": 2877,
+    "troops": {
+      "230": 10000,
+      "314": 7089
+    },
+    "marches": [
+      {
+        "id": 190,
+        "bag": 1653,
+        "status": "returning",
+        "target": "wenshan"
+      }
+    ]
+  },
+  {
+    "case": "actual-returns",
+    "turn": 54,
+    "donor": 2174,
+    "troops": {
+      "230": 10000,
+      "314": 10000
+    },
+    "marches": []
+  },
+  {
+    "case": "actual-returns",
+    "turn": 55,
+    "donor": 3471,
+    "troops": {
+      "230": 10000,
+      "314": 10000
+    },
+    "marches": []
+  }
+]

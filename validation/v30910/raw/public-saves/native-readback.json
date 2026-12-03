@@ -1,0 +1,137 @@
+[
+  {
+    "case": "original-official",
+    "sha256": "717a935a715acfdf514ddc0fdbdb1445b2eb1c2caafff189ab505583eda9ad3a",
+    "turn": 45,
+    "rng": {
+      "state": 3015185386,
+      "draws": 2417
+    },
+    "world": "b863e86e1896fec5fed6f4687bb828ae6c164edf27304c248cd5c180105a8b87",
+    "owner": "liu_zhang",
+    "grain": 18601,
+    "gold": 720,
+    "population": 18200,
+    "market": 4266
+  },
+  {
+    "case": "original-transfer",
+    "sha256": "3837fe795247413035910e94e6e7dab557759c30ddb76fb1a4a14e9fe68d67f4",
+    "turn": 41,
+    "rng": {
+      "state": 3278348665,
+      "draws": 2353
+    },
+    "world": "1fb9cc4187ee357140024b54dcc63cc978e91c522fd8241a07e37efda485c82b",
+    "owner": "liu_zhang",
+    "grain": 14420,
+    "gold": 806,
+    "population": 18200,
+    "market": 4374
+  },
+  {
+    "case": "first-unpaid",
+    "sha256": "d758827089c861c1734678d9aca40d2689f07f6fdc47421dc9b023e650466959",
+    "turn": 45,
+    "rng": {
+      "state": 3949161670,
+      "draws": 2469
+    },
+    "world": "cc9e0c7656d4f934a4e7209a59ae724cc953767dc0585a39ecefdd0a3b2968b6",
+    "owner": "liu_zhang",
+    "grain": 6006,
+    "gold": 809,
+    "population": 18200,
+    "market": 4374
+  },
+  {
+    "case": "second-unpaid",
+    "sha256": "54eb8088557ea33c882115a09bd839e5e13a8f1b022d493ac4d4b13bfc82b48c",
+    "turn": 47,
+    "rng": {
+      "state": 1697606925,
+      "draws": 2580
+    },
+    "world": "519ed2aac0d7c39d0c45c8ccf37078521d5e26a85a5a6879ec27eb5192257659",
+    "owner": "liu_zhang",
+    "grain": 5917,
+    "gold": 812,
+    "population": 18200,
+    "market": 4374
+  },
+  {
+    "case": "second-unpaid",
+    "sha256": "16f074ee105b9abc916f3aa871a2d303661c09552dfb8648e65ae8f64bb6ab50",
+    "turn": 48,
+    "rng": {
+      "state": 2104556298,
+      "draws": 2663
+    },
+    "world": "966eec1951d2319d655a83a6dac64515da6564aed4578f1a248b29719e97e68f",
+    "owner": "liu_zhang",
+    "grain": 5216,
+    "gold": 812,
+    "population": 18200,
+    "market": 4374
+  },
+  {
+    "case": "after-both-paid",
+    "sha256": "c7d91fc6f90627a44a319236d9d45abee6939458275b68354eed7b5ade9c25fa",
+    "turn": 45,
+    "rng": {
+      "state": 3949161670,
+      "draws": 2469
+    },
+    "world": "a95883e436a709a2d285741f72951e16381d27bbf59788242b56a727ca419d68",
+    "owner": "liu_zhang",
+    "grain": 3985,
+    "gold": 820,
+    "population": 18200,
+    "market": 4374
+  },
+  {
+    "case": "actual-returns",
+    "sha256": "b3914327e1986b51ce016851f0feb71efbff8fbd20056dc11b9a708e46e17b5a",
+    "turn": 53,
+    "rng": {
+      "state": 2643606809,
+      "draws": 2951
+    },
+    "world": "c18820e5ca76d8629853b834695621cb0040e6cb5cb8e7eeba0589ec380081e8",
+    "owner": "liu_zhang",
+    "grain": 2877,
+    "gold": 816,
+    "population": 18200,
+    "market": 4392
+  },
+  {
+    "case": "actual-returns",
+    "sha256": "f139c6f95995ce8a633cae21f6b4cfea03bbdffd4c21205e6abd98cfe9545d48",
+    "turn": 54,
+    "rng": {
+      "state": 371761230,
+      "draws": 2990
+    },
+    "world": "3fe7bdca5c5eaf4efb6e3493733be4f3a76b5e8e317b105d8f2d539952c03348",
+    "owner": "liu_zhang",
+    "grain": 2174,
+    "gold": 792,
+    "population": 18200,
+    "market": 4392
+  },
+  {
+    "case": "actual-returns",
+    "sha256": "3ac34b3c1372188108f1ced064210fec298849bdf28f6db62bb188a997c78fff",
+    "turn": 55,
+    "rng": {
+      "state": 202126083,
+      "draws": 3043
+    },
+    "world": "1bb8b86bc0a2e5baf8d750b7850508a29db17b55f4ef15c223a79eef1c16a8e3",
+    "owner": "liu_zhang",
+    "grain": 3471,
+    "gold": 777,
+    "population": 18200,
+    "market": 4419
+  }
+]
