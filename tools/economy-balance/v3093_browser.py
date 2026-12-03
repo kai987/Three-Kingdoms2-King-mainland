@@ -1,12 +1,13 @@
 """Verify normal saves and continuations of already-paid diagnostic supplies in the real client."""
 
 import argparse
+import gzip
 import hashlib
+import json
 from pathlib import Path
 from common import to_json
 from v3081_observe import engine
 from v3086_results import read
-from v308_pairs import write
 from v3092_browser import snapshot
 from v3093_inputs import SPEC
 
@@ -55,8 +56,16 @@ def make(root, output):
             before = g.export_save(compact=(len(samples) % 2 == 1))
             path = output / key
             path.mkdir(parents=True, exist_ok=True)
-            write(path / "before.json.gz", before)
-            expected = [snapshot(before, sample)]
+            # A real ordinary export retains insertion order. Sorted keys are safe for
+            # hashing, but changing them in this input can change AI iteration order.
+            file = path / "before.json.gz"
+            wire = json.dumps(
+                before, ensure_ascii=False, separators=(",", ":")
+            ).encode()
+            file.write_bytes(gzip.compress(wire, mtime=0))
+            persisted = read(file)
+            g.load_save(persisted, g.revision)
+            expected = [snapshot(persisted, sample)]
             refs = {r["turn"]: r for r in read(source / "run.json")["worlds"]}
             while g.state.turn < receipt["event_turn"]:
                 g.command("observe_turn", {}, g.revision)
