@@ -75,14 +75,14 @@ def measures(events, run):
     return q
 
 
-def analyze(root, out, archive=None, fixed_only=False):
+def analyze(root, out, archive=None, fixed_only=False, *, spec=SPEC):
     data = defaultdict(list)
     original_checks = []
 
     def put(table, key, **row):
         data[table].append(dict(**key, **row))
 
-    groups = [("fixed", c["name"], c) for c in SPEC["fixed"]]
+    groups = [("fixed", c["name"], c) for c in spec["fixed"]]
     if not fixed_only:
         groups.extend(
             ("holdouts", p.name, None)
@@ -159,7 +159,7 @@ def analyze(root, out, archive=None, fixed_only=False):
                     troops=receipt["troops"],
                 )
             )
-        for mode in SPEC["modes"]:
+        for mode in spec["modes"]:
             key = dict(group=kind, case=name, mode=mode)
             path = folder / mode
             ev = baseline if mode == "normal" else read(path / "events.json.gz")
