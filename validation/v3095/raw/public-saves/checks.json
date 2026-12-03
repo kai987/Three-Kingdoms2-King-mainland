@@ -1,0 +1,352 @@
+[
+  {
+    "name": "formal-normal",
+    "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 92,
+        "rng": {
+          "state": 3040268135,
+          "draws": 6503
+        },
+        "owner": "shi_xie",
+        "grain": 5023,
+        "gold": 243,
+        "population": 45100,
+        "market": 6360
+      },
+      {
+        "turn": 93,
+        "rng": {
+          "state": 826000882,
+          "draws": 6675
+        },
+        "owner": "shi_xie",
+        "grain": 1526,
+        "gold": 136,
+        "population": 45100,
+        "market": 6360
+      },
+      {
+        "turn": 94,
+        "rng": {
+          "state": 3636588531,
+          "draws": 6929
+        },
+        "owner": "shi_xie",
+        "grain": 4482,
+        "gold": 159,
+        "population": 45100,
+        "market": 6360
+      },
+      {
+        "turn": 95,
+        "rng": {
+          "state": 3044610823,
+          "draws": 7018
+        },
+        "owner": "shi_xie",
+        "grain": 2798,
+        "gold": 121,
+        "population": 45100,
+        "market": 6360
+      },
+      {
+        "turn": 96,
+        "rng": {
+          "state": 4247094154,
+          "draws": 7113
+        },
+        "owner": "shi_xie",
+        "grain": 1607,
+        "gold": 100,
+        "population": 45100,
+        "market": 6360
+      },
+      {
+        "turn": 97,
+        "rng": {
+          "state": 2720549271,
+          "draws": 7342
+        },
+        "owner": "shi_xie",
+        "grain": 4532,
+        "gold": 145,
+        "population": 45100,
+        "market": 6360
+      },
+      {
+        "turn": 98,
+        "rng": {
+          "state": 1777049997,
+          "draws": 7396
+        },
+        "owner": "shi_xie",
+        "grain": 2910,
+        "gold": 111,
+        "population": 45100,
+        "market": 6360
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "experiment-normal",
+    "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": {
+      "ai": 212,
+      "scheduler": 30412,
+      "monsoon": 0,
+      "followup": 0
+    },
+    "steps": [
+      {
+        "turn": 92,
+        "rng": {
+          "state": 3040268135,
+          "draws": 6503
+        },
+        "owner": "shi_xie",
+        "grain": 416,
+        "gold": 243,
+        "population": 45100,
+        "market": 6360
+      },
+      {
+        "turn": 93,
+        "rng": {
+          "state": 141610832,
+          "draws": 6711
+        },
+        "owner": "shi_xie",
+        "grain": 0,
+        "gold": 227,
+        "population": 46000,
+        "market": 6360
+      },
+      {
+        "turn": 94,
+        "rng": {
+          "state": 2513138591,
+          "draws": 7001
+        },
+        "owner": "shi_xie",
+        "grain": 2892,
+        "gold": 269,
+        "population": 46000,
+        "market": 6405
+      },
+      {
+        "turn": 95,
+        "rng": {
+          "state": 3222173728,
+          "draws": 7076
+        },
+        "owner": "shi_xie",
+        "grain": 1570,
+        "gold": 241,
+        "population": 46000,
+        "market": 6405
+      },
+      {
+        "turn": 96,
+        "rng": {
+          "state": 3459214267,
+          "draws": 7205
+        },
+        "owner": "shi_xie",
+        "grain": 1139,
+        "gold": 241,
+        "population": 46000,
+        "market": 6405
+      },
+      {
+        "turn": 97,
+        "rng": {
+          "state": 1962115921,
+          "draws": 7443
+        },
+        "owner": "shi_xie",
+        "grain": 4683,
+        "gold": 166,
+        "population": 46000,
+        "market": 6888
+      },
+      {
+        "turn": 98,
+        "rng": {
+          "state": 520576095,
+          "draws": 7499
+        },
+        "owner": "shi_xie",
+        "grain": 2472,
+        "gold": 111,
+        "population": 46000,
+        "market": 6888
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "experiment-buy",
+    "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "locale": "zh-Hant",
+    "mobile": false,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 93,
+        "rng": {
+          "state": 544270489,
+          "draws": 6724
+        },
+        "owner": "shi_xie",
+        "grain": 995,
+        "gold": 217,
+        "population": 46000,
+        "market": 5360
+      },
+      {
+        "turn": 94,
+        "rng": {
+          "state": 3383036601,
+          "draws": 7060
+        },
+        "owner": "shi_xie",
+        "grain": 4345,
+        "gold": 171,
+        "population": 46000,
+        "market": 6873
+      },
+      {
+        "turn": 95,
+        "rng": {
+          "state": 3719277725,
+          "draws": 7103
+        },
+        "owner": "shi_xie",
+        "grain": 2736,
+        "gold": 134,
+        "population": 46000,
+        "market": 6873
+      },
+      {
+        "turn": 96,
+        "rng": {
+          "state": 1274053621,
+          "draws": 7207
+        },
+        "owner": "shi_xie",
+        "grain": 1549,
+        "gold": 111,
+        "population": 46000,
+        "market": 6873
+      },
+      {
+        "turn": 97,
+        "rng": {
+          "state": 361499788,
+          "draws": 7476
+        },
+        "owner": "shi_xie",
+        "grain": 5056,
+        "gold": 166,
+        "population": 46000,
+        "market": 6873
+      },
+      {
+        "turn": 98,
+        "rng": {
+          "state": 2657883318,
+          "draws": 7522
+        },
+        "owner": "shi_xie",
+        "grain": 3389,
+        "gold": 128,
+        "population": 46000,
+        "market": 6873
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "experiment-defer",
+    "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "locale": "ja",
+    "mobile": true,
+    "defaults": null,
+    "steps": [
+      {
+        "turn": 97,
+        "rng": {
+          "state": 1962115921,
+          "draws": 7443
+        },
+        "owner": "shi_xie",
+        "grain": 4670,
+        "gold": 162,
+        "population": 46100,
+        "market": 6864
+      },
+      {
+        "turn": 98,
+        "rng": {
+          "state": 520576095,
+          "draws": 7499
+        },
+        "owner": "shi_xie",
+        "grain": 2458,
+        "gold": 107,
+        "population": 46100,
+        "market": 6864
+      },
+      {
+        "turn": 99,
+        "rng": {
+          "state": 3122218973,
+          "draws": 7585
+        },
+        "owner": "shi_xie",
+        "grain": 1749,
+        "gold": 100,
+        "population": 46100,
+        "market": 6864
+      },
+      {
+        "turn": 100,
+        "rng": {
+          "state": 1657657493,
+          "draws": 7858
+        },
+        "owner": "shi_xie",
+        "grain": 5375,
+        "gold": 155,
+        "population": 46100,
+        "market": 6864
+      },
+      {
+        "turn": 101,
+        "rng": {
+          "state": 2938936384,
+          "draws": 7925
+        },
+        "owner": "shi_xie",
+        "grain": 3124,
+        "gold": 100,
+        "population": 46100,
+        "market": 6864
+      }
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,956 @@
+{
+  "pr": {
+    "headRefOid": "e6526002b06bd277ef36b3a967dbc1dcf64ded63",
+    "mergeCommit": {
+      "oid": "300c8b2f4f0a709730ee09f008da61b6d30af026"
+    },
+    "mergedAt": "2026-12-03T03:07:41Z",
+    "number": 125,
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/125"
+  },
+  "source": "e6526002b06bd277ef36b3a967dbc1dcf64ded63",
+  "base": "33c37ad73a88bdc8fa2ec45fe35c0fce9a23b93c",
+  "production": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+  "pr_ci": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "headSha": "e6526002b06bd277ef36b3a967dbc1dcf64ded63",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47022718133"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "event": "push",
+    "headSha": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / campaign-rules",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay",
+        "skipped"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / resupply-ui",
+        "skipped"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / native-rules",
+        "skipped"
+      ],
+      [
+        "verify / source-and-browser",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "skipped"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ],
+      [
+        "verify / wasm-parity",
+        "skipped"
+      ],
+      [
+        "verify / browser-ui",
+        "skipped"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47025227789"
+  },
+  "pages": {
+    "conclusion": "success",
+    "event": "workflow_run",
+    "headSha": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47025666291"
+  },
+  "package": {
+    "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "build": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "engine": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+    "bundle": "37dea295de1bb30616ff6aa4130221eb8a861b2b912cd71a99b21ce33fef8f2d",
+    "files": {
+      "source/remake/city_development.py": "c0770d242050f358d65dc8c9d8da7a921c871b2defc3b3aede045e888cf2ac7b",
+      "source/remake/payroll.py": "b76b5aa04fdc535eb92f24b4a45cadcc3ac4dbd5de411aa022a6e62f67be2dfa",
+      "source/remake/command_books.py": "4caf8f532609c0d0eebfc341dadf562ef43b84e6c5d520eab2cee261c0c7c06a",
+      "source/remake/market_pricing.py": "11252fea2feadbf5bd9e8f67f03fc894f9bd604cfc937afe1973b505840e327e",
+      "source/remake/travel.py": "abc55922981b0742b77e996ac3f34b73cde3e5857c1d6a36c84bcfcd90843e40",
+      "source/remake/city_economy.py": "0b367d8ce366959b307703cdcdac7909ca31a24d46c9b642294cfc266a61a538",
+      "source/remake/leading_offensives.py": "886db507d0234d018d925f1b21bef165080c5deb7a68613d404d478179d97694",
+      "source/remake/ai_rally.py": "5ef1dc7adf9c41d5c57fe43eb83cda33cd1e5f03372df6ad27071bf4460de0d5",
+      "source/remake/strategic_ai.py": "93f109ae0443e8812d290d11208ea22803d5d0e032f90deff2790f55eef76324",
+      "source/remake/army_relief.py": "6bdceaeaa064b6d0cdca957c774de73fa71bf7815f54dcd593c09aefdd092a35",
+      "source/remake/node_refill.py": "4411519598574aa3e85009846f1f692bb706d775e4b6c73860faa1beca6dc059",
+      "source/remake/route_observation.py": "6e184893bdae55721f9fde6ef28432dfae1eb38b3fbf9bae6d22085c9dd5babe",
+      "source/remake/winter_travel.py": "506dc5a5c91afa1a9c57660d23e74ec88a26f7b454b1cd4fc33447ffd1c236e3",
+      "source/remake/transfer_supply.py": "ab5b98fcb85494987cda92a64fe41eeadaf9b7caeb2f12cb92ec6411b3761161",
+      "source/remake/army_ration_budget.py": "661e63a5be7e207881ab6f9c7ff954d0ad0cdcf365546810731be7b101007917",
+      "source/remake/transport_coordination.py": "0702cf340b25fe8b50929316b2f7e9cd796b5f90bae4c908fe075dd53e6569b2",
+      "source/remake/transport_candidates.py": "aa101fe1e4867927b83efa6ade7e9070a37771ada78e7b4f9aff25e08e18af2a",
+      "source/remake/grain_dispatch.py": "0f08474ced1d13c79ccd2093e98b2baea4962b9d4120353e9dd3d5bae08844e6",
+      "source/remake/granary_planning.py": "26e0717993bacb9f6cd8c052d5fcd831f03a6880882d3dff88284ae540366931",
+      "source/remake/facilities.py": "eeab597b54804309f956852f86aa7759b92e970b28c671f0bd3d6315bc4b3ab7",
+      "source/remake/grain_market.py": "dcf3d85cfd82cc2831d6c1da82664eb49a15e58c0d7563dddd22d32dcab9a874",
+      "source/remake/logistics.py": "7a6bc3aa84f7859682f2291019b6b8df079954d04bb413d104c23c4ae8b13e68",
+      "source/remake/military_budget.py": "bbf7843eb6fd6280d1dc6cbbd8e78cb76500e0ebdc201dd684728a0802c23a82",
+      "source/remake/staging_supply.py": "f651479556ca41ecf5b57685d1011ba2b5db1d21553dfc350caf154c4434219b",
+      "source/remake/march_supply.py": "fc1345c251ef4fc1a78e8953f6f583d3697c77085528dd1834d7290e71e69a03",
+      "source/remake/faction_economy.py": "f03d58668df9e52203389858cf3b344fcaf558a2ced446f0232a2718fd475153",
+      "source/remake/domestic.py": "1d4a6baac7c0a95a3aff506f5565cdbb60af5ca1079965813d9e82caa42cc7ce",
+      "game/app.js": "75ce0c1ebe6dc305400bc256750ec1ae35abac60af3f3a1ac1f9dd530850d5c2",
+      "game/domestic.js": "fc0d76928e8fff6cdf5aa4ec86a673cdffe338e6e7c1ddc2e90aaabaaee64b3b"
+    }
+  },
+  "public_saves": [
+    {
+      "name": "formal-normal",
+      "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 92,
+          "rng": {
+            "state": 3040268135,
+            "draws": 6503
+          },
+          "owner": "shi_xie",
+          "grain": 5023,
+          "gold": 243,
+          "population": 45100,
+          "market": 6360
+        },
+        {
+          "turn": 93,
+          "rng": {
+            "state": 826000882,
+            "draws": 6675
+          },
+          "owner": "shi_xie",
+          "grain": 1526,
+          "gold": 136,
+          "population": 45100,
+          "market": 6360
+        },
+        {
+          "turn": 94,
+          "rng": {
+            "state": 3636588531,
+            "draws": 6929
+          },
+          "owner": "shi_xie",
+          "grain": 4482,
+          "gold": 159,
+          "population": 45100,
+          "market": 6360
+        },
+        {
+          "turn": 95,
+          "rng": {
+            "state": 3044610823,
+            "draws": 7018
+          },
+          "owner": "shi_xie",
+          "grain": 2798,
+          "gold": 121,
+          "population": 45100,
+          "market": 6360
+        },
+        {
+          "turn": 96,
+          "rng": {
+            "state": 4247094154,
+            "draws": 7113
+          },
+          "owner": "shi_xie",
+          "grain": 1607,
+          "gold": 100,
+          "population": 45100,
+          "market": 6360
+        },
+        {
+          "turn": 97,
+          "rng": {
+            "state": 2720549271,
+            "draws": 7342
+          },
+          "owner": "shi_xie",
+          "grain": 4532,
+          "gold": 145,
+          "population": 45100,
+          "market": 6360
+        },
+        {
+          "turn": 98,
+          "rng": {
+            "state": 1777049997,
+            "draws": 7396
+          },
+          "owner": "shi_xie",
+          "grain": 2910,
+          "gold": 111,
+          "population": 45100,
+          "market": 6360
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "experiment-normal",
+      "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 92,
+          "rng": {
+            "state": 3040268135,
+            "draws": 6503
+          },
+          "owner": "shi_xie",
+          "grain": 416,
+          "gold": 243,
+          "population": 45100,
+          "market": 6360
+        },
+        {
+          "turn": 93,
+          "rng": {
+            "state": 141610832,
+            "draws": 6711
+          },
+          "owner": "shi_xie",
+          "grain": 0,
+          "gold": 227,
+          "population": 46000,
+          "market": 6360
+        },
+        {
+          "turn": 94,
+          "rng": {
+            "state": 2513138591,
+            "draws": 7001
+          },
+          "owner": "shi_xie",
+          "grain": 2892,
+          "gold": 269,
+          "population": 46000,
+          "market": 6405
+        },
+        {
+          "turn": 95,
+          "rng": {
+            "state": 3222173728,
+            "draws": 7076
+          },
+          "owner": "shi_xie",
+          "grain": 1570,
+          "gold": 241,
+          "population": 46000,
+          "market": 6405
+        },
+        {
+          "turn": 96,
+          "rng": {
+            "state": 3459214267,
+            "draws": 7205
+          },
+          "owner": "shi_xie",
+          "grain": 1139,
+          "gold": 241,
+          "population": 46000,
+          "market": 6405
+        },
+        {
+          "turn": 97,
+          "rng": {
+            "state": 1962115921,
+            "draws": 7443
+          },
+          "owner": "shi_xie",
+          "grain": 4683,
+          "gold": 166,
+          "population": 46000,
+          "market": 6888
+        },
+        {
+          "turn": 98,
+          "rng": {
+            "state": 520576095,
+            "draws": 7499
+          },
+          "owner": "shi_xie",
+          "grain": 2472,
+          "gold": 111,
+          "population": 46000,
+          "market": 6888
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "experiment-buy",
+      "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 93,
+          "rng": {
+            "state": 544270489,
+            "draws": 6724
+          },
+          "owner": "shi_xie",
+          "grain": 995,
+          "gold": 217,
+          "population": 46000,
+          "market": 5360
+        },
+        {
+          "turn": 94,
+          "rng": {
+            "state": 3383036601,
+            "draws": 7060
+          },
+          "owner": "shi_xie",
+          "grain": 4345,
+          "gold": 171,
+          "population": 46000,
+          "market": 6873
+        },
+        {
+          "turn": 95,
+          "rng": {
+            "state": 3719277725,
+            "draws": 7103
+          },
+          "owner": "shi_xie",
+          "grain": 2736,
+          "gold": 134,
+          "population": 46000,
+          "market": 6873
+        },
+        {
+          "turn": 96,
+          "rng": {
+            "state": 1274053621,
+            "draws": 7207
+          },
+          "owner": "shi_xie",
+          "grain": 1549,
+          "gold": 111,
+          "population": 46000,
+          "market": 6873
+        },
+        {
+          "turn": 97,
+          "rng": {
+            "state": 361499788,
+            "draws": 7476
+          },
+          "owner": "shi_xie",
+          "grain": 5056,
+          "gold": 166,
+          "population": 46000,
+          "market": 6873
+        },
+        {
+          "turn": 98,
+          "rng": {
+            "state": 2657883318,
+            "draws": 7522
+          },
+          "owner": "shi_xie",
+          "grain": 3389,
+          "gold": 128,
+          "population": 46000,
+          "market": 6873
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "experiment-defer",
+      "commit": "300c8b2f4f0a709730ee09f008da61b6d30af026",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 97,
+          "rng": {
+            "state": 1962115921,
+            "draws": 7443
+          },
+          "owner": "shi_xie",
+          "grain": 4670,
+          "gold": 162,
+          "population": 46100,
+          "market": 6864
+        },
+        {
+          "turn": 98,
+          "rng": {
+            "state": 520576095,
+            "draws": 7499
+          },
+          "owner": "shi_xie",
+          "grain": 2458,
+          "gold": 107,
+          "population": 46100,
+          "market": 6864
+        },
+        {
+          "turn": 99,
+          "rng": {
+            "state": 3122218973,
+            "draws": 7585
+          },
+          "owner": "shi_xie",
+          "grain": 1749,
+          "gold": 100,
+          "population": 46100,
+          "market": 6864
+        },
+        {
+          "turn": 100,
+          "rng": {
+            "state": 1657657493,
+            "draws": 7858
+          },
+          "owner": "shi_xie",
+          "grain": 5375,
+          "gold": 155,
+          "population": 46100,
+          "market": 6864
+        },
+        {
+          "turn": 101,
+          "rng": {
+            "state": 2938936384,
+            "draws": 7925
+          },
+          "owner": "shi_xie",
+          "grain": 3124,
+          "gold": 100,
+          "population": 46100,
+          "market": 6864
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "full_states": [
+    {
+      "case": "formal-normal",
+      "sha256": "329f54c9c1a0f1ee96924a817989ea8b48c96a461c960e8d62a75be3d8f588f1",
+      "turn": 93,
+      "rng": {
+        "state": 826000882,
+        "draws": 6675
+      },
+      "world": "3eeebd5797cf9c5d837d3ed0f1d96d914b7fdf17851585611f544a070be02f2d",
+      "owner": "shi_xie",
+      "grain": 1526,
+      "gold": 136,
+      "population": 45100,
+      "market": 6360
+    },
+    {
+      "case": "formal-normal",
+      "sha256": "1ec81d556148914e2c67cd13b417b26eb34abdbb64a6dfb4ed2c7710c9560de4",
+      "turn": 94,
+      "rng": {
+        "state": 3636588531,
+        "draws": 6929
+      },
+      "world": "425455d6ec632e377c2792165d239db1a33259988f1b39746c3dbb9c27fcd39c",
+      "owner": "shi_xie",
+      "grain": 4482,
+      "gold": 159,
+      "population": 45100,
+      "market": 6360
+    },
+    {
+      "case": "formal-normal",
+      "sha256": "f0644a99c88c0fc7ff865d035897c756a9536d12024ad82f1910b8000133d379",
+      "turn": 95,
+      "rng": {
+        "state": 3044610823,
+        "draws": 7018
+      },
+      "world": "7954bc50f8c7df0f367b817829713f1ea5d215730e8c6fcbe99c031332be369e",
+      "owner": "shi_xie",
+      "grain": 2798,
+      "gold": 121,
+      "population": 45100,
+      "market": 6360
+    },
+    {
+      "case": "formal-normal",
+      "sha256": "29e9f56198ea32c887cd2b2537a92f81d221881bd49f628000dc0b94de8d548d",
+      "turn": 96,
+      "rng": {
+        "state": 4247094154,
+        "draws": 7113
+      },
+      "world": "44cd07ee5d26a377fcfaf8082c580929c2b146fbd44e1d28a05e6f5d48b76d09",
+      "owner": "shi_xie",
+      "grain": 1607,
+      "gold": 100,
+      "population": 45100,
+      "market": 6360
+    },
+    {
+      "case": "formal-normal",
+      "sha256": "930591c9086ba1a33b44aadd2cc07d039dec438faaafa39f9c2942a7cf4ee087",
+      "turn": 97,
+      "rng": {
+        "state": 2720549271,
+        "draws": 7342
+      },
+      "world": "e9b6e843ea13acd0db7c420e96734d3d16b4aa15738a66ba1db2d39e4704a7c4",
+      "owner": "shi_xie",
+      "grain": 4532,
+      "gold": 145,
+      "population": 45100,
+      "market": 6360
+    },
+    {
+      "case": "formal-normal",
+      "sha256": "1c5405d44959099bcabc07311cf7f324f13b21ca438894e68aa00e469227366f",
+      "turn": 98,
+      "rng": {
+        "state": 1777049997,
+        "draws": 7396
+      },
+      "world": "90307a8c318725ff7ff1479231d6c1430b1dfdb13e98d138a373ebf3ae90e584",
+      "owner": "shi_xie",
+      "grain": 2910,
+      "gold": 111,
+      "population": 45100,
+      "market": 6360
+    },
+    {
+      "case": "experiment-normal",
+      "sha256": "b2243a4e422cc9b07903cb520ee40c03a7c9b67eef46e3a4883f21be79ba0232",
+      "turn": 93,
+      "rng": {
+        "state": 141610832,
+        "draws": 6711
+      },
+      "world": "5742a7862e938e1cf08b75867fc75478fc2cc10dcbda232a5e1e13059e4d95e0",
+      "owner": "shi_xie",
+      "grain": 0,
+      "gold": 227,
+      "population": 46000,
+      "market": 6360
+    },
+    {
+      "case": "experiment-normal",
+      "sha256": "bc512c99bd6e2552d8984cf2ee10c9b84e8a685dd757d2f9ba17c5e031cbbd3a",
+      "turn": 94,
+      "rng": {
+        "state": 2513138591,
+        "draws": 7001
+      },
+      "world": "a32b61deb9f2251dc2cbb2a7a866a1881a2ea17177c3aa4e225079cb0908b3c8",
+      "owner": "shi_xie",
+      "grain": 2892,
+      "gold": 269,
+      "population": 46000,
+      "market": 6405
+    },
+    {
+      "case": "experiment-normal",
+      "sha256": "5cb14bebfc35e932d03eb31407d7abe0962bcacca6f4d260fe2b797215aaecad",
+      "turn": 95,
+      "rng": {
+        "state": 3222173728,
+        "draws": 7076
+      },
+      "world": "305265021d9dc3de9205d8c7690d6a3770d840a8d83efae95791a846a9148a7c",
+      "owner": "shi_xie",
+      "grain": 1570,
+      "gold": 241,
+      "population": 46000,
+      "market": 6405
+    },
+    {
+      "case": "experiment-normal",
+      "sha256": "673ddd3491e20405253f55a29ed6a78d934a714a45cc3d17b8bd28d8fcc662e0",
+      "turn": 96,
+      "rng": {
+        "state": 3459214267,
+        "draws": 7205
+      },
+      "world": "d2a6085ee29d1447e367e9424144507dfc2c63b62b5373e16e439fa1c231fef2",
+      "owner": "shi_xie",
+      "grain": 1139,
+      "gold": 241,
+      "population": 46000,
+      "market": 6405
+    },
+    {
+      "case": "experiment-normal",
+      "sha256": "9e61bed6593f3bf98182ee56c0a91b0a97c1e3abb4a0b43f8c2829b91516c80e",
+      "turn": 97,
+      "rng": {
+        "state": 1962115921,
+        "draws": 7443
+      },
+      "world": "b17fe10f217309d9c93e8fd1d43a706b51949f3f754e3a8431409c6eaa53626f",
+      "owner": "shi_xie",
+      "grain": 4683,
+      "gold": 166,
+      "population": 46000,
+      "market": 6888
+    },
+    {
+      "case": "experiment-normal",
+      "sha256": "f480c9592bdec25e63f6ee3818aaa89043c87812c5532462553486f050558abd",
+      "turn": 98,
+      "rng": {
+        "state": 520576095,
+        "draws": 7499
+      },
+      "world": "b6dffdcd69975a42aff292c61dc4eb554fb8821817182a28694337fb4e828f66",
+      "owner": "shi_xie",
+      "grain": 2472,
+      "gold": 111,
+      "population": 46000,
+      "market": 6888
+    },
+    {
+      "case": "experiment-buy",
+      "sha256": "4978f16e6e9cb6b2ed6538b6c12008691aad3a13f75d3db79c935046f86f07e1",
+      "turn": 94,
+      "rng": {
+        "state": 3383036601,
+        "draws": 7060
+      },
+      "world": "89fefb7c7e9e81418be7ff683a0702aecb64256c5e0b124ed61c0d4265f59827",
+      "owner": "shi_xie",
+      "grain": 4345,
+      "gold": 171,
+      "population": 46000,
+      "market": 6873
+    },
+    {
+      "case": "experiment-buy",
+      "sha256": "fe40d4494037c6700f307e8f18db9d89e2c1f943c19dcead1a041af14a324e0a",
+      "turn": 95,
+      "rng": {
+        "state": 3719277725,
+        "draws": 7103
+      },
+      "world": "00b571c374a689f72700771572e3cfb9be32870f58cb96292c8e300740d129f8",
+      "owner": "shi_xie",
+      "grain": 2736,
+      "gold": 134,
+      "population": 46000,
+      "market": 6873
+    },
+    {
+      "case": "experiment-buy",
+      "sha256": "971dab69b322a5c02b21e44c9f799d47f3ed2ea206e29b8347b77101ccfbaca6",
+      "turn": 96,
+      "rng": {
+        "state": 1274053621,
+        "draws": 7207
+      },
+      "world": "38f63240f21ad04385038f9775f851426ea4600241bfc8cf2848e602d1ea1605",
+      "owner": "shi_xie",
+      "grain": 1549,
+      "gold": 111,
+      "population": 46000,
+      "market": 6873
+    },
+    {
+      "case": "experiment-buy",
+      "sha256": "c4be0d474905b7ff691e6d33a96cb497f532b9f4246cdfcb46236b895b6e7ead",
+      "turn": 97,
+      "rng": {
+        "state": 361499788,
+        "draws": 7476
+      },
+      "world": "f9b3089bc811ad891bf049125d51283af73997e31e3765c6e801ea4c4387a643",
+      "owner": "shi_xie",
+      "grain": 5056,
+      "gold": 166,
+      "population": 46000,
+      "market": 6873
+    },
+    {
+      "case": "experiment-buy",
+      "sha256": "ff08449535e66d7012c51ea3a6318afac7ddea5ee3a3a78c0dbc483a5a041791",
+      "turn": 98,
+      "rng": {
+        "state": 2657883318,
+        "draws": 7522
+      },
+      "world": "43a28570154ad97667295c442f5564b178e92b07a6e40fa79eb8eac7a3b0daf5",
+      "owner": "shi_xie",
+      "grain": 3389,
+      "gold": 128,
+      "population": 46000,
+      "market": 6873
+    },
+    {
+      "case": "experiment-defer",
+      "sha256": "0580454654057c1346db0d4eb57ce2b919f119a39ca8ccef91cc648ec0a4b162",
+      "turn": 98,
+      "rng": {
+        "state": 520576095,
+        "draws": 7499
+      },
+      "world": "1bdc0f5bd2a84f7c3421c7ad087d442df8ad96999905601fd5102db6f4ec34a3",
+      "owner": "shi_xie",
+      "grain": 2458,
+      "gold": 107,
+      "population": 46100,
+      "market": 6864
+    },
+    {
+      "case": "experiment-defer",
+      "sha256": "f87fddddd2cf3b0de3347edf70cebc0953024e4c95916895691397e96120c84a",
+      "turn": 99,
+      "rng": {
+        "state": 3122218973,
+        "draws": 7585
+      },
+      "world": "8522e698fd80d49c8d374cbeea840eea1f8f5b994c2a999b3d8e48ef28f54956",
+      "owner": "shi_xie",
+      "grain": 1749,
+      "gold": 100,
+      "population": 46100,
+      "market": 6864
+    },
+    {
+      "case": "experiment-defer",
+      "sha256": "29e1a13f0b6516cca37cc43e54b261743820a6ba8f198c2bf7504809284a1826",
+      "turn": 100,
+      "rng": {
+        "state": 1657657493,
+        "draws": 7858
+      },
+      "world": "72a0345f3031d025bc02fe93f90cbb0473793cd8bd8deb25c362ff238aa72d05",
+      "owner": "shi_xie",
+      "grain": 5375,
+      "gold": 155,
+      "population": 46100,
+      "market": 6864
+    },
+    {
+      "case": "experiment-defer",
+      "sha256": "1bfc08b647eaf513ef83e96b3d2cb2858a943b23caaf44eb7ba2ad500bd4a497",
+      "turn": 101,
+      "rng": {
+        "state": 2938936384,
+        "draws": 7925
+      },
+      "world": "6b9acbae803e383db09a2465d24b5af98183282d0c53597bb02049e8bcb97031",
+      "owner": "shi_xie",
+      "grain": 3124,
+      "gold": 100,
+      "population": 46100,
+      "market": 6864
+    }
+  ]
+}
