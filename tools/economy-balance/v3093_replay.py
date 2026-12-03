@@ -12,10 +12,10 @@ from v3093_inputs import SPEC
 from v3093_watch import Watch
 
 
-def run(out, game, end, mode, case=None, reference=()):
+def run(out, game, end, mode, case=None, reference=(), *, observer=None):
     out.mkdir(parents=True, exist_ok=True)
     old = {r["turn"]: r for r in reference}
-    monitor = Watch(game, mode, case)
+    monitor = observer if observer is not None else Watch(game, mode, case)
     worlds = []
     with ExitStack() as stack:
         if mode != "plain":

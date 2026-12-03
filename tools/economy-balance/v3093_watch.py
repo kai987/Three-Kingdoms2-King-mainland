@@ -16,7 +16,8 @@ from v3093_quote import placement, quote
 
 
 class Watch:
-    def __init__(self, game, mode, case=None):
+    def __init__(self, game, mode, case=None, *, price=quote):
+        self.price = price
         self.game, self.mode, self.case = game, mode, case
         self.actor = None
         self.row = None
@@ -106,7 +107,7 @@ class Watch:
         ):
             return
         before = digest(self.game.to_dict(state)) if self.case else None
-        offer = quote(self.game, state, u, here, role, pivot_index, ordinary_weight)
+        offer = self.price(self.game, state, u, here, role, pivot_index, ordinary_weight)
         if before is not None:
             assert digest(self.game.to_dict(state)) == before
         offer.update(
