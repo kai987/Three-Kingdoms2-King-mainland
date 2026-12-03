@@ -1,0 +1,13 @@
+{
+  "version": "3.0.9.3",
+  "economic": "no runtime candidate",
+  "fixed_windows": 12,
+  "normal_matched_daily_charges": 471,
+  "holdout_arms": 8,
+  "unobserved_controls": 2,
+  "turns_per_independent_run": 180,
+  "local_windows": 5,
+  "local_full_state_readbacks": 84,
+  "source_recalculation": "every generated CSV and JSON matched original export by sha256",
+  "reason": "Cangwu paid 416 of 421 on day 920 after the early reserve. Last-depot reserve also increased Red Cliffs city shortfalls, and violated an exercised staging claim in the Northern Expeditions holdout."
+}

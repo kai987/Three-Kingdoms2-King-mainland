@@ -1,0 +1,69 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  {
+    crew: [
+      [
+        331,
+        10000,
+...
+    rng: {
++     draws: 8301,
++     state: 2431383144
+-     draws: 8329,
+-     state: 769788079
+    },
+    stores: {
+      cangwu: [
+        'shi_xie',
+        5144
+
+    at file://<worktree>/tools/browser-tests/transfer-city-rations.mjs:87:16 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    turn: 103,
+    rng: { state: 2431383144, draws: 8301 },
+    stores: {
+      cangwu: [ 'shi_xie', 5144 ],
+      kuaiji: [ 'wu', 25673 ],
+      nanhai: [ 'shi_xie', 4454 ]
+    },
+    crew: [ [ 331, 10000, true ] ],
+    march: {
+      status: 'returning',
+      path: [ 'kuaiji', 'nanhai', 'cangwu' ],
+      eta: 114,
+      remaining: 4150,
+      lost: 0,
+      life: 1
+    }
+  },
+  expected: {
+    turn: 103,
+    rng: { state: 769788079, draws: 8329 },
+    stores: {
+      cangwu: [ 'shi_xie', 5144 ],
+      kuaiji: [ 'wu', 25673 ],
+      nanhai: [ 'shi_xie', 4454 ]
+    },
+    crew: [ [ 331, 10000, true ] ],
+    march: {
+      status: 'returning',
+      path: [ 'kuaiji', 'nanhai', 'cangwu' ],
+      eta: 114,
+      remaining: 4150,
+      lost: 0,
+      life: 1
+    }
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.18.0

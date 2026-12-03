@@ -1,0 +1,23 @@
+[
+  {
+    "case": "shu-221",
+    "source": "raw/holdouts/227-02-931102/events.json.gz",
+    "daily_meals": 123,
+    "receipt_turn": 72,
+    "troops": 20841
+  },
+  {
+    "case": "shu-221-advance",
+    "source": "raw/holdouts/227-02-931102/advance/events.json.gz",
+    "daily_meals": 123,
+    "receipt_turn": 72,
+    "troops": 20631
+  },
+  {
+    "case": "shi-346",
+    "source": "raw/holdouts/208-10-931101/advance/events.json.gz",
+    "daily_meals": 225,
+    "receipt_turn": 114,
+    "troops": 2045
+  }
+]

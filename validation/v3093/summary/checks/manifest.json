@@ -1,0 +1,131 @@
+{
+  "base": "dc30539f25ae46382f3c492937199ac68caee469",
+  "source": "4a29113955c85f698795e7f43500d8d0f62f51ed",
+  "preregistration": "a8161890708adba6356d8f215838c44323d535f5",
+  "previous": "90eafb2bd01e1dcbf9abe86a285f616b89f86554",
+  "original_archive": "e04c8ba38e1a6daa8523ded128839d63e74891d1",
+  "original_files": {
+    "raw/holdouts/227-02-931102/summary.json": "05431c29c0b8b369f18354c0ec8f05fcf79d1c2ecc208308c0cb547e099ec36c",
+    "raw/holdouts/227-02-931102/observed-turns.json.gz": "f7c1478b680d74ee3c667bfcc5f72f46f2d7d8180740247e793ef3f5297261dd",
+    "raw/holdouts/227-02-931102/opening.json.gz": "ec14356cb78f3678268afe5f8cb2598872a8e467143b293f89188ab30c7cd78c",
+    "raw/holdouts/227-02-931102/events.json.gz": "94b6b0906f40b1ae1624db33f97ecce7aba0c7c363caec64986544cfa612500a",
+    "raw/holdouts/227-02-931102/observed-terminal.json.gz": "30b330f8c0e8fafc6e5a726a7b40f396e0b38279e155b368bb2e5120ec3a43b5",
+    "raw/holdouts/227-02-931102/plain-turns.json.gz": "126ace00acd7cd9f74da6907f185a510cb29c93f8e42d1f85cbcb350286a53cd",
+    "raw/holdouts/227-02-931102/plain-terminal.json.gz": "30b330f8c0e8fafc6e5a726a7b40f396e0b38279e155b368bb2e5120ec3a43b5",
+    "raw/holdouts/227-02-931102/reinforcements.json.gz": "4b7fe5b2ba3ad4ed4c7b0764ac48f93f02cdd84fa3e63973145cf82fd4e6b926",
+    "raw/holdouts/208-10-931101/summary.json": "d4c10c56b056de9bb4ae1a5ecd0f9427b5fb19d80d83479bc8924bd7364a657b",
+    "raw/holdouts/208-10-931101/observed-turns.json.gz": "f58a30ad8e26b3bb1f3769cb599aaa567f986c165a22c65aa80d9142af0659a8",
+    "raw/holdouts/208-10-931101/opening.json.gz": "46b75b6c62d8e28dfee4f03bf9c84bde9dc457c5406fac3bf24d0c300e90efb4",
+    "raw/holdouts/208-10-931101/events.json.gz": "4704996d855807f16f5fad482874d84dad2bc28e9759c220b33e80c48b8dfc46",
+    "raw/holdouts/208-10-931101/observed-terminal.json.gz": "6447bd57bb186672cf0724b98e7b33136f7d7a3e21905e5e4cb3a8fca434c2c4",
+    "raw/holdouts/208-10-931101/plain-turns.json.gz": "dbed13355677ef72b51670740a5cf74758e5beae47133257763d7b953667cef4",
+    "raw/holdouts/208-10-931101/plain-terminal.json.gz": "6447bd57bb186672cf0724b98e7b33136f7d7a3e21905e5e4cb3a8fca434c2c4",
+    "raw/holdouts/208-10-931101/reinforcements.json.gz": "395c0d0e5802924de4b90c1c2367f5d3144f82b24302c21f32bf20c7939d3976",
+    "raw/holdouts/208-10-931101/advance/summary.json": "2c1b592387bcf36dbe58858c7321e013fdcd4f7020ca6c8fbe8d234d4ab32043",
+    "raw/holdouts/208-10-931101/advance/advance-turns.json.gz": "eb0882a66b6fe390eebfff19ce8d067701a856156ca379d5a6366f2108c7cdc3",
+    "raw/holdouts/208-10-931101/advance/events.json.gz": "d854903b3a9a75c888798d2c4f5ec612d971a250fb47fe58c9a90f161bbf9c5e",
+    "raw/holdouts/208-10-931101/advance/advance-terminal.json.gz": "bc3fab7d3a682f27698ae7fbd508ef5060b947c5f1655addc443b2aabcaad422",
+    "raw/holdouts/208-10-931101/advance/reinforcements.json.gz": "8d2db4fa7d6266223ff18cd371a59de96f7bec9cee613747449836b8a8b6ef09",
+    "raw/holdouts/227-02-931102/advance/summary.json": "d86f2063a8c3e6728602c00993c00662fc2cce9c57d2c2e41917b8ff1da7af43",
+    "raw/holdouts/227-02-931102/advance/advance-turns.json.gz": "f9b034b12225d2aa1fe0a7515ed07a0490bb756b50ef61609daf214bd0ea43ce",
+    "raw/holdouts/227-02-931102/advance/events.json.gz": "f37e96872af355fb946ff388ddbd51bd49e3ac033777405aeed4171c76e88408",
+    "raw/holdouts/227-02-931102/advance/advance-terminal.json.gz": "2f86b76aedb8c3074ae300f4acb1115169d2aeb5dada3603ab9291e6d8936275",
+    "raw/holdouts/227-02-931102/advance/reinforcements.json.gz": "64ced3d7b98edd79d7036b113c3eeb357376ff2d7b892f869d01837ca7f6b409"
+  },
+  "engine_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
+  "map_tree": "6f1c5c7bbc6c03b758c418efe1554e4e876dc9d2",
+  "scenarios": {
+    "208-10.json": "844a3a08bc6a1111c09c9ee1a2e6906d67011c17660e812dd29b70412e85ca9c",
+    "235-01.json": "8e150191a9957296c4bccf3d33bd8a3acf2f1ca2c37183e8d9743c7725c5dba8",
+    "215-08.json": "8b51331cebd069a756803d79408663ccdcc7008d58b69bfe54737dcc3f60686a",
+    "219-07.json": "6562a758571aad5d285758be5d732f77c896049eb6d02e02e711348a0a5b1be6",
+    "210-11.json": "7272fe2fcaa911d4cc444c7d19ffc450e789902bfa78a08c7474b43c5d330762",
+    "184-02.json": "030006538c86d5630cb8e2c95e35580184c4050d43da9e5bf983d638f20ec1f5",
+    "190-01.json": "5b79c8dcca15cb542b823eeae2a4b4c2699068b6d41a5c261477ee0389bb5610",
+    "211-07-tongguan.json": "195dac335055509ffb36ea8b78841f6cb9ace4f034a19761a455bfa834073b9c",
+    "209-06.json": "e92c1ea1c50e4036d01b4c138643df565023c195758cfa820322ce9ae5d3f3fb",
+    "202-06.json": "4455518219a681bfda2833da75ad90025eb9217ec2e96f8378a03a0c00a0a783",
+    "212-06.json": "20d6f7c5589432a3b3c7d9252e343f51c57ee38e48e48b32d46c59f429f6f148",
+    "200-01.json": "6c6ba7f2dafb4b6dec0922383456b33231baf8bdbeb8f9ffeded1beed428ea60",
+    "225-07.json": "09678281bce9c669fb0968aba165f659eb23a7a6273b2568eb2ffff3954d0d6e",
+    "207-09.json": "d1fbce9fa0a630bccf91f0a7808e19f1ec1f8e214195ad6af42d57bb5ce0605e",
+    "188-06.json": "47a2befe11315e84474a90ec3f7b4412b6c12efe2ad257bc7f46bf9c06e2ddbc",
+    "191-10.json": "160d8833a76c70883a6e719300fe3c80fc44aa3d3d130323b9278072da9b7026",
+    "217-07.json": "f09ec6459b1f11ee1d979ba0abf63b1807d604f2a17e6b9ccf8d6891bffd01eb",
+    "194-06.json": "fe3a6a48bbeaf4b8cc32045dadbd2e3e8b062a23f546afc79bc2d9b704d804b7",
+    "249-01.json": "24c2385c8f739fb463190dff95f9b3e98f76de8c83ca450ad7b95ecce2cdf6e9",
+    "212-12.json": "4cf23d78c069376236abdd71ad6555ad3145ea2ae53c628960dee6881c180f23",
+    "227-02.json": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "221-07.json": "b2c57117aed0744898419336bf02bf9e49884ea0ba7947a0635e5de51e044f62",
+    "234-02.json": "1e2fe4d33f641459b8911f0d1f77f7f8e80031cd4ca289d8dfdb41fb6cd3f598",
+    "198-03.json": "04b91b99b34b9a2bd131425a56f2be87cc202adc4b4010968713496987bb4541",
+    "238-01.json": "35a2b26d69eb44dc7afff7f62ec69ebfac42167e84884dfc9b101f11c39010e6",
+    "index.json": "ffccb51d4bda7742230f9928a2e3c28f8c337dcd55ad1fa6ef985cb6503f516d",
+    "201-05.json": "d3e3b0deae1bf3f5cc382abd1339ad4ee62b62481a8f70b29a027bc3ecde4dd0",
+    "196-06.json": "35966476dfce77d0b2cd6f06de126f0acdf57c6c0da45fd6519b06be306c2882",
+    "263-05.json": "eb74cb3561cf21bb9434301445d78f5eb6ade1d5f8df34177f790dc0b40f0a3f",
+    "197-07.json": "a236a3bde6107980bf24a5fdf6d5df28fe6d0a183bfd95ec8b76c74f74a407bf"
+  },
+  "rules": {
+    "faction": "observer",
+    "difficulty": "normal",
+    "lifespan": "historical",
+    "ai_logistics_strategy_version": 212,
+    "weather_rules_version": 23,
+    "weather_options": {
+      "exceptional_cold_wave": true
+    },
+    "weather_forecast_version": 231,
+    "transport_emergency_rules_version": 222,
+    "regional_market_rules_version": 301,
+    "regional_trade_automation": true,
+    "strategic_granary_rules_version": 3021,
+    "strategic_granary_options": {
+      "proactive": true,
+      "winter": true,
+      "relay": true,
+      "coordination": true,
+      "return_safety": true
+    },
+    "transport_capacity_rules_version": 303,
+    "transport_capacity_options": {
+      "double_dispatch": true
+    },
+    "transport_coordination_rules_version": 30412,
+    "transshipment_rules_version": 304,
+    "transport_infrastructure_rules_version": 3043,
+    "route_safety_rules_version": 3053,
+    "route_safety_mode": "full",
+    "army_ration_budget_rules_version": 306,
+    "node_refill_rules_version": 3062,
+    "node_wait_rules_version": 307
+  },
+  "checkpoints": {
+    "shu-221": "c556038cbca456bd285aadb88c32bbe89683a88bc34bf437efa93bdde0887b90",
+    "shi-346": "22e4bcff0943d218b8fca31a8bee915303dc5529560905bf05a1d37ea2380a19",
+    "shu-221-advance": "6a02f34657214d86bd89d2e90958d2b4a6206f512d3773af3c9502469d1d1b15"
+  },
+  "original_ui": {
+    "13-city-command-menu.png": "a8ca50e5e6e1a55b4604ef99b55ba16d9f9a7e4264ab9ea220eda4ef0a6597bf",
+    "26-army-menu.png": "7d54151b29af3f4b434b397b6077f315aa45448d02b4085307b48f3e8e650a91",
+    "27-sortie-illustration.png": "6639427e83b22d2b1708f0481bb14f6390303a80db5738cdb0d610a754430afa",
+    "28-occupation-result.png": "baa3937af07617bbfe40a38b9638cb72a65809f92a8413138acd542900ab91a6"
+  },
+  "opening_files": {
+    "208-10-933101": "026d9ffe270b3bb7c44367652570dca51b54937f10ce4046213ce6fe40abcc75",
+    "227-02-933102": "30479f6b0885849a028477ddbcf4a3453ea5a0f1bbd2f474ea2abe0c0dcdac76"
+  },
+  "seeds": [
+    {
+      "scenario": "208-10",
+      "seed": 933101,
+      "turns": 180
+    },
+    {
+      "scenario": "227-02",
+      "seed": 933102,
+      "turns": 180
+    }
+  ],
+  "runtime_modified": false
+}
