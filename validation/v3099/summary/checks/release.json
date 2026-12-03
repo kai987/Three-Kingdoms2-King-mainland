@@ -1,0 +1,1052 @@
+{
+  "pr": {
+    "headRefOid": "8aefbb16b08f0e33c46bf8d1f6b1ba474358e9e5",
+    "mergeCommit": {
+      "oid": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af"
+    },
+    "mergedAt": "2026-12-03T11:58:08Z",
+    "number": 129,
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/129"
+  },
+  "source": "8aefbb16b08f0e33c46bf8d1f6b1ba474358e9e5",
+  "base": "519129e6f42b983303306184f4e5a4c619a23173",
+  "production": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+  "pr_ci": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "headSha": "8aefbb16b08f0e33c46bf8d1f6b1ba474358e9e5",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47097848561"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "event": "push",
+    "headSha": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / resupply-ui",
+        "skipped"
+      ],
+      [
+        "verify / source-and-browser",
+        "skipped"
+      ],
+      [
+        "verify / native-rules",
+        "skipped"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-rules",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "skipped"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ],
+      [
+        "verify / wasm-parity",
+        "skipped"
+      ],
+      [
+        "verify / browser-ui",
+        "skipped"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47100999336"
+  },
+  "pages": {
+    "conclusion": "success",
+    "event": "workflow_run",
+    "headSha": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47101745508"
+  },
+  "package": {
+    "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "build": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "engine": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+    "bundle": "37dea295de1bb30616ff6aa4130221eb8a861b2b912cd71a99b21ce33fef8f2d",
+    "files": {
+      "source/remake/grain_relief.py": "c9172dce2d11c47977857a3fded50c57a79ffc53c96043a89c65989b788adef5",
+      "source/remake/campaign.py": "408e8374cfc7386a4c49c22188fbb9acb6a95d09e1a260ee12064cea61d7a46d",
+      "source/remake/campaign_expansion.py": "1e8d4d5a72af0c27c52a1f4613491366bb0b3a0f8f2c0614e57dfbf89b316a60",
+      "source/remake/battle_reinforcements.py": "ad040a27d0b123ee0129de1d4b14546fed1eb5a208357756141514767eb07792",
+      "source/remake/faction_economy.py": "f03d58668df9e52203389858cf3b344fcaf558a2ced446f0232a2718fd475153",
+      "source/remake/city_economy.py": "0b367d8ce366959b307703cdcdac7909ca31a24d46c9b642294cfc266a61a538",
+      "source/remake/diplomacy.py": "627e82c83bed27f10c6cd89f8597dd44dcdf06a5b8c8be281f5e7f458dbbfdf2",
+      "source/remake/transport_allocation.py": "470e3389033be144fd683ad8303698d2e2af33a3c2e927ee17045e9222a46d64",
+      "source/remake/civil_staff.py": "b43660268e26ffa9ab0e58135650aaf5c053c975b023604cdf7b1752c2c9319a",
+      "source/remake/transport_capacity.py": "4bfae693cc6695b548d50fc074b1f8e0ede2f1b6566d3f71f1e6d0db8cefcf3d",
+      "source/remake/city_development.py": "c0770d242050f358d65dc8c9d8da7a921c871b2defc3b3aede045e888cf2ac7b",
+      "source/remake/payroll.py": "b76b5aa04fdc535eb92f24b4a45cadcc3ac4dbd5de411aa022a6e62f67be2dfa",
+      "source/remake/command_books.py": "4caf8f532609c0d0eebfc341dadf562ef43b84e6c5d520eab2cee261c0c7c06a",
+      "source/remake/market_pricing.py": "11252fea2feadbf5bd9e8f67f03fc894f9bd604cfc937afe1973b505840e327e",
+      "source/remake/travel.py": "abc55922981b0742b77e996ac3f34b73cde3e5857c1d6a36c84bcfcd90843e40",
+      "source/remake/leading_offensives.py": "886db507d0234d018d925f1b21bef165080c5deb7a68613d404d478179d97694",
+      "source/remake/ai_rally.py": "5ef1dc7adf9c41d5c57fe43eb83cda33cd1e5f03372df6ad27071bf4460de0d5",
+      "source/remake/strategic_ai.py": "93f109ae0443e8812d290d11208ea22803d5d0e032f90deff2790f55eef76324",
+      "source/remake/army_relief.py": "6bdceaeaa064b6d0cdca957c774de73fa71bf7815f54dcd593c09aefdd092a35",
+      "source/remake/node_refill.py": "4411519598574aa3e85009846f1f692bb706d775e4b6c73860faa1beca6dc059",
+      "source/remake/route_observation.py": "6e184893bdae55721f9fde6ef28432dfae1eb38b3fbf9bae6d22085c9dd5babe",
+      "source/remake/winter_travel.py": "506dc5a5c91afa1a9c57660d23e74ec88a26f7b454b1cd4fc33447ffd1c236e3",
+      "source/remake/transfer_supply.py": "ab5b98fcb85494987cda92a64fe41eeadaf9b7caeb2f12cb92ec6411b3761161",
+      "source/remake/army_ration_budget.py": "661e63a5be7e207881ab6f9c7ff954d0ad0cdcf365546810731be7b101007917",
+      "source/remake/transport_coordination.py": "0702cf340b25fe8b50929316b2f7e9cd796b5f90bae4c908fe075dd53e6569b2",
+      "source/remake/transport_candidates.py": "aa101fe1e4867927b83efa6ade7e9070a37771ada78e7b4f9aff25e08e18af2a",
+      "source/remake/grain_dispatch.py": "0f08474ced1d13c79ccd2093e98b2baea4962b9d4120353e9dd3d5bae08844e6",
+      "source/remake/granary_planning.py": "26e0717993bacb9f6cd8c052d5fcd831f03a6880882d3dff88284ae540366931",
+      "source/remake/facilities.py": "eeab597b54804309f956852f86aa7759b92e970b28c671f0bd3d6315bc4b3ab7",
+      "source/remake/grain_market.py": "dcf3d85cfd82cc2831d6c1da82664eb49a15e58c0d7563dddd22d32dcab9a874",
+      "source/remake/logistics.py": "7a6bc3aa84f7859682f2291019b6b8df079954d04bb413d104c23c4ae8b13e68",
+      "source/remake/military_budget.py": "bbf7843eb6fd6280d1dc6cbbd8e78cb76500e0ebdc201dd684728a0802c23a82",
+      "source/remake/staging_supply.py": "f651479556ca41ecf5b57685d1011ba2b5db1d21553dfc350caf154c4434219b",
+      "source/remake/march_supply.py": "fc1345c251ef4fc1a78e8953f6f583d3697c77085528dd1834d7290e71e69a03",
+      "source/remake/domestic.py": "1d4a6baac7c0a95a3aff506f5565cdbb60af5ca1079965813d9e82caa42cc7ce",
+      "game/app.js": "75ce0c1ebe6dc305400bc256750ec1ae35abac60af3f3a1ac1f9dd530850d5c2",
+      "game/domestic.js": "fc0d76928e8fff6cdf5aa4ec86a673cdffe338e6e7c1ddc2e90aaabaaee64b3b"
+    }
+  },
+  "public_saves": [
+    {
+      "name": "original-development",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 27,
+          "rng": {
+            "state": 3470526703,
+            "draws": 1681
+          },
+          "owner": "wei",
+          "grain": 6959,
+          "gold": 691,
+          "population": 10700,
+          "market": 3744
+        },
+        {
+          "turn": 28,
+          "rng": {
+            "state": 2209941164,
+            "draws": 1694
+          },
+          "owner": "wei",
+          "grain": 6950,
+          "gold": 641,
+          "population": 10700,
+          "market": 3882
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "original-purchase",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": {
+        "ai": 212,
+        "scheduler": 30412,
+        "monsoon": 0,
+        "followup": 0
+      },
+      "steps": [
+        {
+          "turn": 28,
+          "rng": {
+            "state": 1803322103,
+            "draws": 1692
+          },
+          "owner": "wei",
+          "grain": 7174,
+          "gold": 652,
+          "population": 10700,
+          "market": 3744
+        },
+        {
+          "turn": 29,
+          "rng": {
+            "state": 1407785043,
+            "draws": 1707
+          },
+          "owner": "wei",
+          "grain": 6328,
+          "gold": 632,
+          "population": 10700,
+          "market": 3583
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "li-yan-joins",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 39,
+          "rng": {
+            "state": 1274916935,
+            "draws": 2052
+          },
+          "owner": "wei",
+          "grain": 5616,
+          "gold": 245,
+          "population": 10700,
+          "market": 520
+        },
+        {
+          "turn": 40,
+          "rng": {
+            "state": 1086438449,
+            "draws": 2161
+          },
+          "owner": "wei",
+          "grain": 5382,
+          "gold": 95,
+          "population": 10700,
+          "market": 1907
+        },
+        {
+          "turn": 41,
+          "rng": {
+            "state": 3668419931,
+            "draws": 2175
+          },
+          "owner": "wei",
+          "grain": 5387,
+          "gold": 80,
+          "population": 10700,
+          "market": 657
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "two-departures",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 44,
+          "rng": {
+            "state": 2010327915,
+            "draws": 2256
+          },
+          "owner": "wei",
+          "grain": 4296,
+          "gold": 60,
+          "population": 10700,
+          "market": 2537
+        },
+        {
+          "turn": 45,
+          "rng": {
+            "state": 1827204418,
+            "draws": 2294
+          },
+          "owner": "wei",
+          "grain": 3883,
+          "gold": 60,
+          "population": 10700,
+          "market": 2537
+        },
+        {
+          "turn": 46,
+          "rng": {
+            "state": 1495930680,
+            "draws": 2532
+          },
+          "owner": "wei",
+          "grain": 4930,
+          "gold": 54,
+          "population": 10700,
+          "market": 3986
+        },
+        {
+          "turn": 47,
+          "rng": {
+            "state": 3867576916,
+            "draws": 2557
+          },
+          "owner": "wei",
+          "grain": 4796,
+          "gold": 54,
+          "population": 10700,
+          "market": 3986
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "first-unpaid-meals",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 47,
+          "rng": {
+            "state": 2937891740,
+            "draws": 2638
+          },
+          "owner": "wei",
+          "grain": 990,
+          "gold": 19,
+          "population": 10700,
+          "market": 3431
+        },
+        {
+          "turn": 48,
+          "rng": {
+            "state": 2587762386,
+            "draws": 2677
+          },
+          "owner": "wei",
+          "grain": 0,
+          "gold": 19,
+          "population": 10500,
+          "market": 3431
+        },
+        {
+          "turn": 49,
+          "rng": {
+            "state": 3436482800,
+            "draws": 2876
+          },
+          "owner": "wei",
+          "grain": 0,
+          "gold": 0,
+          "population": 10500,
+          "market": 4131
+        },
+        {
+          "turn": 50,
+          "rng": {
+            "state": 2353442294,
+            "draws": 2944
+          },
+          "owner": "wei",
+          "grain": 0,
+          "gold": 0,
+          "population": 9500,
+          "market": 4131
+        },
+        {
+          "turn": 51,
+          "rng": {
+            "state": 3172971347,
+            "draws": 2984
+          },
+          "owner": "wei",
+          "grain": 1344,
+          "gold": 0,
+          "population": 8600,
+          "market": 4131
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "later-unpaid-meals",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 52,
+          "rng": {
+            "state": 64152099,
+            "draws": 3170
+          },
+          "owner": "wei",
+          "grain": 938,
+          "gold": 0,
+          "population": 8600,
+          "market": 3660
+        },
+        {
+          "turn": 53,
+          "rng": {
+            "state": 889463497,
+            "draws": 3183
+          },
+          "owner": "wei",
+          "grain": 0,
+          "gold": 0,
+          "population": 8600,
+          "market": 3660
+        },
+        {
+          "turn": 54,
+          "rng": {
+            "state": 2372917911,
+            "draws": 3229
+          },
+          "owner": "wei",
+          "grain": 0,
+          "gold": 0,
+          "population": 7800,
+          "market": 3660
+        },
+        {
+          "turn": 55,
+          "rng": {
+            "state": 2386772326,
+            "draws": 3460
+          },
+          "owner": "wei",
+          "grain": 116,
+          "gold": 0,
+          "population": 7800,
+          "market": 3588
+        },
+        {
+          "turn": 56,
+          "rng": {
+            "state": 3643447329,
+            "draws": 3465
+          },
+          "owner": "wei",
+          "grain": 0,
+          "gold": 0,
+          "population": 7300,
+          "market": 3588
+        },
+        {
+          "turn": 57,
+          "rng": {
+            "state": 997100475,
+            "draws": 3491
+          },
+          "owner": "wei",
+          "grain": 2589,
+          "gold": 0,
+          "population": 6600,
+          "market": 3588
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "post-purchase-meal",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "zh-Hant",
+      "mobile": false,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 47,
+          "rng": {
+            "state": 163664765,
+            "draws": 2463
+          },
+          "owner": "wei",
+          "grain": 1071,
+          "gold": 25,
+          "population": 10700,
+          "market": 3487
+        },
+        {
+          "turn": 48,
+          "rng": {
+            "state": 3603600174,
+            "draws": 2518
+          },
+          "owner": "wei",
+          "grain": 2953,
+          "gold": 25,
+          "population": 10600,
+          "market": 3487
+        },
+        {
+          "turn": 49,
+          "rng": {
+            "state": 165395508,
+            "draws": 2750
+          },
+          "owner": "wei",
+          "grain": 3059,
+          "gold": 0,
+          "population": 10600,
+          "market": 4143
+        },
+        {
+          "turn": 50,
+          "rng": {
+            "state": 3896396981,
+            "draws": 2863
+          },
+          "owner": "wei",
+          "grain": 1828,
+          "gold": 0,
+          "population": 10600,
+          "market": 4143
+        }
+      ],
+      "errors": []
+    },
+    {
+      "name": "post-accession-reload",
+      "commit": "dabcb931877e8f9c71ad3126b7ef64f67d4f80af",
+      "locale": "ja",
+      "mobile": true,
+      "defaults": null,
+      "steps": [
+        {
+          "turn": 41,
+          "rng": {
+            "state": 4052171619,
+            "draws": 2173
+          },
+          "owner": "wei",
+          "grain": 5346,
+          "gold": 80,
+          "population": 10700,
+          "market": 698
+        },
+        {
+          "turn": 42,
+          "rng": {
+            "state": 3897115713,
+            "draws": 2205
+          },
+          "owner": "wei",
+          "grain": 4100,
+          "gold": 80,
+          "population": 10700,
+          "market": 698
+        },
+        {
+          "turn": 43,
+          "rng": {
+            "state": 2763895964,
+            "draws": 2231
+          },
+          "owner": "wei",
+          "grain": 3865,
+          "gold": 48,
+          "population": 10700,
+          "market": 2085
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "full_states": [
+    {
+      "case": "original-development",
+      "sha256": "3d8279c28d9af17f4ef5e16b90766b9ea7e990cc4e17e9ea4673f3d426c42d09",
+      "turn": 28,
+      "rng": {
+        "state": 2209941164,
+        "draws": 1694
+      },
+      "world": "45a432263da1b000c2b4ae1d806870ba4dfbde1b826727e045d93e5029bb9d0e",
+      "owner": "wei",
+      "grain": 6950,
+      "gold": 641,
+      "population": 10700,
+      "market": 3882
+    },
+    {
+      "case": "original-purchase",
+      "sha256": "625e115760c9019cb2593fcf619917756159f0e5265567507230c7f8629febc8",
+      "turn": 29,
+      "rng": {
+        "state": 1407785043,
+        "draws": 1707
+      },
+      "world": "be1bcc133336837b59aeb8174d81325258f847756f5cf3846c0f126b598bf23a",
+      "owner": "wei",
+      "grain": 6328,
+      "gold": 632,
+      "population": 10700,
+      "market": 3583
+    },
+    {
+      "case": "li-yan-joins",
+      "sha256": "aa1fe9c8b4013e67d3ad2fc1987165d16bbfde6094865a3e15f587b01baf1234",
+      "turn": 40,
+      "rng": {
+        "state": 1086438449,
+        "draws": 2161
+      },
+      "world": "ab6e753dfc0220455f952e38bee6bed8f545fecf6c17cd44642597a1abf1f5fa",
+      "owner": "wei",
+      "grain": 5382,
+      "gold": 95,
+      "population": 10700,
+      "market": 1907
+    },
+    {
+      "case": "li-yan-joins",
+      "sha256": "7fc2ee57c08e0b9a2d4573c1f7bb3400f3cf43058704c26586eb1586b9a62b62",
+      "turn": 41,
+      "rng": {
+        "state": 3668419931,
+        "draws": 2175
+      },
+      "world": "8c00d646f365bccd76477923a214dc9402ed16a6de923d5a29dbe47fabb4e58e",
+      "owner": "wei",
+      "grain": 5387,
+      "gold": 80,
+      "population": 10700,
+      "market": 657
+    },
+    {
+      "case": "two-departures",
+      "sha256": "0c0df18e82e48ff888af979d4ac1d745cf128718c93c65a842cd86004109d632",
+      "turn": 45,
+      "rng": {
+        "state": 1827204418,
+        "draws": 2294
+      },
+      "world": "460815239d4a8399c5df1aa9f21e3a44932305abe8524a8abd94f3e09e708931",
+      "owner": "wei",
+      "grain": 3883,
+      "gold": 60,
+      "population": 10700,
+      "market": 2537
+    },
+    {
+      "case": "two-departures",
+      "sha256": "3dc2588f286775a645496ece06215e77c6124d52f6e3605b445d471331f2da9b",
+      "turn": 46,
+      "rng": {
+        "state": 1495930680,
+        "draws": 2532
+      },
+      "world": "9de695b82ca1e5fcd306196bfeea44f8750135046fb5afabfb28ab9431aba9a3",
+      "owner": "wei",
+      "grain": 4930,
+      "gold": 54,
+      "population": 10700,
+      "market": 3986
+    },
+    {
+      "case": "two-departures",
+      "sha256": "3191929f9a9b425966888dac490eb3568a31837140844d7c33e26600bd75650d",
+      "turn": 47,
+      "rng": {
+        "state": 3867576916,
+        "draws": 2557
+      },
+      "world": "e94ccb01d99c0eb186e56e602b0488a523981a246dfd3125df20a16bad3cb52c",
+      "owner": "wei",
+      "grain": 4796,
+      "gold": 54,
+      "population": 10700,
+      "market": 3986
+    },
+    {
+      "case": "first-unpaid-meals",
+      "sha256": "b63a82ea1d03baf9d208656a1df99679eb8007033d02723d1aacae0cb007335e",
+      "turn": 48,
+      "rng": {
+        "state": 2587762386,
+        "draws": 2677
+      },
+      "world": "847c0da3caed7f3183b8dc6bec36510c004ef3d518b6d98e6eed3dcb6919f6a3",
+      "owner": "wei",
+      "grain": 0,
+      "gold": 19,
+      "population": 10500,
+      "market": 3431
+    },
+    {
+      "case": "first-unpaid-meals",
+      "sha256": "0d4bbe5ef428efaac899f3e5dc4e8fe36347c1662661402d6591bf8ed642fb8c",
+      "turn": 49,
+      "rng": {
+        "state": 3436482800,
+        "draws": 2876
+      },
+      "world": "84f66ba7de4646669af3b3f225204bbe4c1d8333c561bf3966ef19f85234a78c",
+      "owner": "wei",
+      "grain": 0,
+      "gold": 0,
+      "population": 10500,
+      "market": 4131
+    },
+    {
+      "case": "first-unpaid-meals",
+      "sha256": "7f9f5895979a067cac5d4a9b08afa95b6e22783136b556663ec7c26b4ed69d19",
+      "turn": 50,
+      "rng": {
+        "state": 2353442294,
+        "draws": 2944
+      },
+      "world": "69aa5f9ea75c705674d25cd9999b11668e7a1672672e7d0ff72208187b4fc624",
+      "owner": "wei",
+      "grain": 0,
+      "gold": 0,
+      "population": 9500,
+      "market": 4131
+    },
+    {
+      "case": "first-unpaid-meals",
+      "sha256": "b1854d97aff9e50038c1a3e05e23880b79bba9cb2802238b83b39fbdcbdfa45a",
+      "turn": 51,
+      "rng": {
+        "state": 3172971347,
+        "draws": 2984
+      },
+      "world": "0e035f12a420eac14f6c38825dc7ebcdce08dc8792c51e5afc402687161642a3",
+      "owner": "wei",
+      "grain": 1344,
+      "gold": 0,
+      "population": 8600,
+      "market": 4131
+    },
+    {
+      "case": "later-unpaid-meals",
+      "sha256": "19c10ea62ced49fff61a0f7a0a15536ab8653ebc4c8335da3633df70bc9617ff",
+      "turn": 53,
+      "rng": {
+        "state": 889463497,
+        "draws": 3183
+      },
+      "world": "0ab38fca4cdbf9c4296f8c4d97d20dc1234fcf3b2be15fb71e812b2e80883e0a",
+      "owner": "wei",
+      "grain": 0,
+      "gold": 0,
+      "population": 8600,
+      "market": 3660
+    },
+    {
+      "case": "later-unpaid-meals",
+      "sha256": "949e719615de2a296648e2da73d5cb95ae5f708c3d680223a570a5a191cd7ec8",
+      "turn": 54,
+      "rng": {
+        "state": 2372917911,
+        "draws": 3229
+      },
+      "world": "a7f839d46542d07ca265ae631dd16cc4be347b0a1b485e1c14e9e6853c063800",
+      "owner": "wei",
+      "grain": 0,
+      "gold": 0,
+      "population": 7800,
+      "market": 3660
+    },
+    {
+      "case": "later-unpaid-meals",
+      "sha256": "2567200204add7f15bd85e03da3dba92d1b208bf7e3ba80a2a7bd2385c2a66aa",
+      "turn": 55,
+      "rng": {
+        "state": 2386772326,
+        "draws": 3460
+      },
+      "world": "7f2bcdcb8e55c5535492965b484f5292f25c7d38d89543fac2fba288e1d38e4f",
+      "owner": "wei",
+      "grain": 116,
+      "gold": 0,
+      "population": 7800,
+      "market": 3588
+    },
+    {
+      "case": "later-unpaid-meals",
+      "sha256": "e8492f4074c38183e3fcd59ab46de100672178f4f91b59fd4ae614300ef02559",
+      "turn": 56,
+      "rng": {
+        "state": 3643447329,
+        "draws": 3465
+      },
+      "world": "4124cbfb56dad96080cae29002eb57ee5ef883bfdbdf995d2a33ed6cbce8caa6",
+      "owner": "wei",
+      "grain": 0,
+      "gold": 0,
+      "population": 7300,
+      "market": 3588
+    },
+    {
+      "case": "later-unpaid-meals",
+      "sha256": "de384e7c638c0d4234fe78fefe6bdeccac1ad768bb35712a0e96172a60b78213",
+      "turn": 57,
+      "rng": {
+        "state": 997100475,
+        "draws": 3491
+      },
+      "world": "6886e20d3f978c18a1b943f66fb14279819bd711a17bdc1354e2c4410f251ddd",
+      "owner": "wei",
+      "grain": 2589,
+      "gold": 0,
+      "population": 6600,
+      "market": 3588
+    },
+    {
+      "case": "post-purchase-meal",
+      "sha256": "4da1b8e11837a3e4734f9c5fa5378359ee4dadbbc9a6613397e83d94f48dc5d3",
+      "turn": 48,
+      "rng": {
+        "state": 3603600174,
+        "draws": 2518
+      },
+      "world": "f80cbe4bddc827a4d0cfe0dbb3bf81e6277181635f91d0939a46e46fa765fdcb",
+      "owner": "wei",
+      "grain": 2953,
+      "gold": 25,
+      "population": 10600,
+      "market": 3487
+    },
+    {
+      "case": "post-purchase-meal",
+      "sha256": "166aa0350fa116a26c0456a2bb960e99159660c82fafe081479b5ae67a108da1",
+      "turn": 49,
+      "rng": {
+        "state": 165395508,
+        "draws": 2750
+      },
+      "world": "be8e4607922bb29fdfbf3c4c0d8d96c1573fef3ae7b6fbade1df82ec48de0167",
+      "owner": "wei",
+      "grain": 3059,
+      "gold": 0,
+      "population": 10600,
+      "market": 4143
+    },
+    {
+      "case": "post-purchase-meal",
+      "sha256": "824a2be38754fd42ac92a097f0933428d4efa4fcb971705315a9a66e28e18d2f",
+      "turn": 50,
+      "rng": {
+        "state": 3896396981,
+        "draws": 2863
+      },
+      "world": "6689a7882e23cc4bab7ecf723c277d961aeef4b166941f38445d781e6a2da737",
+      "owner": "wei",
+      "grain": 1828,
+      "gold": 0,
+      "population": 10600,
+      "market": 4143
+    },
+    {
+      "case": "post-accession-reload",
+      "sha256": "d142ad8ae2797cbdb3967d562285747764c87c3fcf1884e2c952b93b126b131c",
+      "turn": 42,
+      "rng": {
+        "state": 3897115713,
+        "draws": 2205
+      },
+      "world": "d5b621b7a935a3b3799edb3af6cce26d58cde027a588c47bfc0b3632c234a82f",
+      "owner": "wei",
+      "grain": 4100,
+      "gold": 80,
+      "population": 10700,
+      "market": 698
+    },
+    {
+      "case": "post-accession-reload",
+      "sha256": "197794983c535f35afd09dadeabf573d8ff5a3a9f872d786163e2d3b09f1d569",
+      "turn": 43,
+      "rng": {
+        "state": 2763895964,
+        "draws": 2231
+      },
+      "world": "3a5d33381f2faf9700c2aaacf77145711e6db896648bfd526ca231a7f0d089e1",
+      "owner": "wei",
+      "grain": 3865,
+      "gold": 48,
+      "population": 10700,
+      "market": 2085
+    }
+  ]
+}

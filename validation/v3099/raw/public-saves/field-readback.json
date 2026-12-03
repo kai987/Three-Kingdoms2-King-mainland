@@ -1,0 +1,674 @@
+[
+  {
+    "case": "original-development",
+    "turn": 28,
+    "grain": 6950,
+    "gold": 641,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 3901
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 10000
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 5243
+      }
+    },
+    "rng": {
+      "state": 2209941164,
+      "draws": 1694
+    }
+  },
+  {
+    "case": "original-purchase",
+    "turn": 29,
+    "grain": 6328,
+    "gold": 632,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 3901
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 10000
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 5243
+      }
+    },
+    "rng": {
+      "state": 1407785043,
+      "draws": 1707
+    }
+  },
+  {
+    "case": "li-yan-joins",
+    "turn": 40,
+    "grain": 5382,
+    "gold": 95,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 10000
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9144
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 1086438449,
+      "draws": 2161
+    }
+  },
+  {
+    "case": "li-yan-joins",
+    "turn": 41,
+    "grain": 5387,
+    "gold": 80,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 10000
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9144
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3668419931,
+      "draws": 2175
+    }
+  },
+  {
+    "case": "two-departures",
+    "turn": 45,
+    "grain": 3883,
+    "gold": 60,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 10000
+      },
+      "44": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 3901
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 5243
+      }
+    },
+    "rng": {
+      "state": 1827204418,
+      "draws": 2294
+    }
+  },
+  {
+    "case": "two-departures",
+    "turn": 46,
+    "grain": 4930,
+    "gold": 54,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 10000
+      },
+      "44": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 3901
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 5243
+      }
+    },
+    "rng": {
+      "state": 1495930680,
+      "draws": 2532
+    }
+  },
+  {
+    "case": "two-departures",
+    "turn": 47,
+    "grain": 4796,
+    "gold": 54,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 1159
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 10000
+      },
+      "44": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 9144
+      },
+      "437": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3867576916,
+      "draws": 2557
+    }
+  },
+  {
+    "case": "first-unpaid-meals",
+    "turn": 48,
+    "grain": 0,
+    "gold": 19,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9794
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 8955
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 2587762386,
+      "draws": 2677
+    }
+  },
+  {
+    "case": "first-unpaid-meals",
+    "turn": 49,
+    "grain": 0,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9784
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 8946
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3436482800,
+      "draws": 2876
+    }
+  },
+  {
+    "case": "first-unpaid-meals",
+    "turn": 50,
+    "grain": 0,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 8806
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 8052
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 2353442294,
+      "draws": 2944
+    }
+  },
+  {
+    "case": "first-unpaid-meals",
+    "turn": 51,
+    "grain": 1344,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 7926
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 7247
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3172971347,
+      "draws": 2984
+    }
+  },
+  {
+    "case": "later-unpaid-meals",
+    "turn": 53,
+    "grain": 0,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 7884
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 7209
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 889463497,
+      "draws": 3183
+    }
+  },
+  {
+    "case": "later-unpaid-meals",
+    "turn": 54,
+    "grain": 0,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 9545
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 6489
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 2372917911,
+      "draws": 3229
+    }
+  },
+  {
+    "case": "later-unpaid-meals",
+    "turn": 55,
+    "grain": 116,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 9545
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 6489
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 2386772326,
+      "draws": 3460
+    }
+  },
+  {
+    "case": "later-unpaid-meals",
+    "turn": 56,
+    "grain": 0,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 9545
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 6003
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3643447329,
+      "draws": 3465
+    }
+  },
+  {
+    "case": "later-unpaid-meals",
+    "turn": 57,
+    "grain": 2589,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": false,
+        "owner": "shu",
+        "troops": 9545
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 5403
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 997100475,
+      "draws": 3491
+    }
+  },
+  {
+    "case": "post-purchase-meal",
+    "turn": 48,
+    "grain": 2953,
+    "gold": 25,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9859
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9015
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3603600174,
+      "draws": 2518
+    }
+  },
+  {
+    "case": "post-purchase-meal",
+    "turn": 49,
+    "grain": 3059,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9859
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9015
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 165395508,
+      "draws": 2750
+    }
+  },
+  {
+    "case": "post-purchase-meal",
+    "turn": 50,
+    "grain": 1828,
+    "gold": 0,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9859
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9015
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3896396981,
+      "draws": 2863
+    }
+  },
+  {
+    "case": "post-accession-reload",
+    "turn": 42,
+    "grain": 4100,
+    "gold": 80,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 10000
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9144
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 3897115713,
+      "draws": 2205
+    }
+  },
+  {
+    "case": "post-accession-reload",
+    "turn": 43,
+    "grain": 3865,
+    "gold": 48,
+    "people": {
+      "343": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      },
+      "903": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 10000
+      },
+      "44": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 9144
+      },
+      "437": {
+        "in_wudu": true,
+        "owner": "wei",
+        "troops": 0
+      }
+    },
+    "rng": {
+      "state": 2763895964,
+      "draws": 2231
+    }
+  }
+]
