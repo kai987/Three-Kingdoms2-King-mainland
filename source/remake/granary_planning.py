@@ -191,7 +191,7 @@ class Network:
             self.physical[key]=transport_capacity.physical(self.game,self.state,route)
         return self.physical[key]
 
-    def collect(self, targets, sources=None, *, stock_credit=None, urgent_targets=(), include_return=False):
+    def collect(self, targets, sources=None, *, stock_credit=None, urgent_targets=(), include_return=False, lane_reasons=None):
         state = self.state
         seasonal = winter_climate.forecast_enabled(state)
         if not command_books.can_spend(state,self.owner,'dispatch_transport'):
@@ -224,7 +224,8 @@ class Network:
             if reason:
                 for target in targets:
                     if source != target:
-                        self.rejected[target][reason] += 1
+                        counts = self.rejected[target] if lane_reasons is None else lane_reasons[source, target]
+                        counts[reason] += 1
             else:
                 policy = donor[1]
                 groups[policy['allow_sea'],policy['allow_special']].append(donor)
@@ -249,28 +250,29 @@ class Network:
                 for key in targets:
                     if (city.id,key) not in pairs:
                         continue
+                    counts = self.rejected[key] if lane_reasons is None else lane_reasons[city.id, key]
                     floor = min(normal_floor, urgent_floor) if key in urgent_targets else normal_floor
                     free = ceiling - floor
                     if free <= 0:
-                        self.rejected[key]['source_safety'] += 1
+                        counts['source_safety'] += 1
                         continue
                     target = state.cities[key]
                     outward = logistics._safe_options(self.game,state,city,target,policy,quotes=cached)
                     backward = logistics._safe_options(self.game,state,target,city,policy,quotes=cached)
                     if not outward or not backward:
-                        self.rejected[key]['no_legal_route' if not outward else 'no_legal_return'] += 1
+                        counts['no_legal_route' if not outward else 'no_legal_return'] += 1
                         continue
                     if not seasonal and self._measure(backward[0][1]) is None:
-                        self.rejected[key]['winter_route_risk'] += 1
+                        counts['winter_route_risk'] += 1
                         continue
                     for mode, route in outward:
                         timing = self._measure(route)
                         if timing is None:
-                            self.rejected[key]['winter_route_risk'] += 1
+                            counts['winter_route_risk'] += 1
                             continue
                         back = self._measure(backward[0][1], timing['days'])
                         if back is None or self.automatic and not seasonal and (timing['reaches'] or back['reaches']):
-                            self.rejected[key]['winter_route_risk'] += 1
+                            counts['winter_route_risk'] += 1
                             continue
                         if seasonal:
                             from . import winter_transport
@@ -292,7 +294,7 @@ class Network:
                                 free,logistics.LIMIT,automatic=self.automatic,profile=self.physical_profile(route))
                             limit=load_capacity['max_cargo']
                         if limit <= 0:
-                            self.rejected[key]['route_capacity' if physical and free>rations else 'no_return_rations'] += 1
+                            counts['route_capacity' if physical and free>rations else 'no_return_rations'] += 1
                             continue
                         values = dict(source=city.id,target=target.id,escort=escort,
                             mode=mode, route=route, path=route['path'], return_path=backward[0][1]['path'],

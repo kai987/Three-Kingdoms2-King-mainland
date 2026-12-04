@@ -31,11 +31,13 @@ class Pass:
         self.prepared_directions = {}
         self.route_query = self._search_routes if self.features.get('route_reuse') else None
         self.cargo_profiles = {} if self.route_query else None
+        self.city_offers = None
         self.next_plan()
 
     def next_plan(self):
         self.donors = self.network = self.regional = None
         self.followup_targets = None
+        self.lane_reasons = None
         self.failures.clear()
 
     def _search_routes(self, game, state, owner, pairs, policy):
@@ -112,18 +114,18 @@ class Pass:
             return True
         at = candidate.conservative_arrival if demand.priority <= 2 else candidate.arrival
         if not demand.after(at) or not candidate.net:
-            self.failures[demand.key]['too_late_or_already_covered'] += 1
+            self._reasons(demand, candidate.source)['too_late_or_already_covered'] += 1
             return False
         if self.efficient and demand.priority >= 4 and candidate.mode:
             effective = min(candidate.net, demand.after(at))
             if effective <= candidate.rations or (
                     effective < strategic_granary.RULES['minimum_load'] and candidate.period >= 30):
-                self.failures[demand.key]['below_economic_load'] += 1
+                self._reasons(demand, candidate.source)['below_economic_load'] += 1
                 return False
         if (self.features.get('economics') and demand.kind in ('storage', 'military_candidate', 'front_reserve')
                 and candidate.mode and candidate.days >= 20
                 and min(candidate.net, demand.after(at)) < 1000):
-            self.failures[demand.key]['deferred_small_long_haul'] += 1
+            self._reasons(demand, candidate.source)['deferred_small_long_haul'] += 1
             return False
         return True
 
@@ -141,13 +143,13 @@ class Pass:
             amount = min(amount, max(0, city.gold - floor) * batch // offer['rate'])
             offer = facilities.emergency_quote(game, state, city, amount)
         if not offer['grain']:
-            self.failures[demand.key][offer['blocked_reason'] or 'market_stock_or_gold'] += 1
+            self._reasons(demand, key)[offer['blocked_reason'] or 'market_stock_or_gold'] += 1
             return None
         ids = [ident for ident in city.roster.officer_ids if ident not in buyers
                and state.extension['officer_actions'].get(str(ident)) != state.turn
                and facilities._resident(game, state, city, ident, working=True, healthy=True)]
         if not ids:
-            self.failures[demand.key]['no_eligible_buyer'] += 1
+            self._reasons(demand, key)['no_eligible_buyer'] += 1
             return None
         ident = min(ids, key=lambda i: (-state.officers[i].profile.intellect, ref_sort_key(i)))
         return Candidate(demand, 'local', key, key, (ident,), '', self.now, self.now,
@@ -160,7 +162,7 @@ class Pass:
         ids = (escort,)
         trip = self.trip(quote, back, ids, strict=demand.priority <= 2)
         if trip is None:
-            self.failures[demand.key]['unsafe_weather_window'] += 1
+            self._reasons(demand, source)['unsafe_weather_window'] += 1
             return None
         days, returning, worst, rations, forecast, pressure = trip
         arrival, conservative_arrival = self._arrival(days), self._arrival(worst)
@@ -173,7 +175,7 @@ class Pass:
         if demand.priority >= 3 and strategic_granary.enabled(state):
             available = min(available, strategic_granary.available(state, city))
         if available < rations:
-            self.failures[demand.key]['insufficient_return_rations'] += 1
+            self._reasons(demand, source)['insufficient_return_rations'] += 1
             return None
         inbound_stock = sum(value for t, value in plan.cities[target.id].receipts.items()
                             if t * 10 <= arrival - self.now)
@@ -209,7 +211,7 @@ class Pass:
         days, returning, worst, required, forecast, pressure = trip
         if (rations < required
                 or not demand.after(self._arrival(worst if demand.priority <= 2 else days))):
-            self.failures[demand.key]['insufficient_return_rations_or_time'] += 1
+            self._reasons(demand, quote['source'])['insufficient_return_rations_or_time'] += 1
             return None
         net = quote['net'] if forecast is None else min(quote['net'], winter_forecast.net_cargo(cargo, forecast))
         lower = net if pressure is None else min(net, winter_forecast.net_cargo(cargo, pressure))
@@ -238,7 +240,7 @@ class Pass:
                     limit = min(limit, physical-required)
                     updated.update(limit=limit)
                 if limit <= 0:
-                    self.failures[demand.key]['repriced_source_rations'] += 1
+                    self._reasons(demand, row.get('source'))['repriced_source_rations'] += 1
                     return None
                 self.work['granary_requotes'] += 1
                 row = updated
@@ -251,7 +253,12 @@ class Pass:
             return quote
         return network.shipment(row, demand.after(self._arrival(row['days'])), deadline)
 
-    def _city_routes(self, demands, plan):
+    def _reasons(self, demand, source):
+        if self.lane_reasons is not None:
+            return self.lane_reasons[source, demand.target]
+        return self.failures[demand.key]
+
+    def _city_routes(self, demands, plan, *, sources=None):
         game, state, owner = self.game, self.state, self.owner
         active = [d for d in demands if d.kind not in ('march', 'convoy', 'transshipment')]
         if not active:
@@ -262,9 +269,14 @@ class Pass:
         reserve = self.features.get('reserve', False)
         if self.features.get('incremental') and self.donors is None and outstanding:
             self.donors = grain_dispatch._donors(game, state, plan, coordinated=True, reserve=reserve)
+        donors = self.donors
+        if sources is not None:
+            groups, excluded = donors
+            donors = ({key: [r for r in members if r[0] in sources] for key, members in groups.items()},
+                      {key: reason for key, reason in excluded.items() if key in sources})
         ordinary, blocked = grain_dispatch._options(
             game, state, plan, outstanding, route_cache=self.routes, returns=returns,
-            donors=self.donors, reserve=reserve, route_query=self.route_query)
+            donors=donors, reserve=reserve, route_query=self.route_query, lane_reasons=self.lane_reasons)
         granular = [d.target for d in active if 'granary' in d.channels]
         if granular and strategic_granary.enabled(state, 'proactive'):
             network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True)
@@ -274,7 +286,7 @@ class Pass:
             if self.features.get('incremental'):
                 self.network = network
                 network.rejected.clear()
-            strategic = network.collect(granular, urgent_targets={d.target for d in active if d.priority <= 2},
+            strategic = network.collect(granular, sources=sources, lane_reasons=self.lane_reasons, urgent_targets={d.target for d in active if d.priority <= 2},
                                         include_return=True)
         else:
             network, strategic = None, {}
@@ -291,7 +303,7 @@ class Pass:
         assigned = {ident for row in state.extension['ai_strategy'].get(owner, {}).get('orders', ())
                     if row['march_id'] is None and row['departure_turn'] >= state.turn for ident in row['officers']}
         for key, demand in accepted.items():
-            if 'local' in demand.channels:
+            if 'local' in demand.channels and (sources is None or key in sources):
                 candidate = self._market(demand, plan, assigned)
                 if candidate is not None:
                     yield candidate
@@ -310,7 +322,7 @@ class Pass:
                         trip = self.trip(row['route'], row['return_quote'], [row['escort']],
                                          strict=demand.priority <= 2)
                         if trip is None:
-                            self.failures[demand.key]['unsafe_weather_window'] += 1
+                            self._reasons(demand, row['source'])['unsafe_weather_window'] += 1
                             continue
                     quote = self._granary_quote(network, row, demand, trip)
                     if not quote:
@@ -331,12 +343,12 @@ class Pass:
                         if not trip:
                             return None
                         return trip[3], demand.after(self._arrival(trip[2] if demand.priority <= 2 else trip[0]))
-                quotes, rejected = regional.options(state.cities[key], requested, deadline=demand.deadline-self.now,
+                quotes, rejected = regional.options(state.cities[key], requested, sources=sources, lane_reasons=self.lane_reasons, deadline=demand.deadline-self.now,
                                                     coordination_safety=safety, recovery_reserve=reserve)
                 self.failures[demand.key].update(rejected)
                 for quote in self._route_shortlist(quotes) if self.features else quotes[:SHORTLIST]:
                     if regional_market.conflicts(state, quote):
-                        self.failures[demand.key]['active_market_order'] += 1
+                        self._reasons(demand, quote['source'])['active_market_order'] += 1
                         continue
                     a, b = regional.route_details[quote['token']]
                     trip = self.trip(a, b, [quote['actor']], strict=demand.priority <= 2)
@@ -345,6 +357,56 @@ class Pass:
                               officer=quote['actor']) if trip else None)
                     if result and self._usable(result):
                         yield result
+
+    def _city_offer_page(self, demands, plan):
+        # Detailed channel instrumentation observes the original batched probes.
+        cache = self.city_offers
+        if cache is None or not facilities._ready(self.state, self.owner) or any(f() for f in (
+                logistics_strategy.observed, strategic_granary.observed, transport_capacity.observed)):
+            yield from self._city_routes(demands, plan)
+            return
+        active = {d.target: d for d in demands if d.kind not in ('march', 'convoy', 'transshipment')}
+        if not active:
+            return
+        state = self.state
+        books = command_books.remaining(state, self.owner)
+        gates = books >= BOOK, books >= BUY + BOOK
+        if cache.plan is not plan:
+            cache.refresh(state, self.owner, plan)
+        groups, by_target = defaultdict(list), defaultdict(list)
+        for target, demand in active.items():
+            missing = []
+            for source in plan.budgets:
+                entry = cache.lanes.get((source, target))
+                if entry is None or entry[0] != demand or entry[1] != gates:
+                    missing.append(source)
+                    continue
+                rows, reasons = entry[2:]
+                self.work['reused_city_candidates'] += len(rows)
+                by_target[target].extend(rows)
+                if reasons:
+                    self.failures[demand.key].update(reasons)
+            if missing:
+                groups[tuple(missing)].append(demand)
+
+        for sources, batch in groups.items():
+            fresh = defaultdict(list)
+            reasons = self.lane_reasons = defaultdict(Counter)
+            try:
+                for row in self._city_routes(batch, plan, sources=frozenset(sources)):
+                    fresh[row.source, row.target].append(row)
+            finally:
+                self.lane_reasons = None
+            for demand in batch:
+                for source in sources:
+                    key = source, demand.target
+                    offers, blocked = fresh.get(key, ()), reasons.get(key, ())
+                    cache.lanes[key] = demand, gates, offers, blocked
+                    by_target[demand.target].extend(offers)
+                    if blocked:
+                        self.failures[demand.key].update(blocked)
+        for target in active:
+            yield from by_target[target]
 
     def _relief(self, demands, plan, army, convoys):
         game, state = self.game, self.state
@@ -430,11 +492,13 @@ class Pass:
         else:
             self.failures.clear()
         from itertools import chain
-        possible = chain(self._city_routes(demands, plan), self._relief(demands, plan, army, convoys),
+        possible = chain(self._city_offer_page(demands, plan), self._relief(demands, plan, army, convoys),
                          self._transshipment(demands, plan))
         with (logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
               winter_travel.candidate_quotes(self.game, self.state) as weather_snapshot):
             if self.trip_weather is not weather_snapshot:
+                if self.city_offers is not None:
+                    self.city_offers.lanes.clear()
                 self.trips.clear()
                 self.trip_weather = weather_snapshot
             for row in possible:

@@ -361,14 +361,20 @@ def _try_recovery(game, state, choices, books, reserve, operation, work, refused
                             grain_city=local.target, front=front.id, grain=local.load, gold=local.gold,
                             officers=crew, march=state.extension['travel']['counter'], deadline=row.demand.original_deadline)
                     work['committed'] += 1
+                    if operation.city_offers is not None:
+                        operation.city_offers.lanes.clear()
                     return True
                 if spent:
+                    if operation.city_offers is not None:
+                        operation.city_offers.lanes.clear()
                     return True
         success, spent, failure = _commit(game, state, row)
         work['committed' if success else 'failed'] += 1
         if failure:
             refused.add(row.key)
             operation.failures[row.demand.key]['revalidation'] += 1
+        if operation.city_offers is not None:
+            operation.city_offers.after_order(row, success)
         if success or spent:
             return True
         choices.remove(row)
@@ -391,6 +397,9 @@ def _run_recovery(game, state, owner, phase):
         support = {}
     goals = support.get('goals', {}) if support.get('turn') == state.turn else {}
     operation = transport_candidates.Pass(game, state, owner, efficient=efficient, features=features)
+    if all(features.get(key) for key in ('incremental', 'pagination', 'diversity')):
+        from .transport_offer_cache import CityOfferCache
+        operation.city_offers = CityOfferCache()
     memo = {} if features['incremental'] else None
     started = process_time()
     origins = command_books.remaining(state, owner)
@@ -476,6 +485,7 @@ def _run_recovery(game, state, owner, phase):
         remaining=sum(row.remaining for row in demands), sources=len(available_sources),
         dispatched=work['committed'] + (previous.get('dispatched', 0) if previous.get('turn') == state.turn else 0),
         blockers=dict(Counter(reason for key in operation.failures for reason in operation.failures[key])))
+    work['candidate_evaluations'] = operation.work['candidate_count'] - operation.work['reused_city_candidates']
     observe('scheduler', state, owner=owner, phase=phase, shadow=False, initial_books=origins,
             remaining_books=command_books.remaining(state, owner), demand_count=len(demands),
             available_sources=len(available_sources), scheduler_cpu=process_time()-started,
