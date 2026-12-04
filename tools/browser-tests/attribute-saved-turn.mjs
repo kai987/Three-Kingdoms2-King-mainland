@@ -1,0 +1,48 @@
+import {chromium} from 'playwright';
+import {readFile} from 'node:fs/promises';
+const [url, file] = process.argv.slice(2);
+if (!file || !['localhost','127.0.0.1'].includes(new URL(url).hostname)) throw Error('Expected local game URL and save');
+const browser=await chromium.launch({channel:'chromium'});
+try {
+  const page=await browser.newPage();
+  const hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
+  await page.route('**/browser-engine-worker.js*', async route=>{
+    const response=await route.fetch(), text=await response.text();
+    const marker="booting=false;self.postMessage({type:'ready'";
+    if(!text.includes(marker)) throw Error('Worker startup boundary changed');
+    await route.fulfill({response,body:text.replace(marker,'self.workerReadyMs=performance.now();self.memory=()=>py._module.HEAPU8.buffer.byteLength;self.startProfile=()=>py.runPython('+JSON.stringify(hooks)+');self.profile=()=>py.runPython("json.dumps(_read())");'+marker)});
+  });
+  await page.goto(url);
+  await page.locator('#game-loading-start').click({timeout:180000});
+  await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
+  if(!await page.evaluate(s=>loadSave(s),await readFile(file,'utf8'))) throw Error('Restore failed');
+  await page.locator('#observer-speed').selectOption('instant');
+  const worker=page.workers().find(w=>w.url().includes('browser-engine-worker'));
+  const workerReady=await worker.evaluate(()=>self.workerReadyMs);
+  const memoryBefore=await worker.evaluate(()=>self.memory());
+  await worker.evaluate(()=>{ self.startProfile(); });
+  const measured=await page.evaluate(async()=>{
+    const times={};
+    function wrap(fn,name) {
+      return function(...args){
+        const start=performance.now();
+        const record=()=>{times[name]=(times[name]||0)+performance.now()-start;};
+        const v=fn.apply(this,args);
+        if(v instanceof Promise) return v.finally(record);
+        record();return v;
+      };
+    }
+    window.fetch=wrap(window.fetch,'fetch');
+    request=wrap(request,'request');render=wrap(render,'render');renderMap=wrap(renderMap,'map');
+    const turn=view.game.turn,start=performance.now(),ok=await command('observe_turn');
+    if(!ok||view.game.turn!==turn+1)throw Error('Turn failed');
+    return {turn,total_ms:performance.now()-start,...times};
+  });
+  const python=JSON.parse(await worker.evaluate(()=>self.profile()));
+  const py=Object.values(python.functions).reduce((t,r)=>t+r[2],0);
+  const buckets={...python.owners_ms,worker_message_and_other:measured.fetch-py,
+    response_decode_and_request:measured.request-measured.fetch,
+    map:measured.map,other_render:measured.render-measured.map,
+    other_main_thread:measured.total_ms-measured.request-measured.render};
+  console.log(JSON.stringify({measured,python,buckets,worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
+} finally {await browser.close();}
