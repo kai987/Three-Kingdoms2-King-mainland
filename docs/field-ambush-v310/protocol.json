@@ -1,0 +1,11 @@
+{
+  "baseline": "344abac9f8966d1fd88708cc1b0b6dc08636be6c",
+  "version": "3.1.0",
+  "default": false,
+  "scope": "Grid tactic 11, independent attacking and defending sides, fixed forest cells.",
+  "day_scan_remaining": [5, 4, 3, 2, 1, 0],
+  "deployment_troops": [[99, null], [100, 0], [101, 1], [700, 600]],
+  "required": ["one debit on successful confirmation", "independent opposing and shared allied slots", "single trigger and no refund", "forest and radius boundaries", "render, cancellation and stale revision do not commit", "zero soldiers with a retained officer slot", "allegiance change cancels only the matching source", "five complete-day scans", "normal and compact continuations", "AI and player same qualification and payment", "unchanged legacy continuation and RNG", "zh-Hant desktop and ja touch public game controls"],
+  "original_oracle": "analysis/phase8/runtime/cpu-expiry/validation.json",
+  "original_oracle_sha256": "b72d02384d4be74d01b8d234f27cb7081af41ca788217d1e799302b32631bf00"
+}
