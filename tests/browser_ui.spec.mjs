@@ -657,9 +657,9 @@ test('new campaigns select the latest experiments and localize the observer tran
  }
  const experiments=page.locator('#setup-experiments');
  const defaultOff=experiments.locator('input[type=checkbox]:not(:checked)');
- await expect(defaultOff).toHaveCount(4);
+ await expect(defaultOff).toHaveCount(5);
  expect(await defaultOff.evaluateAll(nodes=>nodes.map(node=>node.id).sort())).toEqual([
-  'grain-timing-option','monsoon-cargo-option','monsoon-followup-option','winter-weather-option']);
+  'field-ambush-option','grain-timing-option','monsoon-cargo-option','monsoon-followup-option','winter-weather-option']);
  const monsoon=experiments.locator('#monsoon-cargo-option');
  await expect(monsoon).toHaveAccessibleName(/季風海運/);
  const followup=experiments.locator('#monsoon-followup-option');

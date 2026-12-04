@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from dataclasses import replace
 from .errors import GameError
 from . import grain_units, historical_campaigns, observer, southern_mission, three_visits
-from . import battle_experience
+from . import battle_experience, field_ambush
 from . import presentation, equipment, command_books, battle_grid, siege, battle_allegiance, battle_services, officer_relations, battle_supply, battle_conditions, battle_placement, battle_auto_deployment
 from . import battle_reinforcements
 from .officers import (YearState, experience_tier, initialize_officer, integer,
@@ -360,6 +360,8 @@ class ExpandedCampaign:
                 state.battle['extended']['capture_actor']=empty_capture_actor
         battle_experience.initialize(state.battle)
         battle_grid.initialize(self,state,state.battle,directional=True,arrival_city=arrival_city)
+        if state.extension.get(field_ambush.FIELD) == field_ambush.VERSION:
+            state.battle['extended'][field_ambush.SLOTS] = {}
         if not paid:
             source.grain-=cost
             command_books.spend(state, source, 'depart')
@@ -449,23 +451,39 @@ class ExpandedCampaign:
             game=self,settings=get_settings(state),damage_percent=self.catalog.data['rules']['battle_damage_percent'],responding=True)
         if choice:self._perform_battle_action(state,choice,foe,own,finish=False,counter=True)
 
-    def _trigger_ambush(self,state,actor,own,*,counter=False):
+    def _trigger_ambush(self,state,actor,own,*,counter=False,path=None):
         """A trap belongs to its actor's side; only an opposing action trips it."""
-        b=state.battle;x=b['extended'];trap=x['ambush']
-        if not trap:return
-        side=next((key for key in ('attackers','defenders') if any(u['id']==trap['actor'] for u in b[key])),None)
-        ambusher=next((u for key in ('attackers','defenders') for u in b[key] if u['id']==trap['actor']),None)
-        if ambusher is None or ambusher['troops']<=0:x['ambush']=None;return
-        if side==own:return
-        if 'tactical' in x:
-            points=x['tactical']['positions']
-            a,t=points[str(ambusher['id'])],points[str(actor['id'])]
-            if max(abs(a['x']-t['x']),abs(a['y']-t['y']))>5:return
+        b=state.battle;x=b['extended']
+        if field_ambush.SLOTS in x:
+            side = 'defenders' if own == 'attackers' else 'attackers'
+            if side not in x[field_ambush.SLOTS]:
+                return
+            if path is None:
+                path = [x['tactical']['positions'][str(actor['id'])]]
+            trap = field_ambush.take(b, side, path)
+            if trap is None:
+                return
+            ambusher = next(u for u in b[side] if u['id'] == trap['actor'])
+        else:
+            trap=x['ambush']
+            if not trap:return
+            side=next((key for key in ('attackers','defenders') if any(u['id']==trap['actor'] for u in b[key])),None)
+            ambusher=next((u for key in ('attackers','defenders') for u in b[key] if u['id']==trap['actor']),None)
+            if ambusher is None or ambusher['troops']<=0:x['ambush']=None;return
+            if side==own:return
+            if 'tactical' in x:
+                points=x['tactical']['positions']
+                a,t=points[str(ambusher['id'])],points[str(actor['id'])]
+                if max(abs(a['x']-t['x']),abs(a['y']-t['y']))>5:return
+            x['ambush']=None
         before=presentation.snapshot(self,state)
         loss=min(actor['troops'],max(1,state.officers[trap['actor']].profile.intellect*2))
-        actor['troops']-=loss;x['ambush']=None
+        actor['troops']-=loss
         battle_experience.attack(b,ambusher['id'],actor['id'],loss,ordinary=False,cause='ambush')
-        b['log'].append(f'十面埋伏触发，{self.person_name(state, actor["id"])}损兵{loss}。')
+        if field_ambush.SLOTS in x:
+            b['log'].append(f'第{b["round"]}日伏兵觸發，{self.person_name(state,actor["id"])}損兵{loss}。')
+        else:
+            b['log'].append(f'十面埋伏触发，{self.person_name(state, actor["id"])}损兵{loss}。')
         presentation.record(self,state,before,kind='ambush',actor=ambusher['id'],
             target=actor['id'],own=side,counter=counter,tactic=11,effect='ambush')
 
@@ -499,6 +517,7 @@ class ExpandedCampaign:
         change=battle_grid.end_side(state,b)
         b['used']=[]
         if change['advanced_day']:
+            field_ambush.end_day(b)
             battle_supply.end_day(self,state,b)
             battle_grid.record_coalition_capture(b)
         if change['timed_out'] and state.phase=='battle':
@@ -622,7 +641,7 @@ class ExpandedCampaign:
         presentation.record(self,state,before,kind='move',actor=actor['id'],own=own,
             counter=own!=self._player_sides(state)[0],
             move=dict(path=quote['path'],cost=quote['cost'],map_id=b['extended']['tactical']['map_id']))
-        self._trigger_ambush(state,actor,own)
+        self._trigger_ambush(state,actor,own,path=quote['path'][1:])
         camp=battle_grid._field(b)['camp']
         if own=='attackers' and (x,y)==camp and actor['troops']>0:
             b['extended']['occupation']=dict(actor=actor['id'],side=own,x=x,y=y)
@@ -784,6 +803,14 @@ class ExpandedCampaign:
             effect_details=dict(affected_side=foe,grain_before=grain,grain_after=grain,grain_loss=0)
         success=(effect in {'ambush','guard'} and not modern_qimen) or chance>0 and state.rng.next()%100<chance
         if not success:b['log'].append(f'{self.person_name(state, actor["id"])}施放{title}，未能奏效。')
+        elif effect=='ambush' and field_ambush.SLOTS in x:
+            if actor['troops'] >= field_ambush.COST:
+                field_ambush.place(b,actor,own)
+                point=x[field_ambush.SLOTS][own]
+                b['log'].append(f'第{b["round"]}日，{self.person_name(state,actor["id"])}在（{point["x"]+1},{point["y"]+1}）設伏，支出100兵，有效五個戰日。')
+            else:
+                success=False
+                b['log'].append('受伏擊後兵力不足100，設伏未成。')
         elif effect=='ambush':x['ambush']={'actor':actor['id']};b['log'].append('十面埋伏已設置，等待接近的敵軍行動。')
         elif modern_qimen:
             count=battle_conditions.apply_qimen(b,target['id'],own,state.rng.next()%4)
@@ -1398,7 +1425,7 @@ class ExpandedCampaign:
         fields.update({market_pricing.FIELD, market_pricing.STAGE, market_pricing.AUTOMATION, market_pricing.POOL} & x.keys())
         from . import army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, strategic_granary
         from . import transport_capacity, transport_coordination, transport_infrastructure, transshipment
-        fields.update({army_ration_budget.FIELD, node_refill.FIELD, node_wait.FIELD, personnel_reservation.FIELD, grain_timing.FIELD, grain_timing.POOL, monsoon_cargo.FIELD, monsoon_followup.FIELD,
+        fields.update({field_ambush.FIELD, army_ration_budget.FIELD, node_refill.FIELD, node_wait.FIELD, personnel_reservation.FIELD, grain_timing.FIELD, grain_timing.POOL, monsoon_cargo.FIELD, monsoon_followup.FIELD,
                        strategic_granary.FIELD, strategic_granary.POOL} & x.keys())
         fields.update({transport_capacity.FIELD, transport_capacity.POOL} & x.keys())
         fields.update({transshipment.FIELD, transshipment.POOL} & x.keys())
@@ -1514,7 +1541,7 @@ class ExpandedCampaign:
         if not b:return
         e=b['extended']
         expected={'support','duel','duel_history','ambush','surrenders','withdrawn','tactical'}
-        if not expected<=set(e) or set(e)-expected-{'siege','defections','occupation','supply','deployment','conditions','placement','auto_deployment','coalition','capture_actor','runan_columns',battle_experience.FIELD,battle_experience.V1_FIELD,battle_reinforcements.FIELD}:raise ValueError('battle extended fields')
+        if not expected<=set(e) or set(e)-expected-{field_ambush.SLOTS,'siege','defections','occupation','supply','deployment','conditions','placement','auto_deployment','coalition','capture_actor','runan_columns',battle_experience.FIELD,battle_experience.V1_FIELD,battle_reinforcements.FIELD}:raise ValueError('battle extended fields')
         if 'runan_columns' in e:
             from . import runan_campaign
             columns = e['runan_columns']
@@ -1532,6 +1559,7 @@ class ExpandedCampaign:
                 raise ValueError('Displaced Runan attack column')
         battle_reinforcements.validate(self,state,b)
         battle_grid.validate(self,state,b)
+        field_ambush.validate(state,b)
         battle_conditions.validate(b)
         battle_supply.validate(state,b)
         siege.validate(self,state,b)

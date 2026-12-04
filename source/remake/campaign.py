@@ -22,7 +22,7 @@ from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
-from . import army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
+from . import field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
 from .city_economy import frontier_maintenance
 from .starting_garrisons import resolve as resolve_opening_garrisons
 from .difficulty import DIFFICULTIES, catalog_choices, get_settings
@@ -516,6 +516,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    if field_ambush.FIELD in payload:
+                        field_ambush.configure(candidate, payload[field_ambush.FIELD])
                     if logistics_strategy.FIELD in payload:
                         logistics_strategy.configure_new(candidate, payload[logistics_strategy.FIELD])
                     if winter_weather.FIELD in payload or winter_climate.OPTIONS in payload:
@@ -1116,6 +1118,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         node_refill.validate(state)
         node_wait.validate(state)
         monsoon_cargo.validate(state)
+        field_ambush.validate_version(state)
         monsoon_followup.validate(state)
         grain_timing.validate(state)
         personnel_reservation.validate(state)

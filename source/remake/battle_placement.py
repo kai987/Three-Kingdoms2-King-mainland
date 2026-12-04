@@ -127,7 +127,7 @@ def validate(game,state,battle):
         and battle.get('outcome') is None and battle.get('used') == []
         and not x.get('defections') and not x.get('siege') and not x.get('duel')
         and not x.get('duel_history') and not x.get('surrenders') and not x.get('occupation')
-        and not x.get('ambush') and x.get('withdrawn') is None and 'conditions' not in x,
+        and not x.get('ambush') and not x.get('field_ambushes') and x.get('withdrawn') is None and 'conditions' not in x,
         'Manual placement is not an untouched first day')
     _require(row['order'] == own_ids and all(1 <= len(battle[key]) <= 10 for key in SIDES),
         'Manual placement roster changed before confirmation')

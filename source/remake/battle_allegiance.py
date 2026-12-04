@@ -62,6 +62,10 @@ def convert(game, state, battle, actor, target, own, foe):
     battle[own].append(target)
     # used is the player's activity receipt, not a prohibition on acting again.
     battle['used'][:] = [ident for ident in battle['used'] if ident != target['id']]
+    from . import field_ambush
+    slots = battle['extended'].get(field_ambush.SLOTS, {})
+    if foe in slots and slots[foe]['actor'] == target['id']:
+        del slots[foe]
     if (battle['extended'].get('ambush') or {}).get('actor') == target['id']:
         battle['extended']['ambush'] = None
     support = battle['extended']['support'][str(target['id'])]
