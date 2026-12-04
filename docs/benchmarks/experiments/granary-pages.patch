@@ -1,0 +1,321 @@
+diff --git a/crates/march-core/src/granary.rs b/crates/march-core/src/granary.rs
+new file mode 100644
+index 00000000..2a06d89d
+--- /dev/null
++++ b/crates/march-core/src/granary.rs
+@@ -0,0 +1,93 @@
++//! Numeric quote terms for one unchanged granary decision page.
++use crate::Result;
++use serde::Deserialize;
++use serde_json::Value;
++
++#[derive(Deserialize)]
++struct Page {
++    loss_scale: u32,
++    lanes: Vec<Lane>,
++}
++
++#[derive(Deserialize)]
++struct Lane {
++    needed: u32,
++    limit: u32,
++    room: i64,
++    // None represents a physically blocked route.
++    weights: Option<Vec<u32>>,
++    seasonal: Option<[u32; 2]>,
++}
++
++fn debit(stock: u32, weight: u32, carry: &mut u64, scale: u32) -> u32 {
++    let total = u64::from(stock) * u64::from(weight) + *carry;
++    *carry = total % u64::from(scale);
++    stock.saturating_sub((total / u64::from(scale)).min(u64::from(stock)) as u32)
++}
++
++fn terms(lane: Lane, scale: u32) -> Result<[u32; 2]> {
++    let Some(weights) = lane.weights else {
++        return Ok([0, 0]);
++    };
++    let limit = lane
++        .limit
++        .min(lane.room.clamp(0, i64::from(u32::MAX)) as u32);
++    if limit == 0 || lane.needed == 0 {
++        return Ok([0, 0]);
++    }
++    let delivered = |mut grain: u32| {
++        let mut carry = 0;
++        for &weight in &weights {
++            grain = debit(grain, weight, &mut carry, scale);
++        }
++        grain
++    };
++    let mut load = limit;
++    let mut net = delivered(load);
++    if net >= lane.needed {
++        let mut lo = lane.needed;
++        while lo < load {
++            let mid = lo + (load - lo) / 2;
++            let amount = delivered(mid);
++            if amount < lane.needed {
++                lo = mid + 1;
++            } else {
++                load = mid;
++                net = amount;
++            }
++        }
++    }
++    if let Some([total, days]) = lane.seasonal {
++        if days == 0 || days > 100_000 {
++            return Err("Invalid seasonal horizon".into());
++        }
++        let mut grain = load;
++        let mut carry = 0;
++        for day in 0..days {
++            grain = debit(
++                grain,
++                total / days + u32::from(day < total % days),
++                &mut carry,
++                scale,
++            );
++            if grain == 0 {
++                break;
++            }
++        }
++        net = net.min(grain);
++    }
++    Ok([load, net])
++}
++
++pub(crate) fn batch(request: &Value) -> Result<Value> {
++    let page = Page::deserialize(request).map_err(|e| e.to_string())?;
++    if page.loss_scale == 0 {
++        return Err("Invalid loss scale".into());
++    }
++    let terms = page
++        .lanes
++        .into_iter()
++        .map(|row| terms(row, page.loss_scale))
++        .collect::<Result<Vec<_>>>()?;
++    serde_json::to_value(terms).map_err(|e| e.to_string())
++}
+diff --git a/crates/march-core/src/lib.rs b/crates/march-core/src/lib.rs
+index cbf3e559..48839f40 100644
+--- a/crates/march-core/src/lib.rs
++++ b/crates/march-core/src/lib.rs
+@@ -6,6 +6,7 @@
+ //! `march_call` and `march_free`, with their original lengths.
+ 
+ mod forecast;
++mod granary;
+ mod hazards;
+ mod paths;
+ mod supply_forest;
+@@ -233,6 +234,7 @@ fn execute(request: &Value) -> Result<Value> {
+         "tactical_candidates" => tactical::candidates(request),
+         "batch" => paths::batch(context(request)?.as_ref(), request),
+         "supply_forest" => supply_forest::batch(request),
++        "granary_shipments" => granary::batch(request),
+         "city_grain_forecasts" => forecast::batch(request),
+         "allocate" => hazards::allocate_request(request),
+         "survival_preview" => hazards::survival_preview(request),
+diff --git a/source/remake/granary_planning.py b/source/remake/granary_planning.py
+index f1187ce3..b4f1e5ca 100644
+--- a/source/remake/granary_planning.py
++++ b/source/remake/granary_planning.py
+@@ -315,16 +315,18 @@ class Network:
+                         options[key].append(values)
+         return options
+ 
+-    def shipment(self, option, needed, deadline, *, exact=None):
+-        from .regional_procurement import landed_cents
+-        game, state = self.game,self.state
+-        city = state.cities[option['target']]
++    def receiving_room(self, option):
++        city = self.state.cities[option['target']]
+         pending = self.target_pending[city.id]
+         # Take already dated cargo into account when checking receiving room.
+         first_ahead = max(1,logistics_rules.ceil_div(option['days'],10))
+         forecast = self.plan.cities[city.id]
+         receipts = sum(amount for ahead,amount in forecast.receipts.items() if ahead<=first_ahead)
+-        limit = min(option['limit'],self.max_room-city.grain-pending-receipts)
++        return self.max_room-city.grain-pending-receipts
++
++    def shipment(self, option, needed, deadline, *, exact=None):
++        limit = min(option['limit'], self.receiving_room(option))
++        game, state = self.game, self.state
+         if not needed or limit <= 0:
+             return None
+         load = logistics.gross_shipment(game,option['route'],needed,limit,state=state) if exact is None else exact
+@@ -334,8 +336,14 @@ class Network:
+         if 'seasonal_outlook' in option:
+             from . import winter_forecast
+             net=min(net,winter_forecast.net_cargo(load,option['seasonal_outlook']))
++        return self.priced_shipment(option, deadline, limit, load, net)
++
++    def priced_shipment(self, option, deadline, limit, load, net):
++        from .regional_procurement import landed_cents
+         if not net:
+             return None
++        game, state = self.game, self.state
++        city = state.cities[option['target']]
+         ticks = max(1, logistics_rules.ceil_div(option['days'],10))
+         rate = facilities.market_rate(game,facilities._pool(state)['cities'][city.id]['town'],
+                                       'buy',state.month,state=state,city=city.id)
+diff --git a/source/remake/transport_candidates.py b/source/remake/transport_candidates.py
+index 853a943a..6930b05f 100644
+--- a/source/remake/transport_candidates.py
++++ b/source/remake/transport_candidates.py
+@@ -1,7 +1,7 @@
+ """Compare executable grain offers without spending campaign resources."""
+ from collections import Counter, defaultdict
+ 
+-from . import army_relief, command_books, facilities, grain_dispatch, granary_planning, logistics
++from . import ai_core, army_relief, command_books, facilities, grain_dispatch, granary_planning, logistics
+ from . import logistics_rules, logistics_strategy, regional_market, strategic_granary, transport_capacity, transshipment
+ from . import march_supply, monsoon_followup
+ from . import winter_climate, winter_forecast, winter_transport, winter_travel
+@@ -229,32 +229,75 @@ class Pass:
+         self.work['pruned_route_quotes'] += max(0, len(rows) - SHORTLIST)
+         return rows[:SHORTLIST]
+ 
+-    def _granary_quote(self, network, row, demand, trip):
+-        deadline = self.state.turn + max(1, (demand.deadline-self.now)//10)
++    def _granary_terms(self, row, demand, trip):
++        arrival = self._arrival(row['days'])
+         if trip and self.features.get('requote'):
+             arrival = self._arrival(trip[2] if demand.priority <= 2 else trip[0])
+-            previous_rations = row['rations']
+             if trip[3] > row['rations']:
+                 required = trip[3]
+-                limit = min(row['limit'], row['free']-required)
+-                updated = dict(row, rations=required, limit=limit)
++                limit = min(row['limit'], row['free'] - required)
+                 physical = row.get('capacity', {}).get('physical_capacity')
+                 if physical is not None:
+-                    limit = min(limit, physical-required)
+-                    updated.update(limit=limit)
++                    limit = min(limit, physical - required)
+                 if limit <= 0:
+                     self._reasons(demand, row.get('source'))['repriced_source_rations'] += 1
+                     return None
+                 self.work['granary_requotes'] += 1
+-                row = updated
+-            quote = network.shipment(row, demand.after(arrival), deadline)
+-            if quote and row['rations'] > previous_rations and logistics_strategy.observed():
+-                logistics_strategy.observe('forecast_requote', self.state, owner=demand.owner, channel='granary',
+-                    source=row.get('source'), target=demand.target, previous_rations=previous_rations,
+-                    protected_rations=row['rations'], load_limit=row['limit'], conservative_arrival=arrival,
+-                    demand_deadline=demand.deadline)
+-            return quote
+-        return network.shipment(row, demand.after(self._arrival(row['days'])), deadline)
++                row = dict(row, rations=required, limit=limit)
++        return row, arrival, demand.after(arrival)
++
++    def _granary_quote(self, network, row, demand, trip):
++        terms = self._granary_terms(row, demand, trip)
++        if terms is None:
++            return None
++        current, arrival, needed = terms
++        deadline = self.state.turn + max(1, (demand.deadline-self.now)//10)
++        quote = network.shipment(current, needed, deadline)
++        if quote and current is not row and logistics_strategy.observed():
++            logistics_strategy.observe('forecast_requote', self.state, owner=demand.owner, channel='granary',
++                source=row.get('source'), target=demand.target, previous_rations=row['rations'],
++                protected_rations=current['rations'], load_limit=current['limit'], conservative_arrival=arrival,
++                demand_deadline=demand.deadline)
++        return quote
++
++    def _granary_page(self, network, rows, demand):
++        # Production batches numeric cargo work after eligibility and before any commit.
++        # Detailed per-lane observers and the Python reference keep their original ordering.
++        batched = (len(rows) > 1 and self.features.get('requote') and ai_core.enabled()
++                   and not logistics_strategy.observed() and not strategic_granary.observed()
++                   and not transport_capacity.observed())
++        prepared = []
++        lanes = []
++        for row in rows:
++            trip = None
++            if self.features.get('requote'):
++                trip = self.trip(row['route'], row['return_quote'], [row['escort']], strict=demand.priority <= 2)
++                if trip is None:
++                    self._reasons(demand, row['source'])['unsafe_weather_window'] += 1
++                    continue
++            if not batched:
++                quote = self._granary_quote(network, row, demand, trip)
++                if quote:
++                    yield row, trip, quote
++                continue
++            terms = self._granary_terms(row, demand, trip)
++            if terms is None:
++                continue
++            current, _, needed = terms
++            outlook = current.get('seasonal_outlook')
++            room = network.receiving_room(current)
++            _, weights = winter_travel.cargo_weights(self.game, self.state, row['route'])
++            lanes.append(dict(needed=needed, limit=current['limit'], room=room, weights=weights,
++                              seasonal=(outlook['cargo_loss_weight'], max(1, outlook['expected_arrival_days']))
++                              if outlook else None))
++            prepared.append((current, trip, min(current['limit'], room)))
++        if prepared:
++            prices = ai_core.invoke('granary_shipments', loss_scale=logistics_rules.LOSS_SCALE, lanes=lanes)
++            deadline = self.state.turn + max(1, (demand.deadline-self.now)//10)
++            for (row, trip, limit), (load, net) in zip(prepared, prices, strict=True):
++                quote = network.priced_shipment(row, deadline, limit, load, net)
++                if quote:
++                    yield row, trip, quote
+ 
+     def _reasons(self, demand, source):
+         if self.lane_reasons is not None:
+@@ -319,17 +362,8 @@ class Pass:
+             if network is not None:
+                 self.failures[demand.key].update(network.rejected[key])
+                 rows = sorted(strategic.get(key, ()), key=lambda row: (row['days'], -row['limit'], row['source'], row['mode']))
+-                for row in self._route_shortlist(rows) if self.features else rows[:SHORTLIST]:
+-                    trip = None
+-                    if self.features.get('requote'):
+-                        trip = self.trip(row['route'], row['return_quote'], [row['escort']],
+-                                         strict=demand.priority <= 2)
+-                        if trip is None:
+-                            self._reasons(demand, row['source'])['unsafe_weather_window'] += 1
+-                            continue
+-                    quote = self._granary_quote(network, row, demand, trip)
+-                    if not quote:
+-                        continue
++                shortlist = self._route_shortlist(rows) if self.features else rows[:SHORTLIST]
++                for row, trip, quote in self._granary_page(network, shortlist, demand):
+                     if trip is None:
+                         trip = self.trip(row['route'], row['return_quote'], [quote['escort']], strict=demand.priority <= 2)
+                     result = (self._market_route(demand, quote, trip, channel='granary', mode=quote['mode'],
+diff --git a/source/remake/winter_travel.py b/source/remake/winter_travel.py
+index 91b3b8ac..94315bc0 100644
+--- a/source/remake/winter_travel.py
++++ b/source/remake/winter_travel.py
+@@ -573,13 +573,11 @@ def _cargo_rates(workloads,rates):
+     return tuple(result)
+ 
+ 
+-def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
+-    if not grain:
+-        return 0
++def cargo_weights(game, state, quote, position=0):
+     forecast = _planning_forecasts(game, state, quote)
+     key = ('cargo_weights', position)
+     if forecast is not None and key in forecast:
+-        calm, rates = forecast[key]
++        return forecast[key]
+     else:
+         calm = weather.stage(state) < 2 or not weather.movement(state) and position % QUANTA == 0
+         if calm:
+@@ -591,6 +589,13 @@ def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
+             rates = _cargo_rates(tuple(n for _, n in segments), tuple(medium(state, p) for p, _ in segments))
+         if forecast is not None:
+             forecast[key] = calm, rates
++    return calm, rates
++
++
++def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
++    if not grain:
++        return 0
++    calm, rates = cargo_weights(game, state, quote, position)
+     if rates is None:
+         return 0
+     if calm:

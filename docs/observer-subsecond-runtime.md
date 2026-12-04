@@ -19,3 +19,11 @@ One instrumented Chromium turn took 2,399.5 ms and produced the expected final s
 The worker was ready at 2,335 ms after its time origin. Pyodide linear memory was 162,660,352 bytes before and after the turn. The 99 Python collections occupied 38.2 ms inside the measured phases. The 73 calls into JavaScript for native computation occupied 21.5 ms inside Python. The JSON file records the request and reply lengths in Unicode characters. Neither diagnostic is additive to the wall-time table. The elapsed-time residual inside fetch includes unclassified work. Hooks change execution cost, so only separate uninstrumented replays count for acceptance.
 
 Run `tools/browser-tests/attribute-saved-turn.mjs` with Node, the local release URL and July save. It instruments only its disposable browser worker. For uninstrumented samples use `tools/browser-tests/measure-saved-turn.mjs` with the same inputs and an explicit repetition count.
+
+## Strategic granary batch experiment
+
+The prototype batches each eligible target's granary lanes. Python checks current escort, deadlines, source safety and receiving room. Rust finds a minimum payable load, simulates daily integer cargo loss and applies the seasonal projection. The host constructs signed quotes and commits from live resources in the original order. The Python quote remains the reference.
+
+Across 12 uninstrumented replays per build the prototype took **2,001.65 ms** versus **1,862.50 ms** for the control. Both produced the expected July save. Native five-turn replays on all four checkpoints matched every recorded supply decision, fresh/reused count, order trace, save, view and RNG. A differential run passed 1,200 deterministic lanes and rejected three invalid requests. Moving this work to WASM failed the full-turn performance gate. Production retains Python shipment pricing.
+
+The isolated [source patch](benchmarks/experiments/granary-pages.patch) applies to the baseline. Build the core using the repository's pinned compiler, then run the [differential check](benchmarks/experiments/check-granary-pages.py) with PYTHONPATH=source and MARCH_CORE_BACKEND=rust. Raw timings include all slow replays.
