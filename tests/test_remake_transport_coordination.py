@@ -605,6 +605,21 @@ class CoordinationTests(TestCase):
             self.assertEqual(bills.call_count, counted+2)
             self.assertEqual(revised, military_budget.budgets(game, state, owner))
 
+    def test_marching_personnel_read_ends_before_repricing_or_relief(self):
+        from remake.travel import reading_marches
+        game = self.recovery()
+        state = game.state
+        before = game._march_ids(state)
+        marshal = next(i for i in state.officers if i not in before)
+        with reading_marches(game, state):
+            independent = game._march_ids(state)
+            independent.add(marshal)
+            with reading_marches(game, state):
+                self.assertEqual(game._march_ids(state), before)
+        state.extension['travel']['marches'].append(dict(officers=[marshal]))
+        with reading_marches(game, state):
+            self.assertEqual(game._march_ids(state), before | {marshal})
+
     def test_recovery_roster_snapshot_expires_after_a_compound_order(self):
         from remake import military_budget
         from remake.transport_offer_cache import CityOfferCache

@@ -1,5 +1,16 @@
 import {chromium} from 'playwright';
 import {readFile} from 'node:fs/promises';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+
+const exec=promisify(execFile);
+async function browserRss(browserSession){
+  if(process.platform==='win32') return null;
+  const {processInfo}=await browserSession.send('SystemInfo.getProcessInfo');
+  const ids=processInfo.map(process=>process.id).filter(pid=>pid>0);
+  const {stdout}=await exec('ps',['-o','rss=','-p',ids.join(',')]);
+  return stdout.trim().split(/\s+/).reduce((sum,kib)=>sum+Number(kib)*1024,0);
+}
 const [url, file] = process.argv.slice(2);
 if (!file || !['localhost','127.0.0.1'].includes(new URL(url).hostname)) throw Error('Expected local game URL and save');
 const browser=await chromium.launch({channel:'chromium'});
@@ -11,8 +22,8 @@ try {
     const marker="booting=false;self.postMessage({type:'ready'";
     if(!text.includes(marker)) throw Error('Worker startup boundary changed');
     const edges=text.replace("const result=typeof message.view_cache", "self.dispatchStart=performance.now();const result=typeof message.view_cache")
-      .replace("try{const value=result.toJs", "self.dispatchEnd=performance.now();try{const value=result.toJs")
-      .replace("self.postMessage({type:'response',id:message.id,status:value.status", "self.convertEnd=performance.now();self.replySize=value.body.length;self.postMessage({type:'response',id:message.id,status:value.status");
+      .replace('const value=result.toJs({dict_converter:Object.fromEntries});',
+        'self.dispatchEnd=performance.now();const value=result.toJs({dict_converter:Object.fromEntries});self.convertEnd=performance.now();self.replySize=value.body.length;self.payloadUnit=typeof value.body==="string"?"UTF-16 code units":"bytes";');
     await route.fulfill({response,body:edges.replace(marker,'self.workerReadyMs=performance.now();self.memory=()=>py._module.HEAPU8.buffer.byteLength;self.startProfile=()=>py.runPython('+JSON.stringify(hooks)+');self.profile=()=>py.runPython("json.dumps(_read())");'+marker)});
   });
   await page.goto(url);
@@ -21,6 +32,8 @@ try {
   if(!await page.evaluate(s=>loadSave(s),await readFile(file,'utf8'))) throw Error('Restore failed');
   await page.locator('#observer-speed').selectOption('instant');
   const worker=page.workers().find(w=>w.url().includes('browser-engine-worker'));
+  const browserSession=await browser.newBrowserCDPSession();
+  const rssBefore=await browserRss(browserSession);
   const workerReady=await worker.evaluate(()=>self.workerReadyMs);
   const memoryBefore=await worker.evaluate(()=>self.memory());
   await worker.evaluate(()=>{ self.startProfile(); });
@@ -44,12 +57,12 @@ try {
     return {turn,total_ms:performance.now()-start,...times};
   });
   const bridge=await worker.evaluate(()=>({dispatch:self.dispatchEnd-self.dispatchStart,
-    conversion:self.convertEnd-self.dispatchEnd,body_length:self.replySize}));
+    conversion:self.convertEnd-self.dispatchEnd,body_length:self.replySize,unit:self.payloadUnit}));
   const python=JSON.parse(await worker.evaluate(()=>self.profile()));
   const py=Object.values(python.functions).reduce((t,r)=>t+r[2],0);
   const buckets={...python.owners_ms,worker_message_and_other:measured.fetch-py,
     response_decode_and_request:measured.request-measured.fetch,
     map:measured.map,other_render:measured.render-measured.map,
     other_main_thread:measured.total_ms-measured.request-measured.render};
-  console.log(JSON.stringify({measured,python,buckets,bridge,worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
+  console.log(JSON.stringify({measured,python,buckets,bridge,browser_aggregate_rss_bytes:[rssBefore,await browserRss(browserSession)],worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
 } finally {await browser.close();}

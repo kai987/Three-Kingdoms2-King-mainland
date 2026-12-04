@@ -17,6 +17,17 @@ from campaign_fixtures import controlled_catalog
 
 
 class BrowserRuntimeTests(unittest.TestCase):
+    def test_worker_buffer_preserves_exact_json_and_public_save_state(self):
+        from remake.campaign import _wire_state
+        self.start()
+        game = self.runtime.session.game
+        self.assertEqual(_wire_state(game.state), game.to_dict())
+        for known in ('', 'invalid'):
+            original = self.runtime.dispatch_compact_json('/api/state', known=known)
+            binary = self.runtime.dispatch_compact_bytes('/api/state', known=known)
+            self.assertEqual(binary, dict(status=original['status'], body=original['body'].encode('utf-8')))
+        self.assertEqual(_wire_state(game.state), game.to_dict())
+
     def test_compact_previews_preserve_existing_state_view(self):
         runtime = BrowserRuntime(self.paths, pack_previews(self.previews), self.identities[0])
         self.assertEqual(self.request('/api/state', runtime=runtime)[1]['catalog']['scenarios'], self.previews)

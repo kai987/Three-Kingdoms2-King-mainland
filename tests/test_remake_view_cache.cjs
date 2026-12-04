@@ -75,3 +75,9 @@ assert.deepEqual(sharedCache.hydrate({...switchPacket,scenarios_token:updatedTok
 sharedCache.clear();assert.equal(sharedCache.token(true),'scenarios-v1||');
 assert.deepEqual(sharedCache.hydrate(packet(token,quote,state,fixed)),expected(fixed,state,routes));
 console.log('View cache: full hydration, immutable metadata/LRU, quote-context reuse, scenario switching, atomic malformed/missing-cache rejection and full recovery passed');
+
+const signedCache=create();
+const signed={...sharedPacket,shared_scenarios:[{id:'first', nested:[-0]}]};
+const signedView=signedCache.hydrate(signed);
+signedView.catalog.scenarios[0].nested[0]=1;
+assert(Object.is(signedCache.hydrate({...switchPacket,scenarios_token:scenariosToken}).catalog.scenarios[0].nested[0],-0));

@@ -92,11 +92,21 @@ def city_occupancy(state, city):
     return len(city.roster.officer_ids)
 
 
-def _effective_count(state, city):
+def _incoming_transfers(state):
+    by_city = {}
+    for march in state.extension.get('travel', {}).get('marches', ()):
+        if march.get('kind') == 'transfer' and state.turn <= march.get('arrival_turn', -1) <= state.turn + 3:
+            by_city.setdefault(march.get('target'), []).append(march)
+    return by_city
+
+
+def _effective_count(state, city, incoming=None):
     ids = {i for i in city.roster.officer_ids if i in state.officers and state.officers[i].alive}
     # A marching officer remains in the source roster. Only a friendly transfer
     # arriving within three ten-day turns also covers the destination's need.
-    for march in state.extension.get('travel', {}).get('marches', []):
+    marches = (state.extension.get('travel', {}).get('marches', ()) if incoming is None
+               else incoming.get(city.id, ()))
+    for march in marches:
         if (march.get('kind') == 'transfer' and march.get('target') == city.id
                 and march.get('owner') == city.owner
                 and state.turn <= march.get('arrival_turn', -1) <= state.turn + 3):
@@ -374,14 +384,17 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
     pool = state.extension['civil_staff']
     m, tick = month_index(state), _tick(state)
     sync_people(state)
+    incoming = _incoming_transfers(state)
     for key, city in sorted(state.cities.items()):
-        row = pool['cities'].setdefault(key, _ledger(state, city))
+        if key not in pool['cities']:
+            pool['cities'][key] = _ledger(state, city)
+        row = pool['cities'][key]
         if row['owner'] != city.owner:
             previous = row['owner']
             row.update(owner=city.owner, owner_since_tick=tick,
                        shortage_since_month=m, zero_since_tick=None, misses=0)
             _expire(campaign, state, city, row, 'owner_changed', cooldown=False)
-        count = _effective_count(state, city)
+        count = _effective_count(state, city, incoming)
         limit = target(campaign, key)
         if count >= limit:
             row.update(shortage_since_month=None, zero_since_tick=None, misses=0)
@@ -411,7 +424,7 @@ def synchronize(campaign, state, *, opening=False, monthly=False, checks=True):
         if row['last_checked_month'] == m:
             continue
         row['last_checked_month'] = m
-        count, limit = _effective_count(state, city), target(campaign, key)
+        count, limit = _effective_count(state, city, incoming), target(campaign, key)
         if (not _active(campaign, state, city) or _in_battle(state, key)
                 or count >= limit or row['candidate'] is not None
                 or row['cooldown_until_month'] > m
@@ -531,13 +544,14 @@ def view(campaign, state):
     if state is None or 'civil_staff' not in state.extension:
         return result
     pool = state.extension['civil_staff']
+    incoming = _incoming_transfers(state)
     encoded = ({key: runtime_view(state, person) for key, person in pool['people'].items()}
                if view_transport.encoding() else None)
     for key, city in state.cities.items():
         row = pool['cities'][key]
         employees = [(encoded[ident] if encoded is not None else runtime_view(state, pool['people'][ident])) for ident in sorted(
             i for i in city.roster.officer_ids if i in pool['people'] and state.officers[i].alive)]
-        count, effective, limit = len(employees), _effective_count(state, city), target(campaign, key)
+        count, effective, limit = len(employees), _effective_count(state, city, incoming), target(campaign, key)
         reason = _blocked_reason(campaign, state, city, state.player)
         rejectable = (row['candidate'] is not None and row['candidate']['expires_month'] > month_index(state)
                       and city.owner == state.player and state.phase == 'city' and not _in_battle(state, key))
@@ -644,7 +658,11 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
         elif person['expires_month'] <= m:
             raise ValueError('Civil staff expired candidate')
 
+    locations = {}
     for key, city in state.cities.items():
+        for ident in city.roster.officer_ids:
+            if ident in pool['people']:
+                locations.setdefault(ident, key)
         row = pool['cities'][key]
         if (not isinstance(row, dict) or set(row) != _CITY_FIELDS or row['owner'] != city.owner
                 or not _int(row['owner_since_tick'], 0, tick)
@@ -666,8 +684,7 @@ def validate(campaign, state, *, allow_legacy_profiles=False):
         from .facilities import learned_profile
         if officer is None or officer.person_id != key or officer.profile != learned_profile(state,key,officer_profile(person)):
             raise ValueError('Civil staff runtime identity/profile')
-        actual_city = next((c.id for c in state.cities.values() if key in c.roster.officer_ids),
-                           _unassigned_city(state, key, person['city']))
+        actual_city = locations[key] if key in locations else _unassigned_city(state, key, person['city'])
         if person['city'] != actual_city or person['owner'] != (officer.faction_id or 'neutral'):
             raise ValueError('Civil staff runtime location/owner')
         if not officer.alive and person['working']:

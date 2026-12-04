@@ -6,6 +6,7 @@ from . import logistics_rules, logistics_strategy, regional_market, strategic_gr
 from . import march_supply, monsoon_followup
 from . import winter_climate, winter_forecast, winter_transport, winter_travel
 from .errors import GameError
+from .travel import reading_marches
 from .officers import ref_sort_key
 from .transport_allocation import Candidate, order
 
@@ -497,7 +498,7 @@ class Pass:
         from itertools import chain
         possible = chain(self._city_offer_page(demands, plan), self._relief(demands, plan, army, convoys),
                          self._transshipment(demands, plan))
-        with (strategic_granary.quote_commitments(self.state),
+        with (reading_marches(self.game, self.state), strategic_granary.quote_commitments(self.state),
               logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
               winter_travel.candidate_quotes(self.game, self.state) as weather_snapshot):
             if self.trip_weather is not weather_snapshot:

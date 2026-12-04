@@ -5,6 +5,8 @@ use geographic endpoint calibration, never a global screen-pixel scale.
 An on-road force retains its home roster slot,
 but is excluded from defense, recruitment, allocation and subsequent orders.
 """
+from contextlib import contextmanager
+from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
@@ -51,12 +53,33 @@ def build_routes(data, spec):
     return result
 
 
+_roster_read = ContextVar('marching_personnel_read', default=None)
+
+
+@contextmanager
+def reading_marches(game, state):
+    """One synchronous quote or view, ending before any command can alter a roster."""
+    previous = _roster_read.get()
+    if previous is not None and previous[0] is game and previous[1] is state:
+        yield
+        return
+    token = _roster_read.set([game, state, None])
+    try:
+        yield
+    finally:
+        _roster_read.reset(token)
+
+
 class TravelCampaign:
     def _process_march_supply(self, state, through_turn=None):
         from .march_supply import process_march_supply
         return process_march_supply(self,state, through_turn)
 
     def _march_ids(self, state):
+        scope = _roster_read.get()
+        shared = scope is not None and scope[0] is self and scope[1] is state
+        if shared and scope[2] is not None:
+            return scope[2].copy()
         from . import battle_reinforcements, diplomacy_envoys
         ids = {i for r in state.extension.get('travel', {}).get('marches', []) for i in r['officers']}
         if visit := state.extension.get(runan_campaign.AUDIENCE):
@@ -67,7 +90,11 @@ class TravelCampaign:
         if 'transport_infrastructure' in state.extension:
             from . import transport_infrastructure
             ids.update(transport_infrastructure.marching_ids(state))
-        return ids | battle_reinforcements.marching_ids(state) | diplomacy_envoys.busy(state)
+        ids.update(battle_reinforcements.marching_ids(state))
+        ids.update(diplomacy_envoys.busy(state))
+        if shared:
+            scope[2] = ids.copy()
+        return ids
 
     def _travel_modes(self):
         return ('fastest','land','river','sea','special','explore','minimum_grain')
@@ -940,8 +967,8 @@ class TravelCampaign:
         travel = state.extension['travel']
         self._prune_marches(state)
         for row in sorted(list(travel['marches']), key=lambda r: (r['arrival_turn'], r['id'])):
-            if row not in travel['marches']: continue  # Earlier conquest may cancel a later column.
             if row['supply']['route_days'] < row['quote']['days'] or row['checked_turn'] == state.turn: continue
+            if row not in travel['marches']: continue  # Check due columns against earlier conquests.
             row['checked_turn'] = state.turn
             source, target = (state.cities[row[k]] for k in ('source', 'target'))
             ids = row['officers']

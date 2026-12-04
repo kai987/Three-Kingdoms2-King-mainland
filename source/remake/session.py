@@ -126,7 +126,8 @@ class CampaignSession:
             return self._decorate_view(self.game.view())
 
     def _decorate_view(self, result):
-        with grain_units.using(self.game.state):
+        from .travel import reading_marches
+        with grain_units.using(self.game.state), reading_marches(self.game, self.game.state):
             return self._campaign_view(result)
 
     def _campaign_view(self, result):

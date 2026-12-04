@@ -22,7 +22,11 @@ function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respo
  mutateManifest?.(manifest);assets.set('runtime/engine-manifest.json',Buffer.from(JSON.stringify(manifest)));assets.set('runtime/python.zip',bundle);assets.set(previewUrl,compressedPreviews?gzipSync(preview):preview);changeAsset?.(assets);
  const messages=[],requests=[],writes=new Map(),removed=[],dispatches=[],compactDispatches=[],timers=[],unpacked=[];let runCount=0,releaseRuntime;
  const result=(revision,compact=false)=>({toJs:()=>({status:200,body:JSON.stringify({revision,game:null,...(compact?{view_cache:{token:'verified-catalog-token'}}:{})})}),destroy(){}});
- const bridge={dispatch_json(...args){dispatches.push(args);return result(dispatches.length);},dispatch_compact_json(...args){compactDispatches.push(args);return result(compactDispatches.length,true);}};
+ const bridge={dispatch_json(...args){dispatches.push(args);return result(dispatches.length);},dispatch_compact_json(...args){compactDispatches.push(args);return result(compactDispatches.length,true);},
+ dispatch_compact_bytes(...args){compactDispatches.push(args);const reply=result(compactDispatches.length,true);
+  const encoded=new TextEncoder().encode('x'+reply.toJs().body+'y').subarray(1,-1);
+  return {toJs:()=>({status:200,body:encoded}),destroy(){}};
+ }};
  const globals=new Map();
  const py={FS:{mkdirTree(){},writeFile(name,raw){writes.set(name,Buffer.from(raw));},unlink(name){removed.push(name);writes.delete(name);}},globals,unpackArchive(raw,type,options){unpacked.push({raw:Buffer.from(raw),type,options});},runPython(){runCount++;return bridge;}};
  const loadPyodide=()=>gateRuntime?new Promise(resolve=>{releaseRuntime=()=>resolve(py);}):Promise.resolve(py);
@@ -69,9 +73,9 @@ function fixture({gateRuntime=false,failures={},mutateManifest,changeAsset,respo
  assert.equal(concurrent.dispatches.at(-1)[2],raw,'mutating request text is passed unchanged');
  concurrent.self.onmessage({data:{type:'request',id:2,path:'/api/state',method:'GET',body:null}});await until(()=>concurrent.messages.some(row=>row.type==='response'&&row.id===2));assert.equal(concurrent.dispatches.at(-1).length,2,'GET still omits JsNull body');
  assert.equal(concurrent.compactDispatches.length,0,'legacy callers never enter the compact Python boundary');
- concurrent.self.onmessage({data:{type:'request',id:3,path:'/api/state',method:'GET',body:null,view_cache:''}});await until(()=>concurrent.messages.some(row=>row.type==='response'&&row.id===3));
+ concurrent.self.onmessage({data:{type:'request',id:3,path:'/api/state',method:'GET',body:null,view_cache:'',accept_utf8:true}});await until(()=>concurrent.messages.some(row=>row.type==='response'&&row.id===3));
  assert.deepEqual(concurrent.compactDispatches.at(-1),['/api/state','GET','',''],'first compact GET uses an empty body instead of JsNull and an empty known token');
- assert.equal(concurrent.dispatches.length,2);assert.equal(JSON.parse(concurrent.messages.find(row=>row.id===3).body).view_cache.token,'verified-catalog-token');
+ assert.equal(concurrent.dispatches.length,2);assert.equal(JSON.parse(new TextDecoder().decode(concurrent.messages.find(row=>row.id===3).body)).view_cache.token,'verified-catalog-token');
  concurrent.self.onmessage({data:{type:'request',id:4,path:'/api/command',method:'POST',body:raw,view_cache:'verified-catalog-token'}});await until(()=>concurrent.messages.some(row=>row.type==='response'&&row.id===4));
  assert.deepEqual(concurrent.compactDispatches.at(-1),['/api/command','POST',raw,'verified-catalog-token'],'subsequent compact commands retain raw body and pass the known token unchanged');
  assert.equal(concurrent.compactDispatches.length,2);assert.equal(concurrent.dispatches.length,2,'compact dispatch does not replay the same command through the legacy boundary');

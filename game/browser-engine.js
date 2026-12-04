@@ -59,7 +59,7 @@
  function receiveResponse(requests,message){
   if(message.type!=='response'||!requests.has(message.id))return;
   const request=requests.get(message.id);
-  if(Number.isInteger(message.status)&&message.status>=200&&message.status<600&&typeof message.body==='string')
+  if(Number.isInteger(message.status)&&message.status>=200&&message.status<600&&(typeof message.body==='string'||message.body instanceof ArrayBuffer))
    request.resolve(new Response(message.body,{status:message.status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}}));
   else request.reject(unavailable());
  }
@@ -77,7 +77,7 @@
     reject:error=>{cleanup();reject(error);}
    });
    signal?.addEventListener('abort',abort,{once:true});
-   try{target.postMessage({type:'request',id,...request});}catch{abort();}
+   try{target.postMessage({type:'request',id,...request,...(typeof request.view_cache==='string'?{accept_utf8:true}:{})});}catch{abort();}
   });
  }
  function listenActive(target,token){

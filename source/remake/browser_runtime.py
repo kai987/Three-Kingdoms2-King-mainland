@@ -225,6 +225,12 @@ class BrowserRuntime:
         return self.dispatch_json(path, method, body, _known=tokens['legacy'] or tokens['view'] or '',
                                   _known_scenarios=tokens['scenarios'])
 
+    def dispatch_compact_bytes(self, path, method='GET', body=None, known=''):
+        """Return the exact JSON bytes for a transferable worker response."""
+        response = self.dispatch_compact_json(path, method, body, known)
+        response['body'] = response['body'].encode('utf-8')
+        return response
+
     def dispatch_json(self, path, method='GET', body=None, *, _known=None, _known_scenarios=None):
         """Return only status and JSON text; caller input is never executable."""
         try:
