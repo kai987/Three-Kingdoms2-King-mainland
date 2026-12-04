@@ -508,7 +508,7 @@ jobs:
           sparse-checkout: |
             /tests/browser_engine_smoke.mjs
             /game/view-cache.js
-            /tools/ci/gate.py
+            /tools/ci/
             /tools/web-runtime/
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
