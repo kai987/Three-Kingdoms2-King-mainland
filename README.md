@@ -1,0 +1,15 @@
+# Runtime verification evidence
+
+Source commit `333f7ac8f7a5d7ef3340c4ca9894164295287be5`. Comparison commit `1ca67786805720b3aa733db61fb5237e5fc92cec`. Measurements and properties use the game's own entry points or the specific kernels identified in the report.
+
+- [Engineering report and reproduction steps](https://github.com/kai987/Three-Kingdoms2-King-mainland/blob/333f7ac8f7a5d7ef3340c4ca9894164295287be5/docs/runtime-verification/README.md)
+- [Source checks for the exact development revision](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47309259446)
+- [All non-merge commits through the measured baseline](history.csv). Unclassified commits have not been individually adjudicated as bugs or features. The named properties describe individual behaviors.
+- [Explicit Python guards](python-guards.tsv). The 1,471 rows are runtime predicates in `source/remake` selected from assertions, conditional raises and calls to a helper named `require`. A guard can be input validation or one half of a broader invariant. Each row includes its exact source path and line. The scan omits inferred state relationships, other languages and predicates expressed in other forms.
+- [Exact duplicate windows](duplicate-windows.json). Later occurrences of byte-identical eight-line windows covered 1,793 distinct lines out of 216,398. The count includes data tables and historical verification tools. It estimates literal repetition only. It does not establish semantic redundancy or permission to remove those lines.
+- [Static bundle comparison](static-build-comparison.json). Both local builds contained 5,137 files including their build receipts. Only the Python engine zip and two identity manifests changed.
+- [Original fixes](original-fix-results.json). The property runner exercises the old and corrected movement and derived-roster functions in the present test harness. For the older movement interface it tests advance through the predecessor and delegates unsupported retreat to the current function. These measurements concern the transplanted functions.
+- [Raw browser timings](browser). Two browser processes per build. `control_ms` are UI wall times for the uninstrumented worker. Instrumented phase times are also included. Control runs independently verify the turn-end save and view digests. All four inputs and revisions are identified in the report.
+- [Full and compact save property](campaign_replay_property.py). For each published catalog, start a deterministic observer game, advance a seed-selected 1–3 turns, reload its current full and compact saves in independent campaigns, read the view and advance each copy. Compare every full save including RNG and checksum. The JSONL files contain one record per completed scenario on each backend.
+
+Run the Python evidence scripts from the source checkout with `PYTHONPATH=source:tests`. The native comparison script expects the two public test inputs under `build/runtime-study`. The movement microbenchmark uses the historical source from Git. The bitvector and integer proof is reproducible with `uv run tools/verification/prove_runtime_invariants.py` in the source checkout.

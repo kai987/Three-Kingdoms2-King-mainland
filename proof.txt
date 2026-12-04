@@ -1,0 +1,3 @@
+unsat: orthogonal neighbors agree on all 2^160 board masks
+unsat: cargo loss is bounded and exactly accounts for fractional carry
+exhaustive: grant monotonicity and caps for all 1539 supported schema/city-count pairs

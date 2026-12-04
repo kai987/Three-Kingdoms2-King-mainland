@@ -1,0 +1,26 @@
+{
+  "code": "333f7ac8f7a5d7ef3340c4ca9894164295287be5",
+  "base": "1ca67786805720b3aa733db61fb5237e5fc92cec",
+  "ci_run": 47309259446,
+  "scenarios": 29,
+  "observer_seeds": [
+    410301,
+    410329
+  ],
+  "cross_backend_replay_sha256": "b49bfee3196de5d6d3a0c4ba36787dba4b4083ea534ea9967aeadbfc38ad20bc",
+  "byte_identical_to_python": true,
+  "separate_local_regressions": {
+    "native_focused_tests_per_backend": 109,
+    "runtime_tests_per_backend": 38,
+    "additional_catalog_property_per_backend": 1,
+    "overlap_between_suites": true,
+    "node_scripts": 66,
+    "wasm_vectors": 24689,
+    "rust_crate_tests": 16
+  },
+  "proof_output": [
+    "unsat: orthogonal neighbors agree on all 2^160 board masks",
+    "unsat: cargo loss is bounded and exactly accounts for fractional carry",
+    "exhaustive: grant monotonicity and caps for all 1539 supported schema/city-count pairs"
+  ]
+}

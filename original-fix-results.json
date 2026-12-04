@@ -1,0 +1,30 @@
+[
+  {
+    "rev": "da3879bc^",
+    "property": "test_derived_catalog_idempotent_for_reordered_rosters",
+    "passed": false,
+    "details": [
+      "ValueError: Runan officer identity is already in use"
+    ]
+  },
+  {
+    "rev": "da3879bc",
+    "property": "test_derived_catalog_idempotent_for_reordered_rosters",
+    "passed": true,
+    "details": []
+  },
+  {
+    "rev": "6a3a4f67^",
+    "property": "test_shortest_first_step_and_frame",
+    "passed": false,
+    "details": [
+      "AssertionError: True != False : 0"
+    ]
+  },
+  {
+    "rev": "6a3a4f67",
+    "property": "test_shortest_first_step_and_frame",
+    "passed": true,
+    "details": []
+  }
+]
