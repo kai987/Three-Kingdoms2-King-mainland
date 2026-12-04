@@ -5,7 +5,7 @@ module neither loads a ROM nor runs recovered machine code. Training and guard
 remain documented remake adjustments after the original contact calculation.
 Formation/order edits and movement previews consume no RNG.
 """
-from collections import deque
+from functools import lru_cache
 from copy import deepcopy
 from .errors import GameError
 from . import battle_experience, battle_grid, presentation, equipment
@@ -38,6 +38,7 @@ THRESHOLDS = (
 # Original16x10 castle collision classes, physical1:8A30 / bank15:CB59.
 WALLS = frozenset(((6,0),(11,0),(11,1),(6,2),(11,2),(6,3),(7,3),
  (8,3),(9,3),(11,3),(6,7),(7,7),(8,7),(9,7),(11,7),(6,8),(11,8),(11,9)))
+MIRRORED_WALLS = frozenset((15-x, y) for x, y in WALLS)
 FIELDS = {'schema','actor','target','fort','map_id','cell','stage','round',
           'formations','orders','units'}
 OPTIONAL_FIELDS = {'mode','piece_orders','events','attack_bases','squad_sizes'}
@@ -129,7 +130,7 @@ def player_engaged(state,row=None):
 
 def _walls(battle, row):
     if _mode(row)=='field':return frozenset()
-    return WALLS if _side(battle,row['fort'])=='defenders' else {(15-x,y)for x,y in WALLS}
+    return WALLS if _side(battle,row['fort'])=='defenders' else MIRRORED_WALLS
 
 
 def _position(side, kind, slot, formation, fortified):
@@ -252,10 +253,6 @@ def _distance(first,second):
     return abs(first['x']-second['x'])+abs(first['y']-second['y'])
 
 
-def _occupied(row,piece):
-    return {(p['x'],p['y']) for p in row['units']if p is not piece and _live(p)}
-
-
 def _ray_target(row,piece,enemies):
     # Original baseline ray probes accept distances2..4. Castle class4/5
     # does not block these arrows; a nearer occupied cell does.
@@ -269,44 +266,65 @@ def _ray_target(row,piece,enemies):
     return None
 
 
-def _move_toward(battle,row,piece,goal,*,retreat=False):
-    """Take one legal shortest-path step; tie order is a remake adaptation.
+# Each 16-bit row occupies one contiguous lane of a 160-bit board.
+_BOARD = (1 << 160) - 1
+_WEST = _BOARD // 65535
+_EAST = _WEST << 15
 
-    Waiting friends and native walls must permit a temporary step away from
-    the commander. A living commander remains occupied: approach a free contact
-    cell rather than planning through it. Retreat can use any free own-edge
-    cell, so a blocked original row does not prevent withdrawal indefinitely.
-    """
-    occupied=_occupied(row,piece);walls=_walls(battle,row)
-    source=(piece['x'],piece['y'])
-    directions=((0,-1),(-1,0),(1,0),(0,1))
-    legal=lambda p:0<=p[0]<16 and 0<=p[1]<10 and p not in occupied and p not in walls
-    if goal in walls:return False
+
+def _neighbors(cells):
+    return (((cells & ~_EAST) << 1 | (cells & ~_WEST) >> 1 |
+             cells << 16 | cells >> 16) & _BOARD)
+
+
+@lru_cache(maxsize=3)
+def _open_cells(walls):
+    return _BOARD ^ sum(1 << (y * 16 + x) for x, y in walls)
+
+
+def _move_toward(battle, row, piece, goal, *, retreat=False):
+    """Reverse distance layers find all shortest first steps; break ties at the source."""
+    x, y = piece['x'], piece['y']
+    gx, gy = goal
+    if not 0 <= gx < 16 or (not retreat and not 0 <= gy < 10):
+        return False
+    origin = 1 << (y * 16 + x)
+    target = (1 << (gy * 16 + gx)) if 0 <= gy < 10 else 0
+    free = _open_cells(_walls(battle, row))
+    if target and not free & target:
+        return False
+    for unit in row['units']:
+        if unit is not piece and _live(unit):
+            free &= ~(1 << (unit['y'] * 16 + unit['x']))
     if retreat:
-        goals={(goal[0],y)for y in range(10)if legal((goal[0],y))}
-    elif goal in occupied:
-        goals={(goal[0]+dx,goal[1]+dy)for dx,dy in directions if legal((goal[0]+dx,goal[1]+dy))}
+        goals = (_WEST << gx) & free
     else:
-        goals={goal}if legal(goal)else set()
-    if not goals or source in goals:return False
-    queue=deque([source]);previous={source:None}
-    while queue:
-        here=queue.popleft()
-        if here in goals:
-            while previous[here]!=source:here=previous[here]
-            piece['x'],piece['y']=here
+        goals = target if target & free else _neighbors(target) & free
+    if goals & origin:
+        return False
+    first_steps = _neighbors(origin) & free
+    if not first_steps:
+        return False
+    layer = goals
+    while layer and not layer & first_steps:
+        free &= ~layer
+        layer = _neighbors(layer) & free
+    if not layer:
+        return False
+
+    # Forward BFS preferred the closer axis (horizontal first on equal gaps),
+    # then up, left, right, down. Only its first step is ever committed.
+    horizontal = (1 if gx > x else -1, 0)
+    vertical = (0, 1 if gy > y else -1)
+    preferred = [horizontal] if gx != x else []
+    if gy != y:
+        preferred.insert(0 if abs(gy-y) > abs(gx-x) else len(preferred), vertical)
+    for dx, dy in (*preferred, (0,-1), (-1,0), (1,0), (0,1)):
+        nx, ny = x + dx, y + dy
+        if 0 <= nx < 16 and 0 <= ny < 10 and layer & (1 << (ny*16 + nx)):
+            piece['x'], piece['y'] = nx, ny
             return True
-        dx,dy=goal[0]-here[0],goal[1]-here[1]
-        axes=[(1 if dx>0 else -1,0)]if dx else[]
-        if dy:axes.append((0,1 if dy>0 else -1))
-        if abs(dy)>abs(dx):axes.reverse()
-        # Preserve the former closer-axis preference on ties, then consider
-        # all remaining directions. No wall, friend or enemy is traversable.
-        for sx,sy in axes+[step for step in directions if step not in axes]:
-            point=here[0]+sx,here[1]+sy
-            if legal(point)and point not in previous:
-                previous[point]=here;queue.append(point)
-    return False
+    raise AssertionError('Reachable layer has no adjacent first step')
 
 
 def _hit(game,state,row,piece,target,*,ranged=False):

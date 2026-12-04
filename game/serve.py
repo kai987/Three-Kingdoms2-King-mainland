@@ -178,34 +178,44 @@ def event_scene_static_assets():
             for scene in EVENT_SCENE_IDS}
 
 
-def battle_static_assets(here=None):
-    """Ship only manifest-listed PNGs, never the original ROM or emulator states."""
+def _listed_assets(here, directory, schema, filenames, *, limit=None, index_fallback=False, scale=None):
+    """Resolve reviewed manifest filenames; preserve each family's admission and size policy."""
     here = Path(here) if here is not None else HERE
-    base = here / 'assets/battle-original'
-    result = {'/assets/battle-original/index.json':
-              ('assets/battle-original/index.json', 'application/json; charset=utf-8')}
-    if (here / 'assets').is_symlink() or base.is_symlink() or (base / 'index.json').is_symlink():
+    base = here / 'assets' / directory
+    index = base / 'index.json'
+    if (here / 'assets').is_symlink() or base.is_symlink() or index.is_symlink():
         return {}
+    prefix = '/assets/' + directory + '/'
+    result = {prefix + 'index.json': (prefix[1:] + 'index.json', 'application/json; charset=utf-8')}
+    pattern = re.compile(re.escape(prefix) + filenames)
+
+    def visit(value):
+        if isinstance(value, dict):
+            path = value.get('path')
+            if isinstance(path, str) and pattern.fullmatch(path) and (limit is None or len(result) < limit):
+                target = here / path[1:]
+                if not target.is_symlink() and target.is_file():
+                    mime = 'image/png' if path.endswith('.png') else 'application/json; charset=utf-8'
+                    result[path] = (path[1:], mime)
+            for item in value.values():
+                visit(item)
+        elif isinstance(value, list):
+            for item in value:
+                visit(item)
+
     try:
-        data = json.loads((base / 'index.json').read_text(encoding='utf-8'))
-        if not isinstance(data, dict) or data.get('schema') != 'tk2-battle-original-v1':
+        data = json.loads(index.read_text(encoding='utf-8'))
+        if isinstance(data, dict) and data.get('schema') == schema and (scale is None or data.get('scale') == scale):
+            visit(data)
             return result
-        def visit(value):
-            if isinstance(value, dict):
-                path = value.get('path')
-                if isinstance(path, str) and re.fullmatch(r'/assets/battle-original/[A-Za-z0-9_-]+\.png', path):
-                    target = here / path.lstrip('/')
-                    if not target.is_symlink() and target.is_file():
-                        result[path] = (path.lstrip('/'), 'image/png')
-                for row in value.values():
-                    visit(row)
-            elif isinstance(value, list):
-                for row in value:
-                    visit(row)
-        visit(data)
     except (OSError, ValueError):
         pass
-    return result
+    return result if index_fallback else {}
+
+
+def battle_static_assets(here=None):
+    return _listed_assets(here, 'battle-original', 'tk2-battle-original-v1',
+                          r'[A-Za-z0-9_-]+\.png', index_fallback=True)
 
 
 def battlefield_static_assets(here=None):
@@ -232,66 +242,13 @@ def battlefield_static_assets(here=None):
 
 
 def siege_static_assets(here=None):
-    """Only reviewed native siege PNG/data listed by its shipped manifest."""
-    here = Path(here) if here is not None else HERE
-    base = here / 'assets/siege-original'
-    index = base / 'index.json'
-    if (here / 'assets').is_symlink() or base.is_symlink() or index.is_symlink():
-        return {}
-    result = {'/assets/siege-original/index.json':
-              ('assets/siege-original/index.json', 'application/json; charset=utf-8')}
-    try:
-        data = json.loads(index.read_text(encoding='utf-8'))
-        if data.get('schema') != 'tk2-original-siege-assets-v1':
-            return {}
-        def visit(value):
-            if isinstance(value, dict):
-                path = value.get('path')
-                if isinstance(path, str) and re.fullmatch(r'/assets/siege-original/[a-z0-9_-]+\.(?:png|json)', path):
-                    target = here / path.lstrip('/')
-                    if not target.is_symlink() and target.is_file() and len(result) < 128:
-                        mime = 'image/png' if path.endswith('.png') else 'application/json; charset=utf-8'
-                        result[path] = (path.lstrip('/'), mime)
-                for row in value.values():
-                    visit(row)
-            elif isinstance(value, list):
-                for row in value:
-                    visit(row)
-        visit(data)
-    except (OSError, ValueError, AttributeError):
-        return {}
-    return result
+    return _listed_assets(here, 'siege-original', 'tk2-original-siege-assets-v1',
+                          r'[a-z0-9_-]+\.(?:png|json)', limit=128)
 
 
 def battle_marker_static_assets(here=None):
-    """Publish only the reviewed original tactical flag atlas and its evidence."""
-    here = Path(here) if here is not None else HERE
-    base = here / 'assets/battle-markers-original'
-    index = base / 'index.json'
-    if (here / 'assets').is_symlink() or base.is_symlink() or index.is_symlink():
-        return {}
-    result = {'/assets/battle-markers-original/index.json':
-              ('assets/battle-markers-original/index.json', 'application/json; charset=utf-8')}
-    try:
-        data = json.loads(index.read_text(encoding='utf-8'))
-        if data.get('schema') != 'tk2-battle-markers-original-v1':
-            return {}
-        def visit(value):
-            if isinstance(value, dict):
-                path = value.get('path')
-                if isinstance(path, str) and re.fullmatch(r'/assets/battle-markers-original/[a-z0-9_-]+\.(?:png|json)', path):
-                    target = here / path.lstrip('/')
-                    if not target.is_symlink() and target.is_file() and len(result) < 16:
-                        result[path] = (path.lstrip('/'), 'image/png' if path.endswith('.png') else 'application/json; charset=utf-8')
-                for row in value.values():
-                    visit(row)
-            elif isinstance(value, list):
-                for row in value:
-                    visit(row)
-        visit(data)
-    except (OSError, ValueError, AttributeError):
-        return {}
-    return result
+    return _listed_assets(here, 'battle-markers-original', 'tk2-battle-markers-original-v1',
+                          r'[a-z0-9_-]+\.(?:png|json)', limit=16)
 
 
 def soldier_combat_static_assets(here=None):
@@ -364,34 +321,8 @@ def soldier_combat_static_assets(here=None):
 
 
 def enhanced_battle_static_assets(here=None):
-    """Only the shipped4x battle manifest and its fixed PNG filenames are public."""
-    here = Path(here) if here is not None else HERE
-    base = here / 'assets/battle-enhanced'
-    index = base / 'index.json'
-    if (here / 'assets').is_symlink() or base.is_symlink() or index.is_symlink():
-        return {}
-    result = {'/assets/battle-enhanced/index.json':
-              ('assets/battle-enhanced/index.json', 'application/json; charset=utf-8')}
-    try:
-        data = json.loads(index.read_text(encoding='utf-8'))
-        if not isinstance(data, dict) or data.get('schema') != 'tk2-battle-enhanced-v1' or data.get('scale') != 4:
-            return result
-        def visit(value):
-            if isinstance(value, dict):
-                path = value.get('path')
-                if isinstance(path, str) and re.fullmatch(r'/assets/battle-enhanced/[A-Za-z0-9_-]+\.png', path):
-                    target = here / path.lstrip('/')
-                    if not target.is_symlink() and target.is_file():
-                        result[path] = (path.lstrip('/'), 'image/png')
-                for row in value.values():
-                    visit(row)
-            elif isinstance(value, list):
-                for row in value:
-                    visit(row)
-        visit(data)
-    except (OSError, ValueError):
-        pass
-    return result
+    return _listed_assets(here, 'battle-enhanced', 'tk2-battle-enhanced-v1',
+                          r'[A-Za-z0-9_-]+\.png', index_fallback=True, scale=4)
 
 
 class GameHTTPServer(ThreadingHTTPServer):

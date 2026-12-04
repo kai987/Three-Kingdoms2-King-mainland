@@ -1278,6 +1278,10 @@
         "boot"
       ]
     },
+    "tests/test_remake_runtime_properties.py": {
+      "tier": "related",
+      "groups": ["battle", "logistics", "scenarios", "save"]
+    },
     "tests/test_remake_soldier_pathfinding.py": {
       "tier": "related",
       "groups": [
