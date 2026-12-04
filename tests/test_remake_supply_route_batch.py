@@ -141,6 +141,8 @@ class SupplyRouteBatchTests(TestCase):
         pairs = [(SOURCE, TARGET), (TARGET, SOURCE)]
         expected = logistics._safe_engine(game, policy)._python_supply_paths(state, OWNER, pairs)
         with game._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as batch:
+            game._python_supply_paths(state, OWNER, [(SOURCE, TARGET)])
+            batch.assert_not_called()
             game._python_supply_paths(state, OWNER, pairs)
             safe = logistics._safe_engine(game, policy)
             self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))

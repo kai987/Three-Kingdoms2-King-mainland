@@ -132,7 +132,7 @@ class TravelCampaign:
                           adjacent=adjacent)
         return self._python_travel_path(state, source, target, owner, mode, adjacent=adjacent)
 
-    def _python_route_graph(self, state, *, scoped=None):
+    def _python_route_graph(self, state, *, scoped=None, batch_supply=False):
         from .route_hazards import evaluate_leg, route_allowed
         routes = self._known_routes(state)
         winter = winter_weather.movement(state)
@@ -146,7 +146,7 @@ class TravelCampaign:
         # Filtered logistics graphs reference the same immutable catalog roads.
         # Cross the native/WASM boundary once for their directed, dated legs.
         batch = getattr(self, '_supply_search', None)
-        if batch is not None and winter and 'dated_legs' not in adjoining and ai_core.enabled():
+        if batch_supply and batch is not None and winter and 'dated_legs' not in adjoining and ai_core.enabled():
             dated = batch['legs'].setdefault(state.month, {})
             missing = [r for r in routes if id(r) not in dated]
             if missing:
@@ -220,7 +220,7 @@ class TravelCampaign:
         # Unfiltered AI batches can share weather-adjusted legs and adjacency
         # within the current route phase. Access and paths are still per query.
         scoped = None if prepared_directions is None else (prepared_directions, {})
-        graph = self._python_route_graph(state, scoped=scoped)
+        graph = self._python_route_graph(state, scoped=scoped, batch_supply=len(targets) > 1)
         allowed = {}
         if getattr(self, '_supply_search', None) is not None and winter_weather.movement(state):
             # Only settled physical paths survive successive queries. Territory
