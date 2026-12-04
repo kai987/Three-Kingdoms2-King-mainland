@@ -81,7 +81,19 @@ def validate_plan(plan, head=None):
                 or any(type(reuse[key]) is not int or reuse[key] < 1 for key in ('number', 'run_id', 'attempt'))
                 or any(not SHA.fullmatch(str(reuse[key])) for key in ('head', 'tree'))):
             raise ValueError('Invalid PR verification provenance')
+    if 'manual_reuse' in plan:
+        reuse = plan['manual_reuse']
+        if (not plan['full'] or plan['publish'] or 'pr_reuse' in plan
+                or not isinstance(reuse, dict) or set(reuse) != {'run_id', 'attempt', 'head', 'tree'}
+                or type(reuse['run_id']) is not int or reuse['run_id'] < 1
+                or type(reuse['attempt']) is not int or reuse['attempt'] != 1
+                or any(not SHA.fullmatch(str(reuse[key])) for key in ('head', 'tree'))):
+            raise ValueError('Invalid standalone verification provenance')
     return plan
+
+
+def reused_verification(plan):
+    return plan.get('pr_reuse') or plan.get('manual_reuse')
 
 
 def required_jobs(plan):
@@ -109,7 +121,7 @@ def verify_jobs(plan, needs):
         raise ValueError('Missing or unregistered verification jobs')
     for name, required in expected.items():
         result = needs[name].get('result')
-        if required and plan.get('pr_reuse') and name != 'web-build':
+        if required and reused_verification(plan) and name != 'web-build':
             if result != 'skipped':
                 raise ValueError(f'Expected a reused result for {name}: {result}')
         elif required and result != 'success':
@@ -160,11 +172,14 @@ def summary(plan):
              'Scenarios: ' + (', '.join(f'`{value}`' for value in plan['scenario_ids']) or 'global checks / group defaults'),
              f'Publication requested: `{str(plan["publish"]).lower()}`', '',
              '| Job | Required |', '| --- | --- |']
-    reuse = plan.get('pr_reuse')
+    reuse = reused_verification(plan)
     for name, run in required.items():
-        result = ('verified in PR' if reuse and name != 'web-build' else 'yes') if run else 'not needed for this scope'
+        result = ('verified in a prior run' if reuse and name != 'web-build' else 'yes') if run else 'not needed for this scope'
         lines.append(f'| {name} | {result} |')
-    if reuse:
+    if plan.get('manual_reuse'):
+        lines += ['', f"Reused standalone full verification from run `{reuse['run_id']}`.",
+                  f"Verified source tree: `{reuse['tree']}`."]
+    elif reuse:
         lines += ['', f'Reused PR #{reuse["number"]}, run `{reuse["run_id"]}` attempt `{reuse["attempt"]}`.',
                   f'Tested merge: `{reuse["head"]}`. Shared source tree: `{reuse["tree"]}`.']
     # JSON fencing escapes filenames as data rather than rendering their Markdown.
@@ -222,7 +237,7 @@ def main(argv=None):
         for key in FLAGS:
             print(f'{key}={str(plan[key]).lower()}')
         print(f'mode={plan["mode"]}')
-        print(f'reuse={str("pr_reuse" in plan).lower()}')
+        print(f'reuse={str(bool(reused_verification(plan))).lower()}')
     elif args.command == 'summary':
         print(summary(plan))
     elif args.command == 'docs':

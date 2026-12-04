@@ -15,7 +15,7 @@ SCHEMA = 'tk2-pr-verification-v1'
 WORKFLOW = '.github/workflows/remake.yml'
 PROOF_KEYS = ('mode', *[key for key in FLAGS if key != 'publish'],
               'groups', 'python_groups', 'scenario_ids', 'removed_scenario_ids')
-RECEIPT_PLAN_KEYS = ('schema', 'head', 'publish', *PROOF_KEYS)
+RECEIPT_PLAN_KEYS = ('schema', 'head', 'publish', 'manual_reuse', *PROOF_KEYS)
 MAX_RECEIPT_BYTES = 64 * 1024
 LOOKUP_ERRORS = (OSError, ValueError, RuntimeError, TypeError, KeyError,
                  AttributeError, subprocess.SubprocessError)
@@ -99,6 +99,9 @@ def verify(repo, plan, candidate, proof, *, api=gh_api):
             pr_plan.get(key) != plan.get(key) for key in PROOF_KEYS):
         raise ValueError('PR checks do not cover the exact release plan')
     local_tree = tree(repo, plan['head'])
+    manual = pr_plan.get('manual_reuse')
+    if manual and (manual['head'] != candidate['feature'] or manual['tree'] != local_tree):
+        raise ValueError('The PR receipt references a different standalone source tree')
     if proof.get('tree') != local_tree:
         raise ValueError('PR and main source trees differ')
     endpoint = f"repos/{candidate['repository']}"
