@@ -76,6 +76,11 @@ jobs:
           path: build/ci/pr-proof
           github-token: ${{ github.token }}
           run-id: ${{ steps.pr.outputs.run_id }}
+      - name: Reuse a completed standalone full check of the same PR tree
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B tools/ci/manual_reuse.py --plan build/ci/test-plan.json
       - name: Validate PR evidence and finalize required jobs
         id: plan
         env:
@@ -481,8 +486,8 @@ jobs:
           python -B game/build_web.py --output build/web
           content=$(python -B tools/ci/gate.py artifact --root build/web --head "$GITHUB_SHA")
           printf 'content_sha256=%s\n' "$content" >> "$GITHUB_OUTPUT"
-      # A reused PR has no browser matrix to unblock. Check the fresh main build in place.
-      - name: Check WASM and CPU replay parity for a reused PR
+      # Check parity directly on each fresh build when reusing a full matrix.
+      - name: Check WASM and CPU replay parity for reused verification
         if: needs.scope.outputs.reuse == 'true'
         run: node tests/browser_engine_smoke.mjs build/web
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

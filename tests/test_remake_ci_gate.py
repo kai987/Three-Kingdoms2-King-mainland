@@ -17,6 +17,7 @@ spec = importlib.util.spec_from_file_location('ci_gate', ROOT / 'tools/ci/gate.p
 gate = importlib.util.module_from_spec(spec)
 with patch.object(sys, 'path', [str(ROOT / 'tools/ci'), *sys.path]):
     spec.loader.exec_module(gate)
+    import manual_reuse
     import verify_study
     import pr_reuse
     import verified_web
@@ -284,6 +285,72 @@ class PRVerificationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gate.validate_plan(dict(value, publish=False))
 
+    def test_pr_receipt_links_reused_manual_run_to_feature_and_tree(self):
+        reuse = dict(run_id=16, attempt=1, head=self.candidate['feature'], tree=self.tree)
+        pr_plan = dict(self.release, head=self.tested, publish=False, manual_reuse=reuse)
+        proof = pr_reuse.receipt(self.root, pr_plan, 'kai987/game', 3, self.candidate['feature'], 30, 2)
+        self.assertEqual(proof['plan']['manual_reuse'], reuse)
+        pr_reuse.verify(self.root, self.release, self.candidate, proof, api=lambda _: self.commit)
+        needs = outcomes(pr_plan)
+        for job in gate.JOBS:
+            if job != 'web-build':
+                needs[job]['result'] = 'skipped'
+        gate.verify_jobs(pr_plan, needs)
+        needs['web-build']['result'] = 'skipped'
+        with self.assertRaisesRegex(ValueError, 'web-build'):
+            gate.verify_jobs(pr_plan, needs)
+        with patch.dict(reuse, tree='e' * 40), self.assertRaisesRegex(ValueError, 'standalone source tree'):
+            pr_reuse.verify(self.root, self.release, self.candidate, proof, api=lambda _: self.commit)
+
+    def test_completed_manual_run_must_match_full_plan_workflow_and_reviewed_tree(self):
+        repo = 'kai987/game'
+        branch = 'codex/fix'
+        tested = self.git('commit-tree', self.tree, '-p', self.base, '-p', self.head, '-m', 'merge')
+        event = {'pull_request': {'head': dict(sha=self.head, ref=branch, repo={'full_name': repo}),
+                                  'base': dict(sha=self.base, ref='main', repo={'full_name': repo})}}
+        pr_plan = dict(self.release, head=tested, publish=False)
+        checked = dict(pr_plan, head=self.head)
+        current = dict(event='pull_request', path=pr_reuse.WORKFLOW, workflow_id=9, head_sha=self.head,
+                       head_repository={'full_name': repo}, created_at='2026-12-04T02:00:00Z')
+        run = dict(current, id=16, event='workflow_dispatch', status='completed', conclusion='success',
+                   head_branch=branch, run_attempt=1, updated_at='2026-12-04T01:59:00Z',
+                   referenced_workflows=[dict(path=f'{repo}/.github/workflows/web-checks.yml@{self.head}',
+                                              sha=self.head, ref=f'refs/heads/{branch}')])
+        steps = [dict(name=name, conclusion='success') for name in sorted(manual_reuse.GATE_STEPS)]
+        gate_job = dict(name='verify / gate', run_id=16, run_attempt=1, status='completed',
+                        conclusion='success', head_sha=self.head, steps=steps)
+        artifact = dict(id=19, expired=False, name=f'test-plan-{self.head}', size_in_bytes=200)
+
+        def api(endpoint):
+            if endpoint.endswith('/runs/20'):
+                return current
+            if '/workflows/remake.yml/runs?' in endpoint:
+                return {'workflow_runs': [run]}
+            if '/attempts/1/jobs?' in endpoint:
+                return {'jobs': [gate_job]}
+            if '/runs/16/artifacts?' in endpoint:
+                return {'artifacts': [artifact]}
+            self.fail(f'Unexpected API endpoint: {endpoint}')
+
+        def lookup():
+            return manual_reuse.find(self.root, repo, pr_plan, event, 20, api=api,
+                                     load_plan=lambda _repo, artifact_id: checked)
+        self.assertEqual(lookup(), dict(run_id=16, attempt=1, head=self.head, tree=self.tree))
+        for target, change in (
+                (current, {'event': 'push'}), (run, {'workflow_id': 10}),
+                (run, {'status': 'in_progress'}), (run, {'conclusion': 'failure'}),
+                (run, {'run_attempt': 2}), (run, {'referenced_workflows': []}),
+                (run, {'updated_at': '2026-12-04T02:01:00Z'}), (run, {'head_branch': 'other'}),
+                (gate_job, {'steps': steps[:-1]}), (artifact, {'expired': True}),
+                (checked, {'publish': True}), (checked, {'removed_scenario_ids': ['removed']}),
+                (pr_plan, {'head': self.tested}), (event['pull_request']['head'], {'repo': {'full_name': 'fork/game'}})):
+            with self.subTest(change=change), patch.dict(target, change):
+                self.assertIsNone(lookup())
+        with patch.object(manual_reuse, 'tree', side_effect=[self.tree, '0' * 40]):
+            self.assertIsNone(lookup())
+        with patch.object(manual_reuse, 'git', side_effect=[f'{self.base} {self.head}'.encode(), b'.github/workflows/remake.yml']):
+            self.assertIsNone(lookup())
+
     def test_large_portrait_diff_keeps_the_receipt_small_and_reusable(self):
         paths = [f'game/assets/portraits/white/san14-candidate-{index:04}.png'
                  for index in range(1, 1057)]
@@ -294,7 +361,7 @@ class PRVerificationTests(unittest.TestCase):
         proof_path = self.root / 'receipt.json'
         pr_reuse.write(proof_path, proof)
         self.assertLess(proof_path.stat().st_size, 1024)
-        self.assertEqual(set(proof['plan']), set(pr_reuse.RECEIPT_PLAN_KEYS))
+        self.assertEqual(set(proof['plan']), set(pr_reuse.RECEIPT_PLAN_KEYS) - {'manual_reuse'})
         self.assertEqual(pr_plan['changed_files'], paths)
         evidence = pr_reuse.verify(self.root, dict(self.release, removed_scenario_ids=[]),
                                    self.candidate, gate.read_json(proof_path), api=lambda _: self.commit)
