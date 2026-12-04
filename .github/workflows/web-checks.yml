@@ -540,8 +540,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [desktop-chromium, touch-chromium]
-        shard: [1, 2, 3]
+        include:
+          - {project: desktop-chromium, shard: 3}
+          - {project: touch-chromium, shard: 3}
+          - {project: touch-chromium, shard: 1}
+          - {project: desktop-chromium, shard: 1}
+          - {project: desktop-chromium, shard: 2}
+          - {project: touch-chromium, shard: 2}
     env:
       TK2_TEST_PLAN: build/ci/test-plan.json
     steps:
