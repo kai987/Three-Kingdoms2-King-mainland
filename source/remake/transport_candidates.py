@@ -497,7 +497,8 @@ class Pass:
         from itertools import chain
         possible = chain(self._city_offer_page(demands, plan), self._relief(demands, plan, army, convoys),
                          self._transshipment(demands, plan))
-        with (logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
+        with (strategic_granary.quote_commitments(self.state),
+              logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
               winter_travel.candidate_quotes(self.game, self.state) as weather_snapshot):
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:

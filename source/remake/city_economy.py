@@ -105,6 +105,15 @@ def opening_monthly_income(game, city_id, *, development=None, facility=None):
     return scale_monthly_grain(facilities.income_after_damage(income, facility['damage']))
 
 
+def production_basis(game, state, city_id, row, town=None):
+    base = row['baseline']
+    facility = state.extension.get('facilities', {}).get('cities', {}).get(city_id, {})
+    town = town_level(game, state, city_id) if town is None else town
+    return (town, facility.get('damage', 0), row['land'], row['industry'], row['population'], row['governance'],
+            base['land'], base['industry'], base['population'], base['governance'],
+            economy_rules.version(state), grain_units.scale(), grain_units.current_rations())
+
+
 def _normal_income(game, city_id, state, date, town):
     from . import city_development, facilities
 
@@ -115,13 +124,8 @@ def _normal_income(game, city_id, state, date, town):
     row = state.extension.get('city_development', {}).get('cities', {}).get(city_id)
     cache = phase[1] if phase and phase[0] is game.catalog.data and row is not None else None
     if cache is not None:
-        base = row['baseline']
-        facility = state.extension.get('facilities', {}).get('cities', {}).get(city_id, {})
-        town = town_level(game, state, city_id) if town is None else town
-        key = ('income', city_id, tier_at(game.catalog.data, city_id, *date), town, facility.get('damage', 0),
-               row['land'], row['industry'], row['population'], row['governance'],
-               base['land'], base['industry'], base['population'], base['governance'],
-               economy_rules.version(state), grain_units.scale(), grain_units.current_rations())
+        key = ('income', city_id, tier_at(game.catalog.data, city_id, *date),
+               production_basis(game, state, city_id, row, town))
         if key in cache:
             return cache[key].copy()
     income = _monthly_base_income(game.catalog.data, city_id, date)

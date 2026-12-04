@@ -8,6 +8,7 @@
 mod forecast;
 mod hazards;
 mod paths;
+mod supply_forest;
 mod tactical;
 
 use serde_json::{json, Number, Value};
@@ -122,9 +123,36 @@ pub(crate) fn truthy(value: Option<&Value>) -> bool {
 
 fn restore_route_legs(request: &Value) -> Result<Value> {
     let data = context(request)?;
-    let routes = field(request, "routes")?
-        .as_array()
-        .ok_or("Restore routes must be an array")?;
+    let routes: Vec<&Value> = if let Some(paths) = request.get("catalog_routes") {
+        let paths = paths.as_array().ok_or("Invalid catalog roads")?;
+        let mut routes = Vec::with_capacity(paths.len());
+        for path in paths {
+            let (field, index, section): (&str, usize, Option<usize>) =
+                serde::Deserialize::deserialize(path)
+                    .map_err(|e: serde_json::Error| e.to_string())?;
+            if !matches!(field, "travel_routes" | "exploration_routes") {
+                return Err("Invalid road collection".into());
+            }
+            let road = data
+                .get(field)
+                .and_then(|rows| rows.get(index))
+                .ok_or("Unknown catalog road")?;
+            routes.push(match section {
+                Some(i) => road
+                    .get("transit_variants")
+                    .and_then(|rows| rows.get(i))
+                    .ok_or("Unknown road section")?,
+                None => road,
+            });
+        }
+        routes
+    } else {
+        field(request, "routes")?
+            .as_array()
+            .ok_or("Restore routes must be an array")?
+            .iter()
+            .collect()
+    };
     let checks = field(request, "checks")?
         .as_array()
         .ok_or("Restore checks must be an array")?;
@@ -204,6 +232,7 @@ fn execute(request: &Value) -> Result<Value> {
         "strategic_routes" => paths::strategic_routes(context(request)?.as_ref(), request),
         "tactical_candidates" => tactical::candidates(request),
         "batch" => paths::batch(context(request)?.as_ref(), request),
+        "supply_forest" => supply_forest::batch(request),
         "city_grain_forecasts" => forecast::batch(request),
         "allocate" => hazards::allocate_request(request),
         "survival_preview" => hazards::survival_preview(request),

@@ -309,3 +309,28 @@ fn tactical_rosters_allow_mid_battle_conversion_and_reinforcements() {
     }
     assert_eq!(run(&request(21, 20))["error"], "Invalid tactical units");
 }
+
+#[test]
+fn registered_road_sections_match_literal_validation_requests() {
+    let mut roads = data();
+    let section = land("b", "c", 30.0);
+    let mut road = land("a", "b", 60.0);
+    road["transit_variants"] = json!([section]);
+    roads["travel_routes"] = json!([road]);
+    let context = value(json!({"op":"register","data":roads}));
+    let checks = json!([[0, "b", "c", 7], [0, "c", "b", 11]]);
+    let literal = value(
+        json!({"op":"restore_route_legs","context":context,"routes":[section],"checks":checks}),
+    );
+    assert_eq!(
+        literal,
+        value(json!({"op":"restore_route_legs","context":context,
+        "catalog_routes":[["travel_routes",0,0]],"checks":checks}))
+    );
+    assert_eq!(
+        run(&json!({"op":"restore_route_legs","context":context,
+        "catalog_routes":[["travel_routes",0,5]],"checks":checks}))["ok"],
+        false
+    );
+    value(json!({"op":"unregister","context":context}));
+}

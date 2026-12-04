@@ -138,8 +138,13 @@ class TravelCampaign:
         winter = winter_weather.movement(state)
         phase = getattr(self, '_ai_routes', None)
         if phase is not None and phase[0] is self.catalog.data:
-            tick = state.extension[winter_weather.POOL]['tick'] if winter else None
-            key = ('physical_graph', id(routes), state.month, tick)
+            conditions = None
+            if winter:
+                pool = state.extension[winter_weather.POOL]
+                conditions = (pool['tick'], pool['stage'],
+                              tuple((k, r['depth'], r['severity']) for k, r in pool['regions'].items()),
+                              tuple((k, r['state']) for k, r in pool['ice'].items()))
+            key = ('physical_graph', id(routes), state.month, conditions)
             directions, adjoining = phase[1].setdefault(key, ({}, {}))
         else:
             directions, adjoining = scoped if scoped is not None else ({}, {})
@@ -233,13 +238,63 @@ class TravelCampaign:
             # releasing the turn also releases every frontier immediately.
             namespace = graph[1].setdefault('supply_tree_key', object())
             trees = self._supply_search['trees'].setdefault((namespace, access), {})
-            answers = {(source, mode): self._supply_tree_quotes(trees, graph, access, source, cities, mode)
-                       for source, cities in targets.items() for mode in ('land', 'fastest')}
+            if (ai_core.enabled() and len(access) <= 512 and len(graph[0]) <= 4096
+                    and targets.keys() <= access
+                    and ('forest' in trees or len(targets) > 1)):
+                answers = self._native_supply_quotes(trees, graph, access, targets, state, owner)
+            else:
+                answers = {(source, mode): self._supply_tree_quotes(trees, graph, access, source, cities, mode)
+                           for source, cities in targets.items() for mode in ('land', 'fastest')}
         else:
             answers = {(source, mode): self._python_path_search(state, graph, source, cities, owner, mode, allowed)
                        for source, cities in targets.items() for mode in ('land', 'fastest')}
         return {f'{source}:{target}:{mode}': answers.get((source, mode), {}).get(target)
                 for source, target in pairs for mode in ('land', 'fastest')}
+
+    def _native_supply_quotes(self, trees, graph, access, targets, state, owner):
+        if 'forest' not in trees:
+            cities = sorted(access)  # heap ties in the scalar search use the city id
+            indices = {city: i for i, city in enumerate(cities)}
+            routes, _, prepare = graph
+            edges, legs = [], []
+            for raw in routes:
+                a, b = raw['from'], raw['to']
+                if a not in access or b not in access:
+                    continue
+                for origin, dest in ((a, b), (b, a)):
+                    leg, duration = prepare(raw, origin, dest)
+                    if leg is not None:
+                        edges.append((indices[origin], indices[dest], duration, leg['distance_km'], raw['mode'] == 'land'))
+                        legs.append(leg)
+            trees['forest'] = indices, edges, legs, {}, {}
+        indices, edges, legs, parents, quotes = trees['forest']
+        origins = [src for src in targets if src not in parents]
+        if origins:
+            if not parents:
+                origins = sorted(set(origins) | {src for src in access if state.cities[src].owner == owner})
+            rows = ai_core.invoke('supply_forest', nodes=len(indices), edges=edges,
+                                  sources=[indices[src] for src in origins])
+            parents.update(zip(origins, rows, strict=True))
+        answers = {}
+        for source, cities in targets.items():
+            for index, mode in enumerate(('land', 'fastest')):
+                pred = parents[source][index]
+                selected = answers[source, mode] = {}
+                for city in cities:
+                    if pred[indices[city]] < 0:
+                        continue
+                    key = source, city, mode
+                    if key not in quotes:
+                        here, reverse = city, []
+                        while here != source:
+                            leg = legs[pred[indices[here]]]
+                            reverse.append(leg)
+                            here = leg['from']
+                        path_legs = reverse[::-1]
+                        quotes[key] = self._quote([source] + [leg['to'] for leg in path_legs], path_legs)
+                    row = quotes[key]
+                    selected[city] = dict(row, path=row['path'].copy(), routes=row['routes'].copy(), modes=row['modes'].copy())
+        return answers
 
     def _supply_tree_quotes(self, trees, graph, access, source, targets, mode):
         key = source, mode

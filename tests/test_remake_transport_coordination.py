@@ -493,6 +493,67 @@ class CoordinationTests(TestCase):
                         self.assertEqual(faction_economy._forecast_batch(game, state, {}, horizon), {})
                         self.assertEqual(invoke.call_count, int(core.enabled()))
 
+    def test_fixed_bills_reprice_shared_personnel_independently_of_cash(self):
+        from remake import military_budget
+        game = self.recovery()
+        state = game.state
+        city = next(c for c in state.cities.values() if c.owner == 'wei' and len(c.roster.officer_ids) >= 3)
+        ident = next(i for i in city.roster.officer_ids if i != state.extension['leaders']['wei'])
+        with game._strategy_routes(), patch.object(military_budget, 'fixed_expenses', wraps=military_budget.fixed_expenses) as price:
+            def budget():
+                return military_budget.budgets(game, state, 'wei')[city.id]
+            before = budget()
+            calls = price.call_count
+            city.gold += 1
+            self.assertEqual(budget()['fixed'], before['fixed'])
+            self.assertEqual(price.call_count, calls)
+            city.roster.officer_ids.remove(ident)
+            after = budget()
+            self.assertLess(after['wage_grain'], before['wage_grain'])
+            self.assertEqual(price.call_count, calls + 1)
+        self.assertEqual(after, military_budget.budgets(game, state, 'wei')[city.id])
+
+    def test_quoted_commitments_recheck_between_orders_and_exclusions(self):
+        from remake import strategic_granary as granary
+        game = self.recovery()
+        state = game.state
+        city = state.cities['jiangxia']
+        reserved = faction_economy.Commitment('march:17:2', city.owner, city.id, city.id, 100, 3, 1, 3)
+        book = faction_economy.Commitments()
+        self.assertTrue(book.reserve(reserved, 100))
+        with patch.object(faction_economy, 'pending', return_value=book) as read:
+            with granary.quote_commitments(state):
+                for _ in range(2):
+                    self.assertEqual(granary.protection(state, city)['military'], min(100, city.grain))
+                granary.protection(state, city, except_id=3)
+                self.assertEqual(read.call_count, 2)
+            book.release(reserved)
+            with granary.quote_commitments(state):
+                self.assertEqual(granary.protection(state, city)['military'], 0)
+                self.assertEqual(read.call_count, 3)
+
+    def test_monthly_schedule_invalidates_season_and_development(self):
+        from remake import winter_agriculture
+        game = self.recovery(weather_rules_version=23, weather_forecast_version=231)
+        state = game.state
+        state.month = 5
+        city = state.cities['jiangxia']
+        with game._strategy_routes(), grain_units.using(state):
+            row = faction_economy.plan(game, state, city.owner).budgets[city.id]
+            income = city_economy.monthly_income(game, city.id, state)
+            memo = {}
+            read = lambda: faction_economy._monthly_schedule(game, state, city, row, 9, income, memo)
+            original = read()
+            city.gold += 1
+            self.assertIs(read(), original)
+            with patch.object(winter_agriculture, 'planning_enabled', return_value=True), patch.object(
+                    winter_agriculture, 'planning_multiplier', return_value=75):
+                changed = read()
+                self.assertEqual(changed, list(faction_economy._forecast_months(game, state, city, row, 9, income)))
+                self.assertNotEqual(changed, original)
+            state.extension['city_development']['cities'][city.id]['land'] += 1
+            self.assertIsNot(read(), original)
+
     def test_same_phase_rust_batch_invalidates_only_changed_city_inputs(self):
         core = faction_economy.ai_core
         if not core.enabled():
@@ -797,3 +858,11 @@ class CoordinationTests(TestCase):
             self.assertEqual(need.deadline, 23)
             [window] = planner.windows[unit['id']]
             self.assertEqual((window.city, window.start, window.end), (city.id, 10, 23))
+            # Same march and route, but the next planning pass must see a
+            # receipt on the army's actual ration ledger.
+            paid = min(source.grain, need.required)
+            self.assertGreater(paid, 0)
+            source.grain -= paid
+            march_supply.receive(book, paid, 'convoy', 1, state.turn)
+            revised = army_relief.Planner(engine, state, source.owner, coordinated=True)
+            self.assertEqual(revised.demands[unit['id']].required, need.required - paid)

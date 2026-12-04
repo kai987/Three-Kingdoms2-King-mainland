@@ -4,6 +4,7 @@ Only committed game transactions call synchronization. Views and validation do
 not draw randomness, generate people, collect salaries or emit events.
 """
 from copy import deepcopy
+from functools import lru_cache
 from hashlib import sha256
 import re
 
@@ -140,16 +141,22 @@ def initialize(campaign, state):
 
 def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=False):
     """Independent per-ID source; validation can verify generated attributes."""
-    random = _seed(f'{SCHEMA}:person:{state.seed}:{number}')
+    names = getattr(campaign.catalog, 'historical_names', None)
+    if names is None:
+        names = frozenset(row['name'] for row in campaign.catalog.by_id.values())
+    record = _identity_template(state.seed, number, frozenset(names), legacy, legacy_portrait)
+    return dict(record, profile=record['profile'].copy())
+
+
+@lru_cache(maxsize=4096)
+def _identity_template(seed, number, names, legacy, legacy_portrait):
+    random = _seed(f'{SCHEMA}:person:{seed}:{number}')
 
     def draw():
         nonlocal random
         random = _step(random)
         return random
 
-    names = getattr(campaign.catalog, 'historical_names', None)
-    if names is None:
-        names = {row['name'] for row in campaign.catalog.by_id.values()}
     for _ in range(100):
         name = _SURNAMES[draw() % len(_SURNAMES)] + _FIRST[draw() % len(_FIRST)] + _LAST[draw() % len(_LAST)]
         if name not in names:
@@ -174,7 +181,7 @@ def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=
         person['portrait'] = LEGACY_PORTRAITS[portrait_roll % len(LEGACY_PORTRAITS)]
     else:
         # A separate draw leaves names, abilities and the appearance RNG intact.
-        gender_roll = _seed(f'{SCHEMA}:gender:{state.seed}:{number}') % 10
+        gender_roll = _seed(f'{SCHEMA}:gender:{seed}:{number}') % 10
         gender = 'male' if gender_roll < 7 else 'female'
         portraits = PORTRAIT_POOLS[gender]
         person.update(gender=gender, portrait=portraits[portrait_roll % len(portraits)])

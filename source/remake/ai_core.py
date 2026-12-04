@@ -6,6 +6,7 @@ from . import march_core
 _web_call = None
 _web_catalog = None
 _web_context = None
+_web_route_indices = {}
 
 
 def install_web(call):
@@ -36,6 +37,19 @@ def invoke(op, *, data=None, **payload):
                 _web_catalog = _web_context = None
             _web_context = _web_request(op='register', data=march_core.config_for(data))
             _web_catalog = data
+            _web_route_indices.clear()
+            for field in ('travel_routes', 'exploration_routes'):
+                for i, road in enumerate(data.get(field, ())):
+                    _web_route_indices[id(road)] = (field, i, None)
+                    for j, part in enumerate(road.get('transit_variants', ())):
+                        _web_route_indices[id(part)] = (field, i, j)
+        if op == 'restore_route_legs':
+            # The verified browser catalog is immutable. Refer to its authored
+            # roads by position; callers supplying independent roads send them.
+            paths = [_web_route_indices.get(id(route)) for route in payload['routes']]
+            if all(path is not None for path in paths):
+                del payload['routes']
+                payload['catalog_routes'] = paths
         payload['context'] = _web_context
     return _web_request(op=op, **payload)
 

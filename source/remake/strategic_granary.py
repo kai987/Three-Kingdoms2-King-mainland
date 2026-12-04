@@ -136,11 +136,32 @@ def committed(state, source, *, except_id=None):
     return sum(row['load'] + row['rations'] for row in commitments(state, source, except_id=except_id))
 
 
+_planning_books = ContextVar('granary_quote_books', default=None)
+
+
+@contextmanager
+def quote_commitments(state):
+    # Candidate enumeration is synchronous and ends before any order commits.
+    token = _planning_books.set((state, {}))
+    try:
+        yield
+    finally:
+        _planning_books.reset(token)
+
+
 def protection(state, city, *, except_id=None, book=None):
     """Physical promises outrank the reserve label on the remaining grain."""
     from . import faction_economy
     if book is None:
-        book = faction_economy.pending(state, city.owner, granary=True, except_id=except_id)
+        scope = _planning_books.get()
+        if scope is not None and scope[0] is state:
+            books = scope[1]
+            key = city.owner, except_id
+            if key not in books:
+                books[key] = faction_economy.pending(state, city.owner, granary=True, except_id=except_id)
+            book = books[key]
+        else:
+            book = faction_economy.pending(state, city.owner, granary=True, except_id=except_id)
     amounts = book.breakdown(city.id, capacity=city.grain)
     hard = sum(amounts.values())
     stock = max(0, city.grain - hard)
