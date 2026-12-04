@@ -70,3 +70,34 @@ class SupplyRouteBatchTests(TestCase):
             state.extension[winter_weather.POOL]['tick'] += 1
             self.assertEqual(game._python_supply_paths(state, OWNER, pairs), first)
             self.assertGreater(evaluate.call_count, evaluated)
+
+    def test_batch_input_order_multiplicity_and_iterators_preserve_quotes(self):
+        game = controlled()
+        random = Random(596)
+        examples = [(SOURCE, TARGET), (TARGET, SOURCE), (SOURCE, SOURCE), ('missing', TARGET)]
+        for size in range(16):
+            pairs = random.choices(examples, k=size)
+            reference = {f'{a}:{b}:{mode}': game._python_travel_path(game.state, a, b, OWNER, mode)
+                         for a, b in pairs for mode in ('land', 'fastest')}
+            actual = game._python_supply_paths(game.state, OWNER, iter(pairs))
+            self.assertEqual(list(actual.items()), list(reference.items()), pairs)
+
+    def test_phase_shares_weather_costs_across_scoped_calls(self):
+        with winter_weather.experiment(5, adjustments=winter_weather.CORRECTIONS):
+            game = controlled()
+        state = game.state
+        game._ai_routes = (game.catalog.data, {})
+        for region in state.extension[winter_weather.POOL]['regions'].values():
+            region['severity'] = 1
+
+        def read():
+            return game._python_supply_paths(state, OWNER, [(SOURCE, TARGET)], prepared_directions={})
+        with patch.object(route_hazards, 'evaluate_leg', wraps=route_hazards.evaluate_leg) as evaluate:
+            first = read()
+            calls = evaluate.call_count
+            self.assertGreater(calls, 0)
+            self.assertEqual(read(), first)
+            self.assertEqual(evaluate.call_count, calls)
+            state.extension[winter_weather.POOL]['tick'] += 1
+            self.assertEqual(read(), first)
+            self.assertGreater(evaluate.call_count, calls)

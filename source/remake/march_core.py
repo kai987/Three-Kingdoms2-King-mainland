@@ -161,6 +161,16 @@ def invoke(operation, *, data=None, **payload):
             # only immutable campaign graphs use registered contexts.
             payload['data'] = {field: data[field] for field in
                                ('travel_rules', 'travel_hazards', 'city_coordinates') if field in data}
+            # A single-edge quote only reads its endpoints. Sending the entire
+            # map across the native ABI for each direction dominates winter searches.
+            rules = payload['data']
+            if operation in ('allowed', 'route_allowed'):
+                rules.pop('travel_rules', None)
+                rules.pop('city_coordinates', None)
+            elif operation == 'evaluate_leg' and isinstance(rules.get('city_coordinates'), dict):
+                endpoints = (payload.get('source'), payload.get('target'))
+                coords = rules['city_coordinates']
+                rules['city_coordinates'] = {c: coords[c] for c in endpoints if isinstance(c, str) and c in coords}
         elif data is not None:
             identity = id(data)
             entry = _contexts.get(identity)

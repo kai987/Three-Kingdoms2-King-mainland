@@ -881,6 +881,35 @@ class FrozenRulerAuditNegativeTests(unittest.TestCase):
         self.assertEqual(len(result['people']), 67)
         self.assertEqual(result['material'], self.expected_material())
 
+    def test_reviewed_openings_ignore_input_order_and_reject_single_field_drift(self):
+        """Independent frozen decisions for all openings, including fictional chapters."""
+        from random import Random
+        reference = json.loads((ROOT / 'game/config/references/ruler-affiliation-review.json').read_text())
+        rng = Random(188194)
+        for decision in reference['scenarios']:
+            ident = decision['id']
+            data = json.loads((ROOT / 'game/data/campaigns' / (ident.removeprefix('mainland') + '.json')).read_text())
+            for key in ('people', 'factions', 'initial_officers'):
+                rng.shuffle(data[key])
+            def check():
+                return self.check_copy(data, decision)
+            self.assertEqual(check()['id'], ident)
+            ruler = rng.choice(decision['rulers'])
+            faction = next(f for f in data['factions'] if f['id'] == ruler['id'])
+            # Change one independent fact, then restore it before the next trial.
+            names = [f['captain'] for f in data['factions'] if f['captain'] != faction['captain']]
+            if names:
+                original = faction['captain']
+                faction['captain'] = rng.choice(names)
+                with self.assertRaisesRegex(ValueError, 'captain is not canonical ruler name'):
+                    check()
+                faction['captain'] = original
+            ledger = data['placement_completion']['bases']
+            key = rng.choice(sorted(ledger))
+            ledger[key] += rng.choice((-1, 1))
+            with self.assertRaisesRegex(ValueError, 'placement provenance counter is stale'):
+                check()
+
     def test_noncanonical_captain_is_rejected(self):
         data = deepcopy(self.data)
         next(row for row in data['factions'] if row['id'] == 'zhang_miao')['captain'] = '呂布'

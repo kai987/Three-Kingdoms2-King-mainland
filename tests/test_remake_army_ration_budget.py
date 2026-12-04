@@ -288,6 +288,28 @@ class ReturnPreview(TestCase):
         march = session.game.state.extension['travel']['marches'][-1]
         self.assertEqual(march['supply']['loaded'], 1717)
 
+    def test_return_reference_across_stock_and_troop_counts(self):
+        from random import Random
+        rng = Random(3061)
+        game = historical_return_game(player=True)
+        state = game.state
+        city = state.cities[RETURN_TARGET]
+        actor = state.officers[RETURN_ACTOR]
+        back = game._travel_path(state, RETURN_TARGET, RETURN_SOURCE, city.owner, 'fastest')
+        self.assertEqual(len(back['routes']), 1)
+        with grain_units.using(state):
+            for _ in range(80):
+                actor.troops = rng.randrange(1, 10001)
+                city.grain = rng.randrange(2500)
+                # Fixed historical one-leg fixture has 750000 work units for
+                # basic departure and 850000 including the preferred tail meal.
+                units = actor.troops + 100
+                basic = ceil(Fraction(units * 750000, 5000000))
+                preferred = ceil(Fraction(units * 850000, 5000000))
+                expected = min(preferred, city.grain) if city.grain >= basic else None
+                actual = march_preview._return_grain(game, state, [RETURN_ACTOR], back, city.owner, 'transfer')
+                self.assertEqual(actual, expected, (actor.troops, city.grain))
+
     def test_no_weather_uses_the_unchanged_return_fallback(self):
         game = Headless(Catalog(RETURN_CATALOG), record_journal=False)
         game.command('new', dict(faction='wu', seed=2026), 0)
