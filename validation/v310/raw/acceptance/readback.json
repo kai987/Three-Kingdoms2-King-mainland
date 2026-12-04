@@ -2,7 +2,7 @@
   {
     "name": "legacy",
     "locale": "zh-Hant",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
     "file_sha256": "864857bccdfd268b5748256d891273df5b8869c91f075124357d2e99af1210c9",
     "version": 3,
@@ -15,7 +15,7 @@
   {
     "name": "experimental",
     "locale": "zh-Hant",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
     "file_sha256": "926d7a7bbd23db3de20a3a311028b6eb7bd350365cbdc54c7f2a87beb9abdae5",
     "version": 3,
@@ -28,7 +28,7 @@
   {
     "name": "legacy-wait",
     "locale": "zh-Hant",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
     "file_sha256": "2734ae034461ec9d9cfaf83047e1f148efbec3a27ca336bc753556eb91b54185",
     "version": 3,
@@ -41,7 +41,7 @@
   {
     "name": "expiry",
     "locale": "zh-Hant",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
     "file_sha256": "0d14cc641f8a9c6546c6862dc11ee2576e61524c2708b0f12ec257b3a8751ede",
     "version": 3,
@@ -54,7 +54,7 @@
   {
     "name": "trigger",
     "locale": "zh-Hant",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
     "file_sha256": "3e95602a5c75c22e6c65a7d6e30b4b98f5a75327ae6092c1b70ca0ec27209756",
     "version": 3,
@@ -67,7 +67,7 @@
   {
     "name": "legacy",
     "locale": "ja",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
     "file_sha256": "864857bccdfd268b5748256d891273df5b8869c91f075124357d2e99af1210c9",
     "version": 3,
@@ -80,7 +80,7 @@
   {
     "name": "experimental",
     "locale": "ja",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
     "file_sha256": "926d7a7bbd23db3de20a3a311028b6eb7bd350365cbdc54c7f2a87beb9abdae5",
     "version": 3,
@@ -93,7 +93,7 @@
   {
     "name": "legacy-wait",
     "locale": "ja",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
     "file_sha256": "2734ae034461ec9d9cfaf83047e1f148efbec3a27ca336bc753556eb91b54185",
     "version": 3,
@@ -106,7 +106,7 @@
   {
     "name": "expiry",
     "locale": "ja",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
     "file_sha256": "0d14cc641f8a9c6546c6862dc11ee2576e61524c2708b0f12ec257b3a8751ede",
     "version": 3,
@@ -119,7 +119,7 @@
   {
     "name": "trigger",
     "locale": "ja",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "world": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
     "file_sha256": "3e95602a5c75c22e6c65a7d6e30b4b98f5a75327ae6092c1b70ca0ec27209756",
     "version": 3,

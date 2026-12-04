@@ -1,7 +1,7 @@
 [
   {
     "label": "zh-Hant-legacy",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "legacy",
     "language": "zh-Hant",
@@ -19,7 +19,7 @@
   },
   {
     "label": "zh-Hant-experimental",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "experimental",
     "language": "zh-Hant",
@@ -43,7 +43,7 @@
   },
   {
     "label": "zh-Hant-legacy-wait",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "legacy-wait",
     "language": "zh-Hant",
@@ -59,7 +59,7 @@
   },
   {
     "label": "zh-Hant-expiry",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "expiry",
     "language": "zh-Hant",
@@ -75,7 +75,7 @@
   },
   {
     "label": "zh-Hant-trigger",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "trigger",
     "language": "zh-Hant",
@@ -91,7 +91,7 @@
   },
   {
     "label": "ja-legacy",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "legacy",
     "language": "ja",
@@ -109,7 +109,7 @@
   },
   {
     "label": "ja-experimental",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "experimental",
     "language": "ja",
@@ -133,7 +133,7 @@
   },
   {
     "label": "ja-legacy-wait",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "legacy-wait",
     "language": "ja",
@@ -149,7 +149,7 @@
   },
   {
     "label": "ja-expiry",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "expiry",
     "language": "ja",
@@ -165,7 +165,7 @@
   },
   {
     "label": "ja-trigger",
-    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "commit": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
     "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
     "name": "trigger",
     "language": "ja",

@@ -1,6 +1,6 @@
 {
   "base": "344abac9f8966d1fd88708cc1b0b6dc08636be6c",
-  "source": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+  "source": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
   "version": "V3.1.0",
   "rule": "field_ambush_rules_version",
   "enabled_value": 310,
@@ -28,5 +28,7 @@
     "sources/oracle.py",
     "sources/test_remake_field_ambush.py",
     "sources/verify_field_ambush.py"
-  ]
+  ],
+  "pre_revision_runtime_validation": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+  "build_tree": "41481be570727012bc6e29e5495a5c601a3899ac"
 }

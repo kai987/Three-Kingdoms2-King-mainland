@@ -1,0 +1,17 @@
+{
+  "head": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+  "run": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47270393482",
+  "failures": [
+    {
+      "job": 144831955890,
+      "reason": "Two generated language digest references in the ruler affiliation audit were stale.",
+      "repair": "Regenerated audit; only locale_sha256 and japanese_sha256 changed."
+    },
+    {
+      "job": 144833393221,
+      "reason": "The new unittest module was not registered in the closed inventory.",
+      "repair": "Registered in battle and save groups; confirmed coverage once under each backend across six shards."
+    }
+  ],
+  "final_head": "983f7ef3d104fd3f99346bbbb8947fefaa31490c"
+}
