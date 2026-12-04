@@ -1,0 +1,183 @@
+[
+  {
+    "start": 1,
+    "orders": 510,
+    "input": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "baseline": {
+      "estimate.other.calls": 1606,
+      "estimate.other.duplicates": 1205,
+      "forecast.other.calls": 3973,
+      "forecast.other.duplicates": 3268
+    },
+    "candidate": {
+      "estimate.all.computed": 415,
+      "estimate.other.calls": 1606,
+      "estimate.other.duplicates": 1205,
+      "forecast.all.computed": 3420,
+      "forecast.other.calls": 3973,
+      "forecast.other.duplicates": 3268
+    },
+    "base_ms": [
+      [
+        1228.8999999761581,
+        752.5999999642372,
+        1036.800000011921,
+        947.5,
+        1075.4000000357628
+      ],
+      [
+        1202.3999999761581,
+        747.6999999880791,
+        917.3999999761581,
+        864.8000000119209,
+        981.1999999880791
+      ]
+    ],
+    "base_p50": 964.3499999940395,
+    "base_p95": 1228.8999999761581,
+    "final_ms": [
+      [
+        1238.699999988079,
+        744.6999999880791,
+        904,
+        842.8000000119209,
+        966.8000000119209
+      ],
+      [
+        1177.1000000238419,
+        724.0999999642372,
+        872.5,
+        840.7000000476837,
+        942.9000000357628
+      ]
+    ],
+    "final_p50": 888.25,
+    "final_p95": 1238.699999988079
+  },
+  {
+    "start": 181,
+    "orders": 533,
+    "input": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "baseline": {
+      "estimate.other.calls": 1315,
+      "estimate.other.duplicates": 1228,
+      "estimate.outbound.calls": 2809,
+      "estimate.outbound.duplicates": 2156,
+      "estimate.return.calls": 2809,
+      "estimate.return.duplicates": 2156,
+      "forecast.other.calls": 11605,
+      "forecast.other.duplicates": 8194
+    },
+    "candidate": {
+      "estimate.all.computed": 1742,
+      "estimate.other.calls": 1315,
+      "estimate.other.duplicates": 1228,
+      "estimate.outbound.calls": 2146,
+      "estimate.outbound.duplicates": 1493,
+      "estimate.return.calls": 2146,
+      "estimate.return.duplicates": 1493,
+      "forecast.all.computed": 6361,
+      "forecast.other.calls": 11605,
+      "forecast.other.duplicates": 8194
+    },
+    "base_ms": [
+      [
+        1614.199999988079,
+        1653.0999999642372,
+        1708.0999999642372,
+        1677.699999988079,
+        1629.5
+      ],
+      [
+        1585.5,
+        1598.699999988079,
+        1663.699999988079,
+        1638.3999999761581,
+        1544.199999988079
+      ]
+    ],
+    "base_p50": 1633.949999988079,
+    "base_p95": 1708.0999999642372,
+    "final_ms": [
+      [
+        1563.699999988079,
+        1598,
+        1685,
+        1622.5,
+        1502.0999999642372
+      ],
+      [
+        1556.5999999642372,
+        1535.6000000238419,
+        1637.800000011921,
+        1591.3999999761581,
+        1465.800000011921
+      ]
+    ],
+    "final_p50": 1577.5499999821186,
+    "final_p95": 1685
+  },
+  {
+    "start": 721,
+    "orders": 534,
+    "input": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "baseline": {
+      "estimate.other.calls": 1772,
+      "estimate.other.duplicates": 1706,
+      "estimate.outbound.calls": 11928,
+      "estimate.outbound.duplicates": 9121,
+      "estimate.return.calls": 11774,
+      "estimate.return.duplicates": 9061,
+      "forecast.other.calls": 49626,
+      "forecast.other.duplicates": 41212
+    },
+    "candidate": {
+      "estimate.all.computed": 5923,
+      "estimate.other.calls": 1772,
+      "estimate.other.duplicates": 1706,
+      "estimate.outbound.calls": 9152,
+      "estimate.outbound.duplicates": 6345,
+      "estimate.return.calls": 8998,
+      "estimate.return.duplicates": 6285,
+      "forecast.all.computed": 15318,
+      "forecast.other.calls": 49626,
+      "forecast.other.duplicates": 41212
+    },
+    "base_ms": [
+      [
+        3442,
+        2246.300000011921,
+        3283.7999999523163,
+        3857.599999964237,
+        2986.199999988079
+      ],
+      [
+        3433.300000011921,
+        2169.199999988079,
+        2988.899999976158,
+        3649.5,
+        2875.399999976158
+      ]
+    ],
+    "base_p50": 3136.349999964237,
+    "base_p95": 3857.599999964237,
+    "final_ms": [
+      [
+        3163,
+        2263.400000035763,
+        3143.7999999523163,
+        3450.800000011921,
+        2652
+      ],
+      [
+        3183.399999976158,
+        2265.400000035763,
+        3110.899999976158,
+        3450.800000011921,
+        2800.300000011921
+      ]
+    ],
+    "final_p50": 3127.349999964237,
+    "final_p95": 3450.800000011921
+  }
+]
