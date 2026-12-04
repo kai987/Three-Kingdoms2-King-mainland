@@ -1,0 +1,84 @@
+{
+  "source": "analysis/phase8/runtime/cpu-expiry/validation.json",
+  "source_sha256": "b72d02384d4be74d01b8d234f27cb7081af41ca788217d1e799302b32631bf00",
+  "scope": "Five archived original timer prefixes, not five uninterrupted original UI days",
+  "native": [
+    {
+      "scan": 1,
+      "original_remaining": 4,
+      "before": {
+        "attackers": 5,
+        "defenders": 5
+      },
+      "after": {
+        "attackers": 4,
+        "defenders": 4
+      },
+      "active": [
+        "attackers",
+        "defenders"
+      ]
+    },
+    {
+      "scan": 2,
+      "original_remaining": 3,
+      "before": {
+        "attackers": 4,
+        "defenders": 4
+      },
+      "after": {
+        "attackers": 3,
+        "defenders": 3
+      },
+      "active": [
+        "attackers",
+        "defenders"
+      ]
+    },
+    {
+      "scan": 3,
+      "original_remaining": 2,
+      "before": {
+        "attackers": 3,
+        "defenders": 3
+      },
+      "after": {
+        "attackers": 2,
+        "defenders": 2
+      },
+      "active": [
+        "attackers",
+        "defenders"
+      ]
+    },
+    {
+      "scan": 4,
+      "original_remaining": 1,
+      "before": {
+        "attackers": 2,
+        "defenders": 2
+      },
+      "after": {
+        "attackers": 1,
+        "defenders": 1
+      },
+      "active": [
+        "attackers",
+        "defenders"
+      ]
+    },
+    {
+      "scan": 5,
+      "original_remaining": 0,
+      "before": {
+        "attackers": 1,
+        "defenders": 1
+      },
+      "after": {
+        "attackers": 0,
+        "defenders": 0
+      },
+      "active": []
+    }
+  ]
+}

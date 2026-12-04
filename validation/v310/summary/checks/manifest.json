@@ -1,0 +1,32 @@
+{
+  "base": "344abac9f8966d1fd88708cc1b0b6dc08636be6c",
+  "source": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+  "version": "V3.1.0",
+  "rule": "field_ambush_rules_version",
+  "enabled_value": 310,
+  "default_enabled": false,
+  "scenario": "234-02",
+  "scenario_sha256": "1e2fe4d33f641459b8911f0d1f77f7f8e80031cd4ca289d8dfdb41fb6cd3f598",
+  "seed": 31,
+  "map_tree": "6f1c5c7bbc6c03b758c418efe1554e4e876dc9d2",
+  "engine_tree": "c41718e3505d2000aebe0a1ab233ba9b81f2a59a",
+  "old_engine_tree": "12167fbff6f1c681ad1d3076ed2adb308bc57597",
+  "controlled_cases": true,
+  "original_timing_verification": "b72d02384d4be74d01b8d234f27cb7081af41ca788217d1e799302b32631bf00",
+  "old_state_source": "344abac9f8966d1fd88708cc1b0b6dc08636be6c",
+  "prepublication_tests": {
+    "Python dedicated": 10,
+    "Rust dedicated": 10,
+    "related excluding earlier dedicated runs per backend": 129,
+    "Node suites": 66,
+    "WASM vectors": 24689,
+    "page cases": 10
+  },
+  "source_paths": [
+    "sources/browser_field_ambush_fixture.py",
+    "sources/field-ambush.mjs",
+    "sources/oracle.py",
+    "sources/test_remake_field_ambush.py",
+    "sources/verify_field_ambush.py"
+  ]
+}

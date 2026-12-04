@@ -1,0 +1,182 @@
+[
+  {
+    "label": "zh-Hant-legacy",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "legacy",
+    "language": "zh-Hant",
+    "touch": false,
+    "round": 1,
+    "slot": {
+      "actor": 439
+    },
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
+    "errors": []
+  },
+  {
+    "label": "zh-Hant-experimental",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "experimental",
+    "language": "zh-Hant",
+    "touch": false,
+    "round": 1,
+    "slot": {
+      "attackers": {
+        "actor": 439,
+        "x": 11,
+        "y": 3,
+        "placed": 1,
+        "remaining": 5
+      }
+    },
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
+    "errors": []
+  },
+  {
+    "label": "zh-Hant-legacy-wait",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "legacy-wait",
+    "language": "zh-Hant",
+    "touch": false,
+    "round": 1,
+    "slot": null,
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
+    "errors": []
+  },
+  {
+    "label": "zh-Hant-expiry",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "expiry",
+    "language": "zh-Hant",
+    "touch": false,
+    "round": 6,
+    "slot": {},
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
+    "errors": []
+  },
+  {
+    "label": "zh-Hant-trigger",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "trigger",
+    "language": "zh-Hant",
+    "touch": false,
+    "round": 1,
+    "slot": {},
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
+    "errors": []
+  },
+  {
+    "label": "ja-legacy",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "legacy",
+    "language": "ja",
+    "touch": true,
+    "round": 1,
+    "slot": {
+      "actor": 439
+    },
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
+    "errors": []
+  },
+  {
+    "label": "ja-experimental",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "experimental",
+    "language": "ja",
+    "touch": true,
+    "round": 1,
+    "slot": {
+      "attackers": {
+        "actor": 439,
+        "x": 11,
+        "y": 3,
+        "placed": 1,
+        "remaining": 5
+      }
+    },
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
+    "errors": []
+  },
+  {
+    "label": "ja-legacy-wait",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "legacy-wait",
+    "language": "ja",
+    "touch": true,
+    "round": 1,
+    "slot": null,
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
+    "errors": []
+  },
+  {
+    "label": "ja-expiry",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "expiry",
+    "language": "ja",
+    "touch": true,
+    "round": 6,
+    "slot": {},
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
+    "errors": []
+  },
+  {
+    "label": "ja-trigger",
+    "commit": "69efef5787b181905c8ce56d3ef89b3c3726d8c5",
+    "url": "http://127.0.0.1:18474/Three-Kingdoms2-King-mainland/",
+    "name": "trigger",
+    "language": "ja",
+    "touch": true,
+    "round": 1,
+    "slot": {},
+    "rng": {
+      "state": 31,
+      "draws": 0
+    },
+    "expectedNative": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
+    "errors": []
+  }
+]

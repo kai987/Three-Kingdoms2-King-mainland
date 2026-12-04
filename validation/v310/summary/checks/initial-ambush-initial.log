@@ -1,0 +1,57 @@
+test_conversion_clears_only_converted_record (test_remake_field_ambush.FieldAmbushTests.test_conversion_clears_only_converted_record) ... ok
+test_expiry_once_per_complete_day_and_readback (test_remake_field_ambush.FieldAmbushTests.test_expiry_once_per_complete_day_and_readback) ... ERROR
+test_invalid_slots_and_disabled_legacy (test_remake_field_ambush.FieldAmbushTests.test_invalid_slots_and_disabled_legacy) ... ERROR
+test_paid_command_and_denials (test_remake_field_ambush.FieldAmbushTests.test_paid_command_and_denials) ... ok
+test_two_sides_fixed_forest_and_single_hit_even_after_reload (test_remake_field_ambush.FieldAmbushTests.test_two_sides_fixed_forest_and_single_hit_even_after_reload) ... ok
+test_zero_soldier_setter_and_move_across_forest (test_remake_field_ambush.FieldAmbushTests.test_zero_soldier_setter_and_move_across_forest) ... ok
+
+======================================================================
+ERROR: test_expiry_once_per_complete_day_and_readback (test_remake_field_ambush.FieldAmbushTests.test_expiry_once_per_complete_day_and_readback)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/source/remake/campaign.py", line 1085, in load_save
+    self.validate(candidate)
+    ~~~~~~~~~~~~~^^^^^^^^^^^
+  File "<worktree>/source/remake/campaign.py", line 1101, in validate
+    self._validate_state(state)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<worktree>/source/remake/campaign.py", line 1140, in _validate_state
+    treasures.validate(self,state)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "<worktree>/source/remake/treasures.py", line 564, in validate
+    raise ValueError('Treasury governor availability')
+ValueError: Treasury governor availability
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<worktree>/tests/test_remake_field_ambush.py", line 120, in test_expiry_once_per_complete_day_and_readback
+    pre=clone(g,compact=bool(scan%2))
+  File "<worktree>/tests/test_remake_field_ambush.py", line 19, in clone
+    result.load_save(g.export_save(compact=compact), 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/source/remake/campaign.py", line 1092, in load_save
+    raise GameError(INVALID_SAVE_MESSAGE) from exc
+remake.errors.GameError: 存档无效，当前进度未改变。
+
+======================================================================
+ERROR: test_invalid_slots_and_disabled_legacy (test_remake_field_ambush.FieldAmbushTests.test_invalid_slots_and_disabled_legacy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<worktree>/tests/test_remake_field_ambush.py", line 146, in test_invalid_slots_and_disabled_legacy
+    with self.assertRaises(GameError):g.command('new',dict(faction='shu',field_ambush_rules_version=invalid),g.revision)
+                                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/source/remake/campaign.py", line 517, in command
+    candidate = self._new(payload.get('faction'), payload.get('seed'),
+                          payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+  File "<worktree>/source/remake/campaign.py", line 358, in _new
+    integer(seed, 1, 0xffffffff, 'seed')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<worktree>/source/remake/officers.py", line 21, in integer
+    raise ValueError(f'{label} must be an integer in {low}..{high}')
+ValueError: seed must be an integer in 1..4294967295
+
+----------------------------------------------------------------------
+Ran 6 tests in 7.017s
+
+FAILED (errors=2)

@@ -1,0 +1,15 @@
+test_ai_actually_selects_and_pays_the_same_forest_price (test_remake_field_ambush.FieldAmbushTests.test_ai_actually_selects_and_pays_the_same_forest_price) ... ok
+test_conversion_clears_only_converted_record (test_remake_field_ambush.FieldAmbushTests.test_conversion_clears_only_converted_record) ... ok
+test_expiry_once_per_complete_day_and_readback (test_remake_field_ambush.FieldAmbushTests.test_expiry_once_per_complete_day_and_readback) ... ok
+test_intermediate_cell_fires_once_when_command_finishes_outside_radius (test_remake_field_ambush.FieldAmbushTests.test_intermediate_cell_fires_once_when_command_finishes_outside_radius) ... ok
+test_interrupted_placement_cannot_overdraw_or_claim_an_existing_payment (test_remake_field_ambush.FieldAmbushTests.test_interrupted_placement_cannot_overdraw_or_claim_an_existing_payment) ... ok
+test_invalid_slots_and_disabled_legacy (test_remake_field_ambush.FieldAmbushTests.test_invalid_slots_and_disabled_legacy) ... ok
+test_paid_command_and_denials (test_remake_field_ambush.FieldAmbushTests.test_paid_command_and_denials) ... ok
+test_settlement_never_refunds_or_repeats_the_expense (test_remake_field_ambush.FieldAmbushTests.test_settlement_never_refunds_or_repeats_the_expense) ... ok
+test_two_sides_fixed_forest_and_single_hit_even_after_reload (test_remake_field_ambush.FieldAmbushTests.test_two_sides_fixed_forest_and_single_hit_even_after_reload) ... ok
+test_zero_soldier_setter_and_move_across_forest (test_remake_field_ambush.FieldAmbushTests.test_zero_soldier_setter_and_move_across_forest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 18.258s
+
+OK

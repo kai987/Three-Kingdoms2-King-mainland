@@ -1,0 +1,64 @@
+[
+  {
+    "name": "legacy",
+    "actor": 439,
+    "target": 343,
+    "input": "d7de5b69f4773123ab560300a8be195fac0c2368292c244f8d6fa1a5eb9fc7be",
+    "cast": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09"
+  },
+  {
+    "name": "experimental",
+    "actor": 439,
+    "target": 343,
+    "input": "1fa3be33802ae45d9776128d5576134a78c41640afc4ace95924cbc374ef0a82",
+    "cast": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7"
+  },
+  {
+    "name": "legacy-wait",
+    "actor": 439,
+    "target": 343,
+    "input": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
+    "cast": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
+    "command": "battle_wait",
+    "payload": {
+      "battle_id": "battle-1"
+    },
+    "rng": {
+      "state": 31,
+      "draws": 0
+    }
+  },
+  {
+    "name": "expiry",
+    "actor": 439,
+    "target": 343,
+    "input": "09e56daed4dea8ebce6d826b3fda7858fa22990710232f2fb0d8b640a4b4353f",
+    "cast": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
+    "command": "battle_wait",
+    "payload": {
+      "battle_id": "battle-1"
+    },
+    "rng": {
+      "state": 31,
+      "draws": 0
+    }
+  },
+  {
+    "name": "trigger",
+    "actor": 343,
+    "target": 343,
+    "input": "5b0e4d7342f2f537477cdef7e482a95362c5fac7c7d162a91567a7d20199281c",
+    "cast": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
+    "command": "battle_move",
+    "payload": {
+      "battle_id": "battle-1",
+      "actor": 343,
+      "x": 11,
+      "y": 4
+    },
+    "rng": {
+      "state": 31,
+      "draws": 0
+    }
+  }
+]
