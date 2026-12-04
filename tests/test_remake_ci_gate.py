@@ -15,8 +15,9 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('ci_gate', ROOT / 'tools/ci/gate.py')
 gate = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(gate)
 with patch.object(sys, 'path', [str(ROOT / 'tools/ci'), *sys.path]):
+    spec.loader.exec_module(gate)
+    import verify_study
     import pr_reuse
     import verified_web
 HEAD = 'a' * 40
@@ -53,17 +54,28 @@ class ScopeGateTests(unittest.TestCase):
         self.assertEqual([name for name, run in gate.required_jobs(plan('docs')).items() if run], ['docs-check'])
 
     def test_wudu_evidence_cannot_be_skipped_or_publish(self):
-        value = dict(plan('docs'), mode='wudu-evidence', docs_only=False)
+        value = dict(plan('docs'), mode='offline-evidence', study='wudu', docs_only=False)
         self.assertEqual([k for k, required in gate.required_jobs(value).items() if required],
-                         ['wudu-evidence'])
+                         ['offline-evidence'])
+        for study in (None, 'not-registered'):
+            with self.assertRaises(ValueError):
+                gate.validate_plan(dict(value, study=study))
         needs = outcomes(value)
         gate.verify_jobs(value, needs)
         for result in ('skipped', 'cancelled', 'failure'):
-            needs['wudu-evidence'] = {'result': result}
+            needs['offline-evidence'] = {'result': result}
             with self.assertRaises(ValueError):
                 gate.verify_jobs(value, needs)
         with self.assertRaises(ValueError):
             gate.validate_plan(dict(value, publish=True))
+
+    def test_tampered_study_input_stops_before_recomputation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory)
+            (archive / 'SHA256SUMS').write_text(hashlib.sha256(b'original').hexdigest() + '  observation\n')
+            (archive / 'observation').write_bytes(b'changed')
+            with self.assertRaises(subprocess.CalledProcessError):
+                verify_study.verify(gate.STUDIES['chibi'], archive, archive)
 
     def test_required_failure_cancel_skip_and_missing_result_all_fail(self):
         value = plan()
