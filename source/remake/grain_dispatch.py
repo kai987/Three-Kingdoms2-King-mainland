@@ -62,15 +62,19 @@ def _reverse_shipments(state, owner):
 
 
 def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=None, reserve=False,
-             route_query=None):
+             route_query=None, lane_reasons=None):
     owner = plan.owner
     coordinated = route_cache is not None
     groups, failures = (_donors(game, state, plan, coordinated=coordinated, reserve=reserve)
                         if donors is None else donors)
     reverse = _reverse_shipments(state, owner)
     detailed = logistics_strategy.enabled(state, logistics_strategy.TRANSPORT)
-    candidates, rejected = defaultdict(list), {key: Counter(
-        reason for source, reason in failures.items() if source != key) for key in keys}
+    candidates, rejected = defaultdict(list), {key: Counter() for key in keys}
+    for target in keys:
+        for source, reason in failures.items():
+            if source != target:
+                counts = rejected[target] if lane_reasons is None else lane_reasons[source, target]
+                counts[reason] += 1
     for signature, donors in groups.items():
         pairs = {(source, target) for source, _, policy, _ in donors for target in keys
                  if source != target and (source, target) not in reverse
@@ -93,14 +97,15 @@ def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=
             for target in keys:
                 if source == target:
                     continue
+                counts = rejected[target] if lane_reasons is None else lane_reasons[source, target]
                 if (source, target) not in pairs:
-                    rejected[target]['reverse_shipment' if (source, target) in reverse else 'source_policy'] += 1
+                    counts['reverse_shipment' if (source, target) in reverse else 'source_policy'] += 1
                     continue
                 there = state.cities[target]
                 outward = logistics._safe_options(game, state, city, there, policy, quotes=quotes)
                 backward = logistics._safe_options(game, state, there, city, policy, quotes=quotes)
                 if not outward or not backward:
-                    rejected[target]['no_legal_route' if not outward else 'no_legal_return'] += 1
+                    counts['no_legal_route' if not outward else 'no_legal_return'] += 1
                     continue
                 # Actual unloaded convoys choose the fastest legal route
                 # home. Price that full route, not just its first checkpoint.
@@ -114,11 +119,11 @@ def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=
                         gross=transport_capacity.loading(game,state,owner,policy,quote,rations,available,logistics.LIMIT,
                             automatic=transport_capacity.automation(state,owner))['max_cargo']
                     if gross <= 0:
-                        rejected[target]['insufficient_escort_rations'] += 1
+                        counts['insufficient_escort_rations'] += 1
                         continue
                     net = logistics.projected_grain(game, quote, gross)
                     if not net:
-                        rejected[target]['no_net_delivery'] += 1
+                        counts['no_net_delivery'] += 1
                         continue
                     back_days=winter_travel.quote_days(game,state,backward[0][1]) if transport_capacity.enabled(
                         state,'throughput_ranking') else 0

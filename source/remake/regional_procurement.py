@@ -190,7 +190,7 @@ class Planner:
         return (city, policy, escort, ration_stock, amount, prices), None
 
     def options(self, target, requested, *, source=None, purpose='procurement', deadline=None,
-                coordination_safety=None, recovery_reserve=False):
+                coordination_safety=None, recovery_reserve=False, sources=None, lane_reasons=None):
         game,state,owner=self.game,self.state,self.owner
         failures=Counter()
         if (market_pricing.stage(state)<market_pricing.PROCUREMENT or not facilities._ready(state,owner)
@@ -199,7 +199,8 @@ class Planner:
         candidates=[]
         protect_stock = deadline is None or deadline > 30
         for city in self.holdings:
-            if city.id == target.id or source is not None and city.id != source:
+            if (city.id == target.id or source is not None and city.id != source
+                    or sources is not None and city.id not in sources):
                 continue
             if self._source_offers is None:
                 offer, reason = self._source_offer(city, purpose, protect_stock, recovery_reserve)
@@ -209,10 +210,11 @@ class Planner:
                 if key not in self._source_offers:
                     self._source_offers[key] = self._source_offer(city, purpose, protect_stock, recovery_reserve)
                 offer, reason = self._source_offers[key]
+            counts = failures if lane_reasons is None else lane_reasons[city.id, target.id]
             if reason:
-                failures[reason] += 1
+                counts[reason] += 1
             elif offer[1]['target_city'] not in (None, target.id):
-                failures['source_policy'] += 1
+                counts['source_policy'] += 1
             else:
                 candidates.append(offer)
         self.work['candidate_sources']+=len(candidates)
@@ -223,11 +225,12 @@ class Planner:
         results=[]
         roles={}
         for city,policy,escort,ration_stock,amount,prices in candidates:
+            counts = failures if lane_reasons is None else lane_reasons[city.id, target.id]
             quotes=network[policy['allow_sea'],policy['allow_special']]
             outward=logistics._safe_options(game,state,city,target,policy,quotes=quotes)
             backward=logistics._safe_options(game,state,target,city,policy,quotes=quotes)
             if not outward or not backward:
-                failures['no_directed_round_trip']+=1
+                counts['no_directed_round_trip']+=1
                 continue
             if self.decision is not None:
                 roles[city.id]=role_scores(city,grain_market.row(state,city.id),self.decision.budgets[city.id],
@@ -238,7 +241,7 @@ class Planner:
                 meal=_meal(game,state,route,escort)
                 back=_meal(game,state,backward[0][1],escort,offset=meal[0] if meal else 0)
                 if not meal or not back:
-                    failures['unsafe_ice']+=1
+                    counts['unsafe_ice']+=1
                     continue
                 days, outbound=meal
                 protect=logistics_rules.ceil_div((outbound+back[1])*110,100)
@@ -247,16 +250,16 @@ class Planner:
                 if coordination_safety is not None:
                     safety = coordination_safety(route, backward[0][1], escort)
                     if safety is None:
-                        failures['unsafe_ice'] += 1
+                        counts['unsafe_ice'] += 1
                         continue
                     required, remaining = safety
                     if not remaining:
-                        failures['too_late_or_already_covered'] += 1
+                        counts['too_late_or_already_covered'] += 1
                         continue
                     demand = min(requested, remaining)
                     protect = max(protect, required)
                 if protect>ration_stock:
-                    failures['source_rations']+=1
+                    counts['source_rations']+=1
                     continue
                 cap=min(amount,policy['max_grain'],free_space)
                 loading=None
@@ -265,7 +268,7 @@ class Planner:
                                                         automatic=self.automatic)
                     cap=loading['max_cargo']
                 if cap<=0:
-                    failures['route_capacity' if loading is not None and free_space>0 else 'destination_capacity']+=1
+                    counts['route_capacity' if loading is not None and free_space>0 else 'destination_capacity']+=1
                     continue
                 parts=logistics_rules.plan(route,march_supply.travel_rules(game))
                 risks=game._march_risks(route,None)
@@ -276,7 +279,7 @@ class Planner:
                     if self.automatic:
                         market_room=min(market_room,quota_left(state,target.id,'sell'))
                     if market_room<batch:
-                        failures['destination_market_full']+=1
+                        counts['destination_market_full']+=1
                         continue
                     wanted=min(cap,requested or cap)
                     cargo=wanted//batch*batch
@@ -286,13 +289,13 @@ class Planner:
                     net=project(cargo) if cargo else 0
                     sold=min(market_room,net)//batch*batch
                     if not sold:
-                        failures['too_small_to_sell']+=1
+                        counts['too_small_to_sell']+=1
                         continue
                 else:
                     cargo,net=army_relief.shipment(game,route,demand,cap,parts,risks,state=state)
                     sold=0
                 if not net:
-                    failures['no_net_delivery']+=1
+                    counts['no_net_delivery']+=1
                     continue
                 gold=logistics_rules.ceil_div(cargo*prices['buy'],BASE)
                 ref=destination['buy']

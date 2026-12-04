@@ -522,6 +522,52 @@ class CoordinationTests(TestCase):
                 changed['jiangxia'].gaps.clear()
                 self.assertTrue(read()['jiangxia'].gaps)
 
+    def test_recovery_refreshes_changed_supply_lanes_and_keeps_clean_rejections(self):
+        from remake.transport_offer_cache import CityOfferCache
+
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        operation = transport_candidates.Pass(game, state, 'wei', efficient=True)
+        operation.city_offers = CityOfferCache()
+        keys = sorted(k for k, city in state.cities.items() if city.owner == 'wei')[:5]
+        a, b, c, x, y = keys
+        demands = [Demand('wei', 'city', target, 1, 20, 500, 500) for target in (x, y)]
+        visits = []
+        def plan():
+            return SimpleNamespace(budgets=dict.fromkeys(keys, 1), cities=dict.fromkeys(keys, 1))
+        def price(batch, budget, *, sources):
+            for d in batch:
+                for source in sources:
+                    visits.append((source, d.target))
+                    if source == c:
+                        operation._reasons(d, source)['source_safety'] += 1
+                    else:
+                        yield offer(d, source)
+        with patch.object(operation, '_city_routes', side_effect=price):
+            first = list(operation._city_offer_page(demands, plan()))
+            self.assertEqual(len(visits), 10)
+            visits.clear()
+            operation.city_offers.after_order(offer(demands[0], a), True)
+            operation.next_plan()
+            second = list(operation._city_offer_page(demands, plan()))
+            self.assertCountEqual(visits, [(k, x) for k in keys] + [(a, y), (x, y)])
+            self.assertCountEqual(first, second)
+            self.assertEqual(operation.failures[demands[1].key]['source_safety'], 1)
+            visits.clear()
+            # A changed forecast outside the order endpoints and a changed
+            # demand deadline each invalidate their own dependent lanes.
+            revised = plan()
+            revised.cities[b] = 2
+            operation.next_plan()
+            list(operation._city_offer_page([replace(demands[0], deadline=30), demands[1]], revised))
+            self.assertCountEqual(visits, [(k, x) for k in keys] + [(b, y)])
+            visits.clear()
+            operation.city_offers.after_order(offer(demands[0], a), False)
+            operation.next_plan()
+            list(operation._city_offer_page(demands, plan()))
+            self.assertEqual(len(visits), 10)
+
     def test_recovery_run_is_deterministic_with_incremental_mode_and_readonly_observer(self):
         original = self.recovery(set(coordination.FEATURES)-{'incremental'}, strategic_granary_rules_version=302,
                                  weather_rules_version=23, weather_forecast_version=231)
