@@ -1,0 +1,45 @@
+{
+  "merge": "710c7f0a86bf6b287c3b843ac0fc782e0b297b0c",
+  "head": "91794a06186de1fb9157c3399fd9447c83cee570",
+  "pr": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/138",
+  "pr_ci": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47342811802",
+  "main": {
+    "conclusion": "success",
+    "databaseId": 47345896758,
+    "event": "push",
+    "headSha": "710c7f0a86bf6b287c3b843ac0fc782e0b297b0c",
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47345896758"
+  },
+  "pages": {
+    "conclusion": "success",
+    "databaseId": 47346745037,
+    "event": "workflow_run",
+    "headSha": "710c7f0a86bf6b287c3b843ac0fc782e0b297b0c",
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47346745037"
+  },
+  "public": [
+    {
+      "scenario": 0,
+      "version": "710c7f0a86bf6b287c3b843ac0fc782e0b297b0c",
+      "start": 1,
+      "end": 2,
+      "checksum": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa"
+    },
+    {
+      "scenario": 1,
+      "version": "710c7f0a86bf6b287c3b843ac0fc782e0b297b0c",
+      "start": 181,
+      "end": 182,
+      "checksum": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f"
+    },
+    {
+      "scenario": 2,
+      "version": "710c7f0a86bf6b287c3b843ac0fc782e0b297b0c",
+      "start": 721,
+      "end": 722,
+      "checksum": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694"
+    }
+  ]
+}

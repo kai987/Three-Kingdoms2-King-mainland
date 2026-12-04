@@ -11,3 +11,5 @@ Full browser turns were measured with the no-wait mode, fresh Chromium contexts,
 | 1 | 964.3 | 888.2 | 1228.9 | 1238.7 |
 | 181 | 1633.9 | 1577.5 | 1708.1 | 1685.0 |
 | 721 | 3136.3 | 3127.3 | 3857.6 | 3450.8 |
+
+[Main CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47345896758) and [Pages](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47346745037) passed for `710c7f0a86bf6b287c3b843ac0fc782e0b297b0c`. Public save replay checksums are in [release.json](release.json).
