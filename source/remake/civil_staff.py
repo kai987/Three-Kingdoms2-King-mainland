@@ -8,7 +8,7 @@ from hashlib import sha256
 import re
 
 from .errors import GameError
-from . import command_books, historical_campaigns, payroll
+from . import command_books, historical_campaigns, payroll, view_transport
 from .officers import (OfficerProfile, PersonDefinition, initialize_officer,
                        is_generated_ref, year_state, YearState)
 
@@ -198,7 +198,7 @@ def officer_profile(person):
 
 
 def runtime_view(state, person):
-    result = deepcopy(person)
+    result = dict(person) if view_transport.encoding() else deepcopy(person)
     officer = state.officers.get(person['id'])
     if officer is not None:
         chronology = definition(person)
@@ -522,9 +522,11 @@ def view(campaign, state):
     if state is None or 'civil_staff' not in state.extension:
         return result
     pool = state.extension['civil_staff']
+    encoded = ({key: runtime_view(state, person) for key, person in pool['people'].items()}
+               if view_transport.encoding() else None)
     for key, city in state.cities.items():
         row = pool['cities'][key]
-        employees = [runtime_view(state, pool['people'][ident]) for ident in sorted(
+        employees = [(encoded[ident] if encoded is not None else runtime_view(state, pool['people'][ident])) for ident in sorted(
             i for i in city.roster.officer_ids if i in pool['people'] and state.officers[i].alive)]
         count, effective, limit = len(employees), _effective_count(state, city), target(campaign, key)
         reason = _blocked_reason(campaign, state, city, state.player)
@@ -547,7 +549,7 @@ def view(campaign, state):
             search_targets=list(free))
         if city.owner in result['faction_counts']:
             result['faction_counts'][city.owner] += count
-    result['people'] = [runtime_view(state, p) for p in pool['people'].values()]
+    result['people'] = list(encoded.values()) if encoded is not None else [runtime_view(state, p) for p in pool['people'].values()]
     return result
 
 

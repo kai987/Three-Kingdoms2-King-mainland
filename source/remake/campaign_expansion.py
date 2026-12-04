@@ -1369,13 +1369,19 @@ class ExpandedCampaign:
             return run(self,state,payload)
 
     def _expanded_catalog_view(self,state):
-        from . import runan_campaign, troop_types
+        from . import runan_campaign, troop_types, view_transport
         library=[]
+        # Equipment at first service is fixed by the verified scenario catalog.
+        # Only the locked JSON writer can borrow these nested values.
+        equipment_rows = self.catalog.__dict__.setdefault('_wire_initial_equipment', {}) if view_transport.encoding() else {}
+
         prisoners=state.extension.get('diplomacy',{}).get('prisoners',{}) if state else {}
         runan_refuge = state and runan_campaign.REFUGE in state.extension.get(historical_campaigns.RECEIPTS, {})
         for ident,row in self.catalog.by_id.items():
             person=self.catalog.definitions[row['person_id']];profile=self.catalog.profiles[ident]
             officer=state.officers.get(ident) if state else None
+            if ident not in equipment_rows:
+                equipment_rows[ident] = equipment.initial_view(self, person.person_id)
             library.append({'id':ident,'person_id':person.person_id,'name':person.name,'birth':person.birth_year,
                             **({'regnal_title':row['regnal_title']} if 'regnal_title' in row else {}),
                             'service':person.service_year,'death':person.death_year,'missing':list(profile.missing),
@@ -1391,7 +1397,7 @@ class ExpandedCampaign:
                             'study_gain':officer.profile.intellect-profile.intellect if officer else 0,
                             'health_max':profile.health_max,'affinity':troop_types.effective_affinity(person.person_id,profile.terrain_affinity),
                             'affinity_source':troop_types.metadata(person.person_id,profile.terrain_affinity),
-                            'equipment':equipment.initial_view(self,person.person_id),
+                            'equipment':equipment_rows[ident],
                             'aliases':sorted(set(row.get('aliases',[])+self.catalog.data.get(
                                 'additional_person_aliases',{}).get(person.person_id,[]))),
                             'configuration':row.get('configuration',{}),

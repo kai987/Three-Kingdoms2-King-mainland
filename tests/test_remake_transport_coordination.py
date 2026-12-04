@@ -522,6 +522,28 @@ class CoordinationTests(TestCase):
                 changed['jiangxia'].gaps.clear()
                 self.assertTrue(read()['jiangxia'].gaps)
 
+    def test_budget_memo_reprices_changed_endpoints_and_returns_independent_rows(self):
+        from remake import military_budget
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state, owner = game.state, 'wei'
+        state.phase = 'ai'
+        cache = CityOfferCache()
+        with patch.object(military_budget, 'fixed_expenses', wraps=military_budget.fixed_expenses) as bills:
+            read = lambda: military_budget.budgets(game, state, owner, memo=cache.budgets)
+            first = read()
+            self.assertGreater(len(first), 2)
+            counted = bills.call_count
+            city, dest = list(first)[:2]
+            first[city]['stock'] = -1
+            self.assertEqual(read()[city]['stock'], state.cities[city].grain)
+            self.assertEqual(bills.call_count, counted)
+            state.cities[city].gold += 1
+            cache.after_order(SimpleNamespace(source=city, target=dest, channel='ordinary'), True)
+            revised = read()
+            self.assertEqual(bills.call_count, counted+2)
+            self.assertEqual(revised, military_budget.budgets(game, state, owner))
+
     def test_recovery_refreshes_changed_supply_lanes_and_keeps_clean_rejections(self):
         from remake.transport_offer_cache import CityOfferCache
 

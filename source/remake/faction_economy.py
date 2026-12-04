@@ -347,13 +347,13 @@ class FactionEconomyPlan:
 
 
 def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=HORIZON,
-         granary=False, except_order=None, coordinated=False, forecast_memo=None):
+         granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None):
     # The scheduler owns the memo for a single AI phase. Its commands do not
     # advance the calendar or change development, facilities, weather or owners.
     # Rebuild wallet, garrison and commitment inputs after every resource debit.
     projected_convoys = {} if granary else None
     budgets = (military_budget.budgets(game,state,owner,stationed=stationed,incomes=incomes,
-                                      inbound_cache=projected_convoys) if base is None else base)
+                                      inbound_cache=projected_convoys, memo=budget_memo) if base is None else base)
     if not budgets:
         return FactionEconomyPlan(owner, {}, {}, Commitments(), 0)
     from . import strategic_granary, winter_strategy

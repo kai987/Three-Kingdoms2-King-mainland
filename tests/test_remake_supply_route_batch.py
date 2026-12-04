@@ -147,3 +147,28 @@ class SupplyRouteBatchTests(TestCase):
             safe = logistics._safe_engine(game, policy)
             self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))
             self.assertEqual([call.args[0] for call in batch.call_args_list], ['restore_route_legs'])
+
+    def test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes(self):
+        from remake import ai_core
+        if not ai_core.enabled():
+            self.skipTest('native reference required')
+        game = controlled()
+        state = game.state
+        self.assertFalse(winter_weather.movement(state))
+        owned = [key for key, city in state.cities.items() if city.owner == OWNER]
+        pairs = [(SOURCE, key) for key in state.cities] + [(key, SOURCE) for key in owned]
+        excluded = [road['id'] for road in game.catalog.data['travel_routes'] if road['mode'] == 'sea']
+        with game._strategy_routes(), patch.object(game, '_walk_paths', wraps=game._walk_paths) as walk:
+            for month, denial, occupant in [(2, [], OWNER), (2, [], OWNER), (2, excluded, OWNER),
+                                            (2, excluded, 'wei'), (9, [], OWNER)]:
+                state.month = month
+                state.cities[TARGET].owner = occupant
+                expected = ai_core.invoke('strategic_routes', data=game.catalog.data, **march_core.state_input(state, OWNER),
+                                          owner=OWNER, pairs=pairs, excluded=denial)
+                actual = ai_core.routes(game, state, OWNER, pairs, excluded=denial)
+                self.assertEqual(list(actual.items()), list(expected.items()))
+                if not denial and month == 2:
+                    self.assertGreater(walk.call_count, 0)
+                    previous = walk.call_count
+                    ai_core.routes(game, state, OWNER, pairs)
+                    self.assertEqual(walk.call_count, previous)

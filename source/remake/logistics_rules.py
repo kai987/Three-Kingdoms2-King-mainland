@@ -14,6 +14,7 @@ CURRENT = 2
 DAY_TICKS = 1_000
 RATION_SCALE = 100 * DAY_TICKS
 LOSS_SCALE = 10_000 * DAY_TICKS
+_stage_plans = ContextVar('read_only_stage_plans', default=None)
 _quote_profiles = ContextVar('cargo_quote_profiles', default=None)
 MARCH_SUPPLY_PERCENT = MappingProxyType({
     'plain': 125, 'mountain': 150, 'desert': 150,
@@ -81,8 +82,14 @@ def _land_access(leg, days, reverse):
     indexes = [i for i, part in enumerate(parts) if part['mode'] != 'land']
     if not indexes:
         return days * DAY_TICKS, 0
-    leading = sum(Fraction(str(part['length_px'])) for part in parts[:indexes[0]])
-    trailing = sum(Fraction(str(part['length_px'])) for part in parts[indexes[-1] + 1:])
+    return _split_access(days, tuple(part['length_px'] for part in parts[:indexes[0]]),
+                         tuple(part['length_px'] for part in parts[indexes[-1] + 1:]))
+
+
+@lru_cache(maxsize=2048)
+def _split_access(days, before, after):
+    leading = sum(Fraction(str(length)) for length in before)
+    trailing = sum(Fraction(str(length)) for length in after)
     total = (leading + trailing)
     start = int(days * DAY_TICKS * leading / total) if total else days * DAY_TICKS
     return start, days * DAY_TICKS - start
@@ -130,6 +137,16 @@ def leg_parts(leg, rules=None, *, locations=False):
 
 
 def plan(quote, rules=None):
+    plans = _stage_plans.get()
+    if plans is None:
+        return _build_plan(quote, rules)
+    key = id(quote), id(rules)
+    if key not in plans:
+        plans[key] = quote, rules, _build_plan(quote, rules)
+    return plans[key][2].copy()
+
+
+def _build_plan(quote, rules):
     if not quote.get('routes'):
         return [('node_wait', quote['days'] * DAY_TICKS)]
     parts = [part for leg in quote['routes'] for part in leg_parts(leg, rules)]
@@ -179,9 +196,11 @@ def reverse_prefix(parts, travelled_days):
 @contextmanager
 def reuse_cargo_profiles(profiles):
     token = _quote_profiles.set(profiles)
+    window = _stage_plans.set({} if profiles is not None else None)
     try:
         yield
     finally:
+        _stage_plans.reset(window)
         _quote_profiles.reset(token)
 
 
@@ -198,6 +217,17 @@ def estimate_cargo(grain, parts, days, *, start=0, remainder=0, rates=CARGO_GRAI
     if weights is None:
         weights = (_daily_cargo_weights(tuple(map(tuple, parts)), start, days) if rates is CARGO_GRAIN_LOSS_BPS
                    else (weight(parts, day, 1, rates=rates) for day in turn_weights))
+    if rates is CARGO_GRAIN_LOSS_BPS:
+        return _project_cargo(grain, remainder, weights)
+    return _apply_weights(grain, remainder, weights)
+
+
+@lru_cache(maxsize=4096)
+def _project_cargo(grain, remainder, weights):
+    return _apply_weights(grain, remainder, weights)
+
+
+def _apply_weights(grain, remainder, weights):
     for weighted_bps in weights:
         lost, remainder = cargo_loss(grain, weighted_bps, remainder)
         grain -= lost

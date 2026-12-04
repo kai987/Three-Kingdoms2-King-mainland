@@ -169,6 +169,14 @@ def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None):
                         rate = _conditional_rates(flags,mode,region,reach,slot,pack[ahead],
                                                   known_ice,snow,VISIBLE_DAYS-ahead,conservative)
                     block = DAY-elapsed%DAY
+                    # At a day boundary, full days at identical published rates
+                    # subtract exactly an integer number of days' work. Stop at
+                    # the next normal-rate slot or the end of visible weather.
+                    if (block == DAY and ahead >= 0 and remain > rate.work and not rate.frozen
+                            and known_ice is None and not snow):
+                        span = min(VISIBLE_DAYS-ahead, 10-(ordinal+ahead)%10)
+                        if span > 1 and not any(pack[ahead:ahead+span]):
+                            block = span*DAY
                 else:
                     block = (10-(ordinal+ahead)%10)*DAY-elapsed%DAY
                 time = min(block, rules.ceil_div(remain*DAY,rate.work) if rate.work else block)

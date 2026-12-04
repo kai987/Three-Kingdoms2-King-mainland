@@ -4,7 +4,7 @@ The worker mounts trusted source/data files before creating this bridge. Request
 payloads can select a known scenario, never a filesystem path or Python code.
 Each browser worker owns one session; no shared HTTP game service is involved.
 """
-from .view_transport import ViewTransport
+from .view_transport import ViewTransport, encoding_response
 from collections import OrderedDict
 import json
 from pathlib import Path
@@ -228,7 +228,7 @@ class BrowserRuntime:
     def dispatch_json(self, path, method='GET', body=None, *, _known=None, _known_scenarios=None):
         """Return only status and JSON text; caller input is never executable."""
         try:
-            with self.session.lock, using_backend('python'):
+            with self.session.lock, using_backend('python'), encoding_response():
                 result = self._dispatch(path, method, body)
                 if _known is not None:
                     result = self._view_transport.pack(
