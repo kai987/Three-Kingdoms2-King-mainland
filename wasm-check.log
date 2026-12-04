@@ -1,0 +1,3 @@
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+{"native": "/Users/paulasmith/.codex/worktrees/late-spectator/Three-Kingdoms2-King-mainland/build/march-core/libmarch_core.dylib", "wasm_bytes": 437517, "sha256": "3148ed90c4ad52ef4da50cf571208cd3596e89d0b68671b0f35b151e8729e464"}
