@@ -4,7 +4,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import replace
 from itertools import groupby
-from . import monsoon_followup
+from . import monsoon_followup, winter_travel
 from time import process_time
 
 from . import army_relief, command_books, convoy_relief, faction_economy, logistics
@@ -261,9 +261,10 @@ def run(game, state, owner, phase):
     demands, choices = [], []
     while True:
         if plan is None:
-            plan = _routing_plan(game, state, owner)
-            work['economic_plans'] += 1
-            found, army, convoys = _discover(game, state, owner, plan, limit, goals)
+            with winter_travel.candidate_quotes(game, state):
+                plan = _routing_plan(game, state, owner)
+                work['economic_plans'] += 1
+                found, army, convoys = _discover(game, state, owner, plan, limit, goals)
             demands = sorted(_timers(state, owner, found, phase=phase, shadow=shadow),
                              key=lambda row: (row.priority, row.original_deadline, -row.remaining, row.key))
             actionable = [d for d in demands if d.priority <= limit and (d.remaining or d.gold)]
@@ -396,10 +397,11 @@ def _run_recovery(game, state, owner, phase):
     recorder = _observer.get()[0]
     work, refused, available_sources = Counter(), set(), set()
     while True:
-        plan = faction_economy.plan(game, state, owner, granary=strategic_granary.enabled(state),
-                                   coordinated=True, forecast_memo=memo)
-        work['economic_plans'] += 1
-        found, army, convoys = _discover(game, state, owner, plan, PHASES[phase], goals)
+        with winter_travel.candidate_quotes(game, state):
+            plan = faction_economy.plan(game, state, owner, granary=strategic_granary.enabled(state),
+                                       coordinated=True, forecast_memo=memo)
+            work['economic_plans'] += 1
+            found, army, convoys = _discover(game, state, owner, plan, PHASES[phase], goals)
         demands = sorted(_timers(state, owner, found, phase=phase, shadow=False),
                          key=lambda row: (row.priority, row.deadline if features['preparation']
                                           else row.original_deadline, -row.remaining, row.key))

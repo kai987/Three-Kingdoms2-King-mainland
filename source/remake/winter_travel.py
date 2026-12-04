@@ -4,6 +4,8 @@ Normal work remains the quoted integer day, split into the existing route stages
 The actual day uses fractions internally and retains progress at 1/644,000 normal
 day. All unchanged speeds, snowy straight days and ice speeds divide that unit.
 """
+from contextlib import contextmanager
+from contextvars import ContextVar
 from fractions import Fraction
 from functools import lru_cache
 from typing import NamedTuple
@@ -191,7 +193,62 @@ def _forecast(workloads, rates, waiting):
     return days, int(ration), int(cargo), None
 
 
+_quote_window = ContextVar('transport_quote_window', default=None)
+
+
+@contextmanager
+def candidate_quotes(game, state):
+    """A synchronous quotation pass. End before committing any order."""
+    phase = getattr(game, '_ai_routes', None)
+    pool = state.extension.get(weather.POOL)
+    if phase is None or phase[0] is not game.catalog.data or not pool or state.phase != 'ai':
+        yield
+        return
+    # Observations are fixed during enumeration. Compare actual values anew
+    # after each order; two different weather states can share a saved tick.
+    snapshot = (state.year, state.month, state.day, pool['stage'],
+                tuple(sorted(pool.get('options', {}).items())),
+                tuple((key, r['depth'], r['severity'], r['cold']) for key, r in pool['regions'].items()),
+                tuple((key, r['index'], r['state']) for key, r in pool['ice'].items()))
+    record = phase[1].get('physical_forecasts')
+    if record is None or record[0] != snapshot:
+        record = phase[1]['physical_forecasts'] = snapshot, {}
+    token = _quote_window.set((game, state, {}, record[1]))
+    try:
+        yield record[1]
+    finally:
+        _quote_window.reset(token)
+
+
+def _planning_forecasts(game, state, quote):
+    window = _quote_window.get()
+    if window is None or window[0] is not game or window[1] is not state or not quote.get('routes'):
+        return None
+    _, _, objects, shapes = window
+    identity = id(quote)
+    if identity not in objects:
+        # Same canonical directed parts as the calculators. Checkpoint closure
+        # and the region where a leg ends also contribute to the result.
+        climate = game.catalog.climate
+        shape = tuple((leg['from'], leg['to'], leg['days'], _parts_for_leg(game, leg),
+                       climate.cities[leg['to']]['climate_region_id'],
+                       tuple(s['reach_id'] for s in leg.get('river_segments', ()))) for leg in quote['routes'])
+        key = shape, tuple(quote.get('path', ()))
+        objects[identity] = quote, shapes.setdefault(key, {})
+    return objects[identity][1]
+
+
 def forecast(game, state, quote, *, position=0, stop=None):
+    quotes = _planning_forecasts(game, state, quote)
+    if quotes is None:
+        return _forecast_uncached(game, state, quote, position=position, stop=stop)
+    key = position, stop
+    if key not in quotes:
+        quotes[key] = _forecast_uncached(game, state, quote, position=position, stop=stop)
+    return quotes[key]
+
+
+def _forecast_uncached(game, state, quote, *, position=0, stop=None):
     """Today’s published road and ice conditions held for an estimate."""
     segments = tuple(_segments(plan(game, quote), position, stop))
     if not segments:

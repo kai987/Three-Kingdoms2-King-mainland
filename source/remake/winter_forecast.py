@@ -256,7 +256,20 @@ def ration_profile(game, state, quote, *, position, stop, ordinal, start_in):
     return _profile(legs, ordinal, start_in, tuple(sorted(pool['options'].items())), marks, tuple(ice_marks))
 
 
-def estimate(game,state,quote,*,position=0,stop=None,start_in=0,conservative=False):
+def estimate(game, state, quote, *, position=0, stop=None, start_in=0, conservative=False):
+    quotes = travel._planning_forecasts(game, state, quote)
+    if quotes is None:
+        return _estimate_uncached(game, state, quote, position=position, stop=stop,
+                                  start_in=start_in, conservative=conservative)
+    key = position, stop, start_in, conservative
+    if key not in quotes:
+        quotes[key] = _estimate_uncached(game, state, quote, position=position, stop=stop,
+                                        start_in=start_in, conservative=conservative)
+    # Callers augment their own quotes; the stored facts include no mutable subfields.
+    return quotes[key].copy()
+
+
+def _estimate_uncached(game,state,quote,*,position=0,stop=None,start_in=0,conservative=False):
     pool=state.extension[weather.POOL]
     legs=_legs(game,quote,position,stop)
     parts={part for sections,_ in legs for part,_ in sections}
