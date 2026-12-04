@@ -5,7 +5,7 @@ Only current campaign catalogs are accepted; gameplay parameters remain data-dri
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from functools import cached_property
 import hashlib
 import json
@@ -14,7 +14,7 @@ import re
 from threading import RLock
 from types import SimpleNamespace
 
-from . import transport_coordination, transport_infrastructure
+from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
 from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
@@ -435,7 +435,14 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             expanded = self._expanded_catalog_view(state)
             available = sum(row['year_state'] == YearState.AVAILABLE.value for row in expanded['library']) if state else None
             alliances = historical_campaigns.alliances(state)
-            return {'revision': self.revision, 'game': self.to_dict(),
+            if state is not None and view_transport.encoding():
+                # Extension values already have their wire representation. The
+                # worker serializes before unlock; ordinary callers receive copies.
+                game_view = self.to_dict(replace(state, extension={}))
+                game_view['extension'] = state.extension
+            else:
+                game_view = self.to_dict()
+            return {'revision': self.revision, 'game': game_view,
                     'catalog': {'title': self.catalog.data['title'], 'factions': dated_events.visible_factions(self.catalog,state),
                                 'observer_mode': True,
                                 **({'observer_winner': observer.winner(state)} if state and state.player == observer.SEAT else {}),

@@ -462,8 +462,13 @@ def _supply_routes(game, state, owner, pairs, policy, *, prepared_directions=Non
         pairs=tuple(pairs)
     if ai_core.enabled() and not winter_weather.movement(state):
         data = game.catalog.data
-        excluded = [r['id'] for key in ('travel_routes', 'exploration_routes') for r in data.get(key, ())
-                    if not _permitted_route(game, policy, r)]
+        phase = getattr(game, '_ai_routes', None)
+        cache = phase[1] if phase is not None and phase[0] is data else {}
+        policy_key = 'excluded_supply_roads', policy['allow_sea'], policy['allow_special']
+        if policy_key not in cache:
+            cache[policy_key] = tuple(r['id'] for key in ('travel_routes', 'exploration_routes')
+                                      for r in data.get(key, ()) if not _permitted_route(game, policy, r))
+        excluded = cache[policy_key]
         extra = {} if prepared_directions is None else {'prepared_directions': prepared_directions}
         result=ai_core.routes(game, state, owner, pairs, excluded=excluded, **extra)
     else:
@@ -2279,7 +2284,8 @@ def view(game, state, *, travel_quotes=None):
         result['capacity_version']=transport_capacity.VERSION
     from .monsoon_cargo import shipment_view
     result['monsoon_shipments'] = [facts for row in pool['convoys'] if (facts := shipment_view(game, state, row))]
-    result['convoys'] = deepcopy(pool['convoys'])
+    from . import view_transport
+    result['convoys'] = pool['convoys'] if view_transport.encoding() else deepcopy(pool['convoys'])
     result['marching_officers'] = sorted(marching_ids(state), key=_key)
     result['reports'] = deepcopy([row for row in pool['reports'] if row['owner'] == state.player])
     result['personnel_decisions'] = {key: dict(report) for key, report in getattr(state, '_transfer_reports', {}).items()

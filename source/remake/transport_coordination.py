@@ -362,11 +362,11 @@ def _try_recovery(game, state, choices, books, reserve, operation, work, refused
                             officers=crew, march=state.extension['travel']['counter'], deadline=row.demand.original_deadline)
                     work['committed'] += 1
                     if operation.city_offers is not None:
-                        operation.city_offers.lanes.clear()
+                        operation.city_offers.clear()
                     return True
                 if spent:
                     if operation.city_offers is not None:
-                        operation.city_offers.lanes.clear()
+                        operation.city_offers.clear()
                     return True
         success, spent, failure = _commit(game, state, row)
         work['committed' if success else 'failed'] += 1
@@ -408,7 +408,8 @@ def _run_recovery(game, state, owner, phase):
     while True:
         with winter_travel.candidate_quotes(game, state):
             plan = faction_economy.plan(game, state, owner, granary=strategic_granary.enabled(state),
-                                       coordinated=True, forecast_memo=memo)
+                                       coordinated=True, forecast_memo=memo,
+                                       budget_memo=operation.city_offers.budgets if operation.city_offers else None)
             work['economic_plans'] += 1
             found, army, convoys = _discover(game, state, owner, plan, PHASES[phase], goals)
         demands = sorted(_timers(state, owner, found, phase=phase, shadow=False),

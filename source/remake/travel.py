@@ -137,8 +137,9 @@ class TravelCampaign:
         routes = self._known_routes(state)
         winter = winter_weather.movement(state)
         phase = getattr(self, '_ai_routes', None)
-        if winter and phase is not None and phase[0] is self.catalog.data:
-            key = ('winter_graph', id(routes), state.month, state.extension[winter_weather.POOL]['tick'])
+        if phase is not None and phase[0] is self.catalog.data:
+            tick = state.extension[winter_weather.POOL]['tick'] if winter else None
+            key = ('physical_graph', id(routes), state.month, tick)
             directions, adjoining = phase[1].setdefault(key, ({}, {}))
         else:
             directions, adjoining = scoped if scoped is not None else ({}, {})
@@ -146,7 +147,7 @@ class TravelCampaign:
         # Filtered logistics graphs reference the same immutable catalog roads.
         # Cross the native/WASM boundary once for their directed, dated legs.
         batch = getattr(self, '_supply_search', None)
-        if batch_supply and batch is not None and winter and 'dated_legs' not in adjoining and ai_core.enabled():
+        if batch_supply and batch is not None and 'dated_legs' not in adjoining and ai_core.enabled():
             dated = batch['legs'].setdefault(state.month, {})
             missing = [r for r in routes if id(r) not in dated]
             if missing:
@@ -222,7 +223,7 @@ class TravelCampaign:
         scoped = None if prepared_directions is None else (prepared_directions, {})
         graph = self._python_route_graph(state, scoped=scoped, batch_supply=len(targets) > 1)
         allowed = {}
-        if getattr(self, '_supply_search', None) is not None and winter_weather.movement(state):
+        if getattr(self, '_supply_search', None) is not None:
             # Only settled physical paths survive successive queries. Territory
             # and alliances are checked again before selecting a search tree.
             permitted = {f for f in {c.owner for c in state.cities.values()}

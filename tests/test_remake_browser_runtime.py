@@ -250,6 +250,21 @@ class BrowserRuntimeTests(unittest.TestCase):
         self.assertEqual(other.session.revision, 0)
         self.assertIsNone(other.session.game.state)
 
+    def test_encoded_view_reuses_static_equipment_and_returns_detached_json(self):
+        self.start()
+        from remake import equipment
+        from remake import view_transport
+        with patch.object(equipment, 'initial_view', wraps=equipment.initial_view) as initial:
+            status, web = self.request('/api/state')
+            self.assertEqual(status, 200)
+            self.assertEqual(initial.call_count, 0)  # Warmed by the new-game view.
+        self.assertFalse(view_transport.encoding())
+        normal = self.runtime.session.view()
+        self.assertEqual(json.loads(json.dumps(normal)), web)
+        web['game']['extension']['travel']['marches'].append('changed')
+        normal['game']['extension']['travel']['marches'].append('changed')
+        self.assertNotIn('changed', self.runtime.session.game.state.extension['travel']['marches'])
+
     def test_failed_commands_and_loads_keep_state_rng_revision_and_game(self):
         self.start()
         before = self.snapshot()

@@ -1,5 +1,7 @@
 """Optional worker wire cache; never part of campaign state or save data."""
 from collections import OrderedDict
+from contextlib import contextmanager
+from contextvars import ContextVar
 import hashlib
 import json
 
@@ -11,6 +13,23 @@ STATIC_FIELDS = frozenset(('title', 'links', 'calendar_rules',
     'added_city_ids', 'regional_roads', 'river_routes', 'city_label_offsets', 'city_history', 'scenarios',
     'travel_rules', 'coastal_city_ids'))
 PERSON_STATE = frozenset(('year_state', 'faction', 'alive', 'location', 'intellect', 'study_gain', 'prisoner', 'retirement_reason'))
+
+
+_encoding = ContextVar('encoding_view_under_session_lock', default=False)
+
+
+@contextmanager
+def encoding_response():
+    """The browser consumes the result as JSON before releasing its session lock."""
+    token = _encoding.set(True)
+    try:
+        yield
+    finally:
+        _encoding.reset(token)
+
+
+def encoding():
+    return _encoding.get()
 
 
 class ViewTransport:

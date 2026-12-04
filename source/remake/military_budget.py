@@ -70,7 +70,7 @@ def frontline_stocks(troops, officers):
     return 1500, max(grain_units.amount(3000), march_supply.required_grain(troops, officers, BUDGET_DAYS + 20))
 
 
-def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
+def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None):
     """Only one absent-person, front and shipment scan for this faction quote."""
     from . import domestic, facilities, grain_market, logistics
 
@@ -110,6 +110,16 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
             and not historical_campaigns.allied(state,owner,row['owner'])}
     result={}
     for key,city in cities.items():
+        if memo is not None:
+            # Scoped to one recovery scheduler. Orders invalidate both endpoints;
+            # always recheck actual incoming/outgoing freight and army changes.
+            signature = (city.grain, city.gold, city.reserves, stationed.get(key, 0),
+                         in_transit[key], within_three_months[key], committed_convoys[key],
+                         committed_marches[key], key in threat, key in front)
+            cached = memo.get(key)
+            if cached is not None and cached[0] == signature:
+                result[key] = cached[1].copy()
+                continue
         income=incomes[key] if incomes is not None else city_economy.monthly_income(game,key,state)
         bonus=domestic.earned_grain(state,key,income)
         bill=fixed_expenses(game,state,city,stationed.get(key,0))
@@ -137,6 +147,8 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None):
             additional_reserve_rations_100=extra,
             threatened=key in threat,
             next_installment=city_economy.turn_rations(fixed,(state.day-1)//10+1))
+        if memo is not None:
+            memo[key] = signature, result[key].copy()
     return result
 
 

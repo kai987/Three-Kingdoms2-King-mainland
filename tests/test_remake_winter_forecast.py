@@ -39,6 +39,27 @@ class WinterForecastTests(TestCase):
                 return game._quote([a,b],[outward]),game._quote([b,a],[returning])
         self.fail('Actual catalog route required')
 
+    def test_calm_days_cross_slots_with_identical_daily_food_and_work_rounding(self):
+        # The independent daily path has an explicit open-ice observation
+        # each day. Mock its conditional rate to the same normal value.
+        mode, region, reach = 'plain', next(iter(winter_climate.REGIONS)), 'sample'
+        part = travel.Part(mode, 1, region, reach)
+        visible = {region: ((0,)*20, 0)}
+        rates = forecast.Rates(travel.QUANTA-17, 1099, 201, 0)
+        with patch.object(forecast, '_normal_rates', return_value=rates) as lookups, patch.object(
+                forecast, '_conditional_rates', return_value=rates):
+            for ordinal, start in [(5, 0), (9, 1), (357, 2), (60, 17)]:
+                work = 17*rates.work+117
+                legs = ((((part, work),), region),)
+                daily, combined = [], []
+                traced = forecast._project(legs, ordinal, start, (), visible, {reach: (0,)*20}, False, meals=daily)
+                individual = lookups.call_count
+                lookups.reset_mock()
+                actual = forecast._project(legs, ordinal, start, (), visible, {}, False, meals=combined)
+                self.assertEqual((actual, combined), (traced, daily))
+                self.assertLess(lookups.call_count, individual)
+                lookups.reset_mock()
+
     def test_opt_in_and_both_save_formats(self):
         for version in (0,22,221,23):
             game=self.campaign(None,version)

@@ -40,20 +40,42 @@ def invoke(op, *, data=None, **payload):
     return _web_request(op=op, **payload)
 
 
+def _filtered_engine(game, excluded, phase):
+    if not excluded:
+        return game
+    from copy import copy
+    denied = frozenset(excluded)
+    key = 'filtered_supply_graph', denied
+    cache = phase[1] if phase is not None and phase[0] is game.catalog.data else {}
+    if key not in cache:
+        catalog = copy(game.catalog)
+        catalog.data = {**catalog.data, **{
+            field: [r for r in catalog.data.get(field, ()) if r['id'] not in denied]
+            for field in ('travel_routes', 'exploration_routes')}}
+        cache[key] = catalog, (catalog.data, {})
+    engine = copy(game)
+    engine.catalog, scoped = cache[key]
+    if phase is not None and phase[0] is game.catalog.data:
+        engine._ai_routes = scoped
+    return engine
+
+
 def routes(game, state, owner, pairs, *, excluded=(), prepared_directions=None):
     from . import winter_weather
-    if winter_weather.movement(state):
-        engine=game
-        if excluded:
-            from copy import copy
-            denied=frozenset(excluded)
-            engine=copy(game)
-            engine.catalog=copy(game.catalog)
-            engine.catalog.data={**game.catalog.data, **{
-                key:[row for row in game.catalog.data.get(key,()) if row['id'] not in denied]
-                for key in ('travel_routes','exploration_routes')}}
-        if prepared_directions is not None:
-            return engine._python_supply_paths(state, owner, pairs, prepared_directions=prepared_directions)
-        return engine._python_supply_paths(state, owner, pairs)
-    return invoke('strategic_routes', data=game.catalog.data, **march_core.state_input(state, owner),
-                  owner=owner, pairs=tuple(pairs), excluded=excluded)
+    winter = winter_weather.movement(state)
+    phase = getattr(game, '_ai_routes', None)
+    if not winter:
+        if not getattr(game, '_supply_search', None) or phase is None or phase[0] is not game.catalog.data:
+            return invoke('strategic_routes', data=game.catalog.data, **march_core.state_input(state, owner),
+                          owner=owner, pairs=tuple(pairs), excluded=excluded)
+        # The clear-weather native batch accepts only friendly endpoints.
+        pairs = [(a, b) for a, b in pairs if a != b and a in state.cities and b in state.cities
+                 and state.cities[a].owner == owner and state.cities[b].owner == owner]
+        if not pairs:
+            return {}
+    engine = _filtered_engine(game, excluded, phase)
+    kwargs = {} if prepared_directions is None else {'prepared_directions': prepared_directions}
+    quotes = engine._python_supply_paths(state, owner, pairs, **kwargs)
+    if winter:
+        return quotes
+    return {key: quotes[key] for key in sorted(quotes) if quotes[key] is not None}

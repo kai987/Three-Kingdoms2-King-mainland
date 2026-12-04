@@ -6,6 +6,7 @@ from . import grain_dispatch, market_pricing, regional_market, strategic_granary
 class CityOfferCache:
     def __init__(self):
         self.lanes = {}
+        self.budgets = {}
         self.plan = None
         self.dirty = set()
         self.blocked_pairs = set()
@@ -17,8 +18,14 @@ class CityOfferCache:
         # stock. Military, relay and personnel orders have wider effects.
         if success and row.channel in ('ordinary', 'local', 'granary', 'regional'):
             self.dirty.update((row.source, row.target))
+            self.budgets.pop(row.source, None)
+            self.budgets.pop(row.target, None)
         else:
-            self.lanes.clear()
+            self.clear()
+
+    def clear(self):
+        self.budgets.clear()
+        self.lanes.clear()
 
     def refresh(self, state, owner, plan):
         # A bounded shipment history can also drop an unrelated reverse-route
