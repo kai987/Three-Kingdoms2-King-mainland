@@ -8,6 +8,7 @@ but is excluded from defense, recruitment, allocation and subsequent orders.
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
+from . import ai_core
 from .errors import GameError
 from . import command_books, historical_campaigns, logistics_rules, observer, runan_campaign, southern_mission
 from . import route_observation, winter_travel, winter_weather
@@ -131,7 +132,7 @@ class TravelCampaign:
                           adjacent=adjacent)
         return self._python_travel_path(state, source, target, owner, mode, adjacent=adjacent)
 
-    def _python_route_graph(self, state, *, scoped=None):
+    def _python_route_graph(self, state, *, scoped=None, batch_supply=False):
         from .route_hazards import evaluate_leg, route_allowed
         routes = self._known_routes(state)
         winter = winter_weather.movement(state)
@@ -142,12 +143,30 @@ class TravelCampaign:
         else:
             directions, adjoining = scoped if scoped is not None else ({}, {})
 
+        # Filtered logistics graphs reference the same immutable catalog roads.
+        # Cross the native/WASM boundary once for their directed, dated legs.
+        batch = getattr(self, '_supply_search', None)
+        if batch_supply and batch is not None and winter and 'dated_legs' not in adjoining and ai_core.enabled():
+            dated = batch['legs'].setdefault(state.month, {})
+            missing = [r for r in routes if id(r) not in dated]
+            if missing:
+                checks = [(i, a, b, state.month) for i, r in enumerate(missing)
+                          for a, b in ((r['from'], r['to']), (r['to'], r['from']))]
+                legs = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=missing, checks=checks)
+                for i, raw in enumerate(missing):
+                    dated[id(raw)] = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
+            adjoining['dated_legs'] = dated
+        dated = adjoining.get('dated_legs')
+
         def prepared(raw, origin, destination):
             edge = raw['id'], origin, destination
             if edge not in directions:
                 data = self.catalog.data
-                leg = (evaluate_leg(data, raw, origin, destination, state.month)
-                       if route_allowed(data, raw, origin, destination) else None)
+                if dated is not None:
+                    leg = dated[id(raw)][origin]
+                else:
+                    leg = (evaluate_leg(data, raw, origin, destination, state.month)
+                           if route_allowed(data, raw, origin, destination) else None)
                 duration = (winter_travel.time_rank(self, state, leg) if winter else leg['days']) if leg else None
                 directions[edge] = leg, duration
             return directions[edge]
@@ -201,14 +220,65 @@ class TravelCampaign:
         # Unfiltered AI batches can share weather-adjusted legs and adjacency
         # within the current route phase. Access and paths are still per query.
         scoped = None if prepared_directions is None else (prepared_directions, {})
-        graph = self._python_route_graph(state, scoped=scoped)
+        graph = self._python_route_graph(state, scoped=scoped, batch_supply=len(targets) > 1)
         allowed = {}
-        answers = {(source, mode): self._python_path_search(state, graph, source, cities, owner, mode, allowed)
-                   for source, cities in targets.items() for mode in ('land', 'fastest')}
+        if getattr(self, '_supply_search', None) is not None and winter_weather.movement(state):
+            # Only settled physical paths survive successive queries. Territory
+            # and alliances are checked again before selecting a search tree.
+            permitted = {f for f in {c.owner for c in state.cities.values()}
+                         if historical_campaigns.transit_allowed(state, owner, f)}
+            access = frozenset(k for k, c in state.cities.items() if c.owner in permitted)
+            # Keep suspended searches outside the graph they iterate, so
+            # releasing the turn also releases every frontier immediately.
+            namespace = graph[1].setdefault('supply_tree_key', object())
+            trees = self._supply_search['trees'].setdefault((namespace, access), {})
+            answers = {(source, mode): self._supply_tree_quotes(trees, graph, access, source, cities, mode)
+                       for source, cities in targets.items() for mode in ('land', 'fastest')}
+        else:
+            answers = {(source, mode): self._python_path_search(state, graph, source, cities, owner, mode, allowed)
+                       for source, cities in targets.items() for mode in ('land', 'fastest')}
         return {f'{source}:{target}:{mode}': answers.get((source, mode), {}).get(target)
                 for source, target in pairs for mode in ('land', 'fastest')}
 
+    def _supply_tree_quotes(self, trees, graph, access, source, targets, mode):
+        key = source, mode
+        if key not in trees:
+            trees[key] = {}, self._walk_paths(graph, source, mode, access.__contains__)
+        reached, walk = trees[key]
+        missing = targets.difference(reached)
+        if missing:
+            for ident, path, legs in walk:
+                reached[ident] = path, legs
+                missing.discard(ident)
+                if not missing:
+                    break
+        answers = {}
+        for ident in targets:
+            if ident in reached:
+                path, legs = reached[ident]
+                answers[ident] = self._quote(path.copy(), legs.copy())
+        return answers
+
     def _python_path_search(self, state, graph, source, targets, owner, mode, allowed):
+        def accessible(key):
+            if key not in state.cities:
+                return False
+            if allowed is None:
+                return key in targets
+            occupant = state.cities[key].owner
+            if occupant not in allowed:
+                allowed[occupant] = historical_campaigns.transit_allowed(state, owner, occupant)
+            return allowed[occupant]
+        answers = {}
+        for here, path, legs in self._walk_paths(graph, source, mode, accessible, adjacent=allowed is None):
+            if here in targets:
+                answers[here] = self._quote(path, legs)
+                if len(answers) == len(targets):
+                    break
+        return answers
+
+    def _walk_paths(self, graph, source, mode, accessible, *, adjacent=False):
+        """Yield settled shortest paths in the historical heap tie order."""
         routes, adjoining, prepared = graph
         if mode not in adjoining:
             neighbors={}
@@ -222,36 +292,28 @@ class TravelCampaign:
         serial = count()
         queue = [(0,0,source,next(serial),[source],[])]
         seen = set()
-        remaining = targets.copy()
-        answers = {}
+        best = {}
         while queue:
             days,distance,here,_,path,legs = heappop(queue)
             if here in seen:
                 continue
             seen.add(here)
-            if here in remaining and legs:
-                answers[here] = self._quote(path, legs)
-                remaining.remove(here)
-                if not remaining:
-                    break
+            if legs:
+                yield here, path, legs
+                if adjacent:
+                    continue
             for raw in neighbors.get(here, ()):
                 nxt = raw['to'] if here==raw['from'] else raw['from']
-                if nxt not in state.cities or nxt in seen:
+                if nxt in seen or not accessible(nxt):
                     continue
-                if allowed is None:
-                    if here != source or nxt not in targets:
-                        continue
-                else:
-                    occupant = state.cities[nxt].owner
-                    if occupant not in allowed:
-                        allowed[occupant] = historical_campaigns.transit_allowed(state, owner, occupant)
-                    if not allowed[occupant]:
-                        continue
                 leg,duration=prepared(raw,here,nxt)
                 if leg is None:
                     continue
-                heappush(queue,(days+duration,distance+leg['distance_km'],nxt,next(serial),path+[nxt],legs+[leg]))
-        return answers
+                score = days+duration, distance+leg['distance_km']
+                previous = best.get(nxt)
+                if previous is None or score < previous:
+                    best[nxt] = score
+                    heappush(queue,(*score,nxt,next(serial),path+[nxt],legs+[leg]))
 
     def _march_risks(self, quote, rng=None):
         """One storm for the complete voyage, fixed valley hazards per leg."""

@@ -1357,10 +1357,11 @@ class ExpandedCampaign:
         # Every faction scans the same road network many times in one AI phase.
         # Keep it local to this transaction, including on rejected commands.
         self._ai_routes = (self.catalog.data, {})
+        self._supply_search = dict(catalog=self.catalog.data, legs={}, trees={})
         try:
             yield
         finally:
-            del self._ai_routes
+            del self._supply_search, self._ai_routes
 
     def _expanded_ai(self,state,payload):
         from .strategic_ai import run

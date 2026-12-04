@@ -1,8 +1,10 @@
 use crate::{field, hazards, number, numeric, string, Result};
 use serde_json::{json, Map, Value};
 use std::borrow::Borrow;
+use std::cell::RefCell;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet, BinaryHeap};
+use std::rc::Rc;
 
 #[derive(Default)]
 struct Cities {
@@ -545,11 +547,20 @@ fn adjacency(
     Ok(adjacency)
 }
 
-/// Answer only the requested friendly pairs, sharing both the direction-dependent
-/// leg costs and a shortest-path tree for destinations with the same origin.
-pub(crate) fn strategic_routes(data: &Value, request: &Value) -> Result<Value> {
-    let cities = Cities::read(request)?;
-    let owner = field(request, "owner")?;
+type SupplyGraph = BTreeMap<String, Vec<Value>>;
+const GRAPH_INPUTS: [&str; 6] = ["cities", "owner", "year", "month", "discovered", "excluded"];
+
+struct SupplyGraphEntry {
+    context: u64,
+    inputs: [Option<Value>; GRAPH_INPUTS.len()],
+    graph: Rc<SupplyGraph>,
+}
+
+thread_local! {
+    static SUPPLY_GRAPHS: RefCell<Vec<SupplyGraphEntry>> = const { RefCell::new(Vec::new()) };
+}
+
+fn build_supply_graph(data: &Value, request: &Value, cities: &Cities) -> Result<SupplyGraph> {
     let excluded = rows(request, "excluded")?
         .iter()
         .map(|id| {
@@ -557,14 +568,58 @@ pub(crate) fn strategic_routes(data: &Value, request: &Value) -> Result<Value> {
                 .ok_or_else(|| "Invalid excluded road".to_owned())
         })
         .collect::<Result<BTreeSet<_>>>()?;
-    let routes = known_routes(data, request, &cities, &excluded)?;
-    let graph = adjacency(
+    let routes = known_routes(data, request, cities, &excluded)?;
+    adjacency(
         data,
-        &cities,
+        cities,
         &routes,
         field(request, "month")?,
-        Some(owner),
-    )?;
+        Some(field(request, "owner")?),
+    )
+}
+
+fn supply_graph(data: &Value, request: &Value, cities: &Cities) -> Result<Rc<SupplyGraph>> {
+    // Only registered, immutable catalogs have a non-reusable context ID.
+    let Some(context) = request
+        .get("context")
+        .and_then(Value::as_u64)
+        .filter(|_| request.get("data").is_none())
+    else {
+        return build_supply_graph(data, request, cities).map(Rc::new);
+    };
+    SUPPLY_GRAPHS.with(|cache| {
+        let mut entries = cache.borrow_mut();
+        if let Some(index) = entries.iter().rposition(|entry| {
+            entry.context == context
+                && GRAPH_INPUTS
+                    .iter()
+                    .zip(&entry.inputs)
+                    .all(|(key, stored)| request.get(*key) == stored.as_ref())
+        }) {
+            let entry = entries.remove(index);
+            let graph = Rc::clone(&entry.graph);
+            entries.push(entry);
+            return Ok(graph);
+        }
+        let graph = Rc::new(build_supply_graph(data, request, cities)?);
+        if entries.len() == 4 {
+            entries.remove(0);
+        }
+        entries.push(SupplyGraphEntry {
+            context,
+            inputs: GRAPH_INPUTS.map(|key| request.get(key).cloned()),
+            graph: Rc::clone(&graph),
+        });
+        Ok(graph)
+    })
+}
+
+/// Answer only the requested friendly pairs, sharing both the direction-dependent
+/// leg costs and a shortest-path tree for destinations with the same origin.
+pub(crate) fn strategic_routes(data: &Value, request: &Value) -> Result<Value> {
+    let cities = Cities::read(request)?;
+    let owner = field(request, "owner")?;
+    let graph = supply_graph(data, request, &cities)?;
     let mut targets_by_source = BTreeMap::<&str, BTreeSet<String>>::new();
     for pair in field(request, "pairs")?
         .as_array()
@@ -688,4 +743,36 @@ pub(crate) fn batch(data: &Value, request: &Value) -> Result<Value> {
         }
     }
     Ok(Value::Object(quotes))
+}
+
+#[cfg(test)]
+mod supply_graph_tests {
+    use super::*;
+
+    #[test]
+    fn destination_queries_reuse_only_an_identical_graph() {
+        let data = json!({"travel_routes":[], "exploration_routes":[]});
+        let mut request = json!({"context":17,"cities":[{"id":"a","owner":"shu"}],
+            "owner":"shu","year":247,"month":7,"discovered":[],"excluded":[],"pairs":[]});
+        let read = |r: &Value| supply_graph(&data, r, &Cities::read(r).unwrap()).unwrap();
+        let first = read(&request);
+        request["pairs"] = json!([["a", "b"]]);
+        assert!(Rc::ptr_eq(&first, &read(&request)));
+        for (key, value) in [
+            ("cities", json!([{"id":"a","owner":"wei"}])),
+            ("year", json!(248)),
+            ("month", json!(8)),
+            ("owner", json!("wu")),
+            ("discovered", json!(["sea"])),
+            ("excluded", json!(["land"])),
+            ("context", json!(18)),
+        ] {
+            let original = read(&request);
+            let mut changed = request.clone();
+            changed[key] = value;
+            assert!(!Rc::ptr_eq(&original, &read(&changed)), "{key}");
+        }
+        request["data"] = data.clone();
+        assert!(!Rc::ptr_eq(&read(&request), &read(&request)));
+    }
 }

@@ -508,6 +508,15 @@ def _safe_options(game, state, source, target, policy, *, quotes=None):
     # the old land-only answer (and its saved mode) when no river is involved.
     modes=('land','fastest','river','sea') if quotes is not None and transport_capacity.enabled(
         state,'mode_aware_ai_policy') else ('land','fastest')
+    cache = winter_travel.planning_choices(game, state) if quotes is not None else None
+    if cache is not None:
+        # Route books can grow between orders. Key on the actual per-mode
+        # entries and retain them so an object id cannot be recycled.
+        offered = tuple(quotes.get(f'{source.id}:{target.id}:{mode}') for mode in modes)
+        cache_key = (tuple(map(id, offered)), policy['allow_sea'], policy['allow_special'],
+                     transport_capacity.enabled(state))
+        if cache_key in cache:
+            return list(cache[cache_key][1])
     known=set()
     for mode in modes:
         quote = (_safe_path(game,state,source.id,target.id,source.owner,mode,policy)
@@ -524,7 +533,10 @@ def _safe_options(game, state, source, target, policy, *, quotes=None):
             days=quote_days(game,state,quote)
             at_risk=bool(state.phase=='ai' and route_risk(game,state,quote,days*2))
             choices.append((at_risk, days, quote['distance_km'], mode, quote))
-    return [(mode, quote) for _, _, _, mode, quote in sorted(choices, key=lambda row: row[:4])]
+    ordered = [(mode, quote) for _, _, _, mode, quote in sorted(choices, key=lambda row: row[:4])]
+    if cache is not None:
+        cache[cache_key] = offered, tuple(ordered)
+    return ordered
 
 
 def _safe_quote(game, state, source, target, policy, *, quotes=None):

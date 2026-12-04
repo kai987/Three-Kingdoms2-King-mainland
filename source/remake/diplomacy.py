@@ -467,6 +467,7 @@ def request_available_grain(game, state, owner):
                 and event['factions'][0] == owner and event['details']['action'] == 'request_grain'}
     own = _holdings(state, owner)
     received = False
+    surplus = {}
     for key, request in requests.items():
         amount = request['amount']
         if not amount or key in answered:
@@ -480,15 +481,18 @@ def request_available_grain(game, state, owner):
         if envoy is None:
             break
         for target in allies:
-            stocks = grain_relief.allied_stocks(game, state, target)
-            if _grain_aid_reason(state, owner, target, amount, stocks) != 'accepted':
+            if target not in surplus:
+                surplus[target] = grain_relief.allied_stocks(game, state, target)
+            if _grain_aid_reason(state, owner, target, amount, surplus[target]) != 'accepted':
                 continue
             city, officer = envoy
             try:
                 execute(game, state, dict(action='request_grain', city=city, envoy=officer.runtime_id,
                                          target=target, aid_city=key), owner)
             except GameError:
+                surplus.clear()
                 continue
+            surplus.clear()
             received = True
             break
     return received

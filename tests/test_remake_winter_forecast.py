@@ -180,6 +180,25 @@ class WinterForecastTests(TestCase):
             seasonal(route)
             self.assertEqual(calls.call_count, 10)
 
+    def test_market_escort_cost_reuses_lane_but_reads_current_troops(self):
+        from remake import regional_procurement
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        route, _ = self.route(game)
+        ident = next(ident for ident, officer in state.officers.items() if officer.alive)
+        officer = state.officers[ident]
+        with game._strategy_routes(), patch.object(regional_procurement, '_meal_terms',
+                wraps=regional_procurement._meal_terms) as terms:
+            with travel.candidate_quotes(game, state):
+                initial = regional_procurement._meal(game, state, route, ident)
+            officer.troops += 1000
+            with travel.candidate_quotes(game, state):
+                revised = regional_procurement._meal(game, state, route, ident)
+            self.assertEqual(terms.call_count, 1)
+        self.assertGreater(revised[1], initial[1])
+        self.assertEqual(revised, regional_procurement._meal(game, state, route, ident))
+
     def test_new_order_reprices_escort_strength_while_reusing_physical_route(self):
         from remake import transport_candidates
         game = self.campaign()

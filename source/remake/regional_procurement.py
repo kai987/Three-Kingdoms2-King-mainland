@@ -44,6 +44,25 @@ def role_scores(city, market, budget, *, legal_modes=(), contacts=0):
 
 
 def _meal(game, state, quote, escort, *, offset=0):
+    # Reprice the escort from live troops; only the physical journey and
+    # port wait are shared across sources quoting the same directed lane.
+    forecasts = winter_travel._planning_forecasts(game, state, quote)
+    key = 'market_leg', min(offset, 10)
+    if forecasts is not None and key in forecasts:
+        terms = forecasts[key]
+    else:
+        terms = _meal_terms(game, state, quote, offset)
+        if forecasts is not None:
+            forecasts[key] = terms
+    if terms is None:
+        return None
+    days, weight, wait_weight = terms
+    units = march_supply.ration_units(state, [escort])
+    budget = army_relief.ration_budget(units, weight, wait_weight, 0)
+    return days, budget.outbound + budget.wait
+
+
+def _meal_terms(game, state, quote, offset):
     if winter_weather.movement(state):
         days, weight, ice = winter_travel.checkpoint_forecast(game,state,quote)
         if ice is not None or days is None or winter_travel.route_risk(game,state,quote,days+offset):
@@ -56,9 +75,7 @@ def _meal(game, state, quote, escort, *, offset=0):
         parts=logistics_rules.plan(quote,march_supply.travel_rules(game))
         weight=logistics_rules.weight(parts)
         wait_weight=(-days)%10*logistics_rules.RATION_SCALE
-    units=march_supply.ration_units(state,[escort])
-    budget=army_relief.ration_budget(units,weight,wait_weight,0)
-    return days,budget.outbound+budget.wait
+    return days, weight, wait_weight
 
 
 def _entity(game, state, owner, source, active, absent, decision, posts, *,

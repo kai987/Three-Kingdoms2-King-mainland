@@ -212,19 +212,26 @@ def candidate_quotes(game, state):
                 tuple((key, r['index'], r['state']) for key, r in pool['ice'].items()))
     record = phase[1].get('physical_forecasts')
     if record is None or record[0] != snapshot:
-        record = phase[1]['physical_forecasts'] = snapshot, {}
-    token = _quote_window.set((game, state, {}, record[1]))
+        record = phase[1]['physical_forecasts'] = snapshot, {}, {}
+    token = _quote_window.set((game, state, {}, record[1], record[2]))
     try:
         yield record[1]
     finally:
         _quote_window.reset(token)
 
 
+def planning_choices(game, state):
+    window = _quote_window.get()
+    if window is not None and window[0] is game and window[1] is state:
+        return window[4]
+    return None
+
+
 def _planning_forecasts(game, state, quote):
     window = _quote_window.get()
     if window is None or window[0] is not game or window[1] is not state or not quote.get('routes'):
         return None
-    _, _, objects, shapes = window
+    _, _, objects, shapes, _ = window
     identity = id(quote)
     if identity not in objects:
         # Same canonical directed parts as the calculators. Checkpoint closure
@@ -269,6 +276,16 @@ def _forecast_uncached(game, state, quote, *, position=0, stop=None):
 
 def checkpoint_forecast(game,state,quote,*,position=0,stop=None):
     """Published conditions, rounding the day at the same nodes as movement."""
+    quotes = _planning_forecasts(game, state, quote)
+    if quotes is None:
+        return _checkpoint_cost(game, state, quote, position, stop)
+    key = 'checkpoints', position, stop
+    if key not in quotes:
+        quotes[key] = _checkpoint_cost(game, state, quote, position, stop)
+    return quotes[key]
+
+
+def _checkpoint_cost(game, state, quote, position, stop):
     days = weight = end = 0
     for leg in quote['routes']:
         beginning,end=end,end+leg['days']*QUANTA
@@ -380,6 +397,10 @@ def route_risk(game,state,quote,days):
     """A public cold/ice trend for protecting a pending winter return."""
     if weather.stage(state)<5:
         return ()
+    forecasts = _planning_forecasts(game, state, quote)
+    key = 'ice_risk', min(days, 10)
+    if forecasts is not None and key in forecasts:
+        return forecasts[key]
     pool=state.extension[weather.POOL]
     result=set()
     for part in plan(game,quote):
@@ -391,7 +412,10 @@ def route_risk(game,state,quote,days):
         rise=max(0,weather.BASE_ICE[cold])*reach['freeze_sensitivity']
         if row['state']==3 or (row['state']>=1 and row['index']+rise*min(days,10)>=6_000):
             result.add(part.reach)
-    return tuple(sorted(result))
+    risk = tuple(sorted(result))
+    if forecasts is not None:
+        forecasts[key] = risk
+    return risk
 
 
 def ration_weight(game, state, quote, *, position=0, stop=None, minimum=0):
