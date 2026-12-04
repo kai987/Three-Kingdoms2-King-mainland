@@ -1,0 +1,7 @@
+# Selective city supply offer rechecks
+
+[Source and PR](https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/140). Reference cda6384fdf9d09818157aff1117fb26f0451b568. Candidate cf51b162233bbe37c29e13fc99c16c1f733c2c07.
+
+Run the candidate's tools/campaign-checkpoints/compare_supply_offers.py against each source tree using PYTHONPATH=source MARCH_CORE_BACKEND=rust PYTHONHASHSEED=0. Inputs are the [same four public benchmark checkpoints](https://github.com/kai987/Three-Kingdoms2-King-mainland/tree/d0eba5ae49dac1fddb237f65f8247b0e250ed41f), including the July 247 checkpoint reproduced with that archive’s summer.py. The considered count includes replayed candidates. The fresh city count measures actual yields from the city quote generator before reuse, filtering and ranking. The reused count records those retrieved from the cache. The decisions digest covers selected candidates, rejections, dispatches and receipts in original order, excluding scheduler timing and work counters. Counts from different turns should be compared separately.
+
+Run python3 compare.py and python3 browser_report.py here. Browser timings use five no-wait Chromium turns per checkpoint and two passes per build in base/candidate/candidate/base order; the samples used are the uninstrumented full-turn control_ms values. Both passes verify every save and view digest. The July first-turn timings are separate from the five-turn window median.
