@@ -201,6 +201,7 @@ def runtime_view(state, person):
     result = deepcopy(person)
     officer = state.officers.get(person['id'])
     if officer is not None:
+        chronology = definition(person)
         result.update(profile=dict(health_max=officer.profile.health_max,
             martial_strength=officer.profile.martial_strength,
             intellect=officer.profile.intellect, virtue=officer.profile.virtue,
@@ -208,8 +209,8 @@ def runtime_view(state, person):
             troops=officer.troops, experience=officer.experience, loyalty=officer.loyalty,
             alive=officer.alive, faction_id=officer.faction_id,
             weapon_id=officer.weapon_id, armor_id=officer.armor_id,
-            chronology=dict(birth_year=definition(person).birth_year,
-                service_year=definition(person).service_year, death_year=definition(person).death_year))
+            chronology=dict(birth_year=chronology.birth_year,
+                service_year=chronology.service_year, death_year=chronology.death_year))
     else:
         result.update(loyalty=None, alive=True, faction_id=None)
     return result
@@ -523,8 +524,8 @@ def view(campaign, state):
     pool = state.extension['civil_staff']
     for key, city in state.cities.items():
         row = pool['cities'][key]
-        employees = sorted((runtime_view(state, p) for p in pool['people'].values()
-            if p['id'] in city.roster.officer_ids and state.officers[p['id']].alive), key=lambda p: p['id'])
+        employees = [runtime_view(state, pool['people'][ident]) for ident in sorted(
+            i for i in city.roster.officer_ids if i in pool['people'] and state.officers[i].alive)]
         count, effective, limit = len(employees), _effective_count(state, city), target(campaign, key)
         reason = _blocked_reason(campaign, state, city, state.player)
         rejectable = (row['candidate'] is not None and row['candidate']['expires_month'] > month_index(state)
@@ -546,7 +547,6 @@ def view(campaign, state):
             search_targets=list(free))
         if city.owner in result['faction_counts']:
             result['faction_counts'][city.owner] += count
-        result['people'].extend(employees)
     result['people'] = [runtime_view(state, p) for p in pool['people'].values()]
     return result
 

@@ -101,3 +101,47 @@ class SupplyRouteBatchTests(TestCase):
             state.extension[winter_weather.POOL]['tick'] += 1
             self.assertEqual(read(), first)
             self.assertGreater(evaluate.call_count, calls)
+
+    def test_strategic_queries_resume_search_and_recheck_transit(self):
+        with winter_weather.experiment(5, adjustments=winter_weather.CORRECTIONS):
+            game = controlled()
+        state = game.state
+        for region in state.extension[winter_weather.POOL]['regions'].values():
+            region['severity'] = 1
+        holdings = [key for key, city in state.cities.items() if city.owner == OWNER and key != SOURCE]
+        self.assertGreaterEqual(len(holdings), 2)
+        pairs = [(SOURCE, target) for target in holdings]
+        expected = game._python_supply_paths(state, OWNER, pairs)
+        with game._strategy_routes(), patch.object(game, '_walk_paths', wraps=game._walk_paths) as walk:
+            for pair in pairs:
+                for key, answer in game._python_supply_paths(state, OWNER, [pair]).items():
+                    self.assertEqual(expected[key], answer)
+            self.assertEqual(walk.call_count, 2)
+            # Closing a transit city invalidates both partially explored trees.
+            state.cities[holdings[0]].owner = 'wei'
+            revised = game._python_supply_paths(state, OWNER, pairs)
+            self.assertEqual(walk.call_count, 4)
+            state.extension[winter_weather.POOL]['tick'] += 1
+            self.assertEqual(game._python_supply_paths(state, OWNER, pairs), revised)
+            self.assertEqual(walk.call_count, 6)
+        self.assertEqual(revised, game._python_supply_paths(state, OWNER, pairs))
+        self.assertFalse(hasattr(game, '_supply_search'))
+
+    def test_native_winter_legs_are_batched_across_filtered_graphs(self):
+        if not march_core.enabled():
+            self.skipTest('native route batch required')
+        from remake import ai_core
+
+        with winter_weather.experiment(5, adjustments=winter_weather.CORRECTIONS):
+            game = controlled()
+        state = game.state
+        for region in state.extension[winter_weather.POOL]['regions'].values():
+            region['severity'] = 1
+        policy = logistics._pool(state)['cities'][SOURCE]['policy']
+        pairs = [(SOURCE, TARGET), (TARGET, SOURCE)]
+        expected = logistics._safe_engine(game, policy)._python_supply_paths(state, OWNER, pairs)
+        with game._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as batch:
+            game._python_supply_paths(state, OWNER, pairs)
+            safe = logistics._safe_engine(game, policy)
+            self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))
+            self.assertEqual([call.args[0] for call in batch.call_args_list], ['restore_route_legs'])
