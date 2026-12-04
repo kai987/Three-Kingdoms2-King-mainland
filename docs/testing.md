@@ -221,6 +221,8 @@ TK2_TEST_PLAN=build/ci/full-plan.json node tools/browser-tests/node_modules/@pla
 
 [Pages流程](../.github/workflows/pages.yml)只接受本倉庫main推送的成功精確commit與同次計畫，純說明文檔的`publish=false`不發布。手動Pages發布明確要求完整驗證；所有發布都前後核對目前main與完整檔案SHA，直接部署通過測試的原產物，不重新建置、不執行下載包內的程式碼。較新推送可取代舊推送驗證，較舊commit不發布。
 
+武都與赤壁研究共用 `offline-evidence` 門檻。在 [研究登記表](../tools/ci/studies.py) 列出協議、封存來源及其固定提交、可變更的驗證程式、資料歸檔與復算入口。CI 只能為單一已登記研究分流，會核對兩份歸檔的 SHA-256、協議原文、證據單測及全部重算檔案。混入其他研究、共用瀏覽器腳本、遊戲規則或未知檔案，仍需全量回歸。修改登記表本身也走全量。
+
 ## 發布後的實際驗收
 
 正式站使用獨立測試頁檢查啟動、劇本／勢力選擇、一次可見操作、存檔讀回與console／網路錯誤，並核對`runtime/build.json`的commit和實際資源。驗收過程保留玩家原本的分頁與戰役；若需雲端或郵件測試，另行取得對應操作授權，不以本機夾具結果宣稱已完成真實投遞。

@@ -18,6 +18,8 @@ import re
 import subprocess
 import sys
 
+from studies import STUDIES
+
 SCHEMA = 'tk2-test-plan-v1'
 GROUPS = ('boot', 'audio', 'map', 'scenarios', 'people', 'economy',
           'logistics', 'battle', 'cloud', 'save', 'portraits', 'event-scenes')
@@ -214,6 +216,22 @@ def docs_path(path):
                 or path in (SOLDIER_COMBAT_README, 'tools/battle-enhancement/README.md'))
 
 
+def offline_study(repo, head, rows):
+    if not rows or any(status not in ('A', 'M') for status, _ in rows):
+        return None
+    changed = {path for _, paths in rows for path in paths}
+    for key, study in STUDIES.items():
+        required = study.checked | study.frozen
+        if not changed <= required | study.documents:
+            continue
+        regular = required | changed
+        entries = git(repo, 'ls-tree', '-r', head, '--', *sorted(regular)).splitlines()
+        if (len(entries) == len(regular) and all(item.startswith(b'100644 blob ') for item in entries)
+                and not git(repo, 'diff', '--name-only', study.source, head, '--', *sorted(study.frozen))):
+            return key
+    return None
+
+
 def event_scene_replacements(repo, base, head, rows):
     """Select registered, in-place replacements of regular image files."""
     candidates = {paths[0] for status, paths in rows if status == 'M' and EVENT_SCENE.fullmatch(paths[0])}
@@ -361,6 +379,14 @@ def make_plan(repo, base, head='HEAD', *, event_name='local', event=None,
                         python_groups=[],
                         affected_scenario_ids=[], removed_scenario_ids=[],
                         reasons=['Only whitelisted Markdown documentation changed'], changed_files=changed)
+        study = None if full or publish else offline_study(repo, resolved_head, rows)
+        if study:
+            return dict(schema=SCHEMA, head=resolved_head, base=resolved_base,
+                        mode='offline-evidence', study=study, full=False, docs_only=False, web=False,
+                        native=False, rules=False, soak=False, resupply=False, publish=False,
+                        groups=[], python_groups=[], scenario_ids=[], affected_scenario_ids=[],
+                        removed_scenario_ids=[], reasons=[f'Registered offline archive recomputation: {study}'],
+                        changed_files=changed)
         base_map = source_index(repo, resolved_base)
         if not head_map:
             raise Uncertain('Unrecognized head scenario index')

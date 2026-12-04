@@ -9,10 +9,12 @@ import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
+from studies import STUDIES
+
 GROUPS = frozenset(('boot', 'audio', 'map', 'scenarios', 'people', 'economy',
                     'logistics', 'battle', 'cloud', 'save', 'portraits', 'event-scenes'))
 FLAGS = ('full', 'docs_only', 'web', 'native', 'rules', 'soak', 'resupply', 'publish')
-JOBS = ('docs-check', 'source-and-browser', 'native-rules', 'scoped-tests',
+JOBS = ('offline-evidence', 'docs-check', 'source-and-browser', 'native-rules', 'scoped-tests',
         'campaign-rules', 'campaign-soak', 'web-build', 'wasm-parity', 'browser-ui', 'resupply-ui')
 SHA = re.compile(r'^[a-f0-9]{40}(?:[a-f0-9]{24})?$')
 
@@ -26,7 +28,7 @@ def validate_plan(plan, head=None):
         raise ValueError('Unknown test plan schema')
     if not SHA.fullmatch(str(plan.get('head', ''))) or head and plan['head'] != head:
         raise ValueError('Test plan belongs to a different commit')
-    if plan.get('mode') not in ('docs', 'scoped', 'full'):
+    if plan.get('mode') not in ('docs', 'scoped', 'full', 'offline-evidence'):
         raise ValueError('Unknown test plan mode')
     if any(type(plan.get(key)) is not bool for key in FLAGS):
         raise ValueError('Test plan flags must be explicit booleans')
@@ -45,7 +47,14 @@ def validate_plan(plan, head=None):
         raise ValueError('Invalid Python scope groups')
     if plan['docs_only'] != (plan['mode'] == 'docs') or plan['full'] != (plan['mode'] == 'full'):
         raise ValueError('Contradictory plan mode')
-    if plan['docs_only']:
+    if plan['mode'] != 'offline-evidence' and 'study' in plan:
+        raise ValueError('Unexpected offline study on another plan')
+    if plan['mode'] == 'offline-evidence':
+        if not isinstance(plan.get('study'), str) or plan['study'] not in STUDIES:
+            raise ValueError('Missing or unregistered offline study')
+        if groups or scenarios or python_groups or any(plan[key] for key in FLAGS):
+            raise ValueError('Offline evidence plans require only the evidence job')
+    elif plan['docs_only']:
         if groups or scenarios or python_groups or any(plan[key] for key in FLAGS if key != 'docs_only'):
             raise ValueError('Documentation plans cannot run or publish a game release')
     elif not plan['web'] or not groups:
@@ -78,6 +87,7 @@ def validate_plan(plan, head=None):
 def required_jobs(plan):
     validate_plan(plan)
     return {
+        'offline-evidence': plan['mode'] == 'offline-evidence',
         'docs-check': plan['docs_only'],
         'source-and-browser': plan['web'],
         'native-rules': plan['native'],
@@ -204,6 +214,11 @@ def main(argv=None):
         return 0
     plan = validate_plan(read_json(args.plan), args.head)
     if args.command == 'outputs':
+        if plan['mode'] == 'offline-evidence':
+            study = STUDIES[plan['study']]
+            print(f"study={plan['study']}")
+            for name in ('archive_ref', 'archive_dir', 'parent_ref', 'parent_dir'):
+                print(f'{name}={getattr(study, name)}')
         for key in FLAGS:
             print(f'{key}={str(plan[key]).lower()}')
         print(f'mode={plan["mode"]}')
