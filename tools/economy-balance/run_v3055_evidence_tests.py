@@ -83,7 +83,7 @@ EXPECTED = {
 }
 
 
-def main():
+def main(required_modules=()):
     loader = unittest.TestLoader()
     suite = unittest.TestSuite()
     for case, expected in EXPECTED.items():
@@ -91,10 +91,25 @@ def main():
         if set(methods)!=expected or len(methods)!=len(expected):
             raise SystemExit(f'{case.__name__}: expected {sorted(expected)}, discovered {methods}')
         suite.addTests(loader.loadTestsFromTestCase(case))
+    # A study's editable test file must be fully represented in this suite.
+    # Reject an unregistered class instead of silently ignoring its tests.
+    registered = {test.id() for test in suite}
+    for name in required_modules:
+        discovered = loader.loadTestsFromName(name)
+        pending = [discovered]
+        module_ids = set()
+        while pending:
+            item = pending.pop()
+            if isinstance(item, unittest.TestSuite):
+                pending.extend(item)
+            else:
+                module_ids.add(item.id())
+        if not module_ids or not module_ids <= registered or loader.errors:
+            raise SystemExit(f'{name}: offline study tests missing from the registered suite')
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     return int(not result.wasSuccessful() or bool(result.skipped) or
                result.testsRun!=sum(map(len,EXPECTED.values())))
 
 
 if __name__=='__main__':
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
