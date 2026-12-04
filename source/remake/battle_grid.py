@@ -353,6 +353,11 @@ def tactic_terrain_reason(battle, actor, target, tid):
     if tid == 11:
         if source_class != 0:
             return '十面埋伏需要本隊位於森林。'
+        from . import field_ambush
+        if field_ambush.SLOTS in battle['extended']:
+            if side in battle['extended'][field_ambush.SLOTS] or acting['troops'] < field_ambush.COST:
+                return '本方已有伏兵，或設伏兵力不足100。'
+            return ''
         if acting['troops'] < 100 or battle['extended']['ambush']:
             return '設伏需要至少100兵，且目前沒有伏兵。'
         return ''

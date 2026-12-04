@@ -137,7 +137,7 @@ def initialize(game,state,battle):
             or extension['tactical'].get('side') != 'attackers'
             or extension['tactical'].get('passed') != dict(attackers=False,defenders=False)
             or extension['tactical'].get('points') != {side:battle_grid.daily_points(sum(unit['troops'] for unit in battle[side])) for side in SIDES}
-            or any(extension.get(key) for key in ('duel','duel_history','siege','ambush','defections','surrenders','occupation','withdrawn'))
+            or any(extension.get(key) for key in ('duel','duel_history','siege','ambush','field_ambushes','defections','surrenders','occupation','withdrawn'))
             or 'conditions' in extension
             or 'supply' in extension and extension['supply'].get('days') != 0
             or not all(battle[side] and all(unit['troops'] > 0 for unit in battle[side]) for side in SIDES)):
