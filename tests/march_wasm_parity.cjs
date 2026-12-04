@@ -39,6 +39,16 @@ const {createJsonClient}=require('../game/march-worker.js');
  for(const context of contexts){assert.equal(call({op:'unregister',context}),true);assert.equal(call({op:'unregister',context}),false);}
  assert.throws(()=>call({op:'batch',context:contexts[0],cities:[],month:7,discovered:[],player:'none'}),/Unknown march context/);
  assert.throws(()=>call({op:'not-an-operation'}),/Unknown march operation/);
+ // Two cities share one request. A wharf can fund today's meal; an ordinary
+ // convoy unloads afterward. The second city has no installments in its quote.
+ const forecast={op:'city_grain_forecasts',opening:2,limit:100,cities:[
+  {grain:0,booked:0,fixed:12,safety:12,rations:10,wages:2,late:1,months:[[4,18,3]],receipts:[[9,3],[0,0]]},
+  {grain:20,booked:3,fixed:10,safety:12,rations:10,wages:0,late:0,months:[],receipts:[]}
+ ]};
+ assert.deepEqual(call(forecast),[
+  [0,10,8,100,[1,3],[[4,8,1,0],[0,6,0,3]]], [null,0,0,83,null,[]]
+ ]);
+ assert.throws(()=>call({...forecast,opening:3}),/opening installment/);
  const before=instance.exports.memory.buffer.byteLength;
  for(let i=0;i<5000;i++)assert.deepEqual(call({op:'allocate',troops:[1,1,1],numerator:1,denominator:3}),[1,0,0]);
  const after=instance.exports.memory.buffer.byteLength;

@@ -5,6 +5,7 @@
 //! call/result-length/free sequence. Pass only buffers from `march_alloc` to
 //! `march_call` and `march_free`, with their original lengths.
 
+mod forecast;
 mod hazards;
 mod paths;
 mod tactical;
@@ -203,6 +204,7 @@ fn execute(request: &Value) -> Result<Value> {
         "strategic_routes" => paths::strategic_routes(context(request)?.as_ref(), request),
         "tactical_candidates" => tactical::candidates(request),
         "batch" => paths::batch(context(request)?.as_ref(), request),
+        "city_grain_forecasts" => forecast::batch(request),
         "allocate" => hazards::allocate_request(request),
         "survival_preview" => hazards::survival_preview(request),
         _ => Err("Unknown march operation".into()),

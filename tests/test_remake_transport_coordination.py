@@ -451,19 +451,76 @@ class CoordinationTests(TestCase):
         city = state.cities['jiangxia']
         memo = {}
         beginning = game.to_dict()
-        forecast = faction_economy._forecast
+        batch = faction_economy._forecast_batch
         actual = city.grain
-        with grain_units.using(state), patch.object(faction_economy, '_forecast', wraps=forecast) as calls:
+        with grain_units.using(state), patch.object(faction_economy, '_forecast_batch', wraps=batch) as calls:
             start = faction_economy.plan(game, state, city.owner, coordinated=True, forecast_memo=memo)
-            self.assertEqual(calls.call_count, len(start.cities))
+            self.assertEqual(calls.call_count, 1)
+            self.assertEqual(set(calls.call_args.args[2]), set(start.cities))
             for i in range(100):
                 city.grain = i*113
                 compute = faction_economy.plan(game, state, city.owner, coordinated=True, forecast_memo=memo)
                 verify = faction_economy.plan(game, state, city.owner, coordinated=True)
                 self.assertEqual(compute, verify)
-            self.assertLessEqual(calls.call_count, len(start.cities)*101 + 100)
+                self.assertLessEqual(set(calls.call_args_list[-2].args[2]), {city.id})
+                self.assertEqual(set(calls.call_args.args[2]), set(start.cities))
             city.grain = actual
         self.assertEqual(game.to_dict(), beginning)
+
+    def test_forecast_batch_matches_scalar_across_payment_boundaries(self):
+        game = self.recovery({'incremental'})
+        state = game.state
+        owner = state.cities['jiangxia'].owner
+        rng = Random(309134)
+        with grain_units.using(state):
+            budgets = faction_economy.plan(game, state, owner).budgets
+            for horizon in (0, 1, 2, 3, 4, 9, 12):
+                for state.day in (1, 11, 21):
+                    jobs = {}
+                    for key, budget in budgets.items():
+                        city = state.cities[key]
+                        city.grain = rng.choice((0, 1, 1500, logistics.LIMIT))
+                        held = rng.randrange(3000)
+                        income = city_economy.monthly_income(game, key, state)
+                        jobs[key] = budget, {1: 100, horizon+1: 93}, held, income, {1: 300}
+                    expected = {key: faction_economy._forecast(game, state, state.cities[key], row,
+                                inbound, held, horizon, income, docks)
+                                for key, (row, inbound, held, income, docks) in jobs.items()}
+                    core = faction_economy.ai_core
+                    with patch.object(core, 'invoke', wraps=core.invoke) as invoke:
+                        self.assertEqual(faction_economy._forecast_batch(game, state, jobs, horizon), expected)
+                        self.assertEqual(invoke.call_count, int(core.enabled()))
+                        self.assertEqual(faction_economy._forecast_batch(game, state, {}, horizon), {})
+                        self.assertEqual(invoke.call_count, int(core.enabled()))
+
+    def test_same_phase_rust_batch_invalidates_only_changed_city_inputs(self):
+        core = faction_economy.ai_core
+        if not core.enabled():
+            self.skipTest('Native batch uses Rust')
+        game = self.recovery({'incremental'})
+        state = game.state
+        owner = state.cities['jiangxia'].owner
+        with grain_units.using(state):
+            budgets = faction_economy.plan(game, state, owner).budgets
+            jobs = {key: (row, {1: 37}, 0, city_economy.monthly_income(game, key, state), {})
+                    for key, row in budgets.items()}
+            game._ai_routes = game.catalog.data, {}
+            def read():
+                return faction_economy._forecast_batch(game, state, jobs, 9)
+            with patch.object(core, 'invoke', wraps=core.invoke) as invoke:
+                original = read()
+                self.assertEqual(len(invoke.call_args.kwargs['cities']), len(jobs))
+                self.assertEqual(read(), original)
+                self.assertEqual(invoke.call_count, 1)
+                row, inbound, held, income, _ = jobs['jiangxia']
+                jobs['jiangxia'] = row, {}, held, income, {1: inbound[1]}
+                changed = read()
+                self.assertEqual(invoke.call_count, 2)
+                self.assertEqual(len(invoke.call_args.kwargs['cities']), 1)
+                self.assertEqual(changed['jiangxia'], faction_economy._forecast(
+                    game, state, state.cities['jiangxia'], row, {}, held, 9, income, {1: 37}))
+                changed['jiangxia'].gaps.clear()
+                self.assertTrue(read()['jiangxia'].gaps)
 
     def test_recovery_run_is_deterministic_with_incremental_mode_and_readonly_observer(self):
         original = self.recovery(set(coordination.FEATURES)-{'incremental'}, strategic_granary_rules_version=302,
