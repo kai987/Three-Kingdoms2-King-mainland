@@ -1,0 +1,592 @@
+{
+  "pr": {
+    "headRefOid": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
+    "mergeCommit": {
+      "oid": "992a309ac204f346c0ead88d6b97e7994d14daeb"
+    },
+    "mergedAt": "2026-12-04T05:27:30Z",
+    "number": 132,
+    "state": "MERGED",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/pull/132"
+  },
+  "source": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
+  "base": "344abac9f8966d1fd88708cc1b0b6dc08636be6c",
+  "production": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+  "pr_ci": {
+    "conclusion": "success",
+    "event": "pull_request",
+    "headSha": "983f7ef3d104fd3f99346bbbb8947fefaa31490c",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / resupply-ui",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "success"
+      ],
+      [
+        "verify / native-rules",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / wudu-evidence",
+        "skipped"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (touch-chromium, 1)",
+        "success"
+      ],
+      [
+        "verify / wasm-parity",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 3)",
+        "success"
+      ],
+      [
+        "verify / browser-ui (desktop-chromium, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 3, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (early, 2026, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, rust)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 1)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 3)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (middle, 2026, python)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 4)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 2)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 6)",
+        "success"
+      ],
+      [
+        "verify / campaign-soak-replay (late, 3, both)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (rust, 5)",
+        "success"
+      ],
+      [
+        "verify / campaign-rules (python, 4)",
+        "success"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "success"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47271290630"
+  },
+  "main_ci": {
+    "conclusion": "success",
+    "event": "push",
+    "headSha": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+    "jobs": [
+      [
+        "verify / scope",
+        "success"
+      ],
+      [
+        "verify / web-build",
+        "success"
+      ],
+      [
+        "verify / source-and-browser",
+        "skipped"
+      ],
+      [
+        "verify / docs-check",
+        "skipped"
+      ],
+      [
+        "verify / wudu-evidence",
+        "skipped"
+      ],
+      [
+        "verify / resupply-ui",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak-replay",
+        "skipped"
+      ],
+      [
+        "verify / native-rules",
+        "skipped"
+      ],
+      [
+        "verify / scoped-tests",
+        "skipped"
+      ],
+      [
+        "verify / campaign-rules",
+        "skipped"
+      ],
+      [
+        "verify / campaign-soak",
+        "skipped"
+      ],
+      [
+        "verify / gate",
+        "success"
+      ],
+      [
+        "verify / browser-ui",
+        "skipped"
+      ],
+      [
+        "verify / wasm-parity",
+        "skipped"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47274007232"
+  },
+  "pages": {
+    "conclusion": "success",
+    "event": "workflow_run",
+    "headSha": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+    "jobs": [
+      [
+        "prepare",
+        "success"
+      ],
+      [
+        "verify-manual",
+        "skipped"
+      ],
+      [
+        "deploy",
+        "success"
+      ]
+    ],
+    "status": "completed",
+    "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/47274500470"
+  },
+  "package": {
+    "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+    "build": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+    "engine": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+    "bundle": "3a989012015bdd61eebf4185db93fa8e30ffe8146201926b6e2f86a88aec1dd7",
+    "files": {
+      "source/remake/campaign.py": "1be8f5620141c29509c2c529242ddf489ec2ce54a4d69e0bf2252de67b7b5ba0",
+      "source/remake/campaign_expansion.py": "0a167d5f42f3df37b6dd6c9076b299dcc6f09b48b003fac37915a6cb8e1cad52",
+      "source/remake/field_ambush.py": "f553e252d00b216fd96aad78d68677301819f5d14cf899acd9d9fcadf377a15c",
+      "source/remake/battle_grid.py": "fb2e9e135e4902f26c0fe8aa282a705dccd1ab1d3ab186a44788678f31002a3a",
+      "source/remake/battle_placement.py": "ea6cbecc383f1f983af7f49f542947cb05195cd55effaa6853da64a894124904",
+      "source/remake/battle_auto_deployment.py": "a69c96cb660d93723d2f75c0026bf1fdb6d5a8c76bcf5e5ccf0204beb0edf8ac",
+      "source/remake/battle_allegiance.py": "f011324d422ee0f26b6a23417957f258b3fb1b210d97de9526bd473efba7d929",
+      "source/remake/battle_experience_v1.py": "b820111cd3ae30a593d7c518dbda055c7c717e9a794ca19ad8bdf7d9ed30f239",
+      "source/remake/tactical_ai.py": "61d73a18742863b8b692f7211474b5adc1841a2975579e47a1cfb8229e946613",
+      "game/app.js": "1e76a60d18ba3892a723fc7881b67d3baa36ed3e389b380db613276140352790",
+      "game/locales/messages-ja.json": "f83e63e782f7c3717df0a5d46f390e424f7ad74844a1cabfcdcfb1b078cdc930",
+      "game/locales/zh-hant.json": "309581bc655415fc84bc796a065c1da31fefc6109f81f391d8b498a273cd7bd6"
+    }
+  },
+  "public_saves": [
+    {
+      "label": "zh-Hant-legacy",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "legacy",
+      "language": "zh-Hant",
+      "touch": false,
+      "round": 1,
+      "slot": {
+        "actor": 439
+      },
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
+      "errors": []
+    },
+    {
+      "label": "zh-Hant-experimental",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "experimental",
+      "language": "zh-Hant",
+      "touch": false,
+      "round": 1,
+      "slot": {
+        "attackers": {
+          "actor": 439,
+          "x": 11,
+          "y": 3,
+          "placed": 1,
+          "remaining": 5
+        }
+      },
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
+      "errors": []
+    },
+    {
+      "label": "zh-Hant-legacy-wait",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "legacy-wait",
+      "language": "zh-Hant",
+      "touch": false,
+      "round": 1,
+      "slot": null,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
+      "errors": []
+    },
+    {
+      "label": "zh-Hant-expiry",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "expiry",
+      "language": "zh-Hant",
+      "touch": false,
+      "round": 6,
+      "slot": {},
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
+      "errors": []
+    },
+    {
+      "label": "zh-Hant-trigger",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "trigger",
+      "language": "zh-Hant",
+      "touch": false,
+      "round": 1,
+      "slot": {},
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
+      "errors": []
+    },
+    {
+      "label": "ja-legacy",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "legacy",
+      "language": "ja",
+      "touch": true,
+      "round": 1,
+      "slot": {
+        "actor": 439
+      },
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
+      "errors": []
+    },
+    {
+      "label": "ja-experimental",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "experimental",
+      "language": "ja",
+      "touch": true,
+      "round": 1,
+      "slot": {
+        "attackers": {
+          "actor": 439,
+          "x": 11,
+          "y": 3,
+          "placed": 1,
+          "remaining": 5
+        }
+      },
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
+      "errors": []
+    },
+    {
+      "label": "ja-legacy-wait",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "legacy-wait",
+      "language": "ja",
+      "touch": true,
+      "round": 1,
+      "slot": null,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
+      "errors": []
+    },
+    {
+      "label": "ja-expiry",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "expiry",
+      "language": "ja",
+      "touch": true,
+      "round": 6,
+      "slot": {},
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
+      "errors": []
+    },
+    {
+      "label": "ja-trigger",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "url": "https://kai987.github.io/Three-Kingdoms2-King-mainland/",
+      "name": "trigger",
+      "language": "ja",
+      "touch": true,
+      "round": 1,
+      "slot": {},
+      "rng": {
+        "state": 31,
+        "draws": 0
+      },
+      "expectedNative": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
+      "errors": []
+    }
+  ],
+  "downloaded_worlds": [
+    {
+      "name": "legacy",
+      "locale": "zh-Hant",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
+      "file_sha256": "864857bccdfd268b5748256d891273df5b8869c91f075124357d2e99af1210c9",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "experimental",
+      "locale": "zh-Hant",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
+      "file_sha256": "926d7a7bbd23db3de20a3a311028b6eb7bd350365cbdc54c7f2a87beb9abdae5",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "legacy-wait",
+      "locale": "zh-Hant",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
+      "file_sha256": "2734ae034461ec9d9cfaf83047e1f148efbec3a27ca336bc753556eb91b54185",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "expiry",
+      "locale": "zh-Hant",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
+      "file_sha256": "0d14cc641f8a9c6546c6862dc11ee2576e61524c2708b0f12ec257b3a8751ede",
+      "version": 3,
+      "day": 6,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "trigger",
+      "locale": "zh-Hant",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
+      "file_sha256": "3e95602a5c75c22e6c65a7d6e30b4b98f5a75327ae6092c1b70ca0ec27209756",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "legacy",
+      "locale": "ja",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "93cfb3c4cfa94c9810884eaee07c5bc30768c2cf87415d333546fe6b2bbc8d09",
+      "file_sha256": "864857bccdfd268b5748256d891273df5b8869c91f075124357d2e99af1210c9",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "experimental",
+      "locale": "ja",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "7c16aad57eac232967027e0155ede4b8733dfe646482fcbb58ed7b822660e7f7",
+      "file_sha256": "926d7a7bbd23db3de20a3a311028b6eb7bd350365cbdc54c7f2a87beb9abdae5",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "legacy-wait",
+      "locale": "ja",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "6c06971eb5d68b5d74837c7697f3fae4755b4364038ca31f130c4c3aa941aedb",
+      "file_sha256": "2734ae034461ec9d9cfaf83047e1f148efbec3a27ca336bc753556eb91b54185",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "expiry",
+      "locale": "ja",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "c0f1988eae4b3acaab698d3c9473ca5a635d5ae548c5402f968adf9866d1c088",
+      "file_sha256": "0d14cc641f8a9c6546c6862dc11ee2576e61524c2708b0f12ec257b3a8751ede",
+      "version": 3,
+      "day": 6,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    },
+    {
+      "name": "trigger",
+      "locale": "ja",
+      "commit": "992a309ac204f346c0ead88d6b97e7994d14daeb",
+      "world": "77795e54303e823d0a699c807a3aa2425e629e57f7baeaa9a269630334a7de04",
+      "file_sha256": "3e95602a5c75c22e6c65a7d6e30b4b98f5a75327ae6092c1b70ca0ec27209756",
+      "version": 3,
+      "day": 1,
+      "rng": {
+        "state": 31,
+        "draws": 0
+      }
+    }
+  ]
+}
