@@ -12,3 +12,5 @@ Each build advances five consecutive turns per checkpoint in Chromium with no wa
 | 721 | 3123.6 | 2493.4 | 20.2% | 3002.0 | 2508.9 |
 | 181 | 1600.2 | 1538.5 | 3.9% | 1616.9 | 1526.9 |
 | 1 | 912.4 | 970.0 | -6.3% | 940.8 | 977.6 |
+
+Production merge `cda6384fdf9d09818157aff1117fb26f0451b568`. Public save replay receipts are in [release.json](release.json).
