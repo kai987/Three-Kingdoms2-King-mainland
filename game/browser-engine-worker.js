@@ -130,9 +130,22 @@ self.onmessage=event=>{
    // Pyodide314 preserves JS null as JsNull; omit the optional Python body
    // argument for GET rather than accidentally submitting a nonempty body.
    const result=typeof message.view_cache==='string'
-    ?bridge.dispatch_compact_json(message.path,message.method,message.body??'',message.view_cache)
+    ?(message.accept_utf8===true&&typeof bridge.dispatch_compact_bytes==='function'
+      ?bridge.dispatch_compact_bytes(message.path,message.method,message.body??'',message.view_cache)
+      :bridge.dispatch_compact_json(message.path,message.method,message.body??'',message.view_cache))
     :message.body===null?bridge.dispatch_json(message.path,message.method):bridge.dispatch_json(message.path,message.method,message.body);
-   try{const value=result.toJs({dict_converter:Object.fromEntries});self.postMessage({type:'response',id:message.id,status:value.status,body:value.body});}finally{result.destroy();}
+   try{
+    const value=result.toJs({dict_converter:Object.fromEntries});
+    if(ArrayBuffer.isView(value.body)){
+     // Pyodide converted Python bytes to a JS-owned typed array. Only transfer the reply's own bytes.
+     const bytes=value.body;
+     const buffer=bytes.byteOffset===0&&bytes.byteLength===bytes.buffer.byteLength
+      ?bytes.buffer:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
+     self.postMessage({type:'response',id:message.id,status:value.status,body:buffer},[buffer]);
+    }else{
+     self.postMessage({type:'response',id:message.id,status:value.status,body:value.body});
+    }
+   }finally{result.destroy();}
   }catch{self.postMessage({type:'response',id:message.id,status:503,body:'{"error":"遊戲資料載入失敗。／ゲームデータを読み込めません。"}'});}
  });
 };

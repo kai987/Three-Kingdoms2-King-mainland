@@ -146,7 +146,18 @@ class SupplyRouteBatchTests(TestCase):
             game._python_supply_paths(state, OWNER, pairs)
             safe = logistics._safe_engine(game, policy)
             self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))
-            self.assertEqual([call.args[0] for call in batch.call_args_list], ['restore_route_legs'])
+            ops = [call.args[0] for call in batch.call_args_list]
+            self.assertEqual(ops, ['restore_route_legs', 'supply_forest', 'supply_forest'])
+            state.extension[winter_weather.POOL]['tick'] += 1
+            self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))
+            self.assertEqual(len(batch.call_args_list), len(ops) + 1)
+            self.assertEqual(batch.call_args.args[0], 'supply_forest')
+            for region in state.extension[winter_weather.POOL]['regions'].values():
+                region['severity'] = 2
+            changed = safe._python_supply_paths(state, OWNER, pairs)
+            self.assertEqual(batch.call_args.args[0], 'supply_forest')
+            self.assertEqual(len(batch.call_args_list), len(ops) + 2)
+        self.assertEqual(changed, logistics._safe_engine(game, policy)._python_supply_paths(state, OWNER, pairs))
 
     def test_clear_supply_trees_match_rust_for_friendly_endpoints_and_policy_changes(self):
         from remake import ai_core
@@ -158,7 +169,7 @@ class SupplyRouteBatchTests(TestCase):
         owned = [key for key, city in state.cities.items() if city.owner == OWNER]
         pairs = [(SOURCE, key) for key in state.cities] + [(key, SOURCE) for key in owned]
         excluded = [road['id'] for road in game.catalog.data['travel_routes'] if road['mode'] == 'sea']
-        with game._strategy_routes(), patch.object(game, '_walk_paths', wraps=game._walk_paths) as walk:
+        with game._strategy_routes(), patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as invoke:
             for month, denial, occupant in [(2, [], OWNER), (2, [], OWNER), (2, excluded, OWNER),
                                             (2, excluded, 'wei'), (9, [], OWNER)]:
                 state.month = month
@@ -168,7 +179,7 @@ class SupplyRouteBatchTests(TestCase):
                 actual = ai_core.routes(game, state, OWNER, pairs, excluded=denial)
                 self.assertEqual(list(actual.items()), list(expected.items()))
                 if not denial and month == 2:
-                    self.assertGreater(walk.call_count, 0)
-                    previous = walk.call_count
+                    previous = sum(call.args[0] == 'supply_forest' for call in invoke.call_args_list)
+                    self.assertGreater(previous, 0)
                     ai_core.routes(game, state, OWNER, pairs)
-                    self.assertEqual(walk.call_count, previous)
+                    self.assertEqual(sum(call.args[0] == 'supply_forest' for call in invoke.call_args_list), previous)

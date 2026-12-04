@@ -49,6 +49,12 @@ const {createJsonClient}=require('../game/march-worker.js');
   [0,10,8,100,[1,3],[[4,8,1,0],[0,6,0,3]]], [null,0,0,83,null,[]]
  ]);
  assert.throws(()=>call({...forecast,opening:3}),/opening installment/);
+ // Equal-cost branches settle by city index. Identical parallel edges retain
+ // catalog order. The return direction must have its own directed edge.
+ const forest={op:'supply_forest',nodes:4,sources:[0,3],
+  edges:[[0,2,1,1,true],[0,1,1,1,true],[1,3,1,1,true],[2,3,1,1,true],[0,1,1,1,true],[3,0,1,1,false]]};
+ assert.deepEqual(call(forest),[[[-1,1,0,2],[-1,1,0,2]],[[-1,-1,-1,-1],[5,1,0,-1]]]);
+ assert.throws(()=>call({...forest,sources:[4]}),/origin/);
  const before=instance.exports.memory.buffer.byteLength;
  for(let i=0;i<5000;i++)assert.deepEqual(call({op:'allocate',troops:[1,1,1],numerator:1,denominator:3}),[1,0,0]);
  const after=instance.exports.memory.buffer.byteLength;

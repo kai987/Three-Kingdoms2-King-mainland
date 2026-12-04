@@ -42,11 +42,15 @@ def officer_wage(experience):
     return dict(gold=gold, grain=grain)
 
 
-def wage(officer):
+def wage_pair(officer):
     if is_generated_ref(officer.runtime_id):
-        return dict(gold=CLERK_GOLD, grain=CLERK_GRAIN)
-    return officer_wage(officer.experience)
+        return CLERK_GOLD, CLERK_GRAIN
+    return _WAGES_BY_BAND[officer.experience // _EXPERIENCE_PER_WAGE_BAND]
 
+
+def wage(officer):
+    gold, grain = wage_pair(officer)
+    return dict(gold=gold, grain=grain)
 
 
 def _paid_roster(state, city):

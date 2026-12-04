@@ -1371,40 +1371,44 @@ class ExpandedCampaign:
     def _expanded_catalog_view(self,state):
         from . import runan_campaign, troop_types, view_transport
         library=[]
-        # Equipment at first service is fixed by the verified scenario catalog.
-        # Only the locked JSON writer can borrow these nested values.
-        equipment_rows = self.catalog.__dict__.setdefault('_wire_initial_equipment', {}) if view_transport.encoding() else {}
-
-        prisoners=state.extension.get('diplomacy',{}).get('prisoners',{}) if state else {}
+        # Only the locked wire serializer may borrow catalog-owned nested data.
+        templates = self.catalog.__dict__.setdefault('_wire_person_templates', {}) if view_transport.encoding() else {}
+        prisoners = state.extension.get('diplomacy', {}).get('prisoners', {}) if state else {}
         runan_refuge = state and runan_campaign.REFUGE in state.extension.get(historical_campaigns.RECEIPTS, {})
-        for ident,row in self.catalog.by_id.items():
-            person=self.catalog.definitions[row['person_id']];profile=self.catalog.profiles[ident]
-            officer=state.officers.get(ident) if state else None
-            if ident not in equipment_rows:
-                equipment_rows[ident] = equipment.initial_view(self, person.person_id)
-            library.append({'id':ident,'person_id':person.person_id,'name':person.name,'birth':person.birth_year,
-                            **({'regnal_title':row['regnal_title']} if 'regnal_title' in row else {}),
-                            'service':person.service_year,'death':person.death_year,'missing':list(profile.missing),
-                            'year_state':(self._runtime_year_state(state, person) if officer and officer.alive
-                                else year_state(person, state.year if state else self.catalog.data['start_year'])).value,
-                            'faction':officer.faction_id if officer else None,'alive':officer.alive if officer else None,
-                            **({'retirement_reason':'whereabouts_unknown'}
-                               if runan_refuge and person.person_id == runan_campaign.GONG_DU else {}),
-                            'location':state.extension['free_locations'].get(str(ident)) if state else self.catalog.data['appearance_locations'].get(person.person_id),
-                            **({'prisoner':dict(prisoners[str(ident)])} if str(ident) in prisoners else {}),
-                            'martial':profile.martial_strength,'intellect':officer.profile.intellect if officer else profile.intellect,'virtue':profile.virtue,
-                            'base_intellect':profile.intellect,
-                            'study_gain':officer.profile.intellect-profile.intellect if officer else 0,
-                            'health_max':profile.health_max,'affinity':troop_types.effective_affinity(person.person_id,profile.terrain_affinity),
-                            'affinity_source':troop_types.metadata(person.person_id,profile.terrain_affinity),
-                            'equipment':equipment_rows[ident],
-                            'aliases':sorted(set(row.get('aliases',[])+self.catalog.data.get(
-                                'additional_person_aliases',{}).get(person.person_id,[]))),
-                            'configuration':row.get('configuration',{}),
-                            'ability_source':row.get('ability_source',{}),'chronology_basis':row.get('chronology_basis'),
-                            'chronology_design':row.get('chronology_design'),
-                            'virtue_design':row.get('virtue_design'), 'initialization':row.get('initialization'),
-                            'era_assignment':self.catalog.data.get('era_assignments',{}).get(person.person_id)})
+        date = state.year if state else self.catalog.data['start_year']
+        for ident, row in self.catalog.by_id.items():
+            person = self.catalog.definitions[row['person_id']]
+            profile = self.catalog.profiles[ident]
+            if ident not in templates:
+                templates[ident] = dict(id=ident, person_id=person.person_id, name=person.name,
+                    birth=person.birth_year, service=person.service_year, death=person.death_year,
+                    missing=list(profile.missing), martial=profile.martial_strength, virtue=profile.virtue,
+                    base_intellect=profile.intellect, health_max=profile.health_max,
+                    affinity=troop_types.effective_affinity(person.person_id, profile.terrain_affinity),
+                    affinity_source=troop_types.metadata(person.person_id, profile.terrain_affinity),
+                    equipment=equipment.initial_view(self, person.person_id),
+                    aliases=sorted(set(row.get('aliases', []) + self.catalog.data.get(
+                        'additional_person_aliases', {}).get(person.person_id, []))),
+                    configuration=row.get('configuration', {}), ability_source=row.get('ability_source', {}),
+                    chronology_basis=row.get('chronology_basis'), chronology_design=row.get('chronology_design'),
+                    virtue_design=row.get('virtue_design'), initialization=row.get('initialization'),
+                    era_assignment=self.catalog.data.get('era_assignments', {}).get(person.person_id))
+                if 'regnal_title' in row:
+                    templates[ident]['regnal_title'] = row['regnal_title']
+            officer = state.officers.get(ident) if state else None
+            intellect = officer.profile.intellect if officer else profile.intellect
+            entry = dict(templates[ident],
+                year_state=(self._runtime_year_state(state, person) if officer and officer.alive
+                            else year_state(person, date)).value,
+                faction=officer.faction_id if officer else None, alive=officer.alive if officer else None,
+                location=(state.extension['free_locations'].get(str(ident)) if state else
+                          self.catalog.data['appearance_locations'].get(person.person_id)),
+                intellect=intellect, study_gain=intellect - profile.intellect if officer else 0)
+            if runan_refuge and person.person_id == runan_campaign.GONG_DU:
+                entry['retirement_reason'] = 'whereabouts_unknown'
+            if str(ident) in prisoners:
+                entry['prisoner'] = dict(prisoners[str(ident)])
+            library.append(entry)
         return {'coverage':self.catalog.data['coverage'],'library':library,
                 'tactics':[{'id':i,'name':t[0],'cost':t[1],'effect':t[2],'description':t[3]} for i,t in enumerate(TACTICS)],
                 'persuadable':{c.id:self._persuadable(state,c) for c in state.cities.values() if c.owner==state.player} if state else {},

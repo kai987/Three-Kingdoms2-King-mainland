@@ -215,7 +215,8 @@ def candidate_quotes(game, state):
         record = phase[1]['physical_forecasts'] = snapshot, {}, {}
     token = _quote_window.set((game, state, {}, record[1], record[2]))
     try:
-        yield record[1]
+        with weather.quote_movement(state):
+            yield record[1]
     finally:
         _quote_window.reset(token)
 
@@ -575,15 +576,26 @@ def _cargo_rates(workloads,rates):
 def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
     if not grain:
         return 0
-    if weather.stage(state)<2 or not weather.movement(state) and position%QUANTA==0:
-        parts=rules.plan(quote,game.catalog.data['travel_rules'])
-        offset=position//QUANTA
-        return rules.estimate_cargo(grain,parts,quote['days']-offset,start=offset,remainder=remainder)[0]
-    segments=tuple(_segments(plan(game,quote),position))
-    rates=_cargo_rates(tuple(n for _,n in segments),tuple(medium(state,p) for p,_ in segments))
+    forecast = _planning_forecasts(game, state, quote)
+    key = ('cargo_weights', position)
+    if forecast is not None and key in forecast:
+        calm, rates = forecast[key]
+    else:
+        calm = weather.stage(state) < 2 or not weather.movement(state) and position % QUANTA == 0
+        if calm:
+            parts = rules.plan(quote, game.catalog.data['travel_rules'])
+            offset = position // QUANTA
+            rates = rules._daily_cargo_weights(tuple(map(tuple, parts)), offset, quote['days'] - offset)
+        else:
+            segments = tuple(_segments(plan(game, quote), position))
+            rates = _cargo_rates(tuple(n for _, n in segments), tuple(medium(state, p) for p, _ in segments))
+        if forecast is not None:
+            forecast[key] = calm, rates
     if rates is None:
         return 0
-    return _apply_cargo(grain,remainder,rates)[0]
+    if calm:
+        return rules._project_cargo(grain, remainder, rates)[0]
+    return _apply_cargo(grain, remainder, rates)[0]
 
 
 def checkpoint_cargo(game,state,quote,grain,*,position=0,remainder=0):

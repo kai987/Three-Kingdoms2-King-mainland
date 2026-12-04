@@ -72,6 +72,15 @@ def open_and_hire(game, state, key='empty'):
 
 
 class CivilStaffTests(unittest.TestCase):
+    def test_identity_validation_cache_isolated_from_records_and_campaign_seeds(self):
+        game, state = fixture()
+        first = staff._immutable_record(game, state, 17)
+        expected = deepcopy(first)
+        first['profile']['intellect'] = -1
+        self.assertEqual(staff._immutable_record(game, state, 17), expected)
+        state.seed += 1
+        self.assertNotEqual(staff._immutable_record(game, state, 17), expected)
+
     def test_opening_empty_city_offer_is_fixed_and_separate_from_every_historical_id(self):
         game, state = fixture()
         history, combat_rng = deepcopy(state.officers), deepcopy(state.rng)

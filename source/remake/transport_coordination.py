@@ -11,6 +11,7 @@ from . import army_relief, command_books, convoy_relief, faction_economy, logist
 from . import logistics_rules, logistics_strategy, strategic_granary, transport_emergency, transshipment
 from . import grain_timing, personnel_reservation, transport_candidates, transport_demands
 from .errors import GameError
+from .travel import reading_marches
 from .transport_allocation import select
 from .transport_demands import Demand
 
@@ -261,7 +262,7 @@ def run(game, state, owner, phase):
     demands, choices = [], []
     while True:
         if plan is None:
-            with winter_travel.candidate_quotes(game, state):
+            with reading_marches(game, state), winter_travel.candidate_quotes(game, state):
                 plan = _routing_plan(game, state, owner)
                 work['economic_plans'] += 1
                 found, army, convoys = _discover(game, state, owner, plan, limit, goals)
@@ -406,10 +407,11 @@ def _run_recovery(game, state, owner, phase):
     recorder = _observer.get()[0]
     work, refused, available_sources = Counter(), set(), set()
     while True:
-        with winter_travel.candidate_quotes(game, state):
+        with reading_marches(game, state), winter_travel.candidate_quotes(game, state):
             plan = faction_economy.plan(game, state, owner, granary=strategic_granary.enabled(state),
                                        coordinated=True, forecast_memo=memo,
-                                       budget_memo=operation.city_offers.budgets if operation.city_offers else None)
+                                       budget_memo=operation.city_offers.budgets if operation.city_offers else None,
+                                       roster_memo=operation.city_offers.roster_totals if operation.city_offers else None)
             work['economic_plans'] += 1
             found, army, convoys = _discover(game, state, owner, plan, PHASES[phase], goals)
         demands = sorted(_timers(state, owner, found, phase=phase, shadow=False),

@@ -5,10 +5,11 @@ Only current campaign catalogs are accepted; gameplay parameters remain data-dri
 from __future__ import annotations
 
 from copy import deepcopy
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, dataclass, field, fields
 from functools import cached_property
 import hashlib
 import json
+import pickle
 from pathlib import Path
 import re
 from threading import RLock
@@ -19,7 +20,7 @@ from .errors import GameError, INVALID_SAVE_MESSAGE
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
 from . import civil_staff, domestic, logistics, presentation, treasures, facilities, equipment, command_books, battle_grid, officer_relations, city_development, battle_supply, battle_placement
 from .campaign_expansion import ExpandedCampaign
-from .travel import TravelCampaign
+from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
 from . import field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
@@ -129,6 +130,30 @@ class CampaignState:
     soldiers: dict = field(default_factory=lambda: {'initial': 0, 'recruited': 0, 'lost': 0})
 
 
+# Only declared dataclass fields belong on the wire. The enclosing session lock
+# stays held until JSON encoding finishes; save exports and public views remain detached.
+_WIRE_FIELDS = {kind: tuple(item.name for item in fields(kind)) for kind in
+                (CampaignState, SeedRng, RuntimeOfficer, OfficerProfile, City, CityRoster, GameRules)}
+
+
+def _wire_fields(record):
+    return {name: getattr(record, name) for name in _WIRE_FIELDS[type(record)]}
+
+
+def _wire_state(state):
+    result = _wire_fields(state)
+    result['rng'] = _wire_fields(state.rng)
+    result['officers'] = {
+        str(key): dict(_wire_fields(officer), profile=_wire_fields(officer.profile))
+        for key, officer in state.officers.items()
+    }
+    result['cities'] = {
+        key: dict(_wire_fields(city), roster=dict(_wire_fields(city.roster), rules=_wire_fields(city.roster.rules)))
+        for key, city in state.cities.items()
+    }
+    return result
+
+
 class Catalog:
     def __init__(self, path: Path):
         self.path = Path(path)
@@ -174,6 +199,10 @@ class Catalog:
         expected_people = self.data['officer_count']
         integer(expected_people, 1, self.rules.runtime_capacity, 'catalog officer count')
         assert len(self.definitions) == expected_people and len(self.map_cities) == expected
+
+    @cached_property
+    def historical_names(self):
+        return frozenset(row['name'] for row in self.by_id.values())
 
     @cached_property
     def infrastructure_routes(self):
@@ -427,7 +456,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         return value
 
     def view(self):
-        with self.lock, grain_units.using(self.state):
+        with self.lock, grain_units.using(self.state), reading_marches(self, self.state):
             from . import dated_events
             from . import battle_experience, troop_types
             state = self.state
@@ -438,8 +467,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             if state is not None and view_transport.encoding():
                 # Extension values already have their wire representation. The
                 # worker serializes before unlock; ordinary callers receive copies.
-                game_view = self.to_dict(replace(state, extension={}))
-                game_view['extension'] = state.extension
+                game_view = _wire_state(state)
             else:
                 game_view = self.to_dict()
             return {'revision': self.revision, 'game': game_view,
@@ -600,7 +628,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 else:
                     if self.state is None:
                         raise GameError('请先选择势力。')
-                    candidate = deepcopy(self.state)
+                    # Clone this process's typed, already-loaded graph, preserving
+                    # shared references and rollback isolation. File imports still
+                    # use the validated JSON decoder exclusively.
+                    candidate = (pickle.loads(pickle.dumps(self.state, protocol=5))
+                                 if kind == 'observe_turn' else deepcopy(self.state))
                     self._supply_event_floor=candidate.extension['events']['next_id']
                     methods = {'persuade_officer': self._persuade_officer, 'recruit_officer': self._recruit_officer, 'transfer': self._transfer,
                                'tactic': self._tactic, 'duel_start': self._duel_start, 'duel_action': self._duel_action,
@@ -682,7 +714,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 transshipment.synchronize(self,candidate,settle_demand=kind != 'new' and candidate.turn != self.state.turn)
                 occupation_budget.prune(candidate)
                 route_safety.reconcile(self,candidate)
-                self.validate(candidate)
+                from .restore_routes import validating_load
+                with validating_load(self.catalog.data, candidate):
+                    self.validate(candidate)
                 if candidate.phase == 'result':
                     from . import battle_experience
                     if battle_experience.V1_FIELD in candidate.battle['extended']:

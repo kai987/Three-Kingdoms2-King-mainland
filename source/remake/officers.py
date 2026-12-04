@@ -22,9 +22,12 @@ def integer(value, low, high, label):
     return value
 
 
+_GENERATED_REF = re.compile(r'clerk-[0-9]{6,7}')
+
+
 def is_generated_ref(value):
     """Generated people have their own bounded namespace, never historic IDs."""
-    if not isinstance(value, str) or re.fullmatch(r'clerk-[0-9]{6,7}', value) is None:
+    if not isinstance(value, str) or _GENERATED_REF.fullmatch(value) is None:
         return False
     number = int(value[6:])
     return 1 <= number <= 1000000 and value == f'clerk-{number:06d}'

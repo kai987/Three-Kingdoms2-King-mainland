@@ -1,0 +1,34 @@
+{
+  "faction": "observer",
+  "seed": 850502,
+  "difficulty": "normal",
+  "lifespan": "historical",
+  "ai_logistics_strategy_version": 212,
+  "weather_rules_version": 23,
+  "weather_options": {
+    "exceptional_cold_wave": true
+  },
+  "weather_forecast_version": 231,
+  "transport_emergency_rules_version": 222,
+  "regional_market_rules_version": 301,
+  "regional_trade_automation": true,
+  "strategic_granary_rules_version": 3021,
+  "strategic_granary_options": {
+    "proactive": true,
+    "winter": true,
+    "relay": true,
+    "coordination": true,
+    "return_safety": true
+  },
+  "transport_capacity_rules_version": 303,
+  "transport_capacity_options": {
+    "concurrency": true,
+    "double_dispatch": true,
+    "physical_capacity": false,
+    "mode_aware_ai_policy": false,
+    "throughput_ranking": false
+  },
+  "transport_coordination_rules_version": 30412,
+  "transshipment_rules_version": 304,
+  "transport_infrastructure_rules_version": 3043
+}

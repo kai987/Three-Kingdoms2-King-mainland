@@ -462,6 +462,7 @@ def request_available_grain(game, state, owner):
     if not allies or not command_books.can_spend(state, owner, 'diplomacy'):
         return False
     requests = grain_relief.aid_cities(game, state, owner)
+    live_requests = requests
     answered = {event['city_ids'][0] for event in state.extension['events']['items']
                 if event['turn'] == state.turn and event['kind'] == 'diplomacy_result'
                 and event['factions'][0] == owner and event['details']['action'] == 'request_grain'}
@@ -488,21 +489,25 @@ def request_available_grain(game, state, owner):
             city, officer = envoy
             try:
                 execute(game, state, dict(action='request_grain', city=city, envoy=officer.runtime_id,
-                                         target=target, aid_city=key), owner)
+                                         target=target, aid_city=key), owner,
+                        aid_quote=(live_requests, surplus[target]))
             except GameError:
+                live_requests = None
                 surplus.clear()
                 continue
+            live_requests = None
             surplus.clear()
             received = True
             break
     return received
 
 
-def _request_grain(game, state, owner, target, city, amount):
+def _request_grain(game, state, owner, target, city, amount, stocks=None):
     # Track each requesting faction and ally separately, including refusals.
     records = _pool(state).setdefault('grain_aid', {})
     key = f'{owner}|{target}'
-    stocks = grain_relief.allied_stocks(game, state, target)
+    if stocks is None:
+        stocks = grain_relief.allied_stocks(game, state, target)
     reason = _grain_aid_reason(state, owner, target, amount, stocks)
     number = records[key] = records.get(key, 0) + 1
     if reason == 'accepted':
@@ -541,7 +546,7 @@ def _attack_request_accepted(game, state, ally, target, score):
     return False
 
 
-def execute(game, state, payload, owner, *, qualified_attack=False):
+def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=None):
     action = payload.get('action')
     if type(action) is not str or action not in PARAMETERS or set(payload) != {'action','city','envoy','target'} | PARAMETERS[action]:
         raise GameError('外交指令參數無效。')
@@ -571,7 +576,11 @@ def execute(game, state, payload, owner, *, qualified_attack=False):
         key = payload['aid_city']
         if type(key) is not str:
             raise GameError('請選擇本方缺糧的城池。')
-        aid = grain_relief.aid_cities(game, state, owner)
+        # The AI may carry its immediately preceding read into this execution.
+        # Once a wallet changes, only the original iteration order survives.
+        aid = aid_quote[0] if aid_quote is not None else None
+        if aid is None:
+            aid = grain_relief.aid_cities(game, state, owner)
         if not aid.get(key, {}).get('amount'):
             raise GameError('該城未面臨缺糧，或本方有足夠的糧可及時調撥。')
     option = _options(game, state, owner, target, own, other, aid.values())
@@ -611,7 +620,8 @@ def execute(game, state, payload, owner, *, qualified_attack=False):
     elif action == 'request_grain':
         event_city = payload['aid_city']
         success, score, details = _request_grain(
-            game, state, owner, target, state.cities[event_city], aid[event_city]['amount'])
+            game, state, owner, target, state.cities[event_city], aid[event_city]['amount'],
+            stocks=aid_quote[1] if aid_quote is not None else None)
     elif action == 'surrender':
         success = not succession.refuses_diplomatic_surrender(state, target)
         if success and ai_turn:

@@ -1,6 +1,20 @@
 /* Immutable scenario metadata stays in this tab; saved game JSON is untouched. */
 'use strict';
 (function(root){
+ function scenarioSnapshot(rows){
+  // Pack the large verified JSON array once. Each view receives its own writable objects.
+  // Preserve negative zero if a future catalog includes it (JSON.stringify normalizes it).
+  let negativeZero=false;
+  const text=JSON.stringify(rows,(_key,value)=>{
+   if(Object.is(value,-0))negativeZero=true;
+   return value;
+  });
+  if(negativeZero){
+   const original=structuredClone(rows);
+   return ()=>structuredClone(original);
+  }
+  return ()=>JSON.parse(text);
+ }
  function create(){
   const catalogs=new Map();let current='',routeCache=null,scenarioCache=null;
   function hydrate(value){
@@ -28,11 +42,11 @@
     if(typeof scenarioToken!=='string'||!(/^[a-f0-9]{64}$/).test(scenarioToken))throw Error('Invalid scenarios token');
     if(Object.hasOwn(value,'shared_scenarios')){
      if(!Array.isArray(value.shared_scenarios))throw Error('Invalid shared scenarios');
-     sharedScenarios={token:scenarioToken,scenarios:structuredClone(value.shared_scenarios)};
+     sharedScenarios={token:scenarioToken,read:scenarioSnapshot(value.shared_scenarios)};
     }
     if(sharedScenarios?.token!==scenarioToken)throw Error('Missing shared scenarios');
    }
-   const shared=scenarioToken===undefined?{}:{scenarios:structuredClone(sharedScenarios.scenarios)};
+   const shared=scenarioToken===undefined?{}:{scenarios:sharedScenarios.read()};
    // Commit cache state only after the entire response has passed validation.
    catalogs.delete(token);catalogs.set(token,fixed);
    while(catalogs.size>2)catalogs.delete(catalogs.keys().next().value);

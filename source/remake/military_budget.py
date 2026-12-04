@@ -1,7 +1,7 @@
 """Read-only city and sortie budgets for AI using the versioned logistics rules."""
 from collections import defaultdict
 
-from . import city_economy, grain_units, logistics_rules, payroll
+from . import city_economy, economy_rules, grain_units, logistics_rules, payroll
 from . import historical_campaigns, logistics_strategy, march_supply
 
 REAR_MONTHS = 3
@@ -40,11 +40,12 @@ def garrison(game, state, city, active, reserves):
     return city_economy.garrison_grain_cost(game.catalog.data,city.id,state.year,state.month,active,reserves)
 
 
-def fixed_expenses(game,state,city,active):
+def fixed_expenses(game,state,city,active, *, wages=None):
     development=state.extension.get('city_development',{}).get('cities',{}).get(city.id,{})
     town=city_economy.town_level(game,state,city.id)
     civilian=city_economy.civilian_grain(development.get('population',0),town,state=state)
-    wages=payroll.monthly_due(state,city)
+    if wages is None:
+        wages=payroll.monthly_due(state,city)
     return dict(active=active,residents=civilian,wage_grain=wages['grain'],wage_gold=wages['gold'],
                 garrison=garrison(game,state,city,active,city.reserves))
 
@@ -70,7 +71,27 @@ def frontline_stocks(troops, officers):
     return 1500, max(grain_units.amount(3000), march_supply.required_grain(troops, officers, BUDGET_DAYS + 20))
 
 
-def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None):
+def _staffed_budget(state, city, absent, ruler, staff):
+    active = gold = grain = 0
+    buyer = False
+    for ident in city.roster.officer_ids:
+        person = state.officers[ident]
+        if not person.alive:
+            continue
+        present = ident not in absent
+        if present:
+            active += person.troops
+        if person.faction_id == city.owner:
+            if present and person.health > 0 and staff.get(ident, {}).get('working', True):
+                buyer = True
+            if ident != ruler:
+                g, f = payroll.wage_pair(person)
+                gold += g
+                grain += f
+    return active, buyer, gold, grain
+
+
+def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None,roster_memo=None):
     """Only one absent-person, front and shipment scan for this faction quote."""
     from . import domestic, facilities, grain_market, logistics
 
@@ -80,7 +101,8 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
     if not cities:
         return {}
     absent=city_economy.absent_troops(game,state)
-    stationed=city_economy.stationed_troops(game,state,absent,cities=cities) if stationed is None else stationed
+    ruler = state.extension.get('leaders', {}).get(owner)
+    staff = state.extension.get('civil_staff', {}).get('people', {})
     front={city.id for city in logistics._fronts(game,state,owner,holdings=cities)}
     data=game.catalog.data
     granaries=set(data.get('logistics_granary_cities',()))
@@ -108,12 +130,26 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
     threat={row['target'] for row in state.extension['travel']['marches'] if row['kind']=='attack'
             and row['target'] in cities and row['owner']!=owner
             and not historical_campaigns.allied(state,owner,row['owner'])}
+    phase = getattr(game, '_ai_routes', None)
+    fixed_cache = (phase[1].setdefault('city_fixed_bills', {})
+                   if phase is not None and phase[0] is game.catalog.data else None)
     result={}
     for key,city in cities.items():
+        if roster_memo is None:
+            staffed = _staffed_budget(state, city, absent, ruler, staff)
+        else:
+            # Only the synchronous transport scheduler supplies this cache.
+            # Its known city orders invalidate both endpoints; compound orders clear it.
+            if key not in roster_memo:
+                roster_memo[key] = _staffed_budget(state, city, absent, ruler, staff)
+            staffed = roster_memo[key]
+        active, has_buyer, wage_gold, wage_grain = staffed
+        if stationed is not None:
+            active = stationed.get(key, 0)
         if memo is not None:
             # Scoped to one recovery scheduler. Orders invalidate both endpoints;
             # always recheck actual incoming/outgoing freight and army changes.
-            signature = (city.grain, city.gold, city.reserves, stationed.get(key, 0),
+            signature = (city.grain, city.gold, city.reserves, active, has_buyer, wage_gold, wage_grain,
                          in_transit[key], within_three_months[key], committed_convoys[key],
                          committed_marches[key], key in threat, key in front)
             cached = memo.get(key)
@@ -122,18 +158,26 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
                 continue
         income=incomes[key] if incomes is not None else city_economy.monthly_income(game,key,state)
         bonus=domestic.earned_grain(state,key,income)
-        bill=fixed_expenses(game,state,city,stationed.get(key,0))
+        cached_bill = None
+        if fixed_cache is not None:
+            population = state.extension.get('city_development', {}).get('cities', {}).get(key, {}).get('population', 0)
+            basis = (state.year, state.month, city.reserves, active, wage_gold, wage_grain,
+                     population, city_economy.town_level(game, state, key), economy_rules.version(state),
+                     grain_units.denominator(), grain_units.current_rations())
+            cached_bill = fixed_cache.get(key)
+        if cached_bill is None or cached_bill[0] != basis:
+            bill = fixed_expenses(game, state, city, active, wages=dict(gold=wage_gold, grain=wage_grain))
+            extra = garrison(game,state,city,active,city.reserves+100)-bill['garrison']
+            if fixed_cache is not None:
+                fixed_cache[key] = basis, bill, extra
+        else:
+            _, bill, extra = cached_bill
         fixed=bill['residents']+bill['wage_grain']+bill['garrison']
         net=income['grain']+bonus-fixed
         frontier=city_economy.frontier_outpost_at(data,key,state.year,state.month)
         months=GRANARY_MONTHS if key in granaries else FRONT_MONTHS if key in front or frontier else REAR_MONTHS
         stock_target=fixed*months
         market=grain_market.row(state,key)
-        has_buyer=any(ident not in absent and state.officers[ident].alive and state.officers[ident].health>0
-                      and state.officers[ident].faction_id==owner
-                      and state.extension.get('civil_staff',{}).get('people',{}).get(ident,{}).get('working',True)
-                      for ident in city.roster.officer_ids)
-        extra=garrison(game,state,city,bill['active'],city.reserves+100)-bill['garrison']
         result[key]=dict(bill,stock=city.grain,regular=income['grain'],earned=bonus,
             regular_gold=income['gold'],front=key in front or bool(frontier),
             fixed=fixed,net=net,months=months,target=stock_target,deficit=max(0,stock_target-city.grain-in_transit[key]),

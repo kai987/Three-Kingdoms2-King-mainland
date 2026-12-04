@@ -5,6 +5,7 @@ into one friendly destination only after an actual arrival. No ROM inputs.
 """
 from collections import Counter
 from copy import copy, deepcopy
+from contextvars import ContextVar
 
 from . import grain_units
 from .errors import GameError
@@ -13,6 +14,10 @@ from . import command_books, logistics_rules, historical_campaigns, logistics_st
 from .officers import OFFICER_TROOP_CAP, parse_officer_ref
 from .route_hazards import allocate_survivors, _python_route_allowed
 from .restore_routes import validators as route_validators
+
+# Convoys arriving together use the same authored road policy. Only cache
+# catalog geometry, never an ownership, weather, stock or path decision.
+_arrival_catalogs = ContextVar('arrival_transport_catalogs', default=None)
 
 SCHEMA = 'tk2-logistics-v3'
 LIMIT = 100000000
@@ -434,19 +439,22 @@ def _safe_engine(game, policy):
     phase = getattr(game, '_ai_routes', None)
     cache = phase[1] if phase is not None and phase[0] is game.catalog.data else None
     key = ('transport-roads', policy['allow_sea'], policy['allow_special'])
-    if cache is None or key not in cache:
+    arrival = _arrival_catalogs.get()
+    catalogs = cache if cache is not None else (
+        arrival[1] if arrival is not None and arrival[0] is game.catalog else None)
+    if catalogs is None or key not in catalogs:
         catalog = copy(game.catalog)
         catalog.data = dict(catalog.data)
         for field in ('travel_routes', 'exploration_routes'):
             catalog.data[field] = [r for r in game.catalog.data.get(field, ()) if _permitted_route(game, policy, r)]
         scoped = (catalog.data, {})
-        if cache is not None:
-            cache[key] = catalog, scoped
+        if catalogs is not None:
+            catalogs[key] = catalog, scoped
     else:
-        catalog, scoped = cache[key]
+        catalog, scoped = catalogs[key]
     engine = copy(game)
     engine.catalog = catalog
-    if cache is not None:
+    if catalogs is not None:
         engine._ai_routes = scoped
     return engine
 
@@ -2192,6 +2200,14 @@ def _winter_replan(game,state,row,here):
 
 
 def process_arrivals(game, state):
+    token = _arrival_catalogs.set((game.catalog, {}))
+    try:
+        _process_arrivals(game, state)
+    finally:
+        _arrival_catalogs.reset(token)
+
+
+def _process_arrivals(game, state):
     from .march_supply import process_march_supply
     process_march_supply(game,state)
     synchronize(game, state)

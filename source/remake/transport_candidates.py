@@ -6,6 +6,7 @@ from . import logistics_rules, logistics_strategy, regional_market, strategic_gr
 from . import march_supply, monsoon_followup
 from . import winter_climate, winter_forecast, winter_transport, winter_travel
 from .errors import GameError
+from .travel import reading_marches
 from .officers import ref_sort_key
 from .transport_allocation import Candidate, order
 
@@ -36,6 +37,7 @@ class Pass:
 
     def next_plan(self):
         self.donors = self.network = self.regional = None
+        self.absent_buyers = None
         self.followup_targets = None
         self.lane_reasons = None
         self.failures.clear()
@@ -145,9 +147,11 @@ class Pass:
         if not offer['grain']:
             self._reasons(demand, key)[offer['blocked_reason'] or 'market_stock_or_gold'] += 1
             return None
+        if self.absent_buyers is None:
+            self.absent_buyers = game._march_ids(state) | facilities._battle_ids(state)
         ids = [ident for ident in city.roster.officer_ids if ident not in buyers
                and state.extension['officer_actions'].get(str(ident)) != state.turn
-               and facilities._resident(game, state, city, ident, working=True, healthy=True)]
+               and facilities._resident(game, state, city, ident, working=True, healthy=True, absent=self.absent_buyers)]
         if not ids:
             self._reasons(demand, key)['no_eligible_buyer'] += 1
             return None
@@ -279,7 +283,7 @@ class Pass:
             donors=donors, reserve=reserve, route_query=self.route_query, lane_reasons=self.lane_reasons)
         granular = [d.target for d in active if 'granary' in d.channels]
         if granular and strategic_granary.enabled(state, 'proactive'):
-            network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True)
+            network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True, quote_only=True)
             network.route_cache = self.routes
             if self.route_query:
                 network.route_query = self.route_query
@@ -494,7 +498,8 @@ class Pass:
         from itertools import chain
         possible = chain(self._city_offer_page(demands, plan), self._relief(demands, plan, army, convoys),
                          self._transshipment(demands, plan))
-        with (logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
+        with (reading_marches(self.game, self.state), strategic_granary.quote_commitments(self.state),
+              logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
               winter_travel.candidate_quotes(self.game, self.state) as weather_snapshot):
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:

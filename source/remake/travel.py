@@ -5,6 +5,8 @@ use geographic endpoint calibration, never a global screen-pixel scale.
 An on-road force retains its home roster slot,
 but is excluded from defense, recruitment, allocation and subsequent orders.
 """
+from contextlib import contextmanager
+from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
@@ -51,12 +53,33 @@ def build_routes(data, spec):
     return result
 
 
+_roster_read = ContextVar('marching_personnel_read', default=None)
+
+
+@contextmanager
+def reading_marches(game, state):
+    """One synchronous quote or view, ending before any command can alter a roster."""
+    previous = _roster_read.get()
+    if previous is not None and previous[0] is game and previous[1] is state:
+        yield
+        return
+    token = _roster_read.set([game, state, None])
+    try:
+        yield
+    finally:
+        _roster_read.reset(token)
+
+
 class TravelCampaign:
     def _process_march_supply(self, state, through_turn=None):
         from .march_supply import process_march_supply
         return process_march_supply(self,state, through_turn)
 
     def _march_ids(self, state):
+        scope = _roster_read.get()
+        shared = scope is not None and scope[0] is self and scope[1] is state
+        if shared and scope[2] is not None:
+            return scope[2].copy()
         from . import battle_reinforcements, diplomacy_envoys
         ids = {i for r in state.extension.get('travel', {}).get('marches', []) for i in r['officers']}
         if visit := state.extension.get(runan_campaign.AUDIENCE):
@@ -67,7 +90,11 @@ class TravelCampaign:
         if 'transport_infrastructure' in state.extension:
             from . import transport_infrastructure
             ids.update(transport_infrastructure.marching_ids(state))
-        return ids | battle_reinforcements.marching_ids(state) | diplomacy_envoys.busy(state)
+        ids.update(battle_reinforcements.marching_ids(state))
+        ids.update(diplomacy_envoys.busy(state))
+        if shared:
+            scope[2] = ids.copy()
+        return ids
 
     def _travel_modes(self):
         return ('fastest','land','river','sea','special','explore','minimum_grain')
@@ -138,8 +165,13 @@ class TravelCampaign:
         winter = winter_weather.movement(state)
         phase = getattr(self, '_ai_routes', None)
         if phase is not None and phase[0] is self.catalog.data:
-            tick = state.extension[winter_weather.POOL]['tick'] if winter else None
-            key = ('physical_graph', id(routes), state.month, tick)
+            conditions = None
+            if winter:
+                pool = state.extension[winter_weather.POOL]
+                conditions = (pool['tick'], pool['stage'],
+                              tuple((k, r['depth'], r['severity']) for k, r in pool['regions'].items()),
+                              tuple((k, r['state']) for k, r in pool['ice'].items()))
+            key = ('physical_graph', id(routes), state.month, conditions)
             directions, adjoining = phase[1].setdefault(key, ({}, {}))
         else:
             directions, adjoining = scoped if scoped is not None else ({}, {})
@@ -233,31 +265,85 @@ class TravelCampaign:
             # releasing the turn also releases every frontier immediately.
             namespace = graph[1].setdefault('supply_tree_key', object())
             trees = self._supply_search['trees'].setdefault((namespace, access), {})
-            answers = {(source, mode): self._supply_tree_quotes(trees, graph, access, source, cities, mode)
-                       for source, cities in targets.items() for mode in ('land', 'fastest')}
+            if (ai_core.enabled() and len(access) <= 512 and len(graph[0]) <= 4096
+                    and targets.keys() <= access
+                    and ('forest' in trees or len(targets) > 1)):
+                answers = self._native_supply_quotes(trees, graph, access, targets, state, owner)
+            else:
+                answers = {(source, mode): self._supply_tree_quotes(trees, graph, access, source, cities, mode)
+                           for source, cities in targets.items() for mode in ('land', 'fastest')}
         else:
             answers = {(source, mode): self._python_path_search(state, graph, source, cities, owner, mode, allowed)
                        for source, cities in targets.items() for mode in ('land', 'fastest')}
         return {f'{source}:{target}:{mode}': answers.get((source, mode), {}).get(target)
                 for source, target in pairs for mode in ('land', 'fastest')}
 
+    def _native_supply_quotes(self, trees, graph, access, targets, state, owner):
+        if 'forest' not in trees:
+            cities = sorted(access)  # heap ties in the scalar search use the city id
+            indices = {city: i for i, city in enumerate(cities)}
+            routes, _, prepare = graph
+            edges, legs = [], []
+            for raw in routes:
+                a, b = raw['from'], raw['to']
+                if a not in access or b not in access:
+                    continue
+                for origin, dest in ((a, b), (b, a)):
+                    leg, duration = prepare(raw, origin, dest)
+                    if leg is not None:
+                        edges.append((indices[origin], indices[dest], duration, leg['distance_km'], raw['mode'] == 'land'))
+                        legs.append(leg)
+            trees['forest'] = indices, edges, legs, {}, {}
+        indices, edges, legs, parents, quotes = trees['forest']
+        origins = [src for src in targets if src not in parents]
+        if origins:
+            if not parents:
+                origins = sorted(set(origins) | {src for src in access if state.cities[src].owner == owner})
+            rows = ai_core.invoke('supply_forest', nodes=len(indices), edges=edges,
+                                  sources=[indices[src] for src in origins])
+            parents.update(zip(origins, rows, strict=True))
+        answers = {}
+        for source, cities in targets.items():
+            for index, mode in enumerate(('land', 'fastest')):
+                pred = parents[source][index]
+                selected = answers[source, mode] = {}
+                for city in cities:
+                    if pred[indices[city]] < 0:
+                        continue
+                    key = source, city, mode
+                    if key not in quotes:
+                        here, reverse = city, []
+                        while here != source:
+                            leg = legs[pred[indices[here]]]
+                            reverse.append(leg)
+                            here = leg['from']
+                        path_legs = reverse[::-1]
+                        quotes[key] = self._quote([source] + [leg['to'] for leg in path_legs], path_legs)
+                    row = quotes[key]
+                    selected[city] = dict(row, path=row['path'].copy(), routes=row['routes'].copy(), modes=row['modes'].copy())
+        return answers
+
     def _supply_tree_quotes(self, trees, graph, access, source, targets, mode):
         key = source, mode
         if key not in trees:
-            trees[key] = {}, self._walk_paths(graph, source, mode, access.__contains__)
+            edges = trees.setdefault(('edges', mode), {})
+            trees[key] = {}, self._walk_paths(graph, source, mode, access.__contains__, edges=edges)
         reached, walk = trees[key]
         missing = targets.difference(reached)
         if missing:
             for ident, path, legs in walk:
-                reached[ident] = path, legs
+                reached[ident] = path, legs, None
                 missing.discard(ident)
                 if not missing:
                     break
         answers = {}
         for ident in targets:
             if ident in reached:
-                path, legs = reached[ident]
-                answers[ident] = self._quote(path.copy(), legs.copy())
+                path, legs, quote = reached[ident]
+                if quote is None:
+                    quote = self._quote(path, legs)
+                    reached[ident] = path, legs, quote
+                answers[ident] = dict(quote, path=path.copy(), routes=legs.copy(), modes=quote['modes'].copy())
         return answers
 
     def _python_path_search(self, state, graph, source, targets, owner, mode, allowed):
@@ -278,7 +364,7 @@ class TravelCampaign:
                     break
         return answers
 
-    def _walk_paths(self, graph, source, mode, accessible, *, adjacent=False):
+    def _walk_paths(self, graph, source, mode, accessible, *, adjacent=False, edges=None):
         """Yield settled shortest paths in the historical heap tie order."""
         routes, adjoining, prepared = graph
         if mode not in adjoining:
@@ -290,6 +376,15 @@ class TravelCampaign:
                     neighbors.setdefault(endpoint,[]).append(route)
             adjoining[mode]=neighbors
         neighbors=adjoining[mode]
+
+        def outgoing(here):
+            for raw in neighbors.get(here, ()):
+                nxt = raw['to'] if here == raw['from'] else raw['from']
+                if accessible(nxt):
+                    leg, duration = prepared(raw, here, nxt)
+                    if leg is not None:
+                        yield nxt, leg, duration
+
         serial = count()
         queue = [(0,0,source,next(serial),[source],[])]
         seen = set()
@@ -303,12 +398,14 @@ class TravelCampaign:
                 yield here, path, legs
                 if adjacent:
                     continue
-            for raw in neighbors.get(here, ()):
-                nxt = raw['to'] if here==raw['from'] else raw['from']
-                if nxt in seen or not accessible(nxt):
-                    continue
-                leg,duration=prepared(raw,here,nxt)
-                if leg is None:
+            if edges is not None:
+                if here not in edges:
+                    edges[here] = tuple(outgoing(here))
+                outgoing_edges = edges[here]
+            else:
+                outgoing_edges = outgoing(here)
+            for nxt, leg, duration in outgoing_edges:
+                if nxt in seen:
                     continue
                 score = days+duration, distance+leg['distance_km']
                 previous = best.get(nxt)
@@ -870,8 +967,8 @@ class TravelCampaign:
         travel = state.extension['travel']
         self._prune_marches(state)
         for row in sorted(list(travel['marches']), key=lambda r: (r['arrival_turn'], r['id'])):
-            if row not in travel['marches']: continue  # Earlier conquest may cancel a later column.
             if row['supply']['route_days'] < row['quote']['days'] or row['checked_turn'] == state.turn: continue
+            if row not in travel['marches']: continue  # Check due columns against earlier conquests.
             row['checked_turn'] = state.turn
             source, target = (state.cities[row[k]] for k in ('source', 'target'))
             ids = row['officers']

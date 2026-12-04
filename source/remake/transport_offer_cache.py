@@ -7,6 +7,7 @@ class CityOfferCache:
     def __init__(self):
         self.lanes = {}
         self.budgets = {}
+        self.roster_totals = {}
         self.plan = None
         self.dirty = set()
         self.blocked_pairs = set()
@@ -18,12 +19,15 @@ class CityOfferCache:
         # stock. Military, relay and personnel orders have wider effects.
         if success and row.channel in ('ordinary', 'local', 'granary', 'regional'):
             self.dirty.update((row.source, row.target))
+            self.roster_totals.pop(row.source, None)
+            self.roster_totals.pop(row.target, None)
             self.budgets.pop(row.source, None)
             self.budgets.pop(row.target, None)
         else:
             self.clear()
 
     def clear(self):
+        self.roster_totals.clear()
         self.budgets.clear()
         self.lanes.clear()
 

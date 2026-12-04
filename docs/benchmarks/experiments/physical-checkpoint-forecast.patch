@@ -1,0 +1,66 @@
+--- a/source/remake/winter_forecast.py
++++ b/source/remake/winter_forecast.py
+@@ -149,7 +149,7 @@
+     return days,weight
+ 
+ 
+-def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None):
++def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None, unrounded=False):
+     elapsed = rations = loss = waiting = waiting_food = visible_delay = visible_food = freeze = 0
+     exposed = set()
+     for parts, rest in legs:
+@@ -207,9 +207,24 @@
+             elapsed += night
+             if meals is not None:
+                 meals.append(rations//DAY)
++    if unrounded:
++        return Projection(elapsed//DAY,rations,loss,waiting,waiting_food,visible_delay,
++                          visible_food,freeze,tuple(sorted(exposed)),False)
+     return Projection(elapsed//DAY,rations//DAY,loss//DAY,waiting//(DAY*SHARES),
+                       waiting_food//DAY,visible_delay//DAY,visible_food//DAY,
+                       freeze,tuple(sorted(exposed)),False)
++
++
++@lru_cache(maxsize=4096)
++def _leg_regions(parts):
++    return (tuple(sorted({p.region for p, _ in parts})),
++            tuple(sorted({p.reach for p, _ in parts if p.reach is not None})))
++
++
++@lru_cache(maxsize=8192)
++def _checkpoint(parts, rest, ordinal, start, options, visible, ice, conservative):
++    return _project(((parts, rest),), ordinal, start, options, dict(visible),
++                    dict(ice), conservative, unrounded=True)
+ 
+ 
+ @lru_cache(maxsize=4_096)
+@@ -218,7 +233,28 @@
+             for region,depth,snow,cold in marks}
+     ice = {reach:_ice_profile(options,region,ordinal,index,status,sensitivity,cold)
+            for reach,region,index,status,sensitivity,cold in ice_marks}
+-    return _project(legs,ordinal,start,options,seen,ice,conservative)
++    days = food = loss = waiting = wait_food = delay = additional = freeze = 0
++    exposed = set()
++    for parts, rest in legs:
++        marks = reaches = ()
++        if start + days < VISIBLE_DAYS:
++            regions, water = _leg_regions(parts)
++            marks = tuple((r, seen[r]) for r in regions)
++            reaches = tuple((r, ice[r]) for r in water if r in ice)
++        step = _checkpoint(parts, rest, ordinal, start+days, options, marks, reaches, conservative)
++        days += step.days
++        if step.bounded or days >= MAX_DAYS:
++            return _project(legs,ordinal,start,options,seen,ice,conservative)
++        food += step.food
++        loss += step.cargo
++        waiting += step.waiting
++        wait_food += step.waiting_food
++        delay += step.visible_delay
++        additional += step.visible_food
++        freeze = max(freeze, step.freeze)
++        exposed.update(step.reaches)
++    return Projection(days, food//DAY, loss//DAY, waiting//(DAY*SHARES), wait_food//DAY,
++                      delay//DAY, additional//DAY, freeze, tuple(sorted(exposed)), False)
+ 
+ 
+ def _legs(game,quote,position,stop):
