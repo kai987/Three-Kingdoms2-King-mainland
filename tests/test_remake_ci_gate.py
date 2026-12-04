@@ -98,6 +98,7 @@ class ScopeGateTests(unittest.TestCase):
         build = workflow.split('  web-build:\n', 1)[1].split('  wasm-parity:\n', 1)[0]
         replay = workflow.split('  wasm-parity:\n', 1)[1].split('  browser-ui:\n', 1)[0]
         browser = workflow.split('  browser-ui:\n', 1)[1].split('  resupply-ui:\n', 1)[0]
+        self.assertIn('            /tools/ci/\n', replay)  # gate.py and its local imports
         smoke = 'node tests/browser_engine_smoke.mjs build/web'
         self.assertIn("if: needs.scope.outputs.reuse == 'true'\n        run: " + smoke, build)
         for job in (replay, browser):
