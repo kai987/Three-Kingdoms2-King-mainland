@@ -27,3 +27,11 @@ The prototype batches each eligible target's granary lanes. Python checks curren
 Across 12 uninstrumented replays per build the prototype took **2,001.65 ms** versus **1,862.50 ms** for the control. Both produced the expected July save. Native five-turn replays on all four checkpoints matched every recorded supply decision, fresh/reused count, order trace, save, view and RNG. A differential run passed 1,200 deterministic lanes and rejected three invalid requests. Moving this work to WASM failed the full-turn performance gate. Production retains Python shipment pricing.
 
 The isolated [source patch](benchmarks/experiments/granary-pages.patch) applies to the baseline. Build the core using the repository's pinned compiler, then run the [differential check](benchmarks/experiments/check-granary-pages.py) with PYTHONPATH=source and MARCH_CORE_BACKEND=rust. Raw timings include all slow replays.
+
+## Planning and repeated offers
+
+A decision-only granary network now computes source profiles when eligibility reaches the reserve check. Reserve management and relay planning still build all profiles. During one recovery scheduler, staff totals belong to each city. A purchase or ordinary, granary or regional dispatch invalidates both endpoint totals. Compound or unsuccessful orders clear all totals. Stocks, commitments, capacity and candidate selection are rechecked after payment. Six initial July calibration replays had a median of 1,800.4 ms. The four-checkpoint native trace matched and 50 targeted tests passed.
+
+All 118 repeated fresh prices crossed from the urgent scheduler to the follow-up scheduler: 66 granary, 25 ordinary and 27 regional. None repeated in the same scheduler. Diplomacy, army deployment, appointments and city wallets can change in between. This finding supports sharing the physical inputs while continuing to establish current eligibility.
+
+A second attribution run identified 150.4 ms in Pyodide's conversion of a 6,013,847-character JSON response into JavaScript, before main-thread decoding. Main-thread response parsing took 18.2 ms and catalog hydration 63 ms. These are samples from a separately instrumented run.

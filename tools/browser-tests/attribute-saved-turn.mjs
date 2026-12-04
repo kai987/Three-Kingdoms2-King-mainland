@@ -10,7 +10,10 @@ try {
     const response=await route.fetch(), text=await response.text();
     const marker="booting=false;self.postMessage({type:'ready'";
     if(!text.includes(marker)) throw Error('Worker startup boundary changed');
-    await route.fulfill({response,body:text.replace(marker,'self.workerReadyMs=performance.now();self.memory=()=>py._module.HEAPU8.buffer.byteLength;self.startProfile=()=>py.runPython('+JSON.stringify(hooks)+');self.profile=()=>py.runPython("json.dumps(_read())");'+marker)});
+    const edges=text.replace("const result=typeof message.view_cache", "self.dispatchStart=performance.now();const result=typeof message.view_cache")
+      .replace("try{const value=result.toJs", "self.dispatchEnd=performance.now();try{const value=result.toJs")
+      .replace("self.postMessage({type:'response',id:message.id,status:value.status", "self.convertEnd=performance.now();self.replySize=value.body.length;self.postMessage({type:'response',id:message.id,status:value.status");
+    await route.fulfill({response,body:edges.replace(marker,'self.workerReadyMs=performance.now();self.memory=()=>py._module.HEAPU8.buffer.byteLength;self.startProfile=()=>py.runPython('+JSON.stringify(hooks)+');self.profile=()=>py.runPython("json.dumps(_read())");'+marker)});
   });
   await page.goto(url);
   await page.locator('#game-loading-start').click({timeout:180000});
@@ -32,17 +35,21 @@ try {
         record();return v;
       };
     }
+    Response.prototype.json=wrap(Response.prototype.json,'response_json');
+    if(viewCache) viewCache.hydrate=wrap(viewCache.hydrate,'hydrate');
     window.fetch=wrap(window.fetch,'fetch');
     request=wrap(request,'request');render=wrap(render,'render');renderMap=wrap(renderMap,'map');
     const turn=view.game.turn,start=performance.now(),ok=await command('observe_turn');
     if(!ok||view.game.turn!==turn+1)throw Error('Turn failed');
     return {turn,total_ms:performance.now()-start,...times};
   });
+  const bridge=await worker.evaluate(()=>({dispatch:self.dispatchEnd-self.dispatchStart,
+    conversion:self.convertEnd-self.dispatchEnd,body_length:self.replySize}));
   const python=JSON.parse(await worker.evaluate(()=>self.profile()));
   const py=Object.values(python.functions).reduce((t,r)=>t+r[2],0);
   const buckets={...python.owners_ms,worker_message_and_other:measured.fetch-py,
     response_decode_and_request:measured.request-measured.fetch,
     map:measured.map,other_render:measured.render-measured.map,
     other_main_thread:measured.total_ms-measured.request-measured.render};
-  console.log(JSON.stringify({measured,python,buckets,worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
+  console.log(JSON.stringify({measured,python,buckets,bridge,worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
 } finally {await browser.close();}

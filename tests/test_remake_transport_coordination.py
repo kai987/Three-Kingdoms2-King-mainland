@@ -605,6 +605,30 @@ class CoordinationTests(TestCase):
             self.assertEqual(bills.call_count, counted+2)
             self.assertEqual(revised, military_budget.budgets(game, state, owner))
 
+    def test_recovery_roster_snapshot_expires_after_a_compound_order(self):
+        from remake import military_budget
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        cache = CityOfferCache()
+        def read():
+            return military_budget.budgets(game, state, 'wei', memo=cache.budgets,
+                                           roster_memo=cache.roster_totals)
+        with patch.object(military_budget, '_staffed_budget', wraps=military_budget._staffed_budget) as total:
+            initial = read()
+            n = len(initial)
+            self.assertGreater(n, 2)
+            self.assertEqual(read(), initial)
+            self.assertEqual(total.call_count, n)
+            a, b = list(initial)[:2]
+            cache.after_order(SimpleNamespace(channel='ordinary', source=a, target=b), True)
+            self.assertEqual(read(), initial)
+            self.assertEqual(total.call_count, n+2)
+            cache.after_order(SimpleNamespace(channel='relief'), False)
+            self.assertEqual(read(), initial)
+            self.assertEqual(total.call_count, 2*n+2)
+
     def test_recovery_refreshes_changed_supply_lanes_and_keeps_clean_rejections(self):
         from remake.transport_offer_cache import CityOfferCache
 

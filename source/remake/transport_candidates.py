@@ -282,7 +282,7 @@ class Pass:
             donors=donors, reserve=reserve, route_query=self.route_query, lane_reasons=self.lane_reasons)
         granular = [d.target for d in active if 'granary' in d.channels]
         if granular and strategic_granary.enabled(state, 'proactive'):
-            network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True)
+            network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True, quote_only=True)
             network.route_cache = self.routes
             if self.route_query:
                 network.route_query = self.route_query

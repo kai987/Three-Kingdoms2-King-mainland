@@ -91,7 +91,7 @@ def _staffed_budget(state, city, absent, ruler, staff):
     return active, buyer, gold, grain
 
 
-def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None):
+def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None,roster_memo=None):
     """Only one absent-person, front and shipment scan for this faction quote."""
     from . import domestic, facilities, grain_market, logistics
 
@@ -135,7 +135,15 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
                    if phase is not None and phase[0] is game.catalog.data else None)
     result={}
     for key,city in cities.items():
-        active, has_buyer, wage_gold, wage_grain = _staffed_budget(state, city, absent, ruler, staff)
+        if roster_memo is None:
+            staffed = _staffed_budget(state, city, absent, ruler, staff)
+        else:
+            # Only the synchronous transport scheduler supplies this cache.
+            # Its known city orders invalidate both endpoints; compound orders clear it.
+            if key not in roster_memo:
+                roster_memo[key] = _staffed_budget(state, city, absent, ruler, staff)
+            staffed = roster_memo[key]
+        active, has_buyer, wage_gold, wage_grain = staffed
         if stationed is not None:
             active = stationed.get(key, 0)
         if memo is not None:

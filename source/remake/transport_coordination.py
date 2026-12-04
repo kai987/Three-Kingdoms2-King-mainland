@@ -409,7 +409,8 @@ def _run_recovery(game, state, owner, phase):
         with winter_travel.candidate_quotes(game, state):
             plan = faction_economy.plan(game, state, owner, granary=strategic_granary.enabled(state),
                                        coordinated=True, forecast_memo=memo,
-                                       budget_memo=operation.city_offers.budgets if operation.city_offers else None)
+                                       budget_memo=operation.city_offers.budgets if operation.city_offers else None,
+                                       roster_memo=operation.city_offers.roster_totals if operation.city_offers else None)
             work['economic_plans'] += 1
             found, army, convoys = _discover(game, state, owner, plan, PHASES[phase], goals)
         demands = sorted(_timers(state, owner, found, phase=phase, shadow=False),

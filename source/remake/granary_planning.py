@@ -83,11 +83,12 @@ def _risk(game, state, quote, *, offset=0, seasonal=False):
 
 class Network:
     """One batch per policy. Quotes live for one read or a single AI demand pass."""
-    def __init__(self, game, state, owner, plan, *, automatic=False, except_id=None):
+    def __init__(self, game, state, owner, plan, *, automatic=False, except_id=None, quote_only=False):
         self.game, self.state, self.owner, self.plan = game,state,owner,plan
         self.automatic = automatic
-        self.profiles = {key:profile(game,state,state.cities[key],plan.budgets[key],ahead)
-                         for key,ahead in plan.cities.items()}
+        self.profiles = ({} if quote_only else
+                         {key: profile(game, state, state.cities[key], plan.budgets[key], ahead)
+                          for key, ahead in plan.cities.items()})
         self.active = transport_capacity.activity(state)
         self.held_sources = {row['source'] for row in reserve.commitments(state,except_id=except_id)}
         self.absent = city_economy.absent_troops(game,state)
@@ -109,6 +110,14 @@ class Network:
         self.target_pending = Counter()
         for row in reserve.commitments(state,except_id=except_id):
             self.target_pending[row['target']] += row['load']
+
+    def city_profile(self, key):
+        # One Network belongs to a single unchanged economic plan. Most rejected
+        # sources never need a storage target or three-month climate forecast.
+        if key not in self.profiles:
+            self.profiles[key] = profile(self.game, self.state, self.state.cities[key],
+                                          self.plan.budgets[key], self.plan.cities[key])
+        return self.profiles[key]
 
     def _donor(self, key, stock_credit, *, may_release=False):
         state, city = self.state, self.state.cities[key]
@@ -135,7 +144,7 @@ class Network:
                                 get_settings(state)['min_guard_troops']):
                 return None, 'source_defence'
         forecast = self.plan.cities[key]
-        spec = self.profiles[key]
+        spec = self.city_profile(key)
         required = max(policy['reserve_grain'], budget['next_installment'], forecast.reserve)
         if budget['threatened']:
             required = max(required, budget['safety_reserve'])
@@ -478,7 +487,7 @@ def dispatch(game,state,owner,plan):
             forecast.gaps if demand is None else demand.remaining))
         if candidate and preparing:
             due = readiness[key][0]
-            requested = min(requested, max(0, network.profiles[key]['target']-demand.balance_at_end[due-1]))
+            requested = min(requested, max(0, network.city_profile(key)['target']-demand.balance_at_end[due-1]))
         options = []
         rejections = network.rejected[key]
         for route in choices.get(key,()):
