@@ -58,7 +58,9 @@ PROBES = [
     ('cargo_forecast', winter_travel.estimate_cargo, ('quote', 'grain', 'position', 'remainder'), {}),
     ('cargo_rates', winter_travel._apply_cargo, ('grain', 'remainder', 'rates'), {}),
     ('escort', logistics.escort_rations, ('ids', 'outward', 'backward', 'reserves'), {}),
-    ('season', winter_forecast.estimate, ('quote', 'position', 'stop', 'start_in', 'conservative'), {
+    # The historical probe records actual _route inputs and cache outcomes.
+    # Older engines calculate these directly inside estimate.
+    ('season', getattr(winter_forecast, '_estimate_uncached', winter_forecast.estimate), ('quote', 'position', 'stop', 'start_in', 'conservative'), {
         'cache_inputs': "result=_route(legs,ordinal,start_in,tuple(sorted(pool['options'].items())),marks,tuple(ice_marks),conservative)",
         'cache_result': 'base, base_food=_base(legs)'}),
     ('seasonal_meals', winter_transport.seasonal_meals, ('ids', 'outward', 'returning', 'reserves'), {}),

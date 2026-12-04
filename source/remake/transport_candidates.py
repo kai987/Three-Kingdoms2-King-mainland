@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 
 from . import army_relief, command_books, facilities, grain_dispatch, granary_planning, logistics
 from . import logistics_rules, logistics_strategy, regional_market, strategic_granary, transport_capacity, transshipment
-from . import monsoon_followup
+from . import march_supply, monsoon_followup
 from . import winter_climate, winter_forecast, winter_transport, winter_travel
 from .errors import GameError
 from .officers import ref_sort_key
@@ -24,6 +24,7 @@ class Pass:
         self.efficient = efficient
         self.routes = {}
         self.trips = {}
+        self.trip_weather = None
         self.failures = defaultdict(Counter)
         self.work = Counter()
         self.features = features or {}
@@ -56,17 +57,20 @@ class Pass:
 
     def trip(self, quote, back, ids, *, strict):
         game, state = self.game, self.state
-        key = (tuple((leg['id'], leg['from']) for leg in quote['routes']),
-               tuple((leg['id'], leg['from']) for leg in back['routes']), tuple(ids), strict)
+        # The pass owns one dated road/weather snapshot. Re-read carried
+        # strength before using any total. Wallets, personnel availability,
+        # demand and free transport slots are checked by the current offer.
+        def directed(route):
+            return tuple((leg['id'], leg['from'], leg['to'], leg['days'],
+                          leg.get('water_days'), leg.get('embark_days')) for leg in route['routes'])
+        key = directed(quote), directed(back), march_supply.ration_units(state, ids), march_supply.denominator(), strict
         if key in self.trips:
             self.work['trip_cache_hits'] += 1
             return self.trips[key]
-        actual = logistics.escort_rations(game, state, ids, quote, back)
         seasonal = winter_climate.forecast_enabled(state)
         if not seasonal or not self.route_query:
             days, return_days = (winter_travel.quote_days(game, state, leg) for leg in (quote, back))
         facts, conservative = None, None
-        protected = actual
         if seasonal:
             facts = winter_forecast.estimate(game, state, quote)
             returning = winter_forecast.estimate(game, state, back, start_in=facts['expected_arrival_days'])
@@ -89,10 +93,10 @@ class Pass:
                 conservative_days = days
             outbound = facts if conservative is None else dict(facts, total_ration_weight=max(
                 facts['total_ration_weight'], conservative['total_ration_weight']))
-            _, _, required = winter_transport.seasonal_meals(state, ids, outbound, returning)
-            protected = max(actual, required)
+            _, _, protected = winter_transport.seasonal_meals(state, ids, outbound, returning)
         else:
             conservative_days = days
+            protected = logistics.escort_rations(game, state, ids, quote, back)
         result = days, return_days, conservative_days, protected, facts, conservative
         self.trips[key] = result
         self.work['measured_trips'] += 1
@@ -428,7 +432,11 @@ class Pass:
         from itertools import chain
         possible = chain(self._city_routes(demands, plan), self._relief(demands, plan, army, convoys),
                          self._transshipment(demands, plan))
-        with logistics_rules.reuse_cargo_profiles(self.cargo_profiles):
+        with (logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
+              winter_travel.candidate_quotes(self.game, self.state) as weather_snapshot):
+            if self.trip_weather is not weather_snapshot:
+                self.trips.clear()
+                self.trip_weather = weather_snapshot
             for row in possible:
                 self.work['candidate_count'] += 1
                 if row.key not in rejected:

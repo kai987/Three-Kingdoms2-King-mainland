@@ -135,6 +135,75 @@ class WinterForecastTests(TestCase):
         self.assertIsNotNone(granary_planning._risk(game,state,route,offset=25,seasonal=True))
         self.assertEqual(travel.closed_at_node(state,route,0),reach)
 
+    def test_planning_duplicates_and_live_weather_on_equal_tick(self):
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        route, back = self.route(game, river=True)
+        reach = next(part.reach for part in travel.plan(game, route)
+                     if part.reach in self.catalog.climate.frozen_reaches)
+        pool = state.extension[weather.POOL]
+        state.month, state.day = 3, 21
+        seasonal_reference = forecast._estimate_uncached
+        today_reference = travel._forecast_uncached
+        with game._strategy_routes(), patch.object(forecast, '_estimate_uncached',
+                wraps=seasonal_reference) as calls, patch.object(travel, '_forecast_uncached',
+                wraps=today_reference) as today:
+            def seasonal(route, **args):
+                with travel.candidate_quotes(game, state):
+                    return forecast.estimate(game, state, route, **args)
+
+            def current(route):
+                with travel.candidate_quotes(game, state):
+                    return travel.forecast(game, state, route)
+
+            first = seasonal(route)
+            first['bounded'] = 'changed by caller'
+            self.assertIs(seasonal(deepcopy(route))['bounded'], False)
+            self.assertEqual(calls.call_count, 1)
+            for other, args in ((back, {}), (back, {'start_in': 1}), (back, {'conservative': True}),
+                                (back, {'position': 1}), (back, {'stop': travel.QUANTA})):
+                self.assertEqual(seasonal(other, **args), seasonal_reference(game, state, other, **args))
+            self.assertEqual(calls.call_count, 6)
+            self.assertEqual(current(route), current(deepcopy(route)))
+            self.assertEqual(today.call_count, 1)
+            pool['ice'][reach].update(state=3, index=6000)
+            self.assertEqual(seasonal(route)['currently_blocked'], reach)
+            self.assertEqual(current(route), today_reference(game, state, route))
+            self.assertEqual((calls.call_count, today.call_count), (7, 2))
+            region = next(iter(travel.plan(game, route))).region
+            pool['regions'][region]['depth'] += 1
+            seasonal(route)
+            pool['options']['exceptional_cold_wave'] = not pool['options']['exceptional_cold_wave']
+            seasonal(route)
+            state.day += 1
+            seasonal(route)
+            self.assertEqual(calls.call_count, 10)
+
+    def test_new_order_reprices_escort_strength_while_reusing_physical_route(self):
+        from remake import transport_candidates
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        out, back = self.route(game)
+        ident = next(ident for ident, officer in state.officers.items() if officer.alive)
+        officer = state.officers[ident]
+        operation = transport_candidates.Pass(game, state, officer.faction_id, efficient=True)
+        with game._strategy_routes(), patch.object(forecast, '_estimate_uncached',
+                wraps=forecast._estimate_uncached) as kernel:
+            officer.troops = 100
+            with travel.candidate_quotes(game, state):
+                before = operation.trip(out, back, [ident], strict=True)
+            count = kernel.call_count
+            operation.next_plan()
+            officer.troops = 9500
+            with travel.candidate_quotes(game, state):
+                after = operation.trip(out, back, [ident], strict=True)
+            self.assertGreater(count, 0)
+            self.assertEqual(kernel.call_count, count)
+            self.assertEqual(before[:3], after[:3])
+            self.assertGreater(after[3], before[3])
+
     def test_public_probabilities_are_normalized(self):
         for table in (forecast.ROAD_NORMALS,forecast.RIVER_NORMALS):
             for profile in table.values():
