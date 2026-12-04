@@ -56,4 +56,4 @@ def routes(game, state, owner, pairs, *, excluded=(), prepared_directions=None):
             return engine._python_supply_paths(state, owner, pairs, prepared_directions=prepared_directions)
         return engine._python_supply_paths(state, owner, pairs)
     return invoke('strategic_routes', data=game.catalog.data, **march_core.state_input(state, owner),
-                  owner=owner, pairs=pairs, excluded=excluded)
+                  owner=owner, pairs=tuple(pairs), excluded=excluded)

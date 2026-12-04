@@ -79,6 +79,52 @@ class ViewTransportTests(unittest.TestCase):
         self.assertEqual(hydrate(self.transport.pack(value, 'a')), value)
         self.assertEqual(self.transport.pack({'error': 'no'}, 'a'), {'error': 'no'})
 
+    def test_cached_packet_round_trips_optional_retirement_and_rule_changes(self):
+        value = self.session.view()
+        cached = self.transport.pack(value, self.sha)
+        for reason in ('whereabouts_unknown', None, 'whereabouts_unknown'):
+            row = value['catalog']['library'][0]
+            if reason is None:
+                row.pop('retirement_reason', None)
+            else:
+                row['retirement_reason'] = reason
+            wire = self.transport.pack(value, self.sha, cached['catalog_token'])
+            hydrated = hydrate(wire, cached['static_catalog'])
+            self.assertEqual(hydrated['catalog']['library'][0].get('retirement_reason'), reason)
+            self.assertEqual(hydrated, value)
+        for cost in (10, 1, 10):
+            value['catalog']['rules'] = dict(value['catalog']['rules'], recruit_grain_per_100=cost)
+            wire = self.transport.pack(value, self.sha, cached['catalog_token'])
+            self.assertEqual(hydrate(wire, cached['static_catalog'])['catalog']['rules'], value['catalog']['rules'])
+
+    def test_changed_ice_requotes_effective_routes_even_at_same_saved_tick(self):
+        from remake import winter_weather
+        from remake.campaign import Campaign, Catalog
+        game = Campaign(Catalog(ROOT / 'game/data/campaigns/200-01.json'))
+        with winter_weather.experiment(5):
+            game.state = game._new('wei', 2026)
+        state = game.state
+        pool = state.extension[winter_weather.POOL]
+        rivers = [r for r in game._known_routes(state) if r.get('river_segments')
+                  and r['river_segments'][0]['reach_id'] in pool['ice']]
+        # Pick a real river from the graph and place its origin under the player.
+        river = rivers[0]
+        state.cities[river['from']].owner = state.player
+        reach = river['river_segments'][0]['reach_id']
+        def packet_view():
+            return dict(revision=1, game=game.to_dict(),
+                        catalog=dict(library=[], **game._python_travel_view(state)))
+        pool['ice'][reach]['state'] = 0
+        before = packet_view()
+        cached = self.transport.pack(before, self.sha)
+        pool['ice'][reach]['state'] = 3
+        after = packet_view()
+        self.assertNotEqual(before['catalog']['travel_quotes'], after['catalog']['travel_quotes'])
+        token = cached['catalog_token'] + ':' + cached['quote_token']
+        wire = self.transport.pack(after, self.sha, token)
+        self.assertNotEqual(wire['quote_token'], cached['quote_token'])
+        self.assertEqual(hydrate(wire, cached['static_catalog'], before['catalog']['travel_quotes']), after)
+
     def test_newly_founded_factions_are_dynamic_even_with_the_same_catalog_token(self):
         before = self.session.view()
         packet = self.transport.pack(before, self.sha)

@@ -135,15 +135,12 @@ class TravelCampaign:
         from .route_hazards import evaluate_leg, route_allowed
         routes = self._known_routes(state)
         winter = winter_weather.movement(state)
-        if scoped is not None:
-            directions, adjoining = scoped
-        elif winter:
-            phase=getattr(self,'_ai_routes',None)
-            cache=phase[1] if phase is not None and phase[0] is self.catalog.data else {}
-            key=('winter_graph',id(routes),state.month,state.extension[winter_weather.POOL]['tick'])
-            directions, adjoining = cache.setdefault(key, ({}, {}))
+        phase = getattr(self, '_ai_routes', None)
+        if winter and phase is not None and phase[0] is self.catalog.data:
+            key = ('winter_graph', id(routes), state.month, state.extension[winter_weather.POOL]['tick'])
+            directions, adjoining = phase[1].setdefault(key, ({}, {}))
         else:
-            directions, adjoining = {}, {}
+            directions, adjoining = scoped if scoped is not None else ({}, {})
 
         def prepared(raw, origin, destination):
             edge = raw['id'], origin, destination
@@ -195,6 +192,7 @@ class TravelCampaign:
 
     def _python_supply_paths(self, state, owner, pairs, *, prepared_directions=None):
         """One search per origin and mode over a snapshot scoped to this read."""
+        pairs = tuple(pairs)
         targets = {}
         for source, target in pairs:
             if (source != target and source in state.cities and target in state.cities
@@ -943,7 +941,7 @@ class TravelCampaign:
 
     def _python_travel_view(self, state):
         """Quote each friendly route tree once, without advancing saved RNG."""
-        from .route_hazards import evaluate_leg, route_allowed
+        from .route_hazards import evaluate_leg
         quotes={}
         discovered=set(state.extension['travel']['discovered']) if state else set()
         result=dict(travel_rules=self.catalog.data['travel_rules'],travel_quotes=quotes,
@@ -952,19 +950,19 @@ class TravelCampaign:
                     coastal_city_ids=list(self.catalog.data['travel_hazards'].get('coastal_cities',[])))
         if state is None or state.player == observer.SEAT:
             return result
-        routes=self._known_routes(state)
-        adjacency={key:[] for key in state.cities}
-        weather=winter_weather.movement(state)
-        scores={}
+        graph = self._python_route_graph(state)
+        routes, _, prepared = graph
+        adjacency = {key: [] for key in state.cities}
+        duration = {}
         def score(leg):
-            return scores[(leg['id'],leg['from'])] if weather else leg['days']
+            return duration[leg['id'], leg['from']]
         for raw in routes:
-            for a,b in ((raw['from'],raw['to']),(raw['to'],raw['from'])):
-                if a in adjacency and b in adjacency and route_allowed(self.catalog.data,raw,a,b):
-                    leg=evaluate_leg(self.catalog.data,raw,a,b,state.month)
-                    adjacency[a].append(leg)
-                    if weather:
-                        scores[(leg['id'],a)]=winter_travel.time_rank(self,state,leg)
+            for a, b in ((raw['from'], raw['to']), (raw['to'], raw['from'])):
+                if a in adjacency and b in adjacency:
+                    leg, days = prepared(raw, a, b)
+                    if leg is not None:
+                        duration[leg['id'], a] = days
+                        adjacency[a].append(leg)
         known_sea={frozenset((r['from'],r['to'])) for r in routes if r['mode']=='sea'}
         explorations={key:[] for key in state.cities}
         for raw in self.catalog.data.get('exploration_routes',[]):
@@ -973,28 +971,15 @@ class TravelCampaign:
             for a,b in ((raw['from'],raw['to']),(raw['to'],raw['from'])):
                 if a in explorations and b in explorations and raw==self._exploration_route(a,b):
                     explorations[a].append(evaluate_leg(self.catalog.data,raw,a,b,state.month))
-        for source,city in state.cities.items():
-            if city.owner!=state.player:
+        owned = {key for key, city in state.cities.items() if city.owner == state.player}
+        access = {}
+        for source in state.cities:
+            if source not in owned:
                 continue
             for mode in ('fastest','land'):
-                serial=count();queue=[(0,0,source,next(serial),[source],[])];seen=set()
-                while queue:
-                    days,distance,here,_,path,legs=heappop(queue)
-                    if here in seen:
-                        continue
-                    seen.add(here)
-                    # Neutral and allied cities can connect the tree, but only our own
-                    # cities are transfer destinations. Direct attacks below
-                    # are quoted independently of this transit search.
-                    if legs and state.cities[here].owner==state.player:
-                        quotes[f'{source}:{here}:{mode}']=self._quote(path,legs)
-                    for leg in adjacency[here]:
-                        target=leg['to']
-                        if (target in seen
-                                or not historical_campaigns.transit_allowed(state, state.player, state.cities[target].owner)
-                                or mode=='land' and leg['mode']!='land'):
-                            continue
-                        heappush(queue,(days+score(leg),distance+leg['distance_km'],target,next(serial),path+[target],legs+[leg]))
+                if len(owned) > 1:
+                    paths = self._python_path_search(state, graph, source, owned - {source}, state.player, mode, access)
+                    quotes.update((f'{source}:{target}:{mode}', quote) for target, quote in paths.items())
                 # Attacks remain direct city-to-city legs; friendly paths above
                 # cannot tunnel through an enemy and emerge at another city.
                 targets={leg['to'] for leg in adjacency[source] if state.cities[leg['to']].owner!=state.player}
