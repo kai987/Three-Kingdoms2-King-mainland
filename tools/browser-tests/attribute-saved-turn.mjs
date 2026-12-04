@@ -17,6 +17,20 @@ const browser=await chromium.launch({channel:'chromium'});
 try {
   const page=await browser.newPage();
   const hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
+  await page.route('**/march-abi.js*',async route=>{
+    const response=await route.fetch();
+    let source=await response.text();
+    for(const [marker,replacement] of [
+      ['const bytes=encoder.encode(request)', 'const t0=performance.now();const bytes=encoder.encode(request)'],
+      ['output=api.march_call(input,bytes.length);','const t1=performance.now();output=api.march_call(input,bytes.length);const t2=performance.now();'],
+      ['return decoder.decode(new Uint8Array(api.memory.buffer,output,length));',
+       'const reply=decoder.decode(new Uint8Array(api.memory.buffer,output,length));const t3=performance.now();if(self.abiSamples) self.abiSamples.push([JSON.parse(request).op,bytes.length,length,t1-t0,t2-t1,t3-t2]);return reply;']
+    ]){
+      if(!source.includes(marker))throw Error('WASM profiling boundary changed');
+      source=source.replace(marker,replacement);
+    }
+    await route.fulfill({response,body:source});
+  });
   await page.route('**/browser-engine-worker.js*', async route=>{
     const response=await route.fetch(), text=await response.text();
     const marker="booting=false;self.postMessage({type:'ready'";
@@ -36,7 +50,7 @@ try {
   const rssBefore=await browserRss(browserSession);
   const workerReady=await worker.evaluate(()=>self.workerReadyMs);
   const memoryBefore=await worker.evaluate(()=>self.memory());
-  await worker.evaluate(()=>{ self.startProfile(); });
+  await worker.evaluate(()=>{ self.abiSamples=[]; self.startProfile(); });
   const measured=await page.evaluate(async()=>{
     const times={};
     function wrap(fn,name) {
@@ -56,7 +70,7 @@ try {
     if(!ok||view.game.turn!==turn+1)throw Error('Turn failed');
     return {turn,total_ms:performance.now()-start,...times};
   });
-  const bridge=await worker.evaluate(()=>({dispatch:self.dispatchEnd-self.dispatchStart,
+  const bridge=await worker.evaluate(()=>({wasm_calls:self.abiSamples,dispatch:self.dispatchEnd-self.dispatchStart,
     conversion:self.convertEnd-self.dispatchEnd,body_length:self.replySize,unit:self.payloadUnit}));
   const python=JSON.parse(await worker.evaluate(()=>self.profile()));
   const py=Object.values(python.functions).reduce((t,r)=>t+r[2],0);

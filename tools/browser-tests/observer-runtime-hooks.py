@@ -27,26 +27,63 @@ def _collection(phase, info):
 
 gc.callbacks.append(_collection)
 _totals_by_owner = defaultdict(float)
+_abi_json_seconds = defaultdict(float)
+
+
+_phase_ms = defaultdict(float)
+_phase_roots = {
+    'campaign.Campaign.view': 'view construction',
+    'session.CampaignSession._decorate_view': 'view construction',
+    'view_transport.ViewTransport.pack': 'view packing',
+    'browser_runtime._encode': 'response encoding',
+    'campaign.Campaign.validate': 'validation',
+    'restore_routes._prepare': 'validation',
+    'campaign.Campaign._complete_turn': 'calendar and settlement',
+    'travel.TravelCampaign._arrivals': 'arrivals',
+    'march_supply.advance_unit': 'army movement',
+    'logistics.process_arrivals': 'convoy movement',
+    'pickle.dumps': 'transaction snapshot',
+    'pickle.loads': 'transaction snapshot',
+}
+_ai_roots = {
+    'strategic_ai.run': 'other strategic AI',
+    'strategic_ai._open_ai_queue': 'AI queue',
+    'faction_economy.plan': 'economic planning',
+    'transport_coordination._run_recovery': 'transport scheduling',
+    'strategic_ai.StrategicAI.reinforce': 'reinforcement',
+    'strategic_ai.StrategicAI.leading_attack': 'offensive planning',
+    'strategic_ai.StrategicAI.provisioned': 'military provisioning',
+    'diplomacy.execute': 'diplomacy',
+    'diplomacy.request_available_grain': 'diplomacy',
+    'domestic.run_automatic': 'domestic orders',
+    'domestic.finish_faction_turn': 'faction settlement',
+    'strategic_ai.StrategicAI.personnel_or_recruit': 'personnel',
+}
 
 
 def _begin(code, _offset, *, resume=False):
     name = _codes[code]
     row = _rows[name]
     row[3 if resume else 0] += 1
-    _stack.append([name, perf_counter(), 0.0])
+    strategic = name == 'strategic_ai.run' or bool(_stack and _stack[-1][3])
+    inherited = _stack[-1][4] if _stack else 'other Python'
+    phase = (_ai_roots if strategic else _phase_roots).get(name, inherited)
+    _stack.append([name, perf_counter(), 0.0, strategic, phase])
 
 
 def _end(code, offset, value):
-    name, start, children = _stack.pop()
+    name, start, children, strategic, phase = _stack.pop()
     assert _codes[code] == name
     elapsed = perf_counter() - start
     _rows[name][1] += elapsed
     _rows[name][2] += elapsed - children
     if _stack:
         _stack[-1][2] += elapsed
-    owner = 'strategic' if name == 'strategic_ai.run' or any(
-        scope[0] == 'strategic_ai.run' for scope in _stack) else 'non_strategic'
+        if _stack[-1][0] == 'ai_core._web_request' and name in ('json.dumps', 'json.loads'):
+            _abi_json_seconds[name] += elapsed
+    owner = 'strategic' if strategic else 'non_strategic'
     _totals_by_owner[owner] += elapsed - children
+    _phase_ms[phase] += (elapsed - children)*1000
 
 
 def _watch(name, function):
@@ -150,7 +187,7 @@ _ai_core._web_call = _timed_call
 
 def _read():
     assert not _stack
-    result = {'gc_overlapping': list(_gc_runs), 'abi_request_response_characters': list(_abi_counts),
+    result = {'exclusive_phase_ms': dict(_phase_ms), 'abi_python_json_ms': {k: v*1000 for k,v in _abi_json_seconds.items()}, 'gc_overlapping': list(_gc_runs), 'abi_request_response_characters': list(_abi_counts),
               'allocated_blocks_at_read': sys.getallocatedblocks() if hasattr(sys, 'getallocatedblocks') else None,
               'functions': {k: [n, a*1000, b*1000, r] for k, (n,a,b,r) in _rows.items()},
               'owners_ms': {k: v*1000 for k,v in _totals_by_owner.items()}}

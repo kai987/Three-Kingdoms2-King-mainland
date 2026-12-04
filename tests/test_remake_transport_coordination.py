@@ -619,6 +619,37 @@ class CoordinationTests(TestCase):
         state.extension['travel']['marches'].append(dict(officers=[marshal]))
         with reading_marches(game, state):
             self.assertEqual(game._march_ids(state), before | {marshal})
+        # A relief convoy and an army may independently keep the same officer unavailable.
+        relief = dict(officers=[marshal], target_march=17)
+        state.extension['logistics']['convoys'].append(relief)
+        state.extension['travel']['marches'].pop()
+        with reading_marches(game, state):
+            self.assertEqual(game._march_ids(state), before | {marshal})
+        state.extension['logistics']['convoys'].remove(relief)
+        with reading_marches(game, state):
+            self.assertEqual(game._march_ids(state), before)
+
+    def test_pricing_network_rebuilds_granary_profile_after_season_and_reserve_change(self):
+        from remake import granary_planning
+        game = self.recovery(strategic_granary_rules_version=3021, weather_rules_version=23,
+                             weather_forecast_version=231)
+        state = game.state
+        state.phase = 'ai'
+        plan = faction_economy.plan(game, state, 'wei', granary=True, coordinated=True)
+        key = next(iter(plan.cities))
+        with patch.object(granary_planning, 'profile', wraps=granary_planning.profile) as price:
+            network = granary_planning.Network(game, state, 'wei', plan, quote_only=True)
+            self.assertEqual(price.call_count, 0)
+            first = network.city_profile(key)
+            self.assertIs(network.city_profile(key), first)
+            self.assertEqual(price.call_count, 1)
+        state.month = 1
+        new_plan = faction_economy.plan(game, state, 'wei', granary=True, coordinated=True)
+        new_plan.cities[key].reserve += first['target'] + 2000
+        expected = granary_planning.profile(game, state, state.cities[key], new_plan.budgets[key], new_plan.cities[key])
+        new_window = granary_planning.Network(game, state, 'wei', new_plan, quote_only=True)
+        self.assertEqual(new_window.city_profile(key), expected)
+        self.assertNotEqual(expected, first)
 
     def test_recovery_roster_snapshot_expires_after_a_compound_order(self):
         from remake import military_budget
