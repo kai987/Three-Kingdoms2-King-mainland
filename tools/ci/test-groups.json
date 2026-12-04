@@ -506,6 +506,13 @@
         "map"
       ]
     },
+    "tests/test_remake_field_ambush.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_fire_supply_ai.py": {
       "tier": "related",
       "groups": [
