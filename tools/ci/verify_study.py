@@ -17,7 +17,8 @@ def verify(study, archive, parent):
     env = dict(os.environ, PYTHONHASHSEED='0', PYTHONPATH='source:tools/economy-balance')
     python = [sys.executable, '-B']
     tools = Path('tools/economy-balance')
-    subprocess.run([*python, tools / 'run_v3055_evidence_tests.py'], env=env, check=True)
+    modules = [Path(name).stem for name in study.checked_tests]
+    subprocess.run([*python, tools / 'run_v3055_evidence_tests.py', *modules], env=env, check=True)
     with tempfile.TemporaryDirectory() as output:
         inputs = [archive / 'raw']
         if study.results_use_parent:
