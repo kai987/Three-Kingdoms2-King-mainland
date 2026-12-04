@@ -215,7 +215,8 @@ def candidate_quotes(game, state):
         record = phase[1]['physical_forecasts'] = snapshot, {}, {}
     token = _quote_window.set((game, state, {}, record[1], record[2]))
     try:
-        yield record[1]
+        with weather.quote_movement(state):
+            yield record[1]
     finally:
         _quote_window.reset(token)
 

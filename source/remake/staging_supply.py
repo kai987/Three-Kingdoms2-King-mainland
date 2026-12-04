@@ -24,7 +24,8 @@ def assess(game, state, city, ids, quote, budgets):
 
         units = march_supply.ration_units(state, ids)
         divisor = march_supply.denominator() * rules.RATION_SCALE
-        segments = army_ration_budget.plan(game, state, quote, city.owner, units, divisor, stock)
+        with winter_travel.candidate_quotes(game, state):
+            segments = army_ration_budget.plan(game, state, quote, city.owner, units, divisor, stock)
         if segments:
             started = (state.turn - 1) * 10
             rows = []

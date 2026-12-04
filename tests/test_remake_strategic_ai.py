@@ -1135,6 +1135,24 @@ class ObserverCampaignTests(unittest.TestCase):
         self.assertIsNone(game.state.battle)
         return view
 
+    def test_failed_observer_transaction_isolates_nested_state_and_rng(self):
+        game = self.start()
+        initial = game.export_save()
+        revision = game.revision
+        original = game.state
+
+        def fail(candidate, _payload):
+            candidate.rng.next()
+            next(iter(candidate.cities.values())).roster.officer_ids.clear()
+            candidate.extension['events']['items'].clear()
+            raise GameError('test rollback')
+
+        with patch.object(game, '_ai', side_effect=fail), self.assertRaises(GameError):
+            game.command('observe_turn', {}, revision)
+        self.assertIs(game.state, original)
+        self.assertEqual(game.revision, revision)
+        self.assertEqual(game.export_save(), initial)
+
     def test_all_factions_plan_and_real_battles_resolve_without_player_input(self):
         game = self.start(catalog=strategic_catalog(troops=875, second=100))
         opening = game.view()

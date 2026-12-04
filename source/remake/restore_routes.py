@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 
-from . import march_core, route_hazards
+from . import ai_core, march_core, route_hazards
 from .route_network import variants
 
 
@@ -83,7 +83,7 @@ class _RouteChecks:
 
 
 def _prepare(data, state):
-    if not march_core.enabled():
+    if not ai_core.enabled():
         return None
     checks = _collect(data, state)
     if not checks:
@@ -95,7 +95,7 @@ def _prepare(data, state):
             indices[identity] = len(routes)
             routes.append(route)
         requests.append((indices[identity], source, target, month))
-    legs = march_core.invoke('restore_route_legs', data=data, routes=routes, checks=requests)
+    legs = ai_core.invoke('restore_route_legs', data=data, routes=routes, checks=requests)
     if (not isinstance(legs, list) or len(legs) != len(checks)
             or any(leg is not None and not isinstance(leg, dict) for leg in legs)):
         raise ValueError('Invalid native route batch reply')

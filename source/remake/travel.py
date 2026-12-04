@@ -244,20 +244,24 @@ class TravelCampaign:
     def _supply_tree_quotes(self, trees, graph, access, source, targets, mode):
         key = source, mode
         if key not in trees:
-            trees[key] = {}, self._walk_paths(graph, source, mode, access.__contains__)
+            edges = trees.setdefault(('edges', mode), {})
+            trees[key] = {}, self._walk_paths(graph, source, mode, access.__contains__, edges=edges)
         reached, walk = trees[key]
         missing = targets.difference(reached)
         if missing:
             for ident, path, legs in walk:
-                reached[ident] = path, legs
+                reached[ident] = path, legs, None
                 missing.discard(ident)
                 if not missing:
                     break
         answers = {}
         for ident in targets:
             if ident in reached:
-                path, legs = reached[ident]
-                answers[ident] = self._quote(path.copy(), legs.copy())
+                path, legs, quote = reached[ident]
+                if quote is None:
+                    quote = self._quote(path, legs)
+                    reached[ident] = path, legs, quote
+                answers[ident] = dict(quote, path=path.copy(), routes=legs.copy(), modes=quote['modes'].copy())
         return answers
 
     def _python_path_search(self, state, graph, source, targets, owner, mode, allowed):
@@ -278,7 +282,7 @@ class TravelCampaign:
                     break
         return answers
 
-    def _walk_paths(self, graph, source, mode, accessible, *, adjacent=False):
+    def _walk_paths(self, graph, source, mode, accessible, *, adjacent=False, edges=None):
         """Yield settled shortest paths in the historical heap tie order."""
         routes, adjoining, prepared = graph
         if mode not in adjoining:
@@ -290,6 +294,15 @@ class TravelCampaign:
                     neighbors.setdefault(endpoint,[]).append(route)
             adjoining[mode]=neighbors
         neighbors=adjoining[mode]
+
+        def outgoing(here):
+            for raw in neighbors.get(here, ()):
+                nxt = raw['to'] if here == raw['from'] else raw['from']
+                if accessible(nxt):
+                    leg, duration = prepared(raw, here, nxt)
+                    if leg is not None:
+                        yield nxt, leg, duration
+
         serial = count()
         queue = [(0,0,source,next(serial),[source],[])]
         seen = set()
@@ -303,12 +316,14 @@ class TravelCampaign:
                 yield here, path, legs
                 if adjacent:
                     continue
-            for raw in neighbors.get(here, ()):
-                nxt = raw['to'] if here==raw['from'] else raw['from']
-                if nxt in seen or not accessible(nxt):
-                    continue
-                leg,duration=prepared(raw,here,nxt)
-                if leg is None:
+            if edges is not None:
+                if here not in edges:
+                    edges[here] = tuple(outgoing(here))
+                outgoing_edges = edges[here]
+            else:
+                outgoing_edges = outgoing(here)
+            for nxt, leg, duration in outgoing_edges:
+                if nxt in seen:
                     continue
                 score = days+duration, distance+leg['distance_km']
                 previous = best.get(nxt)

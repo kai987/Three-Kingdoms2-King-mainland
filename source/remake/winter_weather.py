@@ -317,7 +317,26 @@ def blocked(state, raw):
     return any(ice.get(reach['reach_id'], {}).get('state') == 3 for reach in raw.get('river_segments', ()))
 
 
+_quoted_movement = ContextVar('quoted_weather_movement', default=None)
+
+
+@contextmanager
+def quote_movement(state):
+    token = _quoted_movement.set((state, _movement(state)))
+    try:
+        yield
+    finally:
+        _quoted_movement.reset(token)
+
+
 def movement(state):
+    quoted = _quoted_movement.get()
+    if quoted is not None and quoted[0] is state:
+        return quoted[1]
+    return _movement(state)
+
+
+def _movement(state):
     if stage(state)<2:
         return False
     pool=state.extension[POOL]

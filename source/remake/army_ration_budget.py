@@ -99,8 +99,20 @@ def segment(game, state, quote, owner, *, position=0, first_meal=None):
     stop, city = endpoint(state, quote, owner, position)
     if stop <= position:
         return None
-    pool = state.extension[winter_weather.POOL]
-    public = pool['tick']
+    forecasts = winter_travel._planning_forecasts(game, state, quote)
+    public = state.extension[winter_weather.POOL]['tick']
+    forecast_enabled = winter_climate.forecast_enabled(state)
+    if forecasts is None:
+        return _quote_segment(game, state, quote, position, first_meal, stop, city, public, forecast_enabled)
+    # The planning window keys the physical route and weather. Resolve access
+    # and the stop afresh before sharing its price across different armies.
+    key = 'army_segment', position, first_meal, stop, city, public, forecast_enabled
+    if key not in forecasts:
+        forecasts[key] = _quote_segment(game, state, quote, position, first_meal, stop, city, public, forecast_enabled)
+    return forecasts[key]
+
+
+def _quote_segment(game, state, quote, position, first_meal, stop, city, public, forecast_enabled):
     weather_tick = max(1, public)
     if weather_tick > first_meal:
         # The state has already advanced beyond this duty. Never read its later conditions.
@@ -115,7 +127,7 @@ def segment(game, state, quote, owner, *, position=0, first_meal=None):
         return None  # Keep the existing ice wait/abort rules and their finite supply quote.
     # The original departure sufficiency condition still applies. Terminal rest is already priced.
     basic = max(basic, winter_travel.ration_weight(game, state, quote, position=position, stop=stop))
-    if not winter_climate.forecast_enabled(state):
+    if not forecast_enabled:
         return Segment(position, stop, city, first_meal, public, days, basic, basic, 'no_seasonal_forecast')
     offset = first_meal - weather_tick
     ordinal = winter_weather.ordinal(winter_weather.date_at(game.catalog.data, weather_tick)) % 360

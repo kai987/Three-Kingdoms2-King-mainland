@@ -232,9 +232,6 @@ class Planner:
             if not outward or not backward:
                 counts['no_directed_round_trip']+=1
                 continue
-            if self.decision is not None:
-                roles[city.id]=role_scores(city,grain_market.row(state,city.id),self.decision.budgets[city.id],
-                    legal_modes={leg['mode'] for _,quote in outward for leg in quote['routes']},contacts=1)
             market=grain_market.row(state,city.id)
             free_space=logistics.LIMIT-target.grain
             for mode,route in outward:
@@ -335,6 +332,9 @@ class Planner:
                     row['capacity']=loading
                 if self.route_details is not None:
                     self.route_details[row['token']] = route, backward[0][1]
+                if self.decision is not None and city.id not in roles:
+                    roles[city.id] = role_scores(city, market, self.decision.budgets[city.id],
+                        legal_modes={leg['mode'] for _, q in outward for leg in q['routes']}, contacts=1)
                 results.append(row)
         self.work['evaluations']+=1
         role='commercial_purchase' if purpose=='trade' else 'agricultural_output'

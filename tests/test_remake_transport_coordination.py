@@ -669,16 +669,26 @@ class CoordinationTests(TestCase):
         profiles = {}
         parts = [('plain', 2500), ('river_upstream', 2500)]
         loads = (1, 981, 3010, 34999)
-        expected = [logistics_rules.estimate_cargo(load, parts, 4, start=1, remainder=200_000)
-                    for load in loads]
+        weights = tuple(logistics_rules.weight(parts, day, 1, rates=logistics_rules.CARGO_GRAIN_LOSS_BPS)
+                        for day in range(1, 5))
+        expected = [logistics_rules._apply_weights(load, 200_000, weights) for load in loads]
         with (logistics_rules.reuse_cargo_profiles(profiles),
-              patch.object(logistics_rules, 'weight', wraps=logistics_rules.weight) as compute):
+              patch.object(logistics_rules, '_daily_cargo_weights', wraps=logistics_rules._daily_cargo_weights) as compute):
             actual = [logistics_rules.estimate_cargo(load, parts, 4, start=1, remainder=200_000)
                       for load in loads]
             self.assertEqual(actual, expected)
-            self.assertEqual(compute.call_count, 4)
+            self.assertEqual(compute.call_count, 1)
             logistics_rules.estimate_cargo(loads[-1], list(reversed(parts)), 4, start=1)
-            self.assertEqual(compute.call_count, 8)
+            self.assertEqual(compute.call_count, 2)
+
+    def test_segment_integrals_match_scalar_daily_exposure(self):
+        parts = (('sea', 390), ('embark', 1600), ('plain', 10), ('river_still', 3500))
+        for shape in (parts, parts[::-1], (), (('mountain', 7000),)):
+            for start in range(8):
+                for days in range(7):
+                    expected = tuple(logistics_rules.weight(shape, day, 1, rates=logistics_rules.CARGO_GRAIN_LOSS_BPS)
+                                     for day in range(start, start + days))
+                    self.assertEqual(logistics_rules._daily_cargo_weights(shape, start, days), expected)
 
     def test_actual_march_refills_keep_player_orders_and_protect_ai_city_meals(self):
         from browser_resupply_fixture import resupply_catalog

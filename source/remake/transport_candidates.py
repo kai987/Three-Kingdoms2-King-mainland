@@ -36,6 +36,7 @@ class Pass:
 
     def next_plan(self):
         self.donors = self.network = self.regional = None
+        self.absent_buyers = None
         self.followup_targets = None
         self.lane_reasons = None
         self.failures.clear()
@@ -145,9 +146,11 @@ class Pass:
         if not offer['grain']:
             self._reasons(demand, key)[offer['blocked_reason'] or 'market_stock_or_gold'] += 1
             return None
+        if self.absent_buyers is None:
+            self.absent_buyers = game._march_ids(state) | facilities._battle_ids(state)
         ids = [ident for ident in city.roster.officer_ids if ident not in buyers
                and state.extension['officer_actions'].get(str(ident)) != state.turn
-               and facilities._resident(game, state, city, ident, working=True, healthy=True)]
+               and facilities._resident(game, state, city, ident, working=True, healthy=True, absent=self.absent_buyers)]
         if not ids:
             self._reasons(demand, key)['no_eligible_buyer'] += 1
             return None

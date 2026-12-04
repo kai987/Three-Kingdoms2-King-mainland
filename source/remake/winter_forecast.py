@@ -199,13 +199,14 @@ def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None):
                                   waiting_food//DAY,visible_delay//DAY,visible_food//DAY,
                                   freeze,tuple(sorted(exposed)),True)
         night = -elapsed%DAY
-        ahead = start+elapsed//DAY
-        slot = (ordinal+ahead)%360//10
-        warmth = sum(weather.WARMTH[snow]*w for snow,_,w in _normal_rows(flags,'plain',rest,None,slot))
-        rations += night*warmth*rules.RATION_SCALE//(100*SHARES)
-        elapsed += night
-        if meals is not None and night:
-            meals.append(rations//DAY)
+        if night:
+            ahead = start+elapsed//DAY
+            slot = (ordinal+ahead)%360//10
+            warmth = sum(weather.WARMTH[snow]*w for snow,_,w in _normal_rows(flags,'plain',rest,None,slot))
+            rations += night*warmth*rules.RATION_SCALE//(100*SHARES)
+            elapsed += night
+            if meals is not None:
+                meals.append(rations//DAY)
     return Projection(elapsed//DAY,rations//DAY,loss//DAY,waiting//(DAY*SHARES),
                       waiting_food//DAY,visible_delay//DAY,visible_food//DAY,
                       freeze,tuple(sorted(exposed)),False)

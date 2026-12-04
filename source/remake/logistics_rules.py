@@ -71,7 +71,24 @@ def _river_shares(days, segments):
 
 @lru_cache(maxsize=2048)
 def _daily_cargo_weights(parts, start, days):
-    return tuple(weight(parts, day, 1, rates=CARGO_GRAIN_LOSS_BPS) for day in range(start, start + days))
+    # Integrate the intersection of each physical segment and the requested
+    # days once. A day spanning several segments receives each contribution.
+    weights = [0] * days
+    first, stop = start * DAY_TICKS, (start + days) * DAY_TICKS
+    position = 0
+    for mode, ticks in parts:
+        end = position + ticks
+        cursor = max(position, first)
+        limit = min(end, stop)
+        while cursor < limit:
+            day = (cursor - first) // DAY_TICKS
+            boundary = min(limit, first + (day + 1) * DAY_TICKS)
+            weights[day] += (boundary - cursor) * CARGO_GRAIN_LOSS_BPS[mode]
+            cursor = boundary
+        position = end
+        if position >= stop:
+            break
+    return tuple(weights)
 
 
 def _land_access(leg, days, reverse):
@@ -212,7 +229,7 @@ def estimate_cargo(grain, parts, days, *, start=0, remainder=0, rates=CARGO_GRAI
         key = tuple(tuple(part) for part in parts), start, days
         weights = cache.get(key)
         if weights is None:
-            weights = tuple(weight(key[0], day, 1, rates=rates) for day in turn_weights)
+            weights = _daily_cargo_weights(*key)
             cache[key] = weights
     if weights is None:
         weights = (_daily_cargo_weights(tuple(map(tuple, parts)), start, days) if rates is CARGO_GRAIN_LOSS_BPS

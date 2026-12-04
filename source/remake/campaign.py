@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass, field, replace
 from functools import cached_property
 import hashlib
 import json
+import pickle
 from pathlib import Path
 import re
 from threading import RLock
@@ -174,6 +175,10 @@ class Catalog:
         expected_people = self.data['officer_count']
         integer(expected_people, 1, self.rules.runtime_capacity, 'catalog officer count')
         assert len(self.definitions) == expected_people and len(self.map_cities) == expected
+
+    @cached_property
+    def historical_names(self):
+        return frozenset(row['name'] for row in self.by_id.values())
 
     @cached_property
     def infrastructure_routes(self):
@@ -600,7 +605,11 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 else:
                     if self.state is None:
                         raise GameError('请先选择势力。')
-                    candidate = deepcopy(self.state)
+                    # Clone this process's typed, already-loaded graph, preserving
+                    # shared references and rollback isolation. File imports still
+                    # use the validated JSON decoder exclusively.
+                    candidate = (pickle.loads(pickle.dumps(self.state, protocol=5))
+                                 if kind == 'observe_turn' else deepcopy(self.state))
                     self._supply_event_floor=candidate.extension['events']['next_id']
                     methods = {'persuade_officer': self._persuade_officer, 'recruit_officer': self._recruit_officer, 'transfer': self._transfer,
                                'tactic': self._tactic, 'duel_start': self._duel_start, 'duel_action': self._duel_action,
@@ -682,7 +691,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 transshipment.synchronize(self,candidate,settle_demand=kind != 'new' and candidate.turn != self.state.turn)
                 occupation_budget.prune(candidate)
                 route_safety.reconcile(self,candidate)
-                self.validate(candidate)
+                from .restore_routes import validating_load
+                with validating_load(self.catalog.data, candidate):
+                    self.validate(candidate)
                 if candidate.phase == 'result':
                     from . import battle_experience
                     if battle_experience.V1_FIELD in candidate.battle['extended']:

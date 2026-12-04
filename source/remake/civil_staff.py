@@ -147,7 +147,9 @@ def _immutable_record(campaign, state, number, *, legacy=False, legacy_portrait=
         random = _step(random)
         return random
 
-    names = {row['name'] for row in campaign.catalog.by_id.values()}
+    names = getattr(campaign.catalog, 'historical_names', None)
+    if names is None:
+        names = {row['name'] for row in campaign.catalog.by_id.values()}
     for _ in range(100):
         name = _SURNAMES[draw() % len(_SURNAMES)] + _FIRST[draw() % len(_FIRST)] + _LAST[draw() % len(_LAST)]
         if name not in names:

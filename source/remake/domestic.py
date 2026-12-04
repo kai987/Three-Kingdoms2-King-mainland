@@ -354,6 +354,8 @@ def _income_bonus(base, units):
 def earned_grain(state, city_id, income):
     row = _pool(state)['cities'][city_id]
     units = _earned_income_units(row) if row['income_month'] == _month(state) else 0
+    if not units:
+        return 0
     return _income_bonus(income, units)['grain']
 
 
@@ -399,11 +401,11 @@ def _recruit_gold_per_100(strength):
     raise ValueError('Recruitment martial strength')
 
 
-def recruitment_preview(game, state, city_id, *, budget=None):
+def recruitment_preview(game, state, city_id, *, budget=None, eligible=None):
     city, row = state.cities[city_id], _pool(state)['cities'][city_id]
     post = appointments(state, city.owner)
     ident, policy = post.get('military'), post.get('policy', DEFAULT_POLICY)
-    if ident is None or not _present(game, state, city, ident):
+    if ident is None or not (ident in eligible if eligible is not None else _present(game, state, city, ident)):
         return dict(soldiers=0, gold=0, grain=0)
     strength = state.officers[ident].profile.martial_strength
     available_gold = min(max(0, city.gold - policy['gold_floor']), policy['recruit_budget'])
@@ -421,11 +423,12 @@ def recruitment_preview(game, state, city_id, *, budget=None):
                 grain=(amount * unit_grain + 99) // 100)
 
 
-def training_preview(game, state, city_id):
+def training_preview(game, state, city_id, *, eligible=None):
     city, row = state.cities[city_id], _pool(state)['cities'][city_id]
     post = appointments(state, city.owner)
     ident = post.get('military')
-    if ident is None or not _present(game, state, city, ident) or row['morale'] >= 100:
+    if (ident is None or row['morale'] >= 100 or
+            not (ident in eligible if eligible is not None else _present(game, state, city, ident))):
         return dict(gain=0, gold=0, grain=0)
     soldiers = _garrison_troops(game, state, city)
     if not soldiers:
@@ -444,7 +447,7 @@ def _allocation_priority(officer):
             _ref_key(officer.runtime_id))
 
 
-def allocation_preview(game, state, city_id, *, max_added=None, held=None):
+def allocation_preview(game, state, city_id, *, max_added=None, held=None, eligible=None):
     """Plan local reserve assignments without drawing RNG or changing the state.
 
     A faction official manages every owned city, but troops stay in their own
@@ -456,10 +459,13 @@ def allocation_preview(game, state, city_id, *, max_added=None, held=None):
     if not city.reserves:
         return result
     official = appointments(state, city.owner).get('military')
-    if official is None or not _present(game, state, city, official):
+    if official is None or not (official in eligible if eligible is not None else _present(game, state, city, official)):
         return result
+    if eligible is None:
+        away = _away_officers(game, state)
+        eligible = {i for i in city.roster.officer_ids if i not in away and _working(state, city.owner, i)}
     available = [state.officers[i] for i in city.roster.officer_ids
-                 if i!=held and state.officers[i].troops < OFFICER_TROOP_CAP and _present(game, state, city, i)]
+                 if i != held and i in eligible and state.officers[i].troops < OFFICER_TROOP_CAP]
     available.sort(key=_allocation_priority)
     for officer in available:
         amount = min(result['remaining_reserves'], OFFICER_TROOP_CAP - officer.troops)
@@ -1067,10 +1073,12 @@ def view(game, state):
     pool = _pool(state)
     result['reports'] = deepcopy([row for row in pool['reports'] if row['owner'] == state.player])
     residents, away = _office_rosters(state), _away_officers(game, state)
+    eligible_by_owner = {}
     for owner, post in pool['factions'].items():
         city_ids = sorted(key for key, city in state.cities.items() if city.owner == owner)
         available = {ident for ident in residents.get(owner, ())
                      if ident not in away and _working(state, owner, ident)}
+        eligible_by_owner[owner] = available
         row = deepcopy(post)
         row.update(civil_active=post['civil'] in available,
             military_active=post['military'] in available, eligible_officers=sorted(available, key=_ref_key),
@@ -1081,11 +1089,13 @@ def view(game, state):
         result['factions'][owner] = row
     for key, city in state.cities.items():
         post = result['factions'].get(city.owner, {})
+        eligible = eligible_by_owner.get(city.owner, ())
         row = deepcopy(pool['cities'][key])
         row.update(civil=post.get('civil'), military=post.get('military'),
             civil_active=post.get('civil_active', False), military_active=post.get('military_active', False),
-            recruit_preview=recruitment_preview(game, state, key), training_preview=training_preview(game, state, key),
-            allocation_preview=allocation_preview(game, state, key),
+            recruit_preview=recruitment_preview(game, state, key, eligible=eligible),
+            training_preview=training_preview(game, state, key, eligible=eligible),
+            allocation_preview=allocation_preview(game, state, key, eligible=eligible),
             personnel_targets=personnel_targets(game, state, key) if city.owner == state.player else [])
         base = _income(game, key, state)
         intellect = state.officers[row['civil']].profile.intellect if row['civil_active'] else 0

@@ -1,6 +1,7 @@
 """Bounded, deterministic allocation shared by live and shadow coordination."""
 from dataclasses import dataclass
 from fractions import Fraction
+from functools import cached_property
 
 
 @dataclass(frozen=True)
@@ -28,19 +29,31 @@ class Candidate:
     def period(self):
         return self.days + (-self.days) % 10 + self.return_days + (-self.return_days) % 10
 
-    @property
+    @cached_property
     def original_effect(self):
         tick = self.conservative_arrival if self.demand.priority <= 2 else self.arrival
         deadline = self.demand.original_deadline
         timely = tick <= deadline if self.demand.kind in ('march', 'convoy') else tick < deadline
         return min(self.demand.after(tick), self.conservative_net) if timely else 0
 
-    @property
+    @cached_property
     def key(self):
         return self.demand.key, self.channel, self.source, self.target, self.mode, tuple(map(str, self.escorts))
 
+    @cached_property
+    def efficiency_rank(self):
+        return _order(self, efficient=True)
+
+    @cached_property
+    def arrival_rank(self):
+        return _order(self, efficient=False)
+
 
 def order(candidate, *, efficient):
+    return candidate.efficiency_rank if efficient else candidate.arrival_rank
+
+
+def _order(candidate, *, efficient):
     demand = candidate.demand
     at = candidate.conservative_arrival if demand.priority <= 2 else candidate.arrival
     delivered = min(candidate.net, demand.after(at))

@@ -53,8 +53,12 @@ def city_shortage(game, state, plan, key):
     city, forecast, budget = state.cities[key], plan.cities[key], plan.budgets[key]
     gaps = tuple((ahead, missing) for ahead, missing in forecast.gaps if missing)
     stock = max(0, city.grain - budget['reserved_grain'])
-    undispatched = ((income, due, 0) for income, due, _ in forecast.timeline)
-    baseline = tuple((t, n) for t, n in faction_economy.balance(stock, undispatched)[0] if n)
+    docks = getattr(forecast, 'wharf_receipts', None)
+    if docks or any(receipt for _, _, receipt in forecast.timeline):
+        undispatched = ((income, due, 0) for income, due, _ in forecast.timeline)
+        baseline = tuple((t, n) for t, n in faction_economy.balance(stock, undispatched)[0] if n)
+    else:
+        baseline = gaps
     if not baseline:
         return None
     gross = sum(gap for _, gap in baseline)
@@ -66,8 +70,10 @@ def city_shortage(game, state, plan, key):
     possible = list(forecast.conditional_receipts.items())
     if strategic_granary.enabled(state):
         possible.extend(granary_demand.held_deliveries(game, state, plan, key))
-    conditional = remaining - sum(n for _, n in faction_economy.balance(stock, forecast.timeline, possible,
-            before_meals=getattr(forecast, 'wharf_receipts', None))[0])
+    conditional = 0
+    if possible:
+        conditional = remaining - sum(n for _, n in faction_economy.balance(
+            stock, forecast.timeline, possible, before_meals=docks)[0])
     return Demand(plan.owner, 'city', key, priority, now + ahead * 10, gross, remaining,
                   gross - remaining, conditional,
                   tuple((now + t * 10, amount) for t, amount in gaps),
