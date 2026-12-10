@@ -217,21 +217,24 @@ class BrowserRuntime:
             self._catalog(scenario)
         return self.session.load_save(payload['save'], payload['revision'])
 
-    def dispatch_compact_json(self, path, method='GET', body=None, known=''):
+    def dispatch_compact_json(self, path, method='GET', body=None, known='', *, shared_rows=False):
         """Opt-in wire optimization; old callers still receive complete views."""
         tokens = _VIEW_CACHE_REQUEST.fullmatch(known) if isinstance(known, str) else None
         if tokens is None:
             return {'status': 400, 'body': _encode({'error': '视图缓存标识无效。'})}
         return self.dispatch_json(path, method, body, _known=tokens['legacy'] or tokens['view'] or '',
-                                  _known_scenarios=tokens['scenarios'])
+                                  _known_scenarios=tokens['scenarios'], _shared_rows=shared_rows)
 
-    def dispatch_compact_bytes(self, path, method='GET', body=None, known=''):
+    def dispatch_compact_bytes(self, path, method='GET', body=None, known='', *, shared_rows=False):
         """Return the exact JSON bytes for a transferable worker response."""
-        response = self.dispatch_compact_json(path, method, body, known)
+        response = self.dispatch_compact_json(path, method, body, known, shared_rows=shared_rows)
         response['body'] = response['body'].encode('utf-8')
         return response
 
-    def dispatch_json(self, path, method='GET', body=None, *, _known=None, _known_scenarios=None):
+    def dispatch_shared_bytes(self, path, method='GET', body=None, known=''):
+        return self.dispatch_compact_bytes(path, method, body, known, shared_rows=True)
+
+    def dispatch_json(self, path, method='GET', body=None, *, _known=None, _known_scenarios=None, _shared_rows=False):
         """Return only status and JSON text; caller input is never executable."""
         try:
             with self.session.lock, using_backend('python'), encoding_response():
@@ -239,7 +242,7 @@ class BrowserRuntime:
                 if _known is not None:
                     result = self._view_transport.pack(
                         result, self.session.game.catalog.sha256, _known,
-                        known_scenarios=_known_scenarios,
+                        known_scenarios=_known_scenarios, shared_rows=_shared_rows,
                         scenario_previews=self.session._opening_previews if _known_scenarios is not None else None)
                 return {'status': 200, 'body': _encode(result)}
         except GameError as exc:

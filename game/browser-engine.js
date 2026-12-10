@@ -189,7 +189,7 @@
    if(failed)return Promise.reject(unavailable());
    if(recovering||pending.size>=16)return Promise.reject(new Error('操作中です。／請稍候。'));
    const method=(settings.method||'GET').toUpperCase(),body=settings.body??null;
-   const request={path,method,body,...(typeof settings.tk2ViewCache==='string'?{view_cache:settings.tk2ViewCache}:{})};
+   const request={path,method,body,...(typeof settings.tk2ViewCache==='string'?{view_cache:settings.tk2ViewCache,...(settings.tk2SharedRows===true?{shared_rows:true}:{})}:{})};
    const active=worker;
    const response=sendRequest(active,pending,request);
    const turn=settings.tk2ObserverTurn;

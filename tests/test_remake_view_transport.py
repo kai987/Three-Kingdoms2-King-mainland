@@ -279,6 +279,21 @@ class ViewTransportTests(unittest.TestCase):
             with self.subTest(known=bad):
                 self.assertEqual(runtime.dispatch_compact_json('/api/state', known=bad)['status'], 400)
 
+    def test_shared_bytes_keep_the_complete_legacy_response_available(self):
+        runtime = object.__new__(BrowserRuntime)
+        runtime.session = self.session
+        runtime._view_transport = ViewTransport()
+        self.session.command('new', dict(faction='shu', seed=2026), 0)
+        before = self.session.game.export_save()
+        full = json.loads(runtime.dispatch_compact_bytes('/api/state')['body'])
+        shared = json.loads(runtime.dispatch_shared_bytes('/api/state')['body'])
+        self.assertNotIn('convoys_from_ledger', full)
+        self.assertTrue(shared.pop('convoys_from_ledger'))
+        self.assertNotIn('convoys', shared['view']['catalog']['logistics'])
+        shared['view']['catalog']['logistics']['convoys'] = shared['view']['game']['extension']['logistics']['convoys']
+        self.assertEqual(shared, full)
+        self.assertEqual(self.session.game.export_save(), before)
+
     def test_runtime_legacy_and_compact_paths_preserve_raw_saves_rng_and_errors(self):
         runtime = object.__new__(BrowserRuntime)
         runtime.session = self.session
