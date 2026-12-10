@@ -105,7 +105,6 @@ const boot=(async()=>{
    .then(({instance})=>globalThis.Tk2MarchABI.createRawClient(instance))
  ]);
  py=runtime;stage='initializing';progress();py.unpackArchive(bundle,'zip',{extractDir:'/tk2'});installCatalog(initial,initialData);
- py.globals.set('_tk2_trip_hash',manifest.python_bundle.trip_kernel_sha256??'');
  py.globals.set('_tk2_ai_call',aiCore);
  py.globals.set('_tk2_paths',JSON.stringify(Object.fromEntries(manifest.catalogs.map(row=>[row.id,row.path]))));
  py.globals.set('_tk2_previews',decoder.decode(previews));py.globals.set('_tk2_initial',manifest.initial_scenario);
@@ -114,17 +113,6 @@ sys.path.insert(0, '/tk2/source')
 os.environ['MARCH_CORE_BACKEND'] = 'python'
 from remake.ai_core import install_web
 install_web(_tk2_ai_call)
-if _tk2_trip_hash:
-    from pathlib import Path
-    from hashlib import sha256
-    from importlib.machinery import ExtensionFileLoader
-    path = Path('/tk2/source/remake/_trip_kernel.cpython-314-wasm32-emscripten.so')
-    if sha256(path.read_bytes()).hexdigest() != _tk2_trip_hash:
-        raise ImportError('Invalid trip kernel identity')
-    from remake import _trip_kernel, transport_candidates
-    if _trip_kernel.__file__ != str(path) or not isinstance(_trip_kernel.__loader__, ExtensionFileLoader):
-        raise ImportError('Invalid trip kernel origin')
-    transport_candidates._trip_kernel = _trip_kernel
 from remake.browser_runtime import BrowserRuntime
 BrowserRuntime(json.loads(_tk2_paths), json.loads(_tk2_previews), _tk2_initial)`);
  booting=false;self.postMessage({type:'ready',build_commit:manifest.build_commit||null,shared_scenarios:true});

@@ -160,7 +160,7 @@ def put(output, name, raw):
     path.write_bytes(raw)
 
 
-def python_bundle(output, trip_wheel=None):
+def python_bundle(output):
     files = [(path.relative_to(ROOT).as_posix(), safe_read(ROOT, path.relative_to(ROOT).as_posix()))
              for path in sorted((ROOT / 'source/remake').rglob('*.py'))]
     files.append(('game/assets/map-presentation.json', safe_read(HERE, 'assets/map-presentation.json')))
@@ -172,15 +172,6 @@ def python_bundle(output, trip_wheel=None):
                  'config/references/officer-troop-types-v1.json',
                  'config/references/officer-relations-v1.json'):
         files.append(('game/'+name,safe_read(HERE,name)))
-    trip_sha = None
-    if trip_wheel is not None:
-        name = 'remake/_trip_kernel.cpython-314-wasm32-emscripten.so'
-        with zipfile.ZipFile(trip_wheel) as wheel:
-            binary = wheel.read(name)
-        if not binary.startswith(b'\x00asm') or len(binary)>4*1024*1024:
-            raise ValueError('Invalid trip extension')
-        files.append(('source/'+name, binary))
-        trip_sha = sha256(binary)
     archive = output / 'runtime/python.zip'
     archive.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
@@ -189,12 +180,7 @@ def python_bundle(output, trip_wheel=None):
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             bundle.writestr(info, raw, compresslevel=9)
-    if archive.stat().st_size>4*1024*1024:
-        raise ValueError('Python bundle exceeds the worker size limit')
-    result = {'url': 'runtime/python.zip', 'sha256': sha256(archive.read_bytes())}
-    if trip_sha:
-        result['trip_kernel_sha256'] = trip_sha
-    return result
+    return {'url': 'runtime/python.zip', 'sha256': sha256(archive.read_bytes())}
 
 
 def runtime_catalogs(output):
@@ -259,7 +245,7 @@ def write_cloud_config(output):
     put(output, 'cloud-config.json', json_bytes(config))
 
 
-def build(output, trip_wheel=None):
+def build(output):
     output = Path(output)
     if output.is_symlink():
         raise ValueError('Output cannot be a symlink')
@@ -305,7 +291,7 @@ def build(output, trip_wheel=None):
             raise ValueError('The default Yellow Turban campaign is required')
         manifest = {'schema': 'tk2-browser-engine-v1', 'pyodide_version': PYODIDE_VERSION,
                     'build_commit': commit, 'ai_wasm_sha256': sha256(assets['wasm/march_core.wasm']),
-                    'python_bundle': python_bundle(staging, trip_wheel), 'previews': previews,
+                    'python_bundle': python_bundle(staging), 'previews': previews,
                     'catalogs': catalogs, 'initial_scenario': initial_scenario}
         put(staging, 'runtime/engine-manifest.json', json_bytes(manifest))
         put(staging, '.nojekyll', b'')
@@ -327,9 +313,8 @@ def build(output, trip_wheel=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', '--out', type=Path, default=ROOT / 'build/web')
-    parser.add_argument('--trip-wheel', type=Path, help='Use a wasm32 CPython 3.14 connected trip wheel')
     args = parser.parse_args()
-    result = build(args.output, args.trip_wheel)
+    result = build(args.output)
     print(json.dumps({'output': str(args.output.resolve()), 'files': len(result['files']),
                       'bytes': sum(row['bytes'] for row in result['files'].values()),
                       'commit': result['commit'], 'content_sha256': result['content_sha256']}))

@@ -1,0 +1,11 @@
+Feasibility phase, July 736, before the functional decision. Four fresh pairs
+with three repeated restores in order reference/probe, probe/reference,
+probe/reference, reference/probe. After each pair take three full uninstrumented
+control turns. Capture/reconstruct a game command from the same checkpoint at
+every restore. Compare non-overlapping whole miss-body and whole resident
+boundary intervals, by paired restore position. Include clearing the phase.
+Use the unchanged complete-turn 1.25% median threshold as the yardstick,
+and report the cold/warm split, spread and an illustrative full-turn distribution
+adjusted by each separately measured free-compute budget. Synthetic commands
+are not acceptance timings. One separate diagnostic uses repeated reference
+exchanges and full-size fact reconstruction for a stage cost breakdown.
