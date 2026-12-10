@@ -1,0 +1,67 @@
+diff --git a/source/remake/regional_procurement.py b/source/remake/regional_procurement.py
+index ee2b211f..ceb47da0 100644
+--- a/source/remake/regional_procurement.py
++++ b/source/remake/regional_procurement.py
+@@ -213,16 +213,36 @@ class Planner:
+
+     def prepare_page(self, targets, sources, recovery_reserve):
+         """Prepare directed searches for the exact eligible lanes of one read-only page."""
+-        prepared, searches = {}, {}
++        prepared = {city.id: ([], {}) for city, _ in targets}
++        searches = {}
++        horizons = defaultdict(list)
+         for target, deadline in targets:
+-            candidates, rejected = self._sources(target, None, sources, 'procurement', deadline > 30,
+-                                                 recovery_reserve)
+-            prepared[target.id] = candidates, rejected
+-            for city, policy, *_ in candidates:
+-                key = policy['allow_sea'], policy['allow_special']
+-                if key not in searches:
+-                    searches[key] = policy, set()
+-                searches[key][1].add((city.id, target.id))
++            horizons[deadline > 30].append(target.id)
++        for city in self.holdings:
++            if sources is not None and city.id not in sources:
++                continue
++            for protected, keys in horizons.items():
++                if len(keys) == 1 and keys[0] == city.id:
++                    continue
++                basis = city.id, 'procurement', protected, recovery_reserve
++                if basis not in self._source_offers:
++                    self._source_offers[basis] = self._source_offer(city, 'procurement', protected, recovery_reserve)
++                offer, reason = self._source_offers[basis]
++                for target in keys:
++                    if city.id == target:
++                        continue
++                    candidates, rejected = prepared[target]
++                    if reason:
++                        rejected[city.id] = reason
++                    elif offer[1]['target_city'] not in (None, target):
++                        rejected[city.id] = 'source_policy'
++                    else:
++                        candidates.append(offer)
++                        policy = offer[1]
++                        key = policy['allow_sea'], policy['allow_special']
++                        if key not in searches:
++                            searches[key] = policy, set()
++                        searches[key][1].add((city.id, target))
+         for key, (policy, pairs) in searches.items():
+             stored, visited = self.routes.setdefault(key, ({}, set()))
+             missing = pairs - visited
+@@ -248,13 +268,14 @@ class Planner:
+         self.work['candidate_sources']+=len(candidates)
+         if not candidates:
+             return [],dict(failures)
+-        network=self._route_book(target,candidates)
++        network = self._route_book(target, candidates) if prepared is None else None
+         destination=market_pricing.snapshot(game,state,target.id)
+         results=[]
+         roles={}
+         for city,policy,escort,ration_stock,amount,prices in candidates:
+             counts = failures if lane_reasons is None else lane_reasons[city.id, target.id]
+-            quotes=network[policy['allow_sea'],policy['allow_special']]
++            preference = policy['allow_sea'], policy['allow_special']
++            quotes = self.routes[preference][0] if network is None else network[preference]
+             outward=logistics._safe_options(game,state,city,target,policy,quotes=quotes)
+             backward=logistics._safe_options(game,state,target,city,policy,quotes=quotes)
+             if not outward or not backward:

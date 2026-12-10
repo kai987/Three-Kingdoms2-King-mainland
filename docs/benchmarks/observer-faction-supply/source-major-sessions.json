@@ -1,0 +1,174 @@
+{
+  "release": [
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1676.3000000715256,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1464.7000000476837,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1569.8999999761581,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    },
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1683.3999999761581,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1462.6000000238419,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1540.2000000476837,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    },
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1688.9000000953674,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1578.2999999523163,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1610.6000000238419,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    },
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1744,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1564.6000000238419,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1567.6999999284744,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    }
+  ],
+  "source-major": [
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1694.6999999284744,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1469.6000000238419,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1564.5,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    },
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1706.2000000476837,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1472.5,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1552.7999999523163,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    },
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1674.6000000238419,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1460.8999999761581,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1565.6000000238419,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    },
+    {
+      "browser": "156.0.8078.4",
+      "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+      "samples": [
+        {
+          "turn": 736,
+          "ms": 1757.7000000476837,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1496.3999999761581,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        },
+        {
+          "turn": 736,
+          "ms": 1672.8999999761581,
+          "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Tutorial: opt-in, committed-action steps, faction-wide posts, preview-only march, three-turn boundary, expiry, load isolation, bilingual IDs and immutable game state passed
+✔ tests/test_remake_tutorial.cjs (51.430667ms)
+View cache: full hydration, immutable metadata/LRU, quote-context reuse, scenario switching, atomic malformed/missing-cache rejection and full recovery passed
+✔ tests/test_remake_view_cache.cjs (70.19125ms)
+ℹ tests 66
+ℹ suites 0
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24244.750125

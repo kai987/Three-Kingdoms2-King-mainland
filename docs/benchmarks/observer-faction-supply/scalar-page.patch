@@ -1,0 +1,16 @@
+diff --git a/source/remake/transport_candidates.py b/source/remake/transport_candidates.py
+index 1569cd05..96b13615 100644
+--- a/source/remake/transport_candidates.py
++++ b/source/remake/transport_candidates.py
+@@ -312,11 +312,6 @@ class Pass:
+             if self.features.get('incremental'):
+                 self.regional = regional
+         regional_page = {}
+-        if regional is not None and self.sources and self.route_query and facilities._ready(state, owner):
+-            targets = [(state.cities[d.target], d.deadline - self.now) for d in accepted.values()
+-                       if 'regional' in d.channels and d.remaining]
+-            if len(targets) > 1:
+-                regional_page = regional.prepare_page(targets, sources, reserve)
+         assigned = self.sources.assigned if self.sources is not None else {
+                     ident for row in state.extension['ai_strategy'].get(owner, {}).get('orders', ())
+                     if row['march_id'] is None and row['departure_turn'] >= state.turn for ident in row['officers']}
