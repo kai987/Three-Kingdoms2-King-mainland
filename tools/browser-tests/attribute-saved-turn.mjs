@@ -20,6 +20,9 @@ try {
   let hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
   if(detail==='physical' || detail==='physical-functions') hooks+='\n_trace_prep_lines='+
     (detail==='physical'?'True':'False')+'\n'+await readFile(new URL('./physical-profile-hooks.py',import.meta.url),'utf8');
+  const coherent=['coherent-quotes','coherent-quotes-size'].includes(detail);
+  if(coherent) hooks='_quote_size='+
+    (detail.endsWith('-size')?'True':'False')+'\n'+await readFile(new URL('./coherent-quote-hooks.py',import.meta.url),'utf8');
   if(detail==='faction-planning') hooks=await readFile(new URL('./faction-planning-hooks.py',import.meta.url),'utf8');
   if(detail==='physical-wire') hooks=await readFile(new URL('./physical-wire-hooks.py',import.meta.url),'utf8');
   let component = '';
@@ -34,7 +37,7 @@ try {
       ['const bytes=encoder.encode(request)', 'const t0=performance.now();const bytes=encoder.encode(request)'],
       ['output=api.march_call(input,bytes.length);','const t1=performance.now();output=api.march_call(input,bytes.length);const t2=performance.now();'],
       ['return decoder.decode(new Uint8Array(api.memory.buffer,output,length));',
-       'const reply=decoder.decode(new Uint8Array(api.memory.buffer,output,length));const t3=performance.now();if(self.abiSamples) self.abiSamples.push([JSON.parse(request).op,bytes.length,length,t1-t0,t2-t1,t3-t2]);return reply;']
+       'const reply=decoder.decode(new Uint8Array(api.memory.buffer,output,length));const t3=performance.now();if(self.abiSamples) self.abiSamples.push([JSON.parse(request).op,bytes.length,length,t1-t0,t2-t1,t3-t2'+(coherent?',Boolean(self.insideSupplyPage),Boolean(self.insideRouteQuery)':'')+']);return reply;']
     ]){
       if(!source.includes(marker))throw Error('WASM profiling boundary changed');
       source=source.replace(marker,replacement);
@@ -90,5 +93,11 @@ try {
     response_decode_and_request:measured.request-measured.fetch,
     map:measured.map,other_render:measured.render-measured.map,
     other_main_thread:measured.total_ms-measured.request-measured.render};
-  console.log(JSON.stringify({measured,python,buckets,bridge,v8_heap:readHeap?[heapBefore,await readHeap()]:undefined,browser_aggregate_rss_bytes:[rssBefore,await browserRss(browserSession)],worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
+  const canonicalView=coherent?await page.evaluate(async()=>{
+    const bytes=new TextEncoder().encode(JSON.stringify(view,(_,v)=>v && typeof v==='object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v));
+    const hash=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+  }):undefined;
+  console.log(JSON.stringify({measured,python,buckets,bridge,canonical_view:canonicalView,v8_heap:readHeap?[heapBefore,await readHeap()]:undefined,browser_aggregate_rss_bytes:[rssBefore,await browserRss(browserSession)],worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
 } finally {await browser.close();}
