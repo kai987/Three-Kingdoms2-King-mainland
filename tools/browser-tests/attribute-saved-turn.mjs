@@ -20,9 +20,11 @@ try {
   let hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
   if(detail==='physical' || detail==='physical-functions') hooks+='\n_trace_prep_lines='+
     (detail==='physical'?'True':'False')+'\n'+await readFile(new URL('./physical-profile-hooks.py',import.meta.url),'utf8');
-  const cargo=['cargo-turn','cargo-search'].includes(detail);
+  const strategic=detail==='strategic-owners';
+  const cargo=strategic || ['cargo-turn','cargo-search'].includes(detail);
   if(cargo) hooks='_cargo_detail='+(detail==='cargo-search'?'True':'False')+'\n'+
     await readFile(new URL('./cargo-turn-hooks.py',import.meta.url),'utf8');
+  if(strategic) hooks+='\n'+await readFile(new URL('./strategic-owner-hooks.py',import.meta.url),'utf8');
   const coherent=['coherent-quotes','coherent-quotes-size'].includes(detail);
   if(coherent) hooks='_quote_size='+
     (detail.endsWith('-size')?'True':'False')+'\n'+await readFile(new URL('./coherent-quote-hooks.py',import.meta.url),'utf8');
@@ -91,8 +93,8 @@ try {
   const bridge=await worker.evaluate(()=>({wasm_calls:self.abiSamples,supply_component:self.supplyComponentTimes,dispatch:self.dispatchEnd-self.dispatchStart,
     conversion:self.convertEnd-self.dispatchEnd,body_length:self.replySize,unit:self.payloadUnit}));
   const python=JSON.parse(await worker.evaluate(()=>self.profile()));
-  const phases=detail==='cargo-turn'?python.elapsed_ms:python.owners_ms;
-  const py=detail==='cargo-turn'?Object.values(phases).reduce((a,b)=>a+b,0):
+  const phases=(strategic || detail==='cargo-turn')?python.elapsed_ms:python.owners_ms;
+  const py=(strategic || detail==='cargo-turn')?Object.values(phases).reduce((a,b)=>a+b,0):
     Object.values(python.functions).reduce((t,r)=>t+r[2],0);
   const buckets={...phases,worker_message_and_other:measured.fetch-py,
     response_decode_and_request:measured.request-measured.fetch,
