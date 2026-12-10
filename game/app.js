@@ -434,7 +434,23 @@ async function request(path,body,{raw=false,text=false}={}){
  if(path==='/api/command'&&body?.kind==='observe_turn')settings.tk2ObserverTurn=view.game.turn;
  const response=await fetch(path,settings);
  const decoded=text&&response.ok?await response.text():await response.json();
- const value=text&&response.ok?decoded:(viewCache?viewCache.hydrate(decoded):decoded);
+ let value=decoded;
+ if(viewCache&&!(text&&response.ok)){
+  try{
+   value=viewCache.hydrate(decoded);
+   if(settings.tk2ViewCache!==undefined&&response.ok&&value?.transport)
+    throw Error('Unsupported view transport');
+  }catch(error){
+   if(settings.tk2ViewCache===undefined||!response.ok)throw error;
+   viewCache.clear();
+   // The command may have committed. Recover its view with a plain read.
+   const full=await fetch('/api/state');
+   if(!full.ok)throw error;
+   value=await full.json();
+   if(!value?.catalog||!Number.isSafeInteger(value.revision)||!Object.hasOwn(value,'game')||value.transport)
+    throw error;
+  }
+ }
  if(!response.ok){if(response.status===409){if(typeof battleScene!=='undefined')battleScene?.reset();view=await request('/api/state');gameEvents?.observe(view,{baseline:true});render();}throw new Error(value.error||'操作未完成。');}
  return value;
 }
