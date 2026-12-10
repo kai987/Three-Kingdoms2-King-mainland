@@ -1,0 +1,37 @@
+{
+  "control_commit": "caeaffe247d9570dc848a76e201e2d275b4c951c",
+  "game_tree": "60214d783c1f9c91e17431ed70effb68e3675255",
+  "source_tree": "e474ed62693147495378e73f0af7dfbca9469940",
+  "retained": false,
+  "protocol": "docs/benchmarks/observer-incremental-faction-planning/protocol.txt",
+  "builds": {
+    "control": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "caeaffe247d9570dc848a76e201e2d275b4c951c",
+      "content_sha256": "006ef1d9bc1850aea0c53815772d5ad29086aa3c2bcbce449b7f114972f081a7",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "app.js": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+      "view-cache.js": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "browser-engine.js": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
+    },
+    "candidate": {
+      "files": 5136,
+      "bytes": 649224892,
+      "commit": "caeaffe247d9570dc848a76e201e2d275b4c951c",
+      "content_sha256": "e21242e4d64858d7e8682c205ec9d4c73a66962d1060867ce183df357a7b3af7",
+      "runtime/python.zip": "109f7273ba5951aeff9f83a7f052afb7098972fe6947deef0e125fb019469ddf",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "app.js": "c346b87422ed49c5cd1b7d4d0174ade9be861d288e01df1be55cc08a2430446b",
+      "view-cache.js": "b3df84ce14709f8d40519269623778dc0ac32481257a681083d1d979cfe2ec6a",
+      "browser-engine-worker.js": "2356cc2f139c3e89afb1d5fdc34ab352aa321607f1383cfdc9ccff5bc0c91cb3",
+      "browser-engine.js": "9273fc1f4e00f755d1aa3d6013bd7c7f46fe9c4557e5ce4cab448f1bfe58eb5f"
+    }
+  },
+  "input_sha256": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+  "browser": "156.0.8078.4",
+  "machine": "Apple M1 Pro",
+  "patch_sha256": "6d336c19033aa4c498114cbe831af6ab0e5daa5d1640d7d44a2ba948645a38d4"
+}
