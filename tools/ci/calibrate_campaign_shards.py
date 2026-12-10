@@ -3,6 +3,7 @@ import argparse
 import gzip
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 from statistics import median
 
@@ -62,19 +63,60 @@ def baseline(samples):
                 backends=backends)
 
 
-def model(data, estimates, weights):
-    # Keep each historical job's actual start and its non-module overhead.
-    # Moving measured module work between runners is a counterfactual, not an elapsed benchmark.
+def model(data, estimates, weights, runner_reference=None):
+    # Hold starts and non-module job costs fixed. Report a separate sensitivity
+    # that normalizes each observation to its source runner then applies the
+    # destination runner's median factor. Neither counterfactual schedules runners.
     ends = {}
     for backend in runner.BACKENDS:
         costs = module_times(data, backend)
+        originals = data["campaign"][backend]
+        normalized = dict(costs)
+        factors = [1.0] * len(originals)
+        if runner_reference:
+            for i, shard in enumerate(originals):
+                reference = runner_reference["backends"][backend]
+                factor = median(ms/reference[k] for k,ms in shard["module_ms"].items() if reference[k] >= 500)
+                factors[i] = factor
+                for k,ms in shard["module_ms"].items():
+                    normalized[k] = ms/factor
         groups = runner.partition_modules(sorted(costs), 6, durations=estimates["backends"][backend], weights=weights)
-        for i, (group, original) in enumerate(zip(groups, data["campaign"][backend], strict=True), 1):
+        for i, (group, original) in enumerate(zip(groups, originals, strict=True), 1):
             name = f"verify / campaign-rules ({backend}, {i})"
             job = next(j for j in data["workflow"]["jobs"] if j["job"] == name)
             overhead = job["elapsed"] - sum(original["module_ms"].values()) / 1000
-            ends[name] = round(job["start_after_workflow"] + overhead + sum(costs[p] for p in group) / 1000, 2)
-    return ends
+            work = sum(normalized[p] for p in group) * factors[i-1] / 1000
+            ends[name] = round(job["start_after_workflow"] + overhead + work, 2)
+    return max(ends.values())
+
+
+def assess(samples, old):
+    trained = baseline(samples[:3])
+    alternatives = [
+        ("original",old,(2,2,2,2,1,1)), ("durations only",trained,(2,2,2,2,1,1)),
+        ("moderate fifth",trained,(5,5,5,5,3,2)), ("larger fifth",trained,(5,5,5,5,4,2)),
+        ("full fifth",trained,(5,5,5,5,5,2)), ("equal",trained,(1,1,1,1,1,1))]
+    report = []
+    for data in samples:
+        models = {name:dict(fixed_starts=model(data,est,w),
+                            runner_adjusted=model(data,est,w,trained)) for name,est,w in alternatives}
+        observed = {}
+        for backend in runner.BACKENDS:
+            reference = trained["backends"][backend]
+            shards = []
+            for row in data["campaign"][backend]:
+                values = row["module_ms"]
+                name = f"verify / campaign-rules ({backend}, {row['shard']})"
+                job = next(j for j in data["workflow"]["jobs"] if j['job']==name)
+                ordered = sorted(values, key=values.get, reverse=True)
+                shards.append(dict(shard=row['shard'], predicted_ms=row['estimated_ms'], observed_ms=sum(values.values()),
+                    test_step_seconds=next(s['seconds'] for s in job['steps'] if s['name'].startswith('Campaign behavior with')),
+                    delay=job['after_dependencies'], runner_factor=median(v/reference[k] for k,v in values.items()
+                                                                         if reference[k]>=500),
+                    top=[(k,values[k],old['backends'][backend].get(k,runner.UNMEASURED_MS),reference[k]) for k in ordered[:5]]))
+            observed[backend]=shards
+        report.append(dict(run=data['run_id'],models=models,observed=observed,browser=data['browser']['shards']))
+    return report
 
 
 if __name__ == "__main__":
@@ -85,8 +127,14 @@ if __name__ == "__main__":
     collect_cmd.add_argument("output", type=Path)
     fit = sub.add_parser("fit")
     fit.add_argument("receipts", type=Path, nargs="+")
+    compare = sub.add_parser("assess")
+    compare.add_argument("receipts", type=Path, nargs="+", help="Three training runs, then holdout and optional candidate runs")
+    compare.add_argument("--baseline", default="ca284472108708311d43eb6d80fb2b2bb9bcdfa4")
     args = parser.parse_args()
     if args.mode == "collect":
         collect(args.directory, args.output)
+    elif args.mode == "assess":
+        old = json.loads(subprocess.check_output(["git","show",args.baseline+":tools/ci/campaign-durations.json"], cwd=ROOT))
+        print(json.dumps(assess([read(p) for p in args.receipts], old), indent=2))
     else:
         print(json.dumps(baseline([read(p) for p in args.receipts]), indent=2))

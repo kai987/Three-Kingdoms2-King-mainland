@@ -3,6 +3,7 @@ import {execFile} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import {promisify} from 'node:util';
 import {chromium} from 'playwright';
+import {heapReader} from './observer-heap-reader.mjs';
 
 const [url,largeFile,otherFile,device='desktop',count='100']=process.argv.slice(2);
 if (!otherFile || !['localhost','127.0.0.1'].includes(new URL(url).hostname) ||
@@ -52,32 +53,10 @@ gc.callbacks.append(_watch_gc)`;
   await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
   const startupMs=performance.now()-start;
   const worker=page.workers().find(w=>w.url().includes('browser-engine-worker'));
-  const renderer = await page.context().newCDPSession(page);
-  const {targetInfos} = await cdp.send('Target.getTargets');
-  const target = targetInfos.find(target=>target.type==='worker' && target.url===worker.url());
-  if(!target) throw Error('Observer worker isolate unavailable');
-  const {sessionId} = await cdp.send('Target.attachToTarget',{targetId:target.targetId});
-  let messageId = 0;
-  function workerHeap() {
-    const id = ++messageId;
-    return new Promise((resolve,reject)=>{
-      const receive = event=>{
-        if(event.sessionId!==sessionId) return;
-        const reply=JSON.parse(event.message);
-        if(reply.id!==id) return;
-        cdp.off('Target.receivedMessageFromTarget',receive);
-        if(reply.error) reject(Error(reply.error.message));
-        else resolve(reply.result.usedSize);
-      };
-      cdp.on('Target.receivedMessageFromTarget',receive);
-      cdp.send('Target.sendMessageToTarget',{sessionId,message:JSON.stringify({id,method:'Runtime.getHeapUsage'})})
-        .catch(err=>{cdp.off('Target.receivedMessageFromTarget',receive);reject(err);});
-    });
-  }
+  const readHeap = await heapReader(page, cdp, worker);
   const snapshots=[];
   async function record(label){
-    const jsMainUsed=(await renderer.send('Runtime.getHeapUsage')).usedSize;
-    const jsWorkerUsed=await workerHeap();
+    const {jsMainUsed,jsWorkerUsed}=await readHeap();
     snapshots.push({label,rss:await rss(),jsMainUsed,jsWorkerUsed,...await worker.evaluate(()=>self.probeMemory()),
       turn:await page.evaluate(()=>view.game?.turn??null)});
   }

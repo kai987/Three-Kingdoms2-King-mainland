@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {heapReader} from './observer-heap-reader.mjs';
 import {readFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
@@ -20,7 +21,12 @@ try {
   if(detail==='physical' || detail==='physical-functions') hooks+='\n_trace_prep_lines='+
     (detail==='physical'?'True':'False')+'\n'+await readFile(new URL('./physical-profile-hooks.py',import.meta.url),'utf8');
   if(detail==='physical-wire') hooks=await readFile(new URL('./physical-wire-hooks.py',import.meta.url),'utf8');
-  if(detail!=='physical-wire') await page.route('**/march-abi.js*',async route=>{
+  let component = '';
+  if(detail?.startsWith('supply-boundary')) {
+    component='self.supplyComponentTimes={acquire:0,compute:0,write:0,release:0,calls:0};\n'+await readFile(new URL('./supply-price-batch.js',import.meta.url),'utf8');
+    hooks='_boundary_mode='+JSON.stringify(detail)+'\n'+await readFile(new URL('./supply-boundary-hooks.py',import.meta.url),'utf8');
+  }
+  if(detail!=='physical-wire' && !detail?.startsWith('supply-boundary')) await page.route('**/march-abi.js*',async route=>{
     const response=await route.fetch();
     let source=await response.text();
     for(const [marker,replacement] of [
@@ -41,7 +47,7 @@ try {
     const edges=text.replace("const result=typeof message.view_cache", "self.dispatchStart=performance.now();const result=typeof message.view_cache")
       .replace('const value=result.toJs({dict_converter:Object.fromEntries});',
         'self.dispatchEnd=performance.now();const value=result.toJs({dict_converter:Object.fromEntries});self.convertEnd=performance.now();self.replySize=value.body.length;self.payloadUnit=typeof value.body==="string"?"UTF-16 code units":"bytes";');
-    await route.fulfill({response,body:edges.replace(marker,'self.workerReadyMs=performance.now();self.memory=()=>py._module.HEAPU8.buffer.byteLength;self.startProfile=()=>py.runPython('+JSON.stringify(hooks)+');self.profile=()=>py.runPython("json.dumps(_read())");'+marker)});
+    await route.fulfill({response,body:edges.replace(marker,component+'\nself.workerReadyMs=performance.now();self.memory=()=>py._module.HEAPU8.buffer.byteLength;self.startProfile=()=>py.runPython('+JSON.stringify(hooks)+');self.profile=()=>py.runPython("json.dumps(_read())");'+marker)});
   });
   await page.goto(url);
   await page.locator('#game-loading-start').click({timeout:180000});
@@ -50,6 +56,8 @@ try {
   await page.locator('#observer-speed').selectOption('instant');
   const worker=page.workers().find(w=>w.url().includes('browser-engine-worker'));
   const browserSession=await browser.newBrowserCDPSession();
+  const readHeap=detail?.endsWith('-size')?await heapReader(page,browserSession,worker):null;
+  const heapBefore=readHeap?await readHeap():null;
   const rssBefore=await browserRss(browserSession);
   const workerReady=await worker.evaluate(()=>self.workerReadyMs);
   const memoryBefore=await worker.evaluate(()=>self.memory());
@@ -73,7 +81,7 @@ try {
     if(!ok||view.game.turn!==turn+1)throw Error('Turn failed');
     return {turn,total_ms:performance.now()-start,...times};
   });
-  const bridge=await worker.evaluate(()=>({wasm_calls:self.abiSamples,dispatch:self.dispatchEnd-self.dispatchStart,
+  const bridge=await worker.evaluate(()=>({wasm_calls:self.abiSamples,supply_component:self.supplyComponentTimes,dispatch:self.dispatchEnd-self.dispatchStart,
     conversion:self.convertEnd-self.dispatchEnd,body_length:self.replySize,unit:self.payloadUnit}));
   const python=JSON.parse(await worker.evaluate(()=>self.profile()));
   const py=Object.values(python.functions).reduce((t,r)=>t+r[2],0);
@@ -81,5 +89,5 @@ try {
     response_decode_and_request:measured.request-measured.fetch,
     map:measured.map,other_render:measured.render-measured.map,
     other_main_thread:measured.total_ms-measured.request-measured.render};
-  console.log(JSON.stringify({measured,python,buckets,bridge,browser_aggregate_rss_bytes:[rssBefore,await browserRss(browserSession)],worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
+  console.log(JSON.stringify({measured,python,buckets,bridge,v8_heap:readHeap?[heapBefore,await readHeap()]:undefined,browser_aggregate_rss_bytes:[rssBefore,await browserRss(browserSession)],worker_ready_ms:workerReady,pyodide_linear_memory_bytes:[memoryBefore,await worker.evaluate(()=>self.memory())],checksum:await page.evaluate(async()=>(await request('/api/save')).checksum)}));
 } finally {await browser.close();}
