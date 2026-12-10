@@ -651,6 +651,29 @@ class CoordinationTests(TestCase):
         self.assertEqual(new_window.city_profile(key), expected)
         self.assertNotEqual(expected, first)
 
+    def test_bounded_report_eviction_reopens_only_the_reverse_lane(self):
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        keys = [k for k, city in state.cities.items() if city.owner == 'wei']
+        a, b = keys[:2]
+        reports = state.extension['logistics']['reports']
+        arrived = dict(source=a, target=b, owner='wei', turn=state.turn,
+                       kind='transport_arrived', details={'grain': 1200})
+        other = dict(arrived, owner='wu')
+        reports[:] = [arrived] + [other.copy() for _ in range(99)]
+        plan = faction_economy.plan(game, state, 'wei', granary=True, coordinated=True)
+        cache = CityOfferCache()
+        cache.refresh(state, 'wei', plan)
+        cache.lanes.update({(a,b): 'outgoing', (b,a): 'blocked'})
+        self.assertIn(('ordinary', b, a), cache.blocked_pairs)
+        reports.append(other.copy())
+        reports[:] = reports[-100:]
+        cache.refresh(state, 'wei', plan)
+        self.assertEqual(cache.lanes, {(a,b): 'outgoing'})
+        self.assertNotIn(('ordinary', b, a), cache.blocked_pairs)
+
     def test_city_economic_results_refresh_receipts_and_endpoints(self):
         from remake.transport_offer_cache import CityOfferCache
         game = self.recovery()

@@ -10,7 +10,7 @@ try{
   await page.locator('#game-loading-start').click({timeout:180000});
   await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
   const save=await readFile(file,'utf8'), results=[];
-  for(const failure of ['control','missing_employee','unknown_version']){
+  for(const failure of ['control','missing_employee','stale_catalog','unknown_version']){
     if(!await page.evaluate(s=>loadSave(s),save))throw Error('Restore failed');
     await page.locator('#observer-speed').selectOption('instant');
     const row=await page.evaluate(async failure=>{
@@ -24,7 +24,8 @@ try{
           commands++;
           if(failure==='control')return response;
           const body=await response.json();
-          if(failure==='unknown_version')body.transport='unsupported';
+          if(failure==='stale_catalog')viewCache.clear();
+          else if(failure==='unknown_version')body.transport='unsupported';
           else{
             body.employee_ids=true;
             Object.values(body.view.catalog.civil_staff.cities)[0].employees=['unavailable'];
@@ -39,5 +40,21 @@ try{
        (results.length&&results[0].checksum!==row.checksum))throw Error(JSON.stringify(row));
     results.push(row);
   }
-  console.log(JSON.stringify({device,browser:browser.version(),results}));
+  const saved=await page.evaluate(async()=>JSON.stringify(await request('/api/save?compact=1')));
+  async function advance(){
+    return page.evaluate(async()=>{
+      const turn=view.game.turn;
+      if(!await command('observe_turn')||view.game.turn!==turn+1)throw Error('Turn failed');
+      return (await request('/api/save')).checksum;
+    });
+  }
+  const continued=await advance();
+  const old=page.workers().find(worker=>worker.url().includes('browser-engine-worker'));
+  const exited=new Promise(resolve=>old.once('close',resolve));
+  await page.reload();
+  await page.locator('#game-loading-start').click({timeout:180000});
+  await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
+  await exited;
+  if(!await page.evaluate(s=>loadSave(s),saved)||await advance()!==continued)throw Error('Worker restart diverged');
+  console.log(JSON.stringify({device,browser:browser.version(),results,restart_checksum:continued}));
 }finally{await browser.close();}

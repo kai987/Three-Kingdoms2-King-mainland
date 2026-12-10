@@ -224,6 +224,21 @@ class RegionalMarketTests(TestCase):
         restored.load_save(legacy.export_save(compact=True),0)
         self.assertEqual(restored.to_dict(),legacy.to_dict())
 
+    def test_scoped_prices_follow_published_stock_and_town_and_do_not_alias(self):
+        game = controlled()
+        state = game.state
+        with game._strategy_routes():
+            expected = pricing.snapshot(game, state, SOURCE)
+            changed = pricing.snapshot(game, state, SOURCE)
+            changed['buy'] = -100
+            self.assertEqual(pricing.snapshot(game, state, SOURCE), expected)
+            pricing.pool(state)['snapshots'][SOURCE] = [0, 10000]
+            depleted = pricing.snapshot(game, state, SOURCE)
+            improved = pricing.snapshot(game, state, SOURCE, 3)
+        self.assertEqual(depleted, pricing.snapshot(game, state, SOURCE))
+        self.assertEqual(improved, pricing.snapshot(game, state, SOURCE, 3))
+        self.assertNotEqual(expected['band'], depleted['band'])
+
     def test_regional_page_matches_destination_reference_including_blockers(self):
         from remake import logistics
         game = controlled()
