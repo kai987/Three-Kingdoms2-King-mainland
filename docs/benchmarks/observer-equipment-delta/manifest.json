@@ -28,6 +28,18 @@
       "view-cache.js": "b3df84ce14709f8d40519269623778dc0ac32481257a681083d1d979cfe2ec6a",
       "browser-engine-worker.js": "2356cc2f139c3e89afb1d5fdc34ab352aa321607f1383cfdc9ccff5bc0c91cb3",
       "browser-engine.js": "9273fc1f4e00f755d1aa3d6013bd7c7f46fe9c4557e5ce4cab448f1bfe58eb5f"
+    },
+    "technical": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "e23087610efa3a026d76b3682c09abce2252138d",
+      "content_sha256": "b2f639e95147b0224fedf38e9ada19663f74f323e6ec8fc615a6b34ea3496cbb",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "app.js": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+      "view-cache.js": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "browser-engine.js": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
     }
   },
   "input_sha256": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",

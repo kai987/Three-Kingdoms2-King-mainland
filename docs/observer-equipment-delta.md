@@ -49,3 +49,7 @@ for build in control candidate candidate control candidate control control candi
 done
 python3 docs/benchmarks/observer-prepared-cargo-evaluation/recompute.py .
 ```
+
+## Branch verification
+
+The full workflow on [technical commit `e2308761`](https://github.com/kai987/Three-Kingdoms2-King-mainland/commit/e23087610efa3a026d76b3682c09abce2252138d) passed. 34 jobs succeeded and 3 were skipped by workflow conditions. The exact-commit rebuild matched the control Python archive, WASM module and four browser transport scripts byte for byte. The archived candidate was exercised locally. [Full CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48608182091) · [Job receipts](benchmarks/observer-equipment-delta/ci.json) · [File checksums](benchmarks/observer-equipment-delta/SHA256SUMS)
