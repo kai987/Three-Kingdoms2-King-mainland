@@ -278,24 +278,26 @@ def _forecast_batch(game, state, jobs, turns):
         cache = phase[1].setdefault(('city_grain_forecasts', opening, logistics.LIMIT), {})
     schedule = (phase[1].setdefault('monthly_schedules', {})
                 if phase is not None and phase[0] is game.catalog.data else None)
-    misses, forecasts = {}, {}
+    misses, forecasts, signatures = {}, {}, {}
     for key, (row, inbound, held, income, docks) in jobs.items():
         city = state.cities[key]
         docks = docks or {}
-        inputs = dict(
-            grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
-            rations=row['residents'] + row['garrison'], wages=row['wage_grain'],
-            late=sum(amount for eta, amount in inbound.items() if eta > turns),
-            months=_monthly_schedule(game, state, city, row, turns, income, schedule),
-            receipts=[(inbound.get(day, 0), docks.get(day, 0)) for day in days])
+        months = _monthly_schedule(game, state, city, row, turns, income, schedule)
+        rations = row['residents'] + row['garrison']
+        signature = (turns, city.grain, held, row['fixed'], row['safety_reserve'], rations,
+                     row['wage_grain'], months, tuple(inbound.items()), tuple(docks.items()))
         cached = cache.get(key)
-        if cached is not None and inputs == cached[0]:
+        if cached is not None and signature == cached[0]:
             prior = cached[1]
             forecasts[key] = replace(prior, gaps=prior.gaps.copy(), balances=prior.balances.copy(),
                 receipts=prior.receipts.copy(), risky_receipts={}, conditional_receipts={}, convoy_receipts=[],
                 wharf_receipts=docks.copy())
         else:
-            misses[key] = inputs
+            signatures[key] = signature
+            misses[key] = dict(grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
+                               rations=rations, wages=row['wage_grain'], months=months,
+                               late=sum(amount for eta, amount in inbound.items() if eta > turns),
+                               receipts=[(inbound.get(day, 0), docks.get(day, 0)) for day in days])
     quotes = ()
     if misses:
         quotes = ai_core.invoke('city_grain_forecasts', opening=opening, limit=logistics.LIMIT,
@@ -315,7 +317,7 @@ def _forecast_batch(game, state, jobs, turns):
                                   agricultural_risk=tuple(risk) if risk else None, wharf_receipts=docks or {})
         if phase is not None:
             built = forecasts[key]
-            cache[key] = inputs, replace(built, gaps=built.gaps.copy(), balances=built.balances.copy(),
+            cache[key] = signatures[key], replace(built, gaps=built.gaps.copy(), balances=built.balances.copy(),
                                          receipts=built.receipts.copy())
     return forecasts
 
@@ -385,7 +387,8 @@ class FactionEconomyPlan:
 
 
 def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=HORIZON,
-         granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None, roster_memo=None):
+         granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None, roster_memo=None,
+         economy_memo=None):
     # The scheduler owns the memo for a single AI phase. Its commands do not
     # advance the calendar or change development, facilities, weather or owners.
     # Rebuild wallet, garrison and commitment inputs after every resource debit.
@@ -464,11 +467,27 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             staged[item.source_city_id] += item.amount
         if item.resource_type == 'grain':
             held_grain[item.source_city_id] += item.amount
-    forecast = {}
+    forecast = dict.fromkeys(budgets)
+    updated = {}
+    row_inputs = {}
     jobs, signatures, reused = {}, {}, {}
     next_date = (state.year + (state.month == 12), state.month % 12 + 1)
     for key, row in budgets.items():
         city = state.cities[key]
+        if economy_memo is not None:
+            # A single recovery phase fixes calendar, cultivation and rules. The
+            # budget service rechecks wallets, payroll, military and market inputs.
+            # Its stored base row is replaced on a miss or endpoint invalidation.
+            base_row = budget_memo[key][1]
+            flows = (turns, held_grain[key], bool(staged), staged.get(key), winter_reserves.get(key),
+                     shipments[key], due[key], uncertain[key], conditional[key], convoy_rows[key],
+                     wharf_inbound.get(key))
+            prior = economy_memo.get(key)
+            if prior is not None and prior[0] is base_row and prior[1] == flows:
+                budgets[key], forecast[key] = prior[2].copy(), replace(prior[3])
+                continue
+            updated[key] = row
+            row_inputs[key] = base_row, flows
         minimum = row['fixed']
         safety = minimum * (3 if row['front'] else 2)
         cached = forecast_memo.get(key) if forecast_memo is not None else None
@@ -494,7 +513,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             signatures[key] = inputs
         jobs[key] = row, shipments[key], held, next_income, docks
     fresh = _forecast_batch(game, state, jobs, turns)
-    for key, row in budgets.items():
+    for key, row in (updated if economy_memo is not None else budgets).items():
         city = state.cities[key]
         held, minimum, safety = held_grain[key], row['minimum_reserve'], row['safety_reserve']
         docks = wharf_inbound.get(key)
@@ -525,6 +544,8 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                    above_strategy=max(0, city.grain-held-row['target']),
                    exportable=max(0, city.grain-held-reserve))
         row.update(capacity(game, state, city, row))
+        if economy_memo is not None:
+            economy_memo[key] = (*row_inputs[key], row.copy(), replace(projected))
     return FactionEconomyPlan(owner, budgets, forecast, book,
                              sum(state.officers[ident].troops for ident in away))
 

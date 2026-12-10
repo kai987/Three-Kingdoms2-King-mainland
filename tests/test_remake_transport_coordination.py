@@ -651,6 +651,53 @@ class CoordinationTests(TestCase):
         self.assertEqual(new_window.city_profile(key), expected)
         self.assertNotEqual(expected, first)
 
+    def test_city_economic_results_refresh_receipts_and_endpoints(self):
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        cache = CityOfferCache()
+        def read():
+            return faction_economy.plan(game, state, 'wei', granary=True, coordinated=True,
+                budget_memo=cache.budgets, roster_memo=cache.roster_totals, economy_memo=cache.economy_rows)
+        def compare():
+            result = read()
+            reference = faction_economy.plan(game, state, 'wei', granary=True, coordinated=True)
+            self.assertEqual(result, reference)
+            self.assertEqual(list(result.cities), list(reference.cities))
+            return result
+        first = compare()
+        with patch.object(faction_economy, 'capacity', wraps=faction_economy.capacity) as measure:
+            self.assertEqual(read(), first)
+            self.assertEqual(measure.call_count, 0)
+        a, b = list(first.cities)[:2]
+        state.cities[a].grain -= 1
+        cache.after_order(SimpleNamespace(channel='ordinary', source=a, target=b), True)
+        compare()
+        cache.after_order(SimpleNamespace(channel='regional'), False)
+        self.assertFalse(cache.economy_rows)
+        compare()
+
+    def test_faction_route_book_rechecks_ownership_weather_and_transit(self):
+        from remake import supply_sources
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        weather = {}
+        with game._strategy_routes():
+            first = supply_sources.route_book(game, state, 'wei', weather)
+            key = next(key for key, city in state.cities.items() if city.owner == 'wei')
+            state.cities[key].grain += 1
+            self.assertIs(first, supply_sources.route_book(game, state, 'wei', weather))
+            state.cities[key].owner = 'neutral'
+            conquered = supply_sources.route_book(game, state, 'wei', weather)
+            self.assertIsNot(first, conquered)
+            weather = {}
+            changed = supply_sources.route_book(game, state, 'wei', weather)
+            self.assertIsNot(changed, conquered)
+            with patch.object(supply_sources.historical_campaigns,'transit_allowed',return_value=True):
+                self.assertIsNot(changed, supply_sources.route_book(game, state, 'wei', weather))
+
     def test_recovery_roster_snapshot_expires_after_a_compound_order(self):
         from remake import military_budget
         from remake.transport_offer_cache import CityOfferCache

@@ -99,6 +99,25 @@ def wait_for(game, condition, turns=16):
 
 
 class TransshipmentTests(unittest.TestCase):
+    def test_active_feeder_economy_repeats_and_survives_restore(self):
+        from remake import faction_economy
+        from remake.transport_offer_cache import CityOfferCache
+        game = world(granary=3021)
+        create(game)
+        dispatch(game, 0, FEEDERS[0], offer(game, 0, FEEDERS[0])['max_cargo'])
+        self.assertIsNone(plan(game)['batches'][0]['receipt'])
+        saved = game.export_save(compact=True)
+        other = Headless(game.catalog, record_journal=False)
+        other.load_save(saved, 0)
+        cache = CityOfferCache()
+        with grain_units.using(game.state):
+            original = faction_economy.plan(other, other.state, 'wu', granary=True, coordinated=True)
+            for _ in range(2):
+                same = faction_economy.plan(game, game.state, 'wu', granary=True, coordinated=True,
+                    budget_memo=cache.budgets, roster_memo=cache.roster_totals, economy_memo=cache.economy_rows)
+                self.assertEqual(original, same)
+            self.assertEqual(saved, game.export_save(compact=True))
+
     def test_two_real_land_feeders_merge_at_pure_river_and_split_into_two_land_convoys(self):
         for granary in (0,302,3021):
             with self.subTest(granary=granary):
