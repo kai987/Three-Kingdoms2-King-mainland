@@ -20,6 +20,9 @@ try {
   let hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
   if(detail==='physical' || detail==='physical-functions') hooks+='\n_trace_prep_lines='+
     (detail==='physical'?'True':'False')+'\n'+await readFile(new URL('./physical-profile-hooks.py',import.meta.url),'utf8');
+  const cargo=['cargo-turn','cargo-search'].includes(detail);
+  if(cargo) hooks='_cargo_detail='+(detail==='cargo-search'?'True':'False')+'\n'+
+    await readFile(new URL('./cargo-turn-hooks.py',import.meta.url),'utf8');
   const coherent=['coherent-quotes','coherent-quotes-size'].includes(detail);
   if(coherent) hooks='_quote_size='+
     (detail.endsWith('-size')?'True':'False')+'\n'+await readFile(new URL('./coherent-quote-hooks.py',import.meta.url),'utf8');
@@ -30,7 +33,7 @@ try {
     component='self.supplyComponentTimes={acquire:0,compute:0,write:0,release:0,calls:0};\n'+await readFile(new URL('./supply-price-batch.js',import.meta.url),'utf8');
     hooks='_boundary_mode='+JSON.stringify(detail)+'\n'+await readFile(new URL('./supply-boundary-hooks.py',import.meta.url),'utf8');
   }
-  if(detail!=='physical-wire' && detail!=='faction-planning' && !detail?.startsWith('supply-boundary')) await page.route('**/march-abi.js*',async route=>{
+  if(!cargo && detail!=='physical-wire' && detail!=='faction-planning' && !detail?.startsWith('supply-boundary')) await page.route('**/march-abi.js*',async route=>{
     const response=await route.fetch();
     let source=await response.text();
     for(const [marker,replacement] of [
@@ -88,12 +91,14 @@ try {
   const bridge=await worker.evaluate(()=>({wasm_calls:self.abiSamples,supply_component:self.supplyComponentTimes,dispatch:self.dispatchEnd-self.dispatchStart,
     conversion:self.convertEnd-self.dispatchEnd,body_length:self.replySize,unit:self.payloadUnit}));
   const python=JSON.parse(await worker.evaluate(()=>self.profile()));
-  const py=Object.values(python.functions).reduce((t,r)=>t+r[2],0);
-  const buckets={...python.owners_ms,worker_message_and_other:measured.fetch-py,
+  const phases=detail==='cargo-turn'?python.elapsed_ms:python.owners_ms;
+  const py=detail==='cargo-turn'?Object.values(phases).reduce((a,b)=>a+b,0):
+    Object.values(python.functions).reduce((t,r)=>t+r[2],0);
+  const buckets={...phases,worker_message_and_other:measured.fetch-py,
     response_decode_and_request:measured.request-measured.fetch,
     map:measured.map,other_render:measured.render-measured.map,
     other_main_thread:measured.total_ms-measured.request-measured.render};
-  const canonicalView=coherent?await page.evaluate(async()=>{
+  const canonicalView=(coherent || cargo)?await page.evaluate(async()=>{
     const bytes=new TextEncoder().encode(JSON.stringify(view,(_,v)=>v && typeof v==='object' && !Array.isArray(v)
       ? Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v));
     const hash=await crypto.subtle.digest('SHA-256',bytes);

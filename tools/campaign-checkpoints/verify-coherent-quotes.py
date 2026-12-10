@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
-from remake import transport_candidates, winter_forecast, winter_travel
+from remake import logistics_rules, transport_candidates, winter_forecast, winter_travel
 from remake.campaign import digest
 
 spec = importlib.util.spec_from_file_location("planning_receipts",Path(__file__).with_name("verify-recovery-planning.py"))
@@ -16,9 +16,10 @@ receipts = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(receipts)
 
 
-def audit(path, turns, shadow):
+def audit(path, turns, shadow, *, cargo_trials=False):
     counter = Counter()
     batches = []
+    searches = []
     cls = transport_candidates.Pass
     original = cls._city_routes
     def traced(operation, demands, plan, **kwargs):
@@ -38,6 +39,18 @@ def audit(path, turns, shadow):
 
     with ExitStack() as hooks:
         hooks.enter_context(patch.object(cls,'_city_routes',traced))
+        if cargo_trials:
+            minimum = logistics_rules.minimum_shipment
+            def record_search(need, room, delivered):
+                trials = []
+                def evaluate(load):
+                    net = delivered(load)
+                    trials.append((load, net))
+                    return net
+                result = minimum(need, room, evaluate)
+                searches.append(dict(need=need,room=room,trials=trials,result=result))
+                return result
+            hooks.enter_context(patch.object(logistics_rules,'minimum_shipment',record_search))
         if shadow:
             from remake import supply_itinerary
             estimate = winter_forecast.estimate
@@ -60,6 +73,8 @@ def audit(path, turns, shadow):
             hooks.enter_context(patch.object(winter_forecast,'estimate',check_estimate))
             hooks.enter_context(patch.object(winter_travel,'checkpoint_forecast',check_meal))
         outcome=receipts.page_receipts(path,turns)
+    if cargo_trials:
+        outcome['shipment_searches'] = searches
     return dict(checkpoint=sha256(path.read_bytes()).hexdigest(), batches=batches, shadow=counter, **outcome)
 
 
@@ -68,5 +83,6 @@ if __name__ == '__main__':
     parser.add_argument('save',type=Path)
     parser.add_argument('--turns',type=int,default=1)
     parser.add_argument('--shadow',action='store_true',help='Compare every physical quote in active prototype batches')
+    parser.add_argument('--cargo-trials',action='store_true',help='Record each actual gross load and delivered amount')
     args=parser.parse_args()
-    print(json.dumps(audit(args.save,args.turns,args.shadow),ensure_ascii=False,separators=(',',':')))
+    print(json.dumps(audit(args.save,args.turns,args.shadow,cargo_trials=args.cargo_trials),ensure_ascii=False,separators=(',',':')))
