@@ -20,13 +20,14 @@ try {
   let hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
   if(detail==='physical' || detail==='physical-functions') hooks+='\n_trace_prep_lines='+
     (detail==='physical'?'True':'False')+'\n'+await readFile(new URL('./physical-profile-hooks.py',import.meta.url),'utf8');
+  if(detail==='faction-planning') hooks=await readFile(new URL('./faction-planning-hooks.py',import.meta.url),'utf8');
   if(detail==='physical-wire') hooks=await readFile(new URL('./physical-wire-hooks.py',import.meta.url),'utf8');
   let component = '';
   if(detail?.startsWith('supply-boundary')) {
     component='self.supplyComponentTimes={acquire:0,compute:0,write:0,release:0,calls:0};\n'+await readFile(new URL('./supply-price-batch.js',import.meta.url),'utf8');
     hooks='_boundary_mode='+JSON.stringify(detail)+'\n'+await readFile(new URL('./supply-boundary-hooks.py',import.meta.url),'utf8');
   }
-  if(detail!=='physical-wire' && !detail?.startsWith('supply-boundary')) await page.route('**/march-abi.js*',async route=>{
+  if(detail!=='physical-wire' && detail!=='faction-planning' && !detail?.startsWith('supply-boundary')) await page.route('**/march-abi.js*',async route=>{
     const response=await route.fetch();
     let source=await response.text();
     for(const [marker,replacement] of [
