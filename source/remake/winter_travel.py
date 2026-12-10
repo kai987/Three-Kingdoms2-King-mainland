@@ -212,8 +212,9 @@ def candidate_quotes(game, state):
                 tuple((key, r['index'], r['state']) for key, r in pool['ice'].items()))
     record = phase[1].get('physical_forecasts')
     if record is None or record[0] != snapshot:
-        record = phase[1]['physical_forecasts'] = snapshot, {}, {}
-    token = _quote_window.set((game, state, {}, record[1], record[2]))
+        record = phase[1]['physical_forecasts'] = snapshot, {}, {}, any(
+            row['state'] >= 1 for row in pool['ice'].values())
+    token = _quote_window.set((game, state, {}, record[1], record[2], record[3]))
     try:
         with weather.quote_movement(state):
             yield record[1]
@@ -232,7 +233,7 @@ def _planning_forecasts(game, state, quote):
     window = _quote_window.get()
     if window is None or window[0] is not game or window[1] is not state or not quote.get('routes'):
         return None
-    _, _, objects, shapes, _ = window
+    objects, shapes = window[2], window[3]
     identity = id(quote)
     if identity not in objects:
         # Same canonical directed parts as the calculators. Checkpoint closure
@@ -397,6 +398,11 @@ def quote_turns(game,state,quote):
 def route_risk(game,state,quote,days):
     """A public cold/ice trend for protecting a pending winter return."""
     if weather.stage(state)<5:
+        return ()
+    # Every risk branch below requires at least state 1. The immutable
+    # quotation window already checked every reach when dating the graph.
+    window = _quote_window.get()
+    if window is not None and window[0] is game and window[1] is state and not window[5]:
         return ()
     forecasts = _planning_forecasts(game, state, quote)
     key = 'ice_risk', min(days, 10)

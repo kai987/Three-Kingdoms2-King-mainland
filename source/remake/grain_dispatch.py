@@ -7,16 +7,19 @@ from .errors import GameError
 from .officers import ref_sort_key
 
 
-def _donors(game, state, plan, *, coordinated=False, reserve=False):
+def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None):
     owner = plan.owner
     pool = state.extension['logistics']
-    active = transport_capacity.activity(state)
-    absent = city_economy.absent_troops(game, state)
-    posts = domestic.appointments(state, owner)
+    active = context.activity if context else transport_capacity.activity(state)
+    absent = context.absent_troops if context else city_economy.absent_troops(game, state)
+    posts = context.posts if context else domestic.appointments(state, owner)
     reserved_officers = {posts.get('civil'), posts.get('military'), state.extension['leaders'].get(owner)}
-    for order in state.extension['ai_strategy'].get(owner, {}).get('orders', ()):
-        if order['march_id'] is None and order['departure_turn'] >= state.turn:
-            reserved_officers.update(order['officers'])
+    if context:
+        reserved_officers.update(context.assigned)
+    else:
+        for order in state.extension['ai_strategy'].get(owner, {}).get('orders', ()):
+            if order['march_id'] is None and order['departure_turn'] >= state.turn:
+                reserved_officers.update(order['officers'])
     groups, excluded = defaultdict(list), {}
     for key, budget in plan.budgets.items():
         city, ledger = state.cities[key], pool['cities'][key]

@@ -130,13 +130,13 @@ class Planner:
     """One demand pass. Path books are scoped to the unchanged route state."""
 
     def __init__(self, game, state, owner, *, decision=None, automatic=False, include_routes=False,
-                 coordinated=False, reuse_sources=False):
+                 coordinated=False, reuse_sources=False, context=None):
         self.game, self.state, self.owner = game,state,owner
         self.decision, self.automatic = decision,automatic
-        self.holdings=[c for c in state.cities.values() if c.owner==owner]
-        self.active=transport_capacity.activity(state)
-        self.absent=game._march_ids(state) | facilities._battle_ids(state)
-        self.posts=domestic.appointments(state,owner)
+        self.holdings = context.cities.values() if context else [c for c in state.cities.values() if c.owner==owner]
+        self.active = context.activity if context else transport_capacity.activity(state)
+        self.absent = context.absent_officers if context else game._march_ids(state) | facilities._battle_ids(state)
+        self.posts = context.posts if context else domestic.appointments(state, owner)
         self.routes={}
         self.route_query=None
         self.work=Counter()
@@ -189,15 +189,8 @@ class Planner:
         _,policy,escort,ration_stock=entity
         return (city, policy, escort, ration_stock, amount, prices), None
 
-    def options(self, target, requested, *, source=None, purpose='procurement', deadline=None,
-                coordination_safety=None, recovery_reserve=False, sources=None, lane_reasons=None):
-        game,state,owner=self.game,self.state,self.owner
-        failures=Counter()
-        if (market_pricing.stage(state)<market_pricing.PROCUREMENT or not facilities._ready(state,owner)
-                or target.owner!=owner or not command_books.can_spend(state,owner,2)):
-            return [], {'city_or_orders':1}
-        candidates=[]
-        protect_stock = deadline is None or deadline > 30
+    def _sources(self, target, source, sources, purpose, protect_stock, recovery_reserve):
+        candidates, rejected = [], {}
         for city in self.holdings:
             if (city.id == target.id or source is not None and city.id != source
                     or sources is not None and city.id not in sources):
@@ -210,13 +203,48 @@ class Planner:
                 if key not in self._source_offers:
                     self._source_offers[key] = self._source_offer(city, purpose, protect_stock, recovery_reserve)
                 offer, reason = self._source_offers[key]
-            counts = failures if lane_reasons is None else lane_reasons[city.id, target.id]
             if reason:
-                counts[reason] += 1
+                rejected[city.id] = reason
             elif offer[1]['target_city'] not in (None, target.id):
-                counts['source_policy'] += 1
+                rejected[city.id] = 'source_policy'
             else:
                 candidates.append(offer)
+        return candidates, rejected
+
+    def prepare_page(self, targets, sources, recovery_reserve):
+        """Prepare directed searches for the exact eligible lanes of one read-only page."""
+        prepared, searches = {}, {}
+        for target, deadline in targets:
+            candidates, rejected = self._sources(target, None, sources, 'procurement', deadline > 30,
+                                                 recovery_reserve)
+            prepared[target.id] = candidates, rejected
+            for city, policy, *_ in candidates:
+                key = policy['allow_sea'], policy['allow_special']
+                if key not in searches:
+                    searches[key] = policy, set()
+                searches[key][1].add((city.id, target.id))
+        for key, (policy, pairs) in searches.items():
+            stored, visited = self.routes.setdefault(key, ({}, set()))
+            missing = pairs - visited
+            if missing:
+                needed = sorted(missing | {(b, a) for a, b in missing})
+                stored.update(self.route_query(self.game, self.state, self.owner, needed, policy))
+                visited.update(needed)
+                self.work.update(route_searches=1, quotations=len(needed))
+        return prepared
+
+    def options(self, target, requested, *, source=None, purpose='procurement', deadline=None,
+                coordination_safety=None, recovery_reserve=False, sources=None, lane_reasons=None, prepared=None):
+        game,state,owner=self.game,self.state,self.owner
+        failures=Counter()
+        if (market_pricing.stage(state)<market_pricing.PROCUREMENT or not facilities._ready(state,owner)
+                or target.owner!=owner or not command_books.can_spend(state,owner,2)):
+            return [], {'city_or_orders':1}
+        candidates, rejected = (prepared if prepared is not None else self._sources(
+            target, source, sources, purpose, deadline is None or deadline > 30, recovery_reserve))
+        for key, reason in rejected.items():
+            counts = failures if lane_reasons is None else lane_reasons[key, target.id]
+            counts[reason] += 1
         self.work['candidate_sources']+=len(candidates)
         if not candidates:
             return [],dict(failures)
