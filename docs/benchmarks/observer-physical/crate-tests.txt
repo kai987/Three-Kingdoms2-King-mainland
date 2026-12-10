@@ -1,0 +1,60 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.26
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.149
+   Compiling serde v1.0.229
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling syn v3.0.6
+   Compiling serde_derive v1.0.229
+   Compiling march-core v0.1.0 (<worktree>/crates/march-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.70s
+     Running unittests src/lib.rs (crates/march-core/target/debug/deps/march_core-c51a481e6a90d6d3)
+
+running 1 test
+test paths::supply_graph_tests::destination_queries_reuse_only_an_identical_graph ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (crates/march-core/target/debug/deps/march_core_json-11e1c404784dd0ca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/protocol.rs (crates/march-core/target/debug/deps/protocol-f087377bc06dc64e)
+
+running 13 tests
+test invalid_ratio_and_troops_reject_float_and_boolean_spellings ... ok
+test registry_handles_are_released_without_aliasing_a_new_context ... ok
+test restore_route_checks_reject_malformed_indices_and_months ... ok
+test sea_wind_reverses_with_direction_and_month_but_april_is_unchanged ... ok
+test proportional_survivors_conserve_whole_army_and_input_order ... ok
+test registered_road_sections_match_literal_validation_requests ... ok
+test raw_abi_owns_separate_buffers_and_preserves_version ... ok
+test malformed_json_and_incomplete_protocol_return_errors_without_panics ... ok
+test scalar_direct_ties_use_id_while_batch_ties_preserve_route_order ... ok
+test survival_preview_merges_sea_storm_once_in_first_occurrence_order ... ok
+test neutral_corridors_connect_friendly_destinations_but_never_extend_attack_reach ... ok
+test yinping_direction_and_ziwu_season_use_plain_baseline ... ok
+test tactical_rosters_allow_mid_battle_conversion_and_reinforcements ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/river.rs (crates/march-core/target/debug/deps/river-8eb845398649dabc)
+
+running 4 tests
+test river_rounds_aggregate_water_time_once_and_rejects_invalid_flow ... ok
+test one_way_river_blocks_reverse_quotes_with_a_land_alternative ... ok
+test river_mode_quotes_direct_water_while_land_stays_land ... ok
+test river_current_is_directional_and_never_seasonal_or_lossy ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests march_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

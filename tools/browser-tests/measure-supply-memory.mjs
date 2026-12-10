@@ -16,6 +16,11 @@ try {
   const cdp=await browser.newBrowserCDPSession();
   const page=await browser.newPage(device==='touch'?{hasTouch:true,isMobile:true,viewport:{width:412,height:915}}:{});
   const gc=`import gc, time
+from remake import winter_forecast as _winter
+def _memory_counts():
+    sections = getattr(_winter, '_whole_sections', None)
+    return dict(tracked=len(gc.get_objects()), forecast_caches=_winter.cache_stats(),
+                whole_sections=sections.cache_info()._asdict() if sections else None)
 _probe_gc = [0, 0., 0.]
 def _watch_gc(phase, info):
     if phase == 'start':
@@ -30,7 +35,7 @@ gc.callbacks.append(_watch_gc)`;
     const transfer="self.postMessage({type:'response',id:message.id,status:value.status,body:buffer},[buffer]);";
     if(!source.includes(marker)||!source.includes(transfer))throw Error('Worker probe boundary changed');
     const hooks='self.replyBuffers=[0,0,0];py.runPython('+JSON.stringify(gc)+');'+
-      'self.probeMemory=()=>({heap:py._module.HEAPU8.buffer.byteLength,gc:JSON.parse(py.runPython("json.dumps(_probe_gc[:2])")),buffers:[...self.replyBuffers]});';
+      'self.probeMemory=()=>({python:JSON.parse(py.runPython("json.dumps(_memory_counts())")),heap:py._module.HEAPU8.buffer.byteLength,gc:JSON.parse(py.runPython("json.dumps(_probe_gc[:2])")),buffers:[...self.replyBuffers]});';
     await route.fulfill({response,body:source.replace(marker,hooks+marker)
       .replace(transfer,'self.replyBuffers[0]++;self.replyBuffers[1]+=buffer.byteLength;'+transfer+
                         'if(buffer.byteLength)self.replyBuffers[2]++;')});
@@ -47,9 +52,33 @@ gc.callbacks.append(_watch_gc)`;
   await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
   const startupMs=performance.now()-start;
   const worker=page.workers().find(w=>w.url().includes('browser-engine-worker'));
+  const renderer = await page.context().newCDPSession(page);
+  const {targetInfos} = await cdp.send('Target.getTargets');
+  const target = targetInfos.find(target=>target.type==='worker' && target.url===worker.url());
+  if(!target) throw Error('Observer worker isolate unavailable');
+  const {sessionId} = await cdp.send('Target.attachToTarget',{targetId:target.targetId});
+  let messageId = 0;
+  function workerHeap() {
+    const id = ++messageId;
+    return new Promise((resolve,reject)=>{
+      const receive = event=>{
+        if(event.sessionId!==sessionId) return;
+        const reply=JSON.parse(event.message);
+        if(reply.id!==id) return;
+        cdp.off('Target.receivedMessageFromTarget',receive);
+        if(reply.error) reject(Error(reply.error.message));
+        else resolve(reply.result.usedSize);
+      };
+      cdp.on('Target.receivedMessageFromTarget',receive);
+      cdp.send('Target.sendMessageToTarget',{sessionId,message:JSON.stringify({id,method:'Runtime.getHeapUsage'})})
+        .catch(err=>{cdp.off('Target.receivedMessageFromTarget',receive);reject(err);});
+    });
+  }
   const snapshots=[];
   async function record(label){
-    snapshots.push({label,rss:await rss(),...await worker.evaluate(()=>self.probeMemory()),
+    const jsMainUsed=(await renderer.send('Runtime.getHeapUsage')).usedSize;
+    const jsWorkerUsed=await workerHeap();
+    snapshots.push({label,rss:await rss(),jsMainUsed,jsWorkerUsed,...await worker.evaluate(()=>self.probeMemory()),
       turn:await page.evaluate(()=>view.game?.turn??null)});
   }
   async function restore(bytes){

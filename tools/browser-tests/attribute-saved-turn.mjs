@@ -11,13 +11,16 @@ async function browserRss(browserSession){
   const {stdout}=await exec('ps',['-o','rss=','-p',ids.join(',')]);
   return stdout.trim().split(/\s+/).reduce((sum,kib)=>sum+Number(kib)*1024,0);
 }
-const [url, file] = process.argv.slice(2);
+const [url, file, detail] = process.argv.slice(2);
 if (!file || !['localhost','127.0.0.1'].includes(new URL(url).hostname)) throw Error('Expected local game URL and save');
 const browser=await chromium.launch({channel:'chromium'});
 try {
   const page=await browser.newPage();
-  const hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
-  await page.route('**/march-abi.js*',async route=>{
+  let hooks=await readFile(new URL('./observer-runtime-hooks.py',import.meta.url),'utf8');
+  if(detail==='physical' || detail==='physical-functions') hooks+='\n_trace_prep_lines='+
+    (detail==='physical'?'True':'False')+'\n'+await readFile(new URL('./physical-profile-hooks.py',import.meta.url),'utf8');
+  if(detail==='physical-wire') hooks=await readFile(new URL('./physical-wire-hooks.py',import.meta.url),'utf8');
+  if(detail!=='physical-wire') await page.route('**/march-abi.js*',async route=>{
     const response=await route.fetch();
     let source=await response.text();
     for(const [marker,replacement] of [

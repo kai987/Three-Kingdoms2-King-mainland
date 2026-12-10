@@ -554,6 +554,43 @@ class CoordinationTests(TestCase):
             state.extension['city_development']['cities'][city.id]['land'] += 1
             self.assertIsNot(read(), original)
 
+    def test_city_batch_matches_independent_cities_after_a_regional_outlook_changes(self):
+        from remake import winter_agriculture as agriculture
+        if not faction_economy.ai_core.enabled():
+            self.skipTest('Native batch uses Rust')
+        game = self.recovery(weather_rules_version=23, weather_forecast_version=231)
+        state = game.state
+        state.month, state.day = 5, 1
+        owner = Counter(c.owner for c in state.cities.values() if c.owner != 'neutral').most_common(1)[0][0]
+        with game._strategy_routes(), grain_units.using(state), patch.object(
+                agriculture, 'planning_enabled', return_value=True):
+            rows = faction_economy.plan(game, state, owner).budgets
+            jobs = {key: (row, {}, 0, city_economy.monthly_income(game, key, state), {})
+                    for key, row in rows.items()}
+            regions = {agriculture.region_for(game, key) for key in jobs}
+            self.assertLess(len(regions), len(jobs))
+            def read():
+                return faction_economy._forecast_batch(game, state, jobs, 9)
+            def reference():
+                return {key: faction_economy._forecast(game, state, state.cities[key], row,
+                            arrivals, held, 9, income, docks)
+                        for key, (row, arrivals, held, income, docks) in jobs.items()}
+            with patch.object(agriculture, 'planning_multiplier', return_value=100):
+                self.assertEqual(read(), reference())
+            self.assertGreater(len(regions), 1)
+            changed_region = sorted(regions)[0]
+            changed_cities = {key for key in jobs if agriculture.region_for(game, key) == changed_region}
+
+            def risk(state, region, date):
+                return 75 if region == changed_region else 100
+
+            with patch.object(agriculture, 'planning_multiplier', side_effect=risk):
+                with patch.object(faction_economy, '_forecast_months',
+                                  wraps=faction_economy._forecast_months) as recalculate:
+                    actual = read()
+                self.assertCountEqual([call.args[2].id for call in recalculate.call_args_list], changed_cities)
+                self.assertEqual(actual, reference())
+
     def test_same_phase_rust_batch_invalidates_only_changed_city_inputs(self):
         core = faction_economy.ai_core
         if not core.enabled():
