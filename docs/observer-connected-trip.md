@@ -61,8 +61,21 @@ The verified Python bundle grew from 1,036,247 to 1,077,856 bytes (+41,609), wit
 
 ## Validation scope
 
-The four-window comparison was admitted by the passing screen. Its final receipts are being collected separately.
+The four counterbalanced five-turn windows matched all 2,100 action/order entries, 669 pages, ranked alternatives, rejection reasons, RNG, saves and reconstructed browser views. Median latencies and tolerance outcomes were:
+
+| First turn | Control | Candidate | Delta | Allowed regression | Within tolerance |
+|---|---:|---:|---:|---:|---|
+| 1 | 736.20 ms | 715.45 ms | -20.75 ms | 25.00 ms | Yes |
+| 181 | 1039.30 ms | 1034.00 ms | -5.30 ms | 31.18 ms | Yes |
+| 721 | 1604.90 ms | 1574.55 ms | -30.35 ms | 48.15 ms | Yes |
+| 736 | 1590.35 ms | 1465.15 ms | -125.20 ms | 47.71 ms | Yes |
+
+[Window observations](benchmarks/observer-connected-trip/windows-summary.json)
 
 The failed gate ended retention testing. The 720- and 180-turn campaigns, 27 reloads, 100-turn memory soak and extended desktop/touch worker-recovery runs were not performed for this candidate. The development tip uses the accepted game and source trees.
 
 Control commit `bce6f9f74521aa11b4f5d1ea5c15621eb2f49993`; accepted source before the experiment `826005ac29bd8c4a15cfb49075fb1fda8cff6ad6`; functional experiment [`a0f61424`](https://github.com/kai987/Three-Kingdoms2-King-mainland/commit/a0f61424781a282bacded6b5f4318c3e4ded133b). The measured export's recorded control SHA plus the frozen functional patch identifies the exact experimental source. [Reproduction](benchmarks/observer-connected-trip/REPRODUCE.md) · [Build and asset hashes](benchmarks/observer-connected-trip/freeze.json) · [Independent checks](benchmarks/observer-connected-trip/verify.py)
+
+## Final development-branch verification
+
+Full CI on [technical commit `4cc5b729`](https://github.com/kai987/Three-Kingdoms2-King-mainland/commit/4cc5b729973110800c1de8f73788c4437ca21b21) succeeded (34 successful jobs, 3 conditional skips). It tested the restored accepted runtime. The compiled candidate and its comparative measurements were verified locally. The exact technical export matched the control Python ZIP, Pyodide WASM, marching WASM, worker and browser transport assets byte for byte. This report and its final CI and paired-window receipts form an evidence-only follow-up. [Workflow run](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48628599357) · [Job receipts](benchmarks/observer-connected-trip/ci.json) · [Rebuild hashes](benchmarks/observer-connected-trip/technical-build.json) · [Checksums](benchmarks/observer-connected-trip/SHA256SUMS)

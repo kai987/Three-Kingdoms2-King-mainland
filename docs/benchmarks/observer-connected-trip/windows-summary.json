@@ -1,0 +1,30 @@
+{
+  "1": {
+    "control": 736.1999999880791,
+    "candidate": 715.4499999880791,
+    "delta_ms": -20.75,
+    "tolerance_ms": 25,
+    "within_tolerance": true
+  },
+  "181": {
+    "control": 1039.300000011921,
+    "candidate": 1034.0,
+    "delta_ms": -5.300000011920929,
+    "tolerance_ms": 31.179000000357625,
+    "within_tolerance": true
+  },
+  "721": {
+    "control": 1604.8999999761581,
+    "candidate": 1574.5500000715256,
+    "delta_ms": -30.34999990463257,
+    "tolerance_ms": 48.146999999284745,
+    "within_tolerance": true
+  },
+  "736": {
+    "control": 1590.3499999642372,
+    "candidate": 1465.1500000357628,
+    "delta_ms": -125.19999992847443,
+    "tolerance_ms": 47.71049999892711,
+    "within_tolerance": true
+  }
+}

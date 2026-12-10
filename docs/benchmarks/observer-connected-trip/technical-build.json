@@ -1,0 +1,36 @@
+{
+  "files": 5136,
+  "bytes": 649221310,
+  "commit": "4cc5b729973110800c1de8f73788c4437ca21b21",
+  "content_sha256": "10b9155344a87e44b478a5ec8b5cceba5519dd3813aea8cc8de5a0a43f48d385",
+  "assets": {
+    "runtime/python.zip": {
+      "bytes": 1036247,
+      "sha256": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780"
+    },
+    "runtime/engine-manifest.json": {
+      "bytes": 6657,
+      "sha256": "f35193b1f1a6d0654c91d6d3213e09b9ac143fd0067732a90fef5314a0c3fb74"
+    },
+    "wasm/march_core.wasm": {
+      "bytes": 451302,
+      "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "vendor/pyodide/pyodide.asm.wasm": {
+      "bytes": 9598218,
+      "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "app.js": {
+      "bytes": 375102,
+      "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040"
+    },
+    "view-cache.js": {
+      "bytes": 4319,
+      "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+    },
+    "browser-engine-worker.js": {
+      "bytes": 10750,
+      "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525"
+    }
+  }
+}
