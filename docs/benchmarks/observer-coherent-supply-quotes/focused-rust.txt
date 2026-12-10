@@ -1,0 +1,12 @@
+test_clear_dates_direction_rounding_and_scalar_fallbacks (__main__.SupplyItineraryTests.test_clear_dates_direction_rounding_and_scalar_fallbacks) ... ok
+test_real_ordinary_dispatch_from_both_evaluators (__main__.SupplyItineraryTests.test_real_ordinary_dispatch_from_both_evaluators) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.760s
+
+OK
+......................................................
+----------------------------------------------------------------------
+Ran 54 tests in 24.957s
+
+OK

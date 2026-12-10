@@ -1,0 +1,57 @@
+{
+  "control": {
+    "page_exclusive_ms": {
+      "source personnel and policy": 70.79999999999754,
+      "route preparation plus Python traversal": 39.49999988078992,
+      "legal route alternatives": 28.90000000000814,
+      "route shape lookup": 34.500000000017295,
+      "physical input construction": 70.0000000000127,
+      "seasonal projection": 68.39999999998892,
+      "seasonal lookup": 18.400000000006855,
+      "escorts and published provisions": 32.19999999998713,
+      "loading, delivery and cargo sizing": 89.19999999999905,
+      "quote construction and qualification": 117.9999999999861,
+      "paired trip and dated return": 25.199999999998113,
+      "fresh lane orchestration": 20.899999999996588,
+      "lane assembly, ranking and rejections": 102.90000000000354,
+      "existing WASM restore_route_legs": 6.199999928474426,
+      "existing WASM supply_forest": 3.8000001907348633
+    },
+    "page_total_ms": 728.9000000000012,
+    "fetch_outside_page_ms": 1140.2000000238406,
+    "request_outside_fetch_ms": 49.39999997615814,
+    "render_ms": 38.699999928474426,
+    "rest_of_public_command_ms": 9.800000071525574,
+    "complete_ms": 1967,
+    "overlapping_gc_ms": 43.400000000000105
+  },
+  "candidate": {
+    "page_exclusive_ms": {
+      "source personnel and policy": 71.79999999999431,
+      "route preparation plus Python traversal": 39.70000002384145,
+      "legal route alternatives": 29.80000000001315,
+      "route shape lookup": 33.999999999997144,
+      "clear interval certification": 5.300000000001859,
+      "clear leg pricing and lookup": 19.900000000006024,
+      "clear route assembly": 19.999999999993356,
+      "physical input construction": 24.199999999996002,
+      "seasonal projection": 30.20000000000511,
+      "seasonal lookup": 16.29999999999754,
+      "escorts and published provisions": 29.59999999999674,
+      "loading, delivery and cargo sizing": 81.99999999999719,
+      "quote construction and qualification": 111.30000000000261,
+      "paired trip and dated return": 24.000000000002686,
+      "fresh lane orchestration": 19.299999999994988,
+      "lane assembly, ranking and rejections": 96.10000000000252,
+      "existing WASM restore_route_legs": 6.299999952316284,
+      "existing WASM supply_forest": 4.100000023841858
+    },
+    "page_total_ms": 663.9000000000008,
+    "fetch_outside_page_ms": 1100.5999999999992,
+    "request_outside_fetch_ms": 42.199999928474426,
+    "render_ms": 35.60000002384186,
+    "rest_of_public_command_ms": 8.799999952316284,
+    "complete_ms": 1851.0999999046326,
+    "overlapping_gc_ms": 0.09999999999976694
+  }
+}

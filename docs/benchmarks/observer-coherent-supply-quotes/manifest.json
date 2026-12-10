@@ -1,0 +1,61 @@
+{
+  "control_git": "6019767f139a54f4d1431a152fd9a7e674dcd687",
+  "accepted_runtime": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "technical": "c9dbb96b96df2030271e297cfc795bf6dddbd4e2",
+  "prototype_patch_sha256": "5f54726bfc9dcc9a1b2e951336afce494375d19eaf2ecc69e271aec648b931b8",
+  "builds": {
+    "control": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "6019767f139a54f4d1431a152fd9a7e674dcd687",
+      "content_sha256": "9f93a86e4b10943016ed606a371b25aa6d753c9a2c58ab16a5321f12ecdddfa2",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "candidate": {
+      "files": 5136,
+      "bytes": 649223536,
+      "commit": "6019767f139a54f4d1431a152fd9a7e674dcd687",
+      "content_sha256": "a1ac95e4dc61cc7556cd44b6975df67389d81a526e0f4ced06b31037b24967fa",
+      "runtime/python.zip": "ac894b93802eb2d2deb2aa2bdc300870240a791c70e64d02c63e4a39f3fdc8f0",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "exact": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "c9dbb96b96df2030271e297cfc795bf6dddbd4e2",
+      "content_sha256": "3f493e20ed21f1d3a4bf091068c5646360df7b0e8c52f4a4f6952a50658e762e",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    }
+  },
+  "machine": "Apple M1 Pro, arm64",
+  "browser": "156.0.8078.4",
+  "checkpoint_sha256": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+  "browser_view_sha256": "568dbed7880464ab93b179629137f4008bf84c1704bef175668977ebe6410980",
+  "native_receipt": {
+    "turn": 737,
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "view": "12b8556eca4c0c11d72a3fa8dfb7d31f5545fe18248dfdede4957a11439fe6ed",
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "orders": "3d73bd71e652410f62a8d0da57e9622e024f3285efcf561f0720dea9571966f0",
+    "order_entries": 107,
+    "decisions": "c75028123d0334cc5abb7936180e3ecce9446558926407153d9bc9d388196624",
+    "fresh_city": {
+      "granary": 251,
+      "local": 10,
+      "ordinary": 90,
+      "regional": 89
+    },
+    "considered": 1910,
+    "reused": 1470
+  },
+  "full_candidate_pages": 70,
+  "paired_fresh_groups": 83,
+  "shadow": {
+    "seasonal_checked": 3335
+  }
+}
