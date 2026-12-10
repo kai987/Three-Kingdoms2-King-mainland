@@ -1,0 +1,3428 @@
+[
+  {
+    "run": 48493804767,
+    "models": {
+      "original": {
+        "fixed_starts": 1022.0,
+        "runner_adjusted": 1022.0
+      },
+      "durations only": {
+        "fixed_starts": 978.28,
+        "runner_adjusted": 1007.83
+      },
+      "moderate fifth": {
+        "fixed_starts": 969.91,
+        "runner_adjusted": 984.61
+      },
+      "larger fifth": {
+        "fixed_starts": 1046.93,
+        "runner_adjusted": 956.17
+      },
+      "full fifth": {
+        "fixed_starts": 1170.52,
+        "runner_adjusted": 1005.05
+      },
+      "equal": {
+        "fixed_starts": 1237.62,
+        "runner_adjusted": 1249.55
+      }
+    },
+    "observed": {
+      "python": [
+        {
+          "shard": 1,
+          "predicted_ms": 641511,
+          "observed_ms": 740512,
+          "test_step_seconds": 751,
+          "delay": 3,
+          "runner_factor": 1.092277804759592,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              337790,
+              299290,
+              311885
+            ],
+            [
+              "tests/test_remake_tactical_ai.py",
+              53591,
+              36271,
+              46380
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              40804,
+              38180,
+              36723
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              39274,
+              30150,
+              34789
+            ],
+            [
+              "tests/test_remake_songjian_luxing.py",
+              30708,
+              28703,
+              28765
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 641509,
+          "observed_ms": 412743,
+          "test_step_seconds": 419,
+          "delay": 3,
+          "runner_factor": 0.8066575272041813,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              122579,
+              268313,
+              156993
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              28493,
+              41625,
+              35089
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              25882,
+              34444,
+              32397
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              22742,
+              37973,
+              27948
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              19748,
+              21026,
+              25221
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 641509,
+          "observed_ms": 673930,
+          "test_step_seconds": 683,
+          "delay": 3,
+          "runner_factor": 1.0935861146559522,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              94562,
+              114904,
+              85254
+            ],
+            [
+              "tests/test_remake_treasury_campaign.py",
+              59003,
+              58397,
+              51017
+            ],
+            [
+              "tests/test_remake_officer_relations.py",
+              58082,
+              47768,
+              50469
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              50904,
+              36888,
+              44125
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              50895,
+              40606,
+              46228
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 641510,
+          "observed_ms": 621065,
+          "test_step_seconds": 629,
+          "delay": 3,
+          "runner_factor": 1.016199766425588,
+          "top": [
+            [
+              "tests/test_remake_historical_campaigns.py",
+              111063,
+              109225,
+              109806
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              61991,
+              40377,
+              59345
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              56129,
+              57127,
+              54860
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              46723,
+              28801,
+              45988
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              37431,
+              36465,
+              37431
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 320760,
+          "observed_ms": 277127,
+          "test_step_seconds": 287,
+          "delay": 3,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              78596,
+              72144,
+              78596
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              43383,
+              44670,
+              43383
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              31575,
+              34192,
+              31575
+            ],
+            [
+              "tests/test_remake_transport_emergency.py",
+              27971,
+              25192,
+              27337
+            ],
+            [
+              "tests/test_remake_convoy_rescue.py",
+              13499,
+              14206,
+              13092
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 320778,
+          "observed_ms": 196086,
+          "test_step_seconds": 200,
+          "delay": 475,
+          "runner_factor": 0.7872529258238136,
+          "top": [
+            [
+              "tests/test_remake_transport_coordination.py",
+              36070,
+              66445,
+              51722
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              31961,
+              46541,
+              42790
+            ],
+            [
+              "tests/test_remake_logistics.py",
+              24725,
+              27069,
+              31117
+            ],
+            [
+              "tests/test_remake_web_build.py",
+              22560,
+              35809,
+              31162
+            ],
+            [
+              "tests/test_remake_route_corridors.py",
+              19502,
+              20200,
+              22722
+            ]
+          ]
+        }
+      ],
+      "rust": [
+        {
+          "shard": 1,
+          "predicted_ms": 771254,
+          "observed_ms": 661166,
+          "test_step_seconds": 668,
+          "delay": 30,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              171968,
+              259972,
+              171968
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              81409,
+              64236,
+              80488
+            ],
+            [
+              "tests/test_remake_session_cache.py",
+              40915,
+              39794,
+              40915
+            ],
+            [
+              "tests/test_remake_transport_coordination.py",
+              40636,
+              50728,
+              40636
+            ],
+            [
+              "tests/test_remake_web_build.py",
+              32209,
+              32342,
+              32209
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 771252,
+          "observed_ms": 878017,
+          "test_step_seconds": 887,
+          "delay": 3,
+          "runner_factor": 1.1208296206254456,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              328135,
+              252022,
+              281136
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              83789,
+              65965,
+              77004
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              76730,
+              59092,
+              69664
+            ],
+            [
+              "tests/test_remake_ruler_late_review.py",
+              44499,
+              44204,
+              42063
+            ],
+            [
+              "tests/test_remake_general_tactic_campaign.py",
+              44130,
+              35122,
+              39301
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 771255,
+          "observed_ms": 762715,
+          "test_step_seconds": 781,
+          "delay": 3,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              181695,
+              153671,
+              181695
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              84963,
+              89855,
+              84963
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              79867,
+              67464,
+              79867
+            ],
+            [
+              "tests/test_remake_historical_succession.py",
+              54617,
+              45328,
+              54617
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              42237,
+              44044,
+              42237
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 771254,
+          "observed_ms": 799072,
+          "test_step_seconds": 810,
+          "delay": 3,
+          "runner_factor": 1.0700425934690014,
+          "top": [
+            [
+              "tests/test_remake_treasury_campaign.py",
+              150318,
+              138575,
+              148897
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              103654,
+              91435,
+              100840
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              78620,
+              75608,
+              72838
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              64061,
+              42058,
+              57185
+            ],
+            [
+              "tests/test_remake_stat_policy.py",
+              63188,
+              63548,
+              61948
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 385655,
+          "observed_ms": 329581,
+          "test_step_seconds": 335,
+          "delay": 311,
+          "runner_factor": 0.7829881624039241,
+          "top": [
+            [
+              "tests/test_remake_officer_relations.py",
+              104014,
+              120779,
+              104014
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              65622,
+              73422,
+              68403
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              44690,
+              48110,
+              55417
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              28537,
+              35073,
+              39777
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              20598,
+              24103,
+              32428
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 385626,
+          "observed_ms": 392929,
+          "test_step_seconds": 399,
+          "delay": 463,
+          "runner_factor": 1.0078750915123198,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              114517,
+              115784,
+              111830
+            ],
+            [
+              "tests/test_remake_historical_campaigns.py",
+              99390,
+              75305,
+              98129
+            ],
+            [
+              "tests/test_remake_auto_deployment_campaign.py",
+              62187,
+              57990,
+              59790
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              28416,
+              23994,
+              27419
+            ],
+            [
+              "tests/test_remake_winter_weather.py",
+              19758,
+              34799,
+              19758
+            ]
+          ]
+        }
+      ]
+    },
+    "browser": [
+      {
+        "project": "desktop-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 923193,
+        "observed_case_ms": 889564,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 930150,
+        "observed_case_ms": 841132,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 924274,
+        "observed_case_ms": 878793,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 1,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 809571,
+        "observed_case_ms": 1158990,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 813710,
+        "observed_case_ms": 881490,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 3,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 806483,
+        "observed_case_ms": 1214519,
+        "unmeasured": []
+      }
+    ]
+  },
+  {
+    "run": 48520814112,
+    "models": {
+      "original": {
+        "fixed_starts": 1055.0,
+        "runner_adjusted": 1055.0
+      },
+      "durations only": {
+        "fixed_starts": 1022.73,
+        "runner_adjusted": 1040.35
+      },
+      "moderate fifth": {
+        "fixed_starts": 1005.71,
+        "runner_adjusted": 1046.49
+      },
+      "larger fifth": {
+        "fixed_starts": 926.63,
+        "runner_adjusted": 999.56
+      },
+      "full fifth": {
+        "fixed_starts": 941.41,
+        "runner_adjusted": 983.86
+      },
+      "equal": {
+        "fixed_starts": 1103.94,
+        "runner_adjusted": 1089.72
+      }
+    },
+    "observed": {
+      "python": [
+        {
+          "shard": 1,
+          "predicted_ms": 641511,
+          "observed_ms": 653841,
+          "test_step_seconds": 666,
+          "delay": 2,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              292203,
+              299290,
+              311885
+            ],
+            [
+              "tests/test_remake_tactical_ai.py",
+              45547,
+              36271,
+              46380
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              36723,
+              38180,
+              36723
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              34354,
+              30150,
+              34789
+            ],
+            [
+              "tests/test_remake_songjian_luxing.py",
+              28765,
+              28703,
+              28765
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 641509,
+          "observed_ms": 598854,
+          "test_step_seconds": 604,
+          "delay": 2,
+          "runner_factor": 1.1377071823204419,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              176552,
+              268313,
+              156993
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              42681,
+              41625,
+              35089
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              38527,
+              34444,
+              32397
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              35276,
+              37973,
+              27948
+            ],
+            [
+              "tests/test_remake_auto_deployment_campaign.py",
+              29029,
+              27769,
+              23342
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 641509,
+          "observed_ms": 529976,
+          "test_step_seconds": 538,
+          "delay": 12,
+          "runner_factor": 0.8866197902612596,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              68214,
+              114904,
+              85254
+            ],
+            [
+              "tests/test_remake_treasury_campaign.py",
+              45798,
+              58397,
+              51017
+            ],
+            [
+              "tests/test_remake_officer_relations.py",
+              44506,
+              47768,
+              50469
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              41497,
+              36888,
+              44125
+            ],
+            [
+              "tests/test_remake_general_tactic_campaign.py",
+              41163,
+              25212,
+              41417
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 641510,
+          "observed_ms": 610795,
+          "test_step_seconds": 620,
+          "delay": 2,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_historical_campaigns.py",
+              109806,
+              109225,
+              109806
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              59345,
+              40377,
+              59345
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              54860,
+              57127,
+              54860
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              45988,
+              28801,
+              45988
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              37586,
+              36465,
+              37431
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 320760,
+          "observed_ms": 278536,
+          "test_step_seconds": 286,
+          "delay": 2,
+          "runner_factor": 1.004711696773143,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              78606,
+              72144,
+              78596
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              44754,
+              44670,
+              43383
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              32972,
+              34192,
+              31575
+            ],
+            [
+              "tests/test_remake_transport_emergency.py",
+              27337,
+              25192,
+              27337
+            ],
+            [
+              "tests/test_remake_chain_campaign.py",
+              13548,
+              9869,
+              13442
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 320778,
+          "observed_ms": 259248,
+          "test_step_seconds": 264,
+          "delay": 415,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_transport_coordination.py",
+              51722,
+              66445,
+              51722
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              42790,
+              46541,
+              42790
+            ],
+            [
+              "tests/test_remake_web_build.py",
+              31162,
+              35809,
+              31162
+            ],
+            [
+              "tests/test_remake_logistics.py",
+              31117,
+              27069,
+              31117
+            ],
+            [
+              "tests/test_remake_route_corridors.py",
+              22722,
+              20200,
+              22722
+            ]
+          ]
+        }
+      ],
+      "rust": [
+        {
+          "shard": 1,
+          "predicted_ms": 771254,
+          "observed_ms": 663991,
+          "test_step_seconds": 672,
+          "delay": 2,
+          "runner_factor": 1.0070901033973412,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              173335,
+              259972,
+              171968
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              80488,
+              64236,
+              80488
+            ],
+            [
+              "tests/test_remake_session_cache.py",
+              41327,
+              39794,
+              40915
+            ],
+            [
+              "tests/test_remake_transport_coordination.py",
+              41110,
+              50728,
+              40636
+            ],
+            [
+              "tests/test_remake_web_build.py",
+              32268,
+              32342,
+              32209
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 771252,
+          "observed_ms": 653914,
+          "test_step_seconds": 665,
+          "delay": 2,
+          "runner_factor": 0.861454888678929,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              226799,
+              252022,
+              281136
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              65300,
+              65965,
+              77004
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              60018,
+              59092,
+              69664
+            ],
+            [
+              "tests/test_remake_ruler_late_review.py",
+              35655,
+              44204,
+              42063
+            ],
+            [
+              "tests/test_remake_general_tactic_campaign.py",
+              35138,
+              35122,
+              39301
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 771255,
+          "observed_ms": 547637,
+          "test_step_seconds": 565,
+          "delay": 2,
+          "runner_factor": 0.7038756920878728,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              139324,
+              153671,
+              181695
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              58803,
+              67464,
+              79867
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              57693,
+              89855,
+              84963
+            ],
+            [
+              "tests/test_remake_historical_succession.py",
+              40296,
+              45328,
+              54617
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              29889,
+              26824,
+              41616
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 771254,
+          "observed_ms": 719275,
+          "test_step_seconds": 729,
+          "delay": 154,
+          "runner_factor": 0.9326406724258697,
+          "top": [
+            [
+              "tests/test_remake_treasury_campaign.py",
+              147858,
+              138575,
+              148897
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              100021,
+              91435,
+              100840
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              70359,
+              75608,
+              72838
+            ],
+            [
+              "tests/test_remake_stat_policy.py",
+              60134,
+              63548,
+              61948
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              53818,
+              42058,
+              57185
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 385655,
+          "observed_ms": 378774,
+          "test_step_seconds": 383,
+          "delay": 2,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_officer_relations.py",
+              99270,
+              120779,
+              104014
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              68403,
+              73422,
+              68403
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              55417,
+              48110,
+              55417
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              39777,
+              35073,
+              39777
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              32428,
+              24103,
+              32428
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 385626,
+          "observed_ms": 285641,
+          "test_step_seconds": 292,
+          "delay": 321,
+          "runner_factor": 0.7574414326730341,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              84588,
+              115784,
+              111830
+            ],
+            [
+              "tests/test_remake_historical_campaigns.py",
+              72952,
+              75305,
+              98129
+            ],
+            [
+              "tests/test_remake_auto_deployment_campaign.py",
+              41276,
+              57990,
+              59790
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              19577,
+              23994,
+              27419
+            ],
+            [
+              "tests/test_remake_winter_weather.py",
+              15159,
+              34799,
+              19758
+            ]
+          ]
+        }
+      ]
+    },
+    "browser": [
+      {
+        "project": "desktop-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 923193,
+        "observed_case_ms": 1059049,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 930150,
+        "observed_case_ms": 967758,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 924274,
+        "observed_case_ms": 1335648,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 1,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 809571,
+        "observed_case_ms": 1361727,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 813710,
+        "observed_case_ms": 1318713,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 3,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 806483,
+        "observed_case_ms": 820371,
+        "unmeasured": []
+      }
+    ]
+  },
+  {
+    "run": 48525603424,
+    "models": {
+      "original": {
+        "fixed_starts": 959.0,
+        "runner_adjusted": 959.0
+      },
+      "durations only": {
+        "fixed_starts": 977.95,
+        "runner_adjusted": 995.46
+      },
+      "moderate fifth": {
+        "fixed_starts": 967.07,
+        "runner_adjusted": 939.16
+      },
+      "larger fifth": {
+        "fixed_starts": 919.14,
+        "runner_adjusted": 930.08
+      },
+      "full fifth": {
+        "fixed_starts": 930.67,
+        "runner_adjusted": 918.16
+      },
+      "equal": {
+        "fixed_starts": 1175.17,
+        "runner_adjusted": 1193.36
+      }
+    },
+    "observed": {
+      "python": [
+        {
+          "shard": 1,
+          "predicted_ms": 641511,
+          "observed_ms": 666463,
+          "test_step_seconds": 675,
+          "delay": 3,
+          "runner_factor": 0.9706964198136341,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              311885,
+              299290,
+              311885
+            ],
+            [
+              "tests/test_remake_tactical_ai.py",
+              46380,
+              36271,
+              46380
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              36111,
+              38180,
+              36723
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              34789,
+              30150,
+              34789
+            ],
+            [
+              "tests/test_remake_songjian_luxing.py",
+              26916,
+              28703,
+              28765
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 641509,
+          "observed_ms": 517352,
+          "test_step_seconds": 522,
+          "delay": 3,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              156993,
+              268313,
+              156993
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              35089,
+              41625,
+              35089
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              32397,
+              34444,
+              32397
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              27948,
+              37973,
+              27948
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              25221,
+              21026,
+              25221
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 641509,
+          "observed_ms": 600896,
+          "test_step_seconds": 607,
+          "delay": 3,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              85254,
+              114904,
+              85254
+            ],
+            [
+              "tests/test_remake_treasury_campaign.py",
+              51017,
+              58397,
+              51017
+            ],
+            [
+              "tests/test_remake_officer_relations.py",
+              50469,
+              47768,
+              50469
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              46228,
+              40606,
+              46228
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              44125,
+              36888,
+              44125
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 641510,
+          "observed_ms": 425010,
+          "test_step_seconds": 434,
+          "delay": 252,
+          "runner_factor": 0.6931754694725933,
+          "top": [
+            [
+              "tests/test_remake_historical_campaigns.py",
+              72964,
+              109225,
+              109806
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              42353,
+              40377,
+              59345
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              38729,
+              57127,
+              54860
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              31682,
+              28801,
+              45988
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              28633,
+              36465,
+              37431
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 320760,
+          "observed_ms": 185889,
+          "test_step_seconds": 194,
+          "delay": 3,
+          "runner_factor": 0.6597369849573651,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              54861,
+              72144,
+              78596
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              27869,
+              44670,
+              43383
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              20263,
+              34192,
+              31575
+            ],
+            [
+              "tests/test_remake_transport_emergency.py",
+              20087,
+              25192,
+              27337
+            ],
+            [
+              "tests/test_remake_chain_campaign.py",
+              9146,
+              9869,
+              13442
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 320778,
+          "observed_ms": 263565,
+          "test_step_seconds": 269,
+          "delay": 557,
+          "runner_factor": 1.0118109911041842,
+          "top": [
+            [
+              "tests/test_remake_transport_coordination.py",
+              54001,
+              66445,
+              51722
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              43542,
+              46541,
+              42790
+            ],
+            [
+              "tests/test_remake_web_build.py",
+              31810,
+              35809,
+              31162
+            ],
+            [
+              "tests/test_remake_logistics.py",
+              31478,
+              27069,
+              31117
+            ],
+            [
+              "tests/test_remake_route_corridors.py",
+              22933,
+              20200,
+              22722
+            ]
+          ]
+        }
+      ],
+      "rust": [
+        {
+          "shard": 1,
+          "predicted_ms": 771254,
+          "observed_ms": 584855,
+          "test_step_seconds": 591,
+          "delay": 3,
+          "runner_factor": 0.8885677585099551,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              150551,
+              259972,
+              171968
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              77822,
+              64236,
+              80488
+            ],
+            [
+              "tests/test_remake_session_cache.py",
+              39314,
+              39794,
+              40915
+            ],
+            [
+              "tests/test_remake_transport_coordination.py",
+              33126,
+              50728,
+              40636
+            ],
+            [
+              "tests/test_remake_web_build.py",
+              27772,
+              32342,
+              32209
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 771252,
+          "observed_ms": 777040,
+          "test_step_seconds": 786,
+          "delay": 2,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              281136,
+              252022,
+              281136
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              77004,
+              65965,
+              77004
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              69664,
+              59092,
+              69664
+            ],
+            [
+              "tests/test_remake_ruler_late_review.py",
+              42063,
+              44204,
+              42063
+            ],
+            [
+              "tests/test_remake_general_tactic_campaign.py",
+              39301,
+              35122,
+              39301
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 771255,
+          "observed_ms": 783117,
+          "test_step_seconds": 798,
+          "delay": 3,
+          "runner_factor": 1.0175541838306184,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              187104,
+              153671,
+              181695
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              86720,
+              89855,
+              84963
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              81269,
+              67464,
+              79867
+            ],
+            [
+              "tests/test_remake_historical_succession.py",
+              56862,
+              45328,
+              54617
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              42632,
+              44044,
+              42237
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 771254,
+          "observed_ms": 753808,
+          "test_step_seconds": 763,
+          "delay": 3,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_treasury_campaign.py",
+              148897,
+              138575,
+              148897
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              100840,
+              91435,
+              100840
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              72838,
+              75608,
+              72838
+            ],
+            [
+              "tests/test_remake_stat_policy.py",
+              61948,
+              63548,
+              61948
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              57185,
+              42058,
+              57185
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 385655,
+          "observed_ms": 408264,
+          "test_step_seconds": 414,
+          "delay": 3,
+          "runner_factor": 1.055870616678128,
+          "top": [
+            [
+              "tests/test_remake_officer_relations.py",
+              108428,
+              120779,
+              104014
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              76506,
+              73422,
+              68403
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              58164,
+              48110,
+              55417
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              42250,
+              35073,
+              39777
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              35419,
+              24103,
+              32428
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 385626,
+          "observed_ms": 386247,
+          "test_step_seconds": 394,
+          "delay": 384,
+          "runner_factor": 1.0,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              111830,
+              115784,
+              111830
+            ],
+            [
+              "tests/test_remake_historical_campaigns.py",
+              98129,
+              75305,
+              98129
+            ],
+            [
+              "tests/test_remake_auto_deployment_campaign.py",
+              59790,
+              57990,
+              59790
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              27419,
+              23994,
+              27419
+            ],
+            [
+              "tests/test_remake_winter_weather.py",
+              19949,
+              34799,
+              19758
+            ]
+          ]
+        }
+      ]
+    },
+    "browser": [
+      {
+        "project": "desktop-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 923193,
+        "observed_case_ms": 874781,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 930150,
+        "observed_case_ms": 1008554,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 924274,
+        "observed_case_ms": 1366529,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 1,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 809571,
+        "observed_case_ms": 1330224,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 813710,
+        "observed_case_ms": 1311628,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 3,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 806483,
+        "observed_case_ms": 847295,
+        "unmeasured": []
+      }
+    ]
+  },
+  {
+    "run": 48539060759,
+    "models": {
+      "original": {
+        "fixed_starts": 1114.0,
+        "runner_adjusted": 1114.0
+      },
+      "durations only": {
+        "fixed_starts": 1057.92,
+        "runner_adjusted": 1080.08
+      },
+      "moderate fifth": {
+        "fixed_starts": 1027.0,
+        "runner_adjusted": 1087.9
+      },
+      "larger fifth": {
+        "fixed_starts": 1007.54,
+        "runner_adjusted": 1069.28
+      },
+      "full fifth": {
+        "fixed_starts": 968.32,
+        "runner_adjusted": 1068.08
+      },
+      "equal": {
+        "fixed_starts": 1267.21,
+        "runner_adjusted": 1295.09
+      }
+    },
+    "observed": {
+      "python": [
+        {
+          "shard": 1,
+          "predicted_ms": 641511,
+          "observed_ms": 598573,
+          "test_step_seconds": 610,
+          "delay": 2,
+          "runner_factor": 0.8864864864864865,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              272310,
+              299290,
+              311885
+            ],
+            [
+              "tests/test_remake_tactical_ai.py",
+              42588,
+              36271,
+              46380
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              32637,
+              38180,
+              36723
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              31220,
+              30150,
+              34789
+            ],
+            [
+              "tests/test_remake_songjian_luxing.py",
+              27501,
+              28703,
+              28765
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 641509,
+          "observed_ms": 430234,
+          "test_step_seconds": 436,
+          "delay": 2,
+          "runner_factor": 0.8297551157329756,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              131154,
+              268313,
+              156993
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              29066,
+              41625,
+              35089
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              26420,
+              34444,
+              32397
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              22774,
+              37973,
+              27948
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              21229,
+              21026,
+              25221
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 641509,
+          "observed_ms": 543132,
+          "test_step_seconds": 551,
+          "delay": 158,
+          "runner_factor": 0.896004807776795,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              75323,
+              114904,
+              85254
+            ],
+            [
+              "tests/test_remake_treasury_campaign.py",
+              47659,
+              58397,
+              51017
+            ],
+            [
+              "tests/test_remake_officer_relations.py",
+              46636,
+              47768,
+              50469
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              40817,
+              40606,
+              46228
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              40012,
+              36888,
+              44125
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 641510,
+          "observed_ms": 452198,
+          "test_step_seconds": 461,
+          "delay": 149,
+          "runner_factor": 0.7524068057012725,
+          "top": [
+            [
+              "tests/test_remake_historical_campaigns.py",
+              76319,
+              109225,
+              109806
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              45047,
+              40377,
+              59345
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              41425,
+              57127,
+              54860
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              34620,
+              28801,
+              45988
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              29480,
+              36465,
+              37431
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 320760,
+          "observed_ms": 274575,
+          "test_step_seconds": 283,
+          "delay": 48,
+          "runner_factor": 0.986781538804266,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              77500,
+              72144,
+              78596
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              42581,
+              44670,
+              43383
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              31060,
+              34192,
+              31575
+            ],
+            [
+              "tests/test_remake_transport_emergency.py",
+              28360,
+              25192,
+              27337
+            ],
+            [
+              "tests/test_remake_chain_campaign.py",
+              13663,
+              9869,
+              13442
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 320778,
+          "observed_ms": 258437,
+          "test_step_seconds": 263,
+          "delay": 530,
+          "runner_factor": 0.9962176836616299,
+          "top": [
+            [
+              "tests/test_remake_transport_coordination.py",
+              52861,
+              66445,
+              51722
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              42101,
+              46541,
+              42790
+            ],
+            [
+              "tests/test_remake_web_build.py",
+              31590,
+              35809,
+              31162
+            ],
+            [
+              "tests/test_remake_logistics.py",
+              30413,
+              27069,
+              31117
+            ],
+            [
+              "tests/test_remake_route_corridors.py",
+              22695,
+              20200,
+              22722
+            ]
+          ]
+        }
+      ],
+      "rust": [
+        {
+          "shard": 1,
+          "predicted_ms": 771254,
+          "observed_ms": 532481,
+          "test_step_seconds": 540,
+          "delay": 2,
+          "runner_factor": 0.7631831610044313,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              131064,
+              259972,
+              171968
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              74078,
+              64236,
+              80488
+            ],
+            [
+              "tests/test_remake_session_cache.py",
+              40648,
+              39794,
+              40915
+            ],
+            [
+              "tests/test_remake_transport_coordination.py",
+              28143,
+              50728,
+              40636
+            ],
+            [
+              "tests/test_remake_transport_emergency.py",
+              24392,
+              20377,
+              25555
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 771252,
+          "observed_ms": 938722,
+          "test_step_seconds": 948,
+          "delay": 2,
+          "runner_factor": 1.2242980448251344,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              343795,
+              252022,
+              281136
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              92272,
+              65965,
+              77004
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              83539,
+              59092,
+              69664
+            ],
+            [
+              "tests/test_remake_general_tactic_campaign.py",
+              46913,
+              35122,
+              39301
+            ],
+            [
+              "tests/test_remake_ruler_late_review.py",
+              45283,
+              44204,
+              42063
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 771255,
+          "observed_ms": 746134,
+          "test_step_seconds": 763,
+          "delay": 180,
+          "runner_factor": 0.9850052375740028,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              175520,
+              153671,
+              181695
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              83689,
+              89855,
+              84963
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              77447,
+              67464,
+              79867
+            ],
+            [
+              "tests/test_remake_historical_succession.py",
+              52370,
+              45328,
+              54617
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              42484,
+              44044,
+              42237
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 771254,
+          "observed_ms": 738464,
+          "test_step_seconds": 749,
+          "delay": 2,
+          "runner_factor": 0.9510175106483673,
+          "top": [
+            [
+              "tests/test_remake_treasury_campaign.py",
+              148491,
+              138575,
+              148897
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              101921,
+              91435,
+              100840
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              73018,
+              75608,
+              72838
+            ],
+            [
+              "tests/test_remake_stat_policy.py",
+              62876,
+              63548,
+              61948
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              55544,
+              42058,
+              57185
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 385655,
+          "observed_ms": 351227,
+          "test_step_seconds": 355,
+          "delay": 26,
+          "runner_factor": 0.8738246636226972,
+          "top": [
+            [
+              "tests/test_remake_officer_relations.py",
+              100344,
+              120779,
+              104014
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              68882,
+              73422,
+              68403
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              47767,
+              48110,
+              55417
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              33745,
+              35073,
+              39777
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              27741,
+              24103,
+              32428
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 385626,
+          "observed_ms": 393021,
+          "test_step_seconds": 399,
+          "delay": 484,
+          "runner_factor": 1.0262375255770366,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              112176,
+              115784,
+              111830
+            ],
+            [
+              "tests/test_remake_historical_campaigns.py",
+              100085,
+              75305,
+              98129
+            ],
+            [
+              "tests/test_remake_auto_deployment_campaign.py",
+              58057,
+              57990,
+              59790
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              27692,
+              23994,
+              27419
+            ],
+            [
+              "tests/test_remake_winter_weather.py",
+              23372,
+              34799,
+              19758
+            ]
+          ]
+        }
+      ]
+    },
+    "browser": [
+      {
+        "project": "desktop-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 923193,
+        "observed_case_ms": 854263,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 930150,
+        "observed_case_ms": 951434,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 924274,
+        "observed_case_ms": 839234,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 1,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 809571,
+        "observed_case_ms": 1174577,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 813710,
+        "observed_case_ms": 1205060,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 3,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 806483,
+        "observed_case_ms": 977180,
+        "unmeasured": []
+      }
+    ]
+  },
+  {
+    "run": 48544953963,
+    "models": {
+      "original": {
+        "fixed_starts": 1133.34,
+        "runner_adjusted": 1181.98
+      },
+      "durations only": {
+        "fixed_starts": 1127.1,
+        "runner_adjusted": 1191.75
+      },
+      "moderate fifth": {
+        "fixed_starts": 1153.0,
+        "runner_adjusted": 1153.0
+      },
+      "larger fifth": {
+        "fixed_starts": 1076.13,
+        "runner_adjusted": 1142.29
+      },
+      "full fifth": {
+        "fixed_starts": 1081.72,
+        "runner_adjusted": 1149.42
+      },
+      "equal": {
+        "fixed_starts": 1242.1,
+        "runner_adjusted": 1228.58
+      }
+    },
+    "observed": {
+      "python": [
+        {
+          "shard": 1,
+          "predicted_ms": 587935,
+          "observed_ms": 631849,
+          "test_step_seconds": 640,
+          "delay": 2,
+          "runner_factor": 1.048966672676158,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              338720,
+              299290,
+              311885
+            ],
+            [
+              "tests/test_remake_logistics.py",
+              33233,
+              27069,
+              31117
+            ],
+            [
+              "tests/test_remake_dlc_campaigns.py",
+              27274,
+              22697,
+              24757
+            ],
+            [
+              "tests/test_remake_transport_emergency.py",
+              26209,
+              25192,
+              27337
+            ],
+            [
+              "tests/test_remake_route_corridors.py",
+              25434,
+              20200,
+              22722
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 587935,
+          "observed_ms": 647942,
+          "test_step_seconds": 659,
+          "delay": 44,
+          "runner_factor": 1.080994882432241,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              175093,
+              268313,
+              156993
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              49147,
+              40606,
+              46228
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              47282,
+              34444,
+              32397
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              44400,
+              44670,
+              43383
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              40803,
+              38180,
+              36723
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 587935,
+          "observed_ms": 421744,
+          "test_step_seconds": 428,
+          "delay": 2,
+          "runner_factor": 0.7281436654224216,
+          "top": [
+            [
+              "tests/test_remake_historical_campaigns.py",
+              70070,
+              109225,
+              109806
+            ],
+            [
+              "tests/test_remake_transport_coordination.py",
+              33331,
+              66445,
+              51722
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              32093,
+              28801,
+              45988
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              30313,
+              46541,
+              42790
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              28108,
+              41625,
+              35089
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 587936,
+          "observed_ms": 558691,
+          "test_step_seconds": 566,
+          "delay": 2,
+          "runner_factor": 0.9509632073297353,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              83176,
+              114904,
+              85254
+            ],
+            [
+              "tests/test_remake_officer_relations.py",
+              50041,
+              47768,
+              50469
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              47707,
+              57127,
+              54860
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              45331,
+              36888,
+              44125
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              35695,
+              36465,
+              37431
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 352767,
+          "observed_ms": 255068,
+          "test_step_seconds": 263,
+          "delay": 2,
+          "runner_factor": 0.765298562750037,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              52727,
+              72144,
+              78596
+            ],
+            [
+              "tests/test_remake_treasury_campaign.py",
+              42407,
+              58397,
+              51017
+            ],
+            [
+              "tests/test_remake_general_tactic_campaign.py",
+              26743,
+              25212,
+              41417
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              22443,
+              37973,
+              27948
+            ],
+            [
+              "tests/test_remake_default_scenario.py",
+              21606,
+              31522,
+              32135
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 235582,
+          "observed_ms": 163575,
+          "test_step_seconds": 169,
+          "delay": 437,
+          "runner_factor": 0.7009182334936598,
+          "top": [
+            [
+              "tests/test_remake_strategic_ai.py",
+              42488,
+              40377,
+              59345
+            ],
+            [
+              "tests/test_remake_tactical_ai.py",
+              31558,
+              36271,
+              46380
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              26373,
+              30150,
+              34789
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              14937,
+              21026,
+              25221
+            ],
+            [
+              "tests/test_remake_jingzhou_chronology.py",
+              11658,
+              18684,
+              16618
+            ]
+          ]
+        }
+      ],
+      "rust": [
+        {
+          "shard": 1,
+          "predicted_ms": 742826,
+          "observed_ms": 869851,
+          "test_step_seconds": 876,
+          "delay": 2,
+          "runner_factor": 1.1359018391633513,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              339974,
+              252022,
+              281136
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              92371,
+              73422,
+              68403
+            ],
+            [
+              "tests/test_remake_historical_succession.py",
+              57340,
+              45328,
+              54617
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              43391,
+              26824,
+              41616
+            ],
+            [
+              "tests/test_remake_default_scenario.py",
+              41319,
+              33209,
+              36135
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 742831,
+          "observed_ms": 850144,
+          "test_step_seconds": 866,
+          "delay": 2,
+          "runner_factor": 1.1486736278813825,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              184576,
+              153671,
+              181695
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              95064,
+              89855,
+              84963
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              78412,
+              75608,
+              72838
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              67868,
+              42058,
+              57185
+            ],
+            [
+              "tests/test_remake_ruler_late_review.py",
+              54019,
+              44204,
+              42063
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 742829,
+          "observed_ms": 650209,
+          "test_step_seconds": 660,
+          "delay": 200,
+          "runner_factor": 0.8617547887222899,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              139995,
+              259972,
+              171968
+            ],
+            [
+              "tests/test_remake_historical_campaigns.py",
+              88949,
+              75305,
+              98129
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              69664,
+              59092,
+              69664
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              50609,
+              48110,
+              55417
+            ],
+            [
+              "tests/test_remake_transport_coordination.py",
+              35843,
+              50728,
+              40636
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 742828,
+          "observed_ms": 820867,
+          "test_step_seconds": 831,
+          "delay": 175,
+          "runner_factor": 1.1594259283274975,
+          "top": [
+            [
+              "tests/test_remake_treasury_campaign.py",
+              158357,
+              138575,
+              148897
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              104621,
+              91435,
+              100840
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              73489,
+              67464,
+              79867
+            ],
+            [
+              "tests/test_remake_auto_deployment_campaign.py",
+              70381,
+              57990,
+              59790
+            ],
+            [
+              "tests/test_remake_civil_staff_campaign.py",
+              63773,
+              48013,
+              53194
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 445700,
+          "observed_ms": 396876,
+          "test_step_seconds": 405,
+          "delay": 2,
+          "runner_factor": 0.8511847027850907,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              106899,
+              115784,
+              111830
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              66422,
+              64236,
+              80488
+            ],
+            [
+              "tests/test_remake_stat_policy.py",
+              58815,
+              63548,
+              61948
+            ],
+            [
+              "tests/test_remake_session_cache.py",
+              37007,
+              39794,
+              40915
+            ],
+            [
+              "tests/test_remake_transport_safety.py",
+              21554,
+              44210,
+              27080
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 297394,
+          "observed_ms": 343621,
+          "test_step_seconds": 354,
+          "delay": 385,
+          "runner_factor": 1.0571216526944702,
+          "top": [
+            [
+              "tests/test_remake_officer_relations.py",
+              127539,
+              120779,
+              104014
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              94473,
+              65965,
+              77004
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              35567,
+              24103,
+              32428
+            ],
+            [
+              "tests/test_remake_dlc_campaigns.py",
+              26431,
+              21198,
+              25061
+            ],
+            [
+              "tests/test_remake_han_sui_if.py",
+              16482,
+              15450,
+              15966
+            ]
+          ]
+        }
+      ]
+    },
+    "browser": [
+      {
+        "project": "desktop-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 923193,
+        "observed_case_ms": 1340886,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 930150,
+        "observed_case_ms": 964481,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 924274,
+        "observed_case_ms": 1082759,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 1150532,
+        "observed_case_ms": 1055283,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 1159928,
+        "observed_case_ms": 1304835,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 1154663,
+        "observed_case_ms": 849572,
+        "unmeasured": []
+      }
+    ]
+  },
+  {
+    "run": 48548481951,
+    "models": {
+      "original": {
+        "fixed_starts": 976.47,
+        "runner_adjusted": 1004.79
+      },
+      "durations only": {
+        "fixed_starts": 975.59,
+        "runner_adjusted": 997.3
+      },
+      "moderate fifth": {
+        "fixed_starts": 971.0,
+        "runner_adjusted": 971.0
+      },
+      "larger fifth": {
+        "fixed_starts": 939.4,
+        "runner_adjusted": 937.96
+      },
+      "full fifth": {
+        "fixed_starts": 915.54,
+        "runner_adjusted": 926.53
+      },
+      "equal": {
+        "fixed_starts": 1221.62,
+        "runner_adjusted": 1244.66
+      }
+    },
+    "observed": {
+      "python": [
+        {
+          "shard": 1,
+          "predicted_ms": 587935,
+          "observed_ms": 675016,
+          "test_step_seconds": 684,
+          "delay": 2,
+          "runner_factor": 1.2048353062021104,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              347519,
+              299290,
+              311885
+            ],
+            [
+              "tests/test_remake_logistics.py",
+              37549,
+              27069,
+              31117
+            ],
+            [
+              "tests/test_remake_dlc_campaigns.py",
+              30138,
+              22697,
+              24757
+            ],
+            [
+              "tests/test_remake_transport_emergency.py",
+              29725,
+              25192,
+              27337
+            ],
+            [
+              "tests/test_remake_route_corridors.py",
+              28145,
+              20200,
+              22722
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 587935,
+          "observed_ms": 664284,
+          "test_step_seconds": 674,
+          "delay": 118,
+          "runner_factor": 1.1037852939485135,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              182909,
+              268313,
+              156993
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              51343,
+              40606,
+              46228
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              49560,
+              34444,
+              32397
+            ],
+            [
+              "tests/test_remake_march_save_compat.py",
+              44273,
+              44670,
+              43383
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              41101,
+              38180,
+              36723
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 587935,
+          "observed_ms": 436989,
+          "test_step_seconds": 444,
+          "delay": 3,
+          "runner_factor": 0.7628357391501273,
+          "top": [
+            [
+              "tests/test_remake_historical_campaigns.py",
+              73050,
+              109225,
+              109806
+            ],
+            [
+              "tests/test_remake_transport_coordination.py",
+              33933,
+              66445,
+              51722
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              32688,
+              28801,
+              45988
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              31299,
+              46541,
+              42790
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              30301,
+              41625,
+              35089
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 587936,
+          "observed_ms": 398211,
+          "test_step_seconds": 405,
+          "delay": 2,
+          "runner_factor": 0.6821836009318343,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              59959,
+              114904,
+              85254
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              36494,
+              57127,
+              54860
+            ],
+            [
+              "tests/test_remake_officer_relations.py",
+              35904,
+              47768,
+              50469
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              31018,
+              36888,
+              44125
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              26287,
+              36465,
+              37431
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 352767,
+          "observed_ms": 304792,
+          "test_step_seconds": 312,
+          "delay": 2,
+          "runner_factor": 0.8632398167325677,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              63871,
+              72144,
+              78596
+            ],
+            [
+              "tests/test_remake_treasury_campaign.py",
+              50039,
+              58397,
+              51017
+            ],
+            [
+              "tests/test_remake_general_tactic_campaign.py",
+              31223,
+              25212,
+              41417
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              27829,
+              37973,
+              27948
+            ],
+            [
+              "tests/test_remake_default_scenario.py",
+              25703,
+              31522,
+              32135
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 235582,
+          "observed_ms": 200298,
+          "test_step_seconds": 204,
+          "delay": 463,
+          "runner_factor": 0.8506438801299795,
+          "top": [
+            [
+              "tests/test_remake_strategic_ai.py",
+              52724,
+              40377,
+              59345
+            ],
+            [
+              "tests/test_remake_tactical_ai.py",
+              41666,
+              36271,
+              46380
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              31569,
+              30150,
+              34789
+            ],
+            [
+              "tests/test_remake_diplomacy.py",
+              17401,
+              21026,
+              25221
+            ],
+            [
+              "tests/test_remake_jingzhou_chronology.py",
+              14136,
+              18684,
+              16618
+            ]
+          ]
+        }
+      ],
+      "rust": [
+        {
+          "shard": 1,
+          "predicted_ms": 742826,
+          "observed_ms": 579700,
+          "test_step_seconds": 587,
+          "delay": 164,
+          "runner_factor": 0.7576539150385153,
+          "top": [
+            [
+              "tests/test_remake_portraits.py",
+              211094,
+              252022,
+              281136
+            ],
+            [
+              "tests/test_remake_command_books.py",
+              64981,
+              73422,
+              68403
+            ],
+            [
+              "tests/test_remake_historical_succession.py",
+              42689,
+              45328,
+              54617
+            ],
+            [
+              "tests/test_remake_historical_scenarios.py",
+              31509,
+              26824,
+              41616
+            ],
+            [
+              "tests/test_remake_default_scenario.py",
+              27882,
+              33209,
+              36135
+            ]
+          ]
+        },
+        {
+          "shard": 2,
+          "predicted_ms": 742831,
+          "observed_ms": 624002,
+          "test_step_seconds": 643,
+          "delay": 2,
+          "runner_factor": 0.8227601441716386,
+          "top": [
+            [
+              "tests/test_remake_retainer_openings.py",
+              145728,
+              153671,
+              181695
+            ],
+            [
+              "tests/test_remake_facility_campaign.py",
+              69875,
+              89855,
+              84963
+            ],
+            [
+              "tests/test_remake_equipment_campaign.py",
+              60251,
+              75608,
+              72838
+            ],
+            [
+              "tests/test_remake_strategic_ai.py",
+              47790,
+              42058,
+              57185
+            ],
+            [
+              "tests/test_remake_ruler_late_review.py",
+              43972,
+              44204,
+              42063
+            ]
+          ]
+        },
+        {
+          "shard": 3,
+          "predicted_ms": 742829,
+          "observed_ms": 639266,
+          "test_step_seconds": 644,
+          "delay": 2,
+          "runner_factor": 0.8430023357111294,
+          "top": [
+            [
+              "tests/test_remake_delegation_replay.py",
+              138476,
+              259972,
+              171968
+            ],
+            [
+              "tests/test_remake_historical_campaigns.py",
+              90725,
+              75305,
+              98129
+            ],
+            [
+              "tests/test_remake_city_development.py",
+              67860,
+              59092,
+              69664
+            ],
+            [
+              "tests/test_remake_natural_checkpoints.py",
+              49724,
+              48110,
+              55417
+            ],
+            [
+              "tests/test_remake_ci_scoped_runner.py",
+              34325,
+              44044,
+              42237
+            ]
+          ]
+        },
+        {
+          "shard": 4,
+          "predicted_ms": 742828,
+          "observed_ms": 683153,
+          "test_step_seconds": 692,
+          "delay": 2,
+          "runner_factor": 0.9012345679012346,
+          "top": [
+            [
+              "tests/test_remake_treasury_campaign.py",
+              148708,
+              138575,
+              148897
+            ],
+            [
+              "tests/test_remake_troop_types.py",
+              95626,
+              91435,
+              100840
+            ],
+            [
+              "tests/test_remake_scenario_economy.py",
+              59818,
+              67464,
+              79867
+            ],
+            [
+              "tests/test_remake_auto_deployment_campaign.py",
+              55586,
+              57990,
+              59790
+            ],
+            [
+              "tests/test_remake_civil_staff_campaign.py",
+              50949,
+              48013,
+              53194
+            ]
+          ]
+        },
+        {
+          "shard": 5,
+          "predicted_ms": 445700,
+          "observed_ms": 374686,
+          "test_step_seconds": 384,
+          "delay": 29,
+          "runner_factor": 0.7983071976904402,
+          "top": [
+            [
+              "tests/test_remake_placement_completion.py",
+              98668,
+              115784,
+              111830
+            ],
+            [
+              "tests/test_remake_manual_deployment_campaign.py",
+              64792,
+              64236,
+              80488
+            ],
+            [
+              "tests/test_remake_stat_policy.py",
+              57798,
+              63548,
+              61948
+            ],
+            [
+              "tests/test_remake_session_cache.py",
+              36691,
+              39794,
+              40915
+            ],
+            [
+              "tests/test_remake_map_presentation.py",
+              17362,
+              18863,
+              22109
+            ]
+          ]
+        },
+        {
+          "shard": 6,
+          "predicted_ms": 297394,
+          "observed_ms": 318396,
+          "test_step_seconds": 326,
+          "delay": 442,
+          "runner_factor": 0.894064544339086,
+          "top": [
+            [
+              "tests/test_remake_officer_relations.py",
+              126028,
+              120779,
+              104014
+            ],
+            [
+              "tests/test_remake_hazard_marches.py",
+              89437,
+              65965,
+              77004
+            ],
+            [
+              "tests/test_remake_terrain_art.py",
+              27689,
+              24103,
+              32428
+            ],
+            [
+              "tests/test_remake_dlc_campaigns.py",
+              23990,
+              21198,
+              25061
+            ],
+            [
+              "tests/test_remake_han_sui_if.py",
+              15013,
+              15450,
+              15966
+            ]
+          ]
+        }
+      ]
+    },
+    "browser": [
+      {
+        "project": "desktop-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 923193,
+        "observed_case_ms": 1388749,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 930150,
+        "observed_case_ms": 1319411,
+        "unmeasured": []
+      },
+      {
+        "project": "desktop-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 924274,
+        "observed_case_ms": 881816,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 1,
+        "cases": 19,
+        "cost_multiplier": 1,
+        "estimated_ms": 1150532,
+        "observed_case_ms": 1027365,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 2,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 1159928,
+        "observed_case_ms": 1015037,
+        "unmeasured": []
+      },
+      {
+        "project": "touch-chromium",
+        "shard": 3,
+        "cases": 20,
+        "cost_multiplier": 1,
+        "estimated_ms": 1154663,
+        "observed_case_ms": 1330460,
+        "unmeasured": []
+      }
+    ]
+  }
+]

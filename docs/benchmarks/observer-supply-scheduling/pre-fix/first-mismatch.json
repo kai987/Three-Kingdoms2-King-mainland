@@ -1,0 +1,74 @@
+{
+  "paired_events": 400,
+  "different_event_indices": [
+    48,
+    49,
+    50,
+    51,
+    141,
+    142,
+    143,
+    144,
+    147,
+    148,
+    149,
+    150,
+    151,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157
+  ],
+  "first_event": 48,
+  "target": "chaisang",
+  "control": [
+    [
+      "hepu",
+      "chaisang"
+    ],
+    [
+      [
+        "source_minimum_reserve",
+        1
+      ],
+      [
+        "source_safety",
+        1
+      ],
+      [
+        "source_rations",
+        1
+      ],
+      [
+        "too_late_or_already_covered",
+        1
+      ]
+    ]
+  ],
+  "experiment": [
+    [
+      "hepu",
+      "chaisang"
+    ],
+    [
+      [
+        "source_minimum_reserve",
+        1
+      ],
+      [
+        "source_safety",
+        1
+      ],
+      [
+        "too_late_or_already_covered",
+        1
+      ],
+      [
+        "source_rations",
+        1
+      ]
+    ]
+  ]
+}

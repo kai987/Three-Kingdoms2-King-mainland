@@ -1,0 +1,146 @@
+[
+  {
+    "run": 48493804767,
+    "project": "desktop-chromium",
+    "old": {
+      "mae_ms": 7458.847457627118,
+      "max_assigned_case_ms": 889564
+    },
+    "refit": {
+      "mae_ms": 9922.440677966102,
+      "max_assigned_case_ms": 932629
+    }
+  },
+  {
+    "run": 48520814112,
+    "project": "desktop-chromium",
+    "old": {
+      "mae_ms": 11599.49152542373,
+      "max_assigned_case_ms": 1335648
+    },
+    "refit": {
+      "mae_ms": 2839.6949152542375,
+      "max_assigned_case_ms": 1133026
+    }
+  },
+  {
+    "run": 48525603424,
+    "project": "desktop-chromium",
+    "old": {
+      "mae_ms": 11938.457627118643,
+      "max_assigned_case_ms": 1366529
+    },
+    "refit": {
+      "mae_ms": 1567.7118644067796,
+      "max_assigned_case_ms": 1095187
+    }
+  },
+  {
+    "run": 48539060759,
+    "project": "desktop-chromium",
+    "old": {
+      "mae_ms": 6226.372881355932,
+      "max_assigned_case_ms": 951434
+    },
+    "refit": {
+      "mae_ms": 9546.101694915254,
+      "max_assigned_case_ms": 953953
+    }
+  },
+  {
+    "run": 48544953963,
+    "project": "desktop-chromium",
+    "old": {
+      "mae_ms": 11747.847457627118,
+      "max_assigned_case_ms": 1340886
+    },
+    "refit": {
+      "mae_ms": 12095.677966101695,
+      "max_assigned_case_ms": 1200179
+    }
+  },
+  {
+    "run": 48548481951,
+    "project": "desktop-chromium",
+    "old": {
+      "mae_ms": 16783.20338983051,
+      "max_assigned_case_ms": 1388749
+    },
+    "refit": {
+      "mae_ms": 22010.762711864405,
+      "max_assigned_case_ms": 1361870
+    }
+  },
+  {
+    "run": 48493804767,
+    "project": "touch-chromium",
+    "old": {
+      "mae_ms": 14977.983050847457,
+      "max_assigned_case_ms": 1214519
+    },
+    "refit": {
+      "mae_ms": 15933.559322033898,
+      "max_assigned_case_ms": 1111321
+    }
+  },
+  {
+    "run": 48520814112,
+    "project": "touch-chromium",
+    "old": {
+      "mae_ms": 19800.15254237288,
+      "max_assigned_case_ms": 1361727
+    },
+    "refit": {
+      "mae_ms": 1593.6949152542372,
+      "max_assigned_case_ms": 1181044
+    }
+  },
+  {
+    "run": 48525603424,
+    "project": "touch-chromium",
+    "old": {
+      "mae_ms": 18996.22033898305,
+      "max_assigned_case_ms": 1330224
+    },
+    "refit": {
+      "mae_ms": 483.3220338983051,
+      "max_assigned_case_ms": 1167079
+    }
+  },
+  {
+    "run": 48539060759,
+    "project": "touch-chromium",
+    "old": {
+      "mae_ms": 15745.847457627118,
+      "max_assigned_case_ms": 1205060
+    },
+    "refit": {
+      "mae_ms": 6162.440677966101,
+      "max_assigned_case_ms": 1148189
+    }
+  },
+  {
+    "run": 48544953963,
+    "project": "touch-chromium",
+    "old": {
+      "mae_ms": 13750.101694915254,
+      "max_assigned_case_ms": 1114928
+    },
+    "refit": {
+      "mae_ms": 12981,
+      "max_assigned_case_ms": 1304835
+    }
+  },
+  {
+    "run": 48548481951,
+    "project": "touch-chromium",
+    "old": {
+      "mae_ms": 16103.796610169491,
+      "max_assigned_case_ms": 1150928
+    },
+    "refit": {
+      "mae_ms": 11531.271186440677,
+      "max_assigned_case_ms": 1330460
+    }
+  }
+]
