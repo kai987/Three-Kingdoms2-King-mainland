@@ -1,4 +1,5 @@
 """Public seasonal estimates for V2.3.1. Actual travel uses winter_travel.day."""
+from contextvars import ContextVar
 from functools import lru_cache
 from types import SimpleNamespace
 from typing import NamedTuple
@@ -6,6 +7,8 @@ from typing import NamedTuple
 from . import logistics_rules as rules, winter_climate as climate, winter_travel as travel
 from . import winter_weather as weather
 from .winter_forecast_normals import RIVER_NORMALS, ROAD_NORMALS
+
+_trip_projection = ContextVar('connected_trip_projection', default=None)
 
 FIELD = climate.FORECAST_FIELD
 VERSION = climate.FORECAST_VERSION
@@ -218,7 +221,8 @@ def _route(legs,ordinal,start,options,marks,ice_marks,conservative):
             for region,depth,snow,cold in marks}
     ice = {reach:_ice_profile(options,region,ordinal,index,status,sensitivity,cold)
            for reach,region,index,status,sensitivity,cold in ice_marks}
-    return _project(legs,ordinal,start,options,seen,ice,conservative)
+    project = _trip_projection.get() or _project
+    return project(legs,ordinal,start,options,seen,ice,conservative)
 
 
 def _legs(game,quote,position,stop):

@@ -11,6 +11,8 @@ from .officers import ref_sort_key
 from .transport_allocation import Candidate, order
 from . import supply_sources
 
+_trip_kernel = None
+
 MAX_OFFERS = 5
 SHORTLIST = 8
 BOOK = command_books.cost('dispatch_transport')
@@ -74,6 +76,12 @@ class Pass:
             self.work['trip_cache_hits'] += 1
             return self.trips[key]
         seasonal = winter_climate.forecast_enabled(state)
+        if seasonal and self.route_query and _trip_kernel is not None and _trip_kernel.supports(game,state,quote,back,key):
+            result = _trip_kernel.evaluate(game,state,quote,back,key)
+            self.trips[key] = result
+            if result is not None:
+                self.work['measured_trips'] += 1
+            return result
         if not seasonal or not self.route_query:
             days, return_days = (winter_travel.quote_days(game, state, leg) for leg in (quote, back))
         facts, conservative = None, None
