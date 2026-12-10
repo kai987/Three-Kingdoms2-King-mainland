@@ -1,0 +1,114 @@
+{
+  "control_commit": "cbb1942ade57666884102203e50d72b15a1e1e10",
+  "accepted_runtime": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "technical": "8616fc66be5b46aaae257ee56a0a45665d50f727",
+  "machine": "Apple M1 Pro arm64",
+  "browser": "156.0.8078.4",
+  "builds": {
+    "control": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "cbb1942ade57666884102203e50d72b15a1e1e10",
+      "content_sha256": "65b383cca8192120621fcce5468e86dc379ef23d456d8a3cd46f373660ac6c2f",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "candidate": {
+      "files": 5136,
+      "bytes": 649221704,
+      "commit": "cbb1942ade57666884102203e50d72b15a1e1e10",
+      "content_sha256": "dcf585dfc87467ce2e1d2aae1bd4e9891665dfb1fa938e91c39e8c9876f87b70",
+      "runtime/python.zip": "d6db8bfafb60070339a8fba579cf3e2f11c9cb99deae68bac42c9346e3c39f62",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "exact": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "8616fc66be5b46aaae257ee56a0a45665d50f727",
+      "content_sha256": "bea2592d9212f67bfdd24eaa95446cf7c874a85328b723d66ca221c4fcb123e8",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    }
+  },
+  "candidate_patch_sha256": "c906a4c25041e7c4e80f8080528b316c8a3f1617f1b0edd0762a646f68760adf",
+  "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+  "browser_view": "568dbed7880464ab93b179629137f4008bf84c1704bef175668977ebe6410980",
+  "receipt": {
+    "turn": 737,
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "view": "12b8556eca4c0c11d72a3fa8dfb7d31f5545fe18248dfdede4957a11439fe6ed",
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "orders": "3d73bd71e652410f62a8d0da57e9622e024f3285efcf561f0720dea9571966f0",
+    "order_entries": 107,
+    "decisions": "c75028123d0334cc5abb7936180e3ecce9446558926407153d9bc9d388196624",
+    "fresh_city": {
+      "granary": 251,
+      "local": 10,
+      "ordinary": 90,
+      "regional": 89
+    },
+    "considered": 1910,
+    "reused": 1470
+  },
+  "paired_fresh_groups": 83,
+  "compared_pages": 70,
+  "searches": 528,
+  "trials": 3701,
+  "trials_per_search_histogram": [
+    [
+      1,
+      138
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      6,
+      17
+    ],
+    [
+      7,
+      40
+    ],
+    [
+      8,
+      29
+    ],
+    [
+      9,
+      83
+    ],
+    [
+      10,
+      121
+    ],
+    [
+      11,
+      49
+    ],
+    [
+      12,
+      18
+    ],
+    [
+      13,
+      12
+    ],
+    [
+      14,
+      1
+    ]
+  ]
+}

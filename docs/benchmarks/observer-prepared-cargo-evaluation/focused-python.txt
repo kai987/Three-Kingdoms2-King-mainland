@@ -1,0 +1,9 @@
+test_first_deliverable_load_and_ordered_hazards (test_remake_prepared_cargo.PreparedCargoTests.test_first_deliverable_load_and_ordered_hazards) ... ok
+test_no_demand_does_not_touch_route_and_each_search_prepares_once (test_remake_prepared_cargo.PreparedCargoTests.test_no_demand_does_not_touch_route_and_each_search_prepares_once) ... ok
+test_partial_position_loss_remainder_and_published_ice (test_remake_prepared_cargo.PreparedCargoTests.test_partial_position_loss_remainder_and_published_ice) ... ok
+test_real_ordinary_dispatch (test_remake_prepared_cargo.PreparedCargoTests.test_real_ordinary_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.700s
+
+OK
