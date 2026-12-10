@@ -1,0 +1,11 @@
+test_requotes_after_funds_roster_and_weather_changes_and_dispatch (attack_scope_checks.AdjacentAttackForecastTests.test_requotes_after_funds_roster_and_weather_changes_and_dispatch) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.186s
+
+OK
+...................................................
+----------------------------------------------------------------------
+Ran 51 tests in 39.832s
+
+OK

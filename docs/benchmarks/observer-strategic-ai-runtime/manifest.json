@@ -1,0 +1,78 @@
+{
+  "base": "de38222f3496baee2dc73d63beea06b0b863e8f1",
+  "source": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "technical": "34be6a36f799c65f3c6e04b1aae2987cb0995836",
+  "machine": "Apple M1 Pro arm64",
+  "browser": "156.0.8078.4",
+  "patch_sha256": "4dcc9f2b9691a89f65e122f2b9ead8b59359edbea8098de4ceb869ed5e1d9c0d",
+  "builds": {
+    "control": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "de38222f3496baee2dc73d63beea06b0b863e8f1",
+      "content_sha256": "2624c0daac78f20326e61fd46af2435129120321b6cf1d00101d3f5d23b9bd98",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "candidate": {
+      "files": 5136,
+      "bytes": 649221487,
+      "commit": "de38222f3496baee2dc73d63beea06b0b863e8f1",
+      "content_sha256": "7520b9f3f73977238a345cef750337af0064b7733e7165dd0880bd52ae996a3b",
+      "runtime/python.zip": "f6d220ab5e4cc1e023ebf6cc3ea4061907cd692f15ef165f65e94dfaafcaddc6",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "exact": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "34be6a36f799c65f3c6e04b1aae2987cb0995836",
+      "content_sha256": "7123fb02d643999238a2011f5918c3aadb2fed365bfa6563563f58f61c67701c",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    }
+  },
+  "inputs": [
+    "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+    "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1"
+  ],
+  "july_view": "568dbed7880464ab93b179629137f4008bf84c1704bef175668977ebe6410980",
+  "july_receipt": {
+    "turn": 737,
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "view": "12b8556eca4c0c11d72a3fa8dfb7d31f5545fe18248dfdede4957a11439fe6ed",
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "orders": "3d73bd71e652410f62a8d0da57e9622e024f3285efcf561f0720dea9571966f0",
+    "order_entries": 107,
+    "decisions": "c75028123d0334cc5abb7936180e3ecce9446558926407153d9bc9d388196624",
+    "fresh_city": {
+      "granary": 251,
+      "local": 10,
+      "ordinary": 90,
+      "regional": 89
+    },
+    "considered": 1910,
+    "reused": 1470
+  },
+  "windows": 4,
+  "native_turns": 20,
+  "orders": 2100,
+  "pages": 669,
+  "attack_comparisons": 63,
+  "steps": 1109,
+  "selected": 0,
+  "work": {
+    "control": {
+      "forecast_scope_miss": 432,
+      "scalar_segments": 216
+    },
+    "candidate": {
+      "forecast_scope_present": 228,
+      "scalar_segments": 12
+    }
+  }
+}
