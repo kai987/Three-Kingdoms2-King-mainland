@@ -1,0 +1,99 @@
+{
+  "control": "0629ad3cda9866ee70c5174a13b2ce4be0bdf9ee",
+  "accepted_runtime": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "source_tree": "e474ed62693147495378e73f0af7dfbca9469940",
+  "game_tree": "60214d783c1f9c91e17431ed70effb68e3675255",
+  "compiled": {
+    "transport_candidates": "6dc72958f459146f5dcff5904eb7eebd7c47daea559537a6a39d1057714fc146",
+    "granary_planning": "fe8d7ddffbe7a24bdb9e917701d073c69485a29c0675f7efcd4f48d97fcaeb6b",
+    "regional_procurement": "98884e23495934d03dc430bd6d6d6a9bdcd4807aed78a2a7504fed9974a8305d"
+  },
+  "emsdk": "f580e3025763bdeb407f70e933bf17c51bdc9c1f",
+  "wheel": "tk2_supply_pilot-0.1.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+  "wheel_sha256": "5c3e60a1c4e8844ccafbaebc97c847cd0ef46864d578e2224b1eb33a03bd4d7e",
+  "wheel_bytes": 261767,
+  "protocol_sha256": "523b95c3ffded1925c737263cfc2871075dfdf8b5a6f111d90b39c3884107859",
+  "july_sha256": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+  "builds": {
+    "control": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "0629ad3cda9866ee70c5174a13b2ce4be0bdf9ee",
+      "content_sha256": "21ca61f0c3eff38e59d43c59713e122aefd7bc80f12acf95f3283c9d520311af",
+      "assets": {
+        "runtime/python.zip": {
+          "sha256": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+          "bytes": 1036247
+        },
+        "wasm/march_core.wasm": {
+          "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+          "bytes": 451302
+        },
+        "vendor/pyodide/pyodide.asm.wasm": {
+          "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+          "bytes": 9598218
+        },
+        "vendor/pyodide/pyodide.mjs": {
+          "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+          "bytes": 17931
+        },
+        "vendor/pyodide/python_stdlib.zip": {
+          "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+          "bytes": 2545637
+        },
+        "browser-engine-worker.js": {
+          "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+          "bytes": 10750
+        },
+        "view-cache.js": {
+          "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b",
+          "bytes": 4319
+        },
+        "app.js": {
+          "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+          "bytes": 375102
+        }
+      }
+    },
+    "candidate": {
+      "files": 5136,
+      "bytes": 649481432,
+      "commit": "0629ad3cda9866ee70c5174a13b2ce4be0bdf9ee",
+      "content_sha256": "2910a12583e843a2fe39b3a3ce58c070f05e0e9bbe19643d6d19b2ce2b07a3c3",
+      "assets": {
+        "runtime/python.zip": {
+          "sha256": "38878926014b433d1648a945aa0b39165e363db6a70cf45d2e54360d4313f75b",
+          "bytes": 1295098
+        },
+        "wasm/march_core.wasm": {
+          "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+          "bytes": 451302
+        },
+        "vendor/pyodide/pyodide.asm.wasm": {
+          "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+          "bytes": 9598218
+        },
+        "vendor/pyodide/pyodide.mjs": {
+          "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+          "bytes": 17931
+        },
+        "vendor/pyodide/python_stdlib.zip": {
+          "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+          "bytes": 2545637
+        },
+        "browser-engine-worker.js": {
+          "sha256": "010421a527c85042e2e59605b17911e67c77c8eb90c4332a1e4ca4bea270c88f",
+          "bytes": 11735
+        },
+        "view-cache.js": {
+          "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b",
+          "bytes": 4319
+        },
+        "app.js": {
+          "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+          "bytes": 375102
+        }
+      }
+    }
+  }
+}
