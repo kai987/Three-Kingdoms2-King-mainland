@@ -1,0 +1,42 @@
+{
+  "reviewed": "f40816d95816a8bb4feb4cc34bc5cb52f73fbedf",
+  "source": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "technical": "2a427eaeb220e7beadecfab566cd7153f1008f69",
+  "source_tree": "e474ed62693147495378e73f0af7dfbca9469940",
+  "prototype_patch_sha256": "50e55f95803f59fde608dbd605a03ddcab92533a6a9252c5554a8beb935408e6",
+  "machine": "Apple M1 Pro arm64",
+  "chromium": "156.0.8078.4",
+  "files": {
+    "735.json": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+    "000.json": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "180.json": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "720.json": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "memory-switch.json": "cb23053a6feee6d76fb8dff1661246592dba7746bf42685b2d9015d51adadc06"
+  },
+  "builds": {
+    "control": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "f40816d95816a8bb4feb4cc34bc5cb52f73fbedf",
+      "content_sha256": "7d454bd5cfb27bf5c6aed185c932a69d0d4a12a199dac371f85d2477f942f386",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "candidate": {
+      "files": 5136,
+      "bytes": 649223697,
+      "commit": "f40816d95816a8bb4feb4cc34bc5cb52f73fbedf",
+      "content_sha256": "9592ee98a2d8c3c75cfa65745ec8d236a0b3fdcc583b33631282dd635c89325c",
+      "runtime/python.zip": "5830fbda8cfeeecfcbda8b132fa47aa694bd084584c58ef412adb7ac2c68c360",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "exact": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "2a427eaeb220e7beadecfab566cd7153f1008f69",
+      "content_sha256": "bb3e654af7fbce96226d6061ef716326cbaa3bccd2ddb11f2ad198ca9ace4400",
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    }
+  }
+}

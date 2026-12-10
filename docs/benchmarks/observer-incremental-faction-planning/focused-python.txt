@@ -1,0 +1,13 @@
+test_active_feeder_and_public_record_ownership_after_reload (__main__.RecoveryMutationTests.test_active_feeder_and_public_record_ownership_after_reload) ... ok
+test_other_city_wharf_retiming_removal_and_reverse_lane_eviction (__main__.RecoveryMutationTests.test_other_city_wharf_retiming_removal_and_reverse_lane_eviction) ... ok
+test_paid_dispatch_then_changed_arrival_and_failed_compound (__main__.RecoveryMutationTests.test_paid_dispatch_then_changed_arrival_and_failed_compound) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.984s
+
+OK
+.........s..........................s.................
+----------------------------------------------------------------------
+Ran 54 tests in 33.520s
+
+OK (skipped=2)

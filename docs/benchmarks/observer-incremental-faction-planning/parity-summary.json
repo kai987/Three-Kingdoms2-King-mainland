@@ -1,0 +1,19 @@
+{
+  "ordered_pages": 669,
+  "logical_offers": 6946,
+  "recovery_plan_reconstructions": 450,
+  "recovery_order_outcomes": {
+    "granary.paid": 95,
+    "local.paid": 96,
+    "regional.paid": 4,
+    "army.paid": 3,
+    "fallbacks": 3
+  },
+  "windows": 4,
+  "chronological_actions": 2100,
+  "native_turns": 20,
+  "browser_paired_turns": 40,
+  "july_pages": 70,
+  "july_offers": 1910,
+  "july_save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+}
