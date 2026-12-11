@@ -1,0 +1,130 @@
+[
+  {
+    "dependency": "Map and authored rules",
+    "scope": "immutable scenario",
+    "source": "supply_sources.route_book; march_core.config_for",
+    "read_set": "Catalog identity, discovered road set, directed modes and hazard configuration",
+    "invalidation": "Replace graph and route contexts on catalog/scenario change. A known-road set may change during play; it is separate from the immutable catalog.",
+    "consequence": "Keeps immutable geometry; carries no live legal offer."
+  },
+  {
+    "dependency": "Calendar and horizon",
+    "scope": "turn and phase",
+    "source": "faction_economy._forecast_months / _monthly_schedule / _forecast_batch",
+    "read_set": "Year, month, installment at open, number of turns, weather basis, monthly natural reserves",
+    "invalidation": "A new turn or horizon invalidates the dated timeline. A different installment changes which debit comes first.",
+    "consequence": "B compares the existing month schedule and uses the existing opening/limit cache namespace."
+  },
+  {
+    "dependency": "Production and taxation",
+    "scope": "city and season",
+    "source": "city_economy.monthly_income / production_basis; facilities.harvest_bonus",
+    "read_set": "Population, land, industry, facility level, production rules, harvest bonus, earned development income and regional climate",
+    "invalidation": "Recompute the production basis and future monthly schedule after development, disaster, income or seasonal changes. Gold income also enters budgets.",
+    "consequence": "A schedule hit already avoids recalculating monthly production; it is not a B gain."
+  },
+  {
+    "dependency": "Wallets and garrison",
+    "scope": "city",
+    "source": "military_budget.budgets; faction_economy.plan",
+    "read_set": "Actual grain and gold, stationed troops, reserves, absent troops, wages, fixed bills, civilians",
+    "invalidation": "Recheck stocks immediately after payment or delivery. Gold alone changes affordability without necessarily changing a grain forecast.",
+    "consequence": "B can rebase actual grain and held balance only after validating ration, wage and month inputs."
+  },
+  {
+    "dependency": "Personnel and pay",
+    "scope": "city plus shared participants",
+    "source": "military_budget._staffed_budget; supply_sources.SupplySources; facilities._resident",
+    "read_set": "Ruler, pay status, roster, alive/health/faction, officer actions, planned departures, domestic appointments, battle/march absence",
+    "invalidation": "Re-evaluate affected sources and shared escorts. An escort satisfying two possible orders cannot be committed twice. Compound personnel actions clear the source cache.",
+    "consequence": "Native primitive garrison uses roster/away/alive/faction facts. It has no eligible-buyer or payroll authority."
+  },
+  {
+    "dependency": "Command books and goals",
+    "scope": "faction",
+    "source": "transport_coordination._reserved_books / _try_recovery; transport_candidates.Pass._city_offer_page",
+    "read_set": "Spendable books, books reserved for approved missions, current phase priority, original deadline, current demand",
+    "invalidation": "Recheck every proposal after each order. Passing the one-/two-book pricing thresholds changes available channels. Goals and refused bids retain their original order.",
+    "consequence": "Books change options across cities. They do not imply all city grain amounts changed."
+  },
+  {
+    "dependency": "Incoming freight",
+    "scope": "source, target and all path cities",
+    "source": "faction_economy.plan; granary_demand.inbound; logistics.planning_inbound",
+    "read_set": "Cargo, billed rations, remaining legs, arrival turn, halts/retreat, risk, access and receiving owner",
+    "invalidation": "Reprice reliable/conditional/unreliable receipts on change. A same-turn wharf receipt can precede a meal; an ordinary delivery can follow it. Late receipts affect tail reserve.",
+    "consequence": "Never count gross cargo as timely net. The WASM diagnostic explicitly reports gross inbound only."
+  },
+  {
+    "dependency": "Financial and grain commitments",
+    "scope": "city and faction",
+    "source": "faction_economy.pending; FactionEconomyPlan.commitments; military_budget.budgets",
+    "read_set": "Order identity, resource kind, source, amount, purpose, current booking, staging and release timing",
+    "invalidation": "Rebuild actual source floor and dated receiving claims after spending, release, cancellation or changes to another claim on the same source.",
+    "consequence": "Read both ends and independent shared changes; duplicate deductions are forbidden."
+  },
+  {
+    "dependency": "Granary reservations",
+    "scope": "source, target, shared officer and lane",
+    "source": "strategic_granary.commitments; granary_demand.held_deliveries; CityOfferCache.refresh",
+    "read_set": "Hold exists, still backed by all source claims, escort remains at source, legal transit, weather, deadline",
+    "invalidation": "A new, expired or cancelled hold invalidates its relevant endpoints and alters conditional coverage. Loss of source backing can affect a third-city demand.",
+    "consequence": "B bypasses shortage reuse for every target with a live hold; re-evaluates it on every generation."
+  },
+  {
+    "dependency": "Regional and local markets",
+    "scope": "city and bilateral lane",
+    "source": "regional_market.start / conflicts; regional_procurement.Planner.options; facilities.emergency_quote; grain_market.transfer",
+    "read_set": "Local stock, quota, buy price, held wages, buyer, available funds, recent/pending regional orders",
+    "invalidation": "Requote even if shipment fails after purchase. Actual gold, books and local warehouse stock then differ from the pre-order values. Local and regional transactions share stock.",
+    "consequence": "Market price and quota are not part of a route-geometry cache key."
+  },
+  {
+    "dependency": "Physical capacity and relief",
+    "scope": "source, faction and receiving task",
+    "source": "transport_capacity.activity / loading / dispatch_blocker; transport_candidates.Pass._relief",
+    "read_set": "Active and returning slots, ship/land capacity, carried troops, mode policy, task eligibility and approved military demands",
+    "invalidation": "Recheck free slots, horizon, route/rations, escort and target availability. Rebuild broadly after relief, transshipment and compound side effects.",
+    "consequence": "A geometrically valid route can be unpayable; execution always checks resources."
+  },
+  {
+    "dependency": "Transit, ownership and weather",
+    "scope": "all dependent lanes",
+    "source": "supply_sources.route_book; winter_travel.candidate_quotes; transport_candidates.Pass.trip",
+    "read_set": "Owner map, alliances/transit, known roads, outbound and return directions, dated winter/monsoon conditions, embark days, escort ration units",
+    "invalidation": "Invalidate route books on territory/access/weather/signature change. Invalidate trip/offer entries on new route/weather objects. Return is dated after outward travel.",
+    "consequence": "Maintain separate direction and date. Never extend a phase-local eligibility result across intervening strategic orders."
+  },
+  {
+    "dependency": "Reverse-shipment blockers",
+    "scope": "lane, including unrelated lanes",
+    "source": "grain_dispatch._reverse_shipments; CityOfferCache.refresh",
+    "read_set": "Symmetric difference of blocked routes and recent regional orders, including eviction from bounded history",
+    "invalidation": "Remove entries for every changed blocked pair. Evicting old history can reopen an unrelated source-target pair.",
+    "consequence": "The last order endpoints alone cannot identify every reopened lane."
+  },
+  {
+    "dependency": "Numeric and complete forecast memos",
+    "scope": "city within validated economic context",
+    "source": "faction_economy.plan / _forecast_batch; CityOfferCache.after_order",
+    "read_set": "Base-budget identity and complete flow tuple, or full numeric signature including months, wages, stocks, held grain and dated receipts",
+    "invalidation": "A complete economic hit still returns detached budget/forecast wrappers. A numeric hit copies its mutable containers. Binding/rule changes or uncertain side effects go through the reference calculation.",
+    "consequence": "B does not share mutable forecast results. Rebase is ineligible when climate could change agricultural risk."
+  },
+  {
+    "dependency": "Executable quotes and rejection order",
+    "scope": "source-target lane and priority page",
+    "source": "Pass._city_routes / _city_offer_page / build; transport_allocation.select",
+    "read_set": "Demand identity, book gates, previously validated source/target budgets, physical route/weather, qualified positive and negative results",
+    "invalidation": "Touched cities, changed forecasts, holds, reverse blockers and broader failures invalidate lane entries. Reapply failures in the original insertion order even if no offer survived.",
+    "consequence": "Observed quote equality after execution is insufficient proof of safe reuse beforehand."
+  },
+  {
+    "dependency": "Transaction and failure lifecycle",
+    "scope": "complete context invalidation",
+    "source": "transport_coordination._commit / _run_recovery; Campaign.command; BrowserRuntime.dispatch_shared_bytes",
+    "read_set": "Actual pay result, partial spend, exceptions, save load, owner/phase handoff, new scenario and worker identity",
+    "invalidation": "For an uncertain compound mutation clear derived entries; replan from actual balances and refused set. For an exception restore the whole authoritative transaction first. Discard phase data on completion, rollback or worker replacement.",
+    "consequence": "The experimental native instance receives generation-bound changes. It cannot commit an order or grant resources."
+  }
+]

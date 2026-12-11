@@ -96,7 +96,16 @@ same(sum(c['reused'] for c in channels.values()),1470)
 for i,(x,y,z) in enumerate(zip(flat,cross,witness['offers'],strict=True)):
     same([x[k] for k in ('source','target','channel')],[y[k] for k in ('source','target','channel')])
     same([y['owner'],y['phase'],x['why']],[z['owner'],z['phase'],z['why']])
-write('quote-channel-profile',dict(channels=channels,exclusive_ms=med([totals(s,'ms') for s in prices]),
+bound=samples('route-witness')[0]
+same(bound['save'],expected_sha);same(bound['rng'],row['rng'])
+for x,y in zip(witness['offers'],bound['offers'],strict=True):
+    same((x['key'],x['owner'],x['phase']),(y['key'],y['owner'],y['phase']))
+physical=[b for b in bound['offers'] if b['channel']!='local']
+same(len(physical),430)
+assert all(b['actual']['all_traversed_cities_permitted'] for b in physical)
+write('quote-channel-profile',dict(channels=channels,
+    final_route_witness='raw/route-witness.json',bound_physical_pairs=len(physical),bound_trip_hits=sum(b['trip_cache_hit'] for b in physical),
+    corrected_capacity_witness='raw/quote-witnesses.json uses active_count, dispatch_count and dispatch_blocker; preliminary v1 used the wrong lookup key for concurrency and its capacity field must be ignored.',exclusive_ms=med([totals(s,'ms') for s in prices]),
     exclusive_calls=totals(prices[0],'calls'),route_eligibility_calls_by_parent=totals(prices[0],'safe_by_parent'),
     existing_trip_hits=sum(g['trip_hits'] for g in lanes[0]),existing_trip_misses=sum(g['trip_misses'] for g in lanes[0]),
     hit_lanes=witness['hit_lanes'],miss_lanes=witness['miss_lanes'],fresh_witnesses='raw/quote-witnesses.json',
@@ -116,7 +125,10 @@ for old,new,marked in zip(A,B,gross,strict=True):
          observed_slice_delta_ms=sum(a_ms.values())-sum(b_ms.values()),A_exclusive=a_ms,B_exclusive=b_ms))
 target=screen['control']['pooled']['median']*.95
 same(totals(B[0],'counts')['shortage_hit'],1304)
-write('python-incremental-probe',dict(prototype=env['experimental_commit'],per_restore=decomp,counts=totals(B[0],'counts'),
+memory=samples('cache-footprint')[0]
+same(memory['save'],expected_sha)
+write('python-incremental-probe',dict(cache_peak_entries=max(x['entries'] for x in memory['memory']),
+   cache_peak_shallow_bytes=max(x['table_and_pair_bytes']+x['shallow_demand_bytes'] for x in memory['memory']),prototype=env['experimental_commit'],per_restore=decomp,counts=totals(B[0],'counts'),
    shadow_complete_plans=len(generations)*len(S),shadow_city_comparisons=sum(r['requested'] for r in generations)*len(S),
    screen=screen,stage2_target_ms=target,shortfall_to_target_ms=screen['candidate']['pooled']['median']-target,
    note='Component deltas match the same restore position across separate diagnostic runs. The net complete-turn estimate is the counterbalanced public-command comparison. No shadow work was timed in that comparison.'))

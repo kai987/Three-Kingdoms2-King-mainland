@@ -65,6 +65,10 @@
       ]
     }
   },
+  "final_route_witness": "raw/route-witness.json",
+  "bound_physical_pairs": 430,
+  "bound_trip_hits": 309,
+  "corrected_capacity_witness": "raw/quote-witnesses.json uses active_count, dispatch_count and dispatch_blocker; preliminary v1 used the wrong lookup key for concurrency and its capacity field must be ignored.",
   "exclusive_ms": {
     "capacity": 10.500000000006615,
     "fresh_iteration": 17.599999999997173,

@@ -1,4 +1,6 @@
 {
+  "cache_peak_entries": 84,
+  "cache_peak_shallow_bytes": 5052,
   "prototype": "4be4a9cdadbbcf8add2548082e834e7a29681053",
   "per_restore": [
     {

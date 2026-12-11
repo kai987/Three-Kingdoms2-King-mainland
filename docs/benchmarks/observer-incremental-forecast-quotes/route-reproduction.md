@@ -1,0 +1,5 @@
+# Per-bid directional and capacity receipts
+
+The three-restore provider trace could unambiguously associate 297 of the 430 transport bids with a pair of routes using the city, escort and elapsed days. In the supplemental trace, route_proof.py follows the actual returned trip into each bid constructor. This captured both directed route objects for every transport bid; the ten local purchases required neither. Run the stock-browser measure.mjs driver with the same URL and input, an output path for raw/route-witness.json, route_proof.py and one restore.
+
+The first one-restore input-change ledger looked up transport activity by city alone, which is insufficient when the active-slot key also includes the owner. Its raw output is preserved as quote-witnesses-v1.json. The corrected lane_detail.py uses the production active_count, dispatch_count and dispatch_blocker APIs. The corrected ledger and analyzer verify the same 440 bid identities and the original save and RNG. No turn timing used either diagnostic.

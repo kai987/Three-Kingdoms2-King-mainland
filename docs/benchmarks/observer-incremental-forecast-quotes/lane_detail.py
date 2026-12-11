@@ -1,5 +1,4 @@
 """Additional comparisons across actual phase boundaries in one diagnostic restore."""
-from hashlib import sha256
 import json
 from remake import historical_campaigns, strategic_granary, transport_capacity, city_economy
 BaseProfile=RecoveryProfile
@@ -41,7 +40,8 @@ class RecoveryProfile(BaseProfile):
                       holds=tuple((r['id'],r['source'],r['target'],r['load'],r['rations']) for r in strategic_granary.commitments(state)
                                   if r['source'] in (src.id,dst.id) or r['target'] in (src.id,dst.id)),
                       market=(grain_market.available(state,src.id,'buy'),grain_market.available(state,dst.id,'buy')),
-                      policy=freeze(policy),capacity=freeze(active.get(src.id)) if isinstance(active,dict) else freeze(active),
+                      policy=freeze(policy),capacity=(transport_capacity.active_count(state,src,active),transport_capacity.dispatch_count(state,src.id),
+                           transport_capacity.dispatch_blocker(state,src,active)),
                       prices=freeze({k:v for k,v in offers.items() if k in ('rate','buy','sell','gold','landed_cents','purchase_rate')}),
                       book_gates=(command_books.can_spend(state,op.owner,1),command_books.can_spend(state,op.owner,2)),
                       source_owner=src.owner,destination_owner=dst.owner,
