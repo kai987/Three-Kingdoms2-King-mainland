@@ -1,0 +1,13 @@
+{
+  "stage": "screen",
+  "slot": 8,
+  "label": "candidate",
+  "attempt": 1,
+  "exit_code": 1,
+  "completed_turns": 0,
+  "error": "locator.click: Timeout 180000ms exceeded",
+  "element": "#game-loading-start resolved to a disabled hidden button",
+  "observed": "Static server log for this process contained no request for python_stdlib.zip or the July catalog. The harness had not reached its restore loop.",
+  "root_cause": "undetermined",
+  "handling": "Keep this startup failure. Resume only the unfilled final slot, same build, host, script, port and three restores. The first three pairs already make the retention screen impossible to pass."
+}

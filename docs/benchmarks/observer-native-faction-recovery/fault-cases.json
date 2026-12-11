@@ -1,0 +1,285 @@
+{
+  "freshness": {
+    "same_offer_new_generation": true,
+    "refused_closes": true,
+    "unbounded_integer_falls_back": true
+  },
+  "cases": {
+    "partial": {
+      "reference": {
+        "actions": [
+          {
+            "channel": "regional",
+            "source": "liaoxi",
+            "target": "liucheng",
+            "before": [
+              20,
+              8923,
+              377
+            ],
+            "after": [
+              19,
+              14395,
+              316
+            ],
+            "result": [
+              false,
+              true,
+              "purchased_grain_retained"
+            ]
+          }
+        ],
+        "save": "50bb3fb6cd579d8c6365caf3a117f1303c3eea17ea1864db8f2ecd09161beed9",
+        "rng": {
+          "state": 3635263870,
+          "draws": 59119
+        },
+        "native": {}
+      },
+      "candidate": {
+        "actions": [
+          {
+            "channel": "regional",
+            "source": "liaoxi",
+            "target": "liucheng",
+            "before": [
+              20,
+              8923,
+              377
+            ],
+            "after": [
+              19,
+              14395,
+              316
+            ],
+            "result": [
+              false,
+              true,
+              "purchased_grain_retained"
+            ]
+          }
+        ],
+        "save": "50bb3fb6cd579d8c6365caf3a117f1303c3eea17ea1864db8f2ecd09161beed9",
+        "rng": {
+          "state": 3635263870,
+          "draws": 59119
+        },
+        "native": {
+          "open": 4,
+          "demand": 20,
+          "page": 54,
+          "select": 55,
+          "ack": 17,
+          "close": 4
+        }
+      }
+    },
+    "cancel": {
+      "reference": {
+        "actions": [
+          {
+            "channel": "granary",
+            "source": "guonei",
+            "target": "xuantu",
+            "before": [
+              3,
+              35629,
+              224598
+            ],
+            "after": [
+              3,
+              35629,
+              224598
+            ],
+            "result": [
+              false,
+              false,
+              "controlled live invalidation"
+            ]
+          }
+        ],
+        "save": "aa73bcf6fc6a2a00c0edfb9a455bc8aad971006b9f2cdb82ea15c58b399a3708",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "native": {}
+      },
+      "candidate": {
+        "actions": [
+          {
+            "channel": "granary",
+            "source": "guonei",
+            "target": "xuantu",
+            "before": [
+              3,
+              35629,
+              224598
+            ],
+            "after": [
+              3,
+              35629,
+              224598
+            ],
+            "result": [
+              false,
+              false,
+              "controlled live invalidation"
+            ]
+          }
+        ],
+        "save": "aa73bcf6fc6a2a00c0edfb9a455bc8aad971006b9f2cdb82ea15c58b399a3708",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "native": {
+          "open": 4,
+          "demand": 21,
+          "page": 56,
+          "select": 57,
+          "ack": 18,
+          "close": 4
+        }
+      }
+    },
+    "refuse": {
+      "reference": {
+        "actions": [
+          {
+            "channel": "local",
+            "source": "zitong",
+            "target": "zitong",
+            "before": [
+              22,
+              1813,
+              18
+            ],
+            "after": [
+              22,
+              1813,
+              18
+            ],
+            "result": [
+              false,
+              false,
+              "controlled live invalidation"
+            ]
+          }
+        ],
+        "save": "239d27aae24edc0011551fc1982b4bc7d61281404b28917631bda817a469f7b5",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "native": {}
+      },
+      "candidate": {
+        "actions": [
+          {
+            "channel": "local",
+            "source": "zitong",
+            "target": "zitong",
+            "before": [
+              22,
+              1813,
+              18
+            ],
+            "after": [
+              22,
+              1813,
+              18
+            ],
+            "result": [
+              false,
+              false,
+              "controlled live invalidation"
+            ]
+          }
+        ],
+        "save": "239d27aae24edc0011551fc1982b4bc7d61281404b28917631bda817a469f7b5",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "native": {
+          "open": 4,
+          "demand": 21,
+          "page": 55,
+          "select": 56,
+          "ack": 18,
+          "close": 4
+        }
+      }
+    },
+    "interrupt": {
+      "reference": {
+        "actions": [
+          {
+            "channel": "local",
+            "source": "zitong",
+            "target": "zitong",
+            "before": [
+              22,
+              1813,
+              18
+            ],
+            "after": [
+              21,
+              2085,
+              15
+            ],
+            "result": [
+              true,
+              true,
+              null
+            ]
+          }
+        ],
+        "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "native": {}
+      },
+      "candidate": {
+        "actions": [
+          {
+            "channel": "local",
+            "source": "zitong",
+            "target": "zitong",
+            "before": [
+              22,
+              1813,
+              18
+            ],
+            "after": [
+              21,
+              2085,
+              15
+            ],
+            "result": [
+              true,
+              true,
+              null
+            ]
+          }
+        ],
+        "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "native": {
+          "open": 6,
+          "demand": 27,
+          "page": 60,
+          "select": 61,
+          "ack": 21,
+          "close": 6
+        }
+      }
+    }
+  }
+}

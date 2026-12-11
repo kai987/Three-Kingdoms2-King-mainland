@@ -9,7 +9,6 @@ from time import process_time
 
 from . import army_relief, command_books, convoy_relief, faction_economy, logistics
 from . import logistics_rules, logistics_strategy, strategic_granary, transport_emergency, transshipment
-from . import resident_recovery
 from . import grain_timing, personnel_reservation, transport_candidates, transport_demands
 from .errors import GameError
 from .travel import reading_marches
@@ -140,11 +139,7 @@ def _discover(game, state, owner, plan, priority, additional):
     convoys = (convoy_relief.Planner(game, state, owner, coordinated=True)
                if transport_emergency.stage(state) >= transport_emergency.EXTERNAL_RELIEF else None)
     rows = list(transport_demands.military(game, state, army, convoys))
-    context = resident_recovery.active()
-    shortages = context.shortages(game, state, plan) if context is not None else None
-    if shortages is None:
-        shortages = (d for key in plan.cities if (d := transport_demands.city_shortage(game, state, plan, key)) is not None)
-    rows.extend(shortages)
+    rows.extend(d for key in plan.cities if (d := transport_demands.city_shortage(game, state, plan, key)) is not None)
     if priority >= 3:
         prepared = feature(state, 'preparation')
         if prepared:
@@ -345,15 +340,7 @@ def _defer_city_quote(row, now):
 
 
 def _try_recovery(game, state, choices, books, reserve, operation, work, refused, plan):
-    while True:
-        context = resident_recovery.active()
-        row = context.select(choices, books, reserve) if context is not None else NotImplemented
-        if row is NotImplemented:
-            context = None
-            row = select(choices, books, efficient=operation.efficient, reserve_for_orders=reserve)
-        if row is None:
-            break
-        ticket = context.pending if context is not None else None
+    while (row := select(choices, books, efficient=operation.efficient, reserve_for_orders=reserve)) is not None:
         if row.followup_bounds:
             row = monsoon_followup.alternative(row, choices, efficient=operation.efficient)
         if grain_timing.POOL in state.extension and grain_timing.defer(
@@ -382,11 +369,7 @@ def _try_recovery(game, state, choices, books, reserve, operation, work, refused
                     if operation.city_offers is not None:
                         operation.city_offers.clear()
                     return True
-        if context is not None:
-            context.verify(row, ticket)
         success, spent, failure = _commit(game, state, row)
-        if context is not None:
-            context.ack(row, ticket, success, spent, command_books.remaining(state, row.demand.owner))
         work['committed' if success else 'failed'] += 1
         if failure:
             refused.add(row.key)
@@ -400,11 +383,6 @@ def _try_recovery(game, state, choices, books, reserve, operation, work, refused
 
 
 def _run_recovery(game, state, owner, phase):
-    with resident_recovery.phase(state, owner, phase):
-        return _recovery_loop(game, state, owner, phase)
-
-
-def _recovery_loop(game, state, owner, phase):
     ledger = state.extension[POOL]
     efficient = ledger['efficiency']
     features = ledger['features']

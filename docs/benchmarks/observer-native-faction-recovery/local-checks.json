@@ -1,0 +1,33 @@
+{
+  "source_commit": "1d59cf8bd3f91a3af6c67670d33b1811c4e5776d",
+  "focused_suites": [
+    "test_remake_transport_coordination",
+    "test_remake_regional_market",
+    "test_remake_strategic_granary",
+    "test_remake_personnel_reservation",
+    "test_remake_browser_runtime"
+  ],
+  "python": [
+    "Ran 92 tests in 48.886s",
+    "OK (skipped=2)"
+  ],
+  "rust": [
+    "Ran 92 tests in 43.271s",
+    "OK"
+  ],
+  "crate": [
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+    "test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+  ],
+  "candidate_verified_wasm": {
+    "wasm_bytes": 532801,
+    "sha256": "e59f00c4318edac65823610b6e025f3beacba675bc8aaa0b67825826a9a25c10"
+  },
+  "restored_verified_wasm": {
+    "wasm_bytes": 451302,
+    "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+  }
+}

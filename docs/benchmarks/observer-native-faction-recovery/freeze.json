@@ -1,0 +1,133 @@
+{
+  "control_head": "fc3276273258ec09c3dbc10a6118f031e21db5b0",
+  "control_export": {
+    "files": 5136,
+    "bytes": 649221310,
+    "commit": "40aafbe08d49362541162a160a9ec0156f27a617",
+    "content_sha256": "677ec310df26fd0023320cbf07c0adcb10df4c57d95628ba58790da023ac822a"
+  },
+  "candidate_export": {
+    "files": 5136,
+    "bytes": 649305768,
+    "commit": "1d59cf8bd3f91a3af6c67670d33b1811c4e5776d",
+    "content_sha256": "3d2b71778604c74e6e3d818dc9e85ca596a022c28b17326bb20be59b64f0bc6b"
+  },
+  "accepted_runtime": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "control_game_tree": "60214d783c1f9c91e17431ed70effb68e3675255",
+  "control_source_tree": "e474ed62693147495378e73f0af7dfbca9469940",
+  "control_rust_tree": "2cddc81f05589e16872a5714de599a4ed972ee59",
+  "assets": {
+    "runtime/python.zip": {
+      "control": {
+        "bytes": 1036247,
+        "sha256": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780"
+      },
+      "candidate": {
+        "bytes": 1039115,
+        "sha256": "021446552eb54676cd3b99d860ab150f0dab8e20ae906977afbd1c072af66e40"
+      }
+    },
+    "wasm/march_core.wasm": {
+      "control": {
+        "bytes": 451302,
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+      },
+      "candidate": {
+        "bytes": 532801,
+        "sha256": "e59f00c4318edac65823610b6e025f3beacba675bc8aaa0b67825826a9a25c10"
+      }
+    },
+    "vendor/pyodide/pyodide.asm.wasm": {
+      "control": {
+        "bytes": 9598218,
+        "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      },
+      "candidate": {
+        "bytes": 9598218,
+        "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    },
+    "vendor/pyodide/pyodide.mjs": {
+      "control": {
+        "bytes": 17931,
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109"
+      },
+      "candidate": {
+        "bytes": 17931,
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109"
+      }
+    },
+    "vendor/pyodide/pyodide-lock.json": {
+      "control": {
+        "bytes": 119077,
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+      },
+      "candidate": {
+        "bytes": 119077,
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+      }
+    },
+    "vendor/pyodide/python_stdlib.zip": {
+      "control": {
+        "bytes": 2545637,
+        "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a"
+      },
+      "candidate": {
+        "bytes": 2545637,
+        "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a"
+      }
+    },
+    "runtime/engine-manifest.json": {
+      "control": {
+        "bytes": 6657,
+        "sha256": "caaa3ae3b92a1736684b4caf6f19cfa9597c4b98dc6ec0b98cf9dcb8f62dbeeb"
+      },
+      "candidate": {
+        "bytes": 6657,
+        "sha256": "03f69d3b24f2b4c42528f8a2a6cb763f40c4c3aef3e02f00d69328674fabf23a"
+      }
+    },
+    "browser-engine.js": {
+      "control": {
+        "bytes": 12567,
+        "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
+      },
+      "candidate": {
+        "bytes": 12567,
+        "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
+      }
+    },
+    "browser-engine-worker.js": {
+      "control": {
+        "bytes": 10750,
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525"
+      },
+      "candidate": {
+        "bytes": 10750,
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525"
+      }
+    },
+    "app.js": {
+      "control": {
+        "bytes": 375102,
+        "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040"
+      },
+      "candidate": {
+        "bytes": 375102,
+        "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040"
+      }
+    },
+    "view-cache.js": {
+      "control": {
+        "bytes": 4319,
+        "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+      },
+      "candidate": {
+        "bytes": 4319,
+        "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+      }
+    }
+  },
+  "rust_toolchain": "rustc 1.93.0 (254b59607 2026-01-19)\nbinary: rustc\ncommit-hash: 254b59607d4417e9dffbc307138ae5c86280fe4c\ncommit-date: 2026-01-19\nhost: aarch64-apple-darwin\nrelease: 1.93.0\nLLVM version: 21.1.8",
+  "july_input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59"
+}

@@ -8,7 +8,6 @@
 mod forecast;
 mod hazards;
 mod paths;
-mod recovery;
 mod supply_forest;
 mod tactical;
 
@@ -231,7 +230,6 @@ fn execute(request: &Value) -> Result<Value> {
         "restore_route_legs" => restore_route_legs(request),
         "path" => paths::path(context(request)?.as_ref(), request),
         "strategic_routes" => paths::strategic_routes(context(request)?.as_ref(), request),
-        "faction_recovery_v1" => recovery::call(request),
         "tactical_candidates" => tactical::candidates(request),
         "batch" => paths::batch(context(request)?.as_ref(), request),
         "supply_forest" => supply_forest::batch(request),

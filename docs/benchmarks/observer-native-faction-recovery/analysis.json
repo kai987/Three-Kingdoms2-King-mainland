@@ -1,0 +1,528 @@
+{
+  "receipt": {
+    "turn": 737,
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "view": "12b8556eca4c0c11d72a3fa8dfb7d31f5545fe18248dfdede4957a11439fe6ed",
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "orders": "3d73bd71e652410f62a8d0da57e9622e024f3285efcf561f0720dea9571966f0",
+    "order_entries": 107,
+    "decisions": "c75028123d0334cc5abb7936180e3ecce9446558926407153d9bc9d388196624",
+    "fresh_city": {
+      "granary": 251,
+      "local": 10,
+      "ordinary": 90,
+      "regional": 89
+    },
+    "considered": 1910,
+    "reused": 1470
+  },
+  "phases": [
+    {
+      "owner": "goguryeo",
+      "phase": "urgent",
+      "plans": 1,
+      "pages": 0,
+      "offers": 0,
+      "reuse": 0,
+      "orders": 0,
+      "failed": 0,
+      "partial": 0,
+      "stop": "no_actionable_demand",
+      "browser_ms": 0.9999999999994458,
+      "native_ms": 0.5080419359728694
+    },
+    {
+      "owner": "shu",
+      "phase": "urgent",
+      "plans": 1,
+      "pages": 1,
+      "offers": 2,
+      "reuse": 0,
+      "orders": 0,
+      "failed": 0,
+      "partial": 0,
+      "stop": "pages_exhausted",
+      "browser_ms": 26.900000000001256,
+      "native_ms": 7.505209068767726
+    },
+    {
+      "owner": "wei",
+      "phase": "urgent",
+      "plans": 4,
+      "pages": 8,
+      "offers": 31,
+      "reuse": 18,
+      "orders": 3,
+      "failed": 0,
+      "partial": 0,
+      "stop": "pages_exhausted",
+      "browser_ms": 33.199999999999896,
+      "native_ms": 19.408290972933173
+    },
+    {
+      "owner": "wu",
+      "phase": "urgent",
+      "plans": 2,
+      "pages": 5,
+      "offers": 175,
+      "reuse": 36,
+      "orders": 1,
+      "failed": 0,
+      "partial": 0,
+      "stop": "pages_exhausted",
+      "browser_ms": 123.20000000000064,
+      "native_ms": 88.00579200033098
+    },
+    {
+      "owner": "goguryeo",
+      "phase": "followup",
+      "plans": 2,
+      "pages": 1,
+      "offers": 3,
+      "reuse": 0,
+      "orders": 1,
+      "failed": 0,
+      "partial": 0,
+      "stop": "no_actionable_demand",
+      "browser_ms": 4.799999999999471,
+      "native_ms": 1.7568330513313413
+    },
+    {
+      "owner": "goguryeo",
+      "phase": "elective",
+      "plans": 1,
+      "pages": 0,
+      "offers": 0,
+      "reuse": 0,
+      "orders": 0,
+      "failed": 0,
+      "partial": 0,
+      "stop": "command_books",
+      "browser_ms": 1.3999999999985135,
+      "native_ms": 0.4790419479832053
+    },
+    {
+      "owner": "shu",
+      "phase": "followup",
+      "plans": 4,
+      "pages": 4,
+      "offers": 22,
+      "reuse": 2,
+      "orders": 3,
+      "failed": 0,
+      "partial": 0,
+      "stop": "pages_exhausted",
+      "browser_ms": 37.30000000000011,
+      "native_ms": 16.704500070773065
+    },
+    {
+      "owner": "shu",
+      "phase": "elective",
+      "plans": 1,
+      "pages": 0,
+      "offers": 0,
+      "reuse": 0,
+      "orders": 0,
+      "failed": 0,
+      "partial": 0,
+      "stop": "command_books",
+      "browser_ms": 4.5999999999999375,
+      "native_ms": 2.2817919962108135
+    },
+    {
+      "owner": "wei",
+      "phase": "followup",
+      "plans": 3,
+      "pages": 3,
+      "offers": 21,
+      "reuse": 2,
+      "orders": 2,
+      "failed": 0,
+      "partial": 0,
+      "stop": "pages_exhausted",
+      "browser_ms": 27.200000000000557,
+      "native_ms": 13.404999976046383
+    },
+    {
+      "owner": "wei",
+      "phase": "elective",
+      "plans": 1,
+      "pages": 0,
+      "offers": 0,
+      "reuse": 0,
+      "orders": 0,
+      "failed": 0,
+      "partial": 0,
+      "stop": "command_books",
+      "browser_ms": 5.000000000000782,
+      "native_ms": 2.4652910651639104
+    },
+    {
+      "owner": "wu",
+      "phase": "followup",
+      "plans": 13,
+      "pages": 48,
+      "offers": 1656,
+      "reuse": 1412,
+      "orders": 12,
+      "failed": 0,
+      "partial": 0,
+      "stop": "dispatch_limit",
+      "browser_ms": 357.0000000000002,
+      "native_ms": 175.72391696739942
+    },
+    {
+      "owner": "wu",
+      "phase": "elective",
+      "plans": 1,
+      "pages": 0,
+      "offers": 0,
+      "reuse": 0,
+      "orders": 0,
+      "failed": 0,
+      "partial": 0,
+      "stop": "command_books",
+      "browser_ms": 9.599999999998943,
+      "native_ms": 5.652082967571914
+    }
+  ],
+  "attribution": {
+    "browser": {
+      "inclusive": 654.4999999999997,
+      "exclusive_ms": {
+        "commit": 23.200000000000998,
+        "discover": 25.800000000000267,
+        "economy": 93.09999999999263,
+        "episodes": 4.100000000001103,
+        "granary_collect": 64.99999999999773,
+        "invalidate": 0.09999999999976694,
+        "ordinary_options": 88.39999999999293,
+        "page": 198.30000000000325,
+        "regional_options": 148.70000000000329,
+        "regional_prepare": 22.900000000007026,
+        "select": 0.8999999999996788,
+        "try": 0.600000000000378
+      },
+      "bypasses": 60,
+      "guard_ms": 0.2999999999993008,
+      "service_exclusive_ms": {
+        "build": 84.79999999999777,
+        "commit": 19.200000000003214,
+        "dependencies": 8.399999999999963,
+        "discover": 21.70000000000094,
+        "diversity": 0.6000000000021544,
+        "donors": 12.299999999997091,
+        "followup": 0.2999999999993008,
+        "granary_collect": 57.69999999999964,
+        "granary_quote": 20.79999999999771,
+        "granary_setup": 0.6000000000012662,
+        "local_quote": 2.400000000001512,
+        "market_cargo": 2.600000000001046,
+        "market_setup": 0.09999999999976694,
+        "ordinary_cargo": 13.700000000005375,
+        "ordinary_options": 68.59999999999911,
+        "plan": 73.00000000000217,
+        "rank": 4.600000000001714,
+        "regional_options": 69.0999999999935,
+        "regional_prepare": 19.299999999996764,
+        "route_book": 4.400000000000404,
+        "select": 0.900000000000567,
+        "source_setup": 1.8000000000029104,
+        "timers": 3.699999999997594,
+        "trip": 42.599999999999305,
+        "usable": 1.500000000000945
+      }
+    },
+    "native": {
+      "inclusive": 337.6890409272164,
+      "exclusive_ms": {
+        "commit": 5.955960019491613,
+        "discover": 11.27195858862251,
+        "economy": 43.22991624940187,
+        "episodes": 1.836248324252665,
+        "granary_collect": 60.10475568473339,
+        "invalidate": 0.11591799557209015,
+        "ordinary_options": 51.77216441370547,
+        "page": 90.30929079744965,
+        "regional_options": 56.8932113237679,
+        "regional_prepare": 12.212335714139044,
+        "select": 0.4349973751232028,
+        "try": 0.22778694983571768
+      },
+      "bypasses": 60,
+      "guard_ms": 0.0882528256624937,
+      "service_exclusive_ms": {
+        "build": 39.997226325795054,
+        "commit": 5.534128053113818,
+        "dependencies": 4.52137622050941,
+        "discover": 10.386543115600944,
+        "diversity": 0.30424247961491346,
+        "donors": 6.639998755417764,
+        "followup": 0.08033262565732002,
+        "granary_collect": 56.01932993158698,
+        "granary_quote": 11.240539490245283,
+        "granary_setup": 0.18870807252824306,
+        "local_quote": 1.554414862766862,
+        "market_cargo": 1.3766690390184522,
+        "market_setup": 0.050290138460695744,
+        "ordinary_cargo": 7.780721178278327,
+        "ordinary_options": 50.353741622529924,
+        "plan": 40.280334651470184,
+        "rank": 1.8472939264029264,
+        "regional_options": 37.68718021456152,
+        "regional_prepare": 11.569502879865468,
+        "route_book": 2.3824203526601195,
+        "select": 0.4172113258391619,
+        "source_setup": 1.1269975220784545,
+        "timers": 1.7693729605525732,
+        "trip": 23.019018466584384,
+        "usable": 0.767226330935955
+      }
+    }
+  },
+  "service_preserving_cut": [
+    {
+      "total_ms": 641.700000000002,
+      "retained_ms": 532.9999999999965,
+      "packet_ms": 17.400000000001192,
+      "residual_ms": 91.3000000000043,
+      "budget_after_packet_ms": 73.90000000000312,
+      "packet": {
+        "live_count": 34,
+        "live_projection_ms": 1.6999999999995907,
+        "live_transfer_parse_store_ms": 4.999999999999005,
+        "live_release_ms": 1.5000000000000568,
+        "page_count": 70,
+        "page_projection_ms": 0.7000000000010331,
+        "page_transfer_parse_store_ms": 5.80000000000247,
+        "page_release_ms": 1.6999999999987025,
+        "ack_count": 22,
+        "ack_projection_ms": 0.09999999999976694,
+        "ack_transfer_parse_store_ms": 0.600000000000378,
+        "ack_release_ms": 0.300000000000189
+      }
+    },
+    {
+      "total_ms": 570.7999999999993,
+      "retained_ms": 452.6999999999921,
+      "packet_ms": 19.500000000006956,
+      "residual_ms": 98.60000000000022,
+      "budget_after_packet_ms": 79.09999999999327,
+      "packet": {
+        "live_count": 34,
+        "live_projection_ms": 2.0999999999977703,
+        "live_transfer_parse_store_ms": 6.400000000006401,
+        "live_release_ms": 0.39999999999906777,
+        "page_count": 70,
+        "page_projection_ms": 1.1999999999989797,
+        "page_transfer_parse_store_ms": 5.800000000004246,
+        "page_release_ms": 1.9000000000000128,
+        "ack_count": 22,
+        "ack_projection_ms": 0.20000000000042206,
+        "ack_transfer_parse_store_ms": 0.8000000000016882,
+        "ack_release_ms": 0.6999999999983686
+      }
+    },
+    {
+      "total_ms": 556.6999999999992,
+      "retained_ms": 442.4999999999972,
+      "packet_ms": 17.599999999999838,
+      "residual_ms": 96.6000000000022,
+      "budget_after_packet_ms": 79.00000000000236,
+      "packet": {
+        "live_count": 34,
+        "live_projection_ms": 1.4999999999965041,
+        "live_transfer_parse_store_ms": 5.799999999998917,
+        "live_release_ms": 1.2999999999987466,
+        "page_count": 70,
+        "page_projection_ms": 0.39999999999906777,
+        "page_transfer_parse_store_ms": 5.700000000006256,
+        "page_release_ms": 1.900000000000901,
+        "ack_count": 22,
+        "ack_projection_ms": 0,
+        "ack_transfer_parse_store_ms": 0.6999999999983686,
+        "ack_release_ms": 0.3000000000010772
+      }
+    }
+  ],
+  "differential": {
+    "events": {
+      "phase": 12,
+      "discover": 34,
+      "end": 12,
+      "page": 70,
+      "select": 71,
+      "order": 22
+    },
+    "exact_keys": 1702
+  },
+  "coverage": {
+    "calls": {
+      "ack": 18,
+      "close": 4,
+      "demand": 22,
+      "open": 4,
+      "page": 56,
+      "select": 57
+    },
+    "abi_ms": {
+      "ack": 0.3000000000010772,
+      "close": 0,
+      "demand": 5.1000000000005485,
+      "open": 0.19999999999953388,
+      "page": 3.800000000001802,
+      "select": 1.300000000000523
+    },
+    "wire_ms": {
+      "ack": 0.4999999999997229,
+      "close": 0.09999999999976694,
+      "demand": 14.499999999998181,
+      "open": 0.300000000000189,
+      "page": 6.499999999997286,
+      "select": 2.500000000002167
+    },
+    "ms": {
+      "__init__": 0.300000000000189,
+      "ack": 0.6999999999992568,
+      "close": 0.600000000000378,
+      "page": 10.700000000007037,
+      "select": 2.800000000002356,
+      "shortages": 41.099999999996584,
+      "verify": 0
+    },
+    "bytes_in": {
+      "ack": 2006,
+      "close": 285,
+      "demand": 418851,
+      "open": 176,
+      "page": 105282,
+      "select": 7519
+    },
+    "bytes_out": {
+      "ack": 381,
+      "close": 96,
+      "demand": 23361,
+      "open": 84,
+      "page": 4211,
+      "select": 1339
+    },
+    "peak_owned_bytes": 68861,
+    "peak_bids": 244
+  },
+  "core_ms": 7.099999785423279,
+  "screen": {
+    "control": {
+      "pooled": {
+        "n": 12,
+        "minimum": 1433.3000000715256,
+        "median": 1571.4999999403954,
+        "mean": 1587.8999999960263,
+        "p95": 1904.8999999761581,
+        "maximum": 1904.8999999761581
+      },
+      "session_medians": [
+        1549.5999999046326,
+        1533.0999999046326,
+        1530.8000000715256,
+        1625.2999999523163
+      ],
+      "position": [
+        {
+          "n": 4,
+          "minimum": 1629.5,
+          "median": 1670.6000000238419,
+          "mean": 1718.9000000059605,
+          "p95": 1904.8999999761581,
+          "maximum": 1904.8999999761581
+        },
+        {
+          "n": 4,
+          "minimum": 1433.3000000715256,
+          "median": 1456.8500000238419,
+          "mean": 1485.1000000238419,
+          "p95": 1593.3999999761581,
+          "maximum": 1593.3999999761581
+        },
+        {
+          "n": 4,
+          "minimum": 1530.8000000715256,
+          "median": 1541.3499999046326,
+          "mean": 1559.6999999582767,
+          "p95": 1625.2999999523163,
+          "maximum": 1625.2999999523163
+        }
+      ],
+      "repeated_restores": {
+        "n": 8,
+        "minimum": 1433.3000000715256,
+        "median": 1531.949999988079,
+        "mean": 1522.3999999910593,
+        "p95": 1625.2999999523163,
+        "maximum": 1625.2999999523163
+      }
+    },
+    "candidate": {
+      "pooled": {
+        "n": 12,
+        "minimum": 1458,
+        "median": 1601.3500000238419,
+        "mean": 1637.8666666646798,
+        "p95": 1975,
+        "maximum": 1975
+      },
+      "session_medians": [
+        1570.2000000476837,
+        1681.5999999046326,
+        1586,
+        1588.1000000238419
+      ],
+      "position": [
+        {
+          "n": 4,
+          "minimum": 1681.5999999046326,
+          "median": 1710.5999999642372,
+          "mean": 1723.5999999642372,
+          "p95": 1791.6000000238419,
+          "maximum": 1791.6000000238419
+        },
+        {
+          "n": 4,
+          "minimum": 1458,
+          "median": 1484.050000011921,
+          "mean": 1510.175000011921,
+          "p95": 1614.6000000238419,
+          "maximum": 1614.6000000238419
+        },
+        {
+          "n": 4,
+          "minimum": 1570.2000000476837,
+          "median": 1587.050000011921,
+          "mean": 1679.8250000178814,
+          "p95": 1975,
+          "maximum": 1975
+        }
+      ],
+      "repeated_restores": {
+        "n": 8,
+        "minimum": 1458,
+        "median": 1578.1000000238419,
+        "mean": 1595.0000000149012,
+        "p95": 1975,
+        "maximum": 1975
+      }
+    },
+    "paired_savings_ms": [
+      -20.600000143051147,
+      -148.5,
+      -55.199999928474426,
+      37.199999928474426
+    ],
+    "favorable_pairs": 1,
+    "passed": false,
+    "median_saved_ms": -29.850000083446503,
+    "median_saved_percent": -1.8994591208767897
+  }
+}
