@@ -1,0 +1,30 @@
+{
+  "ranked_pages": 70,
+  "city_cache_pages": 70,
+  "logical_offers": 1910,
+  "action_order_entries": 107,
+  "missing_lanes": 4621,
+  "counts": {
+    "pair_summaries_touched": 2,
+    "new_or_rebased_target": 75,
+    "whole_target_discards": 20,
+    "partial_target_discards": 255,
+    "empty_source_visits_avoided": 17160,
+    "positive_sources_replayed": 614,
+    "ordered_signatures_read": 4230
+  },
+  "indexes_created": 7,
+  "retained": 0,
+  "max_estimated_index_bytes": 69672,
+  "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+  "rng": {
+    "state": 344408182,
+    "draws": 59116
+  },
+  "hydrated_views": [
+    "568dbed7880464ab93b179629137f4008bf84c1704bef175668977ebe6410980",
+    "2efcb0dd0b11f1793b4f46fc688c9e0f923c94de199c1b8bb3a2d0b6b683f6ee",
+    "5add1c757fcf1fe63031ee265d6d5107486c25929ca9c0b1c15e2e812d7e3a4d"
+  ],
+  "fault_cases": 5
+}
