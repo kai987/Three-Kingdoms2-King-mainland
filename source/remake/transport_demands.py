@@ -48,6 +48,34 @@ class Demand:
         return sum(amount for due, amount in self.installments if due <= self.original_deadline)
 
 
+def city_shortages(game, state, plan):
+    """Reuse a frozen Demand only while the exact validated economic row is current."""
+    from . import strategic_granary
+    inputs = getattr(plan, '_shortage_inputs', None)
+    if inputs is None:
+        for key in plan.cities:
+            if (demand := city_shortage(game, state, plan, key)) is not None:
+                yield demand
+        return
+    economic_rows, memo = inputs
+    reserved = {row['target'] for row in strategic_granary.commitments(state) if row['owner'] == plan.owner}
+    for key in plan.cities:
+        # A hold can lose backing through another city's wallet, escort or access rights.
+        # Re-evaluate held deliveries against the live state, including cancellation.
+        prior = memo.get(key)
+        token = economic_rows[key]
+        if key not in reserved and prior is not None and prior[0] is token:
+            demand = prior[1]
+        else:
+            demand = city_shortage(game, state, plan, key)
+            if key in reserved:
+                memo.pop(key, None)
+            else:
+                memo[key] = token, demand
+        if demand is not None:
+            yield demand
+
+
 def city_shortage(game, state, plan, key):
     from . import granary_demand, strategic_granary
     city, forecast, budget = state.cities[key], plan.cities[key], plan.budgets[key]
