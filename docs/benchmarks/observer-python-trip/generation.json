@@ -1,0 +1,11 @@
+{
+  "reference": "a0f61424781a282bacded6b5f4318c3e4ded133b",
+  "inputs": {
+    "game/trip_kernel.pyx": "4c720c1db92a2b2e5c6d0d56683521929162e1ad146b522269db0d57e0e06d45",
+    "game/prepare_trip_kernel.py": "6e249d462f34990ea6945d830626cc04fe44661f6033cad09877ca5a60b2987b",
+    "source/remake/winter_forecast.py": "b316e3420e76a75f373cd67137dffe572f90273960a809df15b40eb23e061a0f",
+    "docs/benchmarks/observer-cython-pilot/pyproject.toml": "f0439a9575642050d1c7d47f4ea89af72fcecac3a21763349c1d27fb5e2d4696"
+  },
+  "expanded_include_sha256": "3bd0d42a0250f692a72fd78874057d4d551ffde3b9820fa56e157daca6215f19",
+  "module_sha256": "a7632d5b2e48219bb308db208336f6ecd298870fba6472f29a4b5dad61bc1ac6"
+}

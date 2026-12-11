@@ -1,0 +1,115 @@
+{
+  "accepted_source": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "archive": "a0f61424781a282bacded6b5f4318c3e4ded133b",
+  "july_sha256": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+  "browser": "156.0.8078.4",
+  "protocol_sha256": "523b95c3ffded1925c737263cfc2871075dfdf8b5a6f111d90b39c3884107859",
+  "build": {
+    "control": {
+      "files": 5136,
+      "bytes": 649221310,
+      "commit": "58f1e2f1be54d38bbe01ee1fcfcbe2fe138e0265",
+      "content_sha256": "dd5a824693663eadf3a22bca01fc4627953fe018e32ec66fb1ffffa011e4b458",
+      "source_tree": "e474ed62693147495378e73f0af7dfbca9469940",
+      "game_tree": "60214d783c1f9c91e17431ed70effb68e3675255",
+      "assets": {
+        "runtime/python.zip": {
+          "sha256": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+          "bytes": 1036247
+        },
+        "runtime/engine-manifest.json": {
+          "sha256": "bb0306cd9bacb24b4a6aa18c388378ef2311a68693984eb94e85799e2d47fb6c",
+          "bytes": 6657
+        },
+        "wasm/march_core.wasm": {
+          "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+          "bytes": 451302
+        },
+        "vendor/pyodide/pyodide.asm.wasm": {
+          "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+          "bytes": 9598218
+        },
+        "vendor/pyodide/pyodide.mjs": {
+          "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+          "bytes": 17931
+        },
+        "vendor/pyodide/python_stdlib.zip": {
+          "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+          "bytes": 2545637
+        },
+        "browser-engine-worker.js": {
+          "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+          "bytes": 10750
+        },
+        "browser-engine.js": {
+          "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507",
+          "bytes": 12567
+        },
+        "app.js": {
+          "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+          "bytes": 375102
+        },
+        "view-cache.js": {
+          "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b",
+          "bytes": 4319
+        }
+      }
+    },
+    "candidate": {
+      "files": 5136,
+      "bytes": 649224695,
+      "commit": "5a8661023c6828a5f2b1f5c67c210b98dca3e864",
+      "content_sha256": "491040598fbc047b82508343f6c1bc7ce7d1311ca1089571e07557bffee8dbaa",
+      "source_tree": "5ed5c90c7d5abe8eb626f4d9b9db79e473ce1bf0",
+      "game_tree": "60214d783c1f9c91e17431ed70effb68e3675255",
+      "assets": {
+        "runtime/python.zip": {
+          "sha256": "89b5be0b70a76bdef43fe85351323e3ea6fd380f6778c3c461d11d27d455896f",
+          "bytes": 1039632
+        },
+        "runtime/engine-manifest.json": {
+          "sha256": "8af7e9a93178845ab6f31e08022a753f0cbfbe0ef6cc5dd9d69a8171b459025f",
+          "bytes": 6657
+        },
+        "wasm/march_core.wasm": {
+          "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+          "bytes": 451302
+        },
+        "vendor/pyodide/pyodide.asm.wasm": {
+          "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+          "bytes": 9598218
+        },
+        "vendor/pyodide/pyodide.mjs": {
+          "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+          "bytes": 17931
+        },
+        "vendor/pyodide/python_stdlib.zip": {
+          "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+          "bytes": 2545637
+        },
+        "browser-engine-worker.js": {
+          "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+          "bytes": 10750
+        },
+        "browser-engine.js": {
+          "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507",
+          "bytes": 12567
+        },
+        "app.js": {
+          "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+          "bytes": 375102
+        },
+        "view-cache.js": {
+          "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b",
+          "bytes": 4319
+        }
+      }
+    }
+  },
+  "module": "a7632d5b2e48219bb308db208336f6ecd298870fba6472f29a4b5dad61bc1ac6",
+  "bundle_difference": [
+    "source/remake/transport_candidates.py",
+    "source/remake/trip_layout.py",
+    "source/remake/winter_forecast.py"
+  ]
+}
