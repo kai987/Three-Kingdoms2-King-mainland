@@ -1,0 +1,17 @@
+{
+  "completed_browser_screen_turns": 24,
+  "repeat_of_completed_timing_samples": 0,
+  "diagnostic_preflights": [
+    {
+      "check": "Slot/eligibility witness",
+      "issue": "An initial correction passed the City object to dispatch_count, which takes the city ID.",
+      "result": "Diagnostic command failed before producing a turn receipt. Fixed the call to src.id; the single untimed restore completed and the original rank/offer/save/RNG anchors matched. The original v1 completed witness is retained."
+    },
+    {
+      "check": "Isolated interface-recovery fixture",
+      "issue": "The first Node fixture acquired the WASM memory buffer before the input allocator could grow memory.",
+      "result": "The test driver now obtains the pointer first, then the current buffer. The revised stale-generation and replacement checks passed. This was outside all turn or interface timing samples."
+    }
+  ],
+  "timings": "All scheduled completed observations preserved; the two diagnostics above are outside the measured sessions."
+}
