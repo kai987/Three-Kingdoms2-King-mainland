@@ -531,6 +531,16 @@ class Pass:
                 self.work['candidate_count'] += 1
                 if row.key not in rejected:
                     results[row.demand.key].append(row)
+        from . import resident_recovery
+        context = resident_recovery.active()
+        if context is not None and any(d.kind != 'city' for d in demands):
+            context.close()
+            context = None
+        if context is not None:
+            selected = context.page(results)
+            if selected is not None:
+                self.work['pruned_candidates'] += sum(max(0, len(rows) - MAX_OFFERS) for rows in results.values())
+                return selected
         selected = []
         for rows in results.values():
             rows.sort(key=lambda row: order(row, efficient=self.efficient))
