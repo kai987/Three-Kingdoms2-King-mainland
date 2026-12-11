@@ -1,0 +1,50 @@
+Darwin 27.2.0 arm64
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+machdep.cpu.brand_string: Apple M1 Pro
+hw.machine: arm64
+hw.memsize: 34359738368
+hw.ncpu: 10
+hw.physicalcpu: 10
+hw.logicalcpu: 10
+14:39  up 11 days,  7:03, 1 user, load averages: 6.09 6.85 7.05
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                   202649.
+Pages active:                                 464513.
+Pages inactive:                               463808.
+Pages speculative:                                95.
+Pages throttled:                                   0.
+Pages wired down:                             230453.
+Pages purgeable:                                5549.
+"Translation faults":                    10413769437.
+Pages copy-on-write:                       382971296.
+Pages zero filled:                        4911655574.
+Pages reactivated:                        1521227816.
+Pages purged:                              104206533.
+File-backed pages:                            207131.
+Anonymous pages:                              721285.
+Pages stored in compressor:                  1250752.
+Pages occupied by compressor:                 681743.
+Decompressions:                           1320179753.
+Compressions:                             1528365061.
+Pageins:                                   772946255.
+Pageouts:                                     288919.
+Swapins:                                    11282281.
+Swapouts:                                   16038115.
+vm.swapusage: total = 11264.00M  used = 9667.75M  free = 1596.25M  (encrypted)
+Now drawing from 'Battery Power'
+ -InternalBattery-0 47%; discharging; 1:48 remaining present: true
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+Processes: 658 total, 4 running, 654 sleeping, 4962 threads
+2026/12/11 14:39:26
+Load Avg: 6.09, 6.85, 7.05
+CPU usage: 11.47% user, 15.14% sys, 73.37% idle
+SharedLibs: 786M resident, 124M data, 107M linkedit.
+MemRegions: 1273948 total, 10G resident, 212M private, 1910M shared.
+PhysMem: 28G used (3457M wired, 10G compressor), 3144M unused.
+VM: 387T vsize, 57G framework vsize, 11282281(0) swapins, 16038115(0) swapouts.
+Networks: packets: 145025764/217G in, 54262868/92G out.
+Disks: 329464684/14T read, 98097407/2177G written.

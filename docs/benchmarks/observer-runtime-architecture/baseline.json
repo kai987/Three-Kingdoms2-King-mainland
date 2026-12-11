@@ -1,0 +1,108 @@
+{
+  "control_commit": "40aafbe08d49362541162a160a9ec0156f27a617",
+  "accepted_source": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "game_tree": "60214d783c1f9c91e17431ed70effb68e3675255",
+  "source_tree": "e474ed62693147495378e73f0af7dfbca9469940",
+  "rust_tree": "2cddc81f05589e16872a5714de599a4ed972ee59",
+  "build": {
+    "files": 5136,
+    "bytes": 649221310,
+    "commit": "40aafbe08d49362541162a160a9ec0156f27a617",
+    "content_sha256": "677ec310df26fd0023320cbf07c0adcb10df4c57d95628ba58790da023ac822a"
+  },
+  "machine": "Apple M1 Pro arm64",
+  "assets": {
+    "runtime/python.zip": {
+      "bytes": 1036247,
+      "sha256": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780"
+    },
+    "wasm/march_core.wasm": {
+      "bytes": 451302,
+      "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "vendor/pyodide/pyodide.asm.wasm": {
+      "bytes": 9598218,
+      "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "vendor/pyodide/pyodide.mjs": {
+      "bytes": 17931,
+      "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109"
+    },
+    "vendor/pyodide/pyodide-lock.json": {
+      "bytes": 119077,
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+    },
+    "vendor/pyodide/python_stdlib.zip": {
+      "bytes": 2545637,
+      "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a"
+    },
+    "runtime/engine-manifest.json": {
+      "bytes": 6657,
+      "sha256": "caaa3ae3b92a1736684b4caf6f19cfa9597c4b98dc6ec0b98cf9dcb8f62dbeeb"
+    },
+    "browser-engine.js": {
+      "bytes": 12567,
+      "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
+    },
+    "browser-engine-worker.js": {
+      "bytes": 10750,
+      "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525"
+    },
+    "app.js": {
+      "bytes": 375102,
+      "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040"
+    },
+    "view-cache.js": {
+      "bytes": 4319,
+      "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+    }
+  },
+  "inputs": {
+    "1": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "181": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "721": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "736": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59"
+  },
+  "native_sha256": "a39a78751138657cf8700fdd9ed3d16a6bacb52d13fe8eb0a7e504b6d358e18c",
+  "rust_build": {
+    "abi": 1,
+    "build_host": "aarch64-apple-darwin",
+    "builder_sha256": "e2c581a185539df582541cbd0b9a8060d79e68b570ef96dc27abaa43a170989a",
+    "bytes": 451302,
+    "crate": "march-core",
+    "file": "march_core.wasm",
+    "rust": "1.93.0",
+    "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+    "sources_sha256": {
+      "Cargo.lock": "681fc64b6f88550d1f61c6dc48be6c49e123a9ef9ba2926c86a8260d9e780342",
+      "Cargo.toml": "9346d419e1beb656dda08c16b3f7310599b2bbdd93784c5da37c5f1e07832fce",
+      "src/forecast.rs": "96ef3e34806f9ce471a596377016a99dd5fa61490e3785bca772a65e94e93f3f",
+      "src/hazards.rs": "fc5617ea38f4b629f37031828445f3ddb4a30d26387f0162ba109650c30c6923",
+      "src/lib.rs": "3b9c0c5c0087fad31bc52690244923d42e4774928d93923ecc37b29aa2094231",
+      "src/main.rs": "eef1ba77e410ff8726503e1727c2a414b28d3291d62c722ce709882fe632a04a",
+      "src/paths.rs": "e0f9edd06923fd5ad48b3d6851b1198de8e3de6abe7ddc260f867a4e63abc31e",
+      "src/supply_forest.rs": "97287f4ecc4ee42d197895ee1dc700755c2a7c2d12bbea68ad1dc9507668da81",
+      "src/tactical.rs": "470afcd19dec7ba61664e1d97c6afec8fad124d6a81e538b74e3e9811c1edf91",
+      "tests/protocol.rs": "047c4ffdb990870a3b73315f4aef30e414e8e69d8c77b606afd63d981dc94d64",
+      "tests/river.rs": "7176511c019ed77d8a376dbea90aec30a2dcd1bfd4ff05df2765276345c9427a"
+    },
+    "target": "wasm32-unknown-unknown"
+  },
+  "rustc": "rustc 1.93.0 (254b59607 2026-01-19)\nbinary: rustc\ncommit-hash: 254b59607d4417e9dffbc307138ae5c86280fe4c\ncommit-date: 2026-01-19\nhost: aarch64-apple-darwin\nrelease: 1.93.0\nLLVM version: 21.1.8",
+  "upstream_recipe": {
+    "Makefile.envs": {
+      "url": "https://raw.githubusercontent.com/pyodide/pyodide/314.0.7/Makefile.envs",
+      "sha256": "d257f9fdeca74f68791b1a37ef6b0a3c07dea523e5c9ee79826c399cb5516eb3"
+    },
+    "cpython/Makefile": {
+      "url": "https://raw.githubusercontent.com/pyodide/pyodide/314.0.7/cpython/Makefile",
+      "sha256": "fbeeebe3363fa9da54b6908c903a16bbf736af65647a9fbfe277c8e40eb785bf"
+    }
+  },
+  "runtime_lock": {
+    "abi_version": "2026_0",
+    "arch": "wasm32",
+    "platform": "emscripten_5_0_3",
+    "python": "3.14.2"
+  }
+}
