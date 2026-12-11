@@ -1,0 +1,38 @@
+{
+  "control": {
+    "generated": {
+      "checksum": "895b694aeab50a8f191c1363371f65b842cde241180ed046f69f06ff06b37e8e",
+      "rng": {
+        "state": 850502,
+        "draws": 0
+      },
+      "normalized": "c41ddc0473b22bf67cf16e502302325726b06e75cb62cc6de17e542e1cfea368"
+    },
+    "fixed": {
+      "checksum": "02b26cf514aea928b04f2d99fcc0793f35039b7b0e5f8a683a6e179664e3d47c",
+      "rng": {
+        "state": 850502,
+        "draws": 0
+      },
+      "normalized": "c41ddc0473b22bf67cf16e502302325726b06e75cb62cc6de17e542e1cfea368"
+    }
+  },
+  "candidate": {
+    "generated": {
+      "checksum": "3a011b775f28aad023403919949c5f1f36c1d83655d02160d9ec20970d8a4962",
+      "rng": {
+        "state": 850502,
+        "draws": 0
+      },
+      "normalized": "c41ddc0473b22bf67cf16e502302325726b06e75cb62cc6de17e542e1cfea368"
+    },
+    "fixed": {
+      "checksum": "02b26cf514aea928b04f2d99fcc0793f35039b7b0e5f8a683a6e179664e3d47c",
+      "rng": {
+        "state": 850502,
+        "draws": 0
+      },
+      "normalized": "c41ddc0473b22bf67cf16e502302325726b06e75cb62cc6de17e542e1cfea368"
+    }
+  }
+}

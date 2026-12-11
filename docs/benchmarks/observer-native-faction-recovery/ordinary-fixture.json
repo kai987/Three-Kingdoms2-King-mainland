@@ -1,0 +1,74 @@
+{
+  "control": {
+    "ms": 1721.8999999761581,
+    "save": "e61897dd3c1febd5d5c9612421a25d4bdc1e2256c2bb4f2a9715fdb93892fd50",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "orders": [
+      {
+        "channel": "ordinary",
+        "source": "guonei",
+        "target": "xuantu",
+        "escort": [
+          1074
+        ],
+        "load": 5371,
+        "rations": 152,
+        "native": false,
+        "before": [
+          35629,
+          224598,
+          3
+        ],
+        "after": [
+          30106,
+          224598,
+          2
+        ],
+        "outcome": [
+          true,
+          true,
+          null
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "ms": 1692.5,
+    "save": "e61897dd3c1febd5d5c9612421a25d4bdc1e2256c2bb4f2a9715fdb93892fd50",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "orders": [
+      {
+        "channel": "ordinary",
+        "source": "guonei",
+        "target": "xuantu",
+        "escort": [
+          1074
+        ],
+        "load": 5371,
+        "rations": 152,
+        "native": true,
+        "before": [
+          35629,
+          224598,
+          3
+        ],
+        "after": [
+          30106,
+          224598,
+          2
+        ],
+        "outcome": [
+          true,
+          true,
+          null
+        ]
+      }
+    ]
+  }
+}
