@@ -1,0 +1,157 @@
+{
+  "hardware": "Apple M1 Pro",
+  "arch": "arm64",
+  "cpu_count": 10,
+  "ram": 34359738368,
+  "os": "27.2.1",
+  "browser": "156.0.8078.4",
+  "pyodide": "314.0.7",
+  "browser_cpython": "3.14.2 (main, Sep 14 2026, 03:03:51) [Clang 23.0.0git (https:/github.com/llvm/llvm-project e5927fecf8a6ce89e1a4eac5b8",
+  "native_cpython": "3.14.2 (main, Jan 27 2026, 23:32:07) [Clang 21.1.4 ]",
+  "rust_toolchain": "rustc 1.93.0 (254b59607 2026-01-19)\nbinary: rustc\ncommit-hash: 254b59607d4417e9dffbc307138ae5c86280fe4c\ncommit-date: 2026-01-19\nhost: aarch64-apple-darwin\nrelease: 1.93.0\nLLVM version: 21.1.8",
+  "rust_wasm_abi": 1,
+  "runtime_lock": {
+    "abi_version": "2026_0",
+    "arch": "wasm32",
+    "platform": "emscripten_5_0_3",
+    "python": "3.14.2"
+  },
+  "verified_assets": {
+    "runtime/python.zip": [
+      {
+        "bytes": 1036247,
+        "sha256": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780"
+      },
+      {
+        "bytes": 1036964,
+        "sha256": "54dd1e64e057abd33447ee60fa81d31f06b54b3cb5293e1305bf088bcb149568"
+      }
+    ],
+    "wasm/march_core.wasm": [
+      {
+        "bytes": 451302,
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+      },
+      {
+        "bytes": 451302,
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+      }
+    ],
+    "vendor/pyodide/pyodide.asm.wasm": [
+      {
+        "bytes": 9598218,
+        "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      },
+      {
+        "bytes": 9598218,
+        "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    ],
+    "vendor/pyodide/pyodide.mjs": [
+      {
+        "bytes": 17931,
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109"
+      },
+      {
+        "bytes": 17931,
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109"
+      }
+    ],
+    "vendor/pyodide/pyodide-lock.json": [
+      {
+        "bytes": 119077,
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+      },
+      {
+        "bytes": 119077,
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+      }
+    ],
+    "vendor/pyodide/python_stdlib.zip": [
+      {
+        "bytes": 2545637,
+        "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a"
+      },
+      {
+        "bytes": 2545637,
+        "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a"
+      }
+    ],
+    "runtime/engine-manifest.json": [
+      {
+        "bytes": 6657,
+        "sha256": "fdc0b0824253631ff247c7dad6c40826ce654fd4b4fd41e13c05650beadc1e94"
+      },
+      {
+        "bytes": 6657,
+        "sha256": "db08145cb16f1d78b6e0c0ee3653c6b6fbfa4c396f40c59501782228b86ff670"
+      }
+    ],
+    "browser-engine.js": [
+      {
+        "bytes": 12567,
+        "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
+      },
+      {
+        "bytes": 12567,
+        "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
+      }
+    ],
+    "browser-engine-worker.js": [
+      {
+        "bytes": 10750,
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525"
+      },
+      {
+        "bytes": 10750,
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525"
+      }
+    ],
+    "app.js": [
+      {
+        "bytes": 375102,
+        "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040"
+      },
+      {
+        "bytes": 375102,
+        "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040"
+      }
+    ],
+    "view-cache.js": [
+      {
+        "bytes": 4319,
+        "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+      },
+      {
+        "bytes": 4319,
+        "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+      }
+    ]
+  },
+  "scenario_catalog": {
+    "id": "mainland227-02",
+    "url": "runtime/catalogs/mainland227-02.json.gz",
+    "path": "/tk2/game/data/campaigns/227-02.json",
+    "sha256": "f74801b000dba443e84a965af69979899f7e53497872b661996eaddbac75f1e8",
+    "bytes": 6034222
+  },
+  "control_technical": "0b48a1cb5d9507336f7f483054271a6f15b97df9",
+  "experimental_commit": "4be4a9cdadbbcf8add2548082e834e7a29681053",
+  "accepted_runtime": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "control_trees": {
+    "source": "e474ed62693147495378e73f0af7dfbca9469940",
+    "game": "60214d783c1f9c91e17431ed70effb68e3675255",
+    "crates": "e50683b952f32f786a5339131aad8d5f318530e4"
+  },
+  "provisional_export": "b910a3626e84f9b376df9fb4284b5036c7b63c743f3880132e09d64581d0d278",
+  "evidence_base": "086fc5d38fb5befb595395f865a75fc368494220",
+  "transport": {
+    "control_port": 18670,
+    "candidate_port": 18671,
+    "origin": "loopback",
+    "encoding": "identity"
+  },
+  "scenario": "227-02",
+  "seed": 850501,
+  "input_sha256": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59"
+}

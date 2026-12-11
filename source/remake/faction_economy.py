@@ -260,26 +260,7 @@ def _monthly_schedule(game, state, city, row, turns, next_income, cache):
     return previous[1]
 
 
-def _rebase_forecast(cached, signature, inbound, docks):
-    """Replay the cash-flow balance over a verified unchanged meal/harvest schedule."""
-    old, prior = cached
-    turns, grain, held, fixed, safety, rations, wages, months, _, _ = signature
-    if (turns != old[0] or (rations, wages, months) != old[5:8]
-            or any(loss for _, _, loss in months) or grain > logistics.LIMIT):
-        return None
-    receipts = {ahead: inbound.get(ahead, 0) for ahead in range(1, turns + 1)}
-    timeline = tuple((harvest, due, receipts[ahead])
-                     for ahead, (harvest, due, _) in enumerate(prior.timeline, 1))
-    stock = max(0, grain - held)
-    gaps, balances, settled = balance(stock, timeline, before_meals=docks)
-    zero = (0 if not grain and fixed else next((day for day, gap in gaps if gap), None))
-    late = sum(amount for day, amount in inbound.items() if day > turns)
-    tail = max(0, safety - balances[-1] - late) if balances else 0
-    return Forecast(fixed, zero, gaps, prior.reserve, tail, settled, receipts, timeline,
-                    logistics.LIMIT-stock, gaps[0][1] if gaps else 0, wharf_receipts=dict(docks))
-
-
-def _forecast_batch(game, state, jobs, turns, *, rebase=False):
+def _forecast_batch(game, state, jobs, turns):
     """Quote only memo misses, in caller order, with a single native or WASM request."""
     if not jobs:
         return {}
@@ -311,10 +292,6 @@ def _forecast_batch(game, state, jobs, turns, *, rebase=False):
             forecasts[key] = replace(prior, gaps=prior.gaps.copy(), balances=prior.balances.copy(),
                 receipts=prior.receipts.copy(), risky_receipts={}, conditional_receipts={}, convoy_receipts=[],
                 wharf_receipts=docks.copy())
-        elif rebase and cached is not None and (result := _rebase_forecast(cached, signature, inbound, docks)) is not None:
-            forecasts[key] = result
-            cache[key] = signature, replace(result, gaps=result.gaps.copy(), balances=result.balances.copy(),
-                                            receipts=result.receipts.copy(), wharf_receipts=docks.copy())
         else:
             signatures[key] = signature
             misses[key] = dict(grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
@@ -535,7 +512,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                 continue
             signatures[key] = inputs
         jobs[key] = row, shipments[key], held, next_income, docks
-    fresh = _forecast_batch(game, state, jobs, turns, rebase=economy_memo is not None)
+    fresh = _forecast_batch(game, state, jobs, turns)
     for key, row in (updated if economy_memo is not None else budgets).items():
         city = state.cities[key]
         held, minimum, safety = held_grain[key], row['minimum_reserve'], row['safety_reserve']

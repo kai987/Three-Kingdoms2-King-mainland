@@ -1,0 +1,54 @@
+{
+  "verified": {
+    "phases": 12,
+    "guards": 60,
+    "boundaries": 221,
+    "orders": 22,
+    "receipt": {
+      "turn": 737,
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "view": "12b8556eca4c0c11d72a3fa8dfb7d31f5545fe18248dfdede4957a11439fe6ed",
+      "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+      "orders": "3d73bd71e652410f62a8d0da57e9622e024f3285efcf561f0720dea9571966f0",
+      "order_entries": 107,
+      "decisions": "c75028123d0334cc5abb7936180e3ecce9446558926407153d9bc9d388196624",
+      "fresh_city": {
+        "granary": 251,
+        "local": 10,
+        "ordinary": 90,
+        "regional": 89
+      },
+      "considered": 1910,
+      "reused": 1470
+    },
+    "pages": 70
+  },
+  "complete_plan_and_ordered_cities_equal": true,
+  "immutable_shortage_equal": true,
+  "chronological_matching_boundaries": {
+    "phase": 12,
+    "discover": 34,
+    "end": 12,
+    "page": 70,
+    "select": 71,
+    "order": 22
+  },
+  "public_views": [
+    "568dbed7880464ab93b179629137f4008bf84c1704bef175668977ebe6410980",
+    "2efcb0dd0b11f1793b4f46fc688c9e0f923c94de199c1b8bb3a2d0b6b683f6ee",
+    "5add1c757fcf1fe63031ee265d6d5107486c25929ca9c0b1c15e2e812d7e3a4d"
+  ],
+  "full_view_convention": "Session/game digest and JS canonical hydrated view use different representations; compare each digest to its own reference at the same revision.",
+  "python_and_native_rust": "Compared all three restore positions through encoded bytes plus shipped JS hydration (native-C/D).",
+  "failed_cases": [
+    "ordinary",
+    "partial",
+    "cancel",
+    "refuse",
+    "interrupt"
+  ],
+  "long_campaign": "not executed in this feasibility study"
+}

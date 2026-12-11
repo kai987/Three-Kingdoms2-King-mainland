@@ -1,0 +1,1060 @@
+{
+  "prototype_commit": "4be4a9cdadbbcf8add2548082e834e7a29681053",
+  "backend_suites": {
+    "python": {
+      "count": 129,
+      "skipped": 2,
+      "cases": [
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_actual_appointments_and_ordinary_reserves_do_not_masquerade_as_approved_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_actual_march_refills_keep_player_orders_and_protect_ai_city_meals",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_actual_meal_ledger_is_exhaustive_and_read_only",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_bounded_deterministic_conflicts_in_1200_resource_draws",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_bounded_report_eviction_reopens_only_the_reverse_lane",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_budget_deferral_is_distinct_from_a_failed_quote",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_budget_memo_reprices_changed_endpoints_and_returns_independent_rows",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_cannot_run_the_same_phase_twice_or_issue_player_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_cargo_quote_profiles_share_daily_weights_and_preserve_each_remainder",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_city_batch_matches_independent_cities_after_a_regional_outlook_changes",
+          "result": "skipped 'Native batch uses Rust'"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_city_economic_results_refresh_receipts_and_endpoints",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_consumption_candidate_preserves_older_saves_and_has_a_separate_meal_switch",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_faction_route_book_rechecks_ownership_weather_and_transit",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_fixed_bills_reprice_shared_personnel_independently_of_cash",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_forecast_batch_matches_scalar_across_payment_boundaries",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_funded_wait_keeps_a_legal_rendezvous_before_the_first_unfunded_day",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_granary_capacity_weather_and_transshipment_can_coexist",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_incremental_forecasts_match_100_dynamic_stock_states_and_reuse_only_unchanged_inputs",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_invalid_quote_tries_the_next_offer_and_partial_purchase_rebuilds",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_late_calendar_and_partially_used_commitment_use_real_warehouse_space",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_marching_personnel_read_ends_before_repricing_or_relief",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_market_failure_keeps_purchased_stock_and_does_not_debit_dispatch",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_monthly_schedule_invalidates_season_and_development",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_near_term_meal_priority_respects_the_actual_debit_boundary",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_ninth_route_and_alternative_source_survive_complete_candidate_search",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_one_receipt_may_credit_only_one_episode_and_excludes_returns",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_pagination_checks_the_thirteenth_demand_and_refreshes_completed_demands",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_powered_forward_receipt_does_not_reset_original_due_date_or_double_credit",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_pricing_network_rebuilds_granary_profile_after_season_and_reserve_change",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_priority_keeps_unique_donor_and_defers_tiny_discretionary_freight",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_quoted_commitments_recheck_between_orders_and_exclusions",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_real_convoy_uses_one_book_actual_escort_and_safe_source_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_recovery_refreshes_changed_supply_lanes_and_keeps_clean_rejections",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_recovery_roster_snapshot_expires_after_a_compound_order",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_recovery_run_is_deterministic_with_incremental_mode_and_readonly_observer",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_requote_pays_higher_return_cost_with_a_smaller_legal_load",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_same_phase_rust_batch_invalidates_only_changed_city_inputs",
+          "result": "skipped 'Native batch uses Rust'"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_segment_integrals_match_scalar_daily_exposure",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_shadow_matches_old_rules_through_actual_turns",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_short_emergency_life_saving_delivery_is_not_subject_to_stock_economics",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_timeline_counts_each_installment_once_and_keeps_uncertain_grain_conditional",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_transit_honors_the_real_booking_and_never_draws_the_same_lock_twice",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_version_is_independent_and_reads_both_save_formats_across_backends",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_1200_seeded_random_agricultural_cases",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_jiangxia_population_and_full_land_reference",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_jiangxia_preview_live_and_upgrade_at_low_population",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_land_and_tax_edges_damage_and_recovery",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_old_unmarked_save_preserves_published_rule_and_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_grain_production_uses_land_bands_and_continuous_population",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_legacy_march_can_resume_with_the_original_receipt_and_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_monthly_bill_has_one_rounding_and_caps_withdrawal_at_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_opening_preview_and_live_city_use_the_same_balance",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_partial_shortage_exact_payment_and_total_shortage_each_turn",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_automatic_trade_needs_its_own_flag_and_honors_the_monthly_quota",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_battle_uses_target_snapshot_and_competes_for_the_last_batch",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_commitment_and_transfer_properties",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_failed_dispatch_is_exactly_one_committed_market_purchase",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_normal_emergency_regional_orders_share_live_stock_with_stable_price",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_order_arrival_sale_and_save_custody",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_ownership_eligibility_and_cancellation",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_preview_does_not_change_random_state_and_reuses_route_work",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_price_vectors_and_properties",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_regional_page_matches_destination_reference_including_blockers",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_scheduler_reuses_sources_only_for_the_current_decision",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_scoped_prices_follow_published_stock_and_town_and_do_not_alias",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_tagged_transport_properties",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_booking_cancellation_and_resaving_do_not_debit_or_mint",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_boundary_quotes_require_physical_food_officer_route_and_books",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_default_save_and_disabled_switch_match",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_empty_closure_respects_resources_and_unsettled_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_forecast_counts_actual_arrival_once_after_installment",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_forecast_is_read_only_and_path_batch_is_reused",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_holding_releasing_and_selling_keep_real_resource_total",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_local_return_refill_debits_only_legal_existing_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_one_real_departure_and_one_real_delivery_with_save",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_ownership_and_safety_preemption_unlock_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_relay_closes_when_first_delivery_has_no_grain",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_relay_requires_first_leg_receipt_and_spends_it_once",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_winter_uses_regional_normals_without_consuming_draws",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_personnel_reservation.PersonnelReservationTests.test_default_dependencies_and_save_roundtrip",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_personnel_reservation.PersonnelReservationTests.test_missing_partial_late_or_conflicting_quotes_keep_original",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_personnel_reservation.PersonnelReservationTests.test_paid_substitute_feeds_city_and_real_transfer_arrives",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_cache_never_evicts_active_game_and_is_bounded_at_two",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_compact_previews_preserve_existing_state_view",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_configuration_does_not_load_unlisted_or_mutate_caller_previews",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_cross_scenario_load_retains_catalog_identity_and_rng",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_encoded_view_reuses_static_equipment_and_returns_detached_json",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_failed_commands_and_loads_keep_state_rng_revision_and_game",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_intact_old_save_and_corrupt_save_have_different_errors",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_lazy_constructor_and_full_openings_without_catalog_rescan",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_missing_download_and_wrong_catalog_never_replace_current_game",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_new_commands_and_save_bytes_match_local_campaign",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_optional_campaign_id_round_trips_through_save_and_cached_view",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_paid_city_allocation_and_precise_close_reach_the_real_worker_api",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_preview_and_march_reads_do_not_draw_rng_or_change_current_game",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_python_backend_is_forced_without_changing_host_environment",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_stale_completed_ai_retry_retains_domain_idempotency",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_strict_json_shapes_numbers_duplicates_depth_and_size",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_tactical_move_and_side_end_reach_the_domain_through_the_fixed_worker_api",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_two_workers_have_independent_games_and_revisions",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_unknown_paths_methods_and_query_ambiguity_are_rejected",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_worker_buffer_preserves_exact_json_and_public_save_state",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_1200_seeded_market_transactions_and_rollover_conserve_resources",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_city_and_coalition_battle_share_physical_inventory",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_jiangxia_supply_and_towns_reference",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_neutral_markets_use_only_base_supply",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_restock_caps_overflow_idempotent_and_monthly_income_reused",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_transaction_conserves_stock_and_rejects_stale_commands",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_upgrade_reprices_without_refill_and_flood_drought_change_next_supply",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_dated_partial_and_sufficient_receipts",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_existing_real_order_leaves_a_partial_demand_visible",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_one_thousand_flows_match_independent_fifo_installments",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_risk_can_cover_only_payments_after_possible_arrival",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_one_thousand_custody_values_partition_the_real_warehouse",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_priority_release_preserves_floor_and_creates_no_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_real_order_roundtrip_preserves_version_cargo_and_existing_completions",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_return_guard_keeps_enroute_and_unfunded_hostile_units_in_play",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_source_escort_diagnostics_use_actual_qualification",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_1000_daily_accumulation_transitions_and_idempotence",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_1000_dynamic_day_and_grain_conservation_samples",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_1000_ice_steps_and_hysteresis",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_active_winter_backend_and_weather_budget_breakdown",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_high_intensity_winter_remains_replayable",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_mixed_reach_freeze_wait_and_resume",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_normal_and_compact_resume_identical_weather",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_probability_and_duration_1000_regional_samples",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_real_route_daily_ledger_keeps_cargo_and_people_separate_on_ice",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_reinforcement_withdrawal_before_next_strategic_day",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_weather_only_observer_is_read_only_and_backends_match",
+          "result": "ok"
+        }
+      ],
+      "log_sha256": "dfe5952ca6033081d6215e70ad63be89aeae6ebf0a17519581b2e978029763f6"
+    },
+    "rust": {
+      "count": 129,
+      "skipped": 0,
+      "cases": [
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_actual_appointments_and_ordinary_reserves_do_not_masquerade_as_approved_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_actual_march_refills_keep_player_orders_and_protect_ai_city_meals",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_actual_meal_ledger_is_exhaustive_and_read_only",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_bounded_deterministic_conflicts_in_1200_resource_draws",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_bounded_report_eviction_reopens_only_the_reverse_lane",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_budget_deferral_is_distinct_from_a_failed_quote",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_budget_memo_reprices_changed_endpoints_and_returns_independent_rows",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_cannot_run_the_same_phase_twice_or_issue_player_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_cargo_quote_profiles_share_daily_weights_and_preserve_each_remainder",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_city_batch_matches_independent_cities_after_a_regional_outlook_changes",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_city_economic_results_refresh_receipts_and_endpoints",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_consumption_candidate_preserves_older_saves_and_has_a_separate_meal_switch",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_faction_route_book_rechecks_ownership_weather_and_transit",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_fixed_bills_reprice_shared_personnel_independently_of_cash",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_forecast_batch_matches_scalar_across_payment_boundaries",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_funded_wait_keeps_a_legal_rendezvous_before_the_first_unfunded_day",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_granary_capacity_weather_and_transshipment_can_coexist",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_incremental_forecasts_match_100_dynamic_stock_states_and_reuse_only_unchanged_inputs",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_invalid_quote_tries_the_next_offer_and_partial_purchase_rebuilds",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_late_calendar_and_partially_used_commitment_use_real_warehouse_space",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_marching_personnel_read_ends_before_repricing_or_relief",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_market_failure_keeps_purchased_stock_and_does_not_debit_dispatch",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_monthly_schedule_invalidates_season_and_development",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_near_term_meal_priority_respects_the_actual_debit_boundary",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_ninth_route_and_alternative_source_survive_complete_candidate_search",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_one_receipt_may_credit_only_one_episode_and_excludes_returns",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_pagination_checks_the_thirteenth_demand_and_refreshes_completed_demands",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_powered_forward_receipt_does_not_reset_original_due_date_or_double_credit",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_pricing_network_rebuilds_granary_profile_after_season_and_reserve_change",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_priority_keeps_unique_donor_and_defers_tiny_discretionary_freight",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_quoted_commitments_recheck_between_orders_and_exclusions",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_real_convoy_uses_one_book_actual_escort_and_safe_source_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_recovery_refreshes_changed_supply_lanes_and_keeps_clean_rejections",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_recovery_roster_snapshot_expires_after_a_compound_order",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_recovery_run_is_deterministic_with_incremental_mode_and_readonly_observer",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_requote_pays_higher_return_cost_with_a_smaller_legal_load",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_same_phase_rust_batch_invalidates_only_changed_city_inputs",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_segment_integrals_match_scalar_daily_exposure",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_shadow_matches_old_rules_through_actual_turns",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_short_emergency_life_saving_delivery_is_not_subject_to_stock_economics",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_timeline_counts_each_installment_once_and_keeps_uncertain_grain_conditional",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_transit_honors_the_real_booking_and_never_draws_the_same_lock_twice",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_transport_coordination.CoordinationTests.test_version_is_independent_and_reads_both_save_formats_across_backends",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_1200_seeded_random_agricultural_cases",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_jiangxia_population_and_full_land_reference",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_jiangxia_preview_live_and_upgrade_at_low_population",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_land_and_tax_edges_damage_and_recovery",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_economy_v2.AgricultureV2Tests.test_old_unmarked_save_preserves_published_rule_and_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_grain_production_uses_land_bands_and_continuous_population",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_legacy_march_can_resume_with_the_original_receipt_and_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_monthly_bill_has_one_rounding_and_caps_withdrawal_at_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_opening_preview_and_live_city_use_the_same_balance",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_economy.GrainEconomyTests.test_partial_shortage_exact_payment_and_total_shortage_each_turn",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_automatic_trade_needs_its_own_flag_and_honors_the_monthly_quota",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_battle_uses_target_snapshot_and_competes_for_the_last_batch",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_commitment_and_transfer_properties",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_failed_dispatch_is_exactly_one_committed_market_purchase",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_normal_emergency_regional_orders_share_live_stock_with_stable_price",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_order_arrival_sale_and_save_custody",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_ownership_eligibility_and_cancellation",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_preview_does_not_change_random_state_and_reuses_route_work",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_price_vectors_and_properties",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_regional_page_matches_destination_reference_including_blockers",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_scheduler_reuses_sources_only_for_the_current_decision",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_scoped_prices_follow_published_stock_and_town_and_do_not_alias",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_regional_market.RegionalMarketTests.test_tagged_transport_properties",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_booking_cancellation_and_resaving_do_not_debit_or_mint",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_boundary_quotes_require_physical_food_officer_route_and_books",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_default_save_and_disabled_switch_match",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_empty_closure_respects_resources_and_unsettled_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_forecast_counts_actual_arrival_once_after_installment",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_forecast_is_read_only_and_path_batch_is_reused",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_holding_releasing_and_selling_keep_real_resource_total",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_local_return_refill_debits_only_legal_existing_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_one_real_departure_and_one_real_delivery_with_save",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_ownership_and_safety_preemption_unlock_orders",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_relay_closes_when_first_delivery_has_no_grain",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_relay_requires_first_leg_receipt_and_spends_it_once",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary.StrategicGranaryTests.test_winter_uses_regional_normals_without_consuming_draws",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_personnel_reservation.PersonnelReservationTests.test_default_dependencies_and_save_roundtrip",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_personnel_reservation.PersonnelReservationTests.test_missing_partial_late_or_conflicting_quotes_keep_original",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_personnel_reservation.PersonnelReservationTests.test_paid_substitute_feeds_city_and_real_transfer_arrives",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_cache_never_evicts_active_game_and_is_bounded_at_two",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_compact_previews_preserve_existing_state_view",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_configuration_does_not_load_unlisted_or_mutate_caller_previews",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_cross_scenario_load_retains_catalog_identity_and_rng",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_encoded_view_reuses_static_equipment_and_returns_detached_json",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_failed_commands_and_loads_keep_state_rng_revision_and_game",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_intact_old_save_and_corrupt_save_have_different_errors",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_lazy_constructor_and_full_openings_without_catalog_rescan",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_missing_download_and_wrong_catalog_never_replace_current_game",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_new_commands_and_save_bytes_match_local_campaign",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_optional_campaign_id_round_trips_through_save_and_cached_view",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_paid_city_allocation_and_precise_close_reach_the_real_worker_api",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_preview_and_march_reads_do_not_draw_rng_or_change_current_game",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_python_backend_is_forced_without_changing_host_environment",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_stale_completed_ai_retry_retains_domain_idempotency",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_strict_json_shapes_numbers_duplicates_depth_and_size",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_tactical_move_and_side_end_reach_the_domain_through_the_fixed_worker_api",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_two_workers_have_independent_games_and_revisions",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_unknown_paths_methods_and_query_ambiguity_are_rejected",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_browser_runtime.BrowserRuntimeTests.test_worker_buffer_preserves_exact_json_and_public_save_state",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_1200_seeded_market_transactions_and_rollover_conserve_resources",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_city_and_coalition_battle_share_physical_inventory",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_jiangxia_supply_and_towns_reference",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_neutral_markets_use_only_base_supply",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_restock_caps_overflow_idempotent_and_monthly_income_reused",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_transaction_conserves_stock_and_rejects_stale_commands",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_grain_market.GrainMarketTests.test_upgrade_reprices_without_refill_and_flood_drought_change_next_supply",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_dated_partial_and_sufficient_receipts",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_existing_real_order_leaves_a_partial_demand_visible",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_one_thousand_flows_match_independent_fifo_installments",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateDemandTests.test_risk_can_cover_only_payments_after_possible_arrival",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_one_thousand_custody_values_partition_the_real_warehouse",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_priority_release_preserves_floor_and_creates_no_stock",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_real_order_roundtrip_preserves_version_cargo_and_existing_completions",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_return_guard_keeps_enroute_and_unfunded_hostile_units_in_play",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_strategic_granary_v3021.CandidateProtectionTests.test_source_escort_diagnostics_use_actual_qualification",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_1000_daily_accumulation_transitions_and_idempotence",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_1000_dynamic_day_and_grain_conservation_samples",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_1000_ice_steps_and_hysteresis",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_active_winter_backend_and_weather_budget_breakdown",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_high_intensity_winter_remains_replayable",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_mixed_reach_freeze_wait_and_resume",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_normal_and_compact_resume_identical_weather",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_probability_and_duration_1000_regional_samples",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_real_route_daily_ledger_keeps_cargo_and_people_separate_on_ice",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_reinforcement_withdrawal_before_next_strategic_day",
+          "result": "ok"
+        },
+        {
+          "test": "test_remake_winter_weather.WinterWeather.test_weather_only_observer_is_read_only_and_backends_match",
+          "result": "ok"
+        }
+      ],
+      "log_sha256": "e55091e3ce1e3271df74352091740a98ee420fffcd56dfdbee5ffbc1f00fbdbf"
+    }
+  },
+  "wasm_parity": "Rust/WASM parity: 24689Python reference vectors passed; raw ABI buffers reused; no RNG/state access.",
+  "march_wasm_sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+  "rust_fmt": "game crate and analytical interface passed",
+  "interface_build": "cargo build --locked --offline --release --target wasm32-unknown-unknown, Rust 1.93.0",
+  "fault_sessions": [
+    "raw/fault-A.json",
+    "raw/fault-B.json"
+  ],
+  "scalar_boundary_cases": 800
+}

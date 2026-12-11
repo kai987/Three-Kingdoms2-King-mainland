@@ -1,0 +1,161 @@
+{
+  "formats": {
+    "json": {
+      "payload": {
+        "bytes_in": 73280.0,
+        "bytes_out": 19338.0,
+        "construct_ms": 0.09999996423721313,
+        "core_ms": 1.350000023841858,
+        "input_copy_ms": 0.699999988079071,
+        "parse_ms": 0.30000007152557373,
+        "refresh_ms": 0.7500001192092896,
+        "response_copy_ms": 0.10000002384185791,
+        "response_encode_ms": 0.10000002384185791
+      },
+      "phase_components": {
+        "delta_ms": 3.8000000000004697,
+        "encode_ms": 1.700000000001367,
+        "frames": 46.0,
+        "id_map_ms": 0.2500000000007496,
+        "projection_ms": 13.650000000000162,
+        "reconstruction_ms": 0.9999999999994458,
+        "roundtrip_ms": 3.6000000000004917,
+        "shadow_ms": 8.94999999999424,
+        "verified_cities": 1780.0
+      },
+      "complete_cost_pairs": [
+        {
+          "id_mapping_ms": 0.20000000000131024,
+          "cleanup_ms": 1.400000000001178,
+          "python_reference_ms": 9.20000000000254,
+          "required_interface_ms": 23.200000000000998,
+          "net_ms": -13.999999999998458,
+          "checked_city_rows": 1780,
+          "apply_ms": 0.09999999999976694
+        },
+        {
+          "id_mapping_ms": 0.19999999999953388,
+          "cleanup_ms": 1.1999999999972033,
+          "python_reference_ms": 9.899999999991138,
+          "required_interface_ms": 24.500000000000632,
+          "net_ms": -14.600000000009494,
+          "checked_city_rows": 1780,
+          "apply_ms": 0.09999999999976694
+        },
+        {
+          "id_mapping_ms": 0.09999999999976694,
+          "cleanup_ms": 1.0000000000012221,
+          "python_reference_ms": 8.49999999999973,
+          "required_interface_ms": 24.20000000000755,
+          "net_ms": -15.700000000007819,
+          "checked_city_rows": 1780,
+          "apply_ms": 0.6999999999983686
+        }
+      ],
+      "init_ms": [
+        3,
+        3
+      ],
+      "linear_capacity": 1769472,
+      "wasm_bytes": 108993,
+      "wasm_sha256": "bc214879361f5935bd6c036ad2a480f6c19ebb985825e6463c4e35f324d0a23d"
+    },
+    "binary": {
+      "payload": {
+        "bytes_in": 95704.0,
+        "bytes_out": 39184.0,
+        "construct_ms": 0.10000002384185791,
+        "core_ms": 1.1499999165534973,
+        "input_copy_ms": 1.5499998927116394,
+        "parse_ms": 0.0,
+        "refresh_ms": 0.9499999284744263,
+        "response_copy_ms": 0.10000002384185791,
+        "response_encode_ms": 0.0
+      },
+      "phase_components": {
+        "delta_ms": 3.5999999999987153,
+        "encode_ms": 1.1999999999998678,
+        "frames": 46.0,
+        "id_map_ms": 0.19999999999953388,
+        "projection_ms": 13.199999999999434,
+        "reconstruction_ms": 1.0500000000019938,
+        "roundtrip_ms": 4.599999999995497,
+        "shadow_ms": 9.15000000000088,
+        "verified_cities": 1780.0
+      },
+      "complete_cost_pairs": [
+        {
+          "id_mapping_ms": 0.5000000000014992,
+          "cleanup_ms": 1.800000000001134,
+          "python_reference_ms": 9.90000000000446,
+          "required_interface_ms": 27.19999999999967,
+          "net_ms": -17.299999999995208,
+          "checked_city_rows": 1780,
+          "apply_ms": 0.4000000000008441
+        },
+        {
+          "id_mapping_ms": 0.39999999999906777,
+          "cleanup_ms": 1.200000000000756,
+          "python_reference_ms": 9.500000000000064,
+          "required_interface_ms": 22.999999999999687,
+          "net_ms": -13.499999999999623,
+          "checked_city_rows": 1780,
+          "apply_ms": 0.19999999999953388
+        },
+        {
+          "id_mapping_ms": 0.2999999999993008,
+          "cleanup_ms": 1.5999999999998238,
+          "python_reference_ms": 9.800000000007358,
+          "required_interface_ms": 24.699999999992173,
+          "net_ms": -14.899999999984814,
+          "checked_city_rows": 1780,
+          "apply_ms": 0.3000000000010772
+        }
+      ],
+      "init_ms": [
+        3,
+        2.899999976158142
+      ],
+      "linear_capacity": 1769472,
+      "wasm_bytes": 108993,
+      "wasm_sha256": "bc214879361f5935bd6c036ad2a480f6c19ebb985825e6463c4e35f324d0a23d"
+    }
+  },
+  "recovery": {
+    "init": [
+      0,
+      3,
+      1,
+      0,
+      1000,
+      200,
+      60,
+      550,
+      0,
+      0,
+      0,
+      0,
+      50
+    ],
+    "paid": [
+      1,
+      2,
+      1,
+      0,
+      1100,
+      197,
+      60,
+      450,
+      0,
+      0,
+      0,
+      0,
+      50
+    ],
+    "stale_ack_rejected": true,
+    "closed_context_rejected": true,
+    "replacement_from_primitives": true
+  },
+  "scope": "Primitive custody, garrison, stock and reservation columns; outputs never authorize or propose a purchase/dispatch. Gross inbound is not a reliable dated forecast.",
+  "timing": "Full costs include ID mapping, input scan, row diff, encode, call, decode, applying outputs and teardown. Per-format totals are computed within each replay. Shadow is excluded. Raw core, parse and nested stage clocks must not be added together."
+}

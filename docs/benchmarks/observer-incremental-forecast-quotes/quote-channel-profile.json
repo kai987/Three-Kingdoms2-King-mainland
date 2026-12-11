@@ -1,0 +1,183 @@
+{
+  "channels": {
+    "ordinary": {
+      "fresh": 90,
+      "reused": 335,
+      "reasons": {
+        "no_prior_lane": 87,
+        "target_touched": 3,
+        "target_forecast_or_budget": 3
+      },
+      "prior_same_key": 32,
+      "equal_across_phases": 25,
+      "named_provider_ms_per_replay": [
+        124.69999999998468,
+        88.19999999999162,
+        85.8000000000061
+      ]
+    },
+    "granary": {
+      "fresh": 251,
+      "reused": 772,
+      "reasons": {
+        "no_prior_lane": 236,
+        "target_touched": 9,
+        "target_forecast_or_budget": 9,
+        "source_touched": 6,
+        "source_forecast_or_budget": 6
+      },
+      "prior_same_key": 80,
+      "equal_across_phases": 66,
+      "named_provider_ms_per_replay": [
+        89.9999999999963,
+        80.80000000000442,
+        122.29999999997787
+      ]
+    },
+    "regional": {
+      "fresh": 89,
+      "reused": 335,
+      "reasons": {
+        "no_prior_lane": 86,
+        "target_touched": 3,
+        "target_forecast_or_budget": 3
+      },
+      "prior_same_key": 32,
+      "equal_across_phases": 27,
+      "named_provider_ms_per_replay": [
+        88.20000000000316,
+        82.59999999999224,
+        76.39999999998537
+      ]
+    },
+    "local": {
+      "fresh": 10,
+      "reused": 28,
+      "reasons": {
+        "no_prior_lane": 10
+      },
+      "prior_same_key": 0,
+      "equal_across_phases": 0,
+      "named_provider_ms_per_replay": [
+        3.7000000000002586,
+        2.2000000000028663,
+        1.9999999999988916
+      ]
+    }
+  },
+  "exclusive_ms": {
+    "capacity": 10.500000000006615,
+    "fresh_iteration": 17.599999999997173,
+    "granary.cargo": 1.6999999999995907,
+    "granary.city_profile": 8.1999999999951,
+    "granary.collect": 50.80000000000151,
+    "granary.price": 22.099999999985798,
+    "granary.setup": 0.2999999999993008,
+    "lane_iteration": 61.40000000000878,
+    "lane_validation": 8.799999999999919,
+    "local.quote": 2.2000000000028663,
+    "ordinary.cargo": 11.700000000006483,
+    "ordinary.donors": 12.400000000001299,
+    "ordinary.options": 64.09999999999627,
+    "page_and_ranking": 23.199999999991228,
+    "regional.cargo": 0.7000000000019213,
+    "regional.options": 60.89999999999751,
+    "regional.prepare": 20.90000000000103,
+    "regional.setup": 0,
+    "route_eligibility": 23.999999999989363,
+    "source_eligibility": 1.900000000000901,
+    "trip": 47.40000000001121,
+    "usable": 0.9999999999994458
+  },
+  "exclusive_calls": {
+    "lane_validation": 27,
+    "source_eligibility": 27,
+    "ordinary.donors": 27,
+    "route_eligibility": 2324,
+    "capacity": 1030,
+    "ordinary.options": 83,
+    "granary.setup": 27,
+    "granary.city_profile": 454,
+    "granary.collect": 83,
+    "regional.setup": 27,
+    "regional.prepare": 64,
+    "local.quote": 75,
+    "regional.options": 330,
+    "trip": 1442,
+    "ordinary.cargo": 272,
+    "usable": 684,
+    "granary.price": 309,
+    "granary.cargo": 297,
+    "fresh_iteration": 523,
+    "lane_iteration": 1980,
+    "page_and_ranking": 70,
+    "regional.cargo": 115
+  },
+  "route_eligibility_calls_by_parent": {
+    "ordinary.options": 514,
+    "granary.collect": 630,
+    "regional.options": 1180
+  },
+  "existing_trip_hits": 763,
+  "existing_trip_misses": 679,
+  "hit_lanes": {
+    "negative": 17160,
+    "positive": 614
+  },
+  "miss_lanes": 4621,
+  "fresh_witnesses": "raw/quote-witnesses.json",
+  "before_after_quote_digests": "raw/cross-phase.json",
+  "replay_costs": [
+    {
+      "lane_validation": 8.799999999999919,
+      "source_eligibility": 1.900000000000901,
+      "ordinary": 124.69999999998468,
+      "route_eligibility": 22.299999999997766,
+      "capacity": 10.800000000002363,
+      "granary": 89.9999999999963,
+      "regional": 88.20000000000316,
+      "local": 3.7000000000002586,
+      "trip": 95.10000000000838,
+      "usable": 1.6000000000024883,
+      "fresh_iteration": 18.600000000003725,
+      "lane_iteration": 62.20000000000165,
+      "page_and_ranking": 23.50000000000029
+    },
+    {
+      "lane_validation": 9.600000000004272,
+      "source_eligibility": 1.9999999999997797,
+      "ordinary": 88.19999999999162,
+      "route_eligibility": 23.999999999989363,
+      "capacity": 10.500000000006615,
+      "granary": 80.80000000000442,
+      "regional": 82.59999999999224,
+      "local": 2.2000000000028663,
+      "trip": 47.40000000001121,
+      "usable": 0.9000000000014552,
+      "fresh_iteration": 17.599999999997173,
+      "lane_iteration": 61.40000000000878,
+      "page_and_ranking": 23.199999999991228
+    },
+    {
+      "lane_validation": 8.200000000002206,
+      "source_eligibility": 1.6999999999978144,
+      "ordinary": 85.8000000000061,
+      "route_eligibility": 25.40000000002074,
+      "capacity": 10.000000000001563,
+      "granary": 122.29999999997787,
+      "regional": 76.39999999998537,
+      "local": 1.9999999999988916,
+      "trip": 42.70000000000174,
+      "usable": 0.9999999999994458,
+      "fresh_iteration": 15.799999999996928,
+      "lane_iteration": 57.20000000000702,
+      "page_and_ranking": 22.899999999998144
+    }
+  ],
+  "route_basis": {
+    "unambiguous": 297,
+    "local": 10,
+    "unresolved": 133
+  },
+  "interpretation": "Exclusive labels include unsuccessful and batched provider work; shared travel, capacity and cached-lane iteration remain separate. Retrospective equality does not establish safe reuse."
+}

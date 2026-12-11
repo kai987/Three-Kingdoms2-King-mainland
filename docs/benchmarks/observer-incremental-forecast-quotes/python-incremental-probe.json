@@ -1,0 +1,194 @@
+{
+  "prototype": "4be4a9cdadbbcf8add2548082e834e7a29681053",
+  "per_restore": [
+    {
+      "gross_skipped_scalar_demand_ms": 8.10000000000155,
+      "numeric_path_delta_before_rebase_ms": 3.2000000000005357,
+      "added_rebase_and_cache_ms": 3.00000000000189,
+      "modeled_net_ms": 8.300000000000196,
+      "observed_slice_delta_ms": 9.000000000000341,
+      "A_exclusive": {
+        "schedule": 6.900000000002571,
+        "numeric_batch": 8.600000000000385,
+        "plan_other": 57.79999999999852,
+        "city_shortage": 13.30000000000009
+      },
+      "B_exclusive": {
+        "schedule": 7.0000000000014495,
+        "numeric_batch": 5.399999999999849,
+        "plan_other": 58.19999999999936,
+        "city_shortage": 3.9999999999986713,
+        "shortage_cache_and_assembly": 1.800000000001134,
+        "rebase": 1.200000000000756
+      }
+    },
+    {
+      "gross_skipped_scalar_demand_ms": 10.099999999998666,
+      "numeric_path_delta_before_rebase_ms": 2.6999999999999247,
+      "added_rebase_and_cache_ms": 2.099999999996882,
+      "modeled_net_ms": 10.700000000001708,
+      "observed_slice_delta_ms": 8.800000000006122,
+      "A_exclusive": {
+        "schedule": 6.200000000003314,
+        "numeric_batch": 8.49999999999973,
+        "plan_other": 57.8999999999974,
+        "city_shortage": 13.600000000002055
+      },
+      "B_exclusive": {
+        "schedule": 7.400000000003182,
+        "numeric_batch": 5.799999999999805,
+        "plan_other": 57.499999999995666,
+        "city_shortage": 4.600000000000826,
+        "shortage_cache_and_assembly": 1.2999999999969702,
+        "rebase": 0.7999999999999119
+      }
+    },
+    {
+      "gross_skipped_scalar_demand_ms": 9.599999999998943,
+      "numeric_path_delta_before_rebase_ms": 2.8999999999985704,
+      "added_rebase_and_cache_ms": 1.900000000000901,
+      "modeled_net_ms": 10.599999999996612,
+      "observed_slice_delta_ms": 10.899999999995913,
+      "A_exclusive": {
+        "schedule": 6.300000000001305,
+        "numeric_batch": 9.199999999999875,
+        "plan_other": 58.19999999999759,
+        "city_shortage": 14.799999999997482
+      },
+      "B_exclusive": {
+        "schedule": 6.99999999999612,
+        "numeric_batch": 6.300000000001305,
+        "plan_other": 57.60000000000076,
+        "city_shortage": 4.800000000001248,
+        "shortage_cache_and_assembly": 1.300000000000523,
+        "rebase": 0.600000000000378
+      }
+    }
+  ],
+  "counts": {
+    "schedule": 476,
+    "numeric_batch": 34,
+    "plan_other": 34,
+    "city_shortage": 476,
+    "rebase_hit": 35,
+    "rebase": 62,
+    "shortage_hit": 1304
+  },
+  "shadow_complete_plans": 102,
+  "shadow_city_comparisons": 5340,
+  "screen": {
+    "control": {
+      "pooled": {
+        "n": 12,
+        "minimum": 1400.4000000953674,
+        "median": 1510.2500000596046,
+        "mean": 1519.7749999860923,
+        "p95": 1645.2000000476837,
+        "maximum": 1645.2000000476837
+      },
+      "session_medians": [
+        1494.7999999523163,
+        1514.8000000715256,
+        1516,
+        1505.7000000476837
+      ],
+      "position": [
+        {
+          "n": 4,
+          "minimum": 1617.1999999284744,
+          "median": 1632.6999999284744,
+          "mean": 1631.9499999582767,
+          "p95": 1645.2000000476837,
+          "maximum": 1645.2000000476837
+        },
+        {
+          "n": 4,
+          "minimum": 1400.4000000953674,
+          "median": 1420.0499999523163,
+          "mean": 1419.5499999821186,
+          "p95": 1437.6999999284744,
+          "maximum": 1437.6999999284744
+        },
+        {
+          "n": 4,
+          "minimum": 1494.7999999523163,
+          "median": 1510.2500000596046,
+          "mean": 1507.8250000178814,
+          "p95": 1516,
+          "maximum": 1516
+        }
+      ],
+      "repeated_restores": {
+        "n": 8,
+        "minimum": 1400.4000000953674,
+        "median": 1466.2499999403954,
+        "mean": 1463.6875,
+        "p95": 1516,
+        "maximum": 1516
+      }
+    },
+    "candidate": {
+      "pooled": {
+        "n": 12,
+        "minimum": 1410.5,
+        "median": 1502.0999999642372,
+        "mean": 1517.0999999940395,
+        "p95": 1643.2999999523163,
+        "maximum": 1643.2999999523163
+      },
+      "session_medians": [
+        1488.6000000238419,
+        1523.7000000476837,
+        1493.8999999761581,
+        1510.2999999523163
+      ],
+      "position": [
+        {
+          "n": 4,
+          "minimum": 1604.1000000238419,
+          "median": 1625.949999988079,
+          "mean": 1624.824999988079,
+          "p95": 1643.2999999523163,
+          "maximum": 1643.2999999523163
+        },
+        {
+          "n": 4,
+          "minimum": 1410.5,
+          "median": 1420.8500000238419,
+          "mean": 1422.3499999940395,
+          "p95": 1437.1999999284744,
+          "maximum": 1437.1999999284744
+        },
+        {
+          "n": 4,
+          "minimum": 1488.6000000238419,
+          "median": 1502.0999999642372,
+          "mean": 1504.125,
+          "p95": 1523.7000000476837,
+          "maximum": 1523.7000000476837
+        }
+      ],
+      "repeated_restores": {
+        "n": 8,
+        "minimum": 1410.5,
+        "median": 1462.8999999761581,
+        "mean": 1463.2374999970198,
+        "p95": 1523.7000000476837,
+        "maximum": 1523.7000000476837
+      }
+    },
+    "paired_savings_ms": [
+      6.199999928474426,
+      -8.899999976158142,
+      22.100000023841858,
+      -4.599999904632568
+    ],
+    "favorable_pairs": 2,
+    "passed": false,
+    "median_saved_ms": 8.150000095367432,
+    "median_saved_percent": 0.5396457603076166
+  },
+  "stage2_target_ms": 1434.7375000566244,
+  "shortfall_to_target_ms": 67.3624999076128,
+  "note": "Component deltas match the same restore position across separate diagnostic runs. The net complete-turn estimate is the counterbalanced public-command comparison. No shadow work was timed in that comparison."
+}

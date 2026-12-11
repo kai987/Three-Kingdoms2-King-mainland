@@ -139,7 +139,7 @@ def _discover(game, state, owner, plan, priority, additional):
     convoys = (convoy_relief.Planner(game, state, owner, coordinated=True)
                if transport_emergency.stage(state) >= transport_emergency.EXTERNAL_RELIEF else None)
     rows = list(transport_demands.military(game, state, army, convoys))
-    rows.extend(transport_demands.city_shortages(game, state, plan))
+    rows.extend(d for key in plan.cities if (d := transport_demands.city_shortage(game, state, plan, key)) is not None)
     if priority >= 3:
         prepared = feature(state, 'preparation')
         if prepared:
@@ -402,7 +402,6 @@ def _run_recovery(game, state, owner, phase):
         from .transport_offer_cache import CityOfferCache
         operation.city_offers = CityOfferCache()
     memo = {} if features['incremental'] else None
-    shortage_rows = {}
     started = process_time()
     origins = command_books.remaining(state, owner)
     recorder = _observer.get()[0]
@@ -414,8 +413,6 @@ def _run_recovery(game, state, owner, phase):
                                        budget_memo=operation.city_offers.budgets if operation.city_offers else None,
                                        roster_memo=operation.city_offers.roster_totals if operation.city_offers else None,
                                        economy_memo=operation.city_offers.economy_rows if operation.city_offers else None)
-            if operation.city_offers is not None:
-                plan._shortage_inputs = operation.city_offers.economy_rows, shortage_rows
             work['economic_plans'] += 1
             found, army, convoys = _discover(game, state, owner, plan, PHASES[phase], goals)
         demands = sorted(_timers(state, owner, found, phase=phase, shadow=False),

@@ -1,0 +1,362 @@
+{
+  "compared_cases": [
+    {
+      "case": "ordinary",
+      "orders": [
+        {
+          "channel": "ordinary",
+          "source": "guonei",
+          "target": "xuantu",
+          "escorts": [
+            1074
+          ],
+          "before": [
+            3,
+            35629,
+            224598,
+            [
+              1059,
+              "clerk-000875",
+              1071,
+              1072,
+              1074
+            ]
+          ],
+          "after": [
+            2,
+            30106,
+            224598,
+            [
+              1059,
+              "clerk-000875",
+              1071,
+              1072,
+              1074
+            ]
+          ],
+          "outcome": [
+            true,
+            true,
+            null
+          ]
+        }
+      ],
+      "save": "e61897dd3c1febd5d5c9612421a25d4bdc1e2256c2bb4f2a9715fdb93892fd50",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "turn": 737
+    },
+    {
+      "case": "partial",
+      "orders": [
+        {
+          "channel": "regional",
+          "source": "liaoxi",
+          "target": "liucheng",
+          "escorts": [
+            "clerk-001072"
+          ],
+          "before": [
+            20,
+            8923,
+            377,
+            [
+              10,
+              "clerk-000583",
+              "clerk-001078",
+              "clerk-001072"
+            ]
+          ],
+          "after": [
+            19,
+            14395,
+            316,
+            [
+              10,
+              "clerk-000583",
+              "clerk-001078",
+              "clerk-001072"
+            ]
+          ],
+          "outcome": [
+            false,
+            true,
+            "purchased_grain_retained"
+          ]
+        }
+      ],
+      "save": "d1e185393817f39e9e046630a0684775038007145d88a4fb0512a064bdc481b1",
+      "rng": {
+        "state": 3635263870,
+        "draws": 59119
+      },
+      "turn": 737
+    },
+    {
+      "case": "cancel",
+      "orders": [
+        {
+          "channel": "granary",
+          "source": "guonei",
+          "target": "xuantu",
+          "escorts": [
+            1074
+          ],
+          "before": [
+            3,
+            35629,
+            224598,
+            [
+              1059,
+              "clerk-000875",
+              1071,
+              1072,
+              1074
+            ]
+          ],
+          "after": [
+            3,
+            35629,
+            224598,
+            [
+              1059,
+              "clerk-000875",
+              1071,
+              1072,
+              1074
+            ]
+          ],
+          "outcome": [
+            false,
+            false,
+            "controlled quote invalidation"
+          ]
+        }
+      ],
+      "save": "aebdd4be96a8a712d9556ab940d45ef5a51633aa8ff87b5be84fc86d03ffda26",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "turn": 737
+    },
+    {
+      "case": "refuse",
+      "orders": [
+        {
+          "channel": "local",
+          "source": "zitong",
+          "target": "zitong",
+          "escorts": [
+            71
+          ],
+          "before": [
+            22,
+            1813,
+            18,
+            [
+              497,
+              71,
+              "clerk-000462"
+            ]
+          ],
+          "after": [
+            22,
+            1813,
+            18,
+            [
+              497,
+              71,
+              "clerk-000462"
+            ]
+          ],
+          "outcome": [
+            false,
+            false,
+            "controlled quote invalidation"
+          ]
+        }
+      ],
+      "save": "239d27aae24edc0011551fc1982b4bc7d61281404b28917631bda817a469f7b5",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "turn": 737
+    },
+    {
+      "case": "interrupt",
+      "orders": [
+        {
+          "channel": "local",
+          "source": "zitong",
+          "target": "zitong",
+          "escorts": [
+            71
+          ],
+          "before": [
+            22,
+            1813,
+            18,
+            [
+              497,
+              71,
+              "clerk-000462"
+            ]
+          ],
+          "after": [
+            21,
+            2085,
+            15,
+            [
+              497,
+              71,
+              "clerk-000462"
+            ]
+          ],
+          "outcome": [
+            true,
+            true,
+            null
+          ]
+        }
+      ],
+      "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "turn": 737
+    }
+  ],
+  "additional_rebase_grid": {
+    "grid": 800,
+    "seed": 2101,
+    "changed_climate_fallback": 800
+  },
+  "compact_generation": {
+    "init": [
+      0,
+      3,
+      1,
+      0,
+      1000,
+      200,
+      60,
+      550,
+      0,
+      0,
+      0,
+      0,
+      50
+    ],
+    "paid": [
+      1,
+      2,
+      1,
+      0,
+      1100,
+      197,
+      60,
+      450,
+      0,
+      0,
+      0,
+      0,
+      50
+    ],
+    "stale_ack_rejected": true,
+    "closed_context_rejected": true,
+    "replacement_from_primitives": true
+  },
+  "lifecycle": {
+    "A": {
+      "browser": "156.0.8078.4",
+      "ready_ms": 3576.5545,
+      "boot": {
+        "verified_ms": 24.699999928474426,
+        "instantiate_ms": 14,
+        "py_heap": 204537856,
+        "abi_heap": 1114112
+      },
+      "first": {
+        "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "turn": 737,
+        "scenario": "mainland227-02"
+      },
+      "switched": {
+        "save": "d47d34e3ded7aa19786bfa56c53fc54f2d5b04b9088cdc603333c4e01e19b0a0",
+        "rng": {
+          "state": 850502,
+          "draws": 0
+        },
+        "turn": 1,
+        "scenario": "mainland184-02"
+      },
+      "recovered": {
+        "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "turn": 737,
+        "scenario": "mainland227-02"
+      },
+      "workers": 2,
+      "memory": {
+        "py_heap": 180092928,
+        "abi_heap": 10813440
+      }
+    },
+    "B": {
+      "browser": "156.0.8078.4",
+      "ready_ms": 3571.7677499999995,
+      "boot": {
+        "verified_ms": 14.200000047683716,
+        "instantiate_ms": 8.100000023841858,
+        "py_heap": 204537856,
+        "abi_heap": 1114112
+      },
+      "first": {
+        "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "turn": 737,
+        "scenario": "mainland227-02"
+      },
+      "switched": {
+        "save": "38c56f4da4e1425d0b7b43ebcd27325a3371e9f9c28e4f539a72b1e55715254a",
+        "rng": {
+          "state": 850502,
+          "draws": 0
+        },
+        "turn": 1,
+        "scenario": "mainland184-02"
+      },
+      "recovered": {
+        "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+        "rng": {
+          "state": 344408182,
+          "draws": 59116
+        },
+        "turn": 737,
+        "scenario": "mainland227-02"
+      },
+      "workers": 2,
+      "memory": {
+        "py_heap": 180092928,
+        "abi_heap": 10813440
+      }
+    }
+  },
+  "supplement": "local-checks.json for weather, roster, capacity, bounded history, ownership and access fixtures",
+  "note": "Faults are induced and compared between separate restored games. Opening a different scenario generates a new campaign id per browser; comparison after recovering the original save is exact."
+}
