@@ -392,20 +392,32 @@ class Pass:
         if cache.plan is not plan:
             cache.refresh(state, self.owner, plan)
         groups, by_target = defaultdict(list), defaultdict(list)
-        for target, demand in active.items():
-            missing = []
-            for source in plan.budgets:
-                entry = cache.lanes.get((source, target))
-                if entry is None or entry[0] != demand or entry[1] != gates:
-                    missing.append(source)
-                    continue
-                rows, reasons = entry[2:]
-                self.work['reused_city_candidates'] += len(rows)
-                by_target[target].extend(rows)
-                if reasons:
-                    self.failures[demand.key].update(reasons)
-            if missing:
-                groups[tuple(missing)].append(demand)
+        index = cache.index
+        if index is None:
+            for target, demand in active.items():
+                missing = []
+                for source in plan.budgets:
+                    entry = cache.lanes.get((source, target))
+                    if entry is None or entry[0] != demand or entry[1] != gates:
+                        missing.append(source)
+                        continue
+                    rows, reasons = entry[2:]
+                    self.work['reused_city_candidates'] += len(rows)
+                    by_target[target].extend(rows)
+                    if reasons:
+                        self.failures[demand.key].update(reasons)
+                if missing:
+                    groups[tuple(missing)].append(demand)
+        else:
+            for target, demand in active.items():
+                missing, offers, reasons = index.read(target, demand, gates)
+                if len(missing) < len(plan.budgets):
+                    self.work['reused_city_candidates'] += len(offers)
+                    by_target[target].extend(offers)
+                    if reasons:
+                        self.failures[demand.key].update(reasons)
+                if missing:
+                    groups[missing].append(demand)
 
         for sources, batch in groups.items():
             fresh = defaultdict(list)
@@ -420,6 +432,8 @@ class Pass:
                     key = source, demand.target
                     offers, blocked = fresh.get(key, ()), reasons.get(key, ())
                     cache.lanes[key] = demand, gates, offers, blocked
+                    if index is not None:
+                        index.targets[demand.target].store(index.bits[source], offers, blocked)
                     by_target[demand.target].extend(offers)
                     if blocked:
                         self.failures[demand.key].update(blocked)
@@ -521,10 +535,10 @@ class Pass:
                     self.routes = book
                     self.prepared_directions.clear()
                     if self.city_offers is not None:
-                        self.city_offers.lanes.clear()
+                        self.city_offers.clear_lanes()
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:
-                    self.city_offers.lanes.clear()
+                    self.city_offers.clear_lanes()
                 self.trips.clear()
                 self.trip_weather = weather_snapshot
             for row in possible:
