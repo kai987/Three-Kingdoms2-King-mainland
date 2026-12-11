@@ -1,0 +1,53 @@
+{
+  "files": 5136,
+  "bytes": 649221310,
+  "commit": "65c78911d7327458ce0e3d040731beb8cdfe021b",
+  "content_sha256": "bc117845888d46b9bae3aa1689949583b81276a7c0394e11215df5c5100bef72",
+  "assets": {
+    "runtime/python.zip": {
+      "bytes": 1036247,
+      "sha256": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780"
+    },
+    "wasm/march_core.wasm": {
+      "bytes": 451302,
+      "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1"
+    },
+    "vendor/pyodide/pyodide.asm.wasm": {
+      "bytes": 9598218,
+      "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "vendor/pyodide/pyodide.mjs": {
+      "bytes": 17931,
+      "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109"
+    },
+    "vendor/pyodide/pyodide-lock.json": {
+      "bytes": 119077,
+      "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010"
+    },
+    "vendor/pyodide/python_stdlib.zip": {
+      "bytes": 2545637,
+      "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a"
+    },
+    "runtime/engine-manifest.json": {
+      "bytes": 6657,
+      "sha256": "0dc37c620c68551055ce16d05f6737e2fe5fe3460a4a9a90b3083005f41db3a2"
+    },
+    "browser-engine.js": {
+      "bytes": 12567,
+      "sha256": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507"
+    },
+    "browser-engine-worker.js": {
+      "bytes": 10750,
+      "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525"
+    },
+    "app.js": {
+      "bytes": 375102,
+      "sha256": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040"
+    },
+    "view-cache.js": {
+      "bytes": 4319,
+      "sha256": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+    }
+  },
+  "manifest_only_change": "build_commit"
+}
