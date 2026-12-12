@@ -242,12 +242,15 @@ def _planning_forecasts(game, state, quote):
     objects, shapes = window[2], window[3]
     identity = id(quote)
     if identity not in objects:
-        # Same canonical directed parts as the calculators. Checkpoint closure
-        # and the region where a leg ends also contribute to the result.
-        climate = game.catalog.climate
-        shape = tuple((leg['from'], leg['to'], leg['days'], _parts_for_leg(game, leg),
-                       climate.cities[leg['to']]['climate_region_id'],
-                       tuple(s['reach_id'] for s in leg.get('river_segments', ()))) for leg in quote['routes'])
+        # Use the inputs of the catalog's directed parts cache. Materialize the
+        # parts only on a real forecast miss. Keep checkpoint ice and rest
+        # regions distinct even when two legs have equal normal duration.
+        cities = game.catalog.climate.cities
+        shape = tuple((leg['id'], leg['from'], leg['to'], leg['days'],
+                       leg.get('water_days'), leg.get('embark_days'),
+                       cities[leg['to']]['climate_region_id'],
+                       tuple(s['reach_id'] for s in leg['river_segments']) if leg.get('river_segments') else ())
+                      for leg in quote['routes'])
         key = shape, tuple(quote.get('path', ()))
         objects[identity] = quote, shapes.setdefault(key, {})
     return objects[identity][1]
@@ -639,10 +642,7 @@ def _apply_cargo(grain,remainder,rates):
 
 @lru_cache(maxsize=4096)
 def _cached_cargo(grain, remainder, rates):
-    for weight in rates:
-        lost,remainder=rules.cargo_loss(grain,weight,remainder)
-        grain-=lost
-    return grain,remainder
+    return rules._apply_weights(grain, remainder, rates)
 
 
 def eta_turn(game,state,journey,through_turn):
