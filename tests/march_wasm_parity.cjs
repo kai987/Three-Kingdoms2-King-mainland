@@ -55,6 +55,17 @@ const {createJsonClient}=require('../game/march-worker.js');
   edges:[[0,2,1,1,true],[0,1,1,1,true],[1,3,1,1,true],[2,3,1,1,true],[0,1,1,1,true],[3,0,1,1,false]]};
  assert.deepEqual(call(forest),[[[-1,1,0,2],[-1,1,0,2]],[[-1,-1,-1,-1],[5,1,0,-1]]]);
  assert.throws(()=>call({...forest,sources:[4]}),/origin/);
+ // A newly dated one-way road and a reused pair share the same edge order.
+ const road={from:'a',to:'b',mode:'land',days:2,distance_km:45,one_way:true};
+ const context=call({op:'register',data:{travel_rules:{speeds:{plain:30}},travel_hazards:{},travel_routes:[road]}});
+ const dated={op:'supply_forest',context,month:7,nodes:3,sources:[0,2],
+   catalog_routes:[['travel_routes',0,null]],dated:[[0,1,12,18,null],[1,2,8,10,[35,false]]]};
+ const dense={op:'supply_forest',nodes:3,sources:[0,2],edges:[[0,1,24,45,true],[1,2,8,35,false],[2,1,10,35,false]]};
+ assert.deepEqual(call(dated),[call(dense),[2,null]]);
+ assert.throws(()=>call({...dated,catalog_routes:[]}),/Missing dated/);
+ assert.throws(()=>call({...dated,month:13}),/Invalid dated/);
+ assert.equal(call({op:'unregister',context}),true);
+ assert.throws(()=>call(dated),/Unknown march context/);
  const before=instance.exports.memory.buffer.byteLength;
  for(let i=0;i<5000;i++)assert.deepEqual(call({op:'allocate',troops:[1,1,1],numerator:1,denominator:3}),[1,0,0]);
  const after=instance.exports.memory.buffer.byteLength;

@@ -365,6 +365,23 @@ def leg_time(game, state, leg):
     return leg_forecast(game, state, leg)[0]
 
 
+def road_day_rates(state):
+    """Rank of one equal land sample for one day, by climate region.
+
+    All road terrains have the same speed at a given snow depth. Ration
+    multipliers are not part of the path score. The split is exact here.
+    """
+    assert QUANTA % climate_regions.SAMPLES == 0
+    unit = QUANTA // climate_regions.SAMPLES
+    return {region: unit * (300 * SPEED_UNIT // medium(state, Part('plain', 0, region, None))[0])
+            for region in state.extension[weather.POOL]['regions']}
+
+
+def road_day_rank(game, road, origin, target, rates):
+    runs = game.catalog.climate.land(road['id'], origin, target, road.get('terrain', 'plain'))
+    return sum(count * rates[region] for region, count in runs)
+
+
 def time_rank(game, state, leg):
     # These are normal-work units multiplied by the exact reciprocal speed.
     # Distinct segments must not each add a whole rounding day in the search.

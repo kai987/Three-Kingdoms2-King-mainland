@@ -70,6 +70,21 @@ def reading_marches(game, state):
         _roster_read.reset(token)
 
 
+def _canonical_field(value):
+    """Match the native JSON object order and integral-number spelling."""
+    if type(value) is dict:
+        return {k: _canonical_field(value[k]) for k in sorted(value)}
+    if type(value) is list:
+        return [_canonical_field(v) for v in value]
+    if type(value) is float and value.is_integer():
+        return int(value)
+    return value
+
+
+def _land_leg(raw, src, dst, base_days):
+    return _canonical_field({**raw, 'from': src, 'to': dst, 'base_days': base_days, 'hazard': None})
+
+
 class TravelCampaign:
     def _process_march_supply(self, state, through_turn=None):
         from .march_supply import process_march_supply
@@ -174,27 +189,21 @@ class TravelCampaign:
         else:
             directions, adjoining = scoped if scoped is not None else ({}, {})
 
-        # Filtered logistics graphs reference the same immutable catalog roads.
-        # Cross the native/WASM boundary once for their directed, dated legs.
+        # The dated cache belongs to this AI phase. Filtered graphs can
+        # share leg descriptions, but have independent access and price keys.
         batch = getattr(self, '_supply_search', None)
-        if batch_supply and batch is not None and 'dated_legs' not in adjoining and ai_core.enabled():
-            dated = batch['legs'].setdefault(state.month, {})
-            missing = [r for r in routes if id(r) not in dated]
-            if missing:
-                checks = [(i, a, b, state.month) for i, r in enumerate(missing)
-                          for a, b in ((r['from'], r['to']), (r['to'], r['from']))]
-                legs = ai_core.invoke('restore_route_legs', data=batch['catalog'], routes=missing, checks=checks)
-                for i, raw in enumerate(missing):
-                    dated[id(raw)] = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
-            adjoining['dated_legs'] = dated
+        if batch_supply and batch is not None and ai_core.enabled():
+            adjoining['dated_legs'] = batch['legs'].setdefault(state.month, {})
         dated = adjoining.get('dated_legs')
 
         def prepared(raw, origin, destination):
             edge = raw['id'], origin, destination
             if edge not in directions:
                 data = self.catalog.data
-                if dated is not None:
+                if dated is not None and id(raw) in dated:
                     leg = dated[id(raw)][origin]
+                    if type(leg) is int:
+                        leg = dated[id(raw)][origin] = _land_leg(raw, origin, destination, leg)
                 else:
                     leg = (evaluate_leg(data, raw, origin, destination, state.month)
                            if route_allowed(data, raw, origin, destination) else None)
@@ -293,27 +302,84 @@ class TravelCampaign:
         return {f'{source}:{target}:{mode}': answers.get((source, mode), {}).get(target)
                 for source, target in pairs for mode in ('land', 'fastest')}
 
+    def _first_supply_forest(self, graph, access, targets, state, owner):
+        routes, scope, prepare = graph
+        indices = {city: i for i, city in enumerate(sorted(access))}
+        allowed = [r for r in routes if r['from'] in access and r['to'] in access]
+        catalog = self._supply_search['catalog']
+        dated = scope['dated_legs']
+        winter = winter_weather.movement(state)
+        rates = None
+        if winter:
+            if 'land_rates' not in scope:
+                scope['land_rates'] = winter_travel.road_day_rates(state)
+            rates = scope['land_rates']
+            # Water reaches and the two land approaches have fractional
+            # boundaries. Use the same partitioner as actual movement.
+            water = [r for r in allowed if r['mode'] != 'land' and id(r) not in dated]
+            if water:
+                checks = [(i, a, b, state.month) for i, r in enumerate(water)
+                          for a, b in ((r['from'], r['to']), (r['to'], r['from']))]
+                legs = ai_core.invoke('restore_route_legs', data=catalog, routes=water, checks=checks)
+                if len(legs) != len(checks):
+                    raise ValueError('Incomplete winter water legs')
+                for i, raw in enumerate(water):
+                    dated[id(raw)] = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
+
+        fresh, layout = [], []
+        for road in allowed:
+            a, b = road['from'], road['to']
+            i, j = indices[a], indices[b]
+            if id(road) not in dated:
+                ab = winter_travel.road_day_rank(self, road, a, b, rates) if winter else 1
+                ba = winter_travel.road_day_rank(self, road, b, a, rates) if winter else 1
+                fresh.append(road)
+                layout.append((i, j, ab, ba, None))
+            else:
+                pair = dated[id(road)]
+                costs = []
+                for src, dst in ((a, b), (b, a)):
+                    leg = pair[src]
+                    if leg is None:
+                        cost = 0
+                    elif type(leg) is int:
+                        cost = road['days']
+                        if winter:
+                            cost *= winter_travel.road_day_rank(self, road, src, dst, rates)
+                    else:
+                        cost = prepare(road, src, dst)[1]
+                    costs.append(cost)
+                layout.append((i, j, *costs, (road['distance_km'], road['mode'] == 'land')))
+
+        origins = sorted(set(targets) | {src for src in access if state.cities[src].owner == owner})
+        rows, updates = ai_core.invoke('supply_forest', data=catalog, nodes=len(indices), dated=layout,
+                                       month=state.month, routes=fresh, sources=[indices[s] for s in origins])
+        if len(updates) != 2*len(fresh):
+            raise ValueError('Incomplete dated supply prices')
+        for i, road in enumerate(fresh):
+            dated[id(road)] = {road['from']: updates[2*i], road['to']: updates[2*i+1]}
+        # Edge indices are the positions of legal directions, in catalog order.
+        # Only build full ordinary road records for edges on a returned path.
+        edges, legs = [], []
+        for road, (i, j, ab, ba, known) in zip(allowed, layout, strict=True):
+            a, b = road['from'], road['to']
+            pair = dated[id(road)]
+            for src, dst, u, v, cost in ((a, b, i, j, ab), (b, a, j, i, ba)):
+                leg = pair[src]
+                if leg is None:
+                    continue
+                if known is None:
+                    cost *= road['days'] if type(leg) is int else leg['days']
+                edges.append((u, v, cost, road['distance_km'], road['mode'] == 'land'))
+                legs.append((pair, road, src, dst) if type(leg) is int else leg)
+        return indices, edges, legs, dict(zip(origins, rows, strict=True)), {}
+
     def _native_supply_quotes(self, trees, graph, access, targets, state, owner):
         if 'forest' not in trees:
-            cities = sorted(access)  # heap ties in the scalar search use the city id
-            indices = {city: i for i, city in enumerate(cities)}
-            routes, _, prepare = graph
-            edges, legs = [], []
-            for raw in routes:
-                a, b = raw['from'], raw['to']
-                if a not in access or b not in access:
-                    continue
-                for origin, dest in ((a, b), (b, a)):
-                    leg, duration = prepare(raw, origin, dest)
-                    if leg is not None:
-                        edges.append((indices[origin], indices[dest], duration, leg['distance_km'], raw['mode'] == 'land'))
-                        legs.append(leg)
-            trees['forest'] = indices, edges, legs, {}, {}
+            trees['forest'] = self._first_supply_forest(graph, access, targets, state, owner)
         indices, edges, legs, parents, quotes = trees['forest']
         origins = [src for src in targets if src not in parents]
         if origins:
-            if not parents:
-                origins = sorted(set(origins) | {src for src in access if state.cities[src].owner == owner})
             rows = ai_core.invoke('supply_forest', nodes=len(indices), edges=edges,
                                   sources=[indices[src] for src in origins])
             parents.update(zip(origins, rows, strict=True))
@@ -329,7 +395,13 @@ class TravelCampaign:
                     if key not in quotes:
                         here, reverse = city, []
                         while here != source:
-                            leg = legs[pred[indices[here]]]
+                            edge = pred[indices[here]]
+                            leg = legs[edge]
+                            if type(leg) is tuple:
+                                pair, raw, src, dst = leg
+                                if type(pair[src]) is int:
+                                    pair[src] = _land_leg(raw, src, dst, pair[src])
+                                leg = legs[edge] = pair[src]
                             reverse.append(leg)
                             here = leg['from']
                         path_legs = reverse[::-1]
