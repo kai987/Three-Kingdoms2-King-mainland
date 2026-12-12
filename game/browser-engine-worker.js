@@ -96,7 +96,7 @@ const boot=(async()=>{
  // Only verified game assets run in parallel with Pyodide. No campaign or RNG
  // exists until every asset has passed its size and SHA checks.
  const [runtime,bundle,previews,initialData,aiCore]=await Promise.all([
-  loadPyodide({indexURL:new URL('vendor/pyodide/',base).href}).then(value=>{runtimeReady=true;progress();return value;}),
+  loadPyodide({indexURL:new URL('vendor/pyodide/',base).href,env:{PYTHONMALLOC:'mimalloc'}}).then(value=>{runtimeReady=true;progress();return value;}),
   bytes(manifest.python_bundle.url,4*1024*1024,manifest.python_bundle.sha256).then(data=>verified(data,manifest.python_bundle.sha256)),
   previewData(manifest.previews),
   catalogData(initial),
