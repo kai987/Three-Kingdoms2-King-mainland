@@ -42,6 +42,7 @@ sh "$e/parity.sh" "$BASE" "$a" "$b"
 for phase in startup memory timing recovery;do
   python3 -B "$e/run.py" "$BASE" "$OTHER" "$a" "$b" "$phase" || exit 1
 done
+python3 -B "$e/verify.py" memory > "$e/memory-results.json"
 python3 -B "$e/verify.py" > "$e/results.json"
 python3 -B "$e/breakdown.py" > "$e/breakdown.json"
 ```

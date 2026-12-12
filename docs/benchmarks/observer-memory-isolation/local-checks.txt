@@ -1,0 +1,17 @@
+Keep accepted run path
+Local tests
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ skipped 0
+Ran 3 tests in 0.000s
+OK
+Ran 47 tests in 4.315s
+OK
+Backend python
+Ran 78 tests in 61.648s
+OK (skipped=2)
+Backend rust
+Ran 78 tests in 46.069s
+OK
+Local suite completed

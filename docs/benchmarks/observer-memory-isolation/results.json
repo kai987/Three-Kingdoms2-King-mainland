@@ -1,0 +1,3393 @@
+{
+  "counts": {
+    "1": {
+      "pages": 29,
+      "turns": 5,
+      "actions": 510,
+      "offers": 15
+    },
+    "181": {
+      "pages": 112,
+      "turns": 5,
+      "actions": 533,
+      "offers": 383
+    },
+    "721": {
+      "pages": 257,
+      "turns": 5,
+      "actions": 534,
+      "offers": 2564
+    },
+    "736": {
+      "pages": 271,
+      "turns": 5,
+      "actions": 523,
+      "offers": 3984
+    }
+  },
+  "startup": {
+    "runs": [
+      {
+        "name": "startup-1-1-A",
+        "arm": "A",
+        "cold": 897073152,
+        "ready": 1620492288,
+        "loaded": 1666727936,
+        "startup_ms": 4366.633416000001,
+        "first": 1667039232,
+        "peak": 1667039232,
+        "peak_at": "command-1",
+        "end": 1624915968,
+        "load_growth": 46235648,
+        "command_growth": 311296,
+        "end_growth": -41811968,
+        "median_peak": 1667039232,
+        "last_ten": 1667039232,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 212992000
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 119144448
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 91406336
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69337088
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 404193280
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 223789056
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 149274624
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 110772224
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 70615040
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 963477504
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102563840
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 223051776
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 145883136
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 101449728
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 70762496
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1039302656
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86278144
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 221986816
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 146046976
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 100990976
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 70762496
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1040990208
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86261760
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 218251264
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 136134656
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 100597760
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 70729728
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1012940800
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86261760
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 210255872
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 134856704
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 97173504
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 67698688
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1216200704
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86261760
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 121572788,
+        "worker_js": 12593976,
+        "tracked_after_reload": 466320,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      },
+      {
+        "name": "startup-1-2-A",
+        "arm": "A",
+        "cold": 962527232,
+        "ready": 1713307648,
+        "loaded": 1712504832,
+        "startup_ms": 3635.3720420000004,
+        "first": 1725841408,
+        "peak": 1725841408,
+        "peak_at": "command-1",
+        "end": 1723891712,
+        "load_growth": -802816,
+        "command_growth": 13336576,
+        "end_growth": 11386880,
+        "median_peak": 1725841408,
+        "last_ten": 1725841408,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 226770944
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 134152192
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 103972864
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84885504
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 412745728
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 231571456
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 161906688
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 123174912
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 78249984
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1015758848
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102645760
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 220708864
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 145014784
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 108920832
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69255168
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1065877504
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102727680
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 220889088
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 145899520
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 108920832
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69484544
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1077919744
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102727680
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 220823552
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 137789440
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 102137856
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69484544
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1105707008
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 87949312
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 217513984
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 130842624
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 97615872
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69353472
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1114079232
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 84279296
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 121568620,
+        "worker_js": 21682440,
+        "tracked_after_reload": 466320,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      },
+      {
+        "name": "startup-2-1-B",
+        "arm": "B",
+        "cold": 930660352,
+        "ready": 1543307264,
+        "loaded": 1695711232,
+        "startup_ms": 4343.276792,
+        "first": 1709916160,
+        "peak": 1709916160,
+        "peak_at": "command-1",
+        "end": 1643200512,
+        "load_growth": 152403968,
+        "command_growth": 14204928,
+        "end_growth": -52510720,
+        "median_peak": 1709916160,
+        "last_ten": 1709916160,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 223690752
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 118276096
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 101466112
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84951040
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 402276352
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 219430912
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 148176896
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 107167744
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68222976
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 897712128
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102596608
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 224542720
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 145670144
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104185856
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68796416
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1063780352
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 88735744
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 224477184
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 145588224
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104185856
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68796416
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1078132736
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 88735744
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 218890240
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 142196736
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 100597760
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68796416
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1026064384
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86654976
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 226459648
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 139788288
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 99647488
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68517888
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1232814080
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86671360
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 155706608,
+        "worker_js": 21635472,
+        "tracked_after_reload": 462979,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      },
+      {
+        "name": "startup-2-2-B",
+        "arm": "B",
+        "cold": 968425472,
+        "ready": 1885569024,
+        "loaded": 1672052736,
+        "startup_ms": 3674.7817910000003,
+        "first": 1679605760,
+        "peak": 1679605760,
+        "peak_at": "command-1",
+        "end": 1656766464,
+        "load_growth": -213516288,
+        "command_growth": 7553024,
+        "end_growth": -15286272,
+        "median_peak": 1679605760,
+        "last_ten": 1679605760,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 227246080
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 136429568
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 106119168
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84918272
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 413712384
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 248446976
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 177717248
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140902400
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86228992
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1129644032
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102629376
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 248430592
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 170852352
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 129302528
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86081536
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 934674432
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 247906304
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 168230912
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 125173760
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86196224
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 963985408
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 88113152
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 240992256
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 157876224
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 114704384
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86196224
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 971407360
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 85590016
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 207241216
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 128303104
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 94076928
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68403200
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1187463168
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 85688320
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 136355572,
+        "worker_js": 21678304,
+        "tracked_after_reload": 462979,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      },
+      {
+        "name": "startup-3-1-B",
+        "arm": "B",
+        "cold": 977944576,
+        "ready": 1872756736,
+        "loaded": 2030764032,
+        "startup_ms": 3607.283584,
+        "first": 2084290560,
+        "peak": 2084290560,
+        "peak_at": "command-1",
+        "end": 2025046016,
+        "load_growth": 158007296,
+        "command_growth": 53526528,
+        "end_growth": -5718016,
+        "median_peak": 2084290560,
+        "last_ten": 2084290560,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 224034816
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 137822208
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 106151936
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84967424
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 424968192
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 245284864
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 178323456
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 138723328
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86278144
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1121517568
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102629376
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 250265600
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 178749440
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 139640832
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86278144
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1273118720
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 250200064
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 161300480
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 139575296
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86376448
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1344126976
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 250200064
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 167084032
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 139575296
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86376448
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1279098880
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 246546432
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 162660352
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 125747200
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 81100800
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1335869440
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102694912
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 115220236,
+        "worker_js": 21678188,
+        "tracked_after_reload": 462979,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      },
+      {
+        "name": "startup-3-2-B",
+        "arm": "B",
+        "cold": 951336960,
+        "ready": 1865302016,
+        "loaded": 2070134784,
+        "startup_ms": 3934.730916,
+        "first": 2101051392,
+        "peak": 2101051392,
+        "peak_at": "command-1",
+        "end": 2120712192,
+        "load_growth": 204832768,
+        "command_growth": 30916608,
+        "end_growth": 50577408,
+        "median_peak": 2101051392,
+        "last_ten": 2101051392,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 223821824
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 127877120
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 103514112
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84934656
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 411189248
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 244613120
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 180289536
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 138723328
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86245376
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1112801280
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102629376
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 250396672
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 179798016
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 141557760
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86343680
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1309327360
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 250347520
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 177602560
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 141557760
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86343680
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1342488576
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 250347520
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 177684480
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 141557760
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86343680
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1362067456
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 216678400
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 137019392
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 99680256
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68796416
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1093402624
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 85458944
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 121546128,
+        "worker_js": 21681508,
+        "tracked_after_reload": 462979,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      },
+      {
+        "name": "startup-4-1-A",
+        "arm": "A",
+        "cold": 934133760,
+        "ready": 1567244288,
+        "loaded": 1653096448,
+        "startup_ms": 4823.389,
+        "first": 1652670464,
+        "peak": 1652670464,
+        "peak_at": "command-1",
+        "end": 1661435904,
+        "load_growth": 85852160,
+        "command_growth": -425984,
+        "end_growth": 8339456,
+        "median_peak": 1652670464,
+        "last_ten": 1652670464,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 223215616
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 110903296
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 103514112
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84869120
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 411631616
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 209108992
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 145227776
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 109608960
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 67911680
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 932790272
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102596608
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 210354176
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 143671296
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 99811328
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69189632
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1043513344
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86556672
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 208191488
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 144424960
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 99467264
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69189632
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1044840448
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86556672
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 206962688
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 144883712
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 98877440
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68026368
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1056129024
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86556672
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 215711744
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 135954432
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 98648064
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68534272
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1183596544
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 86589440
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 121568472,
+        "worker_js": 21683088,
+        "tracked_after_reload": 466320,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      },
+      {
+        "name": "startup-4-2-A",
+        "arm": "A",
+        "cold": 963117056,
+        "ready": 1875361792,
+        "loaded": 1722122240,
+        "startup_ms": 3624.0908329999997,
+        "first": 1723154432,
+        "peak": 1723154432,
+        "peak_at": "command-1",
+        "end": 1724153856,
+        "load_growth": -153239552,
+        "command_growth": 1032192,
+        "end_growth": 2031616,
+        "median_peak": 1723154432,
+        "last_ten": 1723154432,
+        "samples": 18,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 225280000
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 136019968
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104300544
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84934656
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 412581888
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 243253248
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 176537600
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 135315456
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 85245952
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1132281856
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102727680
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 231276544
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 146554880
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 110608384
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69140480
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1061797888
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102744064
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 219840512
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 147718144
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 110624768
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69255168
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1072971776
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102744064
+            }
+          },
+          "turn-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 219660288
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 138346496
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104087552
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69255168
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1105248256
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 87556096
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 223019008
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 130596864
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 99696640
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69271552
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1183776768
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 85458944
+            }
+          }
+        },
+        "heap": 204537856,
+        "main_js": 121548620,
+        "worker_js": 21679848,
+        "tracked_after_reload": 466320,
+        "checksum": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846"
+      }
+    ],
+    "comparisons": [
+      {
+        "pair": "AA",
+        "delta": {
+          "cold": 65454080,
+          "ready": 92815360,
+          "loaded": 45776896,
+          "first": 58802176,
+          "peak": 58802176,
+          "end": 98975744,
+          "command_growth": 13025280,
+          "end_growth": 53198848
+        },
+        "peak_ratio": 1.035273420607776,
+        "capacity_ratio": 1.0,
+        "rss_ok": true,
+        "wasm_ok": true
+      },
+      {
+        "pair": "BB",
+        "delta": {
+          "cold": 37765120,
+          "ready": 342261760,
+          "loaded": -23658496,
+          "first": -30310400,
+          "peak": -30310400,
+          "end": 13565952,
+          "command_growth": -6651904,
+          "end_growth": 37224448
+        },
+        "peak_ratio": 0.9822737507785178,
+        "capacity_ratio": 1.0,
+        "rss_ok": true,
+        "wasm_ok": true
+      },
+      {
+        "pair": "BB",
+        "delta": {
+          "cold": -26607616,
+          "ready": -7454720,
+          "loaded": 39370752,
+          "first": 16760832,
+          "peak": 16760832,
+          "end": 95666176,
+          "command_growth": -22609920,
+          "end_growth": 56295424
+        },
+        "peak_ratio": 1.008041504539559,
+        "capacity_ratio": 1.0,
+        "rss_ok": true,
+        "wasm_ok": true
+      },
+      {
+        "pair": "AA",
+        "delta": {
+          "cold": 28983296,
+          "ready": 308117504,
+          "loaded": 69025792,
+          "first": 70483968,
+          "peak": 70483968,
+          "end": 62717952,
+          "command_growth": 1458176,
+          "end_growth": -6307840
+        },
+        "peak_ratio": 1.0426485312924427,
+        "capacity_ratio": 1.0,
+        "rss_ok": true,
+        "wasm_ok": true
+      }
+    ],
+    "summary": {
+      "A": {
+        "peak": 1725841408,
+        "heap": 204537856,
+        "medians": {
+          "cold": 948330496.0,
+          "ready": 1666899968.0,
+          "loaded": 1689616384.0,
+          "first": 1695096832.0,
+          "peak": 1695096832.0,
+          "end": 1692663808.0,
+          "load_growth": 22716416.0,
+          "command_growth": 671744.0,
+          "end_growth": 5185536.0,
+          "median_peak": 1695096832.0,
+          "last_ten": 1695096832.0,
+          "heap": 204537856.0,
+          "main_js": 121568546.0,
+          "worker_js": 21681144.0,
+          "tracked_after_reload": 466320.0
+        }
+      },
+      "B": {
+        "peak": 2101051392,
+        "heap": 204537856,
+        "medians": {
+          "cold": 959881216.0,
+          "ready": 1869029376.0,
+          "loaded": 1863237632.0,
+          "first": 1897103360.0,
+          "peak": 1897103360.0,
+          "end": 1840906240.0,
+          "load_growth": 155205632.0,
+          "command_growth": 22560768.0,
+          "end_growth": -10502144.0,
+          "median_peak": 1897103360.0,
+          "last_ten": 1897103360.0,
+          "heap": 204537856.0,
+          "main_js": 128950850.0,
+          "worker_js": 21678246.0,
+          "tracked_after_reload": 462979.0
+        }
+      }
+    }
+  },
+  "memory": {
+    "runs": [
+      {
+        "name": "memory-1-1-A",
+        "arm": "A",
+        "cold": 942407680,
+        "ready": 1876180992,
+        "loaded": 2053193728,
+        "startup_ms": 3597.392208,
+        "first": 2062417920,
+        "peak": 2088632320,
+        "peak_at": "command-2",
+        "end": 1429962752,
+        "load_growth": 177012736,
+        "command_growth": 35438592,
+        "end_growth": -623230976,
+        "median_peak": 1571840000.0,
+        "last_ten": 1605550080.0,
+        "samples": 1065,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 224608256
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 119603200
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 103596032
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84967424
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 409632768
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 246480896
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 177242112
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 139460608
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86278144
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1123975168
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102744064
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 251461632
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 178192384
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140378112
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86278144
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1294123008
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102760448
+            }
+          },
+          "command-2": {
+            "browser": {
+              "count": 1,
+              "bytes": 251379712
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 166723584
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140312576
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86376448
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1341046784
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102793216
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 184844288
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 124370944
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 90357760
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68370432
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 878690304
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 83329024
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 180338688
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 126140416
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 88670208
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 67633152
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 865255424
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 80199680
+            }
+          }
+        },
+        "heap": 294649856,
+        "main_js": 134807864,
+        "worker_js": 17376716,
+        "tracked_after_reload": 519591,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      },
+      {
+        "name": "memory-1-2-B",
+        "arm": "B",
+        "cold": 948633600,
+        "ready": 1632419840,
+        "loaded": 1550811136,
+        "startup_ms": 4197.147500000001,
+        "first": 1556348928,
+        "peak": 1720270848,
+        "peak_at": "command-72",
+        "end": 1552318464,
+        "load_growth": -81608704,
+        "command_growth": 169459712,
+        "end_growth": 1507328,
+        "median_peak": 1589190656.0,
+        "last_ten": 1580990464.0,
+        "samples": 1040,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 226803712
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 119291904
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 105955328
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84967424
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 411615232
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 232161280
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 160071680
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 120406016
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 78184448
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 941064192
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 100532224
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 207192064
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 132661248
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 98942976
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69910528
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 961953792
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 80150528
+            }
+          },
+          "command-72": {
+            "browser": {
+              "count": 1,
+              "bytes": 194265088
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 126140416
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 95518720
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 74366976
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1149255680
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 80723968
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 183549952
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 123355136
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 92766208
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69402624
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1004011520
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 79233024
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 193232896
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 125272064
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 92684288
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69369856
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1098088448
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 79593472
+            }
+          }
+        },
+        "heap": 294649856,
+        "main_js": 154902040,
+        "worker_js": 21928776,
+        "tracked_after_reload": 541509,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      },
+      {
+        "name": "memory-2-1-B",
+        "arm": "B",
+        "cold": 926384128,
+        "ready": 1871478784,
+        "loaded": 2057617408,
+        "startup_ms": 3690.536333,
+        "first": 2067087360,
+        "peak": 2085961728,
+        "peak_at": "command-4",
+        "end": 1543782400,
+        "load_growth": 186138624,
+        "command_growth": 28344320,
+        "end_growth": -513835008,
+        "median_peak": 1602772992.0,
+        "last_ten": 1551630336.0,
+        "samples": 1007,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 223379456
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 111296512
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104153088
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84983808
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 402571264
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 245694464
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 180109312
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 139902976
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86310912
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1116880896
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102580224
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 250675200
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 180420608
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140820480
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86294528
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1296744448
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102662144
+            }
+          },
+          "command-4": {
+            "browser": {
+              "count": 1,
+              "bytes": 250675200
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 157761536
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140836864
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86441984
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1347567616
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102678528
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 186105856
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 126124032
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 90046464
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68534272
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 991608832
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 81362944
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 190201856
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 123764736
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 89899008
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68632576
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1100775424
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 81199104
+            }
+          }
+        },
+        "heap": 294649856,
+        "main_js": 138681916,
+        "worker_js": 16853824,
+        "tracked_after_reload": 521040,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      },
+      {
+        "name": "memory-2-2-A",
+        "arm": "A",
+        "cold": 974077952,
+        "ready": 1596768256,
+        "loaded": 1739177984,
+        "startup_ms": 4466.588625,
+        "first": 1772863488,
+        "peak": 1772863488,
+        "peak_at": "command-1",
+        "end": 1642283008,
+        "load_growth": 142409728,
+        "command_growth": 33685504,
+        "end_growth": -96894976,
+        "median_peak": 1595744256.0,
+        "last_ten": 1631084544.0,
+        "samples": 1028,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 225067008
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 137035776
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 103071744
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84967424
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 423936000
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 216580096
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 150192128
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 109199360
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 69713920
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 948535296
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102547456
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 222232576
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 151568384
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 110297088
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 70107136
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1082343424
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102629376
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 222232576
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 132202496
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 110297088
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 70107136
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1135394816
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102629376
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 193232896
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 126992384
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 92471296
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 71368704
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1075691520
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 82526208
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 203243520
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 128647168
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 92667904
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 71729152
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1094680576
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 82542592
+            }
+          }
+        },
+        "heap": 294649856,
+        "main_js": 132009568,
+        "worker_js": 22393532,
+        "tracked_after_reload": 519591,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      },
+      {
+        "name": "memory-3-1-B",
+        "arm": "B",
+        "cold": 935952384,
+        "ready": 1909342208,
+        "loaded": 2079604736,
+        "startup_ms": 3556.308334,
+        "first": 2090844160,
+        "peak": 2124595200,
+        "peak_at": "command-2",
+        "end": 1530052608,
+        "load_growth": 170262528,
+        "command_growth": 44990464,
+        "end_growth": -549552128,
+        "median_peak": 1622556672.0,
+        "last_ten": 1558659072.0,
+        "samples": 996,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 224493568
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 114065408
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104218624
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84983808
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 408190976
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 246579200
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 177307648
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 139771904
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86294528
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1156710400
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102678528
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 251494400
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 178536448
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140689408
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86294528
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1319829504
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102760448
+            }
+          },
+          "command-2": {
+            "browser": {
+              "count": 1,
+              "bytes": 251478016
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 166182912
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140623872
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86392832
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1377140736
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102776832
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 187842560
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 125632512
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 89292800
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68435968
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 976945152
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 81903616
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 199835648
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 127877120
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 90324992
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 68927488
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1121402880
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 82116608
+            }
+          }
+        },
+        "heap": 294649856,
+        "main_js": 148832480,
+        "worker_js": 22713428,
+        "tracked_after_reload": 572640,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      },
+      {
+        "name": "memory-3-2-A",
+        "arm": "A",
+        "cold": 939655168,
+        "ready": 1834106880,
+        "loaded": 2034712576,
+        "startup_ms": 3682.372833,
+        "first": 2043969536,
+        "peak": 2043969536,
+        "peak_at": "command-1",
+        "end": 1233190912,
+        "load_growth": 200605696,
+        "command_growth": 9256960,
+        "end_growth": -801521664,
+        "median_peak": 1552515072.0,
+        "last_ten": 1209155584.0,
+        "samples": 1068,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 224526336
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 119209984
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104054784
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 84901888
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 406962176
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 246726656
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 179666944
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140214272
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86228992
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1078509568
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102760448
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 251658240
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 180404224
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 141131776
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86228992
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1272446976
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102842368
+            }
+          },
+          "command-1": {
+            "browser": {
+              "count": 1,
+              "bytes": 251691008
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 181223424
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 141066240
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86327296
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1280819200
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102842368
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 135544832
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 86278144
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 56426496
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 34308096
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 874889216
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 45744128
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 146456576
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 88702976
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 56426496
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 34308096
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 948830208
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 45760512
+            }
+          }
+        },
+        "heap": 281673728,
+        "main_js": 140793300,
+        "worker_js": 22603968,
+        "tracked_after_reload": 528882,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      },
+      {
+        "name": "memory-4-1-A",
+        "arm": "A",
+        "cold": 927252480,
+        "ready": 1914994688,
+        "loaded": 2086191104,
+        "startup_ms": 3569.807084,
+        "first": 2098053120,
+        "peak": 2145239040,
+        "peak_at": "command-7",
+        "end": 1176977408,
+        "load_growth": 171196416,
+        "command_growth": 59047936,
+        "end_growth": -909213696,
+        "median_peak": 1352122368.0,
+        "last_ten": 1254809600.0,
+        "samples": 1099,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 224116736
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 109248512
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104169472
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 85032960
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 404684800
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 246267904
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 179748864
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 139231232
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86360064
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1160773632
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102612992
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 251265024
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 180355072
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140181504
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86360064
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1325318144
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102711296
+            }
+          },
+          "command-7": {
+            "browser": {
+              "count": 1,
+              "bytes": 251330560
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 158285824
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 140214272
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 86491136
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1406189568
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102727680
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 132841472
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 91258880
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 58294272
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 38649856
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 809205760
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 46727168
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 144588800
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 92323840
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 58916864
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 38649856
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 993525760
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 46989312
+            }
+          }
+        },
+        "heap": 294649856,
+        "main_js": 150251456,
+        "worker_js": 22252240,
+        "tracked_after_reload": 528882,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      },
+      {
+        "name": "memory-4-2-B",
+        "arm": "B",
+        "cold": 943390720,
+        "ready": 1574518784,
+        "loaded": 1744207872,
+        "startup_ms": 4272.698958999999,
+        "first": 1774845952,
+        "peak": 1828487168,
+        "peak_at": "command-2",
+        "end": 1032978432,
+        "load_growth": 169689088,
+        "command_growth": 84279296,
+        "end_growth": -711229440,
+        "median_peak": 1121574912.0,
+        "last_ten": 1030684672.0,
+        "samples": 1148,
+        "roles": {
+          "cold": {
+            "browser": {
+              "count": 1,
+              "bytes": 227229696
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 120029184
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 104235008
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 85016576
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 406880256
+            }
+          },
+          "ready": {
+            "browser": {
+              "count": 1,
+              "bytes": 217677824
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 150749184
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 111542272
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 71008256
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 920879104
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102662144
+            }
+          },
+          "restored": {
+            "browser": {
+              "count": 1,
+              "bytes": 223150080
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 149553152
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 112525312
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 71172096
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1085063168
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102744064
+            }
+          },
+          "command-2": {
+            "browser": {
+              "count": 1,
+              "bytes": 223117312
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 136577024
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 112525312
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 71172096
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1182318592
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 102776832
+            }
+          },
+          "turn-100": {
+            "browser": {
+              "count": 1,
+              "bytes": 92979200
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 69091328
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 42434560
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 27525120
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 768491520
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 32456704
+            }
+          },
+          "restored-original": {
+            "browser": {
+              "count": 1,
+              "bytes": 100794368
+            },
+            "GPU": {
+              "count": 1,
+              "bytes": 71368704
+            },
+            "network.mojom.NetworkService": {
+              "count": 1,
+              "bytes": 42942464
+            },
+            "storage.mojom.StorageService": {
+              "count": 1,
+              "bytes": 35373056
+            },
+            "renderer": {
+              "count": 3,
+              "bytes": 1137459200
+            },
+            "audio.mojom.AudioService": {
+              "count": 1,
+              "bytes": 32440320
+            }
+          }
+        },
+        "heap": 294649856,
+        "main_js": 178220000,
+        "worker_js": 64814780,
+        "tracked_after_reload": 522254,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      }
+    ],
+    "comparisons": [
+      {
+        "pair": "AB",
+        "delta": {
+          "cold": 6225920,
+          "ready": -243761152,
+          "loaded": -502382592,
+          "first": -506068992,
+          "peak": -368361472,
+          "end": 122355712,
+          "command_growth": 134021120,
+          "end_growth": 624738304
+        },
+        "peak_ratio": 0.823635080012551,
+        "capacity_ratio": 1.0,
+        "rss_ok": true,
+        "wasm_ok": true
+      },
+      {
+        "pair": "BA",
+        "delta": {
+          "cold": -47693824,
+          "ready": 274710528,
+          "loaded": 318439424,
+          "first": 294223872,
+          "peak": 313098240,
+          "end": -98500608,
+          "command_growth": -5341184,
+          "end_growth": -416940032
+        },
+        "peak_ratio": 1.176605949707505,
+        "capacity_ratio": 1.0,
+        "rss_ok": false,
+        "wasm_ok": true
+      },
+      {
+        "pair": "BA",
+        "delta": {
+          "cold": -3702784,
+          "ready": 75235328,
+          "loaded": 44892160,
+          "first": 46874624,
+          "peak": 80625664,
+          "end": 296861696,
+          "command_growth": 35733504,
+          "end_growth": 251969536
+        },
+        "peak_ratio": 1.0394456289978677,
+        "capacity_ratio": 1.0460679385760818,
+        "rss_ok": true,
+        "wasm_ok": true
+      },
+      {
+        "pair": "AB",
+        "delta": {
+          "cold": 16138240,
+          "ready": -340475904,
+          "loaded": -341983232,
+          "first": -323207168,
+          "peak": -316751872,
+          "end": -143998976,
+          "command_growth": 25231360,
+          "end_growth": 197984256
+        },
+        "peak_ratio": 0.8523465841829916,
+        "capacity_ratio": 1.0,
+        "rss_ok": true,
+        "wasm_ok": true
+      }
+    ],
+    "summary": {
+      "A": {
+        "peak": 2145239040,
+        "heap": 294649856,
+        "medians": {
+          "cold": 941031424.0,
+          "ready": 1855143936.0,
+          "loaded": 2043953152.0,
+          "first": 2053193728.0,
+          "peak": 2066300928.0,
+          "end": 1331576832.0,
+          "load_growth": 174104576.0,
+          "command_growth": 34562048.0,
+          "end_growth": -712376320.0,
+          "median_peak": 1562177536.0,
+          "last_ten": 1430179840.0,
+          "heap": 294649856.0,
+          "main_js": 137800582.0,
+          "worker_js": 22322886.0,
+          "tracked_after_reload": 524236.5
+        }
+      },
+      "B": {
+        "peak": 2124595200,
+        "heap": 294649856,
+        "medians": {
+          "cold": 939671552.0,
+          "ready": 1751949312.0,
+          "loaded": 1900912640.0,
+          "first": 1920966656.0,
+          "peak": 1957224448.0,
+          "end": 1536917504.0,
+          "load_growth": 169975808.0,
+          "command_growth": 64634880.0,
+          "end_growth": -531693568.0,
+          "median_peak": 1595981824.0,
+          "last_ten": 1555144704.0,
+          "heap": 294649856.0,
+          "main_js": 151867260.0,
+          "worker_js": 22321102.0,
+          "tracked_after_reload": 531881.5
+        }
+      }
+    },
+    "overall": {
+      "peak_ratio": 0.9903769045709703,
+      "capacity_ratio": 1.0,
+      "rss_ok": true,
+      "wasm_ok": true
+    },
+    "passed": false
+  },
+  "windows": {
+    "1": {
+      "control": 701.5500000119209,
+      "candidate": 729.4499999880791,
+      "saved_percent": -3.976908271068935,
+      "passed": false
+    },
+    "181": {
+      "control": 1081.5499999523163,
+      "candidate": 1007.6499999761581,
+      "saved_percent": 6.8327862770483305,
+      "passed": true
+    },
+    "721": {
+      "control": 1504.8999999761581,
+      "candidate": 1461.449999988079,
+      "saved_percent": 2.887235031481661,
+      "passed": true
+    },
+    "736": {
+      "control": 1431.6499999761581,
+      "candidate": 1499.5499999523163,
+      "saved_percent": -4.742779308999334,
+      "passed": false
+    }
+  },
+  "stages": {
+    "screen": {
+      "control": {
+        "pooled": {
+          "n": 12,
+          "minimum": 1450.5,
+          "median": 1542.1000000238419,
+          "mean": 1557.0333333512147,
+          "p95": 1831,
+          "maximum": 1831
+        },
+        "session_medians": [
+          1544.6000000238419,
+          1524.5,
+          1539.6000000238419,
+          1549.8999999761581
+        ],
+        "position": [
+          {
+            "n": 4,
+            "minimum": 1591.6000000238419,
+            "median": 1618.3500000238419,
+            "mean": 1664.8250000178814,
+            "p95": 1831,
+            "maximum": 1831
+          },
+          {
+            "n": 4,
+            "minimum": 1450.5,
+            "median": 1465.6000000238419,
+            "mean": 1466.6250000298023,
+            "p95": 1484.8000000715256,
+            "maximum": 1484.8000000715256
+          },
+          {
+            "n": 4,
+            "minimum": 1524.5,
+            "median": 1542.1000000238419,
+            "mean": 1539.6500000059605,
+            "p95": 1549.8999999761581,
+            "maximum": 1549.8999999761581
+          }
+        ],
+        "repeated_restores": {
+          "n": 8,
+          "minimum": 1450.5,
+          "median": 1504.6500000357628,
+          "mean": 1503.1375000178814,
+          "p95": 1549.8999999761581,
+          "maximum": 1549.8999999761581
+        }
+      },
+      "candidate": {
+        "pooled": {
+          "n": 12,
+          "minimum": 1318.5,
+          "median": 1472.1000000238419,
+          "mean": 1459.558333337307,
+          "p95": 1568.6000000238419,
+          "maximum": 1568.6000000238419
+        },
+        "session_medians": [
+          1549.2999999523163,
+          1439.2000000476837,
+          1473.3999999761581,
+          1470.8000000715256
+        ],
+        "position": [
+          {
+            "n": 4,
+            "minimum": 1519.1000000238419,
+            "median": 1531.25,
+            "mean": 1532.7249999940395,
+            "p95": 1549.2999999523163,
+            "maximum": 1549.2999999523163
+          },
+          {
+            "n": 4,
+            "minimum": 1318.5,
+            "median": 1361.699999988079,
+            "mean": 1357.949999988079,
+            "p95": 1389.8999999761581,
+            "maximum": 1389.8999999761581
+          },
+          {
+            "n": 4,
+            "minimum": 1439.2000000476837,
+            "median": 1472.1000000238419,
+            "mean": 1488.0000000298023,
+            "p95": 1568.6000000238419,
+            "maximum": 1568.6000000238419
+          }
+        ],
+        "repeated_restores": {
+          "n": 8,
+          "minimum": 1318.5,
+          "median": 1414.550000011921,
+          "mean": 1422.9750000089407,
+          "p95": 1568.6000000238419,
+          "maximum": 1568.6000000238419
+        }
+      },
+      "paired_savings_ms": [
+        -4.699999928474426,
+        85.29999995231628,
+        66.20000004768372,
+        79.09999990463257
+      ],
+      "favorable_pairs": 3,
+      "passed": true,
+      "median_saved_ms": 70.0,
+      "median_saved_percent": 4.539264639058283
+    },
+    "confirm": {
+      "control": {
+        "pooled": {
+          "n": 24,
+          "minimum": 1450.6000000238419,
+          "median": 1595.300000011921,
+          "mean": 1631.3458333462477,
+          "p95": 1894.2000000476837,
+          "maximum": 2152.600000023842
+        },
+        "session_medians": [
+          1595.7000000476837,
+          1669.2999999523163,
+          1591.9000000953674,
+          1609.5,
+          1645.8000000715256,
+          1594.8999999761581,
+          1566.3999999761581,
+          1524
+        ],
+        "position": [
+          {
+            "n": 8,
+            "minimum": 1595.7000000476837,
+            "median": 1671.449999988079,
+            "mean": 1748.7750000357628,
+            "p95": 2152.600000023842,
+            "maximum": 2152.600000023842
+          },
+          {
+            "n": 8,
+            "minimum": 1450.6000000238419,
+            "median": 1475.7499999403954,
+            "mean": 1497.0625,
+            "p95": 1571.2999999523163,
+            "maximum": 1571.2999999523163
+          },
+          {
+            "n": 8,
+            "minimum": 1524,
+            "median": 1602.199999988079,
+            "mean": 1648.2000000029802,
+            "p95": 1894.2000000476837,
+            "maximum": 1894.2000000476837
+          }
+        ],
+        "repeated_restores": {
+          "n": 16,
+          "minimum": 1450.6000000238419,
+          "median": 1566.199999988079,
+          "mean": 1572.6312500014901,
+          "p95": 1894.2000000476837,
+          "maximum": 1894.2000000476837
+        }
+      },
+      "candidate": {
+        "pooled": {
+          "n": 24,
+          "minimum": 1367.9000000953674,
+          "median": 1495.699999988079,
+          "mean": 1504.5374999890726,
+          "p95": 1651.6999999284744,
+          "maximum": 1734.5
+        },
+        "session_medians": [
+          1590.6999999284744,
+          1461.1999999284744,
+          1445.1000000238419,
+          1603.2999999523163,
+          1491.1000000238419,
+          1455,
+          1457.8999999761581,
+          1481.6999999284744
+        ],
+        "position": [
+          {
+            "n": 8,
+            "minimum": 1514.2000000476837,
+            "median": 1557.3500000238419,
+            "mean": 1585.4749999940395,
+            "p95": 1734.5,
+            "maximum": 1734.5
+          },
+          {
+            "n": 8,
+            "minimum": 1367.9000000953674,
+            "median": 1390.3499999642372,
+            "mean": 1447.3374999761581,
+            "p95": 1603.2999999523163,
+            "maximum": 1603.2999999523163
+          },
+          {
+            "n": 8,
+            "minimum": 1445.1000000238419,
+            "median": 1459.5499999523163,
+            "mean": 1480.7999999970198,
+            "p95": 1582.2000000476837,
+            "maximum": 1582.2000000476837
+          }
+        ],
+        "repeated_restores": {
+          "n": 16,
+          "minimum": 1367.9000000953674,
+          "median": 1456.449999988079,
+          "mean": 1464.068749986589,
+          "p95": 1603.2999999523163,
+          "maximum": 1603.2999999523163
+        }
+      },
+      "paired_savings_ms": [
+        5.0000001192092896,
+        208.10000002384186,
+        146.80000007152557,
+        6.200000047683716,
+        154.70000004768372,
+        139.89999997615814,
+        108.5,
+        42.300000071525574
+      ],
+      "favorable_pairs": 8,
+      "passed": true,
+      "median_saved_ms": 99.60000002384186,
+      "median_saved_percent": 6.243339812141768
+    }
+  },
+  "host": {
+    "preflight_waits": 234,
+    "low_available_pct": 30,
+    "samples": 291,
+    "completed": 23,
+    "load_max": 170.54931640625,
+    "busy_ends": [
+      "startup-1-1-A",
+      "startup-1-2-A",
+      "startup-4-2-A",
+      "memory-1-1-A",
+      "memory-1-2-B",
+      "memory-3-1-B",
+      "memory-4-1-A",
+      "memory-4-2-B",
+      "windows",
+      "recovery-desktop-A",
+      "recovery-desktop-B",
+      "recovery-touch-A",
+      "recovery-touch-B"
+    ]
+  },
+  "recovery": true,
+  "timing_passed": false,
+  "memory_passed": false,
+  "benchmark_passed": false
+}
