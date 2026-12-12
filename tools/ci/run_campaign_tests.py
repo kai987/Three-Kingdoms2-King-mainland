@@ -113,8 +113,8 @@ def partition_modules(files, shards, *, durations=None, weights=None):
 def partition_files(files, shards=SHARD_COUNT, *, durations=None):
     if shards != SHARD_COUNT:
         raise ValueError(f'Full CI requires exactly {SHARD_COUNT} campaign shards per backend')
-    # Five jobs per backend start first. Shard 5 hands its slot to shard 6.
-    return partition_modules(files, shards, durations=durations, weights=(2, 2, 2, 2, 1, 1))
+    # Preserve four early full loads. Give shard 6 a smaller share for its observed later starts.
+    return partition_modules(files, shards, durations=durations, weights=(5, 5, 5, 5, 3, 2))
 
 
 class TimedModule(unittest.TestSuite):

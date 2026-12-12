@@ -554,6 +554,43 @@ class CoordinationTests(TestCase):
             state.extension['city_development']['cities'][city.id]['land'] += 1
             self.assertIsNot(read(), original)
 
+    def test_city_batch_matches_independent_cities_after_a_regional_outlook_changes(self):
+        from remake import winter_agriculture as agriculture
+        if not faction_economy.ai_core.enabled():
+            self.skipTest('Native batch uses Rust')
+        game = self.recovery(weather_rules_version=23, weather_forecast_version=231)
+        state = game.state
+        state.month, state.day = 5, 1
+        owner = Counter(c.owner for c in state.cities.values() if c.owner != 'neutral').most_common(1)[0][0]
+        with game._strategy_routes(), grain_units.using(state), patch.object(
+                agriculture, 'planning_enabled', return_value=True):
+            rows = faction_economy.plan(game, state, owner).budgets
+            jobs = {key: (row, {}, 0, city_economy.monthly_income(game, key, state), {})
+                    for key, row in rows.items()}
+            regions = {agriculture.region_for(game, key) for key in jobs}
+            self.assertLess(len(regions), len(jobs))
+            def read():
+                return faction_economy._forecast_batch(game, state, jobs, 9)
+            def reference():
+                return {key: faction_economy._forecast(game, state, state.cities[key], row,
+                            arrivals, held, 9, income, docks)
+                        for key, (row, arrivals, held, income, docks) in jobs.items()}
+            with patch.object(agriculture, 'planning_multiplier', return_value=100):
+                self.assertEqual(read(), reference())
+            self.assertGreater(len(regions), 1)
+            changed_region = sorted(regions)[0]
+            changed_cities = {key for key in jobs if agriculture.region_for(game, key) == changed_region}
+
+            def risk(state, region, date):
+                return 75 if region == changed_region else 100
+
+            with patch.object(agriculture, 'planning_multiplier', side_effect=risk):
+                with patch.object(faction_economy, '_forecast_months',
+                                  wraps=faction_economy._forecast_months) as recalculate:
+                    actual = read()
+                self.assertCountEqual([call.args[2].id for call in recalculate.call_args_list], changed_cities)
+                self.assertEqual(actual, reference())
+
     def test_same_phase_rust_batch_invalidates_only_changed_city_inputs(self):
         core = faction_economy.ai_core
         if not core.enabled():
@@ -650,6 +687,130 @@ class CoordinationTests(TestCase):
         new_window = granary_planning.Network(game, state, 'wei', new_plan, quote_only=True)
         self.assertEqual(new_window.city_profile(key), expected)
         self.assertNotEqual(expected, first)
+
+    def test_bounded_report_eviction_reopens_only_the_reverse_lane(self):
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        keys = [k for k, city in state.cities.items() if city.owner == 'wei']
+        a, b = keys[:2]
+        reports = state.extension['logistics']['reports']
+        arrived = dict(source=a, target=b, owner='wei', turn=state.turn,
+                       kind='transport_arrived', details={'grain': 1200})
+        other = dict(arrived, owner='wu')
+        reports[:] = [arrived] + [other.copy() for _ in range(99)]
+        plan = faction_economy.plan(game, state, 'wei', granary=True, coordinated=True)
+        cache = CityOfferCache()
+        cache.refresh(state, 'wei', plan)
+        cache.lanes.update({(a,b): 'outgoing', (b,a): 'blocked'})
+        self.assertIn(('ordinary', b, a), cache.blocked_pairs)
+        reports.append(other.copy())
+        reports[:] = reports[-100:]
+        cache.refresh(state, 'wei', plan)
+        self.assertEqual(cache.lanes, {(a,b): 'outgoing'})
+        self.assertNotIn(('ordinary', b, a), cache.blocked_pairs)
+
+    def test_city_economic_results_refresh_receipts_and_endpoints(self):
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        cache = CityOfferCache()
+        def read():
+            return faction_economy.plan(game, state, 'wei', granary=True, coordinated=True,
+                budget_memo=cache.budgets, roster_memo=cache.roster_totals, economy_memo=cache.economy_rows)
+        def compare():
+            result = read()
+            reference = faction_economy.plan(game, state, 'wei', granary=True, coordinated=True)
+            self.assertEqual(result, reference)
+            self.assertEqual(list(result.cities), list(reference.cities))
+            return result
+        first = compare()
+        with patch.object(faction_economy, 'capacity', wraps=faction_economy.capacity) as measure:
+            self.assertEqual(read(), first)
+            self.assertEqual(measure.call_count, 0)
+        a, b = list(first.cities)[:2]
+        state.cities[a].grain -= 1
+        cache.after_order(SimpleNamespace(channel='ordinary', source=a, target=b), True)
+        compare()
+        cache.after_order(SimpleNamespace(channel='regional'), False)
+        self.assertFalse(cache.economy_rows)
+        compare()
+
+    def test_shared_source_checks_apply_channel_absences_then_expire_on_replan(self):
+        from remake import supply_sources, transport_capacity
+        game = self.recovery(capacity=True)
+        state = game.state
+        state.phase = 'ai'
+        city = max((c for c in state.cities.values() if c.owner == 'wei'),
+                   key=lambda c: len(c.roster.officer_ids))
+        choices = logistics._eligible(game, state, city, absent=(), automatic=True, capacity_checks=True)
+        first, second = sorted(choices, key=lambda i: (state.officers[i].troops, logistics._key(i)))[:2]
+        policy = dict(reserve_officers=0)
+        operation = transport_candidates.Pass(game, state, 'wei', efficient=True)
+        operation.sources = supply_sources.SupplySources(game, state, 'wei')
+        def choose(absent=(), held=()):
+            return operation.sources.lightest(game, state, city, policy, absent, held,
+                                               logistics._key, threatened=False)
+        with (patch.object(logistics, '_eligible', wraps=logistics._eligible) as scan,
+              patch.object(transport_capacity, 'dispatch_blocker',
+                           wraps=transport_capacity.dispatch_blocker) as blocker):
+            self.assertEqual(choose(), first)
+            self.assertEqual(choose(absent={first}), second)
+            self.assertEqual(choose(held={first}), second)
+            for _ in range(3):
+                self.assertIsNone(operation.sources.blocker(state, city))
+            self.assertEqual((scan.call_count, blocker.call_count), (1, 1))
+            state.extension['officer_actions'][str(first)] = state.turn
+            for _ in range(transport_capacity.dispatch_limit(state)):
+                transport_capacity.record_dispatch(state, city.id)
+            operation.next_plan()
+            self.assertIsNone(operation.sources)
+            operation.sources = supply_sources.SupplySources(game, state, 'wei')
+            self.assertEqual(choose(), second)
+            self.assertEqual(operation.sources.blocker(state, city), 'already_dispatched')
+            self.assertEqual((scan.call_count, blocker.call_count), (2, 2))
+
+    def test_shared_donors_match_independent_rules_after_source_changes(self):
+        from remake import regional_procurement, supply_sources
+        game = self.recovery(capacity=True, regional_market_rules_version=301)
+        state = game.state
+        state.phase = 'ai'
+        for _ in range(2):
+            plan = faction_economy.plan(game, state, 'wei', coordinated=True)
+            sources = supply_sources.SupplySources(game, state, 'wei')
+            for reserve in (True, False):
+                args = dict(coordinated=True, reserve=reserve)
+                self.assertEqual(grain_dispatch._donors(game, state, plan, context=sources, **args),
+                                 grain_dispatch._donors(game, state, plan, **args))
+            for city in sources.cities.values():
+                args = (game, state, 'wei', city, sources.activity, sources.absent_officers, plan, sources.posts)
+                self.assertEqual(regional_procurement._entity(*args, automatic=True, coordinated=True, context=sources),
+                                 regional_procurement._entity(*args, automatic=True, coordinated=True))
+                city.grain = 0
+                for ident in city.roster.officer_ids[::2]:
+                    state.extension['officer_actions'][str(ident)] = state.turn
+
+    def test_faction_route_book_rechecks_ownership_weather_and_transit(self):
+        from remake import supply_sources
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        weather = {}
+        with game._strategy_routes():
+            first = supply_sources.route_book(game, state, 'wei', weather)
+            key = next(key for key, city in state.cities.items() if city.owner == 'wei')
+            state.cities[key].grain += 1
+            self.assertIs(first, supply_sources.route_book(game, state, 'wei', weather))
+            state.cities[key].owner = 'neutral'
+            conquered = supply_sources.route_book(game, state, 'wei', weather)
+            self.assertIsNot(first, conquered)
+            weather = {}
+            changed = supply_sources.route_book(game, state, 'wei', weather)
+            self.assertIsNot(changed, conquered)
+            with patch.object(supply_sources.historical_campaigns,'transit_allowed',return_value=True):
+                self.assertIsNot(changed, supply_sources.route_book(game, state, 'wei', weather))
 
     def test_recovery_roster_snapshot_expires_after_a_compound_order(self):
         from remake import military_budget

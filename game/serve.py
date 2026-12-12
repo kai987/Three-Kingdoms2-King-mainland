@@ -499,6 +499,27 @@ def static_file_bytes(here, name):
 
 def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
     from remake.errors import GameError, INVALID_SAVE_MESSAGE
+    from remake.view_transport import VIEW_CACHE_REQUEST, ViewTransport, encoding_response
+
+    transport = ViewTransport()
+
+    def campaign_view(path, payload, tokens):
+        def execute():
+            if path == '/api/load':
+                return game.load_save(payload.get('save'), payload.get('revision'))
+            return game.command(payload.get('kind'), payload.get('payload', {}), payload.get('revision'))
+
+        if tokens is None:
+            return execute()
+        # Encoding may reference the live ledger. Freeze the bytes under the
+        # session lock, then compress and write to the socket after releasing it.
+        with game.lock, encoding_response():
+            view = execute()
+            if view['game'] and view['game']['player'] == 'observer':
+                view = transport.pack(view, game.game.catalog.sha256, tokens['view'],
+                                      known_scenarios=tokens['scenarios'], shared_rows=True,
+                                      scenario_previews=game._opening_previews)
+            return json.dumps(view, ensure_ascii=False, allow_nan=False).encode()
 
     class Handler(BaseHTTPRequestHandler):
         # Every response closes its connection, including rejections with unread bodies.
@@ -674,8 +695,12 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
                 payload = strict_json(raw)
                 if not isinstance(payload, dict):
                     raise ValueError('payload')
-                if self.path == '/api/command':
-                    view = game.command(payload.get('kind'), payload.get('payload', {}), payload.get('revision'))
+                if self.path in ('/api/load', '/api/command'):
+                    headers = self.headers.get_all('X-TK2-Observer-View', [])
+                    tokens = VIEW_CACHE_REQUEST.fullmatch(headers[0]) if len(headers) == 1 else None
+                    if headers and (tokens is None or tokens['scenarios'] is None):
+                        return self.send(400, {'error': '视图缓存标识无效。'})
+                    view = campaign_view(self.path, payload, tokens)
                 elif self.path == '/api/logistics-preview':
                     view = game.preview_logistics(payload)
                 elif self.path == '/api/regional-market-preview':
@@ -684,10 +709,8 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
                     view = game.preview_strategic_granary(payload)
                 elif self.path == '/api/infrastructure-preview':
                     view = game.preview_infrastructure(payload)
-                elif self.path == '/api/transfer-preview':
-                    view = game.preview_transfer(payload)
                 else:
-                    view = game.load_save(payload.get('save'), payload.get('revision'))
+                    view = game.preview_transfer(payload)
                 self.send(200, view)
             except GameError as exc:
                 self.send(exc.status, {'error': str(exc)})

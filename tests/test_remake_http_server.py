@@ -101,6 +101,52 @@ def raw_exchange(port, headers, body=b'', *, method='POST', path='/api/command')
 
 
 class HTTPBoundaryTests(unittest.TestCase):
+    def test_observer_negotiation_preserves_revision_and_legacy_reads(self):
+        from remake.session import CampaignSession
+
+        game = CampaignSession([ROOT / 'game/data/campaigns/235-01.json'], record_journal=False)
+        with isolated_server(game, timeout=5) as (server, _, _):
+            port = server.server_address[1]
+
+            def post(data, token, path='/api/command'):
+                headers = {'Content-Type': 'application/json', 'X-TK2-Observer-View': token}
+                status, _, raw = exchange(port, 'POST', path, json.dumps(data), headers)
+                return status, json.loads(raw)
+
+            cold = 'scenarios-v1||'
+            new = dict(kind='new', payload=dict(faction='observer', seed=2026), revision=0)
+            for malformed in ('bad', 'scenarios-v1|bad|', 'a'*64):
+                self.assertEqual(post(new, malformed)[0], 400)
+                self.assertEqual(game.revision, 0)
+            status, opening = post(new, cold)
+            self.assertEqual(status, 200)
+            self.assertIn('static_catalog', opening)
+            self.assertIn('shared_scenarios', opening)
+            token = ('scenarios-v1|' + opening['catalog_token'] + ':' + opening['quote_token']
+                     + '|' + opening['scenarios_token'])
+            order = dict(kind='observe_turn', payload={}, revision=game.revision)
+            status, packet = post(order, token)
+            self.assertEqual(status, 200)
+            self.assertNotIn('shared_scenarios', packet)
+            self.assertNotIn('static_catalog', packet)
+            self.assertEqual(packet['view']['revision'], 2)
+            self.assertEqual(post(order, token)[0], 409)
+            full = json.loads(exchange(port)[2])
+            self.assertNotIn('transport', full)
+            self.assertEqual(full['revision'], 2)
+            self.assertEqual(full['game'], packet['view']['game'])
+            save = json.loads(exchange(port, path='/api/save')[2])
+            status, loaded = post(dict(save=save, revision=2), 'scenarios-v1|'+'0'*64+'|', '/api/load')
+            self.assertEqual(status, 200)
+            self.assertEqual(loaded['static_catalog'], opening['static_catalog'])
+            self.assertEqual(loaded['shared_scenarios'], opening['shared_scenarios'])
+            self.assertEqual(json.loads(exchange(port, path='/api/save')[2]), save)
+            new['revision'] = 3
+            new['payload']['faction'] = 'wei'
+            status, player = post(new, token)
+            self.assertEqual(status, 200)
+            self.assertNotIn('transport', player)
+
     def test_read_only_march_preview_requires_unambiguous_current_query(self):
         from remake.session import CampaignSession
 

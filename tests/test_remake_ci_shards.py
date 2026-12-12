@@ -57,7 +57,7 @@ class CampaignCiShardTests(unittest.TestCase):
         files = list(range(100))
         times = dict.fromkeys(files, 1)
         self.assertEqual([len(group) for group in runner.partition_files(files, durations=times)],
-                         [20, 20, 20, 20, 10, 10])
+                         [20, 20, 20, 20, 12, 8])
 
     def test_partition_contract_rejects_changed_count_duplicates_and_empty_shards(self):
         complete = runner.discover_files()

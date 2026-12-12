@@ -131,7 +131,9 @@ self.onmessage=event=>{
    // argument for GET rather than accidentally submitting a nonempty body.
    const result=typeof message.view_cache==='string'
     ?(message.accept_utf8===true&&typeof bridge.dispatch_compact_bytes==='function'
-      ?bridge.dispatch_compact_bytes(message.path,message.method,message.body??'',message.view_cache)
+      ?(message.shared_rows===true&&typeof bridge.dispatch_shared_bytes==='function'
+        ?bridge.dispatch_shared_bytes(message.path,message.method,message.body??'',message.view_cache)
+        :bridge.dispatch_compact_bytes(message.path,message.method,message.body??'',message.view_cache))
       :bridge.dispatch_compact_json(message.path,message.method,message.body??'',message.view_cache))
     :message.body===null?bridge.dispatch_json(message.path,message.method):bridge.dispatch_json(message.path,message.method,message.body);
    try{

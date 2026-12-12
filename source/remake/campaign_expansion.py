@@ -9,7 +9,7 @@ from .errors import GameError
 from . import grain_units, historical_campaigns, observer, southern_mission, three_visits
 from . import battle_experience, field_ambush
 from . import presentation, equipment, command_books, battle_grid, siege, battle_allegiance, battle_services, officer_relations, battle_supply, battle_conditions, battle_placement, battle_auto_deployment
-from . import battle_reinforcements
+from . import battle_reinforcements, route_hazards
 from .officers import (YearState, experience_tier, initialize_officer, integer,
                        recruitment_loyalty, select_deployment, year_state,
                        parse_officer_ref, deserialize_officer_ref, ref_sort_key, is_generated_ref, appearance_values)
@@ -160,7 +160,6 @@ class ExpandedCampaign:
         return year_state(person, state.year, ignore_death=ignore_death)
 
     def _neighbors(self, city, state=None):
-        from .route_hazards import _python_route_allowed
         # Neighbor scans only need the directional predicate. Keep this cheap
         # check on the host instead of serializing the same rules for each edge.
         routes = self._known_routes(state)
@@ -173,18 +172,17 @@ class ExpandedCampaign:
         for route in routes:
             if city not in (route['from'],route['to']):continue
             target=route['to'] if city==route['from'] else route['from']
-            if _python_route_allowed(self.catalog.data,route,city,target):neighbors.add(target)
+            if route_hazards._python_route_allowed(self.catalog.data,route,city,target):neighbors.add(target)
         return sorted(neighbors)
 
     def _directional_neighbors(self, routes, cache):
-        from .route_hazards import _python_route_allowed
         key = ('neighbors', id(routes))
         if key not in cache:
             adjacent = {}
             for route in routes:
                 a, b = route['from'], route['to']
                 for source, target in ((a, b), (b, a)):
-                    if _python_route_allowed(self.catalog.data, route, source, target):
+                    if route_hazards._python_route_allowed(self.catalog.data, route, source, target):
                         adjacent.setdefault(source, set()).add(target)
             cache[key] = {node: tuple(sorted(ends)) for node, ends in adjacent.items()}
         return cache[key]

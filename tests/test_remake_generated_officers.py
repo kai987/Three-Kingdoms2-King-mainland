@@ -2,13 +2,14 @@
 from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
+from types import SimpleNamespace
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
 from remake.campaign import Campaign, digest
-from remake import civil_staff, treasures
+from remake import civil_staff, officers, payroll, treasures
 from remake.errors import GameError
 from remake.officers import (parse_officer_ref, deserialize_officer_ref,
     ref_sort_key, select_deployment, year_state, YearState, advance_year, CityRoster)
@@ -44,6 +45,51 @@ class GeneratedOfficerTests(unittest.TestCase):
         self.assertEqual(deserialize_officer_ref('clerk-000001'), 'clerk-000001')
         self.assertEqual(sorted(['clerk-000002', 2, 'clerk-000001', 1], key=ref_sort_key),
                          [1, 2, 'clerk-000001', 'clerk-000002'])
+
+    def test_generated_key_shared_across_sort_validation_and_payroll(self):
+        cache = officers._generated_key
+        cache.cache_clear()
+        self.addCleanup(cache.cache_clear)
+        for _ in range(20):
+            for n in (1, 37, 999999, 1000000):
+                ident = f'clerk-{n:06d}'
+                self.assertEqual(ref_sort_key(ident), (1, n))
+                self.assertIs(parse_officer_ref(ident), ident)
+                self.assertIs(deserialize_officer_ref(ident), ident)
+                person = SimpleNamespace(runtime_id=ident, experience=49000)
+                self.assertEqual(payroll.wage_pair(person), (payroll.CLERK_GOLD, payroll.CLERK_GRAIN))
+        self.assertEqual(cache.cache_info().misses, 4)
+        # Numeric IDs and changing officer data are never part of this cache.
+        person.runtime_id = 37
+        self.assertEqual(ref_sort_key(person.runtime_id), (0, 37))
+        veteran = payroll.wage_pair(person)
+        person.experience = 0
+        self.assertNotEqual(payroll.wage_pair(person), veteran)
+        self.assertEqual(cache.cache_info().misses, 4)
+
+    def test_generated_key_bounded_and_preserves_untrusted_input_handling(self):
+        class UnhashableRef(str):
+            __hash__ = None
+
+        cache = officers._generated_key
+        cache.cache_clear()
+        self.addCleanup(cache.cache_clear)
+        self.assertEqual(ref_sort_key(UnhashableRef('clerk-000123')), (1, 123))
+        for value in (None, [], {}, b'clerk-000001', 'clerk-' + '0' * 10000):
+            self.assertFalse(officers.is_generated_ref(value))
+        self.assertEqual(cache.cache_info().currsize, 0)
+        for value in ('clerk-000000', 'clerk-0000001', 'clerk-1000001', 'clerk-１２３４５６',
+                      'clerk-+00001', 'clerk-00001\n', 'clerk-000001\n', 'CLERK-000001'):
+            with self.subTest(value=value):
+                self.assertEqual(ref_sort_key(value), (0, value))
+                with self.assertRaises(ValueError):
+                    deserialize_officer_ref(value)
+        for n in range(1, 1050):
+            self.assertEqual(ref_sort_key(f'clerk-{n:06d}'), (1, n))
+        self.assertEqual(cache.cache_info().currsize, 1024)
+        misses = cache.cache_info().misses
+        self.assertEqual(ref_sort_key('clerk-000001'), (1, 1))
+        self.assertEqual(cache.cache_info().misses, misses + 1)
 
     def test_hire_adds_one_normal_person_with_fixed_profile_and_chronology(self):
         game, ident = self.new()

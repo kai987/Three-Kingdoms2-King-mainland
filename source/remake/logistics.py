@@ -137,7 +137,6 @@ def _cargo_change(row, kind, new_cargo, day, reference=None):
 
 def advance_supply(game, state, row, through_turn=None, *, absolute_tick=None, parts=None, weather_parts=None, road_motion=None):
     from .march_supply import advance_unit,current_city
-    from . import winter_travel, winter_weather
     if winter_weather.detailed():
         from . import winter_transport
         trace=winter_transport.trace_begin(row)
@@ -321,7 +320,6 @@ def set_policy(game, state, payload, owner):
 def projected_grain(game, quote, grain, *, progress=0, remainder=0, state=None, position=None):
     if not grain:
         return 0
-    from . import winter_travel, winter_weather
     if game is not None and winter_weather.stage(state)>=2:
         return winter_travel.estimate_cargo(game,state,quote,grain,
             position=progress*winter_travel.QUANTA if position is None else position,remainder=remainder)
@@ -486,32 +484,34 @@ def _supply_routes(game, state, owner, pairs, policy, *, prepared_directions=Non
         else:
             result=engine._python_supply_paths(state, owner, pairs, prepared_directions=prepared_directions)
     if direct_water:
-        # One scan of active direct links per batch. The normal G2 land and
-        # fastest searches also remain available, including mixed paths.
-        directions=set(pairs)
-        routes,_,prepare=game._python_route_graph(state,scoped=({},{}))
-        best={}
-        for route in routes:
-            mode=route['mode']
-            if mode=='land' or not _permitted_route(game,policy,route):
+        # Only immutable adjacency belongs to this dated graph. Recheck
+        # requested direction, policy, ownership and hazards on every batch.
+        directions = set(pairs)
+        routes, adjoining, prepare = game._python_route_graph(state, scoped=({}, {}))
+        if 'water_links' not in adjoining:
+            adjoining['water_links'] = [((a, b), route)
+                for route in routes if route['mode'] != 'land'
+                for a, b in ((route['from'], route['to']), (route['to'], route['from']))]
+        best = {}
+        for pair, route in adjoining['water_links']:
+            if pair not in directions:
                 continue
-            for a,b in ((route['from'],route['to']),(route['to'],route['from'])):
-                if (a,b) not in directions or state.cities[b].owner!=owner:
-                    continue
-                leg,days=prepare(route,a,b)
-                if leg is None:
-                    continue
-                rank=days,leg['distance_km'],leg['id']
-                key=a,b,mode
-                if key not in best or rank<best[key][0]:
-                    best[key]=rank,leg
+            a, b = pair
+            if state.cities[b].owner != owner or not _permitted_route(game, policy, route):
+                continue
+            leg, days = prepare(route, a, b)
+            if leg is None:
+                continue
+            rank = days, leg['distance_km'], leg['id']
+            key = a, b, route['mode']
+            if key not in best or rank < best[key][0]:
+                best[key] = rank, leg
         result.update({f'{a}:{b}:{mode}':game._quote([a,b],[entry[1]])
                        for (a,b,mode),entry in best.items()})
     return result
 
 
 def _safe_options(game, state, source, target, policy, *, quotes=None):
-    from .winter_travel import quote_days, route_risk
     # The strategic batch accepts friendly origins. An escort may have to
     # return from a stop that changed hands after it set out.
     if quotes is None and state.phase == 'ai' and state.cities[source.id].owner == source.owner:
@@ -543,8 +543,8 @@ def _safe_options(game, state, source, target, policy, *, quotes=None):
                 if key in known:
                     continue
                 known.add(key)
-            days=quote_days(game,state,quote)
-            at_risk=bool(state.phase=='ai' and route_risk(game,state,quote,days*2))
+            days=winter_travel.quote_days(game,state,quote)
+            at_risk=bool(state.phase=='ai' and winter_travel.route_risk(game,state,quote,days*2))
             choices.append((at_risk, days, quote['distance_km'], mode, quote))
     ordered = [(mode, quote) for _, _, _, mode, quote in sorted(choices, key=lambda row: row[:4])]
     if cache is not None:

@@ -7,16 +7,19 @@ from .errors import GameError
 from .officers import ref_sort_key
 
 
-def _donors(game, state, plan, *, coordinated=False, reserve=False):
+def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None):
     owner = plan.owner
     pool = state.extension['logistics']
-    active = transport_capacity.activity(state)
-    absent = city_economy.absent_troops(game, state)
-    posts = domestic.appointments(state, owner)
+    active = context.activity if context else transport_capacity.activity(state)
+    absent = context.absent_troops if context else city_economy.absent_troops(game, state)
+    posts = context.posts if context else domestic.appointments(state, owner)
     reserved_officers = {posts.get('civil'), posts.get('military'), state.extension['leaders'].get(owner)}
-    for order in state.extension['ai_strategy'].get(owner, {}).get('orders', ()):
-        if order['march_id'] is None and order['departure_turn'] >= state.turn:
-            reserved_officers.update(order['officers'])
+    if context:
+        reserved_officers.update(context.assigned)
+    else:
+        for order in state.extension['ai_strategy'].get(owner, {}).get('orders', ()):
+            if order['march_id'] is None and order['departure_turn'] >= state.turn:
+                reserved_officers.update(order['officers'])
     groups, excluded = defaultdict(list), {}
     for key, budget in plan.budgets.items():
         city, ledger = state.cities[key], pool['cities'][key]
@@ -24,13 +27,21 @@ def _donors(game, state, plan, *, coordinated=False, reserve=False):
         minimum = max(policy['reserve_grain'], budget['minimum_export_floor'])
         if budget['threatened'] or coordinated and (not reserve or budget['front']):
             minimum = max(minimum, budget['safety_reserve'])
-        if transport_capacity.dispatch_blocker(state,city,active):
+        blocker = context.blocker(state, city) if context else transport_capacity.dispatch_blocker(state, city, active)
+        if blocker:
             excluded[key] = 'source_convoy_limit'
         elif (coordinated and not policy['enabled'] or not policy['max_grain'] or not policy['max_officers']
               or historical_campaigns.hold_longyou_garrison(game, state, city)):
             excluded[key] = 'source_policy'
         elif city.grain - budget['reserved_grain'] <= minimum:
             excluded[key] = 'source_minimum_reserve'
+        elif context and coordinated:
+            escort = context.lightest(game, state, city, policy, absent, reserved_officers,
+                                      ref_sort_key, threatened=budget['threatened'])
+            if escort is None:
+                excluded[key] = 'no_eligible_escort'
+            else:
+                groups[policy['allow_sea'], policy['allow_special']].append((key, escort, policy, minimum))
         else:
             present = [ident for ident in city.roster.officer_ids if ident not in absent
                        and state.officers[ident].alive and state.officers[ident].faction_id == owner]

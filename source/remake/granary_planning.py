@@ -83,23 +83,26 @@ def _risk(game, state, quote, *, offset=0, seasonal=False):
 
 class Network:
     """One batch per policy. Quotes live for one read or a single AI demand pass."""
-    def __init__(self, game, state, owner, plan, *, automatic=False, except_id=None, quote_only=False):
+    def __init__(self, game, state, owner, plan, *, automatic=False, except_id=None, quote_only=False,
+                 context=None):
         self.game, self.state, self.owner, self.plan = game,state,owner,plan
         self.automatic = automatic
         self.profiles = ({} if quote_only else
                          {key: profile(game, state, state.cities[key], plan.budgets[key], ahead)
                           for key, ahead in plan.cities.items()})
-        self.active = transport_capacity.activity(state)
+        self.context = context
+        self.active = context.activity if context else transport_capacity.activity(state)
         self.held_sources = {row['source'] for row in reserve.commitments(state,except_id=except_id)}
-        self.absent = city_economy.absent_troops(game,state)
-        posts = domestic.appointments(state,owner)
+        self.absent = context.absent_troops if context else city_economy.absent_troops(game,state)
+        posts = context.posts if context else domestic.appointments(state,owner)
         self.restricted = {posts.get('civil'),posts.get('military')}
         if automatic:
             self.restricted.add(state.extension['leaders'].get(owner))
-        self.war = {ident for order in state.extension['ai_strategy'].get(owner,{}).get('orders', ())
+        self.war = context.assigned if context else {ident for order in state.extension['ai_strategy'].get(owner,{}).get('orders', ())
                     if order['march_id'] is None and order['departure_turn'] >= state.turn
                     for ident in order['officers']}
         self.stats = Counter()
+        self._donors = {} if context else None
         self.route_cache = {}
         self.route_query = None
         self.rejected = defaultdict(Counter)
@@ -126,7 +129,9 @@ class Network:
         budget = self.plan.budgets[key]
         if key in self.held_sources:
             return None, 'already_committed'
-        if transport_capacity.dispatch_blocker(state,city,self.active):
+        blocker = (self.context.blocker(state, city) if self.context else
+                   transport_capacity.dispatch_blocker(state, city, self.active))
+        if blocker:
             return None, 'source_convoy_limit'
         if (not policy['max_grain'] or not policy['max_officers']
                 or self.automatic and historical_campaigns.hold_longyou_garrison(self.game,state,city)):
@@ -216,8 +221,14 @@ class Network:
             self.stats['target_passes'] += len(targets)
         for source in sorted(self.plan.budgets if sources is None else sources):
             self.stats['source_evaluations'] += 1
-            donor, reason = self._donor(source,(stock_credit or {}).get(source,0),
-                may_release=bool(urgent_targets))
+            credit = (stock_credit or {}).get(source, 0)
+            entry = source, credit, bool(urgent_targets)
+            if self._donors is None:
+                donor, reason = self._donor(source, credit, may_release=bool(urgent_targets))
+            else:
+                if entry not in self._donors:
+                    self._donors[entry] = self._donor(source, credit, may_release=bool(urgent_targets))
+                donor, reason = self._donors[entry]
             if observed:
                 reserve.observe(state, 'source_eligibility', owner=self.owner, source=source,
                     reason=reason, targets=len(targets)-int(source in targets),

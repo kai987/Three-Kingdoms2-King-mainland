@@ -65,6 +65,9 @@ def _normal_rows(flags,mode,region,reach,slot):
     return ((0,0,clear),)+tuple((snow,road if mode in LAND else 0,w) for snow,road,w in exposed)
 
 
+# Published distributions recur across many regions, reaches and ten-day
+# slots. Only mode, the complete distribution and risk weighting enter here.
+@lru_cache(maxsize=2048)
 def _rates(mode,distribution,conservative):
     outcomes=[]
     for snow,condition,share in distribution:
@@ -149,6 +152,13 @@ def _base(legs):
     return days,weight
 
 
+@lru_cache(maxsize=4096)
+def _normal_step(remain, block, rate):
+    """Pure integer work for an unfrozen interval at its published rates."""
+    time = min(block, rules.ceil_div(remain * DAY, rate.work) if rate.work else block)
+    return time, max(0, remain - time * rate.work // DAY), time * rate.food, time * rate.cargo
+
+
 def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None):
     elapsed = rations = loss = waiting = waiting_food = visible_delay = visible_food = freeze = 0
     exposed = set()
@@ -179,20 +189,27 @@ def _project(legs,ordinal,start,flags,visible,ice,conservative,*,meals=None):
                             block = span*DAY
                 else:
                     block = (10-(ordinal+ahead)%10)*DAY-elapsed%DAY
-                time = min(block, rules.ceil_div(remain*DAY,rate.work) if rate.work else block)
-                remain = max(0,remain-time*rate.work//DAY)
+                # The date, visible conditions, conservative weighting and
+                # next boundary have already selected this exact rate/block.
+                # At the unmodified, unfrozen rate all delay deltas are zero.
+                if rate is normal and not rate.frozen:
+                    time, remain, food, cargo = _normal_step(remain, block, rate)
+                else:
+                    time = min(block, rules.ceil_div(remain*DAY,rate.work) if rate.work else block)
+                    remain = max(0,remain-time*rate.work//DAY)
+                    food, cargo = time*rate.food, time*rate.cargo
+                    waiting += time*rate.frozen
+                    waiting_food += food*rate.frozen//SHARES
+                    visible_delay += time*max(0,normal.work-rate.work)//travel.QUANTA
+                    visible_food += time*max(0,rate.food-normal.food)*(SHARES-rate.frozen)//SHARES
+                    freeze = max(freeze,rate.frozen)
+                    if reach is not None and rate.frozen>=SHARES//5:
+                        exposed.add(reach)
                 if meals is not None:
                     for boundary in range((elapsed//DAY+1)*DAY,elapsed+time+1,DAY):
                         meals.append((rations+(boundary-elapsed)*rate.food)//DAY)
-                rations += time*rate.food
-                loss += time*rate.cargo
-                waiting += time*rate.frozen
-                waiting_food += time*rate.food*rate.frozen//SHARES
-                visible_delay += time*max(0,normal.work-rate.work)//travel.QUANTA
-                visible_food += time*max(0,rate.food-normal.food)*(SHARES-rate.frozen)//SHARES
-                freeze = max(freeze,rate.frozen)
-                if reach is not None and rate.frozen>=SHARES//5:
-                    exposed.add(reach)
+                rations += food
+                loss += cargo
                 elapsed += time
             if remain:
                 return Projection(MAX_DAYS,rations//DAY,loss//DAY,waiting//(DAY*SHARES),
@@ -231,7 +248,7 @@ def _legs(game,quote,position,stop):
         if stop is not None and stop<=start:
             break
         parts=travel._parts_for_leg(game,leg)
-        sections=tuple(travel._segments(parts,max(0,position-start),None if stop is None else stop-start))
+        sections=travel._clipped_parts(parts,max(0,position-start),None if stop is None else stop-start)
         if sections:
             legs.append((sections,game.catalog.climate.cities[leg['to']]['climate_region_id']))
     return tuple(legs)
