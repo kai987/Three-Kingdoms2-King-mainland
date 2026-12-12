@@ -1,0 +1,196 @@
+{
+  "A": {
+    "commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "5cd6f3c078122ae3f5a749a2bfa78c8ab8a5d0afc8855b2c64d76428ab09de1f",
+    "files": 5136,
+    "changed": [],
+    "assets": {
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      },
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+        "bytes": 9598218
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+        "bytes": 1250344
+      }
+    }
+  },
+  "B": {
+    "commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "26d78e90d6005838c8c7e42dee7dbd1b333da7028a14c685d8f70d734837ba2b",
+    "files": 5136,
+    "changed": [
+      "vendor/pyodide/pyodide.asm.mjs",
+      "vendor/pyodide/pyodide.asm.wasm"
+    ],
+    "assets": {
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      },
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "f4c04ff004f1fb5b9757fe43e1ef0af7f3a0ff154e17af9a1c92ffd315306b7c",
+        "bytes": 9611960
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "f0fe4b665132f3ded17964f30865e085b3601ceeac23139146c4deb31f37165c",
+        "bytes": 1250990
+      }
+    },
+    "archive": "43bc4ab7575c6000e6c8ec0d740b0033c3aa10df0d3550f797fef5015991e511",
+    "object_magic": {
+      "0061736d": 352
+    },
+    "config": "721a8b3868049c472e8ab432ff92f982d8140b0034a9987a1504f4d896d7fbbc"
+  },
+  "L": {
+    "commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "0a229b6e97ffb64505cb36aeae2c856cc7f8a7d3e197d9aec69ae0ab026616af",
+    "files": 5136,
+    "changed": [
+      "vendor/pyodide/pyodide.asm.mjs",
+      "vendor/pyodide/pyodide.asm.wasm"
+    ],
+    "assets": {
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      },
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "137b24cfc2921df2669b0798b65b4c9b68f974dfba9e65d440eaa4c292f747d8",
+        "bytes": 10969700
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "9cef62e16f29a8f6d19449b8ef57a55845b1dadbbb147ba904d65222aa7f2b7f",
+        "bytes": 1250990
+      }
+    },
+    "archive": "98ef3b77c9944b81751dc7236b61556ad86c14b64efa38d6be87d6cbd1da5d5d",
+    "object_magic": {
+      "4243c0de": 352
+    },
+    "config": "721a8b3868049c472e8ab432ff92f982d8140b0034a9987a1504f4d896d7fbbc",
+    "flag": "-flto",
+    "compiled": 352
+  },
+  "G": {
+    "commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "10ce3057796d993b9eadf041dad87057418b33eb6da7df8a7f0b6b9f2a09012d",
+    "files": 5136,
+    "changed": [
+      "vendor/pyodide/pyodide.asm.mjs",
+      "vendor/pyodide/pyodide.asm.wasm"
+    ],
+    "assets": {
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      },
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "4e0c9a2ed828666b79472050026e83040171cafce8d7227028e4f60a3066d776",
+        "bytes": 15331105
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "8b70f2d142d936e55805b7b719af604c4f6a6118af83172f43a085efeda6a63d",
+        "bytes": 2318221
+      }
+    },
+    "archive": "9286fcfb48f8a416ba52a13550e2adb86d1982f54e76f0d1ceeb36842ea65f8d",
+    "object_magic": {
+      "0061736d": 352
+    },
+    "config": "721a8b3868049c472e8ab432ff92f982d8140b0034a9987a1504f4d896d7fbbc",
+    "flag": "-fprofile-instr-generate",
+    "compiled": 352
+  },
+  "P": {
+    "commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "334493a65e829455d6e76dde2f91161bdb2fe16efa7fb99d5cd722a86b18dd08",
+    "files": 5136,
+    "changed": [
+      "vendor/pyodide/pyodide.asm.mjs",
+      "vendor/pyodide/pyodide.asm.wasm"
+    ],
+    "assets": {
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      },
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "4b3158d92fea360b9de8b9e6991158227c1a544addc4e6bb44824601d3b76207",
+        "bytes": 9283554
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "4cc86b89cf0590a4bbfc0eeabec39b0218aa7bce9930eedcee017646875480fc",
+        "bytes": 1250990
+      }
+    },
+    "archive": "67a8a426e7e41ed535ad26f06edda313b541062125d6624fb86af50777303a55",
+    "object_magic": {
+      "0061736d": 352
+    },
+    "config": "721a8b3868049c472e8ab432ff92f982d8140b0034a9987a1504f4d896d7fbbc",
+    "flag": "-fprofile-instr-use=",
+    "compiled": 352
+  },
+  "profile": {
+    "sha256": "ccf38a59b7fb1d2227c9208525db6ad5b53ec1d3ff50a8fd4921adf763b28b8b",
+    "ir": {
+      "interpreter_entry_count": 5150863,
+      "profile_count": 5150863,
+      "branch_weight_metadata": 589
+    },
+    "summary": [
+      "Instrumentation level: Front-end",
+      "Total functions: 21781",
+      "Maximum function count: 1257796393",
+      "Maximum internal block count: 1286965249",
+      "Total number of blocks: 154572",
+      "Total count: 42598143226"
+    ]
+  }
+}
