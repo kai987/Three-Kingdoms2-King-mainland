@@ -4,8 +4,11 @@ import {readFile} from 'node:fs/promises';
 import {promisify} from 'node:util';
 import {chromium} from 'playwright';
 import {heapReader} from './observer-heap-reader.mjs';
+import {roleSample} from './observer-rss.mjs';
 
-const [url,largeFile,otherFile,device='desktop',count='100']=process.argv.slice(2);
+const [url,largeFile,otherFile,device='desktop',count='100',option]=process.argv.slice(2);
+const processSamples=option==='--process-detail' ? [] : undefined;
+if (option && !processSamples) throw Error('Unknown memory probe option');
 if (!otherFile || !['localhost','127.0.0.1'].includes(new URL(url).hostname) ||
     !['desktop','touch'].includes(device) || !Number.isSafeInteger(Number(count)) || Number(count)<1)
   throw Error('Expected local URL, two saves, device and number of turns');
@@ -41,13 +44,19 @@ gc.callbacks.append(_watch_gc)`;
       .replace(transfer,'self.replyBuffers[0]++;self.replyBuffers[1]+=buffer.byteLength;'+transfer+
                         'if(buffer.byteLength)self.replyBuffers[2]++;')});
   });
-  async function rss(){
+  async function rss(label){
     const {processInfo}=await cdp.send('SystemInfo.getProcessInfo');
     const ids=processInfo.map(proc=>proc.id).filter(id=>id>0);
+    if (processSamples) {
+      const {stdout}=await exec('ps',['-o','pid=,rss=','-p',ids.join(',')]);
+      const sample=roleSample(processInfo,stdout);
+      processSamples.push({label,ms:Math.round(performance.now()),...sample});
+      return sample.bytes;
+    }
     const {stdout}=await exec('ps',['-o','rss=','-p',ids.join(',')]);
     return stdout.trim().split(/\s+/).reduce((sum,kib)=>sum+1024*Number(kib),0);
   }
-  const coldRss=await rss(),start=performance.now();
+  const coldRss=await rss('cold'),start=performance.now();
   await page.goto(url);
   await page.locator('#game-loading-start').click({timeout:180000});
   await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
@@ -57,7 +66,7 @@ gc.callbacks.append(_watch_gc)`;
   const snapshots=[];
   async function record(label){
     const {jsMainUsed,jsWorkerUsed}=await readHeap();
-    snapshots.push({label,rss:await rss(),jsMainUsed,jsWorkerUsed,...await worker.evaluate(()=>self.probeMemory()),
+    snapshots.push({label,rss:await rss(label),jsMainUsed,jsWorkerUsed,...await worker.evaluate(()=>self.probeMemory()),
       turn:await page.evaluate(()=>view.game?.turn??null)});
   }
   async function restore(bytes){
@@ -68,10 +77,11 @@ gc.callbacks.append(_watch_gc)`;
   await record('restored');
   const peaks=[];
   for(let i=1;i<=Number(count);i++){
-    let peak=await rss(),finished=false;
+    const label='command-'+i;
+    let peak=await rss(label),finished=false;
     const polling=(async()=>{
       while(!finished){
-        peak=Math.max(peak,await rss());
+        peak=Math.max(peak,await rss(label));
         await new Promise(resolve=>setTimeout(resolve,200));
       }
     })();
@@ -91,5 +101,5 @@ gc.callbacks.append(_watch_gc)`;
   await restore(saved);await record('restored-original');
   const checksum=await page.evaluate(async()=>(await request('/api/save')).checksum);
   if(checksum!==expected)throw Error('Round trip diverged');
-  console.log(JSON.stringify({browser:browser.version(),device,coldRss,startupMs,snapshots,peaks,checksum}));
+  console.log(JSON.stringify({browser:browser.version(),device,coldRss,startupMs,snapshots,peaks,checksum,processSamples}));
 }finally{await browser.close();}
