@@ -1,0 +1,35 @@
+[
+  {
+    "pack_ms": 0,
+    "json_ms": 119.248666,
+    "gzip_ms": 77.30525,
+    "encoded": 3147167,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    }
+  },
+  {
+    "pack_ms": 0,
+    "json_ms": 119.353709,
+    "gzip_ms": 77.757208,
+    "encoded": 3147166,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    }
+  },
+  {
+    "pack_ms": 0,
+    "json_ms": 117.641416,
+    "gzip_ms": 78.976291,
+    "encoded": 3147167,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    }
+  }
+]
