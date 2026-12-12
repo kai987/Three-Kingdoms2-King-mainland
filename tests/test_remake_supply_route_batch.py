@@ -152,6 +152,104 @@ class SupplyRouteBatchTests(TestCase):
         self.assertEqual(revised, game._python_supply_paths(state, OWNER, pairs))
         self.assertFalse(hasattr(game, '_supply_search'))
 
+    def test_resident_quotes_reuse_a_graph_and_close_even_on_rollback(self):
+        from remake import ai_core
+        if not march_core.enabled():
+            self.skipTest('native supply planner required')
+        game = controlled()
+        state = game.state
+        third = next(k for k, c in state.cities.items() if c.owner == OWNER and k not in (SOURCE, TARGET))
+        initial = [(SOURCE, TARGET), (TARGET, SOURCE)]
+        later = [(SOURCE, third), (third, TARGET)]
+        expected = game._python_supply_paths(state, OWNER, initial+later)
+        old = game.export_save()
+        with patch.object(ai_core, 'invoke', wraps=ai_core.invoke) as calls:
+            with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+                with game._strategy_routes():
+                    first = game._python_supply_paths(state, OWNER, initial)
+                    self.assertTrue(all(expected[k] == v for k,v in first.items()))
+                    for result in first.values():
+                        if result:
+                            result['path'].clear()
+                    second = game._python_supply_paths(state, OWNER, initial+later)
+                    self.assertEqual(second, expected)
+                    self.assertEqual(game._python_supply_paths(state, OWNER, initial+later), expected)
+                    self.assertEqual([c.args[0] for c in calls.call_args_list if c.args[0].startswith('supply_')],
+                                     ['supply_forest', 'supply_paths'])
+                    ticket = calls.call_args.kwargs['ticket']
+                    self.assertNotIn('edges', calls.call_args.kwargs)
+                    self.assertEqual(len(calls.call_args.kwargs['pairs']), 2)
+                    raise RuntimeError('interrupted')
+            self.assertEqual(calls.call_args.args[0], 'supply_close')
+            self.assertEqual(calls.call_args.kwargs['ticket'], ticket)
+        self.assertFalse(hasattr(game, '_supply_search'))
+        with self.assertRaisesRegex(ValueError, 'Unknown supply planner'):
+            ai_core.invoke('supply_paths', ticket=ticket, pairs=[[0,1]])
+        self.assertEqual(old, game.export_save())
+
+    def test_resident_slot_exhaustion_uses_exact_dense_fallback(self):
+        from remake import ai_core
+        if not march_core.enabled():
+            self.skipTest('native supply planner required')
+        game = controlled()
+        state = game.state
+        initial = [(SOURCE,TARGET),(TARGET,SOURCE)]
+        expected = game._python_supply_paths(state,OWNER,initial)
+        tickets = []
+        try:
+            for _ in range(16):
+                reply = ai_core.invoke('supply_forest',nodes=2,edges=[],pairs=[[0,1]])
+                self.assertIsNotNone(reply)
+                tickets.append(reply[0])
+            with game._strategy_routes(), patch.object(ai_core,'invoke',wraps=ai_core.invoke) as calls:
+                self.assertEqual(game._python_supply_paths(state, OWNER, initial), expected)
+                self.assertEqual(game._python_supply_paths(state, OWNER, initial), expected)
+                batches = [c.kwargs for c in calls.call_args_list if c.args[0]=='supply_forest']
+                self.assertEqual(len(batches), 2)
+                self.assertIn('pairs', batches[0])
+                self.assertIn('sources', batches[1])
+        finally:
+            for ticket in tickets:
+                self.assertTrue(ai_core.invoke('supply_close',ticket=ticket))
+
+    def test_seeded_resident_scatter_matches_dense_directed_forests(self):
+        from remake import ai_core
+        if not march_core.enabled():
+            self.skipTest('native supply planner required')
+        rng = Random(500005)
+        for _ in range(64):
+            n = rng.randrange(3, 19)
+            edges = [(*rng.sample(range(n),2), rng.randrange(1,7), rng.randrange(1,9)/2, bool(rng.getrandbits(1)))
+                     for _ in range(4*n)]
+            # Preserve parallel edges, the input order and symmetric scores.
+            edges += edges[:3]
+            dense = ai_core.invoke('supply_forest', nodes=n, edges=edges, sources=list(range(n)))
+            pairs = [(a,b) for a in range(n) for b in range(n) if a!=b]
+            rng.shuffle(pairs)
+            ticket = None
+            seen = set()
+            try:
+                for batch in (pairs[:3], pairs[3:], pairs):
+                    if ticket is None:
+                        ticket, reply = ai_core.invoke('supply_forest', nodes=n, edges=edges, pairs=batch)
+                    else:
+                        reply = ai_core.invoke('supply_paths',ticket=ticket,pairs=batch)
+                    new = {a for a,b in batch}
+                    self.assertEqual(reply[0],len(new-seen))
+                    seen.update(new)
+                    expected = []
+                    for a,b in batch:
+                        for parent in dense[a]:
+                            path, here = [], b
+                            while here != a and parent[here] >= 0:
+                                path.append(parent[here])
+                                here = edges[path[-1]][0]
+                            expected.append(path[::-1])
+                    self.assertEqual(reply[1], expected)
+            finally:
+                if ticket is not None:
+                    self.assertTrue(ai_core.invoke('supply_close',ticket=ticket))
+
     def test_native_winter_legs_are_batched_across_filtered_graphs(self):
         if not march_core.enabled():
             self.skipTest('native route batch required')

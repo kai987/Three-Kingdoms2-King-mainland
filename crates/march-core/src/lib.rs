@@ -233,6 +233,8 @@ fn execute(request: &Value) -> Result<Value> {
         "tactical_candidates" => tactical::candidates(request),
         "batch" => paths::batch(context(request)?.as_ref(), request),
         "supply_forest" => supply_forest::batch(request),
+        "supply_paths" => supply_forest::access(request, false),
+        "supply_close" => supply_forest::access(request, true),
         "city_grain_forecasts" => forecast::batch(request),
         "allocate" => hazards::allocate_request(request),
         "survival_preview" => hazards::survival_preview(request),

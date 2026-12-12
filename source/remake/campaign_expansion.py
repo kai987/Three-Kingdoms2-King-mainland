@@ -3,7 +3,7 @@
 Names/capacities reference the research; effects and balance below are explicit
 remake designs. No original engine, ROM tables or control IR are loaded.
 """
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from .errors import GameError
 from . import grain_units, historical_campaigns, observer, southern_mission, three_visits
@@ -1355,11 +1355,14 @@ class ExpandedCampaign:
         # Every faction scans the same road network many times in one AI phase.
         # Keep it local to this transaction, including on rejected commands.
         self._ai_routes = (self.catalog.data, {})
-        self._supply_search = dict(catalog=self.catalog.data, legs={}, trees={})
-        try:
-            yield
-        finally:
-            del self._supply_search, self._ai_routes
+        # Filtered views share this scope. Release every native graph even
+        # when an order fails, the turn is interrupted or a probe raises.
+        with ExitStack() as cleanup:
+            self._supply_search = dict(catalog=self.catalog.data, legs={}, trees={}, cleanup=cleanup)
+            try:
+                yield
+            finally:
+                del self._supply_search, self._ai_routes
 
     def _expanded_ai(self,state,payload):
         from .strategic_ai import run
