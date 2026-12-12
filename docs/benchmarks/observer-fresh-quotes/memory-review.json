@@ -1,0 +1,116 @@
+{
+  "A": {
+    "cold_rss": 975257600,
+    "snapshots": {
+      "ready": {
+        "rss": 1588887552,
+        "linear_memory": 204537856,
+        "python_tracked": 286460
+      },
+      "restored": {
+        "rss": 1767686144,
+        "linear_memory": 204537856,
+        "python_tracked": 378395
+      },
+      "turn-1": {
+        "rss": 1818558464,
+        "linear_memory": 204537856,
+        "python_tracked": 462135
+      },
+      "turn-2": {
+        "rss": 1694990336,
+        "linear_memory": 204537856,
+        "python_tracked": 450603
+      },
+      "turn-12": {
+        "rss": 1496203264,
+        "linear_memory": 204537856,
+        "python_tracked": 593551
+      },
+      "turn-100": {
+        "rss": 1150156800,
+        "linear_memory": 245497856,
+        "python_tracked": 660837
+      },
+      "restored-original": {
+        "rss": 1373175808,
+        "linear_memory": 294649856,
+        "python_tracked": 528882
+      }
+    },
+    "peak_rss": 1818836992,
+    "peak_at_command": 2,
+    "median_of_command_peaks": 1559732224.0,
+    "maxima_by_ten_commands": [
+      1818836992,
+      1648836608,
+      1571651584,
+      1593245696,
+      1586528256,
+      1544404992,
+      1682931712,
+      1659437056,
+      1624997888,
+      1474904064
+    ]
+  },
+  "B": {
+    "cold_rss": 926367744,
+    "snapshots": {
+      "ready": {
+        "rss": 1905934336,
+        "linear_memory": 204537856,
+        "python_tracked": 286462
+      },
+      "restored": {
+        "rss": 2078146560,
+        "linear_memory": 204537856,
+        "python_tracked": 378397
+      },
+      "turn-1": {
+        "rss": 2097168384,
+        "linear_memory": 204537856,
+        "python_tracked": 459856
+      },
+      "turn-2": {
+        "rss": 2039218176,
+        "linear_memory": 204537856,
+        "python_tracked": 443718
+      },
+      "turn-12": {
+        "rss": 2116452352,
+        "linear_memory": 204537856,
+        "python_tracked": 484438
+      },
+      "turn-100": {
+        "rss": 1133084672,
+        "linear_memory": 245497856,
+        "python_tracked": 559045
+      },
+      "restored-original": {
+        "rss": 1196769280,
+        "linear_memory": 294649856,
+        "python_tracked": 572640
+      }
+    },
+    "peak_rss": 2218983424,
+    "peak_at_command": 12,
+    "median_of_command_peaks": 1231609856.0,
+    "maxima_by_ten_commands": [
+      2212675584,
+      2218983424,
+      1671839744,
+      1159348224,
+      1173209088,
+      1218215936,
+      1367621632,
+      1331363840,
+      1278296064,
+      1196818432
+    ]
+  },
+  "ready_difference_bytes": 317046784,
+  "peak_difference_bytes": 400146432,
+  "peak_ratio": 1.2200012611135633,
+  "passed_rss": false
+}

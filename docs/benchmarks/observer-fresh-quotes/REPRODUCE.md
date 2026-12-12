@@ -11,6 +11,7 @@ python3 -B "$e/verify.py" --profile | diff - "$e/profiles.json"
 python3 -B "$e/verify.py" | diff - "$e/results.json"
 python3 -B "$e/differential.py" | diff - "$e/differential.json"
 python3 -B "$e/physical.py" | diff - "$e/physical.json"
+python3 -B "$e/memory-review.py" | diff - "$e/memory-review.json"
 ```
 
 The first two comparisons use the original Stage 4.4 decision functions with the raw directory redirected here. Baseline decisions and browser views also have to match the retained Stage 4.6 receipts. The synthetic comparison loads the exact cache, demand and page builder code at both commits. It compares batches of newly priced sources, ordered offers, rejection counts and order, and reuse counters. The 1,024 synthetic pages are distinct from the real game traces. A fixed seed varies source membership, supply, demand dates, book thresholds, order outcomes, active reservations and reverse-route blocks.
@@ -80,3 +81,13 @@ From the evidence checkout run the comparison below. Each scenario has one compr
 ```sh
 python3 -B docs/benchmarks/observer-allocations/check_campaigns.py "$OUT/years-A" "$OUT/years-B" | diff - docs/benchmarks/observer-fresh-quotes/campaigns.json
 ```
+
+## Offline quote observer
+
+The first full CI run found a stale source-line marker in the historical quote recorder. The fix covers both old inline weather options and the candidate’s prepared tuple of options. All candidate and restored-runtime jobs use the same test registry. To repeat the offline hook checks, run the following on either checked technical revision using the CI Python version.
+
+```sh
+python3 -B tools/economy-balance/run_v3055_evidence_tests.py
+```
+
+The [memory review](memory-review.json) is descriptive only. The original verification script computes the decision using raw peak RSS and WASM high-water capacity.
