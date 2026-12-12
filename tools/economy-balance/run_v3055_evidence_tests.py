@@ -73,6 +73,7 @@ EXPECTED = {
         'test_existing_episode_mutation_can_only_recover_from_clean_prefix',
         'test_new_request_rejection_invalidates_complete_composition',
         'test_partial_legacy_and_diagnostic_writes_fail_stop_after_game_commit',
+        'test_live_forecast_hook_records_options_and_cache_outcomes',
         'test_real_hook_lifetime_on_success_and_failure',
     },
     QuoteEvidenceTests: {

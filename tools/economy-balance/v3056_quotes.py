@@ -16,7 +16,8 @@ def sites(function, markers):
     lines, first = getsourcelines(function)
     found = {}
     for label, fragment in markers.items():
-        matches = [first+index for index, line in enumerate(lines) if line.strip() == fragment]
+        alternatives = fragment if isinstance(fragment, tuple) else (fragment,)
+        matches = [first+index for index, line in enumerate(lines) if line.strip() in alternatives]
         if len(matches) != 1:
             raise ValueError(f'Ambiguous {function.__qualname__}/{label}: {matches}')
         found[matches[0]] = label
@@ -61,7 +62,9 @@ PROBES = [
     # The historical probe records actual _route inputs and cache outcomes.
     # Older engines calculate these directly inside estimate.
     ('season', getattr(winter_forecast, '_estimate_uncached', winter_forecast.estimate), ('quote', 'position', 'stop', 'start_in', 'conservative'), {
-        'cache_inputs': "result=_route(legs,ordinal,start_in,tuple(sorted(pool['options'].items())),marks,tuple(ice_marks),conservative)",
+        'cache_inputs': (
+            "result=_route(legs,ordinal,start_in,tuple(sorted(pool['options'].items())),marks,tuple(ice_marks),conservative)",
+            'result=_route(legs,ordinal,start_in,options,marks,ice_marks,conservative)'),
         'cache_result': 'base, base_food=_base(legs)'}),
     ('seasonal_meals', winter_transport.seasonal_meals, ('ids', 'outward', 'returning', 'reserves'), {}),
     ('dispatch', logistics.dispatch, ('payload', 'owner', 'emergency_grain'), {}),
@@ -260,7 +263,10 @@ class Quotes:
                 row['ceiling'] = local['ceiling']
         elif marker == 'cache_inputs':
             row = pick(local, 'legs', 'ordinal', 'marks', 'ice_marks')
-            row['options'] = freeze(local['pool']['options'])
+            # Record the exact flags passed to _route, including on prepared
+            # input hits. Historical engines read the weather pool directly.
+            flags = dict(local['options']) if 'options' in local else local['pool']['options']
+            row['options'] = freeze(flags)
             detail['before'] = winter_forecast._route.cache_info()
         elif marker == 'cache_result':
             previous = detail.pop('before')
