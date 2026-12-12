@@ -4,7 +4,7 @@ The worker mounts trusted source/data files before creating this bridge. Request
 payloads can select a known scenario, never a filesystem path or Python code.
 Each browser worker owns one session; no shared HTTP game service is involved.
 """
-from .view_transport import ViewTransport, encoding_response
+from .view_transport import VIEW_CACHE_REQUEST, ViewTransport, encoding_response
 from collections import OrderedDict
 import json
 from pathlib import Path
@@ -22,10 +22,6 @@ from .preview_transport import unpack as unpack_previews
 MAX_BODY_BYTES = 2 * 1024 * 1024
 MAX_CATALOGS = 2
 IDENTIFIER = re.compile(r'[a-z0-9][a-z0-9_-]{0,79}')
-# Keep the existing empty, one-token and two-token requests valid.
-_VIEW_TOKEN = r'(?:[a-f0-9]{64}(?::[a-f0-9]{64})?)?'
-_VIEW_CACHE_REQUEST = re.compile(
-    rf'(?P<legacy>{_VIEW_TOKEN})|scenarios-v1\|(?P<view>{_VIEW_TOKEN})\|(?P<scenarios>(?:[a-f0-9]{{64}})?)')
 GET_PATHS = frozenset(('/api/state', '/api/city-preview', '/api/march-config',
                        '/api/march-status', '/api/march-preview', '/api/save'))
 POST_PATHS = frozenset(('/api/command', '/api/load', '/api/transfer-preview', '/api/logistics-preview', '/api/regional-market-preview', '/api/strategic-granary-preview', '/api/infrastructure-preview'))
@@ -219,7 +215,7 @@ class BrowserRuntime:
 
     def dispatch_compact_json(self, path, method='GET', body=None, known='', *, shared_rows=False):
         """Opt-in wire optimization; old callers still receive complete views."""
-        tokens = _VIEW_CACHE_REQUEST.fullmatch(known) if isinstance(known, str) else None
+        tokens = VIEW_CACHE_REQUEST.fullmatch(known) if isinstance(known, str) else None
         if tokens is None:
             return {'status': 400, 'body': _encode({'error': '视图缓存标识无效。'})}
         return self.dispatch_json(path, method, body, _known=tokens['legacy'] or tokens['view'] or '',

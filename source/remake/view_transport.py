@@ -1,9 +1,15 @@
-"""Optional worker wire cache; never part of campaign state or save data."""
+"""Optional view response cache; never part of campaign state or save data."""
 from collections import OrderedDict
 from contextlib import contextmanager
 from contextvars import ContextVar
 import hashlib
 import json
+import re
+
+# Keep the existing empty, one-token and two-token requests valid.
+_VIEW_TOKEN = r'(?:[a-f0-9]{64}(?::[a-f0-9]{64})?)?'
+VIEW_CACHE_REQUEST = re.compile(
+    rf'(?P<legacy>{_VIEW_TOKEN})|scenarios-v1\|(?P<view>{_VIEW_TOKEN})\|(?P<scenarios>(?:[a-f0-9]{{64}})?)')
 
 SCHEMA = 'tk2-view-v1'
 STATIC_FIELDS = frozenset(('title', 'links', 'calendar_rules',
@@ -20,7 +26,7 @@ _encoding = ContextVar('encoding_view_under_session_lock', default=False)
 
 @contextmanager
 def encoding_response():
-    """The browser consumes the result as JSON before releasing its session lock."""
+    """The caller encodes the result as JSON before releasing its session lock."""
     token = _encoding.set(True)
     try:
         yield
