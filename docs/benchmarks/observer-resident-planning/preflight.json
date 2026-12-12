@@ -1,0 +1,41 @@
+[
+  {
+    "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+    "turn": 736,
+    "graphs": 4,
+    "counts": {
+      "calls": 38,
+      "priced_origins": 243,
+      "distinct_reachable_pairs": 814,
+      "origins_with_quotes": 88
+    }
+  },
+  {
+    "input": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "turn": 721,
+    "graphs": 4,
+    "counts": {
+      "calls": 20,
+      "priced_origins": 223,
+      "distinct_reachable_pairs": 558,
+      "origins_with_quotes": 69
+    }
+  },
+  {
+    "input": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "turn": 181,
+    "graphs": 4,
+    "counts": {
+      "calls": 20,
+      "priced_origins": 229,
+      "distinct_reachable_pairs": 146,
+      "origins_with_quotes": 45
+    }
+  },
+  {
+    "input": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "turn": 1,
+    "graphs": 0,
+    "counts": {}
+  }
+]

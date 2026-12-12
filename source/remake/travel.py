@@ -310,13 +310,6 @@ class TravelCampaign:
                         legs.append(leg)
             trees['forest'] = indices, edges, legs, {}, {}
         indices, edges, legs, parents, quotes = trees['forest']
-        # The existing (physical graph namespace, live transit access) key
-        # already isolates month, weather, roads, policy and ownership changes.
-        if not trees.get('dense'):
-            result = self._resident_paths(trees, targets, indices, edges, legs, quotes)
-            if result is not None:
-                return result
-            trees['dense'] = True
         origins = [src for src in targets if src not in parents]
         if origins:
             if not parents:
@@ -343,47 +336,6 @@ class TravelCampaign:
                         quotes[key] = self._quote([source] + [leg['to'] for leg in path_legs], path_legs)
                     row = quotes[key]
                     selected[city] = dict(row, path=row['path'].copy(), routes=row['routes'].copy(), modes=row['modes'].copy())
-        return answers
-
-    def _resident_paths(self, trees, targets, indices, edges, legs, quotes):
-        # Keep search trees in the engine. Only request new directed pairs.
-        # Unreachable entries are real answers and remain valid for this graph.
-        modes = ('land', 'fastest')
-        missing = [(src, dst) for src, cities in targets.items() for dst in sorted(cities)
-                   if (src, dst, 'land') not in quotes]
-        for start in range(0, len(missing), 512):
-            batch = missing[start:start+512]
-            pairs = [(indices[src], indices[dst]) for src, dst in batch]
-            if 'ticket' not in trees:
-                first = ai_core.invoke('supply_forest', nodes=len(indices), edges=edges, pairs=pairs)
-                if first is None:
-                    return None  # bounded registry full, use the exact dense calculation
-                ticket, reply = first
-                self._supply_search['cleanup'].callback(ai_core.invoke, 'supply_close', ticket=ticket)
-                trees['ticket'] = ticket
-            else:
-                reply = ai_core.invoke('supply_paths', ticket=trees['ticket'], pairs=pairs)
-            _, paths = reply
-            if len(paths) != 2 * len(batch):
-                raise ValueError('Incomplete supply paths')
-            for i, (src, dst) in enumerate(batch):
-                for j, mode in enumerate(modes):
-                    route = paths[2*i+j]
-                    row = None
-                    if route:
-                        path_legs = [legs[k] for k in route]
-                        row = self._quote([src] + [leg['to'] for leg in path_legs], path_legs)
-                    quotes[src, dst, mode] = row
-
-        answers = {}
-        for src, cities in targets.items():
-            for mode in modes:
-                selected = answers[src, mode] = {}
-                for dst in cities:
-                    row = quotes[src, dst, mode]
-                    if row is not None:
-                        selected[dst] = dict(row, path=row['path'].copy(), routes=row['routes'].copy(),
-                                             modes=row['modes'].copy())
         return answers
 
     def _supply_tree_quotes(self, trees, graph, access, source, targets, mode):

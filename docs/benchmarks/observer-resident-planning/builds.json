@@ -1,0 +1,50 @@
+{
+  "base": "f3de46a1a245d39ae002685e100080ad3bee2c3c",
+  "builds": {
+    "A": {
+      "commit": "9c74b0b9c3d1d7c21502bded17526d346d827b4f",
+      "count": 5137,
+      "content": "9068caaa4049356089ea79e6f76b20027d26ea59af2e947a6209088b52acbdb4",
+      "sha256": {
+        "runtime/python.zip": "5ebbb3b1dbe584f6cbfc0a0987fdd57e03e91d5c0826d7b24903c836a6b30557",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+        "runtime/engine-manifest.json": "588707ca5a70e76a0ec49a476443b74bd8dec7125f2098cba36c2dcca38a1e82",
+        "runtime/build.json": "ff8e02d596c225713a198f725b63fd6e2f531141bdc2bb4d3d43da3af1b9d784",
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      },
+      "pyodide": "314.0.7",
+      "wasm_bytes": 451302
+    },
+    "B": {
+      "commit": "5ba3b57589c22246c2f5197ac8c3b363b8f244d4",
+      "count": 5137,
+      "content": "dce8bad9b4ac4aa7476313b2d08e88a0ad0d2a8a41611b394c2a1a8427410bc1",
+      "sha256": {
+        "runtime/python.zip": "6088f3c343159d1d2d975467bce60b546df0510db5543ac68fc017e8a5337c06",
+        "wasm/march_core.wasm": "2661252574861a56b90e643991809297aaadce3d9fabf747fe6c5e23616bc558",
+        "wasm/manifest.json": "53fdac8ba0a855dec27ce9d0c58463b3cf7ab6c24ed372a970547313eb40987a",
+        "runtime/engine-manifest.json": "77e706fce6cda0d7015da13f7fe4c5af9b5478ac25d8b571371ba2891d6c3fc4",
+        "runtime/build.json": "6118a1692ce0c5eca2e09d11c629e789cc0592680c37babf673d6e6c5550b3f5",
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      },
+      "pyodide": "314.0.7",
+      "wasm_bytes": 472040
+    }
+  },
+  "changed_assets": [
+    "runtime/build.json",
+    "runtime/engine-manifest.json",
+    "runtime/python.zip",
+    "wasm/manifest.json",
+    "wasm/march_core.wasm"
+  ],
+  "modules": [
+    "source/remake/campaign_expansion.py",
+    "source/remake/travel.py"
+  ]
+}
