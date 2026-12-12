@@ -1,0 +1,10 @@
+{
+  "seed": 460017,
+  "configurations": 512,
+  "outcomes": {
+    "ordinary_blocked": 151,
+    "regional_blocked": 163,
+    "ordinary_selected": 361,
+    "regional_selected": 349
+  }
+}

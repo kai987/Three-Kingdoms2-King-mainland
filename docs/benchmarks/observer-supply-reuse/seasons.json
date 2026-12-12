@@ -1,0 +1,12 @@
+{
+  "seed": 460736,
+  "counts": {
+    "projections": 3600,
+    "meal_entries": 434025,
+    "bounded": 22,
+    "freeze_exposure": 1178,
+    "different_start": 3154,
+    "year_wrap": 1727
+  },
+  "matched_sha256": "a41b0e02895315d120ab6b912282bc904bd2e292fbc1f5f12cb35dbc1b22155c"
+}

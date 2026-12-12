@@ -1,0 +1,954 @@
+{
+  "counts": {
+    "1": {
+      "pages": 29,
+      "turns": 5,
+      "actions": 510,
+      "offers": 15
+    },
+    "181": {
+      "pages": 112,
+      "turns": 5,
+      "actions": 533,
+      "offers": 383
+    },
+    "721": {
+      "pages": 257,
+      "turns": 5,
+      "actions": 534,
+      "offers": 2564
+    },
+    "736": {
+      "pages": 271,
+      "turns": 5,
+      "actions": 523,
+      "offers": 3984
+    }
+  },
+  "profiles": {
+    "A": {
+      "exclusive_ms": {
+        "snapshot_dump": 11.999999999999567,
+        "snapshot_load": 15.399999999999636,
+        "economy": 235.7000000000022,
+        "transport": 634.4000000000029,
+        "strategic_other": 432.8999999999956,
+        "validation": 110.40000000000028,
+        "view": 133.8999999999997,
+        "game_other": 155.4000000000002,
+        "session": 0.09999999999976694,
+        "request_dispatch": 0.10000000000065512,
+        "pack": 3.8999999999997925,
+        "encode": 60.89999999999929,
+        "wire_glue": 15.700000000000713
+      },
+      "owner_ms": {
+        "transaction snapshot": 25.900000000000034,
+        "economic planning": 199.80000000000064,
+        "diplomacy proposals": 23.19999999999922,
+        "military provisioning": 75.20000000000238,
+        "war budget": 8.499999999997954,
+        "diplomacy execution": 7.799999999999585,
+        "AI queue opening": 0.700000000000145,
+        "domestic preparation": 0.900000000000567,
+        "transport outside candidate pages": 53.00000000000171,
+        "domestic grain priority": 15.700000000001602,
+        "objectives and attack scheduling": 3.4999999999998366,
+        "endgame supply decisions": 0,
+        "military preparation": 0,
+        "attack and departure": 0.10000000000065512,
+        "frontline supply decisions": 1.300000000000523,
+        "reinforcement planning": 16.90000000000147,
+        "candidate page evaluation": 515.4999999999967,
+        "leading attack": 17.100000000001003,
+        "domestic synchronization": 26.699999999999946,
+        "automatic personnel": 2.300000000001745,
+        "recruitment evaluation": 16.89999999999614,
+        "automatic domestic decisions": 26.20000000000111,
+        "facilities synchronization": 1.0000000000012221,
+        "AI stored-item previews": 1.1999999999972033,
+        "automatic facility actions": 9.20000000000254,
+        "treasure synchronization": 12.599999999999945,
+        "automatic treasure actions": 1.200000000000756,
+        "idle treasure actions": 0.6999999999992568,
+        "automatic development": 6.800000000000139,
+        "faction maintenance": 12.099999999999334,
+        "allocation evaluation": 5.200000000001204,
+        "training evaluation": 1.8000000000020222,
+        "settlement and calendar": 44.099999999998474,
+        "remaining strategic AI": 54.29999999999424,
+        "arrivals": 115.89999999999989,
+        "required validation": 95.39999999999971,
+        "view construction": 128.2000000000014,
+        "other command and simulation": 33.199999999999896,
+        "compact view packing": 4.399999999999515,
+        "response encoding": 56.700000000000195,
+        "worker dispatch": 7.09999999999944,
+        "worker_message_and_other": 5.700000000000728,
+        "response_decode_and_request": 47.800000071525574,
+        "map": 31.199999928474426,
+        "other_render": 6.200000166893005,
+        "other_main_thread": 8.799999833106995
+      },
+      "supply_exclusive_ms": {
+        "source personnel and policy": 65.19999999999193,
+        "route search and preparation": 48.200000000000465,
+        "legal route alternatives": 24.099999999995347,
+        "route shape lookup": 29.799999999996274,
+        "physical input construction": 17.299999999996096,
+        "seasonal projection/expected": 47.60000000000986,
+        "physical input construction/current/expected": 18.89999999999148,
+        "seasonal lookup/current/expected": 6.8999999999963535,
+        "physical input construction/dated/expected": 14.599999999996172,
+        "seasonal lookup/dated/expected": 7.400000000000517,
+        "escort provisions": 8.500000000005059,
+        "physical capacity": 17.599999999997173,
+        "cargo delivery": 44.700000000001516,
+        "ordinary quote assembly": 16.7000000000046,
+        "granary quote assembly": 36.10000000001534,
+        "construct or qualify candidate": 23.19999999999922,
+        "regional quote assembly": 31.10000000000479,
+        "seasonal projection/conservative": 21.40000000000697,
+        "physical input construction/current/conservative": 5.500000000003169,
+        "seasonal lookup/current/conservative": 1.5999999999989356,
+        "physical input construction/dated/conservative": 4.199999999999093,
+        "seasonal lookup/dated/conservative": 1.5999999999998238,
+        "paired trip and dated return": 22.7999999999966,
+        "published market meal": 23.60000000000273,
+        "cargo sizing": 11.999999999996014,
+        "fresh lane orchestration": 17.299999999995208,
+        "lane cache and page assembly": 66.60000000000377,
+        "military and relay offers": 0.300000000000189,
+        "rank, prune and assemble page": 25.79999999999316
+      },
+      "work": [
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 12117,
+            "read_leg_object": 20030,
+            "physical_parts": 20030,
+            "TravelCampaign._python_route_graph": 430,
+            "TravelCampaign._quote": 1950,
+            "winter_forecast._legs": 2171,
+            "winter_forecast._project": 1800,
+            "winter_forecast._rates": 1796,
+            "normal_rate": 20513,
+            "visible": 5057,
+            "unfrozen": 20513,
+            "step_input": 20513,
+            "later": 15456,
+            "SupplySources.__init__": 27,
+            "grain_dispatch._donors": 27,
+            "transport_capacity.dispatch_blocker": 3526,
+            "logistics._eligible": 677,
+            "domestic.officers_reserved_for_duty": 677,
+            "escort_planning.assigned_to_war": 826,
+            "logistics.escort_defence": 2008,
+            "Pass._search_routes": 38,
+            "logistics._permitted_route": 5928,
+            "safe_options": 2334,
+            "winter_forecast._estimate_uncached": 1409,
+            "Network._donor": 1175,
+            "Network._eligible": 1076,
+            "Planner._source_offer": 1172,
+            "regional_procurement._entity": 793,
+            "conditional": 269
+          },
+          "distinct": {
+            "step_input": 12051,
+            "normal_rate": 1592,
+            "read_leg_object": 584,
+            "physical_parts": 378,
+            "safe_options": 843
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 8669,
+            "read_leg_object": 16006,
+            "physical_parts": 16006,
+            "TravelCampaign._python_route_graph": 398,
+            "TravelCampaign._quote": 1504,
+            "winter_forecast._legs": 1769,
+            "winter_forecast._project": 1409,
+            "normal_rate": 15542,
+            "visible": 3771,
+            "unfrozen": 15542,
+            "step_input": 15542,
+            "later": 11771,
+            "winter_forecast._rates": 394,
+            "SupplySources.__init__": 17,
+            "grain_dispatch._donors": 17,
+            "transport_capacity.dispatch_blocker": 2037,
+            "logistics._eligible": 365,
+            "domestic.officers_reserved_for_duty": 365,
+            "escort_planning.assigned_to_war": 447,
+            "logistics.escort_defence": 1194,
+            "Network._donor": 678,
+            "Network._eligible": 624,
+            "Planner._source_offer": 675,
+            "regional_procurement._entity": 457,
+            "Pass._search_routes": 21,
+            "logistics._permitted_route": 5166,
+            "safe_options": 1254,
+            "winter_forecast._estimate_uncached": 1043,
+            "conditional": 132
+          },
+          "distinct": {
+            "step_input": 9521,
+            "read_leg_object": 504,
+            "normal_rate": 1202,
+            "physical_parts": 348,
+            "safe_options": 605
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 7996,
+            "read_leg_object": 17566,
+            "physical_parts": 17566,
+            "TravelCampaign._python_route_graph": 459,
+            "TravelCampaign._quote": 1745,
+            "winter_forecast._legs": 1946,
+            "winter_forecast._project": 1545,
+            "normal_rate": 17769,
+            "visible": 4318,
+            "unfrozen": 17769,
+            "step_input": 17769,
+            "later": 13451,
+            "winter_forecast._rates": 512,
+            "SupplySources.__init__": 22,
+            "grain_dispatch._donors": 22,
+            "transport_capacity.dispatch_blocker": 3456,
+            "logistics._eligible": 507,
+            "domestic.officers_reserved_for_duty": 507,
+            "escort_planning.assigned_to_war": 642,
+            "logistics.escort_defence": 1629,
+            "Network._donor": 1299,
+            "Network._eligible": 1196,
+            "Pass._search_routes": 37,
+            "logistics._permitted_route": 4827,
+            "safe_options": 1204,
+            "winter_forecast._estimate_uncached": 1212,
+            "Planner._source_offer": 1290,
+            "regional_procurement._entity": 814,
+            "conditional": 211
+          },
+          "distinct": {
+            "step_input": 10079,
+            "normal_rate": 1290,
+            "physical_parts": 369,
+            "read_leg_object": 547,
+            "safe_options": 720
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 10257,
+            "read_leg_object": 19542,
+            "physical_parts": 19542,
+            "TravelCampaign._python_route_graph": 468,
+            "TravelCampaign._quote": 1692,
+            "winter_forecast._legs": 1966,
+            "winter_forecast._project": 1567,
+            "normal_rate": 19355,
+            "visible": 4077,
+            "unfrozen": 19355,
+            "step_input": 19355,
+            "later": 15278,
+            "winter_forecast._rates": 701,
+            "SupplySources.__init__": 29,
+            "grain_dispatch._donors": 29,
+            "transport_capacity.dispatch_blocker": 4047,
+            "logistics._eligible": 744,
+            "domestic.officers_reserved_for_duty": 744,
+            "escort_planning.assigned_to_war": 901,
+            "logistics.escort_defence": 2611,
+            "Pass._search_routes": 30,
+            "logistics._permitted_route": 20205,
+            "safe_options": 2116,
+            "winter_forecast._estimate_uncached": 1229,
+            "Network._donor": 1402,
+            "Network._eligible": 1289,
+            "Planner._source_offer": 1396,
+            "regional_procurement._entity": 951,
+            "conditional": 133
+          },
+          "distinct": {
+            "step_input": 11835,
+            "normal_rate": 1599,
+            "physical_parts": 368,
+            "read_leg_object": 547,
+            "safe_options": 698
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 6242,
+            "read_leg_object": 14829,
+            "physical_parts": 14829,
+            "TravelCampaign._python_route_graph": 381,
+            "TravelCampaign._quote": 1454,
+            "winter_forecast._legs": 1599,
+            "winter_forecast._project": 1317,
+            "normal_rate": 15384,
+            "visible": 3478,
+            "unfrozen": 15384,
+            "step_input": 15384,
+            "later": 11906,
+            "SupplySources.__init__": 12,
+            "grain_dispatch._donors": 12,
+            "transport_capacity.dispatch_blocker": 1398,
+            "logistics._eligible": 246,
+            "domestic.officers_reserved_for_duty": 246,
+            "escort_planning.assigned_to_war": 306,
+            "logistics.escort_defence": 732,
+            "Network._donor": 499,
+            "Network._eligible": 463,
+            "Planner._source_offer": 498,
+            "regional_procurement._entity": 341,
+            "winter_forecast._rates": 312,
+            "Pass._search_routes": 18,
+            "logistics._permitted_route": 4428,
+            "safe_options": 948,
+            "winter_forecast._estimate_uncached": 993,
+            "conditional": 143
+          },
+          "distinct": {
+            "step_input": 9774,
+            "normal_rate": 1142,
+            "physical_parts": 328,
+            "safe_options": 584,
+            "read_leg_object": 490
+          }
+        }
+      ]
+    },
+    "B": {
+      "exclusive_ms": {
+        "snapshot_dump": 11.30000000000031,
+        "snapshot_load": 13.399999999999856,
+        "economy": 185.30000000000246,
+        "transport": 530.3999999999994,
+        "strategic_other": 365.9999999999979,
+        "validation": 92.50000000000026,
+        "view": 109.09999999999975,
+        "game_other": 131.79999999999924,
+        "session": 0.20000000000131024,
+        "request_dispatch": 0.09999999999976694,
+        "pack": 3.6999999999993705,
+        "encode": 51.49999999999988,
+        "wire_glue": 9.000000000000341
+      },
+      "owner_ms": {
+        "transaction snapshot": 24.00000000000002,
+        "economic planning": 197.7000000000029,
+        "diplomacy proposals": 22.100000000000897,
+        "military provisioning": 73.00000000000217,
+        "war budget": 6.599999999999717,
+        "diplomacy execution": 6.399999999996631,
+        "AI queue opening": 0.700000000000145,
+        "domestic preparation": 1.000000000000334,
+        "transport outside candidate pages": 61.70000000000542,
+        "domestic grain priority": 15.499999999999403,
+        "objectives and attack scheduling": 3.599999999996939,
+        "endgame supply decisions": 0.09999999999976694,
+        "military preparation": 0.09999999999976694,
+        "attack and departure": 0,
+        "frontline supply decisions": 1.2999999999996348,
+        "reinforcement planning": 17.10000000000722,
+        "candidate page evaluation": 545.2999999999956,
+        "leading attack": 12.500000000000178,
+        "domestic synchronization": 28.59999999999996,
+        "automatic personnel": 2.200000000000202,
+        "recruitment evaluation": 18.200000000001992,
+        "automatic domestic decisions": 26.399999999997092,
+        "facilities synchronization": 0.9000000000023434,
+        "AI stored-item previews": 1.3999999999994017,
+        "automatic facility actions": 8.999999999999453,
+        "treasure synchronization": 13.799999999999812,
+        "automatic treasure actions": 1.500000000000945,
+        "idle treasure actions": 0.7999999999990237,
+        "automatic development": 6.800000000000139,
+        "faction maintenance": 13.399999999997192,
+        "allocation evaluation": 5.100000000001437,
+        "training evaluation": 3.2000000000005357,
+        "settlement and calendar": 44.79999999999951,
+        "remaining strategic AI": 49.29999999999346,
+        "arrivals": 119.09999999999954,
+        "required validation": 98.89999999999955,
+        "view construction": 111.7000000000008,
+        "other command and simulation": 30.50000000000086,
+        "compact view packing": 3.8999999999997925,
+        "response encoding": 52.50000000000021,
+        "worker dispatch": 5.8000000000006935,
+        "worker_message_and_other": 5.699999928473744,
+        "response_decode_and_request": 45.40000009536743,
+        "map": 32.199999928474426,
+        "other_render": 5.900000095367432,
+        "other_main_thread": 9.199999928474426
+      },
+      "supply_exclusive_ms": {
+        "source personnel and policy": 62.499999999998224,
+        "route search and preparation": 46.49999999999732,
+        "legal route alternatives": 24.49999999999175,
+        "route shape lookup": 33.899999999998265,
+        "physical input construction": 13.199999999994994,
+        "seasonal projection/expected": 31.800000000004047,
+        "physical input construction/current/expected": 19.400000000003637,
+        "seasonal lookup/current/expected": 6.299999999999528,
+        "physical input construction/dated/expected": 16.60000000000217,
+        "seasonal lookup/dated/expected": 7.5999999999964984,
+        "escort provisions": 9.100000000006325,
+        "physical capacity": 19.40000000000186,
+        "cargo delivery": 46.19999999999269,
+        "ordinary quote assembly": 14.400000000003743,
+        "granary quote assembly": 39.10000000000746,
+        "construct or qualify candidate": 23.29999999999366,
+        "regional quote assembly": 31.800000000001383,
+        "seasonal projection/conservative": 14.400000000001079,
+        "physical input construction/current/conservative": 5.899999999999572,
+        "seasonal lookup/current/conservative": 2.300000000000857,
+        "physical input construction/dated/conservative": 3.700000000002035,
+        "seasonal lookup/dated/conservative": 1.8999999999991246,
+        "paired trip and dated return": 25.000000000000355,
+        "published market meal": 22.20000000000688,
+        "cargo sizing": 10.500000000001286,
+        "fresh lane orchestration": 17.300000000001425,
+        "lane cache and page assembly": 70.29999999999691,
+        "military and relay offers": 0.300000000000189,
+        "rank, prune and assemble page": 26.499999999999524
+      },
+      "work": [
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 12117,
+            "read_leg_object": 20030,
+            "physical_parts": 20030,
+            "TravelCampaign._python_route_graph": 430,
+            "TravelCampaign._quote": 1950,
+            "winter_forecast._legs": 2171,
+            "winter_forecast._project": 1800,
+            "winter_forecast._rates": 1796,
+            "normal_rate": 20513,
+            "visible": 5057,
+            "unfrozen": 20513,
+            "step_input": 20513,
+            "later": 15456,
+            "SupplySources.__init__": 27,
+            "grain_dispatch._donors": 27,
+            "transport_capacity.dispatch_blocker": 1558,
+            "logistics._eligible": 764,
+            "domestic.officers_reserved_for_duty": 764,
+            "escort_planning.assigned_to_war": 768,
+            "logistics.escort_defence": 687,
+            "Pass._search_routes": 38,
+            "logistics._permitted_route": 3088,
+            "safe_options": 2334,
+            "winter_forecast._estimate_uncached": 1409,
+            "Network._donor": 1175,
+            "Network._eligible": 1076,
+            "Planner._source_offer": 1172,
+            "regional_procurement._entity": 793,
+            "conditional": 269
+          },
+          "distinct": {
+            "normal_rate": 1592,
+            "step_input": 12051,
+            "read_leg_object": 584,
+            "physical_parts": 378,
+            "safe_options": 843
+          },
+          "memo": {
+            "_normal_step": [
+              16145,
+              4099
+            ],
+            "_clipped_parts": [
+              9153,
+              290
+            ],
+            "_rates": [
+              1593,
+              203
+            ]
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 8669,
+            "read_leg_object": 16006,
+            "physical_parts": 16006,
+            "TravelCampaign._python_route_graph": 398,
+            "TravelCampaign._quote": 1504,
+            "winter_forecast._legs": 1769,
+            "winter_forecast._project": 1409,
+            "normal_rate": 15542,
+            "visible": 3771,
+            "unfrozen": 15542,
+            "step_input": 15542,
+            "later": 11771,
+            "winter_forecast._rates": 394,
+            "SupplySources.__init__": 17,
+            "grain_dispatch._donors": 17,
+            "transport_capacity.dispatch_blocker": 902,
+            "logistics._eligible": 433,
+            "domestic.officers_reserved_for_duty": 433,
+            "escort_planning.assigned_to_war": 436,
+            "Network._donor": 678,
+            "Network._eligible": 624,
+            "logistics.escort_defence": 346,
+            "Planner._source_offer": 675,
+            "regional_procurement._entity": 457,
+            "Pass._search_routes": 21,
+            "logistics._permitted_route": 3603,
+            "safe_options": 1254,
+            "winter_forecast._estimate_uncached": 1043,
+            "conditional": 132
+          },
+          "distinct": {
+            "normal_rate": 1202,
+            "read_leg_object": 504,
+            "step_input": 9521,
+            "physical_parts": 348,
+            "safe_options": 605
+          },
+          "memo": {
+            "_normal_step": [
+              13944,
+              1466
+            ],
+            "_clipped_parts": [
+              7276,
+              19
+            ],
+            "_rates": [
+              362,
+              32
+            ]
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 7996,
+            "read_leg_object": 17566,
+            "physical_parts": 17566,
+            "TravelCampaign._python_route_graph": 459,
+            "TravelCampaign._quote": 1745,
+            "winter_forecast._legs": 1946,
+            "winter_forecast._project": 1545,
+            "normal_rate": 17769,
+            "visible": 4318,
+            "unfrozen": 17769,
+            "step_input": 17769,
+            "later": 13451,
+            "winter_forecast._rates": 512,
+            "SupplySources.__init__": 22,
+            "grain_dispatch._donors": 22,
+            "transport_capacity.dispatch_blocker": 1343,
+            "logistics._eligible": 668,
+            "domestic.officers_reserved_for_duty": 668,
+            "escort_planning.assigned_to_war": 671,
+            "Network._donor": 1299,
+            "Network._eligible": 1196,
+            "logistics.escort_defence": 618,
+            "Pass._search_routes": 37,
+            "logistics._permitted_route": 2062,
+            "safe_options": 1204,
+            "winter_forecast._estimate_uncached": 1212,
+            "Planner._source_offer": 1290,
+            "regional_procurement._entity": 814,
+            "conditional": 211
+          },
+          "distinct": {
+            "normal_rate": 1290,
+            "step_input": 10079,
+            "read_leg_object": 547,
+            "physical_parts": 369,
+            "safe_options": 720
+          },
+          "memo": {
+            "_normal_step": [
+              15051,
+              2507
+            ],
+            "_clipped_parts": [
+              8235,
+              18
+            ],
+            "_rates": [
+              468,
+              44
+            ]
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 10257,
+            "read_leg_object": 19542,
+            "physical_parts": 19542,
+            "TravelCampaign._python_route_graph": 468,
+            "TravelCampaign._quote": 1692,
+            "winter_forecast._legs": 1966,
+            "winter_forecast._project": 1567,
+            "normal_rate": 19355,
+            "visible": 4077,
+            "unfrozen": 19355,
+            "step_input": 19355,
+            "later": 15278,
+            "winter_forecast._rates": 701,
+            "SupplySources.__init__": 29,
+            "grain_dispatch._donors": 29,
+            "transport_capacity.dispatch_blocker": 1694,
+            "logistics._eligible": 857,
+            "domestic.officers_reserved_for_duty": 857,
+            "escort_planning.assigned_to_war": 861,
+            "logistics.escort_defence": 747,
+            "Pass._search_routes": 30,
+            "logistics._permitted_route": 17967,
+            "safe_options": 2116,
+            "winter_forecast._estimate_uncached": 1229,
+            "Network._donor": 1402,
+            "Network._eligible": 1289,
+            "Planner._source_offer": 1396,
+            "regional_procurement._entity": 951,
+            "conditional": 133
+          },
+          "distinct": {
+            "normal_rate": 1599,
+            "step_input": 11835,
+            "physical_parts": 368,
+            "safe_options": 698,
+            "read_leg_object": 547
+          },
+          "memo": {
+            "_normal_step": [
+              14349,
+              4873
+            ],
+            "_clipped_parts": [
+              8700,
+              17
+            ],
+            "_rates": [
+              582,
+              119
+            ]
+          }
+        },
+        {
+          "counts": {
+            "winter_travel._planning_forecasts": 6242,
+            "read_leg_object": 14829,
+            "physical_parts": 14829,
+            "TravelCampaign._python_route_graph": 381,
+            "TravelCampaign._quote": 1454,
+            "winter_forecast._legs": 1599,
+            "winter_forecast._project": 1317,
+            "normal_rate": 15384,
+            "visible": 3478,
+            "unfrozen": 15384,
+            "step_input": 15384,
+            "later": 11906,
+            "SupplySources.__init__": 12,
+            "grain_dispatch._donors": 12,
+            "transport_capacity.dispatch_blocker": 558,
+            "logistics._eligible": 294,
+            "domestic.officers_reserved_for_duty": 294,
+            "escort_planning.assigned_to_war": 297,
+            "Network._donor": 499,
+            "Network._eligible": 463,
+            "logistics.escort_defence": 238,
+            "Planner._source_offer": 498,
+            "regional_procurement._entity": 341,
+            "winter_forecast._rates": 312,
+            "Pass._search_routes": 18,
+            "logistics._permitted_route": 3090,
+            "safe_options": 948,
+            "winter_forecast._estimate_uncached": 993,
+            "conditional": 143
+          },
+          "distinct": {
+            "normal_rate": 1142,
+            "step_input": 9774,
+            "physical_parts": 328,
+            "safe_options": 584,
+            "read_leg_object": 490
+          },
+          "memo": {
+            "_normal_step": [
+              10934,
+              4307
+            ],
+            "_clipped_parts": [
+              7006,
+              6
+            ],
+            "_rates": [
+              304,
+              8
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "allocation_calls": {
+    "A": {
+      "total": {
+        "calls": 48731594,
+        "requested": 5374193978,
+        "frees": 45066316
+      },
+      "july": {
+        "calls": 3553926,
+        "requested": 379222548,
+        "frees": 3279985
+      },
+      "turns": {
+        "1": {
+          "calls": 2260668,
+          "requested": 208627419,
+          "frees": 2118454
+        },
+        "2": {
+          "calls": 1211460,
+          "requested": 138998009,
+          "frees": 1094561
+        },
+        "3": {
+          "calls": 1784579,
+          "requested": 162191404,
+          "frees": 1587828
+        },
+        "4": {
+          "calls": 1434675,
+          "requested": 149861754,
+          "frees": 1616934
+        },
+        "5": {
+          "calls": 1492503,
+          "requested": 155514932,
+          "frees": 1286743
+        },
+        "181": {
+          "calls": 2167961,
+          "requested": 240837980,
+          "frees": 1986338
+        },
+        "182": {
+          "calls": 2240469,
+          "requested": 253911835,
+          "frees": 2168842
+        },
+        "183": {
+          "calls": 2172526,
+          "requested": 243887999,
+          "frees": 2024142
+        },
+        "184": {
+          "calls": 2064158,
+          "requested": 229614419,
+          "frees": 1834970
+        },
+        "185": {
+          "calls": 1884877,
+          "requested": 219798319,
+          "frees": 1969740
+        },
+        "721": {
+          "calls": 3293466,
+          "requested": 345990599,
+          "frees": 2912974
+        },
+        "722": {
+          "calls": 2708214,
+          "requested": 317698065,
+          "frees": 2583173
+        },
+        "723": {
+          "calls": 3053872,
+          "requested": 333784177,
+          "frees": 2651651
+        },
+        "724": {
+          "calls": 3124085,
+          "requested": 334885710,
+          "frees": 2943779
+        },
+        "725": {
+          "calls": 2839222,
+          "requested": 323503578,
+          "frees": 2508853
+        },
+        "736": {
+          "calls": 3553926,
+          "requested": 379222548,
+          "frees": 3279985
+        },
+        "737": {
+          "calls": 2760626,
+          "requested": 330146497,
+          "frees": 2516416
+        },
+        "738": {
+          "calls": 2861124,
+          "requested": 329643761,
+          "frees": 2691147
+        },
+        "739": {
+          "calls": 3148270,
+          "requested": 349530288,
+          "frees": 2889430
+        },
+        "740": {
+          "calls": 2674913,
+          "requested": 326544685,
+          "frees": 2400356
+        }
+      },
+      "sites": [
+        3552640,
+        2759496,
+        2859800,
+        3149405,
+        2674158
+      ],
+      "imports": [
+        28595,
+        26983,
+        27348,
+        29898,
+        24936
+      ]
+    },
+    "B": {
+      "total": {
+        "calls": 46502176,
+        "requested": 5206643874,
+        "frees": 42771671
+      },
+      "july": {
+        "calls": 3393901,
+        "requested": 368339625,
+        "frees": 3009393
+      },
+      "turns": {
+        "1": {
+          "calls": 2208154,
+          "requested": 202961730,
+          "frees": 2063580
+        },
+        "2": {
+          "calls": 1172853,
+          "requested": 135045836,
+          "frees": 1053709
+        },
+        "3": {
+          "calls": 1770437,
+          "requested": 160780151,
+          "frees": 1571615
+        },
+        "4": {
+          "calls": 1389908,
+          "requested": 145365205,
+          "frees": 1572053
+        },
+        "5": {
+          "calls": 1477504,
+          "requested": 154319056,
+          "frees": 1271838
+        },
+        "181": {
+          "calls": 2069518,
+          "requested": 232121538,
+          "frees": 1878567
+        },
+        "182": {
+          "calls": 2154699,
+          "requested": 246420329,
+          "frees": 2080808
+        },
+        "183": {
+          "calls": 2071294,
+          "requested": 235300006,
+          "frees": 1930133
+        },
+        "184": {
+          "calls": 1987396,
+          "requested": 223488694,
+          "frees": 1765414
+        },
+        "185": {
+          "calls": 1824074,
+          "requested": 214968552,
+          "frees": 1924177
+        },
+        "721": {
+          "calls": 3114584,
+          "requested": 332564895,
+          "frees": 2737937
+        },
+        "722": {
+          "calls": 2557312,
+          "requested": 305924416,
+          "frees": 2468349
+        },
+        "723": {
+          "calls": 2863879,
+          "requested": 320967543,
+          "frees": 2496213
+        },
+        "724": {
+          "calls": 2926137,
+          "requested": 321763101,
+          "frees": 2781788
+        },
+        "725": {
+          "calls": 2681051,
+          "requested": 312042357,
+          "frees": 2362963
+        },
+        "736": {
+          "calls": 3393901,
+          "requested": 368339625,
+          "frees": 3009393
+        },
+        "737": {
+          "calls": 2612268,
+          "requested": 320124903,
+          "frees": 2394235
+        },
+        "738": {
+          "calls": 2695171,
+          "requested": 318227647,
+          "frees": 2375792
+        },
+        "739": {
+          "calls": 2984739,
+          "requested": 338723888,
+          "frees": 2747136
+        },
+        "740": {
+          "calls": 2547297,
+          "requested": 317194402,
+          "frees": 2285971
+        }
+      },
+      "sites": [
+        3395494,
+        2613544,
+        2696693,
+        2986447,
+        2548282
+      ],
+      "imports": [
+        28619,
+        27032,
+        27535,
+        29965,
+        24968
+      ]
+    }
+  }
+}
