@@ -1,0 +1,53 @@
+{
+  "builds": {
+    "A": {
+      "files": 5136,
+      "bytes": 649221745,
+      "commit": "d7d346756a4c0d839af45b10af055c5ec0b52a96",
+      "content_sha256": "98b859168d36078dbe6dbe190473a3f7ef757893bfa22fb9daf4ac3024531923",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "a1332536ea7ea29ea0bc16967f30c7b027f068bc503e9f0ad359b8e60f389eea",
+        "runtime/python.zip": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "runtime/build.json": "b2b89a98416622b833f8723d1b6aaab537158c205f602cd9d077f577cd182055",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    },
+    "B": {
+      "files": 5136,
+      "bytes": 649221699,
+      "commit": "6e6cba0f2c6e632f938668f8b3906200246da4fe",
+      "content_sha256": "0efd583340b47cb22875669c5feedabebe12ac94cd8167390f0053421a6a7e96",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "990248bf50f75099d58dc38b8f3e7dee9f87669c58b41d4007dba04efa9d31e1",
+        "runtime/python.zip": "b1a2deff26fef850c385ff27f2d101e4d1a8b6b12dbc37a172915a4515d0d39d",
+        "runtime/build.json": "55f5533973c1ad430df231f406cbaf893fcf5b324e18b522292763f77e54b3fb",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    }
+  },
+  "changed_assets": [
+    "runtime/build.json",
+    "runtime/engine-manifest.json",
+    "runtime/python.zip"
+  ],
+  "unchanged": 5134,
+  "changed_modules": [
+    "source/remake/battle_grid.py",
+    "source/remake/campaign_expansion.py",
+    "source/remake/city_economy.py",
+    "source/remake/facilities.py",
+    "source/remake/faction_economy.py",
+    "source/remake/logistics.py",
+    "source/remake/route_hazards.py",
+    "source/remake/transport_demands.py",
+    "source/remake/travel.py"
+  ],
+  "diagnostic_sha256": {
+    "sites.so": "214840e8cec65b185ba8f3795217886489aa414239004797221ab95be2b30e52",
+    "count.so": "42c2a0d7db1428b7d7d38a1f0129a205c7da3d3645f298c60e5fec8b0cee5311"
+  }
+}
