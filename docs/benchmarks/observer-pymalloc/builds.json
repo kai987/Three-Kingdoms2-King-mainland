@@ -1,0 +1,194 @@
+{
+  "object_count": 353,
+  "changed_objects": [
+    "Modules/_testcapi/mem.o",
+    "Objects/obmalloc.o",
+    "Python/pylifecycle.o",
+    "Python/pystate.o",
+    "Python/sysmodule.o"
+  ],
+  "archive_members": 352,
+  "count_probe_sha256": "42c2a0d7db1428b7d7d38a1f0129a205c7da3d3645f298c60e5fec8b0cee5311",
+  "A": {
+    "game_commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "5cd6f3c078122ae3f5a749a2bfa78c8ab8a5d0afc8855b2c64d76428ab09de1f",
+    "files": 5136,
+    "assets": {
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "vendor/pyodide/LICENSE": {
+        "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+        "bytes": 16725
+      },
+      "vendor/pyodide/pyodide-lock.json": {
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+        "bytes": 119077
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "f7cdc8ece80678ceb712f8e65ebe6d3a83203a180c399865f49612a051693635",
+        "bytes": 1250344
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+        "bytes": 9598218
+      },
+      "vendor/pyodide/pyodide.js": {
+        "sha256": "3141b814715a72e59b51b1b18b9ceae5bf19f7c852417e431bb0a34feadf825c",
+        "bytes": 18912
+      },
+      "vendor/pyodide/pyodide.mjs": {
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+        "bytes": 17931
+      },
+      "vendor/pyodide/python_stdlib.zip": {
+        "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+        "bytes": 2545637
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      }
+    },
+    "changed": [],
+    "node": [
+      "malloc 31457280",
+      "[",
+      "  '3.14.2 (main, Sep 14 2026, 03:03:51) [Clang 23.0.0git (https:/github.com/llvm/llvm-project e5927fecf8a6ce89e1a4eac5b8',",
+      "  0,",
+      "  1,",
+      "  undefined",
+      "]"
+    ]
+  },
+  "B": {
+    "game_commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "26d78e90d6005838c8c7e42dee7dbd1b333da7028a14c685d8f70d734837ba2b",
+    "files": 5136,
+    "assets": {
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "vendor/pyodide/LICENSE": {
+        "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+        "bytes": 16725
+      },
+      "vendor/pyodide/pyodide-lock.json": {
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+        "bytes": 119077
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "f0fe4b665132f3ded17964f30865e085b3601ceeac23139146c4deb31f37165c",
+        "bytes": 1250990
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "f4c04ff004f1fb5b9757fe43e1ef0af7f3a0ff154e17af9a1c92ffd315306b7c",
+        "bytes": 9611960
+      },
+      "vendor/pyodide/pyodide.js": {
+        "sha256": "3141b814715a72e59b51b1b18b9ceae5bf19f7c852417e431bb0a34feadf825c",
+        "bytes": 18912
+      },
+      "vendor/pyodide/pyodide.mjs": {
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+        "bytes": 17931
+      },
+      "vendor/pyodide/python_stdlib.zip": {
+        "sha256": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+        "bytes": 2545637
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      }
+    },
+    "changed": [
+      "vendor/pyodide/pyodide.asm.mjs",
+      "vendor/pyodide/pyodide.asm.wasm"
+    ],
+    "node": [
+      "malloc 31457280",
+      "[",
+      "  '3.14.2 (main, Dec  8 2025, 00:00:00) [Clang 23.0.0git (https:/github.com/llvm/llvm-project e5927fecf8a6ce89e1a4eac5b8',",
+      "  0,",
+      "  1,",
+      "  undefined",
+      "]"
+    ],
+    "config": "721a8b3868049c472e8ab432ff92f982d8140b0034a9987a1504f4d896d7fbbc",
+    "libpython": "43bc4ab7575c6000e6c8ec0d740b0033c3aa10df0d3550f797fef5015991e511"
+  },
+  "C": {
+    "game_commit": "d15e56eef0c43c8be90a5e08856a0f24d8786a65",
+    "content": "cce35f7d8f897dc7603811a1eb90bc89bf1bcee1e75617bb4c71ac436304d327",
+    "files": 5136,
+    "assets": {
+      "browser-engine-worker.js": {
+        "sha256": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "bytes": 10750
+      },
+      "runtime/python.zip": {
+        "sha256": "326fa01b663ac74961b70fe325ff62d03f96609c17ed2052fdb818e133081ae5",
+        "bytes": 1036299
+      },
+      "vendor/pyodide/LICENSE": {
+        "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+        "bytes": 16725
+      },
+      "vendor/pyodide/pyodide-lock.json": {
+        "sha256": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+        "bytes": 119077
+      },
+      "vendor/pyodide/pyodide.asm.mjs": {
+        "sha256": "ffae92a35488fe6ebacec3b71b4477e3a18086352c957bae625dc3cc4f4a465d",
+        "bytes": 1251126
+      },
+      "vendor/pyodide/pyodide.asm.wasm": {
+        "sha256": "68c06e3648ab1963b4996b9684ef78a1479499a946c31484cb7fb91ebecacb8f",
+        "bytes": 9621794
+      },
+      "vendor/pyodide/pyodide.js": {
+        "sha256": "3141b814715a72e59b51b1b18b9ceae5bf19f7c852417e431bb0a34feadf825c",
+        "bytes": 18912
+      },
+      "vendor/pyodide/pyodide.mjs": {
+        "sha256": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+        "bytes": 17931
+      },
+      "vendor/pyodide/python_stdlib.zip": {
+        "sha256": "feb78132c3877fe3e4eb84c7752a0551fc9f5a42b1b07662be21021862d9e08c",
+        "bytes": 2545634
+      },
+      "wasm/march_core.wasm": {
+        "sha256": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "bytes": 451302
+      }
+    },
+    "changed": [
+      "vendor/pyodide/pyodide.asm.mjs",
+      "vendor/pyodide/pyodide.asm.wasm",
+      "vendor/pyodide/python_stdlib.zip"
+    ],
+    "node": [
+      "pymalloc 31457280",
+      "[",
+      "  '3.14.2 (main, Dec  8 2025, 00:00:00) [Clang 23.0.0git (https:/github.com/llvm/llvm-project e5927fecf8a6ce89e1a4eac5b8',",
+      "  1,",
+      "  1,",
+      "  undefined",
+      "]"
+    ],
+    "config": "914cc7292a98c04c7ac6f8e27bc26c4d8c164663e3db8c870936492f970ec103",
+    "libpython": "253c52218029438f6fb858e7fcddd5799b66723e2c08c6746cc72a6042c8c344"
+  }
+}
