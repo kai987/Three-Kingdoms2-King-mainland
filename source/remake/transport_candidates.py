@@ -377,35 +377,30 @@ class Pass:
                         yield result
 
     def _city_offer_page(self, demands, plan):
+        active = {d.target: d for d in demands if d.kind not in ('march', 'convoy', 'transshipment')}
+        if not active:
+            return
         # Detailed channel instrumentation observes the original batched probes.
         cache = self.city_offers
         if cache is None or not facilities._ready(self.state, self.owner) or any(f() for f in (
                 logistics_strategy.observed, strategic_granary.observed, transport_capacity.observed)):
             yield from self._city_routes(demands, plan)
             return
-        active = {d.target: d for d in demands if d.kind not in ('march', 'convoy', 'transshipment')}
-        if not active:
-            return
         state = self.state
         books = command_books.remaining(state, self.owner)
         gates = books >= BOOK, books >= BUY + BOOK
         if cache.plan is not plan:
             cache.refresh(state, self.owner, plan)
-        groups, by_target = defaultdict(list), defaultdict(list)
+        groups, by_target = defaultdict(list), {}
         for target, demand in active.items():
-            missing = []
-            for source in plan.budgets:
-                entry = cache.lanes.get((source, target))
-                if entry is None or entry[0] != demand or entry[1] != gates:
-                    missing.append(source)
-                    continue
-                rows, reasons = entry[2:]
+            rows, reasons, missing = cache.replay(demand, gates)
+            by_target[target] = rows
+            if len(missing) < len(plan.budgets):
                 self.work['reused_city_candidates'] += len(rows)
-                by_target[target].extend(rows)
-                if reasons:
-                    self.failures[demand.key].update(reasons)
+            if reasons:
+                self.failures[demand.key].update(reasons)
             if missing:
-                groups[tuple(missing)].append(demand)
+                groups[missing].append(demand)
 
         for sources, batch in groups.items():
             fresh = defaultdict(list)
@@ -416,13 +411,19 @@ class Pass:
             finally:
                 self.lane_reasons = None
             for demand in batch:
+                target = demand.target
+                rows, counts = by_target[target], {}
                 for source in sources:
-                    key = source, demand.target
+                    key = source, target
                     offers, blocked = fresh.get(key, ()), reasons.get(key, ())
                     cache.lanes[key] = demand, gates, offers, blocked
-                    by_target[demand.target].extend(offers)
+                    if offers:
+                        rows.extend(offers)
                     if blocked:
-                        self.failures[demand.key].update(blocked)
+                        for reason, n in blocked.items():
+                            counts[reason] = counts.get(reason, 0) + n
+                if counts:
+                    self.failures[demand.key].update(counts)
         for target in active:
             yield from by_target[target]
 
@@ -521,10 +522,10 @@ class Pass:
                     self.routes = book
                     self.prepared_directions.clear()
                     if self.city_offers is not None:
-                        self.city_offers.lanes.clear()
+                        self.city_offers.clear_lanes()
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:
-                    self.city_offers.lanes.clear()
+                    self.city_offers.clear_lanes()
                 self.trips.clear()
                 self.trip_weather = weather_snapshot
             for row in possible:

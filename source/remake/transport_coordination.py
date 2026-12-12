@@ -426,7 +426,8 @@ def _run_recovery(game, state, owner, phase):
         stock = transport_demands.source_stock(state, plan) if recorder is not None else 0
         outcome = 'command_books' if not books else 'dispatch_limit' if work['committed'] >= TARGETS else None
         checked, changed, deferred = set(), False, []
-        operation.next_plan()
+        if work['economic_plans'] > 1:
+            operation.next_plan()
         if not outcome:
             for page in _pages(actionable, features['pagination']):
                 if deferred and page[0].priority > 4:
@@ -453,11 +454,11 @@ def _run_recovery(game, state, owner, phase):
                                 deferred.append(row)
                         else:
                             kept.append(row)
-                eligible = {row.demand.key for row in kept
-                            if row.command_books <= books - (reserve if row.demand.priority >= 3 else 0)}
                 available_sources.update(row.source for row in kept)
                 checked.update(row.key for row in page)
                 if recorder is not None:
+                    eligible = {row.demand.key for row in kept
+                                if row.command_books <= books - (reserve if row.demand.priority >= 3 else 0)}
                     for demand in page:
                         status = 'has_offer' if demand.key in eligible else 'checked_no_executable_quote'
                         observe('demand', state, **_request_view(demand), phase=phase, outcome=status,
