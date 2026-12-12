@@ -172,15 +172,7 @@ class SupplyRouteBatchTests(TestCase):
             safe = logistics._safe_engine(game, policy)
             self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))
             ops = [call.args[0] for call in batch.call_args_list]
-            # This territory has only land. The first search must receive
-            # every permitted new road, the filtered graph must reuse them.
-            self.assertEqual(ops, ['supply_forest', 'supply_forest'])
-            opened, filtered = batch.call_args_list
-            self.assertGreater(len(opened.kwargs['routes']), 0)
-            self.assertEqual(len(opened.kwargs['routes']), len(opened.kwargs['dated']))
-            self.assertTrue(all(r['mode'] == 'land' for r in opened.kwargs['routes']))
-            self.assertEqual(filtered.kwargs['routes'], [])
-            self.assertTrue(all(row[4] is not None for row in filtered.kwargs['dated']))
+            self.assertEqual(ops, ['restore_route_legs', 'supply_forest', 'supply_forest'])
             state.extension[winter_weather.POOL]['tick'] += 1
             self.assertEqual(expected, safe._python_supply_paths(state, OWNER, pairs))
             self.assertEqual(len(batch.call_args_list), len(ops) + 1)
@@ -216,77 +208,3 @@ class SupplyRouteBatchTests(TestCase):
                     self.assertGreater(previous, 0)
                     ai_core.routes(game, state, OWNER, pairs)
                     self.assertEqual(sum(call.args[0] == 'supply_forest' for call in invoke.call_args_list), previous)
-
-    def test_dated_forests_match_directed_legs_and_prepriced_search_all_months(self):
-        if not march_core.enabled():
-            self.skipTest('native route batch required')
-        import json
-        from remake import ai_core, travel, winter_travel
-        from remake.campaign import Catalog
-        from test_remake_winter_weather import Headless, ROOT
-        game = Headless(Catalog(ROOT/'game/data/campaigns/227-02.json'), record_journal=False)
-        with winter_weather.experiment(5, adjustments=winter_weather.CORRECTIONS):
-            game.command('new', dict(faction='observer', seed=2026), 0)
-        state = game.state
-        for city in state.cities.values():
-            city.owner = OWNER
-        pool = state.extension[winter_weather.POOL]
-        seen = set()
-        with game._strategy_routes():
-            for month in range(1, 13):
-                state.month = month
-                cold = month in (1, 2, 4, 10, 11, 12)
-                for n, row in enumerate(pool['regions'].values()):
-                    row.update(severity=(n+month) % 4 if cold else 0,
-                               depth=(n+month) % 8 if cold else 0)
-                for n, row in enumerate(pool['ice'].values()):
-                    row['state'] = (n+month) % 4 if cold else 0
-                graph = game._python_route_graph(state, batch_supply=True)
-                access = frozenset(state.cities)
-                roads = [r for r in graph[0] if r['from'] in access and r['to'] in access]
-                checks = [(i, a, b, month) for i, r in enumerate(roads)
-                          for a,b in ((r['from'],r['to']), (r['to'],r['from']))]
-                baseline = ai_core.invoke('restore_route_legs', data=game.catalog.data,
-                                          routes=roads, checks=checks)
-                ids, edges, legs, parents, _ = game._first_supply_forest(
-                    graph, access, {}, state, OWNER)
-                reference = []
-                for leg in baseline:
-                    if leg is None:
-                        continue
-                    seen.add((cold,leg['mode']))
-                    rank = winter_travel.time_rank(game,state,leg) if cold else leg['days']
-                    reference.append((ids[leg['from']], ids[leg['to']], rank,
-                                      leg['distance_km'], leg['mode']=='land'))
-                self.assertEqual(len(reference),len(legs))
-                for i, original in enumerate(leg for leg in baseline if leg is not None):
-                    rebuilt = legs[i]
-                    if type(rebuilt) is tuple:
-                        pair, raw, src, dst = rebuilt
-                        rebuilt = travel._land_leg(raw, src, dst, pair[src])
-                    self.assertEqual(json.dumps(rebuilt), json.dumps(original))
-                    self.assertEqual(edges[i], reference[i])
-                self.assertEqual(list(parents.values()), ai_core.invoke(
-                    'supply_forest', nodes=len(ids), edges=reference,
-                    sources=[ids[k] for k in parents]))
-        self.assertEqual(seen, {(cold,mode) for cold in (False,True)
-                                for mode in ('land','river','sea')})
-
-    def test_dated_graph_rechecks_access_and_discards_failed_phase(self):
-        if not march_core.enabled():
-            self.skipTest('native route batch required')
-        from remake import ai_core
-        game = controlled()
-        state = game.state
-        pairs = [(SOURCE,TARGET),(TARGET,SOURCE)]
-        baseline = game._python_supply_paths(state, OWNER, pairs)
-        with self.assertRaisesRegex(ValueError, 'Incomplete dated'), game._strategy_routes():
-            with patch.object(ai_core, 'invoke', return_value=([],[])):
-                game._python_supply_paths(state, OWNER, pairs)
-        self.assertFalse(hasattr(game, '_supply_search'))
-        with game._strategy_routes():
-            self.assertEqual(game._python_supply_paths(state, OWNER, pairs), baseline)
-            state.cities[TARGET].owner = 'wei'
-            self.assertIsNone(game._python_supply_paths(state, OWNER, pairs)[f'{SOURCE}:{TARGET}:land'])
-            state.cities[TARGET].owner = OWNER
-            self.assertEqual(game._python_supply_paths(state, OWNER, pairs), baseline)

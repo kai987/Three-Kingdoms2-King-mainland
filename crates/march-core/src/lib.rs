@@ -121,7 +121,8 @@ pub(crate) fn truthy(value: Option<&Value>) -> bool {
     }
 }
 
-fn supplied_roads<'a>(request: &'a Value, data: &'a Value) -> Result<Vec<&'a Value>> {
+fn restore_route_legs(request: &Value) -> Result<Value> {
+    let data = context(request)?;
     let routes: Vec<&Value> = if let Some(paths) = request.get("catalog_routes") {
         let paths = paths.as_array().ok_or("Invalid catalog roads")?;
         let mut routes = Vec::with_capacity(paths.len());
@@ -152,12 +153,6 @@ fn supplied_roads<'a>(request: &'a Value, data: &'a Value) -> Result<Vec<&'a Val
             .iter()
             .collect()
     };
-    Ok(routes)
-}
-
-fn restore_route_legs(request: &Value) -> Result<Value> {
-    let data = context(request)?;
-    let routes = supplied_roads(request, &data)?;
     let checks = field(request, "checks")?
         .as_array()
         .ok_or("Restore checks must be an array")?;

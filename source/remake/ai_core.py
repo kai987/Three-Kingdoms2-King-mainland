@@ -43,7 +43,7 @@ def invoke(op, *, data=None, **payload):
                     _web_route_indices[id(road)] = (field, i, None)
                     for j, part in enumerate(road.get('transit_variants', ())):
                         _web_route_indices[id(part)] = (field, i, j)
-        if op == 'restore_route_legs' or (op == 'supply_forest' and 'dated' in payload):
+        if op == 'restore_route_legs':
             # The verified browser catalog is immutable. Refer to its authored
             # roads by position; callers supplying independent roads send them.
             paths = [_web_route_indices.get(id(route)) for route in payload['routes']]
