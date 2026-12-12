@@ -22,7 +22,18 @@ mkdir -p "$OUT"
 RUSTUP_TOOLCHAIN=1.93.0 python3 -B game/build_web.py --out "$OUT/site-$ARM" > "$OUT/$NAME.json"
 ```
 
-In a separate scratch copy of the evidence tree, use an empty raw directory at the same relative path. Preserve the original evidence. Run the local tests against B from its checkout, using the absolute path to local-tests.sh. The 17 direct module-import checks also ran in fresh Python processes before timing. The standalone travel regression stays in the test suite of the candidate.
+In a separate scratch copy of the evidence tree, use an empty raw directory at the same relative path. Preserve the original evidence. Run the local tests against B from its checkout, using the absolute path to local-tests.sh. Seventeen direct module-import checks also ran in fresh Python processes before timing. The standalone travel regression stays in the test suite of the candidate.
+
+The initial candidate checkout predates its CI registration fix. Reproduce test discovery from the corrected technical commit in [ci.json](ci.json). The added registry entry is the only change between the two CI builds. These commands validate each shard and run the focused registry and lookup checks.
+
+```sh
+for backend in python rust; do
+  for shard in 1 2 3 4 5 6; do
+    MARCH_CORE_BACKEND=$backend python3 -B tools/ci/run_campaign_tests.py --list-only --shard "$shard" --shards 6
+  done
+done
+PYTHONPATH=source:tests python3 -B -m unittest test_remake_ci_scoped_runner test_remake_hot_lookups
+```
 
 For count diagnostics prepare the pinned headers and compiler as in the [Stage 4.2 setup](../observer-pymalloc/REPRODUCE.md). Place a copy of [env.sh](../observer-pymalloc/env.sh) at build/pyodide-42/env if needed. The side modules are loaded only into local disposable diagnostic workers. They require the exact single-threaded CPython 3.14.2 ABI. Use the current project scripts to build the side modules and check their hashes against builds.json.
 

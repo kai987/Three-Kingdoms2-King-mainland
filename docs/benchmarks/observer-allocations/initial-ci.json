@@ -1,0 +1,95 @@
+{
+  "sha": "07e36abdf1ba5547c7683912c70b06b2de342851",
+  "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193",
+  "conclusion": "cancelled",
+  "failed_jobs": [
+    {
+      "name": "verify / campaign-rules (python, 4)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566970948",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 2)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566970967",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (python, 1)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566970975",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 5)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566970980",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 3)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566970986",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (python, 2)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566970996",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 6)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566970999",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 1)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566971002",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (python, 6)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566971013",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (python, 5)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566971019",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 4)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566971044",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-rules (python, 3)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150566971079",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / campaign-soak",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150567621163",
+      "conclusion": "failure"
+    },
+    {
+      "name": "verify / gate",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953640193/job/150567778196",
+      "conclusion": "failure"
+    }
+  ],
+  "observed_error": "run_campaign_tests.py: error: Python test inventory differs: unregistered=['tests/test_remake_hot_lookups.py']; missing=[]",
+  "corrected_registration": {
+    "python": {
+      "discovered": 194,
+      "shards": 6,
+      "hot_lookups": [
+        6
+      ]
+    },
+    "rust": {
+      "discovered": 194,
+      "shards": 6,
+      "hot_lookups": [
+        4
+      ]
+    }
+  },
+  "next_run": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/48953983437"
+}
