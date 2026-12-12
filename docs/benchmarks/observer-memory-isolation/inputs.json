@@ -1,0 +1,54 @@
+{
+  "base": "1d07cb91c8e9a7d8f72c750f9ca3448786cea1b3",
+  "exports": {
+    "assets_per_build": 5137,
+    "commits": {
+      "A": "0f6d83f78dc75493ba0550cc703c29c8c0238cfa",
+      "B": "69542701077c227d0f0f14127c269955c2b958f4"
+    },
+    "changed_assets": [
+      "runtime/build.json",
+      "runtime/engine-manifest.json",
+      "runtime/python.zip"
+    ],
+    "changed_modules": [
+      "source/remake/faction_economy.py",
+      "source/remake/logistics_rules.py",
+      "source/remake/transport_candidates.py",
+      "source/remake/winter_forecast.py",
+      "source/remake/winter_travel.py"
+    ],
+    "pinned_build_sha256": "67b469640a871ceb325b8e4f541962146f2a620d314c1f68263ffb9eaf7b86d1"
+  },
+  "checkpoints": {
+    "1": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "181": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "721": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "736": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59"
+  },
+  "other": "3597697ebd4763260e1579517628d0bea8d413495411f5d15385346ee356e0d9",
+  "archived_native": {
+    "long": {
+      "input": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+      "first": 1,
+      "turns": 720,
+      "completed": 720,
+      "final_phase": "city",
+      "final_checksum": "e4dcc124c8b4576771e3fde39898c6642343e2bd56158a8b02dd548dbf1621f9",
+      "reloads": 21,
+      "sha256": "88cf9bf21e197ce337957a875cd986ad20a46a716993ab9746176b1cdadc9340",
+      "also_matches_archived_rows": true
+    },
+    "cold": {
+      "input": "587a08eb22ba829c47f32f8d673001d382cf35b9fa18dcbb298bbb0a6bc532a4",
+      "first": 1,
+      "turns": 180,
+      "completed": 180,
+      "final_phase": "city",
+      "final_checksum": "0a8916ab29e381d355618063ddb8dfc996b6e3775b8abdc41d54db34ca4b14f4",
+      "reloads": 6,
+      "sha256": "6b93892da51730c473c8c12bc1fac869c2e71bd109d4c062f4e173d2af552229",
+      "also_matches_archived_rows": true
+    }
+  }
+}
