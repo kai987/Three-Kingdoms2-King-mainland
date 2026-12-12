@@ -1,0 +1,719 @@
+{
+  "parity": {
+    "1": {
+      "orders": 510,
+      "pages": 29,
+      "offers": 15
+    },
+    "181": {
+      "orders": 533,
+      "pages": 112,
+      "offers": 383
+    },
+    "721": {
+      "orders": 534,
+      "pages": 257,
+      "offers": 2564
+    },
+    "736": {
+      "orders": 523,
+      "pages": 271,
+      "offers": 3984
+    }
+  },
+  "windows": {
+    "1": {
+      "medians": {
+        "A": 715.0,
+        "B": 760.0500000119209,
+        "C": 699.6499999761581
+      },
+      "percent_saved": {
+        "A": 2.1468531501876775,
+        "B": 7.946845606843689
+      },
+      "passed": true
+    },
+    "181": {
+      "medians": {
+        "A": 1035.5,
+        "B": 1021.4499999880791,
+        "C": 980.3999999165535
+      },
+      "percent_saved": {
+        "A": 5.321100925489763,
+        "B": 4.0187968155078195
+      },
+      "passed": true
+    },
+    "721": {
+      "medians": {
+        "A": 1518.5499999523163,
+        "B": 1561.5000000596046,
+        "C": 1481.5999999642372
+      },
+      "percent_saved": {
+        "A": 2.4332422369523155,
+        "B": 5.116874805784022
+      },
+      "passed": true
+    },
+    "736": {
+      "medians": {
+        "A": 1508.8499999642372,
+        "B": 1534.8499999642372,
+        "C": 1449.5
+      },
+      "percent_saved": {
+        "A": 3.9334592547730973,
+        "B": 5.560803985159845
+      },
+      "passed": true
+    }
+  },
+  "stages": {
+    "screen": {
+      "stats": {
+        "A": {
+          "n": 12,
+          "median": 1555.949999988079,
+          "mean": 1566.508333305518,
+          "p95": 1738.7999999523163,
+          "maximum": 1738.7999999523163,
+          "sessions": [
+            1551.5999999046326,
+            1620.7999999523163,
+            1471.2999999523163,
+            1560.3000000715256
+          ]
+        },
+        "B": {
+          "n": 12,
+          "median": 1586.6499999761581,
+          "mean": 1597.5833333333333,
+          "p95": 1840.7000000476837,
+          "maximum": 1840.7000000476837,
+          "sessions": [
+            1815,
+            1436,
+            1537.8999999761581,
+            1597
+          ]
+        },
+        "C": {
+          "n": 12,
+          "median": 1415.3500000238419,
+          "mean": 1446.7166666686535,
+          "p95": 1680,
+          "maximum": 1680,
+          "sessions": [
+            1375.7999999523163,
+            1353.3000000715256,
+            1490.7000000476837,
+            1427.6000000238419
+          ]
+        }
+      },
+      "wins": 3,
+      "passed": true,
+      "percent_saved": {
+        "A": 9.036280083891802,
+        "B": 10.796331891399513
+      }
+    },
+    "confirm": {
+      "stats": {
+        "A": {
+          "n": 24,
+          "median": 1572.1499999761581,
+          "mean": 1587.675000021855,
+          "p95": 1747.9000000953674,
+          "maximum": 1870.2000000476837,
+          "sessions": [
+            1612.9000000953674,
+            1607.6000000238419,
+            1523.3000000715256,
+            1511,
+            1549.6999999284744,
+            1524.2999999523163,
+            1594.6000000238419,
+            1655.1999999284744
+          ]
+        },
+        "B": {
+          "n": 24,
+          "median": 1562.550000011921,
+          "mean": 1573.608333344261,
+          "p95": 1687.1999999284744,
+          "maximum": 1771.5,
+          "sessions": [
+            1593.6000000238419,
+            1506.3000000715256,
+            1662.5,
+            1532.5,
+            1542.3999999761581,
+            1582.7000000476837,
+            1637.8999999761581,
+            1527.3000000715256
+          ]
+        },
+        "C": {
+          "n": 24,
+          "median": 1512.3499999642372,
+          "mean": 1509.6874999801319,
+          "p95": 1703,
+          "maximum": 1735.2999999523163,
+          "sessions": [
+            1548.3999999761581,
+            1417.3000000715256,
+            1544.8999999761581,
+            1575.5,
+            1396.3999999761581,
+            1425.1999999284744,
+            1458.1000000238419,
+            1534.5
+          ]
+        }
+      },
+      "wins": 6,
+      "passed": false,
+      "percent_saved": {
+        "A": 3.8037082983702453,
+        "B": 3.2126971967169515
+      }
+    }
+  },
+  "diagnostics": {
+    "A": {
+      "rows": [
+        {
+          "turn": 721,
+          "object_alloc_calls": 2914261,
+          "object_free_calls": 2659963,
+          "memory_alloc_calls": 447294,
+          "object_reallocations": 40399,
+          "object_requested_bytes": 267784391,
+          "gc_cycles": 83,
+          "gc_ms": 0.7999999999999119,
+          "collected": 0,
+          "before": 204537856,
+          "after": 204537856,
+          "economy": 220.09999999999945,
+          "transport": 661.7000000000014,
+          "validation": 96.00000000000009,
+          "encode": 58.30000000000002,
+          "pack": 3.5000000000007248,
+          "view": 72.99999999999862,
+          "strategic_other": 407.5000000000006
+        },
+        {
+          "turn": 722,
+          "object_alloc_calls": 2476732,
+          "object_free_calls": 2423970,
+          "memory_alloc_calls": 394984,
+          "object_reallocations": 32916,
+          "object_requested_bytes": 247974456,
+          "gc_cycles": 67,
+          "gc_ms": 71.69999999999987,
+          "collected": 1672,
+          "before": 204537856,
+          "after": 204537856,
+          "economy": 267.6000000000007,
+          "transport": 367.0000000000009,
+          "validation": 101.60000000000036,
+          "encode": 55.90000000000117,
+          "pack": 3.7000000000002586,
+          "view": 71.89999999999853,
+          "strategic_other": 479.30000000000206
+        },
+        {
+          "turn": 723,
+          "object_alloc_calls": 2747470,
+          "object_free_calls": 2469457,
+          "memory_alloc_calls": 423797,
+          "object_reallocations": 30915,
+          "object_requested_bytes": 261208769,
+          "gc_cycles": 83,
+          "gc_ms": 0.2999999999993008,
+          "collected": 0,
+          "before": 204537856,
+          "after": 204537856,
+          "economy": 220.39999999998184,
+          "transport": 509.5000000000081,
+          "validation": 98.20000000000029,
+          "encode": 52.00000000000138,
+          "pack": 3.400000000000958,
+          "view": 69.60000000000122,
+          "strategic_other": 384.100000000009
+        },
+        {
+          "turn": 724,
+          "object_alloc_calls": 2778507,
+          "object_free_calls": 2698800,
+          "memory_alloc_calls": 421969,
+          "object_reallocations": 42686,
+          "object_requested_bytes": 262859340,
+          "gc_cycles": 84,
+          "gc_ms": 113.50000000000549,
+          "collected": 53948,
+          "before": 204537856,
+          "after": 204537856,
+          "economy": 281.50000000000114,
+          "transport": 645.3000000000025,
+          "validation": 98.00000000000075,
+          "encode": 55.79999999999963,
+          "pack": 3.8999999999997925,
+          "view": 71.0999999999995,
+          "strategic_other": 349.3999999999957
+        },
+        {
+          "turn": 725,
+          "object_alloc_calls": 2557786,
+          "object_free_calls": 2355944,
+          "memory_alloc_calls": 411981,
+          "object_reallocations": 40197,
+          "object_requested_bytes": 252292455,
+          "gc_cycles": 67,
+          "gc_ms": 0.3000000000010772,
+          "collected": 0,
+          "before": 204537856,
+          "after": 204537856,
+          "economy": 256.999999999996,
+          "transport": 423.1000000000052,
+          "validation": 98.09999999999874,
+          "encode": 57.599999999998985,
+          "pack": 3.8999999999997925,
+          "view": 70.69999999999865,
+          "strategic_other": 379.00000000000136
+        }
+      ],
+      "totals": {
+        "object_alloc_calls": 13474756,
+        "object_free_calls": 12608134,
+        "memory_alloc_calls": 2100025,
+        "object_reallocations": 187113,
+        "object_requested_bytes": 1292119411,
+        "gc_cycles": 384,
+        "gc_ms": 186.60000000000565,
+        "collected": 55620,
+        "economy": 1246.5999999999792,
+        "transport": 2606.600000000018,
+        "validation": 491.9000000000002,
+        "encode": 279.60000000000116,
+        "pack": 18.400000000001526,
+        "view": 356.29999999999654,
+        "strategic_other": 1999.3000000000088
+      }
+    },
+    "B": {
+      "rows": [
+        {
+          "turn": 721,
+          "object_alloc_calls": 2914262,
+          "object_free_calls": 2660012,
+          "memory_alloc_calls": 447294,
+          "object_reallocations": 40399,
+          "object_requested_bytes": 267783611,
+          "gc_cycles": 83,
+          "gc_ms": 0.6999999999983686,
+          "collected": 0,
+          "before": 195559424,
+          "after": 195559424,
+          "economy": 207.0999999999969,
+          "transport": 634.7000000000032,
+          "validation": 97.1000000000002,
+          "encode": 49.900000000000055,
+          "pack": 3.7000000000002586,
+          "view": 68.59999999999911,
+          "strategic_other": 388.4000000000008
+        },
+        {
+          "turn": 722,
+          "object_alloc_calls": 2476732,
+          "object_free_calls": 2423984,
+          "memory_alloc_calls": 394984,
+          "object_reallocations": 32916,
+          "object_requested_bytes": 247974024,
+          "gc_cycles": 67,
+          "gc_ms": 58.39999999999712,
+          "collected": 1672,
+          "before": 195559424,
+          "after": 195559424,
+          "economy": 242.79999999999887,
+          "transport": 340.89999999999867,
+          "validation": 101.59999999999947,
+          "encode": 53.0999999999997,
+          "pack": 3.9999999999995595,
+          "view": 72.09999999999806,
+          "strategic_other": 451.0000000000032
+        },
+        {
+          "turn": 723,
+          "object_alloc_calls": 2747470,
+          "object_free_calls": 2469392,
+          "memory_alloc_calls": 423797,
+          "object_reallocations": 30915,
+          "object_requested_bytes": 261207857,
+          "gc_cycles": 83,
+          "gc_ms": 0.19999999999953388,
+          "collected": 0,
+          "before": 195559424,
+          "after": 195559424,
+          "economy": 218.60000000000042,
+          "transport": 506.60000000000235,
+          "validation": 98.59999999999935,
+          "encode": 53.70000000000097,
+          "pack": 3.8000000000000256,
+          "view": 72.7000000000011,
+          "strategic_other": 376.9999999999971
+        },
+        {
+          "turn": 724,
+          "object_alloc_calls": 2778507,
+          "object_free_calls": 2698756,
+          "memory_alloc_calls": 421969,
+          "object_reallocations": 42686,
+          "object_requested_bytes": 262858108,
+          "gc_cycles": 84,
+          "gc_ms": 129.4000000000004,
+          "collected": 53948,
+          "before": 195559424,
+          "after": 195559424,
+          "economy": 288.4000000000027,
+          "transport": 685.5999999999922,
+          "validation": 102.29999999999961,
+          "encode": 54.29999999999957,
+          "pack": 3.400000000000958,
+          "view": 73.79999999999853,
+          "strategic_other": 366.7000000000069
+        },
+        {
+          "turn": 725,
+          "object_alloc_calls": 2557786,
+          "object_free_calls": 2355971,
+          "memory_alloc_calls": 411980,
+          "object_reallocations": 40197,
+          "object_requested_bytes": 252291719,
+          "gc_cycles": 67,
+          "gc_ms": 0.39999999999906777,
+          "collected": 0,
+          "before": 195559424,
+          "after": 195559424,
+          "economy": 269.89999999999804,
+          "transport": 414.99999999999915,
+          "validation": 110.50000000000004,
+          "encode": 58.19999999999936,
+          "pack": 3.4999999999989484,
+          "view": 78.599999999998,
+          "strategic_other": 380.30000000000365
+        }
+      ],
+      "totals": {
+        "object_alloc_calls": 13474757,
+        "object_free_calls": 12608115,
+        "memory_alloc_calls": 2100024,
+        "object_reallocations": 187113,
+        "object_requested_bytes": 1292115319,
+        "gc_cycles": 384,
+        "gc_ms": 189.0999999999945,
+        "collected": 55620,
+        "economy": 1226.799999999997,
+        "transport": 2582.7999999999956,
+        "validation": 510.09999999999866,
+        "encode": 269.19999999999965,
+        "pack": 18.39999999999975,
+        "view": 365.79999999999484,
+        "strategic_other": 1963.4000000000117
+      }
+    },
+    "C": {
+      "rows": [
+        {
+          "turn": 721,
+          "object_alloc_calls": 2914412,
+          "object_free_calls": 2660087,
+          "memory_alloc_calls": 447295,
+          "object_reallocations": 40399,
+          "object_requested_bytes": 267786011,
+          "gc_cycles": 83,
+          "gc_ms": 0.39999999999906777,
+          "collected": 0,
+          "before": 204472320,
+          "after": 204472320,
+          "economy": 195.0000000000055,
+          "transport": 594.2999999999952,
+          "validation": 99.80000000000011,
+          "encode": 49.399999999999444,
+          "pack": 2.6999999999999247,
+          "view": 65.2999999999997,
+          "strategic_other": 371.7000000000006
+        },
+        {
+          "turn": 722,
+          "object_alloc_calls": 2476813,
+          "object_free_calls": 2424066,
+          "memory_alloc_calls": 394984,
+          "object_reallocations": 32916,
+          "object_requested_bytes": 247975320,
+          "gc_cycles": 67,
+          "gc_ms": 51.1999999999988,
+          "collected": 1672,
+          "before": 204472320,
+          "after": 204472320,
+          "economy": 229.6999999999993,
+          "transport": 331.50000000000284,
+          "validation": 92.3999999999996,
+          "encode": 48.00000000000004,
+          "pack": 3.0000000000001137,
+          "view": 66.10000000000049,
+          "strategic_other": 440.79999999999853
+        },
+        {
+          "turn": 723,
+          "object_alloc_calls": 2747641,
+          "object_free_calls": 2469678,
+          "memory_alloc_calls": 423797,
+          "object_reallocations": 30915,
+          "object_requested_bytes": 261210593,
+          "gc_cycles": 83,
+          "gc_ms": 0.5000000000006111,
+          "collected": 0,
+          "before": 204472320,
+          "after": 204472320,
+          "economy": 225.9999999999991,
+          "transport": 514.7000000000013,
+          "validation": 96.00000000000009,
+          "encode": 47.2999999999999,
+          "pack": 2.700000000000813,
+          "view": 68.99999999999906,
+          "strategic_other": 378.3999999999983
+        },
+        {
+          "turn": 724,
+          "object_alloc_calls": 2778738,
+          "object_free_calls": 2699074,
+          "memory_alloc_calls": 421969,
+          "object_reallocations": 42686,
+          "object_requested_bytes": 262861804,
+          "gc_cycles": 84,
+          "gc_ms": 94.69999999999779,
+          "collected": 53948,
+          "before": 204472320,
+          "after": 204472320,
+          "economy": 276.89999999999065,
+          "transport": 667.6000000000038,
+          "validation": 98.30000000000005,
+          "encode": 50.90000000000039,
+          "pack": 3.1999999999996476,
+          "view": 66.99999999999662,
+          "strategic_other": 351.0000000000098
+        },
+        {
+          "turn": 725,
+          "object_alloc_calls": 2557924,
+          "object_free_calls": 2356126,
+          "memory_alloc_calls": 411981,
+          "object_reallocations": 40197,
+          "object_requested_bytes": 252293927,
+          "gc_cycles": 67,
+          "gc_ms": 0.2999999999993008,
+          "collected": 0,
+          "before": 204472320,
+          "after": 245366784,
+          "economy": 265.40000000000157,
+          "transport": 414.90000000000117,
+          "validation": 90.50000000000047,
+          "encode": 48.09999999999981,
+          "pack": 2.8999999999985704,
+          "view": 69.20000000000215,
+          "strategic_other": 377.39999999999617
+        }
+      ],
+      "totals": {
+        "object_alloc_calls": 13475528,
+        "object_free_calls": 12609031,
+        "memory_alloc_calls": 2100026,
+        "object_reallocations": 187113,
+        "object_requested_bytes": 1292127655,
+        "gc_cycles": 384,
+        "gc_ms": 147.09999999999556,
+        "collected": 55620,
+        "economy": 1192.9999999999961,
+        "transport": 2523.000000000004,
+        "validation": 477.00000000000034,
+        "encode": 243.6999999999996,
+        "pack": 14.49999999999907,
+        "view": 336.59999999999803,
+        "strategic_other": 1919.3000000000034
+      }
+    },
+    "M": {
+      "rows": [
+        {
+          "turn": 721,
+          "object_alloc_calls": 2914417,
+          "object_free_calls": 2659607,
+          "memory_alloc_calls": 447295,
+          "object_reallocations": 40399,
+          "object_requested_bytes": 267790011,
+          "gc_cycles": 83,
+          "gc_ms": 0.300000000000189,
+          "collected": 0,
+          "before": 489029632,
+          "after": 586874880,
+          "economy": 198.60000000000247,
+          "transport": 611.8000000000008,
+          "validation": 92.20000000000006,
+          "encode": 47.20000000000013,
+          "pack": 3.0000000000001137,
+          "view": 68.40000000000046,
+          "strategic_other": 374.09999999999764
+        },
+        {
+          "turn": 722,
+          "object_alloc_calls": 2476926,
+          "object_free_calls": 2424259,
+          "memory_alloc_calls": 394984,
+          "object_reallocations": 32916,
+          "object_requested_bytes": 247982020,
+          "gc_cycles": 67,
+          "gc_ms": 50.40000000000067,
+          "collected": 1672,
+          "before": 586874880,
+          "after": 586874880,
+          "economy": 233.3000000000024,
+          "transport": 322.40000000000003,
+          "validation": 94.5999999999998,
+          "encode": 48.30000000000023,
+          "pack": 2.8999999999994586,
+          "view": 65.99999999999895,
+          "strategic_other": 431.39999999999736
+        },
+        {
+          "turn": 723,
+          "object_alloc_calls": 2747621,
+          "object_free_calls": 2469701,
+          "memory_alloc_calls": 423797,
+          "object_reallocations": 30915,
+          "object_requested_bytes": 261213973,
+          "gc_cycles": 83,
+          "gc_ms": 0.4999999999997229,
+          "collected": 0,
+          "before": 586874880,
+          "after": 586874880,
+          "economy": 223.40000000000066,
+          "transport": 511.00000000000273,
+          "validation": 92.3000000000016,
+          "encode": 47.80000000000051,
+          "pack": 3.0000000000001137,
+          "view": 67.20000000000148,
+          "strategic_other": 371.99999999999545
+        },
+        {
+          "turn": 724,
+          "object_alloc_calls": 2778682,
+          "object_free_calls": 2699029,
+          "memory_alloc_calls": 421969,
+          "object_reallocations": 42686,
+          "object_requested_bytes": 262865316,
+          "gc_cycles": 83,
+          "gc_ms": 99.99999999999964,
+          "collected": 54460,
+          "before": 586874880,
+          "after": 586874880,
+          "economy": 222.69999999999254,
+          "transport": 685.3000000000033,
+          "validation": 93.99999999999942,
+          "encode": 51.19999999999969,
+          "pack": 3.1999999999996476,
+          "view": 68.50000000000023,
+          "strategic_other": 338.6000000000049
+        },
+        {
+          "turn": 725,
+          "object_alloc_calls": 2557981,
+          "object_free_calls": 2356193,
+          "memory_alloc_calls": 411981,
+          "object_reallocations": 40197,
+          "object_requested_bytes": 252299735,
+          "gc_cycles": 67,
+          "gc_ms": 0.39999999999906777,
+          "collected": 0,
+          "before": 586874880,
+          "after": 586874880,
+          "economy": 244.79999999999615,
+          "transport": 395.4999999999984,
+          "validation": 112.0000000000001,
+          "encode": 51.09999999999992,
+          "pack": 3.0999999999998806,
+          "view": 67.70000000000209,
+          "strategic_other": 363.70000000000323
+        }
+      ],
+      "totals": {
+        "object_alloc_calls": 13475627,
+        "object_free_calls": 12608789,
+        "memory_alloc_calls": 2100026,
+        "object_reallocations": 187113,
+        "object_requested_bytes": 1292151055,
+        "gc_cycles": 383,
+        "gc_ms": 151.59999999999928,
+        "collected": 56132,
+        "economy": 1122.7999999999943,
+        "transport": 2526.000000000005,
+        "validation": 485.100000000001,
+        "encode": 245.60000000000048,
+        "pack": 15.199999999999214,
+        "view": 337.8000000000032,
+        "strategic_other": 1879.7999999999986
+      }
+    }
+  },
+  "timing_passed": false,
+  "memory": {
+    "A": {
+      "turns": 20,
+      "peak_rss": 2160279552,
+      "max_capacity": 281673728,
+      "last_capacity": 281673728,
+      "start_capacity": 162922496,
+      "checksum": "18d6623e4665e0fa7f1848a08ded6bcf1f73a194bcf6746674e79010436b6657",
+      "buffers": [
+        27,
+        161524841,
+        0
+      ],
+      "readiness_ms": 2985.433917
+    },
+    "B": {
+      "turns": 20,
+      "peak_rss": 2137767936,
+      "max_capacity": 245497856,
+      "last_capacity": 245497856,
+      "start_capacity": 204537856,
+      "checksum": "18d6623e4665e0fa7f1848a08ded6bcf1f73a194bcf6746674e79010436b6657",
+      "buffers": [
+        27,
+        161524841,
+        0
+      ],
+      "readiness_ms": 3302.9679374999996
+    },
+    "C": {
+      "turns": 20,
+      "peak_rss": 2223423488,
+      "max_capacity": 293928960,
+      "last_capacity": 293928960,
+      "start_capacity": 170065920,
+      "checksum": "18d6623e4665e0fa7f1848a08ded6bcf1f73a194bcf6746674e79010436b6657",
+      "buffers": [
+        27,
+        161524841,
+        0
+      ],
+      "readiness_ms": 2484.7228750000004
+    }
+  },
+  "memory_within_bounds": true,
+  "eligible": false
+}
