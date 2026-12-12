@@ -1,0 +1,49 @@
+{
+  "builds": {
+    "A": {
+      "files": 5136,
+      "bytes": 649223275,
+      "commit": "0f6d83f78dc75493ba0550cc703c29c8c0238cfa",
+      "content_sha256": "b7358c20079080e7527297295ad731f4867e40e10bb3b42f76a8e8c770432f06",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "007f90242a2678ec1aa71fc54637c81c2f7f379fb3137ad493a89e2e5309b2a8",
+        "runtime/python.zip": "5ebbb3b1dbe584f6cbfc0a0987fdd57e03e91d5c0826d7b24903c836a6b30557",
+        "runtime/build.json": "691c3a76a714c638573e183413eb88e0a94ecbfe978f97f0e0a06a2b79f613da",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    },
+    "B": {
+      "files": 5136,
+      "bytes": 649223955,
+      "commit": "69542701077c227d0f0f14127c269955c2b958f4",
+      "content_sha256": "dda2443df2cf3828e7259b3faac728d6db15174809fa0db50faeea95e09ecb88",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "6bbf51087657f5b0d4280a39e491eb514cee6f6f1206178453602c888bee3542",
+        "runtime/python.zip": "da05b0ea3556a4d6852b2924e223678ac98f5d82e85222f13d0fbe48a8ce51a9",
+        "runtime/build.json": "7c853acefd6de4d6d333097a6a9adf9769778fd8fa0228e0adb05f5a7a325b7f",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    }
+  },
+  "changed_assets": [
+    "runtime/build.json",
+    "runtime/engine-manifest.json",
+    "runtime/python.zip"
+  ],
+  "unchanged": 5134,
+  "changed_modules": [
+    "source/remake/faction_economy.py",
+    "source/remake/logistics_rules.py",
+    "source/remake/transport_candidates.py",
+    "source/remake/winter_forecast.py",
+    "source/remake/winter_travel.py"
+  ],
+  "diagnostic_sha256": {
+    "sites.so": "214840e8cec65b185ba8f3795217886489aa414239004797221ab95be2b30e52",
+    "count.so": "42c2a0d7db1428b7d7d38a1f0129a205c7da3d3645f298c60e5fec8b0cee5311"
+  }
+}

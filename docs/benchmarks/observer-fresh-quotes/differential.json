@@ -1,0 +1,22 @@
+{
+  "seed": 470018,
+  "pages": 1024,
+  "totals": {
+    "idle": 119,
+    "page_targets": 4172,
+    "offers": 90290,
+    "rejection_entries": 37548,
+    "deadline": 90,
+    "wider": 70,
+    "subset": 79,
+    "order": 131,
+    "hold": 77,
+    "clear": 68,
+    "change": 85,
+    "reorder": 72,
+    "failed": 72,
+    "reverse": 84,
+    "books": 77
+  },
+  "ordered_sha256": "e95ed428270dac5ea42fbfd435a640f9f96c5cd38dbc14111c2f206dba106923"
+}

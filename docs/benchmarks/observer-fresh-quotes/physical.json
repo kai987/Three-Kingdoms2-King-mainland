@@ -1,0 +1,13 @@
+{
+  "seed": 480508,
+  "totals": {
+    "cases": 6832,
+    "clipped": 3416,
+    "delayed": 6013,
+    "blocked": 29,
+    "cumulative_meals": 81088,
+    "loss_profiles": 4096,
+    "days": 579341
+  },
+  "matched_sha256": "b6ca592e5cb54aca7e2c59bf61900a26ee4cb948bc06675e59614427bc53d990"
+}
