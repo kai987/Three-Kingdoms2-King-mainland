@@ -1,6 +1,5 @@
 """Dated demand derived from the faction's published grain forecasts."""
 from dataclasses import dataclass
-from functools import cached_property
 
 from . import granary_demand, strategic_granary
 from . import army_relief, convoy_relief, faction_economy, historical_campaigns, winter_strategy, winter_weather
@@ -24,7 +23,7 @@ class Demand:
     gold: int = 0
     plan_id: str | None = None
 
-    @cached_property
+    @property
     def key(self):
         base = f'{self.owner}/{self.kind}/{self.target}'
         return base if self.plan_id is None else f'{base}/{self.plan_id}'

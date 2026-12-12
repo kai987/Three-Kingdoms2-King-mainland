@@ -1,0 +1,48 @@
+{
+  "builds": {
+    "A": {
+      "files": 5136,
+      "bytes": 649223275,
+      "commit": "7c3a4b75b8dbaca821777974af971cf0ba673447",
+      "content_sha256": "0890672c02de6a2483bc212526b100d7a7271546d964f2c0cd8fb4a6ef9b3932",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "d66b6d4fea32cac77fb5ef8fdfaaf06d39b62caa3b393951d04d12862fcbd6d4",
+        "runtime/python.zip": "5ebbb3b1dbe584f6cbfc0a0987fdd57e03e91d5c0826d7b24903c836a6b30557",
+        "runtime/build.json": "336297e49cf8d79b9042055c152b747cbc8a2f51c63a8d05652167c35c1d9ed1",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    },
+    "B": {
+      "files": 5136,
+      "bytes": 649224178,
+      "commit": "73af3af8ce5753d3d43b01f266fb991fca65c938",
+      "content_sha256": "63c475826329c056349e61729b90cb6457b353752e549f48ca94e4020e298760",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "10ade37216dccc44a1d275882c82f4de1710f8d1c45f9f9dd68ba1aa1057e180",
+        "runtime/python.zip": "da33c447c800e01a2f0070c7520c2ef7cd480aba5f2402b5e3e41839bba17f7c",
+        "runtime/build.json": "7f203a45988b98025363cb37e1d6b1c40223a63b2d8d9bff19c4421a73583d32",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    }
+  },
+  "changed_assets": [
+    "runtime/build.json",
+    "runtime/engine-manifest.json",
+    "runtime/python.zip"
+  ],
+  "unchanged": 5134,
+  "changed_modules": [
+    "source/remake/transport_candidates.py",
+    "source/remake/transport_coordination.py",
+    "source/remake/transport_demands.py",
+    "source/remake/transport_offer_cache.py"
+  ],
+  "diagnostic_sha256": {
+    "sites.so": "214840e8cec65b185ba8f3795217886489aa414239004797221ab95be2b30e52",
+    "count.so": "42c2a0d7db1428b7d7d38a1f0129a205c7da3d3645f298c60e5fec8b0cee5311"
+  }
+}

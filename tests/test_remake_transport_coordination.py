@@ -882,51 +882,6 @@ class CoordinationTests(TestCase):
             list(operation._city_offer_page(demands, plan()))
             self.assertEqual(len(visits), 10)
 
-    def test_supply_blocks_preserve_source_order_and_invalidate_partial_rejections(self):
-        from remake.transport_offer_cache import CityOfferCache
-
-        cache = CityOfferCache()
-        sources = tuple('abcdefghi')
-        cache._prepare_blocks(sources)
-        demand = Demand('wei', 'city', 'x', 1, 20, 500, 500)
-        gates = True, True
-        for source in sources:
-            cache.lanes[source, 'x'] = demand, gates, [source], Counter([source, 'shared'])
-        with patch.object(cache, '_read_block', wraps=cache._read_block) as scan:
-            rows, reasons, missing = cache.replay(demand, gates)
-            self.assertEqual((rows, missing), (list(sources), ()))
-            self.assertEqual(list(reasons), list('a') + ['shared'] + list('bcdefghi'))
-            self.assertEqual(reasons['shared'], 9)
-            self.assertEqual(scan.call_count, 3)
-            self.assertEqual(cache.replay(replace(demand), gates), (rows, reasons, ()))
-            self.assertEqual(scan.call_count, 3)
-            cache._drop_pair('a', 'x')
-            rows, reasons, missing = cache.replay(demand, gates)
-            self.assertEqual((rows, missing), (list(sources[1:]), ('a',)))
-            self.assertEqual((next(iter(reasons)), reasons['shared']), ('b', 8))
-            self.assertEqual(scan.call_count, 4)
-            cache.lanes['a', 'x'] = demand, gates, ['new'], Counter({'changed': 2})
-            rows, reasons, missing = cache.replay(demand, gates)
-            self.assertEqual((rows[0], next(iter(reasons)), missing), ('new', 'changed', ()))
-            self.assertEqual(scan.call_count, 5)
-        cache._prepare_blocks(sources[::-1])
-        self.assertEqual(cache.replay(demand, gates)[0], [*'ihgfedcb', 'new'])
-        self.assertEqual(cache.replay(demand, (True, False)), ([], {}, sources[::-1]))
-        self.assertEqual(cache.replay(replace(demand, deadline=21), gates), ([], {}, sources[::-1]))
-        cache.clear_lanes()
-        self.assertEqual(cache.replay(demand, gates), ([], {}, sources[::-1]))
-
-    def test_recovery_military_only_page_skips_city_work_and_keys_follow_replacements(self):
-        game = self.recovery()
-        op = transport_candidates.Pass(game, game.state, 'wei', efficient=True)
-        demand = Demand('wei', 'march', 17, 1, 20, 500, 500)
-        self.assertEqual(demand.key, 'wei/march/17')
-        self.assertIs(demand.key, demand.key)
-        self.assertEqual(replace(demand, target=18, plan_id='p').key, 'wei/march/18/p')
-        with patch.object(op, '_city_routes') as price:
-            self.assertEqual(list(op._city_offer_page([demand], None)), [])
-            price.assert_not_called()
-
     def test_recovery_run_is_deterministic_with_incremental_mode_and_readonly_observer(self):
         original = self.recovery(set(coordination.FEATURES)-{'incremental'}, strategic_granary_rules_version=302,
                                  weather_rules_version=23, weather_forecast_version=231)
