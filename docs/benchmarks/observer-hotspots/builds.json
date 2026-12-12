@@ -1,0 +1,45 @@
+{
+  "builds": {
+    "A": {
+      "files": 5136,
+      "bytes": 649221699,
+      "commit": "e0eb79d6d087c3c61d38771190a617f562fb550c",
+      "content_sha256": "2624dea6ce90179ef994fd6c0eea7af3f1aff6f8e5b21aa91b5172f451d17e36",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "a4f5750afc3bf8f0d227503d356ae8d5ab086383eab542a698b9285f18535d3e",
+        "runtime/python.zip": "b1a2deff26fef850c385ff27f2d101e4d1a8b6b12dbc37a172915a4515d0d39d",
+        "runtime/build.json": "98af486f73873f0beec8461542895c662a7c74597c96b058a174402306ecc800",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    },
+    "B": {
+      "files": 5136,
+      "bytes": 649221882,
+      "commit": "23aaefc8202a212e7718cedc19c230d41d466c5e",
+      "content_sha256": "b2d5b03dad16f87a01c0497e29b902188dbc649dc60f22019382dac7c80a6cce",
+      "sha256": {
+        "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+        "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+        "runtime/engine-manifest.json": "c8c2515961a3f02342aab4363bf536fbc96a6c01726923d2949badd18d7ce1ec",
+        "runtime/python.zip": "34e588a9d9d86a5f3b65c0e8d61c95a00653926b423212adf607ef4e27b58056",
+        "runtime/build.json": "363c1049006d207bf133cd6f337d922ca7c73afb2a966f2cea49c1a3a7af1c08",
+        "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+      }
+    }
+  },
+  "changed_assets": [
+    "runtime/build.json",
+    "runtime/engine-manifest.json",
+    "runtime/python.zip"
+  ],
+  "unchanged": 5134,
+  "changed_modules": [
+    "source/remake/officers.py"
+  ],
+  "diagnostic_sha256": {
+    "sites.so": "214840e8cec65b185ba8f3795217886489aa414239004797221ab95be2b30e52",
+    "count.so": "42c2a0d7db1428b7d7d38a1f0129a205c7da3d3645f298c60e5fec8b0cee5311"
+  }
+}
