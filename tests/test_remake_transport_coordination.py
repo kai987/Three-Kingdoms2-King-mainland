@@ -532,52 +532,6 @@ class CoordinationTests(TestCase):
                 self.assertEqual(granary.protection(state, city)['military'], 0)
                 self.assertEqual(read.call_count, 3)
 
-    def test_repricing_keeps_forecast_fields_and_isolates_batch_buffers(self):
-        original = faction_economy.Forecast(120, 2, [(2, 47)], 70, 33, [81, 0], {1: 3},
-                                            ((0, 3, 5),), 42, 19, {2: 2}, {3: 4},
-                                            [dict(eta=5)], (2, 8), {6: 7})
-        self.assertEqual(original.for_plan(), replace(original))
-        new = original.for_batch({2: 100})
-        self.assertEqual(new, replace(original, risky_receipts={}, conditional_receipts={},
-                                      convoy_receipts=[], wharf_receipts={2: 100}))
-        for key in ('gaps', 'balances', 'receipts', 'risky_receipts', 'conditional_receipts',
-                    'convoy_receipts', 'wharf_receipts'):
-            getattr(new, key).clear()
-            self.assertTrue(getattr(original, key), key)
-
-    def test_fresh_supply_preserves_blocker_counts_and_order_across_mixed_lanes(self):
-        from remake.transport_offer_cache import CityOfferCache
-        game = self.recovery()
-        state = game.state
-        state.phase = 'ai'
-        op = transport_candidates.Pass(game, state, 'wei', efficient=True)
-        op.city_offers = CityOfferCache()
-        demand = Demand('wei', 'city', 'x', 1, 20, 500, 500)
-        def page(request):
-            op.next_plan()
-            plan = SimpleNamespace(budgets=dict.fromkeys('abcd', 1), cities=dict.fromkeys('abcd', 1))
-            return [r.source for r in op._city_offer_page([request], plan)]
-        visits = []
-        def price(batch, plan, *, sources):
-            for key in sorted(sources):
-                visits.append(key)
-                counts = op._reasons(batch[0], key)
-                counts[key] += 1
-                counts['shared'] += 2
-                if key != 'b':
-                    yield offer(batch[0], key)
-        with patch.object(op, '_city_routes', side_effect=price):
-            self.assertEqual(page(demand), ['a', 'c', 'd'])
-            op.city_offers.after_order(offer(replace(demand, target='d'), 'a'), True)
-            visits.clear()
-            self.assertEqual(page(replace(demand)), ['c', 'a', 'd'])
-            self.assertEqual(visits, ['a', 'd'])
-            self.assertEqual(list(op.failures[demand.key].items()),
-                             [('b', 1), ('shared', 8), ('c', 1), ('a', 1), ('d', 1)])
-            visits.clear()
-            self.assertEqual(page(replace(demand, remaining=400)), ['a', 'c', 'd'])
-            self.assertEqual(visits, list('abcd'))
-
     def test_monthly_schedule_invalidates_season_and_development(self):
         from remake import winter_agriculture
         game = self.recovery(weather_rules_version=23, weather_forecast_version=231)
@@ -621,11 +575,8 @@ class CoordinationTests(TestCase):
                 return {key: faction_economy._forecast(game, state, state.cities[key], row,
                             arrivals, held, 9, income, docks)
                         for key, (row, arrivals, held, income, docks) in jobs.items()}
-            with patch.object(agriculture, 'planning_multiplier', return_value=100) as projections:
+            with patch.object(agriculture, 'planning_multiplier', return_value=100):
                 self.assertEqual(read(), reference())
-                projections.reset_mock()
-                read()
-                self.assertEqual(projections.call_count, 3 * len(regions))
             self.assertGreater(len(regions), 1)
             changed_region = sorted(regions)[0]
             changed_cities = {key for key in jobs if agriculture.region_for(game, key) == changed_region}

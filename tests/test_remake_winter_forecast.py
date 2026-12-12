@@ -186,38 +186,6 @@ class WinterForecastTests(TestCase):
         self.assertIsNotNone(granary_planning._risk(game,state,route,offset=25,seasonal=True))
         self.assertEqual(travel.closed_at_node(state,route,0),reach)
 
-    def test_departure_offsets_and_army_meals_share_only_identical_observations(self):
-        game = self.campaign()
-        state = game.state
-        state.phase = 'ai'
-        route, back = self.route(game, river=True)
-        reach = next(p.reach for p in travel.plan(game, route)
-                     if p.reach in self.catalog.climate.frozen_reaches)
-        pool = state.extension[weather.POOL]
-        days = route['days'] * travel.QUANTA
-        def meals():
-            return forecast.ration_profile(game, state, deepcopy(route), position=0, stop=None,
-                                           ordinal=270, start_in=13)
-        original = meals()
-        delayed = forecast.estimate(game, state, route, start_in=13, conservative=True)
-        with game._strategy_routes(), patch.object(forecast, '_legs', wraps=forecast._legs) as sections:
-            with travel.candidate_quotes(game, state):
-                forecast.estimate(game, state, route)
-                self.assertEqual(meals(), original)
-                self.assertEqual(forecast.estimate(game, state, deepcopy(route), start_in=13,
-                                                   conservative=True), delayed)
-                self.assertEqual(sections.call_count, 1)
-                forecast.estimate(game, state, back)
-                forecast.estimate(game, state, route, position=1)
-                forecast.estimate(game, state, route, stop=days-1)
-                self.assertEqual(sections.call_count, 4)
-            pool['ice'][reach].update(state=3, index=6000)
-            with travel.candidate_quotes(game, state):
-                frozen = forecast.estimate(game, state, route)
-                self.assertEqual(frozen['currently_blocked'], reach)
-                self.assertEqual(sections.call_count, 5)
-        self.assertEqual(frozen, forecast.estimate(game, state, route))
-
     def test_planning_duplicates_and_live_weather_on_equal_tick(self):
         game = self.campaign()
         state = game.state

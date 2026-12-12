@@ -394,26 +394,16 @@ class Pass:
         groups, by_target = defaultdict(list), defaultdict(list)
         for target, demand in active.items():
             missing = []
-            offers = by_target[target]
-            blockers = None
-            matched = demand
             for source in plan.budgets:
                 entry = cache.lanes.get((source, target))
-                if entry is None or entry[1] != gates or (entry[0] is not matched and entry[0] != demand):
+                if entry is None or entry[0] != demand or entry[1] != gates:
                     missing.append(source)
                     continue
-                # A batch writes the same immutable demand into each priced
-                # lane. Only skip equality for an object already matched here.
-                matched, _, rows, reasons = entry
-                if rows:
-                    offers.extend(rows)
+                rows, reasons = entry[2:]
+                self.work['reused_city_candidates'] += len(rows)
+                by_target[target].extend(rows)
                 if reasons:
-                    if blockers is None:
-                        blockers = self.failures[demand.key]
-                    for reason, amount in reasons.items():
-                        blockers[reason] += amount
-            if len(missing) < len(plan.budgets):
-                self.work['reused_city_candidates'] += len(offers)
+                    self.failures[demand.key].update(reasons)
             if missing:
                 groups[tuple(missing)].append(demand)
 
@@ -426,20 +416,13 @@ class Pass:
             finally:
                 self.lane_reasons = None
             for demand in batch:
-                target = demand.target
-                rows = by_target[target]
-                blockers = None
                 for source in sources:
-                    key = source, target
+                    key = source, demand.target
                     offers, blocked = fresh.get(key, ()), reasons.get(key, ())
                     cache.lanes[key] = demand, gates, offers, blocked
-                    if offers:
-                        rows.extend(offers)
+                    by_target[demand.target].extend(offers)
                     if blocked:
-                        if blockers is None:
-                            blockers = self.failures[demand.key]
-                        for reason, amount in blocked.items():
-                            blockers[reason] += amount
+                        self.failures[demand.key].update(blocked)
         for target in active:
             yield from by_target[target]
 

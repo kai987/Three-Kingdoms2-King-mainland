@@ -1,6 +1,6 @@
 """Read-only budgets, dated city forecasts and command-local resource commitments."""
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from . import ai_core, city_economy, domestic, facilities, historical_campaigns
 from . import logistics, logistics_rules, logistics_strategy, military_budget, winter_agriculture, winter_climate
@@ -141,21 +141,6 @@ class Forecast:
     agricultural_risk: tuple[int, int] | None = None
     wharf_receipts: dict = field(default_factory=dict)
 
-    def for_batch(self, docks):
-        """Copy mutable balance results. Rebuild commitment details for this plan."""
-        return Forecast(self.monthly, self.zero_in, self.gaps.copy(), self.reserve, self.late_gap,
-                        self.balances.copy(), self.receipts.copy(), self.timeline, self.room,
-                        self.first_missing, agricultural_risk=self.agricultural_risk,
-                        wharf_receipts=docks.copy())
-
-    def for_plan(self):
-        # Balance arrays are read-only inside one recovery phase. Per-plan
-        # receipts are assigned on the copy after applying current commitments.
-        return Forecast(self.monthly, self.zero_in, self.gaps, self.reserve, self.late_gap,
-                        self.balances, self.receipts, self.timeline, self.room, self.first_missing,
-                        self.risky_receipts, self.conditional_receipts, self.convoy_receipts,
-                        self.agricultural_risk, self.wharf_receipts)
-
 
 def balance(stock, timeline, deliveries=(), *, before_meals=None):
     """Deliveries arrive after the ration installment at the same turn."""
@@ -243,7 +228,7 @@ def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf
     return forecast
 
 
-def _monthly_schedule(game, state, city, row, turns, next_income, cache, *, regional=None):
+def _monthly_schedule(game, state, city, row, turns, next_income, cache):
     # Cash, in-transit cargo and booked grain affect the daily balance, but do
     # not affect the month's production or the cost of feeding these troops.
     development = state.extension.get('city_development', {}).get('cities', {}).get(city.id)
@@ -259,16 +244,9 @@ def _monthly_schedule(game, state, city, row, turns, next_income, cache, *, regi
         dates = [divmod(state.year * 12 + state.month - 1 + offset // 3, 12)
                  for offset in range(3, opening + turns + 1, 3)]
         cache[dates_key] = tuple((year, month + 1) for year, month in dates)
-    # A batch has one date range and cannot settle a new weather observation.
-    # This table expires before the next batch, including at the same tick.
-    if regional is not None and region in regional:
-        weather = regional[region]
-    else:
-        weather = tuple((winter_agriculture.multiplier(state, region, date) if climate else 100,
-                         winter_agriculture.planning_multiplier(state, region, date) if planning else 100)
-                        for date in cache[dates_key])
-        if regional is not None:
-            regional[region] = weather
+    weather = tuple((winter_agriculture.multiplier(state, region, date) if climate else 100,
+                     winter_agriculture.planning_multiplier(state, region, date) if planning else 100)
+                    for date in cache[dates_key])
     bonus = domestic.earned_grain(state, city.id, next_income)
     harvest = facilities.harvest_bonus(game, state, city) if state.month == facilities.HARVEST_MONTH else None
     basis = (period, city_economy.production_basis(game, state, city.id, development),
@@ -298,18 +276,20 @@ def _forecast_batch(game, state, jobs, turns):
         cache = phase[1].setdefault(('city_grain_forecasts', opening, logistics.LIMIT), {})
     schedule = (phase[1].setdefault('monthly_schedules', {})
                 if phase is not None and phase[0] is game.catalog.data else None)
-    misses, forecasts, signatures, regional = {}, {}, {}, {}
+    misses, forecasts, signatures = {}, {}, {}
     for key, (row, inbound, held, income, docks) in jobs.items():
         city = state.cities[key]
         docks = docks or {}
-        months = _monthly_schedule(game, state, city, row, turns, income, schedule, regional=regional)
+        months = _monthly_schedule(game, state, city, row, turns, income, schedule)
         rations = row['residents'] + row['garrison']
         signature = (turns, city.grain, held, row['fixed'], row['safety_reserve'], rations,
                      row['wage_grain'], months, tuple(inbound.items()), tuple(docks.items()))
         cached = cache.get(key)
         if cached is not None and signature == cached[0]:
             prior = cached[1]
-            forecasts[key] = prior.for_batch(docks)
+            forecasts[key] = replace(prior, gaps=prior.gaps.copy(), balances=prior.balances.copy(),
+                receipts=prior.receipts.copy(), risky_receipts={}, conditional_receipts={}, convoy_receipts=[],
+                wharf_receipts=docks.copy())
         else:
             signatures[key] = signature
             misses[key] = dict(grain=city.grain, booked=held, fixed=row['fixed'], safety=row['safety_reserve'],
@@ -335,7 +315,8 @@ def _forecast_batch(game, state, jobs, turns):
                                   agricultural_risk=tuple(risk) if risk else None, wharf_receipts=docks or {})
         if phase is not None:
             built = forecasts[key]
-            cache[key] = signatures[key], built.for_batch(built.wharf_receipts)
+            cache[key] = signatures[key], replace(built, gaps=built.gaps.copy(), balances=built.balances.copy(),
+                                         receipts=built.receipts.copy())
     return forecasts
 
 
@@ -501,7 +482,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                      wharf_inbound.get(key))
             prior = economy_memo.get(key)
             if prior is not None and prior[0] is base_row and prior[1] == flows:
-                budgets[key], forecast[key] = prior[2].copy(), prior[3].for_plan()
+                budgets[key], forecast[key] = prior[2].copy(), replace(prior[3])
                 continue
             updated[key] = row
             row_inputs[key] = base_row, flows
@@ -525,7 +506,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                       row['wage_grain'], minimum, safety, tuple(sorted(shipments[key].items())),
                       tuple(sorted(docks.items())) if docks else ())
             if cached is not None and cached[1] == inputs:
-                reused[key] = cached[2].for_plan()
+                reused[key] = replace(cached[2])
                 continue
             signatures[key] = inputs
         jobs[key] = row, shipments[key], held, next_income, docks
@@ -536,7 +517,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
         docks = wharf_inbound.get(key)
         if key in fresh and forecast_memo is not None:
             forecast_memo[key] = jobs[key][3], signatures[key], fresh[key]
-            projected = fresh[key].for_plan()
+            projected = replace(fresh[key])
         else:
             projected = fresh[key] if key in fresh else reused[key]
         if granary or coordinated:
@@ -562,7 +543,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                    exportable=max(0, city.grain-held-reserve))
         row.update(capacity(game, state, city, row))
         if economy_memo is not None:
-            economy_memo[key] = (*row_inputs[key], row.copy(), projected.for_plan())
+            economy_memo[key] = (*row_inputs[key], row.copy(), replace(projected))
     return FactionEconomyPlan(owner, budgets, forecast, book,
                              sum(state.officers[ident].troops for ident in away))
 

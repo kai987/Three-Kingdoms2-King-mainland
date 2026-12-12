@@ -1,6 +1,5 @@
 """Public seasonal estimates for V2.3.1. Actual travel uses winter_travel.day."""
 from functools import lru_cache
-from itertools import chain, repeat
 from types import SimpleNamespace
 from typing import NamedTuple
 
@@ -266,35 +265,21 @@ def _profile(legs, ordinal, start, options, marks, ice_marks):
     return result, tuple(meals)
 
 
-def _projection_inputs(game, state, quote, position, stop):
-    # Both army meals and supply quotes read these physical sections. Departure
-    # time and risk policy affect the projections, not the route observations.
-    cache = travel._planning_forecasts(game, state, quote)
-    key = 'projection_inputs', position, stop
-    if cache is not None and key in cache:
-        return cache[key]
+def ration_profile(game, state, quote, *, position, stop, ordinal, start_in):
+    """Dated public projection, including each physical checkpoint's final meal."""
     pool = state.extension[weather.POOL]
     legs = _legs(game, quote, position, stop)
     parts = {part for sections, _ in legs for part, _ in sections}
-    marks = tuple((region, cell['depth'], cell['severity'], cell['cold'])
-                  for region in sorted({p.region for p in parts}) for cell in (pool['regions'][region],))
+    marks = tuple((key, cell['depth'], cell['severity'], cell['cold'])
+                  for key in sorted({p.region for p in parts}) for cell in (pool['regions'][key],))
     ice_marks = []
-    for reach_id in sorted({p.reach for p in parts if p.reach in pool['ice']}):
-        reach = game.catalog.climate.reaches[reach_id]
-        cell = pool['ice'][reach_id]
+    for key in sorted({p.reach for p in parts if p.reach in pool['ice']}):
+        reach = game.catalog.climate.reaches[key]
+        cell = pool['ice'][key]
         region = reach['freeze_region_id']
-        ice_marks.append((reach_id, region, cell['index'], cell['state'], reach['freeze_sensitivity'],
+        ice_marks.append((key, region, cell['index'], cell['state'], reach['freeze_sensitivity'],
                           pool['regions'][region]['cold']))
-    inputs = legs, tuple(sorted(pool['options'].items())), marks, tuple(ice_marks)
-    if cache is not None:
-        cache[key] = inputs
-    return inputs
-
-
-def ration_profile(game, state, quote, *, position, stop, ordinal, start_in):
-    """Dated public projection, including each physical checkpoint's final meal."""
-    legs, options, marks, ice_marks = _projection_inputs(game, state, quote, position, stop)
-    return _profile(legs, ordinal, start_in, options, marks, ice_marks)
+    return _profile(legs, ordinal, start_in, tuple(sorted(pool['options'].items())), marks, tuple(ice_marks))
 
 
 def estimate(game, state, quote, *, position=0, stop=None, start_in=0, conservative=False):
@@ -311,9 +296,22 @@ def estimate(game, state, quote, *, position=0, stop=None, start_in=0, conservat
 
 
 def _estimate_uncached(game,state,quote,*,position=0,stop=None,start_in=0,conservative=False):
-    legs, options, marks, ice_marks = _projection_inputs(game, state, quote, position, stop)
+    pool=state.extension[weather.POOL]
+    legs=_legs(game,quote,position,stop)
+    parts={part for sections,_ in legs for part,_ in sections}
+    regions={part.region for part in parts}
+    reaches={part.reach for part in parts if part.reach in pool['ice']}
+    marks=tuple((key,cell['depth'],cell['severity'],cell['cold']) for key in sorted(regions)
+                for cell in (pool['regions'][key],))
+    ice_marks=[]
+    for key in sorted(reaches):
+        reach=game.catalog.climate.reaches[key]
+        cell=pool['ice'][key]
+        region=reach['freeze_region_id']
+        ice_marks.append((key,region,cell['index'],cell['state'],reach['freeze_sensitivity'],
+                          pool['regions'][region]['cold']))
     ordinal=weather.ordinal((state.year,state.month,state.day))%360
-    result=_route(legs,ordinal,start_in,options,marks,ice_marks,conservative)
+    result=_route(legs,ordinal,start_in,tuple(sorted(pool['options'].items())),marks,tuple(ice_marks),conservative)
     base, base_food=_base(legs)
     blocked=travel.closed_at_node(state,quote,position)
     if blocked is None and legs:
@@ -366,9 +364,12 @@ def _net_cargo(grain,total_weight,days,remainder):
     weight,extra=divmod(total_weight,days)
     if not grain or not (weight or extra):
         return grain
-    # The first extra days carry one additional unit of exposure.
-    rates = chain(repeat(weight + 1, extra), repeat(weight, days - extra))
-    return rules._apply_weights(grain, remainder, rates)[0]
+    for index in range(days):
+        lost,remainder=rules.cargo_loss(grain,weight+(index<extra),remainder)
+        grain-=lost
+        if not grain:
+            break
+    return grain
 
 
 def snowpack_risk(state, region, *, days=10):

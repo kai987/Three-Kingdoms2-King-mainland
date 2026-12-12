@@ -245,12 +245,9 @@ def _project_cargo(grain, remainder, weights):
 
 
 def _apply_weights(grain, remainder, weights):
-    # Same capped quotient and carried remainder as cargo_loss, one day at
-    # a time. Do not combine days or drop the remainder when the hold empties.
-    scale = LOSS_SCALE
     for weighted_bps in weights:
-        lost, remainder = divmod(grain * weighted_bps + remainder, scale)
-        grain = grain - lost if lost < grain else 0
+        lost, remainder = cargo_loss(grain, weighted_bps, remainder)
+        grain -= lost
     return grain, remainder
 
 

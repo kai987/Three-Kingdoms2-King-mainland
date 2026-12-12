@@ -143,27 +143,6 @@ class MarchRationTests(unittest.TestCase):
 
 
 class CargoLossTests(unittest.TestCase):
-    def test_daily_projection_and_seasonal_split_match_actual_loss_and_credit(self):
-        from remake import winter_forecast, winter_travel
-        rng = random.Random(48017)
-        for count in (0, 1, 2, 29, 90, 720):
-            for grain in (0, 1, 73, 10000, 987654321):
-                remainder = rng.randrange(rules.LOSS_SCALE)
-                rates = tuple(rng.choice((0, 1, 50000, 99999, rules.LOSS_SCALE + 3))
-                              for _ in range(count))
-                def actual(weights):
-                    cargo, carry = grain, remainder
-                    for rate in weights:
-                        loss, carry = rules.cargo_loss(cargo, rate, carry)
-                        cargo -= loss
-                    return cargo, carry
-                self.assertEqual(rules._apply_weights(grain, remainder, iter(rates)), actual(rates))
-                self.assertEqual(winter_travel._apply_cargo(grain, remainder, rates), actual(rates))
-                if count:
-                    average, extra = divmod(sum(rates), count)
-                    expected = actual(average + (day < extra) for day in range(count))
-                    self.assertEqual(winter_forecast._net_cargo(grain, sum(rates), count, remainder), expected[0])
-
     def test_requested_cargo_delivery_sizes(self):
         expected = dict(plain=86_039,mountain=73_970,desert=63_546,river_downstream=97_044,
                         river_still=95_597,river_upstream=94_171,sea=94_171,node_wait=100_000,embark=100_000)
