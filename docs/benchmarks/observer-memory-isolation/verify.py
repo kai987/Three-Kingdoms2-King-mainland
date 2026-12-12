@@ -107,6 +107,9 @@ def summary():
 def main():
     if not __debug__:
         raise RuntimeError('Run without -O so the archived checks are active')
+    if sys.argv[1:]==['memory']:
+        print(json.dumps(dict(counts=parity(),**safety()),indent=2))
+        return
     if sys.argv[1:]==['parity']:
         print(json.dumps(parity(),indent=2))
         return

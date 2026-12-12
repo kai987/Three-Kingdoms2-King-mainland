@@ -60,4 +60,4 @@ def analysis(report):
 
 
 if __name__=='__main__':
-    print(json.dumps(analysis(read(HERE/'results.json')),indent=2))
+    print(json.dumps(analysis(read(HERE/'memory-results.json')),indent=2))
