@@ -8,7 +8,7 @@ from copy import deepcopy
 from dataclasses import replace
 
 from .errors import GameError
-from . import capital_openings, command_books, economy_rules, grain_market, grain_units
+from . import capital_openings, command_books, economy_rules, grain_market, grain_units, market_pricing
 from .officers import parse_officer_ref, deserialize_officer_ref, ref_sort_key, is_generated_ref
 from .city_economy import tier_at
 
@@ -330,7 +330,6 @@ def market_base(game, town, direction, state):
 
 def market_rate(game, town, direction, month, *, state=None, city=None):
     if city is not None:
-        from . import market_pricing
         quote = market_pricing.snapshot(game, state, city, town)
         if quote is not None:
             return quote[direction]
@@ -349,7 +348,6 @@ MARKET_FAILURES = {
 
 
 def _trade_quote(game, state, city, town, direction):
-    from . import market_pricing
     price = market_pricing.snapshot(game, state, city.id, town)
     rate = price[direction] if price else market_rate(game, town, direction, state.month, state=state)
     batch, cap = _rule(game, 'trade_batch_grain'), _rule(game, 'trade_max_batches')
@@ -379,7 +377,6 @@ def _trade_quote(game, state, city, town, direction):
 
 
 def trade(game, state, payload, owner):
-    from . import market_pricing
     fields = {'city', 'actor', 'direction', 'batches'}
     if isinstance(payload, dict) and 'price_token' in payload:
         fields.add('price_token')
@@ -916,7 +913,6 @@ def view(game, state):
         if market is not None:
             result['cities'][key]['market'] = dict(market, next_restock_month=(state.month % 12) + 1,
                 next_restock_year=state.year + (state.month == 12))
-            from . import market_pricing
             if (city.owner == state.player or state.player == 'observer') and market_pricing.stage(state):
                 result['cities'][key]['market']['price'] = market_pricing.snapshot(game,state,key,row['town'])
     if economy_rules.version(state) == economy_rules.CURRENT:

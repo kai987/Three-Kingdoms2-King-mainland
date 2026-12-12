@@ -6,6 +6,8 @@ The campaign runtime owns random storm severity and exactly-once settlement.
 """
 from math import ceil, cos, isfinite, radians
 
+from . import march_core
+
 
 def _json_numbers(value):
     """Clone JSON data using the same integral-number spelling as browsers.
@@ -220,23 +222,20 @@ _python_allocate_survivors = allocate_survivors
 
 
 def route_allowed(data, route, source, target):
-    from .march_core import enabled, invoke
-    if enabled():
-        return invoke('allowed', data=data, route=route, source=source, target=target)
+    if march_core.enabled():
+        return march_core.invoke('allowed', data=data, route=route, source=source, target=target)
     return _python_route_allowed(data, route, source, target)
 
 
 def evaluate_leg(data, route, source, target, departure_month):
-    from .march_core import enabled, invoke
-    if enabled():
-        return invoke('evaluate_leg', data=data, route=route, source=source,
-                      target=target, month=departure_month)
+    if march_core.enabled():
+        return march_core.invoke('evaluate_leg', data=data, route=route, source=source,
+                                 target=target, month=departure_month)
     return _python_evaluate_leg(data, route, source, target, departure_month)
 
 
 def allocate_survivors(troops, numerator, denominator):
-    from .march_core import enabled, invoke
-    if enabled():
-        return invoke('allocate', troops=list(troops), numerator=numerator,
-                      denominator=denominator)
+    if march_core.enabled():
+        return march_core.invoke('allocate', troops=list(troops), numerator=numerator,
+                                 denominator=denominator)
     return _python_allocate_survivors(troops, numerator, denominator)

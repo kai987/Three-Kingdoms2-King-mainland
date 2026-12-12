@@ -3,7 +3,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field, replace
 
 from . import ai_core, city_economy, domestic, facilities, historical_campaigns
-from . import logistics, logistics_rules, logistics_strategy, military_budget
+from . import logistics, logistics_rules, logistics_strategy, military_budget, winter_agriculture, winter_climate
 
 HORIZON = 9
 
@@ -162,7 +162,6 @@ def balance(stock, timeline, deliveries=(), *, before_meals=None):
 
 def _forecast_months(game, state, city, row, turns, next_income):
     """Dated income and ration rules are shared with actual city settlement."""
-    from . import winter_agriculture
     region = winter_agriculture.region_for(game, city.id) if winter_agriculture.planning_enabled(state) else None
     reserves = city.reserves
     opening = (state.day - 1) // 10
@@ -232,7 +231,6 @@ def _forecast(game, state, city, row, inbound, booked, turns, next_income, wharf
 def _monthly_schedule(game, state, city, row, turns, next_income, cache):
     # Cash, in-transit cargo and booked grain affect the daily balance, but do
     # not affect the month's production or the cost of feeding these troops.
-    from . import winter_agriculture, winter_climate
     development = state.extension.get('city_development', {}).get('cities', {}).get(city.id)
     if cache is None or development is None:
         return list(_forecast_months(game, state, city, row, turns, next_income))

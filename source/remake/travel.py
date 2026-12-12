@@ -10,7 +10,7 @@ from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
-from . import ai_core
+from . import ai_core, logistics, route_network, transport_infrastructure
 from .errors import GameError
 from . import command_books, historical_campaigns, logistics_rules, observer, runan_campaign, southern_mission
 from . import route_observation, winter_travel, winter_weather
@@ -85,10 +85,8 @@ class TravelCampaign:
         if visit := state.extension.get(runan_campaign.AUDIENCE):
             ids.add(visit['officer'])
         if 'logistics' in state.extension:
-            from .logistics import marching_ids
-            ids.update(marching_ids(state))
+            ids.update(logistics.marching_ids(state))
         if 'transport_infrastructure' in state.extension:
-            from . import transport_infrastructure
             ids.update(transport_infrastructure.marching_ids(state))
         ids.update(battle_reinforcements.marching_ids(state))
         ids.update(diplomacy_envoys.busy(state))
@@ -100,10 +98,9 @@ class TravelCampaign:
         return ('fastest','land','river','sea','special','explore','minimum_grain')
 
     def _known_routes(self, state):
-        from .route_network import effective
         routes = self.catalog.data['travel_routes']
         if state is None:
-            return effective(routes)
+            return route_network.effective(routes)
         discovered = frozenset(state.extension['travel']['discovered'])
         year = getattr(state, 'year', None)
         phase = getattr(self, '_ai_routes', None)
@@ -117,8 +114,9 @@ class TravelCampaign:
                 key+= (frozen,)
             if key in cache:
                 return cache[key]
-        active = effective(routes + [row for row in self.catalog.data.get('exploration_routes', [])
-                                     if row['id'] in discovered], state.cities, year, state.month)
+        active = route_network.effective(
+            routes + [row for row in self.catalog.data.get('exploration_routes', []) if row['id'] in discovered],
+            state.cities, year, state.month)
         if frozen:
             active=[r for r in active if not any(p['reach_id'] in frozen for p in r.get('river_segments',()))]
         if cache is not None:

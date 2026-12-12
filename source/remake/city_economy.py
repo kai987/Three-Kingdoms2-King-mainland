@@ -115,8 +115,6 @@ def production_basis(game, state, city_id, row, town=None):
 
 
 def _normal_income(game, city_id, state, date, town):
-    from . import city_development, facilities
-
     # AI quotes revisit the same city's forecast months after unrelated orders.
     # The authored base changes only at a dated size change. Weather adjustments
     # are applied by the caller for the specific forecast month.
@@ -128,6 +126,8 @@ def _normal_income(game, city_id, state, date, town):
                production_basis(game, state, city_id, row, town))
         if key in cache:
             return cache[key].copy()
+    from . import city_development, facilities
+
     income = _monthly_base_income(game.catalog.data, city_id, date)
     if city_id in state.cities:
         income = city_development.adjust_income(game, state, city_id, income, town=town)
@@ -233,10 +233,13 @@ def garrison_grain_cost(data, city_id, year, month, active, reserves):
 
 
 def town_level(game, state, city_id):
-    from .facilities import opening_view
+    if state is not None:
+        cities = state.extension.get('facilities', {}).get('cities', {})
+        if city_id in cities:
+            return cities[city_id]['town']
 
-    cities = state.extension.get('facilities', {}).get('cities', {}) if state is not None else {}
-    return cities[city_id]['town'] if city_id in cities else opening_view(game.catalog.data, city_id)['town']
+    from .facilities import opening_view
+    return opening_view(game.catalog.data, city_id)['town']
 
 
 def civilian_grain(population, town=1, *, state=None):
