@@ -1,0 +1,24 @@
+Stage 4.6, frozen before measuring the candidate. Base a41e8b4e46e7373828b5ff44303c92f244681ce1.
+Use the shipped static runtime, unchanged interpreter, Rust/WASM, full AI and browser.
+Reduce source eligibility, route preparation and seasonal projection work using a disposable-worker
+profile. Compare allocator calls and requested bytes separately from latency.
+All four pinned checkpoints from observer-negative-lane-optimization/identity.json.
+Require equal browser AI receipts including order, RNG, supply pages, saves and views
+over 5 turns per checkpoint before timing. Run fresh sessions without diagnostics.
+Frozen before candidate measurements. Browser Chromium in instant observer mode, July start turn 736 / seed 850501. Time the public command through authoritative state, reply, complete view and render; restore before every command, hash afterwards. Compare to a41e8b4e on this host. Historic control medians across recent batches differed by tens of milliseconds; two previous P95s differed by about 40 ms when medians differed by 14-15 ms. Screen four paired fresh sessions, three restores each, AB BA BA AB. Require >=1.25% lower pooled median, lower mean, at least three favorable paired medians and no tail increase beyond 5% of control P95. At n=12 P95 equals the maximum; count the tail once. A mixed screen is inconclusive and does not qualify for confirmation. Reject a clear regression or behavior divergence. One independent confirmation budget: eight pairs of three restores, BA AB AB BA AB BA BA AB. Require >=1.25% lower median, lower mean, at least six favorable paired medians, P95 <=105% of control and maximum <=110%. Use four counterbalanced five-turn windows with no median regression greater than max(25 ms,3%); require exact receipts and successful memory/recovery checks. No outcome-dependent extra samples. Absolute gates remain 1400, 1000, 950 ms.
+Check 20 turns of memory and desktop/touch recovery even for a failed candidate. Require 100 turns per build for retention. Preserve accepted engine if any gate fails.
+
+Require peak browser process RSS <=110% and maximum linear memory capacity <=120%
+of A over 100 turns, parity on desktop and touch recovery, and byte-identical
+native campaign receipts (720+180 turns). Keep the accepted runtime on failure.
+Use instrumented workers for attribution only. No changes to rules, backend or AI depth.
+
+Measure each source of work separately. Screen one integrated implementation. Preserve current decisions, candidate coverage, rejection order and every resource check after a commitment.
+
+Candidate fixed after control diagnostics and before B build. Reuse dispatch
+eligibility and automatic escort inputs only inside an unchanged plan, with
+channel-specific absence, reservation, sorting and guard checks. Reuse dated
+direct links, while checking directions and transport permissions. Reuse pure
+rates, exact clipped parts and unchanged unfrozen step arithmetic. Validate
+against the original projection on partial legs, ice, visibility, month and
+year transitions and delayed returns. Do not retune after timing.

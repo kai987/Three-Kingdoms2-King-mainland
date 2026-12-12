@@ -126,6 +126,12 @@ def _medium(mode, snow, road, ice_status, weather_cargo):
     return speed, ration, cargo*weather.CARGO[road]//100 if weather_cargo else cargo
 
 
+@lru_cache(maxsize=1024)
+def _clipped_parts(parts, position, stop):
+    """Cache immutable directed parts and exact local bounds, never weather or access."""
+    return tuple(_segments(parts, position, stop))
+
+
 def _segments(parts, position, stop=None):
     end = 0
     for part in parts:
@@ -296,7 +302,7 @@ def _checkpoint_cost(game, state, quote, position, stop):
         if stop is not None and beginning>=stop:
             break
         parts=_parts_for_leg(game,leg)
-        segments=tuple(_segments(parts,max(0,position-beginning),None if stop is None else stop-beginning))
+        segments=_clipped_parts(parts,max(0,position-beginning),None if stop is None else stop-beginning)
         waiting=wait_rate(state,game.catalog.climate.cities[leg['to']]['climate_region_id'])
         duration,rations,_,blocked=_forecast(tuple(work for _,work in segments),
                     tuple(medium(state,part) for part,_ in segments),waiting)

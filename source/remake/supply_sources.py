@@ -1,5 +1,5 @@
 """Shared inputs for one faction's synchronous, read-only supply enumeration."""
-from . import city_economy, domestic, facilities, historical_campaigns, transport_capacity
+from . import city_economy, domestic, facilities, historical_campaigns, logistics, transport_capacity
 
 
 def route_book(game, state, owner, weather):
@@ -31,3 +31,31 @@ class SupplySources:
         self.assigned = {ident for row in state.extension['ai_strategy'].get(owner, {}).get('orders', ())
                          if row['march_id'] is None and row['departure_turn'] >= state.turn
                          for ident in row['officers']}
+        self._blockers = {}
+        self._escorts = {}
+
+    def blocker(self, state, city):
+        # This object belongs to one plan. Pass.next_plan discards it before
+        # repricing after any order, including failed compound purchases.
+        if city.id not in self._blockers:
+            self._blockers[city.id] = transport_capacity.dispatch_blocker(state, city, self.activity)
+        return self._blockers[city.id]
+
+    def lightest(self, game, state, city, policy, absent, locked, key, *, threatened=None):
+        """Share automatic duty checks. Apply the channel's own absence and reservation rules."""
+        if city.id not in self._escorts:
+            roster = tuple(i for i in city.roster.officer_ids
+                           if state.officers[i].alive and state.officers[i].faction_id == city.owner)
+            candidates = logistics._eligible(game, state, city, absent=(), automatic=True, capacity_checks=True)
+            self._escorts[city.id] = roster, candidates
+        roster, candidates = self._escorts[city.id]
+        if sum(i not in absent for i in roster) <= policy['reserve_officers']:
+            return None
+        escort = min((i for i in candidates if i not in absent and i not in locked),
+                     key=lambda i: (state.officers[i].troops, key(i)), default=None)
+        # Defence checks only the remaining troop total. If removing the
+        # lightest eligible escort fails, no heavier escort can pass.
+        if escort is None or not logistics.escort_defence(
+                game, state, city, [escort], threatened=threatened, absent=absent, capacity_checks=True):
+            return None
+        return escort

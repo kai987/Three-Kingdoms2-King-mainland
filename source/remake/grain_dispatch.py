@@ -27,13 +27,21 @@ def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None
         minimum = max(policy['reserve_grain'], budget['minimum_export_floor'])
         if budget['threatened'] or coordinated and (not reserve or budget['front']):
             minimum = max(minimum, budget['safety_reserve'])
-        if transport_capacity.dispatch_blocker(state,city,active):
+        blocker = context.blocker(state, city) if context else transport_capacity.dispatch_blocker(state, city, active)
+        if blocker:
             excluded[key] = 'source_convoy_limit'
         elif (coordinated and not policy['enabled'] or not policy['max_grain'] or not policy['max_officers']
               or historical_campaigns.hold_longyou_garrison(game, state, city)):
             excluded[key] = 'source_policy'
         elif city.grain - budget['reserved_grain'] <= minimum:
             excluded[key] = 'source_minimum_reserve'
+        elif context and coordinated:
+            escort = context.lightest(game, state, city, policy, absent, reserved_officers,
+                                      ref_sort_key, threatened=budget['threatened'])
+            if escort is None:
+                excluded[key] = 'no_eligible_escort'
+            else:
+                groups[policy['allow_sea'], policy['allow_special']].append((key, escort, policy, minimum))
         else:
             present = [ident for ident in city.roster.officer_ids if ident not in absent
                        and state.officers[ident].alive and state.officers[ident].faction_id == owner]

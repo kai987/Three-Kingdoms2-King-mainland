@@ -90,6 +90,7 @@ class Network:
         self.profiles = ({} if quote_only else
                          {key: profile(game, state, state.cities[key], plan.budgets[key], ahead)
                           for key, ahead in plan.cities.items()})
+        self.context = context
         self.active = context.activity if context else transport_capacity.activity(state)
         self.held_sources = {row['source'] for row in reserve.commitments(state,except_id=except_id)}
         self.absent = context.absent_troops if context else city_economy.absent_troops(game,state)
@@ -128,7 +129,9 @@ class Network:
         budget = self.plan.budgets[key]
         if key in self.held_sources:
             return None, 'already_committed'
-        if transport_capacity.dispatch_blocker(state,city,self.active):
+        blocker = (self.context.blocker(state, city) if self.context else
+                   transport_capacity.dispatch_blocker(state, city, self.active))
+        if blocker:
             return None, 'source_convoy_limit'
         if (not policy['max_grain'] or not policy['max_officers']
                 or self.automatic and historical_campaigns.hold_longyou_garrison(self.game,state,city)):

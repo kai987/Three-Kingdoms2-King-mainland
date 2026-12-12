@@ -79,35 +79,44 @@ def _meal_terms(game, state, quote, offset):
 
 
 def _entity(game, state, owner, source, active, absent, decision, posts, *,
-            automatic, coordinated=False, recovery_reserve=False):
+            automatic, coordinated=False, recovery_reserve=False, context=None):
     ledger = logistics._pool(state)['cities'][source.id]
     policy=transport_capacity.ai_policy(state,owner,ledger['policy'],automatic=automatic)
-    if transport_capacity.dispatch_blocker(state,source,active):
+    blocker = context.blocker(state, source) if context else transport_capacity.dispatch_blocker(state, source, active)
+    if blocker:
         return None, 'source_transport_busy'
     if (coordinated and not policy['enabled']) or not policy['max_grain'] or not policy['max_officers']:
         return None, 'source_policy'
     if automatic and historical_campaigns.hold_longyou_garrison(game,state,source):
         return None, 'source_defence'
-    officers=[i for i in source.roster.officer_ids if i not in absent and state.officers[i].alive
-              and state.officers[i].faction_id==owner]
-    if len(officers)<=policy['reserve_officers']:
-        return None, 'no_escorts'
-    locked={posts.get('civil'),posts.get('military')}
-    if automatic:
-        from . import escort_planning
-        locked.update(escort_planning.assigned_to_war(state,source))
-        locked.add(state.extension['leaders'].get(owner))
-    eligible=[i for i in officers if i not in locked and state.officers[i].health>0
-              and logistics._pool(state)['receipts'].get(str(i),0)<=state.turn
-              and state.extension.get('civil_staff',{}).get('people',{}).get(i,{}).get('working',True)]
-    if coordinated or transport_capacity.enabled(state):
-        allowed=set(logistics._eligible(game,state,source,absent=absent,automatic=automatic,
-                                        capacity_checks=coordinated))
-        eligible=[i for i in eligible if i in allowed and logistics.escort_defence(
-            game,state,source,[i],capacity_checks=coordinated,absent=absent if coordinated else None)]
-    if not eligible:
-        return None, 'no_escorts'
-    escort=min(eligible,key=lambda i:(state.officers[i].troops,logistics._key(i)))
+    if context and coordinated and automatic:
+        # The common eligibility helper already excludes the ruler and active
+        # war plans. Regional purchases still reserve both appointees.
+        escort = context.lightest(game, state, source, policy, absent,
+                                   {posts.get('civil'), posts.get('military')}, logistics._key)
+        if escort is None:
+            return None, 'no_escorts'
+    else:
+        officers=[i for i in source.roster.officer_ids if i not in absent and state.officers[i].alive
+                  and state.officers[i].faction_id==owner]
+        if len(officers)<=policy['reserve_officers']:
+            return None, 'no_escorts'
+        locked={posts.get('civil'),posts.get('military')}
+        if automatic:
+            from . import escort_planning
+            locked.update(escort_planning.assigned_to_war(state,source))
+            locked.add(state.extension['leaders'].get(owner))
+        eligible=[i for i in officers if i not in locked and state.officers[i].health>0
+                  and logistics._pool(state)['receipts'].get(str(i),0)<=state.turn
+                  and state.extension.get('civil_staff',{}).get('people',{}).get(i,{}).get('working',True)]
+        if coordinated or transport_capacity.enabled(state):
+            allowed=set(logistics._eligible(game,state,source,absent=absent,automatic=automatic,
+                                            capacity_checks=coordinated))
+            eligible=[i for i in eligible if i in allowed and logistics.escort_defence(
+                game,state,source,[i],capacity_checks=coordinated,absent=absent if coordinated else None)]
+        if not eligible:
+            return None, 'no_escorts'
+        escort=min(eligible,key=lambda i:(state.officers[i].troops,logistics._key(i)))
     budget=decision.budgets.get(source.id,{}) if decision is not None else {}
     if budget.get('threatened') and automatic:
         from .difficulty import get_settings
@@ -141,6 +150,7 @@ class Planner:
         self.route_query=None
         self.work=Counter()
         self.route_details = {} if include_routes else None
+        self.context = context
         self.coordinated = coordinated
         self._source_offers = {} if reuse_sources else None
 
@@ -183,7 +193,7 @@ class Planner:
                           'source_gold' if available_gold * BASE < prices['buy'] else 'source_capacity')
         entity,reason=_entity(game,state,owner,city,self.active,self.absent,self.decision,self.posts,
                               automatic=self.automatic,coordinated=self.coordinated,
-                              recovery_reserve=recovery_reserve)
+                              recovery_reserve=recovery_reserve, context=self.context)
         if reason:
             return None, reason
         _,policy,escort,ration_stock=entity

@@ -8,6 +8,31 @@ from test_remake_regional_market import OWNER, SOURCE, TARGET, controlled
 
 
 class SupplyRouteBatchTests(TestCase):
+    def test_direct_queries_share_adjacency_and_keep_parallel_link_order(self):
+        from remake.campaign import Catalog
+        from test_remake_winter_weather import Headless, ROOT
+        game = Headless(Catalog(ROOT/'game/data/campaigns/208-10.json'), record_journal=False)
+        game.command('new', dict(faction='observer', seed=2026), 0)
+        state = game.state
+        routes = game._known_routes(state)
+        water = next(row for row in routes if row['mode'] in ('river', 'sea'))
+        a, b = water['from'], water['to']
+        def read():
+            return game._python_travel_path(state, a, b, state.cities[b].owner, water['mode'])
+        reference = read()
+        self.assertIsNotNone(reference)
+        with game._strategy_routes():
+            self.assertEqual(read(), reference)
+            _, adjacency, _ = game._python_route_graph(state)
+            index = adjacency['fastest']
+            self.assertEqual(index[a], [r for r in routes if a in (r['from'], r['to'])])
+            self.assertEqual(read(), reference)
+            self.assertIs(game._python_route_graph(state)[1]['fastest'], index)
+            state.month = state.month % 12 + 1
+            self.assertIsNot(game._python_route_graph(state)[1], adjacency)
+            changed = read()
+        self.assertEqual(changed, read())
+
     def test_qualified_route_batches_match_independent_queries_after_input_changes(self):
         with winter_weather.experiment(5, adjustments=winter_weather.CORRECTIONS):
             game = controlled()

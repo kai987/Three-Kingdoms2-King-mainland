@@ -484,25 +484,28 @@ def _supply_routes(game, state, owner, pairs, policy, *, prepared_directions=Non
         else:
             result=engine._python_supply_paths(state, owner, pairs, prepared_directions=prepared_directions)
     if direct_water:
-        # One scan of active direct links per batch. The normal G2 land and
-        # fastest searches also remain available, including mixed paths.
-        directions=set(pairs)
-        routes,_,prepare=game._python_route_graph(state,scoped=({},{}))
-        best={}
-        for route in routes:
-            mode=route['mode']
-            if mode=='land' or not _permitted_route(game,policy,route):
+        # Only immutable adjacency belongs to this dated graph. Recheck
+        # requested direction, policy, ownership and hazards on every batch.
+        directions = set(pairs)
+        routes, adjoining, prepare = game._python_route_graph(state, scoped=({}, {}))
+        if 'water_links' not in adjoining:
+            adjoining['water_links'] = [((a, b), route)
+                for route in routes if route['mode'] != 'land'
+                for a, b in ((route['from'], route['to']), (route['to'], route['from']))]
+        best = {}
+        for pair, route in adjoining['water_links']:
+            if pair not in directions:
                 continue
-            for a,b in ((route['from'],route['to']),(route['to'],route['from'])):
-                if (a,b) not in directions or state.cities[b].owner!=owner:
-                    continue
-                leg,days=prepare(route,a,b)
-                if leg is None:
-                    continue
-                rank=days,leg['distance_km'],leg['id']
-                key=a,b,mode
-                if key not in best or rank<best[key][0]:
-                    best[key]=rank,leg
+            a, b = pair
+            if state.cities[b].owner != owner or not _permitted_route(game, policy, route):
+                continue
+            leg, days = prepare(route, a, b)
+            if leg is None:
+                continue
+            rank = days, leg['distance_km'], leg['id']
+            key = a, b, route['mode']
+            if key not in best or rank < best[key][0]:
+                best[key] = rank, leg
         result.update({f'{a}:{b}:{mode}':game._quote([a,b],[entry[1]])
                        for (a,b,mode),entry in best.items()})
     return result
