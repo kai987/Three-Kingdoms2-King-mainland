@@ -129,6 +129,27 @@ class ObservationEvidenceTests(unittest.TestCase):
                 self.assertTrue(attempt.failure['buffers_cleared'])
                 self.assertGreater(partial.partial_bytes, 0)
 
+    def test_live_forecast_hook_records_options_and_cache_outcomes(self):
+        from remake import winter_forecast, winter_weather
+
+        flags = {'exceptional_cold_wave': False, 'spring_cold_exposure': True}
+        state = SimpleNamespace(year=227, month=1, day=1, turn=1, phase='ai',
+                                extension={winter_weather.POOL: {'options': flags, 'stage': 5}})
+        trace = Quotes(recording=True)
+        winter_forecast._route.cache_clear()
+        self.addCleanup(winter_forecast._route.cache_clear)
+        with trace.installed(lambda: 0):
+            # Scope a real forecast to this frame without issuing a support order.
+            trace.active[id(sys._getframe())] = ('support', 0, {})
+            for _ in range(2):
+                winter_forecast.estimate(None, state, {'routes': [], 'path': []})
+        inputs = [r for r in trace.rows if r.get('site') == 'cache_inputs']
+        results = [r for r in trace.rows if r.get('site') == 'cache_result']
+        self.assertEqual([r['options'] for r in inputs], [flags, flags])
+        self.assertEqual([r['cache'] for r in results],
+                         [dict(hits=0, misses=1), dict(hits=1, misses=0)])
+        self.assertEqual(results[0]['projection'], results[1]['projection'])
+
     def test_real_hook_lifetime_on_success_and_failure(self):
         original = march_supply.advance_unit
         for fail in (True, False):
