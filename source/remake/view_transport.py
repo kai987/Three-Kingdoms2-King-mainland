@@ -1,9 +1,15 @@
-"""Optional worker wire cache; never part of campaign state or save data."""
+"""Optional view response cache; never part of campaign state or save data."""
 from collections import OrderedDict
 from contextlib import contextmanager
 from contextvars import ContextVar
 import hashlib
 import json
+import re
+
+# Keep the existing empty, one-token and two-token requests valid.
+_VIEW_TOKEN = r'(?:[a-f0-9]{64}(?::[a-f0-9]{64})?)?'
+VIEW_CACHE_REQUEST = re.compile(
+    rf'(?P<legacy>{_VIEW_TOKEN})|scenarios-v1\|(?P<view>{_VIEW_TOKEN})\|(?P<scenarios>(?:[a-f0-9]{{64}})?)')
 
 SCHEMA = 'tk2-view-v1'
 STATIC_FIELDS = frozenset(('title', 'links', 'calendar_rules',
@@ -20,7 +26,7 @@ _encoding = ContextVar('encoding_view_under_session_lock', default=False)
 
 @contextmanager
 def encoding_response():
-    """The browser consumes the result as JSON before releasing its session lock."""
+    """The caller encodes the result as JSON before releasing its session lock."""
     token = _encoding.set(True)
     try:
         yield
@@ -40,7 +46,7 @@ class ViewTransport:
         self._scenario_previews = None
         self._scenarios_token = None
 
-    def pack(self, value, source_sha, known='', *, known_scenarios=None, scenario_previews=None):
+    def pack(self, value, source_sha, known='', *, known_scenarios=None, scenario_previews=None, shared_rows=False):
         if not isinstance(value, dict) or not {'catalog', 'game', 'revision'} <= value.keys():
             return value
         catalog = value['catalog']
@@ -92,6 +98,21 @@ class ViewTransport:
             current.pop('travel_quotes', None)
         result = dict(transport=SCHEMA, catalog_token=token, quote_token=quote_token,
                       view=dict(value, catalog=current))
+        if shared_rows and game is not None:
+            # These are references within this reply, so a load or worker restart
+            # never needs the previous campaign's dynamic data to reconstruct them.
+            freight = current.get('logistics', {})
+            ledger = game.get('extension', {}).get('logistics', {})
+            if 'convoys' in ledger and freight.get('convoys') is ledger['convoys']:
+                current['logistics'] = {k: v for k, v in freight.items() if k != 'convoys'}
+                result['convoys_from_ledger'] = True
+            civil = current.get('civil_staff')
+            if civil is not None and civil['people']:
+                persons = {id(row): row['id'] for row in civil['people']}
+                if all(id(row) in persons for city in civil['cities'].values() for row in city['employees']):
+                    current['civil_staff'] = dict(civil, cities={k: dict(city, employees=[
+                        persons[id(row)] for row in city['employees']]) for k, city in civil['cities'].items()})
+                    result['employee_ids'] = True
         if known_static != token:
             result['static_catalog'] = static
         if shared_scenarios:

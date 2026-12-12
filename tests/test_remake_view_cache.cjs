@@ -81,3 +81,20 @@ const signed={...sharedPacket,shared_scenarios:[{id:'first', nested:[-0]}]};
 const signedView=signedCache.hydrate(signed);
 signedView.catalog.scenarios[0].nested[0]=1;
 assert(Object.is(signedCache.hydrate({...switchPacket,scenarios_token:scenariosToken}).catalog.scenarios[0].nested[0],-0));
+
+{
+ const viewCache=create(),person={id:'clerk-01',profile:{health:80}};
+ const convoys=[{id:1,cargo:{grain:345}}];
+ const value={transport:'tk2-view-v1',catalog_token:token,static_catalog:fixed,
+  convoys_from_ledger:true,employee_ids:true,view:{...view,game:{extension:{logistics:{convoys}}},
+  catalog:{...view.catalog,logistics:{},civil_staff:{people:[person],cities:{luoyang:{employees:[person.id]}}}}}};
+ const restored=viewCache.hydrate(value);
+ assert.deepEqual(restored.catalog.logistics.convoys,convoys);
+ assert.deepEqual(restored.catalog.civil_staff.cities.luoyang.employees,[person]);
+ restored.catalog.logistics.convoys[0].cargo.grain=0;
+ restored.catalog.civil_staff.cities.luoyang.employees[0].profile.health=0;
+ assert.equal(convoys[0].cargo.grain,345);assert.equal(person.profile.health,80);
+ const bad=structuredClone(value);
+ bad.view.catalog.civil_staff.cities.luoyang.employees=['missing'];
+ assert.throws(()=>viewCache.hydrate(bad),/Missing city employee/);
+}

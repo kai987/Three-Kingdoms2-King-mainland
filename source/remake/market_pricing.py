@@ -128,14 +128,25 @@ def snapshot(game, state, city, town=None):
     from . import facilities
     town = facilities._pool(state)['cities'][city]['town'] if town is None else town
     stock, supply = pool(state)['snapshots'][city]
+    phase = getattr(game, '_ai_routes', None)
+    cache = None
+    if phase is not None and phase[0] is game.catalog.data:
+        cache = phase[1].setdefault('market_price_snapshots', {})
+        basis = state.turn, state.month, town, stock, supply, economy_rules.version(state)
+        cached = cache.get(city)
+        if cached is not None and cached[0] == basis:
+            return cached[1].copy()
     band = inventory_band(stock, supply)
     base_buy, base_sell = (facilities.market_base(game, town, direction, state) for direction in ('buy', 'sell'))
     season = facilities.MARKET_MONTHLY_ADJUSTMENTS[state.month - 1]
     adjust = ADJUSTMENTS[band]
     buy, sell = prices(base_buy, base_sell, season, adjust)
-    return dict(turn=state.turn, town=town, snapshot_stock=stock, supply=supply, band=BANDS[band],
+    quote = dict(turn=state.turn, town=town, snapshot_stock=stock, supply=supply, band=BANDS[band],
                 base_buy=base_buy, base_sell=base_sell, season=season, adjustment=adjust, buy=buy, sell=sell,
                 token=f'{state.turn}:{city}:{town}:{buy}:{sell}')
+    if cache is not None:
+        cache[city] = basis, quote.copy()
+    return quote
 
 
 def validate(state):

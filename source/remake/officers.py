@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from functools import lru_cache
 import re
 from typing import Iterable, Mapping
 
@@ -25,16 +26,36 @@ def integer(value, low, high, label):
 _GENERATED_REF = re.compile(r'clerk-[0-9]{6,7}')
 
 
+def _parse_generated_key(value):
+    if _GENERATED_REF.fullmatch(value) is not None:
+        number = int(value[6:])
+        if 1 <= number <= 1000000 and value == f'clerk-{number:06d}':
+            return (1, number)
+    return None
+
+
+# Only immutable spelling determines the key. Never retain a person, a
+# campaign, arbitrary-length save input or a user-defined str subclass.
+_generated_key = lru_cache(maxsize=1024)(_parse_generated_key)
+
+
+def _generated_sort_key(value):
+    if type(value) is str:
+        return _generated_key(value) if len(value) in (12, 13) else None
+    if isinstance(value, str):
+        return _parse_generated_key(value)
+    return None
+
+
 def is_generated_ref(value):
     """Generated people have their own bounded namespace, never historic IDs."""
-    if not isinstance(value, str) or _GENERATED_REF.fullmatch(value) is None:
-        return False
-    number = int(value[6:])
-    return 1 <= number <= 1000000 and value == f'clerk-{number:06d}'
+    return _generated_sort_key(value) is not None
 
 
 def ref_sort_key(value):
-    return (1, int(value[6:])) if is_generated_ref(value) else (0, value)
+    if type(value) is int:
+        return (0, value)
+    return _generated_sort_key(value) or (0, value)
 
 
 def parse_officer_ref(value, rules=None):

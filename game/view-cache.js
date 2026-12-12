@@ -46,6 +46,23 @@
     }
     if(sharedScenarios?.token!==scenarioToken)throw Error('Missing shared scenarios');
    }
+   const dynamic={...value.view.catalog};
+   if(value.convoys_from_ledger){
+    const convoys=value.view.game?.extension?.logistics?.convoys;
+    if(!Array.isArray(convoys)||!dynamic.logistics)throw Error('Missing convoy ledger');
+    dynamic.logistics={...dynamic.logistics,convoys:structuredClone(convoys)};
+   }
+   if(value.employee_ids){
+    const staff=dynamic.civil_staff;
+    const people=new Map(staff.people.map(person=>[person.id,person]));
+    const cities=Object.fromEntries(Object.entries(staff.cities).map(([key,city])=>[key,{
+     ...city,employees:city.employees.map(id=>{
+      if(!people.has(id))throw Error('Missing city employee');
+      return structuredClone(people.get(id));
+     })
+    }]));
+    dynamic.civil_staff={...staff,cities};
+   }
    const shared=scenarioToken===undefined?{}:{scenarios:sharedScenarios.read()};
    // Commit cache state only after the entire response has passed validation.
    catalogs.delete(token);catalogs.set(token,fixed);
@@ -53,9 +70,9 @@
    if(routeToken!==undefined)routeCache={token:routeToken,quotes:travel};
    scenarioCache=sharedScenarios;
    current=token+(routeToken===undefined?'':':'+routeToken);
-   return {...value.view,catalog:{...fixed,...value.view.catalog,...shared,library,...(routeToken===undefined?{}:{travel_quotes:travel})}};
+   return {...value.view,catalog:{...fixed,...dynamic,...shared,library,...(routeToken===undefined?{}:{travel_quotes:travel})}};
   }
-  return {hydrate,token:(sharedScenarios=false)=>sharedScenarios
+  return {hydrate,sharedRows:typeof structuredClone==='function',token:(sharedScenarios=false)=>sharedScenarios
    ?'scenarios-v1|'+current+'|'+(scenarioCache?.token||''):current,
    clear(){catalogs.clear();current='';routeCache=null;scenarioCache=null;}};
  }

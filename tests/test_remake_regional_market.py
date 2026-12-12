@@ -224,6 +224,44 @@ class RegionalMarketTests(TestCase):
         restored.load_save(legacy.export_save(compact=True),0)
         self.assertEqual(restored.to_dict(),legacy.to_dict())
 
+    def test_scoped_prices_follow_published_stock_and_town_and_do_not_alias(self):
+        game = controlled()
+        state = game.state
+        with game._strategy_routes():
+            expected = pricing.snapshot(game, state, SOURCE)
+            changed = pricing.snapshot(game, state, SOURCE)
+            changed['buy'] = -100
+            self.assertEqual(pricing.snapshot(game, state, SOURCE), expected)
+            pricing.pool(state)['snapshots'][SOURCE] = [0, 10000]
+            depleted = pricing.snapshot(game, state, SOURCE)
+            improved = pricing.snapshot(game, state, SOURCE, 3)
+        self.assertEqual(depleted, pricing.snapshot(game, state, SOURCE))
+        self.assertEqual(improved, pricing.snapshot(game, state, SOURCE, 3))
+        self.assertNotEqual(expected['band'], depleted['band'])
+
+    def test_regional_page_matches_destination_reference_including_blockers(self):
+        from remake import logistics
+        game = controlled()
+        state = game.state
+        for city in state.cities.values():
+            if city.owner == OWNER:
+                policy = state.extension['logistics']['cities'][city.id]['policy']
+                policy.update(enabled=True, reserve_grain=0, reserve_officers=0, max_grain=50000, max_officers=2)
+                city.gold, city.grain = 99000, 90000
+        plan = faction_economy.plan(game, state, OWNER)
+        targets = [(city, 30 if city.id == TARGET else 31) for city in state.cities.values() if city.owner == OWNER]
+        def planner():
+            return Planner(game, state, OWNER, decision=plan, automatic=True, coordinated=True, reuse_sources=True)
+        grouped = planner()
+        grouped.route_query = logistics._supply_routes
+        prepared = grouped.prepare_page(targets, None, False)
+        self.assertTrue(any(rows and not reasons for rows, reasons in prepared.values()))
+        self.assertTrue(any(reasons for rows, reasons in prepared.values()))
+        reference = planner()
+        for city, deadline in targets:
+            self.assertEqual(grouped.options(city, 1200, deadline=deadline, prepared=prepared[city.id]),
+                             reference.options(city, 1200, deadline=deadline))
+
     def test_scheduler_reuses_sources_only_for_the_current_decision(self):
         game = controlled()
         state = game.state

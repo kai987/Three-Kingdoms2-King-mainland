@@ -216,7 +216,7 @@ jobs:
       max-parallel: 10
       fail-fast: false
       matrix:
-        # Start the four long shards per backend before their two half-sized jobs.
+        # Start the four long shards per backend before their two smaller jobs.
         include:
           - {backend: rust, shard: 2}
           - {backend: rust, shard: 4}

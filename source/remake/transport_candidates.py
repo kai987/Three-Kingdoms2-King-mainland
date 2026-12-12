@@ -9,6 +9,7 @@ from .errors import GameError
 from .travel import reading_marches
 from .officers import ref_sort_key
 from .transport_allocation import Candidate, order
+from . import supply_sources
 
 MAX_OFFERS = 5
 SHORTLIST = 8
@@ -36,6 +37,7 @@ class Pass:
         self.next_plan()
 
     def next_plan(self):
+        self.sources = None
         self.donors = self.network = self.regional = None
         self.absent_buyers = None
         self.followup_targets = None
@@ -271,8 +273,11 @@ class Pass:
         returns = {}
         outstanding = [d.target for d in active if d.remaining or d.gold]
         reserve = self.features.get('reserve', False)
+        if self.features.get('incremental') and self.sources is None:
+            self.sources = supply_sources.SupplySources(game, state, owner)
         if self.features.get('incremental') and self.donors is None and outstanding:
-            self.donors = grain_dispatch._donors(game, state, plan, coordinated=True, reserve=reserve)
+            self.donors = grain_dispatch._donors(game, state, plan, coordinated=True, reserve=reserve,
+                                                 context=self.sources)
         donors = self.donors
         if sources is not None:
             groups, excluded = donors
@@ -283,7 +288,8 @@ class Pass:
             donors=donors, reserve=reserve, route_query=self.route_query, lane_reasons=self.lane_reasons)
         granular = [d.target for d in active if 'granary' in d.channels]
         if granular and strategic_granary.enabled(state, 'proactive'):
-            network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True, quote_only=True)
+            network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True,
+                                                               quote_only=True, context=self.sources)
             network.route_cache = self.routes
             if self.route_query:
                 network.route_query = self.route_query
@@ -295,7 +301,8 @@ class Pass:
         else:
             network, strategic = None, {}
         regional = ((self.regional or regional_market.Planner(game, state, owner, decision=plan, automatic=True,
-                                             include_routes=True, coordinated=True, reuse_sources=self.features.get('incremental', False)))
+                                             include_routes=True, coordinated=True, reuse_sources=self.features.get('incremental', False),
+                                             context=self.sources))
                     if regional_market.pricing.stage(state) >= regional_market.pricing.PROCUREMENT
                     and command_books.can_spend(state, owner, BUY + BOOK) else None)
         if regional is not None:
@@ -304,7 +311,14 @@ class Pass:
                 regional.route_query = self.route_query
             if self.features.get('incremental'):
                 self.regional = regional
-        assigned = {ident for row in state.extension['ai_strategy'].get(owner, {}).get('orders', ())
+        regional_page = {}
+        if regional is not None and self.sources and self.route_query and facilities._ready(state, owner):
+            targets = [(state.cities[d.target], d.deadline - self.now) for d in accepted.values()
+                       if 'regional' in d.channels and d.remaining]
+            if len(targets) > 1:
+                regional_page = regional.prepare_page(targets, sources, reserve)
+        assigned = self.sources.assigned if self.sources is not None else {
+                    ident for row in state.extension['ai_strategy'].get(owner, {}).get('orders', ())
                     if row['march_id'] is None and row['departure_turn'] >= state.turn for ident in row['officers']}
         for key, demand in accepted.items():
             if 'local' in demand.channels and (sources is None or key in sources):
@@ -348,7 +362,7 @@ class Pass:
                             return None
                         return trip[3], demand.after(self._arrival(trip[2] if demand.priority <= 2 else trip[0]))
                 quotes, rejected = regional.options(state.cities[key], requested, sources=sources, lane_reasons=self.lane_reasons, deadline=demand.deadline-self.now,
-                                                    coordination_safety=safety, recovery_reserve=reserve)
+                                                    coordination_safety=safety, recovery_reserve=reserve, prepared=regional_page.get(key))
                 self.failures[demand.key].update(rejected)
                 for quote in self._route_shortlist(quotes) if self.features else quotes[:SHORTLIST]:
                     if regional_market.conflicts(state, quote):
@@ -501,6 +515,13 @@ class Pass:
         with (reading_marches(self.game, self.state), strategic_granary.quote_commitments(self.state),
               logistics_rules.reuse_cargo_profiles(self.cargo_profiles),
               winter_travel.candidate_quotes(self.game, self.state) as weather_snapshot):
+            if self.route_query:
+                book = supply_sources.route_book(self.game, self.state, self.owner, weather_snapshot)
+                if book is not None and book is not self.routes:
+                    self.routes = book
+                    self.prepared_directions.clear()
+                    if self.city_offers is not None:
+                        self.city_offers.lanes.clear()
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:
                     self.city_offers.lanes.clear()

@@ -10,7 +10,7 @@ from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
-from . import ai_core
+from . import ai_core, logistics, route_network, transport_infrastructure
 from .errors import GameError
 from . import command_books, historical_campaigns, logistics_rules, observer, runan_campaign, southern_mission
 from . import route_observation, winter_travel, winter_weather
@@ -85,10 +85,8 @@ class TravelCampaign:
         if visit := state.extension.get(runan_campaign.AUDIENCE):
             ids.add(visit['officer'])
         if 'logistics' in state.extension:
-            from .logistics import marching_ids
-            ids.update(marching_ids(state))
+            ids.update(logistics.marching_ids(state))
         if 'transport_infrastructure' in state.extension:
-            from . import transport_infrastructure
             ids.update(transport_infrastructure.marching_ids(state))
         ids.update(battle_reinforcements.marching_ids(state))
         ids.update(diplomacy_envoys.busy(state))
@@ -100,10 +98,9 @@ class TravelCampaign:
         return ('fastest','land','river','sea','special','explore','minimum_grain')
 
     def _known_routes(self, state):
-        from .route_network import effective
         routes = self.catalog.data['travel_routes']
         if state is None:
-            return effective(routes)
+            return route_network.effective(routes)
         discovered = frozenset(state.extension['travel']['discovered'])
         year = getattr(state, 'year', None)
         phase = getattr(self, '_ai_routes', None)
@@ -117,8 +114,9 @@ class TravelCampaign:
                 key+= (frozen,)
             if key in cache:
                 return cache[key]
-        active = effective(routes + [row for row in self.catalog.data.get('exploration_routes', [])
-                                     if row['id'] in discovered], state.cities, year, state.month)
+        active = route_network.effective(
+            routes + [row for row in self.catalog.data.get('exploration_routes', []) if row['id'] in discovered],
+            state.cities, year, state.month)
         if frozen:
             active=[r for r in active if not any(p['reach_id'] in frozen for p in r.get('river_segments',()))]
         if cache is not None:
@@ -206,6 +204,19 @@ class TravelCampaign:
 
         return routes, adjoining, prepared
 
+    @staticmethod
+    def _neighbors_by_origin(routes, adjoining, mode):
+        """Preserve catalog order, including parallel links and direction checks."""
+        if mode not in adjoining:
+            neighbors = {}
+            for route in routes:
+                if mode == 'land' and route['mode'] != 'land':
+                    continue
+                for endpoint in (route['from'], route['to']):
+                    neighbors.setdefault(endpoint, []).append(route)
+            adjoining[mode] = neighbors
+        return adjoining[mode]
+
     def _python_travel_path(self, state, source, target, owner, mode='fastest', *, adjacent=False):
         if mode not in self._travel_modes():
             raise GameError('请选择有效的行军路线。')
@@ -215,7 +226,11 @@ class TravelCampaign:
             return None
         graph = self._python_route_graph(state)
         if mode in ('river','sea','special','explore'):
-            routes, _, prepared = graph
+            routes, adjoining, prepared = graph
+            # A phase's dated adjacency is already shared with fastest-path
+            # searches. A one-off player query can simply scan its own graph.
+            if getattr(self, '_ai_routes', None) is not None:
+                routes = self._neighbors_by_origin(routes, adjoining, 'fastest').get(source, ())
             if mode == 'explore':
                 raw = self._exploration_route(source,target)
                 if raw is None or any(row['mode']=='sea' and {row['from'],row['to']}=={source,target}
@@ -367,15 +382,7 @@ class TravelCampaign:
     def _walk_paths(self, graph, source, mode, accessible, *, adjacent=False, edges=None):
         """Yield settled shortest paths in the historical heap tie order."""
         routes, adjoining, prepared = graph
-        if mode not in adjoining:
-            neighbors={}
-            for route in routes:
-                if mode == 'land' and route['mode'] != 'land':
-                    continue
-                for endpoint in (route['from'],route['to']):
-                    neighbors.setdefault(endpoint,[]).append(route)
-            adjoining[mode]=neighbors
-        neighbors=adjoining[mode]
+        neighbors = self._neighbors_by_origin(routes, adjoining, mode)
 
         def outgoing(here):
             for raw in neighbors.get(here, ()):

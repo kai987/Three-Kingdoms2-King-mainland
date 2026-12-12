@@ -1,6 +1,7 @@
 """Dated demand derived from the faction's published grain forecasts."""
 from dataclasses import dataclass
 
+from . import granary_demand, strategic_granary
 from . import army_relief, convoy_relief, faction_economy, historical_campaigns, winter_strategy, winter_weather
 
 
@@ -49,7 +50,6 @@ class Demand:
 
 
 def city_shortage(game, state, plan, key):
-    from . import granary_demand, strategic_granary
     city, forecast, budget = state.cities[key], plan.cities[key], plan.budgets[key]
     gaps = tuple((ahead, missing) for ahead, missing in forecast.gaps if missing)
     stock = max(0, city.grain - budget['reserved_grain'])

@@ -39,6 +39,36 @@ class WinterForecastTests(TestCase):
                 return game._quote([a,b],[outward]),game._quote([b,a],[returning])
         self.fail('Actual catalog route required')
 
+    def test_repeated_step_prices_keep_partial_days_and_all_rate_dimensions(self):
+        step = forecast._normal_step
+        step.cache_clear()
+        self.addCleanup(step.cache_clear)
+        rates = forecast.Rates(travel.QUANTA - 17, 1099, 201, 0)
+        for rate in (rates, rates._replace(food=1100), rates._replace(work=12345), rates._replace(cargo=0)):
+            for work in (1, rate.work, 7 * rate.work + 117):
+                for block in (1, 999, 1000, 10000):
+                    time = min(block, (work * forecast.DAY + rate.work - 1) // rate.work)
+                    expected = (time, max(0, work - time * rate.work // forecast.DAY),
+                                time * rate.food, time * rate.cargo)
+                    for _ in range(3):
+                        self.assertEqual(step(work, block, rate), expected)
+        self.assertEqual(step.cache_info().misses, 48)
+        self.assertEqual(step.cache_info().hits, 96)
+
+    def test_clipped_segments_share_only_exact_bounds_and_directed_parts(self):
+        part = travel.Part('plain', 800, 'liaodong', None)
+        parts = (part, part._replace(work=500))
+        with patch.object(travel, '_segments', wraps=travel._segments) as scan:
+            travel._clipped_parts.cache_clear()
+            self.addCleanup(travel._clipped_parts.cache_clear)
+            for _ in range(3):
+                self.assertEqual(travel._clipped_parts(parts, 1, 800), ((part, 799),))
+            self.assertEqual(scan.call_count, 1)
+            self.assertEqual(travel._clipped_parts(parts, 0, 800), ((part, 800),))
+            self.assertEqual(travel._clipped_parts(parts, 1, 801)[-1][1], 1)
+            self.assertEqual(travel._clipped_parts(parts[::-1], 1, None)[0][1], 499)
+            self.assertEqual(scan.call_count, 4)
+
     def test_calm_days_cross_slots_with_identical_daily_food_and_work_rounding(self):
         # The independent daily path has an explicit open-ice observation
         # each day. Mock its conditional rate to the same normal value.

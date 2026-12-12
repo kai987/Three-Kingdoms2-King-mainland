@@ -8,6 +8,7 @@ class CityOfferCache:
         self.lanes = {}
         self.budgets = {}
         self.roster_totals = {}
+        self.economy_rows = {}
         self.plan = None
         self.dirty = set()
         self.blocked_pairs = set()
@@ -23,12 +24,15 @@ class CityOfferCache:
             self.roster_totals.pop(row.target, None)
             self.budgets.pop(row.source, None)
             self.budgets.pop(row.target, None)
+            self.economy_rows.pop(row.source, None)
+            self.economy_rows.pop(row.target, None)
         else:
             self.clear()
 
     def clear(self):
         self.roster_totals.clear()
         self.budgets.clear()
+        self.economy_rows.clear()
         self.lanes.clear()
 
     def refresh(self, state, owner, plan):

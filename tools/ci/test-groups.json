@@ -1278,6 +1278,10 @@
         "boot"
       ]
     },
+    "tests/test_remake_hot_lookups.py": {
+      "tier": "related",
+      "groups": ["battle", "economy", "logistics"]
+    },
     "tests/test_remake_runtime_properties.py": {
       "tier": "related",
       "groups": ["battle", "logistics", "scenarios", "save"]
