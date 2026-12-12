@@ -1,0 +1,958 @@
+{
+  "counts": {
+    "1": {
+      "pages": 29,
+      "turns": 5,
+      "actions": 510,
+      "offers": 15
+    },
+    "181": {
+      "pages": 112,
+      "turns": 5,
+      "actions": 533,
+      "offers": 383
+    },
+    "721": {
+      "pages": 257,
+      "turns": 5,
+      "actions": 534,
+      "offers": 2564
+    },
+    "736": {
+      "pages": 271,
+      "turns": 5,
+      "actions": 523,
+      "offers": 3984
+    }
+  },
+  "allocations": {
+    "A": {
+      "total": {
+        "calls": 51711528,
+        "requested": 5834563946,
+        "frees": 48047446
+      },
+      "july": {
+        "calls": 3773347,
+        "requested": 413175263,
+        "frees": 3499856
+      },
+      "turns": {
+        "1": {
+          "calls": 2260906,
+          "requested": 208790406,
+          "frees": 2118780
+        },
+        "2": {
+          "calls": 1211714,
+          "requested": 139186646,
+          "frees": 1094823
+        },
+        "3": {
+          "calls": 1784838,
+          "requested": 162393874,
+          "frees": 1588075
+        },
+        "4": {
+          "calls": 1434947,
+          "requested": 150061145,
+          "frees": 1617207
+        },
+        "5": {
+          "calls": 1492826,
+          "requested": 155750633,
+          "frees": 1287091
+        },
+        "181": {
+          "calls": 2259040,
+          "requested": 255125576,
+          "frees": 2077654
+        },
+        "182": {
+          "calls": 2341821,
+          "requested": 269671087,
+          "frees": 2270203
+        },
+        "183": {
+          "calls": 2276975,
+          "requested": 260097194,
+          "frees": 2128615
+        },
+        "184": {
+          "calls": 2152039,
+          "requested": 243439285,
+          "frees": 1922840
+        },
+        "185": {
+          "calls": 1976959,
+          "requested": 234250672,
+          "frees": 2061816
+        },
+        "721": {
+          "calls": 3534516,
+          "requested": 382948183,
+          "frees": 3154382
+        },
+        "722": {
+          "calls": 2989305,
+          "requested": 360682973,
+          "frees": 2864254
+        },
+        "723": {
+          "calls": 3316446,
+          "requested": 374011504,
+          "frees": 2914192
+        },
+        "724": {
+          "calls": 3367722,
+          "requested": 372297144,
+          "frees": 3187521
+        },
+        "725": {
+          "calls": 3100997,
+          "requested": 363717561,
+          "frees": 2770629
+        },
+        "736": {
+          "calls": 3773347,
+          "requested": 413175263,
+          "frees": 3499856
+        },
+        "737": {
+          "calls": 3015676,
+          "requested": 369467815,
+          "frees": 2771342
+        },
+        "738": {
+          "calls": 3116318,
+          "requested": 368953663,
+          "frees": 2946448
+        },
+        "739": {
+          "calls": 3380825,
+          "requested": 385491979,
+          "frees": 3121964
+        },
+        "740": {
+          "calls": 2924311,
+          "requested": 365051343,
+          "frees": 2649754
+        }
+      },
+      "sites": [
+        3773448,
+        3015735,
+        3116394,
+        3383487,
+        2924495
+      ],
+      "imports": [
+        28594,
+        26982,
+        27353,
+        29898,
+        24937
+      ]
+    },
+    "B": {
+      "total": {
+        "calls": 48725350,
+        "requested": 5374064462,
+        "frees": 45060121
+      },
+      "july": {
+        "calls": 3552858,
+        "requested": 379196100,
+        "frees": 3278872
+      },
+      "turns": {
+        "1": {
+          "calls": 2260601,
+          "requested": 208628891,
+          "frees": 2118418
+        },
+        "2": {
+          "calls": 1211375,
+          "requested": 138997529,
+          "frees": 1094465
+        },
+        "3": {
+          "calls": 1784482,
+          "requested": 162190956,
+          "frees": 1587775
+        },
+        "4": {
+          "calls": 1434588,
+          "requested": 149861338,
+          "frees": 1616853
+        },
+        "5": {
+          "calls": 1492413,
+          "requested": 155518820,
+          "frees": 1286658
+        },
+        "181": {
+          "calls": 2167880,
+          "requested": 240835124,
+          "frees": 1986288
+        },
+        "182": {
+          "calls": 2240387,
+          "requested": 253908959,
+          "frees": 2168781
+        },
+        "183": {
+          "calls": 2172464,
+          "requested": 243886103,
+          "frees": 2024059
+        },
+        "184": {
+          "calls": 2064097,
+          "requested": 229612715,
+          "frees": 1834890
+        },
+        "185": {
+          "calls": 1884796,
+          "requested": 219795475,
+          "frees": 1969683
+        },
+        "721": {
+          "calls": 3293397,
+          "requested": 345991419,
+          "frees": 2912869
+        },
+        "722": {
+          "calls": 2708243,
+          "requested": 317701181,
+          "frees": 2583204
+        },
+        "723": {
+          "calls": 3053831,
+          "requested": 333786661,
+          "frees": 2651575
+        },
+        "724": {
+          "calls": 3123954,
+          "requested": 334886022,
+          "frees": 2943665
+        },
+        "725": {
+          "calls": 2839203,
+          "requested": 323506058,
+          "frees": 2508826
+        },
+        "736": {
+          "calls": 3552858,
+          "requested": 379196100,
+          "frees": 3278872
+        },
+        "737": {
+          "calls": 2759615,
+          "requested": 330120785,
+          "frees": 2515379
+        },
+        "738": {
+          "calls": 2859999,
+          "requested": 329615849,
+          "frees": 2690091
+        },
+        "739": {
+          "calls": 3147079,
+          "requested": 349501072,
+          "frees": 2888216
+        },
+        "740": {
+          "calls": 2674088,
+          "requested": 326523405,
+          "frees": 2399554
+        }
+      },
+      "sites": [
+        3552642,
+        2759496,
+        2859801,
+        3149405,
+        2674158
+      ],
+      "imports": [
+        28590,
+        26975,
+        27345,
+        29892,
+        24929
+      ]
+    }
+  },
+  "windows": {
+    "1": {
+      "control": 669.4499999284744,
+      "candidate": 680.5,
+      "saved_percent": -1.6506087195020003,
+      "passed": true
+    },
+    "181": {
+      "control": 1006.1999999880791,
+      "candidate": 990.6999999284744,
+      "saved_percent": 1.540449220809803,
+      "passed": true
+    },
+    "721": {
+      "control": 1516.25,
+      "candidate": 1460.8999999761581,
+      "saved_percent": 3.650453422842004,
+      "passed": true
+    },
+    "736": {
+      "control": 1440.199999988079,
+      "candidate": 1432.9999999403954,
+      "saved_percent": 0.4999305685143285,
+      "passed": true
+    }
+  },
+  "stages": {
+    "screen": {
+      "control": {
+        "pooled": {
+          "n": 12,
+          "minimum": 1403.1000000238419,
+          "median": 1507.5000000596046,
+          "mean": 1512.5166666706402,
+          "p95": 1633.8999999761581,
+          "maximum": 1633.8999999761581
+        },
+        "session_medians": [
+          1534.0999999046326,
+          1495.3999999761581,
+          1512.3000000715256,
+          1502.7000000476837
+        ],
+        "position": [
+          {
+            "n": 4,
+            "minimum": 1596.6999999284744,
+            "median": 1612.9000000357628,
+            "mean": 1614.0999999940395,
+            "p95": 1633.8999999761581,
+            "maximum": 1633.8999999761581
+          },
+          {
+            "n": 4,
+            "minimum": 1403.1000000238419,
+            "median": 1411.4000000357628,
+            "mean": 1412.3250000178814,
+            "p95": 1423.3999999761581,
+            "maximum": 1423.3999999761581
+          },
+          {
+            "n": 4,
+            "minimum": 1495.3999999761581,
+            "median": 1507.5000000596046,
+            "mean": 1511.125,
+            "p95": 1534.0999999046326,
+            "maximum": 1534.0999999046326
+          }
+        ],
+        "repeated_restores": {
+          "n": 8,
+          "minimum": 1403.1000000238419,
+          "median": 1459.3999999761581,
+          "mean": 1461.7250000089407,
+          "p95": 1534.0999999046326,
+          "maximum": 1534.0999999046326
+        }
+      },
+      "candidate": {
+        "pooled": {
+          "n": 12,
+          "minimum": 1365.1000000238419,
+          "median": 1457.4999999403954,
+          "mean": 1480.4833333392937,
+          "p95": 1618.4000000953674,
+          "maximum": 1618.4000000953674
+        },
+        "session_medians": [
+          1447.6000000238419,
+          1504.3999999761581,
+          1452.7999999523163,
+          1462.1999999284744
+        ],
+        "position": [
+          {
+            "n": 4,
+            "minimum": 1583.7999999523163,
+            "median": 1593.2000000476837,
+            "mean": 1597.1500000357628,
+            "p95": 1618.4000000953674,
+            "maximum": 1618.4000000953674
+          },
+          {
+            "n": 4,
+            "minimum": 1365.1000000238419,
+            "median": 1380.9000000357628,
+            "mean": 1377.550000011921,
+            "p95": 1383.2999999523163,
+            "maximum": 1383.2999999523163
+          },
+          {
+            "n": 4,
+            "minimum": 1447.6000000238419,
+            "median": 1457.4999999403954,
+            "mean": 1466.7499999701977,
+            "p95": 1504.3999999761581,
+            "maximum": 1504.3999999761581
+          }
+        ],
+        "repeated_restores": {
+          "n": 8,
+          "minimum": 1365.1000000238419,
+          "median": 1415.449999988079,
+          "mean": 1422.1499999910593,
+          "p95": 1504.3999999761581,
+          "maximum": 1504.3999999761581
+        }
+      },
+      "paired_savings_ms": [
+        86.49999988079071,
+        -9.0,
+        59.50000011920929,
+        40.50000011920929
+      ],
+      "favorable_pairs": 3,
+      "passed": true,
+      "median_saved_ms": 50.00000011920929,
+      "median_saved_percent": 3.3167495931829105
+    },
+    "confirm": {
+      "control": {
+        "pooled": {
+          "n": 24,
+          "minimum": 1382.7000000476837,
+          "median": 1499.75,
+          "mean": 1507.5499999970198,
+          "p95": 1614.6999999284744,
+          "maximum": 1622.1000000238419
+        },
+        "session_medians": [
+          1476.6000000238419,
+          1500.2000000476837,
+          1507.7999999523163,
+          1526.5,
+          1472.3999999761581,
+          1499.2999999523163,
+          1510.8999999761581,
+          1493.5
+        ],
+        "position": [
+          {
+            "n": 8,
+            "minimum": 1601.7999999523163,
+            "median": 1613.0,
+            "mean": 1611.5624999701977,
+            "p95": 1622.1000000238419,
+            "maximum": 1622.1000000238419
+          },
+          {
+            "n": 8,
+            "minimum": 1382.7000000476837,
+            "median": 1415.2500000596046,
+            "mean": 1412.6875000298023,
+            "p95": 1433.6999999284744,
+            "maximum": 1433.6999999284744
+          },
+          {
+            "n": 8,
+            "minimum": 1472.3999999761581,
+            "median": 1499.75,
+            "mean": 1498.3999999910593,
+            "p95": 1526.5,
+            "maximum": 1526.5
+          }
+        ],
+        "repeated_restores": {
+          "n": 16,
+          "minimum": 1382.7000000476837,
+          "median": 1453.0499999523163,
+          "mean": 1455.5437500104308,
+          "p95": 1526.5,
+          "maximum": 1526.5
+        }
+      },
+      "candidate": {
+        "pooled": {
+          "n": 24,
+          "minimum": 1364.8999999761581,
+          "median": 1458.3000000715256,
+          "mean": 1490.191666657726,
+          "p95": 1619.7999999523163,
+          "maximum": 1676.8999999761581
+        },
+        "session_medians": [
+          1523.8000000715256,
+          1455.1000000238419,
+          1451.3999999761581,
+          1454,
+          1475.8999999761581,
+          1456.3000000715256,
+          1498.1999999284744,
+          1447.1000000238419
+        ],
+        "position": [
+          {
+            "n": 8,
+            "minimum": 1580.2999999523163,
+            "median": 1593.3499999642372,
+            "mean": 1604.4999999701977,
+            "p95": 1676.8999999761581,
+            "maximum": 1676.8999999761581
+          },
+          {
+            "n": 8,
+            "minimum": 1364.8999999761581,
+            "median": 1388.0499999523163,
+            "mean": 1395.8499999940395,
+            "p95": 1460.3000000715256,
+            "maximum": 1460.3000000715256
+          },
+          {
+            "n": 8,
+            "minimum": 1447.1000000238419,
+            "median": 1455.7000000476837,
+            "mean": 1470.2250000089407,
+            "p95": 1523.8000000715256,
+            "maximum": 1523.8000000715256
+          }
+        ],
+        "repeated_restores": {
+          "n": 16,
+          "minimum": 1364.8999999761581,
+          "median": 1449.25,
+          "mean": 1433.0375000014901,
+          "p95": 1523.8000000715256,
+          "maximum": 1523.8000000715256
+        }
+      },
+      "paired_savings_ms": [
+        -47.200000047683716,
+        45.10000002384186,
+        56.39999997615814,
+        72.5,
+        -3.5,
+        42.99999988079071,
+        12.700000047683716,
+        46.39999997615814
+      ],
+      "favorable_pairs": 6,
+      "passed": true,
+      "median_saved_ms": 41.449999928474426,
+      "median_saved_percent": 2.7637939608917805
+    }
+  },
+  "runtime": {
+    "A": {
+      "ready_ms": 2521.4896040000003,
+      "boot_capacity": [
+        204537856,
+        204537856,
+        204537856,
+        204537856
+      ],
+      "five_turn_capacity": [
+        204537856,
+        204537856,
+        204537856,
+        204537856
+      ],
+      "memory": {
+        "turns": 100,
+        "peak_rss_bytes": 2248736768,
+        "high_water_capacity": 294649856,
+        "last_capacity": 294649856,
+        "peak_js_main": 174818288,
+        "peak_js_worker": 22254744,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      }
+    },
+    "B": {
+      "ready_ms": 2654.1439375,
+      "boot_capacity": [
+        204537856,
+        204537856,
+        204537856,
+        204537856
+      ],
+      "five_turn_capacity": [
+        204537856,
+        204537856,
+        204537856,
+        204537856
+      ],
+      "memory": {
+        "turns": 100,
+        "peak_rss_bytes": 2291007488,
+        "high_water_capacity": 294649856,
+        "last_capacity": 294649856,
+        "peak_js_main": 179440600,
+        "peak_js_worker": 22153300,
+        "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e"
+      }
+    }
+  },
+  "timing_passed": true,
+  "memory_passed": true,
+  "qualified": true,
+  "profiles": {
+    "A": {
+      "exclusive_ms": {
+        "snapshot_dump": 11.600000000000499,
+        "snapshot_load": 13.199999999999434,
+        "economy": 190.49999999999565,
+        "transport": 560.7999999999995,
+        "strategic_other": 398.000000000005,
+        "validation": 94.69999999999956,
+        "view": 111.50000000000037,
+        "game_other": 133.79999999999993,
+        "session": 0,
+        "request_dispatch": 0.19999999999953388,
+        "pack": 3.8999999999997925,
+        "encode": 53.79999999999985,
+        "wire_glue": 9.800000000000253
+      },
+      "owner_ms": {
+        "transaction snapshot": 48.89999999999972,
+        "economic planning": 219.40000000000114,
+        "diplomacy proposals": 36.200000000002674,
+        "military provisioning": 81.40000000000214,
+        "war budget": 8.299999999999308,
+        "diplomacy execution": 9.500000000000952,
+        "AI queue opening": 2.8999999999985704,
+        "domestic preparation": 6.300000000000416,
+        "transport outside candidate pages": 63.100000000001266,
+        "domestic grain priority": 21.499999999996966,
+        "objectives and attack scheduling": 4.89999999999835,
+        "endgame supply decisions": 0,
+        "military preparation": 0,
+        "attack and departure": 0,
+        "frontline supply decisions": 1.4999999999991687,
+        "reinforcement planning": 20.40000000000397,
+        "candidate page evaluation": 551.8000000000027,
+        "leading attack": 19.29999999999943,
+        "domestic synchronization": 26.100000000000456,
+        "automatic personnel": 2.9000000000003467,
+        "recruitment evaluation": 16.90000000000147,
+        "automatic domestic decisions": 26.499999999998636,
+        "facilities synchronization": 0.900000000000567,
+        "AI stored-item previews": 1.1999999999989797,
+        "automatic facility actions": 8.800000000000807,
+        "treasure synchronization": 14.799999999999258,
+        "automatic treasure actions": 1.2999999999996348,
+        "idle treasure actions": 0.8000000000016882,
+        "automatic development": 7.299999999998974,
+        "faction maintenance": 12.800000000002143,
+        "allocation evaluation": 4.499999999998394,
+        "training evaluation": 2.5999999999992696,
+        "settlement and calendar": 43.89999999999983,
+        "remaining strategic AI": 57.89999999999207,
+        "arrivals": 110.6000000000007,
+        "required validation": 99.30000000000038,
+        "view construction": 121.20000000000087,
+        "other command and simulation": 31.299999999998995,
+        "compact view packing": 3.7000000000002586,
+        "response encoding": 54.10000000000004,
+        "worker dispatch": 6.29999999999864,
+        "worker_message_and_other": 5.900000000000318,
+        "response_decode_and_request": 45.10000002384186,
+        "map": 30.799999952316284,
+        "other_render": 5.700000047683716,
+        "other_main_thread": 8.899999976158142
+      },
+      "supply_exclusive_ms": {
+        "source personnel and policy": 66.09999999999604,
+        "route search and preparation": 48.29999999999934,
+        "legal route alternatives": 24.300000000008204,
+        "route shape lookup": 31.600000000000072,
+        "physical input construction": 17.70000000001115,
+        "seasonal projection/expected": 44.00000000000226,
+        "physical input construction/current/expected": 19.699999999993167,
+        "seasonal lookup/current/expected": 7.100000000004769,
+        "physical input construction/dated/expected": 16.299999999999315,
+        "seasonal lookup/dated/expected": 6.499999999995509,
+        "escort provisions": 8.399999999998187,
+        "physical capacity": 17.600000000000726,
+        "cargo delivery": 44.89999999999661,
+        "ordinary quote assembly": 13.8000000000007,
+        "granary quote assembly": 37.20000000001722,
+        "construct or qualify candidate": 22.099999999992015,
+        "regional quote assembly": 30.600000000000627,
+        "seasonal projection/conservative": 19.299999999994988,
+        "physical input construction/current/conservative": 5.700000000001815,
+        "seasonal lookup/current/conservative": 1.9999999999988916,
+        "physical input construction/dated/conservative": 5.500000000002281,
+        "seasonal lookup/dated/conservative": 1.5999999999998238,
+        "paired trip and dated return": 19.600000000002282,
+        "published market meal": 21.59999999999407,
+        "cargo sizing": 11.099999999998111,
+        "fresh lane orchestration": 21.89999999998893,
+        "lane cache and page assembly": 67.70000000001008,
+        "military and relay offers": 0,
+        "rank, prune and assemble page": 25.89999999999293
+      },
+      "july_lookups": {
+        "checks": 48589,
+        "sorts": 22151,
+        "generated": 25865,
+        "distinct": 487,
+        "callers": [
+          [
+            "payroll.py",
+            "wage_pair",
+            12122
+          ],
+          [
+            "campaign.py",
+            "Campaign.person_definition",
+            3579
+          ],
+          [
+            "officers.py",
+            "parse_officer_ref",
+            3025
+          ],
+          [
+            "officers.py",
+            "deserialize_officer_ref",
+            2272
+          ],
+          [
+            "campaign.py",
+            "Campaign.person_name",
+            1766
+          ],
+          [
+            "campaign.py",
+            "Campaign.person_profile",
+            1316
+          ],
+          [
+            "civil_staff.py",
+            "validate",
+            992
+          ],
+          [
+            "civil_staff.py",
+            "_historical_count.<locals>.<genexpr>",
+            790
+          ],
+          [
+            "payroll.py",
+            "validate",
+            370
+          ],
+          [
+            "facilities.py",
+            "_base_profile",
+            206
+          ]
+        ]
+      },
+      "reference_medians_ms": [
+        31.5,
+        36.8,
+        37.3,
+        33.6,
+        36
+      ],
+      "top_officer_sites": [
+        [
+          "officers.py",
+          "is_generated_ref",
+          33,
+          103484,
+          2700276
+        ],
+        [
+          "officers.py",
+          "is_generated_ref",
+          30,
+          79601,
+          30273792
+        ],
+        [
+          "officers.py",
+          "is_generated_ref",
+          32,
+          26649,
+          710899
+        ],
+        [
+          "officers.py",
+          "ref_sort_key",
+          37,
+          11729,
+          320168
+        ]
+      ]
+    },
+    "B": {
+      "exclusive_ms": {
+        "snapshot_dump": 10.600000000000165,
+        "snapshot_load": 13.399999999999856,
+        "economy": 185.20000000000093,
+        "transport": 558.9000000000005,
+        "strategic_other": 383.69999999999925,
+        "validation": 96.30000000000027,
+        "view": 114.29999999999917,
+        "game_other": 141.8999999999997,
+        "session": 0,
+        "request_dispatch": 0.10000000000065512,
+        "pack": 3.4999999999998366,
+        "encode": 52.90000000000017,
+        "wire_glue": 9.90000000000002
+      },
+      "owner_ms": {
+        "transaction snapshot": 24.700000000000166,
+        "economic planning": 189.3000000000038,
+        "diplomacy proposals": 24.10000000000423,
+        "military provisioning": 77.99999999999497,
+        "war budget": 6.89999999999813,
+        "diplomacy execution": 7.399999999997853,
+        "AI queue opening": 0.700000000000145,
+        "domestic preparation": 1.000000000000334,
+        "transport outside candidate pages": 52.99999999999816,
+        "domestic grain priority": 15.600000000000946,
+        "objectives and attack scheduling": 3.8000000000000256,
+        "endgame supply decisions": 0,
+        "military preparation": 0,
+        "attack and departure": 0,
+        "frontline supply decisions": 1.100000000000989,
+        "reinforcement planning": 16.599999999998616,
+        "candidate page evaluation": 517.3999999999985,
+        "leading attack": 18.10000000000045,
+        "domestic synchronization": 26.499999999998636,
+        "automatic personnel": 2.3999999999997357,
+        "recruitment evaluation": 16.799999999995485,
+        "automatic domestic decisions": 24.300000000003763,
+        "facilities synchronization": 0.4999999999997229,
+        "AI stored-item previews": 1.0999999999983245,
+        "automatic facility actions": 9.000000000003006,
+        "treasure synchronization": 12.40000000000041,
+        "automatic treasure actions": 1.300000000000523,
+        "idle treasure actions": 0.9999999999994458,
+        "automatic development": 6.300000000000416,
+        "faction maintenance": 12.999999999997236,
+        "allocation evaluation": 4.499999999998394,
+        "training evaluation": 2.300000000005298,
+        "settlement and calendar": 43.60000000000053,
+        "remaining strategic AI": 54.00000000000382,
+        "arrivals": 110.99999999999977,
+        "required validation": 98.79999999999978,
+        "view construction": 119.09999999999866,
+        "other command and simulation": 29.69999999999917,
+        "compact view packing": 3.7000000000002586,
+        "response encoding": 55.69999999999986,
+        "worker dispatch": 6.1000000000008825,
+        "worker_message_and_other": 5.499999952315875,
+        "response_decode_and_request": 45.800000071525574,
+        "map": 31.799999952316284,
+        "other_render": 5.799999952316284,
+        "other_main_thread": 8.600000023841858
+      },
+      "supply_exclusive_ms": {
+        "source personnel and policy": 67.59999999999522,
+        "route search and preparation": 49.99999999999982,
+        "legal route alternatives": 22.000000000002906,
+        "route shape lookup": 31.99999999999914,
+        "physical input construction": 17.499999999992966,
+        "seasonal projection/expected": 46.800000000000175,
+        "physical input construction/current/expected": 22.20000000000244,
+        "seasonal lookup/current/expected": 6.599999999997941,
+        "physical input construction/dated/expected": 15.900000000002024,
+        "seasonal lookup/dated/expected": 6.700000000003037,
+        "escort provisions": 8.600000000006602,
+        "physical capacity": 17.199999999997218,
+        "cargo delivery": 44.399999999987116,
+        "ordinary quote assembly": 13.800000000006918,
+        "granary quote assembly": 37.60000000000829,
+        "construct or qualify candidate": 22.00000000000024,
+        "regional quote assembly": 30.900000000010586,
+        "seasonal projection/conservative": 21.000000000002572,
+        "physical input construction/current/conservative": 6.09999999999733,
+        "seasonal lookup/current/conservative": 1.8000000000002458,
+        "physical input construction/dated/conservative": 4.299999999992643,
+        "seasonal lookup/dated/conservative": 1.9999999999997797,
+        "paired trip and dated return": 23.699999999994503,
+        "published market meal": 22.80000000000104,
+        "cargo sizing": 11.999999999998678,
+        "fresh lane orchestration": 18.100000000002225,
+        "lane cache and page assembly": 68.10000000000116,
+        "military and relay offers": 0.20000000000042206,
+        "rank, prune and assemble page": 26.59999999999929
+      },
+      "july_lookups": {
+        "checks": 48589,
+        "sorts": 22151,
+        "generated": 25865,
+        "distinct": 487,
+        "callers": [
+          [
+            "payroll.py",
+            "wage_pair",
+            12122
+          ],
+          [
+            "campaign.py",
+            "Campaign.person_definition",
+            3579
+          ],
+          [
+            "officers.py",
+            "parse_officer_ref",
+            3025
+          ],
+          [
+            "officers.py",
+            "deserialize_officer_ref",
+            2272
+          ],
+          [
+            "campaign.py",
+            "Campaign.person_name",
+            1766
+          ],
+          [
+            "campaign.py",
+            "Campaign.person_profile",
+            1316
+          ],
+          [
+            "civil_staff.py",
+            "validate",
+            992
+          ],
+          [
+            "civil_staff.py",
+            "_historical_count.<locals>.<genexpr>",
+            790
+          ],
+          [
+            "payroll.py",
+            "validate",
+            370
+          ],
+          [
+            "facilities.py",
+            "_base_profile",
+            206
+          ]
+        ]
+      },
+      "reference_medians_ms": [
+        11,
+        12,
+        12,
+        11.2,
+        11.7
+      ],
+      "top_officer_sites": []
+    }
+  }
+}
