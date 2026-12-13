@@ -1,0 +1,51 @@
+{
+  "starting_head": "349805218dae5ea7b88c00a63d65396341a85dff",
+  "accepted_source": "826005ac29bd8c4a15cfb49075fb1fda8cff6ad6",
+  "prior_evidence": "bfb8f9884540d871c73982a269c9f87d86a6c0dd",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "hardware": "Apple M1 Pro",
+  "control": {
+    "files": 5136,
+    "bytes": 649221310,
+    "commit": "da6d6e98745e5ee66d6a7c388a2f8121dc9c59ea",
+    "content_sha256": "8628d89260898c7033fa6e50d59758e49efc60e2f6f0f7d090dd181991557600",
+    "assets": {
+      "runtime/python.zip": "4fe72e2ffc4ae422d934b23a19350058274046dcbb43d00718864d6074423780",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+      "vendor/pyodide/pyodide.mjs": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+      "vendor/pyodide/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+      "vendor/pyodide/python_stdlib.zip": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+      "runtime/engine-manifest.json": "3759712ef277ebb84520ec563e9ea5d4350abb4778f791d4d2e4db40b9727246",
+      "browser-engine.js": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "app.js": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+      "view-cache.js": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+    }
+  },
+  "candidate": {
+    "files": 5136,
+    "bytes": 649222771,
+    "commit": "6c3b7a880939c29ca41b963ea77d1e3623be44cc",
+    "content_sha256": "4dc441f97ae2b648bef603b5e3c557d0579c7fd5f19d85956aab6cc8f2b0dc2b",
+    "assets": {
+      "runtime/python.zip": "f2787375f17749c5cecd6012235420544481e3e9ecbaf326154df33bedd7b765",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6",
+      "vendor/pyodide/pyodide.mjs": "6f1d60f7bf529beb300f0f47983c921d3982363640ba20af0e38efdddbc66109",
+      "vendor/pyodide/pyodide-lock.json": "5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010",
+      "vendor/pyodide/python_stdlib.zip": "fa1957e5777068fc4f7437f96d860ae2fbe9c19732ba06c84e004ec16dd7dd7a",
+      "runtime/engine-manifest.json": "ef0001b464fbfc28a2bf5f2e57b3495aeeecf4c137f881602e67415b78eb6b77",
+      "browser-engine.js": "a2bc63bd70f5392dc4871506ccf0d4a01de256da97aeb0db6960dc9e284d3507",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "app.js": "608ffb2d607e88a77746ecddc00d299892d0792de8464c67fdc06e8248c21040",
+      "view-cache.js": "6757fa56baf474435710fdb410cf0135b53fa86e19bb311d5e7c8f207146d70b"
+    }
+  },
+  "inputs": {
+    "1": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "181": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "721": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "736": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59"
+  }
+}

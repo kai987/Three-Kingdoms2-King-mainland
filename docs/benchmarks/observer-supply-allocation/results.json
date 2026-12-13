@@ -1,0 +1,114 @@
+{
+  "screen": {
+    "blocks": [
+      {
+        "kind": "restore",
+        "turn": 736,
+        "block": 0,
+        "order": "ARC",
+        "accepted": null,
+        "excluded": [
+          [
+            {
+              "arm": "A",
+              "idle": 23.20041816009558,
+              "peak_load": 10.77734375
+            },
+            {
+              "arm": "R",
+              "idle": 17.27419016301686,
+              "peak_load": 10.498046875
+            },
+            {
+              "arm": "C",
+              "idle": 24.64367816091954,
+              "peak_load": 10.55810546875
+            }
+          ]
+        ],
+        "timeout": "R"
+      }
+    ],
+    "first_attempts": {
+      "restore": {
+        "736": {
+          "builds": {
+            "A": {
+              "n": 3,
+              "median": 1402.5,
+              "mean": 1405.0333333015442,
+              "p95": 1494.2999999523163,
+              "maximum": 1494.2999999523163,
+              "blocks": [
+                1402.5
+              ]
+            },
+            "R": {
+              "n": 3,
+              "median": 1405.5,
+              "mean": 1407.1000000635784,
+              "p95": 1479.7000000476837,
+              "maximum": 1479.7000000476837,
+              "blocks": [
+                1405.5
+              ]
+            },
+            "C": {
+              "n": 3,
+              "median": 1308.5,
+              "mean": 1333.3666666348774,
+              "p95": 1405.2999999523163,
+              "maximum": 1405.2999999523163,
+              "blocks": [
+                1308.5
+              ]
+            }
+          },
+          "changes": {
+            "RA": {
+              "delta_ms": 3.0,
+              "delta_pct": 0.21390374331551332,
+              "paired_ms": [
+                3.0
+              ],
+              "paired_median_ms": 3.0,
+              "wins": 0
+            },
+            "CA": {
+              "delta_ms": -94.0,
+              "delta_pct": -6.702317290552584,
+              "paired_ms": [
+                -94.0
+              ],
+              "paired_median_ms": -94.0,
+              "wins": 1
+            },
+            "CR": {
+              "delta_ms": -97.0,
+              "delta_pct": -6.901458555674134,
+              "paired_ms": [
+                -97.0
+              ],
+              "paired_median_ms": -97.0,
+              "wins": 1
+            }
+          }
+        }
+      },
+      "window": {}
+    },
+    "qualified": {
+      "restore": {},
+      "window": {}
+    },
+    "decision": {
+      "passed": false,
+      "reason": "incomplete host-qualified schedule"
+    }
+  },
+  "latency_passed": false,
+  "selected": null,
+  "sessions": 4,
+  "commands": 12,
+  "breaches": 3
+}
