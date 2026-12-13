@@ -1,0 +1,19 @@
+# Stage 5.5 · Shared supply evaluation and allocation
+
+Use the four private inputs identified by SHA-256 in ../observer-negative-lane-optimization/identity.json. A is the development tip 7b6af27902db6e7f07d5bbbc4e403b55958f5e05 with the accepted Stage 5.2 runtime, identical outside docs to main 99fcb7fe85ff42c923fa13a13cb8e755cbe6e925. R is the Stage 5.4 route-only experiment 7ccd67018419ed03ea724130c3e4df293fdc531a. Only one new candidate C can advance. Compare C with both A and R. Freeze its revision before collecting any full-turn latency results.
+
+## Scope and parity
+
+Profile current supply evaluation costs before implementing C. Investigate shared source and personnel checks, directional capacity, cargo and offer construction. Retain all alternatives, deadlines, costs, seasonal projections, rejection details, ranking and action order. Temporary calculations must be invalidated before a changed input can affect an offer, including same-turn debits, commitments, shared staff, military relief, weather changes and interrupted work. No cross-turn resource cache, save change, shortcuts tied to fixtures or tuning from timing results. Require evidence of net benefit before adding a language boundary.
+
+Check A, R and C against the archived browser control at turns 736, 721, 181 and 1, five commands each. Require identical AI receipts (2,100 entries), RNG state and draw counts, save and full browser-view digests, 669 supply pages and 6,946 offers. Verify the ordered fresh offer groups separately. Match 720 continued and 180 opening turns including 27 reloads, desktop and touch recovery, both backends, Rust and WASM. Stop on divergence. Require full development CI. No PR, merge or deployment.
+
+## Controlled timing
+
+Use one 10-core M1 Pro, Chromium 156.0.8078.4, pinned production assets and the same Pyodide build. Time complete uninstrumented browser commands through UI update, excluding startup, load and hashing. No simultaneous local builds, profiling or other tests. One fresh browser per session. The external host sampler uses the Stage 5.4 thresholds. Require at least 40% idle over two seconds and one-minute load at most 10 before each session. Require average session idle at least 25% and peak sampled load at most 12. Preserve all observations. Retry an entire matched block only for a host breach, up to four retries, same order, without reading times. If all attempts fail, continue the remaining schedule for diagnosis and refuse promotion. A 20-minute preflight timeout stops the schedule. Report first attempts alongside qualified blocks. No exclusions or replacements based on speed.
+
+Use all six orders ARC, RCA, CAR, ACR, CRA, RAC, rotating by checkpoint index. Each matched block has three restored turns per arm (18 samples per build per checkpoint). Also run three consecutive five-command blocks per checkpoint in the first three orders, rotating the same way. Report pooled medians, means, nearest-rank P95, maxima and paired session medians. Check every timed receipt.
+
+## Retention
+
+Require all matched blocks to qualify. July C must beat A in at least four of six restored session medians, improve its pooled median by at least 1.25% to at most 1,350 ms, lower mean and P95 and have a lower median than R. All other restored and all consecutive-command medians must stay within max(25 ms, 3%) of A. Report the 1,250 ms milestone and the separate one-second goal. If eligible, confirm with eight fresh paired July blocks of three restores per session, AC CA AC CA AC CA CA AC. Require six wins, the same July criteria against A and maximum at most 110% of A. Only after timing qualifies, compare 100 commands, three compact reloads, scenario switch and return. Require equal final checksum, peak command RSS at most 110% and Pyodide high water at most 120% of A. At the first failed stage keep A and publish the reproducible study on the development branch.
