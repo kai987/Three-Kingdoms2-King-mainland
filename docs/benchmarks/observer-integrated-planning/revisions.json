@@ -1,0 +1,10 @@
+{
+  "main": "1bf4e39b72e78461dd815e72648a3bafe476ea22",
+  "protocol": "10d45afc0b2c532e24120abbd120e2e646707ad4",
+  "builds": {
+    "A": "92969815d3ec4edc23df2b72f38124460ce71ac5",
+    "B": "af3a0a8379d50ac302a40f089b108f9adc8de511",
+    "C": "20d81fb816475a0b25546ca73c7f07768780547a",
+    "D": "6861c8a1b094439158b51bc04e83fdbb6c2fade0"
+  }
+}
