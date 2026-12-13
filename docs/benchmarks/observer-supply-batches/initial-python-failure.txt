@@ -1,0 +1,15 @@
+======================================================================
+ERROR: test_requote_pays_higher_return_cost_with_a_smaller_legal_load (test_remake_transport_coordination.CoordinationTests.test_requote_pays_higher_return_cost_with_a_smaller_legal_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_transport_coordination.py", line 466, in test_requote_pays_higher_return_cost_with_a_smaller_legal_load
+    self.assertEqual(operation._granary_quote(network, terms, demand, (10, 21, 20, 200, None, None)),
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/transport_candidates.py", line 256, in _granary_quote
+    quote = network.shipment(row, demand.after(arrival), deadline, batch=batch)
+TypeError: CoordinationTests.test_requote_pays_higher_return_cost_with_a_smaller_legal_load.<locals>.<lambda>() got an unexpected keyword argument 'batch'
+
+----------------------------------------------------------------------
+Ran 223 tests in 157.219s
+
+FAILED (errors=1, skipped=4)
