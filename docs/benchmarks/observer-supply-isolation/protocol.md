@@ -1,0 +1,19 @@
+# Stage 5.4 · Separating route reuse from seasonal forecasting
+
+Freeze the stage before timing. Use the four private inputs in ../observer-negative-lane-optimization/identity.json and the Stage 5.3 archived control receipts. The accepted runtime A is 44321384f42a27d565bdbd5514e4b9bd64e223e4, identical outside docs to main 99fcb7fe85ff42c923fa13a13cb8e755cbe6e925. B is the full Stage 5.3 proposal at 20cecb71abb178fd0928b064dcc8ae3519ec4a37. R keeps only physical batching (directions, capacity, trips, cargo and escort meal work). F keeps only the clear-calendar shortcut. Use the same wide-group eligibility. Do not change the decision space, invalidate less state, expose runtime switches, move work across turns or modify the game rules. Revisions for R and F must be fixed before measuring. Report R−A, F−A, B−R, B−F and interaction B−R−F+A on matched session medians. These are descriptive, without assuming independent commands within a session.
+
+## Correctness
+
+Run focused tests, both backends, Rust and WASM. Require exact AI order, RNG state and draw count, save, full view and work parity for all arms on 20 browser commands, 2,100 ordered entries, 669 pages and 6,946 offers. Require the same 720 continued and 180 opening turns and 27 reloads, desktop and touch recovery. Stop on a mismatch. Run full CI on the development branch. Preserve counts and complete raw observations separately from timing. No PR or deployment.
+
+## Machine and measurement
+
+One Mac, Chromium 156.0.8078.4, production worker, pinned assets and Pyodide. One fresh browser session at a time. No other local tests, builds, profiling or simulations while timing. Do not close other applications. Before each session require two seconds averaging at least 40% system CPU idle and a one-minute load at most 10 (ten logical cores). Wait up to ten minutes per launch. Record idle and load out of process during every session. Reject a complete matched block if any session averages below 25% system idle or exceeds 12 one-minute load. Retry that whole block once on the same schedule after a quiet preflight, solely by host telemetry, without consulting times. Preserve both attempts. If a block still fails or preflight times out, report the limitation and do not promote a runtime. This bounds interference on a shared machine and cannot establish dedicated-core isolation.
+
+Time the uninstrumented full observer command through the UI update, excluding startup, restore and digest collection. At 736, 721, 181 and 1, perform four matched blocks, three independent restores per session (12 per build and checkpoint). Rotate the four Williams sequences ARBF, RFAB, FBRA, BAFR by block plus checkpoint index. Also run two five-command consecutive windows per arm at each checkpoint in ARBF then FBRA order. Keep every sample, validate every timed checksum against the receipts, and never resample based on latency.
+
+## Decision
+
+Apply the Stage 5.3 screen to each experimental arm against A. For July require three of four wins on session medians, at least 1.25% improvement to a median of at most 1,350 ms, lower mean and lower nearest-rank P95. Check all other restore medians and all consecutive windows against the larger of 25 ms and 3% allowed slowdown. Report 1,250 ms and 1,000 ms separately.
+
+Advance only the qualifying arm with the lowest July median (ties R, F, B). Repeat July as eight fresh pairs of three restores in AX XA AX XA AX XA XA AX order, with X the selected arm. Require six wins, the same July distribution criteria and maximum at most 110% of A. Only then run 100 commands with three compact reloads, a scenario switch and return per arm, requiring parity, peak command RSS at most 110% and Pyodide high water at most 120% of A. Keep A at the first failed stage. No selection of a runner-up.
