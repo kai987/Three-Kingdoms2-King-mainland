@@ -1,0 +1,84 @@
+{
+  "A": {
+    "commit": "79d8c23d044739f7f5eb30288e1cff3a1bbba418",
+    "content": "f60e37da60eef3a46b315192c14f86657f56ba8a0250be6e804193c49bf80172",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "19dffdfe589e17e7c0c3b9a1e8cd4bee685f47b003b4c947cf0b457ec89f96bf",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "de29758a345cdf705015a586dfc41e0102b7174c0d417c11eb8c99bbc115453c",
+      "runtime/build.json": "ea484958505dd283c1b4cb2b6f6b03fae8d04859444628328a17902d717af7a7",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [],
+    "pyodide": "314.0.7"
+  },
+  "D": {
+    "commit": "6861c8a1b094439158b51bc04e83fdbb6c2fade0",
+    "content": "f4406ab2890bbb67231b37b7c011ac484e1be5b8a6a30e424367a98b2ad61621",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "ee0bb23f55a9f2c798d4ab0d4961a9656b328e6251dfa40b9868d5a78def3983",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "7d748c94bb2a9c681767ecf74792336c2b9b4e0d9dccccd0c4361851466be5e0",
+      "runtime/build.json": "570d8a6672534f367e400fc6c166ebb294364001a2799b87fe8f36929d6c7249",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [
+      "source/remake/faction_economy.py",
+      "source/remake/grain_dispatch.py",
+      "source/remake/granary_planning.py",
+      "source/remake/logistics.py",
+      "source/remake/logistics_rules.py",
+      "source/remake/military_budget.py",
+      "source/remake/payroll.py",
+      "source/remake/regional_procurement.py",
+      "source/remake/supply_batch.py",
+      "source/remake/supply_sources.py",
+      "source/remake/transport_candidates.py",
+      "source/remake/transport_capacity.py",
+      "source/remake/transport_coordination.py",
+      "source/remake/winter_travel.py"
+    ],
+    "pyodide": "314.0.7"
+  },
+  "E": {
+    "commit": "41a8b41ef7931e67cd135b24e7edf0ffeb0a4250",
+    "content": "cce6355d90a9dfaa04b4044c3b92f455ecd31fff51132c6b6c920eb30d03334c",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "66b01aad582a13f3dc01e0dfb9831fa553fd0856a0c626c8cbd4add141e43e63",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "2ba602e5f050aca778ab488c3672e85b13c0c9304cbab97279e6c25e20fee6ee",
+      "runtime/build.json": "ee7dd42364d3abe25e24026046986dfbce2a11ebee1f2bed88fdcdc95dca46e7",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [
+      "source/remake/faction_economy.py",
+      "source/remake/grain_dispatch.py",
+      "source/remake/granary_planning.py",
+      "source/remake/logistics.py",
+      "source/remake/logistics_rules.py",
+      "source/remake/military_budget.py",
+      "source/remake/payroll.py",
+      "source/remake/regional_procurement.py",
+      "source/remake/supply_batch.py",
+      "source/remake/supply_sources.py",
+      "source/remake/transport_candidates.py",
+      "source/remake/transport_capacity.py",
+      "source/remake/transport_coordination.py",
+      "source/remake/winter_forecast.py",
+      "source/remake/winter_travel.py"
+    ],
+    "pyodide": "314.0.7"
+  }
+}
