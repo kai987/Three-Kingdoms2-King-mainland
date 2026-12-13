@@ -2820,13 +2820,15 @@ function libraryEntrySummary(people,game){
 }
 document.addEventListener('game-language-change',refreshLibraryEntryLabels);
 document.addEventListener('game-language-change',()=>$('#library-results')?.dispatchEvent(new Event('library-language-change')));
-function personStatus(p){
+// Shared by the escaped status cell and its sort key. Return plain text only.
+function personStatus(p,locale=GameI18n.locale){
+ const ja=locale==='ja';
  if(p.missing.length)return '待补：'+p.missing.map(k=>({health_max:'体力',martial_strength:'武',intellect:'知',virtue:'德',terrain_affinity:'适性'})[k]).join('、');
- if(p.retirement_reason==='whereabouts_unknown')return battleText('下落不明','消息不明');
+ if(p.retirement_reason==='whereabouts_unknown')return ja?'消息不明':'下落不明';
  if(p.alive===false)return '已退出';
- if(p.prisoner)return battleText('俘虜','捕虜')+' · '+cityName(p.prisoner.city);
+ if(p.prisoner)return (ja?'捕虜':'俘虜')+' · '+cityName(p.prisoner.city);
  if(p.alive)return p.faction?faction(p.faction):'在野 · '+cityName(p.location);
- if(missionAway(p.era_assignment?.appearance_plan,view.game?.year))return battleText('出使中','使節として派遣中');
+ if(missionAway(p.era_assignment?.appearance_plan,view.game?.year))return ja?'使節として派遣中':'出使中';
  const labels={not_born:'未出生',not_appeared:'未出仕',available:'年代合格',death_year_review:'卒年待核',dead:'已过卒年',unknown:'年代待核'};
  if(['not_born','not_appeared','dead'].includes(p.year_state))return labels[p.year_state];
  return {pending_history:'归属待考',pending_faction:'势力待接入',pending_capacity:'容量不足，尚未登场',scenario_excluded:'本剧本不登场'}[p.era_assignment?.status]||labels[p.year_state];
@@ -2848,7 +2850,7 @@ function sortLibraryPeople(people,order,officers,locale){
  const collator=new Intl.Collator(locale,{numeric:true});
  const records=people.map(person=>{
   const value=column==='experience'?GameOfficerChoices.experience(officers?.[person.id]?.experience)
-   :column==='status'?GameI18n.t(personStatus(person)||'',locale)
+   :column==='status'?GameI18n.t(personStatus(person,locale)||'',locale)
    :column==='name'?GameI18n.t(person.name,locale):person[column];
   return {person,key:typeof value==='number'&&Number.isFinite(value)?value
    :typeof value==='string'&&value&&value!=='—'?value:null};

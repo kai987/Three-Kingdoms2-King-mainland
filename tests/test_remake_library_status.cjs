@@ -6,11 +6,32 @@ const options=[],choices=[],listeners=[];
 const context={GameI18n:{locale:'zh-Hant',t:value=>value},document:{addEventListener:(...row)=>listeners.push(row),querySelectorAll:selector=>selector.includes('data-library-choice')?choices:options}};
 vm.createContext(context);
 vm.runInContext(source.match(/^const escapeHtml=.*$/m)[0]+'\nglobalThis.escapeHtml=escapeHtml;',context);
-vm.runInContext(source.slice(source.indexOf('// Classify actual runtime entry'),source.indexOf('function personStatus(p)')),context);
+vm.runInContext(source.slice(source.indexOf('// Classify actual runtime entry'),source.indexOf('function showLibrary(')),context);
 const status=p=>context.libraryEntryStatus({missing:[],alive:null,year_state:'available',...p});
 assert.equal(status({alive:true,faction:'wei',year_state:'dead',era_assignment:{status:'pending_history'}}),'serving');
 assert.equal(status({alive:true,faction:null,location:'henan',era_assignment:{status:'serving'}}),'free');
-const prisoner={alive:true,faction:null,prisoner:{city:'henan'},missing:[]};
+const prisoner={id:1,alive:true,faction:null,prisoner:{city:'liang'},missing:[]};
+// Status cells are escaped text. Their sort keys must use the same localized labels.
+vm.runInContext(source.slice(source.indexOf('function missionAway('),source.indexOf('function personPlacementEvidence(')),context);
+context.view={game:{year:245}};
+context.cityName=id=>id==='liang'?'梁':id;
+const special=[
+ prisoner,
+ {id:2,missing:[],alive:false,retirement_reason:'whereabouts_unknown'},
+ {id:3,missing:[],alive:null,era_assignment:{appearance_plan:{mission_departure_year:244,start:[251,1]}}}
+];
+for(const [locale,labels] of [['ja',['捕虜 · 梁','消息不明','使節として派遣中']],['zh-Hant',['俘虜 · 梁','下落不明','出使中']]]){
+ context.GameI18n.locale=locale;
+ assert.deepEqual(special.map(p=>context.personStatus(p)),labels);
+ const compare=new Intl.Collator(locale,{numeric:true}).compare;
+ const expected=[...labels].sort(compare);
+ context.GameI18n.locale=locale==='ja'?'zh-Hant':'ja';
+ for(const direction of ['ascending','descending']){
+  const sorted=context.sortLibraryPeople(special,{column:'status',direction},null,locale);
+  assert.deepEqual(Array.from(sorted,p=>labels[p.id-1]),direction==='ascending'?expected:[...expected].reverse());
+ }
+}
+context.GameI18n.locale='zh-Hant';
 assert.equal(status(prisoner),'captive');
 assert(!context.libraryFilterMatches(prisoner,'free'));
 assert(!context.libraryFilterMatches(prisoner,'unentered'));
