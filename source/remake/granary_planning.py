@@ -62,10 +62,11 @@ def profile(game, state, city, budget, forecast):
                 roles=roles, contacts=contacts)
 
 
-def _risk(game, state, quote, *, offset=0, seasonal=False):
+def _risk(game, state, quote, *, offset=0, seasonal=False, calendar=None):
     if winter_climate.forecast_enabled(state):
         from . import winter_forecast
-        outlook=winter_forecast.estimate(game,state,quote,start_in=offset)
+        estimate = calendar.estimate if calendar else winter_forecast.estimate
+        outlook=estimate(game,state,quote,start_in=offset)
         if outlook['bounded'] or not offset and outlook['currently_blocked']:
             return None
         return dict(days=outlook['expected_arrival_days'],risk=outlook['extra_days'],
@@ -190,13 +191,13 @@ class Network:
                 counts[reason] += 1
         return present, eligible, dict(counts)
 
-    def _measure(self, quote, offset=0):
+    def _measure(self, quote, offset=0, *, batch=None):
         key = (tuple(route['id'] for route in quote['routes']),tuple(quote['path']),offset)
         if key in self.temporal:
             self.stats['risk_cache_hits'] += 1
         else:
             self.temporal[key] = _risk(self.game,self.state,quote,offset=offset,
-                seasonal=reserve.enabled(self.state,'winter') or self.automatic)
+                seasonal=reserve.enabled(self.state,'winter') or self.automatic, calendar=batch.calendar if batch else None)
         return self.temporal[key]
 
     def physical_profile(self, route):
@@ -205,7 +206,7 @@ class Network:
             self.physical[key]=transport_capacity.physical(self.game,self.state,route)
         return self.physical[key]
 
-    def collect(self, targets, sources=None, *, stock_credit=None, urgent_targets=(), include_return=False, lane_reasons=None):
+    def collect(self, targets, sources=None, *, stock_credit=None, urgent_targets=(), include_return=False, lane_reasons=None, batch=None):
         state = self.state
         seasonal = winter_climate.forecast_enabled(state)
         if not command_books.can_spend(state,self.owner,'dispatch_transport'):
@@ -277,8 +278,12 @@ class Network:
                         counts['source_safety'] += 1
                         continue
                     target = state.cities[key]
-                    outward = logistics._safe_options(self.game,state,city,target,policy,quotes=cached)
-                    backward = logistics._safe_options(self.game,state,target,city,policy,quotes=cached)
+                    if batch is None:
+                        outward = logistics._safe_options(self.game,state,city,target,policy,quotes=cached)
+                        backward = logistics._safe_options(self.game,state,target,city,policy,quotes=cached)
+                    else:
+                        outward = batch.choices(city, target, policy, cached)
+                        backward = batch.choices(target, city, policy, cached)
                     if not outward or not backward:
                         counts['no_legal_route' if not outward else 'no_legal_return'] += 1
                         continue
@@ -286,11 +291,11 @@ class Network:
                         counts['winter_route_risk'] += 1
                         continue
                     for mode, route in outward:
-                        timing = self._measure(route)
+                        timing = self._measure(route, batch=batch)
                         if timing is None:
                             counts['winter_route_risk'] += 1
                             continue
-                        back = self._measure(backward[0][1], timing['days'])
+                        back = self._measure(backward[0][1], timing['days'], batch=batch)
                         if back is None or self.automatic and not seasonal and (timing['reaches'] or back['reaches']):
                             counts['winter_route_risk'] += 1
                             continue
@@ -311,7 +316,7 @@ class Network:
                         load_capacity=None
                         if physical:
                             load_capacity=transport_capacity.loading(self.game,state,self.owner,policy,route,rations,
-                                free,logistics.LIMIT,automatic=self.automatic,profile=self.physical_profile(route))
+                                free,logistics.LIMIT,automatic=self.automatic,profile=batch.profile(route) if batch else self.physical_profile(route))
                             limit=load_capacity['max_cargo']
                         if limit <= 0:
                             counts['route_capacity' if physical and free>rations else 'no_return_rations'] += 1
@@ -335,7 +340,7 @@ class Network:
                         options[key].append(values)
         return options
 
-    def shipment(self, option, needed, deadline, *, exact=None):
+    def shipment(self, option, needed, deadline, *, exact=None, batch=None):
         from .regional_procurement import landed_cents
         game, state = self.game,self.state
         city = state.cities[option['target']]
@@ -347,10 +352,13 @@ class Network:
         limit = min(option['limit'],self.max_room-city.grain-pending-receipts)
         if not needed or limit <= 0:
             return None
-        load = logistics.gross_shipment(game,option['route'],needed,limit,state=state) if exact is None else exact
-        if not 0 < load <= limit:
-            return None
-        net = logistics.projected_grain(game,option['route'],load,state=state)
+        if batch is not None and exact is None:
+            load, net = batch.shipment(option['route'], needed, limit)
+        else:
+            load = logistics.gross_shipment(game,option['route'],needed,limit,state=state) if exact is None else exact
+            if not 0 < load <= limit:
+                return None
+            net = logistics.projected_grain(game,option['route'],load,state=state)
         if 'seasonal_outlook' in option:
             from . import winter_forecast
             net=min(net,winter_forecast.net_cargo(load,option['seasonal_outlook']))

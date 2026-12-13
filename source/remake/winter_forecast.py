@@ -318,6 +318,10 @@ def _estimate_uncached(game,state,quote,*,position=0,stop=None,start_in=0,conser
     blocked=travel.closed_at_node(state,quote,position)
     if blocked is None and legs:
         blocked=travel.medium(state,legs[0][0][0][0])[3]
+    return _description(base, base_food, result, blocked)
+
+
+def _description(base, base_food, result, blocked):
     delay=max(0,result.days-base)
     wait=min(delay,result.waiting)
     visible=min(delay-wait,result.visible_delay)
@@ -331,6 +335,108 @@ def _estimate_uncached(game,state,quote,*,position=0,stop=None,start_in=0,conser
                 visible_weather_extra_weight=visible_food,seasonal_extra_weight=extra-wait_food-visible_food,
                 waiting_ration_weight=wait_food,cargo_loss_weight=result.cargo,extra_days=delay,
                 extra_weight=max(0,extra),reaches=result.reaches,bounded=result.bounded)
+
+
+@lru_cache(maxsize=2048)
+def _neutral_days(options, ordinal, mode, region, reach):
+    """Days to the first published slot that can change either projection."""
+    day = 0
+    while day < 360:
+        slot = (ordinal + day) % 360 // 10
+        if _normal_rows(options, mode, region, reach, slot) != ((0, 0, SHARES),):
+            break
+        day += 10 - (ordinal + day) % 10
+    return day
+
+
+class ClearCalendar:
+    """Price repeated full legs for a single calm batch, including dated returns.
+
+    Only a single clear outcome makes expected and conservative rates identical.
+    Other weather, partial legs and trips crossing the proven interval use the
+    regular projection. No weather beyond the published observations is read.
+    """
+    def __init__(self, game, state):
+        if weather.movement(state):
+            raise ValueError('Clear calendar requires a calm quotation window')
+        self.pool = state.extension[weather.POOL]
+        self.options = tuple(sorted(self.pool['options'].items()))
+        self.ordinal = weather.ordinal((state.year, state.month, state.day)) % 360
+        self.climate = game.catalog.climate
+        self.limits = {}
+        self.legs = {}
+        self.routes = {}
+
+    def _limit(self, mode, region, reach):
+        key = mode, region, reach
+        if key not in self.limits:
+            limit = _neutral_days(self.options, self.ordinal, *key)
+            if limit and reach in self.pool['ice']:
+                water = self.pool['ice'][reach]
+                river = self.climate.reaches[reach]
+                zone = river['freeze_region_id']
+                ice = _ice_profile(self.options, zone, self.ordinal, water['index'], water['state'],
+                                   river['freeze_sensitivity'], self.pool['regions'][zone]['cold'])
+                if any(ice):
+                    limit = min(limit, next(i for i, grade in enumerate(ice) if grade))
+            self.limits[key] = limit
+        return self.limits[key]
+
+    def _leg(self, game, leg):
+        limit = _neutral_days(self.options, self.ordinal, 'plain',
+                              self.climate.cities[leg['to']]['climate_region_id'], None)
+        work = ticks = base = food = cargo = 0
+        for part in travel._parts_for_leg(game, leg):
+            limit = min(limit, self._limit(part.mode, part.region, part.reach))
+            if not limit:
+                return None
+            # At normal speed every complete time tick covers exactly
+            # SPEED_UNIT of work. As in _project, round each section up,
+            # pay the overnight wait at each stop, then divide totals once.
+            duration = rules.ceil_div(part.work, travel.SPEED_UNIT)
+            _, ration, loss = travel._medium(part.mode, 0, 0, 0, True)
+            ticks += duration
+            food += duration * ration
+            cargo += duration * loss
+            work += part.work
+            base += part.work * ration
+        if work != leg['days'] * travel.QUANTA:
+            return None
+        night = -ticks % DAY
+        return limit, (ticks + night) // DAY, base // travel.QUANTA, food + night * rules.RATION_SCALE, cargo
+
+    def _route(self, game, quote):
+        remaining = MAX_DAYS
+        days = base_food = food = cargo = 0
+        for leg in quote['routes']:
+            key = id(leg)
+            if key not in self.legs:
+                self.legs[key] = leg, self._leg(game, leg)
+            row = self.legs[key][1]
+            if row is None:
+                return None
+            limit, elapsed, base, meals, loss = row
+            days += elapsed
+            remaining = min(remaining, limit - days)
+            if remaining < 0:
+                return None
+            base_food += base
+            food += meals
+            cargo += loss
+        if not days or days >= MAX_DAYS or sum(leg['days'] for leg in quote['routes']) != quote['days']:
+            return None
+        result = Projection(days, food // DAY, cargo // DAY, 0, 0, 0, 0, 0, (), False)
+        return remaining, _description(quote['days'], base_food, result, None)
+
+    def estimate(self, game, state, quote, *, start_in=0, conservative=False):
+        key = id(quote)
+        if key not in self.routes:
+            # Keep the object alive even when a caller drops a temporary quote.
+            self.routes[key] = quote, self._route(game, quote)
+        priced = self.routes[key][1]
+        if priced is not None and 0 <= start_in <= priced[0]:
+            return priced[1].copy()
+        return estimate(game, state, quote, start_in=start_in, conservative=conservative)
 
 
 def stationary_weight(state,region,days,current,*,start_in=0):
