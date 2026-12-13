@@ -142,15 +142,25 @@ def _quote_segment(game, state, quote, position, first_meal, stop, city, public,
                    'seasonal_tail', cumulative)
 
 
-def plan(game, state, quote, owner, units, divisor, available):
-    """Price successive obligations once and carry the genuinely funded credit."""
+def plan(game, state, quote, owner, units, divisor, available, *, itinerary=None):
+    """Re-fund each obligation, even when a read-only group shares its segments.
+
+    Only staging's synchronous candidate scan provides an itinerary. Position
+    and elapsed days depend on the directed route and published conditions.
+    Loads, paid amounts, credit and repeated visits depend on this army.
+    """
     position = funds = elapsed = 0
     city = quote['path'][0]
     rows = []
     committed = {}
     while position < quote['days'] * winter_travel.QUANTA:
-        budget = segment(game, state, quote, owner, position=position,
-                         first_meal=(state.turn - 1) * 10 + elapsed + 1)
+        if itinerary is not None and len(rows) < len(itinerary):
+            budget = itinerary[len(rows)]
+        else:
+            budget = segment(game, state, quote, owner, position=position,
+                             first_meal=(state.turn - 1) * 10 + elapsed + 1)
+            if itinerary is not None:
+                itinerary.append(budget)
         if budget is None:
             return None
         stock = max(0, available(city) - committed.get(city, 0))

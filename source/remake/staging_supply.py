@@ -1,5 +1,7 @@
 """Reserve real grain at reachable checkpoints for approved AI columns."""
 from collections import defaultdict
+from contextlib import contextmanager, nullcontext
+from contextvars import ContextVar
 
 from . import army_ration_budget, logistics_rules as rules, logistics_strategy, march_supply, node_refill, winter_travel, winter_weather
 
@@ -7,9 +9,33 @@ FIELD = 'ai_supply_nodes'
 EXPIRY_DAYS = 10
 
 
+_alternatives = ContextVar('staging_alternatives', default=None)
+
+
+@contextmanager
+def comparing_columns(game, state):
+    """One read-only enumeration, closed before queueing a march or a delivery."""
+    if not (logistics_strategy.staging(state) and army_ration_budget.supported(state)):
+        yield
+        return
+    from .travel import reading_marches
+    with reading_marches(game, state), winter_travel.candidate_quotes(game, state):
+        protection = node_refill.Protection(game, state) if node_refill.supported(state) else None
+        token = _alternatives.set((game, state, protection, {}))
+        try:
+            yield
+        finally:
+            _alternatives.reset(token)
+
+
 def assess(game, state, city, ids, quote, budgets):
     """Return the original first-leg load and the unfunded part at each owned stop."""
-    protection = node_refill.Protection(game, state) if budgets and node_refill.supported(state) else None
+    group = _alternatives.get()
+    shared = group is not None and group[0] is game and group[1] is state
+    if shared:
+        protection = group[2] if budgets else None
+    else:
+        protection = node_refill.Protection(game, state) if budgets and node_refill.supported(state) else None
 
     def relay_stock(key, budget):
         node = state.cities[key]
@@ -24,8 +50,17 @@ def assess(game, state, city, ids, quote, budgets):
 
         units = march_supply.ration_units(state, ids)
         divisor = march_supply.denominator() * rules.RATION_SCALE
-        with winter_travel.candidate_quotes(game, state):
-            segments = army_ration_budget.plan(game, state, quote, city.owner, units, divisor, stock)
+        itinerary = None
+        if shared:
+            # The route objects stay alive until the entire comparison ends.
+            # No officer, stock, reservation or payment result enters this key.
+            key = city.owner, id(quote)
+            if key not in group[3]:
+                group[3][key] = quote, []
+            itinerary = group[3][key][1]
+        with nullcontext() if shared else winter_travel.candidate_quotes(game, state):
+            segments = army_ration_budget.plan(game, state, quote, city.owner, units, divisor,
+                                              stock, itinerary=itinerary)
         if segments:
             started = (state.turn - 1) * 10
             rows = []

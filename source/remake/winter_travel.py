@@ -220,7 +220,7 @@ def candidate_quotes(game, state):
     if record is None or record[0] != snapshot:
         record = phase[1]['physical_forecasts'] = snapshot, {}, {}, any(
             row['state'] >= 1 for row in pool['ice'].values())
-    token = _quote_window.set((game, state, {}, record[1], record[2], record[3]))
+    token = _quote_window.set((game, state, {}, record[1], record[2], record[3], {}))
     try:
         with weather.quote_movement(state):
             yield record[1]
@@ -235,6 +235,19 @@ def planning_choices(game, state):
     return None
 
 
+def projection_inputs(game, state, quote):
+    """Share immutable sections only in the current read, even on a warm graph."""
+    forecasts = _planning_forecasts(game, state, quote)
+    if forecasts is None:
+        return None
+    # The phase's shape table holds the forecast dict for this window.
+    table = _quote_window.get()[6]
+    key = id(forecasts)
+    if key not in table:
+        table[key] = {}
+    return table[key]
+
+
 def _planning_forecasts(game, state, quote):
     window = _quote_window.get()
     if window is None or window[0] is not game or window[1] is not state or not quote.get('routes'):
@@ -242,12 +255,15 @@ def _planning_forecasts(game, state, quote):
     objects, shapes = window[2], window[3]
     identity = id(quote)
     if identity not in objects:
-        # Same canonical directed parts as the calculators. Checkpoint closure
-        # and the region where a leg ends also contribute to the result.
-        climate = game.catalog.climate
-        shape = tuple((leg['from'], leg['to'], leg['days'], _parts_for_leg(game, leg),
-                       climate.cities[leg['to']]['climate_region_id'],
-                       tuple(s['reach_id'] for s in leg.get('river_segments', ()))) for leg in quote['routes'])
+        # Use the inputs of the catalog's directed parts cache. Materialize the
+        # parts only on a real forecast miss. Keep checkpoint ice and rest
+        # regions distinct even when two legs have equal normal duration.
+        cities = game.catalog.climate.cities
+        shape = tuple((leg['id'], leg['from'], leg['to'], leg['days'],
+                       leg.get('water_days'), leg.get('embark_days'),
+                       cities[leg['to']]['climate_region_id'],
+                       tuple(s['reach_id'] for s in leg['river_segments']) if leg.get('river_segments') else ())
+                      for leg in quote['routes'])
         key = shape, tuple(quote.get('path', ()))
         objects[identity] = quote, shapes.setdefault(key, {})
     return objects[identity][1]
@@ -639,10 +655,7 @@ def _apply_cargo(grain,remainder,rates):
 
 @lru_cache(maxsize=4096)
 def _cached_cargo(grain, remainder, rates):
-    for weight in rates:
-        lost,remainder=rules.cargo_loss(grain,weight,remainder)
-        grain-=lost
-    return grain,remainder
+    return rules._apply_weights(grain, remainder, rates)
 
 
 def eta_turn(game,state,journey,through_turn):

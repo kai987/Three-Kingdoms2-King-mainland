@@ -34,29 +34,31 @@ def stage(ai, front, opponent, gap, holdings, marching):
         return False
     ruler = state.extension['leaders'].get(owner)
     choices = []
-    for donor in holdings:
-        if donor.id == front.id or donor.owner != owner:
-            continue
-        ids = [ident for ident in ai.army(donor, transfer=True, marching=marching) if ident != ruler][:room]
-        if not ids:
-            continue
-        exposed = bool(ai.threat(donor, marching=marching))
-        ai.reinforcement_quotes(donor, [front])
-        for mode in ('land', 'fastest'):
-            quote = ai.quote(donor, front, mode, adjacent=False)
-            if not quote or any(leg.get('hazard') for leg in quote['routes']):
+    from . import staging_supply
+    with staging_supply.comparing_columns(game, state):
+        for donor in holdings:
+            if donor.id == front.id or donor.owner != owner:
                 continue
-            selected = []
-            for ident in ids:
-                group = [*selected, ident]
-                if ai.safe(quote, group) and ai.provisioned(donor, group, quote):
-                    selected = group
-                if sum(state.officers[i].troops for i in selected) >= gap:
-                    break
-            if selected:
-                troops = sum(state.officers[i].troops for i in selected)
-                days = winter_travel.quote_days(game, state, quote)
-                choices.append((troops < gap, exposed, days, -min(gap, troops), donor.id, mode, selected))
+            ids = [ident for ident in ai.army(donor, transfer=True, marching=marching) if ident != ruler][:room]
+            if not ids:
+                continue
+            exposed = bool(ai.threat(donor, marching=marching))
+            ai.reinforcement_quotes(donor, [front])
+            for mode in ('land', 'fastest'):
+                quote = ai.quote(donor, front, mode, adjacent=False)
+                if not quote or any(leg.get('hazard') for leg in quote['routes']):
+                    continue
+                selected = []
+                for ident in ids:
+                    group = [*selected, ident]
+                    if ai.safe(quote, group) and ai.provisioned(donor, group, quote):
+                        selected = group
+                    if sum(state.officers[i].troops for i in selected) >= gap:
+                        break
+                if selected:
+                    troops = sum(state.officers[i].troops for i in selected)
+                    days = winter_travel.quote_days(game, state, quote)
+                    choices.append((troops < gap, exposed, days, -min(gap, troops), donor.id, mode, selected))
     if not choices:
         return False
     _, _, _, _, origin, mode, ids = min(choices, key=lambda row: row[:-1])
