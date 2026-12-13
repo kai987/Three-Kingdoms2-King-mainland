@@ -1,0 +1,15 @@
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Ran 47 tests in 5.262s
+OK
+Backend python
+Ran 274 tests in 241.267s
+OK (skipped=4)
+Backend rust
+Ran 274 tests in 200.791s
+OK
+Rust/WASM parity: 24689Python reference vectors passed; raw ABI buffers reused; no RNG/state access.
+Local checks completed

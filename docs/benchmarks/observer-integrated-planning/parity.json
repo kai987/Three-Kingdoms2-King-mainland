@@ -1,0 +1,428 @@
+{
+  "checkpoints": {
+    "736": {
+      "turns": 5,
+      "actions": 523,
+      "pages": 271,
+      "offers": 3984,
+      "groups": 315,
+      "fresh": 1125
+    },
+    "721": {
+      "turns": 5,
+      "actions": 534,
+      "pages": 257,
+      "offers": 2564,
+      "groups": 302,
+      "fresh": 991
+    },
+    "181": {
+      "turns": 5,
+      "actions": 533,
+      "pages": 112,
+      "offers": 383,
+      "groups": 118,
+      "fresh": 241
+    },
+    "1": {
+      "turns": 5,
+      "actions": 510,
+      "pages": 29,
+      "offers": 15,
+      "groups": 0,
+      "fresh": 0
+    }
+  },
+  "total": {
+    "turns": 20,
+    "actions": 2100,
+    "pages": 669,
+    "offers": 6946,
+    "groups": 735,
+    "fresh": 2357
+  },
+  "supply": {
+    "736": {
+      "A": {
+        "offers": 1910,
+        "groups": 83,
+        "fresh": 440,
+        "estimates": 3335,
+        "projections": 1404
+      },
+      "B": {
+        "offers": 1910,
+        "groups": 83,
+        "fresh": 440,
+        "estimates": 2176,
+        "projections": 1404
+      },
+      "C": {
+        "offers": 1910,
+        "groups": 83,
+        "fresh": 440,
+        "estimates": 3335,
+        "projections": 1404
+      },
+      "D": {
+        "offers": 1910,
+        "groups": 83,
+        "fresh": 440,
+        "estimates": 2176,
+        "projections": 1404
+      }
+    },
+    "737": {
+      "A": {
+        "offers": 605,
+        "groups": 42,
+        "fresh": 223,
+        "estimates": 1986,
+        "projections": 1035
+      },
+      "B": {
+        "offers": 605,
+        "groups": 42,
+        "fresh": 223,
+        "estimates": 1585,
+        "projections": 1035
+      },
+      "C": {
+        "offers": 605,
+        "groups": 42,
+        "fresh": 223,
+        "estimates": 1986,
+        "projections": 1035
+      },
+      "D": {
+        "offers": 605,
+        "groups": 42,
+        "fresh": 223,
+        "estimates": 1585,
+        "projections": 1035
+      }
+    },
+    "738": {
+      "A": {
+        "offers": 560,
+        "groups": 75,
+        "fresh": 131,
+        "estimates": 2015,
+        "projections": 1193
+      },
+      "B": {
+        "offers": 560,
+        "groups": 75,
+        "fresh": 131,
+        "estimates": 1679,
+        "projections": 1193
+      },
+      "C": {
+        "offers": 560,
+        "groups": 75,
+        "fresh": 131,
+        "estimates": 2015,
+        "projections": 1193
+      },
+      "D": {
+        "offers": 560,
+        "groups": 75,
+        "fresh": 131,
+        "estimates": 1679,
+        "projections": 1193
+      }
+    },
+    "739": {
+      "A": {
+        "offers": 806,
+        "groups": 92,
+        "fresh": 244,
+        "estimates": 3055,
+        "projections": 1221
+      },
+      "B": {
+        "offers": 806,
+        "groups": 92,
+        "fresh": 244,
+        "estimates": 1855,
+        "projections": 1221
+      },
+      "C": {
+        "offers": 806,
+        "groups": 92,
+        "fresh": 244,
+        "estimates": 3055,
+        "projections": 1221
+      },
+      "D": {
+        "offers": 806,
+        "groups": 92,
+        "fresh": 244,
+        "estimates": 1855,
+        "projections": 1221
+      }
+    },
+    "740": {
+      "A": {
+        "offers": 103,
+        "groups": 23,
+        "fresh": 87,
+        "estimates": 1577,
+        "projections": 983
+      },
+      "B": {
+        "offers": 103,
+        "groups": 23,
+        "fresh": 87,
+        "estimates": 1378,
+        "projections": 983
+      },
+      "C": {
+        "offers": 103,
+        "groups": 23,
+        "fresh": 87,
+        "estimates": 1577,
+        "projections": 983
+      },
+      "D": {
+        "offers": 103,
+        "groups": 23,
+        "fresh": 87,
+        "estimates": 1378,
+        "projections": 983
+      }
+    }
+  },
+  "economic": {
+    "736": {
+      "plans": 78,
+      "cities": 2964,
+      "commitments": 0,
+      "scheduler": 34,
+      "A_rows": 1660,
+      "B_rows": 1660,
+      "C_rows": 314,
+      "D_rows": 314
+    },
+    "737": {
+      "plans": 88,
+      "cities": 2713,
+      "commitments": 0,
+      "scheduler": 22,
+      "A_rows": 2123,
+      "B_rows": 2123,
+      "C_rows": 308,
+      "D_rows": 308
+    },
+    "738": {
+      "plans": 82,
+      "cities": 2924,
+      "commitments": 0,
+      "scheduler": 27,
+      "A_rows": 1894,
+      "B_rows": 1894,
+      "C_rows": 318,
+      "D_rows": 318
+    },
+    "739": {
+      "plans": 83,
+      "cities": 3083,
+      "commitments": 4,
+      "scheduler": 34,
+      "A_rows": 1725,
+      "B_rows": 1725,
+      "C_rows": 350,
+      "D_rows": 350
+    },
+    "740": {
+      "plans": 83,
+      "cities": 2373,
+      "commitments": 0,
+      "scheduler": 17,
+      "A_rows": 2118,
+      "B_rows": 2118,
+      "C_rows": 306,
+      "D_rows": 306
+    },
+    "721": {
+      "plans": 85,
+      "cities": 2814,
+      "commitments": 0,
+      "scheduler": 29,
+      "A_rows": 1842,
+      "B_rows": 1842,
+      "C_rows": 313,
+      "D_rows": 313
+    },
+    "722": {
+      "plans": 98,
+      "cities": 2756,
+      "commitments": 12,
+      "scheduler": 18,
+      "A_rows": 2429,
+      "B_rows": 2429,
+      "C_rows": 356,
+      "D_rows": 356
+    },
+    "723": {
+      "plans": 91,
+      "cities": 3127,
+      "commitments": 0,
+      "scheduler": 28,
+      "A_rows": 2050,
+      "B_rows": 2050,
+      "C_rows": 338,
+      "D_rows": 338
+    },
+    "724": {
+      "plans": 95,
+      "cities": 3191,
+      "commitments": 0,
+      "scheduler": 34,
+      "A_rows": 1946,
+      "B_rows": 1946,
+      "C_rows": 324,
+      "D_rows": 324
+    },
+    "725": {
+      "plans": 101,
+      "cities": 3049,
+      "commitments": 0,
+      "scheduler": 24,
+      "A_rows": 2374,
+      "B_rows": 2374,
+      "C_rows": 332,
+      "D_rows": 332
+    },
+    "181": {
+      "plans": 52,
+      "cities": 1906,
+      "commitments": 26,
+      "scheduler": 21,
+      "A_rows": 1559,
+      "B_rows": 1559,
+      "C_rows": 289,
+      "D_rows": 289
+    },
+    "182": {
+      "plans": 51,
+      "cities": 1904,
+      "commitments": 8,
+      "scheduler": 20,
+      "A_rows": 1502,
+      "B_rows": 1502,
+      "C_rows": 317,
+      "D_rows": 317
+    },
+    "183": {
+      "plans": 53,
+      "cities": 1956,
+      "commitments": 0,
+      "scheduler": 25,
+      "A_rows": 1415,
+      "B_rows": 1415,
+      "C_rows": 318,
+      "D_rows": 318
+    },
+    "184": {
+      "plans": 54,
+      "cities": 1899,
+      "commitments": 0,
+      "scheduler": 24,
+      "A_rows": 1476,
+      "B_rows": 1476,
+      "C_rows": 304,
+      "D_rows": 304
+    },
+    "185": {
+      "plans": 50,
+      "cities": 1852,
+      "commitments": 0,
+      "scheduler": 18,
+      "A_rows": 1520,
+      "B_rows": 1520,
+      "C_rows": 308,
+      "D_rows": 308
+    },
+    "1": {
+      "plans": 52,
+      "cities": 1671,
+      "commitments": 291,
+      "scheduler": 15,
+      "A_rows": 1671,
+      "B_rows": 1671,
+      "C_rows": 484,
+      "D_rows": 484
+    },
+    "2": {
+      "plans": 38,
+      "cities": 1337,
+      "commitments": 333,
+      "scheduler": 15,
+      "A_rows": 1337,
+      "B_rows": 1337,
+      "C_rows": 257,
+      "D_rows": 257
+    },
+    "3": {
+      "plans": 36,
+      "cities": 1051,
+      "commitments": 188,
+      "scheduler": 16,
+      "A_rows": 1023,
+      "B_rows": 1023,
+      "C_rows": 312,
+      "D_rows": 312
+    },
+    "4": {
+      "plans": 36,
+      "cities": 1102,
+      "commitments": 192,
+      "scheduler": 15,
+      "A_rows": 1102,
+      "B_rows": 1102,
+      "C_rows": 266,
+      "D_rows": 266
+    },
+    "5": {
+      "plans": 39,
+      "cities": 1600,
+      "commitments": 320,
+      "scheduler": 14,
+      "A_rows": 1544,
+      "B_rows": 1544,
+      "C_rows": 390,
+      "D_rows": 390
+    }
+  },
+  "plans": {
+    "plans": 1345,
+    "cities": 45272,
+    "scheduler": 450,
+    "A_rows": 34310,
+    "B_rows": 34310,
+    "C_rows": 6504,
+    "D_rows": 6504,
+    "commitments": 1374
+  },
+  "scalar_checks": {
+    "batches": 274,
+    "policy": 39715,
+    "outlook": 19963,
+    "unstaged": 7767,
+    "physical": 6263,
+    "scalar_limit": 3375,
+    "nominal": 1517,
+    "donor": 13222,
+    "ordered_exclusions": 7638,
+    "price": 10505,
+    "strict_trip": 5068,
+    "shipment": 3390,
+    "regional_meal": 12136,
+    "trip": 4865
+  },
+  "recovery": [
+    "desktop",
+    "touch"
+  ]
+}
