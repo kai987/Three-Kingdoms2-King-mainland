@@ -21,9 +21,11 @@ def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None
             if order['march_id'] is None and order['departure_turn'] >= state.turn:
                 reserved_officers.update(order['officers'])
     groups, excluded = defaultdict(list), {}
+    automatic = transport_capacity.automation(state, owner)
     for key, budget in plan.budgets.items():
-        city, ledger = state.cities[key], pool['cities'][key]
-        policy=transport_capacity.ai_policy(state,owner,ledger['policy'],automatic=transport_capacity.automation(state,owner))
+        city = state.cities[key]
+        policy = (context.policy(state, city, automatic=automatic) if context else
+                  transport_capacity.ai_policy(state,owner,pool['cities'][key]['policy'],automatic=automatic))
         minimum = max(policy['reserve_grain'], budget['minimum_export_floor'])
         if budget['threatened'] or coordinated and (not reserve or budget['front']):
             minimum = max(minimum, budget['safety_reserve'])
@@ -73,7 +75,7 @@ def _reverse_shipments(state, owner):
 
 
 def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=None, reserve=False,
-             route_query=None, lane_reasons=None):
+             route_query=None, lane_reasons=None, batch=None):
     owner = plan.owner
     coordinated = route_cache is not None
     groups, failures = (_donors(game, state, plan, coordinated=coordinated, reserve=reserve)
@@ -113,26 +115,34 @@ def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=
                     counts['reverse_shipment' if (source, target) in reverse else 'source_policy'] += 1
                     continue
                 there = state.cities[target]
-                outward = logistics._safe_options(game, state, city, there, policy, quotes=quotes)
-                backward = logistics._safe_options(game, state, there, city, policy, quotes=quotes)
+                if batch is None:
+                    outward = logistics._safe_options(game, state, city, there, policy, quotes=quotes)
+                    backward = logistics._safe_options(game, state, there, city, policy, quotes=quotes)
+                else:
+                    outward = batch.choices(city, there, policy, quotes)
+                    backward = batch.choices(there, city, policy, quotes)
                 if not outward or not backward:
                     counts['no_legal_route' if not outward else 'no_legal_return'] += 1
                     continue
                 # Actual unloaded convoys choose the fastest legal route
                 # home. Price that full route, not just its first checkpoint.
-                physical=transport_capacity.enabled(state,'physical_capacity')
+                physical = batch.physical if batch else transport_capacity.enabled(state,'physical_capacity')
                 for mode, quote in outward if coordinated or detailed or physical else outward[:1]:
-                    rations = logistics.escort_rations(game,state,[escort],quote,backward[0][1])
+                    rations = logistics.escort_rations(game, state, [escort], quote, backward[0][1], batch=batch)
                     gross = min(policy['max_grain'], stock - minimum - rations)
                     if physical:
                         from . import staging_supply
-                        available=min(stock-minimum,staging_supply.available(state,city)-policy['reserve_grain'])
-                        gross=transport_capacity.loading(game,state,owner,policy,quote,rations,available,logistics.LIMIT,
-                            automatic=transport_capacity.automation(state,owner))['max_cargo']
+                        quantity = (batch.sources.unstaged(state, city) if batch and batch.sources
+                                    else staging_supply.available(state, city))
+                        available = min(stock-minimum, quantity-policy['reserve_grain'])
+                        gross = (batch.cargo_limit(policy, quote, rations, available, logistics.LIMIT,
+                                                   automatic=batch.automatic) if batch else
+                                 transport_capacity.loading(game,state,owner,policy,quote,rations,available,
+                                     logistics.LIMIT,automatic=transport_capacity.automation(state,owner))['max_cargo'])
                     if gross <= 0:
                         counts['insufficient_escort_rations'] += 1
                         continue
-                    net = logistics.projected_grain(game, quote, gross)
+                    net = batch.nominal(quote, gross) if batch else logistics.projected_grain(game, quote, gross)
                     if not net:
                         counts['no_net_delivery'] += 1
                         continue

@@ -43,7 +43,22 @@ def role_scores(city, market, budget, *, legal_modes=(), contacts=0):
         strategic_stock=ratio(city.grain,budget.get('target',0)) if budget.get('months')==12 else 0)
 
 
-def _meal(game, state, quote, escort, *, offset=0):
+def _meal(game, state, quote, escort, *, offset=0, batch=None):
+    if batch is not None and batch.calm:
+        days = quote['days']
+        weight = sum(logistics_rules.MARCH_SUPPLY_PERCENT[m] * t for m, t in batch.calm_parts(quote))
+        terms = days, weight, (-days)%10*logistics_rules.RATION_SCALE
+    else:
+        terms = _priced_meal_terms(game, state, quote, offset)
+    if terms is None:
+        return None
+    days, weight, wait_weight = terms
+    units = march_supply.ration_units(state, [escort])
+    budget = army_relief.ration_budget(units, weight, wait_weight, 0)
+    return days, budget.outbound + budget.wait
+
+
+def _priced_meal_terms(game, state, quote, offset):
     # Reprice the escort from live troops; only the physical journey and
     # port wait are shared across sources quoting the same directed lane.
     forecasts = winter_travel._planning_forecasts(game, state, quote)
@@ -54,12 +69,7 @@ def _meal(game, state, quote, escort, *, offset=0):
         terms = _meal_terms(game, state, quote, offset)
         if forecasts is not None:
             forecasts[key] = terms
-    if terms is None:
-        return None
-    days, weight, wait_weight = terms
-    units = march_supply.ration_units(state, [escort])
-    budget = army_relief.ration_budget(units, weight, wait_weight, 0)
-    return days, budget.outbound + budget.wait
+    return terms
 
 
 def _meal_terms(game, state, quote, offset):
@@ -80,8 +90,9 @@ def _meal_terms(game, state, quote, offset):
 
 def _entity(game, state, owner, source, active, absent, decision, posts, *,
             automatic, coordinated=False, recovery_reserve=False, context=None):
-    ledger = logistics._pool(state)['cities'][source.id]
-    policy=transport_capacity.ai_policy(state,owner,ledger['policy'],automatic=automatic)
+    policy = (context.policy(state, source, automatic=automatic) if context else
+              transport_capacity.ai_policy(state,owner,logistics._pool(state)['cities'][source.id]['policy'],
+                                           automatic=automatic))
     blocker = context.blocker(state, source) if context else transport_capacity.dispatch_blocker(state, source, active)
     if blocker:
         return None, 'source_transport_busy'
@@ -124,7 +135,8 @@ def _entity(game, state, owner, source, active, absent, decision, posts, *,
             return None, 'source_defence'
     # Military budgets already include staging commitments. Subtract each
     # source reservation only once before checking the physical ration budget.
-    unreserved = min(staging_supply.available(state,source),source.grain-budget.get('reserved_grain',0))
+    staged = context.unstaged(state, source) if context else staging_supply.available(state,source)
+    unreserved = min(staged,source.grain-budget.get('reserved_grain',0))
     from . import strategic_granary
     if strategic_granary.enabled(state):
         unreserved = min(unreserved, strategic_granary.available(state,source))
@@ -153,6 +165,17 @@ class Planner:
         self.context = context
         self.coordinated = coordinated
         self._source_offers = {} if reuse_sources else None
+        self._prices = {} if reuse_sources else None
+        self._prepared_books = {}
+
+    def _price(self, city):
+        # Procurement pages only read the signed price. Discard this planner
+        # before an order can change market stock, funds or the calendar.
+        if self._prices is None:
+            return market_pricing.snapshot(self.game, self.state, city)
+        if city not in self._prices:
+            self._prices[city] = market_pricing.snapshot(self.game, self.state, city)
+        return self._prices[city]
 
     def _route_book(self, target, candidates):
         groups=defaultdict(list)
@@ -179,18 +202,21 @@ class Planner:
         forecast=self.decision.cities.get(city.id) if self.decision is not None else None
         if self.automatic and forecast is not None and forecast.zero_in is not None:
             return None, 'source_demand'
-        prices=market_pricing.snapshot(game,state,city.id)
         data=grain_market.row(state,city.id)
         floor=data['monthly_supply'] if self.automatic and (purpose=='trade' or protect_stock) else 0
-        cap=facilities._rule(game,'trade_max_batches') * facilities._rule(game,'trade_batch_grain')
+        if data['stock'] <= floor:
+            return None, 'source_stock'
         gold_floor = self.decision.budgets[city.id]['wage_gold'] if self.coordinated else 0
-        available_gold = max(0, city.gold - gold_floor)
+        available_gold = city.gold - gold_floor
+        if available_gold <= 0:
+            return None, 'source_gold'
+        prices=self._price(city.id)
+        cap=facilities._rule(game,'trade_max_batches') * facilities._rule(game,'trade_batch_grain')
         amount=min(data['stock']-floor,available_gold*BASE//prices['buy'],logistics.LIMIT-city.grain,cap)
         if self.automatic and purpose=='trade':
             amount=min(amount,quota_left(state,city.id,'buy'))
         if amount<=0:
-            return None, ('source_stock' if data['stock'] <= floor else
-                          'source_gold' if available_gold * BASE < prices['buy'] else 'source_capacity')
+            return None, 'source_gold' if available_gold * BASE < prices['buy'] else 'source_capacity'
         entity,reason=_entity(game,state,owner,city,self.active,self.absent,self.decision,self.posts,
                               automatic=self.automatic,coordinated=self.coordinated,
                               recovery_reserve=recovery_reserve, context=self.context)
@@ -199,9 +225,9 @@ class Planner:
         _,policy,escort,ration_stock=entity
         return (city, policy, escort, ration_stock, amount, prices), None
 
-    def _sources(self, target, source, sources, purpose, protect_stock, recovery_reserve):
+    def _sources(self, target, source, sources, purpose, protect_stock, recovery_reserve, *, holdings=None):
         candidates, rejected = [], {}
-        for city in self.holdings:
+        for city in self.holdings if holdings is None else holdings:
             if (city.id == target.id or source is not None and city.id != source
                     or sources is not None and city.id not in sources):
                 continue
@@ -224,15 +250,26 @@ class Planner:
     def prepare_page(self, targets, sources, recovery_reserve):
         """Prepare directed searches for the exact eligible lanes of one read-only page."""
         prepared, searches = {}, {}
+        self._prepared_books.clear()
+        # Repricing one or two changed donors may span every outstanding
+        # destination. Filter once in holdings order, never in set order.
+        holdings = self.holdings
+        if sources is not None and len(sources) < len(holdings):
+            holdings = tuple(c for c in holdings if c.id in sources)
+            sources = None
         for target, deadline in targets:
             candidates, rejected = self._sources(target, None, sources, 'procurement', deadline > 30,
-                                                 recovery_reserve)
+                                                 recovery_reserve, holdings=holdings)
             prepared[target.id] = candidates, rejected
             for city, policy, *_ in candidates:
                 key = policy['allow_sea'], policy['allow_special']
                 if key not in searches:
                     searches[key] = policy, set()
                 searches[key][1].add((city.id, target.id))
+                if self.coordinated:
+                    if target.id not in self._prepared_books:
+                        self._prepared_books[target.id] = candidates, {}
+                    self._prepared_books[target.id][1][key] = None
         for key, (policy, pairs) in searches.items():
             stored, visited = self.routes.setdefault(key, ({}, set()))
             missing = pairs - visited
@@ -241,10 +278,15 @@ class Planner:
                 stored.update(self.route_query(self.game, self.state, self.owner, needed, policy))
                 visited.update(needed)
                 self.work.update(route_searches=1, quotations=len(needed))
+        # These are the exact forward and return books prepared above.
+        # The planner is discarded at every order, including failed debits.
+        for _, books in self._prepared_books.values():
+            for key in books:
+                books[key] = self.routes[key][0]
         return prepared
 
     def options(self, target, requested, *, source=None, purpose='procurement', deadline=None,
-                coordination_safety=None, recovery_reserve=False, sources=None, lane_reasons=None, prepared=None):
+                coordination_safety=None, recovery_reserve=False, sources=None, lane_reasons=None, prepared=None, route_batch=None):
         game,state,owner=self.game,self.state,self.owner
         failures=Counter()
         if (market_pricing.stage(state)<market_pricing.PROCUREMENT or not facilities._ready(state,owner)
@@ -258,23 +300,32 @@ class Planner:
         self.work['candidate_sources']+=len(candidates)
         if not candidates:
             return [],dict(failures)
-        network=self._route_book(target,candidates)
-        destination=market_pricing.snapshot(game,state,target.id)
+        page = self._prepared_books.get(target.id) if prepared is not None else None
+        if page is not None and page[0] is candidates:
+            network = page[1]
+            self.work['cache_hits'] += len(network)
+        else:
+            network = self._route_book(target,candidates)
+        destination=self._price(target.id)
         results=[]
         roles={}
         for city,policy,escort,ration_stock,amount,prices in candidates:
             counts = failures if lane_reasons is None else lane_reasons[city.id, target.id]
             quotes=network[policy['allow_sea'],policy['allow_special']]
-            outward=logistics._safe_options(game,state,city,target,policy,quotes=quotes)
-            backward=logistics._safe_options(game,state,target,city,policy,quotes=quotes)
+            if route_batch is None:
+                outward=logistics._safe_options(game,state,city,target,policy,quotes=quotes)
+                backward=logistics._safe_options(game,state,target,city,policy,quotes=quotes)
+            else:
+                outward=route_batch.choices(city, target, policy, quotes)
+                backward=route_batch.choices(target, city, policy, quotes)
             if not outward or not backward:
                 counts['no_directed_round_trip']+=1
                 continue
             market=grain_market.row(state,city.id)
             free_space=logistics.LIMIT-target.grain
             for mode,route in outward:
-                meal=_meal(game,state,route,escort)
-                back=_meal(game,state,backward[0][1],escort,offset=meal[0] if meal else 0)
+                meal=_meal(game,state,route,escort,batch=route_batch)
+                back=_meal(game,state,backward[0][1],escort,offset=meal[0] if meal else 0,batch=route_batch)
                 if not meal or not back:
                     counts['unsafe_ice']+=1
                     continue
@@ -300,15 +351,16 @@ class Planner:
                 loading=None
                 if transport_capacity.enabled(state,'physical_capacity'):
                     loading=transport_capacity.loading(game,state,owner,policy,route,protect,amount+protect,free_space,
-                                                        automatic=self.automatic)
+                                                        automatic=self.automatic, profile=route_batch.profile(route) if route_batch else None)
                     cap=loading['max_cargo']
                 if cap<=0:
                     counts['route_capacity' if loading is not None and free_space>0 else 'destination_capacity']+=1
                     continue
-                parts=logistics_rules.plan(route,march_supply.travel_rules(game))
                 risks=game._march_risks(route,None)
-                project=lambda n:army_relief.net_cargo(game,route,n,parts=parts,risks=risks,state=state)
+                if route_batch is None or risks or purpose=='trade':
+                    parts=logistics_rules.plan(route,march_supply.travel_rules(game))
                 if purpose=='trade':
+                    project=lambda n:army_relief.net_cargo(game,route,n,parts=parts,risks=risks,state=state)
                     batch=facilities._rule(game,'trade_batch_grain')
                     market_room=grain_market.available(state,target.id,'sell')
                     if self.automatic:
@@ -327,7 +379,10 @@ class Planner:
                         counts['too_small_to_sell']+=1
                         continue
                 else:
-                    cargo,net=army_relief.shipment(game,route,demand,cap,parts,risks,state=state)
+                    if route_batch is not None and not risks:
+                        cargo,net=route_batch.shipment(route,demand,cap)
+                    else:
+                        cargo,net=army_relief.shipment(game,route,demand,cap,parts,risks,state=state)
                     sold=0
                 if not net:
                     counts['no_net_delivery']+=1
