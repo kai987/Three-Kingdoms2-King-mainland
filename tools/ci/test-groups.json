@@ -418,16 +418,6 @@
         "logistics"
       ]
     },
-    "tests/test_remake_economic_dependencies.py": {
-      "tier": "related",
-      "groups": [
-        "economy",
-        "logistics",
-        "people",
-        "map",
-        "save"
-      ]
-    },
     "tests/test_remake_economy_v2.py": {
       "tier": "related",
       "groups": [

@@ -43,8 +43,7 @@ def officer_wage(experience):
 
 
 def wage_pair(officer):
-    # Historic IDs are integers. Only string IDs can denote clerks.
-    if type(officer.runtime_id) is not int and is_generated_ref(officer.runtime_id):
+    if is_generated_ref(officer.runtime_id):
         return CLERK_GOLD, CLERK_GRAIN
     return _WAGES_BY_BAND[officer.experience // _EXPERIENCE_PER_WAGE_BAND]
 

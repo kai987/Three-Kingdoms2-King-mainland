@@ -91,8 +91,7 @@ def _staffed_budget(state, city, absent, ruler, staff):
     return active, buyer, gold, grain
 
 
-def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None,roster_memo=None,
-            dependencies=None):
+def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,memo=None,roster_memo=None):
     """Only one absent-person, front and shipment scan for this faction quote."""
     from . import domestic, facilities, grain_market, logistics
 
@@ -101,7 +100,7 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
     cities={city.id:city for city in state.cities.values() if city.owner==owner}
     if not cities:
         return {}
-    absent = dependencies.absent if dependencies is not None else city_economy.absent_troops(game,state)
+    absent=city_economy.absent_troops(game,state)
     ruler = state.extension.get('leaders', {}).get(owner)
     staff = state.extension.get('civil_staff', {}).get('people', {})
     front={city.id for city in logistics._fronts(game,state,owner,holdings=cities)}
@@ -147,25 +146,16 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
         active, has_buyer, wage_gold, wage_grain = staffed
         if stationed is not None:
             active = stationed.get(key, 0)
-        if memo is not None or dependencies is not None:
-            # Recovery owns a short-lived memo and invalidates order endpoints.
-            # Wider AI reads also verify the economic inputs below. Neither
-            # can infer changes to incoming or committed stock from cash.
+        if memo is not None:
+            # Scoped to one recovery scheduler. Orders invalidate both endpoints;
+            # always recheck actual incoming/outgoing freight and army changes.
             signature = (city.grain, city.gold, city.reserves, active, has_buyer, wage_gold, wage_grain,
                          in_transit[key], within_three_months[key], committed_convoys[key],
                          committed_marches[key], key in threat, key in front)
-            cached = memo.get(key) if memo is not None else None
+            cached = memo.get(key)
             if cached is not None and cached[0] == signature:
                 result[key] = cached[1].copy()
                 continue
-            if dependencies is not None:
-                price_key = signature, dependencies.basis(city)
-                cached = dependencies.prices.get(key)
-                if cached is not None and cached[0] == price_key:
-                    if memo is not None:
-                        memo[key] = signature, cached[1]
-                    result[key] = cached[1].copy()
-                    continue
         income=incomes[key] if incomes is not None else city_economy.monthly_income(game,key,state)
         bonus=domestic.earned_grain(state,key,income)
         cached_bill = None
@@ -201,12 +191,8 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
             additional_reserve_rations_100=extra,
             threatened=key in threat,
             next_installment=city_economy.turn_rations(fixed,(state.day-1)//10+1))
-        if memo is not None or dependencies is not None:
-            frozen = result[key].copy()
-            if memo is not None:
-                memo[key] = signature, frozen
-            if dependencies is not None:
-                dependencies.prices[key] = price_key, frozen
+        if memo is not None:
+            memo[key] = signature, result[key].copy()
     return result
 
 
