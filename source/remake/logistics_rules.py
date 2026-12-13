@@ -153,6 +153,16 @@ def leg_parts(leg, rules=None, *, locations=False):
     ] if ticks]
 
 
+def located_parts(leg, rules, stages):
+    """Retain the directed leg during one batch of capacity and cargo quotes."""
+    if stages is None:
+        return leg_parts(leg, rules, locations=True)
+    key = id(leg)
+    if key not in stages:
+        stages[key] = leg, leg_parts(leg, rules, locations=True)
+    return stages[key][1]
+
+
 def plan(quote, rules=None):
     plans = _stage_plans.get()
     if plans is None:

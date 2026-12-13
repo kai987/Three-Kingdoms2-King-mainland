@@ -39,6 +39,34 @@ class WinterForecastTests(TestCase):
                 return game._quote([a,b],[outward]),game._quote([b,a],[returning])
         self.fail('Actual catalog route required')
 
+    def test_batch_shipment_keeps_exact_daily_losses_and_published_escort_meals(self):
+        from remake import logistics, regional_procurement, supply_batch, transport_candidates, transport_capacity
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        pool = state.extension[weather.POOL]
+        officer = next(i for i,o in state.officers.items() if o.troops > 0)
+        owner = state.officers[officer].faction_id
+        operation = transport_candidates.Pass(game, state, owner, efficient=True,
+                                               features={'route_reuse':True})
+        leg, back = self.route(game, river=True)
+        for grade in (0, 1, 3):
+            for region in pool['regions'].values():
+                region.update(depth=0, severity=0)
+            for cell in pool['ice'].values():
+                cell.update(index=(0,3000,6500,10000)[grade],state=grade)
+            prices = supply_batch.RouteBatch(operation)
+            self.assertEqual(prices.calm, grade == 0)
+            for q in (leg, back):
+                self.assertEqual(prices.profile(q),transport_capacity.physical(game,state,q))
+                for offset in (0,1,23):
+                    self.assertEqual(regional_procurement._meal(game,state,q,officer,offset=offset,batch=prices),
+                                     regional_procurement._meal(game,state,q,officer,offset=offset))
+                for need,limit in ((0,100),(1,1),(1,750),(1234,4000),(9999,5000),(101,0)):
+                    gross = logistics.gross_shipment(game,q,need,limit,state=state)
+                    net = logistics.projected_grain(game,q,gross,state=state)
+                    self.assertEqual(prices.shipment(q,need,limit),(gross,net))
+
     def test_repeated_step_prices_keep_partial_days_and_all_rate_dimensions(self):
         step = forecast._normal_step
         step.cache_clear()
