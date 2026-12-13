@@ -70,7 +70,7 @@ Pyodide 使用精確版本的官方 npm 產物：
 
 建置從既有驗證器 `public_config()` 取得公開 Supabase 網址及 publishable key，產生最小化的 `cloud-config.json`。它不發布原始設定檔，也不包含 SMTP／service-role 憑據。資料擁有權仍由雲端資料表的 RLS 驗證。
 
-線上註冊確認與忘記密碼的精確回跳地址 `https://kai987.github.io/Three-Kingdoms2-King-mainland/` 已獲使用者批准，並已加入遠端認證白名單。發布器固定以此值產生 `confirmationRedirectUrl`，不根據瀏覽器網址或建置參數猜測認證目的地。本機來源設定中的 `http://127.0.0.1:8878/` 保持原樣，不會進入線上發布包；共享專案的 Site URL 與其他應用白名單也不由建置器改寫。已存在的帳號可直接登入並操作雲端槽位，新帳號確認及重設密碼則可返回本遊戲線上入口。
+線上註冊確認與忘記密碼的精確回跳地址 `https://kai987.github.io/Three-Kingdoms2-King-mainland/` 已獲使用者批准，並已加入遠端認證白名單。發布器固定以此值產生 `confirmationRedirectUrl`，不根據瀏覽器網址或建置參數猜測認證目的地。本機來源設定中的 `http://127.0.0.1:8878/` 保持原樣，不會進入線上發布包。建置器不會修改遠端認證或發信設定。發布前請完成[專用專案的帳號與存檔核對](cloud-save-options.md#遊戲專用專案)。
 
 ## GitHub Actions 與線上驗收
 

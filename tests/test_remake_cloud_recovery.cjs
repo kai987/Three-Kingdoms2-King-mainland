@@ -45,6 +45,23 @@ assert.equal(typeof sdk.createClient,'function');
   return c;
  };
  try{
+  // A project switch must not reuse or erase the previous project's session.
+  const oldKey='tk2-cloud-auth-previous-project';
+  const oldSession=JSON.stringify({access_token:jwt,refresh_token:'fixture-refresh',
+   expires_at:Math.floor(Date.now()/1000)+3600,user});
+  const legacy=new Map([[oldKey,oldSession]]);
+  const accessed=[];
+  const cloud=require('../game/cloud-save.js').create(config,{createClient,storage:{
+   getItem(k){accessed.push(k);return legacy.get(k)??null;},
+   setItem(k,v){accessed.push(k);legacy.set(k,v);},
+   removeItem(k){accessed.push(k);legacy.delete(k);}
+  }});
+  await cloud.init();
+  assert.equal(cloud.state.user,null);
+  assert(accessed.includes('tk2-cloud-auth-test-cloud'));
+  assert(!accessed.some(k=>k.startsWith(oldKey)));
+  assert.equal(legacy.get(oldKey),oldSession);
+  assert.equal(calls.length,0);
   let clock=1000;
   const request=create(config,{origin:'http://127.0.0.1:8878',storage,createClient,now:()=>clock});
   await request.init();assert.equal(calls.length,0);await error('invalid',()=>request.request('bad'));
