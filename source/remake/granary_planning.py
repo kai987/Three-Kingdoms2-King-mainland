@@ -62,11 +62,10 @@ def profile(game, state, city, budget, forecast):
                 roles=roles, contacts=contacts)
 
 
-def _risk(game, state, quote, *, offset=0, seasonal=False, calendar=None):
+def _risk(game, state, quote, *, offset=0, seasonal=False):
     if winter_climate.forecast_enabled(state):
         from . import winter_forecast
-        estimate = calendar.estimate if calendar else winter_forecast.estimate
-        outlook=estimate(game,state,quote,start_in=offset)
+        outlook=winter_forecast.estimate(game,state,quote,start_in=offset)
         if outlook['bounded'] or not offset and outlook['currently_blocked']:
             return None
         return dict(days=outlook['expected_arrival_days'],risk=outlook['extra_days'],
@@ -191,13 +190,13 @@ class Network:
                 counts[reason] += 1
         return present, eligible, dict(counts)
 
-    def _measure(self, quote, offset=0, *, calendar=None):
+    def _measure(self, quote, offset=0):
         key = (tuple(route['id'] for route in quote['routes']),tuple(quote['path']),offset)
         if key in self.temporal:
             self.stats['risk_cache_hits'] += 1
         else:
             self.temporal[key] = _risk(self.game,self.state,quote,offset=offset,
-                seasonal=reserve.enabled(self.state,'winter') or self.automatic, calendar=calendar)
+                seasonal=reserve.enabled(self.state,'winter') or self.automatic)
         return self.temporal[key]
 
     def physical_profile(self, route):
@@ -206,7 +205,7 @@ class Network:
             self.physical[key]=transport_capacity.physical(self.game,self.state,route)
         return self.physical[key]
 
-    def collect(self, targets, sources=None, *, stock_credit=None, urgent_targets=(), include_return=False, lane_reasons=None, calendar=None):
+    def collect(self, targets, sources=None, *, stock_credit=None, urgent_targets=(), include_return=False, lane_reasons=None):
         state = self.state
         seasonal = winter_climate.forecast_enabled(state)
         if not command_books.can_spend(state,self.owner,'dispatch_transport'):
@@ -287,11 +286,11 @@ class Network:
                         counts['winter_route_risk'] += 1
                         continue
                     for mode, route in outward:
-                        timing = self._measure(route, calendar=calendar)
+                        timing = self._measure(route)
                         if timing is None:
                             counts['winter_route_risk'] += 1
                             continue
-                        back = self._measure(backward[0][1], timing['days'], calendar=calendar)
+                        back = self._measure(backward[0][1], timing['days'])
                         if back is None or self.automatic and not seasonal and (timing['reaches'] or back['reaches']):
                             counts['winter_route_risk'] += 1
                             continue

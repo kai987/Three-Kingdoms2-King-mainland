@@ -73,7 +73,7 @@ def _reverse_shipments(state, owner):
 
 
 def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=None, reserve=False,
-             route_query=None, lane_reasons=None, calendar=None):
+             route_query=None, lane_reasons=None):
     owner = plan.owner
     coordinated = route_cache is not None
     groups, failures = (_donors(game, state, plan, coordinated=coordinated, reserve=reserve)
@@ -122,8 +122,7 @@ def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=
                 # home. Price that full route, not just its first checkpoint.
                 physical=transport_capacity.enabled(state,'physical_capacity')
                 for mode, quote in outward if coordinated or detailed or physical else outward[:1]:
-                    rations = logistics.escort_rations(game,state,[escort],quote,backward[0][1],
-                                                       calendar=calendar)
+                    rations = logistics.escort_rations(game,state,[escort],quote,backward[0][1])
                     gross = min(policy['max_grain'], stock - minimum - rations)
                     if physical:
                         from . import staging_supply
