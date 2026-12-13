@@ -1,0 +1,201 @@
+"""Economic reuse within one strategic AI phase, compared with uncached planning."""
+from pathlib import Path
+import sys
+from unittest import TestCase
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'source'))
+
+from remake import faction_economy as economy, grain_market, grain_units, market_pricing
+from remake import granary_demand, logistics, transport_candidates, transport_coordination as coordination
+from remake import transport_infrastructure as wharf, winter_agriculture
+from remake.campaign import Campaign, Catalog
+from remake.transport_offer_cache import CityOfferCache
+
+
+class PlanningTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = Catalog(ROOT/'game/data/campaigns/208-10.json')
+
+    def setUp(self):
+        game = self.game = Campaign(self.catalog, record_journal=False)
+        game.command('new', dict(faction='observer',seed=2026,lifespan='none',
+                     weather_rules_version=23, weather_forecast_version=231,
+                     regional_market_rules_version=301, strategic_granary_rules_version=3021,
+                     transport_capacity_rules_version=303, transport_coordination_rules_version=30412), 0)
+        self.state = game.state
+        self.state.phase = 'ai'
+        self.enterContext(grain_units.using(self.state))
+        self.enterContext(game._strategy_routes())
+        self.city = max((c for c in self.state.cities.values() if c.owner=='wei'),
+                        key=lambda c: len(c.roster.officer_ids))
+
+    def plan(self, **kw):
+        return economy.plan(self.game, self.state, 'wei', coordinated=True, granary=True, **kw)
+
+    def fresh(self, **kw):
+        with patch.object(self.game, '_ai_routes', None):
+            return self.plan(**kw)
+
+    def check(self, expected, **kw):
+        with patch.object(economy,'capacity', wraps=economy.capacity) as visits:
+            actual = self.plan(**kw)
+        self.assertCountEqual([call.args[2].id for call in visits.call_args_list], expected)
+        reference = self.fresh(**{k:v for k,v in kw.items() if not k.endswith('_memo')})
+        self.assertEqual(repr(actual),repr(reference))
+        return actual
+
+    def test_cash_market_development_and_staff_changes_only_reprice_the_affected_city(self):
+        state,city = self.state,self.city
+        key = city.id
+        first = self.plan()
+        self.assertGreater(len(first.cities),2)
+        first.cities[key].balances.clear()
+        first.cities[key].receipts.clear()
+        first.cities[key].gaps.clear()
+        first.budgets[key]['stock'] = -1
+        self.check([])
+        city.gold += 1
+        self.check([key])
+        city.grain += 50
+        self.check([key])
+        city.reserves += 100
+        self.check([key])
+        grain_market.row(state,key)['stock'] = 0
+        self.assertEqual(self.check([key]).budgets[key]['market_affordable'],0)
+        market_pricing.pool(state)['snapshots'][key][0] += 1
+        self.check([key])
+        state.extension['domestic']['cities'][key].update(
+            income_month=state.year*12+state.month-1, income_rate_units=10000)
+        self.check([key])
+        state.extension['city_development']['cities'][key]['population'] += 2000
+        self.check([key])
+        state.extension['facilities']['cities'][key]['damage'] += 1
+        self.check([key])
+        ruler = state.extension['leaders']['wei']
+        person = next(i for i in city.roster.officer_ids if type(i) is int and i!=ruler)
+        officer = state.officers[person]
+        officer.experience = 0 if officer.experience>=49000 else 49000
+        self.check([key])
+        other = next(c for c in state.cities.values() if c.owner=='wei' and c is not city)
+        city.roster.officer_ids.remove(person)
+        other.roster.officer_ids.append(person)
+        self.check([key,other.id])
+
+    def test_calendar_horizon_and_agricultural_risk_change_before_reuse(self):
+        game,state = self.game,self.state
+        keys = list(self.plan().cities)
+        self.check([])
+        state.day = 21
+        self.check(keys)
+        self.check(keys, turns=6)
+        self.check([], turns=6)
+        state.month = 5
+        self.check(keys)
+        region = winter_agriculture.region_for(game,self.city.id)
+        original = winter_agriculture.multiplier
+        def revised(current, where, date):
+            return 65 if where==region and date[1]==6 else original(current, where, date)
+        changed = [k for k in keys if winter_agriculture.region_for(game,k)==region]
+        with patch.object(winter_agriculture,'multiplier',side_effect=revised):
+            self.check(changed)
+            self.check([])
+        self.check(changed)
+        with patch.object(winter_agriculture,'planning_enabled',return_value=True), \
+             patch.object(winter_agriculture,'planning_multiplier',
+                          side_effect=lambda s,r,date: 30 if r==region else 100):
+            self.check(changed)
+        self.check(changed)
+
+    def test_holds_and_pre_meal_receipts_refresh_independently_of_base_prices(self):
+        state,city = self.state,self.city
+        key = city.id
+        city.grain = 5000
+        all_keys = list(self.plan().cities)
+        book = economy.Commitments()
+        item = economy.Commitment('march:19:1', 'wei', key, key, 320, 3, state.turn, state.turn+1)
+        self.assertTrue(book.reserve(item,city.grain))
+        with patch.object(economy, 'pending', return_value=book):
+            # The first staging hold adds a field to every budget.
+            reserved = self.check(all_keys)
+            self.assertEqual(reserved.budgets[key]['reserved_grain'],320)
+            self.assertEqual(reserved.budgets[key]['staging_grain'],320)
+            book.release(item)
+            self.check(all_keys)
+        state.extension[wharf.FIELD] = wharf.COORDINATED_VERSION
+        inbound = {key:{1:350}}
+        with patch.object(wharf,'planned_receipts',side_effect=lambda *args:{key:inbound[key].copy()}):
+            actual = self.check([key])
+            self.assertEqual(actual.cities[key].wharf_receipts,{1:350})
+            inbound[key] = {2:350}
+            self.check([key]).cities[key].wharf_receipts.clear()
+            self.check([])
+
+    def test_recovery_reads_the_current_price_and_drops_stale_endpoints(self):
+        city = self.city
+        original = self.plan()
+        target = next(k for k in original.cities if k!=city.id)
+        cache = CityOfferCache()
+        args = dict(budget_memo=cache.budgets,roster_memo=cache.roster_totals,
+                    economy_memo=cache.economy_rows,forecast_memo={})
+        self.check([],**args)
+        from test_remake_transport_coordination import offer, Demand
+        order = offer(Demand('wei','city',target,1,100,200,200),source=city.id,channel='regional')
+        city.grain -= 101
+        self.state.cities[target].grain += 95
+        cache.after_order(order, True)
+        self.check([city.id,target],**args)
+        self.check([])
+        def partial_purchase(*args):
+            city.gold -= 9
+            city.grain += 1000
+            return None,0,1000
+        with patch.object(transport_candidates,'commit',side_effect=partial_purchase):
+            success,_,reason = coordination._commit(self.game,self.state,order)
+        self.assertFalse(success)
+        self.assertEqual(reason,'purchased_grain_retained')
+        cache.after_order(order, False)
+        self.assertNotIn('priced_city_rows',self.game._ai_routes[1])
+        self.check(list(original.cities), **args)
+
+    def test_external_inputs_and_phase_exit_do_not_contaminate_the_saved_prices(self):
+        game,state = self.game,self.state
+        first = self.plan()
+        expected = list(first.cities)
+        self.check(expected, stationed={key:0 for key in expected})
+        self.check([])
+        other = Campaign(self.catalog, record_journal=False)
+        with self.assertRaisesRegex(RuntimeError,'aborted'):
+            with other._strategy_routes():
+                economy.plan(other,state,'wei')
+                self.assertIn('priced_city_rows',other._ai_routes[1])
+                raise RuntimeError('aborted')
+        self.assertFalse(hasattr(other,'_ai_routes'))
+        with other._strategy_routes():
+            self.assertNotIn('priced_city_rows',other._ai_routes[1])
+        self.check([])
+
+    def test_convoy_risk_changes_despite_unchanged_quoted_amount(self):
+        state = self.state
+        source = self.city.id
+        key = next(k for k in self.plan().cities if k!=source)
+        convoy = dict(owner='wei', id=1001, source=source, target=key, officers=[], delivery_done=False,
+                      status='outbound', target_march=None, cargo=dict(grain=200),
+                      journeys=[dict(arrival_turn=state.turn+1,supply=dict(remaining=17))])
+        state.extension['logistics']['convoys'].append(convoy)
+        fact = dict(status='reliable', net=200, eta=1)
+        with patch.object(logistics,'planning_inbound',return_value=200), \
+             patch.object(granary_demand,'inbound',side_effect=lambda *args:fact.copy()):
+            self.assertEqual(self.check([source,key]).budgets[key]['inbound'],200)
+            fact.update(status='seasonal',conditional_eta=2)
+            self.assertEqual(self.check([key]).budgets[key]['inbound'],0)
+            fact.update(conditional_eta=4)
+            result = self.check([]).cities[key]
+            self.assertEqual(result.conditional_receipts,{4:200})
+            result.convoy_receipts.clear()
+            fact.update(status='blocked')
+            self.assertEqual(self.check([]).cities[key].convoy_receipts,[fact])
+            convoy['status'] = 'returning'
+            self.assertFalse(self.check([key]).cities[key].convoy_receipts)
