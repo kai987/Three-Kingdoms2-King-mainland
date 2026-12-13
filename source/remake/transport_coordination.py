@@ -200,6 +200,8 @@ def _commit(game, state, row):
         failure = str(error)
     else:
         failure = 'purchased_grain_retained' if retained else None if convoy or receipt else 'no_effective_delivery'
+    if failure:
+        faction_economy.discard_prices(game)
     cost = books - command_books.remaining(state, owner)
     observe('dispatch' if not failure else 'dispatch_failed', state, owner=owner,
             convoy=convoy, immediate_received=receipt, retained_purchase=retained, reason=failure,

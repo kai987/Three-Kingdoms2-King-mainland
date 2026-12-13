@@ -403,15 +403,79 @@ class FactionEconomyPlan:
                     committed=sum(row['march_grain'] + row['reserved_grain'] for row in rows))
 
 
+def discard_prices(game):
+    # A failed compound dispatch may already have settled a purchase.
+    phase = getattr(game, '_ai_routes', None)
+    if phase is not None:
+        phase[1].pop('priced_city_rows', None)
+
+
+class _PlanInputs:
+    """Extra dependencies when sharing priced city rows between AI decisions.
+
+    Each read computes its own regional factors. The previous price and
+    forecast per city live only inside Campaign._strategy_routes. The roster,
+    threats, wallet, active freight and troop bills are checked by budgets().
+    """
+
+    def __init__(self, game, state, owner, turns):
+        from . import grain_market, grain_units, market_pricing
+        self.game, self.state = game, state
+        self.prices, self.plans = game._ai_routes[1].setdefault('priced_city_rows', ({}, {}))
+        self.absent = city_economy.absent_troops(game, state)
+        self.development = state.extension['city_development']['cities']
+        self.domestic = state.extension['domestic']['cities']
+        self.markets = state.extension.get(grain_market.FIELD, {})
+        self.snapshots = market_pricing.pool(state)['snapshots'] if market_pricing.stage(state) else {}
+        self.period = (owner, state.turn, state.year, state.month, state.day, turns,
+                       facilities._ready(state, owner), grain_units.denominator())
+        opening = (state.day - 1) // 10
+        self.dates = [(state.year, state.month)]
+        for offset in range(3, opening+turns+1, 3):
+            year, month = divmod(state.year*12+state.month-1+offset//3, 12)
+            self.dates.append((year, month+1))
+        self.climate = winter_climate.enabled(state)
+        self.planning = winter_agriculture.planning_enabled(state)
+        self.regions = {}
+
+    def basis(self, city):
+        game, state, key = self.game, self.state, city.id
+        weather = ()
+        if self.climate or self.planning:
+            region = winter_agriculture.region_for(game, key)
+            if region not in self.regions:
+                self.regions[region] = tuple((
+                    winter_agriculture.multiplier(state, region, date) if self.climate else 100,
+                    winter_agriculture.planning_multiplier(state, region, date) if self.planning else 100
+                ) for date in self.dates)
+            weather = self.regions[region]
+        office = self.domestic[key]
+        units = domestic._earned_income_units(office) if office['income_month'] == domestic._month(state) else 0
+        market = self.markets.get(key)
+        return (self.period, city_economy.production_basis(game, state, key, self.development[key]),
+                units, weather,
+                facilities.harvest_bonus(game, state, city) if state.month == facilities.HARVEST_MONTH else None,
+                market['stock'] if market else None, tuple(self.snapshots.get(key, ())))
+
+
 def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=HORIZON,
          granary=False, except_order=None, coordinated=False, forecast_memo=None, budget_memo=None, roster_memo=None,
          economy_memo=None):
-    # The scheduler owns the memo for a single AI phase. Its commands do not
-    # advance the calendar or change development, facilities, weather or owners.
-    # Rebuild wallet, garrison and commitment inputs after every resource debit.
+    # The scheduler owns its short-lived memo and discards changed endpoints.
+    # Across schedulers, check the full production and price inputs again.
+    # Never write caller-supplied estimates into the shared price book.
+    dependencies = None
+    phase = getattr(game, '_ai_routes', None)
+    scheduler = economy_memo is not None and budget_memo is not None
+    direct = all(m is None for m in (forecast_memo, budget_memo, roster_memo, economy_memo))
+    if (phase and phase[0] is game.catalog.data and state.phase == 'ai'
+            and base is None and stationed is None and incomes is None and (scheduler or direct)
+            and 'city_development' in state.extension and 'domestic' in state.extension):
+        dependencies = _PlanInputs(game, state, owner, turns)
     projected_convoys = {} if granary else None
     budgets = (military_budget.budgets(game,state,owner,stationed=stationed,incomes=incomes,
-                                      inbound_cache=projected_convoys, memo=budget_memo, roster_memo=roster_memo) if base is None else base)
+                                      inbound_cache=projected_convoys, memo=budget_memo, roster_memo=roster_memo,
+                                      dependencies=dependencies) if base is None else base)
     if not budgets:
         return FactionEconomyPlan(owner, {}, {}, Commitments(), 0)
     from . import strategic_granary, winter_strategy
@@ -473,8 +537,8 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     for march in state.extension.get('travel', {}).get('marches', ()):
         if march['owner'] == owner:
             away.update(march['officers'])
-    away.update(ident for ident in city_economy.absent_troops(game, state)
-                if state.officers[ident].faction_id == owner and state.officers[ident].alive)
+    absent = dependencies.absent if dependencies is not None else city_economy.absent_troops(game, state)
+    away.update(ident for ident in absent if state.officers[ident].faction_id == owner and state.officers[ident].alive)
     from . import transport_infrastructure as wharf
     wharf_inbound = (wharf.planned_receipts(game, state, owner, turns)
                      if (granary or coordinated) and state.extension.get(wharf.FIELD) == wharf.COORDINATED_VERSION else {})
@@ -489,19 +553,28 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     row_inputs = {}
     jobs, signatures, reused = {}, {}, {}
     next_date = (state.year + (state.month == 12), state.month % 12 + 1)
+    caching = economy_memo is not None or dependencies is not None
+    if caching:
+        prices = budget_memo if budget_memo is not None else dependencies.prices
     for key, row in budgets.items():
         city = state.cities[key]
-        if economy_memo is not None:
-            # A single recovery phase fixes calendar, cultivation and rules. The
-            # budget service rechecks wallets, payroll, military and market inputs.
-            # Its stored base row is replaced on a miss or endpoint invalidation.
-            base_row = budget_memo[key][1]
-            flows = (turns, held_grain[key], bool(staged), staged.get(key), winter_reserves.get(key),
-                     shipments[key], due[key], uncertain[key], conditional[key], convoy_rows[key],
-                     wharf_inbound.get(key))
-            prior = economy_memo.get(key)
+        if caching:
+            # Incoming risk reports are always taken from the live ledger.
+            # Only firm, dated receipts enter the balance calculation.
+            base_row = prices[key][1]
+            incoming = shipments.get(key)
+            docks = wharf_inbound.get(key)
+            flows = (turns, held_grain.get(key, 0), staged.get(key, 0) if staged else None,
+                     winter_reserves.get(key), tuple(incoming.items()) if incoming else (),
+                     due.get(key, 0), tuple(docks.items()) if docks else ())
+            prior = economy_memo.get(key) if economy_memo is not None else None
+            if prior is None and dependencies is not None:
+                prior = dependencies.plans.get(key)
             if prior is not None and prior[0] is base_row and prior[1] == flows:
-                budgets[key], forecast[key] = prior[2].copy(), prior[3].for_plan()
+                budgets[key] = prior[2].copy()
+                forecast[key] = prior[3].for_batch(docks or {})
+                if economy_memo is not None:
+                    economy_memo[key] = prior
                 continue
             updated[key] = row
             row_inputs[key] = base_row, flows
@@ -530,7 +603,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             signatures[key] = inputs
         jobs[key] = row, shipments[key], held, next_income, docks
     fresh = _forecast_batch(game, state, jobs, turns)
-    for key, row in (updated if economy_memo is not None else budgets).items():
+    for key, row in (updated if caching else budgets).items():
         city = state.cities[key]
         held, minimum, safety = held_grain[key], row['minimum_reserve'], row['safety_reserve']
         docks = wharf_inbound.get(key)
@@ -539,11 +612,6 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             projected = fresh[key].for_plan()
         else:
             projected = fresh[key] if key in fresh else reused[key]
-        if granary or coordinated:
-            projected.risky_receipts = dict(uncertain[key])
-        if candidate or coordinated:
-            projected.conditional_receipts = dict(conditional[key])
-            projected.convoy_receipts = convoy_rows[key]
         forecast[key] = projected
         reserve = max(minimum, projected.reserve)
         if projected.agricultural_risk:
@@ -561,8 +629,20 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                    above_strategy=max(0, city.grain-held-row['target']),
                    exportable=max(0, city.grain-held-reserve))
         row.update(capacity(game, state, city, row))
-        if economy_memo is not None:
-            economy_memo[key] = (*row_inputs[key], row.copy(), projected.for_plan())
+        if caching:
+            stored = (*row_inputs[key], row.copy(), projected.for_batch({}))
+            if economy_memo is not None:
+                economy_memo[key] = stored
+            if dependencies is not None:
+                dependencies.plans[key] = stored
+    # Risk reports are descriptive, even when delivery amounts match.
+    # Attach the fresh details after the numeric cache has taken its copy.
+    if granary or coordinated:
+        for key, projected in forecast.items():
+            projected.risky_receipts = dict(uncertain.get(key, ()))
+            if candidate or coordinated:
+                projected.conditional_receipts = dict(conditional.get(key, ()))
+                projected.convoy_receipts = convoy_rows.get(key, [])
     return FactionEconomyPlan(owner, budgets, forecast, book,
                              sum(state.officers[ident].troops for ident in away))
 
