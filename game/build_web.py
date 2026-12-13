@@ -237,9 +237,9 @@ def write_cloud_config(output):
     sys.path.insert(0, str(ROOT / 'source'))
     from remake.cloud_config import public_config
     config = public_config(HERE / 'config/cloud-save-public.json')
-    # This exact production URL was explicitly approved and added to the shared
-    # project's redirect allowlist. Never infer an auth destination from the
-    # browser, a build argument or the local development configuration.
+    # Use the exact production URL approved in the game's redirect allowlist.
+    # Never infer an auth destination from the browser, build arguments or
+    # local development settings.
     if config.get('enabled'):
         config['confirmationRedirectUrl'] = APPROVED_PRODUCTION_REDIRECT
     put(output, 'cloud-config.json', json_bytes(config))
