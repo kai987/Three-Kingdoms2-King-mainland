@@ -1,0 +1,14 @@
+{
+  "initial_page_hash_mismatches": [
+    3,
+    5
+  ],
+  "opening_page_indexes": [
+    9,
+    23,
+    24
+  ],
+  "excluded_value": "army_relief.Planner memory address",
+  "opening_identical_after_normalization": true,
+  "raw_groups_identical": true
+}

@@ -1,0 +1,14 @@
+..F.............................
+======================================================================
+FAIL: test_changed_donor_subset_is_traversed_once_and_reuses_prepared_direction_books (test_remake_regional_market.RegionalMarketTests.test_changed_donor_subset_is_traversed_once_and_reuses_prepared_direction_books)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_regional_market.py", line 284, in test_changed_donor_subset_is_traversed_once_and_reuses_prepared_direction_books
+    self.assertTrue(prepared[TARGET][0])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 32 tests in 7.855s
+
+FAILED (failures=1)

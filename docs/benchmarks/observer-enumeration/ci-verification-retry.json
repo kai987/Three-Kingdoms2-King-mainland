@@ -1,0 +1,23 @@
+{
+  "revision": "092a0e076a60559f748b477bb7c8e7db610525ec",
+  "first_gate": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49155218268/job/151216794960",
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: 'build/web/runtime/build.json'",
+  "first_result": "failure",
+  "first_passed": 33,
+  "first_skipped": 3,
+  "rerun_scope": [
+    "verify / gate"
+  ],
+  "retry_gate": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49155218268/job/151217610648",
+  "retry_result": "success",
+  "unchanged_success_timestamps": 33,
+  "verified_candidate": {
+    "schema": "tk2-verified-candidate-v1",
+    "commit": "092a0e076a60559f748b477bb7c8e7db610525ec",
+    "run_id": 49155218268,
+    "attempt": 2,
+    "artifact_id": 16693318139,
+    "archive_sha256": "952f52fe870e375bb7adbafa7df400ba0eb830bfa512ab9b4f1cab2a5ba8a9c2",
+    "content_sha256": "fc106fbffba38f5d16ba1415047e4230eaf03eae26ef0e649769044df6949955"
+  }
+}
