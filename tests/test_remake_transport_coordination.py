@@ -43,7 +43,7 @@ class CoordinationTests(TestCase):
         return engine
 
     def test_wide_batch_keeps_all_channel_offers_payments_and_rejections(self):
-        from remake import grain_market, supply_batch, transport_capacity, winter_weather
+        from remake import grain_market, winter_forecast, transport_capacity, winter_weather
         from remake.transport_offer_cache import CityOfferCache
         from contextlib import nullcontext
 
@@ -75,7 +75,7 @@ class CoordinationTests(TestCase):
                 op = transport_candidates.Pass(game,state,'wei',efficient=False,
                                               features=state.extension[coordination.POOL]['features'])
                 op.city_offers = CityOfferCache()
-                with (nullcontext() if enabled else patch.object(supply_batch,'RouteBatch',return_value=None),
+                with (nullcontext() if enabled else patch.object(winter_forecast,'ClearCalendar',return_value=None),
                       patch.object(logistics,'_safe_options',wraps=logistics._safe_options) as choices,
                       patch.object(transport_capacity,'physical',wraps=transport_capacity.physical) as physical):
                     selected = op.build(demands,plan,None,None,set())
@@ -87,7 +87,7 @@ class CoordinationTests(TestCase):
             self.assertEqual(*results)
             for shared, separate in zip(checks[1], checks[0]):
                 self.assertGreater(shared,0)
-                self.assertLess(shared,separate)
+                self.assertEqual(shared,separate)
             return [offer for _,offers,_ in results[1][1] for offer in offers]
 
         with grain_units.using(state):
@@ -108,11 +108,16 @@ class CoordinationTests(TestCase):
             self.assertNotEqual(prices,changed)
 
     def test_only_wide_fresh_groups_use_batch_and_restart_after_interruption(self):
-        from remake import supply_batch
+        from remake import winter_forecast, winter_weather
         game = self.game(version=coordination.CONSUMPTION, capacity=True,
                          weather_rules_version=23, weather_forecast_version=231)
         state = game.state
-        state.phase = 'ai'
+        state.phase, state.month = 'ai', 7
+        weather = state.extension[winter_weather.POOL]
+        for row in weather['regions'].values():
+            row.update(depth=0,severity=0)
+        for row in weather['ice'].values():
+            row.update(index=0,state=0)
         keys = [k for k,c in state.cities.items() if c.owner=='wei']
         op = transport_candidates.Pass(game,state,'wei',efficient=False,
                                       features=state.extension[coordination.POOL]['features'])
@@ -121,7 +126,7 @@ class CoordinationTests(TestCase):
             plan = faction_economy.plan(game,state,'wei',coordinated=True)
             def run(n):
                 return list(op._city_routes([demand],plan,sources=frozenset(keys[:n])))
-            with patch.object(supply_batch,'RouteBatch',wraps=supply_batch.RouteBatch) as build:
+            with patch.object(winter_forecast,'ClearCalendar',wraps=winter_forecast.ClearCalendar) as build:
                 run(1)
                 run(2)
                 build.assert_not_called()
@@ -458,12 +463,7 @@ class CoordinationTests(TestCase):
     def test_requote_pays_higher_return_cost_with_a_smaller_legal_load(self):
         game = self.recovery({'requote'})
         operation = transport_candidates.Pass(game, game.state, 'wei', efficient=True, features={'requote': True})
-
-        def shipment(row, amount, due, *, batch=None):
-            self.assertIsNone(batch)
-            return row['rations'], min(row['limit'], amount), due
-
-        network = SimpleNamespace(shipment=shipment)
+        network = SimpleNamespace(shipment=lambda row, amount, due: (row['rations'], min(row['limit'], amount), due))
         demand = Demand('wei', 'city', 'henan', 1, 40, 800, 800, installments=((40, 800),))
         terms = dict(days=10, rations=100, limit=800, free=900, capacity={'physical_capacity': 730})
         events = []

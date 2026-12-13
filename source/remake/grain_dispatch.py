@@ -73,7 +73,7 @@ def _reverse_shipments(state, owner):
 
 
 def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=None, reserve=False,
-             route_query=None, lane_reasons=None, batch=None):
+             route_query=None, lane_reasons=None, calendar=None):
     owner = plan.owner
     coordinated = route_cache is not None
     groups, failures = (_donors(game, state, plan, coordinated=coordinated, reserve=reserve)
@@ -113,12 +113,8 @@ def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=
                     counts['reverse_shipment' if (source, target) in reverse else 'source_policy'] += 1
                     continue
                 there = state.cities[target]
-                if batch is None:
-                    outward = logistics._safe_options(game, state, city, there, policy, quotes=quotes)
-                    backward = logistics._safe_options(game, state, there, city, policy, quotes=quotes)
-                else:
-                    outward = batch.choices(city, there, policy, quotes)
-                    backward = batch.choices(there, city, policy, quotes)
+                outward = logistics._safe_options(game, state, city, there, policy, quotes=quotes)
+                backward = logistics._safe_options(game, state, there, city, policy, quotes=quotes)
                 if not outward or not backward:
                     counts['no_legal_route' if not outward else 'no_legal_return'] += 1
                     continue
@@ -126,14 +122,14 @@ def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=
                 # home. Price that full route, not just its first checkpoint.
                 physical=transport_capacity.enabled(state,'physical_capacity')
                 for mode, quote in outward if coordinated or detailed or physical else outward[:1]:
-                    rations = logistics.escort_rations(game,state,[escort],quote,backward[0][1])
+                    rations = logistics.escort_rations(game,state,[escort],quote,backward[0][1],
+                                                       calendar=calendar)
                     gross = min(policy['max_grain'], stock - minimum - rations)
                     if physical:
                         from . import staging_supply
                         available=min(stock-minimum,staging_supply.available(state,city)-policy['reserve_grain'])
                         gross=transport_capacity.loading(game,state,owner,policy,quote,rations,available,logistics.LIMIT,
-                            automatic=transport_capacity.automation(state,owner),
-                            profile=batch.profile(quote) if batch else None)['max_cargo']
+                            automatic=transport_capacity.automation(state,owner))['max_cargo']
                     if gross <= 0:
                         counts['insufficient_escort_rations'] += 1
                         continue

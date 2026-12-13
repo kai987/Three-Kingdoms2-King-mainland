@@ -617,15 +617,16 @@ def _rations(game, state, quote, ids, cargo):
     return estimate(state, ids, quote, cargo['reserves'], game=game)
 
 
-def escort_rations(game, state, ids, outward, backward, *, reserves=0):
+def escort_rations(game, state, ids, outward, backward, *, reserves=0, calendar=None):
     """Quote both complete routes, including different terrain on the return."""
     from .march_supply import quote_supply, ration_units
     from . import transport_emergency, winter_transport
     emergency = transport_emergency.stage(state)
     if winter_climate.forecast_enabled(state):
         from . import winter_forecast
-        out=winter_forecast.estimate(game,state,outward)
-        back=winter_forecast.estimate(game,state,backward,start_in=out['expected_arrival_days'])
+        estimate = calendar.estimate if calendar else winter_forecast.estimate
+        out=estimate(game,state,outward)
+        back=estimate(game,state,backward,start_in=out['expected_arrival_days'])
         return winter_transport.seasonal_meals(state,ids,out,back,reserves=reserves)[2]
     if winter_transport.enabled(state) or emergency and winter_weather.movement(state):
         out=winter_transport.protected_cost(game,state,outward,ration_units(state,ids,reserves))
