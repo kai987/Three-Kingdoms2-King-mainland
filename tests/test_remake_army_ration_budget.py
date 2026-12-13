@@ -31,6 +31,55 @@ class ArmyRationBudget(TestCase):
         game.command('new', dict(faction=player, seed=2026, **flags), 0)
         return game
 
+    def test_reinforcement_group_reprices_each_army_and_discards_route_after_error(self):
+        from node_refill_affordability_fixture import FAR, RELAY, SOURCE, arm, opening, route
+        from remake import node_refill
+
+        with logistics_strategy.experiment(4, army=True, recovery=True,
+                candidate=dict(occupation=True, after_six=60, no_source=55)):
+            game = arm(opening(through=True), 306, 3062)
+        state = game.state
+        state.phase = 'ai'
+        origin = state.cities[SOURCE]
+        relay = state.cities[RELAY]
+        ids = origin.roster.officer_ids[:2]
+        self.assertEqual(len(ids), 2)
+        quotes = route(game, FAR)
+        floors = {name: dict(minimum_export_floor=0, safety_reserve=0, next_installment=0,
+                             reserved_grain=0) for name in quotes['path'][1:-1]}
+        relay.grain = 10000
+
+        def assess(group):
+            return staging_supply.assess(game, state, origin, group, quotes, floors)
+
+        with grain_units.using(state), game._strategy_routes():
+            small, large = assess(ids[:1]), assess(ids)
+            self.assertNotEqual(small, large)
+            self.assertTrue(large[1] and large[1][0]['reserved'])
+            before = game.to_dict()
+            with patch.object(budget, 'segment', wraps=budget.segment) as visits, patch.object(
+                    node_refill.Protection, 'allowance', autospec=True,
+                    side_effect=node_refill.Protection.allowance) as funds:
+                with self.assertRaisesRegex(RuntimeError, 'interrupt'), staging_supply.comparing_columns(game, state):
+                    self.assertEqual(assess(ids[:1]), small)
+                    n, payments = visits.call_count, funds.call_count
+                    self.assertGreater(n, 1)
+                    self.assertGreater(payments, 0)
+                    self.assertEqual(assess(ids), large)
+                    self.assertEqual(visits.call_count, n)
+                    self.assertEqual(funds.call_count, 2*payments)
+                    raise RuntimeError('interrupt')
+                self.assertIsNone(staging_supply._alternatives.get())
+                self.assertEqual(game.to_dict(), before)
+                # A following read at the same tick must recheck funds and snow.
+                relay.grain = 0
+                state.extension[winter_weather.POOL]['regions']['liaodong']['depth'] = 0
+                with staging_supply.comparing_columns(game, state):
+                    changed = assess(ids)
+                    self.assertGreater(visits.call_count, n)
+                self.assertEqual(changed, assess(ids))
+                self.assertEqual(changed[1][0]['reserved'], 0)
+
     def test_opt_in_validation_and_old_format(self):
         self.assertEqual(self.campaign(None).to_dict(), self.campaign(0).to_dict())
         for invalid in (True, 3053, '306', None):
