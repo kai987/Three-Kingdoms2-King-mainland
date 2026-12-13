@@ -458,7 +458,12 @@ class CoordinationTests(TestCase):
     def test_requote_pays_higher_return_cost_with_a_smaller_legal_load(self):
         game = self.recovery({'requote'})
         operation = transport_candidates.Pass(game, game.state, 'wei', efficient=True, features={'requote': True})
-        network = SimpleNamespace(shipment=lambda row, amount, due: (row['rations'], min(row['limit'], amount), due))
+
+        def shipment(row, amount, due, *, batch=None):
+            self.assertIsNone(batch)
+            return row['rations'], min(row['limit'], amount), due
+
+        network = SimpleNamespace(shipment=shipment)
         demand = Demand('wei', 'city', 'henan', 1, 40, 800, 800, installments=((40, 800),))
         terms = dict(days=10, rations=100, limit=800, free=900, capacity={'physical_capacity': 730})
         events = []
