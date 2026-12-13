@@ -1,0 +1,29 @@
+{
+  "A": {
+    "turns": 100,
+    "peak_rss_bytes": 2273181696,
+    "high_water_capacity": 294649856,
+    "last_capacity": 294649856,
+    "peak_js_main": 182801000,
+    "peak_js_worker": 22999976,
+    "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e",
+    "samples": 991,
+    "ready_rss": 1875099648,
+    "all_samples_peak": 2461925376
+  },
+  "B": {
+    "turns": 100,
+    "peak_rss_bytes": 2211102720,
+    "high_water_capacity": 294715392,
+    "last_capacity": 294715392,
+    "peak_js_main": 140765900,
+    "peak_js_worker": 22810352,
+    "checksum": "ebc3b18be6edbeb77e17d6df06b5749af264de086cd7e04f60dfebcd5ec2417e",
+    "samples": 951,
+    "ready_rss": 1889009664,
+    "all_samples_peak": 2211102720
+  },
+  "rss_ratio": 0.9726907109496626,
+  "wasm_ratio": 1.0002224199288257,
+  "passed": true
+}
