@@ -1,0 +1,61 @@
+{
+  "measured": "bb22752ca26b0330525bfc3e007dc68cbaad3519",
+  "initial_run": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246",
+  "conclusion": "failure",
+  "failures": [
+    {
+      "name": "verify / campaign-rules (rust, 1)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125701983"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 2)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702054"
+    },
+    {
+      "name": "verify / campaign-rules (python, 1)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702071"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 4)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702079"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 6)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702082"
+    },
+    {
+      "name": "verify / campaign-rules (python, 4)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702087"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 3)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702094"
+    },
+    {
+      "name": "verify / campaign-rules (rust, 5)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702106"
+    },
+    {
+      "name": "verify / campaign-rules (python, 2)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702117"
+    },
+    {
+      "name": "verify / campaign-rules (python, 6)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702143"
+    },
+    {
+      "name": "verify / campaign-rules (python, 3)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702150"
+    },
+    {
+      "name": "verify / campaign-rules (python, 5)",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151125702158"
+    },
+    {
+      "name": "verify / gate",
+      "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49128250246/job/151129963054"
+    }
+  ],
+  "missing_module": "tests/test_remake_economic_dependencies.py",
+  "corrected": "20d81fb816475a0b25546ca73c7f07768780547a"
+}
