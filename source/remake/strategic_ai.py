@@ -881,18 +881,30 @@ class StrategicAI:
         chronic = garrison_policy and logistics_strategy.pressure(self.state, 'cities', city.id, True, write=False) >= 3
         destinations = []
         stage_missing = {}
+        # One read of the current defensive fronts. A later order can add
+        # a march or change access, so neither index survives this call.
         eligible = []
+        enemies = {}
+        arrivals = defaultdict(list)
+        for march in self.state.extension['travel']['marches']:
+            if march['owner'] == city.owner:
+                arrivals[march['target']].append(march)
         for target in self.state.cities.values():
             if target.id == city.id or target.owner != city.owner:
                 continue
-            frontier = [n for n in self.neighbors(target) if n.owner != city.owner
-                        and not historical_campaigns.allied(self.state, city.owner, n.owner)]
-            if not frontier:
+            for neighbor in self.neighbors(target):
+                if neighbor.owner == city.owner:
+                    continue
+                if plan['target'] and not chronic and neighbor.id != plan['target']:
+                    continue
+                if neighbor.owner not in enemies:
+                    enemies[neighbor.owner] = not historical_campaigns.allied(
+                        self.state, city.owner, neighbor.owner)
+                if enemies[neighbor.owner]:
+                    break
+            else:
                 continue
-            if plan['target'] and not chronic and not any(n.id==plan['target'] for n in frontier):
-                continue
-            incoming = [m for m in self.state.extension['travel']['marches']
-                        if m['target']==target.id and m['owner']==city.owner]
+            incoming = arrivals.get(target.id, ())
             inbound = sum(len(m['officers']) for m in incoming)
             if garrison_policy:
                 finance = economy.budgets[target.id]
@@ -909,33 +921,34 @@ class StrategicAI:
                 continue
             eligible.append((target, room, support))
         self.reinforcement_quotes(city, [target for target, _, _ in eligible])
-        for target, room, support in eligible:
-            for mode in ('land','fastest'):
-                quote = self.quote(city,target,mode,adjacent=False)
-                chosen = []
-                if quote:
-                    for ident in ids:
-                        if len(chosen) >= min(3, room):
-                            break
-                        candidate = chosen + [ident]
-                        troops = sum(self.state.officers[officer].troops for officer in candidate)
-                        threatened = economy is not None and economy.budgets[target.id]['threatened']
-                        if support is not None and not threatened and troops>support:
-                            continue
-                        if self.provisioned(city,candidate,quote):
-                            chosen = candidate
-                        elif (logistics_strategy.staging(self.state) and not chosen and len(quote['routes'])>1
-                              and self.safe(quote,candidate)):
-                            from . import staging_supply
-                            loaded,stops=staging_supply.assess(self.game,self.state,city,candidate,quote,economy.budgets)
-                            if loaded<=staging_supply.available(self.state,city):
-                                for stop in stops:
-                                    gap=stop['required']-stop['reserved']
-                                    if gap:
-                                        order=(stop['arrival'],stop['city'],gap)
-                                        stage_missing.setdefault(stop['city'],order)
-                if chosen and self.safe(quote,chosen):
-                    destinations.append((self.strength(target)-self.threat(target),winter_travel.quote_days(self.game,self.state,quote),target.id,mode,chosen))
+        from . import staging_supply
+        with staging_supply.comparing_columns(self.game, self.state):
+            for target, room, support in eligible:
+                for mode in ('land','fastest'):
+                    quote = self.quote(city,target,mode,adjacent=False)
+                    chosen = []
+                    if quote:
+                        for ident in ids:
+                            if len(chosen) >= min(3, room):
+                                break
+                            candidate = chosen + [ident]
+                            troops = sum(self.state.officers[officer].troops for officer in candidate)
+                            threatened = economy is not None and economy.budgets[target.id]['threatened']
+                            if support is not None and not threatened and troops>support:
+                                continue
+                            if self.provisioned(city,candidate,quote):
+                                chosen = candidate
+                            elif (logistics_strategy.staging(self.state) and not chosen and len(quote['routes'])>1
+                                  and self.safe(quote,candidate)):
+                                loaded,stops=staging_supply.assess(self.game,self.state,city,candidate,quote,economy.budgets)
+                                if loaded<=staging_supply.available(self.state,city):
+                                    for stop in stops:
+                                        gap=stop['required']-stop['reserved']
+                                        if gap:
+                                            order=(stop['arrival'],stop['city'],gap)
+                                            stage_missing.setdefault(stop['city'],order)
+                    if chosen and self.safe(quote,chosen):
+                        destinations.append((self.strength(target)-self.threat(target),winter_travel.quote_days(self.game,self.state,quote),target.id,mode,chosen))
         if not destinations:
             if stage_missing and self.prepare_checkpoint(city.owner,stage_missing,economy):
                 return True

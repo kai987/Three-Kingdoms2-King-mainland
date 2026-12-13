@@ -166,7 +166,16 @@ def plan(quote, rules=None):
 def _build_plan(quote, rules):
     if not quote.get('routes'):
         return [('node_wait', quote['days'] * DAY_TICKS)]
-    parts = [part for leg in quote['routes'] for part in leg_parts(leg, rules)]
+    plans = _stage_plans.get()
+    if plans is None:
+        parts = [part for leg in quote['routes'] for part in leg_parts(leg, rules)]
+    else:
+        parts = []
+        for leg in quote['routes']:
+            key = 'leg', id(leg), id(rules)
+            if key not in plans:
+                plans[key] = leg, rules, leg_parts(leg, rules)
+            parts.extend(plans[key][2])
     if sum(ticks for _, ticks in parts) != quote['days'] * DAY_TICKS:
         raise ValueError('Logistics stages must cover the quoted days')
     return parts
@@ -245,9 +254,12 @@ def _project_cargo(grain, remainder, weights):
 
 
 def _apply_weights(grain, remainder, weights):
+    # Same capped quotient and carried remainder as cargo_loss, one day at
+    # a time. Do not combine days or drop the remainder when the hold empties.
+    scale = LOSS_SCALE
     for weighted_bps in weights:
-        lost, remainder = cargo_loss(grain, weighted_bps, remainder)
-        grain -= lost
+        lost, remainder = divmod(grain * weighted_bps + remainder, scale)
+        grain = grain - lost if lost < grain else 0
     return grain, remainder
 
 
