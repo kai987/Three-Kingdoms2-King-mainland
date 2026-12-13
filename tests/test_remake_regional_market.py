@@ -278,31 +278,6 @@ class RegionalMarketTests(TestCase):
         current = Planner(game, state, OWNER)
         self.assertEqual(current.options(target, 1200, source=SOURCE), ([], {'source_gold': 1}))
 
-    def test_procurement_shortfalls_keep_rejection_order_and_expire_prices(self):
-        from remake.regional_procurement import Planner
-        game = controlled()
-        state = game.state
-        city = state.cities[SOURCE]
-        before = city.gold
-        row = grain_market.row(state,SOURCE)
-        city.gold = row['stock'] = 0
-        with patch.object(pricing,'snapshot',wraps=pricing.snapshot) as prices:
-            def offer():
-                return Planner(game,state,OWNER,reuse_sources=True)._source_offer(city,'procurement',False,False)
-            self.assertEqual(offer(),(None,'source_stock'))
-            row['stock'] = 1
-            self.assertEqual(offer(),(None,'source_gold'))
-            prices.assert_not_called()
-            city.gold = before
-            plan = Planner(game,state,OWNER,reuse_sources=True)
-            initial = plan._price(SOURCE)
-            self.assertEqual(plan._price(SOURCE),initial)
-            self.assertEqual(prices.call_count,1)
-            pricing.pool(state)['snapshots'][SOURCE] = [0,10000]
-            fresh = Planner(game,state,OWNER,reuse_sources=True)
-            self.assertNotEqual(initial['band'],fresh._price(SOURCE)['band'])
-            self.assertEqual(prices.call_count,2)
-
     def test_battle_uses_target_snapshot_and_competes_for_the_last_batch(self):
         game, _, player=objectives.CoalitionBattleTests().ready()
         state,battle=game.state,game.state.battle

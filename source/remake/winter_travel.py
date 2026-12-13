@@ -604,15 +604,6 @@ def _cargo_rates(workloads,rates):
 def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
     if not grain:
         return 0
-    calm, rates = cargo_weights(game, state, quote, position)
-    if rates is None:
-        return 0
-    if calm:
-        return rules._project_cargo(grain, remainder, rates)[0]
-    return _apply_cargo(grain, remainder, rates)[0]
-
-
-def cargo_weights(game, state, quote, position):
     forecast = _planning_forecasts(game, state, quote)
     key = ('cargo_weights', position)
     if forecast is not None and key in forecast:
@@ -628,7 +619,11 @@ def cargo_weights(game, state, quote, position):
             rates = _cargo_rates(tuple(n for _, n in segments), tuple(medium(state, p) for p, _ in segments))
         if forecast is not None:
             forecast[key] = calm, rates
-    return calm, rates
+    if rates is None:
+        return 0
+    if calm:
+        return rules._project_cargo(grain, remainder, rates)[0]
+    return _apply_cargo(grain, remainder, rates)[0]
 
 
 def checkpoint_cargo(game,state,quote,grain,*,position=0,remainder=0):
