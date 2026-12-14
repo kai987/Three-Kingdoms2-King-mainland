@@ -456,8 +456,6 @@ def _paths(state, battle, actor, budget=None):
     classes = _field(battle)['classes']
     enemy_camp = _field(battle)['camp'] if side=='attackers' else None
     distances, previous = {source: 0}, {}
-    # Actor, troop count and affinity are fixed during this search.
-    terrain_costs = {}
     queue = [(0, source[1], source[0])]
     while queue:
         cost, y, x = heappop(queue)
@@ -470,10 +468,7 @@ def _paths(state, battle, actor, budget=None):
         for nx, ny in ((x, y-1), (x-1, y), (x+1, y), (x, y+1)):
             if not (0 <= nx < COLUMNS and 0 <= ny < ROWS) or (nx, ny) in occupied:
                 continue
-            terrain = classes[ny][nx]
-            if type(terrain) is not int or terrain not in terrain_costs:
-                terrain_costs[terrain] = movement_cost(state, unit, terrain)
-            proposed = cost + terrain_costs[terrain]
+            proposed = cost + movement_cost(state, unit, classes[ny][nx])
             if budget is not None and proposed > budget:
                 continue
             if proposed < distances.get((nx, ny), float('inf')):

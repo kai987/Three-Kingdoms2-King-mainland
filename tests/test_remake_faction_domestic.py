@@ -47,32 +47,6 @@ def faction_catalog(*, isolated_targets=False, empty_city=False, neutral_city=Fa
 
 
 class FactionDomesticTests(unittest.TestCase):
-    def test_shared_officer_ties_and_later_unavailability_are_resolved_again(self):
-        from types import SimpleNamespace as NS
-        clerk = 'clerk-000001'
-        ids = [clerk, 10, 2]
-        profile = NS(intellect=80, virtue=70, martial_strength=74)
-        people = {i: NS(alive=True, faction_id='shu', health=90, profile=profile) for i in ids}
-        staff = {clerk: dict(working=True)}
-        state = NS(officers=people, extension=dict(civil_staff=dict(people=staff), leaders=dict(shu=10)))
-        city = NS(owner='shu', roster=NS(officer_ids=ids))
-        post = domestic._new_faction()
-
-        def read(away):
-            domestic._appoint(state, 'shu', post, ids, away)
-            return post['civil'], post['military'], treasures._governor(None, state, city, away=away)
-
-        self.assertEqual(read(set()), (2, 10, 2))
-        self.assertEqual(treasures._governor(None, state, city, away=set(), legacy=True), 10)
-        self.assertEqual(read({2}), (10, clerk, 10))
-        post['manual_offices'] = ['civil']
-        staff[clerk]['working'] = False
-        self.assertEqual(read({10}), (10, 2, 2))
-        people[2].health = 0
-        self.assertEqual(read({10}), (10, None, None))
-        staff[clerk]['working'] = True
-        self.assertEqual(read(set()), (10, clerk, 10))
-
     def game(self, *, player='shu', **options):
         game = Campaign(faction_catalog(**options))
         game.command('new', dict(faction=player, seed=2026), 0)

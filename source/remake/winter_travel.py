@@ -228,12 +228,6 @@ def candidate_quotes(game, state):
         _quote_window.reset(token)
 
 
-def ice_free_window(game, state):
-    """A negative proof only for this read. Outside it callers inspect live ice."""
-    window = _quote_window.get()
-    return window is not None and window[0] is game and window[1] is state and not window[5]
-
-
 def planning_choices(game, state):
     window = _quote_window.get()
     if window is not None and window[0] is game and window[1] is state:

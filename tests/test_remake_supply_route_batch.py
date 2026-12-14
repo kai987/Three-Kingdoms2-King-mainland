@@ -8,58 +8,6 @@ from test_remake_regional_market import OWNER, SOURCE, TARGET, controlled
 
 
 class SupplyRouteBatchTests(TestCase):
-    def test_filtered_graphs_share_only_physical_dated_legs(self):
-        game = controlled()
-        state = game.state
-        raw = next(r for r in game._known_routes(state)
-                   if r['mode'] == 'land' and 'special' not in r
-                   and route_hazards.route_allowed(game.catalog.data, r, r['from'], r['to'])
-                   and route_hazards.route_allowed(game.catalog.data, r, r['to'], r['from']))
-        a, b = raw['from'], raw['to']
-        policy = dict(allow_sea=False, allow_special=True)
-        with patch.object(route_hazards, 'evaluate_leg', wraps=route_hazards.evaluate_leg) as price:
-            with game._strategy_routes():
-                reference = game._python_route_graph(state)[2](raw, a, b)
-                inland = logistics._safe_engine(game, policy)
-                roads, _, prepared = inland._python_route_graph(state)
-                self.assertFalse(any(r['mode'] == 'sea' for r in roads))
-                self.assertEqual(prepared(raw, a, b), reference)
-                self.assertEqual(price.call_count, 1)
-                self.assertEqual(prepared(raw, b, a)[0]['from'], b)
-                state.month = state.month % 12 + 1
-                inland._python_route_graph(state)[2](raw, a, b)
-                self.assertEqual(price.call_count, 3)
-            with game._strategy_routes():
-                game._python_route_graph(state)[2](raw, a, b)
-                self.assertEqual(price.call_count, 4)
-
-    def test_same_tick_ice_requires_a_new_capacity_check_after_quote_window(self):
-        from remake import transport_capacity, winter_travel
-        from remake.campaign import Catalog
-        from test_remake_winter_weather import Headless, ROOT
-        game = Headless(Catalog(ROOT/'game/data/campaigns/184-02.json'), record_journal=False)
-        with winter_weather.experiment(5):
-            game.command('new', dict(faction='observer', seed=2026), 0)
-        state = game.state
-        state.phase = 'ai'
-        state.extension.setdefault(transport_capacity.POOL, {})
-        ice = state.extension[winter_weather.POOL]['ice']
-        for row in ice.values():
-            row['state'] = 0
-        reach = 'yellow:jincheng:shuofang'
-        raw = next(r for r in game._known_routes(state)
-                   if any(p['reach_id'] == reach for p in r.get('river_segments', ())))
-        quote = dict(routes=[raw])
-        with game._strategy_routes():
-            with winter_travel.candidate_quotes(game, state):
-                self.assertTrue(winter_travel.ice_free_window(game, state))
-                self.assertTrue(logistics.safe_capacity_route(game, state, quote))
-            ice[reach]['state'] = 3
-            self.assertFalse(logistics.safe_capacity_route(game, state, quote))
-            with winter_travel.candidate_quotes(game, state):
-                self.assertFalse(winter_travel.ice_free_window(game, state))
-                self.assertFalse(logistics.safe_capacity_route(game, state, quote))
-
     def test_direct_queries_share_adjacency_and_keep_parallel_link_order(self):
         from remake.campaign import Catalog
         from test_remake_winter_weather import Headless, ROOT

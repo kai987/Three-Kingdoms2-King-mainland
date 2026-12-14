@@ -51,18 +51,14 @@ ARMORS = _rows([
 ], weapon=False)
 
 
-def _row(slot, ident):
+def item(slot, ident):
     if slot not in ('weapon','armor') or type(ident) is not int:
         raise ValueError('Invalid equipment identity')
     rows = WEAPONS if slot == 'weapon' else ARMORS
     if not 0 <= ident < len(rows):
         raise ValueError('Invalid equipment identity')
-    return rows[ident]
-
-
-def item(slot, ident):
     # The published item fields are all strings, integers or None.
-    return _row(slot, ident).copy()
+    return rows[ident].copy()
 
 
 def stock(town, slot):
@@ -81,7 +77,7 @@ def duel_adjustment(weapon_id, armor_id, martial):
     Heavy replacement weapons penalise weak wielders. This is a documented Web
     scale, not the original weapon hit-rate or rejection-sampling algorithm.
     """
-    weapon, armor = _row('weapon', weapon_id), _row('armor', armor_id)
+    weapon, armor = item('weapon',weapon_id), item('armor',armor_id)
     if type(martial) is not int or not 1 <= martial <= 99:
         raise ValueError('Invalid equipment wielder')
     weight_penalty = max(0,(weapon['weight']*8-martial+9)//10) if weapon_id else 0

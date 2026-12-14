@@ -871,10 +871,9 @@ class StrategicAI:
         return False
 
     def reinforce(self, city, plan):
-        marching = self.game._march_ids(self.state)
-        if self.threat(city, marching=marching):
+        if self.threat(city):
             return False
-        ids = self.army(city, transfer=True, marching=marching)
+        ids = self.army(city, transfer=True)
         if not ids:
             return False
         garrison_policy = logistics_strategy.enabled(self.state, logistics_strategy.GARRISON)
@@ -910,7 +909,7 @@ class StrategicAI:
             if garrison_policy:
                 finance = economy.budgets[target.id]
                 inbound_troops = sum(self.state.officers[ident].troops for m in incoming for ident in m['officers'])
-                support = finance['sustainable_combined'] - self.strength(target, marching=marching) - inbound_troops
+                support = finance['sustainable_combined'] - self.strength(target) - inbound_troops
                 if support<=0 and not finance['threatened']:
                     continue
                 if finance['zero_in'] is not None and finance['zero_in'] <= 3:

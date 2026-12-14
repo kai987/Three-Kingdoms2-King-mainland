@@ -47,20 +47,6 @@ def position(battle, ident, x, y):
 
 
 class BattleGridTests(unittest.TestCase):
-    def test_path_prices_once_per_terrain_and_refreshes_on_troop_change(self):
-        _, state, battle = fixture()
-        unit = battle['attackers'][0]
-        position(battle, unit['id'], 1, 1)
-        original = grid.movement_cost
-        with patch.object(grid, '_field', return_value=plain()):
-            with patch.object(grid, 'movement_cost', wraps=grid.movement_cost) as cost:
-                for n, soldiers in enumerate((599, 600), 1):
-                    unit['troops'] = soldiers
-                    _, distances, previous = grid._paths(state, battle, unit['id'])
-                    self.assertEqual(cost.call_count, n)
-                    self.assertEqual(distances[2, 1], original(state, unit, 2))
-                    self.assertEqual(previous[2, 1], (1, 1))
-
     def test_all_thirty_original_grids_and_all_city_bindings_are_reused(self):
         maps, cities = grid._library()
         self.assertEqual(len(maps), 30)

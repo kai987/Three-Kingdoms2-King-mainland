@@ -546,7 +546,7 @@ def month_rollover(game, state):
 
 def auto_turn(game, state, owner, *, shortages=None):
     """Use each remaining order on the best affordable city improvement."""
-    from .facilities import _battle_ids, _ready, _resident
+    from .facilities import _ready, _resident
     from .grain_relief import imminent_shortages
 
     rules = _rules(game)
@@ -566,12 +566,10 @@ def auto_turn(game, state, owner, *, shortages=None):
     urgent = imminent_shortages(shortages)
     gold_floor = rules['ai_gold_floor']
     developers = {}
-    absent = game._march_ids(state) | _battle_ids(state)
     for key, city in cities.items():
         if key in urgent or city.gold < gold_floor + _gold_choices(1)[-1]:
             continue
-        actors = [ident for ident in city.roster.officer_ids
-                  if _resident(game, state, city, ident, working=True, healthy=True, absent=absent)]
+        actors = [ident for ident in city.roster.officer_ids if _resident(game, state, city, ident, working=True, healthy=True)]
         if actors:
             by_cost = {}
             for ident in sorted(actors, key=lambda ident: (-_profile(game, state, ident).intellect, ref_sort_key(ident))):

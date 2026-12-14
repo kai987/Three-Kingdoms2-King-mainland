@@ -605,7 +605,7 @@ def escort_defence(game, state, source, ids, *, allocation=None, threatened=None
 
 
 def safe_capacity_route(game, state, quote):
-    if transport_capacity.enabled(state) and not winter_travel.ice_free_window(game, state):
+    if transport_capacity.enabled(state):
         ice = state.extension.get(winter_weather.POOL, {}).get('ice', {})
         return not any(ice.get(part['reach_id'], {}).get('state') == 3
                        for leg in quote['routes'] for part in leg.get('river_segments', ()))
@@ -2543,10 +2543,6 @@ def validate(game, state):
         raise ValueError('Logistics convoy bounds')
     seen, people, origins = set(), set(), Counter()
     active_departures=Counter()
-    # All journeys read the same catalog. Dates, direction and every field of
-    # each submitted quote are still validated separately.
-    from .route_network import variants, valid_departure
-    routes = None
     weighted=logistics_rules.version(state)==logistics_rules.CURRENT
     row_fields=_ROW_FIELDS | {LOSS_FIELD} if weighted else _ROW_FIELDS
     from . import transport_emergency
@@ -2642,9 +2638,8 @@ def validate(game, state):
                 if journey['arrival_turn']!=expected_eta and not (journey['supply']['clock_tick']==journey['supply']['start_tick']
                         and journey['arrival_turn']==journey['departure_turn']+quote['turns']):
                     raise ValueError('Logistics dynamic ETA')
-            if routes is None:
-                data = game.catalog.data
-                routes = {r['id']: r for r in variants(data['travel_routes'] + data.get('exploration_routes', []))}
+            from .route_network import variants, valid_departure
+            routes = {r['id']: r for r in variants(game.catalog.data['travel_routes'] + game.catalog.data.get('exploration_routes', []))}
             legs = []
             for a, b, leg in zip(quote['path'], quote['path'][1:], quote['routes']):
                 raw = routes.get(leg.get('id'))

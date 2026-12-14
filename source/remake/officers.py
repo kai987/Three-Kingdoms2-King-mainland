@@ -49,7 +49,7 @@ def _generated_sort_key(value):
 
 def is_generated_ref(value):
     """Generated people have their own bounded namespace, never historic IDs."""
-    return type(value) is not int and _generated_sort_key(value) is not None
+    return _generated_sort_key(value) is not None
 
 
 def ref_sort_key(value):

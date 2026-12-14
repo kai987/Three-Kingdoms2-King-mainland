@@ -20,19 +20,6 @@ def land(a,b,distance=300):
 
 
 class RouteHazardTests(unittest.TestCase):
-    def test_geometry_pairs_are_detached_and_normalized_recursively(self):
-        from remake.route_hazards import _json_numbers
-        raw = dict(points=[[2, 4], [1.0, 2.5], [True, 3.0], [dict(x=5.0), None]])
-        clone = _json_numbers(raw)
-        self.assertEqual(clone, raw)
-        self.assertIs(type(clone['points'][1][0]), int)
-        self.assertIs(type(clone['points'][2][0]), bool)
-        self.assertIs(type(clone['points'][3][0]['x']), int)
-        clone['points'][0].append(7)
-        clone['points'][3][0]['x'] = 0
-        self.assertEqual(raw['points'][0], [2, 4])
-        self.assertEqual(raw['points'][3][0]['x'], 5.0)
-
     def data(self):
         value=fixture();value['travel_hazards']={'schema':'hazard-test'}
         return value
