@@ -107,7 +107,8 @@ class TravelCampaign:
         # Safe logistics quotes use a copied catalog with a filtered road graph.
         cache = phase[1] if phase is not None and phase[0] is self.catalog.data else None
         ice=state.extension.get(winter_weather.POOL,{}).get('ice',{})
-        frozen=frozenset(key for key,row in ice.items() if row['state']==3)
+        frozen = () if winter_travel.ice_free_window(self, state) else frozenset(
+            key for key, row in ice.items() if row['state'] == 3)
         if cache is not None:
             key = (year, state.month, frozenset(state.cities), discovered)
             if frozen:
@@ -188,6 +189,10 @@ class TravelCampaign:
                     dated[id(raw)] = {raw['from']: legs[2*i], raw['to']: legs[2*i+1]}
             adjoining['dated_legs'] = dated
         dated = adjoining.get('dated_legs')
+        # Filtered transport graphs retain the catalog's raw leg identities.
+        # Share only directed base quotes. Weather-adjusted time, eligibility,
+        # adjacency and path search still belong to the selected graph.
+        shared = batch.setdefault('base_legs', {}) if batch is not None else None
 
         def prepared(raw, origin, destination):
             edge = raw['id'], origin, destination
@@ -196,8 +201,15 @@ class TravelCampaign:
                 if dated is not None:
                     leg = dated[id(raw)][origin]
                 else:
-                    leg = (evaluate_leg(data, raw, origin, destination, state.month)
-                           if route_allowed(data, raw, origin, destination) else None)
+                    key = id(raw), origin, destination, state.month
+                    cached = shared.get(key) if shared is not None else None
+                    if cached is not None and cached[0] is raw:
+                        leg = cached[1]
+                    else:
+                        leg = (evaluate_leg(data, raw, origin, destination, state.month)
+                               if route_allowed(data, raw, origin, destination) else None)
+                        if shared is not None:
+                            shared[key] = raw, leg
                 duration = (winter_travel.time_rank(self, state, leg) if winter else leg['days']) if leg else None
                 directions[edge] = leg, duration
             return directions[edge]

@@ -440,7 +440,9 @@ class Pass:
 
         for sources, batch in groups.items():
             fresh = defaultdict(list)
-            reasons = self.lane_reasons = defaultdict(Counter)
+            # Individual channels only increment integer reason counts.
+            # Materialize the full Counter at the demand boundary.
+            reasons = self.lane_reasons = defaultdict(lambda: defaultdict(int))
             try:
                 for row in self._city_routes(batch, plan, sources=frozenset(sources)):
                     fresh[row.source, row.target].append(row)

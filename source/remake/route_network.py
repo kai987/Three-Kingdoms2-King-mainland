@@ -29,7 +29,7 @@ def variants(routes):
 def valid_departure(route, catalog, year, month):
     """Validate a saved leg against its departure, never today's new cities."""
     return (not route.get('transit_variants') and available(route, year, month)
-            and not set(route.get('via', [])).intersection(catalog.active_city_ids(year, month)))
+            and ('via' not in route or set(route['via']).isdisjoint(catalog.active_city_ids(year, month))))
 
 
 def effective(routes, cities=None, year=None, month=None):

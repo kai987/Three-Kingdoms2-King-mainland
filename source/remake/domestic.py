@@ -30,7 +30,6 @@ _LOW_INCOME_FULL_RATE_INTELLECT = 59
 _INCOME_UNITS_PER_PERCENT = 2 * 99 * _LOW_INCOME_FULL_RATE_INTELLECT
 _RECRUIT_GOLD_RATES = ((1, 50, 20, 18), (51, 79, 17, 11), (80, 94, 10, 6), (95, 99, 5, 0))
 _OFFICES = ('civil', 'military')
-_OFFICE_STATS = {'civil': ('intellect', 'virtue'), 'military': ('martial_strength', 'intellect')}
 _LEGACY_FACTION_FIELDS = {*_OFFICES, 'policy'}
 _FACTION_FIELDS = _LEGACY_FACTION_FIELDS | {'manual_offices'}
 _REPORT_FIELDS = {'turn', 'city', 'owner', 'kind', 'details'}
@@ -123,10 +122,18 @@ def _retained(state, owner, ident, residents, away):
             and (ident in residents or ident in away))
 
 
-def _working(state, owner, ident):
+def _working(state, owner, ident, *, staff=None):
     person = state.officers.get(ident)
-    paid = state.extension.get('civil_staff', {}).get('people', {}).get(ident, {}).get('working', True)
-    return bool(person is not None and person.alive and person.faction_id == owner and person.health > 0 and paid)
+    if staff is None:
+        staff = state.extension.get('civil_staff', {}).get('people', {})
+    return bool(person is not None and person.alive and person.faction_id == owner and person.health > 0
+                and (ident not in staff or staff[ident].get('working', True)))
+
+
+def _available(state, owner, residents, away):
+    """Resolve paid, healthy residents once per roster-stable pass."""
+    staff = state.extension.get('civil_staff', {}).get('people', {})
+    return {i for i in residents if i not in away and _working(state, owner, i, staff=staff)}
 
 
 def _present(game, state, city, ident, *, unused=False):
@@ -148,15 +155,22 @@ def migrate_appointments(state):
 def _appoint(state, owner, post, residents, away):
     manual = [field for field in post['manual_offices']
               if post[field] is None or _retained(state, owner, post[field], residents, away)]
-    available = {ident for ident in (residents or ()) if ident not in away and _working(state, owner, ident)}
-    available.difference_update(post[field] for field in manual)
+    available = _available(state, owner, residents or (), away)
+    for field in manual:
+        available.discard(post[field])
+    # Choose civil first. Only a tie on both abilities needs an ID comparison.
     for field in _OFFICES:
         if field in manual:
             continue
-        stats = _OFFICE_STATS[field]
-        post[field] = min(available, default=None, key=lambda ident: (
-            tuple(-getattr(state.officers[ident].profile, stat) for stat in stats), _ref_key(ident)))
-        available.discard(post[field])
+        best = score = None
+        civil = field == 'civil'
+        for ident in available:
+            p = state.officers[ident].profile
+            rank = (p.intellect, p.virtue) if civil else (p.martial_strength, p.intellect)
+            if score is None or rank > score or (rank == score and _ref_key(ident) < _ref_key(best)):
+                best, score = ident, rank
+        post[field] = best
+        available.discard(best)
     post['manual_offices'] = manual
 
 
@@ -171,13 +185,17 @@ def synchronize(game, state):
     for owner in game.catalog.factions:
         if owner == 'neutral':
             continue
-        post = pool['factions'].setdefault(owner, _new_faction())
+        if owner not in pool['factions']:
+            pool['factions'][owner] = _new_faction()
+        post = pool['factions'][owner]
         _appoint(state, owner, post, residents.get(owner), away)
         envoy = post['policy']['envoy']
         if envoy is not None and not _retained(state, owner, envoy, residents.get(owner), away):
             post['policy']['envoy'] = None
     for key, city in state.cities.items():
-        row = pool['cities'].setdefault(key, _new_city(state, city))
+        if key not in pool['cities']:
+            pool['cities'][key] = _new_city(state, city)
+        row = pool['cities'][key]
         if row['owner'] != city.owner:
             # The training degree stays with the garrison. Previous-owner
             # earned income cannot be paid to a conquering faction.
@@ -463,7 +481,7 @@ def allocation_preview(game, state, city_id, *, max_added=None, held=None, eligi
         return result
     if eligible is None:
         away = _away_officers(game, state)
-        eligible = {i for i in city.roster.officer_ids if i not in away and _working(state, city.owner, i)}
+        eligible = _available(state, city.owner, city.roster.officer_ids, away)
     available = [state.officers[i] for i in city.roster.officer_ids
                  if i != held and i in eligible and state.officers[i].troops < OFFICER_TROOP_CAP]
     available.sort(key=_allocation_priority)
@@ -483,9 +501,9 @@ def allocation_preview(game, state, city_id, *, max_added=None, held=None, eligi
     return result
 
 
-def allocate_garrison(game, state, city_id, *, record=True, max_added=None, held=None):
+def allocate_garrison(game, state, city_id, *, record=True, max_added=None, held=None, eligible=None):
     """Apply the shared player/AI allocation plan; no fees or action are spent."""
-    quote = allocation_preview(game, state, city_id, max_added=max_added,held=held)
+    quote = allocation_preview(game, state, city_id, max_added=max_added, held=held, eligible=eligible)
     if quote['soldiers']:
         city = state.cities[city_id]
         apply_allocation(state,city,{row['id']:row['to'] for row in quote['assignments']})
@@ -898,6 +916,8 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
             budgets = (economy_plan.budgets if managed and economy_plan is not None else
                        faction_economy.plan(game, state, owner).budgets if managed else
                        military_budget.budgets(game, state, owner) if budgeted else {})
+            # Recruiting only changes reserves, stock, morale and books.
+            workers = _available(state, owner, _owned_ids(state, owner), _away_officers(game, state))
             for _ in range(command_books.MAXIMUM):
                 remaining = command_books.remaining(state, owner)
                 for key in cities:
@@ -907,7 +927,7 @@ def run_automatic(game, state, owner, *, outlook=None, economy_plan=None, defer_
                     city = state.cities[key]
                     if not command_books.can_spend(state, owner, 'recruit'):
                         break
-                    quote = recruitment_preview(game,state,key,budget=budget)
+                    quote = recruitment_preview(game, state, key, budget=budget, eligible=workers)
                     if quote['soldiers'] and city.grain - quote['grain'] >= priority_fronts.get(key, 0):
                         city.gold -= quote['gold']
                         city.grain -= quote['grain']
@@ -1004,6 +1024,9 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
         return
     policy = post['policy']
     from . import logistics
+    # All transfers, hiring and escort orders have completed. Only share
+    # eligibility for this income/allocation/training pass. Read troops live.
+    workers = _available(state, owner, _owned_ids(state, owner), _away_officers(game, state))
     frontiers = {city.id for city in logistics._fronts(game, state, owner)} if hold_grain else set()
     for key, city in sorted(state.cities.items(), key=lambda row: (row[0] not in priority_fronts, row[0])):
         if city.owner != owner:
@@ -1025,7 +1048,7 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
         if row['income_month'] != _month(state):
             _reset_income(row, _month(state))
         ident = post['civil']
-        if ident is not None and _present(game, state, city, ident):
+        if ident is not None and ident in workers:
             duty = 1 if state.extension['officer_actions'].get(str(ident)) == state.turn else 2
             intellect = state.officers[ident].profile.intellect
             points = min(intellect * duty, 99 * _INCOME_DUTIES_PER_MONTH - row['income_points'])
@@ -1046,9 +1069,9 @@ def finish_faction_turn(game, state, owner, *, automatic=True, outlook=None, pri
             if logistics_strategy.staging(state) and economy_plan is not None:
                 from . import escort_planning
                 held=escort_planning.preserves_escort(game,state,city,shortages,budget,relief_needed)
-            allocate_garrison(game, state, key, max_added=cap,held=held)
+            allocate_garrison(game, state, key, max_added=cap, held=held, eligible=workers)
         if key not in hold_grain and policy['training_enabled']:
-            quote = training_preview(game, state, key)
+            quote = training_preview(game, state, key, eligible=workers)
             if quote['gain'] and (not strategic or quote['grain'] <= strategic_granary.available(state,city)):
                 city.gold -= quote['gold']
                 city.grain -= quote['grain']
@@ -1076,8 +1099,7 @@ def view(game, state):
     eligible_by_owner = {}
     for owner, post in pool['factions'].items():
         city_ids = sorted(key for key, city in state.cities.items() if city.owner == owner)
-        available = {ident for ident in residents.get(owner, ())
-                     if ident not in away and _working(state, owner, ident)}
+        available = _available(state, owner, residents.get(owner, ()), away)
         eligible_by_owner[owner] = available
         row = deepcopy(post)
         row.update(civil_active=post['civil'] in available,
