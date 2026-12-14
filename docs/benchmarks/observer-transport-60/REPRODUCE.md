@@ -8,6 +8,7 @@ e=docs/benchmarks/observer-transport-60
 (cd "$e" && shasum -a 256 -c SHA256SUMS)
 python3 -B "$e/test_timing.py"
 python3 -B "$e/audit60.py"
+python3 -B "$e/diagnostic60.py"
 python3 -B "$e/tables60.py"
 python3 -B "$e/timing.py" | cmp - "$e/results.json"
 python3 -B "$e/study60.py" workers | cmp - "$e/parity.json"
@@ -64,5 +65,7 @@ sleep 35
 python3 -B "$e/driver60.py" "$out" "$BASE"
 python3 -B "$e/timing.py" | cmp - "$e/results.json"
 ~~~
+
+The offline diagnostic command recomputes the post-decision results from its own independent log. Only the original screen feeds results.json. The diagnostic requires a closed screen with zero timed turns and a verified E export. For an independent fresh attempt under those preconditions, preserve the existing postdecision.json and raw/postdecision.jsonl elsewhere first, then run diagnostic60.py with the output directory and the private save root, keeping the two local servers alive.
 
 Only start the timing driver after all other tests, builds and profiles on the host have ended. Session qualification, ordering, retry limits, selection and confirmation are fixed in protocol.md, timing.py and the shared host checks. A new run can select a different build. The archived study's retained.json and CI records apply only to its original technical revisions. To recheck the retained export, build that exact technical commit with GITHUB_SHA set to its full revision and pass the same output directory containing site-E, site-G and site-final to retained60.py.

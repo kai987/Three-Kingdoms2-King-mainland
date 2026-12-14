@@ -1,10 +1,52 @@
 # Stage 6.0 · Transport scheduling and fresh supply enumeration
 
+**July turn 736 fell from 1,312.15 to 1,278.30 ms in the separate controlled benchmark.** The candidate won all six July pairs but missed the one-second goal. The median five-turn total improved by 181.00 ms. Turn 721 took 17.00 ms longer on restore. The benchmark ran after the original stop decision and does not change it.
+
 **Runtime decision — keep E.** G passed the correctness checks and reduced the work required to price fresh supply. The scored timing preflight expired before launching a browser. The maximum idle CPU across 3,589 two-second checks was 13.09%, below the required 40%. Zero timed turns qualified in the original screen. The [predeclared stop rule](benchmarks/observer-transport-60/protocol.md) prevents adoption and a July confirmation. The retained build at [a2a6e0ac](https://github.com/kai987/Three-Kingdoms2-King-mainland/commit/a2a6e0ac8a61f1d6164e672e157a61054aa96ef8) matches E across all 5,137 exported files except the two build identity records.
 
 July pricing required 151 full seasonal projections instead of 359, a 57.9% reduction. Small repricings accounted for the full reduction, going from 222 to 14. Cargo-loss profiles fell from 573 to 209, and the whole command scanned reverse shipments 27 times instead of 110. All 1,492 regional meal quotes still ran. During calm travel only the cumulative meal charge was needed, so those quotes could avoid constructing intermediate budgets.
 
 Across 20 turns full projections fell from 8,260 to 7,883 (4.6%). The large July reduction does not generalize to every season. The separate instrumented July worker profile measured transport scheduling at 696.1 ms for E and 665.2 ms for G. Its nested fresh enumeration component measured 514.0 and 484.0 ms. These observations include instrumentation and cannot establish a full-turn latency improvement.
+
+## Controlled full-turn diagnostic
+
+After the retained export had been verified, the [separate diagnostic](benchmarks/observer-transport-60/diagnostic60.py) waited for one minute of quiet. It used the same build IDs, four inputs, paired order, full browser boundary, load checks and retry limits. All 48 pairs qualified, with 24 restores and 30 consecutive turns per build per checkpoint. All 528 completed commands passed checksum verification. Of these, 432 commands in 96 sessions met the load rules. The other 20 sessions were excluded on telemetry alone. The log preserves them. This comparison has no winner-selection or confirmation step.
+
+Each row shows milliseconds. The first-attempt columns include original complete pairs before any load exclusions. Each win compares paired session medians.
+
+| Checkpoint | Control E | Candidate G | Change | G wins | First E | First G |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Restore 1 | 755.55 | 756.25 | +0.09% | 2/6 | 755.55 | 756.25 |
+| Restore 181 | 880.40 | 866.60 | -1.57% | 4/6 | 879.20 | 866.60 |
+| Restore 721 | 1,200.30 | 1,217.30 | +1.42% | 1/6 | 1,200.30 | 1,217.30 |
+| Restore 736 | 1,312.15 | 1,278.30 | -2.58% | 6/6 | 1,314.40 | 1,280.05 |
+| Window 1 | 671.20 | 671.80 | +0.09% | 3/6 | 674.30 | 667.95 |
+| Window 181 | 946.90 | 941.95 | -0.52% | 4/6 | 946.90 | 941.95 |
+| Window 721 | 1,329.20 | 1,319.25 | -0.75% | 5/6 | 1,339.65 | 1,322.05 |
+| Window 736 | 1,229.40 | 1,183.30 | -3.75% | 6/6 | 1,242.10 | 1,210.90 |
+
+Window medians above pool all individual commands. Below are the medians of five-turn totals and the individual July positions. A median of totals can differ from a sum of medians.
+
+| Sequence | E (ms) | G (ms) | Change |
+| --- | ---: | ---: | ---: |
+| 1–5 | 3,368.55 | 3,360.00 | -0.25% |
+| 181–185 | 4,724.30 | 4,682.60 | -0.88% |
+| 721–725 | 6,750.80 | 6,700.60 | -0.74% |
+| 736–740 | 6,329.25 | 6,148.25 | -2.86% |
+| Turn 736 | 1,364.35 | 1,307.70 | -4.15% |
+| Turn 737 | 1,222.75 | 1,183.30 | -3.23% |
+| Turn 738 | 1,180.35 | 1,143.60 | -3.11% |
+| Turn 739 | 1,414.00 | 1,370.20 | -3.10% |
+| Turn 740 | 1,145.80 | 1,142.20 | -0.31% |
+
+July restore P95 improved from 1,414.30 to 1,337.10 ms. Pooled July window P95 rose from 1,415.50 to 1,430.20 ms. The +0.70 ms change on turn 1 was small. All four five-turn totals fell, with the largest saving on the July sequence. These are paired local observations. Background activity varied during collection, so compare only within the measured pairs.
+
+| Build | Lowest preflight idle | Lowest session idle | Median session idle | Peak one-minute load |
+| --- | ---: | ---: | ---: | ---: |
+| E | 41.03% | 26.28% | 32.70% | 11.78 |
+| G | 40.25% | 25.65% | 32.65% | 10.72 |
+
+[Diagnostic results](benchmarks/observer-transport-60/postdecision.json) · [All 116 sessions](benchmarks/observer-transport-60/raw/postdecision.jsonl) · [Original preflight](benchmarks/observer-transport-60/raw/sessions.jsonl)
 
 ## Scope and controls
 
