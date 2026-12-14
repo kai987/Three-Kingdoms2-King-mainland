@@ -1,0 +1,399 @@
+{
+  "screen": {
+    "blocks": [
+      {
+        "kind": "restore",
+        "turn": 736,
+        "index": 0,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null,
+        "timeout": "E"
+      },
+      {
+        "kind": "restore",
+        "turn": 721,
+        "index": 0,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 181,
+        "index": 0,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 1,
+        "index": 0,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 736,
+        "index": 1,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 721,
+        "index": 1,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 181,
+        "index": 1,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 1,
+        "index": 1,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 736,
+        "index": 2,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 721,
+        "index": 2,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 181,
+        "index": 2,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 1,
+        "index": 2,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 736,
+        "index": 3,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 721,
+        "index": 3,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 181,
+        "index": 3,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 1,
+        "index": 3,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 736,
+        "index": 4,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 721,
+        "index": 4,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 181,
+        "index": 4,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 1,
+        "index": 4,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 736,
+        "index": 5,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 721,
+        "index": 5,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 181,
+        "index": 5,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "restore",
+        "turn": 1,
+        "index": 5,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 736,
+        "index": 0,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 721,
+        "index": 0,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 181,
+        "index": 0,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 1,
+        "index": 0,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 736,
+        "index": 1,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 721,
+        "index": 1,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 181,
+        "index": 1,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 1,
+        "index": 1,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 736,
+        "index": 2,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 721,
+        "index": 2,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 181,
+        "index": 2,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 1,
+        "index": 2,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 736,
+        "index": 3,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 721,
+        "index": 3,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 181,
+        "index": 3,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 1,
+        "index": 3,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 736,
+        "index": 4,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 721,
+        "index": 4,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 181,
+        "index": 4,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 1,
+        "index": 4,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 736,
+        "index": 5,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 721,
+        "index": 5,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 181,
+        "index": 5,
+        "order": "GE",
+        "attempts": [],
+        "accepted": null
+      },
+      {
+        "kind": "window",
+        "turn": 1,
+        "index": 5,
+        "order": "EG",
+        "attempts": [],
+        "accepted": null
+      }
+    ],
+    "first": {},
+    "quiet": {},
+    "complete": false,
+    "selected": null
+  },
+  "retained": "E",
+  "sessions": 0,
+  "commands": 0,
+  "by_build": {}
+}
