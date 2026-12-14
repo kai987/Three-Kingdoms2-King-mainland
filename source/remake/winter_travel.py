@@ -228,12 +228,6 @@ def candidate_quotes(game, state):
         _quote_window.reset(token)
 
 
-def ice_free_window(game, state):
-    """Proven only for this read, never inferred from the turn number."""
-    window = _quote_window.get()
-    return window is not None and window[0] is game and window[1] is state and not window[5]
-
-
 def planning_choices(game, state):
     window = _quote_window.get()
     if window is not None and window[0] is game and window[1] is state:
@@ -429,7 +423,8 @@ def route_risk(game,state,quote,days):
         return ()
     # Every risk branch below requires at least state 1. The immutable
     # quotation window already checked every reach when dating the graph.
-    if ice_free_window(game, state):
+    window = _quote_window.get()
+    if window is not None and window[0] is game and window[1] is state and not window[5]:
         return ()
     forecasts = _planning_forecasts(game, state, quote)
     key = 'ice_risk', min(days, 10)

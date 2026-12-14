@@ -75,13 +75,12 @@ def _reverse_shipments(state, owner):
 
 
 def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=None, reserve=False,
-             route_query=None, lane_reasons=None, batch=None, reverse=None):
+             route_query=None, lane_reasons=None, batch=None):
     owner = plan.owner
     coordinated = route_cache is not None
     groups, failures = (_donors(game, state, plan, coordinated=coordinated, reserve=reserve)
                         if donors is None else donors)
-    if reverse is None:
-        reverse = _reverse_shipments(state, owner)
+    reverse = _reverse_shipments(state, owner)
     detailed = logistics_strategy.enabled(state, logistics_strategy.TRANSPORT)
     candidates, rejected = defaultdict(list), {key: Counter() for key in keys}
     for target in keys:

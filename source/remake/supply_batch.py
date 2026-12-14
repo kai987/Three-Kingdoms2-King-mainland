@@ -3,28 +3,6 @@ from . import logistics, logistics_rules as rules, transport_capacity
 from . import winter_forecast, winter_travel, winter_weather
 
 
-def direction(route):
-    return tuple((leg['id'], leg['from'], leg['to'], leg['days'],
-                  leg.get('water_days'), leg.get('embark_days')) for leg in route['routes'])
-
-
-class RouteFacts:
-    """Directed physical quantities scoped to a verified supply route book.
-
-    No source budget, policy, escort, order, free space or buyer belongs here.
-    Object keys retain their immutable routes so identities cannot be recycled.
-    """
-    def __init__(self):
-        self.outlooks = {}
-        self.capacity = {}
-        self.legs = {}
-        self.parts = {}
-        self.cargo = {}
-        self.meals = {}
-        self.directions = {}
-        self.clear_prices = None
-
-
 class RouteBatch:
     """The scheduler owns the policy books and their route objects for this read.
 
@@ -36,37 +14,18 @@ class RouteBatch:
         game, state = operation.game, operation.state
         self.game = game
         self.state = state
-        facts = getattr(operation, 'route_facts', None) or RouteFacts()
-        self.outlooks = facts.outlooks
-        self.clear_prices = facts.clear_prices
+        self.outlooks = {}
+        self.clear_prices = None
         self.options = {}
-        self.capacity = facts.capacity
-        self.legs = facts.legs
+        self.capacity = {}
+        self.legs = {}
         self.journeys = {}
-        self.cargo = facts.cargo
-        self.parts = facts.parts
-        self.meals = facts.meals
-        self.directions = facts.directions
+        self.cargo = {}
+        self.parts = {}
         self.calm = not winter_weather.movement(state)
         self.physical = transport_capacity.enabled(state, 'physical_capacity')
         self.automatic = transport_capacity.automation(state, operation.owner)
         self.sources = operation.sources
-
-    def directed(self, route):
-        key = id(route)
-        if key not in self.directions:
-            self.directions[key] = route, direction(route)
-        return self.directions[key][1]
-
-    def market_terms(self, route):
-        # A calm port wait uses the remainder of a ten-day turn. Store
-        # the weight only. The officer and the rounding unit are live.
-        key = id(route)
-        if key not in self.meals:
-            days = route['days']
-            base = sum(rules.MARCH_SUPPLY_PERCENT[m] * t for m, t in self.calm_parts(route))
-            self.meals[key] = route, (days, base + (-days) % 10 * rules.RATION_SCALE)
-        return self.meals[key][1]
 
     def choices(self, source, target, policy, quotes):
         # Each (sea, special) policy has a separate book. Direction matters
@@ -110,8 +69,7 @@ class RouteBatch:
         # physical stages, never the weather-adjusted delivery quantity.
         if not route['routes']:
             return logistics.projected_grain(self.game, route, grain)
-        rates = (self._shipment_weights(route)[1] if self.calm else
-                 rules._daily_cargo_weights(self.calm_parts(route), 0, route['days']))
+        rates = rules._daily_cargo_weights(self.calm_parts(route), 0, route['days'])
         return rules._project_cargo(grain, 0, rates)[0]
 
     def trip(self, route, back, ids, *, strict):
@@ -138,7 +96,11 @@ class RouteBatch:
             self.parts[key] = route, tuple(parts)
         return self.parts[key][1]
 
-    def _shipment_weights(self, route):
+    def shipment(self, route, needed, limit):
+        # Caller has already applied channel-specific capacity and risk gates.
+        # Resolve the dated loss vector once for every integer search.
+        if not needed or not limit:
+            return 0, 0
         key = id(route)
         if key not in self.cargo:
             if not self.calm:
@@ -146,13 +108,7 @@ class RouteBatch:
             else:
                 rates = rules._daily_cargo_weights(self.calm_parts(route), 0, route['days'])
                 self.cargo[key] = route, (True, rates)
-        return self.cargo[key][1]
-
-    def shipment(self, route, needed, limit):
-        # Caller has already applied channel-specific capacity and risk gates.
-        if not needed or not limit:
-            return 0, 0
-        calm, rates = self._shipment_weights(route)
+        calm, rates = self.cargo[key][1]
         if rates is None:
             return limit, 0
         project = rules._project_cargo if calm else winter_travel._apply_cargo

@@ -367,9 +367,10 @@ def _clear_leg(parts, days):
 
 
 class ClearPrices:
-    """Calm prices bound to one verified, dated route book, including returns.
+    """One synchronous calm enumeration, including the full return journey.
 
-    A change to observed ice or weather replaces the book before pricing.
+    Only static leg arithmetic and published slot limits outlive this read.
+    Rebuild water observations and route prices before the next offer page.
     A missing certificate always delegates to the ordinary dated forecast.
     """
 

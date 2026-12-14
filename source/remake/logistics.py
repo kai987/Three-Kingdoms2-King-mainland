@@ -522,7 +522,6 @@ def _safe_options(game, state, source, target, policy, *, quotes=None):
     modes=('land','fastest','river','sea') if quotes is not None and transport_capacity.enabled(
         state,'mode_aware_ai_policy') else ('land','fastest')
     cache = winter_travel.planning_choices(game, state) if quotes is not None else None
-    offered = None
     if cache is not None:
         # Route books can grow between orders. Key on the actual per-mode
         # entries and retain them so an object id cannot be recycled.
@@ -532,12 +531,9 @@ def _safe_options(game, state, source, target, policy, *, quotes=None):
         if cache_key in cache:
             return list(cache[cache_key][1])
     known=set()
-    for index, mode in enumerate(modes):
-        if offered is not None:
-            quote = offered[index]
-        else:
-            quote = (_safe_path(game,state,source.id,target.id,source.owner,mode,policy)
-                     if quotes is None else quotes.get(f'{source.id}:{target.id}:{mode}'))
+    for mode in modes:
+        quote = (_safe_path(game,state,source.id,target.id,source.owner,mode,policy)
+                 if quotes is None else quotes.get(f'{source.id}:{target.id}:{mode}'))
         if (quote is not None and mode == 'fastest' and not policy['allow_sea']
                 and not any(leg['mode'] == 'river' for leg in quote['routes'])):
             continue
@@ -609,7 +605,7 @@ def escort_defence(game, state, source, ids, *, allocation=None, threatened=None
 
 
 def safe_capacity_route(game, state, quote):
-    if transport_capacity.enabled(state) and not winter_travel.ice_free_window(game, state):
+    if transport_capacity.enabled(state):
         ice = state.extension.get(winter_weather.POOL, {}).get('ice', {})
         return not any(ice.get(part['reach_id'], {}).get('state') == 3
                        for leg in quote['routes'] for part in leg.get('river_segments', ()))

@@ -1,6 +1,5 @@
 """Compare executable grain offers without spending campaign resources."""
 from collections import Counter, defaultdict
-from itertools import chain
 
 from . import army_relief, command_books, facilities, grain_dispatch, granary_planning, logistics
 from . import logistics_rules, logistics_strategy, regional_market, strategic_granary, transport_capacity, transshipment
@@ -16,21 +15,6 @@ MAX_OFFERS = 5
 SHORTLIST = 8
 BOOK = command_books.cost('dispatch_transport')
 BUY = command_books.cost('trade_grain')
-
-
-class _LaneReasons(dict):
-    """Channel counts during pricing, ordered occurrences for later page reads."""
-    __slots__ = ('ordered',)
-
-    def __missing__(self, reason):
-        return 0
-
-    def seal(self):
-        # All channel writers increment by one. Preserve multiplicity even
-        # when several modes or channels give the same reason.
-        self.ordered = (tuple(self) if sum(self.values()) == len(self) else
-                        tuple(reason for reason, n in self.items() for _ in range(n)))
-        return self.ordered
 
 
 class Pass:
@@ -53,7 +37,6 @@ class Pass:
         self.next_plan()
 
     def next_plan(self):
-        self.route_facts = None
         self.sources = None
         self.donors = self.network = self.regional = None
         self.absent_buyers = None
@@ -83,7 +66,9 @@ class Pass:
         # The pass owns one dated road/weather snapshot. Re-read carried
         # strength before using any total. Wallets, personnel availability,
         # demand and free transport slots are checked by the current offer.
-        directed = batch.directed if batch else supply_batch.direction
+        def directed(route):
+            return tuple((leg['id'], leg['from'], leg['to'], leg['days'],
+                          leg.get('water_days'), leg.get('embark_days')) for leg in route['routes'])
         key = directed(quote), directed(back), march_supply.ration_units(state, ids), march_supply.denominator(), strict
         if key in self.trips:
             self.work['trip_cache_hits'] += 1
@@ -298,17 +283,14 @@ class Pass:
             return
         if self.features.get('incremental') and self.sources is None:
             self.sources = supply_sources.SupplySources(game, state, owner)
-        # Small repricings can use a warm physical book. Keep independent
-        # queries and detailed channel observers on their scalar path.
+        # This generator is exhausted before any order can commit. Keep the
+        # original path for one/two-source repricing and independent observers.
         batch = None
-        shared = self.route_facts if self.lane_reasons is not None else None
-        if (sources is not None and (len(sources) > 2 or shared is not None) and self.route_query
+        if (sources is not None and len(sources) > 2 and self.route_query
                 and winter_climate.forecast_enabled(state) and winter_weather.stage(state) >= 2):
             batch = supply_batch.RouteBatch(self)
-            if batch and batch.calm and self.city_offers is not None and batch.clear_prices is None:
+            if batch and batch.calm and self.city_offers is not None:
                 batch.clear_prices = winter_forecast.ClearPrices(game, state)
-                if shared is not None:
-                    shared.clear_prices = batch.clear_prices
         price = batch.trip if batch else self.trip
         accepted = {d.target: d for d in active}
         returns = {}
@@ -322,13 +304,9 @@ class Pass:
             groups, excluded = donors
             donors = ({key: [r for r in members if r[0] in sources] for key, members in groups.items()},
                       {key: reason for key, reason in excluded.items() if key in sources})
-        # The page cache has already read the bounded arrival history and
-        # pending procurement ledger for this exact plan.
-        receipts = self.city_offers if self.lane_reasons is not None else None
         ordinary, blocked = grain_dispatch._options(
             game, state, plan, outstanding, route_cache=self.routes, returns=returns,
-            donors=donors, reserve=reserve, route_query=self.route_query, lane_reasons=self.lane_reasons,
-            batch=batch, reverse=receipts.reverse if receipts else None)
+            donors=donors, reserve=reserve, route_query=self.route_query, lane_reasons=self.lane_reasons, batch=batch)
         granular = [d.target for d in active if 'granary' in d.channels]
         if granular and strategic_granary.enabled(state, 'proactive'):
             network = self.network or granary_planning.Network(game, state, owner, plan, automatic=True,
@@ -408,9 +386,7 @@ class Pass:
                                                     coordination_safety=safety, recovery_reserve=reserve, prepared=regional_page.get(key), route_batch=batch)
                 self.failures[demand.key].update(rejected)
                 for quote in self._route_shortlist(quotes) if self.features else quotes[:SHORTLIST]:
-                    conflict = (receipts.conflicts(state, quote) if receipts is not None else
-                                regional_market.conflicts(state, quote))
-                    if conflict:
+                    if regional_market.conflicts(state, quote):
                         self._reasons(demand, quote['source'])['active_market_order'] += 1
                         continue
                     a, b = regional.route_details[quote['token']]
@@ -434,13 +410,13 @@ class Pass:
         state = self.state
         books = command_books.remaining(state, self.owner)
         gates = books >= BOOK, books >= BUY + BOOK
-        if cache.plan is not plan or cache.dirty:
+        if cache.plan is not plan:
             cache.refresh(state, self.owner, plan)
         groups, by_target = defaultdict(list), defaultdict(list)
         for target, demand in active.items():
             missing = []
             offers = by_target[target]
-            blockers = []
+            blockers = None
             matched = demand
             for source in plan.budgets:
                 entry = cache.lanes.get((source, target))
@@ -453,9 +429,10 @@ class Pass:
                 if rows:
                     offers.extend(rows)
                 if reasons:
-                    blockers.append(reasons.ordered)
-            if blockers:
-                self.failures[demand.key].update(chain.from_iterable(blockers))
+                    if blockers is None:
+                        blockers = self.failures[demand.key]
+                    for reason, amount in reasons.items():
+                        blockers[reason] += amount
             if len(missing) < len(plan.budgets):
                 self.work['reused_city_candidates'] += len(offers)
             if missing:
@@ -463,7 +440,7 @@ class Pass:
 
         for sources, batch in groups.items():
             fresh = defaultdict(list)
-            reasons = self.lane_reasons = defaultdict(_LaneReasons)
+            reasons = self.lane_reasons = defaultdict(Counter)
             try:
                 for row in self._city_routes(batch, plan, sources=frozenset(sources)):
                     fresh[row.source, row.target].append(row)
@@ -472,7 +449,7 @@ class Pass:
             for demand in batch:
                 target = demand.target
                 rows = by_target[target]
-                blockers = []
+                blockers = None
                 for source in sources:
                     key = source, target
                     offers, blocked = fresh.get(key, ()), reasons.get(key, ())
@@ -480,9 +457,10 @@ class Pass:
                     if offers:
                         rows.extend(offers)
                     if blocked:
-                        blockers.append(blocked.seal())
-                if blockers:
-                    self.failures[demand.key].update(chain.from_iterable(blockers))
+                        if blockers is None:
+                            blockers = self.failures[demand.key]
+                        for reason, amount in blocked.items():
+                            blockers[reason] += amount
         for target in active:
             yield from by_target[target]
 
@@ -569,6 +547,7 @@ class Pass:
                 self.failures.pop(demand.key, None)
         else:
             self.failures.clear()
+        from itertools import chain
         possible = chain(self._city_offer_page(demands, plan), self._relief(demands, plan, army, convoys),
                          self._transshipment(demands, plan))
         with (reading_marches(self.game, self.state), strategic_granary.quote_commitments(self.state),
@@ -576,19 +555,11 @@ class Pass:
               winter_travel.candidate_quotes(self.game, self.state) as weather_snapshot):
             if self.route_query:
                 book = supply_sources.route_book(self.game, self.state, self.owner, weather_snapshot)
-                if book is not self.routes and (book is not None or isinstance(self.routes, supply_sources.RouteBook)):
-                    self.routes = book if book is not None else {}
+                if book is not None and book is not self.routes:
+                    self.routes = book
                     self.prepared_directions.clear()
                     if self.city_offers is not None:
                         self.city_offers.lanes.clear()
-                # A new route book replaces all of its derived prices. Its
-                # lifetime ends at phase exit or a change to the date, weather,
-                # active roads, ownership, permissions, mode or grain scale.
-                self.route_facts = None
-                if book is not None and self.city_offers is not None:
-                    if book.facts is None:
-                        book.facts = supply_batch.RouteFacts()
-                    self.route_facts = book.facts
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:
                     self.city_offers.lanes.clear()
