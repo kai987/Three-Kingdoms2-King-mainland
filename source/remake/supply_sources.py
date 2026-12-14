@@ -2,6 +2,11 @@
 from . import city_economy, domestic, facilities, historical_campaigns, logistics, staging_supply, transport_capacity
 
 
+class RouteBook(dict):
+    """Policy-indexed paths for one faction with one dated physical context."""
+    facts = None
+
+
 def route_book(game, state, owner, weather):
     """Directed paths shared across this owner's scheduling phases in a single AI turn."""
     phase = getattr(game, '_ai_routes', None)
@@ -11,11 +16,12 @@ def route_book(game, state, owner, weather):
     owners = {c.owner for c in state.cities.values()}
     transit = frozenset(f for f in owners if historical_campaigns.transit_allowed(state, owner, f))
     territory = tuple((key, city.owner) for key, city in state.cities.items())
-    signature = (state.turn, territory, transit, transport_capacity.enabled(state, 'mode_aware_ai_policy'))
+    signature = (state.turn, territory, transit, transport_capacity.enabled(state, 'mode_aware_ai_policy'),
+                 transport_capacity.enabled(state), transport_capacity.base_capacity(state))
     key = 'faction_supply_paths', owner
     record = phase[1].get(key)
     if record is None or record[0] is not roads or record[1] is not weather or record[2] != signature:
-        record = phase[1][key] = roads, weather, signature, {}
+        record = phase[1][key] = roads, weather, signature, RouteBook()
     return record[3]
 
 

@@ -11,6 +11,59 @@ from remake.errors import GameError
 
 
 class WinterForecastTests(TestCase):
+    def test_fresh_capacity_proof_ends_at_same_tick_weather_change(self):
+        from remake import logistics, transport_capacity
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        state.extension.setdefault(transport_capacity.POOL, {})
+        pool = state.extension[weather.POOL]
+        for row in pool['ice'].values():
+            row.update(index=0, state=0)
+        reach = next(iter(pool['ice']))
+        quote = dict(routes=[dict(river_segments=[dict(reach_id=reach)])])
+        with game._strategy_routes():
+            with travel.candidate_quotes(game, state):
+                self.assertTrue(travel.ice_free_window(game, state))
+                self.assertTrue(logistics.safe_capacity_route(game, state, quote))
+            self.assertFalse(travel.ice_free_window(game, state))
+            pool['ice'][reach].update(index=10000, state=3)
+            with travel.candidate_quotes(game, state):
+                self.assertFalse(travel.ice_free_window(game, state))
+                self.assertFalse(logistics.safe_capacity_route(game, state, quote))
+
+    def test_fresh_market_terms_share_geometry_but_reprice_troops_and_wait(self):
+        from remake import regional_procurement, supply_batch, transport_candidates, transport_capacity
+        game = self.campaign()
+        state = game.state
+        state.phase, state.month = 'ai', 7
+        pool = state.extension[weather.POOL]
+        for row in pool['regions'].values():
+            row.update(depth=0, severity=0, cold=0)
+        for row in pool['ice'].values():
+            row.update(index=0, state=0)
+        ident = next(i for i,o in state.officers.items() if o.troops)
+        officer = state.officers[ident]
+        out, back = self.route(game, river=True)
+        op = transport_candidates.Pass(game, state, officer.faction_id, efficient=True)
+        op.route_facts = supply_batch.RouteFacts()
+        with patch.object(transport_capacity,'physical',wraps=transport_capacity.physical) as profile:
+            amounts = []
+            for strength in (0, 1, 99, 100, 3000, 9999):
+                officer.troops = strength
+                batch = supply_batch.RouteBatch(op)
+                for route, offset in ((out, 0), (back, out['days'])):
+                    paid = regional_procurement._meal(game,state,route,ident,offset=offset,batch=batch)
+                    self.assertEqual(paid,regional_procurement._meal(game,state,route,ident,offset=offset))
+                    batch.profile(route)
+                    amounts.append(paid[1])
+            self.assertEqual(profile.call_count, 2)
+            self.assertEqual(len(op.route_facts.meals), 2)
+            self.assertGreater(amounts[-1],amounts[1])
+            op.next_plan()
+            supply_batch.RouteBatch(op).profile(out)
+            self.assertEqual(profile.call_count,3)
+
     @classmethod
     def setUpClass(cls):
         cls.catalog=Catalog(ROOT/'game/data/campaigns/200-01.json')

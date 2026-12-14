@@ -45,11 +45,13 @@ def role_scores(city, market, budget, *, legal_modes=(), contacts=0):
 
 def _meal(game, state, quote, escort, *, offset=0, batch=None):
     if batch is not None and batch.calm:
-        days = quote['days']
-        weight = sum(logistics_rules.MARCH_SUPPLY_PERCENT[m] * t for m, t in batch.calm_parts(quote))
-        terms = days, weight, (-days)%10*logistics_rules.RATION_SCALE
-    else:
-        terms = _priced_meal_terms(game, state, quote, offset)
+        days, weight = batch.market_terms(quote)
+        # ration_budget carries fractional credit from travel into the wait.
+        # With zero starting credit their sum is one cumulative ceiling.
+        units = march_supply.ration_units(state, [escort])
+        return days, logistics_rules.ceil_div(units * weight,
+                                              march_supply.denominator() * logistics_rules.RATION_SCALE)
+    terms = _priced_meal_terms(game, state, quote, offset)
     if terms is None:
         return None
     days, weight, wait_weight = terms
