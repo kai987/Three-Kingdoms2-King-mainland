@@ -1,0 +1,47 @@
+{
+  "H": {
+    "commit": "6cd1b7c996cf9677efc7b2cb163f22d156462782",
+    "content": "f3c1f343616404768f14d689eac7f702ec55531172a7af0b5eb7b13aff2823dd",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "c2fec4e958d4dc80d36e01d8cce8fceabe320d2430ea4e5fd5bfcbe3940e09d1",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "10ef241fd039a5954494f184eb8c3cdb90844616979bb62da56efec8c4d2932d",
+      "runtime/build.json": "ac07d3fc3a1b0e926e1380b44534d92ab4cf01c809390774f69c30980649fbc7",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [],
+    "pyodide": "314.0.7"
+  },
+  "K": {
+    "commit": "29e56a467ff54fb71e4fd0b5e88fbee0c925ad66",
+    "content": "2b3ad0e4a4a0db4be043bafe7eb7fef2a4954e3c4bb67e52724be38279d1687b",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "1ed3a33e1382215ce616f94f7d36279e6ac22a30370e3c2e3770c3adc840dabb",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "6450eed10260cbf21d7298643f67d3f4843434d2969a8a79117ea3e701f8599f",
+      "runtime/build.json": "1fe835467a5e87a1e79c4c090c017b2ae9331a9deed1ee40a90c168bfc245f3b",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [
+      "source/remake/city_development.py",
+      "source/remake/domestic.py",
+      "source/remake/faction_economy.py",
+      "source/remake/grain_relief.py",
+      "source/remake/military_budget.py",
+      "source/remake/officers.py",
+      "source/remake/route_hazards.py",
+      "source/remake/strategic_ai.py",
+      "source/remake/travel.py",
+      "source/remake/treasures.py"
+    ],
+    "pyodide": "314.0.7"
+  }
+}
