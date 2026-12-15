@@ -170,6 +170,8 @@ class Planner:
         self.context = context
         self.coordinated = coordinated
         self._source_offers = {} if reuse_sources else None
+        if context and context.rows is not None and reuse_sources and coordinated and automatic:
+            self._source_offers = context.rows.regional
         self._prices = {} if reuse_sources else None
         self._prepared_books = {}
 
@@ -239,7 +241,8 @@ class Planner:
             if self._source_offers is None:
                 offer, reason = self._source_offer(city, purpose, protect_stock, recovery_reserve)
             else:
-                # The scheduler discards this planner after any order changes resources.
+                # Recovery can carry unchanged sources across orders. Target
+                # restrictions, books, room and conflicts are always live.
                 key = (city.id, purpose, protect_stock, recovery_reserve)
                 if key not in self._source_offers:
                     self._source_offers[key] = self._source_offer(city, purpose, protect_stock, recovery_reserve)
