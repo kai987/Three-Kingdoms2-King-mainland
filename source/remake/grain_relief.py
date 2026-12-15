@@ -340,12 +340,15 @@ def invest(game, state, owner, outlook):
         return
     pool = state.extension['facilities']
     policy = pool['factions'][owner]
+    # Only local purchases and land development here. Still price and
+    # authorize each action against the current stocks, people and books.
+    absent = game._march_ids(state) | facilities._battle_ids(state)
     for key in sorted(cities, key=lambda key: (cities[key].zero_in, key)):
         if not command_books.can_spend(state, owner):
             break
         city, forecast = state.cities[key], cities[key]
         actors = [i for i in city.roster.officer_ids
-                  if facilities._resident(game, state, city, i, working=True, healthy=True)]
+                  if facilities._resident(game, state, city, i, working=True, healthy=True, absent=absent)]
         if not actors:
             continue
         actor = min(actors, key=lambda i: (-state.officers[i].profile.intellect, ref_sort_key(i)))

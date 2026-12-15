@@ -75,15 +75,26 @@ def _governor(game, state, city, row=None, *, away=None, legacy=False):
     fixed = _fixed_governor(game, state, city, row, away)
     if fixed is not None:
         return fixed
-    eligible = [ident for ident in city.roster.officer_ids if _present(game, state, city, ident, away=away)]
-    if legacy:
-        leader = state.extension.get('leaders', {}).get(city.owner)
-        if leader in eligible:
-            return leader
-    primary, secondary = ('virtue', 'intellect') if legacy else ('intellect', 'virtue')
-    return min(eligible, default=None, key=lambda ident: (
-        -getattr(state.officers[ident].profile, primary), -getattr(state.officers[ident].profile, secondary),
-        -state.officers[ident].health, ref_sort_key(ident)))
+    # Iterating the roster proves membership. Keep manual/historical checks
+    # above, including the opening roster and current availability.
+    staff = state.extension.get('civil_staff', {}).get('people', {})
+    best = score = None
+    for ident in city.roster.officer_ids:
+        person = state.officers.get(ident)
+        if (person is None or person.faction_id != city.owner or not person.alive
+                or person.health <= 0 or ident in away
+                or (ident in staff and not staff[ident].get('working', True))):
+            continue
+        p = person.profile
+        if legacy:
+            if ident == state.extension.get('leaders', {}).get(city.owner):
+                return ident
+            rank = p.virtue, p.intellect, person.health
+        else:
+            rank = p.intellect, p.virtue, person.health
+        if score is None or rank > score or (rank == score and ref_sort_key(ident) < ref_sort_key(best)):
+            best, score = ident, rank
+    return best
 
 
 def current_governor(game, state, city):

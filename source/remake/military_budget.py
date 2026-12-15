@@ -82,7 +82,7 @@ def _staffed_budget(state, city, absent, ruler, staff):
         if present:
             active += person.troops
         if person.faction_id == city.owner:
-            if present and person.health > 0 and staff.get(ident, {}).get('working', True):
+            if not buyer and present and person.health > 0 and (ident not in staff or staff[ident].get('working', True)):
                 buyer = True
             if ident != ruler:
                 g, f = payroll.wage_pair(person)
@@ -111,9 +111,12 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
     within_three_months=defaultdict(int)
     committed_convoys=defaultdict(int)
     committed_marches=defaultdict(int)
+    # Reuse the owner scan in the rest of this synchronous plan only.
     for row in state.extension.get('logistics',{}).get('convoys',()):
         if row['owner']!=owner:
             continue
+        if dependencies is not None:
+            dependencies.convoys.append(row)
         journey=row['journeys'][-1]
         committed_convoys[row['source']]+=row['cargo']['grain']+journey['supply']['remaining']
         if (row['status']=='outbound' and row['target_march'] is None
@@ -125,12 +128,15 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
             in_transit[row['target']]+=projected
             if 0<=arrival<=9:
                 within_three_months[row['target']]+=projected
+    threat = set()
     for row in state.extension['travel']['marches']:
-        if row['owner']==owner:
-            committed_marches[row['source']]+=row['supply']['remaining']
-    threat={row['target'] for row in state.extension['travel']['marches'] if row['kind']=='attack'
-            and row['target'] in cities and row['owner']!=owner
-            and not historical_campaigns.allied(state,owner,row['owner'])}
+        if row['owner'] == owner:
+            committed_marches[row['source']] += row['supply']['remaining']
+            if dependencies is not None:
+                dependencies.away.update(row['officers'])
+        elif (row['kind'] == 'attack' and row['target'] in cities
+              and not historical_campaigns.allied(state, owner, row['owner'])):
+            threat.add(row['target'])
     phase = getattr(game, '_ai_routes', None)
     fixed_cache = (phase[1].setdefault('city_fixed_bills', {})
                    if phase is not None and phase[0] is game.catalog.data else None)
@@ -152,11 +158,13 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
             # Wider AI reads also verify the economic inputs below. Neither
             # can infer changes to incoming or committed stock from cash.
             signature = (city.grain, city.gold, city.reserves, active, has_buyer, wage_gold, wage_grain,
-                         in_transit[key], within_three_months[key], committed_convoys[key],
-                         committed_marches[key], key in threat, key in front)
+                         in_transit.get(key, 0), within_three_months.get(key, 0), committed_convoys.get(key, 0),
+                         committed_marches.get(key, 0), key in threat, key in front)
             cached = memo.get(key) if memo is not None else None
             if cached is not None and cached[0] == signature:
-                result[key] = cached[1].copy()
+                # Only plan() may borrow a base row. It detaches on the
+                # first write or replaces it with a private complete row.
+                result[key] = cached[1] if dependencies is not None else cached[1].copy()
                 continue
             if dependencies is not None:
                 price_key = signature, dependencies.basis(city)
@@ -164,7 +172,7 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
                 if cached is not None and cached[0] == price_key:
                     if memo is not None:
                         memo[key] = signature, cached[1]
-                    result[key] = cached[1].copy()
+                    result[key] = cached[1]
                     continue
         income=incomes[key] if incomes is not None else city_economy.monthly_income(game,key,state)
         bonus=domestic.earned_grain(state,key,income)
@@ -202,7 +210,7 @@ def budgets(game,state,owner,*,stationed=None,incomes=None,inbound_cache=None,me
             threatened=key in threat,
             next_installment=city_economy.turn_rations(fixed,(state.day-1)//10+1))
         if memo is not None or dependencies is not None:
-            frozen = result[key].copy()
+            frozen = result[key] if dependencies is not None else result[key].copy()
             if memo is not None:
                 memo[key] = signature, frozen
             if dependencies is not None:
