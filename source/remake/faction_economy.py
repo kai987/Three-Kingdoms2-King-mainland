@@ -123,7 +123,7 @@ def pending(state, owner, *, granary=False, except_id=None, transshipment_tags=T
     return book
 
 
-@dataclass
+@dataclass(slots=True)
 class Forecast:
     monthly: int
     zero_in: int | None
@@ -145,8 +145,8 @@ class Forecast:
         """Copy mutable balance results. Rebuild commitment details for this plan."""
         return Forecast(self.monthly, self.zero_in, self.gaps.copy(), self.reserve, self.late_gap,
                         self.balances.copy(), self.receipts.copy(), self.timeline, self.room,
-                        self.first_missing, agricultural_risk=self.agricultural_risk,
-                        wharf_receipts=docks.copy())
+                        self.first_missing, {}, {}, [], self.agricultural_risk,
+                        docks.copy() if docks else {})
 
     def for_plan(self):
         # Balance arrays are read-only inside one recovery phase. Per-plan
@@ -423,6 +423,9 @@ class _PlanInputs:
         self.game, self.state = game, state
         self.prices, self.plans = game._ai_routes[1].setdefault('priced_city_rows', ({}, {}))
         self.absent = city_economy.absent_troops(game, state)
+        # A new plan always sees orders placed since the previous read.
+        self.convoys = []
+        self.away = set()
         self.development = state.extension['city_development']['cities']
         self.domestic = state.extension['domestic']['cities']
         self.markets = state.extension.get(grain_market.FIELD, {})
@@ -472,7 +475,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
             and base is None and stationed is None and incomes is None and (scheduler or direct)
             and 'city_development' in state.extension and 'domestic' in state.extension):
         dependencies = _PlanInputs(game, state, owner, turns)
-    projected_convoys = {} if granary else None
+    projected_convoys = {} if granary or coordinated else None
     budgets = (military_budget.budgets(game,state,owner,stationed=stationed,incomes=incomes,
                                       inbound_cache=projected_convoys, memo=budget_memo, roster_memo=roster_memo,
                                       dependencies=dependencies) if base is None else base)
@@ -485,13 +488,15 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     uncertain = defaultdict(lambda: defaultdict(int)) if granary or coordinated else None
     conditional, convoy_rows = defaultdict(lambda: defaultdict(int)), defaultdict(list)
     book = pending(state, owner, granary=granary, except_id=except_order)
-    away = set()
+    away = dependencies.away if dependencies is not None else set()
     intermediate = set()
     if coordinated:
         from . import transshipment
         intermediate = {batch['convoy'] for plan in transshipment._plans(state).values()
                         for batch in plan['batches'] if batch['target'] != plan['target']}
-    for row in state.extension.get('logistics', {}).get('convoys', ()):
+    convoys = (dependencies.convoys if dependencies is not None else
+               state.extension.get('logistics', {}).get('convoys', ()))
+    for row in convoys:
         if row['owner'] == owner:
             away.update(row['officers'])
         if coordinated and (row['id'] in intermediate or 'convoy_relief' in row):
@@ -534,9 +539,10 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                     continue
             shipments[row['target']][eta] += projected
             due[row['target']] += projected
-    for march in state.extension.get('travel', {}).get('marches', ()):
-        if march['owner'] == owner:
-            away.update(march['officers'])
+    if dependencies is None:
+        for march in state.extension.get('travel', {}).get('marches', ()):
+            if march['owner'] == owner:
+                away.update(march['officers'])
     absent = dependencies.absent if dependencies is not None else city_economy.absent_troops(game, state)
     away.update(ident for ident in absent if state.officers[ident].faction_id == owner and state.officers[ident].alive)
     from . import transport_infrastructure as wharf
@@ -572,10 +578,14 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                 prior = dependencies.plans.get(key)
             if prior is not None and prior[0] is base_row and prior[1] == flows:
                 budgets[key] = prior[2].copy()
-                forecast[key] = prior[3].for_batch(docks or {})
+                forecast[key] = prior[3].for_batch(docks)
                 if economy_memo is not None:
                     economy_memo[key] = prior
                 continue
+            # Budgets built with _PlanInputs are base prices. Make just
+            # one working copy, and only for rows that need enrichment.
+            if row is base_row:
+                budgets[key] = row = base_row.copy()
             updated[key] = row
             row_inputs[key] = base_row, flows
         minimum = row['fixed']
@@ -598,7 +608,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
                       row['wage_grain'], minimum, safety, tuple(sorted(shipments[key].items())),
                       tuple(sorted(docks.items())) if docks else ())
             if cached is not None and cached[1] == inputs:
-                reused[key] = cached[2].for_plan()
+                reused[key] = cached[2].for_batch(docks)
                 continue
             signatures[key] = inputs
         jobs[key] = row, shipments[key], held, next_income, docks
@@ -609,7 +619,7 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
         docks = wharf_inbound.get(key)
         if key in fresh and forecast_memo is not None:
             forecast_memo[key] = jobs[key][3], signatures[key], fresh[key]
-            projected = fresh[key].for_plan()
+            projected = fresh[key].for_batch(docks)
         else:
             projected = fresh[key] if key in fresh else reused[key]
         forecast[key] = projected
@@ -638,11 +648,15 @@ def plan(game, state, owner, *, stationed=None, incomes=None, base=None, turns=H
     # Risk reports are descriptive, even when delivery amounts match.
     # Attach the fresh details after the numeric cache has taken its copy.
     if granary or coordinated:
-        for key, projected in forecast.items():
-            projected.risky_receipts = dict(uncertain.get(key, ()))
-            if candidate or coordinated:
-                projected.conditional_receipts = dict(conditional.get(key, ()))
-                projected.convoy_receipts = convoy_rows.get(key, [])
+        # Numeric forecasts start with private empty containers. All three
+        # ledgers below are local to this plan. Only populate affected cities.
+        for key, amounts in uncertain.items():
+            forecast[key].risky_receipts = dict(amounts)
+        if candidate or coordinated:
+            for key, amounts in conditional.items():
+                forecast[key].conditional_receipts = dict(amounts)
+            for key, facts in convoy_rows.items():
+                forecast[key].convoy_receipts = facts
     return FactionEconomyPlan(owner, budgets, forecast, book,
                              sum(state.officers[ident].troops for ident in away))
 
