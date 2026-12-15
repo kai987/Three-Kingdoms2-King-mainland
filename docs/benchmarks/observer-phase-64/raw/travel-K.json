@@ -1,0 +1,621 @@
+[
+  {
+    "turn": 736,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "counts": {
+      "segments": 878,
+      "movement": 497,
+      "indexes": 55,
+      "route_entries": 32835,
+      "departures": 208,
+      "cargo_entries": 977,
+      "cargo_chains": 36,
+      "validations": 1,
+      "journeys": 55,
+      "fraction_constructors": 13022,
+      "travel_fractions": 1617,
+      "segment_prices": 762,
+      "calendar_scans": 210,
+      "cargo_copies": 1013,
+      "weather_scans": 1610
+    },
+    "receipts": {
+      "segments": "e74513bb52c5be04ef71b81bd774367061afb1fe374b53c9a05e68c214e1acd3",
+      "movement": "45dcdd7532a232eb8b687b288b3e9a6975c977d045770555443a77b997cd2450",
+      "departures": "3ed3cde48b63fefb75df2b2ea03901785ddd9a7efd704767a56ceb7f297a5370",
+      "cargo_chains": "8136786500c655e7b9c37e813291d0e97ed16a51827880b1a89b3ba28d867642",
+      "journeys": "ba37018ed48b76680f1d310d1278f135247d8ee313afd5c07bb6a87c05ff83f4"
+    }
+  },
+  {
+    "turn": 737,
+    "save": "015e480cb7cc4168a573bc45c15c188913e43d63e8cf4cb5478229ba9f39cc18",
+    "rng": {
+      "state": 977460467,
+      "draws": 59172
+    },
+    "counts": {
+      "segments": 955,
+      "movement": 363,
+      "indexes": 51,
+      "route_entries": 30447,
+      "departures": 191,
+      "cargo_entries": 901,
+      "cargo_chains": 33,
+      "validations": 1,
+      "journeys": 51,
+      "fraction_constructors": 8174,
+      "travel_fractions": 906,
+      "segment_prices": 718,
+      "calendar_scans": 193,
+      "cargo_copies": 934,
+      "weather_scans": 1740
+    },
+    "receipts": {
+      "segments": "3a09257c579cae83f6226f26ca68daeaf17714e94d232fe47143ff667f2f444f",
+      "movement": "e9051633fc73dadbbbe3d8f4613b262eb533dc11114f93732202f2feca524b1e",
+      "departures": "65dea8883d34e0a632214136ab45afbc1b44932cbeb0e9f04c77794ce36cc2f4",
+      "cargo_chains": "2f588f9e95899a0f24ae21798a2f57aedae03938717539059f3c89ca6e89648a",
+      "journeys": "cd2e1ad7a8c64f09df8ab3926d02b32ef597d7542b9e2b57bcf26b336c6c7de5"
+    }
+  },
+  {
+    "turn": 738,
+    "save": "326b0a73073d8970f21571d930c06f0da9dd3fefd27c32e7fb94110918bfae32",
+    "rng": {
+      "state": 3756405610,
+      "draws": 59475
+    },
+    "counts": {
+      "segments": 1013,
+      "movement": 318,
+      "indexes": 49,
+      "route_entries": 29253,
+      "departures": 174,
+      "cargo_entries": 867,
+      "cargo_chains": 30,
+      "validations": 1,
+      "journeys": 49,
+      "fraction_constructors": 7028,
+      "travel_fractions": 805,
+      "segment_prices": 734,
+      "calendar_scans": 177,
+      "cargo_copies": 897,
+      "weather_scans": 1602
+    },
+    "receipts": {
+      "segments": "f74566116821db4b1d7637ca5aa805baadf90419d7f642b8326d5bd648c7f67e",
+      "movement": "57d77951053c3ce0a13cb046bb3fb75f2e8e2749ce77f7eb8cb47be597a9959a",
+      "departures": "069b664278ebb8786ed1c6b73b4042ddab67555d4c1e1565f496e0b7e62923fc",
+      "cargo_chains": "bcf86b18fdc16cac7f23e3e886f40511ae5015301e1c6c4ba65ccfce1645c50b",
+      "journeys": "f9d2db5dbf7e1625c60d93d3bd5413685cf6130365243f9b99eb0417bdf21ec0"
+    }
+  },
+  {
+    "turn": 739,
+    "save": "565fffaf3b658441b1ec8f4ba4caae578733892fa3b81b2ba51cf839dafe0bbd",
+    "rng": {
+      "state": 1661140208,
+      "draws": 59571
+    },
+    "counts": {
+      "segments": 1038,
+      "movement": 400,
+      "indexes": 54,
+      "route_entries": 32238,
+      "departures": 186,
+      "cargo_entries": 910,
+      "cargo_chains": 35,
+      "validations": 1,
+      "journeys": 54,
+      "fraction_constructors": 9024,
+      "travel_fractions": 994,
+      "segment_prices": 737,
+      "calendar_scans": 188,
+      "cargo_copies": 945,
+      "weather_scans": 1675
+    },
+    "receipts": {
+      "segments": "0351a7d6cf282ff3c24366b655ba5ed712e7483cf331788bfd80eb2ecaabf2b5",
+      "movement": "620d2e336d66612e085f7255d63d6d4418f39fc05d8b92d43784af5cf7b03bba",
+      "departures": "f1b1b40db3e368dbac02dd91cecf1f7f3866a6a400e2bcec0604ef3af4337a24",
+      "cargo_chains": "70d60e9b24d93812dc836066cf1f01664804ffec2749796a06dec78a4e84ab00",
+      "journeys": "0b3a69b86450255850ee653b2b0a6b1a556fe64c3804d0ec5245770f750ef6a8"
+    }
+  },
+  {
+    "turn": 740,
+    "save": "adbba5d37a2c6e808d3d894b360015c28dc4f8ab8c2973c47395f00f45b92d0f",
+    "rng": {
+      "state": 2786528331,
+      "draws": 59624
+    },
+    "counts": {
+      "segments": 846,
+      "movement": 332,
+      "indexes": 54,
+      "route_entries": 32238,
+      "departures": 199,
+      "cargo_entries": 955,
+      "cargo_chains": 32,
+      "validations": 1,
+      "journeys": 54,
+      "fraction_constructors": 7001,
+      "travel_fractions": 783,
+      "segment_prices": 604,
+      "calendar_scans": 201,
+      "cargo_copies": 987,
+      "weather_scans": 1533
+    },
+    "receipts": {
+      "segments": "0027409c3e0b578d697f94b0760f72eccd88e91140ac5119ff1636751ae7fbdf",
+      "movement": "2774d14c91bc0538e3727b99acb7a75be072062188cddd04053077c622d30d6a",
+      "departures": "770af4cc53f9079cae1056a5f0d711a6f7ee09e6b7b45bcfffe31e867e3a3b31",
+      "cargo_chains": "3a3cb53936516bd7c91eeb231d0dc9b0df2a750b62fcd3817dccae648a209725",
+      "journeys": "8fe09d55b633841c863bf09936811473b4643dc3a0fe99a9149479b86dc89c08"
+    }
+  },
+  {
+    "turn": 721,
+    "save": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694",
+    "rng": {
+      "state": 3509682387,
+      "draws": 57567
+    },
+    "counts": {
+      "segments": 490,
+      "movement": 328,
+      "indexes": 55,
+      "route_entries": 32835,
+      "departures": 223,
+      "cargo_entries": 1046,
+      "cargo_chains": 34,
+      "validations": 1,
+      "journeys": 55,
+      "fraction_constructors": 62123,
+      "travel_fractions": 20670,
+      "segment_prices": 426,
+      "calendar_scans": 225,
+      "cargo_copies": 1080,
+      "weather_scans": 1851
+    },
+    "receipts": {
+      "segments": "db376db7b5e25fc910a84401a41a8faa37881d573d36a31d08f743eea5b64a16",
+      "movement": "c809c56ecc0dd3645d9e0cf7de1594f83d771145232dd5097a9fded166163e8d",
+      "departures": "4174c849d71f8cf014fb69aeb082b8a49b6fbab2f765eb8e0728a08f288becba",
+      "cargo_chains": "1ae8636ff8863f80f21b0182e65d4202007cf4ae22648d5330caba3dc7babeff",
+      "journeys": "41b6da58ecdbbc33c0031e651e513614036acf6f8e32bdc6201c4859f4a167d4"
+    }
+  },
+  {
+    "turn": 722,
+    "save": "100a3a9085886129f4633a42c3ccd97592042756832e875cf488749f1f5e5e08",
+    "rng": {
+      "state": 3349518716,
+      "draws": 57615
+    },
+    "counts": {
+      "segments": 838,
+      "movement": 348,
+      "indexes": 54,
+      "route_entries": 32238,
+      "departures": 222,
+      "cargo_entries": 1112,
+      "cargo_chains": 33,
+      "validations": 1,
+      "journeys": 54,
+      "fraction_constructors": 32443,
+      "travel_fractions": 10205,
+      "segment_prices": 752,
+      "calendar_scans": 224,
+      "cargo_copies": 1145,
+      "weather_scans": 1858
+    },
+    "receipts": {
+      "segments": "69671f685850460334dd142b34f9ce47d8739e9854ac75d2ec7b56af4a802300",
+      "movement": "f946963f12014dbb27a632221efeed65d4e65c54ce4e7d87763302e71c80ccf1",
+      "departures": "c0c89225f8e269c159e06b764fae2f568d7afce70a7ccdd437d7bf5382aeb688",
+      "cargo_chains": "641cb14e47198a4d6b1675d2374fe08163af879fd223e8637951f3d02e488eb1",
+      "journeys": "9ab3c59163def7bcc8de470453cbe4b2b19b81b828e28b6a62fa0741a8aa6ef3"
+    }
+  },
+  {
+    "turn": 723,
+    "save": "26711c7dd1e7606baae4c61cb6951ece27b492603047d2bc57c5e7d803566ab6",
+    "rng": {
+      "state": 4079658964,
+      "draws": 57755
+    },
+    "counts": {
+      "segments": 556,
+      "movement": 300,
+      "indexes": 50,
+      "route_entries": 29850,
+      "departures": 206,
+      "cargo_entries": 1034,
+      "cargo_chains": 30,
+      "validations": 1,
+      "journeys": 50,
+      "fraction_constructors": 41169,
+      "travel_fractions": 13656,
+      "segment_prices": 475,
+      "calendar_scans": 209,
+      "cargo_copies": 1064,
+      "weather_scans": 1712
+    },
+    "receipts": {
+      "segments": "ad02597704e359113cb1274e5ff7949e6f0866f382a90aa7999ad0e6348dc210",
+      "movement": "86f2e5b51697ace3dfc70b6d26dccad9a43ee968e81c6fb83fa148019d4ab12f",
+      "departures": "38ffe01345b8c646e20f1264f2a362e0dc5e447b5f47022e95226ea849df6874",
+      "cargo_chains": "6ea900041f99d4468cc783e20898553a51a206a2d66bf4a0623bf39cf7c66d9a",
+      "journeys": "7561ab325e1b7fbb5ba20c65c799dcda00e9b7fe15322044cc3be26d037fb3cd"
+    }
+  },
+  {
+    "turn": 724,
+    "save": "68c32e249f897d19cbf3c18cfe0c7f914c8e77b4416b743e0d9116021b84038b",
+    "rng": {
+      "state": 210266805,
+      "draws": 57785
+    },
+    "counts": {
+      "segments": 676,
+      "movement": 380,
+      "indexes": 54,
+      "route_entries": 32238,
+      "departures": 210,
+      "cargo_entries": 1030,
+      "cargo_chains": 34,
+      "validations": 1,
+      "journeys": 54,
+      "fraction_constructors": 39153,
+      "travel_fractions": 12025,
+      "segment_prices": 581,
+      "calendar_scans": 212,
+      "cargo_copies": 1064,
+      "weather_scans": 2100
+    },
+    "receipts": {
+      "segments": "b2d5f6ad7cb3f9447ec78871eb925654cc9be2dfde9441385f2c1e39370627ff",
+      "movement": "92e0259cacaeee3da991be06e38e25c25a04aca31e5c04ffb0e2b0f7c715cc5d",
+      "departures": "485653bb34c6379d3f5aa76179d59aabc25f564b51751b7416abd11afc8aa800",
+      "cargo_chains": "fa5c08e4ea24786648306ed109b4be7d4a5ec283341f352021fcb877290e817c",
+      "journeys": "4348794c1e954e8bf0d141d8787d00f7740ad973457be18df2340bdc9541f398"
+    }
+  },
+  {
+    "turn": 725,
+    "save": "767bc51a888ecb57b207c99993caf3cd80cfde6fc2ffe119a62548491d7af52b",
+    "rng": {
+      "state": 1700137034,
+      "draws": 57849
+    },
+    "counts": {
+      "segments": 619,
+      "movement": 369,
+      "indexes": 51,
+      "route_entries": 30447,
+      "departures": 212,
+      "cargo_entries": 1031,
+      "cargo_chains": 33,
+      "validations": 1,
+      "journeys": 51,
+      "fraction_constructors": 27219,
+      "travel_fractions": 7968,
+      "segment_prices": 510,
+      "calendar_scans": 214,
+      "cargo_copies": 1064,
+      "weather_scans": 2028
+    },
+    "receipts": {
+      "segments": "ef45700a6569eba0e6b3c5453a1d7561431ea91a1873b4f9064a58185dd7d6b1",
+      "movement": "fd6e756e6d56eb7133b17d15724a21cf01066022c078709d91c04b5772d9e69f",
+      "departures": "1fd42787e184f4703ad2cae2535f65067d23b1ad1421ae8f35bf467b5a6e2f1b",
+      "cargo_chains": "384008955184a763591a3a234695dba5b0aa9ab2a2b9737c7d41f4326812e426",
+      "journeys": "1e30824798b7ab5b4f79cf570b4afd2a0b2b9bb47d7cbc8f471133a376798890"
+    }
+  },
+  {
+    "turn": 181,
+    "save": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f",
+    "rng": {
+      "state": 2689774456,
+      "draws": 12616
+    },
+    "counts": {
+      "segments": 124,
+      "movement": 338,
+      "indexes": 49,
+      "route_entries": 29253,
+      "departures": 220,
+      "cargo_entries": 993,
+      "cargo_chains": 30,
+      "validations": 1,
+      "journeys": 49,
+      "fraction_constructors": 22137,
+      "travel_fractions": 6509,
+      "segment_prices": 85,
+      "calendar_scans": 222,
+      "cargo_copies": 1023,
+      "weather_scans": 1327
+    },
+    "receipts": {
+      "segments": "ecd83fc38a5c4146d5b91d734c49ac670a5bdc056dceede0b24d117b13b6fdd2",
+      "movement": "462aad28b2f54f4e90e02ea4b89f5420ce48c54b36016f8068938de596b6f319",
+      "departures": "30d4d49a017bd7797aa6d7952244f985eb4102dfcecb5d1f748262031b9b3bd1",
+      "cargo_chains": "9a0a33241e4bbe748fa06e81db3d1ea7857f2aa3eaa7b4c0d88553e9ce74f3df",
+      "journeys": "f920f9f57b8030f40d0b783ff0c7ce9ecb498556116b43baf7b2304717e4a77b"
+    }
+  },
+  {
+    "turn": 182,
+    "save": "be9ef2c580ff35741be75885ef0d85a9bd27cb9f71754c99200892b869731f23",
+    "rng": {
+      "state": 3974347555,
+      "draws": 12687
+    },
+    "counts": {
+      "segments": 181,
+      "movement": 399,
+      "indexes": 49,
+      "route_entries": 29253,
+      "departures": 219,
+      "cargo_entries": 1061,
+      "cargo_chains": 32,
+      "validations": 1,
+      "journeys": 49,
+      "fraction_constructors": 20656,
+      "travel_fractions": 5639,
+      "segment_prices": 117,
+      "calendar_scans": 221,
+      "cargo_copies": 1093,
+      "weather_scans": 1283
+    },
+    "receipts": {
+      "segments": "7136ffa829df62caa65366bf5e5d6ae03dc41f13b3808e76ec93a772864bfe44",
+      "movement": "a76c0f99e9d96acd95a660afb256fbb3916977484e074b8abd7f9da182f67dc5",
+      "departures": "a1bf8d12468e9319b4c225be9442c7d02b015acbdcafa674ac4ecb61e0eab228",
+      "cargo_chains": "9571de6826245de8b4cdd1996b7c55443932fcee3e78bd7b9d55f80dd3570efa",
+      "journeys": "e763a85413a37d9f1a8e2e6b95b011a526e6b029bbc1abe1cca6780e176d2056"
+    }
+  },
+  {
+    "turn": 183,
+    "save": "7d37689a24e75e472d3fb390ed2cd81925e480b5a3adc0445c6dacbccdb916b8",
+    "rng": {
+      "state": 2294450422,
+      "draws": 12790
+    },
+    "counts": {
+      "segments": 176,
+      "movement": 352,
+      "indexes": 43,
+      "route_entries": 25671,
+      "departures": 208,
+      "cargo_entries": 981,
+      "cargo_chains": 28,
+      "validations": 1,
+      "journeys": 43,
+      "fraction_constructors": 18117,
+      "travel_fractions": 4895,
+      "segment_prices": 138,
+      "calendar_scans": 211,
+      "cargo_copies": 1009,
+      "weather_scans": 1656
+    },
+    "receipts": {
+      "segments": "2d8994c0554fd23ca84becc7e624f7fe97cfd873e32e962b167a49b3924f3986",
+      "movement": "c2645bc7a2cf7eeee97dd98da2ddebe4711bab644b79979b6138479334a3e706",
+      "departures": "a14d7c170965af166a57da1688137deb82d943ac48ddbcb5132a955cd795ecb3",
+      "cargo_chains": "061f3316643d27b6adcf97da564524b28a666c4a197b779c06ffcaaccf847cd6",
+      "journeys": "612b5919e550a554dd49b2dfc61e109278908256a43c59693b2bd8e3266367c5"
+    }
+  },
+  {
+    "turn": 184,
+    "save": "8db56ec66cb70f3830c19c4f55368c7492b98d627f2c817076d99176341a393b",
+    "rng": {
+      "state": 3063185233,
+      "draws": 12797
+    },
+    "counts": {
+      "segments": 145,
+      "movement": 506,
+      "indexes": 52,
+      "route_entries": 31044,
+      "departures": 219,
+      "cargo_entries": 1086,
+      "cargo_chains": 34,
+      "validations": 1,
+      "journeys": 52,
+      "fraction_constructors": 20795,
+      "travel_fractions": 5043,
+      "segment_prices": 93,
+      "calendar_scans": 221,
+      "cargo_copies": 1120,
+      "weather_scans": 1401
+    },
+    "receipts": {
+      "segments": "e4bb08b07e60d25ec7860fefbb589c968d85f8a40d06cb7d26e8feb5fc8bdb34",
+      "movement": "273762e44ff49e334953e88ec082a0a2bfa9a0bd972b8b862b75798256aa9bc7",
+      "departures": "e5aa2bc307f7c29f651239b662291f75c90ee7220c437b0e887888d46d5767cf",
+      "cargo_chains": "6ef3c109c1c307562e07d354c3ebac37c7b61f146318d294fd4d11d29b52f24f",
+      "journeys": "0d738b7fcab2268a5235a527f8ec145f8948a745dd97b06c7970c63431054b2d"
+    }
+  },
+  {
+    "turn": 185,
+    "save": "f93ac575d7e5bde8b0e1461b00de3ee5c30eec1772c70dc9ae3873a64eba85cf",
+    "rng": {
+      "state": 2617806989,
+      "draws": 12860
+    },
+    "counts": {
+      "segments": 133,
+      "movement": 344,
+      "indexes": 53,
+      "route_entries": 31641,
+      "departures": 222,
+      "cargo_entries": 1209,
+      "cargo_chains": 34,
+      "validations": 1,
+      "journeys": 53,
+      "fraction_constructors": 16520,
+      "travel_fractions": 4376,
+      "segment_prices": 80,
+      "calendar_scans": 224,
+      "cargo_copies": 1243,
+      "weather_scans": 1224
+    },
+    "receipts": {
+      "segments": "81cf4094aeeae4ae0e576720b527c12ee993599b3d490bfe5751017cd0a86955",
+      "movement": "d5a898b0a40e803ae52ea92f8f11860db90aacc9bacbc2afa14ea9bdb0b2ae7f",
+      "departures": "12a457fa8425fbc3dfd6704a15244d5fe9aea80117ec78aa12b1ce51fa5ba800",
+      "cargo_chains": "a531c62d7b2bdfec83bbe357939e6870e4bf4d36db881709a632f65cd8bcc583",
+      "journeys": "d6b4ba75d732b00858eda5a008d8418ce8a2af1adf7633832cfcfccb1021252f"
+    }
+  },
+  {
+    "turn": 1,
+    "save": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "segments": 409,
+      "movement": 190,
+      "validations": 1,
+      "departures": 63,
+      "fraction_constructors": 4478,
+      "travel_fractions": 574,
+      "segment_prices": 257,
+      "calendar_scans": 65,
+      "cargo_copies": 0,
+      "weather_scans": 983
+    },
+    "receipts": {
+      "segments": "c23727c6f31976fb48d7552ce349734fd924fe0b079972b102e921618d3b2e1d",
+      "movement": "0647c7947b25fecf96a012607c214e8dc920d4606d2b5b189fd44252986b06b4",
+      "departures": "113dbfe578c93604683887aa22550499d4c5c1d16ac6bac27f4fa2320315583d"
+    }
+  },
+  {
+    "turn": 2,
+    "save": "f9ac854af86e8cd8846f1cda506b9b9c643f65c984cd500ef39e599c04543b98",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "segments": 205,
+      "movement": 173,
+      "validations": 1,
+      "departures": 74,
+      "fraction_constructors": 3976,
+      "travel_fractions": 742,
+      "segment_prices": 139,
+      "calendar_scans": 76,
+      "cargo_copies": 0,
+      "weather_scans": 1109
+    },
+    "receipts": {
+      "segments": "7c49939f1dc8d253f03fff560c71659513eed02eeb4afe80928f2802fc6d956b",
+      "movement": "c93b9eeaa13a739cdaf6dc7e759a3f62b857d87c6a7b62889fd1ec034895b8c3",
+      "departures": "b962e89085002923a0a89d95d4d2c631ac6a65a379aaa742cd3e69ffd8690586"
+    }
+  },
+  {
+    "turn": 3,
+    "save": "401e4a7ef183b5460973a774ca2c3ecde4c2dfaaa5c0c7bfb47c9da172ca5c8f",
+    "rng": {
+      "state": 3429536731,
+      "draws": 163
+    },
+    "counts": {
+      "segments": 87,
+      "movement": 235,
+      "indexes": 2,
+      "route_entries": 1194,
+      "departures": 81,
+      "cargo_entries": 7,
+      "cargo_chains": 1,
+      "validations": 1,
+      "journeys": 2,
+      "fraction_constructors": 4734,
+      "travel_fractions": 621,
+      "segment_prices": 40,
+      "calendar_scans": 84,
+      "cargo_copies": 8,
+      "weather_scans": 361
+    },
+    "receipts": {
+      "segments": "4b6cf5bb2808aae94c537a076ff8f3b01f57115cbb14752ac0772fcf39416582",
+      "movement": "c8067f12a958537c9c74c578759bfea2120a88664b83e77bcd755d9ec83db3c8",
+      "departures": "a8373ea16ba52ddc6118ce7c7ec48c8af0766aadd57491d914b3e6bd5a45141d",
+      "cargo_chains": "e666ac025657b9a582053141e3b1462347c39548de68b924d06ea6754e0980c6",
+      "journeys": "b560f97457b64c92995451e9cf4ea05165b6413f5cda4f6aa81fc42d63ea43db"
+    }
+  },
+  {
+    "turn": 4,
+    "save": "8e4b79d36dcdd85eb4e8891a2198d6bd21aa5e70870a11d4e8ef4aaf9295f94d",
+    "rng": {
+      "state": 1391180849,
+      "draws": 229
+    },
+    "counts": {
+      "segments": 227,
+      "movement": 137,
+      "validations": 1,
+      "departures": 62,
+      "fraction_constructors": 3572,
+      "travel_fractions": 586,
+      "segment_prices": 188,
+      "calendar_scans": 64,
+      "cargo_copies": 0,
+      "weather_scans": 1344
+    },
+    "receipts": {
+      "segments": "36ec7473e24eec593a9160074ec5eda33523fb1fdbe9a96a82b5c7df220cf4e8",
+      "movement": "d642c35b7233298977e5f831abd8e504e1846df021ce5c5644671442f28ea800",
+      "departures": "5730e21b2772991f4bfdd6e024143df9636e82d8faa80e6b95051f2fa929c3d0"
+    }
+  },
+  {
+    "turn": 5,
+    "save": "fbd685420e78e15d6c09652aed6c849899e23854f914303f20bec060dfc40808",
+    "rng": {
+      "state": 3678558462,
+      "draws": 244
+    },
+    "counts": {
+      "segments": 695,
+      "movement": 203,
+      "indexes": 4,
+      "route_entries": 2388,
+      "departures": 111,
+      "cargo_entries": 20,
+      "cargo_chains": 2,
+      "validations": 1,
+      "journeys": 4,
+      "fraction_constructors": 5351,
+      "travel_fractions": 993,
+      "segment_prices": 165,
+      "calendar_scans": 113,
+      "cargo_copies": 22,
+      "weather_scans": 361
+    },
+    "receipts": {
+      "segments": "5a0dbc5eff47c343fa79bbe1b59a0dfb81f7d2cf51646e87687f486668fa9f61",
+      "movement": "0014c7a97ef8665d7761ec30b90f9f0b946e49402c94d40af46e78cf6acfb077",
+      "departures": "fba9870fbbe07125ccae7525d80af1ae8de43605c1c11a4a08d3d20dfcff6eac",
+      "cargo_chains": "5ecef26d6213a737e205d6aad9a6b81d60cacebf079e4af36326f6e24160a881",
+      "journeys": "ad90169cd70bbd4ca2524242a9722b889f7229dc37e299a768b335a6dc4787f3"
+    }
+  }
+]

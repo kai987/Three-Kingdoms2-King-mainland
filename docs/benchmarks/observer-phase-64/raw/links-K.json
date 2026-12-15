@@ -1,0 +1,54 @@
+[
+  {
+    "turn": 736,
+    "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+    "counts": {
+      "land": 615,
+      "positions": 2256,
+      "meals": 6768,
+      "blocked": 0,
+      "river": 111,
+      "sea": 26
+    },
+    "proof": "4d57c1ffd923fed1635a4ec2e1c876029a8a4e824ef04b7dab97de1ba790d84a"
+  },
+  {
+    "turn": 721,
+    "input": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "counts": {
+      "land": 609,
+      "positions": 2217,
+      "meals": 6651,
+      "blocked": 0,
+      "river": 104,
+      "sea": 26
+    },
+    "proof": "9de6ed4725d54dcc0de39481ec1e211fde0c04de132f68ea675f3ce61944c8e2"
+  },
+  {
+    "turn": 181,
+    "input": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "counts": {
+      "land": 607,
+      "positions": 2211,
+      "meals": 6633,
+      "blocked": 0,
+      "river": 104,
+      "sea": 26
+    },
+    "proof": "555ba98b19c214eb80fc1d37b7678e5e8f0192467b3fd9981af8cb40bb358cae"
+  },
+  {
+    "turn": 1,
+    "input": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "counts": {
+      "land": 607,
+      "positions": 2232,
+      "meals": 6696,
+      "blocked": 0,
+      "river": 111,
+      "sea": 26
+    },
+    "proof": "8bca8f88580b4b99c805af6afcf0139a713f6ae577d5f4599ec335b936e36d4f"
+  }
+]
