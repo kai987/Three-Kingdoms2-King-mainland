@@ -32,6 +32,52 @@ class BrowserRuntimeTests(unittest.TestCase):
         runtime = BrowserRuntime(self.paths, pack_previews(self.previews), self.identities[0])
         self.assertEqual(self.request('/api/state', runtime=runtime)[1]['catalog']['scenarios'], self.previews)
 
+    def test_wire_previews_share_only_private_detached_slots(self):
+        from remake.preview_transport import unpack
+        from remake.view_transport import encoding_response
+        rows = deepcopy(self.previews)
+        for row in rows:
+            row['river_routes'] = [{'path': [[x, 4] for x in range(500)]}]
+        packed = json.loads(json.dumps(pack_previews(rows)))
+        slot = packed['rows'][0]['refs']['river_routes']
+        decoded = unpack(packed)
+        self.assertIsNot(decoded[0]['river_routes'], decoded[1]['river_routes'])
+        runtime = BrowserRuntime(self.paths, packed, self.identities[0])
+        packed['shared'][slot]['value'][0]['path'][0][0] = -1
+        with runtime.session.lock, encoding_response():
+            shared = runtime.session._scenario_previews()
+            self.assertIs(shared, runtime.session._scenario_previews())
+            self.assertIs(shared[0]['river_routes'], shared[1]['river_routes'])
+            self.assertEqual(shared, rows)
+        public = runtime.session.view()['catalog']['scenarios']
+        public[0]['river_routes'][0]['path'][0][0] = -2
+        self.assertEqual(public[1], rows[1])
+        self.assertEqual(runtime.session._scenario_previews(), rows)
+        known = 'scenarios-v1||'
+        def packet(token):
+            result = runtime.dispatch_shared_bytes('/api/state', known=known+token)
+            self.assertEqual(result['status'], 200)
+            return json.loads(result['body'])
+        first = packet('')
+        self.assertEqual(first['shared_scenarios'], rows)
+        self.assertNotIn('shared_scenarios', packet(first['scenarios_token']))
+        self.start(1, runtime=runtime)
+        self.assertEqual(packet('0'*64)['shared_scenarios'], rows)
+        self.assertEqual(self.request('/api/state', runtime=runtime)[1]['catalog']['scenarios'], rows)
+
+    def test_wire_previews_validate_every_reference_before_copying(self):
+        rows = [dict(id=key, river_routes=[[x, 4] for x in range(500)]) for key in self.paths]
+        packed = pack_previews(rows)
+        with patch('remake.preview_transport.MAX_EXPANDED_BYTES', 6000), \
+                patch('remake.preview_transport.deepcopy') as copy:
+            with self.assertRaisesRegex(ValueError, 'expansion budget'):
+                BrowserRuntime(self.paths, packed, self.identities[0])
+            copy.assert_not_called()
+        for bad in (-1, False, len(packed['shared'])):
+            packed['rows'][-1]['refs']['river_routes'] = bad
+            with self.assertRaisesRegex(ValueError, 'reference'):
+                BrowserRuntime(self.paths, packed, self.identities[0])
+
     @classmethod
     def setUpClass(cls):
         cls.directory = tempfile.TemporaryDirectory()

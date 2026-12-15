@@ -16,7 +16,7 @@ from .errors import INVALID_SAVE_MESSAGE
 from .json_boundary import DepthLimitError, loads
 from .march_core import config_for, using_backend
 from .session import CampaignSession, DEFAULT_SCENARIO
-from .preview_transport import unpack as unpack_previews
+from .preview_transport import WirePreviews
 
 
 MAX_BODY_BYTES = 2 * 1024 * 1024
@@ -74,20 +74,9 @@ class BrowserRuntime:
             paths[key] = Path(path)
         if len(set(paths.values())) != len(paths):
             raise ValueError('Each scenario requires a distinct catalog path')
-        opening_previews = unpack_previews(opening_previews, expected_ids=paths)
-        if (not isinstance(opening_previews, list)
-                or any(not isinstance(row, dict) or not isinstance(row.get('id'), str)
-                       for row in opening_previews)):
-            raise ValueError('Complete opening previews are required')
-        preview_ids = [row['id'] for row in opening_previews]
-        if (len(preview_ids) != len(set(preview_ids))
-                or set(preview_ids) != set(paths)):
-            raise ValueError('Opening previews must match the known scenarios')
+        previews = WirePreviews(opening_previews, expected_ids=paths)
         if not isinstance(initial_scenario, str) or initial_scenario not in paths:
             raise ValueError('Unknown initial scenario')
-        # The decoder has already validated JSON, bounded the expansion and
-        # detached every mutable container; avoid another full copy/encoding.
-        previews = opening_previews
         self._view_transport = ViewTransport()
         self.catalog_paths = paths
         with using_backend('python'):

@@ -8,6 +8,7 @@ from .city_economy import (frontier_outposts_view, garrison_grain, garrison_grai
 from .officer_relations import opening_values
 from .dated_events import visible_factions
 from .treasures import opening_stock as opening_treasure_stock
+from .preview_transport import WirePreviews
 
 
 DEFAULT_SCENARIO = 'mainland184-02'
@@ -232,6 +233,8 @@ class CampaignSession:
         Lists/maps built by the old view remain per-response copies, so callers
         cannot poison a later preview by editing one of those containers.
         """
+        if isinstance(self._opening_previews, WirePreviews):
+            return self._opening_previews.for_view()
         if self._opening_previews is None:
             self._opening_previews=[{'id':c.data['id'],'title':c.data['title'],
                                            'cities':len(c.data['active_cities']),
