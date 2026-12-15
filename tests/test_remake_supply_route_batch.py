@@ -8,6 +8,31 @@ from test_remake_regional_market import OWNER, SOURCE, TARGET, controlled
 
 
 class SupplyRouteBatchTests(TestCase):
+    def test_share_native_path_summary_only_when_all_edges_match(self):
+        game = controlled()
+        nodes = {'a': 0, 'b': 1, 'c': 2}
+        # Two parallel links into b. Both modes finish with the same b to c leg.
+        legs = [dict(id=i, mode=mode, days=4, distance_km=120, **{'from': a, 'to': b})
+                for i, (a, b, mode) in enumerate([('a', 'b', 'land'), ('a', 'b', 'river'),
+                                                ('b', 'c', 'land')])]
+        for variant in (0, 1):
+            parents = {'a': ([-1, 0, 2], [-1, variant, 2])}
+            trees = {'forest': (nodes, [], legs, parents, {})}
+            def read():
+                return game._native_supply_quotes(trees, None, nodes, {'a': ['c']}, game.state, OWNER)
+            with patch.object(game, '_quote', wraps=game._quote) as priced:
+                answers = read()
+                land, fast = (answers['a', mode]['c'] for mode in ('land', 'fastest'))
+                self.assertEqual(priced.call_count, 1 + variant)
+                self.assertEqual(fast['routes'], [legs[variant], legs[2]])
+                self.assertEqual(land['routes'], [legs[0], legs[2]])
+                saved = read()
+                for field in ('path', 'routes', 'modes'):
+                    land[field].clear()
+                    self.assertTrue(fast[field])
+                self.assertEqual(read(), saved)
+                self.assertEqual(priced.call_count, 1 + variant)
+
     def test_ice_free_routes_expire_between_reads_even_on_the_same_tick(self):
         from remake import winter_travel
         from remake.campaign import Catalog

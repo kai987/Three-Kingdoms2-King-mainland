@@ -140,11 +140,14 @@ def _entity(game, state, owner, source, active, absent, decision, posts, *,
             return None, 'source_defence'
     # Military budgets already include staging commitments. Subtract each
     # source reservation only once before checking the physical ration budget.
-    staged = context.unstaged(state, source) if context else staging_supply.available(state,source)
-    unreserved = min(staged,source.grain-budget.get('reserved_grain',0))
     from . import strategic_granary
-    if strategic_granary.enabled(state):
-        unreserved = min(unreserved, strategic_granary.available(state,source))
+    if context and strategic_granary.enabled(state):
+        free = context.free_grain(state, source)
+    else:
+        free = context.unstaged(state, source) if context else staging_supply.available(state, source)
+        if strategic_granary.enabled(state):
+            free = min(free, strategic_granary.available(state, source))
+    unreserved = min(free, source.grain - budget.get('reserved_grain', 0))
     floor = max(policy['reserve_grain'], budget.get('minimum_export_floor',0),
                 budget.get('next_installment',0),
                 budget.get('safety_reserve',0) if budget.get('threatened')
@@ -291,7 +294,8 @@ class Planner:
         return prepared
 
     def options(self, target, requested, *, source=None, purpose='procurement', deadline=None,
-                coordination_safety=None, recovery_reserve=False, sources=None, lane_reasons=None, prepared=None, route_batch=None):
+                coordination_safety=None, recovery_reserve=False, sources=None, lane_reasons=None, prepared=None, route_batch=None,
+                supply_demand=None):
         game,state,owner=self.game,self.state,self.owner
         failures=Counter()
         if (market_pricing.stage(state)<market_pricing.PROCUREMENT or not facilities._ready(state,owner)
@@ -329,6 +333,11 @@ class Planner:
             market=grain_market.row(state,city.id)
             free_space=logistics.LIMIT-target.grain
             for mode,route in outward:
+                if ration_stock == 0 and supply_demand is not None and route_batch is not None:
+                    reason = route_batch.unfunded_reason(supply_demand, route, backward[0][1])
+                    if reason:
+                        counts[reason] += 1
+                        continue
                 # A calm batch always has a finite ordinary meal price. Its
                 # dated round-trip minimum alone can already rule out a bid.
                 # In bad weather preserve the earlier ice checks on both legs.

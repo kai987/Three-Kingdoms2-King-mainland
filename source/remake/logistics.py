@@ -631,10 +631,10 @@ def escort_rations(game, state, ids, outward, backward, *, reserves=0, batch=Non
         if batch is None:
             out=winter_forecast.estimate(game,state,outward)
             back=winter_forecast.estimate(game,state,backward,start_in=out['expected_arrival_days'])
-        else:
-            out = batch.outlook(outward)
-            back = batch.outlook(backward, out['expected_arrival_days'])
-        return winter_transport.seasonal_meals(state,ids,out,back,reserves=reserves)[2]
+            return winter_transport.seasonal_meals(state,ids,out,back,reserves=reserves)[2]
+        out = batch.outlook(outward)
+        back = batch.outlook(backward, out['expected_arrival_days'])
+        return batch.provisions(ids, out, back, reserves=reserves)[2]
     if winter_transport.enabled(state) or emergency and winter_weather.movement(state):
         out=winter_transport.protected_cost(game,state,outward,ration_units(state,ids,reserves))
         back=winter_transport.protected_cost(game,state,backward,ration_units(state,ids))

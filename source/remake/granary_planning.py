@@ -315,8 +315,9 @@ class Network:
                             continue
                         if seasonal:
                             from . import winter_transport
-                            outward_rations,return_rations,rations=winter_transport.seasonal_meals(
-                                state,[escort],timing['outlook'],back['outlook'])
+                            meals = (batch.provisions([escort], timing['outlook'], back['outlook']) if batch else
+                                     winter_transport.seasonal_meals(state, [escort], timing['outlook'], back['outlook']))
+                            outward_rations, return_rations, rations = meals
                         else:
                             rations = logistics.escort_rations(self.game,state,[escort],route,backward[0][1])
                             extra_weight = timing['extra_weight']+back['extra_weight']

@@ -89,7 +89,8 @@ class Pass:
         # strength before using any total. Wallets, personnel availability,
         # demand and free transport slots are checked by the current offer.
         directed = batch.directed if batch else supply_batch.direction
-        key = directed(quote), directed(back), march_supply.ration_units(state, ids), march_supply.denominator(), strict
+        units = batch.units(ids) if batch else march_supply.ration_units(state, ids)
+        key = directed(quote), directed(back), units, march_supply.denominator(), strict
         if key in self.trips:
             self.work['trip_cache_hits'] += 1
             return self.trips[key]
@@ -121,14 +122,17 @@ class Pass:
                 if conservative['bounded'] or conservative_back['bounded']:
                     self.trips[key] = None
                     return None
-                returning = dict(returning, total_ration_weight=max(returning['total_ration_weight'],
-                                                    conservative_back['total_ration_weight']))
+                if conservative_back['total_ration_weight'] > returning['total_ration_weight']:
+                    returning = dict(returning, total_ration_weight=conservative_back['total_ration_weight'])
                 return_days = max(return_days, conservative_back['expected_arrival_days'])
             else:
                 conservative_days = days
-            outbound = facts if conservative is None else dict(facts, total_ration_weight=max(
-                facts['total_ration_weight'], conservative['total_ration_weight']))
-            _, _, protected = winter_transport.seasonal_meals(state, ids, outbound, returning)
+            outbound = facts
+            if conservative is not None and conservative['total_ration_weight'] > facts['total_ration_weight']:
+                outbound = dict(facts, total_ration_weight=conservative['total_ration_weight'])
+            meals = (batch.provisions(ids, outbound, returning) if batch else
+                     winter_transport.seasonal_meals(state, ids, outbound, returning))
+            protected = meals[2]
         else:
             conservative_days = days
             protected = logistics.escort_rations(game, state, ids, quote, back)
@@ -234,12 +238,21 @@ class Pass:
         if self.lane_reasons is not None and not needed and (demand.remaining or not gold):
             self._reasons(demand, source)['too_late_or_already_covered'] += 1
             return None
+        # Preserve the original shortlist and dated return checks. A grain
+        # offer with no payable capacity would be rejected by _usable.
+        physical = transport_capacity.enabled(state, 'physical_capacity')
+        if physical:
+            free = (self.sources.free_grain(state, city) if self.sources else
+                    transport_capacity.current_grain(state, city))
+            usable_stock = min(available, free - policy['reserve_grain'])
+            if self.lane_reasons is not None and usable_stock <= rations and not gold:
+                self._reasons(demand, source)['too_late_or_already_covered'] += 1
+                return None
         inbound_stock = sum(value for t, value in plan.cities[target.id].receipts.items()
                             if t * 10 <= arrival - self.now)
         room = logistics.LIMIT - target.grain - inbound_stock
         maximum = min(gross, room, available - rations)
-        if transport_capacity.enabled(state, 'physical_capacity'):
-            usable_stock = min(available, transport_capacity.current_grain(state, city) - policy['reserve_grain'])
+        if physical:
             cap = (batch.cargo_limit(policy, quote, rations, usable_stock, room, automatic=True)
                    if batch else transport_capacity.loading(game, state, self.owner, policy, quote, rations,
                                                           usable_stock, room, automatic=True)['max_cargo'])
@@ -457,7 +470,9 @@ class Pass:
                             return None
                         return trip[3], self._needed(demand, self._arrival(trip[2] if demand.priority <= 2 else trip[0]))
                 quotes, rejected = regional.options(state.cities[key], requested, sources=sources, lane_reasons=self.lane_reasons, deadline=demand.deadline-self.now,
-                                                    coordination_safety=safety, recovery_reserve=reserve, prepared=regional_page.get(key), route_batch=batch)
+                                                    coordination_safety=safety, recovery_reserve=reserve,
+                                                    prepared=regional_page.get(key), route_batch=batch,
+                                                    supply_demand=demand if batch and safety else None)
                 self.failures[demand.key].update(rejected)
                 for quote in self._route_shortlist(quotes) if self.features else quotes[:SHORTLIST]:
                     conflict = (receipts.conflicts(state, quote) if receipts is not None else

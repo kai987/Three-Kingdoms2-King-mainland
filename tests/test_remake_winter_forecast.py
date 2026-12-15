@@ -11,6 +11,74 @@ from remake.errors import GameError
 
 
 class WinterForecastTests(TestCase):
+    def test_feasibility_unfrozen_arrival_bounds_against_seasonal_quotes(self):
+        # If the speed table changes, recheck the bounds before using the shortcut.
+        self.assertEqual(travel.QUANTA % (2 * forecast.DAY), 0)
+        for mode in logistics_rules.MARCH_SUPPLY_PERCENT:
+            for snow in range(4):
+                for road in range(4):
+                    speed, food, _ = travel._medium(mode, snow, road, 0, True)
+                    self.assertGreater(food, 0)
+                    self.assertLessEqual(speed, travel.SPEED_UNIT)
+                    self.assertGreaterEqual(speed * 2, travel.SPEED_UNIT)
+        game = self.campaign()
+        state = game.state
+        out, back = self.route(game)
+        pair = game._quote(out['path'] + back['path'][1:], out['routes'] + back['routes'])
+        for month, snow in ((1, 3), (3, 1), (7, 0), (12, 2)):
+            state.month = month
+            for cell in state.extension[weather.POOL]['regions'].values():
+                cell.update(severity=snow, depth=snow * 3)
+            legs = {}
+            for route in (out, back, pair):
+                low, high = forecast.unfrozen_window(game, state, route, legs)
+                for start in (0, 17, 89):
+                    for strict in (False, True):
+                        q = forecast.estimate(game, state, route, start_in=start, conservative=strict)
+                        self.assertFalse(q['bounded'] or q['currently_blocked'])
+                        self.assertLessEqual(low, q['expected_arrival_days'])
+                        self.assertLessEqual(q['expected_arrival_days'], high)
+                        self.assertGreater(q['total_ration_weight'], 0)
+            self.assertEqual(len(legs), 2)
+
+    def test_feasibility_keeps_strict_installment_and_inclusive_deadlines(self):
+        from remake import supply_batch, transport_candidates
+        from remake.transport_demands import Demand
+        game = self.campaign()
+        state = game.state
+        route, back = self.route(game)
+        actor = next(i for i,o in state.officers.items() if o.troops)
+        owner = state.officers[actor].faction_id
+        op = transport_candidates.Pass(game, state, owner, efficient=True, features={'route_reuse': True})
+        batch = supply_batch.RouteBatch(op)
+        for priority in (1, 4):
+            full = op.trip(route, back, [actor], strict=priority <= 2)
+            self.assertGreater(full[3], 0)
+            due = op._arrival(full[2] if priority <= 2 else full[0])
+            for delta in (-10, 0, 10):
+                for options in ({}, {'plan_id': 'p'}, {'installments': ((due-10, 1), (due+delta, 3))}):
+                    demand = Demand(owner, 'city', 'target', priority, due+delta, 4, 4, **options)
+                    expected = 'source_rations' if demand.after(due) else 'too_late_or_already_covered'
+                    self.assertEqual(batch.unfunded_reason(demand, route, back), expected)
+        with patch.object(batch, 'outlook', side_effect=AssertionError('unnecessary forecast')):
+            for offset, expected in ((0, 'too_late_or_already_covered'), (8000, 'source_rations')):
+                demand = Demand(owner, 'city', 'target', 1, op.now + offset, 10, 10)
+                self.assertEqual(batch.unfunded_reason(demand, route, back), expected)
+
+    def test_feasibility_defers_if_either_direction_can_freeze_or_exceed_the_horizon(self):
+        from remake import supply_batch, transport_candidates
+        from remake.transport_demands import Demand
+        game = self.campaign()
+        state = game.state
+        safe, back = self.route(game)
+        water, _ = self.route(game, river=True)
+        demand = Demand('wei', 'city', 'target', 1, 0, 10, 10)
+        op = transport_candidates.Pass(game, state, 'wei', efficient=True)
+        batch = supply_batch.RouteBatch(op)
+        for unknown in (water, dict(safe, days=forecast.MAX_DAYS), dict(safe, days=0)):
+            self.assertIsNone(batch.unfunded_reason(demand, safe, unknown))
+            self.assertIsNone(batch.unfunded_reason(demand, unknown, back))
+
     def test_fresh_capacity_proof_ends_at_same_tick_weather_change(self):
         from remake import logistics, transport_capacity
         game = self.campaign()
@@ -450,6 +518,77 @@ class WinterForecastTests(TestCase):
             self.assertEqual(terms.call_count, 1)
         self.assertGreater(revised[1], initial[1])
         self.assertEqual(revised, regional_procurement._meal(game, state, route, ident))
+
+    def test_completed_route_pairs_share_rank_but_not_partial_results_or_policy(self):
+        from types import SimpleNamespace
+        from remake import logistics, supply_batch, transport_candidates
+
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        out, back = self.route(game)
+        a, b = [SimpleNamespace(id=k) for k in out['path']]
+        op = transport_candidates.Pass(game, state, 'wei', efficient=True)
+        op.route_facts = supply_batch.RouteFacts()
+        policy = dict(allow_sea=False, allow_special=False)
+        quotes, ready = {}, set()
+        op.routes[False, False] = quotes, ready
+        def read(start=a, end=b, rules=policy):
+            return supply_batch.RouteBatch(op).choices(start, end, rules, quotes)
+        with patch.object(logistics, '_safe_options', wraps=logistics._safe_options) as ranks:
+            self.assertEqual(read(), [])
+            quotes[f'{a.id}:{b.id}:land'] = out
+            quotes[f'{b.id}:{a.id}:land'] = back
+            ready.update([(a.id,b.id), (b.id,a.id)])
+            first = read()
+            self.assertEqual(first, [('land',out)])
+            first.clear()
+            self.assertEqual(read(), [('land',out)])
+            self.assertEqual(ranks.call_count, 2)
+            self.assertEqual(read(b,a), [('land',back)])
+            self.assertEqual(read(rules=dict(policy,allow_sea=True)), [('land',out)])
+            self.assertEqual(ranks.call_count, 4)
+            op.route_facts = supply_batch.RouteFacts()
+            self.assertEqual(read(), [('land',out)])
+            self.assertEqual(ranks.call_count, 5)
+
+    def test_shared_trip_uses_live_strength_dated_weights_and_outbound_reserves(self):
+        from remake import supply_batch, transport_candidates, winter_transport
+
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        out, back = self.route(game)
+        person = next(i for i, officer in state.officers.items() if officer.alive)
+        actor = state.officers[person]
+        actor.troops = 100
+        op = transport_candidates.Pass(game, state, actor.faction_id, efficient=True, features={'route_reuse':True})
+        facts = supply_batch.RouteFacts()
+        def read():
+            op.next_plan()
+            op.route_facts = facts
+            return supply_batch.RouteBatch(op)
+        with game._strategy_routes(), travel.candidate_quotes(game, state), \
+             patch.object(op, 'trip', wraps=op.trip) as quotes:
+            first = read().trip(out, back, [person], strict=True)
+            self.assertEqual(read().trip(out, back, [person], strict=True), first)
+            self.assertEqual(quotes.call_count, 1)
+            read().trip(out, back, [person], strict=False)
+            read().trip(back, out, [person], strict=True)
+            self.assertEqual(quotes.call_count, 3)
+            actor.troops = 9100
+            changed = read().trip(out, back, [person], strict=True)
+            self.assertGreater(changed[3], first[3])
+            self.assertEqual(quotes.call_count, 4)
+            meal = winter_transport.seasonal_meals
+            forward = {'total_ration_weight': 400000}
+            returning = {'total_ration_weight': 200000}
+            with patch.object(winter_transport, 'seasonal_meals', wraps=meal) as bills:
+                for x, y, reserves in [(forward,returning,9), (forward,returning,9),
+                                       (returning,forward,9), (forward,returning,5000)]:
+                    self.assertEqual(read().provisions([person], x, y, reserves=reserves),
+                                     meal(state, [person], x, y, reserves=reserves))
+                self.assertEqual(bills.call_count, 3)
 
     def test_new_order_reprices_escort_strength_while_reusing_physical_route(self):
         from remake import transport_candidates

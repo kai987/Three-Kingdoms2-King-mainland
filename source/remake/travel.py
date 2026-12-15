@@ -339,13 +339,22 @@ class TravelCampaign:
                         continue
                     key = source, city, mode
                     if key not in quotes:
+                        # The forest still solves both modes. Share the physical
+                        # summary only when every predecessor edge is identical.
+                        fastest = parents[source][1]
+                        same_path = mode == 'land'
                         here, reverse = city, []
                         while here != source:
-                            leg = legs[pred[indices[here]]]
+                            node = indices[here]
+                            edge = pred[node]
+                            same_path = same_path and fastest[node] == edge
+                            leg = legs[edge]
                             reverse.append(leg)
                             here = leg['from']
-                        path_legs = reverse[::-1]
-                        quotes[key] = self._quote([source] + [leg['to'] for leg in path_legs], path_legs)
+                        reverse.reverse()
+                        quotes[key] = self._quote([source] + [leg['to'] for leg in reverse], reverse)
+                        if same_path:
+                            quotes[source, city, 'fastest'] = quotes[key]
                     row = quotes[key]
                     selected[city] = dict(row, path=row['path'].copy(), routes=row['routes'].copy(), modes=row['modes'].copy())
         return answers

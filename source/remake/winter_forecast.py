@@ -452,6 +452,40 @@ class ClearPrices:
         return None
 
 
+def _unfrozen_leg(game, leg, ice, seasonal):
+    parts = travel._parts_for_leg(game, leg)
+    return (0 < len(parts) <= DAY and leg['days'] > 0
+            and sum(p.work for p in parts) == leg['days'] * travel.QUANTA
+            and not any(p.reach in ice or p.reach in seasonal for p in parts)
+            and not any(r['reach_id'] in ice for r in leg.get('river_segments', ())))
+
+
+def unfrozen_window(game, state, route, legs):
+    """Inclusive day bounds for a positive, ice-independent whole journey.
+
+    Under either weighting, an unfrozen part completes between half and
+    all of a normal day's work per day. Both limits are integral per tick.
+    Each part can round up by <1 tick, then the leg ends at a day boundary.
+    Decline the proof for any possible freeze or forecast-horizon cutoff.
+    """
+    days = route['days']
+    latest = 2 * days + len(route['routes'])
+    if days <= 0 or latest >= MAX_DAYS:
+        return None
+    pool = state.extension[weather.POOL]
+    ice = pool['ice']
+    seasonal = RIVER_NORMALS[pool['options'].get('exceptional_cold_wave', False)]
+    total = 0
+    for leg in route['routes']:
+        key = id(leg)
+        if key not in legs:
+            legs[key] = leg, _unfrozen_leg(game, leg, ice, seasonal)
+        if not legs[key][1]:
+            return None
+        total += leg['days']
+    return (days, latest) if total == days else None
+
+
 def stationary_weight(state,region,days,current,*,start_in=0):
     """Current warmth or the higher published stationary upper-tail charge."""
     pool = state.extension[weather.POOL]
