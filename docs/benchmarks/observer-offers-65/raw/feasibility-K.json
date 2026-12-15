@@ -1,0 +1,372 @@
+[
+  {
+    "turn": 736,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "counts": {
+      "escort_checks": 2077,
+      "minimum_scans": 664,
+      "batch_trip_calls": 1442,
+      "unfunded_calls": 623,
+      "empty_skipped": 11,
+      "ordinary_checks": 272,
+      "distinct_trips": 679,
+      "only_unfunded": 397,
+      "shared": 132
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 737,
+    "save": "015e480cb7cc4168a573bc45c15c188913e43d63e8cf4cb5478229ba9f39cc18",
+    "rng": {
+      "state": 977460467,
+      "draws": 59172
+    },
+    "counts": {
+      "escort_checks": 1182,
+      "minimum_scans": 354,
+      "batch_trip_calls": 747,
+      "unfunded_calls": 440,
+      "ordinary_checks": 83,
+      "empty_skipped": 6,
+      "distinct_trips": 493,
+      "only_unfunded": 411,
+      "shared": 1
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 738,
+    "save": "326b0a73073d8970f21571d930c06f0da9dd3fefd27c32e7fb94110918bfae32",
+    "rng": {
+      "state": 3756405610,
+      "draws": 59475
+    },
+    "counts": {
+      "escort_checks": 2135,
+      "minimum_scans": 634,
+      "batch_trip_calls": 720,
+      "unfunded_calls": 547,
+      "ordinary_checks": 73,
+      "empty_skipped": 10,
+      "distinct_trips": 582,
+      "only_unfunded": 501,
+      "shared": 19
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 739,
+    "save": "565fffaf3b658441b1ec8f4ba4caae578733892fa3b81b2ba51cf839dafe0bbd",
+    "rng": {
+      "state": 1661140208,
+      "draws": 59571
+    },
+    "counts": {
+      "minimum_scans": 746,
+      "escort_checks": 2468,
+      "batch_trip_calls": 1185,
+      "unfunded_calls": 549,
+      "ordinary_checks": 229,
+      "empty_skipped": 92,
+      "distinct_trips": 567,
+      "only_unfunded": 316,
+      "shared": 127
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 740,
+    "save": "adbba5d37a2c6e808d3d894b360015c28dc4f8ab8c2973c47395f00f45b92d0f",
+    "rng": {
+      "state": 2786528331,
+      "draws": 59624
+    },
+    "counts": {
+      "escort_checks": 887,
+      "minimum_scans": 243,
+      "batch_trip_calls": 578,
+      "unfunded_calls": 448,
+      "ordinary_checks": 37,
+      "empty_skipped": 4,
+      "distinct_trips": 479,
+      "only_unfunded": 438,
+      "shared": 10
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 721,
+    "save": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694",
+    "rng": {
+      "state": 3509682387,
+      "draws": 57567
+    },
+    "counts": {
+      "minimum_scans": 715,
+      "escort_checks": 2244,
+      "batch_trip_calls": 1261,
+      "unfunded_calls": 569,
+      "ordinary_checks": 249,
+      "empty_skipped": 71,
+      "distinct_trips": 516,
+      "only_unfunded": 278,
+      "shared": 123
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 722,
+    "save": "100a3a9085886129f4633a42c3ccd97592042756832e875cf488749f1f5e5e08",
+    "rng": {
+      "state": 3349518716,
+      "draws": 57615
+    },
+    "counts": {
+      "minimum_scans": 337,
+      "escort_checks": 1114,
+      "batch_trip_calls": 449,
+      "unfunded_calls": 343,
+      "ordinary_checks": 32,
+      "empty_skipped": 5,
+      "distinct_trips": 341,
+      "only_unfunded": 310,
+      "shared": 8
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 723,
+    "save": "26711c7dd1e7606baae4c61cb6951ece27b492603047d2bc57c5e7d803566ab6",
+    "rng": {
+      "state": 4079658964,
+      "draws": 57755
+    },
+    "counts": {
+      "minimum_scans": 750,
+      "escort_checks": 2321,
+      "batch_trip_calls": 686,
+      "unfunded_calls": 618,
+      "ordinary_checks": 21,
+      "empty_skipped": 3,
+      "distinct_trips": 627,
+      "only_unfunded": 579,
+      "shared": 11
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 724,
+    "save": "68c32e249f897d19cbf3c18cfe0c7f914c8e77b4416b743e0d9116021b84038b",
+    "rng": {
+      "state": 210266805,
+      "draws": 57785
+    },
+    "counts": {
+      "minimum_scans": 620,
+      "escort_checks": 2035,
+      "batch_trip_calls": 1267,
+      "unfunded_calls": 568,
+      "ordinary_checks": 224,
+      "empty_skipped": 44,
+      "distinct_trips": 655,
+      "only_unfunded": 397,
+      "shared": 94
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 725,
+    "save": "767bc51a888ecb57b207c99993caf3cd80cfde6fc2ffe119a62548491d7af52b",
+    "rng": {
+      "state": 1700137034,
+      "draws": 57849
+    },
+    "counts": {
+      "minimum_scans": 431,
+      "escort_checks": 1418,
+      "batch_trip_calls": 889,
+      "unfunded_calls": 465,
+      "ordinary_checks": 137,
+      "empty_skipped": 24,
+      "distinct_trips": 492,
+      "only_unfunded": 365,
+      "shared": 41
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 181,
+    "save": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f",
+    "rng": {
+      "state": 2689774456,
+      "draws": 12616
+    },
+    "counts": {
+      "minimum_scans": 213,
+      "escort_checks": 1195,
+      "batch_trip_calls": 276,
+      "unfunded_calls": 87,
+      "empty_skipped": 14,
+      "ordinary_checks": 54,
+      "distinct_trips": 132,
+      "only_unfunded": 52,
+      "shared": 16
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 182,
+    "save": "be9ef2c580ff35741be75885ef0d85a9bd27cb9f71754c99200892b869731f23",
+    "rng": {
+      "state": 3974347555,
+      "draws": 12687
+    },
+    "counts": {
+      "escort_checks": 1093,
+      "minimum_scans": 158,
+      "batch_trip_calls": 221,
+      "unfunded_calls": 71,
+      "ordinary_checks": 39,
+      "empty_skipped": 15,
+      "distinct_trips": 118,
+      "only_unfunded": 60,
+      "shared": 1
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 183,
+    "save": "7d37689a24e75e472d3fb390ed2cd81925e480b5a3adc0445c6dacbccdb916b8",
+    "rng": {
+      "state": 2294450422,
+      "draws": 12790
+    },
+    "counts": {
+      "escort_checks": 1236,
+      "minimum_scans": 188,
+      "batch_trip_calls": 188,
+      "unfunded_calls": 95,
+      "empty_skipped": 10,
+      "ordinary_checks": 26,
+      "distinct_trips": 117,
+      "only_unfunded": 82,
+      "shared": 1
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 184,
+    "save": "8db56ec66cb70f3830c19c4f55368c7492b98d627f2c817076d99176341a393b",
+    "rng": {
+      "state": 3063185233,
+      "draws": 12797
+    },
+    "counts": {
+      "minimum_scans": 252,
+      "escort_checks": 1265,
+      "batch_trip_calls": 284,
+      "unfunded_calls": 70,
+      "empty_skipped": 27,
+      "ordinary_checks": 73,
+      "distinct_trips": 130,
+      "only_unfunded": 44,
+      "shared": 12
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 185,
+    "save": "f93ac575d7e5bde8b0e1461b00de3ee5c30eec1772c70dc9ae3873a64eba85cf",
+    "rng": {
+      "state": 2617806989,
+      "draws": 12860
+    },
+    "counts": {
+      "minimum_scans": 146,
+      "escort_checks": 887,
+      "batch_trip_calls": 195,
+      "unfunded_calls": 65,
+      "ordinary_checks": 29,
+      "empty_skipped": 8,
+      "distinct_trips": 116,
+      "only_unfunded": 58,
+      "shared": 4
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 1,
+    "save": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "distinct_trips": 0,
+      "only_unfunded": 0,
+      "shared": 0
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 2,
+    "save": "f9ac854af86e8cd8846f1cda506b9b9c643f65c984cd500ef39e599c04543b98",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "distinct_trips": 0,
+      "only_unfunded": 0,
+      "shared": 0
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 3,
+    "save": "401e4a7ef183b5460973a774ca2c3ecde4c2dfaaa5c0c7bfb47c9da172ca5c8f",
+    "rng": {
+      "state": 3429536731,
+      "draws": 163
+    },
+    "counts": {
+      "distinct_trips": 0,
+      "only_unfunded": 0,
+      "shared": 0
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 4,
+    "save": "8e4b79d36dcdd85eb4e8891a2198d6bd21aa5e70870a11d4e8ef4aaf9295f94d",
+    "rng": {
+      "state": 1391180849,
+      "draws": 229
+    },
+    "counts": {
+      "distinct_trips": 0,
+      "only_unfunded": 0,
+      "shared": 0
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 5,
+    "save": "fbd685420e78e15d6c09652aed6c849899e23854f914303f20bec060dfc40808",
+    "rng": {
+      "state": 3678558462,
+      "draws": 244
+    },
+    "counts": {
+      "distinct_trips": 0,
+      "only_unfunded": 0,
+      "shared": 0
+    },
+    "proof": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+]

@@ -1,0 +1,327 @@
+[
+  {
+    "turn": 736,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "counts": {
+      "summaries": 1548,
+      "paths": 1548,
+      "rankings": 2324
+    },
+    "receipts": {
+      "paths": "f73032e5a13e250afa1ac134280d4ea5c9c206eb2885e15f7c6a6831d009e109",
+      "rankings": "e5030c094cd8aa05a316e5474fcc7fca2e19e01f8b416a1986dd6eb8ddb9b60d"
+    }
+  },
+  {
+    "turn": 737,
+    "save": "015e480cb7cc4168a573bc45c15c188913e43d63e8cf4cb5478229ba9f39cc18",
+    "rng": {
+      "state": 977460467,
+      "draws": 59172
+    },
+    "counts": {
+      "summaries": 1105,
+      "paths": 1105,
+      "rankings": 1240
+    },
+    "receipts": {
+      "paths": "c20c831a2bf4be17a22eb1061a3e16f8f27be3d3c7ace0580aa98d803e4ffbdb",
+      "rankings": "502b47888fe216dca2eb02b382949da6887572571949150d57bc0692123bb53f"
+    }
+  },
+  {
+    "turn": 738,
+    "save": "326b0a73073d8970f21571d930c06f0da9dd3fefd27c32e7fb94110918bfae32",
+    "rng": {
+      "state": 3756405610,
+      "draws": 59475
+    },
+    "counts": {
+      "summaries": 1335,
+      "paths": 1335,
+      "rankings": 1190
+    },
+    "receipts": {
+      "paths": "fefdb490b9a169d4d350653049c90fb88b28939616a47f6d8cdc8bf3c470a55d",
+      "rankings": "879796bce7bc48b53f10c90b64744da6410d549e33cf08c26bf6cdb2c01b516d"
+    }
+  },
+  {
+    "turn": 739,
+    "save": "565fffaf3b658441b1ec8f4ba4caae578733892fa3b81b2ba51cf839dafe0bbd",
+    "rng": {
+      "state": 1661140208,
+      "draws": 59571
+    },
+    "counts": {
+      "summaries": 1271,
+      "paths": 1271,
+      "rankings": 2104
+    },
+    "receipts": {
+      "paths": "301569df8bac457845abe3281c32fb4ca62b8787dffd1cebd70a434f908bcc64",
+      "rankings": "1236089292af55b03a2c5cc7dac7482d84eecf858d73ce2ecc3e2df4b4c29eda"
+    }
+  },
+  {
+    "turn": 740,
+    "save": "adbba5d37a2c6e808d3d894b360015c28dc4f8ab8c2973c47395f00f45b92d0f",
+    "rng": {
+      "state": 2786528331,
+      "draws": 59624
+    },
+    "counts": {
+      "summaries": 1075,
+      "paths": 1075,
+      "rankings": 930
+    },
+    "receipts": {
+      "paths": "56f15f63bca32e7a4afa3a2c09196ccb2e0590e151c48136dcf3dce1a3dc8142",
+      "rankings": "72abe195a2a383e5a813b70de9235bf12e72e25b4a921273c65e7c656f73b4e7"
+    }
+  },
+  {
+    "turn": 721,
+    "save": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694",
+    "rng": {
+      "state": 3509682387,
+      "draws": 57567
+    },
+    "counts": {
+      "summaries": 1056,
+      "paths": 1056,
+      "rankings": 2096
+    },
+    "receipts": {
+      "paths": "8aca3fdd6d2c6e25ff726fae002676f1549a7622045d92af8f513b6d4f7b47ae",
+      "rankings": "f627a8f954097652e40296273bba2a26bb7ad4325e52eb50c561effa7b8a87b5"
+    }
+  },
+  {
+    "turn": 722,
+    "save": "100a3a9085886129f4633a42c3ccd97592042756832e875cf488749f1f5e5e08",
+    "rng": {
+      "state": 3349518716,
+      "draws": 57615
+    },
+    "counts": {
+      "summaries": 790,
+      "paths": 790,
+      "rankings": 886
+    },
+    "receipts": {
+      "paths": "4fe4bbdff0264480b35322cc9a4a9a2a77c011e3c7c6803d574a5ffc0374b2f7",
+      "rankings": "cfe5b839e10170726e1ebf6dda0dffec3af934665b17b8b72b36b80e243e2dfc"
+    }
+  },
+  {
+    "turn": 723,
+    "save": "26711c7dd1e7606baae4c61cb6951ece27b492603047d2bc57c5e7d803566ab6",
+    "rng": {
+      "state": 4079658964,
+      "draws": 57755
+    },
+    "counts": {
+      "summaries": 1488,
+      "paths": 1488,
+      "rankings": 1152
+    },
+    "receipts": {
+      "paths": "23a68004428cac8991a14a09d5fa4eec0cb4aa263d0014c9d33ee209b894e101",
+      "rankings": "5bb0f801ca6b0811ca10c50eaa928edb165b53bdbf233f0038f6a3e5b1f135ba"
+    }
+  },
+  {
+    "turn": 724,
+    "save": "68c32e249f897d19cbf3c18cfe0c7f914c8e77b4416b743e0d9116021b84038b",
+    "rng": {
+      "state": 210266805,
+      "draws": 57785
+    },
+    "counts": {
+      "summaries": 1270,
+      "paths": 1270,
+      "rankings": 2278
+    },
+    "receipts": {
+      "paths": "ab336249a161a077432f6bf227da3901b96d5bd331743aeef2f7a425248c08dd",
+      "rankings": "779ba0bc7895ec8556ce34aad614d428ada4037432bd17e0fbf6e6f64da5ab3a"
+    }
+  },
+  {
+    "turn": 725,
+    "save": "767bc51a888ecb57b207c99993caf3cd80cfde6fc2ffe119a62548491d7af52b",
+    "rng": {
+      "state": 1700137034,
+      "draws": 57849
+    },
+    "counts": {
+      "summaries": 1048,
+      "paths": 1048,
+      "rankings": 1482
+    },
+    "receipts": {
+      "paths": "9730714840d99037a31b5412b63302bdfd30cab47ee91938588cc0e5f025ea9b",
+      "rankings": "c280f5d1a5029a2d8618354c69c8e4746843f9fd0cbdacc2a58da9f33eeebaf9"
+    }
+  },
+  {
+    "turn": 181,
+    "save": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f",
+    "rng": {
+      "state": 2689774456,
+      "draws": 12616
+    },
+    "counts": {
+      "summaries": 292,
+      "paths": 292,
+      "rankings": 480
+    },
+    "receipts": {
+      "paths": "cf96835e98b76f7b54c8c1b96e874147d3bffe87a597d05be5c057dbb89396ba",
+      "rankings": "d9a080c471ac5cabf3fb150c9c8c05d2ec902d1f3cf226bdc5b4b67dcc974226"
+    }
+  },
+  {
+    "turn": 182,
+    "save": "be9ef2c580ff35741be75885ef0d85a9bd27cb9f71754c99200892b869731f23",
+    "rng": {
+      "state": 3974347555,
+      "draws": 12687
+    },
+    "counts": {
+      "summaries": 292,
+      "paths": 292,
+      "rankings": 328
+    },
+    "receipts": {
+      "paths": "e6cdcfecdfe7553b7a6c2505cd94b15f53192ed3da4223bf307a84262d0eef09",
+      "rankings": "e6afcc944ee451d69d5d3267c097fbad7e18a3397cb8d66d6b48577b4324392d"
+    }
+  },
+  {
+    "turn": 183,
+    "save": "7d37689a24e75e472d3fb390ed2cd81925e480b5a3adc0445c6dacbccdb916b8",
+    "rng": {
+      "state": 2294450422,
+      "draws": 12790
+    },
+    "counts": {
+      "summaries": 300,
+      "paths": 300,
+      "rankings": 284
+    },
+    "receipts": {
+      "paths": "b0cd6025638ebef67b79629461a63f2d631869fae8a3071bb43f4296c5f07702",
+      "rankings": "f0d698ec5c5b47f5cbcd380b86124e488b097915d9af17f87b1eca5ed4fe19f5"
+    }
+  },
+  {
+    "turn": 184,
+    "save": "8db56ec66cb70f3830c19c4f55368c7492b98d627f2c817076d99176341a393b",
+    "rng": {
+      "state": 3063185233,
+      "draws": 12797
+    },
+    "counts": {
+      "summaries": 348,
+      "paths": 348,
+      "rankings": 538
+    },
+    "receipts": {
+      "paths": "27e01ff7b4c216600c929fcd8cfd8bf946f364c1db20ff1a9e1b867a12cb8ea5",
+      "rankings": "a26ab47ae1d528ea5c8fe86f681ba6a82274e7b05106b2b93ddd3b7a9735332c"
+    }
+  },
+  {
+    "turn": 185,
+    "save": "f93ac575d7e5bde8b0e1461b00de3ee5c30eec1772c70dc9ae3873a64eba85cf",
+    "rng": {
+      "state": 2617806989,
+      "draws": 12860
+    },
+    "counts": {
+      "summaries": 272,
+      "paths": 272,
+      "rankings": 286
+    },
+    "receipts": {
+      "paths": "69bd1b6f7d68efaf88d6cf9d9b7da3621d43ab63121cff4d7124cdc628394373",
+      "rankings": "827c23ccf6b949d8c2054e561b0929079ef543fc40fb7f42765a6ad0e120d1ad"
+    }
+  },
+  {
+    "turn": 1,
+    "save": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {},
+    "receipts": {}
+  },
+  {
+    "turn": 2,
+    "save": "f9ac854af86e8cd8846f1cda506b9b9c643f65c984cd500ef39e599c04543b98",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "summaries": 56,
+      "paths": 56
+    },
+    "receipts": {
+      "paths": "0a48177735ac746619f9f18badf41001f864e62e8d61404c3dc15d6894e3a61c"
+    }
+  },
+  {
+    "turn": 3,
+    "save": "401e4a7ef183b5460973a774ca2c3ecde4c2dfaaa5c0c7bfb47c9da172ca5c8f",
+    "rng": {
+      "state": 3429536731,
+      "draws": 163
+    },
+    "counts": {
+      "summaries": 64,
+      "paths": 64
+    },
+    "receipts": {
+      "paths": "1f92a5423b6a5115bc3bbbdc93aa7d72233cb8d4ca7616cdaa8ed74c6f4777fc"
+    }
+  },
+  {
+    "turn": 4,
+    "save": "8e4b79d36dcdd85eb4e8891a2198d6bd21aa5e70870a11d4e8ef4aaf9295f94d",
+    "rng": {
+      "state": 1391180849,
+      "draws": 229
+    },
+    "counts": {
+      "summaries": 108,
+      "paths": 108
+    },
+    "receipts": {
+      "paths": "933753fa236bb136fb6f96fce62e6ce45875a52c9be655a8b3a8a1255c429920"
+    }
+  },
+  {
+    "turn": 5,
+    "save": "fbd685420e78e15d6c09652aed6c849899e23854f914303f20bec060dfc40808",
+    "rng": {
+      "state": 3678558462,
+      "draws": 244
+    },
+    "counts": {
+      "summaries": 172,
+      "paths": 172
+    },
+    "receipts": {
+      "paths": "a930a0b3bb25882e1c5fa9c4a100023c82d009882bb7f12db1f56fb74fead72f"
+    }
+  }
+]

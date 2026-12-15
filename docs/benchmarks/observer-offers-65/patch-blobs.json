@@ -1,0 +1,8 @@
+{
+  "source/remake/regional_procurement.py": "56b3282014015a31791b5d912f60383c22c77343",
+  "source/remake/supply_batch.py": "32e78f8134b0ec6815439c14ca4a5905c34c32c2",
+  "source/remake/supply_sources.py": "69ac3a0b1784c728eb9e3add55188bd59d99f717",
+  "source/remake/transport_candidates.py": "30669c3980252d22288d8cb538c03c71ed3f00fd",
+  "source/remake/transport_capacity.py": "2ea981127b26076e329539000c13ae3f5895c5fc",
+  "source/remake/winter_forecast.py": "9961b826ab90aa7fde520f0fbf6843372030f693"
+}

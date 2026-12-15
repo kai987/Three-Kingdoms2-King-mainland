@@ -1,0 +1,46 @@
+[
+  {
+    "turn": 736,
+    "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+    "counts": {
+      "directions": 794,
+      "bounded_by_proof": 765,
+      "projections": 10710,
+      "fallback": 29
+    },
+    "proof": "8194056467a4002388207512c795322cda0d0b162f73ad06290b597088d5983a"
+  },
+  {
+    "turn": 721,
+    "input": "68b0c32a587bc80b42d4776a381844db895ce4fbc36f1e9ac6520988e4285479",
+    "counts": {
+      "directions": 787,
+      "bounded_by_proof": 765,
+      "projections": 10710,
+      "fallback": 22
+    },
+    "proof": "4c4b5720aa409bde47a125e62e77047229234caf49ef1baa528a8439fa36b466"
+  },
+  {
+    "turn": 181,
+    "input": "9f7957dd718fb6ac3771c98b862c6f0c4d5d40aac9d3a3465ae620a4e746db80",
+    "counts": {
+      "directions": 785,
+      "bounded_by_proof": 763,
+      "projections": 10682,
+      "fallback": 22
+    },
+    "proof": "d1b0ab8b64c0b5dc4a92c7f1edc26a0fc083ddb78b1f51dcc7be38d8fc721239"
+  },
+  {
+    "turn": 1,
+    "input": "c2c3395d13336fb3b92b65bf2941471284ba92b008ecf17a1e506cd5e23b39d1",
+    "counts": {
+      "directions": 792,
+      "bounded_by_proof": 763,
+      "projections": 10682,
+      "fallback": 29
+    },
+    "proof": "90a7610a1adbf5d01ceb73989c248748f7db9345ba3db5ec978dd7bb046b69d5"
+  }
+]
