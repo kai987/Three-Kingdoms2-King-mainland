@@ -1,0 +1,302 @@
+[
+  {
+    "turn": 736,
+    "counts": {
+      "plans": 78,
+      "cities": 2964,
+      "commitments": 0,
+      "scheduler": 34
+    },
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "plans_sha256": "35c4a5123f72533069cc1bb52775dd62797ffc08655359699daf3c41904ca03e"
+  },
+  {
+    "turn": 737,
+    "counts": {
+      "plans": 88,
+      "cities": 2713,
+      "commitments": 0,
+      "scheduler": 22
+    },
+    "save": "015e480cb7cc4168a573bc45c15c188913e43d63e8cf4cb5478229ba9f39cc18",
+    "rng": {
+      "state": 977460467,
+      "draws": 59172
+    },
+    "plans_sha256": "ab771a1fc930c2b27aac3eab72ef2cefd902c2df01598f6ee1b350f7966514c9"
+  },
+  {
+    "turn": 738,
+    "counts": {
+      "plans": 82,
+      "cities": 2924,
+      "commitments": 0,
+      "scheduler": 27
+    },
+    "save": "326b0a73073d8970f21571d930c06f0da9dd3fefd27c32e7fb94110918bfae32",
+    "rng": {
+      "state": 3756405610,
+      "draws": 59475
+    },
+    "plans_sha256": "8cd6fb2ef31d5a8407fbb32b3e5d780b2ebf4c2c2220d4d9a28707393a8983a8"
+  },
+  {
+    "turn": 739,
+    "counts": {
+      "plans": 83,
+      "cities": 3083,
+      "commitments": 4,
+      "scheduler": 34
+    },
+    "save": "565fffaf3b658441b1ec8f4ba4caae578733892fa3b81b2ba51cf839dafe0bbd",
+    "rng": {
+      "state": 1661140208,
+      "draws": 59571
+    },
+    "plans_sha256": "bd61dd563cba60beab4aef74170a0832c6fdcf79e26583f59de2dff585f59047"
+  },
+  {
+    "turn": 740,
+    "counts": {
+      "plans": 83,
+      "cities": 2373,
+      "commitments": 0,
+      "scheduler": 17
+    },
+    "save": "adbba5d37a2c6e808d3d894b360015c28dc4f8ab8c2973c47395f00f45b92d0f",
+    "rng": {
+      "state": 2786528331,
+      "draws": 59624
+    },
+    "plans_sha256": "925f03e140da7f397305e43fa6fb6d62d405d119dec070d8d0d16e9af3ddf1d7"
+  },
+  {
+    "turn": 721,
+    "counts": {
+      "plans": 85,
+      "cities": 2814,
+      "commitments": 0,
+      "scheduler": 29
+    },
+    "save": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694",
+    "rng": {
+      "state": 3509682387,
+      "draws": 57567
+    },
+    "plans_sha256": "e1d50ca7fad4283831dc84205fbba5706b28cee30a6c794c6ddee15a7f387a3e"
+  },
+  {
+    "turn": 722,
+    "counts": {
+      "plans": 98,
+      "cities": 2756,
+      "commitments": 12,
+      "scheduler": 18
+    },
+    "save": "100a3a9085886129f4633a42c3ccd97592042756832e875cf488749f1f5e5e08",
+    "rng": {
+      "state": 3349518716,
+      "draws": 57615
+    },
+    "plans_sha256": "3629561d7dabd8929c16a68bb2620a47f61bf78e1e596566bc9f9d890407766e"
+  },
+  {
+    "turn": 723,
+    "counts": {
+      "plans": 91,
+      "cities": 3127,
+      "commitments": 0,
+      "scheduler": 28
+    },
+    "save": "26711c7dd1e7606baae4c61cb6951ece27b492603047d2bc57c5e7d803566ab6",
+    "rng": {
+      "state": 4079658964,
+      "draws": 57755
+    },
+    "plans_sha256": "656ddfad47a8896cbba13e36eb213899676f82853fd2c81af1426512cc85d8bc"
+  },
+  {
+    "turn": 724,
+    "counts": {
+      "plans": 95,
+      "cities": 3191,
+      "commitments": 0,
+      "scheduler": 34
+    },
+    "save": "68c32e249f897d19cbf3c18cfe0c7f914c8e77b4416b743e0d9116021b84038b",
+    "rng": {
+      "state": 210266805,
+      "draws": 57785
+    },
+    "plans_sha256": "61b9816ee44eef779ae7a1325d44b3338eec7ef33e5b88f39cf1600c1cc2ad49"
+  },
+  {
+    "turn": 725,
+    "counts": {
+      "plans": 101,
+      "cities": 3049,
+      "commitments": 0,
+      "scheduler": 24
+    },
+    "save": "767bc51a888ecb57b207c99993caf3cd80cfde6fc2ffe119a62548491d7af52b",
+    "rng": {
+      "state": 1700137034,
+      "draws": 57849
+    },
+    "plans_sha256": "93135266132a8ef21fea6f56236e77c741c06c121fb3ee35630ee4d9d265f795"
+  },
+  {
+    "turn": 181,
+    "counts": {
+      "plans": 52,
+      "cities": 1906,
+      "commitments": 26,
+      "scheduler": 21
+    },
+    "save": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f",
+    "rng": {
+      "state": 2689774456,
+      "draws": 12616
+    },
+    "plans_sha256": "223bcb3a198f94008766576badb53f969e6aeb79c378390e49f513e8576af280"
+  },
+  {
+    "turn": 182,
+    "counts": {
+      "plans": 51,
+      "cities": 1904,
+      "commitments": 8,
+      "scheduler": 20
+    },
+    "save": "be9ef2c580ff35741be75885ef0d85a9bd27cb9f71754c99200892b869731f23",
+    "rng": {
+      "state": 3974347555,
+      "draws": 12687
+    },
+    "plans_sha256": "756c16c99f375fe0226ad114559ab8c6c110ddf70aa0bb74927ccc41f04cec7c"
+  },
+  {
+    "turn": 183,
+    "counts": {
+      "plans": 53,
+      "cities": 1956,
+      "commitments": 0,
+      "scheduler": 25
+    },
+    "save": "7d37689a24e75e472d3fb390ed2cd81925e480b5a3adc0445c6dacbccdb916b8",
+    "rng": {
+      "state": 2294450422,
+      "draws": 12790
+    },
+    "plans_sha256": "ca011119639dcd1d0e5e1f19483e305e8308dd2172b263877df21be14be526cf"
+  },
+  {
+    "turn": 184,
+    "counts": {
+      "plans": 54,
+      "cities": 1899,
+      "commitments": 0,
+      "scheduler": 24
+    },
+    "save": "8db56ec66cb70f3830c19c4f55368c7492b98d627f2c817076d99176341a393b",
+    "rng": {
+      "state": 3063185233,
+      "draws": 12797
+    },
+    "plans_sha256": "9761348901ef1b78ce8d98b817e261f6b9721e2a337e4cd4bbb630f661f392e8"
+  },
+  {
+    "turn": 185,
+    "counts": {
+      "plans": 50,
+      "cities": 1852,
+      "commitments": 0,
+      "scheduler": 18
+    },
+    "save": "f93ac575d7e5bde8b0e1461b00de3ee5c30eec1772c70dc9ae3873a64eba85cf",
+    "rng": {
+      "state": 2617806989,
+      "draws": 12860
+    },
+    "plans_sha256": "61b0f46b638cda78d45540324ace05e6f8482a4e4c34c08d8a299928fd65bdb8"
+  },
+  {
+    "turn": 1,
+    "counts": {
+      "plans": 52,
+      "cities": 1671,
+      "commitments": 291,
+      "scheduler": 15
+    },
+    "save": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "plans_sha256": "be8dc1dd27b9d19612a18d1cd8568c6413c4c6d9c00e2f4d4ca8e87c976abb08"
+  },
+  {
+    "turn": 2,
+    "counts": {
+      "plans": 38,
+      "cities": 1337,
+      "commitments": 333,
+      "scheduler": 15
+    },
+    "save": "f9ac854af86e8cd8846f1cda506b9b9c643f65c984cd500ef39e599c04543b98",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "plans_sha256": "4a89b82d859e3cf98be892e1e593900c8d695b18e8af86945d161c54d1e354c0"
+  },
+  {
+    "turn": 3,
+    "counts": {
+      "plans": 36,
+      "cities": 1051,
+      "commitments": 188,
+      "scheduler": 16
+    },
+    "save": "401e4a7ef183b5460973a774ca2c3ecde4c2dfaaa5c0c7bfb47c9da172ca5c8f",
+    "rng": {
+      "state": 3429536731,
+      "draws": 163
+    },
+    "plans_sha256": "cd2c0d70ec5b1f07a15b3595f3dcc278a2919ae61aa3cbaeb62f1ece926a63f6"
+  },
+  {
+    "turn": 4,
+    "counts": {
+      "plans": 36,
+      "cities": 1102,
+      "commitments": 192,
+      "scheduler": 15
+    },
+    "save": "8e4b79d36dcdd85eb4e8891a2198d6bd21aa5e70870a11d4e8ef4aaf9295f94d",
+    "rng": {
+      "state": 1391180849,
+      "draws": 229
+    },
+    "plans_sha256": "82a829bf0403694d77c7032825789ded462f76d9cedfda284d16d6f38ec4b9a6"
+  },
+  {
+    "turn": 5,
+    "counts": {
+      "plans": 39,
+      "cities": 1600,
+      "commitments": 320,
+      "scheduler": 14
+    },
+    "save": "fbd685420e78e15d6c09652aed6c849899e23854f914303f20bec060dfc40808",
+    "rng": {
+      "state": 3678558462,
+      "draws": 244
+    },
+    "plans_sha256": "3377766680f4453757da51883ef8845536711a73870152c0b0063e2bda3a124f"
+  }
+]

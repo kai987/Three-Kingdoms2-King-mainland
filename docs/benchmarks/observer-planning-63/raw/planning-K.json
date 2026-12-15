@@ -1,0 +1,542 @@
+[
+  {
+    "turn": 736,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "counts": {
+      "priced_rows": 2964,
+      "borrowed_rows": 2964,
+      "private_rows": 2964,
+      "generated_ref_checks": 22396,
+      "dict_lookups": 757837,
+      "plan_lookups": 36683,
+      "dict_copies": 40432,
+      "plan_copies": 3278,
+      "roster_scans": 25,
+      "base_leg_quotes": 1744,
+      "budgets": 78,
+      "governor_checks": 1757,
+      "plans": 78,
+      "normalization_calls": 27266,
+      "capacities": 386,
+      "eligibility_checks": 13804,
+      "march_reads": 899
+    }
+  },
+  {
+    "turn": 737,
+    "save": "015e480cb7cc4168a573bc45c15c188913e43d63e8cf4cb5478229ba9f39cc18",
+    "rng": {
+      "state": 977460467,
+      "draws": 59172
+    },
+    "counts": {
+      "priced_rows": 2713,
+      "borrowed_rows": 2713,
+      "private_rows": 2713,
+      "generated_ref_checks": 26979,
+      "dict_lookups": 708382,
+      "plan_lookups": 33857,
+      "dict_copies": 45574,
+      "plan_copies": 3021,
+      "roster_scans": 23,
+      "base_leg_quotes": 2256,
+      "budgets": 88,
+      "governor_checks": 4353,
+      "plans": 88,
+      "normalization_calls": 35287,
+      "capacities": 373,
+      "eligibility_checks": 11893,
+      "march_reads": 822
+    }
+  },
+  {
+    "turn": 738,
+    "save": "326b0a73073d8970f21571d930c06f0da9dd3fefd27c32e7fb94110918bfae32",
+    "rng": {
+      "state": 3756405610,
+      "draws": 59475
+    },
+    "counts": {
+      "priced_rows": 2924,
+      "borrowed_rows": 2924,
+      "private_rows": 2924,
+      "generated_ref_checks": 26887,
+      "dict_lookups": 745836,
+      "plan_lookups": 36234,
+      "dict_copies": 52219,
+      "plan_copies": 3242,
+      "roster_scans": 28,
+      "base_leg_quotes": 2154,
+      "budgets": 82,
+      "governor_checks": 3847,
+      "plans": 82,
+      "normalization_calls": 33150,
+      "capacities": 378,
+      "eligibility_checks": 13667,
+      "march_reads": 1024
+    }
+  },
+  {
+    "turn": 739,
+    "save": "565fffaf3b658441b1ec8f4ba4caae578733892fa3b81b2ba51cf839dafe0bbd",
+    "rng": {
+      "state": 1661140208,
+      "draws": 59571
+    },
+    "counts": {
+      "priced_rows": 3083,
+      "borrowed_rows": 3083,
+      "private_rows": 3083,
+      "generated_ref_checks": 24110,
+      "dict_lookups": 821141,
+      "plan_lookups": 38303,
+      "dict_copies": 43165,
+      "plan_copies": 3433,
+      "roster_scans": 27,
+      "base_leg_quotes": 1836,
+      "budgets": 83,
+      "governor_checks": 2418,
+      "plans": 83,
+      "normalization_calls": 28453,
+      "capacities": 427,
+      "eligibility_checks": 12318,
+      "march_reads": 880
+    }
+  },
+  {
+    "turn": 740,
+    "save": "adbba5d37a2c6e808d3d894b360015c28dc4f8ab8c2973c47395f00f45b92d0f",
+    "rng": {
+      "state": 2786528331,
+      "draws": 59624
+    },
+    "counts": {
+      "priced_rows": 2373,
+      "borrowed_rows": 2373,
+      "private_rows": 2373,
+      "generated_ref_checks": 26139,
+      "dict_lookups": 670311,
+      "plan_lookups": 29977,
+      "dict_copies": 43870,
+      "plan_copies": 2679,
+      "roster_scans": 25,
+      "base_leg_quotes": 1936,
+      "budgets": 83,
+      "governor_checks": 3549,
+      "plans": 83,
+      "normalization_calls": 28787,
+      "capacities": 367,
+      "eligibility_checks": 13468,
+      "march_reads": 781
+    }
+  },
+  {
+    "turn": 721,
+    "save": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694",
+    "rng": {
+      "state": 3509682387,
+      "draws": 57567
+    },
+    "counts": {
+      "priced_rows": 2814,
+      "borrowed_rows": 2814,
+      "private_rows": 2814,
+      "generated_ref_checks": 24314,
+      "dict_lookups": 767477,
+      "plan_lookups": 35018,
+      "dict_copies": 38391,
+      "plan_copies": 3127,
+      "roster_scans": 25,
+      "base_leg_quotes": 1298,
+      "budgets": 85,
+      "governor_checks": 2669,
+      "plans": 85,
+      "normalization_calls": 20811,
+      "capacities": 381,
+      "eligibility_checks": 14443,
+      "march_reads": 857
+    }
+  },
+  {
+    "turn": 722,
+    "save": "100a3a9085886129f4633a42c3ccd97592042756832e875cf488749f1f5e5e08",
+    "rng": {
+      "state": 3349518716,
+      "draws": 57615
+    },
+    "counts": {
+      "priced_rows": 2756,
+      "borrowed_rows": 2756,
+      "private_rows": 2756,
+      "generated_ref_checks": 29203,
+      "dict_lookups": 727114,
+      "plan_lookups": 34797,
+      "dict_copies": 44899,
+      "plan_copies": 3112,
+      "roster_scans": 25,
+      "base_leg_quotes": 1126,
+      "budgets": 98,
+      "governor_checks": 6119,
+      "plans": 98,
+      "normalization_calls": 18667,
+      "capacities": 418,
+      "eligibility_checks": 12846,
+      "march_reads": 818
+    }
+  },
+  {
+    "turn": 723,
+    "save": "26711c7dd1e7606baae4c61cb6951ece27b492603047d2bc57c5e7d803566ab6",
+    "rng": {
+      "state": 4079658964,
+      "draws": 57755
+    },
+    "counts": {
+      "priced_rows": 3127,
+      "borrowed_rows": 3127,
+      "private_rows": 3127,
+      "generated_ref_checks": 27811,
+      "dict_lookups": 818132,
+      "plan_lookups": 38583,
+      "dict_copies": 56733,
+      "plan_copies": 3465,
+      "roster_scans": 26,
+      "base_leg_quotes": 1466,
+      "budgets": 91,
+      "governor_checks": 2837,
+      "plans": 91,
+      "normalization_calls": 22887,
+      "capacities": 390,
+      "eligibility_checks": 13661,
+      "march_reads": 1034
+    }
+  },
+  {
+    "turn": 724,
+    "save": "68c32e249f897d19cbf3c18cfe0c7f914c8e77b4416b743e0d9116021b84038b",
+    "rng": {
+      "state": 210266805,
+      "draws": 57785
+    },
+    "counts": {
+      "priced_rows": 3191,
+      "borrowed_rows": 3191,
+      "private_rows": 3191,
+      "generated_ref_checks": 25604,
+      "dict_lookups": 786725,
+      "plan_lookups": 39334,
+      "dict_copies": 39045,
+      "plan_copies": 3515,
+      "roster_scans": 22,
+      "base_leg_quotes": 1410,
+      "budgets": 95,
+      "governor_checks": 2445,
+      "plans": 95,
+      "normalization_calls": 23504,
+      "capacities": 394,
+      "eligibility_checks": 12084,
+      "march_reads": 911
+    }
+  },
+  {
+    "turn": 725,
+    "save": "767bc51a888ecb57b207c99993caf3cd80cfde6fc2ffe119a62548491d7af52b",
+    "rng": {
+      "state": 1700137034,
+      "draws": 57849
+    },
+    "counts": {
+      "priced_rows": 3049,
+      "borrowed_rows": 3049,
+      "private_rows": 3049,
+      "generated_ref_checks": 27662,
+      "dict_lookups": 746380,
+      "plan_lookups": 37754,
+      "dict_copies": 46395,
+      "plan_copies": 3381,
+      "roster_scans": 23,
+      "base_leg_quotes": 1602,
+      "budgets": 101,
+      "governor_checks": 4465,
+      "plans": 101,
+      "normalization_calls": 25576,
+      "capacities": 394,
+      "eligibility_checks": 11289,
+      "march_reads": 845
+    }
+  },
+  {
+    "turn": 181,
+    "save": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f",
+    "rng": {
+      "state": 2689774456,
+      "draws": 12616
+    },
+    "counts": {
+      "priced_rows": 1906,
+      "borrowed_rows": 1906,
+      "private_rows": 1906,
+      "generated_ref_checks": 9003,
+      "dict_lookups": 511358,
+      "plan_lookups": 25253,
+      "dict_copies": 21345,
+      "plan_copies": 2195,
+      "roster_scans": 29,
+      "base_leg_quotes": 2340,
+      "budgets": 52,
+      "governor_checks": 1592,
+      "plans": 52,
+      "normalization_calls": 36848,
+      "capacities": 404,
+      "eligibility_checks": 8111,
+      "march_reads": 939
+    }
+  },
+  {
+    "turn": 182,
+    "save": "be9ef2c580ff35741be75885ef0d85a9bd27cb9f71754c99200892b869731f23",
+    "rng": {
+      "state": 3974347555,
+      "draws": 12687
+    },
+    "counts": {
+      "priced_rows": 1904,
+      "borrowed_rows": 1904,
+      "private_rows": 1904,
+      "generated_ref_checks": 10163,
+      "dict_lookups": 527123,
+      "plan_lookups": 24709,
+      "dict_copies": 24149,
+      "plan_copies": 2221,
+      "roster_scans": 34,
+      "base_leg_quotes": 1876,
+      "budgets": 51,
+      "governor_checks": 3375,
+      "plans": 51,
+      "normalization_calls": 28086,
+      "capacities": 428,
+      "eligibility_checks": 7718,
+      "march_reads": 863
+    }
+  },
+  {
+    "turn": 183,
+    "save": "7d37689a24e75e472d3fb390ed2cd81925e480b5a3adc0445c6dacbccdb916b8",
+    "rng": {
+      "state": 2294450422,
+      "draws": 12790
+    },
+    "counts": {
+      "priced_rows": 1956,
+      "borrowed_rows": 1956,
+      "private_rows": 1956,
+      "generated_ref_checks": 9746,
+      "dict_lookups": 596616,
+      "plan_lookups": 25234,
+      "dict_copies": 25536,
+      "plan_copies": 2274,
+      "roster_scans": 33,
+      "base_leg_quotes": 2442,
+      "budgets": 53,
+      "governor_checks": 2530,
+      "plans": 53,
+      "normalization_calls": 38899,
+      "capacities": 428,
+      "eligibility_checks": 9520,
+      "march_reads": 1074
+    }
+  },
+  {
+    "turn": 184,
+    "save": "8db56ec66cb70f3830c19c4f55368c7492b98d627f2c817076d99176341a393b",
+    "rng": {
+      "state": 3063185233,
+      "draws": 12797
+    },
+    "counts": {
+      "priced_rows": 1899,
+      "borrowed_rows": 1899,
+      "private_rows": 1899,
+      "generated_ref_checks": 8522,
+      "dict_lookups": 560832,
+      "plan_lookups": 24575,
+      "dict_copies": 21664,
+      "plan_copies": 2203,
+      "roster_scans": 19,
+      "base_leg_quotes": 1506,
+      "budgets": 54,
+      "governor_checks": 997,
+      "plans": 54,
+      "normalization_calls": 21178,
+      "capacities": 420,
+      "eligibility_checks": 8260,
+      "march_reads": 917
+    }
+  },
+  {
+    "turn": 185,
+    "save": "f93ac575d7e5bde8b0e1461b00de3ee5c30eec1772c70dc9ae3873a64eba85cf",
+    "rng": {
+      "state": 2617806989,
+      "draws": 12860
+    },
+    "counts": {
+      "priced_rows": 1852,
+      "borrowed_rows": 1852,
+      "private_rows": 1852,
+      "generated_ref_checks": 9127,
+      "dict_lookups": 504950,
+      "plan_lookups": 23941,
+      "dict_copies": 22912,
+      "plan_copies": 2160,
+      "roster_scans": 23,
+      "base_leg_quotes": 1736,
+      "budgets": 50,
+      "governor_checks": 2386,
+      "plans": 50,
+      "normalization_calls": 25820,
+      "capacities": 419,
+      "eligibility_checks": 7802,
+      "march_reads": 746
+    }
+  },
+  {
+    "turn": 1,
+    "save": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "priced_rows": 1671,
+      "borrowed_rows": 1671,
+      "private_rows": 1671,
+      "generated_ref_checks": 151,
+      "dict_lookups": 558870,
+      "plan_lookups": 23216,
+      "dict_copies": 18913,
+      "plan_copies": 2155,
+      "roster_scans": 10,
+      "base_leg_quotes": 1516,
+      "budgets": 52,
+      "governor_checks": 698,
+      "plans": 52,
+      "normalization_calls": 25459,
+      "capacities": 617,
+      "eligibility_checks": 4877,
+      "march_reads": 1075
+    }
+  },
+  {
+    "turn": 2,
+    "save": "f9ac854af86e8cd8846f1cda506b9b9c643f65c984cd500ef39e599c04543b98",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "priced_rows": 1337,
+      "borrowed_rows": 1337,
+      "private_rows": 1337,
+      "generated_ref_checks": 177,
+      "dict_lookups": 320999,
+      "plan_lookups": 18882,
+      "dict_copies": 16535,
+      "plan_copies": 1594,
+      "roster_scans": 10,
+      "base_leg_quotes": 956,
+      "budgets": 38,
+      "governor_checks": 689,
+      "plans": 38,
+      "normalization_calls": 15174,
+      "capacities": 393,
+      "eligibility_checks": 4575,
+      "march_reads": 1169
+    }
+  },
+  {
+    "turn": 3,
+    "save": "401e4a7ef183b5460973a774ca2c3ecde4c2dfaaa5c0c7bfb47c9da172ca5c8f",
+    "rng": {
+      "state": 3429536731,
+      "draws": 163
+    },
+    "counts": {
+      "priced_rows": 1051,
+      "borrowed_rows": 1051,
+      "private_rows": 1051,
+      "generated_ref_checks": 190,
+      "dict_lookups": 456837,
+      "plan_lookups": 15884,
+      "dict_copies": 22665,
+      "plan_copies": 1363,
+      "roster_scans": 10,
+      "base_leg_quotes": 812,
+      "budgets": 36,
+      "governor_checks": 691,
+      "plans": 36,
+      "normalization_calls": 15537,
+      "capacities": 450,
+      "eligibility_checks": 5180,
+      "march_reads": 1394
+    }
+  },
+  {
+    "turn": 4,
+    "save": "8e4b79d36dcdd85eb4e8891a2198d6bd21aa5e70870a11d4e8ef4aaf9295f94d",
+    "rng": {
+      "state": 1391180849,
+      "draws": 229
+    },
+    "counts": {
+      "priced_rows": 1102,
+      "borrowed_rows": 1102,
+      "private_rows": 1102,
+      "generated_ref_checks": 187,
+      "dict_lookups": 349450,
+      "plan_lookups": 15867,
+      "dict_copies": 17168,
+      "plan_copies": 1368,
+      "roster_scans": 10,
+      "base_leg_quotes": 744,
+      "budgets": 36,
+      "governor_checks": 706,
+      "plans": 36,
+      "normalization_calls": 12341,
+      "capacities": 402,
+      "eligibility_checks": 5021,
+      "march_reads": 1265
+    }
+  },
+  {
+    "turn": 5,
+    "save": "fbd685420e78e15d6c09652aed6c849899e23854f914303f20bec060dfc40808",
+    "rng": {
+      "state": 3678558462,
+      "draws": 244
+    },
+    "counts": {
+      "priced_rows": 1600,
+      "borrowed_rows": 1600,
+      "private_rows": 1600,
+      "generated_ref_checks": 217,
+      "dict_lookups": 448431,
+      "plan_lookups": 22780,
+      "dict_copies": 18385,
+      "plan_copies": 1990,
+      "roster_scans": 8,
+      "base_leg_quotes": 1318,
+      "budgets": 39,
+      "governor_checks": 702,
+      "plans": 39,
+      "normalization_calls": 20300,
+      "capacities": 518,
+      "eligibility_checks": 4971,
+      "march_reads": 1353
+    }
+  }
+]
