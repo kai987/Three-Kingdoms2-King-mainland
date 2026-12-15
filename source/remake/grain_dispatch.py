@@ -7,7 +7,7 @@ from .errors import GameError
 from .officers import ref_sort_key
 
 
-def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None):
+def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None, sources=None):
     owner = plan.owner
     pool = state.extension['logistics']
     active = context.activity if context else transport_capacity.activity(state)
@@ -23,6 +23,8 @@ def _donors(game, state, plan, *, coordinated=False, reserve=False, context=None
     groups, excluded = defaultdict(list), {}
     automatic = transport_capacity.automation(state, owner)
     for key, budget in plan.budgets.items():
+        if sources is not None and key not in sources:
+            continue
         city = state.cities[key]
         policy = (context.policy(state, city, automatic=automatic) if context else
                   transport_capacity.ai_policy(state,owner,pool['cities'][key]['policy'],automatic=automatic))
@@ -75,12 +77,13 @@ def _reverse_shipments(state, owner):
 
 
 def _options(game, state, plan, keys, *, route_cache=None, returns=None, donors=None, reserve=False,
-             route_query=None, lane_reasons=None, batch=None):
+             route_query=None, lane_reasons=None, batch=None, reverse=None):
     owner = plan.owner
     coordinated = route_cache is not None
     groups, failures = (_donors(game, state, plan, coordinated=coordinated, reserve=reserve)
                         if donors is None else donors)
-    reverse = _reverse_shipments(state, owner)
+    if reverse is None:
+        reverse = _reverse_shipments(state, owner)
     detailed = logistics_strategy.enabled(state, logistics_strategy.TRANSPORT)
     candidates, rejected = defaultdict(list), {key: Counter() for key in keys}
     for target in keys:

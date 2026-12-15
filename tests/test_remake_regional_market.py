@@ -76,6 +76,49 @@ def item(game):
 
 
 class RegionalMarketTests(TestCase):
+    def test_generation_rejects_late_or_unaffordable_routes_before_calm_meal_pricing(self):
+        from remake import regional_procurement as market, supply_batch, transport_candidates
+        game = controlled()
+        state = game.state
+        target = state.cities[TARGET]
+        planner = Planner(game, state, OWNER)
+        choices, rejected = planner._sources(target, SOURCE, None, 'procurement', False, False)
+        self.assertEqual(len(choices),1)
+        city, policy, actor, stock, amount, price = choices[0]
+        op = transport_candidates.Pass(game, state, OWNER, efficient=True)
+        for minimum, expected in ((None,'unsafe_ice'), ((stock+1,0),'too_late_or_already_covered'),
+                                  ((stock+1,1000),'source_rations'), ((stock,1000),None)):
+            batch = supply_batch.RouteBatch(op)
+            self.assertTrue(batch.calm)
+            def quote(pricing):
+                return planner.options(target,1000,prepared=(choices,rejected),route_batch=pricing,
+                                       coordination_safety=lambda *args:minimum)
+            baseline = quote(None)
+            with patch.object(market, '_meal', wraps=market._meal) as meals:
+                result = quote(batch)
+                self.assertEqual(result,baseline)
+                if expected:
+                    self.assertGreater(result[1][expected],0)
+                    self.assertEqual(meals.call_count,0)
+                else:
+                    self.assertGreater(meals.call_count,0)
+                    self.assertTrue(result[0])
+
+    def test_generation_weather_rejection_precedes_market_budget(self):
+        from remake import regional_procurement as market, supply_batch, transport_candidates
+        game = controlled()
+        state = game.state
+        batch = supply_batch.RouteBatch(transport_candidates.Pass(game,state,OWNER,efficient=True))
+        batch.calm = False
+        planner = Planner(game,state,OWNER)
+        with patch.object(market, '_priced_meal_terms',return_value=None), patch.object(
+                market, '_meal', wraps=market._meal) as price:
+            bids, reasons = planner.options(state.cities[TARGET],1000,source=SOURCE,
+                route_batch=batch,coordination_safety=lambda *_: self.fail('ice must reject first'))
+        self.assertFalse(bids)
+        self.assertGreater(reasons['unsafe_ice'],0)
+        self.assertEqual(price.call_count,2*reasons['unsafe_ice'])
+
     def test_price_vectors_and_properties(self):
         values=(0,2000,2499,2500,4999,5000,9999,10000,15000,19999,20000,24999,25000,27000)
         expected=(4,4,4,3,3,1,1,0,0,0,-1,-1,-2,-2)

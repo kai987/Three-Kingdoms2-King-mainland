@@ -45,17 +45,22 @@ def role_scores(city, market, budget, *, legal_modes=(), contacts=0):
 
 def _meal(game, state, quote, escort, *, offset=0, batch=None):
     if batch is not None and batch.calm:
-        days = quote['days']
-        weight = sum(logistics_rules.MARCH_SUPPLY_PERCENT[m] * t for m, t in batch.calm_parts(quote))
-        terms = days, weight, (-days)%10*logistics_rules.RATION_SCALE
+        days, weight = batch.market_terms(quote)
     else:
         terms = _priced_meal_terms(game, state, quote, offset)
-    if terms is None:
-        return None
-    days, weight, wait_weight = terms
+        if terms is None:
+            return None
+        days, weight, wait_weight = terms
+        if batch is None:
+            units = march_supply.ration_units(state, [escort])
+            budget = army_relief.ration_budget(units, weight, wait_weight, 0)
+            return days, budget.outbound + budget.wait
+        weight += wait_weight
+    # Both calm and weather-adjusted meals start with zero credit. The
+    # combined journey and wait cost is exactly one cumulative ceiling.
     units = march_supply.ration_units(state, [escort])
-    budget = army_relief.ration_budget(units, weight, wait_weight, 0)
-    return days, budget.outbound + budget.wait
+    return days, logistics_rules.ceil_div(units * weight,
+                                          march_supply.denominator() * logistics_rules.RATION_SCALE)
 
 
 def _priced_meal_terms(game, state, quote, offset):
@@ -324,15 +329,19 @@ class Planner:
             market=grain_market.row(state,city.id)
             free_space=logistics.LIMIT-target.grain
             for mode,route in outward:
-                meal=_meal(game,state,route,escort,batch=route_batch)
-                back=_meal(game,state,backward[0][1],escort,offset=meal[0] if meal else 0,batch=route_batch)
-                if not meal or not back:
-                    counts['unsafe_ice']+=1
-                    continue
-                days, outbound=meal
-                protect=logistics_rules.ceil_div((outbound+back[1])*110,100)
-                previous_rations = protect
+                # A calm batch always has a finite ordinary meal price. Its
+                # dated round-trip minimum alone can already rule out a bid.
+                # In bad weather preserve the earlier ice checks on both legs.
+                calm = route_batch is not None and route_batch.calm
+                if not calm:
+                    meal = _meal(game, state, route, escort, batch=route_batch)
+                    back = _meal(game, state, backward[0][1], escort,
+                                 offset=meal[0] if meal else 0, batch=route_batch)
+                    if not meal or not back:
+                        counts['unsafe_ice'] += 1
+                        continue
                 demand = requested
+                required = 0
                 if coordination_safety is not None:
                     safety = coordination_safety(route, backward[0][1], escort)
                     if safety is None:
@@ -342,8 +351,16 @@ class Planner:
                     if not remaining:
                         counts['too_late_or_already_covered'] += 1
                         continue
+                    if required > ration_stock:
+                        counts['source_rations'] += 1
+                        continue
                     demand = min(requested, remaining)
-                    protect = max(protect, required)
+                if calm:
+                    meal = _meal(game, state, route, escort, batch=route_batch)
+                    back = _meal(game, state, backward[0][1], escort, offset=meal[0], batch=route_batch)
+                days, outbound = meal
+                previous_rations = logistics_rules.ceil_div((outbound+back[1])*110,100)
+                protect = max(previous_rations, required)
                 if protect>ration_stock:
                     counts['source_rations']+=1
                     continue

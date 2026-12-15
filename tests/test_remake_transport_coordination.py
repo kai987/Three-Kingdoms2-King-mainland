@@ -34,6 +34,195 @@ def offer(demand, source='a', officer=1, *, channel='ordinary', books=1, net=500
 
 
 class CoordinationTests(TestCase):
+    def test_generation_prices_overlapping_donor_pages_once_until_an_order(self):
+        from remake import supply_sources
+        game = self.recovery(capacity=True)
+        state = game.state
+        state.phase = 'ai'
+        op = transport_candidates.Pass(game, state, 'wei', efficient=True)
+        keys = [k for k,c in state.cities.items() if c.owner=='wei']
+        for key in keys:
+            state.cities[key].grain = 65000
+            state.extension['logistics']['cities'][key]['policy'].update(
+                enabled=True, max_grain=15000, max_officers=1)
+
+        for _ in range(2):
+            op.next_plan()
+            op.sources = supply_sources.SupplySources(game, state, 'wei')
+            plan = faction_economy.plan(game, state, 'wei', coordinated=True)
+            by_policy, blocked = grain_dispatch._donors(game, state, plan, coordinated=True, reserve=True)
+            with patch.object(grain_dispatch, '_donors', wraps=grain_dispatch._donors) as price:
+                seen = set()
+                for pages in (keys[2:5], keys[:4], keys[:4], keys[-2:], keys):
+                    subset = frozenset(pages)
+                    ready, reasons = op._ordinary_sources(plan, subset, True)
+                    self.assertEqual({k:v for k,v in ready.items() if v},
+                        {k:rows for k,v in by_policy.items() if (rows := [r for r in v if r[0] in subset])})
+                    self.assertEqual(list(reasons.items()), [(k,v) for k,v in blocked.items() if k in subset])
+                    seen.update(pages)
+                    checked = [k for call in price.call_args_list for k in call.kwargs['sources']]
+                    self.assertCountEqual(checked, seen)
+            for key in keys:
+                state.cities[key].grain = 0
+                for ident in state.cities[key].roster.officer_ids:
+                    state.extension['officer_actions'][str(ident)] = state.turn
+
+    def test_generation_deadline_cache_resets_for_revised_installments(self):
+        game = self.recovery()
+        op = transport_candidates.Pass(game, game.state, 'wei', efficient=True)
+        first = Demand('wei', 'city', 'test', 1, 30, 300, 300, installments=((10, 100), (30, 200)))
+        later = replace(first, installments=((10, 200), (30, 100)))
+        with patch.object(Demand, 'after', autospec=True, side_effect=Demand.after) as due:
+            self.assertEqual([op._needed(first, tick) for tick in (9, 10, 10, 10, 30)], [300,200,200,200,0])
+            self.assertEqual(due.call_count,3)
+            self.assertEqual(op._needed(later, 10),100)
+            self.assertEqual(due.call_count,4)
+            op.next_plan()
+            self.assertEqual(op._needed(later,10),100)
+            self.assertEqual(due.call_count,5)
+
+    def test_generation_rejects_empty_load_but_keeps_return_priority_and_paid_gold(self):
+        from collections import defaultdict
+        game = self.recovery()
+        state = game.state
+        a,b = [c for c in state.cities.values() if c.owner=='wei'][:2]
+        a.gold = a.grain = 1000
+        state.extension['logistics']['cities'][a.id]['policy'].update(max_gold=500, reserve_gold=0)
+        op = transport_candidates.Pass(game, state, 'wei', efficient=True)
+        op.lane_reasons = defaultdict(Counter)
+        budget = dict(reserved_grain=0, wage_gold=1000)
+        plan = SimpleNamespace(budgets={a.id:budget}, cities={b.id:SimpleNamespace(receipts={})})
+        gold = Demand('wei', 'city', b.id, 1, op.now+10, 0, 0, gold=60)
+        mixed = replace(gold, remaining=100, requested=100, installments=((op.now+10,100),))
+        raw = (a.id, 1, 'land', dict(path=[a.id,b.id]), 0, 500, 500, 0, 0)
+        with patch.object(op,'trip',return_value=(3, 3, 3, 10, None, None)), patch.object(
+                transport_candidates, 'Candidate', wraps=Candidate) as construct:
+            self.assertIsNone(op._ordinary(gold,plan,raw,None))
+            budget['wage_gold'] = 0
+            self.assertIsNone(op._ordinary(mixed,plan,raw,None))
+            budget['reserved_grain'] = 998
+            self.assertIsNone(op._ordinary(mixed,plan,raw,None))
+            self.assertEqual(construct.call_count,0)
+            self.assertEqual(list(op.lane_reasons[a.id,b.id].items()), [
+                ('too_late_or_already_covered',2), ('insufficient_return_rations',1)])
+            budget['reserved_grain'] = 0
+            issued = op._ordinary(gold,plan,raw,None)
+            self.assertTrue(op._usable(issued))
+            self.assertEqual((issued.gold,issued.net,construct.call_count),(60,0,1))
+
+    def test_fresh_single_source_reuses_only_verified_physics(self):
+        from remake import grain_market, supply_batch, winter_weather
+        from remake.transport_offer_cache import CityOfferCache
+
+        game = self.game(version=coordination.CONSUMPTION, capacity=True,
+                         regional_market_rules_version=301, strategic_granary_rules_version=3021,
+                         strategic_granary_options={'proactive': True},
+                         weather_rules_version=23, weather_forecast_version=231)
+        state = game.state
+        state.phase, state.month = 'ai', 7
+        weather = state.extension[winter_weather.POOL]
+        for row in weather['regions'].values():
+            row.update(depth=0, severity=0, cold=0)
+        for row in weather['ice'].values():
+            row.update(index=0, state=0)
+        keys = [k for k,c in state.cities.items() if c.owner == 'wei']
+        for key in keys:
+            state.cities[key].grain = 0 if key == keys[0] else 65000
+            state.extension['logistics']['cities'][key]['policy'].update(
+                enabled=True, max_grain=15000, max_officers=1)
+            grain_market.row(state, key)['stock'] = 20000
+        op = transport_candidates.Pass(game, state, 'wei', efficient=False,
+                                       features=state.extension[coordination.POOL]['features'])
+        cache = op.city_offers = CityOfferCache()
+        demand = Demand('wei', 'city', keys[0], 1, 100, 2400, 2400,
+                        channels=('local','ordinary','granary','regional'))
+        with game._strategy_routes(), grain_units.using(state):
+            plan = faction_economy.plan(game, state, 'wei', coordinated=True, granary=True)
+            with patch.object(grain_dispatch, '_reverse_shipments', wraps=grain_dispatch._reverse_shipments) as scans:
+                first = op.build([demand], plan, None, None, set())
+                facts = op.route_facts
+                self.assertTrue(facts.outlooks)
+                self.assertEqual(op.build([demand], plan, None, None, set()), first)
+                self.assertEqual(scans.call_count, 1)
+                donor = next(v for _,_,rows,_ in cache.lanes.values() for v in rows if v.channel=='ordinary')
+                cache.dirty.add(donor.source)
+                op.next_plan()
+                with patch.object(supply_batch, 'RouteBatch', wraps=supply_batch.RouteBatch) as batches:
+                    op.build([demand], plan, None, None, set())
+                self.assertEqual(batches.call_count, 1)
+                self.assertEqual(scans.call_count, 2)
+                self.assertIs(op.route_facts, facts)
+
+            for ident in state.cities[donor.source].roster.officer_ids:
+                state.extension['officer_actions'][str(ident)] = state.turn
+            cache.dirty.add(donor.source)
+            op.next_plan()
+            op.build([demand], plan, None, None, set())
+            self.assertIs(op.route_facts, facts)
+            self.assertFalse(cache.lanes[donor.source, demand.target][2])
+
+            # No change of tick. A new weather report or changed ownership
+            # must still replace the physical facts before the next lookup.
+            weather['regions']['liaodong'].update(severity=1, depth=2)
+            op.next_plan()
+            op.build([], plan, None, None, set())
+            self.assertIsNot(op.route_facts, facts)
+            frozen = op.route_facts
+            state.cities[donor.source].owner = 'neutral'
+            op.next_plan()
+            op.build([], plan, None, None, set())
+            self.assertIsNot(op.route_facts, frozen)
+
+    def test_fresh_procurement_index_tracks_pending_and_same_turn_purchases(self):
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery(regional_market_rules_version=301)
+        state = game.state
+        source, target = [k for k,c in state.cities.items() if c.owner=='wei'][:2]
+        plan = faction_economy.plan(game, state, 'wei', coordinated=True)
+        cache = CityOfferCache()
+        quote = dict(owner='wei', source=source, target=target, purpose='procurement')
+        entry = dict(quote, created=state.turn-1, status='dispatched')
+        regional_market._orders(state)['1'] = entry
+        for status, created, expected in [('dispatched', state.turn-1, True),
+                                           ('delivered', state.turn-1, False), ('delivered', state.turn, True)]:
+            entry.update(status=status, created=created)
+            cache.refresh(state, 'wei', plan)
+            self.assertEqual(cache.conflicts(state, quote), expected)
+            for order in (quote, dict(quote, source=target, target=source), dict(quote, owner='wu'),
+                          dict(quote, purpose='trade')):
+                self.assertEqual(cache.conflicts(state, order), regional_market.conflicts(state, order))
+        cache.clear()
+        self.assertIsNone(cache.reverse)
+        self.assertTrue(cache.conflicts(state, quote))
+
+    def test_fresh_rejections_preserve_repeated_reasons_and_lane_order(self):
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        op = transport_candidates.Pass(game, state, 'wei', efficient=False)
+        op.city_offers = CityOfferCache()
+        keys = sorted(k for k,c in state.cities.items() if c.owner=='wei')[:3]
+        demand = Demand('wei','city',keys[-1],1,20,100,100)
+        plan = SimpleNamespace(budgets=dict.fromkeys(keys,1), cities=dict.fromkeys(keys,1))
+        def quote(requests, plan, *, sources):
+            for key in keys:
+                if key in sources:
+                    hits = op._reasons(requests[0],key)
+                    hits['staff' if key==keys[0] else 'route'] += 1
+                    hits['late'] += 1
+                    hits['late'] += 1
+            return ()
+        with patch.object(op, '_city_routes', side_effect=quote):
+            for change in (False, False, True):
+                if change:
+                    op.city_offers.dirty.add(keys[0])
+                op.next_plan()
+                self.assertEqual(list(op._city_offer_page([demand],plan)), [])
+                expected = [('route',2), ('late',6), ('staff',1)] if change else [
+                    ('staff',1), ('late',6), ('route',2)]
+                self.assertEqual(list(op.failures[demand.key].items()), expected)
+
     def game(self, *, enabled=True, capacity=False, faction='observer', version=3041, **rules):
         engine = Headless(Catalog(ROOT/'game/data/campaigns/208-10.json'), record_journal=False)
         kwargs = {coordination.FIELD: version} if enabled else {}
