@@ -1,0 +1,407 @@
+[
+  {
+    "turn": 1,
+    "counts": {},
+    "save": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    }
+  },
+  {
+    "turn": 2,
+    "counts": {},
+    "save": "f9ac854af86e8cd8846f1cda506b9b9c643f65c984cd500ef39e599c04543b98",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    }
+  },
+  {
+    "turn": 3,
+    "counts": {},
+    "save": "401e4a7ef183b5460973a774ca2c3ecde4c2dfaaa5c0c7bfb47c9da172ca5c8f",
+    "rng": {
+      "state": 3429536731,
+      "draws": 163
+    }
+  },
+  {
+    "turn": 4,
+    "counts": {},
+    "save": "8e4b79d36dcdd85eb4e8891a2198d6bd21aa5e70870a11d4e8ef4aaf9295f94d",
+    "rng": {
+      "state": 1391180849,
+      "draws": 229
+    }
+  },
+  {
+    "turn": 5,
+    "counts": {},
+    "save": "fbd685420e78e15d6c09652aed6c849899e23854f914303f20bec060dfc40808",
+    "rng": {
+      "state": 3678558462,
+      "draws": 244
+    }
+  },
+  {
+    "turn": 181,
+    "counts": {
+      "batches": 23,
+      "policy": 1690,
+      "outlook": 632,
+      "unstaged": 270,
+      "physical": 256,
+      "scalar_limit": 109,
+      "nominal": 54,
+      "donor": 608,
+      "ordered_exclusions": 420,
+      "price": 531,
+      "strict_trip": 100,
+      "regional_meal": 52,
+      "shipment": 74,
+      "trip": 89
+    },
+    "save": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f",
+    "rng": {
+      "state": 2689774456,
+      "draws": 12616
+    }
+  },
+  {
+    "turn": 182,
+    "counts": {
+      "batches": 20,
+      "policy": 1545,
+      "donor": 562,
+      "ordered_exclusions": 406,
+      "unstaged": 182,
+      "outlook": 385,
+      "physical": 163,
+      "price": 491,
+      "strict_trip": 59,
+      "shipment": 77,
+      "scalar_limit": 69,
+      "nominal": 39,
+      "regional_meal": 50,
+      "trip": 91
+    },
+    "save": "be9ef2c580ff35741be75885ef0d85a9bd27cb9f71754c99200892b869731f23",
+    "rng": {
+      "state": 3974347555,
+      "draws": 12687
+    }
+  },
+  {
+    "turn": 183,
+    "counts": {
+      "batches": 28,
+      "policy": 1786,
+      "outlook": 250,
+      "unstaged": 195,
+      "physical": 100,
+      "scalar_limit": 41,
+      "nominal": 26,
+      "donor": 652,
+      "ordered_exclusions": 457,
+      "price": 585,
+      "strict_trip": 41,
+      "shipment": 49,
+      "regional_meal": 38,
+      "trip": 52
+    },
+    "save": "7d37689a24e75e472d3fb390ed2cd81925e480b5a3adc0445c6dacbccdb916b8",
+    "rng": {
+      "state": 2294450422,
+      "draws": 12790
+    }
+  },
+  {
+    "turn": 184,
+    "counts": {
+      "batches": 27,
+      "policy": 1806,
+      "outlook": 643,
+      "unstaged": 315,
+      "physical": 278,
+      "scalar_limit": 125,
+      "nominal": 73,
+      "donor": 635,
+      "ordered_exclusions": 422,
+      "price": 576,
+      "strict_trip": 77,
+      "regional_meal": 66,
+      "shipment": 100,
+      "trip": 137
+    },
+    "save": "8db56ec66cb70f3830c19c4f55368c7492b98d627f2c817076d99176341a393b",
+    "rng": {
+      "state": 3063185233,
+      "draws": 12797
+    }
+  },
+  {
+    "turn": 185,
+    "counts": {
+      "batches": 20,
+      "policy": 1243,
+      "outlook": 353,
+      "unstaged": 165,
+      "physical": 149,
+      "scalar_limit": 56,
+      "nominal": 29,
+      "donor": 476,
+      "ordered_exclusions": 326,
+      "price": 411,
+      "strict_trip": 51,
+      "regional_meal": 62,
+      "shipment": 66,
+      "trip": 79
+    },
+    "save": "f93ac575d7e5bde8b0e1461b00de3ee5c30eec1772c70dc9ae3873a64eba85cf",
+    "rng": {
+      "state": 2617806989,
+      "draws": 12860
+    }
+  },
+  {
+    "turn": 721,
+    "counts": {
+      "batches": 63,
+      "policy": 3493,
+      "outlook": 1942,
+      "unstaged": 916,
+      "physical": 750,
+      "scalar_limit": 357,
+      "nominal": 249,
+      "donor": 1230,
+      "strict_trip": 401,
+      "shipment": 325,
+      "price": 979,
+      "regional_meal": 526,
+      "ordered_exclusions": 655,
+      "trip": 439
+    },
+    "save": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694",
+    "rng": {
+      "state": 3509682387,
+      "draws": 57567
+    }
+  },
+  {
+    "turn": 722,
+    "counts": {
+      "batches": 30,
+      "policy": 1694,
+      "outlook": 453,
+      "unstaged": 361,
+      "physical": 142,
+      "scalar_limit": 75,
+      "nominal": 32,
+      "donor": 656,
+      "strict_trip": 67,
+      "shipment": 63,
+      "price": 519,
+      "ordered_exclusions": 356,
+      "regional_meal": 140,
+      "trip": 85
+    },
+    "save": "100a3a9085886129f4633a42c3ccd97592042756832e875cf488749f1f5e5e08",
+    "rng": {
+      "state": 3349518716,
+      "draws": 57615
+    }
+  },
+  {
+    "turn": 723,
+    "counts": {
+      "batches": 70,
+      "policy": 3695,
+      "outlook": 588,
+      "unstaged": 735,
+      "physical": 76,
+      "scalar_limit": 29,
+      "nominal": 21,
+      "donor": 1427,
+      "strict_trip": 90,
+      "shipment": 47,
+      "price": 1028,
+      "ordered_exclusions": 756,
+      "regional_meal": 194,
+      "trip": 75
+    },
+    "save": "26711c7dd1e7606baae4c61cb6951ece27b492603047d2bc57c5e7d803566ab6",
+    "rng": {
+      "state": 4079658964,
+      "draws": 57755
+    }
+  },
+  {
+    "turn": 724,
+    "counts": {
+      "batches": 88,
+      "policy": 3185,
+      "outlook": 2125,
+      "unstaged": 865,
+      "physical": 852,
+      "scalar_limit": 393,
+      "nominal": 224,
+      "donor": 1111,
+      "strict_trip": 534,
+      "shipment": 367,
+      "price": 871,
+      "regional_meal": 472,
+      "ordered_exclusions": 606,
+      "trip": 259
+    },
+    "save": "68c32e249f897d19cbf3c18cfe0c7f914c8e77b4416b743e0d9116021b84038b",
+    "rng": {
+      "state": 210266805,
+      "draws": 57785
+    }
+  },
+  {
+    "turn": 725,
+    "counts": {
+      "batches": 51,
+      "policy": 2243,
+      "outlook": 1178,
+      "unstaged": 550,
+      "physical": 469,
+      "scalar_limit": 233,
+      "nominal": 137,
+      "donor": 812,
+      "strict_trip": 290,
+      "shipment": 234,
+      "price": 690,
+      "ordered_exclusions": 441,
+      "regional_meal": 296,
+      "trip": 193
+    },
+    "save": "767bc51a888ecb57b207c99993caf3cd80cfde6fc2ffe119a62548491d7af52b",
+    "rng": {
+      "state": 1700137034,
+      "draws": 57849
+    }
+  },
+  {
+    "turn": 736,
+    "counts": {
+      "batches": 83,
+      "policy": 3315,
+      "outlook": 2121,
+      "unstaged": 877,
+      "physical": 874,
+      "scalar_limit": 409,
+      "nominal": 272,
+      "ordered_exclusions": 622,
+      "donor": 1175,
+      "price": 936,
+      "strict_trip": 459,
+      "shipment": 520,
+      "regional_meal": 230,
+      "trip": 473
+    },
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    }
+  },
+  {
+    "turn": 737,
+    "counts": {
+      "batches": 42,
+      "policy": 1805,
+      "ordered_exclusions": 380,
+      "donor": 678,
+      "unstaged": 403,
+      "price": 516,
+      "outlook": 891,
+      "physical": 358,
+      "scalar_limit": 169,
+      "strict_trip": 242,
+      "shipment": 216,
+      "nominal": 83,
+      "regional_meal": 130,
+      "trip": 143
+    },
+    "save": "015e480cb7cc4168a573bc45c15c188913e43d63e8cf4cb5478229ba9f39cc18",
+    "rng": {
+      "state": 977460467,
+      "draws": 59172
+    }
+  },
+  {
+    "turn": 738,
+    "counts": {
+      "batches": 75,
+      "policy": 3354,
+      "ordered_exclusions": 728,
+      "donor": 1299,
+      "unstaged": 669,
+      "outlook": 841,
+      "physical": 225,
+      "price": 914,
+      "strict_trip": 138,
+      "shipment": 131,
+      "scalar_limit": 128,
+      "nominal": 73,
+      "regional_meal": 18,
+      "trip": 124
+    },
+    "save": "326b0a73073d8970f21571d930c06f0da9dd3fefd27c32e7fb94110918bfae32",
+    "rng": {
+      "state": 3756405610,
+      "draws": 59475
+    }
+  },
+  {
+    "turn": 739,
+    "counts": {
+      "batches": 92,
+      "policy": 3848,
+      "outlook": 2102,
+      "unstaged": 949,
+      "physical": 773,
+      "scalar_limit": 365,
+      "nominal": 229,
+      "ordered_exclusions": 775,
+      "donor": 1402,
+      "price": 1065,
+      "strict_trip": 389,
+      "shipment": 268,
+      "regional_meal": 78,
+      "trip": 353
+    },
+    "save": "565fffaf3b658441b1ec8f4ba4caae578733892fa3b81b2ba51cf839dafe0bbd",
+    "rng": {
+      "state": 1661140208,
+      "draws": 59571
+    }
+  },
+  {
+    "turn": 740,
+    "counts": {
+      "batches": 23,
+      "policy": 1289,
+      "ordered_exclusions": 288,
+      "donor": 499,
+      "unstaged": 255,
+      "price": 393,
+      "outlook": 601,
+      "physical": 143,
+      "strict_trip": 104,
+      "shipment": 83,
+      "scalar_limit": 62,
+      "nominal": 37,
+      "regional_meal": 50,
+      "trip": 111
+    },
+    "save": "adbba5d37a2c6e808d3d894b360015c28dc4f8ab8c2973c47395f00f45b92d0f",
+    "rng": {
+      "state": 2786528331,
+      "draws": 59624
+    }
+  }
+]
