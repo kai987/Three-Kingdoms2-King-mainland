@@ -2374,7 +2374,10 @@ def _validate_cargo(row,state,game):
     ledger=row['cargo_ledger']
     if not isinstance(ledger,list) or len(ledger)>100000:
         raise ValueError('Logistics cargo ledger')
-    cargo=deepcopy(row['initial_cargo']);delivered=_empty_cargo()
+    # The validator reads each balance until the next entry. No operation
+    # modifies that balance, and no reference escapes this validation pass.
+    cargo = row['initial_cargo']
+    delivered = _empty_cargo()
     weighted=LOSS_FIELD in row
     daily=iter(_daily_cargo_rates(game,row)) if weighted else iter(())
     due=next(daily,None)
@@ -2470,7 +2473,7 @@ def _validate_cargo(row,state,game):
                     or after!=dict(cargo,grain=cargo['grain']-amount)):
                 raise ValueError('Logistics field delivery')
             delivered['grain']+=amount
-        cargo=deepcopy(after)
+        cargo = after
     if weighted and (credit!=row[LOSS_FIELD] or due and cargo['grain']):
         raise ValueError('Logistics cargo loss remainder or missing service day')
     if cargo!=row['cargo'] or delivered!=row['delivered'] or not row['delivery_done'] and any(delivered.values()):
@@ -2547,6 +2550,10 @@ def validate(game, state):
         raise ValueError('Logistics convoy bounds')
     seen, people, origins = set(), set(), Counter()
     active_departures=Counter()
+    # All journeys read the same catalog. Dates, direction and every field of
+    # each submitted quote are still validated separately.
+    from .route_network import variants, valid_departure
+    routes = None
     weighted=logistics_rules.version(state)==logistics_rules.CURRENT
     row_fields=_ROW_FIELDS | {LOSS_FIELD} if weighted else _ROW_FIELDS
     from . import transport_emergency
@@ -2642,8 +2649,9 @@ def validate(game, state):
                 if journey['arrival_turn']!=expected_eta and not (journey['supply']['clock_tick']==journey['supply']['start_tick']
                         and journey['arrival_turn']==journey['departure_turn']+quote['turns']):
                     raise ValueError('Logistics dynamic ETA')
-            from .route_network import variants, valid_departure
-            routes = {r['id']: r for r in variants(game.catalog.data['travel_routes'] + game.catalog.data.get('exploration_routes', []))}
+            if routes is None:
+                data = game.catalog.data
+                routes = {r['id']: r for r in variants(data['travel_routes'] + data.get('exploration_routes', []))}
             legs = []
             for a, b, leg in zip(quote['path'], quote['path'][1:], quote['routes']):
                 raw = routes.get(leg.get('id'))

@@ -79,6 +79,63 @@ class WinterWeather(unittest.TestCase):
         self.assertEqual(state.rng,initial)
         self.assertGreaterEqual(len(winter_starts),2)
 
+    def test_whole_day_uses_integer_rates_and_short_last_day_pays_for_rest(self):
+        state = self.game().state
+        region = 'liaodong'
+        cell = state.extension[weather.POOL]['regions'][region]
+        cell.update(severity=2, depth=6)
+        for mode in ('mountain', 'desert', 'sea', 'embark', 'river_still'):
+            part = travel.Part(mode, 3 * travel.QUANTA, region, None)
+            speed, food, loss, _ = travel.medium(state, part)
+            distance = speed * rules.DAY_TICKS
+            with patch.object(travel, 'Fraction', side_effect=AssertionError('fraction on full day')):
+                day = travel.day(state, (part,), 1, stop=1+distance, rest_region=region)
+            self.assertEqual(day, (distance, food, loss, None,
+                                   rules.MARCH_SUPPLY_PERCENT[mode] * rules.DAY_TICKS,
+                                   rules.CARGO_GRAIN_LOSS_BPS[mode] * rules.DAY_TICKS,
+                                   travel.QUANTA - distance))
+            partial = travel.day(state, (part,), 1, stop=distance, rest_region=region)
+            self.assertEqual(partial.moved, distance-1)
+            self.assertEqual(partial.cargo, loss * (distance-1) // distance)
+            self.assertEqual(partial.ration, (food * (distance-1) + travel.wait_rate(state, region)) // distance)
+
+    def test_mixed_speeds_meals_and_daily_cargo_match_fraction_reference(self):
+        rng = random.Random(640)
+        for i in range(500):
+            work, rates, weights = [], [], []
+            elapsed = meals = cargo = used = carry = Fraction()
+            waiting = rng.randrange(100000, 130001)
+            for j in range(1 + i % 7):
+                amount = rng.randrange(1, 5 * travel.QUANTA)
+                speed = rng.choice((644, 560, 460, 322, 483))
+                food, loss = rng.randrange(100000, 260001), rng.randrange(0, 300001)
+                work.append(amount)
+                rates.append((speed, food, loss, None))
+                time = Fraction(amount, speed * rules.DAY_TICKS)
+                elapsed += time
+                meals += time * food
+                cargo += time * loss
+                while time:
+                    step = min(time, 1 - used)
+                    used += step
+                    carry += step * loss
+                    time -= step
+                    if used == 1:
+                        weights.append(int(carry))
+                        used = carry = Fraction()
+            if used:
+                weights.append(int(carry))
+            days = len(weights)
+            with self.subTest(sample=i):
+                self.assertEqual(travel._cargo_rates(tuple(work), tuple(rates)), tuple(weights))
+                self.assertEqual(travel._forecast(tuple(work), tuple(rates), waiting),
+                                 (days, int(meals + (days-elapsed)*waiting), int(cargo), None))
+                work.append(100)
+                rates.append((0, 100000, 0, 'frozen'))
+                self.assertIsNone(travel._cargo_rates(tuple(work), tuple(rates)))
+                self.assertEqual(travel._forecast(tuple(work), tuple(rates), waiting),
+                                 (None, int(meals), int(cargo), 'frozen'))
+
     def test_1000_dynamic_day_and_grain_conservation_samples(self):
         state=self.game().state
         random_source=random.Random(2201)

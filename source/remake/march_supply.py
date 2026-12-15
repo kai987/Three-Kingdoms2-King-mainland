@@ -554,16 +554,19 @@ def process_march_supply(game,state,through_turn=None):
             continue
         road_frame=route_safety.frame(game,state,rows,convoys,tick) if road_enabled else None
         node_meals = node_refill.Protection(game, state) if protect_nodes and rows else None
-        for row in list(rows):
-            if row['supply']['clock_tick']<tick:
-                used+=advance_unit(game,state,row,row,through_turn,absolute_tick=tick,parts=plan_for(row),
-                    weather_parts=weather_plan(row),road_motion=road_frame.motion('march',row) if road_frame else None,
-                    node_meals=node_meals)
-        for row in list(convoys):
-            if row['journeys'][-1]['supply']['clock_tick']<tick:
-                used+=logistics.advance_supply(game,state,row,through_turn,absolute_tick=tick,
-                    parts=plan_for(row['journeys'][-1]),weather_parts=weather_plan(row['journeys'][-1]),
-                    road_motion=road_frame.motion('convoy',row) if road_frame else None)
+        # advance() has published today's weather. Reevaluate after every
+        # day boundary, even when the same journey continues.
+        with winter_weather.quote_movement(state):
+            for row in list(rows):
+                if row['supply']['clock_tick']<tick:
+                    used+=advance_unit(game,state,row,row,through_turn,absolute_tick=tick,parts=plan_for(row),
+                        weather_parts=weather_plan(row),road_motion=road_frame.motion('march',row) if road_frame else None,
+                        node_meals=node_meals)
+            for row in list(convoys):
+                if row['journeys'][-1]['supply']['clock_tick']<tick:
+                    used+=logistics.advance_supply(game,state,row,through_turn,absolute_tick=tick,
+                        parts=plan_for(row['journeys'][-1]),weather_parts=weather_plan(row['journeys'][-1]),
+                        road_motion=road_frame.motion('convoy',row) if road_frame else None)
         logistics.rendezvous(game,state,tick=tick)
         if road_frame:
             road_frame.handoffs()
