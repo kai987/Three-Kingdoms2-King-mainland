@@ -1,0 +1,308 @@
+{
+  "technical_commit": "bf2ff7031c673b84f817e1e5cd8518c961421b0f",
+  "url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754",
+  "event": "workflow_dispatch",
+  "attempt": 1,
+  "force_full": true,
+  "conclusion": "success",
+  "passed": 34,
+  "skipped": 3,
+  "jobs": [
+    {
+      "id": 152879513805,
+      "name": "verify / scope",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152879513805",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:22:59Z",
+      "completed_at": "2026-12-15T20:23:19Z"
+    },
+    {
+      "id": 152879791889,
+      "name": "verify / web-build",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152879791889",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:23:22Z",
+      "completed_at": "2026-12-15T20:25:14Z"
+    },
+    {
+      "id": 152879791892,
+      "name": "verify / native-rules",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152879791892",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:23:21Z",
+      "completed_at": "2026-12-15T20:24:54Z"
+    },
+    {
+      "id": 152879791914,
+      "name": "verify / resupply-ui",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152879791914",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:23:22Z",
+      "completed_at": "2026-12-15T20:25:41Z"
+    },
+    {
+      "id": 152879792133,
+      "name": "verify / source-and-browser",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152879792133",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:23:22Z",
+      "completed_at": "2026-12-15T20:29:20Z"
+    },
+    {
+      "id": 152879795976,
+      "name": "verify / docs-check",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152879795976",
+      "conclusion": "skipped",
+      "started_at": "2026-12-15T20:23:20Z",
+      "completed_at": "2026-12-15T20:23:19Z"
+    },
+    {
+      "id": 152879796972,
+      "name": "verify / offline-evidence",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152879796972",
+      "conclusion": "skipped",
+      "started_at": "2026-12-15T20:23:20Z",
+      "completed_at": "2026-12-15T20:23:19Z"
+    },
+    {
+      "id": 152880933984,
+      "name": "verify / campaign-soak-replay (late, 2026, both)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880933984",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:29:51Z",
+      "completed_at": "2026-12-15T20:31:57Z"
+    },
+    {
+      "id": 152880934038,
+      "name": "verify / campaign-soak-replay (middle, 2026, rust)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934038",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:28:53Z",
+      "completed_at": "2026-12-15T20:32:55Z"
+    },
+    {
+      "id": 152880934057,
+      "name": "verify / campaign-soak-replay (early, 2026, both)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934057",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:56Z",
+      "completed_at": "2026-12-15T20:29:49Z"
+    },
+    {
+      "id": 152880934061,
+      "name": "verify / campaign-rules (python, 6)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934061",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:31:44Z",
+      "completed_at": "2026-12-15T20:34:58Z"
+    },
+    {
+      "id": 152880934083,
+      "name": "verify / campaign-soak-replay (late, 3, both)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934083",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:29:22Z",
+      "completed_at": "2026-12-15T20:32:27Z"
+    },
+    {
+      "id": 152880934099,
+      "name": "verify / campaign-rules (rust, 2)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934099",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:56Z",
+      "completed_at": "2026-12-15T20:37:38Z"
+    },
+    {
+      "id": 152880934112,
+      "name": "verify / campaign-rules (rust, 5)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934112",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:57Z",
+      "completed_at": "2026-12-15T20:31:25Z"
+    },
+    {
+      "id": 152880934124,
+      "name": "verify / campaign-soak-replay (middle, 3, rust)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934124",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:57Z",
+      "completed_at": "2026-12-15T20:28:30Z"
+    },
+    {
+      "id": 152880934143,
+      "name": "verify / campaign-rules (python, 1)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934143",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:56Z",
+      "completed_at": "2026-12-15T20:34:07Z"
+    },
+    {
+      "id": 152880934178,
+      "name": "verify / campaign-soak-replay (early, 3, both)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934178",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:56Z",
+      "completed_at": "2026-12-15T20:28:51Z"
+    },
+    {
+      "id": 152880934179,
+      "name": "verify / campaign-rules (rust, 4)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934179",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:57Z",
+      "completed_at": "2026-12-15T20:36:55Z"
+    },
+    {
+      "id": 152880934188,
+      "name": "verify / campaign-rules (python, 3)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934188",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:57Z",
+      "completed_at": "2026-12-15T20:34:23Z"
+    },
+    {
+      "id": 152880934198,
+      "name": "verify / campaign-soak-replay (middle, 3, python)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934198",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:57Z",
+      "completed_at": "2026-12-15T20:28:10Z"
+    },
+    {
+      "id": 152880934201,
+      "name": "verify / campaign-rules (python, 4)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934201",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:57Z",
+      "completed_at": "2026-12-15T20:35:02Z"
+    },
+    {
+      "id": 152880934219,
+      "name": "verify / campaign-rules (rust, 1)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934219",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:57Z",
+      "completed_at": "2026-12-15T20:38:32Z"
+    },
+    {
+      "id": 152880934221,
+      "name": "verify / campaign-rules (python, 5)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934221",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:56Z",
+      "completed_at": "2026-12-15T20:31:43Z"
+    },
+    {
+      "id": 152880934228,
+      "name": "verify / campaign-soak-replay (middle, 2026, python)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934228",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:28:32Z",
+      "completed_at": "2026-12-15T20:31:39Z"
+    },
+    {
+      "id": 152880934262,
+      "name": "verify / campaign-rules (python, 2)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934262",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:56Z",
+      "completed_at": "2026-12-15T20:33:01Z"
+    },
+    {
+      "id": 152880934351,
+      "name": "verify / campaign-rules (rust, 3)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934351",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:24:56Z",
+      "completed_at": "2026-12-15T20:38:00Z"
+    },
+    {
+      "id": 152880934875,
+      "name": "verify / campaign-rules (rust, 6)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880934875",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:31:27Z",
+      "completed_at": "2026-12-15T20:36:05Z"
+    },
+    {
+      "id": 152880937705,
+      "name": "verify / scoped-tests",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152880937705",
+      "conclusion": "skipped",
+      "started_at": "2026-12-15T20:24:55Z",
+      "completed_at": "2026-12-15T20:24:54Z"
+    },
+    {
+      "id": 152881177005,
+      "name": "verify / wasm-parity",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152881177005",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:25:44Z",
+      "completed_at": "2026-12-15T20:28:15Z"
+    },
+    {
+      "id": 152881177064,
+      "name": "verify / browser-ui (desktop-chromium, 1)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152881177064",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:25:16Z",
+      "completed_at": "2026-12-15T20:37:25Z"
+    },
+    {
+      "id": 152881177087,
+      "name": "verify / browser-ui (desktop-chromium, 3)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152881177087",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:25:16Z",
+      "completed_at": "2026-12-15T20:37:43Z"
+    },
+    {
+      "id": 152881177227,
+      "name": "verify / browser-ui (desktop-chromium, 2)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152881177227",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:28:17Z",
+      "completed_at": "2026-12-15T20:40:21Z"
+    },
+    {
+      "id": 152881177228,
+      "name": "verify / browser-ui (touch-chromium, 1)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152881177228",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:25:16Z",
+      "completed_at": "2026-12-15T20:37:14Z"
+    },
+    {
+      "id": 152881177230,
+      "name": "verify / browser-ui (touch-chromium, 3)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152881177230",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:28:12Z",
+      "completed_at": "2026-12-15T20:37:52Z"
+    },
+    {
+      "id": 152881177273,
+      "name": "verify / browser-ui (touch-chromium, 2)",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152881177273",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:25:17Z",
+      "completed_at": "2026-12-15T20:34:30Z"
+    },
+    {
+      "id": 152886697249,
+      "name": "verify / campaign-soak",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152886697249",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:32:57Z",
+      "completed_at": "2026-12-15T20:33:25Z"
+    },
+    {
+      "id": 152892016685,
+      "name": "verify / gate",
+      "html_url": "https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/49638746754/job/152892016685",
+      "conclusion": "success",
+      "started_at": "2026-12-15T20:40:24Z",
+      "completed_at": "2026-12-15T20:41:06Z"
+    }
+  ]
+}
