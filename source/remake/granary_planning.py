@@ -104,8 +104,6 @@ class Network:
         self.granary_locks = self.war | self.restricted
         self.stats = Counter()
         self._donors = {} if context else None
-        if context and context.rows is not None and automatic and quote_only and except_id is None:
-            self._donors = context.rows.granary
         self.route_cache = {}
         self.route_query = None
         self.rejected = defaultdict(Counter)

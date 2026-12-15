@@ -26,7 +26,7 @@ def route_book(game, state, owner, weather):
 
 
 class SupplySources:
-    def __init__(self, game, state, owner, *, cache=None):
+    def __init__(self, game, state, owner):
         self.cities = {key: city for key, city in state.cities.items() if city.owner == owner}
         self.activity = transport_capacity.activity(state)
         self.posts = domestic.appointments(state, owner)
@@ -37,9 +37,6 @@ class SupplySources:
         self.assigned = {ident for row in state.extension['ai_strategy'].get(owner, {}).get('orders', ())
                          if row['march_id'] is None and row['departure_turn'] >= state.turn
                          for ident in row['officers']}
-        # Always read the current roster, activity and assignments. Only
-        # the synchronous recovery scheduler supplies a cross-order cache.
-        self.rows = cache.source_rows(state, owner, self) if cache is not None else None
         self._blockers = {}
         self._escorts = {}
         self._policies = {}

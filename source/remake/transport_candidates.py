@@ -55,19 +55,16 @@ class Pass:
 
     def next_plan(self):
         self.route_facts = None
-        self._reset_sources()
+        self.sources = None
+        self.network = self.regional = None
+        self.donor_rows = {}
+        self.donor_pages = {}
         self.priced_demand = None
         self.remaining_by_date = {}
         self.absent_buyers = None
         self.followup_targets = None
         self.lane_reasons = None
         self.failures.clear()
-
-    def _reset_sources(self):
-        self.sources = None
-        self.network = self.regional = None
-        self.donor_rows = {}
-        self.donor_pages = {}
 
     def _search_routes(self, game, state, owner, pairs, policy):
         # One scheduler phase changes money, stock and escorts. Its routes,
@@ -491,11 +488,6 @@ class Pass:
         gates = books >= BOOK, books >= BUY + BOOK
         if cache.plan is not plan or cache.dirty:
             cache.refresh(state, self.owner, plan)
-        # Bind before reading any cached lane. A faction-wide change of
-        # duties can invalidate an otherwise unchanged source and its offers.
-        if self.sources is None and self.route_facts is not None and self.features.get('incremental'):
-            self.sources = supply_sources.SupplySources(self.game, state, self.owner, cache=cache)
-            self.donor_rows = self.sources.rows.ordinary
         groups, by_target = defaultdict(list), defaultdict(list)
         for target, demand in active.items():
             missing = []
@@ -639,10 +631,8 @@ class Pass:
                 if book is not self.routes and (book is not None or isinstance(self.routes, supply_sources.RouteBook)):
                     self.routes = book if book is not None else {}
                     self.prepared_directions.clear()
-                    if self.sources is not None:
-                        self._reset_sources()
                     if self.city_offers is not None:
-                        self.city_offers.clear_routes()
+                        self.city_offers.lanes.clear()
                 # A new route book replaces all of its derived prices. Its
                 # lifetime ends at phase exit or a change to the date, weather,
                 # active roads, ownership, permissions, mode or grain scale.
@@ -653,7 +643,7 @@ class Pass:
                     self.route_facts = book.facts
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:
-                    self.city_offers.clear_routes()
+                    self.city_offers.lanes.clear()
                 self.trips.clear()
                 self.trip_weather = weather_snapshot
             for row in possible:
