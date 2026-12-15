@@ -228,6 +228,12 @@ def candidate_quotes(game, state):
         _quote_window.reset(token)
 
 
+def ice_free_window(game, state):
+    """Proven only for this read, never inferred from the turn number."""
+    window = _quote_window.get()
+    return window is not None and window[0] is game and window[1] is state and not window[5]
+
+
 def planning_choices(game, state):
     window = _quote_window.get()
     if window is not None and window[0] is game and window[1] is state:
@@ -423,8 +429,7 @@ def route_risk(game,state,quote,days):
         return ()
     # Every risk branch below requires at least state 1. The immutable
     # quotation window already checked every reach when dating the graph.
-    window = _quote_window.get()
-    if window is not None and window[0] is game and window[1] is state and not window[5]:
+    if ice_free_window(game, state):
         return ()
     forecasts = _planning_forecasts(game, state, quote)
     key = 'ice_risk', min(days, 10)
@@ -604,6 +609,15 @@ def _cargo_rates(workloads,rates):
 def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
     if not grain:
         return 0
+    calm, rates = cargo_weights(game, state, quote, position)
+    if rates is None:
+        return 0
+    if calm:
+        return rules._project_cargo(grain, remainder, rates)[0]
+    return _apply_cargo(grain, remainder, rates)[0]
+
+
+def cargo_weights(game, state, quote, position):
     forecast = _planning_forecasts(game, state, quote)
     key = ('cargo_weights', position)
     if forecast is not None and key in forecast:
@@ -619,11 +633,7 @@ def estimate_cargo(game,state,quote,grain,*,position=0,remainder=0):
             rates = _cargo_rates(tuple(n for _, n in segments), tuple(medium(state, p) for p, _ in segments))
         if forecast is not None:
             forecast[key] = calm, rates
-    if rates is None:
-        return 0
-    if calm:
-        return rules._project_cargo(grain, remainder, rates)[0]
-    return _apply_cargo(grain, remainder, rates)[0]
+    return calm, rates
 
 
 def checkpoint_cargo(game,state,quote,grain,*,position=0,remainder=0):

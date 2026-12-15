@@ -11,6 +11,59 @@ from remake.errors import GameError
 
 
 class WinterForecastTests(TestCase):
+    def test_fresh_capacity_proof_ends_at_same_tick_weather_change(self):
+        from remake import logistics, transport_capacity
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        state.extension.setdefault(transport_capacity.POOL, {})
+        pool = state.extension[weather.POOL]
+        for row in pool['ice'].values():
+            row.update(index=0, state=0)
+        reach = next(iter(pool['ice']))
+        quote = dict(routes=[dict(river_segments=[dict(reach_id=reach)])])
+        with game._strategy_routes():
+            with travel.candidate_quotes(game, state):
+                self.assertTrue(travel.ice_free_window(game, state))
+                self.assertTrue(logistics.safe_capacity_route(game, state, quote))
+            self.assertFalse(travel.ice_free_window(game, state))
+            pool['ice'][reach].update(index=10000, state=3)
+            with travel.candidate_quotes(game, state):
+                self.assertFalse(travel.ice_free_window(game, state))
+                self.assertFalse(logistics.safe_capacity_route(game, state, quote))
+
+    def test_fresh_market_terms_share_geometry_but_reprice_troops_and_wait(self):
+        from remake import regional_procurement, supply_batch, transport_candidates, transport_capacity
+        game = self.campaign()
+        state = game.state
+        state.phase, state.month = 'ai', 7
+        pool = state.extension[weather.POOL]
+        for row in pool['regions'].values():
+            row.update(depth=0, severity=0, cold=0)
+        for row in pool['ice'].values():
+            row.update(index=0, state=0)
+        ident = next(i for i,o in state.officers.items() if o.troops)
+        officer = state.officers[ident]
+        out, back = self.route(game, river=True)
+        op = transport_candidates.Pass(game, state, officer.faction_id, efficient=True)
+        op.route_facts = supply_batch.RouteFacts()
+        with patch.object(transport_capacity,'physical',wraps=transport_capacity.physical) as profile:
+            amounts = []
+            for strength in (0, 1, 99, 100, 3000, 9999):
+                officer.troops = strength
+                batch = supply_batch.RouteBatch(op)
+                for route, offset in ((out, 0), (back, out['days'])):
+                    paid = regional_procurement._meal(game,state,route,ident,offset=offset,batch=batch)
+                    self.assertEqual(paid,regional_procurement._meal(game,state,route,ident,offset=offset))
+                    batch.profile(route)
+                    amounts.append(paid[1])
+            self.assertEqual(profile.call_count, 2)
+            self.assertEqual(len(op.route_facts.meals), 2)
+            self.assertGreater(amounts[-1],amounts[1])
+            op.next_plan()
+            supply_batch.RouteBatch(op).profile(out)
+            self.assertEqual(profile.call_count,3)
+
     @classmethod
     def setUpClass(cls):
         cls.catalog=Catalog(ROOT/'game/data/campaigns/200-01.json')
@@ -38,6 +91,122 @@ class WinterForecastTests(TestCase):
                 returning=route_hazards.evaluate_leg(self.catalog.data,row,b,a,3)
                 return game._quote([a,b],[outward]),game._quote([b,a],[returning])
         self.fail('Actual catalog route required')
+
+    def test_calm_whole_prices_cover_both_directions_offsets_and_overnight_rounding(self):
+        game = self.campaign()
+        state = game.state
+        state.phase, state.month, state.day = 'ai', 7, 11
+        pool = state.extension[weather.POOL]
+        for row in pool['regions'].values():
+            row.update(depth=0, severity=0, cold=0)
+        for cell in pool['ice'].values():
+            cell.update(index=0,state=0)
+        prices = forecast.ClearPrices(game,state)
+        covered = set()
+        overnight = 0
+        for row in game._known_routes(None):
+            for a,b in ((row['from'],row['to']),(row['to'],row['from'])):
+                if not route_hazards.route_allowed(self.catalog.data,row,a,b):
+                    continue
+                leg = route_hazards.evaluate_leg(self.catalog.data,row,a,b,3)
+                quote = game._quote([a,b],[leg])
+                facts = prices.get(quote,0)
+                if facts is None:
+                    continue
+                covered.add(leg['mode'])
+                overnight += facts['extra_days']>0
+                last = prices.prices[id(quote)][1][0]
+                for offset in (0,last):
+                    expected = prices.get(quote,offset)
+                    for strict in (False,True):
+                        scalar = forecast.estimate(game,state,quote,start_in=offset,conservative=strict)
+                        self.assertEqual(expected,scalar,(a,b,offset,strict))
+                self.assertIsNone(prices.get(quote,last+1))
+                facts.clear()
+                self.assertTrue(prices.get(quote,0))
+        self.assertTrue({'land','sea','river'} <= covered)
+        self.assertGreater(overnight,0)
+
+    def test_dated_return_falls_back_beyond_clear_window_and_on_same_tick_weather_change(self):
+        from remake import supply_batch, transport_candidates
+        game = self.campaign()
+        state = game.state
+        state.phase, state.month, state.day = 'ai', 7, 1
+        pool = state.extension[weather.POOL]
+        for row in pool['regions'].values():
+            row.update(depth=0, severity=0, cold=0)
+        for cell in pool['ice'].values():
+            cell.update(index=0,state=0)
+        out,back = self.route(game)
+        ident = next(i for i,o in state.officers.items() if o.troops)
+        owner = state.officers[ident].faction_id
+        def operation():
+            return transport_candidates.Pass(game,state,owner,efficient=True,features={'route_reuse':True})
+        op = operation()
+        batch = supply_batch.RouteBatch(op)
+        prices = batch.clear_prices = forecast.ClearPrices(game,state)
+        route = game._quote(out['path']+back['path'][1:],out['routes']+back['routes'])
+        with patch.object(forecast,'_clear_leg',wraps=forecast._clear_leg) as leg:
+            initial = batch.outlook(route)
+            self.assertEqual(leg.call_count,2)
+            self.assertEqual(initial,forecast.estimate(game,state,route))
+            with patch.object(forecast,'estimate',wraps=forecast.estimate) as full:
+                both = batch.trip(out,back,[ident],strict=True)
+                self.assertEqual(full.call_count,0)
+            self.assertEqual(leg.call_count,2)
+            self.assertEqual(both,operation().trip(out,back,[ident],strict=True))
+        first_ineligible = prices.prices[id(back)][1][0]+1
+        with patch.object(forecast,'estimate',wraps=forecast.estimate) as full:
+            late = batch.outlook(back,first_ineligible)
+            self.assertEqual(full.call_count,1)
+        self.assertEqual(late,forecast.estimate(game,state,back,start_in=first_ineligible))
+        pool['regions']['liaodong'].update(severity=1,depth=3)
+        with self.assertRaises(ValueError):
+            forecast.ClearPrices(game,state)
+        refreshed = supply_batch.RouteBatch(operation())
+        self.assertFalse(refreshed.calm)
+        self.assertEqual(refreshed.outlook(out),forecast.estimate(game,state,out))
+
+    def test_batch_shipment_keeps_exact_daily_losses_and_published_escort_meals(self):
+        from remake import logistics, regional_procurement, supply_batch, transport_candidates, transport_capacity
+        game = self.campaign()
+        state = game.state
+        state.phase = 'ai'
+        pool = state.extension[weather.POOL]
+        officer = next(i for i,o in state.officers.items() if o.troops > 0)
+        owner = state.officers[officer].faction_id
+        operation = transport_candidates.Pass(game, state, owner, efficient=True,
+                                               features={'route_reuse':True})
+        leg, back = self.route(game, river=True)
+        for grade in (0, 1, 3):
+            for region in pool['regions'].values():
+                region.update(depth=0, severity=0)
+            for cell in pool['ice'].values():
+                cell.update(index=(0,3000,6500,10000)[grade],state=grade)
+            prices = supply_batch.RouteBatch(operation)
+            self.assertEqual(prices.calm, grade == 0)
+            for q in (leg, back):
+                self.assertEqual(prices.profile(q),transport_capacity.physical(game,state,q))
+                for offset in (0,1,23):
+                    self.assertEqual(regional_procurement._meal(game,state,q,officer,offset=offset,batch=prices),
+                                     regional_procurement._meal(game,state,q,officer,offset=offset))
+                for offset in (0, 4, 28):
+                    with patch.object(forecast,'estimate',wraps=forecast.estimate) as calls:
+                        first = prices.outlook(q,offset)
+                        self.assertIs(prices.outlook(q,offset),first)
+                        self.assertEqual(calls.call_count,1)
+                    self.assertEqual(first,forecast.estimate(game,state,q,start_in=offset))
+                for stock,room,rations in ((100,80,25),(9,100,15),(1000,0,20),(100000,60000,1)):
+                    policy = dict(max_grain=50)
+                    capacity = transport_capacity.loading(game,state,owner,policy,q,rations,stock,room,
+                                                          automatic=True,profile=prices.profile(q))
+                    self.assertEqual(prices.cargo_limit(policy,q,rations,stock,room,automatic=True),
+                                     capacity['max_cargo'])
+                    self.assertEqual(prices.nominal(q,stock),logistics.projected_grain(game,q,stock))
+                for need,limit in ((0,100),(1,1),(1,750),(1234,4000),(9999,5000),(101,0)):
+                    gross = logistics.gross_shipment(game,q,need,limit,state=state)
+                    net = logistics.projected_grain(game,q,gross,state=state)
+                    self.assertEqual(prices.shipment(q,need,limit),(gross,net))
 
     def test_repeated_step_prices_keep_partial_days_and_all_rate_dimensions(self):
         step = forecast._normal_step

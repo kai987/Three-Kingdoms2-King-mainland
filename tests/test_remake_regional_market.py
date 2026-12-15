@@ -76,6 +76,49 @@ def item(game):
 
 
 class RegionalMarketTests(TestCase):
+    def test_generation_rejects_late_or_unaffordable_routes_before_calm_meal_pricing(self):
+        from remake import regional_procurement as market, supply_batch, transport_candidates
+        game = controlled()
+        state = game.state
+        target = state.cities[TARGET]
+        planner = Planner(game, state, OWNER)
+        choices, rejected = planner._sources(target, SOURCE, None, 'procurement', False, False)
+        self.assertEqual(len(choices),1)
+        city, policy, actor, stock, amount, price = choices[0]
+        op = transport_candidates.Pass(game, state, OWNER, efficient=True)
+        for minimum, expected in ((None,'unsafe_ice'), ((stock+1,0),'too_late_or_already_covered'),
+                                  ((stock+1,1000),'source_rations'), ((stock,1000),None)):
+            batch = supply_batch.RouteBatch(op)
+            self.assertTrue(batch.calm)
+            def quote(pricing):
+                return planner.options(target,1000,prepared=(choices,rejected),route_batch=pricing,
+                                       coordination_safety=lambda *args:minimum)
+            baseline = quote(None)
+            with patch.object(market, '_meal', wraps=market._meal) as meals:
+                result = quote(batch)
+                self.assertEqual(result,baseline)
+                if expected:
+                    self.assertGreater(result[1][expected],0)
+                    self.assertEqual(meals.call_count,0)
+                else:
+                    self.assertGreater(meals.call_count,0)
+                    self.assertTrue(result[0])
+
+    def test_generation_weather_rejection_precedes_market_budget(self):
+        from remake import regional_procurement as market, supply_batch, transport_candidates
+        game = controlled()
+        state = game.state
+        batch = supply_batch.RouteBatch(transport_candidates.Pass(game,state,OWNER,efficient=True))
+        batch.calm = False
+        planner = Planner(game,state,OWNER)
+        with patch.object(market, '_priced_meal_terms',return_value=None), patch.object(
+                market, '_meal', wraps=market._meal) as price:
+            bids, reasons = planner.options(state.cities[TARGET],1000,source=SOURCE,
+                route_batch=batch,coordination_safety=lambda *_: self.fail('ice must reject first'))
+        self.assertFalse(bids)
+        self.assertGreater(reasons['unsafe_ice'],0)
+        self.assertEqual(price.call_count,2*reasons['unsafe_ice'])
+
     def test_price_vectors_and_properties(self):
         values=(0,2000,2499,2500,4999,5000,9999,10000,15000,19999,20000,24999,25000,27000)
         expected=(4,4,4,3,3,1,1,0,0,0,-1,-1,-2,-2)
@@ -262,6 +305,38 @@ class RegionalMarketTests(TestCase):
             self.assertEqual(grouped.options(city, 1200, deadline=deadline, prepared=prepared[city.id]),
                              reference.options(city, 1200, deadline=deadline))
 
+    def test_changed_donor_subset_is_traversed_once_and_reuses_prepared_direction_books(self):
+        game = controlled()
+        state = game.state
+        state.extension['logistics']['cities'][SOURCE]['policy']['enabled'] = True
+        plan = faction_economy.plan(game,state,OWNER)
+        def planner():
+            return Planner(game,state,OWNER,decision=plan,automatic=True,coordinated=True,reuse_sources=True)
+        group, scalar = planner(), planner()
+        group.route_query = logistics._supply_routes
+        holdings = list(group.holdings)
+        requests = [(c,30 if n%2 else 31) for n,c in enumerate(holdings)]
+        visited = []
+        class Reads(list):
+            def __iter__(self):
+                visited.append(True)
+                return super().__iter__()
+        group.holdings = Reads(holdings)
+        sources = frozenset([SOURCE])
+        prepared = group.prepare_page(requests,sources,False)
+        self.assertEqual(len(visited),1)
+        self.assertTrue(prepared[TARGET][0])
+        with patch.object(group,'_route_book',wraps=group._route_book) as book:
+            for city,deadline in requests:
+                got = group.options(city,1200,deadline=deadline,prepared=prepared[city.id])
+                ref = scalar.options(city,1200,deadline=deadline,sources=sources)
+                self.assertEqual(got,ref)
+                self.assertEqual(list(got[1].items()),list(ref[1].items()))
+            self.assertEqual(book.call_count,0)
+            group.prepare_page(requests,frozenset(),False)
+            group.options(state.cities[TARGET],1200,prepared=prepared[TARGET])
+            self.assertEqual(book.call_count,1)
+
     def test_scheduler_reuses_sources_only_for_the_current_decision(self):
         game = controlled()
         state = game.state
@@ -277,6 +352,31 @@ class RegionalMarketTests(TestCase):
         state.cities[SOURCE].gold = 0
         current = Planner(game, state, OWNER)
         self.assertEqual(current.options(target, 1200, source=SOURCE), ([], {'source_gold': 1}))
+
+    def test_procurement_shortfalls_keep_rejection_order_and_expire_prices(self):
+        from remake.regional_procurement import Planner
+        game = controlled()
+        state = game.state
+        city = state.cities[SOURCE]
+        before = city.gold
+        row = grain_market.row(state,SOURCE)
+        city.gold = row['stock'] = 0
+        with patch.object(pricing,'snapshot',wraps=pricing.snapshot) as prices:
+            def offer():
+                return Planner(game,state,OWNER,reuse_sources=True)._source_offer(city,'procurement',False,False)
+            self.assertEqual(offer(),(None,'source_stock'))
+            row['stock'] = 1
+            self.assertEqual(offer(),(None,'source_gold'))
+            prices.assert_not_called()
+            city.gold = before
+            plan = Planner(game,state,OWNER,reuse_sources=True)
+            initial = plan._price(SOURCE)
+            self.assertEqual(plan._price(SOURCE),initial)
+            self.assertEqual(prices.call_count,1)
+            pricing.pool(state)['snapshots'][SOURCE] = [0,10000]
+            fresh = Planner(game,state,OWNER,reuse_sources=True)
+            self.assertNotEqual(initial['band'],fresh._price(SOURCE)['band'])
+            self.assertEqual(prices.call_count,2)
 
     def test_battle_uses_target_snapshot_and_competes_for_the_last_batch(self):
         game, _, player=objectives.CoalitionBattleTests().ready()

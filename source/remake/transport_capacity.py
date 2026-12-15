@@ -160,12 +160,12 @@ def base_capacity(state):
     return 5_000 * (grain_units.CURRENT if state.extension.get(grain_units.FIELD) == grain_units.CURRENT else 1)
 
 
-def physical(game, state, quote):
+def physical(game, state, quote, *, stages=None):
     """Use the actual directional stages, with embark and waiting excluded."""
     rules = game.catalog.data.get('travel_rules', {})
     modes, limiting = set(), None
     for leg in quote['routes']:
-        for kind, _, place in logistics_rules.leg_parts(leg, rules, locations=True):
+        for kind, _, place in logistics_rules.located_parts(leg, rules, stages):
             if kind not in RATIOS:
                 continue
             modes.add('river' if kind.startswith('river_') else 'sea' if kind == 'sea' else 'land')
