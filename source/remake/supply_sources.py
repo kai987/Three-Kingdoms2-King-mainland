@@ -1,5 +1,10 @@
 """Shared inputs for one faction's synchronous, read-only supply enumeration."""
-from . import city_economy, domestic, facilities, historical_campaigns, logistics, transport_capacity
+from . import city_economy, domestic, facilities, historical_campaigns, logistics, staging_supply, transport_capacity
+
+
+class RouteBook(dict):
+    """Policy-indexed paths for one faction with one dated physical context."""
+    facts = None
 
 
 def route_book(game, state, owner, weather):
@@ -11,11 +16,12 @@ def route_book(game, state, owner, weather):
     owners = {c.owner for c in state.cities.values()}
     transit = frozenset(f for f in owners if historical_campaigns.transit_allowed(state, owner, f))
     territory = tuple((key, city.owner) for key, city in state.cities.items())
-    signature = (state.turn, territory, transit, transport_capacity.enabled(state, 'mode_aware_ai_policy'))
+    signature = (state.turn, territory, transit, transport_capacity.enabled(state, 'mode_aware_ai_policy'),
+                 transport_capacity.enabled(state), transport_capacity.base_capacity(state))
     key = 'faction_supply_paths', owner
     record = phase[1].get(key)
     if record is None or record[0] is not roads or record[1] is not weather or record[2] != signature:
-        record = phase[1][key] = roads, weather, signature, {}
+        record = phase[1][key] = roads, weather, signature, RouteBook()
     return record[3]
 
 
@@ -33,6 +39,28 @@ class SupplySources:
                          for ident in row['officers']}
         self._blockers = {}
         self._escorts = {}
+        self._policies = {}
+        self._held = None
+
+    def policy(self, state, city, *, automatic):
+        """All automatic channels read the same policy until Pass.next_plan."""
+        if not automatic:
+            return state.extension['logistics']['cities'][city.id]['policy']
+        if city.id not in self._policies:
+            raw = state.extension['logistics']['cities'][city.id]['policy']
+            self._policies[city.id] = transport_capacity.ai_policy(state, city.owner, raw, automatic=True)
+        return self._policies[city.id]
+
+    def unstaged(self, state, city):
+        # Scope is one read, even on failed orders. Revalidate the active
+        # bookings once and leave room, reserves and spending to each caller.
+        if self._held is None:
+            held = {}
+            for row in staging_supply.active(state):
+                key = row['city']
+                held[key] = held.get(key, 0) + row['reserved']
+            self._held = held
+        return max(0, city.grain - self._held.get(city.id, 0))
 
     def blocker(self, state, city):
         # This object belongs to one plan. Pass.next_plan discards it before
@@ -41,18 +69,24 @@ class SupplySources:
             self._blockers[city.id] = transport_capacity.dispatch_blocker(state, city, self.activity)
         return self._blockers[city.id]
 
-    def lightest(self, game, state, city, policy, absent, locked, key, *, threatened=None):
+    def pick(self, game, state, city, policy, absent, locked, key):
         """Share automatic duty checks. Apply the channel's own absence and reservation rules."""
+        if len(city.roster.officer_ids) <= policy['reserve_officers']:
+            return None
         if city.id not in self._escorts:
             roster = tuple(i for i in city.roster.officer_ids
                            if state.officers[i].alive and state.officers[i].faction_id == city.owner)
             candidates = logistics._eligible(game, state, city, absent=(), automatic=True, capacity_checks=True)
             self._escorts[city.id] = roster, candidates
         roster, candidates = self._escorts[city.id]
-        if sum(i not in absent for i in roster) <= policy['reserve_officers']:
+        present = sum(i not in absent for i in roster) if absent else len(roster)
+        if present <= policy['reserve_officers']:
             return None
-        escort = min((i for i in candidates if i not in absent and i not in locked),
-                     key=lambda i: (state.officers[i].troops, key(i)), default=None)
+        return min((i for i in candidates if i not in absent and i not in locked),
+                   key=lambda i: (state.officers[i].troops, key(i)), default=None)
+
+    def lightest(self, game, state, city, policy, absent, locked, key, *, threatened=None):
+        escort = self.pick(game, state, city, policy, absent, locked, key)
         # Defence checks only the remaining troop total. If removing the
         # lightest eligible escort fails, no heavier escort can pass.
         if escort is None or not logistics.escort_defence(

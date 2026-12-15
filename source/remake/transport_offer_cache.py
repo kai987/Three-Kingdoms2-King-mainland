@@ -12,6 +12,7 @@ class CityOfferCache:
         self.plan = None
         self.dirty = set()
         self.blocked_pairs = set()
+        self.reverse = None
         self.holds = set()
 
     def after_order(self, row, success):
@@ -34,11 +35,19 @@ class CityOfferCache:
         self.budgets.clear()
         self.economy_rows.clear()
         self.lanes.clear()
+        self.plan = self.reverse = None
+
+    def conflicts(self, state, quote):
+        """Only purchases in this plan use the indexed, directional rule."""
+        if quote['purpose'] != 'procurement' or self.plan is None or quote['owner'] != self.plan.owner:
+            return regional_market.conflicts(state, quote)
+        return ('regional', quote['source'], quote['target']) in self.blocked_pairs
 
     def refresh(self, state, owner, plan):
         # A bounded shipment history can also drop an unrelated reverse-route
         # blocker. Pending granary reservations affect both ends before launch.
-        blocked = {('ordinary', a, b) for a, b in grain_dispatch._reverse_shipments(state, owner)}
+        self.reverse = grain_dispatch._reverse_shipments(state, owner)
+        blocked = {('ordinary', a, b) for a, b in self.reverse}
         if market_pricing.stage(state) >= market_pricing.PROCUREMENT:
             blocked.update(('regional', r['source'], r['target'])
                            for r in market_pricing.pool(state)['orders'].values()
