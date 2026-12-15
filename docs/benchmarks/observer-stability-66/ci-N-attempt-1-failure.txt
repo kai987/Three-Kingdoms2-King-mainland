@@ -1,0 +1,21 @@
+2026-12-15T15:37:30.6940517Z   1) [touch-chromium] › tests/browser_ui.spec.mjs:647:1 › new campaigns select the latest experiments and localize the observer transport ledger
+2026-12-15T15:37:30.6941271Z
+2026-12-15T15:37:30.6942083Z     TimeoutError: locator.click: Timeout 30000ms exceeded.
+2026-12-15T15:37:30.6942565Z     Call log:
+2026-12-15T15:37:30.6942974Z       - waiting for locator('#utility-menu summary')
+2026-12-15T15:37:30.6943586Z         - locator resolved to <summary>…</summary>
+2026-12-15T15:37:30.6944038Z       - attempting click action
+2026-12-15T15:37:30.6944506Z         - waiting for element to be visible, enabled and stable
+2026-12-15T15:37:30.6945047Z         - element is visible, enabled and stable
+2026-12-15T15:37:30.6945479Z         - scrolling into view if needed
+2026-12-15T15:37:30.6945843Z         - done scrolling
+2026-12-15T15:37:30.6946192Z         - performing click action
+2026-12-15T15:37:30.6946421Z
+2026-12-15T15:37:30.6946428Z
+2026-12-15T15:37:30.6946925Z       716 |  await expect(ledger.getByRole('columnheader',{name:'未覆蓋糧'})).toBeVisible();
+2026-12-15T15:37:30.6947558Z       717 |  await ledger.screenshot({path:test.info().outputPath('coordination-zh-Hant.png')});
+2026-12-15T15:37:30.6948038Z     > 718 |  await page.locator('#utility-menu summary').click();
+2026-12-15T15:37:30.6948387Z           |                                              ^
+2026-12-15T15:37:30.6948716Z       719 |  await page.locator('#language').selectOption('ja');
+2026-12-15T15:37:30.6949236Z       720 |  await expect(ledger.locator('summary')).toHaveText('輸送調整',{useInnerText:true});
+2026-12-15T15:37:30.6949765Z       721 |  if(await ledger.getAttribute('open')===null)await ledger.locator('summary').click();

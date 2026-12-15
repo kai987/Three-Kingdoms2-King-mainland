@@ -1,0 +1,747 @@
+{
+  "mode": "restore",
+  "browser": "156.0.8078.4",
+  "input": "5b9b813dc06107b6e5d9c6852bac7421f7dfab840ea1686e74b91540a98b1f59",
+  "heap": {
+    "heap": 204668928,
+    "inUse": 52374432,
+    "free": 137697936,
+    "chunks": 15137
+  },
+  "samples": [
+    {
+      "turn": 736,
+      "ms": 1196.3000001907349,
+      "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "main": {
+        "minor": 1,
+        "major": 0,
+        "minor_ms": 3.922,
+        "major_ms": 0,
+        "other_gc_events": 1,
+        "wasm_events": 0
+      }
+    },
+    {
+      "turn": 736,
+      "ms": 1075.7999999523163,
+      "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "main": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "turn": 736,
+      "ms": 1191.5999999046326,
+      "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "main": {
+        "minor": 1,
+        "major": 1,
+        "minor_ms": 4.868,
+        "major_ms": 13.81,
+        "other_gc_events": 103,
+        "wasm_events": 0
+      }
+    },
+    {
+      "turn": 736,
+      "ms": 1115.7999999523163,
+      "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+      "rng": {
+        "state": 344408182,
+        "draws": 59116
+      },
+      "main": {
+        "minor": 1,
+        "major": 0,
+        "minor_ms": 4.019,
+        "major_ms": 0,
+        "other_gc_events": 1,
+        "wasm_events": 0
+      }
+    }
+  ],
+  "calls": [
+    {
+      "op": "/api/load",
+      "before": {
+        "heap": 204668928,
+        "inUse": 52374384,
+        "free": 137697984,
+        "chunks": 15136
+      },
+      "id": 0,
+      "bridge": 816.2999999523163,
+      "bytes": 9475340,
+      "convert": 1.0999999046325684,
+      "runtime": 817.3999998569489,
+      "after": {
+        "heap": 204668928,
+        "inUse": 71704208,
+        "free": 118368160,
+        "chunks": 45549
+      },
+      "python": {
+        "phases": {
+          "validate": 117.59999999999948,
+          "view": 71.3999999999997,
+          "_decorate_view": 27.800000000000047,
+          "_dispatch": 651.3,
+          "pack": 67.29999999999947,
+          "_encode": 77.7000000000001
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 42.49999999999909,
+        "collections": [
+          0,
+          48,
+          0
+        ],
+        "collected": 3
+      },
+      "js": {
+        "minor": 1,
+        "major": 1,
+        "minor_ms": 1.493,
+        "major_ms": 3.492,
+        "other_gc_events": 32,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/command",
+      "before": {
+        "heap": 204668928,
+        "inUse": 71700224,
+        "free": 118372144,
+        "chunks": 45605
+      },
+      "id": 1,
+      "bridge": 1098.8999998569489,
+      "bytes": 5323138,
+      "convert": 0.5,
+      "runtime": 1099.5999999046326,
+      "after": {
+        "heap": 204668928,
+        "inUse": 82256632,
+        "free": 107815736,
+        "chunks": 69398
+      },
+      "python": {
+        "phases": {
+          "_ai": 704.3999999999996,
+          "_observe_turn": 812.8000000000002,
+          "validate": 83.89999999999986,
+          "view": 60.300000000000686,
+          "_decorate_view": 29.09999999999968,
+          "_dispatch": 1034.4999999999995,
+          "pack": 3.8999999999997925,
+          "_encode": 51.40000000000011
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 0.5000000000006111,
+        "collections": [
+          0,
+          80,
+          0
+        ],
+        "collected": 0
+      },
+      "js": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/save",
+      "before": {
+        "heap": 204668928,
+        "inUse": 82249984,
+        "free": 107822384,
+        "chunks": 69487
+      },
+      "id": 2,
+      "bridge": 141.20000004768372,
+      "bytes": 2124416,
+      "convert": 37.09999990463257,
+      "runtime": 184.70000004768372,
+      "after": {
+        "heap": 204668928,
+        "inUse": 76214472,
+        "free": 113857896,
+        "chunks": 79563
+      },
+      "python": {
+        "phases": {
+          "_dispatch": 115.29999999999951,
+          "_encode": 22.700000000000387
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 36.7999999999995,
+        "collections": [
+          0,
+          11,
+          0
+        ],
+        "collected": 35443
+      },
+      "js": {
+        "minor": 3,
+        "major": 0,
+        "minor_ms": 26.203,
+        "major_ms": 0,
+        "other_gc_events": 3,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/load",
+      "before": {
+        "heap": 204668928,
+        "inUse": 76213664,
+        "free": 113858704,
+        "chunks": 79569
+      },
+      "id": 3,
+      "bridge": 581.5,
+      "bytes": 5303809,
+      "convert": 0.7000000476837158,
+      "runtime": 582.2999999523163,
+      "after": {
+        "heap": 204668928,
+        "inUse": 76029504,
+        "free": 114042864,
+        "chunks": 79674
+      },
+      "python": {
+        "phases": {
+          "validate": 79.10000000000039,
+          "view": 58.100000000000485,
+          "_decorate_view": 28.29999999999977,
+          "_dispatch": 509.00000000000034,
+          "pack": 3.7000000000002586,
+          "_encode": 52.90000000000017
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 50.3000000000009,
+        "collections": [
+          0,
+          38,
+          0
+        ],
+        "collected": 0
+      },
+      "js": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/command",
+      "before": {
+        "heap": 204668928,
+        "inUse": 76026264,
+        "free": 114046104,
+        "chunks": 79685
+      },
+      "id": 4,
+      "bridge": 990.0999999046326,
+      "bytes": 5323138,
+      "convert": 0.6000001430511475,
+      "runtime": 990.7999999523163,
+      "after": {
+        "heap": 204668928,
+        "inUse": 82447696,
+        "free": 107624672,
+        "chunks": 89615
+      },
+      "python": {
+        "phases": {
+          "_ai": 627.8000000000006,
+          "_observe_turn": 697.5000000000007,
+          "validate": 82.60000000000022,
+          "view": 60.09999999999849,
+          "_decorate_view": 30.699999999999505,
+          "_dispatch": 920.2000000000004,
+          "pack": 4.099999999999326,
+          "_encode": 55.69999999999986
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 0.300000000000189,
+        "collections": [
+          0,
+          68,
+          0
+        ],
+        "collected": 0
+      },
+      "js": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/save",
+      "before": {
+        "heap": 204668928,
+        "inUse": 82442040,
+        "free": 107630328,
+        "chunks": 89635
+      },
+      "id": 5,
+      "bridge": 112.70000004768372,
+      "bytes": 2124416,
+      "convert": 52.200000047683716,
+      "runtime": 171.40000009536743,
+      "after": {
+        "heap": 204668928,
+        "inUse": 82442744,
+        "free": 107629624,
+        "chunks": 89627
+      },
+      "python": {
+        "phases": {
+          "_dispatch": 82.40000000000158,
+          "_encode": 26.39999999999887
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 0.09999999999976694,
+        "collections": [
+          0,
+          11,
+          0
+        ],
+        "collected": 0
+      },
+      "js": {
+        "minor": 2,
+        "major": 0,
+        "minor_ms": 43.116,
+        "major_ms": 0,
+        "other_gc_events": 2,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/load",
+      "before": {
+        "heap": 204668928,
+        "inUse": 82442056,
+        "free": 107630312,
+        "chunks": 89639
+      },
+      "id": 6,
+      "bridge": 589,
+      "bytes": 5303809,
+      "convert": 0.6000001430511475,
+      "runtime": 589.7999999523163,
+      "after": {
+        "heap": 204668928,
+        "inUse": 76044256,
+        "free": 114028112,
+        "chunks": 93601
+      },
+      "python": {
+        "phases": {
+          "validate": 78.40000000000025,
+          "view": 107.5000000000017,
+          "_decorate_view": 27.000000000001023,
+          "_dispatch": 510.9999999999992,
+          "pack": 3.8000000000000256,
+          "_encode": 56.400000000000006
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 50.39999999999978,
+        "collections": [
+          0,
+          38,
+          0
+        ],
+        "collected": 35445
+      },
+      "js": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/command",
+      "before": {
+        "heap": 204668928,
+        "inUse": 76040992,
+        "free": 114031376,
+        "chunks": 93570
+      },
+      "id": 7,
+      "bridge": 1076.7000000476837,
+      "bytes": 5323138,
+      "convert": 0.6000001430511475,
+      "runtime": 1077.4000000953674,
+      "after": {
+        "heap": 204668928,
+        "inUse": 82292440,
+        "free": 107779928,
+        "chunks": 92964
+      },
+      "python": {
+        "phases": {
+          "_ai": 708.3000000000013,
+          "_observe_turn": 779.8999999999996,
+          "validate": 85.20000000000039,
+          "view": 60.0000000000005,
+          "_decorate_view": 30.49999999999997,
+          "_dispatch": 1006.1999999999998,
+          "pack": 3.8000000000000256,
+          "_encode": 56.69999999999931
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 60.80000000000041,
+        "collections": [
+          0,
+          68,
+          0
+        ],
+        "collected": 773
+      },
+      "js": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/save",
+      "before": {
+        "heap": 204668928,
+        "inUse": 82286816,
+        "free": 107785552,
+        "chunks": 92968
+      },
+      "id": 8,
+      "bridge": 112.39999985694885,
+      "bytes": 2124416,
+      "convert": 49.90000009536743,
+      "runtime": 168.09999990463257,
+      "after": {
+        "heap": 204668928,
+        "inUse": 82287448,
+        "free": 107784920,
+        "chunks": 92957
+      },
+      "python": {
+        "phases": {
+          "_dispatch": 83.09999999999995,
+          "_encode": 25.100000000000122
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 0,
+        "collections": [
+          0,
+          11,
+          0
+        ],
+        "collected": 0
+      },
+      "js": {
+        "minor": 2,
+        "major": 0,
+        "minor_ms": 40.96,
+        "major_ms": 0,
+        "other_gc_events": 2,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/load",
+      "before": {
+        "heap": 204668928,
+        "inUse": 82286776,
+        "free": 107785592,
+        "chunks": 92968
+      },
+      "id": 9,
+      "bridge": 541.2999999523163,
+      "bytes": 5303809,
+      "convert": 0.7000000476837158,
+      "runtime": 542.0999999046326,
+      "after": {
+        "heap": 204668928,
+        "inUse": 86238440,
+        "free": 103833928,
+        "chunks": 79911
+      },
+      "python": {
+        "phases": {
+          "validate": 83.89999999999986,
+          "view": 57.90000000000006,
+          "_decorate_view": 26.799999999999713,
+          "_dispatch": 468.60000000000036,
+          "pack": 3.6000000000004917,
+          "_encode": 54.700000000000415
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 0.39999999999906777,
+        "collections": [
+          0,
+          38,
+          0
+        ],
+        "collected": 0
+      },
+      "js": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/command",
+      "before": {
+        "heap": 204668928,
+        "inUse": 86235184,
+        "free": 103837184,
+        "chunks": 79935
+      },
+      "id": 10,
+      "bridge": 1027.7000000476837,
+      "bytes": 5323138,
+      "convert": 0.5999999046325684,
+      "runtime": 1028.3999998569489,
+      "after": {
+        "heap": 204668928,
+        "inUse": 85082456,
+        "free": 104989912,
+        "chunks": 105019
+      },
+      "python": {
+        "phases": {
+          "_ai": 654.399999999999,
+          "_observe_turn": 724.0000000000002,
+          "validate": 81.69999999999966,
+          "view": 66.30000000000003,
+          "_decorate_view": 30.49999999999997,
+          "_dispatch": 952.6000000000004,
+          "pack": 6.099999999999994,
+          "_encode": 57.800000000000296
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 56.59999999999954,
+        "collections": [
+          0,
+          68,
+          0
+        ],
+        "collected": 34257
+      },
+      "js": {
+        "minor": 0,
+        "major": 0,
+        "minor_ms": 0,
+        "major_ms": 0,
+        "other_gc_events": 0,
+        "wasm_events": 0
+      }
+    },
+    {
+      "op": "/api/save",
+      "before": {
+        "heap": 204668928,
+        "inUse": 85076848,
+        "free": 104995520,
+        "chunks": 105029
+      },
+      "id": 11,
+      "bridge": 148.79999995231628,
+      "bytes": 2124416,
+      "convert": 50.200000047683716,
+      "runtime": 204.40000009536743,
+      "after": {
+        "heap": 204668928,
+        "inUse": 85077520,
+        "free": 104994848,
+        "chunks": 105018
+      },
+      "python": {
+        "phases": {
+          "_dispatch": 119.10000000000132,
+          "_encode": 25.000000000000355
+        },
+        "gc_count": [
+          2,
+          0,
+          0
+        ],
+        "thresholds": [
+          2000,
+          10,
+          0
+        ],
+        "blocks": 0,
+        "python_gc_ms": 37.10000000000058,
+        "collections": [
+          0,
+          11,
+          0
+        ],
+        "collected": 0
+      },
+      "js": {
+        "minor": 2,
+        "major": 0,
+        "minor_ms": 41.784,
+        "major_ms": 0,
+        "other_gc_events": 2,
+        "wasm_events": 0
+      }
+    }
+  ]
+}
