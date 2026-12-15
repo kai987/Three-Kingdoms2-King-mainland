@@ -1,0 +1,9 @@
+{
+  "main": "1bf4e39b72e78461dd815e72648a3bafe476ea22",
+  "protocol": "339978cf88b3a9cad9f54cf2a58779882f7db6a1",
+  "builds": {
+    "E": "061fab04734cf963312538fd4a45d87087a87648",
+    "H": "00cd85fe5ae335e8676be266b4a9700d30412090"
+  },
+  "generation_reference": "b31355ec957a6e02709102df31e1d77434c443b1"
+}
