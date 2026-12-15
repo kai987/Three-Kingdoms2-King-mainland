@@ -16,10 +16,16 @@ def _json_numbers(value):
     quoted route data stable across a browser save download without changing
     the checksum format.
     """
+    if type(value) in (str, int, bool) or value is None:
+        return value
     if isinstance(value, dict):
         return {key: _json_numbers(item) for key, item in value.items()}
     if isinstance(value, list):
-        return [_json_numbers(item) for item in value]
+        # Geometry dominates this copy. A pair of plain integer coordinates
+        # needs a new list, but neither immutable component needs conversion.
+        return [item.copy() if type(item) is list and len(item) == 2
+                and type(item[0]) is int and type(item[1]) is int else _json_numbers(item)
+                for item in value]
     if type(value) is float and value.is_integer():
         return int(value)
     return value
@@ -98,7 +104,10 @@ def _river_leg(rules, route, leg, source, plain_speed):
         speed = _river_number(table.get(flow), 'Invalid river speed')
         distance = _river_number(segment.get('distance_km'), 'Invalid river segment distance')
         water_time += distance / speed
-        quoted.append(dict(_json_numbers(segment), flow=flow, speed_km_per_day=_json_numbers(speed)))
+        # evaluate_leg has already made a detached, normalized copy.
+        item = leg['river_segments'][len(quoted)]
+        item.update(flow=flow, speed_km_per_day=_json_numbers(speed))
+        quoted.append(item)
     land = _river_number(route.get('land_km', 0), 'Invalid river land distance', zero=True)
     embark = rules.get('river_embark_days', 1)
     if type(embark) is not int or embark < 0:

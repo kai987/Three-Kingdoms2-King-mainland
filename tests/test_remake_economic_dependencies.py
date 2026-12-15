@@ -47,6 +47,69 @@ class PlanningTests(TestCase):
         self.assertEqual(repr(actual),repr(reference))
         return actual
 
+    def test_phase_prices_are_borrowed_until_enrichment_and_results_are_private(self):
+        from remake import military_budget
+        budgets = military_budget.budgets
+        borrowed = {}
+        def observe(*args, **kw):
+            rows = budgets(*args, **kw)
+            prices = kw['memo'] if kw['memo'] is not None else kw['dependencies'].prices
+            for key, row in rows.items():
+                self.assertIs(row, prices[key][1])
+            borrowed.update(rows)
+            return rows
+        reference = repr(self.fresh())
+        scheduler = dict(economy_memo={}, budget_memo={}, forecast_memo={})
+        with patch.object(military_budget, 'budgets', side_effect=observe):
+            for options in ({}, scheduler, scheduler, {}):
+                plan = self.plan(**options)
+                self.assertEqual(repr(plan), reference)
+                self.assertEqual(borrowed.keys(), plan.budgets.keys())
+                for key, row in plan.budgets.items():
+                    self.assertIsNot(row, borrowed[key])
+                    self.assertNotIn('minimum_reserve', borrowed[key])
+                    row.clear()
+                for forecast in plan.cities.values():
+                    forecast.gaps.clear()
+                    forecast.balances.clear()
+                    forecast.convoy_receipts.append({'id': 1})
+                    for values in (forecast.risky_receipts, forecast.conditional_receipts,
+                                   forecast.receipts, forecast.wharf_receipts):
+                        values[1] = -1
+        self.check([])
+
+    def test_one_projection_per_plan_and_current_escort_and_march_rosters(self):
+        game, state, source = self.game, self.state, self.city.id
+        target = next(k for k in self.plan().cities if k != source)
+        first, second = self.city.roster.officer_ids[:2]
+        state.officers[first].troops = 311
+        state.officers[second].troops = 223
+        convoys = state.extension['logistics']['convoys']
+        marches = state.extension['travel']['marches']
+        convoys.append(dict(owner='wei', id=1001, source=source, target=target, officers=[first],
+                            delivery_done=False, status='outbound', target_march=None,
+                            cargo=dict(grain=200), journeys=[dict(arrival_turn=state.turn+1,
+                                                                 supply=dict(remaining=17))]))
+        def read():
+            return economy.plan(game, state, 'wei', coordinated=True)
+        def check(away, net):
+            with patch.object(logistics, 'planning_inbound', return_value=net) as inbound, \
+                 patch.object(granary_demand, 'inbound', return_value=dict(status='reliable', net=net, eta=1)):
+                result = read()
+                self.assertEqual(inbound.call_count, len(convoys))
+                self.assertEqual(result.active_away, away)
+                self.assertEqual(result.budgets[target]['inbound'], net)
+                with patch.object(game, '_ai_routes', None):
+                    self.assertEqual(repr(read()), repr(result))
+        check(311, 200)
+        marches.append(dict(owner='wei', kind='transfer', officers=[second], source=source,
+                            target=target, supply=dict(remaining=91)))
+        check(534, 139)
+        convoys.pop()
+        check(223, 0)
+        marches.pop()
+        check(0, 0)
+
     def test_cash_market_development_and_staff_changes_only_reprice_the_affected_city(self):
         state,city = self.state,self.city
         key = city.id
