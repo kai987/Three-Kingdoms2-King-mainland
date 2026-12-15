@@ -41,7 +41,6 @@ class SupplySources:
         self._escorts = {}
         self._policies = {}
         self._held = None
-        self._free = {}
 
     def policy(self, state, city, *, automatic):
         """All automatic channels read the same policy until Pass.next_plan."""
@@ -63,14 +62,6 @@ class SupplySources:
             self._held = held
         return max(0, city.grain - self._held.get(city.id, 0))
 
-    def free_grain(self, state, city):
-        # The same staging, relay and granary commitments apply across
-        # routes until next_plan discards this read after an order.
-        if city.id not in self._free:
-            self._free[city.id] = transport_capacity.current_grain(
-                state, city, unstaged=self.unstaged(state, city))
-        return self._free[city.id]
-
     def blocker(self, state, city):
         # This object belongs to one plan. Pass.next_plan discards it before
         # repricing after any order, including failed compound purchases.
@@ -86,21 +77,13 @@ class SupplySources:
             roster = tuple(i for i in city.roster.officer_ids
                            if state.officers[i].alive and state.officers[i].faction_id == city.owner)
             candidates = logistics._eligible(game, state, city, absent=(), automatic=True, capacity_checks=True)
-            self._escorts[city.id] = roster, candidates, {}
-        roster, candidates, ranked = self._escorts[city.id]
-        if not candidates:
+            self._escorts[city.id] = roster, candidates
+        roster, candidates = self._escorts[city.id]
+        present = sum(i not in absent for i in roster) if absent else len(roster)
+        if present <= policy['reserve_officers']:
             return None
-        spare = len(roster) - policy['reserve_officers']
-        if spare <= 0 or (spare <= len(absent) and sum(i in absent for i in roster) >= spare):
-            return None
-        # Ranking is independent of the caller's absences and reservations.
-        # Different channels may break ties differently for generated staff.
-        if key not in ranked:
-            ranked[key] = sorted(candidates, key=lambda i: (state.officers[i].troops, key(i)))
-        for ident in ranked[key]:
-            if ident not in absent and ident not in locked:
-                return ident
-        return None
+        return min((i for i in candidates if i not in absent and i not in locked),
+                   key=lambda i: (state.officers[i].troops, key(i)), default=None)
 
     def lightest(self, game, state, city, policy, absent, locked, key, *, threatened=None):
         escort = self.pick(game, state, city, policy, absent, locked, key)

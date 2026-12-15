@@ -199,9 +199,9 @@ def loading(game, state, owner, policy, quote, rations, available, other_limit, 
                 max_cargo=effective_cargo(profile['physical_capacity'], rations, limit, available, other_limit))
 
 
-def current_grain(state, city, *, except_order=None, unstaged=None):
+def current_grain(state, city, *, except_order=None):
     from . import staging_supply, strategic_granary, transshipment
-    return min(staging_supply.available(state, city) if unstaged is None else unstaged,
+    return min(staging_supply.available(state, city),
                strategic_granary.available(state, city, except_id=except_order)
                if strategic_granary.enabled(state) else max(0,city.grain-transshipment.credit(state,city.id)))
 

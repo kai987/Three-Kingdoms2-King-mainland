@@ -22,8 +22,6 @@ class RouteFacts:
         self.cargo = {}
         self.meals = {}
         self.directions = {}
-        self.windows = {}
-        self.open_legs = {}
         self.clear_prices = None
 
 
@@ -49,8 +47,6 @@ class RouteBatch:
         self.parts = facts.parts
         self.meals = facts.meals
         self.directions = facts.directions
-        self.windows = facts.windows
-        self.open_legs = facts.open_legs
         self.calm = not winter_weather.movement(state)
         self.physical = transport_capacity.enabled(state, 'physical_capacity')
         self.automatic = transport_capacity.automation(state, operation.owner)
@@ -101,38 +97,6 @@ class RouteBatch:
                 result = winter_forecast.estimate(self.game, self.state, route, start_in=offset)
             self.outlooks[key] = route, result
         return self.outlooks[key][1]
-
-    def _window(self, route):
-        key = id(route)
-        if key not in self.windows:
-            self.windows[key] = route, winter_forecast.unfrozen_window(
-                self.game, self.state, route, self.open_legs)
-        return self.windows[key][1]
-
-    def unfunded_reason(self, demand, route, back):
-        # Any real escort consumes a positive amount even without troops.
-        # A missing or unsafe return and a missed meal outrank affordability.
-        # Keep the ordinary path whenever either direction can freeze.
-        window = self._window(route)
-        if not window or not self._window(back):
-            return None
-        op = self.operation
-        early, late = window
-        # Remaining installments only decrease with later arrival.
-        if op._needed(demand, op._arrival(late)):
-            return 'source_rations'
-        if not op._needed(demand, op._arrival(early)):
-            return 'too_late_or_already_covered'
-        # Only the outward arrival can now change the reason. The return
-        # fits the forecast horizon at any offset, even for strict pricing.
-        days = self.outlook(route)['expected_arrival_days']
-        if demand.priority <= 2:
-            pressure = self.clear_prices.get(route, 0) if self.clear_prices else None
-            if pressure is None:
-                pressure = winter_forecast.estimate(self.game, self.state, route, conservative=True)
-            days = max(days, pressure['expected_arrival_days'])
-        return ('source_rations' if op._needed(demand, op._arrival(days))
-                else 'too_late_or_already_covered')
 
     def cargo_limit(self, policy, route, rations, available, room, *, automatic):
         """Only this scalar is consumed by ordinary donor and allocation probes."""
