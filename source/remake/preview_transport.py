@@ -36,26 +36,7 @@ def pack(rows):
     return dict(schema=SCHEMA, shared=pool, rows=result)
 
 
-class WirePreviews:
-    """Worker-private catalog data, borrowed only during synchronous JSON encoding."""
-
-    def __init__(self, value, *, expected_ids):
-        self._rows = _unpack(value, expected_ids=expected_ids, share=True)
-
-    def for_view(self):
-        from .view_transport import encoding
-        if encoding():
-            return self._rows
-        # Separate memo per row. Even nested coordinates must be editable
-        # independently in Python views, as they are after JSON decoding.
-        return [deepcopy(row) for row in self._rows]
-
-
 def unpack(value, *, expected_ids=None):
-    return _unpack(value, expected_ids=expected_ids, share=False)
-
-
-def _unpack(value, *, expected_ids, share):
     def identities(rows):
         if expected_ids is not None:
             ids = [row.get('id') if isinstance(row, dict) else None for row in rows]
@@ -98,18 +79,11 @@ def _unpack(value, *, expected_ids, share):
         if expanded > MAX_EXPANDED_BYTES:
             raise ValueError('Opening previews exceed expansion budget')
         planned.append(row)
-    # Charge every reference at its full expanded size before allocating.
-    # Only the private wire snapshot can reuse a detached copy of a pool slot.
-    slots = {}
     result = []
     for row in planned:
         decoded = deepcopy(row['values'])
         for field, index in row['refs'].items():
-            if share:
-                if index not in slots:
-                    slots[index] = deepcopy(pool[index]['value'])
-                decoded[field] = slots[index]
-            else:
-                decoded[field] = deepcopy(pool[index]['value'])
+            # Preserve independent mutable view containers across scenarios.
+            decoded[field] = deepcopy(pool[index]['value'])
         result.append(decoded)
     return result

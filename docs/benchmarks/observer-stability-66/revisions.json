@@ -1,0 +1,12 @@
+{
+  "main": "d403c8bded6f49ea9d5536b6026d607a8ad9fe2a",
+  "protocol": "1d84afb6c15b8dce1d68f3604b258945d74d63fc",
+  "builds": {
+    "K": "cf5d886b18f6ebf621ff7ef9bb5aff9a424ef4bd",
+    "N": "9ab97ea626a08ea58bcaacc8975332f4cd7e0ab3"
+  },
+  "diagnostics": {
+    "L": "0059ba029b7fb2c36193e67f25b8ca10e4d68ff8",
+    "M": "158c799a3897c0d5c8a263fc8545084dfe32c1ac"
+  }
+}

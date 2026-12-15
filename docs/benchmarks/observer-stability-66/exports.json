@@ -1,0 +1,40 @@
+{
+  "K": {
+    "commit": "cf5d886b18f6ebf621ff7ef9bb5aff9a424ef4bd",
+    "content": "e23da148c3b925f0a78e37b667ee2e88178cb5a7bc7aacb81043fbac21d1d130",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "1ed3a33e1382215ce616f94f7d36279e6ac22a30370e3c2e3770c3adc840dabb",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "ef3d90c9f0b1276678ae51a75babe63cebe7ee5386d5303b13f922eb861eadfe",
+      "runtime/build.json": "a7f6d9fcfff047543d4700f6d04643ae4b88d39162f108dcf5cebda5c673341b",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [],
+    "pyodide": "314.0.7"
+  },
+  "N": {
+    "commit": "9ab97ea626a08ea58bcaacc8975332f4cd7e0ab3",
+    "content": "a5604d5b82c00abf181367e259f22e31b16fb6d7ef042a9c77450c5e2d4e372a",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "b953afa772a8cdc341be7810e0e3e53b7414392e63436da91ec858b93658c466",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "87838ec3040473cd8f729befbff8897e649339ebeef29e75b8f671f3e3986561",
+      "runtime/build.json": "da8b23be160a05e58e436b671f590edcb2f161f5a4553cacfc123cbd5ef95d30",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [
+      "source/remake/browser_runtime.py",
+      "source/remake/preview_transport.py",
+      "source/remake/session.py"
+    ],
+    "pyodide": "314.0.7"
+  }
+}
