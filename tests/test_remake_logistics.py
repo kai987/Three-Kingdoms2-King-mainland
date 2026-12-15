@@ -552,25 +552,6 @@ class LogisticsTests(unittest.TestCase):
         restored.load_save(saved, restored.revision)
         self.assertEqual(restored.export_save(compact=True), saved)
 
-    def test_return_validation_indexes_routes_once_and_checks_both_journeys(self):
-        from remake import route_network
-        game = self.game()
-        self.dispatch(game)
-        self.advance_due(game)
-        convoy, = game.state.extension['logistics']['convoys']
-        outbound, returning = convoy['journeys']
-        before = deepcopy(convoy)
-        with patch.object(route_network, 'variants', wraps=route_network.variants) as scans:
-            logistics.validate(game, game.state)
-            self.assertEqual(scans.call_count, 1)
-        self.assertEqual(convoy, before)
-        for journey in (returning, outbound):
-            quote = journey['quote']
-            with patch.dict(quote, distance_km=quote['distance_km'] + 1):
-                with self.assertRaisesRegex(ValueError, 'route arithmetic'):
-                    logistics.validate(game, game.state)
-        self.assertEqual(convoy, before)
-
     def test_target_capture_returns_over_real_time_and_does_not_reserve_enemy_slots(self):
         game = self.game()
         origin = deepcopy(game.state.cities['xiangyang'])

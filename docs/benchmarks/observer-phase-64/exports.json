@@ -1,0 +1,42 @@
+{
+  "K": {
+    "commit": "17e6ac68eef43d5041efeaf2c9e7407a8d1a6b2e",
+    "content": "32b859dfc3751ec4c92a7f60887b2d8df77e25a4dce1d4eace6b6b45b11675ae",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "1ed3a33e1382215ce616f94f7d36279e6ac22a30370e3c2e3770c3adc840dabb",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "e18cb187faf7d72e45e358285834e977a64b66dc0e69283b498a79f8c4766432",
+      "runtime/build.json": "7bdb049c713bed734296a987ffb9a6c5266e016d749d8ad470ed1b4b8e74e534",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [],
+    "pyodide": "314.0.7"
+  },
+  "L": {
+    "commit": "0059ba029b7fb2c36193e67f25b8ca10e4d68ff8",
+    "content": "67df21e9bdb64c75abf9e089575b82a31fdb218e2343086bcb80a8cd7121d090",
+    "files": 5137,
+    "sha256": {
+      "runtime/python.zip": "0571367123020b95e6f3eb3a2131a46af4f0ad588ae08391fef18b054766539f",
+      "wasm/march_core.wasm": "c4301cb5106525ac0bf2e18752d293026233d820cd2e3af2ae1487bd928adff1",
+      "wasm/manifest.json": "7667b67fc0c5476706d6cab226a15a0b8200aa4d21b28f91b99cdfa8e145116e",
+      "runtime/engine-manifest.json": "afffc17c528a0bcf7f33031291cd6475ab373fdf3d34b716899de9f4b1d43e3e",
+      "runtime/build.json": "e1f228601887ee211ab385b67b763fe97725bfe3357057d20372ee39d08aacd2",
+      "browser-engine-worker.js": "a2d1605f082b3cd44c116024dc9e2f0f24d89022a8b50d50dd8eae096fb7c525",
+      "march-abi.js": "8d0d0284a1717b9ef292c32bb75f13470493d12906bfbe09d6a9d86b268e005b",
+      "vendor/pyodide/pyodide.asm.wasm": "cc36e3cab04fdfc9a63ff13eb52eae2b911bf46c025cc7b281f394bd3de1d5e6"
+    },
+    "modules_changed": [
+      "source/remake/army_ration_budget.py",
+      "source/remake/logistics.py",
+      "source/remake/march_supply.py",
+      "source/remake/route_network.py",
+      "source/remake/winter_travel.py"
+    ],
+    "pyodide": "314.0.7"
+  }
+}

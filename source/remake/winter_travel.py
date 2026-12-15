@@ -8,7 +8,6 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from fractions import Fraction
 from functools import lru_cache
-from math import lcm
 from typing import NamedTuple
 
 from . import climate_regions, logistics_rules as rules, winter_weather as weather
@@ -151,7 +150,7 @@ def wait_rate(state, region):
 
 def day(state, parts, position, *, rest_region, moving=True, on_leg=False, stop=None, clear=False):
     """Take one actual day. Time left after a checkpoint pays a full meal."""
-    remaining_day = 1
+    remaining_day = Fraction(1)
     advanced = exposure = ration = cargo = normal_ration = normal_cargo = 0
     blocked = None
     if moving or on_leg:
@@ -159,13 +158,6 @@ def day(state, parts, position, *, rest_region, moving=True, on_leg=False, stop=
             speed, weight, loss, ice = ((*_medium(part.mode,0,0,0,False),None)
                                         if clear else medium(state,part))
             movement = moving and speed
-            # A first part covering the whole day consumes exactly one daily
-            # rate. No boundary, waiting time or fractional carry is involved.
-            if movement and remaining_day == 1 and available >= speed * rules.DAY_TICKS:
-                moved = speed * rules.DAY_TICKS
-                return Daily(moved, weight, loss, ice,
-                             rules.MARCH_SUPPLY_PERCENT[part.mode] * rules.DAY_TICKS,
-                             rules.CARGO_GRAIN_LOSS_BPS[part.mode] * rules.DAY_TICKS, QUANTA - moved)
             duration = min(remaining_day, Fraction(available, speed*rules.DAY_TICKS)) if movement else remaining_day
             if movement:
                 amount = duration*speed*rules.DAY_TICKS
@@ -190,26 +182,21 @@ def day(state, parts, position, *, rest_region, moving=True, on_leg=False, stop=
                  int(normal_cargo), int(exposure*QUANTA-advanced))
 
 
-def _day_scale(rates):
-    # Every duration is amount / (speed * DAY_TICKS). A common multiple
-    # represents every boundary exactly, including changes of speed on ice.
-    return rules.DAY_TICKS * lcm(*(speed for speed, _, _, ice in rates if not ice))
-
-
 @lru_cache(maxsize=8192)
 def _forecast(workloads, rates, waiting):
-    scale = _day_scale(rates)
-    duration = ration = cargo = 0
+    duration = Fraction(0)
+    ration = Fraction(0)
+    cargo = Fraction(0)
     for amount, (speed, weight, loss, ice) in zip(workloads, rates):
         if ice:
-            return None, ration // scale, cargo // scale, ice
-        time = amount * (scale // (speed * rules.DAY_TICKS))
+            return None, int(ration), int(cargo), ice
+        time = Fraction(amount, speed*rules.DAY_TICKS)
         duration += time
-        ration += time * weight
-        cargo += time * loss
-    days = rules.ceil_div(duration, scale)
-    ration += (days * scale - duration) * waiting
-    return days, ration // scale, cargo // scale, None
+        ration += time*weight
+        cargo += time*loss
+    days = rules.ceil_div(duration.numerator, duration.denominator)
+    ration += (days-duration)*waiting
+    return days, int(ration), int(cargo), None
 
 
 _quote_window = ContextVar('transport_quote_window', default=None)
@@ -599,27 +586,23 @@ def preview(game, state, quote, *, units=0, cargo=0, back=None):
 
 
 @lru_cache(maxsize=4096)
-def _cargo_rates(workloads, rates):
-    scale = left = _day_scale(rates)
-    result = []
-    weight = 0
-    for amount, (speed, _, loss, ice) in zip(workloads, rates):
+def _cargo_rates(workloads,rates):
+    result=[]
+    left=Fraction(1)
+    weight=0
+    for amount,(speed,_,loss,ice) in zip(workloads,rates):
         if ice:
             return None
-        duration = amount * (scale // (speed * rules.DAY_TICKS))
-        if duration >= left:
-            # Finish this day at its mixed rate. Each following complete
-            # day has the same rate but still incurs its own cargo debit.
-            result.append((weight + left * loss) // scale)
-            whole, duration = divmod(duration - left, scale)
-            if whole:
-                result.extend([loss] * whole)
-            left = scale
-            weight = 0
-        left -= duration
-        weight += duration * loss
-    if left < scale:
-        result.append(weight // scale)
+        duration=Fraction(amount,speed*rules.DAY_TICKS)
+        while duration>=left:
+            result.append(int(weight+left*loss))
+            duration-=left
+            left=Fraction(1)
+            weight=0
+        left-=duration
+        weight+=duration*loss
+    if left<1:
+        result.append(int(weight))
     return tuple(result)
 
 

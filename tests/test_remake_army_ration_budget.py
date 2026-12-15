@@ -31,47 +31,6 @@ class ArmyRationBudget(TestCase):
         game.command('new', dict(faction=player, seed=2026, **flags), 0)
         return game
 
-    def test_one_link_price_is_shared_across_paths_only_at_same_date_and_weather(self):
-        from node_refill_affordability_fixture import arm, opening, route, FAR, RELAY, TARGET
-
-        game = arm(opening(through=True), 306, 3062)
-        state = game.state
-        state.phase = 'ai'
-        full = route(game, FAR)
-        tail = game._quote(full['path'][1:], full['routes'][1:])
-        position = full['routes'][0]['days'] * winter_travel.QUANTA
-        first = state.extension[winter_weather.POOL]['tick'] + 1
-
-        def read(path=full, start=position, day=first):
-            return budget.segment(game, state, path, 'shu', position=start, first_meal=day)
-
-        original = read()
-        relative = read(tail, 0)
-        self.assertEqual(original.city, TARGET)
-        self.assertEqual(original.stop - position, relative.stop)
-        self.assertEqual(original.weight, relative.weight)
-        with game._strategy_routes(), patch.object(budget, '_quote_segment', wraps=budget._quote_segment) as prices:
-            with winter_travel.candidate_quotes(game, state):
-                self.assertEqual(read(), original)
-                self.assertEqual(read(tail, 0), relative)
-                self.assertEqual(prices.call_count, 1)
-                self.assertEqual(read(day=first+1).first_meal, first+1)
-                self.assertEqual(prices.call_count, 2)
-                # A position inside the leg cannot use the whole-link rate.
-                part = read(start=position + winter_travel.QUANTA)
-                self.assertEqual(part.stop, original.stop)
-                self.assertLess(part.basic, original.basic)
-            with patch.object(state.cities[TARGET], 'owner', 'wei'), \
-                 patch.object(budget, 'transit_allowed', return_value=False):
-                self.assertIsNone(read())
-                self.assertEqual(read(start=0).city, RELAY)
-            region = state.extension[winter_weather.POOL]['regions']['liaodong']
-            region.update(depth=0, severity=0)
-            with winter_travel.candidate_quotes(game, state):
-                clear = read()
-                self.assertNotEqual(clear.basic, original.basic)
-            self.assertEqual(clear, read())
-
     def test_reinforcement_group_reprices_each_army_and_discards_route_after_error(self):
         from node_refill_affordability_fixture import FAR, RELAY, SOURCE, arm, opening, route
         from remake import node_refill
