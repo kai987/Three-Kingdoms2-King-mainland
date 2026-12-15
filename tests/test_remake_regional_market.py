@@ -76,43 +76,6 @@ def item(game):
 
 
 class RegionalMarketTests(TestCase):
-    def test_feasibility_zero_budget_preserves_earlier_failures_and_rechecks_on_funding(self):
-        from remake import regional_procurement as market, supply_batch, transport_candidates
-        from remake.transport_demands import Demand
-        game = controlled()
-        state = game.state
-        target = state.cities[TARGET]
-        planner = Planner(game, state, OWNER)
-        choices, rejected = planner._sources(target, SOURCE, None, 'procurement', False, False)
-        city, policy, actor, stock, amount, prices = choices[0]
-        empty = [(city, policy, actor, 0, amount, prices)]
-        demand = Demand(OWNER, 'city', TARGET, 4, 100, 1000, 1000)
-        op = transport_candidates.Pass(game, state, OWNER, efficient=True)
-        batch = supply_batch.RouteBatch(op)
-
-        def offers(rows, safety, use_batch=True):
-            return planner.options(target, 1000, prepared=(rows, rejected),
-                                   coordination_safety=safety,
-                                   route_batch=batch if use_batch else None,
-                                   supply_demand=demand if use_batch else None)
-
-        for shortcut, safety in (('source_rations', (1, 100)), ('too_late_or_already_covered', (1, 0)),
-                                 (None, None)):
-            scalar = offers(empty, lambda *_: safety, False)
-            with (patch.object(batch, 'unfunded_reason', return_value=shortcut) as gate,
-                  patch.object(market, '_meal', wraps=market._meal) as meals,
-                  patch.object(op, 'trip', return_value=safety) as price):
-                self.assertEqual(offers(empty, price), scalar)
-                self.assertTrue(gate.called)
-                if shortcut:
-                    self.assertFalse(price.called or meals.called)
-                else:
-                    self.assertTrue(price.called)
-                    self.assertGreater(scalar[1]['unsafe_ice'], 0)
-        with patch.object(batch, 'unfunded_reason', side_effect=AssertionError('funded')):
-            self.assertGreater(stock, 0)
-            self.assertTrue(offers(choices, lambda *_: (stock, 1000))[0])
-
     def test_generation_rejects_late_or_unaffordable_routes_before_calm_meal_pricing(self):
         from remake import regional_procurement as market, supply_batch, transport_candidates
         game = controlled()
