@@ -1,0 +1,349 @@
+[
+  {
+    "turn": 736,
+    "save": "8e34b6a671fbb52490955bbbfd29324d374b27a3d89d903307ec4c01b95d5846",
+    "rng": {
+      "state": 344408182,
+      "draws": 59116
+    },
+    "counts": {
+      "indexed_targets": 330,
+      "empty_visits_avoided": 17160,
+      "offers_replayed": 1470,
+      "reasons_replayed": 52617,
+      "rebased": 75,
+      "pages": 70,
+      "emitted": 1910,
+      "signatures": 4230
+    },
+    "signature": "a7bd7c91d693a603ba656959f3ac13e13acc6e129b493c95e50648d238a92da7"
+  },
+  {
+    "turn": 737,
+    "save": "015e480cb7cc4168a573bc45c15c188913e43d63e8cf4cb5478229ba9f39cc18",
+    "rng": {
+      "state": 977460467,
+      "draws": 59172
+    },
+    "counts": {
+      "indexed_targets": 182,
+      "empty_visits_avoided": 7757,
+      "offers_replayed": 382,
+      "reasons_replayed": 23346,
+      "rebased": 71,
+      "pages": 38,
+      "emitted": 605,
+      "signatures": 1682
+    },
+    "signature": "e9ecdabf5261e484b2694bea14ddcdd614f37416c1a017fe2660f6242a320f3b"
+  },
+  {
+    "turn": 738,
+    "save": "326b0a73073d8970f21571d930c06f0da9dd3fefd27c32e7fb94110918bfae32",
+    "rng": {
+      "state": 3756405610,
+      "draws": 59475
+    },
+    "counts": {
+      "indexed_targets": 327,
+      "empty_visits_avoided": 18189,
+      "offers_replayed": 429,
+      "reasons_replayed": 54920,
+      "rebased": 81,
+      "pages": 64,
+      "emitted": 560,
+      "signatures": 3484
+    },
+    "signature": "dea431be5f468701c8372815d46cb2a0f27e15fcde5e40dfbf0f6e5c9c4bc5e0"
+  },
+  {
+    "turn": 739,
+    "save": "565fffaf3b658441b1ec8f4ba4caae578733892fa3b81b2ba51cf839dafe0bbd",
+    "rng": {
+      "state": 1661140208,
+      "draws": 59571
+    },
+    "counts": {
+      "indexed_targets": 349,
+      "empty_visits_avoided": 18714,
+      "offers_replayed": 562,
+      "reasons_replayed": 56996,
+      "rebased": 79,
+      "pages": 78,
+      "emitted": 806,
+      "signatures": 4613
+    },
+    "signature": "e732e68d3ea2662ff07496e5b0f2c493d889c85e3109488fd96bc41b0eb384b7"
+  },
+  {
+    "turn": 740,
+    "save": "adbba5d37a2c6e808d3d894b360015c28dc4f8ab8c2973c47395f00f45b92d0f",
+    "rng": {
+      "state": 2786528331,
+      "draws": 59624
+    },
+    "counts": {
+      "indexed_targets": 115,
+      "empty_visits_avoided": 2647,
+      "offers_replayed": 16,
+      "reasons_replayed": 7922,
+      "rebased": 67,
+      "pages": 21,
+      "emitted": 103,
+      "signatures": 583
+    },
+    "signature": "e6d3065332d43dd9ea53225043a9bdecda0a4df5720b1140566b8e6098f91e51"
+  },
+  {
+    "turn": 721,
+    "save": "d2242f1cfa27ca3172d04c48bbb9b70a2504ac1e09b0a58088abf3e0d8dfd694",
+    "rng": {
+      "state": 3509682387,
+      "draws": 57567
+    },
+    "counts": {
+      "indexed_targets": 251,
+      "empty_visits_avoided": 11207,
+      "offers_replayed": 527,
+      "reasons_replayed": 34221,
+      "rebased": 75,
+      "pages": 50,
+      "emitted": 833,
+      "signatures": 2736
+    },
+    "signature": "cc10a45ded434db83a0fce68f7c3f0f91081c5d4fd44c0ad4b2df8b73eac7366"
+  },
+  {
+    "turn": 722,
+    "save": "100a3a9085886129f4633a42c3ccd97592042756832e875cf488749f1f5e5e08",
+    "rng": {
+      "state": 3349518716,
+      "draws": 57615
+    },
+    "counts": {
+      "indexed_targets": 125,
+      "empty_visits_avoided": 3183,
+      "offers_replayed": 5,
+      "reasons_replayed": 9557,
+      "rebased": 68,
+      "pages": 27,
+      "emitted": 69,
+      "signatures": 753
+    },
+    "signature": "e7772785b763b7edadadf5b9869a9d5619a6a6bf634e827eff1f4ac880c9250a"
+  },
+  {
+    "turn": 723,
+    "save": "26711c7dd1e7606baae4c61cb6951ece27b492603047d2bc57c5e7d803566ab6",
+    "rng": {
+      "state": 4079658964,
+      "draws": 57755
+    },
+    "counts": {
+      "indexed_targets": 330,
+      "empty_visits_avoided": 17376,
+      "offers_replayed": 57,
+      "reasons_replayed": 52535,
+      "rebased": 88,
+      "pages": 57,
+      "emitted": 114,
+      "signatures": 3044
+    },
+    "signature": "f9080bc1e359f48b0fb6c63c7de36a698d736d27f96a1f61fffd59be4a50e5d0"
+  },
+  {
+    "turn": 724,
+    "save": "68c32e249f897d19cbf3c18cfe0c7f914c8e77b4416b743e0d9116021b84038b",
+    "rng": {
+      "state": 210266805,
+      "draws": 57785
+    },
+    "counts": {
+      "indexed_targets": 293,
+      "empty_visits_avoided": 13087,
+      "offers_replayed": 819,
+      "reasons_replayed": 39987,
+      "rebased": 86,
+      "pages": 77,
+      "emitted": 1169,
+      "signatures": 3336
+    },
+    "signature": "5d8e47921c4c4441dd3eee8d2e76a7c04e1e49d9a4e1ff7e865bf2170fa8f3c9"
+  },
+  {
+    "turn": 725,
+    "save": "767bc51a888ecb57b207c99993caf3cd80cfde6fc2ffe119a62548491d7af52b",
+    "rng": {
+      "state": 1700137034,
+      "draws": 57849
+    },
+    "counts": {
+      "indexed_targets": 201,
+      "empty_visits_avoided": 7405,
+      "offers_replayed": 165,
+      "reasons_replayed": 22377,
+      "rebased": 81,
+      "pages": 46,
+      "emitted": 379,
+      "signatures": 1638
+    },
+    "signature": "7e9d1f7cf11460293caa6bdffff5c7a29b6d9610830b197449fec70e5e6aaf74"
+  },
+  {
+    "turn": 181,
+    "save": "67f9e7991467703ed9509ec490ec1a9bec5239375aff08edddbb7e21b640729f",
+    "rng": {
+      "state": 2689774456,
+      "draws": 12616
+    },
+    "counts": {
+      "pages": 25,
+      "emitted": 72,
+      "indexed_targets": 55,
+      "empty_visits_avoided": 942,
+      "offers_replayed": 18,
+      "reasons_replayed": 2757,
+      "rebased": 27,
+      "signatures": 308
+    },
+    "signature": "8dd5f1caf4726d8e4f81278c0662d42c9406bebbaede08e1612250e1f0c37a74"
+  },
+  {
+    "turn": 182,
+    "save": "be9ef2c580ff35741be75885ef0d85a9bd27cb9f71754c99200892b869731f23",
+    "rng": {
+      "state": 3974347555,
+      "draws": 12687
+    },
+    "counts": {
+      "pages": 21,
+      "emitted": 66,
+      "indexed_targets": 65,
+      "empty_visits_avoided": 1580,
+      "offers_replayed": 18,
+      "reasons_replayed": 4551,
+      "rebased": 28,
+      "signatures": 454
+    },
+    "signature": "ed2db944c2ccd7ecff15d673ffbcb051671b31573f5db5d4017ed4528bbaa38e"
+  },
+  {
+    "turn": 183,
+    "save": "7d37689a24e75e472d3fb390ed2cd81925e480b5a3adc0445c6dacbccdb916b8",
+    "rng": {
+      "state": 2294450422,
+      "draws": 12790
+    },
+    "counts": {
+      "indexed_targets": 122,
+      "empty_visits_avoided": 3514,
+      "offers_replayed": 34,
+      "reasons_replayed": 10446,
+      "rebased": 36,
+      "pages": 23,
+      "emitted": 71,
+      "signatures": 1051
+    },
+    "signature": "5c3f7a25ff960ae2b5f4242275474e6ad2c032ed5c36aec9645f4705557c1770"
+  },
+  {
+    "turn": 184,
+    "save": "8db56ec66cb70f3830c19c4f55368c7492b98d627f2c817076d99176341a393b",
+    "rng": {
+      "state": 3063185233,
+      "draws": 12797
+    },
+    "counts": {
+      "pages": 25,
+      "emitted": 115,
+      "indexed_targets": 93,
+      "empty_visits_avoided": 2085,
+      "offers_replayed": 56,
+      "reasons_replayed": 5975,
+      "rebased": 30,
+      "signatures": 727
+    },
+    "signature": "f365d10b66f45364ce09496dd7cbf41e7c48e293893f54b9fb8818895b739802"
+  },
+  {
+    "turn": 185,
+    "save": "f93ac575d7e5bde8b0e1461b00de3ee5c30eec1772c70dc9ae3873a64eba85cf",
+    "rng": {
+      "state": 2617806989,
+      "draws": 12860
+    },
+    "counts": {
+      "indexed_targets": 53,
+      "empty_visits_avoided": 1127,
+      "offers_replayed": 16,
+      "reasons_replayed": 3361,
+      "rebased": 27,
+      "pages": 18,
+      "emitted": 59,
+      "signatures": 314
+    },
+    "signature": "be327a80271fc2daf0290602e510d7404942b1813d87e5f9d488e26bbb7ddb63"
+  },
+  {
+    "turn": 1,
+    "save": "f581159ae1705818456344afa2a5676ae8d4cdf052d8300d56ac88918ebe03fa",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {},
+    "signature": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  {
+    "turn": 2,
+    "save": "f9ac854af86e8cd8846f1cda506b9b9c643f65c984cd500ef39e599c04543b98",
+    "rng": {
+      "state": 22687642,
+      "draws": 139
+    },
+    "counts": {
+      "pages": 6,
+      "emitted": 0
+    },
+    "signature": "643f89cb3252a4587c532cddbaa92659f136b29c849f269ba14f33c4872155bf"
+  },
+  {
+    "turn": 3,
+    "save": "401e4a7ef183b5460973a774ca2c3ecde4c2dfaaa5c0c7bfb47c9da172ca5c8f",
+    "rng": {
+      "state": 3429536731,
+      "draws": 163
+    },
+    "counts": {
+      "pages": 9,
+      "emitted": 0
+    },
+    "signature": "f2ea7cfa96afd3209e2a6e5c12465cadaf8819502abf07ef8ce12c26151fe58e"
+  },
+  {
+    "turn": 4,
+    "save": "8e4b79d36dcdd85eb4e8891a2198d6bd21aa5e70870a11d4e8ef4aaf9295f94d",
+    "rng": {
+      "state": 1391180849,
+      "draws": 229
+    },
+    "counts": {
+      "pages": 6,
+      "emitted": 0
+    },
+    "signature": "9bf917f691491a55f3c533e4cffa57e1c3387ba87baca0891afb42d27db36331"
+  },
+  {
+    "turn": 5,
+    "save": "fbd685420e78e15d6c09652aed6c849899e23854f914303f20bec060dfc40808",
+    "rng": {
+      "state": 3678558462,
+      "draws": 244
+    },
+    "counts": {
+      "pages": 8,
+      "emitted": 0
+    },
+    "signature": "4aa60bb59de65ec52df71e25d970db6ecdab259932c555e695acb91781e7e4cc"
+  }
+]
