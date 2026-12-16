@@ -42,7 +42,7 @@ test.beforeEach(async({page},testInfo)=>{
  const observed=[];errors.set(page,observed);
  page.on('pageerror',error=>observed.push(error.message));
  page.on('console',message=>{if(message.type()==='error')observed.push(message.text());});
- if(testInfo.title!=='command-book confirmations and one paid city allocation flow preserve cancellation and save recovery')await approveVisibleOrders(page);
+ if(testInfo.title!=='Disaster 1.11 civil advice defers freely and spends one confirmed book per order'&&testInfo.title!=='command-book confirmations and one paid city allocation flow preserve cancellation and save recovery')await approveVisibleOrders(page);
 });
 async function opening(page){
  await page.goto('./');
@@ -1496,6 +1496,69 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  await expect(modal.locator('[data-warning=embers]')).toHaveCount(0);
  await modal.locator('details summary').click();
  await expect(modal.locator('details')).toContainText('失火');
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('Disaster 1.11 civil advice defers freely and spends one confirmed book per order',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_historical_disasters import campaign
+case=campaign('190-01','ma_teng',version=12)
+case.open(63996,12,'ma_teng')
+print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const buffer=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),timeout:60000,maxBuffer:4*1024*1024
+ });
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland190-01');
+ await page.locator('input[name=faction][value=ma_teng]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#response-disaster-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(12);
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'relief.json',mimeType:'application/json',buffer});
+ const modal=page.locator('#dialog'),enter=page.locator('#disaster-advice'),confirm=page.locator('#order-confirm-dialog');
+ await expect(modal).toBeHidden();await waitIdle(page);
+ const before=await tacticalSave(page),books=save=>save.state.extension.command_books.factions.ma_teng;
+ const offer=kind=>modal.locator(`[data-advice-city=wuwei][data-advice-kind=${kind}]`);
+ await enter.click();
+ await expect(modal.locator('.advice-heading')).toContainText('民政官');
+ await expect(offer('relieve_city').locator('small')).toContainText('糧100');
+ await expect(offer('rebuild_city').locator('small')).toContainText('資金120');
+ await expect(offer('rebuild_city')).toContainText('95% → 100%');
+ expect(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('disaster-advice.png')});
+ await modal.locator('#dialog-language').selectOption('ja');
+ await expect(modal.locator('h2')).toHaveText('救災の提案');
+ await expect(offer('relieve_city').locator('[data-adopt]')).toContainText('採用・命令書 1 枚',{useInnerText:true});
+ await modal.locator('#dialog-language').selectOption('zh-Hant');
+ await modal.locator('[data-cancel]').click();
+ expect(await tacticalSave(page)).toEqual(before);
+ await enter.click();
+ const adopt=offer('relieve_city').locator('[data-adopt]');
+ await adopt.click();
+ await expect(confirm).toHaveAttribute('data-command-book-kind','relieve_city');
+ await expect(confirm).toHaveAttribute('data-command-book-cost','1');
+ await confirm.locator('#order-confirm-cancel').click();
+ await expect(confirm).toBeHidden();await expect(adopt).toBeVisible();
+ expect(await tacticalSave(page)).toEqual(before);
+ await adopt.click();
+ await confirm.locator('#order-confirm-accept').click();await expect(modal).toBeHidden();await waitIdle(page);
+ const after=await tacticalSave(page);
+ expect(books(after).used-books(before).used).toBe(1);
+ expect(after.state.cities.wuwei.grain).toBe(before.state.cities.wuwei.grain-100);
+ expect(after.state.extension.road_disasters.recovery.wuwei.waiting).toBe(0);
+ await enter.click();
+ await expect(offer('relieve_city')).toHaveCount(0);
+ await offer('rebuild_city').locator('[data-adopt]').click();
+ await expect(confirm).toHaveAttribute('data-command-book-kind','rebuild_city');
+ await confirm.locator('#order-confirm-accept').click();await expect(modal).toBeHidden();await waitIdle(page);
+ const repaired=await tacticalSave(page);
+ expect(books(repaired).used-books(before).used).toBe(2);
+ expect(repaired.state.cities.wuwei.gold).toBe(before.state.cities.wuwei.gold-120);
+ expect(repaired.state.extension.road_disasters.aftermath.wuwei.wall).toBe(0);
  expect(errors.get(page)).toEqual([]);
 });
 

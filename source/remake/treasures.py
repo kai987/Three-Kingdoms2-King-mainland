@@ -97,10 +97,10 @@ def _governor(game, state, city, row=None, *, away=None, legacy=False):
     return best
 
 
-def current_governor(game, state, city):
+def current_governor(game, state, city, *, away=None):
     """Read the effective appointment without changing the treasury ledger."""
     saved = state.extension.get('treasury', {}).get('cities', {}).get(city.id)
-    return _governor(game, state, city, saved) if saved is not None else None
+    return _governor(game, state, city, saved, away=away) if saved is not None else None
 
 
 def opening_stock(data, city_id, owner, year, month):

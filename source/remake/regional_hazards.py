@@ -1,4 +1,4 @@
-"""Disaster 1.7–1.10. Regional weather on the existing ten-day clock.
+"""Disaster 1.7–1.11. Regional weather on the existing ten-day clock.
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
@@ -32,7 +32,7 @@ def illustrated(state):
 
 
 def compound(state):
-    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.COMPOUND_VERSION
+    return state.extension.get('road_disasters', {}).get('version') in seismic_belts.COMPOUND_VERSIONS
 
 
 def crop_cap(state):

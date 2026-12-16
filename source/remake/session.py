@@ -200,6 +200,11 @@ class CampaignSession:
                                    civilian_grain=projection['civilian'], regular_grain=revised['grain'],
                                    net_grain=projection['net'] - wage['grain']))
             result['catalog']['city_grain_balance'] = balances
+            from . import disaster_response
+            if disaster_response.enabled(state):
+                advice = disaster_response.player_view(self.game, state, result['catalog'])
+                if advice:
+                    result['catalog']['disaster_advice'] = advice
             result['catalog']['city_agriculture'] = details
             from . import faction_economy, logistics_strategy, military_budget, war_recovery
             if logistics_strategy.enabled(state):

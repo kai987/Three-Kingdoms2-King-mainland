@@ -723,6 +723,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('地震規則','地震ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="response-disaster-option" type="radio" name="quakes" value="12" ${campaignQuakes===12?'checked':''}> ${battleText('Disaster 1.11 · 包含 1.10，電腦救災與民政官提案，採納才消耗命令書','Disaster 1.11 · 1.10 に加え、各勢力の災害対応と民政官の提案。採用時のみ命令書を消費')}</label>
    <label class="setup-winter"><input id="compound-disaster-option" type="radio" name="quakes" value="11" ${campaignQuakes===11?'checked':''}> ${battleText('Disaster 1.10 · 包含 1.9，同城多災累加，減產達 100% 即絕收','Disaster 1.10 · 1.9 に加え、同じ都市の災害が重なり減収が 100% に達すると収穫なし')}</label>
    <label class="setup-winter"><input id="harvest-disaster-option" type="radio" name="quakes" value="10" ${campaignQuakes===10?'checked':''}> ${battleText('Disaster 1.9 · 包含 1.8，七類天災分級減產與圖文災報','Disaster 1.9 · 1.8 に加えて七種の災害による段階別の減収と絵入りの報告')}</label>
    <label class="setup-winter"><input id="chronicle-disaster-option" type="radio" name="quakes" value="9" ${campaignQuakes===9?'checked':''}> ${battleText('Disaster 1.8 · 包含 1.7 及興平饑荒、赤壁軍疫、建安與洛陽大疫','Disaster 1.8 · 1.7 に加えて興平の飢饉、赤壁の軍疫、建安と洛陽の大疫')}</label>
@@ -2266,6 +2267,65 @@ function bindNumberInput(input,refresh=()=>{}){
 }
 function rosterRows(city){return city.roster.officer_ids.map(id=>{const o=view.game.officers[id],loyalty=GameOfficerChoices.loyalty(o,{isRuler:isRuler(id)});return `<tr title="体${o.health}，德${o.profile.virtue}，忠${loyalty}，经验${GameOfficerChoices.experience(o.experience)}"><td><span class="officer-identity">${portraitHtml(id)}<span>${escapeHtml(name(id))}${marching().has(id)?'（在途）':''}</span></span>${typeof GameEquipment!=='undefined'?GameEquipment.summary(view,id,{locale:GameI18n.locale,bilingual:true,compact:true}):''}</td><td>${o.troops}</td><td>${o.profile.martial_strength}</td><td>${o.profile.intellect}</td><td>${o.profile.virtue}</td><td>${loyalty}</td><td>${GameOfficerChoices.experience(o.experience)}</td><td>${o.health}</td></tr>`;}).join('');}
 const cityCommandGroups=new Map(),cityCommandOrder=['city','army','warehouse','town'];
+function disasterAdviceDetails(item){
+ const t=battleText;
+ switch(item.kind){
+ case 'trade_grain':
+  return [t('市集補糧','兵糧の購入'),t(`減產 ${item.crop}% · 可用糧 ${item.free}，備糧目標 ${item.target}。買入 ${item.grain} 糧。`,`減収 ${item.crop}%・使用可能な兵糧 ${item.free}、備蓄目標 ${item.target}。${item.grain} を購入。`)];
+ case 'relieve_city':
+  return [t('開倉安置','避難民の救済'),t(`尚有 ${item.waiting} 人無家可歸。本次安置 ${item.grain} 人，保留一個月軍民口糧。`,`避難民は ${item.waiting} 人。軍民の食糧一か月分を残し、${item.grain} 人を受け入れます。`)];
+ case 'rebuild_city':
+  return [t('災後重建','震災復興'),[
+   item.damage?t(`修復房舍損傷 ${item.damage} 點`,`家屋被害を ${item.damage} 回復`):'',
+   item.wall<item.wall_after?t(`城牆 ${item.wall}% → ${item.wall_after}%`,`城壁 ${item.wall}% → ${item.wall_after}%`):''
+  ].filter(Boolean).join(' · ')];
+ case 'treat_officer':
+  return [t('救治傷員','負傷者の治療'),`${escapeHtml(name(item.payload.officer))} · ${t('體力','体力')} ${item.health} / ${item.maximum}`];
+ case 'improve_prevention':
+  return [t('整備防災','防災の強化'),t(`提升防災，城內災損由 ${item.damage} 降至 ${item.after_min===item.after_max?item.after_min:item.after_min+'–'+item.after_max}。`,`防災を強化。被害 ${item.damage} → ${item.after_min===item.after_max?item.after_min:item.after_min+'–'+item.after_max}。`)];
+ case 'develop_land':
+ case 'develop_industry':
+ case 'develop_population':
+  return [item.kind==='develop_land'?t('復耕田地','農地の復旧'):
+   item.kind==='develop_industry'?t('恢復產業','産業の復旧'):t('招徠居民','住民の誘致'),
+   t(`現值 ${item.before}，低於開局的 ${item.baseline}。預計增加 ${item.gain_min}–${item.gain_max} 點。`,`現在 ${item.before}、開始時 ${item.baseline}。${item.gain_min}–${item.gain_max} の増加を見込みます。`)];
+ case 'field_response':
+  return [t('搶修道路','道路の応急復旧'),`${escapeHtml(cityName(item.origin))} → ${escapeHtml(cityName(item.target))} · ${t(`道路中斷，尚餘 ${item.turns} 旬`,`通行止めはあと ${item.turns} 旬`)}`];
+ }
+}
+function showDisasterAdvice(){
+ const snapshot=view,advice=snapshot.catalog.disaster_advice;
+ if(!advice||busy)return;
+ const t=battleText;
+ const rows=advice.items.map((item,index)=>{
+  const [title,reason]=disasterAdviceDetails(item);
+  const expense=item.kind==='relieve_city'?t(`${item.grain} 糧`,`兵糧 ${item.grain}`):
+    `${item.gold_min&&item.gold_min!==item.gold?item.gold_min+'–':''}${item.gold} 金`;
+  const actor=item.payload.actor;
+  return `<li data-advice-kind="${item.kind}" data-advice-city="${escapeHtml(item.city)}">
+   <div><strong>${escapeHtml(cityName(item.city))} · ${title}</strong><p>${reason}</p>
+   <small>${actor!=null?`${t('執行','担当')} ${escapeHtml(name(actor))} · `:''}${expense}</small></div>
+   <button type="button" data-adopt="${index}">${t(`採納 · ${item.books} 張命令書`,`採用・命令書 ${item.books} 枚`)}</button>
+  </li>`;
+ }).join('');
+ const body=`<section class="disaster-advice"><div class="advice-heading">${portraitHtml(advice.civil,'roster')}
+  <div><strong>民政官 ${escapeHtml(name(advice.civil))}</strong>
+  <p>${t(`尚有 ${advice.remaining} 張命令書。請逐案決定，確認後才扣除。`,`命令書は残り ${advice.remaining} 枚。提案ごとに確認後、消費します。`)}</p></div></div>
+  <ol>${rows}</ol></section>`;
+ const title=['救災提案','救災の提案'];
+ const generation=openDialog(battlePlain(...title),body,`<button data-cancel>${t('暫緩決定','保留する')}</button>`);
+ if(generation===undefined)return;
+ dialog.scrollTop=0;
+ $('#dialog-language').addEventListener('change',()=>queueMicrotask(()=>{
+  if(generation===dialogGeneration&&dialog.open)$('#dialog-title').textContent=battlePlain(...title);
+ }));
+ dialog.querySelectorAll('[data-adopt]').forEach(button=>button.onclick=async()=>{
+  if(view!==snapshot||generation!==dialogGeneration||!dialog.open)return;
+  const item=advice.items[Number(button.dataset.adopt)];
+  if(await command(item.kind,item.payload)&&dialog.open&&generation===dialogGeneration)dialog.close();
+ });
+}
+
 function cityCommandText(tc,ja){return `<span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">${escapeHtml(tc)}</span><span data-locale-only="ja" data-l10n-native="ja">${escapeHtml(ja)}</span>`;}
 function cityTypeLabel(profile,fallback=''){
  return profile?.kind==='frontier_outpost'?(GameI18n.locale==='ja'?'辺境拠点':'邊塞據點'):profile?.label||fallback;
@@ -2412,6 +2472,7 @@ function renderCity(){
  <dl class="resources"><div class="resource-pair"><dt>資金</dt><dd>${city.gold}</dd></div><div class="resource-pair"><dt>兵糧</dt><dd>${city.grain}</dd></div><div class="resource-pair"><dt>預備兵</dt><dd>${city.reserves}</dd></div></dl>
  ${cityGrainWarning(city.id)||cityGrainWarning(Object.values(view.catalog.diplomacy?.grain_relief||{})[0]?.id,{showCity:true})}
  ${grainRecoveryNotice(city.id,{faction:true})||grainRecoveryNotice(city.id)}
+ ${view.catalog.disaster_advice?`<button type="button" id="disaster-advice" aria-controls="dialog">${battleText('民政官 · 救災提案','民政官・救災の提案')} <b>${view.catalog.disaster_advice.items.length}</b></button>`:''}
  ${commandBookHint()}${owned?allocationCompatibilityNotice():''}<div class="city-information-entry"><p class="small" data-city-occupancy="${cityOccupancy(city)}" data-city-capacity="${capacity()}">驻城 ${cityOccupancy(city)}/${capacity()}；每方出战上限10人。</p><button id="city-information">${cityCommandText('都市情報','都市情報')}</button></div>
  ${cityCommandTabs(city)}${cityCommandOrder.map(key=>cityCommandPanel(city,key,panels[key]||`<p class="small">${cityCommandText('目前沒有可用命令。','現在、利用できる命令はありません。')}</p>`)).join('')}
  <details class="city-roster-summary"><summary>${cityCommandText(`武將名冊（${city.roster.officer_ids.length}人）`,`武将一覧（${city.roster.officer_ids.length}人）`)}</summary><ul class="city-roster-list">${city.roster.officer_ids.map(id=>`<li><button type="button" id="city-roster-${escapeHtml(id)}" data-city-roster-officer="${escapeHtml(id)}"><span class="officer-identity">${portraitHtml(id)}<span>${escapeHtml(name(id))}${marching().has(id)?'（在途）':''}</span></span><span>${view.game.officers[id].troops}${cityCommandText('兵','兵')}</span></button></li>`).join('')||`<li>${cityCommandText('暫無駐軍','駐屯する武将はいません')}</li>`}</ul></details>
@@ -2421,6 +2482,7 @@ function renderCity(){
  <p class="small city-scale">${scale&&income?`${escapeHtml(cityTypeLabel(scale))} · ${city.owner==='neutral'?'无主城暂无月收入':`每月金${income.gold} / 粮${income.grain} / 预备兵${income.reserves}`}`:'本城资源资料待载入。'}</p>
  ${cityEconomyNote(scale)}</details><div class="city-command-footer actions" id="city-command-footer">${owned?'':'<button id="home">返回本城</button>'}<button id="end-turn">结束本旬</button></div>`;
  bindCityCommandGroups(city);
+ if($('#disaster-advice'))$('#disaster-advice').onclick=showDisasterAdvice;
  bindCityGrainWarning($('#inspector'));
  const visitButton=showVisits&&$('#visit-zhuge-liang');
  if(visitButton)visitButton.onclick=()=>submitThreeVisit(visits.next_visit);

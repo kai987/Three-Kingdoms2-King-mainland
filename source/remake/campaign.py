@@ -788,14 +788,14 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             return city_development.execute(self,state,{**payload,'kind':kind},state.player)
         return execute
 
-    def _facility_command(self, kind):
+    def _facility_command(self, kind, *, owner=None):
         service = {'expand_granary':facilities.expand_granary,
                    'rebuild_city':facilities.rebuild_city, 'relieve_city':facilities.relieve_city,
                    'develop_town':facilities.develop, 'treat_officer':facilities.treat,
                    'study_officer':facilities.study, 'trade_grain':facilities.trade,
                    'buy_equipment':facilities.buy, 'improve_prevention':facilities.prevent,
                    'set_facility_policy':facilities.set_policy}[kind]
-        return lambda state,payload: service(self,state,payload,state.player)
+        return lambda state,payload: service(self,state,payload,state.player if owner is None else owner)
 
     def _allocate(self, state, payload):
         city = self._owned_city(state, payload.get('city'))

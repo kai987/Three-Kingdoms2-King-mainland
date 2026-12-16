@@ -16,6 +16,15 @@
         "mainland194-06"
       ]
     },
+    "tests/test_remake_aftershocks.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_ai_deployment.py": {
       "tier": "related",
       "groups": [
@@ -390,6 +399,15 @@
       "groups": [
         "battle",
         "map",
+        "save"
+      ]
+    },
+    "tests/test_remake_disaster_response.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
         "save"
       ]
     },
@@ -985,6 +1003,14 @@
         "map"
       ]
     },
+    "tests/test_remake_public_granary.py": {
+      "tier": "related",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_qimen_ai.py": {
       "tier": "related",
       "groups": [
@@ -1006,6 +1032,15 @@
       "groups": [
         "battle",
         "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_quake_losses.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
         "save"
       ]
     },
@@ -1087,6 +1122,16 @@
       "tier": "related",
       "groups": [
         "map"
+      ]
+    },
+    "tests/test_remake_road_disasters.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "economy",
+        "logistics",
+        "save"
       ]
     },
     "tests/test_remake_road_history.py": {
@@ -1285,6 +1330,25 @@
       "tier": "related",
       "groups": [
         "logistics"
+      ]
+    },
+    "tests/test_remake_seismic_damage.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_seismic_recovery.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
       ]
     },
     "tests/test_remake_session_cache.py": {

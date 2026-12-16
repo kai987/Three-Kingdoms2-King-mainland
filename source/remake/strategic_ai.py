@@ -1098,6 +1098,10 @@ class StrategicAI:
 
 
 def _open_ai_queue(campaign, state):
+    # Before opening any strategic caches. Resuming a suspended queue skips this pass.
+    from . import disaster_response
+    if disaster_response.enabled(state):
+        disaster_response.run_ai(campaign, state)
     priority = {owner: rank for rank, owner in enumerate(historical_campaigns.priority_factions(state))}
 
     def order(owner):

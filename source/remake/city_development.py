@@ -399,9 +399,9 @@ def _profile(game, state, actor):
     return game.person_profile(state, actor) if hasattr(game, 'person_profile') else state.officers[actor].profile
 
 
-def _governor_bonus_percent(game, state, city):
+def _governor_bonus_percent(game, state, city, *, absent=None):
     from .treasures import current_governor
-    governor = current_governor(game, state, city)
+    governor = current_governor(game, state, city, away=absent)
     if governor is None:
         return 0
     intellect = _profile(game, state, governor).intellect
@@ -412,7 +412,7 @@ def _governor_bonus_percent(game, state, city):
     return 5 if intellect >= 60 else 0
 
 
-def _quote(game, state, city, actor, kind, owner, governor_bonus_percent):
+def _quote(game, state, city, actor, kind, owner, governor_bonus_percent, *, absent=None):
     from .facilities import _ready, _resident
     field = ACTIONS[kind]
     row = _row(game, state, city.id)
@@ -427,7 +427,7 @@ def _quote(game, state, city, actor, kind, owner, governor_bonus_percent):
     governance_max = min(100, governance + _governance_increase(field, gain_max)) - governance
     reason = ('disabled' if not _rules(game)['enabled'] else
               'city_unavailable' if city.owner != owner or not _ready(state, owner) else
-              'actor_unavailable' if not _resident(game, state, city, actor, working=True, healthy=True) else
+              'actor_unavailable' if not _resident(game, state, city, actor, working=True, healthy=True, absent=absent) else
               'at_capacity' if row[field] == LIMITS[field] and row['governance'] == 100 else
               'command_books' if not command_books.can_spend(state, owner) else
               'gold' if city.gold < choices[-1] else None)

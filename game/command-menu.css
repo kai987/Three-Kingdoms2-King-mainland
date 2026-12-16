@@ -36,3 +36,27 @@
 .diplomacy-relations-scroll table{width:100%;border-collapse:collapse;text-align:left}
 .diplomacy-relations-scroll th,.diplomacy-relations-scroll td{border-bottom:1px solid currentColor;padding:4px 6px}
 @media(max-width:520px){.diplomacy-fields{grid-template-columns:minmax(0,1fr)}}
+
+/* Disaster 1.11. Keep the costs beside their individual decisions. */
+#disaster-advice { width:100%; min-height:44px; color:var(--paper); background:#56241e; }
+#disaster-advice b { padding:1px 7px; background:var(--paper); color:var(--ink); }
+#disaster-advice:is(:hover,:focus-visible) { background:#23130e; }
+dialog[open]:has(.disaster-advice) { display:flex; flex-direction:column; padding:18px; overflow:hidden; }
+.disaster-advice { display:flex; flex-direction:column; min-height:0; }
+.advice-heading { display:flex; align-items:center; gap:12px; padding:10px 0; border-block:3px double var(--ink); }
+.disaster-advice p { margin:2px 0; font-size:15px; }
+.disaster-advice ol { overflow:auto; overscroll-behavior:contain; list-style:none; margin:0; padding:0 4px; }
+.disaster-advice li { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; padding:13px 0; border-bottom:1px solid var(--muted); }
+.disaster-advice li:first-child strong { color:#811e15; }
+.disaster-advice small { color:var(--muted); font-size:14px; }
+.disaster-advice button { min-height:44px; font-size:15px; }
+dialog:has(.disaster-advice) .dialog-actions { margin-top:10px; }
+@media (max-width:540px) {
+ dialog:has(.disaster-advice) { padding:12px; }
+ .disaster-advice li { grid-template-columns:1fr; gap:6px; }
+ .advice-heading { gap:8px; }
+}
+@media (max-height:430px) {
+ dialog[open]:has(.disaster-advice) { display:block; overflow:auto; }
+ .disaster-advice ol { overflow:visible; }
+}
