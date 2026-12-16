@@ -1328,7 +1328,7 @@ test('graded city granary expands once and survives a browser save',async({page}
  expect(errors.get(page)).toEqual([]);
 });
 
-async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftershocks=false,cascades=false){
+async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftershocks=false,cascades=false,field=false){
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
  const faction=aftershocks?'ma_teng':recovery?'shi_xie':'liu_yan';
@@ -1339,7 +1339,7 @@ async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftersho
  await page.locator('#seismic-belt-option').check();
  if(losses){
   await page.locator('#public-granary-option').check();
-  await page.locator(cascades?'#quake-cascade-option':aftershocks?'#quake-aftershock-option':recovery?'#quake-recovery-option':'#quake-loss-option').check();
+  await page.locator(field?'#quake-field-option':cascades?'#quake-cascade-option':aftershocks?'#quake-aftershock-option':recovery?'#quake-recovery-option':'#quake-loss-option').check();
   await expect(page.locator('#seismic-belt-option')).not.toBeChecked();
  }
  await expect(page.locator('#road-disaster-option')).not.toBeChecked();
@@ -1497,6 +1497,71 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  await modal.locator('details summary').click();
  await expect(modal.locator('details')).toContainText('失火');
  expect(errors.get(page)).toEqual([]);
+});
+
+test('Map 1.4 shows trapped troops, repair and current migration in Disaster 1.6',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_seismic_damage import FieldDamage
+FieldDamage.setUpClass()
+case=FieldDamage()
+case.blocked()
+for turn in (16,19):
+    case.until(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ await openBeltEarthquake(page,'63996',true,true,true,true,true);
+ await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(7);
+ const modal=page.locator('#map-disasters'),mark=page.locator('[data-field-unit]'),path=page.locator('[data-flow=rescue]');
+ const load=async save=>{
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'field.json',mimeType:'application/json',buffer:Buffer.from(save)});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+ };
+ await load(saves[0]);
+ const before=await tacticalSave(page);
+ await expect(path).toHaveCount(1);
+ await page.locator('#map-layers').click();
+ await expect(modal.locator('[data-team]')).toContainText(/受困.*3 旬/s);
+ await expect(modal.locator('[data-response-action]')).toHaveCount(4);
+ await modal.locator('[data-layer=rescue]').click();await expect(path).toHaveCount(0);
+ await modal.locator('[data-layer=rescue]').click();await expect(path).toHaveCount(1);
+ await modal.locator('[data-find-team]').click();
+ await expect(mark).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath('field-map.png'),scale:'css',animations:'disabled'});
+ await mark.click();
+ await page.screenshot({path:testInfo.outputPath('field-report.png'),scale:'css',animations:'disabled'});
+ await modal.locator('[data-layer=field]').click();await expect(mark).toHaveCount(0);
+ await modal.locator('[data-layer=field]').click();
+ expect(await tacticalSave(page)).toEqual(before);
+ await page.removeLocatorHandler(page.locator('#order-confirm-dialog[open]'));
+ await modal.locator('[data-response-action=repair]').click();
+ await expect(page.locator('#order-confirm-message')).toContainText('120');
+ await page.locator('#order-confirm-cancel').click();
+ expect(await tacticalSave(page)).toEqual(before);
+ await mark.click();
+ await modal.locator('[data-response-action=repair]').click();
+ await page.locator('#order-confirm-accept').click();await waitIdle(page);
+ await expect(path).toHaveCount(0);
+ // The following Nanguang–Zhuti break is still active.
+ await expect(mark).toHaveAttribute('aria-label',/前路中斷/);
+ await mark.click();
+ await expect(modal.locator('[data-response-action]')).toHaveCount(0);
+ await expect(modal.locator('[data-response]')).toHaveCount(1);
+ await modal.locator('[data-dismiss]').click();
+ const after=await tacticalSave(page);
+ expect(after.state.cities.qianwei.gold).toBe(before.state.cities.qianwei.gold-120);
+ expect(after.state.extension.road_disasters.field.orders).toHaveLength(1);
+ await load(saves[1]);
+ await expect(page.locator('[data-flow=people]')).toHaveCount(2);
+ await page.locator('#map-layers').click();
+ await expect(modal.locator('[data-migration]')).toHaveCount(2);
+ await modal.locator('[data-layer=people]').click();
+ await expect(page.locator('[data-flow=people]')).toHaveCount(0);
 });
 
 test('Map 1.3 tracks downstream risk, breach and cumulative migration from native saves',async({page},testInfo)=>{

@@ -720,6 +720,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('地震規則','地震ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="quake-field-option" type="radio" name="quakes" value="7" ${campaignQuakes===7?'checked':''}> ${battleText('Disaster 1.6 · 在途受災、斷路救援、戰場震災與流民遷徙','Disaster 1.6 · 行軍被害、救援、戦場の震災と避難民の移住')}</label>
    <label class="setup-winter"><input id="quake-cascade-option" type="radio" name="quakes" value="6" ${campaignQuakes===6?'checked':''}> ${battleText('Disaster 1.5 · 餘震、軍民傷亡、城牆受損、堰塞湖、疫病與海嘯','Disaster 1.5 · 余震、軍民の死傷、城壁被害、土砂ダム、疫病と津波')}</label>
    <label class="setup-winter"><input id="quake-aftershock-option" type="radio" name="quakes" value="5" ${campaignQuakes===5?'checked':''}> ${battleText('Disaster 1.4 · 強震後 9 旬內可能發生餘震，民居和道路可再次受損','Disaster 1.4 · 強震後 9 旬は余震の可能性があり、家屋や道路が再び被災します')}</label>
    <label class="setup-winter"><input id="quake-recovery-option" type="radio" name="quakes" value="4" ${campaignQuakes===4?'checked':''}> ${battleText('Disaster 1.3 · 房舍受損、流民安置與重建（建議搭配分級官倉）','Disaster 1.3 · 家屋被害、避難民の受け入れと復興（官倉の等級制を推奨）')}</label>
@@ -1188,7 +1189,7 @@ function renderMap(){
   seas:preview?.sea_routes||view.catalog.sea_routes||[],discovered:!preview?view.catalog.discovered_routes||[]:[],
   rivers:preview?.river_routes||view.catalog.river_routes||[],
   regional:preview?.regional_roads||view.catalog.regional_roads||[],
-  conditions,quakes,reports,winter:!preview&&!!view.catalog.weather,
+  conditions,quakes,reports,field:preview?null:view.catalog.map_field,winter:!preview&&!!view.catalog.weather,
   ...(wharves.length?{wharves:wharves.map(n=>[n.id,n.owner,n.status,n.position])}:{}),
   action:mapAction?{kind:mapAction.kind,source:mapAction.source,targets:mapAction.targets}:null
  });
@@ -1377,8 +1378,9 @@ function renderMap(){
  if(!reuseMap){
   disasterMap=null;
   roadSigns=bindRoadMap(conditions);
-  const names=reports?.length?new Map(active.map(c=>[c.id,shortMapName(c.name||c.id)])):null;
+  const names=reports?new Map(active.map(c=>[c.id,shortMapName(c.name||c.id)])):null;
   disasterMap=reports?GameMapDisasters.mount({
+   field:view.catalog.map_field,onOrder:payload=>command('field_response',payload),
    rows:reports,hidden:hiddenMapLayers,points:new Map(active.map(c=>[c.id,mapPosition(c)])),
    owners,world,signs:roadSigns,locale:()=>GameI18n.locale,name:id=>GameI18n.t(names?.get(id)||id),
    roadLabel:i=>roadMapMessage(conditions[i]),escape:escapeHtml,

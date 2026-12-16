@@ -157,7 +157,7 @@
   byId('map-find').onclick=()=>open(null);
   byId('map-picker-close').onclick=()=>picker.close();
   nav.actions.tap=e=>{
-   if(e.target.closest('[data-map-wharf],[data-city-label],[data-road-sign],[data-disaster-city]'))return;
+   if(e.target.closest('[data-map-wharf],[data-city-label],[data-road-sign],[data-disaster-city],[data-field-unit]'))return;
    const rect=svg.getBoundingClientRect(),box=svg.viewBox.baseVal;
    const scale=rect.width/box.width;
    if(scale*42>=38)return;

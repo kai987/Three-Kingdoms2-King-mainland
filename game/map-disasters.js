@@ -1,4 +1,4 @@
-/* Map 1.2–1.3. Project settled receipts and current recovery quotes only. */
+/* Map 1.2–1.4. Project settled receipts and current recovery quotes only. */
 'use strict';
 (function(root){
  const layers={
@@ -131,6 +131,8 @@
   slide:['#dfa275','M1 14L6 3L10 11L7 14ZM10 2H12V4H10ZM12 9H15V12H12Z'],
   wall:['#f6cc9e','M6 3V6H2V13H6M10 3V6H14V13H10M9 1L7 7L10 8L7 15'],
   people:['#afe392','M4 3H7V6H4ZM1 14V10L4 9H7L9 10V14M11 5H13V7H11M11 10H13L15 11V14'],
+  field:['#ffca72','M3 15V1L14 3L11 6L14 9L3 8'],
+  rescue:['#62e2e6','M2 14L7 9L3 5L14 2M8 1L14 2L12 8'],
   closed:['#ff8277','M3 3L13 13M13 3L3 13'],
   history:['#cec4b8','M3 6V3H13V13H3V9M8 5V9H11'],
   land:['#edbf82','M2 5H14M2 11H14'],river:['#8fcce6','M1 11Q7 3 10 8T15 5'],
@@ -146,14 +148,15 @@
  const extra={
   aftershock:['餘震','余震'],facilities:['設施災損','施設被害'],population:['人口流失','人口流出']
  };
- function mount({rows,hidden,points,owners,world,signs,locale,name,roadLabel,focus,suppress,escape:esc}){
+ function mount({field,onOrder,rows,hidden,points,owners,world,signs,locale,name,roadLabel,focus,suppress,escape:esc}){
   const frame=document.querySelector('#stage .map-frame'),svg=frame.querySelector('#world-map');
   const overlay=svg.querySelector('#disaster-marks'),flows=svg.querySelector('#disaster-flows');
   const trigger=frame.querySelector('#map-layers'),modal=frame.querySelector('#map-disasters');
   const tc=(a,b)=>locale()==='ja'?b:a;
-  const title=k=>tc(...layers[k]),phase=p=>tc(...phases[p]);
+  const available=field?{...layers,field:['在途災情','行軍被害'],rescue:['救援路線','救援経路']}:layers;
+  const title=k=>tc(...available[k]),phase=p=>tc(...phases[p]);
   const entry=id=>esc(name(id))+(owners[id]==='neutral'?tc(' · 空城',' · 空白地'):'');
-  const controls=()=>Object.keys(layers).map(k=>
+  const controls=()=>Object.keys(available).map(k=>
    `<button type="button" data-layer="${k}" aria-pressed="${!hidden.has(k)}">${icon(k)}${title(k)}</button>`).join('');
   const warning={water:['水源受損','水源被害'],port:['封港','港閉鎖'],slope:['邊坡警戒','斜面警戒'],
     embers:['餘火警戒','残り火注意'],downstream:['潰決警戒','決壊警戒'],lake:['河道阻塞','河道閉塞']};
@@ -167,6 +170,37 @@
   function heading(text){
    return `<header><h2 id="disaster-heading">${text}</h2><button type="button" data-dismiss aria-label="${tc('關閉','閉じる')}">×</button></header>`;
   }
+  const orderLabels={repair:['搶修','復旧'],wait:['待援','待機'],detour:['繞行','迂回'],retreat:['撤回','撤退']};
+  const kind=u=>(u.kind==='march'?tc('行軍','部隊'):tc('運輸隊','輸送隊'))+' '+u.unit;
+  const status=u=>!u.block?tc('本旬受災','今旬の被害'):u.block.current?tc('受困','足止め'):tc('前路中斷','前方通行止め');
+  const leg=u=>esc(name(u.origin))+' → '+esc(name(u.target));
+  const located=u=>points.has(u.origin)&&points.has(u.target);
+  function location(u){
+   const [x,y]=points.get(u.origin),[tx,ty]=points.get(u.target);
+   return [x+(tx-x)*u.progress/10000,y+(ty-y)*u.progress/10000];
+  }
+  function fieldDirectory(){
+   if(!field)return '';
+   const moves=hidden.has('people')?'':field.moves.map(m=>`<p data-migration>${leg(m)} · ${m.people} ${tc('人遷入','人移住')}</p>`).join('');
+   const battles=field.battles.map(b=>`<p>${entry(b.city)} · ${tc('戰場','戦場')} ${b.day} ${tc('日','日')} · ${tc('攻方損','攻撃側損失')} ${b.attackers} / ${tc('守方損','防御側損失')} ${b.defenders}</p>`).join('');
+   const losses=field.impacts.map(r=>`<p data-impact>${kind(r)} · ${r.aftershock?tc('餘震','余震'):tc('烈度','震度')} ${intensity[r.degree-6]}${r.slide?tc(' 山崩',' 山崩れ'):''} · ${tc('減員','損失')} ${r.lost}${r.kind==='convoy'?` · 金 −${r.cargo.gold} / 糧 −${r.cargo.grain} / ${tc('預備兵','予備兵')} −${r.cargo.reserves}`:''}</p>`).join('');
+   const receipts=field.orders.map(r=>`<p data-response>${kind(r)} · ${entry(r.city)} · ${tc(...orderLabels[r.action])}${r.action==='repair'?` −${field.price} 金`:''}</p>`).join('');
+   const teams=field.units.map((u,i)=>{
+    const b=u.block;
+    const buttons=u.can_order?['wait',...(u.depot?['repair']:[]),...Object.keys(u.plans)].map(a=>
+     `<button type="button" data-response-action="${a}" data-index="${i}">${tc(...orderLabels[a])}${a==='repair'?` · ${esc(name(u.depot))} ${field.price} 金 / ${tc('命令書','命令書')} 1`:''}</button>`).join(''):'';
+    return `<article data-team="${i}"><strong>${status(u)} · ${kind(u)}</strong>
+     ${located(u)?`<button type="button" data-find-team="${i}">${tc('定位','位置')}</button>`:''}
+     <p>${leg(u)} · ${Math.floor(u.progress/100)}%</p>
+     ${b?`<p>${b.current?'':leg(b)+' · '}${tc('中斷尚餘','通行止め残り')} ${b.turns} 旬</p>`:''}
+     ${Object.entries(u.plans).map(([a,path])=>`<p>${tc(...orderLabels[a])} · ${path.map(k=>esc(name(k))).join(' → ')}</p>`).join('')}
+     ${buttons?`<nav>${buttons}</nav>`:''}</article>`;
+   }).join('');
+   const info=hidden.has('field')?'':teams+losses+receipts+battles;
+   if(!info&&!moves)return '';
+   return `<section class="disaster-field"><h3>${tc('本旬動向','今旬の動き')}</h3>${info}${moves}
+    ${teams&&!hidden.has('field')?`<p class="disaster-key">${tc('橙旗標示隊伍概略位置，青線為可搶修方向。每隊每旬一道命令，未下令則遇阻待援，照常耗糧。','橙旗は部隊の概略位置、水色は復旧方向。各隊は毎旬一命令、未指示の場合は障害地点で待機し兵糧を消費します。')}</p>`:''}</section>`;
+  }
   function directory(){
    const items=list.map(({row,types})=>`<button type="button" data-report="${esc(row.id)}">
     ${icon(symbol(types[0]))}<strong>${entry(row.id)}</strong><span data-phase="${types[0].phase}">${phase(types[0].phase)}</span>
@@ -174,6 +208,7 @@
    return heading(tc('路網與災情','経路と災害'))+`<section class="disaster-filters">${controls()}</section>
     <p class="disaster-key">${tc('實框為本旬或待復原，虛框為警戒。烈度圈為示意，以各城回報為準。','実線は今旬・復旧待ち、破線は警戒。震度の範囲は目安です。')}</p>
     <div class="disaster-scale">${intensity.map((label,i)=>`<span data-band="${i+6}">${label}</span>`).join('')}</div>
+    ${fieldDirectory()}
     <h3>${tc('受影響城池','影響を受けた都市')} · ${list.length}</h3>
     <div class="disaster-list">${items||tc('所選圖層暫無災情','選択中の被害情報はありません')}</div>
     <p class="disaster-key">${tc('史錄僅含留存的事件與累計遷徙。','記録は保存中の報告と移住累計に限ります。')}</p>`;
@@ -223,7 +258,12 @@
   modal.onclick=e=>{
    const b=e.target.closest('button');if(!b)return;
    const d=b.dataset;
-   if(d.layer){
+   if(d.responseAction){
+    const {kind,unit}=field.units[Number(d.index)];
+    modal.close();onOrder({kind,unit,action:d.responseAction});
+   }else if('findTeam' in d){
+    modal.close();focus(...location(field.units[Number(d.findTeam)]));
+   }else if(d.layer){
     if(hidden.has(d.layer))hidden.delete(d.layer);else hidden.add(d.layer);
     refresh(d.layer);
    }else if(d.report)show(d.report);
@@ -237,13 +277,21 @@
     }
    }
   };
+  function inspectTeam(i){
+   show();
+   modal.querySelector(`[data-team="${i}"] button`)?.focus();
+  }
   overlay.onclick=e=>{
+   const team=e.target.closest('[data-field-unit]');
+   if(team&&!suppress(e))return inspectTeam(team.dataset.fieldUnit);
    const node=e.target.closest('[data-disaster-city]');
    if(node&&!suppress(e))show(node.dataset.disasterCity);
   };
   overlay.onkeydown=e=>{
    if(e.key==='Enter'||e.key===' '){
-    e.preventDefault();e.stopPropagation();show(e.target.dataset.disasterCity);
+    e.preventDefault();e.stopPropagation();
+    if('fieldUnit' in e.target.dataset)inspectTeam(e.target.dataset.fieldUnit);
+    else show(e.target.dataset.disasterCity);
    }
   };
 
@@ -276,7 +324,25 @@
    const radius=Math.min(36,Math.max(6,14*scale));
    for(const [x,y] of points.values())reserve(x*scale,y*scale,radius,radius);
    for(const {point,offset} of signs)reserve(point.x*scale+offset,point.y*scale,9,9);
+   for(const [x,y] of rescuePoints)reserve(x*scale,y*scale,8,8);
    const markup=[];
+   if(field&&!hidden.has('field'))field.units.forEach((u,i)=>{
+    if(!located(u))return;
+    const [x,y]=location(u),label=status(u)+' · '+kind(u)+' · '+leg(u);
+    const spots=[];
+    for(const r of [28,46,64,82])for(const a of [0,1,-1,2,-2,3,-3,4])
+     spots.push([r*Math.sin(a*Math.PI/4),-r*Math.cos(a*Math.PI/4)]);
+    const spot=spots.find(([a,b])=>clear(x*scale+a,y*scale+b,15,15));
+    if(!spot)return;
+    const [a,b]=spot;
+    reserve(x*scale+a,y*scale+b,15,15);
+    markup.push(`<g transform="translate(${x} ${y}) scale(${1/scale})">
+     <path d="M0 0L${a} ${b}" stroke="#362711" stroke-width="4" pointer-events="none"/>
+     <path d="M0 0L${a} ${b}" stroke="#ffca72" stroke-width="2" pointer-events="none"/>
+     <g data-field-unit="${i}" tabindex="0" role="button" aria-label="${label}" transform="translate(${a} ${b})">
+      <title>${label}</title><rect x="-13" y="-13" width="26" height="26" rx="5" stroke="#ffca72"/>
+      ${glyph('field',-8,-8)}</g></g>`);
+   });
    for(const {row,types} of list){
     const {id,now,state:s}=row,first=types[0];
     // The road already has a dedicated midpoint sign.
@@ -327,8 +393,30 @@
    }
    overlay.innerHTML=markup.join('');
   }
+  const rescuePoints=[];
   function connections(){
    const paths=[];
+   rescuePoints.length=0;
+   if(field&&!hidden.has('rescue')){
+    const blocked=new Map(signs.map(s=>[s.sign.dataset.roadSign,s.point]));
+    const drawn=new Set();
+    for(const u of field.units){
+     if(!u.depot||!points.has(u.depot)||drawn.has(u.block.piece))continue;
+     const p=blocked.get('quake-'+u.block.piece);
+     if(!p)continue;
+     drawn.add(u.block.piece);
+     const [x,y]=points.get(u.depot),d=`M${x} ${y}Q${(x+p.x)/2+18} ${(y+p.y)/2-18} ${p.x} ${p.y}`;
+     rescuePoints.push([(x+p.x)/2+9,(y+p.y)/2-9]);
+     paths.push(`<g data-flow="rescue" fill="none"><title>${entry(u.depot)} · ${title('rescue')}</title>
+      <path d="${d}" stroke="#123a39" stroke-width="6" vector-effect="non-scaling-stroke"/>
+      <path d="${d}" stroke="#62e2e6" stroke-width="3" stroke-dasharray="8 3" vector-effect="non-scaling-stroke"/></g>`);
+    }
+   }
+   const moves=new Map();
+   for(const m of field?.moves||[]){
+    if(!moves.has(m.origin))moves.set(m.origin,[]);
+    moves.get(m.origin).push(m);
+   }
    for(const {id,state,warnings} of rows){
     const [x,y]=points.get(id);
     function arrow(to,key,value){
@@ -347,6 +435,8 @@
        transform="translate(${mx+dx} ${my+dy}) rotate(${angle})"/></g>`);
     }
     if(!hidden.has('lake'))for(const w of warnings)if(w.key==='lake')arrow(w.target,'lake',phase('risk'));
+    if(hidden.has('history')&&!hidden.has('people'))
+     for(const m of moves.get(id)||[])arrow(m.target,'people',phase('now')+' '+m.people);
     if(!hidden.has('history')&&!hidden.has('people'))
      for(const [to,n] of Object.entries(state.moved||{}))if(n)arrow(to,'people',phase('past')+' '+n);
    }

@@ -215,6 +215,9 @@ def advance(game, state):
         _population(state, dest)['population'] += people
         site['waiting'] -= people
         site['moved'][dest] = site['moved'].get(dest, 0)+people
+        field = state.extension['road_disasters'].get('field')
+        if field is not None:
+            field['moves'].append(dict(origin=source, target=dest, people=people))
         names = game.catalog.map_cities
         game._note(state, f'{names[source]["name"]}有{people}名災民遷入{names[dest]["name"]}。')
 

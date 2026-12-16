@@ -53,7 +53,7 @@ class RoadDisasters(DisasterFixture):
             self.open(version=0)
             self.assertEqual(s.export_save(), before)
             self.reload()
-        for version in (True, '1', 7, -1):
+        for version in (True, '1', 8, -1):
             with self.assertRaises(GameError):
                 self.open(version=version)
         self.assertEqual(s.export_save(), before)

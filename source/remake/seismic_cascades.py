@@ -11,6 +11,7 @@ from math import cos, hypot, radians
 from . import seismic_belts
 
 VERSION = seismic_belts.CASCADE_VERSION
+VERSIONS = seismic_belts.CASCADE_VERSIONS
 FIELD = 'aftermath'
 TIMES = dict(lake=2, slope=3, water=3, embers=1, port=2)
 SECONDARY = dict(landslide='slide', debris_flow='debris', fire='fire', flood='breach')

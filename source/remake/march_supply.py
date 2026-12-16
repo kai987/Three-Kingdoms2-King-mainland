@@ -1,7 +1,7 @@
 """Deterministic daily food, real checkpoints and auditable starvation."""
 from copy import deepcopy
 from . import army_ration_budget, logistics_rules as rules, node_refill
-from . import road_disasters, transport_capacity, winter_travel, winter_weather
+from . import road_disasters, seismic_field, transport_capacity, winter_travel, winter_weather
 from .grain_units import denominator
 from .historical_campaigns import transit_allowed
 from .officers import OFFICER_TROOP_CAP
@@ -263,6 +263,8 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
     protect_nodes = (unit_kind == 'march' and cargo is None and not self_funded and road_motion is None
                      and dynamic is not None and weighted and node_refill.outbound(unit)
                      and (node_meals is not None or node_refill.supported(state)))
+    # No strategic order or disaster tick can intervene inside this meal batch.
+    field_index = seismic_field.barriers(state) if seismic_field.enabled(state) else None
     spent=0
     for tick in range(supply['clock_tick']+1,target+1):
         if supply['route_days']>=quote['days'] and not supply['waiting']:
@@ -293,7 +295,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         if road_motion is not None:
             distance=min(distance,rules.ceil_div(max(0,road_motion.stop-position),winter_travel.QUANTA))
         upcoming = next_city(journey) if city_id is not None else None
-        interrupted = road_disasters.at_stop(state, journey, city_id, upcoming)
+        interrupted = road_disasters.at_stop(state, journey, city_id, upcoming, field_index)
         blocked=(upcoming is not None and upcoming!=quote['path'][-1]
                  and not transit_allowed(state,unit['owner'],state.cities[upcoming].owner))
         changed_target=False
@@ -588,7 +590,7 @@ def process_march_supply(game,state,through_turn=None):
     return used
 
 
-def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,allow_road=False):
+def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,allow_road=False,allow_quakes=False):
     if not isinstance(supply,dict) or supply.get('schema') not in (SCHEMA,WEIGHTED_SCHEMA):
         raise ValueError('Segment supply fields')
     actual_version=book_version(supply)
@@ -605,6 +607,8 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
     road_fields={'road_checks','road_start'}&supply.keys()
     if allow_road and weighted:
         fields=fields|road_fields
+    if allow_quakes and 'quakes' in supply:
+        fields=fields|{'quakes'}
     if set(supply)!=fields or version is not None and actual_version!=version:
         raise ValueError('Segment supply fields or rules')
     scale=winter_travel.QUANTA if dynamic is not None else 1
@@ -624,7 +628,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
         distance=0
         for index,leg in enumerate(quote['routes']):
             distance+=leg['days']*scale;nodes[distance]=quote['path'][index+1]
-    numbers=fields-{'schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter','road_checks'}
+    numbers=fields-{'quakes','schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter','road_checks'}
     if any(type(supply[k])is not int or not 0<=supply[k]<=
            (MAX_TRAVELLING_SOLDIERS if k=='lost' else LIMIT) for k in numbers):
         raise ValueError('Segment supply integers')
@@ -740,6 +744,8 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
         for receipt in refills:
             if receipt['kind']=='city' and nodes.get(positions.get(receipt['tick']))!=receipt['source']:
                 raise ValueError('City supplied a unit that was elsewhere')
+    if 'quakes' in supply:
+        seismic_field.validate_book(supply)
     hunger=supply['starvation']
     if not isinstance(hunger,list) or len(hunger)!=len(hungry_ticks):raise ValueError('Segment supply hunger ledger')
     lost=0
@@ -836,7 +842,7 @@ def validate_strength_manifests(supply,manifest,risks,dead_keys=(),reserves_at=N
                 if not risk['applied']:raise ValueError('Meal strength uses unapplied weather')
                 prior.update({k:v for k,v in risk['after'].items() if k!='cargo'})
                 risk_count+=1
-        for receipt in supply['starvation']:
+        for receipt in seismic_field.losses(supply):
             if receipt['tick']>=packet['tick']:break
             weather(receipt['after_risks']);prior.update(receipt['after'])
         # A weather-adjusted meal is legal only after the force physically

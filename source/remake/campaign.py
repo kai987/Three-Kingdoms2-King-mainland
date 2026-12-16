@@ -15,6 +15,7 @@ import re
 from threading import RLock
 from types import SimpleNamespace
 
+from . import seismic_field
 from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
@@ -684,6 +685,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                'staff_recruit': self._staff_recruit, 'choose_successor': self._choose_successor,
                                'set_domestic':self._set_domestic,'set_logistics':self._set_logistics,
                                'dispatch_transport':self._dispatch_transport,
+                               'field_response':lambda state,payload:seismic_field.execute(self,state,payload),
                                route_safety.ORDER:lambda state,payload:route_safety.execute(self,state,payload,state.player),
                                'road_safety_exit':lambda state,payload:route_safety.execute_exit(self,state,payload,state.player),
                                strategic_granary.COMMAND:lambda state,payload:strategic_granary.execute(self,state,payload,state.player),
@@ -1072,6 +1074,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             city.action_used = False
         command_books.initialize(self, state)
         state.phase = 'city'
+        if seismic_field.enabled(state):
+            seismic_field.assist(self, state)
         domestic.synchronize(self,state)
         treasures.synchronize(self,state)
         facilities.synchronize(self,state)
@@ -1333,6 +1337,15 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             if not isinstance(battle['log'], list) or len(battle['log']) > 80 or any(not isinstance(t, str) or len(t) > 500 for t in battle['log']):
                 raise ValueError('battle log')
             connected = battle['target'] in self._neighbors(battle['source'], state)
+            # An arrived column has already paid and traversed the leg. A new
+            # closure prevents departure, not the validation of that battle.
+            # Retain direction, calendar, discoveries and ice restrictions.
+            if not connected and road_disasters.blocked(state) and 'supply' in battle['extended']:
+                from . import route_hazards
+                a, b = battle['source'], battle['target']
+                connected = any({leg['from'], leg['to']} == {a, b}
+                                and route_hazards._python_route_allowed(self.catalog.data, leg, a, b)
+                                for leg in self._known_routes(state, include_interrupted=True))
             if not connected and battle['extended'].get('runan_columns'):
                 connected = all(battle['target'] in self._neighbors(origin, state)
                                 for origin in battle['extended']['runan_columns'].values())

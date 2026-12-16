@@ -371,6 +371,8 @@ class ExpandedCampaign:
         state.phase='battle'
         state.extension['officer_actions'].update({str(i):state.turn for i in selected})
         self._note(state,state.battle['log'][0])
+        from . import seismic_field
+        seismic_field.battle_day(self, state, state.battle)
         observing = state.player == observer.SEAT
         if observing or state.player in (source.owner,target.owner):
             self._emit_event(state,'battle_started',person_ids=[state.officers[i].person_id for i in [*selected[:1],*defenders[:1]]],
@@ -521,6 +523,8 @@ class ExpandedCampaign:
         if change['advanced_day']:
             field_ambush.end_day(b)
             battle_supply.end_day(self,state,b)
+            from . import seismic_field
+            seismic_field.battle_day(self, state, b)
             battle_grid.record_coalition_capture(b)
         if change['timed_out'] and state.phase=='battle':
             b['extended']['withdrawn']='attackers'
@@ -617,6 +621,8 @@ class ExpandedCampaign:
         if state.phase=='battle' and all(u['id'] in b['used'] for u in b[own] if u['troops']>0):
             b['used']=[];b['round']+=1
             battle_supply.end_day(self,state,b)
+            from . import seismic_field
+            seismic_field.battle_day(self, state, b)
             for s in b['extended']['support'].values():s['energy']=min(18,s['energy']+4)
         b['log'][:]=b['log'][-80:]
 

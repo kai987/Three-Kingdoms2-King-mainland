@@ -7,6 +7,7 @@
   recruit_officer:['登用武將','武将の登用'],persuade_officer:['勸誘武將','武将の勧誘'],
   staff_recruit:['招募地方文吏','地方文吏の採用'],hire_staff:['錄用地方文吏','地方文吏の採用'],
   depart:['出陣','出陣'],transfer:['調動武將','武将の移動'],dispatch_transport:['派遣運輸隊','輸送隊の派遣'],
+  field_response:['派員搶修道路','道路の応急復旧'],
   dispatch_road_relief:['派出援糧隊','救援隊の派遣'],
   resupply_march:['補給在途部隊','行軍中の部隊への補給'],transport_treasure:['運送寶物','宝の輸送'],
   search_treasure:['探索寶物','宝の探索'],reward_officer:['賞賜武將','武将への褒美'],sell_treasure:['出售寶物','宝の売却'],
@@ -27,12 +28,14 @@
   if(!Number.isSafeInteger(amount)||amount<0||amount>13)throw Error('Invalid command-book confirmation price');
   const locale=options.locale||'zh-Hant',labels=ACTIONS[kind];
   if(amount>0&&!labels)throw Error('Unknown command-book confirmation action');
-  const destination=kind==='regional_market_order'?view?.catalog?.regional_market?.orders?.find(row=>row.id===payload.order)?.target:
+  const destination=kind==='field_response'?view?.catalog?.map_field?.units?.find(u=>u.kind===payload.kind&&u.unit===payload.unit)?.depot:
+   kind==='regional_market_order'?view?.catalog?.regional_market?.orders?.find(row=>row.id===payload.order)?.target:
    kind==='strategic_granary_order'?view?.catalog?.strategic_granary?.orders?.find(row=>row.id===payload.order)?.source:null;
   const cities=view?.game?.cities||{},id=[payload.city,payload.source,destination].find(value=>typeof value==='string'&&Object.hasOwn(cities,value))||null;
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='field_response'&&payload.action==='repair')action+=' · '+view.catalog.map_field.price+' 金';
   if(kind==='diplomacy')action=root.GameDiplomacy?.actionName(payload.action,locale)||action;
   if(kind==='allocate'&&Array.isArray(payload.allocations)){
    allocation_count=payload.allocations.length;

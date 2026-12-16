@@ -130,7 +130,7 @@ def advance(game, state, pool, reports, monthly_losses):
     impacts, following = cascades.collect(game.catalog, state.cities, state.seed, state.turn,
                                           state.month, reports, previous)
     paid = {r['city']: r['disaster'] for r in monthly_losses}
-    cut = {key for row in pool['closures'] for key in road_disasters.endpoints(row['route'])}
+    cut = {key for row in road_disasters.active(state) for key in road_disasters.endpoints(row['route'])}
     absent = None
     for key in sorted(impacts.keys() | previous.keys()):
         hit = impacts[key]
@@ -188,7 +188,7 @@ def validate(catalog, state, pool):
 def validate_event(state, row):
     from .road_disasters import date_at
     d = row['details']
-    if (state.extension.get('road_disasters', {}).get('version') != cascades.VERSION
+    if (state.extension.get('road_disasters', {}).get('version') not in cascades.VERSIONS
             or row['audience'] != 'world' or len(row['city_ids']) != 1 or row['person_ids']
             or row['factions'] or date_at(state, row['turn']) != [row['year'], row['month'], row['day']]
             or set(d) != DETAILS or not _int(d['degree'], 9) or 0 < d['degree'] < 6

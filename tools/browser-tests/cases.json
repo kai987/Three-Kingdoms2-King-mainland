@@ -176,6 +176,13 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-field-response",
+      "title": "Map 1.4 shows trapped troops, repair and current migration in Disaster 1.6",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-disaster-lake",
       "title": "Map 1.3 tracks downstream risk, breach and cumulative migration from native saves",
       "groups": ["map", "economy", "logistics", "save"],

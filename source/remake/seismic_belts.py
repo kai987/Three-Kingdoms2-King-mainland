@@ -14,7 +14,9 @@ from . import seismic
 VERSION = 2
 AFTERSHOCK_VERSION = 5
 CASCADE_VERSION = 6
-AFTERSHOCK_VERSIONS = (AFTERSHOCK_VERSION, CASCADE_VERSION)
+FIELD_VERSION = 7
+CASCADE_VERSIONS = (CASCADE_VERSION, FIELD_VERSION)
+AFTERSHOCK_VERSIONS = (AFTERSHOCK_VERSION, *CASCADE_VERSIONS)
 MIN_MAIN = 60
 WINDOW = 9  # subsequent ten-day slots, with the first interval starting at rupture
 KM = 111.195
@@ -279,10 +281,8 @@ def shocks_at(seed, year, slot, turn, version):
     return main + tuple(q for q in past + recent if q.parent.delay < turn)
 
 
-def survey(coords, cities, lines, shock):
+def projection(shock):
     limits = radii(shock.magnitude, shock.depth)
-    if not limits[0]:
-        return [], []
     lon, lat = shock.lon/100, shock.lat/100
     scale = KM*cos(radians(lat))
     s, c = sin(radians(shock.strike)), cos(radians(shock.strike))
@@ -297,6 +297,13 @@ def survey(coords, cities, lines, shock):
                 return i+6
         return 0
 
+    return xy, classify
+
+
+def survey(coords, cities, lines, shock):
+    if not radii(shock.magnitude, shock.depth)[0]:
+        return [], []
+    xy, classify = projection(shock)
     return seismic.exposure(coords, cities, lines, xy, classify)
 
 

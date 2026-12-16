@@ -7,6 +7,7 @@ from collections import Counter
 from copy import copy, deepcopy
 from contextvars import ContextVar
 
+from . import seismic_field
 from . import public_granary
 from . import grain_units
 from .errors import GameError
@@ -118,7 +119,7 @@ def _arrived(journey):
 
 def _cargo_change(row, kind, new_cargo, day, reference=None):
     """Every cargo mutation is replayable, including weather/food interleaving."""
-    if kind not in (_CARGO_KINDS | {'route_loss', _WAYPOINT_UNLOAD}) or set(new_cargo) != _CARGO_FIELDS:
+    if kind not in (_CARGO_KINDS | {'quake','route_loss', _WAYPOINT_UNLOAD}) or set(new_cargo) != _CARGO_FIELDS:
         raise ValueError('Logistics cargo operation')
     if any(not _int(n,0,99 if key=='treasure' else LIMIT) for key,n in new_cargo.items()):
         raise ValueError('Logistics cargo operation bounds')
@@ -985,7 +986,7 @@ def grain_receipt(row, *, returned=False, abandoned=False):
         cargo_returned=cargo if returned else 0,cargo_abandoned=cargo if abandoned else 0,
         cargo_remaining=0 if returned or abandoned else cargo,cargo_loss_remainder=row[LOSS_FIELD],
         escort_base_grain=basic,escort_extra_grain=sum(book['consumed'] for book in bags)-basic)
-    fields={'rations':'cargo_rations','route_loss':'cargo_route_loss','weather':'cargo_weather_loss',
+    fields={'rations':'cargo_rations','quake':'cargo_weather_loss','route_loss':'cargo_route_loss','weather':'cargo_weather_loss',
             'bag_return':'cargo_received'}
     for entry in row['cargo_ledger']:
         field=fields.get(entry['kind'])
@@ -2384,6 +2385,11 @@ def _validate_cargo(row,state,game):
     kinds=_CARGO_KINDS | {'route_loss'} if weighted else _CARGO_KINDS
     if weighted and 'transshipment' in state.extension:
         kinds = kinds | {_WAYPOINT_UNLOAD}
+    quakes={}
+    if seismic_field.enabled(state):
+        kinds=kinds | {'quake'}
+        quakes={(i,r['tick']):r for i,j in enumerate(row['journeys']) for r in j['supply'].get('quakes',())
+                if r['cargo'] != r['remaining']}
     rations={};returns={};seen_weather=set();previous_tick=-1
     for entry in ledger:
         if (not isinstance(entry,dict) or set(entry)!={'kind','day','before','after','reference'}
@@ -2421,6 +2427,13 @@ def _validate_cargo(row,state,game):
                 expected[field]=cargo[field]*risk['survival_numerator']//risk['survival_denominator']
             if not risk['applied'] or cargo['reserves']!=risk['before'].get('cargo') or after!=expected:
                 raise ValueError('Logistics weather cargo arithmetic')
+        elif kind=='quake':
+            index=reference.get('journey')
+            if type(index) is not int or reference!={'journey':index,'tick':previous_tick}:
+                raise ValueError('Field cargo reference')
+            receipt=quakes.pop((index,previous_tick),None)
+            if not receipt or receipt['cargo']!=cargo or receipt['remaining']!=after:
+                raise ValueError('Field cargo arithmetic')
         elif kind in {'rations','starvation'}:
             if set(reference)!={'journey','tick'} or not _int(reference['journey'],0,len(row['journeys'])-1) or reference['tick']!=entry['day']:
                 raise ValueError('Logistics meal cargo reference')
@@ -2473,6 +2486,8 @@ def _validate_cargo(row,state,game):
                 raise ValueError('Logistics field delivery')
             delivered['grain']+=amount
         cargo=deepcopy(after)
+    if quakes:
+        raise ValueError('Missing field cargo receipt')
     if weighted and (credit!=row[LOSS_FIELD] or due and cargo['grain']):
         raise ValueError('Logistics cargo loss remainder or missing service day')
     if cargo!=row['cargo'] or delivered!=row['delivered'] or not row['delivery_done'] and any(delivered.values()):
@@ -2516,7 +2531,7 @@ def _validate_strength(row,state):
                     raise ValueError('Logistics pre-weather troop strength')
                 prior.update({k:v for k,v in risk['after'].items() if k!='cargo'})
                 risk_cursor+=1
-        for receipt in journey['supply']['starvation']:
+        for receipt in seismic_field.losses(journey['supply']):
             weather(receipt['after_risks'])
             before=receipt['before']
             if (set(before)-set(prior) or any(prior[k]!=n for k,n in before.items())
@@ -2672,7 +2687,7 @@ def validate(game, state):
                     raise ValueError('Logistics physical load')
             from .march_supply import validate as validate_supply,validate_departures
             validate_supply(journey['supply'],quote,journey['departure_turn'],state.turn,game=game,
-                            version=logistics_rules.version(state),allow_road=state.extension.get('route_safety_mode')=='full')
+                            version=logistics_rules.version(state),allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state))
             supply = journey['supply']
             validate_departures(supply,quote,returning=index>0,game=game)
             if 'road_start' in supply:

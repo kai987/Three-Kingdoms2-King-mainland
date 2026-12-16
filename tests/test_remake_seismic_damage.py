@@ -362,3 +362,198 @@ class EarthquakeDamage(DisasterFixture):
         self.assertFalse(rd.waterways(t))
         self.assertFalse(damage.sites(t)['yizhou']['timers'])
         self.reload()
+
+
+class FieldDamage(DisasterFixture):
+    """Disaster 1.6. Native commands, unedited saves and one strategic clock."""
+
+    def order(self, name, **payload):
+        return self.session.command(name, payload, self.session.revision)
+
+    def until(self, turn):
+        while self.session.game.state.turn < turn:
+            self.advance()
+            if self.session.game.state.phase == 'arrivals':
+                self.order('arrivals')
+        return self.session.game.state
+
+    def blocked(self, convoy=False):
+        self.open(116863, 7)
+        for origin, officer in [('fuxian',960), ('hanzhong',937)]:
+            self.order('transfer',source=origin,target='shujun',officers=[officer],route_mode='land')
+        self.until(15)
+        self.send(convoy, 'shujun', 'zhuti', 924)
+        return self.until(16)
+
+    def send(self, convoy, source, target, officer):
+        payload = dict(source=source,target=target,officers=[officer],route_mode='land')
+        if convoy:
+            payload['cargo'] = dict(gold=100,grain=900,reserves=0)
+        self.order('dispatch_transport' if convoy else 'transfer', **payload)
+
+    def test_arrival_before_closure_is_not_a_new_departure(self):
+        for version in (6,7):
+            self.open(1231,version,'dong_zhuo')
+            self.order('depart',source='fufeng',target='hanzhong',officers=[41],route_mode='land')
+            for turn in range(1,4):
+                self.order('end_turn')
+                self.order('ai',turn=turn)
+                if turn < 3 and self.session.game.state.phase == 'arrivals':
+                    self.order('arrivals')
+            t = self.session.game.state
+            self.assertEqual((t.turn,t.phase),(4,'arrivals'))
+            self.assertNotIn('hanzhong',self.session.game._neighbors('fufeng', t))
+            self.order('arrivals')
+            self.assertEqual(self.session.game.state.phase, 'battle')
+            self.reload(True)
+
+    def test_exposure_and_cargo_replay_with_no_second_impact(self):
+        from remake import seismic_field as field
+        s = self.session
+        for convoy in (False, True):
+            self.open(32853,7)
+            self.until(13)
+            self.send(convoy,'hanzhong','zitong',937)
+            with patch.object(field,'settle',wraps=field.settle) as settle:
+                t = self.until(14)
+                rd.settle(s.game,t)
+                row, = field.view(s.game,t)['impacts']
+                self.assertEqual((row['degree'],row['progress'],row['lost'],t.officers[937].troops),
+                                 (6,6666,22,700))
+                self.assertEqual(settle.call_count,1)
+                self.assertFalse(field.view(s.game,t)['units'][0]['block']['current'])
+            if convoy:
+                self.assertEqual((row['cargo']['gold'], row['cargo']['grain']), (3,25))
+            self.reload(True)
+            before = s.export_save()
+            for key in ('work','loss','report'):
+                bad = deepcopy(before)
+                x = bad['state']['extension']
+                journey = x['logistics']['convoys'][0]['journeys'][0] if convoy else x['travel']['marches'][0]
+                receipt = journey['supply']['quakes'][0]
+                if key == 'work':
+                    receipt['work'] += 1
+                elif key == 'loss':
+                    receipt['after']['937'] -= 1
+                else:
+                    x[rd.POOL]['field']['impacts'][0]['lost'] += 1
+                del bad['checksum']
+                bad['checksum'] = digest(bad)
+                with self.assertRaises(GameError):
+                    s.load_save(bad,s.revision)
+                self.assertEqual(s.export_save(),before)
+            self.assertTrue(next(field.columns(self.until(15)))[2]['supply']['waiting'])
+            self.reload()
+            arriving = self.until(16)
+            if convoy:
+                returning, = arriving.extension['logistics']['convoys']
+                self.assertTrue(returning['delivery_done'])
+                self.assertEqual(returning['target'],'hanzhong')
+                self.reload(True)
+                arriving = self.until(19)
+            self.assertFalse(list(field.columns(arriving)))
+            self.reload(True)
+
+    def test_slide_before_and_after_the_same_break(self):
+        from remake import seismic_field as field
+        for turn,progress,trapped,lost,days in [(14,4166,True,318,20),(13,8333,False,74,34)]:
+            self.open(116863,7)
+            self.until(turn)
+            self.send(False,'shujun','zhuti',924)
+            t = self.until(16)
+            report = field.view(self.session.game,t)
+            unit, = report['units']
+            hit, = report['impacts']
+            self.assertEqual((unit['progress'],unit['block']['current'],hit['slide'],hit['lost']),
+                             (progress,trapped,trapped,lost))
+            self.assertFalse(unit['plans'])
+            with self.assertRaises(GameError):
+                self.order('field_response',kind='march',unit=unit['unit'],action='detour')
+            self.reload(True)
+            book = next(field.columns(self.until(17)))[2]['supply']
+            self.assertEqual(book['route_days'],days)
+            self.assertEqual(len(book['quakes']),1)
+            self.reload()
+
+    def test_repair_wait_detour_return_and_delivery(self):
+        from remake import seismic_field as field
+        s = self.session
+        for convoy in (False,True):
+            t = self.blocked(convoy)
+            unit, = field.view(s.game,t)['units']
+            self.assertEqual(unit['plans']['detour'],['qianwei','shujun','yuexi','zhuti'])
+            self.assertEqual(unit['plans']['retreat'],['qianwei','shujun'])
+            self.assertEqual(unit['block']['turns'],3)
+            save = s.export_save(compact=True)
+            original = t.cities['qianwei'].gold
+            for action in ('repair','wait','retreat','detour'):
+                with self.subTest(convoy=convoy,action=action):
+                    s.load_save(save,s.revision)
+                    args = dict(kind=unit['kind'],unit=unit['unit'],action=action)
+                    self.order('field_response',**args)
+                    t = s.game.state
+                    self.assertEqual(original-t.cities['qianwei'].gold,120 if action=='repair' else 0)
+                    if action == 'repair':
+                        self.assertNotIn('nanguang:qianwei:land',rd.blocked(t))
+                        self.assertIn('nanguang:zhuti:land',rd.blocked(t))
+                        self.assertFalse(field.view(s.game,t)['units'][0]['block']['current'])
+                    after = s.export_save()
+                    with self.assertRaises(GameError):
+                        self.order('field_response',**args)
+                    self.assertEqual(after,s.export_save())
+                    self.reload(True)
+                    if convoy and action in ('detour','wait'):
+                        returning, = self.until(23).extension['logistics']['convoys']
+                        self.assertTrue(returning['delivery_done'])
+                        self.assertEqual(returning['target'],'shujun')
+                    end = self.until(26 if convoy else 23)
+                    self.assertFalse(list(field.columns(end)))
+                    city = 'shujun' if convoy or action=='retreat' else 'zhuti'
+                    self.assertIn(924,end.cities[city].roster.officer_ids)
+                    self.reload()
+
+    def test_ai_once_and_no_repeated_migration_projection(self):
+        from remake import seismic_field as field
+        t = self.blocked()
+        g = self.session.game
+        before = self.session.export_save(compact=True)
+        # Re-evaluate this exact opening as a computer-owned column.
+        t.player = 'observer'
+        prior = t.cities['qianwei'].gold
+        field.assist(g,t)
+        field.assist(g,t)
+        self.assertEqual(t.cities['qianwei'].gold,prior-120)
+        self.assertEqual(len(field.view(g,t)['orders']),1)
+        self.session.load_save(before,self.session.revision)
+        t = self.until(19)
+        self.assertEqual([(m['origin'],m['target'],m['people']) for m in field.view(g,t)['moves']],
+                         [('jiangyang','bajun',500),('nanguang','qianwei',400)])
+        self.reload(True)
+        self.assertEqual(field.view(self.session.game,self.until(20))['moves'],
+                         [dict(origin='jiangyang',target='bajun',people=300)])
+
+    def test_both_sides_fire_collapse_and_day_two_once(self):
+        from remake import seismic_field as field
+        self.open(24670,7,'ma_teng',public_granary_version=1)
+        g = self.session.game
+        t = g.state
+        g._start_expanded_battle(t,t.cities['anding'],t.cities['jingzhao'],[968])
+        treasures.synchronize(g,t)
+        for day,losses in [(1,(129,2083)),(2,(31,330))]:
+            if day == 2:
+                g._end_tactical_side(t)
+                g._end_tactical_side(t)
+            before = deepcopy(t.battle)
+            field.battle_day(g,t,t.battle)
+            self.assertEqual(t.battle,before)
+            reports = field.view(g,t)['battles']
+            self.assertEqual(len(reports),day)
+            hit = reports[-1]
+            self.assertEqual((hit['attackers'],hit['defenders']),losses)
+            self.assertEqual((hit['fire'],hit['collapse'],hit['aftershock']),(day==1,day==1,day==2))
+            g.validate(t)
+        self.reload(True)
+        self.order('retreat',battle_id='battle-1')
+        self.order('settle',battle_id='battle-1')
+        self.assertEqual(self.session.game.state.settled_battles,['battle-1'])
+        self.reload()

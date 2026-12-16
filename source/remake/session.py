@@ -148,7 +148,9 @@ class CampaignSession:
             state = self.game.state
             result['catalog']['map_road_status'] = map_road_status(
                 self.game.catalog, state, game=self.game, quotes=result['catalog'].get('travel_quotes'))
-            from . import road_disasters, seismic_belts
+            from . import road_disasters, seismic_belts, seismic_field
+            if seismic_field.enabled(state):
+                result['catalog']['map_field'] = seismic_field.view(self.game, state)
             if state.extension.get(road_disasters.POOL, {}).get('version') in road_disasters.BELT_VERSIONS:
                 result['catalog']['map_earthquakes'] = seismic_belts.markers(self.game.catalog, state)
                 # Downstream risk uses the same reach as the breach settlement.

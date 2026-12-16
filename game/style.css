@@ -1423,7 +1423,7 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 [data-band="8"]{--degree:#d73b22}
 [data-band="9"]{--degree:#8f1736}
 #world-map [data-intensity-band]{fill:var(--degree);fill-opacity:.36;stroke:#6b2714;stroke-width:1}
-#disaster-marks [data-disaster-city]{cursor:pointer;outline:none}
+#disaster-marks :is([data-disaster-city],[data-field-unit]){cursor:pointer;outline:none}
 #disaster-marks rect{fill:#112121;stroke-width:1.75}
 #disaster-marks text{font:bold 12px var(--ui);fill:#fff6db;stroke:none}
 #disaster-marks [data-phase=risk] rect{stroke-dasharray:4 2}
@@ -1451,6 +1451,13 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 .disaster-scale{display:flex;gap:3px}
 .disaster-scale span{flex:1;border-bottom:5px solid var(--degree);text-align:center;font:bold 14px var(--ui)}
 .disaster-list{display:grid;gap:4px}
+.disaster-field [data-team]{background:#fff6d8b8;border-left:4px solid #9e5220;padding:10px;margin:.5em 0;display:flow-root}
+.disaster-field [data-find-team]{float:right}
+.disaster-field p{margin:6px 0;line-height:1.45;font-size:15px}
+.disaster-field nav{flex-wrap:wrap;margin-top:8px}
+.disaster-field nav button{flex:1 0 auto;padding:6px}
+.disaster-field [data-impact]{color:#822c17}
+.disaster-field [data-migration],.disaster-field [data-response]{color:#1d5945}
 #map-disasters [data-report]{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:4px 9px;align-items:center;text-align:left;padding:9px}
 #map-disasters [data-report] span{grid-column:4;grid-row:1;color:#ffdc92}
 #map-disasters small{grid-column:3;grid-row:1;font-size:14px}

@@ -10,6 +10,7 @@ from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
+from . import seismic_field
 from . import public_granary
 from . import ai_core, logistics, road_disasters, route_network, transport_infrastructure
 from .errors import GameError
@@ -98,11 +99,11 @@ class TravelCampaign:
     def _travel_modes(self):
         return ('fastest','land','river','sea','special','explore','minimum_grain')
 
-    def _known_routes(self, state):
+    def _known_routes(self, state, *, include_interrupted=False):
         routes = self.catalog.data['travel_routes']
         if state is None:
             return route_network.effective(routes)
-        blocked = road_disasters.blocked(state)
+        blocked = frozenset() if include_interrupted else road_disasters.blocked(state)
         discovered = frozenset(state.extension['travel']['discovered'])
         year = getattr(state, 'year', None)
         phase = getattr(self, '_ai_routes', None)
@@ -672,9 +673,6 @@ class TravelCampaign:
 
     def _execute_supply_retreat(self,state,row,here,destination,quote,reason):
         """Apply the selected quote to the real march. Selection is caller-owned."""
-        from copy import deepcopy
-        from .march_supply import create,close
-
         ids=row['officers']
         immediate=not quote['days']
         self._supply_event(state,'march_retreat',unit_kind='march',unit_id=row['id'],
@@ -691,6 +689,19 @@ class TravelCampaign:
             state.extension['officer_actions'].update({str(i):state.turn for i in ids})
             route_observation.march(state,row,'retreat_received',city=destination,stored=row['supply']['remaining'])
             return 'received_here'
+        self._redirect_march(state,row,here,destination,quote,reason,'returning')
+        remaining=row['supply']['loaded']
+        if route_observation.observing():
+            old=row['history'][-1]
+            route_observation.march(state,row,'return_successor',city=here,predecessor=dict(
+                unit_id=row['id'],journey_index=len(row['history'])-1,kind=old['kind'],target=old['target'],
+                bag=remaining,hunger_losses=old['supply']['lost'],departure_turn=old['departure_turn']))
+        return 'return_started'
+
+    def _redirect_march(self,state,row,here,destination,quote,reason,status):
+        from copy import deepcopy
+        from .march_supply import create,close
+        ids=row['officers']
         close(row['supply'],state.turn)
         fields=('source','journey_source','target','officers','kind','mode','departure_turn','arrival_turn',
                 'checked_turn','departure_year','departure_month','departure_day','departure_troops','quote','risks','supply')
@@ -700,18 +711,12 @@ class TravelCampaign:
         row['supply']['returned_to_cargo']+=remaining
         # Archive the settled old bag, then retain only its physical spare grain.
         row['history'][-1]['supply']=deepcopy(row['supply'])
-        row.update(journey_source=here,target=destination,kind='transfer',mode='fastest',status='returning',
+        row.update(journey_source=here,target=destination,kind='transfer',mode='fastest',status=status,
             reason=reason,departure_turn=state.turn,departure_year=state.year,departure_month=state.month,
             departure_day=state.day,arrival_turn=state.turn+quote['turns'],checked_turn=0,quote=quote,
             departure_troops={str(i):state.officers[i].troops for i in ids},risks=self._march_risks(quote,state.rng),
             supply=create(state,ids,quote,game=self,initial_grain=remaining,previous=row['supply']))
         winter_travel.set_eta(self,state,row)
-        if route_observation.observing():
-            old=row['history'][-1]
-            route_observation.march(state,row,'return_successor',city=here,predecessor=dict(
-                unit_id=row['id'],journey_index=len(row['history'])-1,kind=old['kind'],target=old['target'],
-                bag=remaining,hunger_losses=old['supply']['lost'],departure_turn=old['departure_turn']))
-        return 'return_started'
 
     def _queue_runan_refuge(self, state, battle, members, grain, credit):
         origin, home = runan_campaign.RUNAN, runan_campaign.REFUGE_CITY
@@ -1227,7 +1232,7 @@ class TravelCampaign:
             if 'road_start' in old['supply']:
                 raise ValueError('March cannot start inside a road')
             validate(old['supply'],quote,old['departure_turn'],state.turn,game=self,version=logistics_rules.version(state),
-                     allow_road=state.extension.get('route_safety_mode')=='full')
+                     allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state))
             validate_departures(old['supply'],quote,returning=index>0 or 'battle_return' in row or row.get('runan_recall') is True,game=self)
             if (old['supply']['closed_tick']!=(following['departure_turn']-1)*10
                     or current_city(old)!=following['journey_source']
@@ -1244,7 +1249,7 @@ class TravelCampaign:
             expected_risks=self._march_risks(quote)
             if len(old['risks'])!=len(expected_risks):raise ValueError('March history risk count')
             for count in range(len(old['risks'])+1):
-                for receipt in old['supply']['starvation']:
+                for receipt in seismic_field.losses(old['supply']):
                     if receipt['after_risks']==count:
                         if any(prior.get(k)!=n for k,n in receipt['before'].items()):
                             raise ValueError('March history starvation strength')
@@ -1449,7 +1454,7 @@ class TravelCampaign:
             if 'road_start' in row['supply']:
                 raise ValueError('March cannot start inside a road')
             validate_supply(row['supply'],quote,row['departure_turn'],state.turn,game=self,version=logistics_rules.version(state),
-                            allow_road=state.extension.get('route_safety_mode')=='full')
+                            allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state))
             validate_departures(row['supply'],quote,returning=bool(row['history']) or row['status']=='returning',game=self)
             if (row['supply']['troops'] != sum(manifest.values())
                     or row['supply']['officers'] != len(manifest) or row['supply']['reserves']
@@ -1466,11 +1471,11 @@ class TravelCampaign:
                 raise ValueError('march risk count')
             applied=[]
             prior=dict(manifest)
-            hunger=row['supply']['starvation']
+            hunger=seismic_field.losses(row['supply'])
             def apply_hunger(count):
                 for receipt in hunger:
                     if receipt['after_risks']!=count:continue
-                    if receipt['reserves_before'] or receipt['reserves_after']:
+                    if receipt.get('reserves_before') or receipt.get('reserves_after') or receipt.get('cargo'):
                         raise ValueError('Army carries no convoy reserves')
                     if any(k not in prior or prior[k]!=n for k,n in receipt['before'].items()):
                         raise ValueError('Army starvation troop manifest')
