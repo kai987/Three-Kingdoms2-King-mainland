@@ -4,8 +4,9 @@ The worker mounts trusted source/data files before creating this bridge. Request
 payloads can select a known scenario, never a filesystem path or Python code.
 Each browser worker owns one session; no shared HTTP game service is involved.
 """
-from .view_transport import VIEW_CACHE_REQUEST, ViewTransport, encoding_response
+from .view_transport import VIEW_CACHE_REQUEST, ViewTransport, encoding, encoding_response
 from collections import OrderedDict
+from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -56,6 +57,15 @@ def _strict_json(body):
         raise GameError('操作数据层级过多。') from None
 
 
+class _BrowserSession(CampaignSession):
+    def _scenario_previews(self):
+        # Worker replies are encoded under the session lock. A direct Python
+        # view can outlive the lock and must not expose nested cached data.
+        if self._opening_previews is not None and not encoding():
+            return [deepcopy(row) for row in self._opening_previews]
+        return super()._scenario_previews()
+
+
 class BrowserRuntime:
     """One isolated, lazy two-catalog session behind a fixed JSON API."""
     def __init__(self, catalog_paths: dict, opening_previews,
@@ -91,7 +101,7 @@ class BrowserRuntime:
         self._view_transport = ViewTransport()
         self.catalog_paths = paths
         with using_backend('python'):
-            self.session = CampaignSession([paths[initial_scenario]],
+            self.session = _BrowserSession([paths[initial_scenario]],
                                            initial_scenario=initial_scenario, record_journal=False)
         if self.session.game.catalog.data['id'] != initial_scenario:
             raise ValueError('Initial catalog identity does not match its index')
