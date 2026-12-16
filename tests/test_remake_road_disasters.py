@@ -1,4 +1,4 @@
-"""Disaster 1.0 uses real campaign roads and calendar seeds, without a debug command."""
+"""Real campaign roads and calendar seeds for both disaster versions."""
 from copy import deepcopy
 from pathlib import Path
 import sys
@@ -8,13 +8,14 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'source'))
 from remake import ai_core, civil_staff, march_core, road_disasters as rd, route_network, seismic
+from remake import seismic_belts as belts
 from remake.campaign import digest
 from remake.errors import GameError
 from remake.session import CampaignSession
 from remake.view_transport import ViewTransport
 
 
-class RoadDisasters(TestCase):
+class DisasterFixture(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.session = CampaignSession([ROOT/'game/data/campaigns/190-01.json'], record_journal=False)
@@ -41,6 +42,8 @@ class RoadDisasters(TestCase):
         s.load_save(s.export_save(compact=True) if compact else before, s.revision)
         self.assertEqual(s.export_save(), before)
 
+
+class RoadDisasters(DisasterFixture):
     def test_no_change_to_legacy_saves_or_rng(self):
         s = self.session
         with patch.object(rd, '_draw', side_effect=AssertionError('disabled rules drew a quake')):
@@ -50,7 +53,7 @@ class RoadDisasters(TestCase):
             self.open(version=0)
             self.assertEqual(s.export_save(), before)
             self.reload()
-        for version in (True, '1', 2, -1):
+        for version in (True, '1', 3, -1):
             with self.assertRaises(GameError):
                 self.open(version=version)
         self.assertEqual(s.export_save(), before)
@@ -316,6 +319,201 @@ class RoadDisasters(TestCase):
                 else:
                     event['details'][key] = dict(duration=1, event='quake-190-12', magnitude=68,
                                                  towns=[['jiameng', 8]], roads=2)[key]
+                del bad['checksum']
+                bad['checksum'] = digest(bad)
+                with self.assertRaises(GameError):
+                    s.load_save(bad, s.revision)
+                self.assertEqual(s.export_save(), original)
+
+
+class BeltDisasters(DisasterFixture):
+    def reports(self):
+        return [e for e in self.session.game.state.extension['events']['items']
+                if e['kind'] == 'earthquake']
+
+    def test_reproducible_belts_and_magnitude_depth_limits(self):
+        keys = {b.key for b in belts.BELTS}
+        self.assertEqual(len(keys), 31)
+        self.assertEqual(len(keys), len(belts.BELTS))
+        expected = {'korea-west', 'korea-north', 'korea-southeast',
+                    'taiwan-west', 'taiwan-east', 'taiwan-ne', 'luzon', 'manila',
+                    'luzon-east', 'qiongzhou', 'dienbien', 'songma', 'songca', 'redriver'}
+        self.assertTrue(expected <= keys)
+        observed = set()
+        for seed in range(1, 33):
+            for year in range(190, 251):
+                sources = set()
+                for slot, shocks in belts.calendar(seed, year).items():
+                    self.assertIn(slot, range(36))
+                    for q in shocks:
+                        self.assertNotIn(q.belt.key, sources)
+                        sources.add(q.belt.key)
+                        observed.add(q.belt.key)
+                        self.assertEqual(belts.draw(q.belt, seed, year), (slot, q))
+                        self.assertTrue(55 <= q.magnitude <= q.belt.cap <= 80)
+                        self.assertTrue(q.belt.depth[0] <= q.depth <= q.belt.depth[1])
+                        self.assertTrue(0 <= q.strike < 180)
+                        self.assertTrue(9000 <= q.lon <= 13500 and 1500 <= q.lat <= 4400)
+        self.assertEqual(observed, keys)
+
+    def test_ellipses_rotate_at_constant_area_and_attenuate_with_depth(self):
+        for m, reference in seismic.RADII.items():
+            radii = belts.radii(m, 12)
+            self.assertEqual(tuple(round(r, 1) for r in radii if r), reference)
+        for depth in (5, 12, 25, 70):
+            previous = (0,)*4
+            for m in range(55, 81):
+                limits = belts.radii(m, depth)
+                self.assertEqual(limits, tuple(sorted(limits, reverse=True)))
+                self.assertTrue(all(a >= b for a, b in zip(limits, previous)))
+                previous = limits
+        q = belts.Shock(belts.BELTS[0], 11000, 3000, 12, 0, 62)
+        coords = dict(n=(110, 30.49), e=(110.57, 30), center=(110, 30))
+        route = dict(id='pass', terrain='mountain')
+        lines = {'crossing': (route, (109, 30), (111, 30))}
+        towns, damage = belts.survey(coords, sorted(coords), lines, q)
+        self.assertEqual(towns, [['center', 8], ['n', 6]])
+        self.assertEqual(damage, [('crossing', 'pass', 8, 3)])
+        self.assertEqual(belts.survey(coords, sorted(coords), {}, q._replace(strike=90)),
+                         ([['center', 8], ['e', 6]], []))
+        self.assertEqual(belts.survey(coords, sorted(coords), lines, q._replace(depth=65)), ([], []))
+        self.assertGreater(belts.radii(78, 12)[0], belts.radii(68, 12)[0])
+
+    def test_real_coastal_and_peninsula_openings_with_and_without_roads(self):
+        s = self.session
+        for seed, key, city, degree, closures in (
+                (179857, 'korea-west', 'lelang', 6, 0), (19336, 'korea-north', 'guonei', 6, 0),
+                (4848, 'taiwan-west', 'yizhou', 7, 0), (5791, 'luzon-east', 'luzon', 6, 0),
+                (19177, 'luzon', 'luzon', 6, 0), (57748, 'qiongzhou', 'zhuya', 6, 0),
+                (161504, 'redriver', 'jiaozhi', 7, 3), (28106, 'songma', 'jiuzhen', 7, 2),
+                (162577, 'songca', 'rinan', 6, 0)):
+            with self.subTest(key=key):
+                view = self.open(seed, 2)
+                marker, = view['catalog']['map_earthquakes']
+                report, = self.reports()
+                self.assertEqual(marker['event'], f'belt-190-{key}')
+                self.assertEqual(report['details']['event'], marker['event'])
+                self.assertEqual(report['city_ids'], [city])
+                self.assertEqual(report['details']['towns'], [[city, degree]])
+                self.assertEqual(report['details']['roads'], closures)
+                self.assertEqual(len(rd.active(s.game.state)), closures)
+                self.assertEqual(len([r for r in view['catalog']['map_road_status']
+                                      if r.get('reason') == 'earthquake']), closures)
+                for row in rd.active(s.game.state):
+                    self.assertEqual(s.game.catalog.disaster_land_routes[row['route']]['mode'], 'land')
+                self.reload(compact=True)
+
+    def test_seed_not_road_dependent_and_no_duplicate_surveys(self):
+        s = self.session
+        self.open(10933, 0)
+        original = s.export_save()['state']
+        with patch.object(rd, '_lines', wraps=rd._lines) as lines, \
+                patch.object(belts, 'survey', wraps=belts.survey) as survey:
+            view = self.open(10933, 2)
+            self.assertEqual(len(self.reports()), 2)
+            self.assertEqual(len(view['catalog']['map_earthquakes']), 2)
+            before = s.export_save()
+            for key in ('rng', 'cities'):
+                self.assertEqual(before['state'][key], original[key])
+            for _ in range(2):
+                rd.settle(s.game, s.game.state)
+                s.view()
+                s.game.validate(s.game.state)
+            self.assertEqual(s.export_save(), before)
+            self.assertEqual((lines.call_count, survey.call_count), (1, 2))
+            self.reload()
+            self.assertEqual((lines.call_count, survey.call_count), (2, 4))
+        with patch.object(rd, '_lines', return_value={}):
+            self.open(4848, 2)
+            island, = self.reports()
+            self.assertEqual(island['details']['towns'], [['yizhou', 7]])
+        self.assertEqual(self.open(4848, 2)['game']['extension']['events']['items'][0], island)
+        with patch.object(rd, '_lines', side_effect=AssertionError('no land survey necessary')):
+            self.open(36, 2)
+            deep, = self.reports()
+            self.assertEqual(deep['details']['origin']['major'], 0)
+            self.assertFalse(deep['city_ids'])
+            self.open(1, 2)
+            self.assertFalse(self.reports())
+
+    def test_marker_survives_log_rollover_but_not_a_missing_receipt(self):
+        from remake import events
+        s = self.session
+        before = self.open(4848, 2)['catalog']['map_earthquakes']
+        self.assertTrue(before)
+        bad = s.export_save()
+        recent = bad['state']['extension']['events']['items']
+        self.assertEqual(recent.pop(0)['kind'], 'earthquake')
+        del bad['checksum']
+        bad['checksum'] = digest(bad)
+        with self.assertRaises(GameError):
+            s.load_save(bad, s.revision)
+        for _ in range(events.LIMIT):
+            events.emit(s.game, s.game.state, 'new_year', details={'year': 190}, audience='world')
+        self.assertFalse(self.reports())
+        self.reload(compact=True)
+        self.assertEqual(s.view()['catalog']['map_earthquakes'], before)
+        self.open(4848, 0)
+        self.assertNotIn('map_earthquakes', s.view()['catalog'])
+
+    def test_closure_validation_shares_current_month_city_lookup(self):
+        self.open(161504, 2)
+        game = self.session.game
+        self.assertEqual(len(rd.active(game.state)), 3)
+        with patch.object(game.catalog, 'active_city_ids', wraps=game.catalog.active_city_ids) as opened:
+            rd.validate(game, game.state)
+            opened.assert_called_once_with(190, 1)
+
+    def test_player_observer_restoration_and_map_expiry(self):
+        s = self.session
+        baseline = None
+        for faction in ('liu_yan', 'observer'):
+            self.open(161504, 2, faction=faction)
+            if baseline is None:
+                baseline = deepcopy(rd.active(s.game.state))
+            self.assertEqual(rd.active(s.game.state), baseline)
+            # A second, unrelated earthquake occurs as two of the first
+            # three roads reopen. The map should show only the new source.
+            expected = ((3, 0, ['belt-190-redriver']), (1, 2, ['belt-190-taiwan-ne']), (0, 3, []))
+            for turn, (roads, restored, markers) in enumerate(expected, 1):
+                if turn > 1:
+                    self.advance()
+                state = s.game.state
+                rd.settle(s.game, state)
+                self.assertEqual(len(rd.active(state)), roads)
+                self.assertEqual([r['details']['event'] for r in self.reports()],
+                                 ['belt-190-redriver', 'belt-190-taiwan-ne'][:turn])
+                rows = state.extension['events']['items']
+                self.assertEqual(sum(r['kind'] == 'road_restored' for r in rows), restored)
+                self.assertFalse(any(r['kind'] == 'road_interrupted' for r in rows))
+                v = s.view()
+                self.assertEqual([m['event'] for m in v['catalog']['map_earthquakes']], markers)
+                self.reload(compact=True)
+
+    def test_replay_rejects_forged_belt_or_impact_without_mutation(self):
+        s = self.session
+        self.open(28106, 2)
+        original = s.export_save()
+        for key in ('lon', 'depth', 'strike', 'minor', 'belt', 'event', 'roads', 'towns',
+                    'version', 'deleted', 'duplicate'):
+            with self.subTest(key=key):
+                bad = deepcopy(original)
+                ext = bad['state']['extension']
+                report = next(e for e in ext['events']['items'] if e['kind'] == 'earthquake')
+                d = report['details']
+                if key in d['origin']:
+                    d['origin'][key] += 1
+                elif key == 'version':
+                    ext[rd.POOL]['version'] = 1
+                elif key == 'deleted':
+                    ext[rd.POOL]['closures'].clear()
+                elif key == 'duplicate':
+                    events = ext['events']
+                    events['items'].append(dict(report, id=events['next_id']))
+                    events['next_id'] += 1
+                else:
+                    d[key] = dict(belt=['甲', '乙'], event='belt-190-luzon', roads=1,
+                                  towns=[['jiuzhen', 6]])[key]
                 del bad['checksum']
                 bad['checksum'] = digest(bad)
                 with self.assertRaises(GameError):

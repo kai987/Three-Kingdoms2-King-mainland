@@ -121,6 +121,30 @@
       "scenario_scope": "unbound"
     },
     {
+      "id": "vietnam-earthquake",
+      "title": "Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads",
+      "groups": [
+        "map",
+        "logistics"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "island-earthquake",
+      "title": "Disaster 1.1 island epicentre survives an actual save and map language change",
+      "groups": [
+        "map",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "boot-retry",
       "title": "failed manifest has an explicit retry starting a fresh real Worker",
       "groups": [

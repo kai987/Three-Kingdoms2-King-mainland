@@ -1,8 +1,8 @@
-"""Disaster 1.0. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 and 1.1. Only the campaign clock creates road interruptions.
 
-Earthquake rates are experimental region/year probabilities, per thousand.
-The geography is independent of political borders and winter weather. Drawing
-one calendar slot per year keeps late starts from replaying missed events.
+Legacy rates below are per thousand per region-year. Version 2 has its own
+off-road sources and calendar in seismic_belts. Neither stream consumes the
+campaign RNG, and a late start never replays past slots.
 """
 from collections import defaultdict
 from functools import lru_cache
@@ -11,7 +11,7 @@ from math import hypot
 import re
 from typing import NamedTuple
 
-from . import seismic
+from . import seismic, seismic_belts as belts
 from .errors import GameError
 
 FIELD = 'disaster_rules_version'
@@ -127,13 +127,26 @@ def calendar(seed, year):
 
 
 def _draw(game, state):
-    from . import route_network
     hits = calendar(state.seed, state.year).get((state.month-1)*3+(state.day-1)//10)
     if not hits:
         return []
-    # Build the network once, before any earthquake closes a road. A shared
-    # stroke gets exactly one exposure even if several routes traverse it.
     wanted = {zone: set() for zone, *_ in hits}
+    lines = _lines(game, state, wanted)
+    coords = game.catalog.data['city_coordinates']
+    result = []
+    for zone, choice, mag, fraction in hits:
+        pool = wanted[zone]
+        if not pool:
+            continue
+        epicentre = sorted(pool)[choice % len(pool)]
+        towns, damage = seismic.survey(coords, state.cities, lines, epicentre, fraction, mag)
+        result.extend(_closures(state.turn, f'quake-{state.year}-{zone}', mag, towns, damage))
+    return result
+
+
+def _lines(game, state, wanted=None):
+    # All simultaneous shocks share one pre-interruption network.
+    from . import route_network
     index = road_index()
     coords = game.catalog.data['city_coordinates']
     lines = {}
@@ -143,8 +156,9 @@ def _draw(game, state):
         if route['mode'] != 'land' or a not in state.cities or b not in state.cities:
             continue
         pieces = index.sections[route['id']]
-        for zone in {ZONES.get(a), ZONES.get(b)} & wanted.keys():
-            wanted[zone].update(pieces)
+        if wanted is not None:
+            for zone in {ZONES.get(a), ZONES.get(b)} & wanted.keys():
+                wanted[zone].update(pieces)
         length = sum(index.weights[p] for p in pieces)
         left = 0
         for piece in pieces:
@@ -153,18 +167,38 @@ def _draw(game, state):
                 lines[piece] = (route, seismic.interpolate(coords[a], coords[b], left/length),
                                 seismic.interpolate(coords[a], coords[b], right/length))
             left = right
-    result = []
-    for zone, choice, mag, fraction in hits:
-        pool = wanted[zone]
-        if not pool:
-            continue
-        epicentre = sorted(pool)[choice % len(pool)]
-        towns, damage = seismic.survey(coords, state.cities, lines, epicentre, fraction, mag)
-        for piece, route, degree, duration in damage:
-            result.append(dict(id=f'quake-{state.year}-{zone}', source='earthquake', piece=piece,
-                               route=route, start=state.turn, end=state.turn+duration,
-                               magnitude=mag, intensity=degree, roads=len(damage), towns=towns))
-    return result
+    return lines
+
+
+def _closures(turn, event, mag, towns, damage):
+    return [dict(id=event, source='earthquake', piece=piece, route=route,
+                 start=turn, end=turn+duration, magnitude=mag, intensity=degree,
+                 roads=len(damage), towns=towns) for piece, route, degree, duration in damage]
+
+
+def _impacts(game, state, version):
+    if version == VERSION:
+        return _draw(game, state), []
+    hits = belts.calendar(state.seed, state.year).get((state.month-1)*3+(state.day-1)//10, ())
+    if not hits:
+        return [], []
+    lines = _lines(game, state) if any(belts.radii(q.magnitude, q.depth)[0] for q in hits) else {}
+    coords = game.catalog.data['city_coordinates']
+    cities = sorted(state.cities)
+    result, reports = [], []
+    for shock in hits:
+        towns, damage = belts.survey(coords, cities, lines, shock)
+        report = shock.receipt(state.year)
+        reports.append(dict(report, towns=towns, roads=len(damage)))
+        result.extend(_closures(state.turn, report['event'], shock.magnitude, towns, damage))
+    return result, reports
+
+
+def _source(state, turn, event):
+    year, month, day = date_at(state, turn)
+    slot = (month-1)*3+(day-1)//10
+    return next((q for q in belts.calendar(state.seed, year).get(slot, ())
+                 if event == f'belt-{year}-{q.belt.key}'), None)
 
 
 def endpoints(route):
@@ -177,24 +211,29 @@ def endpoints(route):
     return raw['city_sections'][first]['from'], raw['city_sections'][last-1]['to']
 
 
-def _receipt(row):
+def _receipt(state, row):
+    if row['id'].startswith('belt-'):
+        shock = _source(state, row['start'], row['id'])
+        radius = belts.radii(shock.magnitude, shock.depth)[0]
+    else:
+        radius = seismic.RADII[row['magnitude']][0]
     return dict(event=row['id'], piece=row['piece'], source=row['source'],
                 duration=row['end']-row['start'], magnitude=row['magnitude'],
-                intensity=row['intensity'], radius_km=round(seismic.RADII[row['magnitude']][0]),
+                intensity=row['intensity'], radius_km=round(radius),
                 roads=row['roads'], towns=row['towns'])
 
 
 def _emit(game, state, row, restored):
     from .events import emit
     emit(game, state, 'road_restored' if restored else 'road_interrupted',
-         city_ids=endpoints(row['route']), audience='world', details=_receipt(row))
+         city_ids=endpoints(row['route']), audience='world', details=_receipt(state, row))
 
 
 def configure(game, state, version):
-    if type(version) is not int or version not in (0, VERSION):
+    if type(version) is not int or version not in (0, VERSION, belts.VERSION):
         raise GameError('道路災害規則版本無效。')
     if version:
-        state.extension[POOL] = dict(version=VERSION, settled_turn=0, closures=[])
+        state.extension[POOL] = dict(version=version, settled_turn=0, closures=[])
         settle(game, state)
 
 
@@ -206,7 +245,7 @@ def settle(game, state):
     if pool['settled_turn'] != state.turn-1:
         raise ValueError('Road disaster clock')
     old = pool['closures']
-    fresh = _draw(game, state)
+    fresh, reports = _impacts(game, state, pool['version'])
     current = [row for row in old if row['end'] > state.turn] + fresh
     pool.update(closures=current, settled_turn=state.turn)
     remaining = {row['piece'] for row in current}
@@ -215,6 +254,12 @@ def settle(game, state):
             _emit(game, state, row, True)
             remaining.add(row['piece'])
     # One announcement per epicentre, one marker per broken stroke.
+    if reports:
+        from .events import emit
+        for report in reports:
+            emit(game, state, 'earthquake', audience='world', details=report,
+                 city_ids=[city for city, _ in report['towns']])
+        return
     announced = set()
     for row in fresh:
         if row['id'] not in announced:
@@ -227,20 +272,24 @@ def validate(game, state):
         return
     pool = state.extension[POOL]
     if (type(pool) is not dict or set(pool) != {'version', 'settled_turn', 'closures'}
-            or type(pool['version']) is not int or pool['version'] != VERSION
+            or type(pool['version']) is not int or pool['version'] not in (VERSION, belts.VERSION)
             or type(pool['settled_turn']) is not int or pool['settled_turn'] != state.turn
-            or type(pool['closures']) is not list or (pool['closures'] and len(pool['closures']) > 2*len(REGIONS)*len(road_index().curves))):
+            or type(pool['closures']) is not list):
         raise ValueError('Road disaster version or clock')
     if not pool['closures']:
         return
     index = road_index()
-    seen = set()
+    sources = REGIONS if pool['version'] == VERSION else belts.BELTS
+    # A three-turn closure can straddle at most two calendar years.
+    if len(pool['closures']) > 2*len(sources)*len(index.curves):
+        raise ValueError('Road disaster closure count')
+    seen, opened = set(), {}
     for row in pool['closures']:
         if (type(row) is not dict or set(row) != {
                 'id','source','piece','route','start','end','magnitude','intensity','roads','towns'}
                 or not all(type(row[k]) is str for k in ('id','source','piece','route'))
                 or row['source'] != 'earthquake' or (row['id'], row['piece']) in seen
-                or not _valid_impact(game.catalog, row)
+                or not _valid_impact(game.catalog, row, pool['version'])
                 or type(row['start']) is not int or type(row['end']) is not int
                 or not 1 <= row['start'] <= state.turn < row['end'] <= row['start']+3
                 or row['piece'] not in index.sections.get(row['route'], ())):
@@ -248,10 +297,12 @@ def validate(game, state):
         seen.add((row['id'], row['piece']))
         a, b = endpoints(row['route'])
         year, month, _ = date_at(state, row['start'])
+        if (year, month) not in opened:
+            opened[year, month] = set(game.catalog.active_city_ids(year, month))
         if (row['route'] not in game.catalog.disaster_land_routes
                 or row['end']-row['start'] != seismic.repair_turns(
                     row['intensity'], game.catalog.disaster_land_routes[row['route']]['terrain'])
-                or not {a,b} <= set(game.catalog.active_city_ids(year, month))):
+                or not {a,b} <= opened[year, month]):
             raise ValueError('Road disaster source or endpoints')
 
 
@@ -261,58 +312,105 @@ def validate_loaded(game, state):
         return
     from types import SimpleNamespace
     history = {}
+    version = state.extension[POOL]['version']
 
     def at(turn):
         if turn not in history:
             year, month, day = date_at(state, turn)
             then = SimpleNamespace(seed=state.seed, year=year, month=month, day=day, turn=turn,
                                    cities=game.catalog.active_city_ids(year, month))
-            history[turn] = _draw(game, then)
+            history[turn] = _impacts(game, then, version)
         return history[turn]
 
     expected = [r for turn in range(max(1, state.turn-2), state.turn+1)
-                for r in at(turn) if r['end'] > state.turn]
+                for r in at(turn)[0] if r['end'] > state.turn]
     if active(state) != expected:
         raise ValueError('Road disaster replay mismatch')
-    for row in state.extension['events']['items']:
+    seen = set()
+    items = state.extension['events']['items']
+    for row in items:
+        if row['kind'] == 'earthquake':
+            d = row['details']
+            if d['event'] in seen or d not in at(row['turn'])[1]:
+                raise ValueError('Earthquake event replay mismatch')
+            seen.add(d['event'])
+            continue
         if row['kind'] not in ('road_interrupted', 'road_restored'):
             continue
         d = row['details']
         restored = row['kind'] == 'road_restored'
         start = row['turn'] - (d['duration'] if restored else 0)
-        if not any(_receipt(r) == d and list(endpoints(r['route'])) == row['city_ids'] for r in at(start)):
+        if not any(r['piece'] == d['piece'] and _receipt(state, r) == d
+                   and list(endpoints(r['route'])) == row['city_ids'] for r in at(start)[0]):
             raise ValueError('Road event replay mismatch')
+    if version == belts.VERSION:
+        # Earlier receipts may have rolled off the bounded log. Within the
+        # replay window require even the quakes that did not break any road.
+        from .events import LIMIT
+        cutoff = items[0]['turn'] if len(items) == LIMIT else 0
+        for turn, (_, reports) in history.items():
+            if turn > cutoff and any(d['event'] not in seen for d in reports):
+                raise ValueError('Missing earthquake report')
 
 
-def _valid_impact(catalog, row):
+def _valid_impact(catalog, row, version, *, report=False):
     mag, degree, roads, towns = (row.get(k) for k in ('magnitude', 'intensity', 'roads', 'towns'))
-    return (type(mag) is int and mag in seismic.AREAS
-            and type(degree) is int and 7 <= degree <= 5+len(seismic.AREAS[mag])
-            and type(roads) is int and 1 <= roads <= len(road_index().curves)
+    if type(mag) is not int:
+        return False
+    if version == VERSION:
+        if mag not in seismic.AREAS:
+            return False
+        maximum = 5+len(seismic.AREAS[mag])
+    else:
+        if not 55 <= mag <= 80:
+            return False
+        maximum = 9 if mag >= 66 else 8 if mag >= 60 else 7
+    minimum = 0 if report else 1
+    return ((report or type(degree) is int and 7 <= degree <= maximum)
+            and type(roads) is int and minimum <= roads and (not roads or roads <= len(road_index().curves))
             and type(towns) is list and len(towns) <= len(catalog.map_cities)
             and all(type(item) is list and len(item) == 2 and type(item[0]) is str
                     and item[0] in catalog.map_cities and type(item[1]) is int
-                    and 6 <= item[1] <= 5+len(seismic.AREAS[mag]) for item in towns))
+                    and 6 <= item[1] <= maximum for item in towns))
 
 
 def validate_event(catalog, state, row):
     d = row['details']
-    if (POOL not in state.extension or row['audience'] != 'world'
-            or row['person_ids'] or row['factions'] or len(row['city_ids']) != 2
-            or d.get('source') != 'earthquake' or type(d.get('piece')) is not str
-            or type(d.get('duration')) is not int or not 1 <= d['duration'] <= 3
-            or type(d.get('event')) is not str or not _valid_impact(catalog, d)
-            or d.get('radius_km') != round(seismic.RADII[d['magnitude']][0])):
+    version = state.extension.get(POOL, {}).get('version')
+    report = row['kind'] == 'earthquake'
+    if (version not in (VERSION, belts.VERSION) or row['audience'] != 'world'
+            or row['person_ids'] or row['factions'] or type(d.get('event')) is not str
+            or not _valid_impact(catalog, d, version, report=report)
+            or date_at(state, row['turn']) != [row['year'], row['month'], row['day']]):
+        raise ValueError('Earthquake event payload')
+    if report:
+        shock = _source(state, row['turn'], d['event']) if version == belts.VERSION else None
+        if (not shock or type(d.get('origin')) is not dict
+                or not all(type(v) is int for v in d['origin'].values())
+                or any(d.get(k) != v for k, v in shock.receipt(row['year']).items())
+                or row['city_ids'] != [city for city, _ in d['towns']]):
+            raise ValueError('Earthquake source or calendar')
+        return
+    if (len(row['city_ids']) != 2 or d.get('source') != 'earthquake'
+            or type(d.get('piece')) is not str or type(d.get('radius_km')) is not int
+            or type(d.get('duration')) is not int or not 1 <= d['duration'] <= 3):
         raise ValueError('Road event payload')
     start = row['turn'] - (d['duration'] if row['kind'] == 'road_restored' else 0)
-    year, month, day = date_at(state, start)
-    slot = (month-1)*3+(day-1)//10
-    if (start < 1 or date_at(state, row['turn']) != [row['year'],row['month'],row['day']]
-            or not any(d['event'] == f'quake-{year}-{zone}' and mag == d['magnitude']
-                       for zone, _, mag, _ in calendar(state.seed, year).get(slot, ()))
-            or not any(r in catalog.disaster_land_routes and list(endpoints(r)) == row['city_ids']
-                       for r in road_index().routes.get(d['piece'], ()))):
-        raise ValueError('Road event location or calendar')
+    if (start < 1 or not any(r in catalog.disaster_land_routes and list(endpoints(r)) == row['city_ids']
+                             for r in road_index().routes.get(d['piece'], ()))):
+        raise ValueError('Road event location or date')
+    if version == belts.VERSION:
+        shock = _source(state, start, d['event'])
+        if (row['kind'] != 'road_restored' or not shock or d['magnitude'] != shock.magnitude
+                or d['radius_km'] != round(belts.radii(shock.magnitude, shock.depth)[0])):
+            raise ValueError('Belt road event source')
+    else:
+        year, month, day = date_at(state, start)
+        slot = (month-1)*3+(day-1)//10
+        if (d['radius_km'] != round(seismic.RADII[d['magnitude']][0])
+                or not any(d['event'] == f'quake-{year}-{zone}' and mag == d['magnitude']
+                           for zone, _, mag, _ in calendar(state.seed, year).get(slot, ()))):
+            raise ValueError('Road event calendar')
 
 
 def at_stop(state, journey, city, upcoming):

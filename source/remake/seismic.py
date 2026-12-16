@@ -49,6 +49,11 @@ def survey(coords, cities, lines, origin_piece, fraction, mag):
     def xy(point):
         return (point[0]-origin[0])*lon_km, (point[1]-origin[1])*111.195
 
+    return exposure(coords, sorted(cities), lines, xy, lambda d: intensity(mag, d), origin_piece)
+
+
+def exposure(coords, cities, lines, xy, classify, origin_piece=None):
+    """Project both endpoints before finding the nearest point in the intensity field."""
     def distance(start, end):
         a, b = xy(start), xy(end)
         dx, dy = b[0]-a[0], b[1]-a[1]
@@ -57,13 +62,13 @@ def survey(coords, cities, lines, origin_piece, fraction, mag):
         return round(hypot(*interpolate(a, b, t)), 3)
 
     towns = []
-    for city in sorted(cities):
-        degree = intensity(mag, round(hypot(*xy(coords[city])), 3))
+    for city in cities:
+        degree = classify(round(hypot(*xy(coords[city])), 3))
         if degree:
             towns.append([city, degree])
     damage = []
     for piece, (route, a, b) in lines.items():
-        degree = intensity(mag, distance(a, b))
+        degree = classify(distance(a, b))
         duration = repair_turns(degree, route['terrain'])
         if duration:
             damage.append((piece, route['id'], degree, duration))

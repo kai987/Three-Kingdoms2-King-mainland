@@ -667,7 +667,7 @@ function selectFaction(){
  if($('#faction-diplomacy'))$('#faction-diplomacy').disabled=true;
  if(dialog.open)dialog.close();
  // A new setup starts with the current rules. Scenario changes keep this form's choices.
- let campaignQuakes=false;
+ let campaignQuakes=0;
  let campaignWinter=false, campaignClimate=true, campaignForecast=true, campaignColdWave=true, campaignEmergency=true;
  let campaignRegional=true, campaignRegionalTrade=true;
  let campaignGranary=true, campaignGranaryCandidate=true, campaignGranaryDispatch=true, campaignGranaryWinter=true, campaignGranaryRelay=true;
@@ -713,7 +713,12 @@ function selectFaction(){
     </span><span class="faction-choice-resources" data-faction-resources="${f.id}">${setupResourceSummary(f.id,option,true)}</span></span>
   </label>`).join('')}</div>
   <p id="setup-summary" class="small" aria-live="polite"></p><details class="setup-options" id="setup-experiments"><summary>${battleText('實驗規則','実験ルール')}</summary>
-  <label class="setup-winter"><input id="road-disaster-option" type="checkbox" ${campaignQuakes?'checked':''}> ${battleText('Disaster 1.0 · 地震與道路中斷（實驗）','Disaster 1.0 · 地震と道路の寸断（実験）')}</label>
+  <fieldset id="disaster-options">
+   <legend>${battleText('地震規則','地震ルール')}</legend>
+   <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="seismic-belt-option" type="radio" name="quakes" value="2" ${campaignQuakes===2?'checked':''}> ${battleText('Disaster 1.1 · 地震帶、城池烈度與斷路','Disaster 1.1 · 地震帯・都市の震度と通行止め')}</label>
+   <label class="setup-winter"><input id="road-disaster-option" type="radio" name="quakes" value="1" ${campaignQuakes===1?'checked':''}> ${battleText('Disaster 1.0 · 僅在陸路發震','Disaster 1.0 · 陸路のみで発生')}</label>
+  </fieldset>
   <label class="setup-winter"><input id="winter-weather-option" type="checkbox" ${campaignWinter?'checked':''}> ${battleText('改用舊版冬季天氣 V2.2.1','旧版の冬季天候 V2.2.1 を使用する')}</label>
   <label class="setup-winter"><input id="winter-climate-option" type="checkbox" ${campaignClimate?'checked':''}> ${battleText('啟用冬季氣候與農業 V2.3（實驗）','冬季気候・農業 V2.3 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('季節預報 V2.3.1（需啟用冬季氣候與農業）','季節予報 V2.3.1（冬季気候・農業が必要）')}</label>
@@ -766,7 +771,7 @@ function selectFaction(){
   $('#scenario').onchange=()=>draw($('#scenario').value);
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
-  $('#road-disaster-option').onchange=event=>{campaignQuakes=event.target.checked;};
+  $('#disaster-options').onchange=event=>{campaignQuakes=Number(event.target.value);};
   const winterOption=$('#winter-weather-option'),climateOption=$('#winter-climate-option');
   const forecastOption=$('#winter-forecast-option'),waveOption=$('#winter-cold-wave-option');
   const waitOption=$('#node-wait-option');
@@ -851,7 +856,7 @@ function selectFaction(){
    const pending=setupPreview;setupPreview=null;
    weatherLayerVisible=false;
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...(campaignQuakes?{disaster_rules_version:1}:{}),
+       ...(campaignQuakes?{disaster_rules_version:campaignQuakes}:{}),
        ...(campaignLogistics212?{ai_logistics_strategy_version:212}:{}),
        ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},
           ...(campaignForecast?{weather_forecast_version:231}:{})}:
@@ -994,7 +999,44 @@ function roadMapMessage(row){
  return `${pair} · ${detail}`;
 }
 
+function earthquakeLabel(row,edge){
+ const ja=GameI18n.locale==='ja',belt=row.belt[ja?1:0];
+ const location=edge?(ja?'地図の範囲外':'圖幅外'):(ja?'震央':'震中');
+ const extent=row.major?(ja?' · 着色は中国震度Ⅵ以上の目安':' · 色塊為烈度Ⅵ以上示意'):'';
+ return `${location} · ${belt} · M${(row.magnitude/10).toFixed(1)}${extent}`;
+}
+
+function earthquakeLayers(quakes,world){
+ // Radius is stored in tenths of km. Match the display projection's
+ // nominal scale of 0.4 map units per km.
+ const radiusToMap=.04;
+ const marks=[],contours=[],notes=[],points=[];
+ for(const [i,row] of quakes.entries()){
+  // The displayed world is hand drawn. Keep an off-map marker on the edge
+  // but never move the actual VI+ contour to the clipped location.
+  const x=Math.min(world.x+world.width-14,Math.max(world.x+14,row.x));
+  const y=Math.min((world.y||0)+world.height-14,Math.max((world.y||0)+14,row.y));
+  const edge=row.x<world.x||row.x>world.x+world.width||row.y<(world.y||0)||row.y>(world.y||0)+world.height;
+  const label=escapeHtml(earthquakeLabel(row,edge));
+  if(row.major)contours.push(`<ellipse data-quake-contour="${escapeHtml(row.event)}" pointer-events="none" cx="${row.x}" cy="${row.y}" rx="${row.major*radiusToMap}" ry="${row.minor*radiusToMap}" transform="rotate(${row.strike-90} ${row.x} ${row.y})" fill="#ff9f32" fill-opacity=".25" stroke="#702106" stroke-dasharray="4 2" vector-effect="non-scaling-stroke"/>`);
+  const arrow=edge?`<path d="M1 -5L9 0L1 5Z" transform="rotate(${Math.atan2(row.y-y,row.x-x)*180/Math.PI})" fill="#fff3be"/>`:'<circle r="3" fill="#fff3be"/>';
+  marks.push(`<g id="epicentre-${i}" data-l10n-native="${GameI18n.locale}" data-epicentre="${escapeHtml(row.event)}" role="img" aria-label="${label}" pointer-events="none"><title>${label}</title><g transform="translate(${x} ${y})" stroke="#571609" stroke-width="2"><circle r="12" fill="none" stroke-width="4"/><circle r="12" fill="none" stroke="#ffdc7c"/><circle r="7" fill="#b63811"/>${arrow}</g></g>`);
+  notes.push(`<button type="button" id="epicentre-note-${i}" class="epicentre" data-l10n-native="${GameI18n.locale}" data-edge="${edge}">◎ ${label}</button>`);
+  points.push({x,y});
+ }
+ return {marks:marks.join(''),contours:contours.join(''),notes:notes.join(''),points};
+}
+
 function refreshRoadMapLanguage(conditions){
+ for(const [i,row] of (view.catalog.map_earthquakes||[]).entries()){
+  const marker=$('#epicentre-'+i),note=$('#epicentre-note-'+i);
+  if(!marker||!note)continue;
+  const label=earthquakeLabel(row,note.dataset.edge==='true');
+  marker.dataset.l10nNative=note.dataset.l10nNative=GameI18n.locale;
+  marker.setAttribute('aria-label',label);
+  marker.querySelector('title').textContent=label;
+  note.textContent='◎ '+label;
+ }
  // Translate distances and dates without disturbing zoom, focus or a pending order.
  for(const [i,row] of conditions.entries()){
   const sign=$('#condition-sign-'+i),note=$('#condition-note-'+i);
@@ -1076,6 +1118,7 @@ function renderMap(){
  const factions=preview?.factions||view.catalog.factions;
  const wharves=preview?[]:view.catalog.transport_infrastructure?.nodes||[];
  const conditions=preview?[]:view.catalog.map_road_status||[];
+ const quakes=preview?[]:view.catalog.map_earthquakes||[];
  const ownerName=(id,city)=>{
   if(id==='neutral'){
    const history=(preview?.city_history||view.catalog.city_history)?.[city];
@@ -1107,10 +1150,11 @@ function renderMap(){
   seas:preview?.sea_routes||view.catalog.sea_routes||[],discovered:!preview?view.catalog.discovered_routes||[]:[],
   rivers:preview?.river_routes||view.catalog.river_routes||[],
   regional:preview?.regional_roads||view.catalog.regional_roads||[],
-  conditions,winter:!preview&&!!view.catalog.weather,
+  conditions,quakes,winter:!preview&&!!view.catalog.weather,
   ...(wharves.length?{wharves:wharves.map(n=>[n.id,n.owner,n.status,n.position])}:{}),
   action:mapAction?{kind:mapAction.kind,source:mapAction.source,targets:mapAction.targets}:null
  });
+ const epicentres=earthquakeLayers(quakes,world);
  const reuseMap=!!mapNavigation&&!!mapRenderCache?.matches($('#world-map'),sceneKey);
  if(mapNavigation&&!reuseMap){mapNavigation.destroy();mapNavigation=null;}
  if(cameraKey!==mapCameraKey){mapCamera=null;mapCameraKey=cameraKey;}
@@ -1222,14 +1266,14 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${marchRoutes}${castles}${labels}${infrastructure}${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}${marchRoutes}${castles}${epicentres.marks}${labels}${infrastructure}${roadLayers.signs}</svg>
  <div id="map-dock" class="map-dock">
  <button type="button" id="map-roads" aria-controls="map-road-key" aria-pressed="false">${battleText('路網','経路')}</button>
  <div id="map-road-key" hidden>
   <span class="map-key trunk">${battleText('幹道','幹線')}</span>
   <span class="map-key branch">${battleText('支路','支線')}</span>
   <span class="map-key river">${battleText('河運','河川')}</span>
-  <span class="map-key sea">${battleText('海路','海路')}</span>${roadLayers.notes}
+  <span class="map-key sea">${battleText('海路','海路')}</span>${epicentres.notes}${roadLayers.notes}
  </div>
  ${!preview&&view.catalog.weather?`<div class="map-weather-control"><button id="map-weather" type="button" aria-pressed="false">${battleText('天氣','天候')}</button></div>`:''}
  ${!preview&&view.catalog.weather?`<div id="map-weather-key" hidden>${battleText('雪勢及積雪以圓點標示 · 水路由淺至深為浮冰、部分封凍、完全冰封','降雪・積雪は円で表示。水路は淡い順に流氷、一部結氷、全面結氷。')}</div>`:''}
@@ -1292,6 +1336,9 @@ function renderMap(){
  };
  if(!reuseMap){
   roadSigns=bindRoadMap(conditions);
+  epicentres.points.forEach(({x,y},i)=>{
+   $('#epicentre-note-'+i).onclick=()=>{mapNavigation.resize();mapNavigation.focus(x,y,Math.max(3,mapCamera.zoom));};
+  });
   let initialCameraUpdate=true;
   mapNavigation=MapNavigation.attach($('#world-map'),{world,initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
  }else navigationControls();

@@ -47,10 +47,10 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
 }
 (async()=>{
  const sceneIds=Object.keys(KINDS).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,111);
+ assert.equal(sceneIds.length,112);
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));
- assert.equal(new Set(sceneIds).size,112,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,113,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
@@ -78,6 +78,27 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
    ui.events.dispose();
   }
  }
+ const origin={lon:12101,lat:2443,depth:13,strike:18,major:2840,minor:1671};
+ const quakeDetails={event:'belt-190-taiwan-west',belt:['臺灣西部','台湾西部'],origin,magnitude:77,roads:0,towns:[['enemy',7]]};
+ const quake=row(1,'earthquake',{audience:'world',person_ids:[],city_ids:['enemy'],factions:[],details:quakeDetails});
+ assert(validEvent(quake,2));
+ for(const invalid of [{event:'belt-191-background'},{magnitude:81},{roads:-1},{towns:[]},{towns:[['home',7]]},
+    {origin:{...origin,depth:0}},{origin:{...origin,minor:4000}},{belt:['臺灣西部']}])
+  assert(!validEvent({...quake,details:{...quakeDetails,...invalid}},2));
+ for(const [locale,pattern] of [['zh-Hant',/臺灣西部.*M7\.7.*長安 Ⅶ.*陸路未/],['ja',/台湾西部.*M7\.7.*長安 Ⅶ.*通行止めはありません/]]){
+  const ui=fixture();ui.i18n.locale=locale;
+  ui.events.observe(view([quake]),{newGame:true});ui.drain();
+  assertScene(ui.modal.innerHTML,'earthquake');
+  assert.match(ui.modal.innerHTML,pattern);
+  ui.events.dispose();
+ }
+ const clear={...quake,city_ids:[],details:{...quakeDetails,towns:[],origin:{...origin,major:0,minor:0}}};
+ assert(validEvent(clear,2));
+ const clearUi=fixture();clearUi.events.observe(view([clear]),{newGame:true});clearUi.drain();
+ assert.match(clearUi.modal.innerHTML,/地表未達烈度 Ⅵ/);clearUi.events.dispose();
+ const restored=row(1,'road_restored',{audience:'world',person_ids:[],city_ids:['home','enemy'],factions:[],
+  details:{source:'earthquake',event:'belt-190-songma',duration:1,piece:'d7536f2b01c6978a',magnitude:64,intensity:7,radius_km:58,roads:2,towns:[['home',7]]}});
+ assert(validEvent(restored,2));assert(!validEvent({...restored,kind:'road_interrupted'},2));
  const harvestRow=row(1,'city_harvest',{month:10,person_ids:[],city_ids:['home','enemy'],details:{bonuses:[148,225]}});
  assert(validEvent(harvestRow,2));
  assert(!validEvent({...harvestRow,details:{bonuses:[148]}},2));
@@ -812,5 +833,5 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(line.includes('劉禪'));assert(!line.includes('劉備'),'Event faction labels follow the live ruler, not the opening name');
  }
  assert.equal(JSON.stringify(inheritedView),inheritedBefore,'Bilingual event display never changes faction identity or state');inherited.events.dispose();
- console.log('events: 111 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed');
+ console.log('events: '+Object.keys(KINDS).length+' bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed');
 })().catch(error=>{console.error(error);process.exitCode=1});

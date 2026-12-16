@@ -58,6 +58,7 @@ ROAD_EVENTS = {'road_interrupted', 'road_restored'}
 ROAD_DETAILS = {'event', 'source', 'piece', 'duration', 'magnitude', 'intensity', 'radius_km', 'roads', 'towns'}
 DETAILS = {
     **{kind: ROAD_DETAILS for kind in ROAD_EVENTS},
+    'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns'},
     'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': set(),
     'recruit_success': {'actor'}, 'recruit_failure': {'actor'},
     'defection': {'from_faction', 'to_faction', 'actor'},
@@ -671,7 +672,7 @@ def validate(campaign, state):
             event_details = {key: value for key, value in event_details.items() if key != 'grain_receipt'}
         if not value_ok(event_details):
             raise ValueError('Campaign event JSON value')
-        if row['kind'] in ROAD_EVENTS:
+        if row['kind'] in ROAD_EVENTS or row['kind'] == 'earthquake':
             from .road_disasters import validate_event
             validate_event(campaign.catalog, state, row)
         if row['kind']=='tactic':

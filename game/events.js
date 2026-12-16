@@ -198,7 +198,7 @@
   luzon_settlement_completed:['呂宋築城完成','ルソンの築城完了']
  });
  const KINDS=Object.freeze({
-  road_interrupted:['地震斷路','地震による通行止め'],road_restored:['道路復通','道路の復旧'],
+  earthquake:['地震速報','地震速報'],road_interrupted:['地震斷路','地震による通行止め'],road_restored:['道路復通','道路の復旧'],
   ...Object.fromEntries(Object.entries(CHAPTER_TEXT).map(([kind,chapter])=>[kind,chapter.title])),
   ...THREE_VISITS,
   ...SOUTHERN_MISSION,
@@ -258,6 +258,7 @@
   officer_death:'memorial'
  });
  const SCENE_ALT=Object.freeze({
+  earthquake:['地震時市集瓦片落下，行人相互攙扶','揺れで市場の瓦が落ち、人々が支え合う光景'],
   'road-interrupted':['地震震斷山谷間的木橋','地震で崩れ落ちた谷間の木橋'],
   'road-restored':['行旅牽馬走過修復的木橋','修復された木橋を馬を引いて渡る旅人'],
   'longzhong-road':['通往隆中的山間小路','隆中へ続く山道'],
@@ -317,24 +318,40 @@
  const BATTLE_HISTORY=new Set(['battle_started','battle_result','battle_supply_exhausted','city_captured',
   'duel_started','duel_result','tactic','ai_campaign','march_weather','march_arrived','march_returned','route_discovered',...SUPPLY]);
  const HISTORY_FILTERS={all:['全部','すべて'],own:['本方勢力','自勢力'],historical:['史實','史実'],battle:['戰鬥・行軍','戦闘・行軍']};
- const WORLD=new Set(['road_interrupted','road_restored','campaign_start','officer_appeared','officer_death','succession','faction_ended','faction_founded','faction_founding_skipped','faction_coup','faction_coup_skipped',...Object.keys(HISTORICAL_CAMPAIGNS),'city_founded','city_upgraded','city_renamed','city_captured','new_year','campaign_victory','campaign_defeat']);
+ const WORLD=new Set(['earthquake','road_interrupted','road_restored','campaign_start','officer_appeared','officer_death','succession','faction_ended','faction_founded','faction_founding_skipped','faction_coup','faction_coup_skipped',...Object.keys(HISTORICAL_CAMPAIGNS),'city_founded','city_upgraded','city_renamed','city_captured','new_year','campaign_victory','campaign_defeat']);
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const clone=value=>JSON.parse(JSON.stringify(value));
+ const beltId=(event,year)=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*$/.test(event)&&(!year||event.startsWith(`belt-${year}-`));
+ const inRange=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
+ function validQuake(row,cityCount){
+  const d=row.details,o=d?.origin;
+  return row.audience==='world'&&row.person_ids?.length===0&&row.factions?.length===0&&
+   d&&Object.keys(d).length===6&&beltId(d.event,row.year)&&inRange(d.magnitude,55,80)&&
+   Array.isArray(d.belt)&&d.belt.length===2&&d.belt.every(s=>typeof s==='string'&&s.length>0&&s.length<=64)&&
+   o&&Object.keys(o).length===6&&inRange(o.lon,9000,13500)&&inRange(o.lat,1500,4400)&&
+   inRange(o.strike,0,179)&&inRange(o.depth,1,70)&&inRange(o.major,0,5000)&&
+   inRange(o.minor,0,o.major)&&inRange(d.roads,0,475)&&Array.isArray(d.towns)&&
+   d.towns.length<=cityCount&&Array.isArray(row.city_ids)&&row.city_ids.length===d.towns.length&&
+   new Set(row.city_ids).size===d.towns.length&&d.towns.every((t,i)=>Array.isArray(t)&&t.length===2&&
+    row.city_ids[i]===t[0]&&inRange(t[1],6,d.magnitude>=66?9:d.magnitude>=60?8:7));
+ }
  function validRoadEvent(row){
   const d=row.details;
+  const belt=row.kind==='road_restored'&&beltId(d?.event);
   return row.audience==='world'&&row.city_ids?.length===2&&row.city_ids[0]!==row.city_ids[1]&&
    row.person_ids?.length===0&&row.factions?.length===0&&d?.source==='earthquake'&&
-   Object.keys(d).length===9&&[55,62,68].includes(d.magnitude)&&Number.isInteger(d.intensity)&&
+   Object.keys(d).length===9&&(belt?inRange(d.magnitude,55,80):[55,62,68].includes(d.magnitude))&&Number.isInteger(d.intensity)&&
    d.intensity>=7&&d.intensity<=9&&Number.isSafeInteger(d.radius_km)&&d.radius_km>0&&
    Number.isSafeInteger(d.roads)&&d.roads>0&&Array.isArray(d.towns)&&d.towns.every(t=>
     Array.isArray(t)&&t.length===2&&typeof t[0]==='string'&&Number.isInteger(t[1])&&t[1]>=6&&t[1]<=9)&&
-   typeof d.event==='string'&&/^quake-[0-9]+-(?:[0-9]|1[0-8])$/.test(d.event)&&
+   (belt||typeof d.event==='string'&&/^quake-[0-9]+-(?:[0-9]|1[0-8])$/.test(d.event))&&
    typeof d.piece==='string'&&/^[0-9a-f]{16}$/.test(d.piece)&&Number.isSafeInteger(d.duration)&&d.duration>=1&&d.duration<=3;
  }
  function validEvent(row,cityCount=Number.MAX_SAFE_INTEGER,denominator=1000,grainScale=denominator===50?10:1000/denominator){
   if(row?.kind==='diplomacy_result'&&!validDiplomacyEvent(row))return false;
   if(Object.hasOwn(SOUTHERN_MISSION,row?.kind)&&!validSouthernMission(row))return false;
   if(row?.kind==='city_harvest'&&!validHarvest(row,cityCount))return false;
+  if(row?.kind==='earthquake'&&!validQuake(row,cityCount))return false;
   if(['road_interrupted','road_restored'].includes(row?.kind)&&!validRoadEvent(row))return false;
   return !!row&&Number.isSafeInteger(row.id)&&row.id>0&&Object.hasOwn(KINDS,row.kind)&&['player','world'].includes(row.audience)&&
    Number.isSafeInteger(row.year)&&row.year>0&&Number.isInteger(row.month)&&row.month>=1&&row.month<=12&&[1,11,21].includes(row.day)&&Number.isSafeInteger(row.turn)&&row.turn>0&&
@@ -758,6 +775,17 @@
      return d.method==='owned'?text(`${who}重新裝備保管中的${gear}，已更新單挑攻防與重量效果。`,`${who}が保管中の${gear}を再装備し、一騎討ちの攻防と重量に反映しました。`):text(`${who}單挑擊敗${names({...row,person_ids:[d.from_person]}).people[0]}，取得${gear}。本次條件機率${d.chance}%；已記錄唯一持有權，不會重複發放。`,`${who}が${names({...row,person_ids:[d.from_person]}).people[0]}を一騎討ちで破り、${gear}を獲得しました。今回の条件確率は${d.chance}%です。唯一の所持権を記録し、重複発行しません。`);
     }
     case 'prevention_improved':return text(`${p}完成${c}防災整備，花費${d.gold}金；防災${d.preparedness_before} → ${d.preparedness_after}，災損${d.damage_before} → ${d.damage_after}。`,`${p}が${c}の防災整備を行いました。支出は資金${d.gold}、防災${d.preparedness_before} → ${d.preparedness_after}、被災度${d.damage_before} → ${d.damage_after}です。`);
+    case 'earthquake':{
+     if(!validQuake(row,Number.MAX_SAFE_INTEGER))return text('接獲地震報告。','地震の報告が届きました。');
+     const o=d.origin,mag='M'+(d.magnitude/10).toFixed(1);
+     const coords=`${(o.lat/100).toFixed(2)}°N ${(o.lon/100).toFixed(2)}°E`;
+     const scale=['Ⅵ','Ⅶ','Ⅷ','Ⅸ+'];
+     const towns=d.towns.map(([id,n])=>names({...row,city_ids:[id]},false).cities[0]+' '+scale[n-6]).join('、');
+     const axes=`${(o.major/5).toFixed(1)} × ${(o.minor/5).toFixed(1)} km`;
+     return text(
+      `${d.belt[0]} ${mag}，震中 ${coords}，深度 ${o.depth} 公里。${o.major?'烈度 Ⅵ 以上範圍約 '+axes+'。':'地表未達烈度 Ⅵ。'}${towns?'城池烈度估計為 '+towns+'。':o.major?'城池均未達 Ⅵ。':''}${d.roads?d.roads+' 段陸路受阻，點地圖紅叉查看復通時間。':'陸路未因本次地震中斷。'}`,
+      `${d.belt[1]} ${mag}、震央 ${coords}、深さ ${o.depth} km。${o.major?'中国震度 Ⅵ 以上の推定範囲は約 '+axes+'。':'地表では中国震度 Ⅵ 未満です。'}${towns?'都市の推定震度は '+towns+'。':o.major?'全都市が Ⅵ 未満です。':''}${d.roads?'陸路 '+d.roads+' 区間が寸断されました。地図の赤い×で復旧予定を確認できます。':'この地震による通行止めはありません。'}`);
+    }
     case 'road_interrupted':{
      if(!validRoadEvent(row))return text('地震造成道路中斷。','地震で陸路が寸断されました。');
      const mag=(d.magnitude/10).toFixed(1),level=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ'];

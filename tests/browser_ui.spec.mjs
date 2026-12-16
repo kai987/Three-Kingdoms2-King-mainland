@@ -1293,6 +1293,75 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  expect(errors.get(page)).toEqual([]);
 });
 
+async function openBeltEarthquake(page,seed){
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland190-01');
+ await page.locator('input[name=faction][value=liu_yan]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await expect(page.locator('#disaster-options input[value="0"]')).toBeChecked();
+ await page.locator('#road-disaster-option').check();
+ await page.locator('#seismic-belt-option').check();
+ await expect(page.locator('#road-disaster-option')).not.toBeChecked();
+ await page.locator('.setup-options:not(#setup-experiments) > summary').click();
+ await page.locator('.seed-settings > summary').click();
+ await page.locator('#seed').fill(seed);
+ await page.locator('#begin').click();await waitIdle(page);
+ const report=page.locator('#event-dialog [data-event-kind="earthquake"]');
+ await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
+ return report;
+}
+
+test('Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads',async({page})=>{
+ const report=await openBeltEarthquake(page,'28106');
+ await expect(report.locator('.event-facts')).toContainText(/越北馬江.*M6\.4.*九真 Ⅶ.*2 段陸路/);
+ await dismissHistoryOpening(page);
+ const map=page.locator('#world-map');
+ await expect(map.locator('[data-epicentre="belt-190-songma"]')).toHaveCount(1);
+ const signs=map.locator('[data-road-sign^="quake-"]');
+ await expect(signs).toHaveCount(2);
+ await signs.first().press('Enter');
+ const notes=page.locator('#map-road-key .closed').filter({hasText:'地震'});
+ await expect(notes).toHaveCount(2);
+ await expect(notes.first()).toContainText(/M6\.4.*烈度Ⅶ.*1旬/);
+ await notes.first().click();
+ await expect(map).toHaveAttribute('data-zoom','3');
+ const {extension}=(await tacticalSave(page)).state;
+ expect(extension.events.items.filter(r=>r.kind==='earthquake'||r.kind==='road_interrupted')).toHaveLength(1);
+ expect(new Set(extension.road_disasters.closures.map(r=>r.piece)).size).toBe(2);
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('Disaster 1.1 island epicentre survives an actual save and map language change',async({page},testInfo)=>{
+ const report=await openBeltEarthquake(page,'4848');
+ await expect(report.locator('.event-facts')).toContainText(/臺灣西部.*M7\.7.*13.*夷洲 Ⅶ.*陸路未/);
+ await assertEventScene(page,report,'earthquake');
+ await dismissHistoryOpening(page);
+ const map=page.locator('#world-map'),marker=map.locator('[data-epicentre="belt-190-taiwan-west"]');
+ await expect(marker).toHaveCount(1);
+ await expect(map.locator('ellipse[data-quake-contour="belt-190-taiwan-west"]')).toHaveCount(1);
+ await expect(map.locator('[data-road-sign^="quake-"]')).toHaveCount(0);
+ await page.locator('#map-roads').click();
+ const note=page.locator('#map-road-key button.epicentre');
+ await expect(note).toContainText(/臺灣西部.*烈度Ⅵ/);await note.click();
+ await expect(map).toHaveAttribute('data-zoom','3');
+ await expect(marker).toBeInViewport();
+ await page.screenshot({path:testInfo.outputPath('island-earthquake.png')});
+ const before=await tacticalSave(page);
+ expect(before.state.extension.road_disasters).toEqual({version:2,settled_turn:1,closures:[]});
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await expect(marker).toHaveAttribute('aria-label',/震央.*台湾西部/);
+ await expect(note).toContainText('台湾西部');
+ await page.locator('#utility-menu summary').click();
+ const download=page.waitForEvent('download');await page.locator('#save').click();
+ const buffer=await readFile(await(await download).path());
+ await page.reload();await enterScenarioMenu(page);
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'island.json',mimeType:'application/json',buffer});
+ await waitIdle(page);await expect(marker).toHaveCount(1);
+ expect(await tacticalSave(page)).toEqual(before);
+ expect(errors.get(page)).toEqual([]);
+});
+
 test('failed manifest has an explicit retry starting a fresh real Worker',async({page,context},testInfo)=>{
  let manifestRequests=0;
  await context.route('**/runtime/engine-manifest.json*',async route=>{
@@ -3568,9 +3637,9 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?112:updates.length);
+ expect(result).toHaveLength(fullInventory?113:updates.length);
  if(fullInventory){
-  const scenes=['road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
+  const scenes=['earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',
    'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
