@@ -22,7 +22,11 @@ assert(!context.mapBridgeLayer(['<path class="coastal-lane" d="SEA"/>']).include
 assert(!context.mapBridgeLayer(['<path class="river-lane" d="SEA"/>']).includes('data-river-bridge="b2"'),'Sailing along an inland river never requests a bridge');
 assert(!context.mapBridgeLayer([]).includes('data-river-bridge="b2"'),'An inactive dynamic road does not show its bridge');
 context.view.catalog.map_presentation={};assert.equal(context.mapBridgeLayer([]),'','Absent optional metadata retains legacy display');
-assert(app.includes('${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${marchRoutes}${castles}${labels}'),'Every bridge remains below route previews and complete castle sprites');
+const scene=app.slice(app.indexOf('<svg id="world-map"')).split('</svg>')[0];
+const order=['${regionalRoads}','${navigableSeas}','${navigableRivers}','${bridges}','${epicentres.contours}',
+ 'id="disaster-flows"','${marchRoutes}','${castles}','${epicentres.marks}','${labels}','id="disaster-marks"','${roadLayers.signs}'];
+assert(order.every((part,i)=>scene.includes(part)&&(!i||scene.indexOf(part)>scene.indexOf(order[i-1]))),
+ 'Bridges remain under contours, previews and castle sprites. Incident badges stay below the road signs.');
 const metadata=require('node:path').resolve(__dirname,'../game/assets/map-bridges.json');
 if(fs.existsSync(metadata)){
  const data=JSON.parse(fs.readFileSync(metadata));assert.equal(data.schema,'tk2-map-bridges-v1');assert.deepEqual(data.world,[0,0,1352,1024]);

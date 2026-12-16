@@ -1390,5 +1390,5 @@
    dispose(){clear();disposed=true;modal?.removeEventListener?.('cancel',onCancel);modal?.removeEventListener?.('close',onClose);parent?.removeEventListener?.('close',requestPump);doc?.removeEventListener?.('game-language-change',onLanguage);}
   });
  }
- if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent};else root.GameEvents={create};
+ if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent};else root.GameEvents={create,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
 })(typeof window==='object'?window:globalThis);

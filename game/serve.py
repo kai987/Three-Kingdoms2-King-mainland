@@ -781,6 +781,7 @@ def main():
               '/tutorial.css': ('tutorial.css', 'text/css; charset=utf-8'),
               '/autosave.js': ('autosave.js', 'text/javascript; charset=utf-8'),
               '/view-cache.js': ('view-cache.js', 'text/javascript; charset=utf-8'),
+              '/map-disasters.js': ('map-disasters.js', 'text/javascript; charset=utf-8'),
               '/map-render-cache.js': ('map-render-cache.js', 'text/javascript; charset=utf-8'),
               '/i18n.js': ('i18n.js', 'text/javascript; charset=utf-8'),
               '/calendar.js': ('calendar.js', 'text/javascript; charset=utf-8'),

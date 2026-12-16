@@ -148,6 +148,41 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-disasters",
+      "title": "Map 1.2 combines filtered routes and neutral city losses without changing saves",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-disaster-detail",
+      "title": "Map 1.3 distinguishes intensity, active fire, warnings and history across turns",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "map-disaster-lake",
+      "title": "Map 1.3 tracks downstream risk, breach and cumulative migration from native saves",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "quake-tsunami",
       "title": "Disaster 1.5 tsunami closes ports and shows reopening dates",
       "groups": [

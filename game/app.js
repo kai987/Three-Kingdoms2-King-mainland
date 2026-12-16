@@ -5,7 +5,8 @@ let cloudSave=null,cloudSaveUI=null;
 let civilStaffUI=null,domesticUI=null,treasuryUI=null,facilitiesUI=null,cityDevelopmentUI=null,diplomacyUI=null;
 let campaignDifficulty='normal';
 let campaignLifespan='historical';
-let weatherLayerVisible=false;
+let weatherLayerVisible=false,disasterMap=null;
+const hiddenMapLayers=new Set(['history']);
 const lifespanLabels={historical:['史實','史実'],none:['無','なし']};
 let allocationDialogContext=null,allocationCloseEpoch=0;
 let battleDestination=null,battleViewKey='';
@@ -23,6 +24,7 @@ const localAutosave=typeof GameAutosave==='undefined'?null:GameAutosave.create({
 document.addEventListener('game-language-change',()=>{localAutosave?.refresh();refreshDialogueFeedback();refreshPersonnelDialogue();if(setupPreview)setPreviewFaction(setupPreview.faction,setupPreview.focus);else if(view?.game?.battle&&!busy&&!dialog.open)renderBattle();});
 document.addEventListener('game-language-change',()=>{
  if(!setupPreview&&view?.game&&$('#world-map'))refreshRoadMapLanguage(view.catalog.map_road_status||[]);
+ disasterMap?.refresh();
 });
 const difficultyName=id=>({easy:'简单',normal:'普通',hard:'困难'}[id]||'普通');
 const $=s=>document.querySelector(s), dialog=$('#dialog'),survivorPreviews=new WeakMap();
@@ -309,8 +311,8 @@ function renderMarches(){
 const mapPosition=c=>(setupPreview?setupPreview.world:view.catalog.world)?c.position:mapPositions?.positions[c.id]||c.position;
 // Both views already supply city names resolved for their respective dates.
 const cityName=id=>setupPreview?.city_names?.[id]||view.catalog.cities.find(c=>c.id===id)?.name||id;
-function mapCityName(id){
- const name=cityName(id);
+function mapCityName(id){return shortMapName(cityName(id));}
+function shortMapName(name){
  return name.replace(/[郡县縣国國道亭]+$/u,'')||name;
 }
 const mapColor=id=>(setupPreview?setupPreview.faction_colors:view.catalog.faction_colors)?.[id]||view.catalog.map_presentation.colors[id]||(setupPreview?.factions||view.catalog.factions).find(f=>f.id===id)?.color||view.catalog.map_presentation.colors.neutral;
@@ -863,6 +865,7 @@ function selectFaction(){
    if(!Number.isInteger(seed)||seed<1||seed>4294967295)return notice('随机种子请填写1到4294967295之间的整数。',true);
    const pending=setupPreview;setupPreview=null;
    weatherLayerVisible=false;
+   hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
        ...(campaignStorage?{public_granary_version:1}:{}),
        ...(campaignQuakes?{disaster_rules_version:campaignQuakes}:{}),
@@ -1037,6 +1040,9 @@ function earthquakeLayers(quakes,world){
   const edge=row.x<world.x||row.x>world.x+world.width||row.y<(world.y||0)||row.y>(world.y||0)+world.height;
   const label=escapeHtml(earthquakeLabel(row,edge));
   if(row.major)contours.push(`<ellipse data-quake-contour="${escapeHtml(row.event)}" pointer-events="none" cx="${row.x}" cy="${row.y}" rx="${row.major*radiusToMap}" ry="${row.minor*radiusToMap}" transform="rotate(${row.strike-90} ${row.x} ${row.y})" fill="#ff9f32" fill-opacity=".25" stroke="#702106" stroke-dasharray="4 2" vector-effect="non-scaling-stroke"/>`);
+  for(const [degree,major,minor] of row.bands||[]){
+   contours.push(`<ellipse data-intensity-band="${degree}" data-band="${degree}" pointer-events="none" cx="${row.x}" cy="${row.y}" rx="${major*radiusToMap}" ry="${minor*radiusToMap}" transform="rotate(${row.strike-90} ${row.x} ${row.y})" vector-effect="non-scaling-stroke"/>`);
+  }
   const arrow=edge?`<path d="M1 -5L9 0L1 5Z" transform="rotate(${Math.atan2(row.y-y,row.x-x)*180/Math.PI})" fill="#fff3be"/>`:'<circle r="3" fill="#fff3be"/>';
   marks.push(`<g id="epicentre-${i}" data-l10n-native="${GameI18n.locale}" data-epicentre="${escapeHtml(row.event)}" role="img" aria-label="${label}" pointer-events="none"><title>${label}</title><g transform="translate(${x} ${y})" stroke="#571609" stroke-width="2"><circle r="12" fill="none" stroke-width="4"/><circle r="12" fill="none" stroke="#ffdc7c"/><circle r="7" fill="#b63811"/>${arrow}</g></g>`);
   notes.push(`<button type="button" id="epicentre-note-${i}" class="epicentre" data-l10n-native="${GameI18n.locale}" data-edge="${edge}">◎ ${label}</button>`);
@@ -1088,6 +1094,7 @@ function bindRoadMap(conditions){
   stage.dataset.network=String(enabled);
   toggle.setAttribute('aria-pressed',String(enabled));
   key.hidden=!enabled;
+  if(enabled)disasterMap?.paint();
  };
  const active=()=>stage.dataset.network==='true';
  set(active());
@@ -1158,6 +1165,7 @@ function renderMap(){
   return (id==='goguryeo'&&row?.captain)||factionDisplayName(row)||'守备军';
  };
  const added=preview?.added_city_ids||view.catalog.added_city_ids||[],activeIds=new Set(active.map(c=>c.id));
+ const reports=!preview&&game&&globalThis.GameMapDisasters?GameMapDisasters.project(game,view.catalog,activeIds):null;
  const cityProfiles=preview?.city_profiles||view.catalog.city_profiles||{};
  const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused),center=selected?mapPosition(selected):[760,440];
  const world=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
@@ -1180,7 +1188,7 @@ function renderMap(){
   seas:preview?.sea_routes||view.catalog.sea_routes||[],discovered:!preview?view.catalog.discovered_routes||[]:[],
   rivers:preview?.river_routes||view.catalog.river_routes||[],
   regional:preview?.regional_roads||view.catalog.regional_roads||[],
-  conditions,quakes,winter:!preview&&!!view.catalog.weather,
+  conditions,quakes,reports,winter:!preview&&!!view.catalog.weather,
   ...(wharves.length?{wharves:wharves.map(n=>[n.id,n.owner,n.status,n.position])}:{}),
   action:mapAction?{kind:mapAction.kind,source:mapAction.source,targets:mapAction.targets}:null
  });
@@ -1296,10 +1304,11 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}${marchRoutes}${castles}${epicentres.marks}${labels}${infrastructure}${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${castles}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  <div id="map-dock" class="map-dock">
- <button type="button" id="map-roads" aria-controls="map-road-key" aria-pressed="false">${battleText('路網','経路')}</button>
+ <button type="button" id="map-roads" aria-controls="map-road-key" aria-pressed="false">${reports?battleText('路網・災情','経路・災害'):battleText('路網','経路')}</button>
  <div id="map-road-key" hidden>
+  ${reports?'<button type="button" id="map-layers" aria-haspopup="dialog" aria-controls="map-disasters"></button>':''}
   <span class="map-key trunk">${battleText('幹道','幹線')}</span>
   <span class="map-key branch">${battleText('支路','支線')}</span>
   <span class="map-key river">${battleText('河運','河川')}</span>
@@ -1310,7 +1319,7 @@ function renderMap(){
  <div class="map-zoom-controls" role="group" aria-label="地图缩放比例（1–4倍）"><button id="map-zoom-out" aria-label="缩小地图" title="缩小地图">−</button><output id="map-zoom" aria-label="地图缩放比例（1–4倍）">100%</output><button id="map-zoom-in" aria-label="放大地图" title="放大地图">＋</button></div>
  <p id="map-gesture-help" class="visually-hidden">拖动地图；滚轮或双指缩放，范围1到4倍。</p>
  <div class="map-bottom-bar">${toolbar}<time id="map-date" datetime="${GameCalendar.iso(date)}" aria-label="${GameCalendar.text(date)}">${date.year}年<span>${date.month}月${GameCalendar.period(date.day)}</span></time></div>
- </div>${picker}${mapAction&&!marchMap?actionPrompt:''}</div>
+ </div>${picker}${reports?'<dialog id="map-disasters" aria-labelledby="disaster-heading"></dialog>':''}${mapAction&&!marchMap?actionPrompt:''}</div>
  ${marchMap?`<div class="map-march-panel" id="map-march-panel">${actionPrompt}<section id="map-march-preview" aria-labelledby="map-march-heading" hidden>
   <h3 id="map-march-heading" tabindex="-1"></h3><div id="map-march-detail" role="status" tabindex="0"></div>
   <div class="map-march-actions" hidden><button class="primary" id="continue-map-departure" disabled>${battleText('選擇出征武將','出陣する武将を選ぶ')}</button></div>
@@ -1344,6 +1353,7 @@ function renderMap(){
  };
  const navigationControls=scale=>{
   const zoom=mapCamera.zoom;
+  if(scale)disasterMap?.resize(scale,zoom);
   if(scale&&lastScale!==scale){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
@@ -1365,7 +1375,16 @@ function renderMap(){
   for(const[id,selected]of [['region',mapMode==='region'],['all-map',zoom<=1+1e-6&&!mapCamera.filling],['map-fill',!!mapCamera.filling]]){$('#'+id).classList.toggle('selected',selected);$('#'+id).setAttribute('aria-pressed',String(selected));}
  };
  if(!reuseMap){
+  disasterMap=null;
   roadSigns=bindRoadMap(conditions);
+  const names=reports?.length?new Map(active.map(c=>[c.id,shortMapName(c.name||c.id)])):null;
+  disasterMap=reports?GameMapDisasters.mount({
+   rows:reports,hidden:hiddenMapLayers,points:new Map(active.map(c=>[c.id,mapPosition(c)])),
+   owners,world,signs:roadSigns,locale:()=>GameI18n.locale,name:id=>GameI18n.t(names?.get(id)||id),
+   roadLabel:i=>roadMapMessage(conditions[i]),escape:escapeHtml,
+   focus:(x,y)=>{mapNavigation.resize();mapNavigation.focus(x,y,Math.max(3,mapCamera.zoom));},
+   suppress:e=>mapNavigation.shouldSuppressClick(e)
+  }):null;
   epicentres.points.forEach(({x,y},i)=>{
    $('#epicentre-note-'+i).onclick=()=>{mapNavigation.resize();mapNavigation.focus(x,y,Math.max(3,mapCamera.zoom));};
   });
@@ -3629,6 +3648,7 @@ function battleExperienceHtml(report, {details = false} = {}){
  return `<section class="battle-experience" data-battle-experience data-l10n-native="${escapeHtml(GameI18n.locale)}"><h3>${escapeHtml(tr('戰役經驗','戦闘経験'))}</h3><p>${escapeHtml(summary)}</p>${sides}${applied}</section>`;
 }
 function renderBattle(){
+ disasterMap=null;
  if(mapNavigation){mapNavigation.destroy();mapNavigation=null;}
  const game=view.game,b=game.battle;
  if(b.extended?.duel){battleDestination=null;if(typeof siegeUI!=='undefined')siegeUI?.stop();return renderDuel(b);}

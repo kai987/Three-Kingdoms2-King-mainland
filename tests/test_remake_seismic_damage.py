@@ -29,6 +29,32 @@ class EarthquakeDamage(DisasterFixture):
             self.advance()
         return self.session.game.state
 
+    def test_map_bands_and_lake_follow_settled_clock_only(self):
+        s = self.session
+        t = self.start(94730)
+        before = s.export_save()
+        with patch.object(damage, 'advance', wraps=damage.advance) as settle:
+            marker, = s.view()['catalog']['map_earthquakes']
+            self.assertEqual(marker['bands'], [[7, 1373, 807], [8, 577, 340], [9, 341, 200]])
+            self.assertNotIn('bands', reports(t, 'earthquake')[0]['details'])
+            self.assertEqual(s.view()['catalog']['map_earthquakes'], [marker])
+            self.assertEqual(settle.call_count, 0)
+        self.assertEqual(s.export_save(), before)
+
+        self.start(116863, 'liu_yan')
+        self.until(16)
+        expected = {'nanguang': 'jiangyang'}
+        with patch.object(damage, 'advance', wraps=damage.advance) as settle:
+            self.assertEqual(s.view()['catalog']['map_lakes'], expected)
+            self.assertEqual(settle.call_count, 0)
+            self.advance()
+            self.assertEqual(s.view()['catalog']['map_lakes'], expected)
+            self.advance()
+            self.assertEqual(s.view()['catalog']['map_lakes'], {})
+            self.assertEqual(settle.call_count, 2)
+        self.reload(True)
+        self.assertEqual(s.view()['catalog']['map_lakes'], {})
+
     def test_unchanged_14_shocks_and_legacy_saves(self):
         s = self.session
         self.open(63996, 5, 'ma_teng', public_granary_version=1)

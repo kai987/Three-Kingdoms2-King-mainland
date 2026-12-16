@@ -151,6 +151,13 @@ class CampaignSession:
             from . import road_disasters, seismic_belts
             if state.extension.get(road_disasters.POOL, {}).get('version') in road_disasters.BELT_VERSIONS:
                 result['catalog']['map_earthquakes'] = seismic_belts.markers(self.game.catalog, state)
+                # Downstream risk uses the same reach as the breach settlement.
+                # Read only live closures, never infer a flood from a past report.
+                sites = state.extension[road_disasters.POOL].get('aftermath', {})
+                result['catalog']['map_lakes'] = {
+                    key: self.game.catalog.seismic_waterways[1][key][0]
+                    for key, site in sites.items() if site['timers'].get('lake')
+                }
             development = result['catalog']['city_development']['cities']
             city_keys = dict.fromkeys((*self.game.catalog.data.get('city_income', {}), *state.cities))
             income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)

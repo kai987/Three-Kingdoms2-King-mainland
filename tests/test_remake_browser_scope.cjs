@@ -12,7 +12,7 @@ function load(value,options={}){
 }
 try{
  const full=scopes.loadBrowserScope({planPath:''});
- assert.equal(full.full,true);assert.equal(full.selectedCases.length,67);
+ assert.equal(full.full,true);assert.equal(full.selectedCases.length,70);
  assert.deepEqual(new Set(scopes.readCaseTitles(source)),new Set(scopes.CASE_REGISTRY.cases.map(row=>row.title)));
  const union=new Set();
  for(const group of scopes.CANONICAL_GROUPS){
@@ -23,7 +23,7 @@ try{
  assert.deepEqual(load(plan([...scopes.CANONICAL_GROUPS])).selectedCases.map(row=>row.id),full.selectedCases.map(row=>row.id),'A shared app change requesting all groups retains every full-suite case');
  for(const group of ['map','economy','logistics','save']){
   const selected=load(plan([group],['mainland190-01'])).selectedCases;
-  for(const id of ['quake-aftershocks','quake-damage','quake-tsunami'])assert(selected.some(row=>row.id===id));
+  for(const id of ['quake-aftershocks','quake-damage','quake-tsunami','map-disasters','map-disaster-detail','map-disaster-lake'])assert(selected.some(row=>row.id===id));
  }
  for(const group of ['map','save'])assert(load(plan([group],['mainland190-01'])).selectedCases.some(row=>row.id==='island-earthquake'));
  for(const group of ['map','logistics'])assert(load(plan([group],['mainland190-01'])).selectedCases.some(row=>row.id==='vietnam-earthquake'));

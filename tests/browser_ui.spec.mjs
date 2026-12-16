@@ -1385,6 +1385,16 @@ test('Disaster 1.5 reports losses and repairs the city wall once',async({page},t
  await expect(panel).toContainText('城牆耐久 100/100');
  await expect(page.locator('#facility-rebuild')).toBeDisabled();
  await closeDialog(page);
+ const checkMapRepair=async()=>{
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+  await page.locator('#map-layers').click();
+  const atlas=page.locator('#map-disasters');
+  await atlas.locator('[data-report=wuwei]').click();
+  await expect(atlas.locator('dl').first()).toContainText(/城牆耐久100\/100.*待安置100/);
+  await expect(atlas.locator('[data-receipt]')).toContainText(/城牆耐久5.*武將受傷4/);
+  await atlas.locator('[data-dismiss]').click();
+ };
+ await checkMapRepair();
  const saved=await tacticalSave(page);
  expect(saved.state.cities.wuwei.gold).toBe(original.state.cities.wuwei.gold-120);
  expect(saved.state.extension.road_disasters.aftermath.wuwei.wall).toBe(0);
@@ -1393,8 +1403,168 @@ test('Disaster 1.5 reports losses and repairs the city wall once',async({page},t
  const buffer=await readFile(await(await download).path());
  await page.reload();await enterScenarioMenu(page);await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'damage.json',mimeType:'application/json',buffer});
- await waitIdle(page);
+ await waitIdle(page);await checkMapRepair();
  expect(await tacticalSave(page)).toEqual(saved);
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('Map 1.2 combines filtered routes and neutral city losses without changing saves',async({page},testInfo)=>{
+ await openBeltEarthquake(page,'94730',true,true,true,true);
+ await dismissHistoryOpening(page);
+ const original=await tacticalSave(page);
+ const modal=page.locator('#map-disasters'),button=page.locator('#map-layers');
+ const map=page.locator('#world-map'),badge=map.locator('[data-disaster-city="yizhou"]');
+ await page.locator('#map-roads').click();await button.click();
+ await expect(modal.locator('[data-layer]')).toHaveCount(15);
+ await expect(modal.locator('[data-layer=history]')).toHaveAttribute('aria-pressed','false');
+ await page.screenshot({path:testInfo.outputPath('layers.png'),scale:'css',animations:'disabled'});
+ for(const [layer,selector] of [['land','.road-line'],['sea','.coastal-lane'],['river','.river-lane'],
+  ['closed','[data-road-sign^="water-"]'],['quake','[data-epicentre]']]){
+  const item=map.locator(selector).first(),filter=modal.locator('[data-layer='+layer+']');
+  await expect(item).toBeVisible();await filter.click();await expect(item).toBeHidden();
+  await filter.click();await expect(item).toBeVisible();
+ }
+ await modal.locator('[data-report=yizhou]').click();
+ await expect(modal.locator('h2')).toContainText(/夷洲.*空城/);
+ await expect(modal.locator('dl').first()).toContainText(/城牆耐久91\/100.*待安置100/);
+ await expect(modal.locator('[data-receipt]')).toContainText(/地震.*海嘯.*糧1598/);
+ await expect(modal.locator('[data-warning=port]')).toContainText('2 旬');
+ await expect(modal.locator('[data-route]')).toHaveCount(2);
+ await page.screenshot({path:testInfo.outputPath('island.png'),scale:'css',animations:'disabled'});
+ await modal.locator('[data-locate]').click();
+ await expect(map).toHaveAttribute('data-zoom','3');
+ await expect(badge).toHaveAttribute('data-symbol','tsunami');
+ await expect(badge).toContainText(/牆91.*民100/);
+ await badge.click();await expect(modal).toBeVisible();
+ await modal.locator('[data-route]').first().click();
+ await expect(modal).toBeHidden();
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await button.click();
+ await expect(modal.locator('h2')).toHaveText('経路と災害');
+ await modal.locator('[data-report=yizhou]').click();
+ await expect(modal.locator('[data-receipt]')).toContainText('津波');
+ await page.keyboard.press('Escape');await expect(modal).toBeHidden();
+ await page.locator('#map-fullscreen').click();
+ await page.locator('#map-tray [data-map-panel=tools]').click();
+ await button.click();await modal.locator('[data-report=yizhou]').click();
+ expect(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await modal.locator('[data-locate]').click();
+ await expect(badge).toBeInViewport();
+ await badge.click();await expect(modal.locator('h2')).toContainText('空白地');
+ await modal.locator('[data-dismiss]').click();
+ await page.locator('#map-tray [data-map-panel=exit]').click();
+ expect(await tacticalSave(page)).toEqual(original);
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('Map 1.3 distinguishes intensity, active fire, warnings and history across turns',async({page},testInfo)=>{
+ await openBeltEarthquake(page,'24670',true,true,true,true);
+ await dismissHistoryOpening(page);
+ const modal=page.locator('#map-disasters'),map=page.locator('#world-map');
+ await page.locator('#map-roads').click();
+ await expect(map.locator('[data-intensity-band="8"]')).toBeVisible();
+ await page.locator('#map-layers').click();
+ await modal.locator('[data-report=jingzhao]').click();
+ await expect(modal.locator('[data-warning=embers]')).toContainText('1 旬');
+ await modal.locator('[data-locate]').click();
+ const mark=map.locator('[data-disaster-city=jingzhao]');
+ await expect(mark).toHaveAttribute('data-symbol','fire');
+ await expect(mark).toBeInViewport();
+ expect(await mark.evaluate(el=>{
+  const rect=el.querySelector('rect').getBoundingClientRect();
+  return el.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
+ })).toBe(true);
+ await map.scrollIntoViewIfNeeded();
+ await page.screenshot({path:testInfo.outputPath('atlas.png'),scale:'css',animations:'disabled'});
+ await mark.press('Enter');await expect(modal).toBeVisible();
+ await modal.locator('[data-back]').click();
+ await modal.locator('[data-layer=history]').click();
+ await modal.locator('[data-dismiss]').click();
+ for(let i=0;i<2;i++){
+  for(const id of ['end-turn','run-ai']){
+   await tacticalControl(page,id);await waitIdle(page);await tacticalDismiss(page);
+  }
+  if(i===0&&await page.locator('#process-arrivals').count()){
+   await tacticalControl(page,'process-arrivals');await waitIdle(page);await tacticalDismiss(page);
+  }
+ }
+ await expect(map.locator('[data-intensity-band]')).toHaveCount(0);
+ await expect(map.locator('[data-symbol=fire]')).toHaveCount(0);
+ await page.locator('#map-layers').click();
+ await expect(modal.locator('[data-layer=history]')).toHaveAttribute('aria-pressed','true');
+ await modal.locator('[data-report=jingzhao]').click();
+ await expect(modal.locator('[data-warning=embers]')).toHaveCount(0);
+ await modal.locator('details summary').click();
+ await expect(modal.locator('details')).toContainText('失火');
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('Map 1.3 tracks downstream risk, breach and cumulative migration from native saves',async({page},testInfo)=>{
+ // Export unedited engine saves. Import each through the same file control as a player.
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_seismic_damage import EarthquakeDamage
+EarthquakeDamage.setUpClass()
+case=EarthquakeDamage()
+case.start(116863, 'liu_yan')
+for turn in range(16,20):
+    case.until(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,sort_keys=True,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ expect(saves).toHaveLength(4);
+ await opening(page);
+ const modal=page.locator('#map-disasters'),lake=page.locator('[data-flow=lake]');
+ for(const [i,save] of saves.entries()){
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'river.json',mimeType:'application/json',buffer:Buffer.from(save)});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  const before=await tacticalSave(page);expect(before.state.turn).toBe(16+i);
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+  await expect(lake).toHaveCount(i<2?1:0);
+  await page.locator('#map-layers').click();
+  if(i===0){
+   await modal.locator('[data-layer=lake]').click();await expect(lake).toHaveCount(0);
+   await modal.locator('[data-layer=lake]').click();await expect(lake).toHaveCount(1);
+  }
+  if(i===3){
+   await expect(page.locator('[data-flow=people]')).toHaveCount(0);
+   await modal.locator('[data-layer=history]').click();
+   await expect(page.locator('[data-flow=people]')).toHaveCount(2);
+  }
+  await modal.locator('[data-report=jiangyang]').click();
+  if(i<2){
+   await expect(modal.locator('[data-warning=downstream]')).toContainText(/南廣/);
+   await expect(modal.locator('[data-warning=downstream]')).toContainText((2-i)+' 旬');
+   const current=modal.locator(':scope > [data-receipt]');
+   if(i===0){
+    // The ordinary monthly flood (turn 15, June 1) precedes the breach.
+    await expect(current).toHaveCount(1);
+    await expect(current).toContainText(/本旬損失 · 水災.*糧3729/);
+    await expect(current).not.toContainText('潰決');
+   }else await expect(current).toHaveCount(0);
+  }else{
+   await expect(modal.locator('[data-warning=downstream]')).toHaveCount(0);
+   await expect(modal.locator(':scope > [data-receipt]')).toContainText(i===2?'堰塞湖潰決':'震後疫病');
+  }
+  if(i===0){
+   await modal.locator('[data-locate]').click();
+   await page.locator('#world-map').scrollIntoViewIfNeeded();
+   await expect(lake).toBeInViewport();
+   const label=page.locator('[data-disaster-city=jiangyang]');
+   await expect(label).toContainText('潰決警戒2旬');
+   expect(await label.evaluate(node=>{
+    const box=node.querySelector('rect').getBBox();
+    return [...node.querySelectorAll('text')].every(line=>{
+     const text=line.getBBox();
+     return text.x>=box.x&&text.x+text.width<=box.x+box.width;
+    });
+   })).toBe(true);
+   await page.screenshot({path:testInfo.outputPath('lake.png'),scale:'css',animations:'disabled'});
+  }else await modal.locator('[data-dismiss]').click();
+  expect(await tacticalSave(page)).toEqual(before);
+ }
  expect(errors.get(page)).toEqual([]);
 });
 

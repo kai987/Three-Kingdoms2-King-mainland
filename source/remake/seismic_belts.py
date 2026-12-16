@@ -332,6 +332,13 @@ def markers(catalog, state):
         x, y = _display_point(_anchors(catalog), o['lon']/100, o['lat']/100)
         marker = dict(event=d['event'], belt=d['belt'], magnitude=d['magnitude'],
                       x=x, y=y, strike=o['strike'], major=o['major'], minor=o['minor'])
+        # Same equivalent areas, axis factors and units as the VI contour.
+        # Only the view gets the inner bands, never the signed event receipt.
+        marker['bands'] = [
+            [degree, round(radius*STRETCH*10), round(radius/STRETCH*10)]
+            for degree, radius in enumerate(radii(shock.magnitude, shock.depth)[1:], 7)
+            if radius > 0
+        ]
         if shock.parent:
             marker['aftershock'] = d['aftershock']
         result.append(marker)

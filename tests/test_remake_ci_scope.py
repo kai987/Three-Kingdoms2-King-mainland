@@ -352,6 +352,13 @@ class ScopePlanTests(unittest.TestCase):
                 # the next one: each case has its own exact published baseline.
                 self.repo.base = head
 
+    def test_map_disaster_projection_selects_route_recovery_and_save_checks(self):
+        self.changed('game/map-disasters.js')
+        result = self.repo.plan(event_name='push', ref='refs/heads/main')
+        self.assertEqual(result['mode'], 'scoped', result['reasons'])
+        self.assertEqual(set(result['groups']), PLAN.BASE_GROUPS | {'map', 'economy', 'logistics', 'save'})
+        self.assertTrue(result['resupply'])
+
     def test_campaign_map_artwork_selects_map_without_full_rules(self):
         for path in ('game/assets/map.png', 'game/assets/map-basin.png', 'game/assets/map-campaign.png',
                      'game/assets/map-clean.png', 'game/assets/map-road-centers.png',
