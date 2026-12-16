@@ -1,4 +1,4 @@
-/* Map 1.2–1.6. Project settled receipts and current recovery quotes only. */
+/* Map 1.2–1.8. Project settled receipts and current recovery quotes only. */
 'use strict';
 (function(root){
  const layers={
@@ -121,6 +121,7 @@
    const add=(key,phase,warning)=>{
     if(!hidden.has(key)&&!types.some(t=>t.key===key))types.push({key,phase,warning});
    };
+   if(row.regional?.total_crop===100)add('cropFailure','now');
    if(row.chronicle)add('chronicle','now',row.chronicle.episode);
    if(row.regional)for(const key of weatherKeys)if(row.regional.hits[key])add(key,'now');
    for(const cause of now?.causes||[]){
@@ -141,12 +142,14 @@
   }
   const rank={now:0,risk:1,damage:2,road:3,past:4};
   return result.sort((a,b)=>rank[a.types[0].phase]-rank[b.types[0].phase]||
+   Number(b.types[0].key==='cropFailure')-Number(a.types[0].key==='cropFailure')||
    (b.row.now?.degree||0)-(a.row.now?.degree||0));
  }
 
  // Original 16-unit glyphs. The outline and caption also distinguish warnings
  // and ended incidents when the player cannot distinguish the palette.
  const symbols={
+  cropFailure:['#ff9d80','M8 15V9M8 12L3 9V6L6 8M8 8L13 5V8L10 10M8 6L6 3L8 1L10 3ZM1 1L15 15'],
   chronicle:['#ffc566','M1 3H13V12H3V3M13 4H15V14H3V12M5 6H11M5 9H10'],
   dust:['#ffcc79','M1 5H9Q14 5 13 2Q11 0 10 2M3 9H13M6 12H10Q15 12 12 15M1 13H3M4 2H6'],
   typhoon:['#86e6ff','M15 2Q4 1 3 8Q3 13 9 12Q13 11 13 8Q13 3 7 4Q2 5 2 11Q3 15 1 15M7 8H9'],
@@ -188,8 +191,9 @@
   const overlay=svg.querySelector('#disaster-marks'),flows=svg.querySelector('#disaster-flows');
   const trigger=frame.querySelector('#map-layers'),modal=frame.querySelector('#map-disasters');
   const tc=(a,b)=>locale()==='ja'?b:a;
-  const available=field?{...layers,field:['在途災情','行軍被害'],rescue:['救援路線','救援経路']}:layers;
+  const available=field?{...layers,field:['在途災情','行軍被害'],rescue:['救援路線','救援経路']}:{...layers};
   if(regional)Object.assign(available,regionalLayers);
+  if(regional?.compound)available.cropFailure=['本月絕收','今月の収穫なし'];
   if(chronicles)available.chronicle=['史載災情','史書の災害'];
   const episodeTitle=id=>tc(...root.GameEvents.chronicles[id].title);
   const shortEpisode=id=>episodeTitle(id).split('・').at(-1);
@@ -269,10 +273,22 @@
    const path=`/assets/event-scenes/${id}.webp`;
    return `<img class="disaster-panorama" loading="lazy" width="2172" height="724" alt="${esc(label)}" src="${esc(root.GamePaths?.asset(path)||path)}">`;
   }
+  function cropReport(data,dated){
+   if(!data?.total_crop)return '';
+   const total=data.total_crop,failed=total===100;
+   const parts=[];
+   if(dated?.crop)parts.push(tc('史載災情','史実の災害')+' '+dated.crop+'%');
+   if(data.crop)parts.push(tc('地域天災','地域の災害')+' '+data.crop+'%');
+   return `<section data-crop-total="${total}">
+    <strong>${failed?tc('本月絕收','今月の収穫なし'):tc('本月累計','今月の合計')} · ${tc('減產','減収')} ${total}%</strong>
+    ${parts.length>1?`<div>${parts.join(' ＋ ')}</div>`:''}
+    <div>${failed?tc('減產上限 100%，本月新糧為 0。官倉存糧仍可用，駐軍照常耗糧。','減収の上限は 100% で、今月の収穫は 0。備蓄は使えますが、守備兵は引き続き兵糧を消費します。'):tc('同城當月多災相加，最多減產 100%。','同じ都市の月内の減収を合計し、上限を 100% とします。')}</div>
+   </section>`;
+  }
   function chronicleReport(d){
    if(!d)return '';
    const stats=[];
-   if(d.crop)stats.push([tc('當月減產','当月の減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
+   if(d.crop)stats.push([tc('本事件減產','この災害による減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
    if(d.people)stats.push([tc('人口減少','人口減少'),d.people]);
    if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
    if(d.episode==='chibi')stats.push([tc('曹軍減員','曹操軍の減員'),d.troops],[tc('曹軍前三日機動力','曹操軍の初日から三日間'),'−3 / −3 / −3']);
@@ -280,7 +296,7 @@
     ${panorama(root.GameEvents.chronicles[d.episode].scene,episodeTitle(d.episode))}
     <p>${d.year}年${d.month}月 · ${d.active?tc('影響中','継続中'):tc('已結束','終了')}</p>
     ${metrics(stats)}
-    ${d.active&&d.crop?`<p>${tc('與本月其他減產取最重值，官倉現糧不扣。','ほかの減収とは大きい方を適用。備蓄は維持します。')}</p>`:''}
+    ${d.active&&d.crop&&!regional?.compound?`<p>${tc('與本月其他減產取最重值，官倉現糧不扣。','ほかの減収とは大きい方を適用。備蓄は維持します。')}</p>`:''}
     ${d.active&&d.episode==='chibi'?`<p>${tc('僅曹軍受影響，同日天候取重。','曹操軍のみ。悪天候との重複時は大きい方を適用。')}</p>`:''}
    </section>`;
   }
@@ -288,7 +304,7 @@
    if(!data)return '';
    const {hits,watch,density,crop,delay,sea,battle}=data;
    const stats=[];
-   if(crop)stats.push([tc('本月累計減產','今月の減収'),Math.max(crop,dated?.crop||0)+'%']);
+   if(crop&&!regional.compound)stats.push([tc('本月累計減產','今月の減収'),Math.max(crop,dated?.crop||0)+'%']);
    if(delay)stats.push([tc('陸河路停行','陸路・河川の停止'),tc('旬初','旬初')+delay+tc('日','日')]);
    if(sea)stats.push([tc('海路停航','海路運休'),tc('旬初','旬初')+sea+tc('日','日')]);
    if(battle.length)stats.push([tc('雙方每日機動力','両軍の機動力'),battle.map(n=>'−'+n).join(' / ')]);
@@ -299,10 +315,10 @@
      return `<figure class="disaster-illustration">${panorama('weather-'+k,title(k))}
       <figcaption data-weather="${k}">${icon(k)}${title(k)} · ${tc(...grades[n])}${rate?' · '+tc('減產 ','減収 ')+rate+'%':''}</figcaption></figure>`;
     }).join('')}
-    ${data.losses&&Object.keys(hits).length>1?`<p class="disaster-key">${tc('同旬多災只計最高減產率。','同じ旬は最も大きい減収率だけを適用します。')}</p>`:''}
+    ${!regional.compound&&data.losses&&Object.keys(hits).length>1?`<p class="disaster-key">${tc('同旬多災只計最高減產率。','同じ旬は最も大きい減収率だけを適用します。')}</p>`:''}
     ${watch?`<p data-crowding>${tc('蝗群聚集警戒 · 密度達 8 時成災，目前尚未造成蝗損。','蝗害に警戒 · 密度 8 で発生。現在は集団化の予兆です。')}</p>`:''}
     ${metrics(stats)}
-    ${crop?`<p class="disaster-key">${tc('下次月結算減少產糧，官倉現糧不扣。與冬季減產取較重者。','次の月替わりに生産量を削減。備蓄は維持し、冬季の減収とは大きい方を適用。')}</p>`:''}
+    ${crop&&data.total_crop!==100?`<p class="disaster-key">${tc('下次月結算減少產糧，官倉現糧不扣。與冬季減產取較重者。','次の月替わりに生産量を削減。備蓄は維持し、冬季の減収とは大きい方を適用。')}</p>`:''}
     ${regional.winter&&(hits.snow||hits.cold)?`<p class="disaster-key">${tc('雪與寒潮沿用冬季行軍規則，不另加停行日。','積雪と寒波は冬季行軍の規則に従い、追加の停止日はありません。')}</p>`:''}
     ${battle.length?`<p class="disaster-key">${tc('依開戰首日起逐日列出，同日取最重影響。','開戦初日から順に表示。同日は最も強い影響を適用。')}</p>`:''}</section>`;
   }
@@ -319,6 +335,7 @@
     (s.received?`<p>${tc('累計接收','受入累計')} ${s.received}</p>`:'')+past.map(receipt).join('');
    return heading(entry(id))+`<nav><button type="button" data-back>‹ ${tc('圖層與城池','レイヤーと都市')}</button>
     <button type="button" data-locate>◎ ${tc('定位城池','地図で見る')}</button></nav>
+    ${cropReport(row.regional,row.chronicle)}
     ${chronicleReport(row.chronicle)}
     ${weatherReport(row.regional,row.chronicle)}
     ${stats.length?`<h3>${tc('現況','現況')}</h3>${metrics(stats)}`:''}
@@ -445,6 +462,7 @@
      if(downstream&&!hidden.has('lake'))detail.push(tc('潰決警戒','決壊警戒')+downstream.turns+'旬');
      if(now?.degree&&!hidden.has('quake'))detail.push(intensity[now.degree-6]);
      if(s.wall<100&&!hidden.has('wall'))detail.push(tc('牆','壁')+s.wall);
+     if(first.key==='cropFailure')detail.push(title('cropFailure'));
      if(first.key==='chronicle')detail.push(shortEpisode(first.warning));
      if(regionalLayers[first.key]&&row.regional?.hits[first.key])detail.push(title(first.key)+tc(...grades[row.regional.hits[first.key]]));
      if(s.waiting&&!hidden.has('people'))detail.push(tc('民','避')+s.waiting);

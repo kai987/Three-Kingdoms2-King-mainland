@@ -305,3 +305,47 @@ class Regional(DisasterFixture):
             with self.assertRaises(GameError):
                 s.load_save(altered,s.revision)
             self.assertEqual(s.export_save(),before)
+
+    def test_same_turn_addition_and_compound_ledger_validation(self):
+        self.open(1,11,'dong_zhuo')
+        t = self.at(5)
+        s = self.session
+        city = hazards.view(t)['cities']['jingzhao']
+        self.assertEqual(city['losses'],dict(dust=3,snow=1))
+        self.assertEqual((city['crop'],city['total_crop'],city['delay'],city['battle']),(4,4,2,[2,2]))
+        before = s.export_save()
+        for forged in (3,99,100,101,-1):
+            altered = deepcopy(before)
+            altered['state']['extension']['road_disasters']['regional']['crop']['jingzhao'] = forged
+            del altered['checksum']
+            altered['checksum'] = digest(altered)
+            with self.assertRaises(GameError):
+                s.load_save(altered,s.revision)
+            self.assertEqual(s.export_save(),before)
+        self.at(29)
+        self.reload(True)
+        self.at(37)
+        self.reload()
+
+    def test_regional_total_saturates_and_never_produces_negative_grain(self):
+        # Synthetic stress case isolates the accumulator from weather geography.
+        self.open(1,11)
+        t = self.session.game.state
+        game = self.session.game
+        data = hazards.pool(t)
+        with patch.object(hazards,'events',return_value={'jingzhao':dict(locust=3,hail=3)}):
+            for turn,expected in enumerate((33,66,99),1):
+                hazards.step(game.catalog,t,data,(190,9,turn*10-9),turn,set(t.cities),{})
+                self.assertEqual(data['crop']['jingzhao'],expected)
+        with patch.object(hazards,'events',return_value={'jingzhao':dict(locust=3,hail=3,dust=2)}):
+            for turn in range(1,4):
+                hazards.step(game.catalog,t,data,(190,10,turn*10-9),turn+3,set(t.cities),{})
+            self.assertEqual(data['crop']['jingzhao'],100)
+            for fn in (city_economy.monthly_income,city_economy.climate_production):
+                result = fn(game,'jingzhao',t,date=(190,10))
+                income = result[0] if isinstance(result,tuple) else result
+                self.assertEqual(income['grain'],0)
+                self.assertGreater(income['gold'],0)
+        with patch.object(hazards,'events',return_value={}):
+            hazards.step(game.catalog,t,data,(190,11,1),7,set(t.cities),{})
+        self.assertEqual(data['crop'],{})

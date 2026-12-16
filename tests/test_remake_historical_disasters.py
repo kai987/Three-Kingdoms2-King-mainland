@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import test_remake_regional_hazards as fixtures
 from remake import city_economy, facilities, historical_disasters as hist, road_disasters, treasures
+from remake import grain_market, public_granary, regional_hazards as weather
 from remake.campaign import digest
 from remake.errors import GameError
 from remake.session import CampaignSession
@@ -21,6 +22,45 @@ def campaign(name, seat='wei', version=9, **options):
 
 
 class HistoricalDisasters(TestCase):
+    def test_compound_famine_zero_income_once_then_recovery(self):
+        # Real July sequence. No replacement of the generator or crop ledger.
+        for seat in ('wei','observer'):
+            case = campaign('194-06',seat,version=11)
+            case.open(151514,11,seat,public_granary_version=1)
+            s = case.session
+            with patch.object(weather,'advance',wraps=weather.advance) as advance:
+                for turn,loss,grain in ((4,84,237),(5,92,118),(6,100,0)):
+                    state = case.at(turn)
+                    game = s.game
+                    before = s.export_save()
+                    for _ in range(2):
+                        road_disasters.settle(game,state)
+                        projection = s.view()['catalog']['map_regional']
+                        self.assertTrue(projection['compound'])
+                        city = projection['cities']['jiyin']
+                        self.assertEqual(city['total_crop'],loss)
+                        self.assertEqual(city['crop'],{4:9,5:17,6:26}[turn])
+                        self.assertEqual(city_economy.monthly_income(game,'jiyin',state)['grain'],grain)
+                    self.assertEqual(before,s.export_save())
+                    case.reload(True)
+                self.assertEqual(advance.call_count,5)
+            state = s.game.state
+            self.assertEqual(state.cities['jiyin'].grain,29754)
+            self.assertEqual(weather.crop_percent(state,'jiyin',(194,8)),100)
+            self.assertEqual(weather.crop_percent(state,'jiyin',(194,9)),0)
+            self.assertEqual(weather.crop_percent(state,'jiangxia',(194,7)),0)
+            with patch.object(public_granary,'credit_crop',wraps=public_granary.credit_crop) as store:
+                state = case.at(7)
+                deposits = [c.args[3] for c in store.call_args_list if c.args[2].id=='jiyin']
+                self.assertEqual(deposits,[0])
+            self.assertEqual(grain_market.row(state,'jiyin')['monthly_supply'],1000)
+            self.assertEqual(state.cities['jiyin'].grain,28585)
+            self.assertEqual(weather.crop_percent(state,'jiyin',(194,8)),0)
+            self.assertEqual(city_economy.monthly_income(s.game,'jiyin',state)['grain'],1486)
+            case.reload()
+            self.assertEqual(grain_market.row(case.at(10),'jiyin')['monthly_supply'],1594)
+            case.reload(True)
+
     def test_illustrated_harvest_preserves_historical_floor_and_report(self):
         case = campaign('194-06','wei',version=10)
         state = case.at(4)

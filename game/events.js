@@ -874,6 +874,9 @@
      if(!d.counts)return text(...KINDS[row.kind]);
      const grades=[['輕','軽'],['中','中'],['重','重']];
      const summary=d.counts.map((n,i)=>n?text(`${text(...grades[i])}災 ${n} 城（減產 ${d.rates[i]}%）`,`${text(...grades[i])}度 ${n} 都市（減収 ${d.rates[i]}%）`):'').filter(Boolean);
+     if(view?.catalog?.map_regional?.compound){
+      return summary.join('、')+text('。同城當月各次減產與史載災損相加，達 100% 即絕收。','。同じ都市の月内の減収は史実の災害分も加算し、100% に達すると収穫はありません。');
+     }
      return summary.join('、')+text('。同城同旬取最高值，地域天災每月合計最多減產 30%。','。同じ都市・同じ旬では最大値を適用。地域災害による月の減収は最大 30% です。');
     }
     case 'disaster_chronicle':{

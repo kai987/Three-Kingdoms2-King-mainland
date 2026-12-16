@@ -1499,6 +1499,76 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Map 1.8 shows a total crop failure and recovery under Disaster 1.10',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_historical_disasters import campaign
+case=campaign('194-06','wei',version=11)
+case.open(151514,11,'wei')
+for turn in (5,6,7):
+    case.at(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland194-06');
+ await page.locator('input[name=faction][value=wei]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#compound-disaster-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ const modal=page.locator('#map-disasters'),events=page.locator('#event-dialog');
+ if(await events.isVisible())await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(11);
+ for(const [i,rate] of [92,100,0].entries()){
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'harvest.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  const before=await tacticalSave(page);
+  if(rate===100){
+   const report=before.state.extension.events.items.find(r=>r.turn===6&&r.kind==='regional_disaster'&&r.details.hazard==='hail');
+   await page.locator('#utility-menu summary').click();
+   await page.locator('#event-history').click();
+   await events.locator(`[data-event-history-entry="${report.id}"]`).click();
+   await assertEventScene(page,events,'weather-hail');
+   await expect(events.locator('.event-facts')).toContainText('100%');
+   await expect(events.locator('.event-facts')).not.toContainText('30%');
+   await events.locator('[data-event-history-back]').click();
+   await events.locator('[data-event-history-close]').click();
+  }
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+  await page.locator('#map-layers').click();
+  const row=modal.locator('[data-report=jiyin]');
+  if(rate===0){
+   await expect(row).toHaveCount(0);
+   await modal.locator('[data-layer=history]').click();
+   await expect(row).toBeVisible();
+  }
+  if(rate===100){
+   await expect(row).toContainText('本月絕收');
+   const layer=modal.locator('[data-layer=cropFailure]');
+   await layer.click();await expect(row).not.toContainText('本月絕收');await layer.click();
+  }else await expect(row).not.toContainText('本月絕收');
+  await row.click();
+  const box=modal.locator('[data-crop-total]');
+  if(rate){
+   await expect(box).toHaveAttribute('data-crop-total',String(rate));
+   await expect(box).toContainText('史載災情 75%');
+   await expect(box).toContainText('地域天災 '+(rate===100?26:17)+'%');
+   await expect(modal).not.toContainText('取最重值');
+   if(rate===100){
+    await expect(box).toContainText('本月新糧為 0');
+    await expect(modal.locator('[data-chronicle=famine] img')).toHaveJSProperty('naturalWidth',2172);
+    await page.screenshot({path:testInfo.outputPath('crop-failure.png'),scale:'css',animations:'disabled'});
+   }
+  }else await expect(box).toHaveCount(0);
+  await modal.locator('[data-locate]').click();
+  await expect(page.locator('[data-disaster-city=jiyin][data-symbol=cropFailure]')).toHaveCount(rate===100?1:0);
+  expect(await tacticalSave(page)).toEqual(before);
+ }
+ expect(errors.get(page)).toEqual([]);
+});
+
 test('Map 1.7 shows crop rates and illustrated Disaster 1.9 reports',async({page},testInfo)=>{
  const script=`import json,sys
 sys.path.insert(0,'tests')

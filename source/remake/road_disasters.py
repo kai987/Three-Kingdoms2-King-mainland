@@ -1,4 +1,4 @@
-"""Disaster 1.0 through 1.9. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 through 1.10. Only the campaign clock creates road interruptions.
 
 Legacy rates below are per thousand per region-year. Version 2 has its own
 off-road sources and calendar in seismic_belts. Neither stream consumes the

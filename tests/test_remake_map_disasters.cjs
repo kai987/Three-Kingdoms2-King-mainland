@@ -85,4 +85,11 @@ assert.equal(snapshot.map_regional.cities.a.watch,true);
 assert.equal(visible(recorded,new Set(['chronicle'])).length,0);
 snapshot.map_chronicle[0].active=false;
 assert.equal(shown('a',['locust'],project(bare,snapshot,active))[0].key,'history');
-console.log('Map 1.2–1.6: layers, receipts, live warnings, repairs and stable multi-hazard markers passed');
+const failed=project(bare,{map_regional:{compound:true,cities:{a:{hits:{hail:3},total_crop:100},
+ b:{hits:{},total_crop:100},c:{hits:{snow:1,dust:2},total_crop:4}}}},active);
+assert.deepEqual(shown('a',[],failed).map(t=>t.key),['cropFailure','hail']);
+assert.equal(shown('b',[],failed)[0].key,'cropFailure');
+assert.equal(shown('c',[],failed)[0].key,'dust');
+assert.equal(shown('a',['cropFailure'],failed)[0].key,'hail');
+assert.equal(shown('b',['cropFailure'],failed).length,0);
+console.log('Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed');

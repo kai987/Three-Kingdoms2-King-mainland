@@ -176,6 +176,13 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-crop-failure",
+      "title": "Map 1.8 shows a total crop failure and recovery under Disaster 1.10",
+      "groups": ["map", "economy", "save"],
+      "scenario_ids": ["mainland194-06"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-harvest-scenes",
       "title": "Map 1.7 shows crop rates and illustrated Disaster 1.9 reports",
       "groups": ["map", "economy", "save", "event-scenes"],

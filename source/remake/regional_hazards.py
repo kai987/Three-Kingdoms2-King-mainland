@@ -1,4 +1,4 @@
-"""Disaster 1.7–1.9. Regional weather on the existing ten-day clock.
+"""Disaster 1.7–1.10. Regional weather on the existing ten-day clock.
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
@@ -28,7 +28,15 @@ SPRING_COLD = (2,5,9)
 
 
 def illustrated(state):
-    return state.extension.get('road_disasters', {}).get('version') == HARVEST_VERSION
+    return state.extension.get('road_disasters', {}).get('version') in seismic_belts.HARVEST_VERSIONS
+
+
+def compound(state):
+    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.COMPOUND_VERSION
+
+
+def crop_cap(state):
+    return 100 if compound(state) else 30
 
 
 def crop_rates(kind, month):
@@ -205,13 +213,15 @@ def step(catalog, state, data, date, turn, active, water):
     data['history'].append(dict(turn=turn,hits=hits))
     del data['history'][:-HISTORY]
     revised = illustrated(state)
+    cap = crop_cap(state)
+    combine = sum if compound(state) else max
     for city, kinds in hits.items():
         if revised:
-            loss = max(crop_rates(kind,month)[level-1] for kind,level in kinds.items())
+            loss = combine(crop_rates(kind,month)[level-1] for kind,level in kinds.items())
         else:
             loss = effects(kinds)[0]
         if loss:
-            data['crop'][city] = min(30, data['crop'].get(city,0) + loss)
+            data['crop'][city] = min(cap, data['crop'].get(city,0) + loss)
 
 
 def bulletins(hits, month):
@@ -270,7 +280,11 @@ def crop_percent(state, city, date):
     data = pool(state)
     # A rollover credits next month's grain before starting a new ledger.
     if data and date[0]*12+date[1] in (data['month'],data['month']+1):
-        return max(data['crop'].get(city,0), historical_disasters.crop_floor(state,city,data['month']))
+        # The dated shock is a monthly amount. Never write it into the ten-day
+        # ledger, or it would be applied again at each step and save replay.
+        local = data['crop'].get(city,0)
+        dated = historical_disasters.crop_floor(state,city,data['month'])
+        return min(100, local + dated) if compound(state) else max(local, dated)
     return 0
 
 
@@ -316,6 +330,7 @@ def view(state):
     hits = current(state)
     cities = {}
     revised = illustrated(state)
+    combined = compound(state)
     for key in sorted(hits.keys() | data['crop'].keys() | data['density'].keys()):
         local = hits.get(key,{})
         n = data['density'].get(key,0)
@@ -328,8 +343,13 @@ def view(state):
         if revised:
             cities[key]['losses'] = {kind:crop_rates(kind,state.month)[level-1]
                                      for kind,level in local.items()}
-    return dict(cities=cities, winter=winter, past=[
+        if combined:
+            cities[key]['total_crop'] = crop_percent(state,key,(state.year,state.month))
+    report = dict(cities=cities, winter=winter, past=[
         dict(date=date_at(state, r['turn']), hits=r['hits']) for r in data['history'][:-1] if r['hits']])
+    if combined:
+        report['compound'] = True
+    return report
 
 
 def validate(state, data):
@@ -346,7 +366,7 @@ def validate(state, data):
                        or any(type(n) is not int or not 1 <= n <= 3 for n in kinds.values())
                        for kinds in row['hits'].values())):
             raise ValueError('Regional disaster report')
-    for key,limit in [('crop',30),('density',12)]:
+    for key,limit in [('crop',crop_cap(state)),('density',12)]:
         if not data[key].keys() <= state.cities.keys() or any(type(n) is not int or not 1 <= n <= limit
                                                             for n in data[key].values()):
             raise ValueError('Regional agricultural ledger')
