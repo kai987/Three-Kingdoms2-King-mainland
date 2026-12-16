@@ -18,6 +18,58 @@
 - `source/remake/seismic.py` 參考 [Gutenberg–Richter 頻度關係](https://www.usgs.gov/publications/entropic-explanation-gutenberg-richter-scaling)，取 b 約 1，以 M5.5 為起點，M6.2 以上約 20%，M6.8 以上約 5%。離散為 80%、15%、5% 三檔。震央取在該區可用陸路的一點，周邊受損可跨區、跨勢力。抽到的事件必定涉及道路，不能由此推算全境地震次數。
 - 用城池經緯度及局部等距近似求點到路段的最近距離。中間節點缺少測量座標，按畫面各段首尾距離比例分割城際直線，重疊線段取包含它的最短路線。共用路段只算一次，畫面交叉不產生路口。烈度 Ⅵ 僅報告，Ⅶ 封一旬，Ⅷ 平地兩旬、山路三旬，Ⅸ 三旬。修復時間是本作設定。城池只報估計烈度，不扣人口、糧、金或城防。
 
+### 斷路地震發生得多頻繁
+
+以 190 年 1 月劇本的城池沿革與路網逐月核對，220 至 280 年共 732 個月，每月都有 18 區能選到陸路，只有海島區沒有候選段。隴右、秦巴各為每年 12‰，關中 10‰，中原與豫西 6‰，江淮與江東 4‰。以各區年機率 `p` 視為獨立抽樣，整年全圖期望值 `Σp = 0.118` 場，至少一場的機率 `1 − ∏(1 − p) ≈ 11.17%`。61 個完整年份的期望值約 7.2 場。同一震源中斷多段道路仍只計一場。這是按規則推算的交通事件頻率，沒有用史書條目數反推地震率。指定種子後結果固定，遊戲沒有按史實年份強制觸發，也沒有餘震序列。
+
+<details>
+<summary>復算各月有陸路的區域及年機率</summary>
+
+在專案根目錄執行。每月的三旬共用同一組候選路線。若後續版本出現不同分組，年機率須依各月分布重新計算。
+
+```sh
+env PYTHONPATH=source python3 -B - <<'PY'
+from math import prod
+from pathlib import Path
+from collections import Counter
+from remake import road_disasters as rd, route_network
+from remake.campaign import Catalog
+
+cat = Catalog(Path('game/data/campaigns/190-01.json'))
+sections = rd.road_index().sections
+counts = Counter()
+for year in range(220, 281):
+    for month in range(1, 13):
+        cities = cat.active_city_ids(year, month)
+        routes = route_network.effective(cat.data['travel_routes'], cities, year, month)
+        zones = {rd.ZONES[c] for r in routes if r['mode'] == 'land' and
+                 r['from'] in cities and r['to'] in cities and sections[r['id']]
+                 for c in (r['from'], r['to'])}
+        counts[tuple(sorted(zones))] += 1
+for ids, months in counts.items():
+    p = [rd.REGIONS[i][0] / 1000 for i in ids]
+    print(months, ids, sum(p), 1 - prod(1 - x for x in p))
+PY
+```
+
+</details>
+
+### 史料能確定的範圍
+
+- 225 年，[《三國志·吳主傳》](https://zh.wikisource.org/wiki/三國志/卷47)記當年連震，[《晉書·五行志》](https://zh.wikisource.org/wiki/晉書/卷029)指向江東。[《三國志·三嗣主傳》](https://zh.wikisource.org/wiki/三國志/卷48)記永安三年（260 年）才分會稽南部置建安郡。可用江東連震作背景，未能據此鎖定福建震央或震級。
+- [《晉書·五行志》](https://zh.wikisource.org/wiki/晉書/卷029)記 234 年魏京都震動屋瓦，237 年魏京都與江東分別地震，263 年蜀地也有地震記載。241 年的記錄指向南安郡，《晉書》記十一月，[《三國志·三少帝紀》](https://zh.wikisource.org/wiki/三國志/卷04)記十二月。兩書的同年異月記載不足以證明有兩次獨立事件。
+- [胡秀等，2025，〈考古地震學揭示河洛地區漢代破壞性地震〉](https://www.dzdz.ac.cn/CN/10.3969/j.issn.0253-4967.2025.04.20240126)把多處液化遺跡最可能的成因指向東漢 119 年的地震，估計最小震級為 Mₛ 6.8。這項研究不能用來指定三國年間的洛陽強震。
+
+### 震後次生災害構想（尚未實作）
+
+先讓震源與道路分離，保留「有震感但交通正常」的結果，再用各地烈度和當地條件決定影響。現行水旱由 `facilities.month_rollover` 按月獨立結算，沒有地震觸發的洪水、火災或疫病。
+
+| 時間 | 建議判定條件 | 避免重複結算 |
+| --- | --- | --- |
+| 震發當旬 | 山區陡坡受強震時可滑坡、落石。城內建物受損且有火源時才判定起火，乾燥與風勢影響蔓延。[USGS](https://www.usgs.gov/publications/earthquake-induced-chains-geologic-hazards-patterns-mechanisms-and-impacts)及 [WHO](https://www.who.int/health-topics/earthquakes)列有震後風險。 | 同一路段合併封閉原因，逐段復通。受災城池按實損記錄。 |
+| 震後遇雨或河道受阻 | 坡面鬆散堆積物遇強降雨可形成泥石流。滑坡堵江後，上游可能先受淹，潰決才威脅下游。參考[唐家山堰塞湖](https://www.usgs.gov/publications/landslide-dammed-lake-tangjiashan-sichuan-province-china-triggered-wenchuan-earthquake)。 | 與當地原有水災共用受淹範圍及損失上限，同批農田與庫糧不重扣。 |
+| 後續數旬 | 若居民流離、安置擁擠、飲水衛生受損且救濟困難，才提高疫病風險。恢復供水或妥善安置可降低風險。[WHO](https://www.who.int/news-room/questions-and-answers/item/emergencies-myths-and-realities-in-disaster-situations)說明災後並非必然發生疫情。 | 同一批居民的遷出、安置和傷亡各自記帳，避免把遷出計作死亡。 |
+
 ## 回合與路網
 
 1. 開局及每次上一旬十日行動結束後才結算。玩家與觀戰共用入口，以 `settled_turn` 防重。先合併新舊封路，再判定復通。每個震源播一次中斷，地圖每段一個紅叉，重疊原因全部消失後才報該段復通。紅叉可查看期限和本方可查的繞行用時。
@@ -47,7 +99,19 @@
 | `14880` | 漢中至西城陸路中斷，平行水路仍可通行。 |
 | `17833`、`563792` | 行程途中遇到下一段封路，分別等待 5、25 日。轉移和運輸到達各只結算一次。 |
 
-瀏覽器以 217 年 7 月魏開局檢查人物對答，以 190 年董卓遷都檢查長篇史料、看全圖、返回及回顧。112 張場景需全部可解碼。此次僅新增斷路、復通兩幅 2172 × 724 場景，其他插圖換版暫停。主圖依視窗等比例填滿，手機直向可能裁去左右，點圖可查看全幅。
+瀏覽器以 217 年 7 月魏開局檢查人物對答，以 190 年董卓遷都檢查長篇史料、看全圖、返回及回顧。所有 112 張事件背景都需解碼為 2172 × 724（3∶1）。主圖依視窗等比例填滿，手機直向可能裁去左右，點圖可查看全幅。
+
+插圖基準為 `e3feab3c1eaf9339b55b8a4439aa138a4bc91458`。只更新 `game/assets/event-scenes/` 內的事件主圖，沿用既有檔名與事件對應。武將肖像、可展開的「原版插圖」與考證資料另行保留。
+
+- 20 張較高的原圖置中，使用 AI 向左右延展，盡量保留上下緣。擴圖時人物、題字等細節可能重繪。
+- 以這 20 張的光線、材質與人物比例為參照，按事件內容用 AI 重繪 87 張。斷路與復通沿用同一座橋和視角。對照中日文事件名稱和場景說明，檢查主體、動作、時序與文字覆蓋範圍。人物容貌與建築屬美術詮釋。
+- 保留北征烏桓、征高句麗、東吳南行、抵達呂宋及呂宋築城 5 張原有的寫實寬圖。其餘 107 張由 2172 × 724 PNG 以 `cwebp -q 90 -m 6 -sharp_yuv -metadata none` 轉為 WebP。舊版可由基準提交查閱，網頁不另留副本。
+
+兩個入口的場景清單需相同，檔名與內容不可重複。檢查檔頭後，再以瀏覽器對建置清單中的實際檔案逐張解碼。此版 112 張 WebP 共 57,804,734 位元組。按路徑排序後，SHA-256 清單的 SHA-256 為 `05fbf729e191b812c277d8b507dd8c3cff78324158a01dea49aba7ac22fa41d6`。
+
+```sh
+git ls-files 'game/assets/event-scenes/*.webp' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
 
 ```sh
 python3 -B game/build_march_core.py --check

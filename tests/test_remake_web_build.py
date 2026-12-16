@@ -103,6 +103,21 @@ class BattlefieldStaticBoundaries(unittest.TestCase):
 
 
 class EventSceneStaticBoundaries(unittest.TestCase):
+    def backdrop_size(self, raw):
+        # Read canvas metadata without a codec dependency. The browser test
+        # also decodes the published bytes and checks their intrinsic size.
+        kind = raw[12:16]
+        if kind == b'VP8 ':
+            self.assertEqual(raw[23:26], b'\x9d\x01\x2a')
+            width, height = struct.unpack_from('<HH', raw, 26)
+            return width & 0x3fff, height & 0x3fff
+        if kind == b'VP8L':
+            self.assertEqual(raw[20:21], b'\x2f')
+            bits, = struct.unpack_from('<I', raw, 21)
+            return (bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1
+        self.assertEqual(kind, b'VP8X')
+        return int.from_bytes(raw[24:27], 'little') + 1, int.from_bytes(raw[27:30], 'little') + 1
+
     def test_event_backdrops_are_shipped_by_both_entry_points(self):
         static = SERVER.event_scene_static_assets()
         prefix = 'assets/event-scenes/'
@@ -121,6 +136,7 @@ class EventSceneStaticBoundaries(unittest.TestCase):
             with self.subTest(scene=name):
                 raw = WEB.safe_read(ROOT / 'game', name)
                 self.assertEqual((raw[:4], raw[8:12]), (b'RIFF', b'WEBP'))
+                self.assertEqual(self.backdrop_size(raw), (2172, 724))
                 digest = hashlib.sha256(raw).hexdigest()
                 self.assertNotIn(digest, hashes, f'{name} duplicates {hashes.get(digest)}')
                 hashes[digest] = name

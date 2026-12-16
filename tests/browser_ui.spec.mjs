@@ -66,7 +66,7 @@ async function assertEventScene(page,modal,id){
  const scene=modal.locator(`img.event-scene[data-event-scene="${id}"]`);
  await expect(scene).toBeVisible();await expect(modal.locator('.event-map')).toHaveCount(0);
  await expect(modal.locator('.event-facility,.event-treasure,.event-original-icon')).toHaveCount(0);
- await expect.poll(()=>scene.evaluate(node=>node.complete&&node.naturalWidth>node.naturalHeight&&node.naturalHeight>0)).toBe(true);
+ await expect.poll(()=>scene.evaluate(node=>node.complete&&node.naturalWidth===2172&&node.naturalHeight===724)).toBe(true);
  const actual=new URL(await scene.getAttribute('src'),page.url());
  const expected=new URL(`assets/event-scenes/${id}.webp`,page.url());
  expect(actual.origin).toBe(expected.origin);expect(actual.pathname).toBe(expected.pathname);
@@ -3576,11 +3576,7 @@ test('published event backdrops decode from the verified web build',async({page}
    'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
   expect(result.map(([path])=>path)).toEqual(expect.arrayContaining(scenes.map(name=>'assets/event-scenes/'+name+'.webp')));
  }
- // The artwork conversion is staged. Keep checking old landscapes and pin the new pair.
- for(const [path,width,height] of result){
-  expect(width>height&&height>0,path).toBe(true);
-  if(/\/road-(interrupted|restored)\.webp$/.test(path))expect([width,height],path).toEqual([2172,724]);
- }
+ for(const [path,width,height] of result)expect([width,height],path).toEqual([2172,724]);
 });
 
 test('Dong Zhuo relocation opens in February 190 with its own bilingual historical scene',async({page},testInfo)=>{
