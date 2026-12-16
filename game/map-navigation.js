@@ -45,7 +45,7 @@
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
   let destroyed=false,pinch=null,gestured=false,suppressUntil=0;
   const now=()=>win.performance.now();
-  function paint(){if(destroyed)return;const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot());}
+  function paint(){if(destroyed)return;const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);}
   function local(point){const r=rect();return {x:(point.x-r.left)/Math.max(1,r.width),y:(point.y-r.top)/Math.max(1,r.height)};}
   function capture(id){try{svg.setPointerCapture(id);}catch{}}
   function release(id){try{if(svg.hasPointerCapture(id))svg.releasePointerCapture(id);}catch{}}
@@ -80,7 +80,11 @@
    else{svg.classList.remove('dragging');if(gestured)suppressUntil=now()+700;}
   }
   function shouldSuppressClick(e){return e.detail!==0&&(gestured&&pointers.size>0||now()<suppressUntil);}
-  function click(e){if(shouldSuppressClick(e)){e.preventDefault();e.stopImmediatePropagation();}}
+  const actions={};
+  function click(e){
+   if(shouldSuppressClick(e)){e.preventDefault();e.stopImmediatePropagation();return;}
+   if(e.detail&&e.pointerType==='touch')actions.tap?.(e);
+  }
   function zoomBy(factor,clientX,clientY){
    if(!(factor>0)||!Number.isFinite(factor))return;
    const p=Number.isFinite(clientX)&&Number.isFinite(clientY)?local({x:clientX,y:clientY}):{x:.5,y:.5};
@@ -98,12 +102,63 @@
   if(observer)observer.observe(svg);else listen(win,'resize',resize);
   paint();
   return {
-   snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,
+   actions,snapshot:()=>camera.snapshot(),zoomBy,shouldSuppressClick,resize,
    focus(x,y,zoom=3){camera.focus(x,y,zoom);paint();},reset(){camera.reset();paint();},
    destroy(){destroyed=true;for(const remove of listeners)remove();observer?.disconnect();for(const id of pointers.keys())release(id);pointers.clear();svg.classList.remove('dragging');}
   };
  }
- const api={MIN_ZOOM,MAX_ZOOM,Camera,attach};
+ // Work in screen pixels. A hit box growing in world units would swallow
+ // adjacent targets, especially in the central plains at overview zoom.
+ function nearCities(points,x,y,scale,radius=19){
+  return points.map(([id,cx,cy])=>({id,distance:Math.hypot(cx-x,cy-y)*scale}))
+   .filter(p=>p.distance<=radius).sort((a,b)=>a.distance-b.distance).map(p=>p.id);
+ }
+ function bindPicker(nav,svg,points,choose,normalize){
+  const doc=svg.ownerDocument,byId=id=>doc.getElementById(id);
+  const picker=byId('map-picker'),query=byId('map-query'),list=byId('map-matches');
+  const open=ids=>{
+   const options=Array.from(byId('city-jump').options);
+   const byValue=new Map(options.map(o=>[o.value,o]));
+   const rows=(ids?ids.map(id=>byValue.get(id)):options).filter(Boolean)
+    .map(o=>({id:o.value,name:o.textContent,key:normalize(o.textContent),disabled:o.disabled}));
+   const show=()=>{
+    const key=normalize(query.value);
+    const matches=rows.filter(row=>row.key.includes(key));
+    list.replaceChildren(...matches.map(row=>{
+     const button=doc.createElement('button');
+     button.type='button';button.textContent=row.name;button.disabled=row.disabled;
+     button.onclick=()=>{picker.close();choose(row.id,!!ids);};
+     return button;
+    }));
+    list.scrollTop=0;byId('map-empty').hidden=!!matches.length;
+   };
+   byId('map-search-title').hidden=!!ids;byId('map-near-title').hidden=!ids;
+   query.hidden=!!ids;query.value='';query.oninput=show;
+   query.onkeydown=e=>{
+    if(!e.isComposing&&e.key==='Enter'){e.preventDefault();list.querySelector('button:enabled')?.click();}
+   };
+   show();picker.showModal();
+   (ids?list.querySelector('button:enabled'):query)?.focus();
+  };
+  picker.onkeydown=e=>{
+   if(e.key==='Escape'&&!e.isComposing){
+    e.preventDefault();e.stopPropagation();picker.close();
+   }
+  };
+  byId('map-find').onclick=()=>open(null);
+  byId('map-picker-close').onclick=()=>picker.close();
+  nav.actions.tap=e=>{
+   if(e.target.closest('[data-map-wharf],[data-city-label]'))return;
+   const rect=svg.getBoundingClientRect(),box=svg.viewBox.baseVal;
+   const scale=rect.width/box.width;
+   if(scale*42>=38)return;
+   const ids=nearCities(points,box.x+(e.clientX-rect.left)/scale,box.y+(e.clientY-rect.top)/scale,scale);
+   if(!ids.length)return;
+   e.stopImmediatePropagation();e.preventDefault();
+   if(ids.length===1)choose(ids[0],true);else open(ids);
+  };
+ }
+ const api={MIN_ZOOM,MAX_ZOOM,Camera,attach,nearCities,bindPicker};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.MapNavigation=api;
 })(typeof window==='object'?window:null);

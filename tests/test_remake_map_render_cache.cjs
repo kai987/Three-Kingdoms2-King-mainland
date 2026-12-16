@@ -184,6 +184,18 @@ filtered.elements.get('map-labels').onclick();assert.deepEqual(labels(),['c']);
 filtered.context.GameI18n.locale='zh-Hant';filtered.render();assert.deepEqual(labels(),['c']);
 assert.equal(JSON.stringify(filteredView.game),stateBefore,'City label modes, preview and language changes never alter campaign state/RNG');
 
+// Visibility adapts to the actual fitted SVG scale, independent of camera pan.
+const namesEnv=environment(),namesCatalog=namesEnv.context.view.catalog;
+const namePlan=namesEnv.context.mapNamePlan({active:namesCatalog.cities,world:namesCatalog.world,
+ offsets:{},profiles:{},owners:{},focused:'a',capitals:new Set(),major:new Set(['a']),mode:'major'});
+const overview=namePlan.settings(1,.27),local=namePlan.settings(3,.81);
+assert.equal(overview.key,namePlan.settings(1,.27).key);
+assert(overview.size*.27>=11);
+assert.doesNotMatch(namePlan.markup(overview),/data-city-label="b"/);
+assert.match(namePlan.markup(local),/data-city-label="b"/);
+assert.equal(namePlan.settings(1.5625,.38).level,1);
+assert.equal(namePlan.settings(1.953125,.52).level,2);
+
 const crowded=environment(),crowdedView=crowded.context.view;
 crowdedView.catalog.cities[0].position=[106,44];
 crowdedView.catalog.cities[1].position=[100,100];

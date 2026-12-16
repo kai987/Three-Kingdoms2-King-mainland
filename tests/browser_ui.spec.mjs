@@ -1192,6 +1192,32 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  const width=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
  expect(width.body).toBeLessThanOrEqual(width.viewport);
  await page.screenshot({path:testInfo.outputPath('map-navigation.png'),fullPage:true});
+ await page.locator('#scenario').selectOption('mainland190-01');
+ await page.locator('input[name=faction][value=liu_yan]').check();
+ const checkDock=async()=>{
+  const mapBox=await map.boundingBox(),dockBox=await page.locator('.map-dock').boundingBox();
+  expect(dockBox.y).toBeGreaterThanOrEqual(mapBox.y+mapBox.height-.5);
+  expect(await page.locator('.map-dock').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(0);
+ };
+ await checkDock();
+ await page.locator('#region').click();
+ for(const id of ['hanzhong','zitong'])await expect(map.locator(`[data-city-label="${id}"]`)).toBeVisible();
+ await page.locator('#all-map').click();
+ await page.setViewportSize({width:390,height:844});await checkDock();
+ if(testInfo.project.use.hasTouch){
+  const area=await map.locator('[data-city=shujun] .city-hit-area').boundingBox();
+  await page.touchscreen.tap(area.x+area.width/2,area.y+area.height/2);
+  await expect(page.locator('#map-near-title')).toBeVisible();
+  expect(await page.locator('#map-matches button').count()).toBeGreaterThan(1);
+  await page.locator('#map-picker-close').click();
+ }
+ await page.locator('#map-find').click();await page.locator('#map-query').fill('missing-city');
+ await expect(page.locator('#map-empty')).toBeVisible();await page.keyboard.press('Escape');
+ await expect(page.locator('#map-picker')).toBeHidden();
+ await page.locator('#map-find').click();await page.locator('#map-query').fill('汉中');
+ await page.locator('#map-query').press('Enter');
+ await expect(page.locator('#city-jump')).toHaveValue('hanzhong');
+ await expect(map).toHaveAttribute('data-zoom','3');
  expect(errors.get(page)).toEqual([]);
 });
 

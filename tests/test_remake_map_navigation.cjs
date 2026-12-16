@@ -1,7 +1,12 @@
 /* Dependency-free invariants for the map's presentation-only camera. */
 'use strict';
 const assert=require('node:assert/strict');
-const{Camera,MIN_ZOOM,MAX_ZOOM,attach}=require('../game/map-navigation.js');
+const{Camera,MIN_ZOOM,MAX_ZOOM,attach,nearCities}=require('../game/map-navigation.js');
+const points=[['west',200,150],['east',245,150],['far',400,150]];
+assert.deepEqual(nearCities(points,230,150,.25),['east','west']);
+assert.deepEqual(nearCities(points,230,150,1),['east']);
+assert.deepEqual(nearCities(points,0,0,.25),[]);
+assert.deepEqual(nearCities(points,200,150,2),['west']);
 const near=(a,b)=>assert(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 function bounded(c){const b=c.box(),w=c.world;assert(c.zoom>=MIN_ZOOM&&c.zoom<=MAX_ZOOM);for(const n of Object.values(b))assert(Number.isFinite(n));if(b.width<w.width){assert(b.x>=w.x-1e-7);assert(b.x+b.width<=w.x+w.width+1e-7)}else near(c.x,w.x+w.width/2);if(b.height<w.height){assert(b.y>=w.y-1e-7);assert(b.y+b.height<=w.y+w.height+1e-7)}else near(c.y,w.y+w.height/2);}
 const world={x:-120,y:45,width:1352,height:1024};
@@ -35,5 +40,12 @@ svg.fire('pointerdown');win.fire('pointerup');assert(!nav.shouldSuppressClick({d
 const touch=(pointerId,x,y)=>({pointerId,pointerType:'touch',clientX:x,clientY:y});
 svg.fire('pointerdown',touch(1,350,250));svg.fire('pointerdown',touch(2,650,250));const before=nav.snapshot().zoom;win.fire('pointermove',touch(2,750,250));assert(nav.snapshot().zoom>before);win.fire('pointerup',touch(2,750,250));const remain=nav.snapshot();win.fire('pointermove',touch(1,350,250));assert.deepEqual(nav.snapshot(),remain);win.fire('pointercancel',touch(1,350,250));assert(nav.shouldSuppressClick({detail:1}));
 svg.fire('pointerdown',touch(3,300,200));win.fire('pointerup',touch(3,300,200));assert(!nav.shouldSuppressClick({detail:1}));
+let taps=0;nav.actions.tap=()=>taps++;
+svg.fire('click',{pointerType:'mouse',detail:1});
+svg.fire('click',{pointerType:'touch',detail:0});
+assert.equal(taps,0);
+svg.fire('click',{pointerType:'touch',detail:1});assert.equal(taps,1);
+svg.fire('pointerdown',touch(4,350,250));win.fire('pointermove',touch(4,400,250));win.fire('pointerup',touch(4,400,250));
+svg.fire('click',{pointerType:'touch',detail:1});assert.equal(taps,1,'Panning never opens the picker');
 nav.zoomBy(1e6);near(nav.snapshot().zoom,4);nav.zoomBy(1e-6);near(nav.snapshot().zoom,1);const final=changes;nav.destroy();svg.fire('wheel',{deltaY:-100});win.fire('pointermove',{clientX:600});assert.equal(changes,final);assert(!svg.captured.size);
 console.log('map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed');
