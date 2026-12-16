@@ -1,4 +1,4 @@
-"""Disaster 1.0 through 1.3. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 through 1.4. Only the campaign clock creates road interruptions.
 
 Legacy rates below are per thousand per region-year. Version 2 has its own
 off-road sources and calendar in seismic_belts. Neither stream consumes the
@@ -17,7 +17,8 @@ from .errors import GameError
 FIELD = 'disaster_rules_version'
 POOL = 'road_disasters'
 VERSION = 1
-LOSS_VERSIONS = (quake_losses.VERSION, recovery.VERSION)
+RECOVERY_VERSIONS = (recovery.VERSION, belts.AFTERSHOCK_VERSION)
+LOSS_VERSIONS = (quake_losses.VERSION, *RECOVERY_VERSIONS)
 BELT_VERSIONS = (belts.VERSION, *LOSS_VERSIONS)
 VERSIONS = (VERSION, *BELT_VERSIONS)
 REGIONS = (
@@ -182,7 +183,8 @@ def _closures(turn, event, mag, towns, damage):
 def _impacts(game, state, version):
     if version == VERSION:
         return _draw(game, state), []
-    hits = belts.calendar(state.seed, state.year).get((state.month-1)*3+(state.day-1)//10, ())
+    slot = (state.month-1)*3+(state.day-1)//10
+    hits = belts.shocks_at(state.seed, state.year, slot, state.turn, version)
     if not hits:
         return [], []
     lines = _lines(game, state) if any(belts.radii(q.magnitude, q.depth)[0] for q in hits) else {}
@@ -200,8 +202,9 @@ def _impacts(game, state, version):
 def _source(state, turn, event):
     year, month, day = date_at(state, turn)
     slot = (month-1)*3+(day-1)//10
-    return next((q for q in belts.calendar(state.seed, year).get(slot, ())
-                 if event == f'belt-{year}-{q.belt.key}'), None)
+    version = state.extension[POOL]['version']
+    return next((q for q in belts.shocks_at(state.seed, year, slot, turn, version)
+                 if q.event_id(year) == event), None)
 
 
 def endpoints(route):
@@ -237,7 +240,7 @@ def configure(game, state, version):
         raise GameError('道路災害規則版本無效。')
     if version:
         state.extension[POOL] = dict(version=version, settled_turn=0, closures=[])
-        if version == recovery.VERSION:
+        if version in RECOVERY_VERSIONS:
             state.extension[POOL][recovery.FIELD] = {}
         settle(game, state)
 
@@ -264,11 +267,11 @@ def settle(game, state):
         for report in reports:
             if pool['version'] in LOSS_VERSIONS:
                 quake_losses.apply(game, state, report)
-            if pool['version'] == recovery.VERSION:
+            if pool['version'] in RECOVERY_VERSIONS:
                 recovery.record(state, report)
             emit(game, state, 'earthquake', audience='world', details=report,
                  city_ids=[city for city, _ in report['towns']])
-    if pool['version'] == recovery.VERSION:
+    if pool['version'] in RECOVERY_VERSIONS:
         recovery.advance(game, state)
     if reports:
         return
@@ -284,21 +287,23 @@ def validate(game, state):
         return
     pool = state.extension[POOL]
     fields = {'version', 'settled_turn', 'closures'}
-    if type(pool) is dict and pool.get('version') == recovery.VERSION:
+    if type(pool) is dict and pool.get('version') in RECOVERY_VERSIONS:
         fields.add(recovery.FIELD)
     if (type(pool) is not dict or set(pool) != fields
             or type(pool['version']) is not int or pool['version'] not in VERSIONS
             or type(pool['settled_turn']) is not int or pool['settled_turn'] != state.turn
             or type(pool['closures']) is not list):
         raise ValueError('Road disaster version or clock')
-    if pool['version'] == recovery.VERSION:
+    if pool['version'] in RECOVERY_VERSIONS:
         recovery.validate(state, pool)
     if not pool['closures']:
         return
     index = road_index()
     sources = REGIONS if pool['version'] == VERSION else belts.BELTS
-    # A three-turn closure can straddle at most two calendar years.
-    if len(pool['closures']) > 2*len(sources)*len(index.curves):
+    # Two possible parent years. Per parent an active three-turn window
+    # contains at most three starts, including the mainshock itself.
+    starts = 3 if pool['version'] == belts.AFTERSHOCK_VERSION else 1
+    if len(pool['closures']) > 2*starts*len(sources)*len(index.curves):
         raise ValueError('Road disaster closure count')
     seen, opened = set(), {}
     for row in pool['closures']:
@@ -344,6 +349,7 @@ def validate_loaded(game, state):
     if active(state) != expected:
         raise ValueError('Road disaster replay mismatch')
     seen = set()
+    sequences = {}
     items = state.extension['events']['items']
     for row in items:
         if row['kind'] == 'earthquake':
@@ -353,6 +359,12 @@ def validate_loaded(game, state):
                 d = {key: value for key, value in d.items() if key not in ('losses', recovery.FIELD)}
             if d['event'] in seen or d not in at(row['turn'])[1]:
                 raise ValueError('Earthquake event replay mismatch')
+            if version == belts.AFTERSHOCK_VERSION:
+                if 'aftershock' in d:
+                    parent = d['aftershock']
+                    sequences[parent['event']] = row['turn']-parent['delay']
+                elif d['magnitude'] >= belts.MIN_MAIN:
+                    sequences[d['event']] = row['turn']
             seen.add(d['event'])
             continue
         if row['kind'] not in ('road_interrupted', 'road_restored'):
@@ -363,13 +375,24 @@ def validate_loaded(game, state):
         if not any(r['piece'] == d['piece'] and _receipt(state, r) == d
                    and list(endpoints(r['route'])) == row['city_ids'] for r in at(start)[0]):
             raise ValueError('Road event replay mismatch')
-    if version == recovery.VERSION:
+    if version in RECOVERY_VERSIONS:
         recovery.validate_loaded(state, items)
     if version in BELT_VERSIONS:
         # Earlier receipts may have rolled off the bounded log. Within the
         # replay window require even the quakes that did not break any road.
         from .events import LIMIT
         cutoff = items[0]['turn'] if len(items) == LIMIT else 0
+        # A parent or a sibling may be older than the three-turn road
+        # window. Check each retained family once without another land survey.
+        for parent, start in sequences.items():
+            if start > cutoff and parent not in seen:
+                raise ValueError('Missing mainshock report')
+            year, month, day = date_at(state, start)
+            slot = (month-1)*3 + (day-1)//10
+            for child in belts.children(state.seed, year, slot, parent):
+                turn = start + child.parent.delay
+                if cutoff < turn <= state.turn and child.event_id(year) not in seen:
+                    raise ValueError('Missing aftershock report')
         for turn, (_, reports) in history.items():
             if turn > cutoff and any(d['event'] not in seen for d in reports):
                 raise ValueError('Missing earthquake report')
@@ -412,7 +435,14 @@ def validate_event(catalog, state, row):
                 or any(d.get(k) != v for k, v in shock.receipt(row['year']).items())
                 or row['city_ids'] != [city for city, _ in d['towns']]):
             raise ValueError('Earthquake source or calendar')
-        if version == recovery.VERSION:
+        if shock.parent:
+            parent = d['aftershock']
+            if (type(parent) is not dict or type(parent['delay']) is not int
+                    or type(parent['magnitude']) is not int):
+                raise ValueError('Aftershock timing')
+        elif 'aftershock' in d:
+            raise ValueError('Unexpected aftershock metadata')
+        if version in RECOVERY_VERSIONS:
             quake_losses.validate(catalog, state, row)
             recovery.validate_event(d)
         elif recovery.FIELD in d:

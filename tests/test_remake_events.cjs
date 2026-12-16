@@ -88,6 +88,28 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(validEvent(damage,2));
  const displaced={...damage,details:{...damage.details,recovery:[['enemy',5,100]]}};
  assert(validEvent(displaced,2));
+ const parent={event:quakeDetails.event,magnitude:77,delay:3};
+ const repeatLoss={...loss,prior_damage:3,unrepaired:3,extra_damage:1};
+ const repeat={...displaced,turn:4,month:2,details:{...displaced.details,aftershock:parent,
+  event:parent.event+'-after-3',magnitude:60,losses:[repeatLoss]}};
+ assert(validEvent(repeat,2));
+ const cross={...repeat,month:1,details:{...repeat.details,event:'belt-189-taiwan-west-after-3',
+  aftershock:{...parent,event:'belt-189-taiwan-west'}}};
+ assert(validEvent(cross,2));
+ assert(!validEvent({...cross,turn:3},2));
+ for(const delta of [{aftershock:null},{aftershock:{...parent,delay:1}},{aftershock:{...parent,magnitude:60}},
+   {aftershock:{...parent,event:'belt-190-heluo'}},{event:parent.event},{losses:[loss]},
+   {losses:[{...repeatLoss,extra_damage:2}]},{losses:[{...repeatLoss,unrepaired:4}]}]){
+  assert(!validEvent({...repeat,details:{...repeat.details,...delta}},2));
+ }
+ const weak={...repeat,details:{...repeat.details,towns:[['enemy',6]],recovery:[['enemy',1,0]],
+  losses:[{...repeatLoss,secondary:'none',damage_added:2,population_loss:0}]}};
+ assert(validEvent(weak,2));
+ for(const [locale,pattern] of [['zh-Hant',/餘震速報.*主震 M7\.7 後第 3 旬.*設施災損 \+5.*追加 1/s],
+                               ['ja',/余震速報.*本震 M7\.7 から 3 旬後.*施設被害 \+5.*追加被害 1/s]]){
+  const ui=fixture();ui.i18n.locale=locale;ui.events.observe(view([repeat]),{newGame:true});ui.drain();
+  assert.match(ui.modal.innerHTML,pattern);ui.events.dispose();
+ }
  for(const recovery of [null,[],[null],[['home',5,100]],[['enemy',6,100]],[['enemy',5,200]],[['enemy',5,100,0]]]){
   assert(!validEvent({...damage,details:{...damage.details,recovery}},2));
  }
@@ -123,6 +145,8 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert.match(clearUi.modal.innerHTML,/地表未達烈度 Ⅵ/);clearUi.events.dispose();
  const restored=row(1,'road_restored',{audience:'world',person_ids:[],city_ids:['home','enemy'],factions:[],
   details:{source:'earthquake',event:'belt-190-songma',duration:1,piece:'d7536f2b01c6978a',magnitude:64,intensity:7,radius_km:58,roads:2,towns:[['home',7]]}});
+ assert(validEvent({...restored,details:{...restored.details,event:'belt-189-songma-after-9'}},2));
+ assert(!validEvent({...restored,details:{...restored.details,event:'belt-189-songma-after-0'}},2));
  assert(validEvent(restored,2));assert(!validEvent({...restored,kind:'road_interrupted'},2));
  const harvestRow=row(1,'city_harvest',{month:10,person_ids:[],city_ids:['home','enemy'],details:{bonuses:[148,225]}});
  assert(validEvent(harvestRow,2));

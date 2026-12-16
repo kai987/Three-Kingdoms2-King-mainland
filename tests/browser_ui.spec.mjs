@@ -1328,17 +1328,18 @@ test('graded city granary expands once and survives a browser save',async({page}
  expect(errors.get(page)).toEqual([]);
 });
 
-async function openBeltEarthquake(page,seed,losses=false,recovery=false){
+async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftershocks=false){
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
- await page.locator(recovery?'input[name=faction][value=shi_xie]':'input[name=faction][value=liu_yan]').check();
+ const faction=aftershocks?'ma_teng':recovery?'shi_xie':'liu_yan';
+ await page.locator(`input[name=faction][value=${faction}]`).check();
  await page.locator('#setup-experiments > summary').click();
  await expect(page.locator('#disaster-options input[value="0"]')).toBeChecked();
  await page.locator('#road-disaster-option').check();
  await page.locator('#seismic-belt-option').check();
  if(losses){
   await page.locator('#public-granary-option').check();
-  await page.locator(recovery?'#quake-recovery-option':'#quake-loss-option').check();
+  await page.locator(aftershocks?'#quake-aftershock-option':recovery?'#quake-recovery-option':'#quake-loss-option').check();
   await expect(page.locator('#seismic-belt-option')).not.toBeChecked();
  }
  await expect(page.locator('#road-disaster-option')).not.toBeChecked();
@@ -1350,6 +1351,78 @@ async function openBeltEarthquake(page,seed,losses=false,recovery=false){
  await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
  return report;
 }
+
+test('Disaster 1.4 aftershocks damage unrepaired homes and close restored roads',async({page},testInfo)=>{
+ const warnings=[];
+ page.on('console',m=>{if(m.type()==='warning')warnings.push(m.text());});
+ const report=await openBeltEarthquake(page,'63996',true,true,true);
+ await expect(page).toHaveTitle('三國·大陸戰役');
+ await expect(page).toHaveURL(/\/Three-Kingdoms2-King-mainland\/$/);
+ await expect(page.locator('vite-error-overlay,nextjs-portal')).toHaveCount(0);
+ await expect(report.locator('.event-facts')).toContainText(/M6\.5.*姑臧 Ⅶ.*9 旬內可能有餘震/);
+ await page.screenshot({path:testInfo.outputPath('mainshock.png'),scale:'css',animations:'disabled'});
+ await dismissHistoryOpening(page);
+ const signs=page.locator('#world-map [data-road-sign^="quake-"]');
+ await expect(signs).toHaveCount(3);
+ let saved;
+ for(let turn=1;turn<=3;turn++){
+  for(const id of ['end-turn','run-ai']){
+   await tacticalControl(page,id);await waitIdle(page);await tacticalDismiss(page);
+  }
+  if(turn<3&&await page.locator('#process-arrivals').count()){
+   await tacticalControl(page,'process-arrivals');await waitIdle(page);await tacticalDismiss(page);
+  }
+  saved=await tacticalSave(page);
+  expect(saved.state.turn).toBe(turn+1);
+  await expect(signs).toHaveCount(turn===3?3:1);
+ }
+ const x=saved.state.extension;
+ expect(x.road_disasters.version).toBe(5);
+ const shock=x.events.items.find(row=>row.kind==='earthquake'&&row.turn===4);
+ expect(shock.details.aftershock).toEqual({event:'belt-190-qilian',magnitude:65,delay:3});
+ expect(shock.details.losses[0]).toMatchObject({city:'wuwei',unrepaired:3,extra_damage:1,damage_added:4});
+ expect(x.road_disasters.recovery.wuwei).toMatchObject({turn:4,damage:7});
+ const marker=page.locator('#world-map [data-epicentre="belt-190-qilian-after-3"]');
+ await expect(marker).toHaveAttribute('aria-label',/餘震.*M6\.5.*第 3 旬.*M6\.0/);
+ const distinctSigns=(gap)=>signs.evaluateAll((nodes,gap)=>{
+  const boxes=nodes.map(node=>node.getBoundingClientRect());
+  return boxes.every((box,i)=>boxes.slice(i+1).every(other=>Math.hypot(other.x-box.x,other.y-box.y)>gap));
+ },gap);
+ await expect.poll(()=>distinctSigns(1)).toBe(true);
+ await signs.first().press('Enter');
+ await expect(page.locator('#map-road-key .closed').filter({hasText:'餘震'})).toHaveCount(3);
+ await page.locator('#epicentre-note-0').click();
+ await expect(page.locator('#world-map')).toHaveAttribute('data-zoom','3');
+ await expect.poll(()=>distinctSigns(15)).toBe(true);
+ for(let i=0;i<3;i++){
+  await signs.nth(i).click();
+  const focused=page.locator('#map-road-key .closed:focus');
+  await expect(focused).toContainText(/餘震.*預計.*復通/);
+  expect(await signs.nth(i).getAttribute('aria-label')).toContain((await focused.textContent()).slice(2));
+ }
+ await page.screenshot({path:testInfo.outputPath('roads.png'),scale:'css',animations:'disabled'});
+ await page.locator('#utility-menu summary').click();
+ await page.locator('#event-history').click();
+ const modal=page.locator('#event-dialog');
+ await modal.locator(`[data-event-history-entry="${shock.id}"]`).click();
+ await expect(modal.locator('#event-title')).toContainText('餘震速報');
+ await expect(modal.locator('.event-facts')).toContainText(/主震 M6\.5 後第 3 旬.*M6\.0.*姑臧 Ⅶ.*設施災損 \+4.*追加 1/);
+ await page.screenshot({path:testInfo.outputPath('aftershock.png'),scale:'css',animations:'disabled'});
+ await modal.locator('[data-event-history-back]').click();
+ await modal.locator('[data-event-history-close]').click();
+ const download=page.waitForEvent('download');await page.locator('#save').click();
+ const buffer=await readFile(await(await download).path());
+ await page.reload();await enterScenarioMenu(page);await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'aftershock.json',mimeType:'application/json',buffer});
+ await waitIdle(page);
+ expect(await tacticalSave(page)).toEqual(saved);
+ await expect(signs).toHaveCount(3);
+ await expect(marker).toHaveCount(1);
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await expect(marker).toHaveAttribute('aria-label',/余震.*本震 M6\.5.*M6\.0/);
+ expect(errors.get(page)).toEqual([]);
+ if(warnings.length)console.log('Aftershock browser warnings',warnings);
+});
 
 test('Disaster 1.3 shelters displaced residents and rebuilds the city warehouse',async({page},testInfo)=>{
  const report=await openBeltEarthquake(page,'28106',true,true);

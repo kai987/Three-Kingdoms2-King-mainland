@@ -6,12 +6,15 @@ Longitude/latitude control physics. Map pixels are only for presentation.
 from collections import defaultdict
 from functools import lru_cache
 import hashlib
-from math import atan2, cos, degrees, hypot, log10, pi, radians, sin, sqrt
+from math import atan2, cos, degrees, expm1, hypot, log, log10, pi, radians, sin, sqrt
 from typing import NamedTuple
 
 from . import seismic
 
 VERSION = 2
+AFTERSHOCK_VERSION = 5
+MIN_MAIN = 60
+WINDOW = 9  # subsequent ten-day slots, with the first interval starting at rupture
 KM = 111.195
 STRETCH = sqrt(1.7)  # reciprocal axis factors give a 1.7:1 ellipse of equal area
 
@@ -93,6 +96,12 @@ BELTS = (
 )
 
 
+class Parent(NamedTuple):
+    event: str
+    magnitude: int
+    delay: int  # elapsed campaign turns
+
+
 class Shock(NamedTuple):
     belt: Belt
     lon: int        # hundredths of a degree
@@ -100,13 +109,22 @@ class Shock(NamedTuple):
     depth: int
     strike: int     # clockwise from north, modulo 180
     magnitude: int
+    parent: Parent | None = None
+
+    def event_id(self, year):
+        if self.parent:
+            return f'{self.parent.event}-after-{self.parent.delay}'
+        return f'belt-{year}-{self.belt.key}'
 
     def receipt(self, year):
         radius = radii(self.magnitude, self.depth)[0]
         origin = dict(lon=self.lon, lat=self.lat, depth=self.depth, strike=self.strike,
                       major=round(radius*STRETCH*10), minor=round(radius/STRETCH*10))
-        return dict(event=f'belt-{year}-{self.belt.key}', belt=[self.belt.tc, self.belt.ja],
-                    magnitude=self.magnitude, origin=origin)
+        report = dict(event=self.event_id(year), belt=[self.belt.tc, self.belt.ja],
+                      magnitude=self.magnitude, origin=origin)
+        if self.parent:
+            report['aftershock'] = self.parent._asdict()
+        return report
 
 
 @lru_cache(maxsize=256)
@@ -155,15 +173,19 @@ def source(belt, u, v, w):
     return lon+dy*shift/scale, lat-dx*shift/KM, degrees(atan2(dx, dy))
 
 
+def _magnitude(cap, size):
+    # Truncated b=1 Gutenberg-Richter distribution, in 0.1 bins.
+    tail = 10**(-(cap-54)/10)
+    return min(cap, 55 + int(-10*log10(1-(1-tail)*size/2**32)))
+
+
 def draw(belt, seed, year):
     raw = hashlib.sha256(f'quake/2/{seed}/{year}/{belt.key}'.encode()).digest()
     if int.from_bytes(raw[:8], 'big') % 10000 >= belt.rate:
         return None
     slot, depth, u, v, w, size = (int.from_bytes(raw[i:i+4], 'big') for i in range(8, 32, 4))
     lon, lat, strike = source(belt, u/2**32, v/2**32, w/2**32)
-    # Truncated b=1 Gutenberg-Richter distribution, in 0.1 bins.
-    tail = 10**(-(belt.cap-54)/10)
-    mag = min(belt.cap, 55 + int(-10*log10(1-(1-tail)*size/2**32)))
+    mag = _magnitude(belt.cap, size)
     low, high = belt.depth
     return slot % 36, Shock(belt, round(100*lon), round(100*lat), low+depth % (high-low+1),
                             round(strike) % 180, mag)
@@ -178,6 +200,81 @@ def calendar(seed, year):
             slot, shock = hit
             schedule[slot].append(shock)
     return {slot: tuple(hits) for slot, hits in schedule.items()}
+
+
+@lru_cache(maxsize=256)
+def probability(magnitude, delay, depth=12):
+    """At least one reportable aftershock in this slot. Game calibration, p=1."""
+    if magnitude < MIN_MAIN or not 1 <= delay <= WINDOW:
+        return 0.0
+    rate = .20 * 10**(.08 * (magnitude-MIN_MAIN))
+    if depth > 30:
+        rate *= .35
+    return -expm1(-rate * log((delay+.2)/(delay-1+.2)))
+
+
+def rupture_km(magnitude):
+    return 10 * 10**((magnitude-MIN_MAIN)/20)
+
+
+def _aftershock(seed, year, main, delay):
+    """One representative shock per active interval. Never feed a child back in."""
+    if main.parent or main.magnitude < MIN_MAIN or not 1 <= delay <= WINDOW:
+        return None
+    parent = Parent(main.event_id(year), main.magnitude, delay)
+    key = f'quake/5/{seed}/{parent.event}/{delay}'
+    raw = hashlib.sha256(key.encode()).digest()
+    if int.from_bytes(raw[:8], 'big') / 2**64 >= probability(main.magnitude, delay, main.depth):
+        return None
+    size, a, b, u, v, depth = (int.from_bytes(raw[i:i+4], 'big') for i in range(8, 32, 4))
+    # Two triangular offsets in the fault frame, independent of city positions.
+    length = rupture_km(main.magnitude)
+    along, across = length*(a-b)/2**32, .25*length*(u-v)/2**32
+    angle = radians(main.strike)
+    east = along*sin(angle) + across*cos(angle)
+    north = along*cos(angle) - across*sin(angle)
+    lon = main.lon + round(100*east/(KM*cos(radians(main.lat/100))))
+    lat = main.lat + round(100*north/KM)
+    low, high = main.belt.depth
+    depth = max(low, min(high, main.depth + depth % 9 - 4))
+    return Shock(main.belt, lon, lat, depth, main.strike, _magnitude(main.magnitude-1, size), parent)
+
+
+@lru_cache(maxsize=32)
+def _sequences(seed, year):
+    """Keyed by the parent's year. Slots 36+ belong to the next calendar year."""
+    by_slot = defaultdict(list)
+    for slot, group in sorted(calendar(seed, year).items()):
+        for main in group:
+            if main.magnitude >= MIN_MAIN:
+                for delay in range(1, WINDOW+1):
+                    child = _aftershock(seed, year, main, delay)
+                    if child:
+                        by_slot[slot+delay].append(child)
+    return {slot: tuple(hits) for slot, hits in by_slot.items()}
+
+
+def children(seed, year, slot, parent):
+    # The cached calendar uses offsets from the parent's January, including
+    # cross-year tails. No geometry or settlement is evaluated for this lookup.
+    schedule = _sequences(seed, year)
+    return (q for delay in range(1, WINDOW+1) for q in schedule.get(slot+delay, ())
+            if q.parent.event == parent)
+
+
+def shocks_at(seed, year, slot, turn, version):
+    """Pure calendar selection for settlement, save replay and the map.
+
+    A game starts without prehistory, even at a mid-year scenario opening.
+    Keep simultaneous mainshocks in legacy order before any aftershocks.
+    """
+    main = calendar(seed, year).get(slot, ())
+    if version != AFTERSHOCK_VERSION or turn <= 1:
+        return main
+    past = (_sequences(seed, year-1).get(36+slot, ())
+            if slot < WINDOW and turn > slot+1 else ())
+    recent = _sequences(seed, year).get(slot, ())
+    return main + tuple(q for q in past + recent if q.parent.delay < turn)
 
 
 def survey(coords, cities, lines, shock):
@@ -226,10 +323,14 @@ def markers(catalog, state):
     # receipt. Projection never reruns a city or road exposure calculation.
     result = []
     slot = (state.month-1)*3+(state.day-1)//10
-    for shock in calendar(state.seed, state.year).get(slot, ()):
+    version = state.extension['road_disasters']['version']
+    for shock in shocks_at(state.seed, state.year, slot, state.turn, version):
         d = shock.receipt(state.year)
         o = d['origin']
         x, y = _display_point(_anchors(catalog), o['lon']/100, o['lat']/100)
-        result.append(dict(event=d['event'], belt=d['belt'], magnitude=d['magnitude'],
-                           x=x, y=y, strike=o['strike'], major=o['major'], minor=o['minor']))
+        marker = dict(event=d['event'], belt=d['belt'], magnitude=d['magnitude'],
+                      x=x, y=y, strike=o['strike'], major=o['major'], minor=o['minor'])
+        if shock.parent:
+            marker['aftershock'] = d['aftershock']
+        result.append(marker)
     return result

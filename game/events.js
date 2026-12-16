@@ -324,18 +324,30 @@
  const beltId=(event,year)=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*$/.test(event)&&(!year||event.startsWith(`belt-${year}-`));
  const inRange=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
  const QUAKE_HAZARDS=Object.freeze({none:['',''],landslide:['山崩','山崩れ'],debris_flow:['山崩轉泥石流','山崩れと土石流'],flood:['河岸潰淹','河岸の決壊'],fire:['火災','火災']});
- function validQuakeLoss(loss,id){
-  return loss&&Object.keys(loss).length===10&&loss.city===id&&typeof loss.secondary==='string'&&
+ const aftershockId=event=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*-after-[1-9]$/.test(event);
+ function validSource(row){
+  const d=row.details;
+  if(!Object.hasOwn(d,'aftershock'))return beltId(d.event,row.year);
+  const p=d.aftershock;
+  if(!p||Object.keys(p).length!==3||!inRange(p.delay,1,9)||!(row.turn>p.delay)||
+     !inRange(p.magnitude,60,80)||d.magnitude>=p.magnitude||!Array.isArray(d.recovery))return false;
+  const slot=(row.month-1)*3+(row.day-1)/10;
+  return inRange(slot,0,35)&&beltId(p.event,row.year-(slot<p.delay?1:0))&&d.event===`${p.event}-after-${p.delay}`;
+ }
+ function validQuakeLoss(loss,id,after,degree){
+  return loss&&Object.keys(loss).length===(after?12:10)&&loss.city===id&&typeof loss.secondary==='string'&&
    Object.hasOwn(QUAKE_HAZARDS,loss.secondary)&&inRange(loss.stock,0,100000000)&&
    inRange(loss.grain_loss,0,loss.stock)&&inRange(loss.residents,0,1999999)&&
    inRange(loss.population_loss,0,loss.residents)&&loss.population_loss%100===0&&
+   (!after||(inRange(loss.unrepaired,0,loss.prior_damage)&&inRange(loss.extra_damage,0,loss.damage_added)&&
+     loss.extra_damage===Math.min(50-loss.prior_damage-loss.damage_added+loss.extra_damage,Math.ceil(loss.unrepaired*(degree-5)/12))))&&
    inRange(loss.preparedness,0,99)&&inRange(loss.prior_damage,0,50)&&
    inRange(loss.damage_added,0,50-loss.prior_damage)&&inRange(loss.level,0,3);
  }
  function validQuake(row,cityCount){
   const d=row.details,o=d?.origin;
   return row.audience==='world'&&row.person_ids?.length===0&&row.factions?.length===0&&
-   d&&Object.keys(d).length===(Object.hasOwn(d,'recovery')?8:Object.hasOwn(d,'losses')?7:6)&&beltId(d.event,row.year)&&inRange(d.magnitude,55,80)&&
+   d&&Object.keys(d).length===(Object.hasOwn(d,'aftershock')?9:Object.hasOwn(d,'recovery')?8:Object.hasOwn(d,'losses')?7:6)&&validSource(row)&&inRange(d.magnitude,55,80)&&
    Array.isArray(d.belt)&&d.belt.length===2&&d.belt.every(s=>typeof s==='string'&&s.length>0&&s.length<=64)&&
    o&&Object.keys(o).length===6&&inRange(o.lon,9000,13500)&&inRange(o.lat,1500,4400)&&
    inRange(o.strike,0,179)&&inRange(o.depth,1,70)&&inRange(o.major,0,5000)&&
@@ -344,14 +356,14 @@
    new Set(row.city_ids).size===d.towns.length&&d.towns.every((t,i)=>Array.isArray(t)&&t.length===2&&
     row.city_ids[i]===t[0]&&inRange(t[1],6,d.magnitude>=66?9:d.magnitude>=60?8:7))&&
    (!Object.hasOwn(d,'losses')||(Array.isArray(d.losses)&&d.losses.length===d.towns.length&&
-    d.losses.every((loss,i)=>validQuakeLoss(loss,row.city_ids[i]))))&&
+    d.losses.every((loss,i)=>validQuakeLoss(loss,row.city_ids[i],!!d.aftershock,d.towns[i][1]))))&&
    (!Object.hasOwn(d,'recovery')||(Array.isArray(d.losses)&&Array.isArray(d.recovery)&&d.recovery.length===d.towns.length&&
     d.recovery.every((v,i)=>Array.isArray(v)&&v.length===3&&v[0]===row.city_ids[i]&&
-     v[1]===(d.towns[i][1]>=7?d.losses[i].damage_added:0)&&v[2]===d.losses[i].population_loss)));
+     v[1]===(d.towns[i][1]>=7?d.losses[i].damage_added:(d.losses[i].extra_damage??0))&&v[2]===d.losses[i].population_loss)));
  }
  function validRoadEvent(row){
   const d=row.details;
-  const belt=row.kind==='road_restored'&&beltId(d?.event);
+  const belt=row.kind==='road_restored'&&(beltId(d?.event)||aftershockId(d?.event));
   return row.audience==='world'&&row.city_ids?.length===2&&row.city_ids[0]!==row.city_ids[1]&&
    row.person_ids?.length===0&&row.factions?.length===0&&d?.source==='earthquake'&&
    Object.keys(d).length===9&&(belt?inRange(d.magnitude,55,80):[55,62,68].includes(d.magnitude))&&Number.isInteger(d.intensity)&&
@@ -800,15 +812,20 @@
       const cause=loss.secondary==='none'?'':' · '+text(...QUAKE_HAZARDS[loss.secondary]);
       const items=[cause];
       if(loss.damage_added)items.push(text('設施災損','施設被害')+' +'+loss.damage_added);
+      if(loss.extra_damage)items.push(text(`（含未修民居追加 ${loss.extra_damage}）`,`（未復旧家屋の追加被害 ${loss.extra_damage} を含む）`));
       if(loss.grain_loss)items.push(text('倉糧','兵糧')+' −'+loss.grain_loss);
       if(loss.population_loss)items.push((d.recovery?text('待安置 ','要受け入れ '):text('人口流失 ','人口流出 '))+loss.population_loss);
       if(d.recovery?.[i][1])items.push(text('民居受損','家屋被害'));
       return title+items.join(' ');
      }).join('、');
      const axes=`${(o.major/5).toFixed(1)} × ${(o.minor/5).toFixed(1)} km`;
-     return text(
+     const parent=d.aftershock;
+     const sequence=parent?text(`主震 M${(parent.magnitude/10).toFixed(1)} 後第 ${parent.delay} 旬，`,`本震 M${(parent.magnitude/10).toFixed(1)} から ${parent.delay} 旬後、`):'';
+     const risk=!parent&&d.magnitude>=60&&view?.game?.extension?.road_disasters?.version===5?
+      text('隨後 9 旬內可能有餘震，及早重建可減少追加震損。','今後 9 旬は余震のおそれがあります。早い復旧で追加被害を抑えられます。'):'';
+     return sequence+text(
       `${d.belt[0]} ${mag}，震中 ${coords}，深度 ${o.depth} 公里。${o.major?'烈度 Ⅵ 以上範圍約 '+axes+'。':'地表未達烈度 Ⅵ。'}${towns?'城池烈度估計為 '+towns+'。':o.major?'城池均未達 Ⅵ。':''}${d.roads?d.roads+' 段陸路受阻，點地圖紅叉查看復通時間。':'陸路未因本次地震中斷。'}`,
-      `${d.belt[1]} ${mag}、震央 ${coords}、深さ ${o.depth} km。${o.major?'中国震度 Ⅵ 以上の推定範囲は約 '+axes+'。':'地表では中国震度 Ⅵ 未満です。'}${towns?'都市の推定震度は '+towns+'。':o.major?'全都市が Ⅵ 未満です。':''}${d.roads?'陸路 '+d.roads+' 区間が寸断されました。地図の赤い×で復旧予定を確認できます。':'この地震による通行止めはありません。'}`);
+      `${d.belt[1]} ${mag}、震央 ${coords}、深さ ${o.depth} km。${o.major?'中国震度 Ⅵ 以上の推定範囲は約 '+axes+'。':'地表では中国震度 Ⅵ 未満です。'}${towns?'都市の推定震度は '+towns+'。':o.major?'全都市が Ⅵ 未満です。':''}${d.roads?'陸路 '+d.roads+' 区間が寸断されました。地図の赤い×で復旧予定を確認できます。':'この地震による通行止めはありません。'}`)+risk;
     }
     case 'road_interrupted':{
      if(!validRoadEvent(row))return text('地震造成道路中斷。','地震で陸路が寸断されました。');
@@ -1101,6 +1118,7 @@
    return {backdrop,people,archive,caption};
   }
   function eventTitle(row){
+   if(row.kind==='earthquake'&&row.details.aftershock)return text('餘震速報','余震速報');
    if(row.kind==='transport_returned'&&row.details.reason==='empty_closed')return text('空運隊結案','空の輸送隊の任務終了');
    if(row.kind==='march_retreat'&&['node_wait_rescue','node_wait_no_exit'].includes(row.details.reason))return text('部隊滯留','部隊の足止め');
    return row.kind==='tactic'&&row.details.qimen_phase==='daily'?text('奇門日界效果','奇門の日界効果'):text(...KINDS[row.kind]);

@@ -30,13 +30,18 @@ def penalty(state, key):
     return _penalty(sites(state).get(key, {}).get('damage', 0))
 
 
+def structural(degree, loss):
+    """At VI only the additional damage to already weakened homes is structural."""
+    return loss['damage_added'] if degree >= 7 else loss.get('extra_damage', 0)
+
+
 def record(state, report):
     """Index the actual 1.2 losses. One row per origin, including neutral cities."""
     ledger = sites(state)
     report[FIELD] = []
     for (_, degree), loss in zip(report['towns'], report['losses']):
         key = loss['city']
-        damage = loss['damage_added'] if degree >= 7 else 0
+        damage = structural(degree, loss)
         people = loss['population_loss']
         report[FIELD].append([key, damage, people])
         if not (damage or people):
@@ -224,7 +229,7 @@ def validate_event(report):
         raise ValueError('Missing displacement receipt')
     for row, (key, degree), loss in zip(rows, report['towns'], report['losses']):
         if (type(row) is not list or len(row) != 3 or row[0] != key or type(row[1]) is not int
-                or type(row[2]) is not int or row[1] != (loss['damage_added'] if degree >= 7 else 0)
+                or type(row[2]) is not int or row[1] != structural(degree, loss)
                 or row[2] != loss['population_loss']):
             raise ValueError('Invalid displacement receipt')
 
@@ -233,15 +238,23 @@ def validate_loaded(state, items):
     """Where history is complete require the exact original displacement total."""
     ledger = sites(state)
     people, last, damage = Counter(), {}, Counter()
+    complete = not items or items[0]['id'] == 1
     for event in items:
         if event['kind'] != 'earthquake':
             continue
-        for key, points, displaced in event['details'][FIELD]:
+        details = event['details']
+        for (key, points, displaced), loss in zip(details[FIELD], details['losses']):
+            if complete and 'aftershock' in details:
+                # Repairs can lower the balance between receipts but never raise it.
+                elapsed = max(0, event['turn'] - last.get(key, event['turn']) - 1)
+                if loss['unrepaired'] > max(0, damage[key] - elapsed//INTERVAL):
+                    raise ValueError('Unrecorded structural damage')
+                if points or displaced:
+                    damage[key] = loss['unrepaired']
             if points or displaced:
                 people[key] += displaced
                 damage[key] += points
                 last[key] = event['turn']
-    complete = not items or items[0]['id'] == 1
     if not last.keys() <= ledger.keys() or complete and last.keys() != ledger.keys():
         raise ValueError('Missing recovery site')
     for key, site in ledger.items():

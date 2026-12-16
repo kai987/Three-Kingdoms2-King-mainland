@@ -272,7 +272,7 @@
   }
   function granaryBody(g){
    const amount=n=>escape(shown(n));
-   const protectedStock=[3,4].includes(getView()?.game?.extension?.road_disasters?.version)?
+   const protectedStock=[3,4,5].includes(getView()?.game?.extension?.road_disasters?.version)?
     `<p class="small" id="granary-quake-protection">${text('地震時每級糧倉減少一成糧損，目前可減少','地震時の兵糧損失を一段階ごとに 10% 軽減。現在の軽減率')} ${amount(g.level*10)}%</p>`:'';
    const room=g.over?text(`超額 ${amount(g.over)}，用完超額前只可支取。`,`${amount(g.over)} 超過。解消するまで引き出しのみ可能です。`):text(`尚可入庫 ${amount(g.free)}`,`空き ${amount(g.free)}`);
    return `<fieldset id="facility-granary-info"><legend>${text('官倉','官倉')} ${amount(g.grade)} / 9${g.headquarters?` · 本拠 +${amount(g.bonus)}%`:''}</legend>

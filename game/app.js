@@ -718,6 +718,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('地震規則','地震ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="quake-aftershock-option" type="radio" name="quakes" value="5" ${campaignQuakes===5?'checked':''}> ${battleText('Disaster 1.4 · 強震後 9 旬內可能發生餘震，民居和道路可再次受損','Disaster 1.4 · 強震後 9 旬は余震の可能性があり、家屋や道路が再び被災します')}</label>
    <label class="setup-winter"><input id="quake-recovery-option" type="radio" name="quakes" value="4" ${campaignQuakes===4?'checked':''}> ${battleText('Disaster 1.3 · 房舍受損、流民安置與重建（建議搭配分級官倉）','Disaster 1.3 · 家屋被害、避難民の受け入れと復興（官倉の等級制を推奨）')}</label>
    <label class="setup-winter"><input id="quake-loss-option" type="radio" name="quakes" value="3" ${campaignQuakes===3?'checked':''}> ${battleText('Disaster 1.2 · 斷路、城池受損、人口流失與糧損','Disaster 1.2 · 通行止め、都市被害、人口流出と兵糧損失')}</label>
    <label class="setup-winter"><input id="seismic-belt-option" type="radio" name="quakes" value="2" ${campaignQuakes===2?'checked':''}> ${battleText('Disaster 1.1 · 地震帶、城池烈度與斷路','Disaster 1.1 · 地震帯・都市の震度と通行止め')}</label>
@@ -1002,7 +1003,8 @@ function roadMapMessage(row){
  const pair=[row.source,row.target].map(id=>GameI18n.t(mapCityName(id))).join(row.kind==='yinping'?'→':'–');
  const ja=GameI18n.locale==='ja';
  const strength=row.magnitude?`M${(row.magnitude/10).toFixed(1)} · ${ja?'中国震度':'烈度'}${['Ⅶ','Ⅷ','Ⅸ'][row.intensity-7]} · `:'';
- const detail=row.reason==='earthquake'?strength+earthquakeTime(row.reopens,row.turns,ja)+earthquakeDetour(row,ja):cause+until;
+ const causeLabel=row.aftershock?text('餘震 · ','余震 · '):'';
+ const detail=row.reason==='earthquake'?causeLabel+strength+earthquakeTime(row.reopens,row.turns,ja)+earthquakeDetour(row,ja):cause+until;
  return `${pair} · ${detail}`;
 }
 
@@ -1010,7 +1012,9 @@ function earthquakeLabel(row,edge){
  const ja=GameI18n.locale==='ja',belt=row.belt[ja?1:0];
  const location=edge?(ja?'地図の範囲外':'圖幅外'):(ja?'震央':'震中');
  const extent=row.major?(ja?' · 着色は中国震度Ⅵ以上の目安':' · 色塊為烈度Ⅵ以上示意'):'';
- return `${location} · ${belt} · M${(row.magnitude/10).toFixed(1)}${extent}`;
+ const parent=row.aftershock;
+ const phase=parent?(ja?`余震 · 本震 M${(parent.magnitude/10).toFixed(1)}から ${parent.delay} 旬 · `:`餘震 · 主震 M${(parent.magnitude/10).toFixed(1)} 後第 ${parent.delay} 旬 · `):'';
+ return `${location} · ${phase}${belt} · M${(row.magnitude/10).toFixed(1)}${extent}`;
 }
 
 function earthquakeLayers(quakes,world){
@@ -1081,8 +1085,10 @@ function bindRoadMap(conditions){
  const active=()=>stage.dataset.network==='true';
  set(active());
  toggle.onclick=()=>set(!active());
- // The exact arc midpoint is calculated once, never in a pan or zoom loop.
- return conditions.map((row,i)=>{
+ // Different roads can use the same drawn line in opposite directions.
+ // Group their midpoint once and keep each sign selectable at any zoom.
+ const shared=new Map();
+ const signs=conditions.map((row,i)=>{
   const line=$('#condition-path-'+i),sign=$('#condition-sign-'+i),note=$('#condition-note-'+i);
   const point=line.getPointAtLength(line.getTotalLength()/2);
   const inspect=()=>{
@@ -1093,8 +1099,18 @@ function bindRoadMap(conditions){
   sign.onclick=e=>{if(!mapNavigation.shouldSuppressClick(e))inspect();};
   sign.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect();}};
   note.onclick=()=>{mapNavigation.resize();mapNavigation.focus(point.x,point.y,Math.max(3,mapCamera.zoom));};
-  return {sign,point};
+  const entry={sign,point,offset:0};
+  if(row.reason==='earthquake'){
+   const key=point.x.toFixed(2)+','+point.y.toFixed(2);
+   if(!shared.has(key))shared.set(key,[]);
+   shared.get(key).push(entry);
+  }
+  return entry;
  });
+ for(const group of shared.values()){
+  if(group.length>1)group.forEach((entry,i)=>{entry.offset=(i-(group.length-1)/2)*22;});
+ }
+ return signs;
 }
 
 // Reflow only when a readability threshold changes, never on pan.
@@ -1325,7 +1341,7 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
-   for(const {sign,point} of roadSigns)sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale})`);
+   for(const {sign,point,offset} of roadSigns)sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
   }
   if(scale&&namePlan&&cityLabels==='major'){
    const settings=namePlan.settings(zoom,scale);

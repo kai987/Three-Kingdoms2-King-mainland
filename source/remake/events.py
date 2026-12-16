@@ -58,7 +58,7 @@ ROAD_EVENTS = {'road_interrupted', 'road_restored'}
 ROAD_DETAILS = {'event', 'source', 'piece', 'duration', 'magnitude', 'intensity', 'radius_km', 'roads', 'towns'}
 DETAILS = {
     **{kind: ROAD_DETAILS for kind in ROAD_EVENTS},
-    'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns', 'losses', 'recovery'},
+    'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns', 'losses', 'recovery', 'aftershock'},
     'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': set(),
     'recruit_success': {'actor'}, 'recruit_failure': {'actor'},
     'defection': {'from_faction', 'to_faction', 'actor'},
@@ -660,7 +660,9 @@ def validate(campaign, state):
                 limit = len(campaign.catalog.map_cities) if harvest else 99
                 return len(value) <= limit and all(value_ok(v, depth+1) for v in value)
             if isinstance(value, dict):
-                return len(value) <= 10 and all(isinstance(k, str) and len(k) <= 80 and value_ok(v, depth+1) for k, v in value.items())
+                # Only aftershock loss rows carry two additional integer fields.
+                limit = 12 if depth == 2 and row['kind'] == 'earthquake' and 'aftershock' in row['details'] else 10
+                return len(value) <= limit and all(isinstance(k, str) and len(k) <= 80 and value_ok(v, depth+1) for k, v in value.items())
             return False
         event_details = row['details']
         if row['kind'] == 'battle_result' and 'experience' in event_details:

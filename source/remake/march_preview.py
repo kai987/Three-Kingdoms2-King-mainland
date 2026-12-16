@@ -49,6 +49,8 @@ def _disaster_status(catalog, state, game, quotes):
                    paths=[index.curves[piece]], turns=event['end']-state.turn,
                    magnitude=event['magnitude'], intensity=event['intensity'],
                    reopens=road_disasters.date_at(state, event['end']))
+        if '-after-' in event['id']:
+            row['aftershock'] = True
         # Reuse the current player's already filtered quotes. Never label a
         # transfer through friendly cities as a direct attack.
         if (game and state.cities[a].owner == state.player and route_allowed(catalog.data, leg, a, b)
