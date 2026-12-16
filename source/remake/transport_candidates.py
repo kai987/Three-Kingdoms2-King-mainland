@@ -55,16 +55,19 @@ class Pass:
 
     def next_plan(self):
         self.route_facts = None
-        self.sources = None
-        self.network = self.regional = None
-        self.donor_rows = {}
-        self.donor_pages = {}
+        self._reset_sources()
         self.priced_demand = None
         self.remaining_by_date = {}
         self.absent_buyers = None
         self.followup_targets = None
         self.lane_reasons = None
         self.failures.clear()
+
+    def _reset_sources(self):
+        self.sources = None
+        self.network = self.regional = None
+        self.donor_rows = {}
+        self.donor_pages = {}
 
     def _search_routes(self, game, state, owner, pairs, policy):
         # One scheduler phase changes money, stock and escorts. Its routes,
@@ -488,30 +491,24 @@ class Pass:
         gates = books >= BOOK, books >= BUY + BOOK
         if cache.plan is not plan or cache.dirty:
             cache.refresh(state, self.owner, plan)
+        else:
+            cache.bind_sources(plan.budgets)
+        # Bind before reading any cached lane. A faction-wide change of
+        # duties can invalidate an otherwise unchanged source and its offers.
+        if self.sources is None and self.route_facts is not None and self.features.get('incremental'):
+            self.sources = supply_sources.SupplySources(self.game, state, self.owner, cache=cache)
+            self.donor_rows = self.sources.rows.ordinary
         groups, by_target = defaultdict(list), defaultdict(list)
+        missing_sets = {0: (), cache.full: cache.order}
         for target, demand in active.items():
-            missing = []
             offers = by_target[target]
-            blockers = []
-            matched = demand
-            for source in plan.budgets:
-                entry = cache.lanes.get((source, target))
-                if entry is None or entry[1] != gates or (entry[0] is not matched and entry[0] != demand):
-                    missing.append(source)
-                    continue
-                # A batch writes the same immutable demand into each priced
-                # lane. Only skip equality for an object already matched here.
-                matched, _, rows, reasons = entry
-                if rows:
-                    offers.extend(rows)
-                if reasons:
-                    blockers.append(reasons.ordered)
-            if blockers:
-                self.failures[demand.key].update(chain.from_iterable(blockers))
+            missing, totals = cache.read_destination(demand, gates, offers, missing_sets)
+            if totals:
+                self.failures[demand.key].update(totals)
             if len(missing) < len(plan.budgets):
                 self.work['reused_city_candidates'] += len(offers)
             if missing:
-                groups[tuple(missing)].append(demand)
+                groups[missing].append(demand)
 
         for sources, batch in groups.items():
             fresh = defaultdict(list)
@@ -519,11 +516,17 @@ class Pass:
             try:
                 for row in self._city_routes(batch, plan, sources=frozenset(sources)):
                     fresh[row.source, row.target].append(row)
+            except Exception:
+                # A partial provider batch cannot populate a complete column.
+                cache.clear_routes()
+                self._reset_sources()
+                raise
             finally:
                 self.lane_reasons = None
             for demand in batch:
                 target = demand.target
                 rows = by_target[target]
+                page = cache.destinations[target] if cache.destinations is not None else None
                 blockers = []
                 for source in sources:
                     key = source, target
@@ -531,8 +534,11 @@ class Pass:
                     cache.lanes[key] = demand, gates, offers, blocked
                     if offers:
                         rows.extend(offers)
-                    if blocked:
-                        blockers.append(blocked.seal())
+                    ordered = blocked.seal() if blocked else ()
+                    if ordered:
+                        blockers.append(ordered)
+                    if page is not None:
+                        page.add(cache.bits[source], offers, ordered)
                 if blockers:
                     self.failures[demand.key].update(chain.from_iterable(blockers))
         for target in active:
@@ -631,8 +637,10 @@ class Pass:
                 if book is not self.routes and (book is not None or isinstance(self.routes, supply_sources.RouteBook)):
                     self.routes = book if book is not None else {}
                     self.prepared_directions.clear()
+                    if self.sources is not None:
+                        self._reset_sources()
                     if self.city_offers is not None:
-                        self.city_offers.lanes.clear()
+                        self.city_offers.clear_routes()
                 # A new route book replaces all of its derived prices. Its
                 # lifetime ends at phase exit or a change to the date, weather,
                 # active roads, ownership, permissions, mode or grain scale.
@@ -643,7 +651,7 @@ class Pass:
                     self.route_facts = book.facts
             if self.trip_weather is not weather_snapshot:
                 if self.city_offers is not None:
-                    self.city_offers.lanes.clear()
+                    self.city_offers.clear_routes()
                 self.trips.clear()
                 self.trip_weather = weather_snapshot
             for row in possible:

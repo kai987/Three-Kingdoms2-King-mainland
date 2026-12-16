@@ -167,6 +167,9 @@ class CoordinationTests(TestCase):
             op.next_plan()
             op.build([], plan, None, None, set())
             self.assertIsNot(op.route_facts, facts)
+            self.assertEqual(cache.destinations, {})
+            self.assertIsNone(cache.sources)
+            self.assertFalse(cache.lanes)
             frozen = op.route_facts
             state.cities[donor.source].owner = 'neutral'
             op.next_plan()
@@ -194,6 +197,117 @@ class CoordinationTests(TestCase):
         cache.clear()
         self.assertIsNone(cache.reverse)
         self.assertTrue(cache.conflicts(state, quote))
+
+    def test_destination_replay_skips_flat_visits_and_orders_surviving_reasons(self):
+        from collections import defaultdict
+        from remake.transport_offer_cache import CityOfferCache
+
+        class Ledger(dict):
+            reads = 0
+            def get(self, *args):
+                self.reads += 1
+                return super().get(*args)
+
+        class Flat(CityOfferCache):
+            def bind_sources(self, budgets):
+                super().bind_sources(budgets)
+                self.destinations = None
+
+        # Cross both the machine word and the WASM integer width. The two
+        # matching signatures have different first surviving contributors.
+        keys = [str(i) for i in range(130)]
+        requests = [Demand('wei','city',key,1,30,100,100) for key in keys[-2:]]
+        books = [3]
+        reverse = set()
+        holds = []
+        decisions = {}
+        def operation(cache):
+            op = transport_candidates.Pass.__new__(transport_candidates.Pass)
+            cache.lanes = Ledger()
+            op.game, op.owner, op.state = None, 'wei', SimpleNamespace()
+            op.work, op.failures, op.city_offers = Counter(), defaultdict(Counter), cache
+            calls = []
+            def price(ds, plan, *, sources):
+                calls.append(([d.target for d in ds],tuple(k for k in plan.budgets if k in sources)))
+                for req in ds:
+                    for source in sources:
+                        count, blockers = decisions.get(source, (0, ('empty',)))
+                        for name in blockers:
+                            op._reasons(req, source)[name] += 1
+                        for number in range(count):
+                            yield SimpleNamespace(source=source,target=req.target,number=number)
+            op._city_routes = price
+            return op,calls
+
+        active, reference = operation(CityOfferCache()), operation(Flat())
+        def compare(batch=requests):
+            plan = SimpleNamespace(budgets=dict.fromkeys(keys,1), cities=dict.fromkeys(keys,1))
+            results = []
+            for op,calls in (active,reference):
+                op.next_plan()
+                calls.clear()
+                for req in batch:
+                    op.failures[req.key].update({'seed':3,'repeat':1})
+                offers = list(op._city_offer_page(batch,plan))
+                results.append((offers, [(k,list(v.items())) for k,v in op.failures.items()],
+                                calls.copy(), op.work['reused_city_candidates']))
+            self.assertEqual(*results)
+            return results[0]
+
+        decisions.update({'0':(0,('first','repeat','first')), '1':(1,('other','repeat')),
+                          '65':(0,()), '100':(0,('first','repeat','first')), '129':(2,())})
+        with (patch.object(transport_candidates.facilities,'_ready',return_value=True),
+              patch.object(command_books,'remaining',side_effect=lambda *_:books[0]),
+              patch.object(grain_dispatch,'_reverse_shipments',return_value=reverse),
+              patch('remake.market_pricing.stage',return_value=0),
+              patch('remake.strategic_granary.commitments',return_value=holds)):
+            compare()
+            rows,counts,calls,reused = compare()
+            self.assertEqual((len(rows),calls,reused),(6,[],6))
+            self.assertEqual(active[0].city_offers.lanes.reads,0)
+            self.assertGreaterEqual(reference[0].city_offers.lanes.reads,260)
+            self.assertEqual(dict(counts[0][1])['first'],4)
+            reverse.add(('0','128'))
+            decisions['0'] = (0,('revised',))
+            _,counts,calls,_ = compare()
+            self.assertEqual(calls,[(['128'],('0',))])
+            self.assertEqual([k for k,_ in counts[0][1]],['seed','repeat','other','empty','first','revised'])
+            reverse.clear()
+            compare()
+            holds.append(dict(owner='wei',source='1',target='65',id=1,load=100,rations=5))
+            decisions['1'] = (0,('held',))
+            self.assertEqual(compare()[2],[(['128','129'],('1','65'))])
+            holds.clear()
+            compare()
+            books[0] = 1
+            self.assertEqual(compare()[2],[(['128','129'],tuple(keys))])
+            modified = [replace(requests[0],installments=((10,20),(30,80))),requests[1]]
+            self.assertEqual(compare(modified)[2],[(['128'],tuple(keys))])
+            keys.reverse()
+            compare()
+            self.assertIsNone(active[0].city_offers.destinations)
+            keys.remove('1')
+            compare()
+            keys.append('1')
+            compare()
+            for op,_ in (active,reference):
+                op.city_offers.clear()
+            self.assertEqual(compare()[2],[(['128','129'],tuple(keys))])
+            # An interrupted provider must not expose a partial page to retry.
+            op = active[0]
+            op.city_offers.dirty.add('0')
+            op.next_plan()
+            plan = SimpleNamespace(budgets=dict.fromkeys(keys,1),cities=dict.fromkeys(keys,1))
+            with patch.object(op, '_city_routes', side_effect=RuntimeError('interrupted')):
+                with self.assertRaisesRegex(RuntimeError, 'interrupted'):
+                    list(op._city_offer_page(requests,plan))
+            self.assertFalse(op.city_offers.lanes)
+            self.assertFalse(op.city_offers.destinations)
+            self.assertIsNone(op.lane_reasons)
+            reference[0].city_offers.clear()
+            for current,_ in (active,reference):
+                current.work.clear()
+            self.assertEqual(compare()[2],[(['128','129'],tuple(keys))])
 
     def test_fresh_rejections_preserve_repeated_reasons_and_lane_order(self):
         from remake.transport_offer_cache import CityOfferCache
