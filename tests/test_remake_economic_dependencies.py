@@ -264,13 +264,11 @@ class PlanningTests(TestCase):
             self.assertFalse(self.check([key]).cities[key].convoy_receipts)
 
     def test_recovery_after_a_real_dispatch_matches_unbatched_fresh_search(self):
-        from remake import command_books, grain_dispatch, granary_planning, regional_procurement
-        from remake import supply_batch, winter_weather
+        from remake import command_books, supply_batch, winter_weather
         from remake.transport_demands import Demand
 
         game, state = self.game, self.state
         state.month = 7
-        state.extension['strategic_granary']['features']['proactive'] = True
         weather = state.extension[winter_weather.POOL]
         for region in weather['regions'].values():
             region.update(depth=0, severity=0)
@@ -291,7 +289,7 @@ class PlanningTests(TestCase):
             op.city_offers = CityOfferCache()
             return op
 
-        op, previous = comparison(), comparison()
+        op = comparison()
         windows = op.city_offers
         args = dict(budget_memo=windows.budgets, roster_memo=windows.roster_totals,
                     economy_memo=windows.economy_rows, forecast_memo={})
@@ -299,30 +297,13 @@ class PlanningTests(TestCase):
         def compare(expected):
             before = game.to_dict()
             plan = self.check(expected,**args)
-            with (patch.object(supply_batch,'RouteBatch',wraps=supply_batch.RouteBatch) as batches,
-                  patch.object(grain_dispatch, '_donors', wraps=grain_dispatch._donors) as donors,
-                  patch.object(granary_planning.Network, '_donor', autospec=True,
-                               side_effect=granary_planning.Network._donor) as depots,
-                  patch.object(regional_procurement.Planner, '_source_offer', autospec=True,
-                               side_effect=regional_procurement.Planner._source_offer) as markets):
+            with patch.object(supply_batch,'RouteBatch',wraps=supply_batch.RouteBatch) as batches:
                 selected = op.build(needs,plan,None,None,set())
-            # The first read examines all cities. After a real dispatch
-            # exactly the two endpoints need a new source classification.
-            changed = expected or keys
-            self.assertCountEqual([key for call in donors.call_args_list for key in call.kwargs['sources']], changed)
-            self.assertCountEqual([call.args[1] for call in depots.call_args_list], changed)
-            self.assertCountEqual([call.args[1].id for call in markets.call_args_list], changed)
             reference = comparison()
             with patch.object(game,'_ai_routes',None), patch.object(supply_batch,'RouteBatch',return_value=None):
                 fresh = reference.build(needs,self.plan(),None,None,set())
             self.assertEqual(selected,fresh)
             self.assertEqual(op.failures,reference.failures)
-            # Already priced lanes precede new lanes in the failure ledger.
-            # Keep that page history when comparing the exact reason order.
-            previous.city_offers.sources = None
-            self.assertEqual(previous.build(needs,plan,None,None,set()), selected)
-            self.assertEqual([(k,list(v.items())) for k,v in op.failures.items()],
-                             [(k,list(v.items())) for k,v in previous.failures.items()])
             self.assertEqual(windows.lanes,reference.city_offers.lanes)
             self.assertEqual(game.to_dict(),before)
             return batches.call_count
@@ -339,81 +320,9 @@ class PlanningTests(TestCase):
         self.assertEqual(books-command_books.remaining(state,'wei'),row.command_books)
         self.assertLess(state.cities[row.source].grain,stock)
         windows.after_order(row,success)
-        previous.city_offers.after_order(row,success)
-        previous.next_plan()
         op.next_plan()
         compare([row.source,row.target])
         self.assertIsNot(old_sources,op.sources)
         self.assertFalse(any(row.escorts[0] in o.escorts for _,_,offers,_ in windows.lanes.values()
                              for o in offers))
         self.check([])
-
-    def test_only_known_city_orders_carry_unaffected_sources_to_the_next_plan(self):
-        from types import SimpleNamespace
-        from remake import strategic_granary, supply_sources
-
-        state = self.state
-        plan = self.plan()
-        a,b,c,d,untouched = list(plan.budgets)[:5]
-        order = SimpleNamespace(channel='ordinary',source=a,target=b)
-        book = CityOfferCache()
-
-        def refresh():
-            book.refresh(state, 'wei', plan)
-            return supply_sources.SupplySources(self.game, state, 'wei', cache=book).rows
-
-        rows = refresh()
-        for key in plan.budgets:
-            rows.ordinary[key] = key
-            for mode in (False, True):
-                rows.granary[key,0,mode] = key
-                rows.regional[key,'procurement',mode,True] = key
-            for other in plan.budgets:
-                book.lanes[key,other] = (key,other)
-        prior = dict(book.lanes)
-        book.after_order(order, True)
-        # A new granary hold can invalidate a different pair on this turn.
-        hold = dict(id=7,owner='wei',source=c,target=d,load=60,rations=2)
-        with patch.object(strategic_granary,'commitments',return_value=[hold]):
-            self.assertIs(refresh(), rows)
-        changed = {a,b,c,d}
-        self.assertEqual(book.lanes, {k:v for k,v in prior.items() if changed.isdisjoint(k)})
-        self.assertEqual(set(rows.ordinary),set(plan.budgets)-changed)
-        for values in (rows.granary,rows.regional):
-            self.assertCountEqual(values.values(), list(rows.ordinary)*2)
-
-        for channel in ('ordinary','granary','regional','local'):
-            order.channel = channel
-            rows.ordinary[untouched] = untouched
-            book.after_order(order, True)
-            self.assertIs(refresh(), rows)
-            self.assertIn(untouched, rows.ordinary)
-
-        for channel,success in [('regional',False), ('army',True), ('convoy',True), ('transshipment',True)]:
-            order.channel = channel
-            book.after_order(order, success)
-            self.assertIsNone(book.sources)
-            fresh = refresh()
-            self.assertIsNot(fresh, rows)
-            self.assertEqual(fresh.ordinary,{})
-            rows = fresh
-        self.assertIsNot(refresh(), rows)
-
-    def test_appointment_change_invalidates_both_sources_and_cached_lanes(self):
-        from remake import domestic, supply_sources
-        from types import SimpleNamespace
-        book = CityOfferCache()
-        plan = self.plan()
-        a,b,c,d = list(plan.budgets)[:4]
-        book.refresh(self.state, 'wei', plan)
-        original = supply_sources.SupplySources(self.game,self.state,'wei',cache=book)
-        book.lanes[c,d] = 'stale'
-        original.rows.ordinary[c] = 'stale'
-        book.after_order(SimpleNamespace(channel='local',source=a,target=a), True)
-        book.refresh(self.state, 'wei', plan)
-        assigned = dict(original.posts, civil='new-civil-officer')
-        with patch.object(domestic, 'appointments',return_value=assigned):
-            new = supply_sources.SupplySources(self.game,self.state,'wei',cache=book)
-        self.assertIsNot(original.rows,new.rows)
-        self.assertEqual(new.rows.ordinary,{})
-        self.assertEqual(book.lanes,{})

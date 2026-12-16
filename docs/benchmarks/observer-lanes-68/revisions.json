@@ -1,0 +1,11 @@
+{
+  "main": "d403c8bded6f49ea9d5536b6026d607a8ad9fe2a",
+  "protocol": "d98295cae78178555c49cfb8b117e42f3f268cce",
+  "builds": {
+    "K": "df4ba7be9536405e6779b48e69f9b3f85748e79d",
+    "Q": "35ae0bbfb585d96d2eb4566886272a43b01b0f3f"
+  },
+  "isolated": {
+    "P": "bf2ff7031c673b84f817e1e5cd8518c961421b0f"
+  }
+}
