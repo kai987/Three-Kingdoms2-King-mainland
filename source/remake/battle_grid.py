@@ -10,7 +10,7 @@ from heapq import heappop, heappush
 import json
 from pathlib import Path
 
-from . import troop_types
+from . import troop_types, regional_hazards
 from .errors import GameError
 from .officers import MAX_BATTLE_PARTICIPANTS, OFFICER_TROOP_CAP
 
@@ -166,9 +166,15 @@ def initialize(game, state, battle, *, directional=False, arrival_city=None):
         for unit, (x, y) in zip(battle[side], chosen):
             positions[str(unit['id'])] = dict(x=x, y=y)
             occupied.add((x, y))
+    hazards = regional_hazards.current(state).get(battle['target'], {})
+    cost = regional_hazards.penalty(hazards,1)
+    if cost and battle['defenders']:
+        label = '、'.join(name for k,name in regional_hazards.NAMES.items()
+                         if k in hazards and regional_hazards.RULES[k][hazards[k]-1][2])
+        battle['log'].append(f'戰場天候 · {label}，首日雙方機動力各減 {cost}。')
     battle['extended']['tactical'] = dict(schema=SCHEMA, map_id=map_id,
         positions=positions, side='attackers',
-        points={side: daily_points(_troops(battle, side)) for side in SIDES},
+        points={side: daily_points(_troops(battle, side))-cost for side in SIDES},
         passed={side: False for side in SIDES})
     return battle['extended']['tactical']
 
@@ -525,9 +531,11 @@ def end_side(state, battle):
     advanced = all(row['passed'].values())
     if advanced:
         battle['round'] += 1
+        hazards = regional_hazards.current(state).get(battle['target'], {})
+        cost = regional_hazards.penalty(hazards, battle['round'])
         for key in SIDES:
             troops = _troops(battle, key)
-            row['points'][key] = min(point_cap(troops), row['points'][key] + daily_points(troops))
+            row['points'][key] = min(point_cap(troops), row['points'][key] + daily_points(troops)-cost)
             row['passed'][key] = False
         row['side'] = 'attackers'
     else:

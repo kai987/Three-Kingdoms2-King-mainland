@@ -579,8 +579,6 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
                     if public_granary.FIELD in payload:
                         public_granary.configure(self, candidate, payload[public_granary.FIELD])
-                    if road_disasters.FIELD in payload:
-                        road_disasters.configure(self, candidate, payload[road_disasters.FIELD])
                     if field_ambush.FIELD in payload:
                         field_ambush.configure(candidate, payload[field_ambush.FIELD])
                     if logistics_strategy.FIELD in payload:
@@ -600,6 +598,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                             winter_weather.initialize(self, candidate, requested, options=options)
                         except ValueError as exc:
                             raise GameError('氣候實驗選項無效。') from exc
+                    # Seasonal disasters consume the selected winter calendar.
+                    if road_disasters.FIELD in payload:
+                        road_disasters.configure(self, candidate, payload[road_disasters.FIELD])
                     if winter_climate.FORECAST_FIELD in payload:
                         requested = payload[winter_climate.FORECAST_FIELD]
                         if (type(requested) is not int or requested != winter_climate.FORECAST_VERSION

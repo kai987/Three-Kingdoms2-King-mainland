@@ -148,7 +148,9 @@ class CampaignSession:
             state = self.game.state
             result['catalog']['map_road_status'] = map_road_status(
                 self.game.catalog, state, game=self.game, quotes=result['catalog'].get('travel_quotes'))
-            from . import road_disasters, seismic_belts, seismic_field
+            from . import road_disasters, seismic_belts, seismic_field, regional_hazards
+            if regional_hazards.pool(state):
+                result['catalog']['map_regional'] = regional_hazards.view(state)
             if seismic_field.enabled(state):
                 result['catalog']['map_field'] = seismic_field.view(self.game, state)
             if state.extension.get(road_disasters.POOL, {}).get('version') in road_disasters.BELT_VERSIONS:

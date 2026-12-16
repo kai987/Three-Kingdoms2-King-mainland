@@ -1,7 +1,7 @@
 """Deterministic daily food, real checkpoints and auditable starvation."""
 from copy import deepcopy
 from . import army_ration_budget, logistics_rules as rules, node_refill
-from . import road_disasters, seismic_field, transport_capacity, winter_travel, winter_weather
+from . import road_disasters, regional_hazards, seismic_field, transport_capacity, winter_travel, winter_weather
 from .grain_units import denominator
 from .historical_campaigns import transit_allowed
 from .officers import OFFICER_TROOP_CAP
@@ -296,6 +296,8 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
             distance=min(distance,rules.ceil_div(max(0,road_motion.stop-position),winter_travel.QUANTA))
         upcoming = next_city(journey) if city_id is not None else None
         interrupted = road_disasters.at_stop(state, journey, city_id, upcoming, field_index)
+        if not interrupted and field_index is not None:
+            interrupted = regional_hazards.stalled(state, journey, tick)
         blocked=(upcoming is not None and upcoming!=quote['path'][-1]
                  and not transit_allowed(state,unit['owner'],state.cities[upcoming].owner))
         changed_target=False

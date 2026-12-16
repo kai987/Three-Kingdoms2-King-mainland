@@ -1499,6 +1499,81 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Map 1.5 marks regional weather, crowding and sea delays in Disaster 1.7',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_regional_hazards import Regional
+Regional.setUpClass()
+case=Regional()
+for seed,turns in [(1,(5,12,14)),(2,(20,))]:
+    case.open(seed,8,'shi_xie' if seed==2 else 'dong_zhuo')
+    for turn in turns:
+        case.at(turn)
+        print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland190-01');
+ await page.locator('input[name=faction][value=liu_yan]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await expect(page.locator('#disaster-options input[value="0"]')).toBeChecked();
+ await page.locator('#regional-disaster-option').check();
+ await page.locator('.setup-options:not(#setup-experiments) > summary').click();
+ await page.locator('.seed-settings > summary').click();
+ await page.locator('#seed').fill('1');
+ await page.locator('#begin').click();await waitIdle(page);
+ if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(8);
+ const modal=page.locator('#map-disasters'),map=page.locator('#world-map');
+ for(const [i,city] of ['jingzhao','liang','fufeng','jiaozhi'].entries()){
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'climate.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  const before=await tacticalSave(page);
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+  await page.locator('#map-layers').click();
+  const cityRow=modal.locator('[data-report='+city+']');
+  if(i===0){
+   await expect(modal.locator('[data-layer]')).toHaveCount(24);
+   for(const key of ['dust','typhoon','locust','cold','hail','snow','frost']){
+    const layer=modal.locator('[data-layer='+key+']');
+    await layer.click();await expect(layer).toHaveAttribute('aria-pressed','false');
+    if(key==='dust')await expect(cityRow).not.toContainText('沙塵暴');
+    await layer.click();
+   }
+   await expect(cityRow).toContainText('沙塵暴');
+  }
+  if(i===1)await expect(cityRow).toContainText('聚集警戒');
+  if(i===2)await expect(modal.locator('[data-report=bajun]')).toContainText('雹災');
+  await cityRow.click();
+  const panel=modal.locator('[data-weather-report]');
+  await expect(panel).toBeVisible();
+  if(i===0){
+   await expect(panel.locator('[data-weather=snow]')).toHaveCount(1);
+   await expect(panel).toContainText('−2 / −2');
+  }
+  if(i===1)await expect(panel.locator('[data-crowding]')).toContainText('尚未');
+  if(i===2)await expect(panel.locator('[data-weather=locust]')).toHaveCount(1);
+  if(i===3){
+   await expect(panel).toContainText('旬初6日');
+   await expect(panel).toContainText('12%');
+   await page.screenshot({path:testInfo.outputPath('typhoon.png'),scale:'css',animations:'disabled'});
+  }
+  await modal.locator('[data-locate]').click();
+  if(i===0||i===3){
+   const mark=map.locator('[data-disaster-city='+city+']');
+   await expect(mark).toBeInViewport();
+   await expect(mark).toHaveAttribute('data-symbol',i===0?'dust':'typhoon');
+   await map.scrollIntoViewIfNeeded();
+   if(!i)await page.screenshot({path:testInfo.outputPath('dust.png'),scale:'css',animations:'disabled'});
+   await mark.press('Enter');await expect(panel).toBeVisible();
+   await modal.locator('[data-dismiss]').click();
+  }
+  expect(await tacticalSave(page)).toEqual(before);
+ }
+});
+
 test('Map 1.4 shows trapped troops, repair and current migration in Disaster 1.6',async({page},testInfo)=>{
  const script=`import json,sys
 sys.path.insert(0,'tests')

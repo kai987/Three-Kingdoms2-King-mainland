@@ -69,4 +69,12 @@ const illness=project({...game,extension:{events:{items:[row('quake_damage','a',
 assert.equal(shown('a',['history'],illness)[0].phase,'now');
 assert.equal(get('a',illness).now.loss.dead,100);
 assert.deepEqual(project(bare,{},active),[]);
-console.log('Map 1.2/1.3: single scans, 15 layers, ledger totals, detached history, live warnings and immediate repairs passed');
+for(const hits of [{snow:1,dust:2},{dust:2,snow:1}]){
+ const weather=project(bare,{map_regional:{cities:{a:{hits},b:{hits:{},watch:true}}}},active);
+ assert.equal(shown('a',[],weather)[0].key,'dust');
+ assert.equal(shown('a',['dust'],weather)[0].key,'snow');
+ assert.equal(shown('b',[],weather)[0].warning,'crowding');
+ assert.equal(shown('b',[],weather)[0].phase,'risk');
+ assert.equal(visible(weather,new Set(['locust','snow','dust'])).length,0);
+}
+console.log('Map 1.2–1.5: layers, receipts, live warnings, repairs and stable multi-hazard markers passed');

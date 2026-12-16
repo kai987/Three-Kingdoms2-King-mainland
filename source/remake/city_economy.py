@@ -6,7 +6,7 @@ and rear-city frontier maintenance settles at the month rollover.
 from copy import deepcopy
 from heapq import heappop, heappush
 
-from . import economy_rules, grain_units, winter_agriculture, winter_climate
+from . import economy_rules, grain_units, winter_agriculture, winter_climate, regional_hazards
 from .route_hazards import route_allowed
 from .route_network import effective
 
@@ -140,7 +140,12 @@ def _normal_income(game, city_id, state, date, town):
 def monthly_income(game, city_id, state, *, date=None, town=None):
     if winter_climate.enabled(state):
         return climate_production(game, city_id, state, date=date, town=town)[0]
-    return _normal_income(game, city_id, state, date or (state.year, state.month), town)
+    date = date or (state.year, state.month)
+    income = _normal_income(game, city_id, state, date, town)
+    loss = regional_hazards.crop_percent(state, city_id, date)
+    if loss:
+        income['grain'] = income['grain'] * (100-loss) // 100
+    return income
 
 
 def climate_production(game, city_id, state, *, date=None, town=None):
@@ -149,6 +154,9 @@ def climate_production(game, city_id, state, *, date=None, town=None):
     income = _normal_income(game, city_id, state, date, town)
     region = winter_agriculture.region_for(game, city_id)
     factor = winter_agriculture.multiplier(state, region, date)
+    loss = regional_hazards.crop_percent(state, city_id, date)
+    if loss:
+        factor = min(factor, 100-loss)
     regular = income['grain']
     grain = regular * factor // 100
     income['grain'] = grain

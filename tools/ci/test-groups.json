@@ -1000,6 +1000,15 @@
         "save"
       ]
     },
+    "tests/test_remake_regional_hazards.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_regional_market.py": {
       "tier": "related",
       "groups": [

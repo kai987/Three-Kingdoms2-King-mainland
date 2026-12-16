@@ -1,4 +1,4 @@
-/* Map 1.2–1.4. Project settled receipts and current recovery quotes only. */
+/* Map 1.2–1.5. Project settled receipts and current recovery quotes only. */
 'use strict';
 (function(root){
  const layers={
@@ -7,6 +7,12 @@
   illness:['疫病','疫病'],tsunami:['海嘯','津波'],lake:['堰塞湖','土砂ダム'],slide:['山崩','山崩れ'],
   wall:['城損','城の被害'],people:['流民','避難民'],history:['歷史災情','過去の災害']
  };
+ const regionalLayers={
+  dust:['沙塵暴','砂塵嵐'],typhoon:['颱風','台風'],locust:['蝗災','蝗害'],
+  cold:['寒潮','寒波'],hail:['雹災','雹害'],snow:['雪災','雪害'],frost:['霜災','霜害']
+ };
+ const weatherKeys=Object.keys(regionalLayers);
+ const orderedWeather=hits=>weatherKeys.filter(key=>hits[key]).map(key=>[key,hits[key]]);
  const risks={
   embers:['fire','餘火可能延燒','残り火に注意'],water:['illness','水源受損，留意防疫','水源被害・防疫に注意'],
   slope:['slide','遇雨恐有泥石流','降雨時に土石流の恐れ'],lake:['lake','堰塞湖阻水','河道閉塞'],
@@ -61,6 +67,14 @@
     record(event.city_ids[0],event,[d.disaster],{gold:d.gold,grain:d.grain,reserves:d.reserves});
    }
   }
+  for(const [id,impact] of Object.entries(catalog.map_regional?.cities||{})){
+   const row=city(id);if(row)row.regional=impact;
+  }
+  for(const {date,hits} of catalog.map_regional?.past||[]){
+   for(const [id,kinds] of Object.entries(hits)){
+    const row=city(id);if(row)(row.weatherPast??=[]).unshift({date,kinds});
+   }
+  }
   for(const [id,site] of Object.entries(catalog.facilities?.cities||{})){
    const r=site.recovery;
    if(!active.has(id)||(!r&&!site.damage))continue;
@@ -97,16 +111,18 @@
    const add=(key,phase,warning)=>{
     if(!hidden.has(key)&&!types.some(t=>t.key===key))types.push({key,phase,warning});
    };
+   if(row.regional)for(const key of weatherKeys)if(row.regional.hits[key])add(key,'now');
    for(const cause of now?.causes||[]){
     if(cause==='drained')continue;
     if(['backwater','outburst'].includes(cause))add('flood','now');
     add(causeLayer[cause]||'quake','now');
    }
+   if(row.regional?.watch)add('locust','risk','crowding');
    for(const warning of row.warnings)add(risks[warning.key][0],'risk',warning.key);
    if(s.damage||s.facilities||s.wall<100)add('wall','damage');
    if(s.waiting)add('people','damage');
    if(row.roads.length)add('closed','road');
-   if(row.past.length||s.received||Object.keys(s.moved||{}).length)add('history','past');
+   if(row.weatherPast||row.past.length||s.received||Object.keys(s.moved||{}).length)add('history','past');
    if(!types.length)continue;
    // Local impact first, then warnings, unrepaired damage, and past records.
    if(types[0].key==='quake'&&types[1]?.phase==='now')types.unshift(types.splice(1,1)[0]);
@@ -120,6 +136,13 @@
  // Original 16-unit glyphs. The outline and caption also distinguish warnings
  // and ended incidents when the player cannot distinguish the palette.
  const symbols={
+  dust:['#ffcc79','M1 5H9Q14 5 13 2Q11 0 10 2M3 9H13M6 12H10Q15 12 12 15M1 13H3M4 2H6'],
+  typhoon:['#86e6ff','M15 2Q4 1 3 8Q3 13 9 12Q13 11 13 8Q13 3 7 4Q2 5 2 11Q3 15 1 15M7 8H9'],
+  locust:['#d6f868','M1 3L5 6L12 8L14 6L12 4L3 5M6 8L1 13M5 14L8 9L12 14M10 9L14 12M12 4L14 1'],
+  cold:['#94cbff','M2 3H14M3 7H13M8 1V15M3 10L8 15L13 10'],
+  hail:['#ede0ff','M1 5L4 2H10L14 5H1M3 8L5 10L3 12L1 10ZM12 8L14 10L12 12L10 10ZM7 12L9 14L7 16L5 14Z'],
+  snow:['#ecfaff','M8 0V16M1 4L15 12M1 12L15 4M5 2L8 4L11 2M5 14L8 12L11 14'],
+  frost:['#a6efdd','M1 14H15M8 13V2M2 6L8 11L14 6M4 2L8 6L12 2M1 10L4 13M12 13L15 10'],
   water:['#79d5dc','M8 2L13 9V12L11 14H5L3 12V9ZM8 7V10M8 11V13'],
   quake:['#f3a64d','M0 9H4L6 3L9 13L11 7L12 9H16'],
   flood:['#6aceef','M1 6L5 4L10 6L15 4M1 12L5 10L10 12L15 10'],
@@ -148,17 +171,18 @@
  const extra={
   aftershock:['餘震','余震'],facilities:['設施災損','施設被害'],population:['人口流失','人口流出']
  };
- function mount({field,onOrder,rows,hidden,points,owners,world,signs,locale,name,roadLabel,focus,suppress,escape:esc}){
+ function mount({regional,field,onOrder,rows,hidden,points,owners,world,signs,locale,name,roadLabel,focus,suppress,escape:esc}){
   const frame=document.querySelector('#stage .map-frame'),svg=frame.querySelector('#world-map');
   const overlay=svg.querySelector('#disaster-marks'),flows=svg.querySelector('#disaster-flows');
   const trigger=frame.querySelector('#map-layers'),modal=frame.querySelector('#map-disasters');
   const tc=(a,b)=>locale()==='ja'?b:a;
   const available=field?{...layers,field:['在途災情','行軍被害'],rescue:['救援路線','救援経路']}:layers;
+  if(regional)Object.assign(available,regionalLayers);
   const title=k=>tc(...available[k]),phase=p=>tc(...phases[p]);
   const entry=id=>esc(name(id))+(owners[id]==='neutral'?tc(' · 空城',' · 空白地'):'');
   const controls=()=>Object.keys(available).map(k=>
    `<button type="button" data-layer="${k}" aria-pressed="${!hidden.has(k)}">${icon(k)}${title(k)}</button>`).join('');
-  const warning={water:['水源受損','水源被害'],port:['封港','港閉鎖'],slope:['邊坡警戒','斜面警戒'],
+  const warning={crowding:['蝗群聚集警戒','蝗害の警戒'],water:['水源受損','水源被害'],port:['封港','港閉鎖'],slope:['邊坡警戒','斜面警戒'],
     embers:['餘火警戒','残り火注意'],downstream:['潰決警戒','決壊警戒'],lake:['河道阻塞','河道閉塞']};
   const summary=(types,degree)=>types.map(t=>{
    if(t.phase==='risk')return tc(...warning[t.warning]);
@@ -172,7 +196,7 @@
   }
   const orderLabels={repair:['搶修','復旧'],wait:['待援','待機'],detour:['繞行','迂回'],retreat:['撤回','撤退']};
   const kind=u=>(u.kind==='march'?tc('行軍','部隊'):tc('運輸隊','輸送隊'))+' '+u.unit;
-  const status=u=>!u.block?tc('本旬受災','今旬の被害'):u.block.current?tc('受困','足止め'):tc('前路中斷','前方通行止め');
+  const status=u=>!u.block?(u.delay?tc('天候停行','天候で待機'):tc('本旬受災','今旬の被害')):u.block.current?tc('受困','足止め'):tc('前路中斷','前方通行止め');
   const leg=u=>esc(name(u.origin))+' → '+esc(name(u.target));
   const located=u=>points.has(u.origin)&&points.has(u.target);
   function location(u){
@@ -192,6 +216,7 @@
     return `<article data-team="${i}"><strong>${status(u)} · ${kind(u)}</strong>
      ${located(u)?`<button type="button" data-find-team="${i}">${tc('定位','位置')}</button>`:''}
      <p>${leg(u)} · ${Math.floor(u.progress/100)}%</p>
+     ${u.delay?`<p>${tc('天候停行 · 旬初','天候による停止 · 旬初')} ${u.delay} 日</p>`:''}
      ${b?`<p>${b.current?'':leg(b)+' · '}${tc('中斷尚餘','通行止め残り')} ${b.turns} 旬</p>`:''}
      ${Object.entries(u.plans).map(([a,path])=>`<p>${tc(...orderLabels[a])} · ${path.map(k=>esc(name(k))).join(' → ')}</p>`).join('')}
      ${buttons?`<nav>${buttons}</nav>`:''}</article>`;
@@ -208,6 +233,7 @@
    return heading(tc('路網與災情','経路と災害'))+`<section class="disaster-filters">${controls()}</section>
     <p class="disaster-key">${tc('實框為本旬或待復原，虛框為警戒。烈度圈為示意，以各城回報為準。','実線は今旬・復旧待ち、破線は警戒。震度の範囲は目安です。')}</p>
     <div class="disaster-scale">${intensity.map((label,i)=>`<span data-band="${i+6}">${label}</span>`).join('')}</div>
+    ${regional?`<p class="disaster-key">${tc('天災按所在地域發生。點城旁圖標，查看減產、停行和戰場影響。','災害は地域別に発生。都市の印で減収・通行・戦場への影響を確認。')}</p>`:''}
     ${fieldDirectory()}
     <h3>${tc('受影響城池','影響を受けた都市')} · ${list.length}</h3>
     <div class="disaster-list">${items||tc('所選圖層暫無災情','選択中の被害情報はありません')}</div>
@@ -221,6 +247,25 @@
    const when=report.current?tc('本旬損失','今旬の被害'):`${Math.floor(date/10000)}年${Math.floor(date/100)%100}月${date%100}日`;
    return `<section data-receipt="${date}"><h3>${when} · ${words.join('、')} ${degree?intensity[degree-6]:''}</h3>${metrics(stats)}</section>`;
   }
+  const grades=[null,['輕','軽'],['中','中'],['重','重']];
+  const titles=kinds=>orderedWeather(kinds).map(([k,n])=>title(k)+' · '+tc(...grades[n])).join('　');
+  function weatherReport(data){
+   if(!data)return '';
+   const {hits,watch,density,crop,delay,sea,battle}=data;
+   const stats=[];
+   if(crop)stats.push([tc('本月累計減產','今月の減収'),crop+'%']);
+   if(delay)stats.push([tc('陸河路停行','陸路・河川の停止'),tc('旬初','旬初')+delay+tc('日','日')]);
+   if(sea)stats.push([tc('海路停航','海路運休'),tc('旬初','旬初')+sea+tc('日','日')]);
+   if(battle.length)stats.push([tc('雙方每日機動力','両軍の機動力'),battle.map(n=>'−'+n).join(' / ')]);
+   if(watch||hits.locust)stats.push([tc('蝗群密度指數','群生密度指数'),density+' / 12']);
+   return `<section data-weather-report><h3>${tc('本旬天災','今旬の災害')}</h3>
+    ${orderedWeather(hits).map(([k,n])=>`<span data-weather="${k}">${icon(k)}${title(k)} · ${tc(...grades[n])}</span>`).join('')}
+    ${watch?`<p data-crowding>${tc('蝗群聚集警戒 · 密度達 8 時成災，目前尚未造成蝗損。','蝗害に警戒 · 密度 8 で発生。現在は集団化の予兆です。')}</p>`:''}
+    ${metrics(stats)}
+    ${crop?`<p class="disaster-key">${tc('下次月結算減少產糧，官倉現糧不扣。與冬季減產取較重者。','次の月替わりに生産量を削減。備蓄は維持し、冬季の減収とは大きい方を適用。')}</p>`:''}
+    ${regional.winter&&(hits.snow||hits.cold)?`<p class="disaster-key">${tc('雪與寒潮沿用冬季行軍規則，不另加停行日。','積雪と寒波は冬季行軍の規則に従い、追加の停止日はありません。')}</p>`:''}
+    ${battle.length?`<p class="disaster-key">${tc('依開戰首日起逐日列出，同日取最重影響。','開戦初日から順に表示。同日は最も強い影響を適用。')}</p>`:''}</section>`;
+  }
   function detail(row){
    const {id,state:s,roads,warnings,now,past}=row;
    const stats=[];
@@ -229,10 +274,12 @@
    if(s.facilities)stats.push([tc(...extra.facilities),s.facilities]);
    if(s.waiting!=null)stats.push([tc('待安置','未救済'),s.waiting]);
    if(s.dead)stats.push([tc('累計死亡','死亡累計'),s.dead]);
-   const history=Object.entries(s.moved||{}).map(([to,n])=>`<p>${tc('累計遷往','移住累計')} ${esc(name(to))} · ${n}</p>`).join('')+
+   const history=(row.weatherPast||[]).map(({date,kinds})=>`<p data-weather-past>${date[0]}年${date[1]}月${date[2]}日 · ${titles(kinds)}</p>`).join('')+
+    Object.entries(s.moved||{}).map(([to,n])=>`<p>${tc('累計遷往','移住累計')} ${esc(name(to))} · ${n}</p>`).join('')+
     (s.received?`<p>${tc('累計接收','受入累計')} ${s.received}</p>`:'')+past.map(receipt).join('');
    return heading(entry(id))+`<nav><button type="button" data-back>‹ ${tc('圖層與城池','レイヤーと都市')}</button>
     <button type="button" data-locate>◎ ${tc('定位城池','地図で見る')}</button></nav>
+    ${weatherReport(row.regional)}
     ${stats.length?`<h3>${tc('現況','現況')}</h3>${metrics(stats)}`:''}
     ${warnings.length?`<h3>${tc('警戒與限制','警戒と制限')}</h3>`:''}
     ${warnings.map(({key,turns,target})=>{
@@ -357,6 +404,7 @@
      if(downstream&&!hidden.has('lake'))detail.push(tc('潰決警戒','決壊警戒')+downstream.turns+'旬');
      if(now?.degree&&!hidden.has('quake'))detail.push(intensity[now.degree-6]);
      if(s.wall<100&&!hidden.has('wall'))detail.push(tc('牆','壁')+s.wall);
+     if(regionalLayers[first.key]&&row.regional?.hits[first.key])detail.push(title(first.key)+tc(...grades[row.regional.hits[first.key]]));
      if(s.waiting&&!hidden.has('people'))detail.push(tc('民','避')+s.waiting);
     }
     let caption=detail.join(' '),w,h,spot;

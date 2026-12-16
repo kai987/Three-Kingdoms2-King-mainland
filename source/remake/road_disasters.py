@@ -1,4 +1,4 @@
-"""Disaster 1.0 through 1.6. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 through 1.7. Only the campaign clock creates road interruptions.
 
 Legacy rates below are per thousand per region-year. Version 2 has its own
 off-road sources and calendar in seismic_belts. Neither stream consumes the
@@ -14,7 +14,7 @@ from typing import NamedTuple
 from . import quake_losses, seismic, seismic_belts as belts, seismic_recovery as recovery
 from . import seismic_cascades as cascades, seismic_damage
 from .errors import GameError
-from . import seismic_field
+from . import seismic_field, regional_hazards
 
 FIELD = 'disaster_rules_version'
 POOL = 'road_disasters'
@@ -257,8 +257,10 @@ def configure(game, state, version):
             state.extension[POOL][recovery.FIELD] = {}
         if version in cascades.VERSIONS:
             state.extension[POOL].update(aftermath={}, waterways={})
-        if version == belts.FIELD_VERSION:
+        if version in belts.FIELD_VERSIONS:
             state.extension[POOL]['field'] = seismic_field.empty()
+        if version == regional_hazards.VERSION:
+            state.extension[POOL]['regional'] = regional_hazards.empty()
         settle(game, state)
 
 
@@ -274,7 +276,7 @@ def settle(game, state, monthly_losses=()):
     fresh, reports = _impacts(game, state, pool['version'])
     current = [row for row in old if row['end'] > state.turn] + fresh
     pool.update(closures=current, settled_turn=state.turn)
-    if pool['version'] == belts.FIELD_VERSION:
+    if pool['version'] in belts.FIELD_VERSIONS:
         seismic_field.open_period(pool)
     remaining = {row['piece'] for row in current}
     for row in previous:
@@ -295,8 +297,10 @@ def settle(game, state, monthly_losses=()):
         seismic_damage.advance(game, state, pool, reports, monthly_losses)
     if pool['version'] in RECOVERY_VERSIONS:
         recovery.advance(game, state)
-    if pool['version'] == belts.FIELD_VERSION:
+    if pool['version'] in belts.FIELD_VERSIONS:
         seismic_field.settle(game, state, reports, fresh)
+    if pool['version'] == regional_hazards.VERSION:
+        regional_hazards.advance(game,state,monthly_losses)
     if reports:
         return
     announced = set()
@@ -315,8 +319,10 @@ def validate(game, state):
         fields.add(recovery.FIELD)
     if type(pool) is dict and pool.get('version') in cascades.VERSIONS:
         fields.update((cascades.FIELD, 'waterways'))
-    if type(pool) is dict and pool.get('version') == belts.FIELD_VERSION:
+    if type(pool) is dict and pool.get('version') in belts.FIELD_VERSIONS:
         fields.add('field')
+    if type(pool) is dict and pool.get('version') == regional_hazards.VERSION:
+        fields.add('regional')
     if (type(pool) is not dict or set(pool) != fields
             or type(pool['version']) is not int or pool['version'] not in VERSIONS
             or type(pool['settled_turn']) is not int or pool['settled_turn'] != state.turn
@@ -326,8 +332,10 @@ def validate(game, state):
         recovery.validate(state, pool)
     if pool['version'] in cascades.VERSIONS:
         seismic_damage.validate(game.catalog, state, pool)
-    if pool['version'] == belts.FIELD_VERSION:
+    if pool['version'] in belts.FIELD_VERSIONS:
         seismic_field.validate(state, pool)
+    if pool['version'] == regional_hazards.VERSION:
+        regional_hazards.validate(state,pool['regional'])
     if not pool['closures']:
         return
     index = road_index()
@@ -378,7 +386,7 @@ def validate_loaded(game, state):
 
     expected = [r for turn in range(max(1, state.turn-2), state.turn+1)
                 for r in at(turn)[0] if r['end'] > state.turn]
-    if version == belts.FIELD_VERSION:
+    if version in belts.FIELD_VERSIONS:
         seismic_field.validate_loaded(game, state, at)
     if state.extension[POOL]['closures'] != expected:
         raise ValueError('Road disaster replay mismatch')
@@ -413,6 +421,8 @@ def validate_loaded(game, state):
         recovery.validate_loaded(state, items)
     if version in cascades.VERSIONS:
         seismic_damage.validate_loaded(game.catalog, state, items)
+    if version == regional_hazards.VERSION:
+        regional_hazards.validate_loaded(game,state,items)
     if version in BELT_VERSIONS:
         # Earlier receipts may have rolled off the bounded log. Within the
         # replay window require even the quakes that did not break any road.
@@ -511,7 +521,7 @@ def validate_event(catalog, state, row):
 
 
 def at_stop(state, journey, city, upcoming, field_index=None):
-    """Only version 7 can stop a column inside a newly damaged leg."""
+    """Only versions 7 and later can stop a column inside a newly damaged leg."""
     if field_index is not None or seismic_field.enabled(state):
         index = field_index if field_index is not None else seismic_field.barriers(state)
         return any(index) and seismic_field.obstruction(state, journey, index) is not None

@@ -9,7 +9,7 @@ from .errors import GameError
 
 
 def enabled(state):
-    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') == belts.FIELD_VERSION
+    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') in belts.FIELD_VERSIONS
 
 
 def empty():
@@ -484,6 +484,8 @@ def execute(game, state, payload):
 
 
 def view(game, state):
+    from . import regional_hazards
+    weather = regional_hazards.current(state)
     field = state.extension['road_disasters']['field']
     index = barriers(state)
     result = dict(units=[], moves=field['moves'], battles=field['battles'], price=PRICE)
@@ -497,10 +499,14 @@ def view(game, state):
         if not spot:
             continue
         block = warning(state, journey, spot, index)
-        if not block and (kind,row['id']) not in affected:
+        delay = regional_hazards.travel_delay(weather,spot[0],spot[1],spot[2]['mode'],
+                                               'winter' in journey['supply']) if weather else 0
+        if not delay and not block and (kind,row['id']) not in affected:
             continue
         item = dict(kind=kind, unit=row['id'], owner=row['owner'], origin=spot[0], target=spot[1],
                     progress=spot[3], block=block, plans={}, depot=None, can_order=False)
+        if delay:
+            item['delay'] = delay
         if block and state.phase == 'city' and row['owner'] == state.player and not ordered(field,kind,row):
             item['can_order'] = True
             item['depot'] = depot(state, row['owner'], block)

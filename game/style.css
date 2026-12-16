@@ -1451,6 +1451,10 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 .disaster-scale{display:flex;gap:3px}
 .disaster-scale span{flex:1;border-bottom:5px solid var(--degree);text-align:center;font:bold 14px var(--ui)}
 .disaster-list{display:grid;gap:4px}
+#map-disasters [data-weather]{display:inline-flex;align-items:center;gap:6px;color:#fff3cd;background:#203835;padding:6px 9px;margin:0 4px 6px 0}
+#map-disasters [data-crowding]{border-left:4px dashed #896017;padding-left:9px;color:#71410b}
+#map-disasters [data-weather-report] dl div{min-width:0;overflow-wrap:anywhere}
+#map-disasters [data-weather-report] dd{font-size:14px}
 .disaster-field [data-team]{background:#fff6d8b8;border-left:4px solid #9e5220;padding:10px;margin:.5em 0;display:flow-root}
 .disaster-field [data-find-team]{float:right}
 .disaster-field p{margin:6px 0;line-height:1.45;font-size:15px}
