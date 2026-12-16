@@ -204,10 +204,13 @@ def settle(game, state, reports, fresh):
 
 
 def losses(book):
-    if not book.get('quakes'):
+    if not book.get('quakes') and 'chibi' not in book:
         return book['starvation']
-    # A boundary shock follows the final meal, including a possible shortage.
-    return sorted([*book['starvation'], *book['quakes']], key=lambda r: r['tick'])
+    # Same tick order is meal, earthquake, then historical illness.
+    entries = [*book['starvation'], *book.get('quakes',())]
+    if 'chibi' in book:
+        entries.append(book['chibi'])
+    return sorted(entries, key=lambda r: r['tick'])
 
 
 def validate_book(book):

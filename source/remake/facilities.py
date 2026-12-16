@@ -379,6 +379,9 @@ def market_rate(game, town, direction, month, *, state=None, city=None):
         if quote is not None:
             return quote[direction]
     base = market_base(game, town, direction, state)
+    if direction == 'buy' and city is not None and month == state.month:
+        from .historical_disasters import premium
+        base += premium(state,city)
     return min(100, max(1, base + MARKET_MONTHLY_ADJUSTMENTS[month - 1]))
 
 
@@ -394,7 +397,7 @@ MARKET_FAILURES = {
 
 def _trade_quote(game, state, city, town, direction, *, seats=None):
     price = market_pricing.snapshot(game, state, city.id, town)
-    rate = price[direction] if price else market_rate(game, town, direction, state.month, state=state)
+    rate = price[direction] if price else market_rate(game, town, direction, state.month, state=state, city=city.id)
     batch, cap = _rule(game, 'trade_batch_grain'), _rule(game, 'trade_max_batches')
     market = grain_market.available(state, city.id, direction)
     market_batches = None if market is None else market // batch

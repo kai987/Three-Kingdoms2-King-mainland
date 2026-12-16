@@ -692,6 +692,15 @@
         "mainland263-05"
       ]
     },
+    "tests/test_remake_historical_disasters.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_historical_governors.py": {
       "tier": "related",
       "groups": [

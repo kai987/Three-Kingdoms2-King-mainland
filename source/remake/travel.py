@@ -1232,7 +1232,8 @@ class TravelCampaign:
             if 'road_start' in old['supply']:
                 raise ValueError('March cannot start inside a road')
             validate(old['supply'],quote,old['departure_turn'],state.turn,game=self,version=logistics_rules.version(state),
-                     allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state))
+                     allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state),
+                     army_state=state,army_owner=row['owner'])
             validate_departures(old['supply'],quote,returning=index>0 or 'battle_return' in row or row.get('runan_recall') is True,game=self)
             if (old['supply']['closed_tick']!=(following['departure_turn']-1)*10
                     or current_city(old)!=following['journey_source']
@@ -1454,7 +1455,8 @@ class TravelCampaign:
             if 'road_start' in row['supply']:
                 raise ValueError('March cannot start inside a road')
             validate_supply(row['supply'],quote,row['departure_turn'],state.turn,game=self,version=logistics_rules.version(state),
-                            allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state))
+                            allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state),
+                            army_state=state,army_owner=row['owner'])
             validate_departures(row['supply'],quote,returning=bool(row['history']) or row['status']=='returning',game=self)
             if (row['supply']['troops'] != sum(manifest.values())
                     or row['supply']['officers'] != len(manifest) or row['supply']['reserves']

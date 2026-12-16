@@ -77,4 +77,12 @@ for(const hits of [{snow:1,dust:2},{dust:2,snow:1}]){
  assert.equal(shown('b',[],weather)[0].phase,'risk');
  assert.equal(visible(weather,new Set(['locust','snow','dust'])).length,0);
 }
-console.log('Map 1.2–1.5: layers, receipts, live warnings, repairs and stable multi-hazard markers passed');
+const snapshot={map_chronicle:[{episode:'swarm',active:true,cities:{a:{people:0}}}],
+ map_regional:{cities:{a:{hits:{},watch:true}}}};
+const recorded=project(bare,snapshot,active);
+assert.deepEqual(shown('a',[],recorded).map(t=>t.key),['chronicle']);
+assert.equal(snapshot.map_regional.cities.a.watch,true);
+assert.equal(visible(recorded,new Set(['chronicle'])).length,0);
+snapshot.map_chronicle[0].active=false;
+assert.equal(shown('a',['locust'],project(bare,snapshot,active))[0].key,'history');
+console.log('Map 1.2–1.6: layers, receipts, live warnings, repairs and stable multi-hazard markers passed');

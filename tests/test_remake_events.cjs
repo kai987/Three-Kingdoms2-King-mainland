@@ -48,7 +48,16 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
 (async()=>{
  assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['shaking']}})),'earthquake');
  assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['tsunami']}})),'flood');
- const sceneIds=Object.keys(KINDS).filter(k=>k!=='quake_damage').map(kind=>sceneForEvent(row(1,kind)));
+ const chronicled=row(1,'disaster_chronicle',{year:208,month:12,day:1,person_ids:[],city_ids:['nanjun'],factions:[],audience:'world',
+  details:{episode:'chibi',people:0,recruits:0,troops:11,crop:0,premium:0}});
+ assert(validEvent(chronicled));
+ assert(!validEvent({...chronicled,year:209}));
+ assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
+ assert.equal(sceneForEvent(chronicled),'red-cliffs');
+ for(const [episode,scene] of Object.entries({sanfu:'drought',swarm:'drought',famine:'grain-traded',jianan:'officer-treated',luoyang:'officer-treated'})){
+  assert.equal(sceneForEvent({...chronicled,details:{episode}}),scene);
+ }
+ const sceneIds=Object.keys(KINDS).filter(k=>!['quake_damage','disaster_chronicle'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
  assert.equal(sceneIds.length,112);
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));

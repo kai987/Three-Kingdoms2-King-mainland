@@ -1499,6 +1499,60 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Map 1.6 links historical drought and epidemics to Disaster 1.8 records',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_regional_hazards import Regional
+from remake.session import CampaignSession
+from pathlib import Path
+for name,turn in [('194-06',4),('208-10',7),('217-07',13)]:
+    case=Regional()
+    case.session=CampaignSession([Path('game/data/campaigns/'+name+'.json')],record_journal=False)
+    case.open(1,9,'wei')
+    case.at(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland194-06');
+ await page.locator('input[name=faction][value=wei]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#chronicle-disaster-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ const modal=page.locator('#map-disasters'),events=page.locator('#event-dialog');
+ await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(9);
+ for(const [i,key,city,label] of [[0,'famine','jiyin','關中與兗州'],[1,'chibi','nanjun','赤壁軍疫'],[2,'jianan','wei','北方大疫']]){
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'dated.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  const before=await tacticalSave(page);
+  const receipt=before.state.extension.events.items.find(r=>r.kind==='disaster_chronicle'&&r.details.episode===key);
+  await page.locator('#utility-menu summary').click();
+  await page.locator('#event-history').click();
+  await events.locator(`[data-event-history-entry="${receipt.id}"]`).click();
+  await expect(events.locator('#event-title')).toContainText(label);
+  await expect(events.locator('[data-chronicle-story='+key+'] a').first()).toBeVisible();
+  if(i===1)await page.screenshot({path:testInfo.outputPath('chibi.png'),scale:'css',animations:'disabled'});
+  await events.locator('[data-event-history-back]').click();
+  await events.locator('[data-event-history-close]').click();
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+  await page.locator('#map-layers').click();
+  const layer=modal.locator('[data-layer=chronicle]'),row=modal.locator('[data-report='+city+']');
+  await expect(row).toContainText(label);
+  await layer.click();await expect(layer).toHaveAttribute('aria-pressed','false');
+  await layer.click();await row.click();
+  const detail=modal.locator('[data-chronicle='+key+']');
+  await expect(detail).toBeVisible();
+  await expect(detail).toContainText(['+14','−3 / −3 / −3','人口減少'][i]);
+  if(!i)await page.screenshot({path:testInfo.outputPath('famine.png'),scale:'css',animations:'disabled'});
+  await modal.locator('[data-locate]').click();
+  await expect(page.locator('[data-disaster-city='+city+']')).toHaveAttribute('data-symbol','chronicle');
+  expect(await tacticalSave(page)).toEqual(before);
+ }
+});
+
 test('Map 1.5 marks regional weather, crowding and sea delays in Disaster 1.7',async({page},testInfo)=>{
  const script=`import json,sys
 sys.path.insert(0,'tests')

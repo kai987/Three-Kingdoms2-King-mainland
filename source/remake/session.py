@@ -148,7 +148,9 @@ class CampaignSession:
             state = self.game.state
             result['catalog']['map_road_status'] = map_road_status(
                 self.game.catalog, state, game=self.game, quotes=result['catalog'].get('travel_quotes'))
-            from . import road_disasters, seismic_belts, seismic_field, regional_hazards
+            from . import road_disasters, seismic_belts, seismic_field, regional_hazards, historical_disasters
+            if historical_disasters.ledger(state) is not None:
+                result['catalog']['map_chronicle'] = historical_disasters.view(state)
             if regional_hazards.pool(state):
                 result['catalog']['map_regional'] = regional_hazards.view(state)
             if seismic_field.enabled(state):

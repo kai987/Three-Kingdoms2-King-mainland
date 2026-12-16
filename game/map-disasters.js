@@ -1,4 +1,4 @@
-/* Map 1.2–1.5. Project settled receipts and current recovery quotes only. */
+/* Map 1.2–1.6. Project settled receipts and current recovery quotes only. */
 'use strict';
 (function(root){
  const layers={
@@ -67,8 +67,18 @@
     record(event.city_ids[0],event,[d.disaster],{gold:d.gold,grain:d.grain,reserves:d.reserves});
    }
   }
+  for(const {cities,...event} of catalog.map_chronicle||[]){
+   for(const [id,losses] of Object.entries(cities)){
+    const row=city(id);if(!row)continue;
+    const report={...event,...losses};
+    if(event.active)row.chronicle=report;
+    else (row.chroniclePast??=[]).unshift(report);
+   }
+  }
   for(const [id,impact] of Object.entries(catalog.map_regional?.cities||{})){
-   const row=city(id);if(row)row.regional=impact;
+   const row=city(id);if(!row)continue;
+   // The dated swarm is already happening, even if the local model only warns.
+   row.regional=row.chronicle?.episode==='swarm'&&impact.watch?{...impact,watch:false}:impact;
   }
   for(const {date,hits} of catalog.map_regional?.past||[]){
    for(const [id,kinds] of Object.entries(hits)){
@@ -111,6 +121,7 @@
    const add=(key,phase,warning)=>{
     if(!hidden.has(key)&&!types.some(t=>t.key===key))types.push({key,phase,warning});
    };
+   if(row.chronicle)add('chronicle','now',row.chronicle.episode);
    if(row.regional)for(const key of weatherKeys)if(row.regional.hits[key])add(key,'now');
    for(const cause of now?.causes||[]){
     if(cause==='drained')continue;
@@ -122,7 +133,7 @@
    if(s.damage||s.facilities||s.wall<100)add('wall','damage');
    if(s.waiting)add('people','damage');
    if(row.roads.length)add('closed','road');
-   if(row.weatherPast||row.past.length||s.received||Object.keys(s.moved||{}).length)add('history','past');
+   if(row.chroniclePast||row.weatherPast||row.past.length||s.received||Object.keys(s.moved||{}).length)add('history','past');
    if(!types.length)continue;
    // Local impact first, then warnings, unrepaired damage, and past records.
    if(types[0].key==='quake'&&types[1]?.phase==='now')types.unshift(types.splice(1,1)[0]);
@@ -136,6 +147,7 @@
  // Original 16-unit glyphs. The outline and caption also distinguish warnings
  // and ended incidents when the player cannot distinguish the palette.
  const symbols={
+  chronicle:['#ffc566','M1 3H13V12H3V3M13 4H15V14H3V12M5 6H11M5 9H10'],
   dust:['#ffcc79','M1 5H9Q14 5 13 2Q11 0 10 2M3 9H13M6 12H10Q15 12 12 15M1 13H3M4 2H6'],
   typhoon:['#86e6ff','M15 2Q4 1 3 8Q3 13 9 12Q13 11 13 8Q13 3 7 4Q2 5 2 11Q3 15 1 15M7 8H9'],
   locust:['#d6f868','M1 3L5 6L12 8L14 6L12 4L3 5M6 8L1 13M5 14L8 9L12 14M10 9L14 12M12 4L14 1'],
@@ -171,13 +183,16 @@
  const extra={
   aftershock:['餘震','余震'],facilities:['設施災損','施設被害'],population:['人口流失','人口流出']
  };
- function mount({regional,field,onOrder,rows,hidden,points,owners,world,signs,locale,name,roadLabel,focus,suppress,escape:esc}){
+ function mount({chronicles,regional,field,onOrder,rows,hidden,points,owners,world,signs,locale,name,roadLabel,focus,suppress,escape:esc}){
   const frame=document.querySelector('#stage .map-frame'),svg=frame.querySelector('#world-map');
   const overlay=svg.querySelector('#disaster-marks'),flows=svg.querySelector('#disaster-flows');
   const trigger=frame.querySelector('#map-layers'),modal=frame.querySelector('#map-disasters');
   const tc=(a,b)=>locale()==='ja'?b:a;
   const available=field?{...layers,field:['在途災情','行軍被害'],rescue:['救援路線','救援経路']}:layers;
   if(regional)Object.assign(available,regionalLayers);
+  if(chronicles)available.chronicle=['史載災情','史書の災害'];
+  const episodeTitle=id=>tc(...root.GameEvents.chronicles[id].title);
+  const shortEpisode=id=>episodeTitle(id).split('・').at(-1);
   const title=k=>tc(...available[k]),phase=p=>tc(...phases[p]);
   const entry=id=>esc(name(id))+(owners[id]==='neutral'?tc(' · 空城',' · 空白地'):'');
   const controls=()=>Object.keys(available).map(k=>
@@ -185,6 +200,7 @@
   const warning={crowding:['蝗群聚集警戒','蝗害の警戒'],water:['水源受損','水源被害'],port:['封港','港閉鎖'],slope:['邊坡警戒','斜面警戒'],
     embers:['餘火警戒','残り火注意'],downstream:['潰決警戒','決壊警戒'],lake:['河道阻塞','河道閉塞']};
   const summary=(types,degree)=>types.map(t=>{
+   if(t.key==='chronicle')return shortEpisode(t.warning);
    if(t.phase==='risk')return tc(...warning[t.warning]);
    if(t.key==='quake'&&degree)return title('quake')+' '+intensity[degree-6];
    return title(t.key);
@@ -249,11 +265,25 @@
   }
   const grades=[null,['輕','軽'],['中','中'],['重','重']];
   const titles=kinds=>orderedWeather(kinds).map(([k,n])=>title(k)+' · '+tc(...grades[n])).join('　');
-  function weatherReport(data){
+  function chronicleReport(d){
+   if(!d)return '';
+   const stats=[];
+   if(d.crop)stats.push([tc('當月減產','当月の減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
+   if(d.people)stats.push([tc('人口減少','人口減少'),d.people]);
+   if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
+   if(d.episode==='chibi')stats.push([tc('曹軍減員','曹操軍の減員'),d.troops],[tc('曹軍前三日機動力','曹操軍の初日から三日間'),'−3 / −3 / −3']);
+   return `<section data-chronicle="${d.episode}"><h3>${locale()==='ja'?episodeTitle(d.episode):esc(d.title)}</h3>
+    <p>${d.year}年${d.month}月 · ${d.active?tc('影響中','継続中'):tc('已結束','終了')}</p>
+    ${metrics(stats)}
+    ${d.active&&d.crop?`<p>${tc('與本月其他減產取最重值，官倉現糧不扣。','ほかの減収とは大きい方を適用。備蓄は維持します。')}</p>`:''}
+    ${d.active&&d.episode==='chibi'?`<p>${tc('僅曹軍受影響，同日天候取重。','曹操軍のみ。悪天候との重複時は大きい方を適用。')}</p>`:''}
+   </section>`;
+  }
+  function weatherReport(data,dated){
    if(!data)return '';
    const {hits,watch,density,crop,delay,sea,battle}=data;
    const stats=[];
-   if(crop)stats.push([tc('本月累計減產','今月の減収'),crop+'%']);
+   if(crop)stats.push([tc('本月累計減產','今月の減収'),Math.max(crop,dated?.crop||0)+'%']);
    if(delay)stats.push([tc('陸河路停行','陸路・河川の停止'),tc('旬初','旬初')+delay+tc('日','日')]);
    if(sea)stats.push([tc('海路停航','海路運休'),tc('旬初','旬初')+sea+tc('日','日')]);
    if(battle.length)stats.push([tc('雙方每日機動力','両軍の機動力'),battle.map(n=>'−'+n).join(' / ')]);
@@ -274,12 +304,13 @@
    if(s.facilities)stats.push([tc(...extra.facilities),s.facilities]);
    if(s.waiting!=null)stats.push([tc('待安置','未救済'),s.waiting]);
    if(s.dead)stats.push([tc('累計死亡','死亡累計'),s.dead]);
-   const history=(row.weatherPast||[]).map(({date,kinds})=>`<p data-weather-past>${date[0]}年${date[1]}月${date[2]}日 · ${titles(kinds)}</p>`).join('')+
+   const history=(row.chroniclePast||[]).map(chronicleReport).join('')+(row.weatherPast||[]).map(({date,kinds})=>`<p data-weather-past>${date[0]}年${date[1]}月${date[2]}日 · ${titles(kinds)}</p>`).join('')+
     Object.entries(s.moved||{}).map(([to,n])=>`<p>${tc('累計遷往','移住累計')} ${esc(name(to))} · ${n}</p>`).join('')+
     (s.received?`<p>${tc('累計接收','受入累計')} ${s.received}</p>`:'')+past.map(receipt).join('');
    return heading(entry(id))+`<nav><button type="button" data-back>‹ ${tc('圖層與城池','レイヤーと都市')}</button>
     <button type="button" data-locate>◎ ${tc('定位城池','地図で見る')}</button></nav>
-    ${weatherReport(row.regional)}
+    ${chronicleReport(row.chronicle)}
+    ${weatherReport(row.regional,row.chronicle)}
     ${stats.length?`<h3>${tc('現況','現況')}</h3>${metrics(stats)}`:''}
     ${warnings.length?`<h3>${tc('警戒與限制','警戒と制限')}</h3>`:''}
     ${warnings.map(({key,turns,target})=>{
@@ -404,6 +435,7 @@
      if(downstream&&!hidden.has('lake'))detail.push(tc('潰決警戒','決壊警戒')+downstream.turns+'旬');
      if(now?.degree&&!hidden.has('quake'))detail.push(intensity[now.degree-6]);
      if(s.wall<100&&!hidden.has('wall'))detail.push(tc('牆','壁')+s.wall);
+     if(first.key==='chronicle')detail.push(shortEpisode(first.warning));
      if(regionalLayers[first.key]&&row.regional?.hits[first.key])detail.push(title(first.key)+tc(...grades[row.regional.hits[first.key]]));
      if(s.waiting&&!hidden.has('people'))detail.push(tc('民','避')+s.waiting);
     }

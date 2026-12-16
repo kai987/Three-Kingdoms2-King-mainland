@@ -2,7 +2,7 @@
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
-from . import seismic_belts, winter_climate, winter_weather
+from . import seismic_belts, winter_climate, winter_weather, historical_disasters
 
 VERSION = seismic_belts.REGIONAL_VERSION
 NAMES = dict(dust='沙塵暴', typhoon='颱風', locust='蝗災', cold='寒潮',
@@ -212,7 +212,7 @@ def crop_percent(state, city, date):
     data = pool(state)
     # A rollover credits next month's grain before starting a new ledger.
     if data and date[0]*12+date[1] in (data['month'],data['month']+1):
-        return data['crop'].get(city,0)
+        return max(data['crop'].get(city,0), historical_disasters.crop_floor(state,city,data['month']))
     return 0
 
 

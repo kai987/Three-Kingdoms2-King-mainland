@@ -197,7 +197,29 @@
   luzon_landing:['朱應、康泰抵達呂宋','朱応・康泰、ルソンに到着'],
   luzon_settlement_completed:['呂宋築城完成','ルソンの築城完了']
  });
+ const CHRONICLE={
+  sanfu:{date:[194,4],title:['興平元年・三輔大旱','興平元年・三輔の大干ばつ'],scene:'drought',
+   story:['三輔自四月至七月少雨。朝廷遣使查問冤獄，獻帝避殿祈雨。','三輔では四月から七月まで干ばつが続き、献帝は正殿を離れ雨を祈りました。'],sources:['後漢書/卷9']},
+  swarm:{date:[194,6],title:['興平元年・蝗群蔽野','興平元年・蝗害'],scene:'drought',
+   story:['興平元年夏，旱勢未解，又見大蝗。濮陽相持的曹操、呂布兩軍也因糧荒撤離。','興平元年の夏、干ばつに続いて蝗害が広がり、濮陽で対峙した曹操と呂布の両軍も兵糧難で引き揚げました。'],sources:['後漢書/卷9','三國志/卷01']},
+  famine:{date:[194,7],title:['興平元年・關中與兗州大饑','興平元年・関中と兗州の大飢饉'],scene:'grain-traded',
+   story:['《武帝紀》記穀價每斛逾五十萬錢，饑民相食，曹操遣散新募吏兵。遊戲另計每批糧價，以預備兵表示新募兵員。','『武帝紀』によると穀物一斛が五十万銭を超え、飢えが極まり、曹操は新たに募った兵らを解散しました。本作では取引単価を別に設定し、予備兵を新兵とみなします。'],sources:['三國志/卷01','後漢書/卷9']},
+  chibi:{date:[208,12],title:['建安十三年・赤壁軍疫','建安十三年・赤壁の軍疫'],scene:'red-cliffs',
+   story:['《周瑜傳》記交鋒前曹軍已有疾患，《武帝紀》另記戰事不利、疫病與撤軍。本局由實際部署決定損失與勝負。','『周瑜伝』は開戦前の病を、『武帝紀』は敗戦と疫病、撤兵を伝えます。本作では実際の配置と戦況で結果が決まります。'],sources:['三國志/卷54','三國志/卷01']},
+  jianan:{date:[217,11],title:['建安二十二年・北方大疫','建安二十二年・北方の大疫'],scene:'officer-treated',
+   story:['大疫波及百姓與士人。曹丕致書吳質，追念先後離世的徐幹、陳琳、應瑒與劉楨。本局不因這條記載指定人物死亡。','疫病は民衆にも文人にも及び、曹丕は呉質への書簡で徐幹、陳琳、応瑒、劉楨を偲びました。本作では特定の人物の死を強制しません。'],sources:['與吳質書','三國志/卷01']},
+  luoyang:{date:[275,12],title:['咸寧元年・洛陽大疫','咸寧元年・洛陽の大疫'],scene:'officer-treated',
+   story:['《晉書》記咸寧元年十二月洛陽大疫，次年正月因疫停朝。史書所述死者甚眾，本作以較低比例表現全郡人口損失。','『晋書』によると咸寧元年十二月に洛陽で大疫が起こり、翌年正月の朝会も中止されました。本作では郡全体への影響を抑えています。'],sources:['晉書/卷003']}
+ };
+ function validChronicle(row){
+  const d=row.details,entry=d&&Object.hasOwn(CHRONICLE,d.episode)&&CHRONICLE[d.episode];
+  return !!entry&&row.year===entry.date[0]&&row.month===entry.date[1]&&row.day===1&&row.audience==='world'&&
+   row.city_ids?.length>0&&row.city_ids.length<=8&&row.person_ids?.length===0&&row.factions?.length===0&&
+   Object.keys(d).length===6&&['people','recruits','troops','crop','premium'].every(k=>Number.isSafeInteger(d[k])&&d[k]>=0)&&
+   d.crop<=100&&d.premium<=100&&d.people%100===0;
+ }
  const KINDS=Object.freeze({
+  disaster_chronicle:['史載災情','史書の災害'],
   quake_damage:['震後災情','震災続報'],
   earthquake:['地震速報','地震速報'],road_interrupted:['地震斷路','地震による通行止め'],road_restored:['道路復通','道路の復旧'],
   ...Object.fromEntries(Object.entries(CHAPTER_TEXT).map(([kind,chapter])=>[kind,chapter.title])),
@@ -289,6 +311,7 @@
  });
  function sceneForEvent(row){
   if(!Object.hasOwn(KINDS,row?.kind))return undefined;
+  if(row.kind==='disaster_chronicle')return CHRONICLE[row.details?.episode]?.scene||'drought';
   if(row.kind==='quake_damage')return row.details?.causes?.some?.(c=>['outburst','backwater','tsunami'].includes(c))?'flood':'earthquake';
   if(row.kind==='city_disaster')return row.details?.disaster==='flood'?'flood':'drought';
   return ESTABLISHED_SCENES[row.kind]??row.kind.replaceAll('_','-');
@@ -408,6 +431,7 @@
   if(row?.kind==='diplomacy_result'&&!validDiplomacyEvent(row))return false;
   if(Object.hasOwn(SOUTHERN_MISSION,row?.kind)&&!validSouthernMission(row))return false;
   if(row?.kind==='city_harvest'&&!validHarvest(row,cityCount))return false;
+  if(row?.kind==='disaster_chronicle'&&!validChronicle(row))return false;
   if(row?.kind==='quake_damage'&&!validDamage(row))return false;
   if(row?.kind==='earthquake'&&!validQuake(row,cityCount))return false;
   if(['road_interrupted','road_restored'].includes(row?.kind)&&!validRoadEvent(row))return false;
@@ -709,6 +733,7 @@
   return [...rows.values()].sort((a,b)=>b.id-a.id);
  }
  function automatic(row,player,inlineBattle=false){
+  if(row.kind==='disaster_chronicle')return true;
   if(player==='observer')return Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||['campaign_victory','campaign_defeat'].includes(row.kind);
   if(row.kind==='city_harvest')return row.factions.includes(player);
   if(row.kind==='tactic'&&inlineBattle)return false;
@@ -833,6 +858,15 @@
      return d.method==='owned'?text(`${who}重新裝備保管中的${gear}，已更新單挑攻防與重量效果。`,`${who}が保管中の${gear}を再装備し、一騎討ちの攻防と重量に反映しました。`):text(`${who}單挑擊敗${names({...row,person_ids:[d.from_person]}).people[0]}，取得${gear}。本次條件機率${d.chance}%；已記錄唯一持有權，不會重複發放。`,`${who}が${names({...row,person_ids:[d.from_person]}).people[0]}を一騎討ちで破り、${gear}を獲得しました。今回の条件確率は${d.chance}%です。唯一の所持権を記録し、重複発行しません。`);
     }
     case 'prevention_improved':return text(`${p}完成${c}防災整備，花費${d.gold}金；防災${d.preparedness_before} → ${d.preparedness_after}，災損${d.damage_before} → ${d.damage_after}。`,`${p}が${c}の防災整備を行いました。支出は資金${d.gold}、防災${d.preparedness_before} → ${d.preparedness_after}、被災度${d.damage_before} → ${d.damage_after}です。`);
+    case 'disaster_chronicle':{
+     const affected=row.city_ids.length;
+     const losses=[text(`本局波及 ${affected} 城。`,`本作では ${affected} 都市が影響を受けました。`)];
+     if(d.crop)losses.push(text(`減產 ${d.crop}%，每批買糧加 ${d.premium} 金。`,`減収 ${d.crop}%、購入単価は ${d.premium} 金上昇。`));
+     if(d.people)losses.push(text(`人口減少 ${d.people}。`,`人口が ${d.people} 人減少。`));
+     if(d.recruits)losses.push(text(`曹軍遣散預備兵 ${d.recruits}。`,`曹操軍の予備兵 ${d.recruits} 人を解散。`));
+     if(d.episode==='chibi')losses.push(text(`曹軍減員 ${d.troops}，本月在當地交戰，前三日機動力每日少得 3 點。`,`曹操軍の減員は ${d.troops} 人。今月の現地戦では最初の三日間、機動力が毎日 3 低下します。`));
+     return losses.join('');
+    }
     case 'quake_damage':{
      if(!validDamage(row))return text('接獲震後災情報告。','震災の続報が届きました。');
      const names=d.causes.map(k=>text(...SHOCK_CAUSES[k])).join('、');
@@ -1090,6 +1124,11 @@
     const body=text('《梁書》記孫權遣朱應、康泰通海南諸國，並記兩人出使扶南。本作設定兩人於244年出發、251年歸隊。途經呂宋及築城也是遊戲情節。','『梁書』は孫権が朱応と康泰を南海諸国に遣わし、二人が扶南へ赴いたと記しています。本作では244年に出発し、251年に復帰します。ルソンへの寄港と築城もゲーム上の設定です。');
     return `<aside class="event-history"><h3>${text('史實背景','史実の背景')}</h3><p>${escape(body)}</p><p><a href="https://zh.wikisource.org/zh-hant/梁書/卷54#海南諸國" target="_blank" rel="noopener noreferrer">${text('《梁書》卷54','『梁書』巻54')}</a></p></aside>`;
    }
+   if(row.kind==='disaster_chronicle'){
+    const entry=CHRONICLE[row.details.episode];
+    const links=entry.sources.map(p=>`<a href="https://zh.wikisource.org/wiki/${p}" target="_blank" rel="noopener noreferrer">${escape(p.replace('/','・'))}</a>`).join(' · ');
+    return `<aside class="event-history" data-chronicle-story="${row.details.episode}"><h3>${text('史實背景','史実の背景')}</h3><p>${escape(text(...entry.story))}</p><p class="event-history-sources">${links}</p></aside>`;
+   }
    const chapter=row.kind==='historical_longzhong'?CHAPTER_TEXT.historical_three_visits:CHAPTER_TEXT[row.kind];
    if(chapter){
     const links=chapter.sources.map(([label,url])=>`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`).join(' · ');
@@ -1163,6 +1202,7 @@
    return {backdrop,people,archive,caption};
   }
   function eventTitle(row){
+   if(row.kind==='disaster_chronicle')return text(...CHRONICLE[row.details.episode].title);
    if(row.kind==='earthquake'&&row.details.aftershock)return text('餘震速報','余震速報');
    if(row.kind==='transport_returned'&&row.details.reason==='empty_closed')return text('空運隊結案','空の輸送隊の任務終了');
    if(row.kind==='march_retreat'&&['node_wait_rescue','node_wait_no_exit'].includes(row.details.reason))return text('部隊滯留','部隊の足止め');
@@ -1390,5 +1430,5 @@
    dispose(){clear();disposed=true;modal?.removeEventListener?.('cancel',onCancel);modal?.removeEventListener?.('close',onClose);parent?.removeEventListener?.('close',requestPump);doc?.removeEventListener?.('game-language-change',onLanguage);}
   });
  }
- if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent};else root.GameEvents={create,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
+ if(typeof module==='object'&&module.exports)module.exports={create,validEvent,eventRows,historyRows,campaignKey,groupRows,KINDS,sceneForEvent};else root.GameEvents={create,chronicles:CHRONICLE,shockCauses:SHOCK_CAUSES,damageLabels:DAMAGE_LABELS};
 })(typeof window==='object'?window:globalThis);

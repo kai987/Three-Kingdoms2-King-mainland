@@ -6,7 +6,7 @@ conquests, consume random numbers, or acknowledge/advance a game from the UI.
 from copy import deepcopy
 import re
 from . import historical_campaigns, observer, southern_mission, three_visits, runan_campaign
-from . import grain_units, seismic_damage
+from . import grain_units, seismic_damage, historical_disasters
 from .battle_supply import COALITION_LIMIT, denominator, MAX_BATTLE_DAILY_UNITS
 from .city_development import LIMITS as DEVELOPMENT_LIMITS, POPULATION_UNIT, valid_population
 from .civil_staff import PORTRAITS as CIVIL_PORTRAITS
@@ -58,6 +58,7 @@ ROAD_EVENTS = {'road_interrupted', 'road_restored'}
 ROAD_DETAILS = {'event', 'source', 'piece', 'duration', 'magnitude', 'intensity', 'radius_km', 'roads', 'towns'}
 DETAILS = {
     **{kind: ROAD_DETAILS for kind in ROAD_EVENTS},
+    'disaster_chronicle': historical_disasters.DETAILS,
     'quake_damage': seismic_damage.DETAILS,
     'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns', 'losses', 'recovery', 'aftershock'},
     'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': set(),
@@ -675,6 +676,8 @@ def validate(campaign, state):
             event_details = {key: value for key, value in event_details.items() if key != 'grain_receipt'}
         if not value_ok(event_details):
             raise ValueError('Campaign event JSON value')
+        if row['kind'] == historical_disasters.EVENT and historical_disasters.ledger(state) is None:
+            raise ValueError('Historical disaster disabled')
         if row['kind'] == 'quake_damage':
             seismic_damage.validate_event(state, row)
         if row['kind'] in ROAD_EVENTS or row['kind'] == 'earthquake':

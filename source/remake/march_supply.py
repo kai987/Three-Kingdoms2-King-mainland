@@ -592,7 +592,8 @@ def process_march_supply(game,state,through_turn=None):
     return used
 
 
-def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,allow_road=False,allow_quakes=False):
+def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,allow_road=False,allow_quakes=False,
+             army_state=None,army_owner=None):
     if not isinstance(supply,dict) or supply.get('schema') not in (SCHEMA,WEIGHTED_SCHEMA):
         raise ValueError('Segment supply fields')
     actual_version=book_version(supply)
@@ -609,6 +610,8 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
     road_fields={'road_checks','road_start'}&supply.keys()
     if allow_road and weighted:
         fields=fields|road_fields
+    if army_state is not None and 'chibi' in supply:
+        fields=fields|{'chibi'}
     if allow_quakes and 'quakes' in supply:
         fields=fields|{'quakes'}
     if set(supply)!=fields or version is not None and actual_version!=version:
@@ -630,7 +633,7 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
         distance=0
         for index,leg in enumerate(quote['routes']):
             distance+=leg['days']*scale;nodes[distance]=quote['path'][index+1]
-    numbers=fields-{'quakes','schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter','road_checks'}
+    numbers=fields-{'chibi','quakes','schema','waiting','retreat_requested','refills','starvation','periods','closed_tick','ration_manifests','winter','road_checks'}
     if any(type(supply[k])is not int or not 0<=supply[k]<=
            (MAX_TRAVELLING_SOLDIERS if k=='lost' else LIMIT) for k in numbers):
         raise ValueError('Segment supply integers')
@@ -748,6 +751,9 @@ def validate(supply,quote,departure_turn,state_turn,*,game=None,version=None,all
                 raise ValueError('City supplied a unit that was elsewhere')
     if 'quakes' in supply:
         seismic_field.validate_book(supply)
+    if 'chibi' in supply:
+        from .historical_disasters import validate_march
+        validate_march(supply,quote,positions,army_state,army_owner)
     hunger=supply['starvation']
     if not isinstance(hunger,list) or len(hunger)!=len(hungry_ticks):raise ValueError('Segment supply hunger ledger')
     lost=0

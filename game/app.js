@@ -723,6 +723,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('地震規則','地震ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="chronicle-disaster-option" type="radio" name="quakes" value="9" ${campaignQuakes===9?'checked':''}> ${battleText('Disaster 1.8 · 包含 1.7 及興平饑荒、赤壁軍疫、建安與洛陽大疫','Disaster 1.8 · 1.7 に加えて興平の飢饉、赤壁の軍疫、建安と洛陽の大疫')}</label>
    <label class="setup-winter"><input id="regional-disaster-option" type="radio" name="quakes" value="8" ${campaignQuakes===8?'checked':''}> ${battleText('Disaster 1.7 · 地震、沙塵暴、颱風、蝗災、寒潮、雹災、雪災與霜災','Disaster 1.7 · 地震・砂塵嵐・台風・蝗害・寒波・雹害・雪害・霜害')}</label>
    <label class="setup-winter"><input id="quake-field-option" type="radio" name="quakes" value="7" ${campaignQuakes===7?'checked':''}> ${battleText('Disaster 1.6 · 在途受災、斷路救援、戰場震災與流民遷徙','Disaster 1.6 · 行軍被害、救援、戦場の震災と避難民の移住')}</label>
    <label class="setup-winter"><input id="quake-cascade-option" type="radio" name="quakes" value="6" ${campaignQuakes===6?'checked':''}> ${battleText('Disaster 1.5 · 餘震、軍民傷亡、城牆受損、堰塞湖、疫病與海嘯','Disaster 1.5 · 余震、軍民の死傷、城壁被害、土砂ダム、疫病と津波')}</label>
@@ -1193,7 +1194,7 @@ function renderMap(){
   seas:preview?.sea_routes||view.catalog.sea_routes||[],discovered:!preview?view.catalog.discovered_routes||[]:[],
   rivers:preview?.river_routes||view.catalog.river_routes||[],
   regional:preview?.regional_roads||view.catalog.regional_roads||[],
-  conditions,quakes,reports,regionalHazards:!preview&&!!view.catalog.map_regional,field:preview?null:view.catalog.map_field,winter:!preview&&!!view.catalog.weather,
+  conditions,quakes,reports,regionalHazards:!preview&&!!view.catalog.map_regional,chronicle:preview?null:view.catalog.map_chronicle,field:preview?null:view.catalog.map_field,winter:!preview&&!!view.catalog.weather,
   ...(wharves.length?{wharves:wharves.map(n=>[n.id,n.owner,n.status,n.position])}:{}),
   action:mapAction?{kind:mapAction.kind,source:mapAction.source,targets:mapAction.targets}:null
  });
@@ -1384,7 +1385,7 @@ function renderMap(){
   roadSigns=bindRoadMap(conditions);
   const names=reports?new Map(active.map(c=>[c.id,shortMapName(c.name||c.id)])):null;
   disasterMap=reports?GameMapDisasters.mount({
-   regional:view.catalog.map_regional,field:view.catalog.map_field,onOrder:payload=>command('field_response',payload),
+   chronicles:view.catalog.map_chronicle,regional:view.catalog.map_regional,field:view.catalog.map_field,onOrder:payload=>command('field_response',payload),
    rows:reports,hidden:hiddenMapLayers,points:new Map(active.map(c=>[c.id,mapPosition(c)])),
    owners,world,signs:roadSigns,locale:()=>GameI18n.locale,name:id=>GameI18n.t(names?.get(id)||id),
    roadLabel:i=>roadMapMessage(conditions[i]),escape:escapeHtml,

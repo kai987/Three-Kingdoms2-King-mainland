@@ -176,6 +176,13 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-disaster-chronicle",
+      "title": "Map 1.6 links historical drought and epidemics to Disaster 1.8 records",
+      "groups": ["map", "economy", "logistics", "save", "battle"],
+      "scenario_ids": ["mainland194-06", "mainland208-10", "mainland217-07"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-regional-hazards",
       "title": "Map 1.5 marks regional weather, crowding and sea delays in Disaster 1.7",
       "groups": ["map", "economy", "logistics", "save", "battle"],

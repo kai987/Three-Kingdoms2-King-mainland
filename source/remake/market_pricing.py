@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 
-from . import economic_regions, economy_rules
+from . import economic_regions, economy_rules, historical_disasters
 
 FIELD = 'regional_market_rules_version'
 STAGE = 'regional_market_experiment_stage'
@@ -140,6 +140,8 @@ def snapshot(game, state, city, town=None):
     base_buy, base_sell = (facilities.market_base(game, town, direction, state) for direction in ('buy', 'sell'))
     season = facilities.MARKET_MONTHLY_ADJUSTMENTS[state.month - 1]
     adjust = ADJUSTMENTS[band]
+    # Supply shock affects the asking price only. Avoid a resale windfall.
+    base_buy += historical_disasters.premium(state,city)
     buy, sell = prices(base_buy, base_sell, season, adjust)
     quote = dict(turn=state.turn, town=town, snapshot_stock=stock, supply=supply, band=BANDS[band],
                 base_buy=base_buy, base_sell=base_sell, season=season, adjustment=adjust, buy=buy, sell=sell,
