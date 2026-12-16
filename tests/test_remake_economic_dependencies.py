@@ -223,6 +223,32 @@ class PlanningTests(TestCase):
         self.assertNotIn('priced_city_rows',self.game._ai_routes[1])
         self.check(list(original.cities), **args)
 
+    def test_city_orders_reprice_both_endpoints_and_failed_orders_clear_all(self):
+        from types import SimpleNamespace
+        plan = self.plan()
+        source, target, other, fourth = list(plan.budgets)[:4]
+        for channel in ('ordinary', 'granary', 'local', 'regional'):
+            with self.subTest(channel=channel):
+                cache = CityOfferCache()
+                cache.refresh(self.state, 'wei', plan)
+                order = SimpleNamespace(channel=channel, source=source,
+                                        target=source if channel == 'local' else target)
+                lanes = {(source, other), (other, target), (other, fourth)}
+                cache.lanes.update(dict.fromkeys(lanes, 1))
+                memos = (cache.roster_totals, cache.budgets, cache.economy_rows)
+                for memo in memos:
+                    memo.update(plan.budgets)
+                cache.after_order(order, True)
+                cache.refresh(self.state, 'wei', plan)
+                affected = {order.source, order.target}
+                self.assertEqual(set(cache.lanes), {lane for lane in lanes if affected.isdisjoint(lane)})
+                for memo in memos:
+                    self.assertEqual(set(memo), set(plan.budgets) - affected)
+                cache.after_order(order, False)
+                self.assertFalse(cache.lanes)
+                self.assertTrue(all(not memo for memo in memos))
+                self.assertIsNone(cache.plan)
+
     def test_external_inputs_and_phase_exit_do_not_contaminate_the_saved_prices(self):
         game,state = self.game,self.state
         first = self.plan()

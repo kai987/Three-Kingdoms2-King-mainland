@@ -195,6 +195,103 @@ class CoordinationTests(TestCase):
         self.assertIsNone(cache.reverse)
         self.assertTrue(cache.conflicts(state, quote))
 
+    def test_escort_eligibility_shared_across_locked_and_absent_choices_until_replan(self):
+        from remake.supply_sources import SupplySources
+        game = self.recovery(capacity=True)
+        state = game.state
+        city = max((c for c in state.cities.values() if c.owner == 'wei'),
+                   key=lambda c: len(c.roster.officer_ids))
+        choices = logistics._eligible(game, state, city, absent=(), automatic=True, capacity_checks=True)
+        first, second = sorted(choices, key=logistics._key)[:2]
+        for ident in choices:
+            state.officers[ident].troops = 12
+        context = SupplySources(game, state, 'wei')
+        def pick(absent, locked, key=logistics._key):
+            return context.pick(game, state, city, dict(reserve_officers=0), absent, locked, key)
+
+        with patch.object(logistics, '_eligible', wraps=logistics._eligible) as eligible:
+            self.assertEqual(pick((), {first}), second)
+            self.assertEqual(pick({first}, ()), second)
+            self.assertEqual(pick((), ()), first)
+            self.assertEqual(pick((), (), lambda i: i != second), second)
+            self.assertEqual(eligible.call_count, 1)
+            state.officers[second].troops = 1
+            context = SupplySources(game, state, 'wei')
+            self.assertEqual(pick((), ()), second)
+            self.assertEqual(eligible.call_count, 2)
+
+    def test_replanning_rechecks_grain_committed_to_marches(self):
+        from remake.supply_sources import SupplySources
+        game = self.recovery(capacity=True)
+        state = game.state
+        city = next(c for c in state.cities.values() if c.owner == 'wei')
+        city.grain = 700
+        held = dict(city=city.id, reserved=500, army=1)
+        with patch.object(staging_supply, 'active', return_value=[held]) as active:
+            for quantity in (500, 680, 800, 0):
+                held['reserved'] = quantity
+                context = SupplySources(game, state, 'wei')
+                active.reset_mock()
+                for _ in range(2):
+                    self.assertEqual(context.unstaged(state, city), max(0, 700 - quantity))
+                active.assert_called_once_with(state)
+
+    def test_replay_reprices_only_changed_pairs_and_preserves_repeated_blockers(self):
+        from remake.transport_offer_cache import CityOfferCache
+        game = self.recovery()
+        state = game.state
+        state.phase = 'ai'
+        op = transport_candidates.Pass(game, state, 'wei', efficient=False)
+        op.city_offers = CityOfferCache()
+        keys = [str(i) for i in range(130)]
+        requests = [Demand('wei', 'city', key, 1, 30, 100, 100) for key in keys[-2:]]
+        reverse, holds = set(), []
+        priced = []
+
+        def quote(batch, plan, *, sources):
+            for req in batch:
+                for source in sources:
+                    priced.append((source, req.target))
+                    reasons = op._reasons(req, source)
+                    if (source, req.target) in reverse:
+                        reasons['reverse'] += 1
+                    else:
+                        reasons['late'] += 1
+                        reasons['late'] += 1
+            return ()
+
+        def replay():
+            op.next_plan()
+            priced.clear()
+            plan = SimpleNamespace(budgets=dict.fromkeys(keys, 1), cities=dict.fromkeys(keys, 1))
+            self.assertEqual(list(op._city_offer_page(requests, plan)), [])
+            for req in requests:
+                expected = [('late', 260)]
+                if ('0', req.target) in reverse:
+                    expected = [('late', 258), ('reverse', 1)]
+                self.assertEqual(list(op.failures[req.key].items()), expected)
+
+        with (patch.object(op, '_city_routes', side_effect=quote),
+              patch.object(command_books, 'remaining', return_value=3) as books,
+              patch.object(grain_dispatch, '_reverse_shipments', return_value=reverse),
+              patch('remake.market_pricing.stage', return_value=0),
+              patch('remake.strategic_granary.commitments', return_value=holds)):
+            replay()
+            self.assertEqual(len(priced), 260)
+            replay()
+            self.assertEqual(priced, [])
+            reverse.add(('0', '128'))
+            replay()
+            self.assertEqual(priced, [('0', '128')])
+            reverse.clear()
+            replay()
+            holds.append(dict(owner='wei', source='1', target='65', id=1, load=100, rations=5))
+            replay()
+            self.assertCountEqual(priced, [(a, b) for a in ('1', '65') for b in keys[-2:]])
+            books.return_value = 1
+            replay()
+            self.assertEqual(len(priced), 260)
+
     def test_fresh_rejections_preserve_repeated_reasons_and_lane_order(self):
         from remake.transport_offer_cache import CityOfferCache
         game = self.recovery()
