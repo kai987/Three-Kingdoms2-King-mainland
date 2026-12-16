@@ -1300,10 +1300,12 @@ class HistoricalCampaignTests(unittest.TestCase):
             self.finish_pending_battles(legacy)
         relocate = history._relocate_court
         stocks = {}
-        def record_relocation(state, cities):
+        campaign = game
+        def record_relocation(state, cities, *, game):
+            self.assertIs(game, campaign)
             for label in ('before', 'after'):
                 if label == 'after':
-                    result = relocate(state, cities)
+                    result = relocate(state, cities, game=game)
                 stocks[label] = {city: {
                     **{key: getattr(state.cities[city], key) for key in ('gold', 'grain', 'reserves')},
                     'population': state.extension['city_development']['cities'][city]['population']

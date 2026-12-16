@@ -70,6 +70,15 @@ async function dismissEvents(page){
  }
  await expect(events).toBeHidden();
 }
+async function expectEventPortrait(page){
+ // Speakers move into the dialogue overlay. Their extra cast portrait is hidden.
+ const overlay=page.locator('#event-dialog .event-overlay');
+ const name=await overlay.locator('.event-person img').first().getAttribute('alt');
+ expect(name).toBeTruthy();
+ const portrait=overlay.getByRole('img',{name,exact:true});
+ await expect(portrait).toHaveCount(1);
+ await expect(portrait).toBeVisible();
+}
 async function openBattleHistoryEntry(page,event){
  const menu=page.locator('#utility-menu');
  if(await menu.getAttribute('open')===null)await menu.locator('summary').click();
@@ -654,7 +663,7 @@ test('phantom seals only movement with bilingual counts, actual contact, daily e
  const history=await openBattleHistoryEntry(page,castResult.save.state.extension.events.items.at(-1));
  await expect(page.locator('#event-description .event-facts')).toContainText('付与時カウント3');
  await page.locator('#event-dialog [data-language-picker]').selectOption('zh-Hant');await expect(page.locator('#event-description .event-facts')).toContainText('施放時計數3');
- await expect(page.locator('#event-dialog .event-person img').first()).toBeVisible();await evidence(page,testInfo,'phantom-committed-event-tc');
+ await expectEventPortrait(page);await evidence(page,testInfo,'phantom-committed-event-tc');
  await closeBattleHistoryEntry(history);expect(await save(page)).toEqual(castResult.save);
  proof.push({kind:'cast',count:3,rng_delta:1,event:castResult.save.state.extension.events.items.at(-1).details});
 
@@ -708,7 +717,7 @@ test('chain applies independent connected water counts with bilingual movement-o
  expect(after.save.state.battle.attackers).toEqual(before.save.state.battle.attackers);expect(after.save.state.battle.defenders).toEqual(before.save.state.battle.defenders);
  const history=await openBattleHistoryEntry(page,after.save.state.extension.events.items.at(-1));
  await expect(page.locator('#event-description .event-facts')).toContainText('付与時カウント'+cast.counts.join('／'));await page.locator('#event-dialog [data-language-picker]').selectOption('zh-Hant');
- await expect(page.locator('#event-description .event-facts')).toContainText('3支水上敵隊');await expect(page.locator('#event-dialog .event-person img').first()).toBeVisible();
+ await expect(page.locator('#event-description .event-facts')).toContainText('3支水上敵隊');await expectEventPortrait(page);
  await evidence(page,testInfo,'chain-independent-water-event-tc');await closeBattleHistoryEntry(history);expect(await save(page)).toEqual(after.save);
  proof.push({kind:'cast',targets:cast.targets,counts:cast.counts,bridge:cast.bridge,draws:4,event:after.save.state.extension.events.items.at(-1).details});
  await load(page,restricted.save,'controlled-chain-restricted.json');await page.locator(`[data-actor="${restricted.target}"]`).click();await page.locator(`[data-target="${restricted.actor}"]`).click();
@@ -759,7 +768,7 @@ test('qimen targets enemies with daily losses and experience, bilingual receipts
   if(row.kind==='daily'){
    const history=await openBattleHistoryEntry(page,result.save.state.extension.events.items.at(-1));
    await expect(page.locator('#event-title')).toContainText('奇門の日界効果');await expect(page.locator('#event-description .event-facts')).toContainText('損兵合計'+expected.rows.reduce((sum,tick)=>sum+tick.loss,0));
-   await page.locator('#event-dialog [data-language-picker]').selectOption('zh-Hant');await expect(page.locator('#event-title')).toContainText('奇門日界效果');await expect(page.locator('#event-description .event-facts')).toContainText(expected.experience_gain?'增加經驗'+expected.experience_gain:'合計損兵');await expect(page.locator('#event-dialog .event-person img').first()).toBeVisible();await evidence(page,testInfo,'qimen-daily-committed-loss-and-xp-tc');await closeBattleHistoryEntry(history);expect(await save(page)).toEqual(result.save);
+   await page.locator('#event-dialog [data-language-picker]').selectOption('zh-Hant');await expect(page.locator('#event-title')).toContainText('奇門日界效果');await expect(page.locator('#event-description .event-facts')).toContainText(expected.experience_gain?'增加經驗'+expected.experience_gain:'合計損兵');await expectEventPortrait(page);await evidence(page,testInfo,'qimen-daily-committed-loss-and-xp-tc');await closeBattleHistoryEntry(history);expect(await save(page)).toEqual(result.save);
   }else{
    expect(prior.save.state.battle.defenders.find(u=>u.id===row.target).troops).toBe(0);expect(result.save.state.rng.draws-prior.save.state.rng.draws).toBe(1);await expect(page.locator(`[data-target="${row.target}"] [data-qimen-count]`)).toHaveCount(0);
   }
