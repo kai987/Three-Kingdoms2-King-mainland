@@ -149,6 +149,37 @@ class MarchPreviewTests(unittest.TestCase):
                 self.assertEqual(result['restrictions'], [dict(reason=reason, mode='land',
                     date=date, route_id=restricted, **{'from': 'yuyang', 'to': 'liaoxi'})])
 
+    def test_road_signs_track_the_exact_closed_curve_without_advancing_the_campaign(self):
+        session = opening('207-09', 'wei')
+        catalog = session.game.catalog
+        marked = catalog.marked_land_routes
+        # Only the static filter is cached. The same session changes months
+        # without reloading its catalog or advancing a command revision.
+        for month in (6, 7, 8):
+            with self.subTest(month=month):
+                session.game.state.month = month
+                before = json.dumps(session.to_dict(), sort_keys=True)
+                revision = session.revision
+                rows = session.view()['catalog']['map_road_status']
+                self.assertIs(catalog.marked_land_routes, marked)
+                self.assertEqual([r['rain'] for r in rows if r['kind'] == 'ziwu'], [month >= 7])
+                closed = [r for r in rows if r['kind'] == 'closed']
+                self.assertEqual([r['id'] for r in closed], ['liaoxi:yuyang:land'] if month == 7 else [])
+                if closed:
+                    row = closed[0]
+                    self.assertEqual(row['reopens'], [207, 8])
+                    self.assertEqual(row['reason'], 'coastal_road_seasonal_flood_record')
+                    parts = GEOMETRY['liaoxi:yuyang:land']['parts']
+                    self.assertEqual(row['paths'], [part['d'] for part in parts])
+                    row['paths'].clear()
+                    row['reopens'].clear()
+                    fresh = session.view()['catalog']['map_road_status']
+                    other = next(r for r in fresh if r['kind'] == 'closed')
+                    self.assertTrue(other['paths'])
+                    self.assertEqual(other['reopens'], [207, 8])
+                self.assertEqual(session.revision, revision)
+                self.assertEqual(json.dumps(session.to_dict(), sort_keys=True), before)
+
     def test_browser_route_quotes_are_read_only_and_bound_to_the_revision(self):
         session = opening('235-01', 'wei')
         scenario = next(iter(session.catalogs))

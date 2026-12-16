@@ -53,6 +53,19 @@ function environment(){
  return {context,counts,elements,stage,cities:()=>cityElements,render:()=>context.renderMap(),markup:()=>markup};
 }
 const env=environment(),{context,counts,elements}=env;
+{
+ const rows=[{id:'a:b:land',kind:'closed',source:'a',target:'b',paths:['M1 2L3 4'],reason:'coastal_road_seasonal_flood_record',reopens:[207,8]},
+  {id:'b:a:land',kind:'ziwu',source:'b',target:'a',paths:['M2 1L4 3'],rain:true}];
+ const layers=context.roadMapLayers(rows);
+ assert.match(layers.lines,/class="map-condition closed" data-road-condition="a:b:land"/);
+ assert.match(layers.signs,/濱海道水患 · 207年8月恢復通行/);
+ assert.match(layers.notes,/子午谷雨季/);
+ assert.doesNotMatch(layers.signs,/b:a:lulong/);
+ context.GameI18n.locale='ja';
+ assert.match(context.roadMapLayers(rows).notes,/207年8月に再開/);
+ context.GameI18n.locale='zh-Hant';
+ assert.equal(context.roadMapLayers([]).lines,'');
+}
 // A static alias must never replace or join the dated name on any map control.
 context.view.catalog.map_presentation.city_names.a={displayName:'後甲'};
 env.render();const svg=elements.get('world-map'),nav=context.mapNavigation,city=env.cities()[0],zoom=elements.get('map-zoom-in');

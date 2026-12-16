@@ -205,6 +205,12 @@ class Catalog:
         return frozenset(row['name'] for row in self.by_id.values())
 
     @cached_property
+    def marked_land_routes(self):
+        """Only immutable candidates, never the current closures or city set."""
+        return tuple(r for r in self.data.get('travel_routes', ())
+                     if r['mode'] == 'land' and (r.get('closures') or r.get('special')))
+
+    @cached_property
     def infrastructure_routes(self):
         return transport_infrastructure.compile_routes(self)
 

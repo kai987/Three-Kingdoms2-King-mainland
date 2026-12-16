@@ -144,7 +144,9 @@ class CampaignSession:
         result['catalog']['city_profiles']=profiles_at(self.game.catalog.data,year,month)
         result['catalog']['frontier_outposts']=frontier_outposts_view(self.game.catalog.data,self.game.state)
         if self.game.state:
+            from .march_preview import map_road_status
             state = self.game.state
+            result['catalog']['map_road_status'] = map_road_status(self.game.catalog, state)
             development = result['catalog']['city_development']['cities']
             city_keys = dict.fromkeys((*self.game.catalog.data.get('city_income', {}), *state.cities))
             income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)

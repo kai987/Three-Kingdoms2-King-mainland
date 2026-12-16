@@ -115,7 +115,9 @@
       "groups": [
         "map"
       ],
-      "scenario_ids": [],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
       "scenario_scope": "unbound"
     },
     {

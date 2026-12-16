@@ -14,6 +14,42 @@ def _route_geometry():
     return json.loads(path.read_text(encoding='utf-8'))['routes']
 
 
+def _closure_at(route, date):
+    return next((p for p in route.get('closures', ())
+                 if tuple(p['from']) <= date < tuple(p['to'])), None)
+
+
+def map_road_status(catalog, state):
+    """Read visible roads from the same dated rules and curves as march previews."""
+    date = (state.year, state.month)
+    rows = []
+    for route in catalog.marked_land_routes:
+        a, b = route['from'], route['to']
+        if a not in state.cities or b not in state.cities:
+            continue
+        period = _closure_at(route, date)
+        if period:
+            kind = 'closed'
+        elif available(route, *date) and route.get('special') in ('yinping', 'ziwu'):
+            kind = route['special']
+        else:
+            continue
+        # Pair lookup would also flag an open, parallel road such as Lulong.
+        shapes = _route_geometry().get(route['id'], {}).get('parts', ())
+        paths = [part['d'] for part in shapes if part['mode'] == 'land']
+        if not paths:
+            continue
+        row = dict(id=route['id'], source=a, target=b, kind=kind, paths=paths)
+        if period:
+            row['reopens'] = list(period['to'])
+            row['reason'] = route.get('history', {}).get('review', {}).get('classification')
+        elif kind == 'ziwu':
+            policy = catalog.data.get('travel_hazards', {}).get('ziwu', {})
+            row['rain'] = state.month in policy.get('rain_months', (7, 8, 9))
+        rows.append(row)
+    return rows
+
+
 def _route_segments(data, route, source, target):
     """Project a quoted leg onto its exact compiled map curves."""
     parent = route.get('parent_route')
@@ -64,8 +100,7 @@ def _route_restrictions(data, routes, state, source, target):
                 if opens and date < tuple(opens):
                     restrictions.append(dict(info, reason='not_yet_open', date=list(opens)))
                 else:
-                    closure = next((period for period in route.get('closures', ())
-                                    if tuple(period['from']) <= date < tuple(period['to'])), None)
+                    closure = _closure_at(route, date)
                     closed = dict(info, reason='closed')
                     if closure:
                         closed['date'] = list(closure['to'])

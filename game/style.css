@@ -1027,6 +1027,8 @@ max-height:288px
 .map-bottom-bar{display:contents}
 .map-labels-full{display:none}
 #map-date{grid-row:1;grid-column:5;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px;white-space:nowrap;font:15px/1.2 var(--display);color:#382817}
+#map-roads{grid-row:1;grid-column:3}
+#map-roads[aria-pressed=true]{background:#392713;color:#fff2ca}
 .map-weather-control{grid-row:1;grid-column:4}
 .map-dock>button,.map-weather-control button{font-size:14px;padding:2px 7px;min-height:36px;white-space:nowrap}
 #map-weather-key{grid-column:1/-1}
@@ -1038,6 +1040,7 @@ max-height:288px
  .map-dock{grid-template-columns:auto auto auto 1fr;gap:4px;padding:3px}
  .map-toolbar{grid-column:1/-1}
  .map-zoom-controls{grid-row:2}
+ #map-roads{grid-row:2;grid-column:2}
  .map-weather-control{grid-row:2;grid-column:3}
  #map-date{grid-row:2;grid-column:4;justify-self:end;font-size:14px}
  .map-dock button,.map-toolbar .city-jump select{min-height:36px}
@@ -1048,6 +1051,10 @@ max-height:288px
  .map-zoom-controls output{min-width:40px;font-size:13px}
  #map-date{font-size:12px;gap:1px;padding:1px}
 }
+#map-fill{display:none}
+body[data-map-screen] #map-fill{display:block;white-space:nowrap;border-left:2px solid #000;border-right:0}
+#map-fullscreen{display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;border-left:2px solid #000;border-right:0}
+@container(max-width:740px){#map-fullscreen>span{display:none}}
 #map-picker{width:min(410px,calc(100% - 24px));padding:12px}
 #map-picker[open]{display:flex;flex-direction:column;gap:10px}
 #map-picker header{display:flex;align-items:center;justify-content:space-between}
@@ -1143,14 +1150,44 @@ stroke-dasharray:7 3
 .map-toolbar button.selected:hover:not(:disabled){background:#000;color:var(--paper)}
 
 /* Unowned castles are solid white and have no faction ownership bar. */
-.road-underlay,.road-line{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.road-underlay{stroke:#e4b45e;stroke-width:4.1}
-.road-line{stroke:#704518;stroke-width:1.9}
+/* Every land surface uses the same ink and casing. Widths are in screen
+   pixels, stepped with the fitted camera scale, including mobile overview. */
+#world-map{--road-bed:2.65;--road-ink:1.25;--lane:1.3}
+#world-map[data-ink=small]{--road-bed:1.95;--road-ink:1;--lane:1.05}
+#world-map[data-ink=near]{--road-bed:4.9;--road-ink:2.3;--lane:1.7}
+#world-map[data-ink=close]{--road-bed:7.4;--road-ink:3.6;--lane:2.2}
+#map-land-geometry,.road-underlay,.road-line,.river-lane,.coastal-lane,.map-condition path{
+ fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke
+}
+.road-underlay{stroke:#ffe2a1;stroke-width:var(--road-bed,4.1)}
+.road-line{stroke:#5b3014;stroke-width:var(--road-ink,1.9)}
+#stage[data-network=true] #world-map image{filter:saturate(.48) brightness(.76)}
+#stage[data-network=true] [data-road-tier=trunk] .road-underlay{stroke:#fff2bf;stroke-width:calc(var(--road-bed) + 1.1)}
+#stage[data-network=true] [data-road-tier=trunk] .road-line{stroke:#813b0e;stroke-width:calc(var(--road-ink) + .5)}
+.map-condition path{stroke:#ffae22;stroke-width:2.4;stroke-dasharray:5 4}
+.map-condition.closed path{stroke:#ff3729;stroke-width:3;stroke-dasharray:6 5}
+.map-condition .condition-bed,.map-condition.closed .condition-bed{stroke:#28150b;stroke-width:5;stroke-dasharray:none}
+.map-condition-sign{cursor:pointer;fill:#ffc34c;stroke:#251804;stroke-width:1.5}
+.map-condition-sign.closed{fill:#ae0f0f;stroke:white}
+.map-condition-sign path{stroke-width:2;stroke-linecap:round}
+.map-condition-sign:focus-visible,.map-condition-sign:hover{outline:2px solid white}
+#stage:not([data-network=true]) :is(.map-condition,.map-condition-sign).hazard{display:none}
+#map-road-key{grid-column:1/-1;position:relative;max-height:86px;overflow:auto}
+#map-road-key:not([hidden]){display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:3px;font:14px/1.3 var(--ui)}
+.map-key{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.map-key::before{content:"";width:24px;border-top:2px solid #5b3014}
+.map-key.trunk::before{border-top:4px solid #813b0e}
+.map-key.river::before{border-top:3px dotted #244587}
+.map-key.sea::before{border-top:3px dashed #244587}
+#map-road-key button{min-height:30px;font:inherit;padding:3px 6px;border:1px solid currentColor}
+#map-road-key button.hazard{color:#6d3907;background:#ffeab5}
+#map-road-key button.closed{color:white;background:#971e13}
+#map-road-key button:focus{outline:2px solid #000;outline-offset:1px}
 .map-city-name{font-family:Unifont,monospace;fill:#fcfcfc;stroke:#000;stroke-width:.18em;paint-order:stroke;stroke-linejoin:round;cursor:pointer}
 .city-information{display:grid;gap:12px}
 .city-information p{margin:0}
 .city-information .roster-scroll{max-height:260px;flex:none}
-.coastal-lane{fill:none;stroke:#f8d878;stroke-width:2.4;stroke-dasharray:9 7;stroke-linecap:round;stroke-linejoin:round;filter:none;pointer-events:none}
+.coastal-lane{stroke:#ffeb92;stroke-width:var(--lane,2.4);stroke-dasharray:6 5}
 .travel-estimate{border:2px solid #000;padding:10px;font-size:16px;line-height:1.55}
 .route-risks{border-left:4px solid #000;padding:0 0 0 10px;margin:12px 0;font-size:15px;line-height:1.55}
 .route-risks p{margin:6px 0}
@@ -1231,7 +1268,7 @@ dialog:has([data-domestic-dialog]) .dialog-actions{position:sticky;bottom:-24px;
 [data-autosave-recovery]{display:grid;gap:12px;margin-top:20px;padding-top:16px;border-top:2px solid var(--line)}
 [data-autosave-recover]{white-space:normal;text-align:left;overflow-wrap:anywhere}
 
-.river-lane{fill:none;stroke:#d4e9ff;stroke-width:1.2;stroke-dasharray:3 3;stroke-linecap:butt;pointer-events:none}
+.river-lane{stroke:#e0fcff;stroke-width:var(--lane,1.2);stroke-dasharray:1.2 3.4}
 
 #scenario-count{margin:8px 0;line-height:1.5}
 #scenario-version-warning{padding:10px 12px;margin:8px 0 12px;border:2px solid currentColor;line-height:1.5;background:#ffe8b8}
@@ -1292,3 +1329,80 @@ dialog:has([data-domestic-dialog]) .dialog-actions{position:sticky;bottom:-24px;
 .wharf-route-preview [data-wharf-preview-mode="land"]{stroke:#895a29}
 .wharf-route-preview [data-wharf-preview-mode="river"]{stroke:#155487}
 .wharf-route-preview circle{fill:#f8d484;stroke:#241809;stroke-width:1.5}
+
+/* Full-window strategy view. Move the real controls above the map and keep
+   native dialogs in the top layer. No cloned menus, saves or commands. */
+body[data-map-screen]{
+ --tray-edge:max(10px,env(safe-area-inset-bottom));
+ --panel-edge:calc(var(--tray-edge) + 56px);
+ --panel-height:calc(100dvh - var(--panel-edge) - max(12px,env(safe-area-inset-top)));
+ overflow:hidden;max-width:none;padding:0;display:block
+}
+body[data-map-screen] main{container-type:normal;margin:0}
+body[data-map-screen] main .game-layout{display:block}
+body[data-map-screen] #stage:has(#world-map){
+ display:block;position:fixed;inset:0;height:auto;width:auto;aspect-ratio:auto;
+ border:0;outline:0;background:#080e0e;overflow:visible
+}
+body[data-map-screen] .map-frame{height:100%;width:100%;border:0;outline:0}
+body[data-map-screen] #world-map{height:100%;width:100%;background:#080e0e;aspect-ratio:auto}
+body[data-map-screen] :is(.mobile-inspector-bar,#map-fullscreen){display:none}
+body[data-map-screen] #notice:not(:empty){
+ position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+ z-index:6;max-width:min(90vw,720px);max-height:18dvh;overflow:auto;background:var(--paper)
+}
+body[data-map-screen] .map-frame>.map-action-prompt{position:absolute;top:8px;left:8px;right:8px}
+#map-tray:not([hidden]){
+ position:fixed;z-index:12;bottom:var(--tray-edge);left:50%;transform:translateX(-50%);
+ display:flex;align-items:stretch;gap:2px;padding:3px;background:#161e20;border:1px solid #efd294;
+ box-shadow:0 2px 0 #0b1114,0 3px 15px #0008;max-width:calc(100vw - 12px)
+}
+#map-tray.folded{left:max(10px,env(safe-area-inset-left));transform:none}
+#map-tray button{
+ min-width:0;padding:2px clamp(8px,1.6vw,21px);min-height:40px;background:#253438;
+ color:#ffedc6;border:0;white-space:nowrap;font:16px/1.2 var(--ui)
+}
+#map-tray [data-map-panel=fold]{font:22px/1 var(--ui);min-width:40px;padding:0}
+#map-tray [data-map-panel=exit]{color:#ffd6c4;background:#552c23}
+#map-tray button[aria-controls][aria-expanded=true]::after{content:" ×"}
+#map-tray button:hover,#map-tray button:focus-visible{color:#fff;background:#435553}
+#map-tray [aria-controls][aria-expanded=true]{color:#24180b;background:#f1c780}
+body[data-map-screen] :is(.topbar,.journal,.map-dock,#inspector,.map-march-panel){
+ position:fixed;z-index:10;inset:auto 12px var(--panel-edge) auto;
+ width:min(465px,calc(100vw - 24px));max-height:var(--panel-height);
+ min-height:0;margin:0;overflow:auto;overscroll-behavior:contain;
+ background:var(--paper);border:4px double #211913;outline:2px solid #ffdeb0;
+ outline-offset:0;box-shadow:0 8px 32px #0009
+}
+body[data-map-screen] #map-dock{
+ width:min(920px,calc(100vw - 24px));left:50%;right:auto;transform:translateX(-50%);
+ padding:6px
+}
+body[data-map-screen] #map-menu{
+ width:min(510px,calc(100vw - 24px));grid-template-columns:1fr;left:12px;right:auto;gap:8px;padding:12px
+}
+body[data-map-screen] .topbar nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:4px}
+body[data-map-screen] .topbar nav button{min-width:0;padding:4px;font-size:14px;white-space:normal}
+body[data-map-screen] .topbar .nav-full{display:none}
+body[data-map-screen] .topbar .nav-short:not([hidden]){display:inline}
+body[data-map-screen] .topbar nav:has(.utility-menu[open]){grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-map-screen] .utility-menu[open]{grid-column:1/-1}
+body[data-map-screen] .utility-panel{position:static;width:auto;outline:none;padding:8px}
+body[data-map-screen] .journal{height:min(300px,var(--panel-height))}
+body[data-map-screen][data-map-panel=orders] #inspector{height:min(720px,var(--panel-height));padding:12px;gap:10px;display:flex}
+body[data-map-screen] #inspector .setup-fields{grid-template-columns:1fr}
+body[data-map-screen] #map-march-panel{max-height:min(48dvh,var(--panel-height))}
+body[data-map-screen] #map-march-preview{max-height:none}
+body[data-map-screen]:not([data-map-panel=menu]) .topbar,
+body[data-map-screen]:not([data-map-panel=journal]) .journal,
+body[data-map-screen]:not([data-map-panel=orders]) #inspector,
+body[data-map-screen]:not([data-map-panel=tools]) .map-dock,
+body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
+@media(max-width:700px){
+ #map-tray button{padding:2px 7px;font-size:14px}
+ body[data-map-screen][data-map-panel=orders] #inspector{height:min(65dvh,var(--panel-height))}
+ body[data-map-screen] #map-dock{padding:3px}
+}
+@media(max-width:374px){
+ #map-tray button{padding:2px 4px;font-size:13px}
+}

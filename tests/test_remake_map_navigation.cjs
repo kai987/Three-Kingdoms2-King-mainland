@@ -10,6 +10,17 @@ assert.deepEqual(nearCities(points,200,150,2),['west']);
 const near=(a,b)=>assert(Math.abs(a-b)<1e-7,`${a} != ${b}`);
 function bounded(c){const b=c.box(),w=c.world;assert(c.zoom>=MIN_ZOOM&&c.zoom<=MAX_ZOOM);for(const n of Object.values(b))assert(Number.isFinite(n));if(b.width<w.width){assert(b.x>=w.x-1e-7);assert(b.x+b.width<=w.x+w.width+1e-7)}else near(c.x,w.x+w.width/2);if(b.height<w.height){assert(b.y>=w.y-1e-7);assert(b.y+b.height<=w.y+w.height+1e-7)}else near(c.y,w.y+w.height/2);}
 const world={x:-120,y:45,width:1352,height:1024};
+for(const size of [[1280,720],[390,844],[844,390],[320,720]]){
+ const view=new Camera(world,...size).fill(0,0);
+ bounded(view);
+ assert(view.box().width<=world.width+1e-7&&view.box().height<=world.height+1e-7);
+ const restored=new Camera(world,size[1],size[0],view.snapshot());
+ view.resize(size[1],size[0]);bounded(view);
+ assert.deepEqual(view.snapshot(),restored.snapshot());
+ assert(view.box().width<=world.width+1e-7&&view.box().height<=world.height+1e-7);
+ view.zoomAt(2);view.resize(...size);near(view.zoom,2);
+ view.reset();near(view.zoom,1);bounded(view);
+}
 const emptyInitial=new Camera(world,1000,500,null);near(emptyInitial.zoom,1);bounded(emptyInitial);
 const c=new Camera(world,1000,500);near(c.box().height,1024);near(c.box().width,2048);near(c.zoom,1);bounded(c);
 c.panPixels(1e8,-1e8);bounded(c);near(c.x,556);near(c.y,557);

@@ -1200,6 +1200,13 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
   expect(await page.locator('.map-dock').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(0);
  };
  await checkDock();
+ const lines=await map.evaluate(svg=>['[data-road-tier=trunk]','[data-regional-road]','[data-access-road]','[data-road]'].map(group=>{
+  const path=svg.querySelector(group+' .road-line');
+  return path&&[getComputedStyle(path).strokeWidth,getComputedStyle(path).vectorEffect];
+ }));
+ const stroke=await map.evaluate(svg=>getComputedStyle(svg).getPropertyValue('--road-ink').trim());
+ expect(parseFloat(stroke)).toBeGreaterThanOrEqual(1);
+ expect(lines).toEqual(Array(4).fill([stroke+'px','non-scaling-stroke']));
  await page.locator('#region').click();
  for(const id of ['hanzhong','zitong'])await expect(map.locator(`[data-city-label="${id}"]`)).toBeVisible();
  await page.locator('#all-map').click();
@@ -1218,6 +1225,38 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await page.locator('#map-query').press('Enter');
  await expect(page.locator('#city-jump')).toHaveValue('hanzhong');
  await expect(map).toHaveAttribute('data-zoom','3');
+ // Setup selection shows city information before returning to the map.
+ await expect(page.locator('#dialog')).toBeVisible();await closeDialog(page);
+ const tray=page.locator('#map-tray'),panel=key=>tray.locator(`[data-map-panel="${key}"]`);
+ await page.locator('#map-fullscreen').click();
+ await expect(tray).toBeVisible();await expect(page.locator('#map-dock')).toBeHidden();
+ await expect(page.locator('#inspector')).toBeHidden();
+ await expect(map).toHaveAttribute('data-zoom','3');
+ await panel('orders').click();await expect(page.locator('#scenario')).toBeVisible();
+ await panel('tools').click();await expect(page.locator('#scenario')).toBeHidden();
+ await expect(page.locator('#region')).toBeInViewport({ratio:1});
+ await page.locator('#map-roads').click();await expect(page.locator('#map-road-key')).toBeVisible();
+ await page.locator('#map-roads').click();await page.locator('#all-map').click();
+ await expect(page.locator('#map-dock')).toBeHidden();
+ await panel('tools').click();await page.locator('#map-fill').click();
+ for(const [width,height] of [[390,844],[844,390],[390,844]]){
+  await page.setViewportSize({width,height});
+  await expect.poll(()=>map.evaluate(svg=>{
+   const view=svg.viewBox.baseVal,art=svg.querySelector(':scope > image'),rect=svg.getBoundingClientRect();
+   return Math.abs(view.width/view.height-rect.width/rect.height)<.001&&
+    Math.abs(rect.width-innerWidth)<1&&Math.abs(rect.height-innerHeight)<1&&
+    view.width<=art.width.baseVal.value+.01&&view.height<=art.height.baseVal.value+.01;
+  })).toBe(true);
+ }
+ await panel('journal').click();await expect(page.locator('#journal')).toBeVisible();
+ await panel('journal').click();await expect(page.locator('#journal')).toBeHidden();
+ await panel('fold').click();await expect(tray.locator('button:visible')).toHaveCount(1);
+ await page.screenshot({path:testInfo.outputPath('folded-map.png')});
+ await panel('fold').click();await panel('exit').click();
+ await expect(tray).toBeHidden();await expect(page.locator('#inspector')).toBeVisible();
+ await expect(map).toHaveAttribute('data-zoom','1');
+ await checkDock();
+ await expect(page.locator('#city-jump')).toHaveValue('hanzhong');
  expect(errors.get(page)).toEqual([]);
 });
 
