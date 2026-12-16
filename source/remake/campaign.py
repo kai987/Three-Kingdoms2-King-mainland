@@ -207,6 +207,12 @@ class Catalog:
         return frozenset(row['name'] for row in self.by_id.values())
 
     @cached_property
+    def disaster_river_cities(self):
+        # Riverbank exposure follows the authored waterways, even if closed.
+        return frozenset(route[edge] for route in self.data.get('river_routes', ())
+                         for edge in ('from', 'to'))
+
+    @cached_property
     def disaster_land_routes(self):
         from .route_network import variants
         return {r['id']: r for r in variants(self.data.get('travel_routes', ()))

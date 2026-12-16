@@ -323,17 +323,28 @@
  const clone=value=>JSON.parse(JSON.stringify(value));
  const beltId=(event,year)=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*$/.test(event)&&(!year||event.startsWith(`belt-${year}-`));
  const inRange=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
+ const QUAKE_HAZARDS=Object.freeze({none:['',''],landslide:['山崩','山崩れ'],debris_flow:['山崩轉泥石流','山崩れと土石流'],flood:['河岸潰淹','河岸の決壊'],fire:['火災','火災']});
+ function validQuakeLoss(loss,id){
+  return loss&&Object.keys(loss).length===10&&loss.city===id&&typeof loss.secondary==='string'&&
+   Object.hasOwn(QUAKE_HAZARDS,loss.secondary)&&inRange(loss.stock,0,100000000)&&
+   inRange(loss.grain_loss,0,loss.stock)&&inRange(loss.residents,0,1999999)&&
+   inRange(loss.population_loss,0,loss.residents)&&loss.population_loss%100===0&&
+   inRange(loss.preparedness,0,99)&&inRange(loss.prior_damage,0,50)&&
+   inRange(loss.damage_added,0,50-loss.prior_damage)&&inRange(loss.level,0,3);
+ }
  function validQuake(row,cityCount){
   const d=row.details,o=d?.origin;
   return row.audience==='world'&&row.person_ids?.length===0&&row.factions?.length===0&&
-   d&&Object.keys(d).length===6&&beltId(d.event,row.year)&&inRange(d.magnitude,55,80)&&
+   d&&Object.keys(d).length===(Object.hasOwn(d,'losses')?7:6)&&beltId(d.event,row.year)&&inRange(d.magnitude,55,80)&&
    Array.isArray(d.belt)&&d.belt.length===2&&d.belt.every(s=>typeof s==='string'&&s.length>0&&s.length<=64)&&
    o&&Object.keys(o).length===6&&inRange(o.lon,9000,13500)&&inRange(o.lat,1500,4400)&&
    inRange(o.strike,0,179)&&inRange(o.depth,1,70)&&inRange(o.major,0,5000)&&
    inRange(o.minor,0,o.major)&&inRange(d.roads,0,475)&&Array.isArray(d.towns)&&
    d.towns.length<=cityCount&&Array.isArray(row.city_ids)&&row.city_ids.length===d.towns.length&&
    new Set(row.city_ids).size===d.towns.length&&d.towns.every((t,i)=>Array.isArray(t)&&t.length===2&&
-    row.city_ids[i]===t[0]&&inRange(t[1],6,d.magnitude>=66?9:d.magnitude>=60?8:7));
+    row.city_ids[i]===t[0]&&inRange(t[1],6,d.magnitude>=66?9:d.magnitude>=60?8:7))&&
+   (!Object.hasOwn(d,'losses')||(Array.isArray(d.losses)&&d.losses.length===d.towns.length&&
+    d.losses.every((loss,i)=>validQuakeLoss(loss,row.city_ids[i]))));
  }
  function validRoadEvent(row){
   const d=row.details;
@@ -780,7 +791,16 @@
      const o=d.origin,mag='M'+(d.magnitude/10).toFixed(1);
      const coords=`${(o.lat/100).toFixed(2)}°N ${(o.lon/100).toFixed(2)}°E`;
      const scale=['Ⅵ','Ⅶ','Ⅷ','Ⅸ+'];
-     const towns=d.towns.map(([id,n])=>names({...row,city_ids:[id]},false).cities[0]+' '+scale[n-6]).join('、');
+     const towns=d.towns.map(([id,n],i)=>{
+      const title=names({...row,city_ids:[id]},false).cities[0]+' '+scale[n-6];
+      const loss=d.losses?.[i];if(!loss)return title;
+      const cause=loss.secondary==='none'?'':' · '+text(...QUAKE_HAZARDS[loss.secondary]);
+      const items=[cause];
+      if(loss.damage_added)items.push(text('設施災損','施設被害')+' +'+loss.damage_added);
+      if(loss.grain_loss)items.push(text('倉糧','兵糧')+' −'+loss.grain_loss);
+      if(loss.population_loss)items.push(text('人口流失 ','人口流出 ')+loss.population_loss);
+      return title+items.join(' ');
+     }).join('、');
      const axes=`${(o.major/5).toFixed(1)} × ${(o.minor/5).toFixed(1)} km`;
      return text(
       `${d.belt[0]} ${mag}，震中 ${coords}，深度 ${o.depth} 公里。${o.major?'烈度 Ⅵ 以上範圍約 '+axes+'。':'地表未達烈度 Ⅵ。'}${towns?'城池烈度估計為 '+towns+'。':o.major?'城池均未達 Ⅵ。':''}${d.roads?d.roads+' 段陸路受阻，點地圖紅叉查看復通時間。':'陸路未因本次地震中斷。'}`,

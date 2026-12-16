@@ -58,7 +58,7 @@ ROAD_EVENTS = {'road_interrupted', 'road_restored'}
 ROAD_DETAILS = {'event', 'source', 'piece', 'duration', 'magnitude', 'intensity', 'radius_km', 'roads', 'towns'}
 DETAILS = {
     **{kind: ROAD_DETAILS for kind in ROAD_EVENTS},
-    'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns'},
+    'earthquake': {'event', 'belt', 'origin', 'magnitude', 'roads', 'towns', 'losses'},
     'campaign_start': {'difficulty', 'scenario_title'}, 'officer_appeared': set(),
     'recruit_success': {'actor'}, 'recruit_failure': {'actor'},
     'defection': {'from_faction', 'to_faction', 'actor'},

@@ -718,6 +718,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('地震規則','地震ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="quake-loss-option" type="radio" name="quakes" value="3" ${campaignQuakes===3?'checked':''}> ${battleText('Disaster 1.2 · 斷路、城池受損、人口流失與糧損','Disaster 1.2 · 通行止め、都市被害、人口流出と兵糧損失')}</label>
    <label class="setup-winter"><input id="seismic-belt-option" type="radio" name="quakes" value="2" ${campaignQuakes===2?'checked':''}> ${battleText('Disaster 1.1 · 地震帶、城池烈度與斷路','Disaster 1.1 · 地震帯・都市の震度と通行止め')}</label>
    <label class="setup-winter"><input id="road-disaster-option" type="radio" name="quakes" value="1" ${campaignQuakes===1?'checked':''}> ${battleText('Disaster 1.0 · 僅在陸路發震','Disaster 1.0 · 陸路のみで発生')}</label>
   </fieldset>

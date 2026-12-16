@@ -1328,7 +1328,7 @@ test('graded city granary expands once and survives a browser save',async({page}
  expect(errors.get(page)).toEqual([]);
 });
 
-async function openBeltEarthquake(page,seed){
+async function openBeltEarthquake(page,seed,losses=false){
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
  await page.locator('input[name=faction][value=liu_yan]').check();
@@ -1336,6 +1336,11 @@ async function openBeltEarthquake(page,seed){
  await expect(page.locator('#disaster-options input[value="0"]')).toBeChecked();
  await page.locator('#road-disaster-option').check();
  await page.locator('#seismic-belt-option').check();
+ if(losses){
+  await page.locator('#public-granary-option').check();
+  await page.locator('#quake-loss-option').check();
+  await expect(page.locator('#seismic-belt-option')).not.toBeChecked();
+ }
  await expect(page.locator('#road-disaster-option')).not.toBeChecked();
  await page.locator('.setup-options:not(#setup-experiments) > summary').click();
  await page.locator('.seed-settings > summary').click();
@@ -1345,6 +1350,34 @@ async function openBeltEarthquake(page,seed){
  await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
  return report;
 }
+
+test('Disaster 1.2 posts one city loss with closed roads and restores it without another debit',async({page})=>{
+ const report=await openBeltEarthquake(page,'28106',true);
+ await expect(report.locator('.event-facts')).toContainText(/九真 Ⅶ.*設施災損 \+3.*倉糧 −882.*人口流失 100.*2 段陸路/);
+ await dismissHistoryOpening(page);
+ const signs=page.locator('#world-map [data-road-sign^="quake-"]');
+ await expect(signs).toHaveCount(2);
+ await expect(page.locator('#world-map [data-epicentre="belt-190-songma"]')).toHaveCount(1);
+ const saved=await tacticalSave(page),x=saved.state.extension;
+ expect(x.events.items.filter(row=>row.kind==='earthquake')).toHaveLength(1);
+ expect(x.road_disasters.version).toBe(3);
+ expect(x.public_granary.version).toBe(1);
+ expect(x.city_development.cities.jiuzhen.population).toBe(25600);
+ expect(x.facilities.cities.jiuzhen.damage).toBe(3);
+ expect(saved.state.cities.jiuzhen.grain).toBe(38868);
+ await page.locator('#city-jump').selectOption('shujun');
+ await clickCityCommand(page,'city-civic');await page.locator('#facility-civic-granary').click();
+ await expect(page.locator('#granary-quake-protection')).toContainText('目前可減少 0%');
+ await closeDialog(page);
+ const download=page.waitForEvent('download');await page.locator('#save').click();
+ const buffer=await readFile(await(await download).path());
+ await page.reload();await enterScenarioMenu(page);
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'quake-loss.json',mimeType:'application/json',buffer});
+ await waitIdle(page);await expect(signs).toHaveCount(2);
+ expect(await tacticalSave(page)).toEqual(saved);
+ expect(errors.get(page)).toEqual([]);
+});
 
 test('Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads',async({page})=>{
  const report=await openBeltEarthquake(page,'28106');

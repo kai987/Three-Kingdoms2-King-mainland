@@ -134,6 +134,20 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "quake-loss",
+      "title": "Disaster 1.2 posts one city loss with closed roads and restores it without another debit",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "vietnam-earthquake",
       "title": "Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads",
       "groups": [

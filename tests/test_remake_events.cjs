@@ -82,6 +82,19 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  const quakeDetails={event:'belt-190-taiwan-west',belt:['臺灣西部','台湾西部'],origin,magnitude:77,roads:0,towns:[['enemy',7]]};
  const quake=row(1,'earthquake',{audience:'world',person_ids:[],city_ids:['enemy'],factions:[],details:quakeDetails});
  assert(validEvent(quake,2));
+ const loss={city:'enemy',stock:39750,residents:25700,preparedness:40,prior_damage:0,level:0,
+  secondary:'fire',grain_loss:977,population_loss:100,damage_added:5};
+ const damage={...quake,details:{...quakeDetails,losses:[loss]}};
+ assert(validEvent(damage,2));
+ for(const losses of [null,[],[null],[loss,loss],...[{stock:1},{city:'home'},{level:4},{prior_damage:48},
+     {population_loss:1},{population_loss:30000},{secondary:'invented'},{secondary:'constructor'}].map(change=>[{...loss,...change}])]){
+  assert(!validEvent({...quake,details:{...quakeDetails,losses}},2));
+ }
+ for(const [locale,pattern] of [['zh-Hant',/長安 Ⅶ.*火災.*設施災損 \+5.*倉糧 −977.*人口流失 100/],
+                               ['ja',/長安 Ⅶ.*火災.*施設被害 \+5.*兵糧 −977.*人口流出 100/]]){
+  const ui=fixture();ui.i18n.locale=locale;ui.events.observe(view([damage]),{newGame:true});ui.drain();
+  assert.match(ui.modal.innerHTML,pattern);ui.events.dispose();
+ }
  for(const invalid of [{event:'belt-191-background'},{magnitude:81},{roads:-1},{towns:[]},{towns:[['home',7]]},
     {origin:{...origin,depth:0}},{origin:{...origin,minor:4000}},{belt:['臺灣西部']}])
   assert(!validEvent({...quake,details:{...quakeDetails,...invalid}},2));

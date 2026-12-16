@@ -254,11 +254,14 @@
   }
   function granaryBody(g){
    const amount=n=>escape(shown(n));
+   const protectedStock=getView()?.game?.extension?.road_disasters?.version===3?
+    `<p class="small" id="granary-quake-protection">${text('地震時每級糧倉減少一成糧損，目前可減少','地震時の兵糧損失を一段階ごとに 10% 軽減。現在の軽減率')} ${amount(g.level*10)}%</p>`:'';
    const room=g.over?text(`超額 ${amount(g.over)}，用完超額前只可支取。`,`${amount(g.over)} 超過。解消するまで引き出しのみ可能です。`):text(`尚可入庫 ${amount(g.free)}`,`空き ${amount(g.free)}`);
    return `<fieldset id="facility-granary-info"><legend>${text('官倉','官倉')} ${amount(g.grade)} / 9${g.headquarters?` · 本拠 +${amount(g.bonus)}%`:''}</legend>
     <p><strong>${text('存糧','貯蔵量')} ${amount(record().grain)} / ${amount(g.capacity)}</strong> · ${room}</p>
     <p>${text('基礎容量','基本容量')} ${amount(g.base)} · ${text('糧倉','穀倉')} ${amount(g.level)} / ${amount(g.max_level)}${g.next_capacity==null?'':` · ${text('擴建後','増築後')} ${amount(g.next_capacity)}`}</p>
     <p class="small">${text('城池規模與設施等級決定基礎容量。每次擴建增加基礎容量的 25%，本拠另加 50%。','都市規模と施設等級で基本容量が決まります。増築ごとに基本容量の 25%、本拠にはさらに 50% 加算します。')}</p>
+    ${protectedStock}
     <p class="small">${text('滿倉時多餘收成無法入庫。累計未入庫','満杯時の余剰収穫は入りません。未収蔵の累計')} ${amount(g.uncollected)}</p></fieldset>`;
   }
   function civicBody(){

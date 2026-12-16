@@ -149,7 +149,7 @@ class CampaignSession:
             result['catalog']['map_road_status'] = map_road_status(
                 self.game.catalog, state, game=self.game, quotes=result['catalog'].get('travel_quotes'))
             from . import road_disasters, seismic_belts
-            if state.extension.get(road_disasters.POOL, {}).get('version') == seismic_belts.VERSION:
+            if state.extension.get(road_disasters.POOL, {}).get('version') in road_disasters.BELT_VERSIONS:
                 result['catalog']['map_earthquakes'] = seismic_belts.markers(self.game.catalog, state)
             development = result['catalog']['city_development']['cities']
             city_keys = dict.fromkeys((*self.game.catalog.data.get('city_income', {}), *state.cities))
