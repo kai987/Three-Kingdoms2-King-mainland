@@ -89,12 +89,13 @@ class Demand:
 
 
 def calculate(stock, forecast, *, holds=()):
+    limit = getattr(forecast, 'storage_limit', logistics.LIMIT)
     holds = tuple(holds)
     baseline = tuple((income, due, 0) for income, due, _ in forecast.timeline)
-    baseline_gaps, _, _ = faction_economy.balance(stock, baseline)
+    baseline_gaps, _, _ = faction_economy.balance(stock, baseline, limit=limit)
     possible = (*forecast.conditional_receipts.items(), *holds)
     gaps, closing, _ = faction_economy.balance(stock, forecast.timeline, possible,
-            before_meals=getattr(forecast, 'wharf_receipts', None))
+            before_meals=getattr(forecast, 'wharf_receipts', None), limit=limit)
     return Demand(baseline_gaps, forecast.gaps, gaps, closing, sum(amount for _, amount in holds))
 
 

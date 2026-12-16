@@ -662,9 +662,9 @@ test('new campaigns select the latest experiments and localize the observer tran
  }
  const experiments=page.locator('#setup-experiments');
  const defaultOff=experiments.locator('input[type=checkbox]:not(:checked)');
- await expect(defaultOff).toHaveCount(5);
+ await expect(defaultOff).toHaveCount(6);
  expect(await defaultOff.evaluateAll(nodes=>nodes.map(node=>node.id).sort())).toEqual([
-  'field-ambush-option','grain-timing-option','monsoon-cargo-option','monsoon-followup-option','winter-weather-option']);
+  'field-ambush-option','grain-timing-option','monsoon-cargo-option','monsoon-followup-option','public-granary-option','winter-weather-option']);
  const monsoon=experiments.locator('#monsoon-cargo-option');
  await expect(monsoon).toHaveAccessibleName(/季風海運/);
  const followup=experiments.locator('#monsoon-followup-option');
@@ -1290,6 +1290,41 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await expect(sign).toHaveAttribute('aria-label',/地震.*残り3旬/);
  await expect(page.locator('#map-road-key .closed').filter({hasText:'残り3旬'})).toBeVisible();
  await expect(map).toHaveAttribute('data-zoom','3');
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('graded city granary expands once and survives a browser save',async({page})=>{
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland190-01');
+ await page.locator('input[name=faction][value=liu_yan]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#public-granary-option').check();
+ await page.locator('#begin').click();await waitIdle(page);await dismissHistoryOpening(page);
+ await page.locator('#city-jump').selectOption('shujun');
+ const before=await tacticalSave(page);
+ const open=async()=>{await clickCityCommand(page,'city-civic');await page.locator('#facility-civic-granary').click();};
+ await open();
+ const panel=page.locator('#facility-granary-info');
+ await expect(panel).toContainText(/9 \/ 9.*本拠.*480000.*560000/s);
+ await expect(page.locator('#facility-total')).toContainText('400');
+ await closeDialog(page);
+ expect(await tacticalSave(page)).toEqual(before);
+ await open();
+ await page.locator('#facility-granary').click();await waitIdle(page);
+ await expect(panel).toContainText(/560000.*640000/s);
+ const after=await tacticalSave(page);
+ expect(after.state.extension.public_granary.levels.shujun).toBe(1);
+ expect(after.state.cities.shujun.gold).toBe(before.state.cities.shujun.gold-400);
+ expect(after.state.cities.shujun.grain).toBe(before.state.cities.shujun.grain);
+ expect(after.state.extension.command_books.factions.liu_yan.used).toBe(before.state.extension.command_books.factions.liu_yan.used+1);
+ await closeDialog(page);
+ const download=page.waitForEvent('download');await page.locator('#save').click();
+ const buffer=await readFile(await(await download).path());
+ await page.reload();await enterScenarioMenu(page);
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'granary.json',mimeType:'application/json',buffer});
+ await waitIdle(page);
+ expect(await tacticalSave(page)).toEqual(after);
  expect(errors.get(page)).toEqual([]);
 });
 

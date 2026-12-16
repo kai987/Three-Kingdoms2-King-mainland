@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from hashlib import sha256
 import json
 
+from . import public_granary
 from . import (city_economy, climate_regions, command_books, domestic, facilities, faction_economy,
                historical_campaigns, logistics, logistics_rules, logistics_strategy, strategic_granary as reserve,
                winter_agriculture, winter_climate, winter_travel, winter_weather)
@@ -22,7 +23,10 @@ def profile(game, state, city, budget, forecast):
     neighbors = game.catalog.granary_neighbors.get(city.id, ())
     contacts = sum(key in state.cities and historical_campaigns.transit_allowed(
         state, city.owner, state.cities[key].owner) for key in neighbors)
-    capacity = min(logistics.LIMIT, max(budget['target'], fixed*max(1, town), budget['regular']*town,
+    physical_limit = getattr(forecast, 'storage_limit', None)
+    if physical_limit is None:
+        physical_limit = public_granary.capacity(game, state, city)
+    capacity = min(physical_limit, max(budget['target'], fixed*max(1, town), budget['regular']*town,
                                         forecast.reserve))
     months = reserve.RULES['front_months'] if frontline else reserve.RULES['rear_months']
     winter, winter_due = 0, None
@@ -110,7 +114,7 @@ class Network:
         self.temporal = {}
         self.physical = {}
         self.escort_exclusions = {}
-        self.max_room = logistics.LIMIT
+        self.seats = public_granary.headquarters(game, state)
         self.target_pending = Counter()
         for row in reserve.commitments(state,except_id=except_id):
             self.target_pending[row['target']] += row['load']
@@ -363,7 +367,8 @@ class Network:
         first_ahead = max(1,logistics_rules.ceil_div(option['days'],10))
         forecast = self.plan.cities[city.id]
         receipts = sum(amount for ahead,amount in forecast.receipts.items() if ahead<=first_ahead)
-        limit = min(option['limit'],self.max_room-city.grain-pending-receipts)
+        room = min(logistics.LIMIT-city.grain, public_granary.room(game, state, city, self.seats))
+        limit = min(option['limit'], room-pending-receipts)
         if not needed or limit <= 0:
             return None
         if batch is not None and exact is None:
@@ -607,7 +612,8 @@ def view(game,state):
             last_update=prior['turn'] if prior else None, reason=prior['reason'] if prior else None,
             manual_target=prior['manual_target'] if prior else None,
             forecast=[dict(ahead=i,harvest=income,due=due,reliable=receipts,
-                           risky=forecast.risky_receipts.get(i,0),ending=min(logistics.LIMIT,ending+receipts),
+                           risky=forecast.risky_receipts.get(i,0),ending=public_granary.projected(
+                               ending, receipts, getattr(forecast, 'storage_limit', logistics.LIMIT)),
                            missing=gap[1]) for i,((income,due,receipts),ending,gap) in
                            enumerate(zip(forecast.timeline,forecast.balances,forecast.gaps),1)])
         if reserve.candidate(state):

@@ -121,6 +121,19 @@
       "scenario_scope": "unbound"
     },
     {
+      "id": "public-granary",
+      "title": "graded city granary expands once and survives a browser save",
+      "groups": [
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "vietnam-earthquake",
       "title": "Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads",
       "groups": [

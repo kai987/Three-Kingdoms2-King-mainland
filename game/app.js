@@ -135,6 +135,7 @@ function setupResourceSummary(id,preview,includeCities=false){
  ].join(' · ');
 }
 function factionBase(row){
+ if(view.catalog?.facilities?.headquarters)return view.catalog.facilities.headquarters[row.id];
  const cities=view.game?.cities||{};
  if(cities[row.city]?.owner===row.id)return row.city;
  const owned=Object.values(cities).filter(city=>city.owner===row.id);
@@ -668,6 +669,7 @@ function selectFaction(){
  if(dialog.open)dialog.close();
  // A new setup starts with the current rules. Scenario changes keep this form's choices.
  let campaignQuakes=0;
+ let campaignStorage=false;
  let campaignWinter=false, campaignClimate=true, campaignForecast=true, campaignColdWave=true, campaignEmergency=true;
  let campaignRegional=true, campaignRegionalTrade=true;
  let campaignGranary=true, campaignGranaryCandidate=true, campaignGranaryDispatch=true, campaignGranaryWinter=true, campaignGranaryRelay=true;
@@ -719,6 +721,7 @@ function selectFaction(){
    <label class="setup-winter"><input id="seismic-belt-option" type="radio" name="quakes" value="2" ${campaignQuakes===2?'checked':''}> ${battleText('Disaster 1.1 · 地震帶、城池烈度與斷路','Disaster 1.1 · 地震帯・都市の震度と通行止め')}</label>
    <label class="setup-winter"><input id="road-disaster-option" type="radio" name="quakes" value="1" ${campaignQuakes===1?'checked':''}> ${battleText('Disaster 1.0 · 僅在陸路發震','Disaster 1.0 · 陸路のみで発生')}</label>
   </fieldset>
+  <label class="setup-winter"><input id="public-granary-option" type="checkbox" ${campaignStorage?'checked':''}> ${battleText('分級官倉 · 九級容量、糧倉擴建與本拠加成','官倉の等級制 · 九段階の容量、増築と本拠補正')}</label>
   <label class="setup-winter"><input id="winter-weather-option" type="checkbox" ${campaignWinter?'checked':''}> ${battleText('改用舊版冬季天氣 V2.2.1','旧版の冬季天候 V2.2.1 を使用する')}</label>
   <label class="setup-winter"><input id="winter-climate-option" type="checkbox" ${campaignClimate?'checked':''}> ${battleText('啟用冬季氣候與農業 V2.3（實驗）','冬季気候・農業 V2.3 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('季節預報 V2.3.1（需啟用冬季氣候與農業）','季節予報 V2.3.1（冬季気候・農業が必要）')}</label>
@@ -771,6 +774,7 @@ function selectFaction(){
   $('#scenario').onchange=()=>draw($('#scenario').value);
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
+  $('#public-granary-option').onchange=event=>{campaignStorage=event.target.checked;};
   $('#disaster-options').onchange=event=>{campaignQuakes=Number(event.target.value);};
   const winterOption=$('#winter-weather-option'),climateOption=$('#winter-climate-option');
   const forecastOption=$('#winter-forecast-option'),waveOption=$('#winter-cold-wave-option');
@@ -856,6 +860,7 @@ function selectFaction(){
    const pending=setupPreview;setupPreview=null;
    weatherLayerVisible=false;
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
+       ...(campaignStorage?{public_granary_version:1}:{}),
        ...(campaignQuakes?{disaster_rules_version:campaignQuakes}:{}),
        ...(campaignLogistics212?{ai_logistics_strategy_version:212}:{}),
        ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},

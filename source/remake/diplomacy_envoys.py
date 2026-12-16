@@ -97,17 +97,19 @@ def _stock(state, city, resource):
     return treasures.count(state, city.id) if resource == 'treasure' else getattr(city, resource)
 
 
-def _space(state, city, resource):
+def _space(state, city, resource, *, game=None):
     if resource == 'treasure':
         if city.id not in state.extension.get('treasury', {}).get('cities', {}):
             return 0
         return 99 - _stock(state, city, resource)
+    if resource == 'grain':
+        return diplomacy.gift_space(game, state, city, resource)
     return treasures.LIMIT - _stock(state, city, resource)
 
 
-def _deposit(state, cities, resource, amount):
+def _deposit(state, cities, resource, amount, *, game=None):
     for city in cities:
-        moved = min(amount, _space(state, city, resource))
+        moved = min(amount, _space(state, city, resource, game=game))
         if resource == 'treasure':
             treasures.credit(state, city.id, moved)
         else:
@@ -156,19 +158,19 @@ def _available(state, row):
             and officer.faction_id == row['owner'] and row['envoy'] in source.roster.officer_ids)
 
 
-def _refund(state, row):
+def _refund(state, row, *, game=None):
     resource, amount = row['resource'], row['amount']
     cities = diplomacy._holdings(state, row['owner'])
     origin = state.cities.get(row['source'])
     if not cities and origin is not None:
         cities = [origin]
     cities.sort(key=lambda city: (city.id != row['source'], city.id))
-    return _deposit(state, cities, resource, amount)
+    return _deposit(state, cities, resource, amount, game=game)
 
 
 def _finish(game, state, key, row, *, success, score):
     if not success:
-        amount = _refund(state, row)
+        amount = _refund(state, row, game=game)
         if amount:
             refunds = diplomacy._pool(state).setdefault(REFUNDS, {})
             refund_key = '|'.join((row['owner'], row['source'], row['resource']))
@@ -192,7 +194,7 @@ def settle(game, state, *, advance=False):
     if advance:
         refunds = diplomacy._section(state, REFUNDS)
         for key, row in sorted(refunds.items()):
-            amount = _refund(state, row)
+            amount = _refund(state, row, game=game)
             if amount:
                 row['amount'] = amount
             else:
@@ -234,10 +236,10 @@ def settle(game, state, *, advance=False):
         cities = sorted(diplomacy._holdings(state, target), key=lambda city: (city.id != court, city.id))
         envoy = state.officers[row['envoy']].profile
         chance = diplomacy.gift_chance(state, score, envoy.intellect, envoy.virtue)
-        success = (amount >= minimum and sum(_space(state, city, resource) for city in cities) >= amount
+        success = (amount >= minimum and sum(_space(state, city, resource, game=game) for city in cities) >= amount
                    and (chance == 100 or chance > 0 and state.rng.next() % 200 < 2 * chance))
         if success:
-            _deposit(state, cities, resource, amount)
+            _deposit(state, cities, resource, amount, game=game)
             gain = diplomacy.gift_gain(resource, amount, envoy.intellect, envoy.virtue,
                                         state=state, multiplier=factor, hostile=score == 0)
             score = diplomacy._change_relation(state, owner, target,

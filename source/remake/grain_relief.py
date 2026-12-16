@@ -2,6 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 
+from . import public_granary
 from . import city_economy, command_books, domestic, facilities, grain_units, historical_campaigns, logistics, military_budget, payroll
 from .errors import GameError
 
@@ -47,7 +48,9 @@ def forecasts(game, state, owner, *, turns=WARNING_TURNS):
 
     current_date = (state.year, state.month)
     result = {}
+    seats = public_granary.headquarters(game, state)
     for city in cities:
+        limit = public_granary.capacity(game, state, city, seats) if public_granary.enabled(state) else None
         active = sum(state.officers[i].troops for i in city.roster.officer_ids
                      if i not in absent and state.officers[i].alive)
         civilian = city_economy.civilian_grain(development.get(city.id, {}).get('population', 0),
@@ -70,7 +73,7 @@ def forecasts(game, state, owner, *, turns=WARNING_TURNS):
                 harvest = income['grain'] + bonus
                 if installments == 3 and state.month == facilities.HARVEST_MONTH:
                     harvest += facilities.harvest_bonus(game, state, city) or 0
-                stock += harvest
+                stock = stock + harvest if limit is None else public_granary.projected(stock, harvest, limit)
                 unassisted += harvest
                 reserves += income.get('reserves', 0)
                 due = civilian + city_economy.garrison_grain_cost(
@@ -82,7 +85,8 @@ def forecasts(game, state, owner, *, turns=WARNING_TURNS):
             if ration:
                 gaps.append((ahead, max(0, 1 - stock)))
                 reserve = max(reserve, 1 - unassisted)
-            stock += arrivals[ahead]
+            stock = (stock + arrivals[ahead] if limit is None else
+                     public_granary.projected(stock, arrivals[ahead], limit))
         late_gap = max(0, 1 - stock - sum(amount for ahead, amount in arrivals.items() if ahead > turns))
         zero_in = 0 if city.grain == 0 else next((ahead for ahead, gap in gaps if gap), None)
         if (turns == WARNING_TURNS and zero_in == 0 and not any(gap for _, gap in gaps)
@@ -242,7 +246,7 @@ def aid_cities(game, state, owner):
         allies = any(other != owner and historical_campaigns.allied(state, owner, other)
                      for other in {city.owner for city in state.cities.values()} - {'neutral'})
         return {key: dict(id=key, zero_in=plan.cities[key].zero_in, amount=min(
-                    logistics.LIMIT - state.cities[key].grain, AID_MONTHS * plan.cities[key].monthly,
+                    public_granary.room(game, state, state.cities[key]), AID_MONTHS * plan.cities[key].monthly,
                     sum(gap for turn, gap in plan.cities[key].gaps if turn <= WARNING_TURNS)) if allies else 0)
                 for key in plan.shortages(state)}
     projections = forecasts(game, state, owner)
@@ -256,7 +260,7 @@ def aid_cities(game, state, owner):
     plans = _schedule(projections,targets,deliveries,slots,game=game)
     return {key: dict(id=key, zero_in=projections[key].zero_in,
                       amount=min(AID_MONTHS * projections[key].monthly,
-                                 logistics.LIMIT - state.cities[key].grain)
+                                 public_granary.room(game, state, state.cities[key]))
                       if allies and _uncovered(projections[key], plans[key]) else 0)
             for key in targets}
 

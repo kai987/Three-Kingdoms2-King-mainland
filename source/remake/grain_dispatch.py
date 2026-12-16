@@ -199,6 +199,7 @@ def dispatch(game, state, owner, *, plan=None):
         # The earliest missed installment stays visible. A longer convoy
         # may still cover later bills, while purchases/allied aid cover today.
         horizon = faction_economy.HORIZON if detailed else 3
+        limit = getattr(forecast, 'storage_limit', logistics.LIMIT)
         past = []
         if candidate_demand:
             from . import granary_demand
@@ -209,7 +210,7 @@ def dispatch(game, state, owner, *, plan=None):
                 issue['reason'] = 'books_reserved_for_immediate_relief'
                 break
             gaps, balances, _ = faction_economy.balance(stock, forecast.timeline, past,
-                before_meals=getattr(forecast, 'wharf_receipts', None))
+                before_meals=getattr(forecast, 'wharf_receipts', None), limit=limit)
             priority = []
             for candidate in queue:
                 source, escort, mode, quote, rations, gross, net, minimum, back_days = candidate
@@ -221,7 +222,7 @@ def dispatch(game, state, owner, *, plan=None):
                 # covers every installment after the convoy would arrive.
                 if not payable:
                     continue
-                room = logistics.LIMIT - balances[min(len(balances), arrival)-1]
+                room = max(0, limit - balances[min(len(balances), arrival)-1])
                 amount = min(payable,net,room)
                 if not amount:
                     continue

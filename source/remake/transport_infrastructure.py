@@ -6,6 +6,7 @@ from contextvars import ContextVar
 from copy import deepcopy
 from typing import NamedTuple
 
+from . import public_granary
 from . import command_books, domestic, grain_units, logistics, logistics_rules as rules
 from . import road_disasters, route_hazards, route_network, staging_supply, strategic_granary
 from . import transport_capacity, winter_travel, winter_weather
@@ -365,7 +366,7 @@ def quote(game, state, owner, route, source, batches, deadline, *, escort=None, 
     needed=amount+rations
     capacity=min(planned_capacity)
     budget=_city_budget(state,start,policy) if needed<=capacity else None
-    room=logistics.LIMIT-end.grain if budget is not None and needed<=budget else None
+    room=public_granary.room(game,state,end) if budget is not None and needed<=budget else None
     if room is None or amount>room:
         if is_observed():
             _observe('quote_limits',state,(state.turn-1)*10,owner=owner,route=route,source=source,
@@ -516,7 +517,7 @@ def _finish(game,state,row,tick,city=None,reason='returned'):
     ledger=_pool(state)
     if city is not None:
         balances=row['balances']
-        if city.grain + balances['cargo'] + balances['rations']>logistics.LIMIT:
+        if balances['cargo'] + balances['rations']>public_granary.room(game,state,city):
             row.update(phase='waiting_return',blocked='storage')
             return
         for account in ('cargo','rations'):
@@ -636,9 +637,9 @@ def _handle(game,state,row,tick,berths,outward,backward):
     return bool(amount)
 
 
-def _deliver(state,row,tick):
+def _deliver(state,row,tick,*,game=None):
     city=state.cities[row['target']]
-    amount=min(row['balances']['cargo'],logistics.LIMIT-city.grain)
+    amount=min(row['balances']['cargo'],public_granary.room(game,state,city))
     before=city.grain
     city.grain+=amount
     _post(state,row,tick,'delivery','cargo','delivery',amount,city_delta=[city.id,before,city.grain])
@@ -687,7 +688,7 @@ def _move(game,state,row,tick,outward,backward):
         elif row['cancel']:
             _begin_return(game,state,row,tick,backward)
         elif row['stage']==2:
-            _deliver(state,row,tick)
+            _deliver(state,row,tick,game=game)
             _begin_return(game,state,row,tick,backward)
         else:
             row['phase']='unloading'
@@ -811,7 +812,7 @@ def _direct_offer(game,state,source,target,amount,escort,*,exportable=None):
              or transport_emergency.stage(state) else logistics._rations(game,state,path,[escort],dict(reserves=0)))
     if exportable is not None:
         available=min(available,exportable)
-    receiving=logistics.LIMIT-destination.grain
+    receiving=public_granary.room(game,state,destination)
     if transport_capacity.enabled(state):
         receiving-=logistics._inbound(state,target)['grain']
     cargo=min(amount,available-prepaid,receiving,
@@ -931,7 +932,7 @@ def planned_receipts(game, state, owner, turns):
         if (now + days >= row['deadline'] or days > 31 - state.day or installment > turns
                 or (due_books and owner == state.player and installment == 1)):
             continue  # Player orders have no automatic reservation for later stages.
-        amount = min(net, logistics.LIMIT - state.cities[row['target']].grain)
+        amount = min(net, public_granary.room(game, state, state.cities[row['target']]))
         if amount > 0:
             by_date = result.setdefault(row['target'], {})
             by_date[installment] = by_date.get(installment, 0) + amount

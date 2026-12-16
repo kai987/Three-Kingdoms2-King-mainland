@@ -15,6 +15,7 @@ import re
 from threading import RLock
 from types import SimpleNamespace
 
+from . import public_granary
 from . import transport_coordination, transport_infrastructure, view_transport
 from .errors import GameError, INVALID_SAVE_MESSAGE
 from . import diplomacy, grain_relief, grain_units, historical_campaigns, observer, runan_campaign, southern_mission, three_visits
@@ -564,6 +565,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    if public_granary.FIELD in payload:
+                        public_granary.configure(self, candidate, payload[public_granary.FIELD])
                     if road_disasters.FIELD in payload:
                         road_disasters.configure(self, candidate, payload[road_disasters.FIELD])
                     if field_ambush.FIELD in payload:
@@ -680,7 +683,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                **{action: self._treasury_command(action) for action in
                                   ('search_treasure','reward_officer','sell_treasure','set_governor','set_treasury_policy')},
                                **{action:self._facility_command(action) for action in
-                                  ('develop_town','treat_officer','study_officer','trade_grain',
+                                  ('develop_town','expand_granary','treat_officer','study_officer','trade_grain',
                                    'buy_equipment','improve_prevention','set_facility_policy')},
                                **{action:self._development_command(action) for action in
                                   ('develop_land','develop_industry','develop_population')},
@@ -720,6 +723,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 else:
                     payroll.prune(self, candidate)
                 facilities.synchronize(self,candidate)
+                public_granary.reconcile(self, candidate)
                 equipment.synchronize(self,candidate)
                 if kind != 'new':
                     domestic.rebalance_changed_garrisons(self, self.state, candidate)
@@ -771,7 +775,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         return execute
 
     def _facility_command(self, kind):
-        service = {'develop_town':facilities.develop, 'treat_officer':facilities.treat,
+        service = {'expand_granary':facilities.expand_granary,
+                   'develop_town':facilities.develop, 'treat_officer':facilities.treat,
                    'study_officer':facilities.study, 'trade_grain':facilities.trade,
                    'buy_equipment':facilities.buy, 'improve_prevention':facilities.prevent,
                    'set_facility_policy':facilities.set_policy}[kind]
@@ -919,6 +924,13 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 setattr(parent,field,getattr(parent,field)-resources[field])
             state.cities[key] = City(key,parent.owner,CityRoster(key,rules=self.catalog.rules),**resources)
         facilities.synchronize(self,state)
+        if public_granary.enabled(state):
+            seats = public_granary.headquarters(self, state)
+            for key, rule in due.items():
+                city = state.cities[key]
+                extra = max(0, city.grain - public_granary.capacity(self, state, city, seats))
+                state.cities[rule['parent']].grain += extra
+                city.grain -= extra
         city_development.synchronize(self, state, foundings=due.keys())
         treasures.synchronize(self,state)
         current_names = city_names(self.catalog, *date)
@@ -963,6 +975,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             state.calendar_cursor = state.year
             self._note(state, f'新年更新人物库，记录{count}项年代事件；未自动招募或复活人物。')
         regular_incomes = {}
+        seats = public_granary.headquarters(self, state)
         new_climate = winter_climate.enabled(state)
         trace_production = new_climate and winter_weather.observing()
         for city in state.cities.values():
@@ -975,7 +988,10 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     income = city_economy.monthly_income(self, city.id, state)
                 regular_incomes[city.id] = income
                 city.gold += income['gold']
-                city.grain += income['grain']
+                if public_granary.enabled(state):
+                    public_granary.credit_crop(self, state, city, income['grain'], seats)
+                else:
+                    city.grain += income['grain']
                 domestic.add_reserves(self, state, city, income['reserves'], recruited=True)
         grain_market.restock(self, state, regular_incomes)
         frontier_maintenance(self, state)
@@ -1167,6 +1183,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         logistics_rules.validate(state)
         winter_weather.validate(self, state)
         road_disasters.validate(self, state)
+        public_granary.validate(self, state)
         if winter_climate.FORECAST_FIELD in state.extension:
             forecast = state.extension[winter_climate.FORECAST_FIELD]
             if (type(forecast) is not int or forecast != winter_climate.FORECAST_VERSION

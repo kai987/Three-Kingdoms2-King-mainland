@@ -2,6 +2,7 @@
 
 from math import dist
 
+from . import public_granary
 from .errors import GameError
 from .officers import recruitment_loyalty, transfer_officers
 from . import grain_units, capital_openings, city_development, command_books, facilities, officer_relations, treasures, runan_campaign
@@ -339,7 +340,7 @@ def _longyou_people(kind, details):
             *([LONGYOU_GOVERNOR] if details['governor_withdrew'] else [])]
 
 
-def _relocate_court(state, cities):
+def _relocate_court(state, cities, *, game=None):
     source, target = (state.cities[city] for city in cities)
     development = state.extension['city_development']['cities']
     source_development = development[source.id]
@@ -347,7 +348,7 @@ def _relocate_court(state, cities):
     source_stock = dict(gold=source.gold, grain=source.grain, reserves=source.reserves,
                         population=source_development['population'])
     loot_gold = min(_RELOCATION_LOOT['gold'], max(0, facilities.LIMIT - target.gold))
-    loot_grain = min(grain_units.amount(_RELOCATION_LOOT['grain']), max(0, facilities.LIMIT - target.grain))
+    loot_grain = min(grain_units.amount(_RELOCATION_LOOT['grain']), public_granary.room(game, state, target))
     treasury = state.extension['treasury']
     loot_treasure = min(_RELOCATION_LOOT['treasure'],
                         treasures.RULES['city_cap'] - treasures.count(state, target.id),
@@ -356,6 +357,8 @@ def _relocate_court(state, cities):
                         population=target_development['population'])
     moved, lost = {}, {}
     for field, cap in _RELOCATION_STOCKS.items():
+        if field == 'grain':
+            cap = public_granary.capacity(game, state, target)
         room = max(0, cap - target_stock[field])
         moved[field], lost[field] = capital_openings.relocation_amounts(source_stock[field], room)
     treasures.credit(state, target.id, loot_treasure, reason='found')
@@ -384,7 +387,7 @@ def _relocate_court(state, cities):
 
 def _record(game, state, receipts, kind, cities, *, details=None):
     if kind == DONG_ZHUO_RELOCATION:
-        details = _relocate_court(state, cities)
+        details = _relocate_court(state, cities, game=game)
     people = _longyou_people(kind, details) if kind == LONGYOU_RESPONSE else _event_people(kind)
     state.extension.setdefault(RECEIPTS, receipts)
     receipts[kind] = state.turn

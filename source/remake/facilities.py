@@ -7,6 +7,7 @@ Unverified balance parameters remain explicit, replaceable rules.
 from copy import deepcopy
 from dataclasses import replace
 
+from . import public_granary
 from .errors import GameError
 from . import capital_openings, command_books, economy_rules, grain_market, grain_units, market_pricing
 from .officers import parse_officer_ref, deserialize_officer_ref, ref_sort_key, is_generated_ref
@@ -244,6 +245,20 @@ def _emit(game, state, kind, city, people, details):
         person_ids=[state.officers[ident].person_id for ident in dict.fromkeys(people)], details=details)
 
 
+def expand_granary(game, state, payload, owner):
+    _payload(payload, {'city', 'actor'})
+    if not public_granary.enabled(state):
+        raise GameError('本戰役未啟用分級官倉。')
+    city = _city(game, state, payload['city'], owner, kind='expand_granary')
+    actor = _actor(game, state, city, payload['actor'])
+    offer = public_granary.quote(game, state, city)
+    if offer['gold'] is None:
+        raise GameError('糧倉已升至最高等級。')
+    _charge(state, city, actor, offer['gold'], kind='expand_granary')
+    state.extension[public_granary.POOL]['levels'][city.id] = offer['level']+1
+    return dict(kind='expand_granary', gold=offer['gold'], level=offer['level']+1)
+
+
 def develop(game, state, payload, owner):
     _payload(payload, {'city', 'actor'})
     city = _city(game, state, payload['city'], owner, kind='develop_town')
@@ -347,14 +362,14 @@ MARKET_FAILURES = {
 }
 
 
-def _trade_quote(game, state, city, town, direction):
+def _trade_quote(game, state, city, town, direction, *, seats=None):
     price = market_pricing.snapshot(game, state, city.id, town)
     rate = price[direction] if price else market_rate(game, town, direction, state.month, state=state)
     batch, cap = _rule(game, 'trade_batch_grain'), _rule(game, 'trade_max_batches')
     market = grain_market.available(state, city.id, direction)
     market_batches = None if market is None else market // batch
     if direction == 'buy':
-        space = max(0, LIMIT - city.grain)
+        space = public_granary.room(game, state, city, seats)
         affordable, room = city.gold // rate, space // batch
         limits = dict(affordable_batches=affordable, warehouse_free=space, warehouse_batches=room)
         maximum, constraint = grain_market.purchase_limit(affordable, room, cap, market_batches)
@@ -403,7 +418,7 @@ def emergency_quote(game, state, city, limit):
     batch = _rule(game, 'trade_batch_grain')
     market = grain_market.available(state, city.id, 'buy')
     grain, constraint = grain_market.purchase_limit(
-        city.gold * batch // rate, max(0, LIMIT - city.grain),
+        city.gold * batch // rate, public_granary.room(game, state, city),
         min(limit, _rule(game, 'trade_max_batches') * batch), market)
     return dict(grain=grain, rate=rate, batches=(grain + batch - 1) // batch,
                 gold=(grain * rate + batch - 1) // batch, market_stock=market,
@@ -423,6 +438,8 @@ def buy_emergency_grain(game, state, city, actor, owner, limit):
 
 def _settle_grain_trade(game, state, city, actor, direction, batches, grain, gold, rate, *, emergency=False,
                         channel=None):
+    if direction == 'buy' and grain > public_granary.room(game, state, city):
+        raise GameError(MARKET_FAILURES['warehouse_full'])
     _charge(state, city, actor, gold if direction == 'buy' else 0, kind='trade_grain')
     if direction == 'buy':
         city.grain += grain
@@ -614,10 +631,10 @@ def settle_harvest(game, state, awards):
     from . import winter_climate, winter_weather
     trace = winter_climate.enabled(state) and winter_weather.observing()
     player_awards = {}
+    seats = public_granary.headquarters(game, state)
     for key, bonus in awards.items():
         city = state.cities[key]
-        stored = min(bonus, max(0, LIMIT - city.grain))
-        city.grain += stored
+        stored = public_granary.credit_crop(game, state, city, bonus, seats)
         if trace:
             winter_weather.report('agriculture_harvest', year=state.year, month=HARVEST_MONTH,
                                   city=key, owner=city.owner, award=bonus, stored=stored)
@@ -772,6 +789,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
     routine_development = policy['auto_develop'] and not _ai_uses_population_cap(game, state, owner)
     # Facility services can change funds, health and equipment, but never move people.
     absent = game._march_ids(state) | _battle_ids(state)
+    seats = public_granary.headquarters(game, state)
     budget, results = policy['gold_budget'], []
     for _ in range(command_books.MAXIMUM):
         completed = len(results)
@@ -788,7 +806,7 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
             choice = None
             can_trade = policy['auto_trade'] and command_books.can_spend(state, owner, 'trade_grain')
             if can_trade and allow_stockpiling and city.grain < policy['grain_target']:
-                quote = _trade_quote(game, state, city, row['town'], 'buy')
+                quote = _trade_quote(game, state, city, row['town'], 'buy', seats=seats)
                 batch = quote['batch_grain']
                 batches = min(quote['max_batches'], available // quote['rate'],
                               (policy['grain_target'] - city.grain + batch - 1) // batch)
@@ -846,6 +864,12 @@ def auto_turn(game, state, owner, *, hold_grain=(), food_priority=(), allow_stoc
                 gold, grain = TOWN_UPGRADE_COSTS[row['town']]
                 if gold <= available and grain + policy['grain_floor'] <= city.grain:
                     choice = (develop, dict(city=key,actor=actor))
+            if (choice is None and policy['auto_develop'] and public_granary.enabled(state)
+                    and command_books.can_spend(state, owner, 'expand_granary')):
+                storage = public_granary.quote(game, state, city, seats)
+                if (storage['gold'] is not None and storage['gold'] <= available
+                        and city.grain*10 >= storage['capacity']*9):
+                    choice = (expand_granary, dict(city=key, actor=actor))
             if choice is None and command_books.can_spend(state, owner, 'study_officer') and policy['auto_study'] and row['town'] >= 2:
                 students = [i for i in actors if (quote := _study_quote(game,state,state.officers[i])) is not None
                     and quote['gold'] <= available]
@@ -870,6 +894,9 @@ def view(game, state):
         return result
     pool = _pool(state)
     absent = game._march_ids(state) | _battle_ids(state)
+    seats = public_granary.headquarters(game, state)
+    if public_granary.enabled(state):
+        result['headquarters'] = seats
     result['rules'].update(deepcopy(game.catalog.data.get('facility_rules',{})))
     result['factions'] = {owner: dict(policy=deepcopy(policy)) for owner,policy in pool['factions'].items()}
     for key, city in state.cities.items():
@@ -906,9 +933,14 @@ def view(game, state):
             develop=dict(from_town=row['town'],to_town=min(3,row['town']+1),gold=development_gold,grain=development_grain,
                 can_develop=ready and row['town']<3 and command_books.can_spend(state,city.owner,'develop_town')
                     and city.gold>=development_gold and city.grain>=development_grain),
-            trade={direction:_trade_quote(game, state, city, row['town'], direction)
+            trade={direction:_trade_quote(game, state, city, row['town'], direction, seats=seats)
                    for direction in ('buy', 'sell')},
             prevention_quotes=prevention)
+        if public_granary.enabled(state):
+            offer = public_granary.quote(game, state, city, seats)
+            offer['can_expand'] = (ready and offer['gold'] is not None and city.gold >= offer['gold']
+                                   and command_books.can_spend(state, city.owner, 'expand_granary'))
+            result['cities'][key]['granary'] = offer
         market = grain_market.row(state, key)
         if market is not None:
             result['cities'][key]['market'] = dict(market, next_restock_month=(state.month % 12) + 1,

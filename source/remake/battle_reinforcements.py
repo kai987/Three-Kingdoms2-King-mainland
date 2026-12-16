@@ -1,5 +1,6 @@
 """Dispatch local reserves on the tactical clock and return unfinished columns."""
 
+from . import public_granary
 from . import command_books, historical_campaigns, logistics_rules, march_supply
 from . import winter_travel, winter_weather
 from .errors import GameError
@@ -387,7 +388,7 @@ def withdraw(state, battle, *, game=None):
                 _return_from_yiyang(game, state, dict(row, target=battle['target'], runan_home=home), grain, book['credit'] if book else 0)
             else:
                 city = state.cities[row['source']]
-                city.grain = min(march_supply.LIMIT, city.grain + grain)
+                city.grain += min(grain, public_granary.room(game, state, city))
 
 
 def advance_returns(game, state):
@@ -434,7 +435,7 @@ def advance_returns(game, state):
             continue
         city = state.cities[row['source']]
         if city.owner == row['owner']:
-            city.grain = min(march_supply.LIMIT, city.grain + row['grain'])
+            city.grain += min(row['grain'], public_granary.room(game, state, city))
             if city.owner == state.player:
                 game._note(state, f'援軍已沿原路返回{game.catalog.map_cities[city.id]["name"]}。')
         returning.remove(row)

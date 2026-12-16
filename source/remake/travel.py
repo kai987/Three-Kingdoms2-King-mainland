@@ -10,6 +10,7 @@ from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
+from . import public_granary
 from . import ai_core, logistics, road_disasters, route_network, transport_infrastructure
 from .errors import GameError
 from . import command_books, historical_campaigns, logistics_rules, observer, runan_campaign, southern_mission
@@ -681,7 +682,7 @@ class TravelCampaign:
             reason='node_wait_received' if immediate and reason=='node_wait_return' else reason)
         if immediate:
             source=state.cities[row['source']];target=state.cities[destination]
-            if target.grain+row['supply']['remaining']>100000000:
+            if row['supply']['remaining']>public_granary.room(self,state,target):
                 row['status']='waiting';row['reason']='resource_full';row['supply']['waiting']=True
                 return 'resource_full'
             if source.id!=target.id:transfer_officers(source.roster,target.roster,ids)
@@ -800,6 +801,7 @@ class TravelCampaign:
             if not row['officers'] or source.owner != row['owner']:
                 refund = row['supply']['remaining'] if source.owner == row['owner'] else 0
                 if source.owner == row['owner']:
+                    refund = min(refund, public_granary.room(self, state, source))
                     source.grain += refund
                 travel['marches'].remove(row)
                 route_observation.march(state,row,'origin_lost' if source.owner!=row['owner'] else 'crew_left',
@@ -958,7 +960,7 @@ class TravelCampaign:
             route_observation.march(state,row,'no_settlement_members',lost=row['supply']['remaining'])
             return
         provision = row['supply']['remaining']
-        if target.grain + provision > 100000000:
+        if provision > public_granary.room(self, state, target):
             row['supply']['waiting'] = True
             return
         transfer_officers(source.roster, target.roster, ids)
@@ -1012,7 +1014,7 @@ class TravelCampaign:
                 self._resolve_supply_retreats(state)
                 continue
             if target.owner == row['owner']:
-                if target.grain+row['supply']['remaining']>100000000:
+                if row['supply']['remaining']>public_granary.room(self,state,target):
                     row['supply']['waiting']=True
                     continue
                 if self._city_occupancy(state,target)+len(ids)>self.catalog.rules.city_officer_capacity:

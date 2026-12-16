@@ -8,6 +8,7 @@ Only committed commands and calendar hooks perform work. Views are pure.
 """
 from copy import deepcopy
 
+from . import public_granary
 from . import grain_units
 from .city_economy import absent_troops, monthly_income as _income
 from .errors import GameError
@@ -383,6 +384,7 @@ def month_rollover(game, state, *, regular_incomes=None):
     current = _month(state)
     summary = dict(gold=0, grain=0, reserves=0, morale=0, cities=0, reason='month')
     first_city = None
+    seats = public_granary.headquarters(game, state)
     for key, city in state.cities.items():
         row = _pool(state)['cities'][key]
         if row['last_income_month'] >= current:
@@ -396,7 +398,10 @@ def month_rollover(game, state, *, regular_incomes=None):
             bonus = {field: min(LIMIT - getattr(city, field), amount)
                      for field, amount in _income_bonus(base, units).items()}
         for field, amount in bonus.items():
-            setattr(city, field, getattr(city, field) + amount)
+            if field == 'grain' and public_granary.enabled(state):
+                bonus[field] = public_granary.credit_crop(game, state, city, amount, seats)
+            else:
+                setattr(city, field, getattr(city, field) + amount)
         _reset_income(row, current)
         row['last_income_month'] = current
         if any(bonus.values()):

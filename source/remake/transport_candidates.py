@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from itertools import chain
 
+from . import public_granary
 from . import army_relief, command_books, facilities, grain_dispatch, granary_planning, logistics
 from . import logistics_rules, logistics_strategy, regional_market, strategic_granary, transport_capacity, transshipment
 from . import march_supply, monsoon_followup
@@ -236,7 +237,7 @@ class Pass:
             return None
         inbound_stock = sum(value for t, value in plan.cities[target.id].receipts.items()
                             if t * 10 <= arrival - self.now)
-        room = logistics.LIMIT - target.grain - inbound_stock
+        room = public_granary.room(game, state, target) - inbound_stock
         maximum = min(gross, room, available - rations)
         if transport_capacity.enabled(state, 'physical_capacity'):
             usable_stock = min(available, transport_capacity.current_grain(state, city) - policy['reserve_grain'])

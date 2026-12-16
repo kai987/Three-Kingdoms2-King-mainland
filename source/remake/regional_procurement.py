@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from hashlib import sha256
 
+from . import public_granary
 from . import (army_relief, command_books, domestic, economic_regions, facilities,
                grain_market, historical_campaigns, logistics, logistics_rules, logistics_strategy, march_supply,
                market_pricing, staging_supply, transport_capacity, winter_travel, winter_weather)
@@ -217,7 +218,7 @@ class Planner:
             return None, 'source_gold'
         prices=self._price(city.id)
         cap=facilities._rule(game,'trade_max_batches') * facilities._rule(game,'trade_batch_grain')
-        amount=min(data['stock']-floor,available_gold*BASE//prices['buy'],logistics.LIMIT-city.grain,cap)
+        amount=min(data['stock']-floor,available_gold*BASE//prices['buy'],public_granary.room(game,state,city),cap)
         if self.automatic and purpose=='trade':
             amount=min(amount,quota_left(state,city.id,'buy'))
         if amount<=0:
@@ -327,7 +328,7 @@ class Planner:
                 counts['no_directed_round_trip']+=1
                 continue
             market=grain_market.row(state,city.id)
-            free_space=logistics.LIMIT-target.grain
+            free_space=public_granary.room(game,state,target)
             for mode,route in outward:
                 # A calm batch always has a finite ordinary meal price. Its
                 # dated round-trip minimum alone can already rule out a bid.

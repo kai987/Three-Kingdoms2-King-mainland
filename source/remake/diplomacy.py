@@ -1,6 +1,7 @@
 """Faction diplomacy, captives and treaties in the ten-day campaign."""
 from copy import deepcopy
 
+from . import public_granary
 from . import command_books, grain_relief, logistics, officer_relations, succession, treasures
 from . import grain_units
 from . import defensive_coalitions
@@ -367,7 +368,13 @@ def can_recover(score, intellect, virtue, *, state=None):
     return score + (intellect + virtue) // 5 >= friendly(state)
 
 
-def _goodwill(state, city, envoy, target, other, score, payload):
+def gift_space(game, state, city, kind):
+    if kind == 'grain':
+        return public_granary.room(game, state, city)
+    return 100000000 - getattr(city, kind)
+
+
+def _goodwill(state, city, envoy, target, other, score, payload, *, game=None):
     kind, amount = payload['resource'], payload['amount']
     check_gift(kind, amount, state)
     leader = state.extension['leaders'][target]
@@ -379,7 +386,7 @@ def _goodwill(state, city, envoy, target, other, score, payload):
         treasures.debit(state, city.id, amount)
         treasures.credit(state, dest.id, amount)
     else:
-        dest = next((c for c in destinations if getattr(c, kind)+amount <= 100000000), None)
+        dest = next((c for c in destinations if gift_space(game, state, c, kind) >= amount), None)
         if dest is None or getattr(city, kind) < amount:
             raise GameError('資源不足，或對方沒有足夠的庫存空間。')
         setattr(city, kind, getattr(city, kind)-amount)
@@ -419,7 +426,7 @@ def _accept_surrender(game, state, owner, target, other):
             continue
         grain = march['supply']['remaining']
         candidates = sorted(other, key=lambda city: (city.id != march['source'], city.id))
-        dest = next((city for city in candidates if city.grain+grain <= 100000000), None)
+        dest = next((city for city in candidates if public_granary.room(game, state, city) >= grain), None)
         if dest is None:
             raise GameError('對方城池沒有空間收回隨軍糧，無法完成受降。')
         dest.grain += grain
@@ -503,6 +510,8 @@ def request_available_grain(game, state, owner):
 
 
 def _request_grain(game, state, owner, target, city, amount, stocks=None):
+    if amount > public_granary.room(game, state, city):
+        raise GameError('受援城市的官倉空間不足。')
     # Track each requesting faction and ally separately, including refusals.
     records = _pool(state).setdefault('grain_aid', {})
     key = f'{owner}|{target}'
@@ -599,7 +608,7 @@ def execute(game, state, payload, owner, *, qualified_attack=False, aid_quote=No
     details = {}
     event_city = city_id
     if action == 'goodwill':
-        score = _goodwill(state, city, envoy, target, other, score, payload)
+        score = _goodwill(state, city, envoy, target, other, score, payload, game=game)
     elif action == 'alliance':
         duration = payload['duration']
         if type(duration) is not int or not 1 <= duration <= MAX_TURNS:

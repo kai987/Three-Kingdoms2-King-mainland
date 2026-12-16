@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from copy import deepcopy
 
+from . import public_granary
 from . import command_books, historical_campaigns, logistics, logistics_rules, staging_supply
 from . import march_supply, transport_capacity, transport_emergency, winter_travel
 from .errors import GameError
@@ -267,7 +268,7 @@ def _quote(game, state, plan, stage, source, officer=None, *, needed=None):
     city_available = transport_capacity.current_grain(state,a)-policy['reserve_grain']
     staged = sum(batch['available'] for batch in lots)
     available = min(staged,city_available+staged) if stage else city_available
-    room = logistics.LIMIT-b.grain-logistics._inbound(state,target)['grain']
+    room = public_granary.room(game,state,b)-logistics._inbound(state,target)['grain']
     profile = transport_capacity.physical(game,state,quote)
     limit = transport_capacity.effective_cargo(profile['physical_capacity'],rations,policy['max_grain'],available,room)
     if target==plan['target']:

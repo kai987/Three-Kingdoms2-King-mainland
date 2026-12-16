@@ -46,7 +46,9 @@
   const row=city(view,id);if(!row)return '';
   if(bilingual)return ['zh-Hant','ja'].map(language=>`<div data-locale-only="${language}" data-l10n-native="${language}">${summary(view,id,{locale:language,bilingual:false})}</div>`).join('');
   const tc=`設施等級 ${row.town}/3 · 防災 ${row.preparedness}/99 · 災害損傷 ${row.damage}/50`,ja=`施設等級 ${row.town}/3・防災 ${row.preparedness}/99・災害損傷 ${row.damage}/50`;
-  return `<p class="small facility-city-summary" data-l10n-native="${locale}" data-city-facilities="${escape(id)}">${escape(choose(locale,tc,ja))}</p>`;
+  const g=row.granary,stock=view.game?.cities?.[id]?.grain;
+  const storage=g?`<p class="small" data-public-granary="${escape(id)}">${escape(choose(locale,`官倉 ${g.grade} 級`,`官倉 ${g.grade} 級`))} · ${escape(stock)} / ${escape(g.capacity)}${g.headquarters?' · 本拠 +50%':''}${g.over?' · '+choose(locale,'超額，只可支取','超過・引出のみ'):''}</p>`:'';
+  return `<p class="small facility-city-summary" data-l10n-native="${locale}" data-city-facilities="${escape(id)}">${escape(choose(locale,tc,ja))}</p>${storage}`;
  }
  function create(options={}){
   const doc=options.document||root.document,dialog=options.dialog||doc?.querySelector?.('#dialog'),i18n=options.i18n||root.GameI18n,getView=options.getView||(()=>null),cityName=options.cityName||(id=>id),openDialog=options.openDialog,command=options.command,isBusy=options.isBusy||(()=>false),isPreview=options.isPreview||(()=>false);
@@ -63,8 +65,8 @@
   const affordable=gold=>Number.isSafeInteger(gold)&&gold>=0&&(record()?.gold??-1)>=gold;
   const canPayGrain=grain=>Number.isSafeInteger(grain)&&grain>=0&&(record()?.grain??-1)>=grain;
   const townUpgradeReady=quote=>quote?.can_develop===true&&affordable(quote.gold)&&canPayGrain(quote.grain);
-  const tradeMaximum=()=>{const quote=row()?.trade?.[active.direction];if(!quote||!Number.isSafeInteger(quote.rate)||quote.rate<1||!Number.isSafeInteger(quote.batch_grain)||quote.batch_grain<1)return 0;return Math.max(0,Math.min(quote.max_batches??0,active.direction==='buy'?Math.floor((record()?.gold??0)/quote.rate):Math.floor((record()?.grain??0)/quote.batch_grain),active.direction==='buy'?Math.floor((100000000-(record()?.grain??100000000))/quote.batch_grain):Math.floor((100000000-(record()?.gold??100000000))/quote.rate)));};
-  const commandKind=()=>active.section==='civic'?(active.civicAction==='policy'?'set_facility_policy':active.civicAction==='prevention'?'improve_prevention':'develop_town'):({hospital:'treat_officer',school:'study_officer',market:'trade_grain',armory:active.equipmentMode==='owned'?'equip_owned':'buy_equipment'})[active.service];
+  const tradeMaximum=()=>{const quote=row()?.trade?.[active.direction];if(!quote||!Number.isSafeInteger(quote.rate)||quote.rate<1||!Number.isSafeInteger(quote.batch_grain)||quote.batch_grain<1)return 0;return Math.max(0,Math.min(quote.max_batches??0,active.direction==='buy'?Math.floor((record()?.gold??0)/quote.rate):Math.floor((record()?.grain??0)/quote.batch_grain),active.direction==='buy'?Math.floor(((row()?.granary?.capacity??100000000)-(record()?.grain??100000000))/quote.batch_grain):Math.floor((100000000-(record()?.gold??100000000))/quote.rate)));};
+  const commandKind=()=>active.section==='civic'?(active.civicAction==='policy'?'set_facility_policy':active.civicAction==='granary'?'expand_granary':active.civicAction==='prevention'?'improve_prevention':'develop_town'):({hospital:'treat_officer',school:'study_officer',market:'trade_grain',armory:active.equipmentMode==='owned'?'equip_owned':'buy_equipment'})[active.service];
   const bookReady=kind=>root.GameCommandBooks?.can(getView(),kind)===true;
   const bookHint=kind=>root.GameCommandBooks?.html(getView(),{kind,locale:locale()})||'';
   const canAct=(kind=commandKind())=>canWrite()&&actorReady()&&row()?.can_act===true&&bookReady(kind);
@@ -99,6 +101,7 @@
   function update(){
    if(!showing())return;
    const source=row(),ready=canAct(),set=(id,disabled)=>{if(!id)return;const el=query('#'+id);if(el)el.disabled=disabled;};
+   set('facility-granary',!ready||!source?.granary?.can_expand);
    set('facility-develop',!ready||!townUpgradeReady(source?.develop));
    const patient=targetQuote('patients',active.patient),student=targetQuote('students',active.student),equipment=equipmentQuote(),prevent=preventionQuote(),trade=source?.trade?.[active.direction];
    set('facility-treat',!ready||!source?.services?.includes('hospital')||!patient?.can_treat||!affordable(patient?.gold));
@@ -182,6 +185,13 @@
    let id='',caption='',gold=null,grain=null,reason='',income=false;
    if(active.section==='civic'){
     if(active.civicAction==='policy'){id='facility-save-policy';caption=text('儲存自動方針','自動方針を保存');gold=0;}
+    else if(active.civicAction==='granary'){
+     const g=source.granary;
+     id='facility-granary';gold=g?.gold;
+     caption=g?.next_capacity==null?text('糧倉已滿級','穀倉は最高段階'):g.level?text('升級糧倉','穀倉を増築'):text('修建糧倉','穀倉を建設');
+     if(gold==null)reason=text('已無可擴建空間。','これ以上は増築できません。');
+     else if(!affordable(gold))reason=text('金錢不足。','資金不足です。');
+    }
     else if(active.civicAction==='prevention'){id='facility-prevent';caption=text('確認防災整備','防災整備を確定');gold=range(prevent?.gold_min,prevent?.gold_max);if(!prevent?.can_prevent)reason=text('防災已到上限且無待修復損傷，或執行者不符合條件。','防災が上限で復旧対象がないか、実行武将が条件を満たしていません。');else if(!affordable(prevent.gold_max))reason=text(`金錢不足；需保留最高費用金${prevent.gold_max}。`,`資金不足です。最大費用${prevent.gold_max}が必要です。`);}
     else{
      const upgrade=source.develop;
@@ -242,10 +252,21 @@
     '<div><dt>'+text(tc,ja)+'</dt><dd data-town-'+key+'>'+shown(projection.before[key])+unit+' → '+shown(projection.after[key])+unit+'</dd></div>'
    ).join('')+'</dl>';
   }
+  function granaryBody(g){
+   const amount=n=>escape(shown(n));
+   const room=g.over?text(`超額 ${amount(g.over)}，用完超額前只可支取。`,`${amount(g.over)} 超過。解消するまで引き出しのみ可能です。`):text(`尚可入庫 ${amount(g.free)}`,`空き ${amount(g.free)}`);
+   return `<fieldset id="facility-granary-info"><legend>${text('官倉','官倉')} ${amount(g.grade)} / 9${g.headquarters?` · 本拠 +${amount(g.bonus)}%`:''}</legend>
+    <p><strong>${text('存糧','貯蔵量')} ${amount(record().grain)} / ${amount(g.capacity)}</strong> · ${room}</p>
+    <p>${text('基礎容量','基本容量')} ${amount(g.base)} · ${text('糧倉','穀倉')} ${amount(g.level)} / ${amount(g.max_level)}${g.next_capacity==null?'':` · ${text('擴建後','増築後')} ${amount(g.next_capacity)}`}</p>
+    <p class="small">${text('城池規模與設施等級決定基礎容量。每次擴建增加基礎容量的 25%，本拠另加 50%。','都市規模と施設等級で基本容量が決まります。増築ごとに基本容量の 25%、本拠にはさらに 50% 加算します。')}</p>
+    <p class="small">${text('滿倉時多餘收成無法入庫。累計未入庫','満杯時の余剰収穫は入りません。未収蔵の累計')} ${amount(g.uncollected)}</p></fieldset>`;
+  }
   function civicBody(){
    const source=row(),develop=source.develop;
    const tabs=[['development',text('設施等級','施設の整備')],['prevention',text('防災與修復','防災・復旧')],['policy',text('自動方針','自動方針')]];
+   if(source.granary)tabs.splice(1,0,['granary',text('糧倉','穀倉')]);
    let content=active.civicAction==='policy'?policyBody():active.civicAction==='prevention'?`<fieldset><legend>${text('防災與災後修復','防災と被災後の復旧')}</legend><p class="small" id="facility-prevention-preview"></p><p class="small">${text('防災值最多99、損傷最低0。費用與效果會在確認後，依顯示的參考範圍決定。','防災は99まで、損傷は0までです。費用と効果は、表示した参考範囲から確定時に決まります。')}</p></fieldset>`:`<fieldset><legend>${text('設施等級','施設の整備')}</legend><p>${develop&&develop.from_town===develop.to_town?text('已達最高城町等級3。醫館、市場、學問所與武器屋均已開放。','施設の整備段階は上限の3です。医館・市場・学問所・武器屋を利用できます。'):develop?text(`發展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。町等級2開放學問所與武器屋，最高級提供進階商品。`,`発展 ${shown(develop.from_town)} → ${shown(develop.to_town)}。段階2で学問所・武器屋が開き、最高段階では上級商品が並びます。`):text('目前無法發展。','現在は発展できません。')}</p>${townAgriculture(develop?.agriculture)}</fieldset>`;
+   if(active.civicAction==='granary'&&source.granary)content=granaryBody(source.granary);
    return `<nav class="facility-civic-tabs" aria-label="${text('城政指令','都市の指令')}">${tabs.map(([id,title])=>`<button type="button" id="facility-civic-${id}" data-facility-civic="${id}" aria-pressed="${active.civicAction===id}">${title}</button>`).join('')}</nav>${content}`;
   }
   function render(){
@@ -264,7 +285,8 @@
     tab.onkeydown=event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const ids=['armory','hospital','school','market'].filter(key=>row()?.services?.includes(key)),index=ids.indexOf(id),next=event.key==='Home'?ids[0]:event.key==='End'?ids.at(-1):ids[(index+(event.key==='ArrowRight'?1:-1)+ids.length)%ids.length];query('#facility-tab-'+next)?.onclick?.();};
    }
    query('#facility-civic-entry').onclick=()=>{if(!pending){active.section='civic';rerender('facility-civic-'+active.civicAction);}};
-   for(const id of ['development','prevention','policy'])if(query('#facility-civic-'+id))query('#facility-civic-'+id).onclick=()=>{if(!pending){active.civicAction=id;rerender('facility-civic-'+id);}};
+   for(const id of ['development','granary','prevention','policy'])if(query('#facility-civic-'+id))query('#facility-civic-'+id).onclick=()=>{if(!pending){active.civicAction=id;rerender('facility-civic-'+id);}};
+   if(query('#facility-granary'))query('#facility-granary').onclick=()=>submit('expand_granary',()=>({city:active.city,actor:ref(active.actor)}),()=>row()?.granary?.can_expand);
    if(query('#facility-develop'))query('#facility-develop').onclick=()=>submit('develop_town',()=>({city:active.city,actor:ref(active.actor)}),()=>townUpgradeReady(row()?.develop));
    if(query('#facility-patient'))query('#facility-patient').onchange=()=>{if(!pending){active.patient=ref(query('#facility-patient').value);rerender('facility-patient');}};
    if(query('#facility-treat'))query('#facility-treat').onclick=()=>submit('treat_officer',()=>({city:active.city,actor:ref(active.actor),officer:ref(active.patient)}),()=>row()?.services?.includes('hospital')&&targetQuote('patients',active.patient)?.can_treat===true&&affordable(targetQuote('patients',active.patient)?.gold));
@@ -301,7 +323,7 @@
   function open(id,{section='town',action='development'}={}){
    const view=getView(),record=view?.game?.cities?.[id],source=city(view,id);
    if(disposed||pending||isBusy()||isPreview()||view?.game?.phase!=='city'||!record||record.owner!==view.game.player||!source?.can_manage)return false;
-   active={city:id,faction:view.game.player,identity:identity(),actor:null,service:null,section:section==='civic'?'civic':'town',civicAction:['development','prevention','policy'].includes(action)?action:'development',equipmentMode:'buy',patient:null,student:null,equipmentOfficer:null,slot:'weapon',item:null,direction:'buy',batches:1,policy:normalizePolicy(data(view)?.factions?.[view.game.player]?.policy)};
+   active={city:id,faction:view.game.player,identity:identity(),actor:null,service:null,section:section==='civic'?'civic':'town',civicAction:['development','granary','prevention','policy'].includes(action)?action:'development',equipmentMode:'buy',patient:null,student:null,equipmentOfficer:null,slot:'weapon',item:null,direction:'buy',batches:1,policy:normalizePolicy(data(view)?.factions?.[view.game.player]?.policy)};
    const opened=render();if(opened)dialog.scrollTop=0;return opened;
   }
   doc?.addEventListener?.('game-language-change',refresh);

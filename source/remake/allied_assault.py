@@ -1,5 +1,6 @@
 """Claim a captured city and split its stores between two allied armies."""
 
+from . import public_granary
 from . import battle_allegiance, domestic
 from .march_supply import LIMIT
 
@@ -66,7 +67,12 @@ def settle_capture(game, state, battle, target, captor, selected):
     desired = {resource: getattr(target, resource) * troops[1] // total if total else 0
                for resource in RESOURCES}
     storage = [state.cities[city_id] for city_id in returns]
-    if any(desired[resource] > sum(max(0, LIMIT - getattr(city, resource)) for city in storage)
+    def room(city, resource):
+        if resource == 'grain':
+            return public_granary.room(game, state, city)
+        return max(0, LIMIT - getattr(city, resource))
+
+    if any(desired[resource] > sum(room(city, resource) for city in storage)
            for resource in RESOURCES):
         rear = [city for city in state.cities.values() if city.owner == ally and city.id not in returns]
         storage.extend(_destinations(game, state, target, ally, rear))
@@ -76,7 +82,7 @@ def settle_capture(game, state, battle, target, captor, selected):
         remaining = desired[resource]
         paid = 0
         for city in storage:
-            amount = min(remaining, max(0, LIMIT - getattr(city, resource)))
+            amount = min(remaining, room(city, resource))
             setattr(city, resource, getattr(city, resource) + amount)
             paid += amount
             remaining -= amount

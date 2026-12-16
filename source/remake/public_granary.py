@@ -1,0 +1,152 @@
+"""Physical city grain storage. The strategic granary is a claim on this stock.
+
+Version 1 is an optional new-campaign rule. Capacity, headquarters and room are
+derived from the live campaign, never accepted as inputs to a building order.
+"""
+from . import city_economy
+from .errors import GameError
+
+FIELD = 'public_granary_version'
+POOL = 'public_granary'
+LIMIT = 100_000_000
+# Display grain units, ordered by city size and current town development.
+BASE = (80_000, 100_000, 120_000, 140_000, 170_000, 220_000, 240_000, 280_000, 320_000)
+COST = (400, 800, 1_200)
+BONUS = 25
+HQ = 50
+
+
+def enabled(state):
+    return POOL in getattr(state, 'extension', {})
+
+
+def headquarters(game, state):
+    """One pass for all factions, following the observer's faction ledger."""
+    if not enabled(state):
+        return {}
+    seats = {owner: row['city'] for owner, row in game.catalog.factions.items()
+             if row.get('city') in state.cities and state.cities[row['city']].owner == owner
+             and owner != 'neutral'}
+    fallback = {}
+    for key, city in state.cities.items():
+        owner = city.owner
+        if owner == 'neutral' or owner in seats:
+            continue
+        if state.extension['leaders'].get(owner) in city.roster.officer_ids:
+            seats[owner] = key
+            continue
+        rank = city_economy.TIER_MULTIPLIERS[city_economy.tier_at(
+            game.catalog.data, key, state.year, state.month)]
+        fallback[owner] = min(fallback.get(owner, (0, '')), (-rank, key))
+    for owner, (_, key) in fallback.items():
+        seats.setdefault(owner, key)
+    return seats
+
+
+def _base(game, state, city, seats, town):
+    if seats is None:
+        authored = game.catalog.factions.get(city.owner, {}).get('city')
+        if city.owner == 'neutral' or authored in state.cities and state.cities[authored].owner == city.owner:
+            hq = city.owner != 'neutral' and authored == city.id
+        else:
+            hq = headquarters(game, state).get(city.owner) == city.id
+    else:
+        hq = seats.get(city.owner) == city.id
+    tier = city_economy.tier_at(game.catalog.data, city.id, state.year, state.month)
+    town = town or city_economy.town_level(game, state, city.id)
+    grade = (city_economy.TIER_MULTIPLIERS[tier]-1)*3 + town
+    return grade, hq
+
+
+def _capacity(grade, hq, level):
+    return BASE[grade-1]*(100 + HQ*int(hq) + BONUS*level)//100
+
+
+def capacity(game, state, city, seats=None, *, town=None):
+    if not enabled(state):
+        return LIMIT
+    grade, hq = _base(game, state, city, seats, town)
+    return _capacity(grade, hq, state.extension[POOL]['levels'].get(city.id, 0))
+
+
+def room(game, state, city, seats=None):
+    return max(0, capacity(game, state, city, seats) - city.grain)
+
+
+def projected(stock, incoming, limit):
+    # The existing excess is usable. Only new receipts need room.
+    return min(max(stock, limit), stock + incoming)
+
+
+def credit_crop(game, state, city, amount, seats):
+    """Monthly production, appointed-officer bonus and autumn harvest only."""
+    accepted = min(amount, room(game, state, city, seats))
+    if accepted < amount and enabled(state):
+        missed = state.extension[POOL]['uncollected']
+        missed[city.id] = missed.get(city.id, 0) + amount-accepted
+    city.grain += accepted
+    return accepted
+
+
+def quote(game, state, city, seats=None):
+    grade, hq = _base(game, state, city, seats, None)
+    pool = state.extension[POOL]
+    level = pool['levels'].get(city.id, 0)
+    limit = _capacity(grade, hq, level)
+    full = level == len(COST)
+    return dict(grade=grade, base=BASE[grade-1], headquarters=hq, bonus=HQ if hq else 0,
+                level=level, max_level=len(COST), capacity=limit, free=max(0, limit-city.grain),
+                over=max(0, city.grain-limit), uncollected=pool['uncollected'].get(city.id, 0),
+                next_capacity=None if full else _capacity(grade, hq, level+1),
+                gold=None if full else COST[level])
+
+
+def configure(game, state, version):
+    if type(version) is not int or version not in (0, 1):
+        raise GameError('官倉容量規則版本無效。')
+    if not version:
+        return
+    state.extension[POOL] = dict(version=1, levels={}, uncollected={}, carry={})
+    seats = headquarters(game, state)
+    for key, city in state.cities.items():
+        grade, hq = _base(game, state, city, seats, None)
+        # Preserve authored exceptional opening stores with the smallest
+        # prebuilt annex that fits. Never spend a starting order or move food.
+        level = 0
+        while level < len(COST) and city.grain > _capacity(grade, hq, level):
+            level += 1
+        if level:
+            state.extension[POOL]['levels'][key] = level
+
+
+def reconcile(game, state):
+    """Tag existing excess after losing a capital or a dated size change.
+
+    No new deposits until stock drops below the live limit. Consumption and
+    sales draw from the same physical grain, with no parallel reserve.
+    """
+    if not enabled(state):
+        return
+    seats = headquarters(game, state)
+    state.extension[POOL]['carry'] = {key: city.grain for key, city in state.cities.items()
+                                      if city.grain > capacity(game, state, city, seats)}
+
+
+def validate(game, state):
+    if not enabled(state):
+        return
+    pool = state.extension[POOL]
+    if (type(pool) is not dict or set(pool) != {'version', 'levels', 'uncollected', 'carry'}
+            or type(pool['version']) is not int or pool['version'] != 1):
+        raise ValueError('Public granary version')
+    for field, maximum in (('levels', len(COST)), ('uncollected', 2**53-1), ('carry', LIMIT)):
+        values = pool[field]
+        if type(values) is not dict or any(key not in state.cities or type(value) is not int
+                                           or not 1 <= value <= maximum for key, value in values.items()):
+            raise ValueError('Public granary '+field)
+    seats = headquarters(game, state)
+    for key, city in state.cities.items():
+        limit = capacity(game, state, city, seats)
+        if (pool['carry'].get(key) != (city.grain if city.grain > limit else None)
+                or city.grain > _capacity(9, True, pool['levels'].get(key, 0))):
+            raise ValueError('Invalid public grain stock')

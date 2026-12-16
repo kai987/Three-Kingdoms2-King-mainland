@@ -5,6 +5,7 @@ formula is an author adaptation: reuse the campaign's daily march formula,
 including its fractional ration credit, rather than introduce a second rate.
 Reading/quoting a battle never loads provisions or advances randomness.
 """
+from . import public_granary
 from . import army_ration_budget, logistics_rules, route_observation
 from .errors import GameError
 from .march_supply import denominator, OFFICER_UNITS, LIMIT, estimate, ration_units, WEIGHTED_SCHEMA as MARCH_SCHEMA
@@ -302,7 +303,7 @@ def _settle_coalition_grain(game,state,battle,row,winner_city,returns):
         destinations = homes or [winner_city]
         left = grain
         for city in destinations:
-            stored = min(left, max(0, LIMIT - city.grain))
+            stored = min(left, public_granary.room(game, state, city))
             city.grain += stored
             left -= stored
         reports.append(dict(side='attackers', owner=owner, city=destinations[0].id,
@@ -355,7 +356,7 @@ def settle(game, state, battle, *, coalition_returns=None, refuge_members=None):
         if city is None and winner_city.owner == winner_owner:
             city = winner_city
         grain = row['remaining']
-        stored = min(grain, LIMIT-city.grain) if city is not None else 0
+        stored = min(grain, public_granary.room(game, state, city)) if city is not None else 0
         if city is not None:
             city.grain += stored
         report.append(dict(side=side, city=city.id if city else None,

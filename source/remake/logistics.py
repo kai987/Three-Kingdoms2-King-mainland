@@ -7,6 +7,7 @@ from collections import Counter
 from copy import copy, deepcopy
 from contextvars import ContextVar
 
+from . import public_granary
 from . import grain_units
 from .errors import GameError
 from . import winter_climate, winter_travel, winter_weather
@@ -659,7 +660,7 @@ def capacity_quote(game,state,source,target,ids,quote,cargo,reserves,back):
     rations=(_rations(game,state,quote,ids,dict(reserves=reserves)) if not back or not round_trip
         else escort_rations(game,state,ids,quote,back,reserves=reserves))
     available=transport_capacity.current_grain(state,source)-policy['reserve_grain']
-    room=max(0,LIMIT-target.grain-_inbound(state,target.id)['grain'])
+    room=max(0,public_granary.room(game,state,target)-_inbound(state,target.id)['grain'])
     profile=transport_capacity.physical(game,state,quote)
     if not physical:
         profile.update(physical_capacity=None,bottleneck=None)
@@ -1173,8 +1174,9 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
         grain = escort_rations(game,state,ids,quote,back[1],reserves=cargo['reserves'])
     if physical_enabled and profile['physical_capacity'] is not None and cargo['grain']+grain>profile['physical_capacity']:
         raise GameError('貨糧與獨立口糧超過實際路線的裝載容量。')
-    if ((transport_capacity.enabled(state) or transshipment_quote is not None) and army is None and rescue is None
-            and road_order is None and cargo['grain']>LIMIT-target.grain-_inbound(state,target.id)['grain']):
+    if ((transport_capacity.enabled(state) or transshipment_quote is not None or public_granary.enabled(state))
+            and army is None and rescue is None
+            and road_order is None and cargo['grain']>max(0,public_granary.room(game,state,target)-_inbound(state,target.id)['grain'])):
         raise GameError('目的城不足以接收本次貨糧。')
     if source.grain - cargo['grain'] - grain < policy['reserve_grain']:
         raise GameError('运输队粮食不足，或低于本城保留量。')
@@ -1446,7 +1448,7 @@ def dispatch_ai_supply(game, state, target, gold_goal, grain_goal, *, protected_
                   if row['kind'] == 'attack' and row['owner'] != owner
                   and not historical_campaigns.allied(state, owner, row['owner'])}
     protected = set(protected_officers)
-    grain_room = LIMIT - target.grain - _inbound(state, target.id)['grain']
+    grain_room = public_granary.room(game,state,target) - _inbound(state, target.id)['grain']
     groups, candidates = {}, []
     def grain_floor(source, policy):
         row = economy_plan.budgets.get(source.id) if economy_plan is not None else None
@@ -1737,8 +1739,8 @@ def _receiving_blocker(game, state, row, target, *, returning):
         if game._city_occupancy(state,target)+additional>game.catalog.rules.city_officer_capacity:
             return 'city_full'
     remaining=row['journeys'][-1]['supply']['remaining'] if returning else 0
-    if any(getattr(target,field)+row['cargo'][field]+(remaining if field=='grain' else 0)>LIMIT
-           for field in _CITY_FIELDS):
+    if (row['cargo']['grain'] + remaining > public_granary.room(game, state, target)
+            or any(getattr(target, field) + row['cargo'][field] > LIMIT for field in _CITY_FIELDS if field != 'grain')):
         return 'resource_full'
     if row['cargo']['treasure'] and _treasure_count(state,target.id)+row['cargo']['treasure']>99:
         return 'resource_full'
@@ -2019,7 +2021,7 @@ def unload_for_route(game,state,row,city,target,mode,quote,rations):
     if (row['status']!='waiting' or march_supply.current_city(previous)!=city.id or city.owner!=row['owner']
             or target.owner!=row['owner'] or len(row['journeys'])>=RULES['max_journeys']
             or cap is None or max(supply['remaining'],rations)>cap or not load>cap
-            or city.grain+load-cap>LIMIT):
+            or load-cap>public_granary.room(game,state,city)):
         return None
     turned_back = row['delivery_done'] or 'return_leg' in row
     tick = (state.turn-1)*10

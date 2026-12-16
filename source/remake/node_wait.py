@@ -3,6 +3,7 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass
 from typing import NamedTuple
 
+from . import public_granary
 from . import army_relief, historical_campaigns, logistics, logistics_rules as rules, logistics_strategy
 from . import march_supply, node_refill, route_safety, winter_climate, winter_forecast, winter_travel, winter_weather
 from .errors import GameError
@@ -307,7 +308,7 @@ class Batch:
         # current receiving warehouse may have to accept after the journey.
         minimum_cost = node_refill.deficit(escort_units,backward.minimum_weight,escort_credit,escort_divisor)
         dock_grain = max(0,at_meeting+escort_bag-net-minimum_cost)
-        if protected>at_meeting+escort_bag-net or destination.grain+dock_grain>logistics.LIMIT:
+        if protected>at_meeting+escort_bag-net or dock_grain>public_granary.room(self.game,self.state,destination):
             return dict(data,reason='escort_cannot_receive')
         onward = _trip(game,state,army['quote'],position=relay.position,stop=relay.stop,start_in=eta-now)
         if onward is None:
@@ -352,7 +353,7 @@ class Batch:
                 return None
             food_spent = node_refill.deficit(relay.units,trip.minimum_weight,relay.credit,relay.divisor)
             leftover = relay.bag-food_spent
-            if city.grain+leftover>logistics.LIMIT:
+            if leftover>public_granary.room(game,state,city):
                 rejections.append((city.id,'resource_full'))
                 return None
             return Exit(city.id,quote,winter_travel.quote_days(game,state,quote),trip.conservative_weight,leftover)
@@ -376,7 +377,7 @@ class Batch:
                 or _crew(state,row)!=row['officers']
                 or march_supply.ration_units(state,row['officers'])!=relay.units
                 or book['remaining']*relay.divisor+book['credit_units']<relay.units*selection.weight
-                or city.grain+selection.grain_at_receipt>logistics.LIMIT):
+                or selection.grain_at_receipt>public_granary.room(self.game,self.state,city)):
             raise RuntimeError('Node wait exit changed before execution')
         result = self.game._execute_supply_retreat(state,row,relay.city,city.id,selection.quote,'node_wait_return')
         if result=='received_here':
