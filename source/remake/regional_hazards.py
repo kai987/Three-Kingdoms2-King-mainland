@@ -1,4 +1,4 @@
-"""Disaster 1.7. Regional weather on the existing ten-day clock.
+"""Disaster 1.7–1.9. Regional weather on the existing ten-day clock.
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
@@ -17,6 +17,26 @@ RULES = {
     'snow':    ((0, 2, 1), (0, 3, 2), (0, 5, 3)),
     'frost':   ((3, 0, 0), (6, 0, 0), (10, 0, 0)),
 }
+HARVEST_VERSION = seismic_belts.HARVEST_VERSION
+EVENT = 'regional_disaster'
+DETAILS = {'hazard', 'counts', 'rates'}
+# Keep 1.7 and 1.8 ledgers replayable. In 1.9 only declared snow disasters
+# qualify. An ordinary protective snow cover has no direct crop penalty.
+CROP_RATES = {k: tuple(r[0] for r in rows) for k,rows in RULES.items()}
+CROP_RATES.update(dust=(1,3,6), cold=(1,3,6), snow=(1,2,4))
+SPRING_COLD = (2,5,9)
+
+
+def illustrated(state):
+    return state.extension.get('road_disasters', {}).get('version') == HARVEST_VERSION
+
+
+def crop_rates(kind, month):
+    if kind == 'cold' and month in (2,3):
+        return SPRING_COLD
+    return CROP_RATES[kind]
+
+
 DUST = (
     'dunhuang jiuquan zhangye wuwei jincheng xihai xijun'.split(),
     'beidi anding fengyi fufeng jingzhao hongnong xinping hedong'.split(),
@@ -184,10 +204,42 @@ def step(catalog, state, data, date, turn, active, water):
     hits = events(catalog,state,data,date,turn,active)
     data['history'].append(dict(turn=turn,hits=hits))
     del data['history'][:-HISTORY]
+    revised = illustrated(state)
     for city, kinds in hits.items():
-        loss = effects(kinds)[0]
+        if revised:
+            loss = max(crop_rates(kind,month)[level-1] for kind,level in kinds.items())
+        else:
+            loss = effects(kinds)[0]
         if loss:
             data['crop'][city] = min(30, data['crop'].get(city,0) + loss)
+
+
+def bulletins(hits, month):
+    # One scan for the whole map. Keep only a few examples in the headline,
+    # ordered by severity and city ID irrespective of save serialization order.
+    grouped = {}
+    for key, local in hits.items():
+        for kind, level in local.items():
+            grouped.setdefault(kind, [[],[],[]])[level-1].append(key)
+    for kind in NAMES:
+        if kind in grouped:
+            groups = grouped[kind]
+            keys = [key for group in reversed(groups) for key in sorted(group)]
+            yield keys, dict(hazard=kind, counts=list(map(len,groups)),
+                             rates=list(crop_rates(kind,month)))
+
+
+def validate_event(state, row):
+    d = row['details']
+    if (not illustrated(state) or set(d) != DETAILS or row['audience'] != 'world'
+            or row['person_ids'] or type(d['hazard']) is not str or d['hazard'] not in NAMES
+            or type(d['counts']) is not list or len(d['counts']) != 3
+            or any(type(n) is not int or n < 0 for n in d['counts'])
+            or not 1 <= sum(d['counts']) <= len(state.cities)
+            or len(row['city_ids']) != min(4,sum(d['counts']))
+            or d['rates'] != list(crop_rates(d['hazard'],row['month']))
+            or any(type(n) is not int for n in d['rates'])):
+        raise ValueError('Regional disaster bulletin')
 
 
 def advance(game, state, monthly_losses):
@@ -198,8 +250,14 @@ def advance(game, state, monthly_losses):
         if row['city'] in WATER_SITES:
             water.setdefault(row['disaster'], []).append(row['city'])
     step(game.catalog,state,data,(state.year,state.month,state.day),state.turn,set(state.cities),water)
+    hits = data['history'][-1]['hits']
+    if illustrated(state):
+        for keys, details in bulletins(hits,state.month):
+            owners = sorted({state.cities[k].owner for k in keys} - {'neutral'})
+            game._emit_event(state, EVENT, city_ids=keys[:4], factions=owners,
+                             audience='world', details=details)
     seen = {}
-    for key, kinds in data['history'][-1]['hits'].items():
+    for key, kinds in hits.items():
         if state.player in (state.cities[key].owner, 'observer'):
             for kind in kinds:
                 seen.setdefault(kind, []).append(game.catalog.map_cities[key]['name'])
@@ -257,6 +315,7 @@ def view(state):
     winter = winter_weather.stage(state) >= 2
     hits = current(state)
     cities = {}
+    revised = illustrated(state)
     for key in sorted(hits.keys() | data['crop'].keys() | data['density'].keys()):
         local = hits.get(key,{})
         n = data['density'].get(key,0)
@@ -266,6 +325,9 @@ def view(state):
         cities[key] = dict(hits=local, watch=WATCH <= n < SWARM, density=n, crop=data['crop'].get(key,0),
                            delay=days, sea=2*local.get('typhoon',0), points=points,
                            battle=list(filter(None,(penalty(local,i) for i in range(1,6)))))
+        if revised:
+            cities[key]['losses'] = {kind:crop_rates(kind,state.month)[level-1]
+                                     for kind,level in local.items()}
     return dict(cities=cities, winter=winter, past=[
         dict(date=date_at(state, r['turn']), hits=r['hits']) for r in data['history'][:-1] if r['hits']])
 
@@ -295,8 +357,15 @@ def validate_loaded(game, state, items):
     from .road_disasters import date_at
     data = pool(state)
     evidence = {}
+    recorded = {}
     start = max(1,state.turn-(state.month-1)*3-(state.day-1)//10)
     for item in items:
+        if item['kind'] == EVENT:
+            key = (item['turn'],item['details']['hazard'])
+            if key in recorded or date_at(state,key[0]) != [item['year'],item['month'],item['day']]:
+                raise ValueError('Regional bulletin date')
+            if key[0] >= start:
+                recorded[key] = (item['city_ids'],item['details'])
         if item['kind']=='city_disaster' and item['turn']+1 >= start:
             key = item['city_ids'][0]
             if key in WATER_SITES:
@@ -314,5 +383,10 @@ def validate_loaded(game, state, items):
                 or turn-1 > cutoff and water != evidence.get(str(turn),{})):
             raise ValueError('Regional rainfall evidence')
         step(game.catalog,state,replay,date,turn,active,water)
-    if data != replay:
+        if illustrated(state) and turn >= cutoff:
+            for keys, details in bulletins(replay['history'][-1]['hits'],date[1]):
+                row = recorded.pop((turn,details['hazard']),None)
+                if (row is not None or turn > cutoff) and row != (keys[:4],details):
+                    raise ValueError('Regional bulletin replay')
+    if recorded or data != replay:
         raise ValueError('Regional disaster replay')

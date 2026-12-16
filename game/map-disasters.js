@@ -265,6 +265,10 @@
   }
   const grades=[null,['輕','軽'],['中','中'],['重','重']];
   const titles=kinds=>orderedWeather(kinds).map(([k,n])=>title(k)+' · '+tc(...grades[n])).join('　');
+  function panorama(id,label){
+   const path=`/assets/event-scenes/${id}.webp`;
+   return `<img class="disaster-panorama" loading="lazy" width="2172" height="724" alt="${esc(label)}" src="${esc(root.GamePaths?.asset(path)||path)}">`;
+  }
   function chronicleReport(d){
    if(!d)return '';
    const stats=[];
@@ -273,6 +277,7 @@
    if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
    if(d.episode==='chibi')stats.push([tc('曹軍減員','曹操軍の減員'),d.troops],[tc('曹軍前三日機動力','曹操軍の初日から三日間'),'−3 / −3 / −3']);
    return `<section data-chronicle="${d.episode}"><h3>${locale()==='ja'?episodeTitle(d.episode):esc(d.title)}</h3>
+    ${panorama(root.GameEvents.chronicles[d.episode].scene,episodeTitle(d.episode))}
     <p>${d.year}年${d.month}月 · ${d.active?tc('影響中','継続中'):tc('已結束','終了')}</p>
     ${metrics(stats)}
     ${d.active&&d.crop?`<p>${tc('與本月其他減產取最重值，官倉現糧不扣。','ほかの減収とは大きい方を適用。備蓄は維持します。')}</p>`:''}
@@ -289,7 +294,12 @@
    if(battle.length)stats.push([tc('雙方每日機動力','両軍の機動力'),battle.map(n=>'−'+n).join(' / ')]);
    if(watch||hits.locust)stats.push([tc('蝗群密度指數','群生密度指数'),density+' / 12']);
    return `<section data-weather-report><h3>${tc('本旬天災','今旬の災害')}</h3>
-    ${orderedWeather(hits).map(([k,n])=>`<span data-weather="${k}">${icon(k)}${title(k)} · ${tc(...grades[n])}</span>`).join('')}
+    ${orderedWeather(hits).map(([k,n])=>{
+     const rate=data.losses?.[k];
+     return `<figure class="disaster-illustration">${panorama('weather-'+k,title(k))}
+      <figcaption data-weather="${k}">${icon(k)}${title(k)} · ${tc(...grades[n])}${rate?' · '+tc('減產 ','減収 ')+rate+'%':''}</figcaption></figure>`;
+    }).join('')}
+    ${data.losses&&Object.keys(hits).length>1?`<p class="disaster-key">${tc('同旬多災只計最高減產率。','同じ旬は最も大きい減収率だけを適用します。')}</p>`:''}
     ${watch?`<p data-crowding>${tc('蝗群聚集警戒 · 密度達 8 時成災，目前尚未造成蝗損。','蝗害に警戒 · 密度 8 で発生。現在は集団化の予兆です。')}</p>`:''}
     ${metrics(stats)}
     ${crop?`<p class="disaster-key">${tc('下次月結算減少產糧，官倉現糧不扣。與冬季減產取較重者。','次の月替わりに生産量を削減。備蓄は維持し、冬季の減収とは大きい方を適用。')}</p>`:''}
@@ -536,7 +546,7 @@
    scale=nextScale;zoom=nextZoom;paint();
   }};
  }
- const api={project,visible,mount,layerKeys:Object.keys(layers)};
+ const api={project,visible,mount,regionalLayers,layerKeys:Object.keys(layers)};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapDisasters=api;
 })(typeof window==='object'?window:null);

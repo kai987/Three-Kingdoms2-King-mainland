@@ -27,7 +27,11 @@ ORIGINAL_UI_IDS = ('facility-armory', 'facility-hospital', 'facility-market', 'f
                    'equipment-weapon-category', 'equipment-armor-category',
                    'event-armory-interior', 'event-market-interior', 'event-sortie',
                    'event-decorative-frame')
-EVENT_SCENE_IDS = ('ai-campaign', 'battle-result', 'battle-started', 'battle-supply-exhausted',
+EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather-cold',
+                   'weather-hail', 'weather-snow', 'weather-frost', 'chronicle-sanfu',
+                   'chronicle-swarm', 'chronicle-famine', 'chronicle-chibi', 'chronicle-jianan',
+                   'chronicle-luoyang',
+                   'ai-campaign', 'battle-result', 'battle-started', 'battle-supply-exhausted',
                    'earthquake', 'road-interrupted', 'road-restored',
                    'campaign-defeat', 'campaign-start', 'campaign-victory', 'city-captured',
                    'city-developed', 'city-founded', 'city-harvest', 'city-renamed', 'city-upgraded', 'civil-unrest',

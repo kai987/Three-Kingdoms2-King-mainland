@@ -207,3 +207,101 @@ class Regional(DisasterFixture):
                 s.load_save(altered,s.revision)
             self.assertEqual(s.export_save(),before)
         self.reload(True)
+
+    def test_illustrated_monthly_income_and_stock(self):
+        observations = []
+        for version in (9,10):
+            self.open(1,version,'dong_zhuo')
+            t = self.at(3)
+            game = self.session.game
+            self.assertEqual(hazards.current(t)['jingzhao'], {'cold':2})
+            january = city_economy.monthly_income(game,'jingzhao',t)['grain']
+            stocks = [t.cities['jingzhao'].grain]
+            february = None
+            for turn in (4,5,6,7):
+                t = self.at(turn)
+                stocks.append(t.cities['jingzhao'].grain)
+                if turn==5:
+                    report = hazards.view(t)['cities']['jingzhao']
+                    self.assertEqual(report['hits'],dict(dust=2,snow=1))
+                    self.assertEqual(report['crop'],3 if version==10 else 1)
+                    self.assertEqual(report.get('losses'),dict(dust=3,snow=1) if version==10 else None)
+                    february = city_economy.monthly_income(game,'jingzhao',t)['grain']
+            self.assertEqual(hazards.pool(t)['crop']['jingzhao'],10)  # new month, frost alone
+            self.reload(True)
+            observations.append((january,february,stocks))
+        (a,b,old),(c,d,new) = observations
+        self.assertEqual((a,b,c,d),(6878,6809,6671,6671))
+        self.assertEqual([x-y for x,y in zip(old,new)], [0,a-c,a-c,a-c,a-c+b-d])
+
+    def test_all_crop_tiers_winter_overlap_cap_and_light_snow(self):
+        self.open(1,10,weather_rules_version=23)
+        g = self.session.game
+        t = g.state
+        data = hazards.empty()
+        active = set(t.cities)
+        with patch.object(hazards,'winter_signal',return_value=(1,False)):
+            local = hazards.events(g.catalog,t,data,(190,1,1),1,active)
+            self.assertFalse(any('snow' in v for v in local.values()))
+        for kind,tiers in dict(dust=(1,3,6),snow=(1,2,4),cold=(1,3,6),hail=(3,6,9),
+                               locust=(8,15,24),typhoon=(4,8,12),frost=(3,6,10)).items():
+            for level,rate in enumerate(tiers,1):
+                with patch.object(hazards,'events',return_value={'liang':{kind:level}}):
+                    data = hazards.empty()
+                    hazards.step(g.catalog,t,data,(190,1,1),1,active,{})
+                    self.assertEqual(data['crop'],{'liang':rate})
+        self.assertEqual(hazards.crop_rates('cold',2), (2,5,9))
+        self.assertEqual(hazards.crop_rates('cold',3), (2,5,9))
+        with patch.object(hazards,'events',return_value={'liang':dict(dust=2,hail=3,locust=3)}):
+            for day,total in ((1,24),(11,30),(21,30)):
+                hazards.step(g.catalog,t,data,(190,5,day),13+day//10,active,{})
+                self.assertEqual(data['crop'],{'liang':total})
+        with patch.object(hazards,'crop_percent',return_value=6):
+            for winter in (85,99):
+                with patch('remake.winter_agriculture.multiplier',return_value=winter):
+                    income, info = city_economy.climate_production(g,'jingzhao',t)
+                    self.assertEqual(income['grain'],info['regular']*min(94,winter)//100)
+
+    def test_illustrated_bulletins_once_per_kind_and_calendar_replay(self):
+        samples = []
+        for seat in ('dong_zhuo','observer'):
+            with patch.object(hazards,'advance',wraps=hazards.advance) as advance:
+                self.open(1,10,seat)
+                t = self.at(5)
+                s = self.session
+                before = s.export_save()
+                for _ in range(2):
+                    roads.settle(s.game,t)
+                    s.view()
+                self.assertEqual(advance.call_count,5)
+                self.assertEqual(s.export_save(),before)
+                rows = [e for e in t.extension['events']['items'] if e['kind']==hazards.EVENT and e['turn']==5]
+                self.assertEqual([r['details']['hazard'] for r in rows],['dust','cold','snow'])
+                self.assertEqual(rows[0]['details'],dict(hazard='dust',counts=[0,3,0],rates=[1,3,6]))
+                self.assertEqual(rows[0]['city_ids'],['anding','hongnong','jingzhao'])
+                self.assertEqual(rows[0]['factions'],['dong_zhuo','ma_teng'])
+                # Player-only events occupy their own IDs outside the weather reports.
+                self.assertEqual([r['id'] for r in rows],list(range(rows[0]['id'],rows[0]['id']+3)))
+                samples.append([{k:v for k,v in r.items() if k!='id'} for r in rows])
+                self.reload(True)
+        self.assertEqual(samples[0],samples[1])
+        self.assertEqual(len(self.at(29).extension['events']['items']),100)
+        self.reload()
+        self.at(37)
+        self.reload(True)
+
+    def test_reject_forged_weather_report(self):
+        self.open(1,10)
+        self.at(5)
+        s = self.session
+        before = s.export_save()
+        for key,value in (('rates',[1,2,6]),('counts',[1,2,0]),('counts',[False,3,0]),('hazard','bogus')):
+            altered = deepcopy(before)
+            report = next(r for r in altered['state']['extension']['events']['items']
+                          if r['kind']==hazards.EVENT and r['details']['hazard']=='dust')
+            report['details'][key] = value
+            del altered['checksum']
+            altered['checksum'] = digest(altered)
+            with self.assertRaises(GameError):
+                s.load_save(altered,s.revision)
+            self.assertEqual(s.export_save(),before)

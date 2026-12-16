@@ -53,15 +53,36 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(validEvent(chronicled));
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
- assert.equal(sceneForEvent(chronicled),'red-cliffs');
- for(const [episode,scene] of Object.entries({sanfu:'drought',swarm:'drought',famine:'grain-traded',jianan:'officer-treated',luoyang:'officer-treated'})){
-  assert.equal(sceneForEvent({...chronicled,details:{episode}}),scene);
- }
- const sceneIds=Object.keys(KINDS).filter(k=>!['quake_damage','disaster_chronicle'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
+ const sceneIds=Object.keys(KINDS).filter(k=>!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
  assert.equal(sceneIds.length,112);
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));
- assert.equal(new Set(sceneIds).size,113,'Each event kind and disaster variant owns a different scene');
+ for(const episode of ['sanfu','swarm','famine','chibi','jianan','luoyang']){
+  const scene=sceneForEvent({...chronicled,details:{episode}});
+  assert.equal(scene,'chronicle-'+episode);
+  sceneIds.push(scene);
+ }
+ for(const hazard of ['dust','typhoon','locust','cold','hail','snow','frost']){
+  const details={hazard,counts:[0,1,0],rates:[1,3,6]};
+  const report=row(1,'regional_disaster',{details,person_ids:[],audience:'world'});
+  assert(validEvent(report,2));
+  for(const change of [{counts:[1,2,3]},{rates:[0,2,3]},{hazard:'__proto__'},{counts:[true,0,0]}]){
+   assert(!validEvent({...report,details:{...details,...change}},2));
+  }
+  const scene=sceneForEvent(report);
+  assert.equal(scene,'weather-'+hazard);
+  sceneIds.push(scene);
+  const local=fixture([report]);
+  local.events.observe(view([report]),{newGame:true});local.drain();
+  assertScene(local.modal.innerHTML,scene);
+  assert.match(local.modal.innerHTML,/減產 3%/);
+  local.events.dispose();
+  const remote=fixture([report]);
+  remote.events.observe(view([{...report,factions:['wei']}]),{newGame:true});remote.drain();
+  assert(!remote.modal.innerHTML.includes('event-scene'));
+  remote.events.dispose();
+ }
+ assert.equal(new Set(sceneIds).size,126,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');

@@ -723,6 +723,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('地震規則','地震ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="harvest-disaster-option" type="radio" name="quakes" value="10" ${campaignQuakes===10?'checked':''}> ${battleText('Disaster 1.9 · 包含 1.8，七類天災分級減產與圖文災報','Disaster 1.9 · 1.8 に加えて七種の災害による段階別の減収と絵入りの報告')}</label>
    <label class="setup-winter"><input id="chronicle-disaster-option" type="radio" name="quakes" value="9" ${campaignQuakes===9?'checked':''}> ${battleText('Disaster 1.8 · 包含 1.7 及興平饑荒、赤壁軍疫、建安與洛陽大疫','Disaster 1.8 · 1.7 に加えて興平の飢饉、赤壁の軍疫、建安と洛陽の大疫')}</label>
    <label class="setup-winter"><input id="regional-disaster-option" type="radio" name="quakes" value="8" ${campaignQuakes===8?'checked':''}> ${battleText('Disaster 1.7 · 地震、沙塵暴、颱風、蝗災、寒潮、雹災、雪災與霜災','Disaster 1.7 · 地震・砂塵嵐・台風・蝗害・寒波・雹害・雪害・霜害')}</label>
    <label class="setup-winter"><input id="quake-field-option" type="radio" name="quakes" value="7" ${campaignQuakes===7?'checked':''}> ${battleText('Disaster 1.6 · 在途受災、斷路救援、戰場震災與流民遷徙','Disaster 1.6 · 行軍被害、救援、戦場の震災と避難民の移住')}</label>

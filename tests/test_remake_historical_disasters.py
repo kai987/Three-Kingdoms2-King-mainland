@@ -21,6 +21,18 @@ def campaign(name, seat='wei', version=9, **options):
 
 
 class HistoricalDisasters(TestCase):
+    def test_illustrated_harvest_preserves_historical_floor_and_report(self):
+        case = campaign('194-06','wei',version=10)
+        state = case.at(4)
+        game = case.session.game
+        events = [r['details']['episode'] for r in state.extension['events']['items'] if r['kind']==hist.EVENT]
+        self.assertEqual(events,['swarm','famine'])
+        normal = city_economy._normal_income(game,'jiyin',state,(194,7),None)['grain']
+        self.assertEqual(city_economy.monthly_income(game,'jiyin',state)['grain'],normal//4)
+        case.reload(True)
+        self.assertIsNone(hist.active(case.at(7)))
+        case.reload()
+
     def test_calendar_once_player_and_observer(self):
         for seat in ('wei','observer'):
             with patch.object(hist,'advance',wraps=hist.advance) as calls:

@@ -176,9 +176,16 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-harvest-scenes",
+      "title": "Map 1.7 shows crop rates and illustrated Disaster 1.9 reports",
+      "groups": ["map", "economy", "save", "event-scenes"],
+      "scenario_ids": ["mainland190-01"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-disaster-chronicle",
       "title": "Map 1.6 links historical drought and epidemics to Disaster 1.8 records",
-      "groups": ["map", "economy", "logistics", "save", "battle"],
+      "groups": ["map", "economy", "logistics", "save", "battle", "event-scenes"],
       "scenario_ids": ["mainland194-06", "mainland208-10", "mainland217-07"],
       "scenario_scope": "fixed"
     },

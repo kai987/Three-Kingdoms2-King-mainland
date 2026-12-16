@@ -1499,6 +1499,69 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Map 1.7 shows crop rates and illustrated Disaster 1.9 reports',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_historical_disasters import campaign
+case=campaign('190-01','dong_zhuo',version=10)
+for turn in (5,29):
+    case.at(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland190-01');
+ await page.locator('input[name=faction][value=dong_zhuo]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#harvest-disaster-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ const modal=page.locator('#map-disasters'),events=page.locator('#event-dialog');
+ if(await events.isVisible())await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(10);
+ const labels={dust:'沙塵暴',cold:'寒潮',snow:'雪災',hail:'雹災',locust:'蝗災',typhoon:'颱風',frost:'霜災'};
+ for(const [i,keys] of [['dust','cold','snow'],['hail','locust','typhoon','frost']].entries()){
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'weather.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  const before=await tacticalSave(page);
+  await page.locator('#utility-menu summary').click();
+  await page.locator('#event-history').click();
+  for(const key of keys){
+   const receipt=before.state.extension.events.items.findLast(r=>r.kind==='regional_disaster'&&r.details.hazard===key);
+   await events.locator(`[data-event-history-entry="${receipt.id}"]`).click();
+   await expect(events.locator('#event-title')).toContainText(labels[key]);
+   await assertEventScene(page,events,'weather-'+key);
+   await expect(events.locator('.event-facts')).toContainText('30%');
+   if(key==='dust'){
+    await expect(events.locator('.event-facts')).toContainText('減產 3%');
+    await page.screenshot({path:testInfo.outputPath('dust.png'),scale:'css',animations:'disabled'});
+    await events.locator('[data-scene-open]').click();
+    await expect(events.locator('[data-scene-mode=fit]')).toBeVisible();
+    await events.locator('[data-scene-return]').click();
+   }
+   await events.locator('[data-event-history-back]').click();
+  }
+  await events.locator('[data-event-history-close]').click();
+  if(i===0){
+   if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+   await page.locator('#map-layers').click();
+   await modal.locator('[data-report=jingzhao]').click();
+   const detail=modal.locator('[data-weather-report]');
+   await expect(detail.locator('[data-weather=dust]')).toContainText('減產 3%');
+   await expect(detail.locator('[data-weather=snow]')).toContainText('減產 1%');
+   await expect(detail.locator('dd').first()).toHaveText('3%');
+   await expect(detail.locator('img.disaster-panorama')).toHaveCount(2);
+   await detail.locator('img').first().scrollIntoViewIfNeeded();
+   await expect.poll(()=>detail.locator('img').first().evaluate(node=>node.naturalWidth)).toBe(2172);
+   await page.screenshot({path:testInfo.outputPath('jingzhao.png'),scale:'css',animations:'disabled'});
+   await modal.locator('[data-locate]').click();
+  }
+  expect(await tacticalSave(page)).toEqual(before);
+ }
+ expect(errors.get(page)).toEqual([]);
+});
+
 test('Map 1.6 links historical drought and epidemics to Disaster 1.8 records',async({page},testInfo)=>{
  const script=`import json,sys
 sys.path.insert(0,'tests')
@@ -1533,6 +1596,7 @@ for name,turn in [('194-06',4),('208-10',7),('217-07',13)]:
   await page.locator('#event-history').click();
   await events.locator(`[data-event-history-entry="${receipt.id}"]`).click();
   await expect(events.locator('#event-title')).toContainText(label);
+  await assertEventScene(page,events,'chronicle-'+key);
   await expect(events.locator('[data-chronicle-story='+key+'] a').first()).toBeVisible();
   if(i===1)await page.screenshot({path:testInfo.outputPath('chibi.png'),scale:'css',animations:'disabled'});
   await events.locator('[data-event-history-back]').click();
@@ -1545,6 +1609,7 @@ for name,turn in [('194-06',4),('208-10',7),('217-07',13)]:
   await layer.click();await row.click();
   const detail=modal.locator('[data-chronicle='+key+']');
   await expect(detail).toBeVisible();
+  await expect(detail.locator('img')).toHaveAttribute('src',new RegExp('chronicle-'+key+'[.]webp$'));
   await expect(detail).toContainText(['+14','−3 / −3 / −3','人口減少'][i]);
   if(!i)await page.screenshot({path:testInfo.outputPath('famine.png'),scale:'css',animations:'disabled'});
   await modal.locator('[data-locate]').click();
@@ -4258,7 +4323,7 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?113:updates.length);
+ expect(result).toHaveLength(fullInventory?126:updates.length);
  if(fullInventory){
   const scenes=['earthquake','road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',

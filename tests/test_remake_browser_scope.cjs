@@ -12,7 +12,7 @@ function load(value,options={}){
 }
 try{
  const full=scopes.loadBrowserScope({planPath:''});
- assert.equal(full.full,true);assert.equal(full.selectedCases.length,73);
+ assert.equal(full.full,true);assert.equal(full.selectedCases.length,74);
  assert.deepEqual(new Set(scopes.readCaseTitles(source)),new Set(scopes.CASE_REGISTRY.cases.map(row=>row.title)));
  const union=new Set();
  for(const group of scopes.CANONICAL_GROUPS){
@@ -35,7 +35,7 @@ try{
  assert.deepEqual([...portraitOpenings].sort(),[...known].sort());
  const eventScenes=load(plan(['event-scenes']));
  assert.deepEqual(eventScenes.selectedCases.map(row=>row.id),
-  ['drought','event-backdrop-decoding','dong-zhuo-relocation','liu-bei-three-visits']);
+  ['map-harvest-scenes','map-disaster-chronicle','drought','event-backdrop-decoding','dong-zhuo-relocation','liu-bei-three-visits']);
  const boot=load(plan(['boot'])),audio=load(plan(['audio']));
  const audioExpected=['title-cover','recovery-title','dialogs-save','boot-retry'],expected=[...audioExpected,'first-session-guide'];
  assert.deepEqual(boot.selectedCases.map(row=>row.id),expected);assert.deepEqual(audio.selectedCases.map(row=>row.id),audioExpected);
