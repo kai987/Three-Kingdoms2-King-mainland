@@ -89,6 +89,8 @@ class ViewTransport:
             route_key.append([winter['stage'],
                               {key: (row['severity'], row['depth']) for key, row in winter['regions'].items()},
                               {key: row['state'] for key, row in winter['ice'].items()}])
+        if catalog.get('interrupted_routes'):
+            route_key.append(['interrupted', catalog['interrupted_routes']])
         quote_token = hashlib.sha256(json.dumps(route_key, sort_keys=True,
             separators=(',', ':')).encode()).hexdigest()
         current = {key: field for key, field in catalog.items() if key not in STATIC_FIELDS}

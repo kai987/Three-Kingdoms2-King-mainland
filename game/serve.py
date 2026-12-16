@@ -28,6 +28,7 @@ ORIGINAL_UI_IDS = ('facility-armory', 'facility-hospital', 'facility-market', 'f
                    'event-armory-interior', 'event-market-interior', 'event-sortie',
                    'event-decorative-frame')
 EVENT_SCENE_IDS = ('ai-campaign', 'battle-result', 'battle-started', 'battle-supply-exhausted',
+                   'road-interrupted', 'road-restored',
                    'campaign-defeat', 'campaign-start', 'campaign-victory', 'city-captured',
                    'city-developed', 'city-founded', 'city-harvest', 'city-renamed', 'city-upgraded', 'civil-unrest',
                    'defection', 'diplomacy-result', 'domestic-report', 'drought', 'duel-result',

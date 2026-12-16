@@ -22,6 +22,7 @@ from . import civil_staff, domestic, logistics, presentation, treasures, facilit
 from .campaign_expansion import ExpandedCampaign
 from .travel import TravelCampaign, reading_marches
 from . import battle_reinforcements, city_economy, economy_rules, grain_market, logistics_rules, logistics_strategy, payroll, transport_capacity
+from . import road_disasters
 from . import granary_planning, market_pricing, regional_market, route_safety, strategic_granary, transport_emergency, winter_agriculture, winter_climate, winter_weather
 from . import field_ambush, army_ration_budget, node_refill, node_wait, personnel_reservation, grain_timing, monsoon_cargo, monsoon_followup, transshipment
 from .city_economy import frontier_maintenance
@@ -203,6 +204,12 @@ class Catalog:
     @cached_property
     def historical_names(self):
         return frozenset(row['name'] for row in self.by_id.values())
+
+    @cached_property
+    def disaster_land_routes(self):
+        from .route_network import variants
+        return {r['id']: r for r in variants(self.data.get('travel_routes', ()))
+                if r['mode'] == 'land' and not r.get('transit_variants')}
 
     @cached_property
     def marked_land_routes(self):
@@ -557,6 +564,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                         raise GameError('操作参数无效。')
                     candidate = self._new(payload.get('faction'), payload.get('seed'),
                                           payload.get('difficulty', 'normal'), payload.get('lifespan', 'historical'))
+                    if road_disasters.FIELD in payload:
+                        road_disasters.configure(self, candidate, payload[road_disasters.FIELD])
                     if field_ambush.FIELD in payload:
                         field_ambush.configure(candidate, payload[field_ambush.FIELD])
                     if logistics_strategy.FIELD in payload:
@@ -1003,6 +1012,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         else:
             city_economy.settle_turn_grain(self, state)
         state.turn += 1
+        if road_disasters.POOL in state.extension:
+            road_disasters.settle(self, state)
         market_pricing.refresh(state)
         if winter_weather.stage(state)>=2:
             from . import staging_supply
@@ -1130,6 +1141,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     if legacy_appointments:
                         treasures.migrate_auto_governors(self, candidate)
                     self.validate(candidate)
+                    road_disasters.validate_loaded(self, candidate)
                     if legacy_appointments:
                         domestic.synchronize(self, candidate)
                         domestic.validate(self, candidate)
@@ -1154,6 +1166,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         economy_rules.validate(state)
         logistics_rules.validate(state)
         winter_weather.validate(self, state)
+        road_disasters.validate(self, state)
         if winter_climate.FORECAST_FIELD in state.extension:
             forecast = state.extension[winter_climate.FORECAST_FIELD]
             if (type(forecast) is not int or forecast != winter_climate.FORECAST_VERSION

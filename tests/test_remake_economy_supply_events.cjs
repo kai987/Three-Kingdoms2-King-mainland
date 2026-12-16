@@ -48,7 +48,12 @@ for(const change of [{captor:'shu'},{shares:[{gold:-1}]},{troops:[1500]},{return
 const base={catalog:{scenario_id:'event-test',library:[{person_id:'person-a',name:'劉備'}],cities:[{id:'home',name:'成都',position:[200,300]},{id:'enemy',name:'長安',position:[500,300]}],factions:[{id:'shu',name:'劉備'},{id:'wei',name:'曹操'},{id:'wu',name:'孫権'}],world:{x:0,y:0,width:1352,height:1024,background:'/assets/map-navigation.png'}},game:{seed:1,player:'shu',officers:{0:{person_id:'person-a'}},extension:{leaders:{shu:0},events:{next_id:1,items:[]}}}};
 class Modal{
  constructor(){this.open=false;this.innerHTML='';}
- addEventListener(){}removeEventListener(){}querySelector(){return {focus(){}};}
+ addEventListener(){}removeEventListener(){}
+ querySelector(selector){
+  // This string-only fixture exposes the modal controls, without an image viewer DOM.
+  const key=selector.slice(1,-1);
+  return [...this.innerHTML.matchAll(/<(?:button|select)\b[^>]*>/g)].some(([tag])=>tag.includes(key))?{focus(){}}:null;
+ }
  showModal(){this.open=true;}close(){this.open=false;}
 }
 const originalUI={icon:id=>`<img data-existing-icon="${id}">`,scene:id=>`<img data-existing-scene="${id}">`};

@@ -1,7 +1,7 @@
 """Deterministic daily food, real checkpoints and auditable starvation."""
 from copy import deepcopy
 from . import army_ration_budget, logistics_rules as rules, node_refill
-from . import transport_capacity, winter_travel, winter_weather
+from . import road_disasters, transport_capacity, winter_travel, winter_weather
 from .grain_units import denominator
 from .historical_campaigns import transit_allowed
 from .officers import OFFICER_TROOP_CAP
@@ -293,6 +293,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         if road_motion is not None:
             distance=min(distance,rules.ceil_div(max(0,road_motion.stop-position),winter_travel.QUANTA))
         upcoming = next_city(journey) if city_id is not None else None
+        interrupted = road_disasters.at_stop(state, journey, city_id, upcoming)
         blocked=(upcoming is not None and upcoming!=quote['path'][-1]
                  and not transit_allowed(state,unit['owner'],state.cities[upcoming].owner))
         changed_target=False
@@ -331,8 +332,13 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
         else:
             leg_budget=distance
             budget=10 if progress>=quote['days'] else max(1,distance)
+        if interrupted:
+            # Account for one real waiting meal, not the provisions of a
+            # journey that cannot start. Hunger and retreat still apply.
+            budget = (winter_travel.wait_rate(state, region) if dynamic is not None else
+                      rules.RATION_SCALE if weighted else 1)
         projected = None
-        if (ordinary and city_id and distance and not blocked and not frost and not unit.get('hold')
+        if (ordinary and city_id and distance and not blocked and not interrupted and not frost and not unit.get('hold')
                 and not (supply['retreat_requested'] and unit.get('status') != 'returning')
                 and state.cities[city_id].owner == unit['owner']):
             projected = army_ration_budget.segment(
@@ -351,7 +357,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
             basic = node_refill.deficit(units, leg_budget, funds, divisor)
             meal_need = node_refill.deficit(units, stop_rate, funds, divisor)
             cap = min(pool.total, LIMIT - supply['remaining'])
-            blocker = ('route_blocked' if blocked else 'ice' if frost else 'hold' if unit.get('hold')
+            blocker = ('route_blocked' if blocked or interrupted else 'ice' if frost else 'hold' if unit.get('hold')
                        else 'retreat' if supply['retreat_requested'] else None)
             amount = node_refill.pickup(cap, basic, meal_need, wanted, blocker)
             if measured:
@@ -413,7 +419,7 @@ def advance_unit(game,state,unit,journey,through_turn=None,*,unit_kind='march',c
             on_cargo_change('rations',dict(cargo,grain=cargo['grain']-amount),tick)
             receive(supply,amount,'cargo',unit['id'],state.turn)
         enough=supply['remaining']*divisor+supply['credit_units']>=units*leg_budget
-        moving=(supply['route_days']<quote['days'] and not blocked and not changed_target and not frost and not unit.get('hold')
+        moving=(supply['route_days']<quote['days'] and not blocked and not interrupted and not changed_target and not frost and not unit.get('hold')
                 and not (supply['retreat_requested'] and city_id is not None and unit.get('status')!='returning')
                 and (city_id is None or enough or unit.get('status')=='returning' and not convoy_safety))
         if emergency and self_funded and city_id is not None and not enough:

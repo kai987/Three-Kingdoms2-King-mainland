@@ -10,7 +10,7 @@ from contextvars import ContextVar
 from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
-from . import ai_core, logistics, route_network, transport_infrastructure
+from . import ai_core, logistics, road_disasters, route_network, transport_infrastructure
 from .errors import GameError
 from . import command_books, historical_campaigns, logistics_rules, observer, runan_campaign, southern_mission
 from . import route_observation, winter_travel, winter_weather
@@ -101,6 +101,7 @@ class TravelCampaign:
         routes = self.catalog.data['travel_routes']
         if state is None:
             return route_network.effective(routes)
+        blocked = road_disasters.blocked(state)
         discovered = frozenset(state.extension['travel']['discovered'])
         year = getattr(state, 'year', None)
         phase = getattr(self, '_ai_routes', None)
@@ -113,11 +114,13 @@ class TravelCampaign:
             key = (year, state.month, frozenset(state.cities), discovered)
             if frozen:
                 key+= (frozen,)
+            if blocked:
+                key += ('road_disasters', blocked)
             if key in cache:
                 return cache[key]
         active = route_network.effective(
             routes + [row for row in self.catalog.data.get('exploration_routes', []) if row['id'] in discovered],
-            state.cities, year, state.month)
+            state.cities, year, state.month, blocked=blocked)
         if frozen:
             active=[r for r in active if not any(p['reach_id'] in frozen for p in r.get('river_segments',()))]
         if cache is not None:
@@ -245,7 +248,7 @@ class TravelCampaign:
                 routes = self._neighbors_by_origin(routes, adjoining, 'fastest').get(source, ())
             if mode == 'explore':
                 raw = self._exploration_route(source,target)
-                if raw is None or any(row['mode']=='sea' and {row['from'],row['to']}=={source,target}
+                if raw is None or raw['id'] in road_disasters.blocked(state) or any(row['mode']=='sea' and {row['from'],row['to']}=={source,target}
                                       for row in routes):
                     return None
                 candidates = [raw]
@@ -1112,6 +1115,8 @@ class TravelCampaign:
                 result['travel_quotes'] = invoke('batch', data=self.catalog.data,
                                                 **state_input(state, state.player), player=state.player)
         if state is not None and state.player != observer.SEAT:
+            if road_disasters.active(state):
+                result['interrupted_routes'] = sorted(road_disasters.blocked(state))
             marches = state.extension['travel'].get('marches', ())
             targets = {row['target'] for row in marches if row['kind'] == 'attack'}
             result['allied_attacks'] = {key: offer for key in sorted(targets)
@@ -1144,8 +1149,9 @@ class TravelCampaign:
                         adjacency[a].append(leg)
         known_sea={frozenset((r['from'],r['to'])) for r in routes if r['mode']=='sea'}
         explorations={key:[] for key in state.cities}
+        interrupted = road_disasters.blocked(state)
         for raw in self.catalog.data.get('exploration_routes',[]):
-            if frozenset((raw['from'],raw['to'])) in known_sea:
+            if raw['id'] in interrupted or frozenset((raw['from'],raw['to'])) in known_sea:
                 continue
             for a,b in ((raw['from'],raw['to']),(raw['to'],raw['from'])):
                 if a in explorations and b in explorations and raw==self._exploration_route(a,b):

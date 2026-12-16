@@ -189,6 +189,8 @@ def invoke(operation, *, data=None, **payload):
 
 def state_input(state, owner=None):
     from .historical_campaigns import allied
+    from .road_disasters import blocked
+    closed = blocked(state)
     allies = {faction for faction in {city.owner for city in state.cities.values()}
               if owner is not None and allied(state, owner, faction)}
     # Rust treats neutral nodes as pass-through but never as destinations for
@@ -197,7 +199,8 @@ def state_input(state, owner=None):
                         for city in state.cities.values()],
                 year=getattr(state, 'year', None),
                 month=state.month,
-                discovered=state.extension.get('travel', {}).get('discovered', []))
+                discovered=state.extension.get('travel', {}).get('discovered', []),
+                **({'interrupted': sorted(closed)} if closed else {}))
 
 
 def backend_status():

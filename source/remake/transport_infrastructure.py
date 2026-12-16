@@ -7,7 +7,7 @@ from copy import deepcopy
 from typing import NamedTuple
 
 from . import command_books, domestic, grain_units, logistics, logistics_rules as rules
-from . import route_hazards, route_network, staging_supply, strategic_granary
+from . import road_disasters, route_hazards, route_network, staging_supply, strategic_granary
 from . import transport_capacity, winter_travel, winter_weather
 from .errors import GameError
 from .infrastructure_sites import CORRIDORS, SITES
@@ -161,7 +161,8 @@ def sections(game, route, source, month):
 def _access(game, state, job, start, end):
     raw = game.catalog.infrastructure_routes[job['route']]
     cities = state.cities
-    if not {raw['from'],raw['to']} <= cities.keys() or not route_network.available(raw, state.year, state.month):
+    if (not {raw['from'],raw['to']} <= cities.keys() or not route_network.available(raw, state.year, state.month)
+            or raw['id'] in road_disasters.blocked(state)):
         return 'road_closed'
     origin = job['target'] if job.get('returning') else job['source']
     dest = job['source'] if job.get('returning') else job['target']
@@ -1085,7 +1086,10 @@ def view(game,state,owner):
     nodes=[]
     offers=[]
     active=list(jobs(state))
+    interrupted = road_disasters.blocked(state)
     for route,raw in game.catalog.infrastructure_routes.items():
+        if route in interrupted:
+            continue
         for origin in (raw['from'], raw['to']):
             target,banks=_bounds(raw,CORRIDORS[route],origin)
             if origin not in state.cities or state.cities[origin].owner!=owner:
@@ -1101,7 +1105,7 @@ def view(game,state,owner):
         if anchor not in state.cities:
             status='inactive'
         elif not any(route_network.available(raw,state.year,state.month) for route,raw in
-                     game.catalog.infrastructure_routes.items() if key in CORRIDORS[route]):
+                     game.catalog.infrastructure_routes.items() if key in CORRIDORS[route] and route not in interrupted):
             status='road_closed'
         elif node['owner']=='neutral':
             status='permission'

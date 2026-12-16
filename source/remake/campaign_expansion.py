@@ -1416,6 +1416,8 @@ class ExpandedCampaign:
         from . import economy_rules, grain_market, logistics_rules, logistics_strategy, market_pricing, occupation_budget, payroll, route_safety, staging_supply, transport_emergency, war_recovery, winter_climate, winter_weather
         x=state.extension
         fields={'free_locations','officer_actions','leaders','ended_factions','ai_queue','ai_cursor','ai_attacks','ai_reports','outcome','travel','difficulty','ai_strategy','events','civil_staff','pending_succession','domestic','logistics','treasury','facilities','equipment','command_books'}
+        from . import road_disasters
+        if road_disasters.POOL in x:fields.add(road_disasters.POOL)
         if 'city_development' in x:fields.add('city_development')
         if payroll.FIELD in x:fields.add(payroll.FIELD)
         if economy_rules.FIELD in x:fields.add(economy_rules.FIELD)

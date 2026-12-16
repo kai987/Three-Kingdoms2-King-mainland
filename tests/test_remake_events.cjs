@@ -36,25 +36,48 @@ class Modal extends Target{
 function selectHistory(modal,id){modal.querySelector(`[data-event-history-entry="${id}"]`).onclick();}
 function historyFilter(modal,value){modal.querySelector('[data-event-history-filter]').onchange({target:{value}});}
 function visibleHistoryIds(modal){return [...modal.innerHTML.matchAll(/data-event-history-entry="(\d+)"/g)].map(match=>Number(match[1]));}
-function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit}={}){
+function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialogue}={}){
  const modal=new Modal(),parent=new Target(),doc=new Target(),tasks=[],header={textContent:'',setAttribute(k,v){this[k]=v}},i18n={locale:'zh-Hant',t:value=>value};
  doc.querySelector=selector=>selector==='#event-history'?header:null;parent.open=false;
  let current=view(items),busy=false,preview=false;
  const portraitRequests=[],portraits={entry:id=>id==='person-a'?{path:'/assets/portraits/original/001.png'}:null,html(id,name){portraitRequests.push([id,name]);return `<span data-portrait-person="${id}"><img src="/assets/portraits/original/001.png"></span>`;}};
- const events=create({document:doc,modal,parentDialog:parent,i18n,portraits:providedPortraits||portraits,originalUI,onVisit,getView:()=>current,isBusy:()=>busy,isPreview:()=>preview,schedule:fn=>tasks.push(fn)});
+ const events=create({document:doc,modal,parentDialog:parent,i18n,dialogue,portraits:providedPortraits||portraits,originalUI,onVisit,getView:()=>current,isBusy:()=>busy,isPreview:()=>preview,schedule:fn=>tasks.push(fn)});
  const drain=()=>{let guard=0;while(tasks.length){assert(guard++<20,'No polling loop while modal/busy');tasks.shift()();}};
  return{events,modal,parent,doc,i18n,header,portraitRequests,drain,setView:v=>{current=v;},setBusy:v=>{busy=v;},setPreview:v=>{preview=v;}};
 }
 (async()=>{
  const sceneIds=Object.keys(KINDS).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,109);
+ assert.equal(sceneIds.length,111);
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));
- assert.equal(new Set(sceneIds).size,110,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,112,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
  assert.equal(sceneForEvent({kind:'unknown_event'}),undefined);
+ for(const [kind,speaks] of [['officer_death',false],['recruit_success',true]]){
+  const ui=fixture([],{dialogue:require('../game/dialogue.js')});
+  ui.events.observe(view([row(1,kind,{audience:kind==='officer_death'?'world':'player'})]),{newGame:true});ui.drain();
+  assert.match(ui.modal.innerHTML,/data-dialogue-exchange/);
+  assert(ui.modal.innerHTML.includes(speaks?'<figure class="event-person" hidden>':'<figure class="event-person">'),kind);
+  assert.equal(ui.modal.innerHTML.includes('data-dialogue-person="person-a"'),speaks);
+  ui.events.dispose();
+ }
+ for(const [kind,zh,ja] of [['road_interrupted',/地震中斷/,/地震で寸断/],['road_restored',/封路已解除/,/通行止めが解除/]]){
+  const details={source:'earthquake',event:'quake-190-11',duration:3,piece:'d7536f2b01c6978a',magnitude:68,intensity:9,radius_km:78,roads:2,towns:[['enemy',6]]};
+  const road=row(1,kind,{audience:'world',person_ids:[],city_ids:['home','enemy'],factions:[],details});
+  assert(validEvent(road,2));
+  for(const invalid of [{duration:0},{duration:4},{piece:'bad'},{source:'flood'},{event:'quake-190-19'},{magnitude:0},{radius_km:0},{towns:[['home',11]]}])
+   assert(!validEvent({...road,details:{...details,...invalid}},2));
+  for(const [locale,pattern] of [['zh-Hant',zh],['ja',ja]]){
+   const ui=fixture();ui.i18n.locale=locale;
+   ui.events.observe(view([road]),{newGame:true});ui.drain();
+   assertScene(ui.modal.innerHTML,kind.replace('_','-'));
+   assert.match(ui.modal.innerHTML,pattern);
+   if(kind==='road_interrupted')assert.match(ui.modal.innerHTML,/M6.8.*78.*Ⅸ.*長安 Ⅵ/);
+   ui.events.dispose();
+  }
+ }
  const harvestRow=row(1,'city_harvest',{month:10,person_ids:[],city_ids:['home','enemy'],details:{bonuses:[148,225]}});
  assert(validEvent(harvestRow,2));
  assert(!validEvent({...harvestRow,details:{bonuses:[148]}},2));
@@ -614,9 +637,10 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit}={}){
   assert(visual.modal.innerHTML.includes('event-art-original original-ui-frame'));
   assert.doesNotMatch(visual.modal.innerHTML,/event-map|event-facility|event-treasure|event-original-icon/);
   assert(visual.modal.innerHTML.includes('event-location'));assert(visual.modal.innerHTML.includes('成都'));
-  if(event.person_ids.includes('person-a'))assert(visual.modal.innerHTML.indexOf('event-original-stage')<visual.modal.innerHTML.indexOf('event-people'),'Portraits follow the scene rather than obscuring it');
+  if(event.person_ids.includes('person-a'))assert(visual.modal.innerHTML.indexOf('data-event-scene=')<visual.modal.innerHTML.indexOf('event-people'),'Portraits follow the scene rather than obscuring it');
   if(event.kind==='transport_departed')assert(visual.modal.innerHTML.includes('data-event-art-use="remake-adaptation"'));
-  assert(!visual.modal.innerHTML.includes('data-event-scene'),'A verified original illustration fills its own stage');
+  assertScene(visual.modal.innerHTML,sceneForEvent(event));
+  assert.match(visual.modal.innerHTML,/<details class="event-archive"[^>]*>\s*<summary>原版插圖<\/summary>/);
   const cursor=visual.events.snapshot();visual.i18n.locale='ja';visual.doc.emit('game-language-change');
   assert(visual.modal.innerHTML.includes('原版の挿絵'));assert.deepEqual(visual.events.snapshot(),cursor);
   assert(!visual.modal.innerHTML.includes('尚待核實'));assert(!visual.modal.innerHTML.includes('本作での転用'));
@@ -788,5 +812,5 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit}={}){
   assert(line.includes('劉禪'));assert(!line.includes('劉備'),'Event faction labels follow the live ruler, not the opening name');
  }
  assert.equal(JSON.stringify(inheritedView),inheritedBefore,'Bilingual event display never changes faction identity or state');inherited.events.dispose();
- console.log('events: 109 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed');
+ console.log('events: 111 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed');
 })().catch(error=>{console.error(error);process.exitCode=1});

@@ -198,6 +198,7 @@
   luzon_settlement_completed:['呂宋築城完成','ルソンの築城完了']
  });
  const KINDS=Object.freeze({
+  road_interrupted:['地震斷路','地震による通行止め'],road_restored:['道路復通','道路の復旧'],
   ...Object.fromEntries(Object.entries(CHAPTER_TEXT).map(([kind,chapter])=>[kind,chapter.title])),
   ...THREE_VISITS,
   ...SOUTHERN_MISSION,
@@ -257,6 +258,8 @@
   officer_death:'memorial'
  });
  const SCENE_ALT=Object.freeze({
+  'road-interrupted':['地震震斷山谷間的木橋','地震で崩れ落ちた谷間の木橋'],
+  'road-restored':['行旅牽馬走過修復的木橋','修復された木橋を馬を引いて渡る旅人'],
   'longzhong-road':['通往隆中的山間小路','隆中へ続く山道'],
   'longzhong-first':['隆中草廬的院門','隆中の草庵の門'],
   'longzhong-second':['再次拜訪的隆中草廬','二度目に訪ねた隆中の草庵'],
@@ -314,13 +317,25 @@
  const BATTLE_HISTORY=new Set(['battle_started','battle_result','battle_supply_exhausted','city_captured',
   'duel_started','duel_result','tactic','ai_campaign','march_weather','march_arrived','march_returned','route_discovered',...SUPPLY]);
  const HISTORY_FILTERS={all:['全部','すべて'],own:['本方勢力','自勢力'],historical:['史實','史実'],battle:['戰鬥・行軍','戦闘・行軍']};
- const WORLD=new Set(['campaign_start','officer_appeared','officer_death','succession','faction_ended','faction_founded','faction_founding_skipped','faction_coup','faction_coup_skipped',...Object.keys(HISTORICAL_CAMPAIGNS),'city_founded','city_upgraded','city_renamed','city_captured','new_year','campaign_victory','campaign_defeat']);
+ const WORLD=new Set(['road_interrupted','road_restored','campaign_start','officer_appeared','officer_death','succession','faction_ended','faction_founded','faction_founding_skipped','faction_coup','faction_coup_skipped',...Object.keys(HISTORICAL_CAMPAIGNS),'city_founded','city_upgraded','city_renamed','city_captured','new_year','campaign_victory','campaign_defeat']);
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const clone=value=>JSON.parse(JSON.stringify(value));
+ function validRoadEvent(row){
+  const d=row.details;
+  return row.audience==='world'&&row.city_ids?.length===2&&row.city_ids[0]!==row.city_ids[1]&&
+   row.person_ids?.length===0&&row.factions?.length===0&&d?.source==='earthquake'&&
+   Object.keys(d).length===9&&[55,62,68].includes(d.magnitude)&&Number.isInteger(d.intensity)&&
+   d.intensity>=7&&d.intensity<=9&&Number.isSafeInteger(d.radius_km)&&d.radius_km>0&&
+   Number.isSafeInteger(d.roads)&&d.roads>0&&Array.isArray(d.towns)&&d.towns.every(t=>
+    Array.isArray(t)&&t.length===2&&typeof t[0]==='string'&&Number.isInteger(t[1])&&t[1]>=6&&t[1]<=9)&&
+   typeof d.event==='string'&&/^quake-[0-9]+-(?:[0-9]|1[0-8])$/.test(d.event)&&
+   typeof d.piece==='string'&&/^[0-9a-f]{16}$/.test(d.piece)&&Number.isSafeInteger(d.duration)&&d.duration>=1&&d.duration<=3;
+ }
  function validEvent(row,cityCount=Number.MAX_SAFE_INTEGER,denominator=1000,grainScale=denominator===50?10:1000/denominator){
   if(row?.kind==='diplomacy_result'&&!validDiplomacyEvent(row))return false;
   if(Object.hasOwn(SOUTHERN_MISSION,row?.kind)&&!validSouthernMission(row))return false;
   if(row?.kind==='city_harvest'&&!validHarvest(row,cityCount))return false;
+  if(['road_interrupted','road_restored'].includes(row?.kind)&&!validRoadEvent(row))return false;
   return !!row&&Number.isSafeInteger(row.id)&&row.id>0&&Object.hasOwn(KINDS,row.kind)&&['player','world'].includes(row.audience)&&
    Number.isSafeInteger(row.year)&&row.year>0&&Number.isInteger(row.month)&&row.month>=1&&row.month<=12&&[1,11,21].includes(row.day)&&Number.isSafeInteger(row.turn)&&row.turn>0&&
    ['person_ids','city_ids','factions'].every(key=>Array.isArray(row[key])&&row[key].every(id=>typeof id==='string'&&id.length<=128))&&
@@ -743,6 +758,16 @@
      return d.method==='owned'?text(`${who}重新裝備保管中的${gear}，已更新單挑攻防與重量效果。`,`${who}が保管中の${gear}を再装備し、一騎討ちの攻防と重量に反映しました。`):text(`${who}單挑擊敗${names({...row,person_ids:[d.from_person]}).people[0]}，取得${gear}。本次條件機率${d.chance}%；已記錄唯一持有權，不會重複發放。`,`${who}が${names({...row,person_ids:[d.from_person]}).people[0]}を一騎討ちで破り、${gear}を獲得しました。今回の条件確率は${d.chance}%です。唯一の所持権を記録し、重複発行しません。`);
     }
     case 'prevention_improved':return text(`${p}完成${c}防災整備，花費${d.gold}金；防災${d.preparedness_before} → ${d.preparedness_after}，災損${d.damage_before} → ${d.damage_after}。`,`${p}が${c}の防災整備を行いました。支出は資金${d.gold}、防災${d.preparedness_before} → ${d.preparedness_after}、被災度${d.damage_before} → ${d.damage_after}です。`);
+    case 'road_interrupted':{
+     if(!validRoadEvent(row))return text('地震造成道路中斷。','地震で陸路が寸断されました。');
+     const mag=(d.magnitude/10).toFixed(1),level=['','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ'];
+     const harm=text(['路面受阻','局部崩損','嚴重損毀'][d.intensity-7],['路面の障害','一部崩落','甚大な損壊'][d.intensity-7]);
+     const towns=d.towns.map(([id,degree])=>names({...row,city_ids:[id]},false).cities[0]+' '+level[degree]).join('、');
+     return text(
+      `M${mag} 地震，估計烈度 Ⅵ 以上半徑約 ${d.radius_km} 公里，${d.roads} 段陸路受阻。${c} 因地震中斷，烈度 ${level[d.intensity]}，${harm}，預計封閉 ${d.duration} 旬。${towns?'鄰城烈度：'+towns+'。':''}點紅叉查繞行路線。`,
+      `M${mag} の地震で寸断された陸路は ${d.roads} 区間。中国の震度階級 Ⅵ 以上の推定範囲は半径約 ${d.radius_km} km。${c} は ${level[d.intensity]}（${harm}）で ${d.duration} 旬の通行止め。${towns?'周辺の都市の推定震度：'+towns+'。':''}地図の赤い×で迂回路を確認できます。`);
+    }
+    case 'road_restored':return text(`${c} 的地震封路已解除。實際通行仍受天候、道路與城池歸屬限制。`,`${c} の地震による通行止めが解除されました。通行には天候、道路、都市の所属による制約が残ります。`);
     case 'city_disaster':return text(`${c}發生${d.disaster==='flood'?'洪水':'旱災'}。本次實損：金${d.gold}、糧${d.grain}、預備兵${d.reserves}；防災${d.preparedness_before} → ${d.preparedness_after}，災損${d.damage_before} → ${d.damage_after}。在途貨物與武將帶兵不受這項城內結算影響。`,`${c}で${d.disaster==='flood'?'洪水':'干ばつ'}が発生しました。実損は資金${d.gold}・兵糧${d.grain}・予備兵${d.reserves}。防災${d.preparedness_before} → ${d.preparedness_after}、被災度${d.damage_before} → ${d.damage_after}です。輸送中の貨物や武将の配下兵は、この都市精算では減少しません。`);
     case 'city_harvest':{
      const total=(d.bonuses||[]).reduce((sum,bonus)=>sum+bonus,0);
@@ -984,7 +1009,7 @@
    const sources=renamed?[['卷01','巻1'],['卷32','巻32']]:[['卷01','巻1'],['卷02','巻2']];
    return `<aside class="event-history" data-event-history="qiao-${row.year}"><h3>${text('史實背景','史実の背景')}</h3><p>${escape(body)}</p><p class="event-history-sources">${text('史料：','史料：')}${sources.map(([tc,ja])=>`<a href="https://zh.wikisource.org/zh-hant/三國志/${tc}" target="_blank" rel="noopener noreferrer">${escape(text(`《三國志》${tc}`,`『三國志』${ja}`))}</a>`).join(' · ')}</p></aside>`;
   }
-  function illustration(rows){
+  function illustration(rows,speakers){
    const row=rows[0];
    const ids=[...new Set(rows.flatMap(e=>{
     const absent=['historical_three_visits_first','historical_three_visits_second'].includes(e.kind);
@@ -996,7 +1021,7 @@
     // artwork is available, leaving the sea scene clear of placeholder tiles.
     if(!portrait||(row.kind==='historical_wu_southern_mission'&&portrait.kind==='generic_placeholder'))return '';
     const name=names({...row,person_ids:[id]}).people[0];
-    return `<figure class="event-person">${portraits.html(id,name,{size:'duel'})}<figcaption>${escape(name)}</figcaption></figure>`;
+    return `<figure class="event-person"${speakers.has(id)?' hidden':''}>${portraits.html(id,name,{size:'duel'})}<figcaption>${escape(name)}</figcaption></figure>`;
    }).join('');
    if(STAFF.has(row.kind)){
     const staff=[...new Map(rows.filter(e=>/^clerk-[0-9]{6,12}$/.test(e.details.staff_id||'')&&civilEntry?.(e.details.portrait)).map(e=>[e.details.staff_id,e.details])).values()].slice(0,4);
@@ -1004,7 +1029,7 @@
      const asset=civilEntry(d.portrait),name=label(d.name);
      const face=portraits?.civilHtml?portraits.civilHtml(d.portrait,d.name,{className:'event-staff-face',locale:locale()}):
       `<img class="event-staff-face" src="${escape(root.GamePaths?.asset(asset.path)||asset.path)}" width="${asset.width}" height="${asset.height}" alt="${escape(text(`${name}・架空文吏共用肖像`,`${name}・架空文官の共通肖像`))}"/>`;
-     return `<figure class="event-person" data-event-staff="${escape(d.staff_id)}">${face}<figcaption>${escape(name)}</figcaption></figure>`;
+     return `<figure class="event-person" data-event-staff="${escape(d.staff_id)}"${speakers.has(d.staff_id)?' hidden':''}>${face}<figcaption>${escape(name)}</figcaption></figure>`;
     }).join('');
    }
    const backdropId=sceneForEvent(row);
@@ -1015,12 +1040,13 @@
    const originalUI=options.originalUI||root.GameOriginalUI,sceneId={equipment_bought:'armory',grain_traded:'market',transport_departed:'sortie'}[row.kind];
    const scene=sceneId&&typeof originalUI?.scene==='function'?originalUI.scene(sceneId,{locale:locale(),className:'event-original-scene'}):'';
    const captions={equipment_bought:['武具店 · 武具購置','武具店・武具の購入'],grain_traded:['市場 · 米糧交易','市場・兵糧の取引'],transport_departed:['運輸隊出發','輸送隊の出発'],officer_treated:['醫館 · 武將療傷','医館・武将の治療'],officer_studied:['學問所 · 學問進修','学問所・武将の学習'],city_developed:['城政 · 都市開發','都市の命令・都市開発'],civil_unrest:['城政 · 統治不穩示意','都市の命令・統治不安定のイメージ'],battle_supply_exhausted:['軍需 · 戰場缺糧示意','軍需・戦場の兵糧不足のイメージ']};
-   if(scene||(!sceneId&&Object.hasOwn(captions,row.kind))){
-    const caption=text(...captions[row.kind]),frame=scene?'event-art-original':'event-art-captioned';
-    const provenance=scene?` data-event-art="scene-${sceneId}" data-event-art-use="${row.kind==='transport_departed'?'remake-adaptation':'original-context'}"`:'';
-    return `<div class="event-art ${frame} original-ui-frame"${provenance}><div class="event-original-stage">${scene||backdrop}</div>${people?`<div class="event-people">${people}</div>`:''}</div><p class="event-art-caption">${escape(caption)}</p>`;
-   }
-   return `<div class="event-art event-art-scene">${backdrop}${people?`<div class="event-people">${people}</div>`:''}</div>`;
+   const caption=Object.hasOwn(captions,row.kind)?`<p class="event-art-caption">${escape(text(...captions[row.kind]))}</p>`:'';
+   // Use the same panorama in playback and history. Keep each original
+   // capture and its provenance as an optional comparison underneath it.
+   const archive=scene?`<details class="event-archive" data-event-art="scene-${sceneId}" data-event-art-use="${row.kind==='transport_departed'?'remake-adaptation':'original-context'}">
+    <summary>${text('原版插圖','原版の挿絵')}</summary><div class="event-art-original original-ui-frame"><div class="event-original-stage">${scene}</div></div>
+   </details>`:'';
+   return {backdrop,people,archive,caption};
   }
   function eventTitle(row){
    if(row.kind==='transport_returned'&&row.details.reason==='empty_closed')return text('空運隊結案','空の輸送隊の任務終了');
@@ -1035,6 +1061,54 @@
    if(!modal.open)modal.showModal();
    modal.querySelector(selector)?.focus({preventScroll:true});
   }
+  // The viewer only changes presentation. The current batch, history
+  // selection, scroll position and focus all survive inspecting the image.
+  function closePanorama(){
+   const panel=modal.querySelector('[data-scene-mode]');
+   if(!panel)return false;
+   delete panel.dataset.sceneMode;
+   const area=panel.querySelector('.event-panorama');
+   area.removeAttribute('tabindex');
+   area.scrollTo(0,0);
+   panel.querySelector('[data-scene-open]').focus({preventScroll:true});
+   return true;
+  }
+  function bindPanorama(){
+   const panel=modal.querySelector('[data-event-kind]');
+   if(!panel)return;
+   const area=panel.querySelector('.event-panorama'),image=area.querySelector('img');
+   const open=panel.querySelector('[data-scene-open]'),size=panel.querySelector('[data-scene-size]'),back=panel.querySelector('[data-scene-return]');
+   function fit(actual){
+    panel.dataset.sceneMode=actual?'actual':'fit';
+    size.setAttribute('aria-pressed',String(actual));
+    size.textContent=actual?text('符合視窗','画面に合わせる'):text('原始尺寸','原寸表示');
+    area.tabIndex=actual?0:-1;
+    area.scrollTo((area.scrollWidth-area.clientWidth)/2,(area.scrollHeight-area.clientHeight)/2);
+   }
+   open.onclick=()=>{fit(false);back.focus({preventScroll:true});};
+   back.onclick=closePanorama;
+   size.onclick=()=>fit(panel.dataset.sceneMode!=='actual');
+   image.onclick=()=>{
+    if(!panel.dataset.sceneMode)open.click();
+    else if(panel.dataset.sceneMode==='fit')size.click();
+   };
+   // Touch panning and keyboard scrolling are native; add mouse dragging.
+   let drag;
+   area.onpointerdown=e=>{
+    if(panel.dataset.sceneMode!=='actual'||e.pointerType!=='mouse'||e.button!==0)return;
+    drag=[e.clientX+area.scrollLeft,e.clientY+area.scrollTop];
+    area.setPointerCapture(e.pointerId);
+   };
+   area.onpointermove=e=>{if(drag)area.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY);};
+   area.onlostpointercapture=()=>{drag=null;};
+   function unavailable(){
+    closePanorama();
+    open.hidden=true;
+    panel.classList.add('event-no-art');
+   }
+   image.onerror=unavailable;
+   if(image.complete&&!image.naturalWidth)unavailable();
+  }
   function render(rows=active){
    if(!rows||!modal||disposed)return;
    const row=rows[0],count=rows.length>1?text(` · 共${rows.length}項`,` · ${rows.length}件`):'';
@@ -1047,7 +1121,43 @@
    const kicker=historyMode?text('事件回顧','出来事の記録'):`${text('戰役事件','戦役の出来事')} · ${shown}/${total}`;
    const actions=historyMode?`<button type="button" class="primary" data-event-history-back>${text('返回事件列表','一覧へ戻る')}</button>`:
     `${visit}${settlement}${queue.length?`<button data-event-skip>${text('略過本批','この一括表示を終了')}</button>`:''}<button data-event-next${visit||settlement?'':' class="primary" autofocus'}>${queue.length?text('下一則','次へ'):text('返回戰役','戦役に戻る')}</button>`;
-   modal.innerHTML=`<div data-event-root data-event-kind="${row.kind}" data-l10n-native="${locale()}"><div class="event-heading"><div><p class="event-kicker">${escape(kicker)}</p><h2 id="event-title">${escape(eventTitle(row))}${escape(count)}</h2></div>${languagePicker()}</div><p class="event-date">${eventDate(row)}${cities?`<span class="event-location"> · ${escape(cities)}</span>`:''}</p>${illustration(rows)}<div id="event-description" class="event-description">${rows.map(e=>`${relocationEffects(e)}${dialogue?.html&&dialogue?.event?dialogue.html(dialogue.event(e,view,locale(),i18n),{language:locale(),portraits}):''}<p class="event-facts">${escape(description(e))}</p>${harvestEffects(e)}${historicalIntroduction(e)}${e.kind==='battle_result'?options.battleExperience?.(e.details.experience,{details:true})||'':''}`).join('')}</div><div class="dialog-actions event-actions">${actions}</div></div>`;
+   // Keep non-speaking participants visible, without duplicating dialogue portraits.
+   const speakers=new Set();
+   function exchange(e){
+    if(!dialogue?.html||!dialogue?.event)return '';
+    const lines=dialogue.event(e,view,locale(),i18n);
+    for(const line of lines)if(line.personId)speakers.add(line.personId);
+    return dialogue.html(lines,{language:locale(),portraits});
+   }
+   const content=rows.map(e=>`${relocationEffects(e)}${exchange(e)}<p class="event-facts">${escape(description(e))}</p>${harvestEffects(e)}${historicalIntroduction(e)}${e.kind==='battle_result'?options.battleExperience?.(e.details.experience,{details:true})||'':''}`).join('');
+   const {backdrop,people,archive,caption}=illustration(rows,speakers);
+   const title=escape(eventTitle(row))+escape(count);
+   modal.innerHTML=`<div data-event-root data-event-kind="${row.kind}" data-l10n-native="${locale()}">
+    <header class="event-heading">
+     <p class="event-kicker">${escape(kicker)}</p><h2 id="event-title">${title}</h2>
+     <p class="event-date">${eventDate(row)}${cities?`<span class="event-location"> · ${escape(cities)}</span>`:''}</p>
+    </header>
+    <div class="event-art event-art-scene">
+     <div class="event-panorama" id="event-panorama">${backdrop}</div>
+     <div class="event-overlay" role="region" aria-labelledby="event-title" tabindex="0">
+      ${people?`<div class="event-people">${people}</div>`:''}
+      <div class="event-copy"><div id="event-description" class="event-description">${content}</div>${caption}${archive}</div>
+     </div>
+    </div>
+    <footer class="event-footer">
+     <div class="event-display">
+      <button type="button" data-scene-open aria-controls="event-panorama"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>${text('看全圖','全体表示')}</button>
+      ${languagePicker()}
+     </div>
+     <div class="dialog-actions event-actions">${actions}</div>
+    </footer>
+    <div class="event-view-tools">
+     <button type="button" data-scene-size aria-controls="event-panorama" aria-pressed="false">${text('原始尺寸','原寸表示')}</button>
+     <button type="button" data-scene-return>${text('返回事件','出来事に戻る')}</button>
+    </div>
+   </div>`;
+   modal.scrollTop=0;
+   bindPanorama();
    if(historyMode){
     const back=modal.querySelector('[data-event-history-back]');
     if(back)back.onclick=backToHistory;
@@ -1139,6 +1249,7 @@
    historyMode=true;historyFilter='all';historyRow=null;historyScroll=0;renderHistory();return true;
   }
   function onCancel(event){
+   if(closePanorama()){event.preventDefault();return;}
    if(historyMode){if(historyRow){event.preventDefault();backToHistory();}return;}
    queue=[];active=null;
   }

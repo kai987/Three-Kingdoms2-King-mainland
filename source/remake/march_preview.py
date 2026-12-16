@@ -3,7 +3,7 @@ from functools import lru_cache
 import json
 from pathlib import Path
 
-from . import historical_campaigns, winter_travel, winter_weather
+from . import historical_campaigns, road_disasters, winter_travel, winter_weather
 from .route_hazards import _python_route_allowed as route_allowed
 from .route_network import available
 
@@ -19,10 +19,72 @@ def _closure_at(route, date):
                  if tuple(p['from']) <= date < tuple(p['to'])), None)
 
 
-def map_road_status(catalog, state):
+def _disaster_status(catalog, state, game, quotes):
+    from .route_hazards import evaluate_leg
+
+    if not road_disasters.active(state):
+        return
+    index = road_disasters.road_index()
+    # One marker per physical interruption. A second incident can extend it.
+    by_piece = {}
+    for row in road_disasters.active(state):
+        if row['piece'] not in by_piece or by_piece[row['piece']]['end'] < row['end']:
+            by_piece[row['piece']] = row
+    for piece, event in by_piece.items():
+        affected = index.routes[piece]
+        # A new city can split a road after the quake. Only expose the
+        # effective section, never an old bypass or an undiscovered sea route.
+        candidates = [catalog.disaster_land_routes[key] for key in sorted(affected)
+                      if key in catalog.disaster_land_routes]
+        leg = next((r for r in candidates if r['from'] in state.cities and r['to'] in state.cities
+                    and not any(v in state.cities for v in r.get('via', ()))
+                    and available(r, state.year, state.month)), None)
+        if not leg:
+            continue
+        a, b = leg['from'], leg['to']
+        if (state.cities[a].owner != state.player and state.cities[b].owner == state.player
+                and route_allowed(catalog.data, leg, b, a)):
+            a, b = b, a
+        row = dict(id='quake-' + piece, source=a, target=b, kind='closed', reason='earthquake',
+                   paths=[index.curves[piece]], turns=event['end']-state.turn,
+                   magnitude=event['magnitude'], intensity=event['intensity'],
+                   reopens=road_disasters.date_at(state, event['end']))
+        # Reuse the current player's already filtered quotes. Never label a
+        # transfer through friendly cities as a direct attack.
+        if (game and state.cities[a].owner == state.player and route_allowed(catalog.data, leg, a, b)
+                and not historical_campaigns.allied(state, state.player, state.cities[b].owner)):
+            route = quotes.get(f'{a}:{b}:fastest')
+            row['alternative'] = None
+            if route:
+                original = evaluate_leg(catalog.data, leg, a, b, state.month)
+                direct_days, days = original['days'], route['days']
+                if winter_weather.stage(state) >= 2:
+                    direct_days = winter_travel.leg_time(game, state, original)
+                    days = winter_travel.quote_days(game, state, route)
+                row['alternative'] = dict(path=route['path'], days=days, extra=days-direct_days,
+                                          modes=route['modes'])
+        yield row
+
+
+def _interruption(state, route):
+    if not road_disasters.active(state):
+        return None
+    index = road_disasters.road_index()
+    rows = [r for r in road_disasters.active(state) if route['id'] in index.routes[r['piece']]]
+    if not rows:
+        return None
+    end = max(r['end'] for r in rows)
+    return dict(reason='earthquake', date=road_disasters.date_at(state, end), turns=end-state.turn,
+                segments=[dict(mode='land', d=index.curves[piece], route_id=route['id'], one_way=False,
+                               **{'from': route['from'], 'to': route['to']})
+                          for piece in sorted({row['piece'] for row in rows})])
+
+
+def map_road_status(catalog, state, *, game=None, quotes=None):
     """Read visible roads from the same dated rules and curves as march previews."""
     date = (state.year, state.month)
-    rows = []
+    rows = list(_disaster_status(catalog, state, game, quotes or {}))
+    interrupted = road_disasters.blocked(state)
     for route in catalog.marked_land_routes:
         a, b = route['from'], route['to']
         if a not in state.cities or b not in state.cities:
@@ -30,6 +92,9 @@ def map_road_status(catalog, state):
         period = _closure_at(route, date)
         if period:
             kind = 'closed'
+        elif route['id'] in interrupted:
+            # The normal mountain-pass icon would obscure the closure marker.
+            continue
         elif available(route, *date) and route.get('special') in ('yinping', 'ziwu'):
             kind = route['special']
         else:
@@ -107,7 +172,13 @@ def _route_restrictions(data, routes, state, source, target):
                     restrictions.append(closed)
                 continue
             via = [city for city in candidate.get('via', ()) if city in state.cities]
-            if via:
+            if interruption := _interruption(state, candidate):
+                # Equivalent IDs for the same stroke share one notice.
+                if not any(r['reason'] == 'earthquake' and
+                           [s['d'] for s in r['segments']] == [s['d'] for s in interruption['segments']]
+                           for r in restrictions):
+                    restrictions.append(dict(info, **interruption))
+            elif via:
                 if candidate['from'] != source:
                     via.reverse()
                 restrictions.append(dict(info, reason='requires_stop', via=via))

@@ -32,7 +32,7 @@ def valid_departure(route, catalog, year, month):
             and not set(route.get('via', [])).intersection(catalog.active_city_ids(year, month)))
 
 
-def effective(routes, cities=None, year=None, month=None):
+def effective(routes, cities=None, year=None, month=None, *, blocked=()):
     """Use only consecutive active stops, never jump over a live city."""
     active = None if cities is None else set(cities)
     result = []
@@ -41,9 +41,12 @@ def effective(routes, cities=None, year=None, month=None):
             continue
         sections = route.get('transit_variants')
         if not sections:
-            result.append(route)
+            if not blocked or route['id'] not in blocked:
+                result.append(route)
             continue
         for section in sections:
+            if blocked and section['id'] in blocked:
+                continue
             if active is None or (section['from'] in active and section['to'] in active
                     and not active.intersection(section['via'])):
                 result.append(section)

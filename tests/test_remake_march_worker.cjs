@@ -75,6 +75,17 @@ const makeView=revision=>({revision,catalog:{scenario_id:'same-catalog',travel_r
   if(reason==='allied transit')assert.equal(routeWorker.sent.at(-1).request.cities.find(city=>city.id==='b').owner,'neutral','Allies are projected as pass-through nodes only in the worker request');
  }
  assert.equal(routeUrls.length,3,'Months, ownership, active cities, discoveries and players reuse their immutable graph; new geometry/scenarios register new graphs');
+ const quake=makeView(3);
+ quake.catalog.interrupted_routes=['road','road@0-1'];
+ await routeAdapter.update(quake);
+ assert.deepEqual(routeWorker.sent.at(-1).request.interrupted,['road','road@0-1']);
+ assert.equal(routeAdapter.quotesFor(routeBase),null);
+ const batches=routeWorker.sent.length;
+ await routeAdapter.update({...quake,revision:4});
+ assert.equal(routeWorker.sent.length,batches,'same closure reuses the route tree');
+ await routeAdapter.update(routeBase);
+ assert.equal(routeWorker.sent.length,batches+1,'reopening within the month refreshes the route tree');
+ assert(!Object.hasOwn(routeWorker.sent.at(-1).request,'interrupted'));
  const cachedWorker=new AutoWorker(),cached=createMarchCore({workerFactory:()=>cachedWorker,fetcher:async()=>({ok:true,json:async()=>({})})});
  const scenarioView=id=>({...makeView(1),catalog:{...makeView(1).catalog,scenario_id:id}});
  for(let i=0;i<10;i++)await cached.update(scenarioView('scenario-'+i));await tick();

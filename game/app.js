@@ -21,6 +21,9 @@ let observerYearSaving=false;
 const viewCache=typeof GameViewCache==='undefined'?null:GameViewCache.create();
 const localAutosave=typeof GameAutosave==='undefined'?null:GameAutosave.create({getRawSave:()=>request('/api/save?compact=1',undefined,{text:true}),getView:()=>view,isBusy:()=>busy,loadRawSave:loadSave,locale:()=>GameI18n.locale,onStatus:state=>{if(state.state==='error')notice(localAutosave.statusText(),true);}});
 document.addEventListener('game-language-change',()=>{localAutosave?.refresh();refreshDialogueFeedback();refreshPersonnelDialogue();if(setupPreview)setPreviewFaction(setupPreview.faction,setupPreview.focus);else if(view?.game?.battle&&!busy&&!dialog.open)renderBattle();});
+document.addEventListener('game-language-change',()=>{
+ if(!setupPreview&&view?.game&&$('#world-map'))refreshRoadMapLanguage(view.catalog.map_road_status||[]);
+});
 const difficultyName=id=>({easy:'简单',normal:'普通',hard:'困难'}[id]||'普通');
 const $=s=>document.querySelector(s), dialog=$('#dialog'),survivorPreviews=new WeakMap();
 const shownRecruitOffers=new WeakSet();
@@ -664,6 +667,7 @@ function selectFaction(){
  if($('#faction-diplomacy'))$('#faction-diplomacy').disabled=true;
  if(dialog.open)dialog.close();
  // A new setup starts with the current rules. Scenario changes keep this form's choices.
+ let campaignQuakes=false;
  let campaignWinter=false, campaignClimate=true, campaignForecast=true, campaignColdWave=true, campaignEmergency=true;
  let campaignRegional=true, campaignRegionalTrade=true;
  let campaignGranary=true, campaignGranaryCandidate=true, campaignGranaryDispatch=true, campaignGranaryWinter=true, campaignGranaryRelay=true;
@@ -709,6 +713,7 @@ function selectFaction(){
     </span><span class="faction-choice-resources" data-faction-resources="${f.id}">${setupResourceSummary(f.id,option,true)}</span></span>
   </label>`).join('')}</div>
   <p id="setup-summary" class="small" aria-live="polite"></p><details class="setup-options" id="setup-experiments"><summary>${battleText('實驗規則','実験ルール')}</summary>
+  <label class="setup-winter"><input id="road-disaster-option" type="checkbox" ${campaignQuakes?'checked':''}> ${battleText('Disaster 1.0 · 地震與道路中斷（實驗）','Disaster 1.0 · 地震と道路の寸断（実験）')}</label>
   <label class="setup-winter"><input id="winter-weather-option" type="checkbox" ${campaignWinter?'checked':''}> ${battleText('改用舊版冬季天氣 V2.2.1','旧版の冬季天候 V2.2.1 を使用する')}</label>
   <label class="setup-winter"><input id="winter-climate-option" type="checkbox" ${campaignClimate?'checked':''}> ${battleText('啟用冬季氣候與農業 V2.3（實驗）','冬季気候・農業 V2.3 を有効にする（実験）')}</label>
   <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('季節預報 V2.3.1（需啟用冬季氣候與農業）','季節予報 V2.3.1（冬季気候・農業が必要）')}</label>
@@ -761,6 +766,7 @@ function selectFaction(){
   $('#scenario').onchange=()=>draw($('#scenario').value);
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
+  $('#road-disaster-option').onchange=event=>{campaignQuakes=event.target.checked;};
   const winterOption=$('#winter-weather-option'),climateOption=$('#winter-climate-option');
   const forecastOption=$('#winter-forecast-option'),waveOption=$('#winter-cold-wave-option');
   const waitOption=$('#node-wait-option');
@@ -845,6 +851,7 @@ function selectFaction(){
    const pending=setupPreview;setupPreview=null;
    weatherLayerVisible=false;
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
+       ...(campaignQuakes?{disaster_rules_version:1}:{}),
        ...(campaignLogistics212?{ai_logistics_strategy_version:212}:{}),
        ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},
           ...(campaignForecast?{weather_forecast_version:231}:{})}:
@@ -958,21 +965,57 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
 
 // The permanent network and the dated connections share one screen-space
 // stroke. Status overlays always refer to a route ID, never just a city pair.
-function roadMapLayers(conditions){
+function earthquakeTime(date,turns,ja){
+ const [year,month,day]=date;
+ const period=['上旬','中旬','下旬'][Math.floor((day-1)/10)];
+ return ja?`地震で陸路が寸断 · 残り${turns}旬 · ${year}年${month}月${period}に再開予定`:
+  `地震中斷陸路 · 尚餘${turns}旬 · 預計${year}年${month}月${period}復通`;
+}
+function earthquakeDetour(row,ja){
+ if(!Object.hasOwn(row,'alternative'))return '';
+ const q=row.alternative;
+ if(!q)return ja?' · 現在利用できる代替経路なし':' · 目前無可用替代路線';
+ const path=q.path.map(id=>GameI18n.t(mapCityName(id))).join(' → ');
+ const delta=q.extra>0?`+${q.extra}`:String(q.extra);
+ const kind=q.modes.includes('river')?(ja?'河川経由':'經河運'):q.modes.includes('sea')?(ja?'海路経由':'經海運'):(ja?'陸路迂回':'陸路繞行');
+ return ` · ${kind} ${path} · ${q.days}日（${delta}日）`;
+}
+
+function roadMapMessage(row){
  const text=(tc,ja)=>GameI18n.locale==='ja'?ja:tc;
+ const closed=row.kind==='closed',rain=row.kind==='ziwu'&&row.rain;
+ const cause=closed?(row.reason==='coastal_road_seasonal_flood_record'?text('濱海道水患','海岸道の冠水'):text('道路中斷','通行止め')):
+  row.kind==='yinping'?text('陰平單行險道','陰平の一方通行'):rain?text('子午谷雨季','子午谷の雨季'):text('子午谷險道','子午谷の険路');
+ const until=closed&&row.reopens?text(` · ${row.reopens[0]}年${row.reopens[1]}月恢復通行`,` · ${row.reopens[0]}年${row.reopens[1]}月に再開`):'';
+ const pair=[row.source,row.target].map(id=>GameI18n.t(mapCityName(id))).join(row.kind==='yinping'?'→':'–');
+ const ja=GameI18n.locale==='ja';
+ const strength=row.magnitude?`M${(row.magnitude/10).toFixed(1)} · ${ja?'中国震度':'烈度'}${['Ⅶ','Ⅷ','Ⅸ'][row.intensity-7]} · `:'';
+ const detail=row.reason==='earthquake'?strength+earthquakeTime(row.reopens,row.turns,ja)+earthquakeDetour(row,ja):cause+until;
+ return `${pair} · ${detail}`;
+}
+
+function refreshRoadMapLanguage(conditions){
+ // Translate distances and dates without disturbing zoom, focus or a pending order.
+ for(const [i,row] of conditions.entries()){
+  const sign=$('#condition-sign-'+i),note=$('#condition-note-'+i);
+  if(!sign||!note)continue;
+  const message=roadMapMessage(row);
+  sign.dataset.l10nNative=note.dataset.l10nNative=GameI18n.locale;
+  sign.setAttribute('aria-label',message);
+  sign.querySelector('title').textContent=message;
+  note.textContent=(row.kind==='closed'?'× ':'! ')+message;
+ }
+}
+
+function roadMapLayers(conditions){
  const line=[],sign=[],notes=[];
  for(const [i,row] of conditions.entries()){
-  const closed=row.kind==='closed',rain=row.kind==='ziwu'&&row.rain;
-  const cause=closed?(row.reason==='coastal_road_seasonal_flood_record'?text('濱海道水患','海岸道の冠水'):text('道路中斷','通行止め')):
-   row.kind==='yinping'?text('陰平單行險道','陰平の一方通行'):rain?text('子午谷雨季','子午谷の雨季'):text('子午谷險道','子午谷の険路');
-  const until=closed&&row.reopens?text(` · ${row.reopens[0]}年${row.reopens[1]}月恢復通行`,` · ${row.reopens[0]}年${row.reopens[1]}月に再開`):'';
-  const pair=[row.source,row.target].map(id=>GameI18n.t(mapCityName(id))).join(row.kind==='yinping'?'→':'–');
-  const message=escapeHtml(`${pair} · ${cause}${until}`);
+  const closed=row.kind==='closed',message=escapeHtml(roadMapMessage(row));
   const id=escapeHtml(row.id),kind=closed?'closed':'hazard';
   const d=escapeHtml(row.paths.join(''));
   line.push(`<g class="map-condition ${kind}" data-road-condition="${id}" pointer-events="none">
     <path class="condition-bed" d="${d}"/><path id="condition-path-${i}" d="${d}"/></g>`);
-  sign.push(`<g class="map-condition-sign ${kind}" id="condition-sign-${i}" role="button" tabindex="0" aria-label="${message}" data-road-sign="${id}">
+  sign.push(`<g class="map-condition-sign ${kind}" id="condition-sign-${i}" role="button" tabindex="0" aria-label="${message}" data-road-sign="${id}" data-l10n-native="${GameI18n.locale}">
     <title>${message}</title><circle r="7"/><path d="${closed?'M-3 -3L3 3M-3 3L3 -3':'M0 -4V0M0 3v.2'}"/></g>`);
   notes.push(`<button type="button" id="condition-note-${i}" class="${kind}" data-l10n-native="${GameI18n.locale}">${closed?'×':'!'} ${message}</button>`);
  }
@@ -1175,9 +1218,9 @@ function renderMap(){
   <span>${battleText('全螢幕','全画面')}</span>
  </button><button type="button" id="map-fill">${battleText('鋪滿','全面')}</button></div>`;
  const roadLayers=roadMapLayers(conditions);
- const marchMap=mapAction?.kind==='depart',marchRoutes=roadLayers.lines+(marchMap?`
+ const marchMap=mapAction?.kind==='depart',marchRoutes=(marchMap?`
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
- <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'');
+ <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
  $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${marchRoutes}${castles}${labels}${infrastructure}${roadLayers.signs}</svg>
  <div id="map-dock" class="map-dock">
@@ -2522,6 +2565,7 @@ function mapMarchRestriction(row){
  const date=row.date?`${row.date[0]}年${row.date[1]}月`:'';
  const phrasing={
   one_way:()=>battleText(`單向通行（僅限 ${tc([row.from,row.to])}）`,`一方通行（${ja([row.from,row.to])} のみ）`),
+  earthquake:()=>battleText(earthquakeTime(row.date,row.turns,false),earthquakeTime(row.date,row.turns,true)),
   closed:()=>date?battleText(`目前封閉，預計 ${date} 開放。`,`現在は通行止めです。${date}に再開予定です。`):battleText('目前封閉，無法通行。','現在は通行止めです。'),
   not_yet_open:()=>battleText(`尚未開通，預計 ${date} 開放。`,`まだ開通していません。${date}に開通予定です。`),
   river_frozen:()=>battleText('河段完全冰封，改走可通行的路線，或等解凍。','河川が全面結氷しています。通行可能な経路を使うか、解氷を待ちます。'),

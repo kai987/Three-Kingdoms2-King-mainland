@@ -75,7 +75,11 @@ async function assertEventScene(page,modal,id){
 async function assertOriginalEventArt(page,modal,kind){
  const mapped={equipment_bought:['armory','event-armory-interior'],grain_traded:['market','event-market-interior'],transport_departed:['sortie','event-sortie']};
  const [name,asset]=mapped[kind],image=modal.locator(`img.event-original-scene[data-original-ui="${asset}"]`);
- await expect(modal.locator('[data-event-art]')).toHaveAttribute('data-event-art',`scene-${name}`);await expect(image).toBeVisible();
+ await assertEventScene(page,modal,kind.replaceAll('_','-'));
+ const archive=modal.locator('details.event-archive');
+ await expect(archive).toHaveAttribute('data-event-art',`scene-${name}`);
+ await expect(image).toBeHidden();await archive.locator('summary').click();
+ await expect(image).toBeVisible();
  await expect.poll(()=>image.evaluate(node=>node.complete&&node.naturalWidth>0)).toBe(true);
  const source=new URL(await image.getAttribute('src'),page.url()),expected=new URL(`assets/original-ui/${asset}-4x.png`,page.url());
  expect(source.origin).toBe(new URL(page.url()).origin);expect(source.pathname).toBe(expected.pathname);expect(source.pathname).toContain('/Three-Kingdoms2-King-mainland/assets/original-ui/');
@@ -85,7 +89,8 @@ async function assertOriginalEventArt(page,modal,kind){
   transport_departed:ja?/輸送隊.*出発/:/運輸隊出發/
  };
  await expect(modal.locator('.event-art-caption')).toContainText(captions[kind]);await expect(modal.locator('.event-map,.event-facility,.event-treasure,.event-original-icon')).toHaveCount(0);
- await expect(modal.locator('img.event-scene')).toHaveCount(0);
+ await archive.locator('summary').click();
+ await expect(image).toBeHidden();await expect(modal.locator('img.event-scene')).toHaveCount(1);
 }
 async function assertFacilityFooter(page,action){
  const footer=page.locator('.facility-footer'),confirm=page.locator('#'+action),cancel=footer.locator('[data-cancel]');
@@ -1257,6 +1262,34 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await expect(map).toHaveAttribute('data-zoom','1');
  await checkDock();
  await expect(page.locator('#city-jump')).toHaveValue('hanzhong');
+ // A real seeded earthquake exercises the Pyodide bundle and the second
+ // route-quote Worker, with the weather layer left off.
+ const quake=page.locator('#road-disaster-option');
+ await page.locator('#setup-experiments > summary').click();
+ await expect(quake).not.toBeChecked();await quake.check();
+ await page.locator('.setup-options:not(#setup-experiments) > summary').click();
+ await page.locator('.seed-settings > summary').click();
+ await page.locator('#seed').fill('212740');
+ await page.locator('#begin').click();await waitIdle(page);
+ const report=page.locator('#event-dialog [data-event-kind="road_interrupted"]');
+ await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
+ await expect(report.locator('.event-facts')).toContainText('M6.2');
+ await expect(report.locator('.event-footer')).toBeInViewport({ratio:1});
+ await assertEventScene(page,report,'road-interrupted');
+ await dismissHistoryOpening(page);
+ const sign=map.locator('[data-road-sign^="quake-"]');
+ await expect(sign).toHaveCount(1);await expect(sign).toBeVisible();
+ await expect(sign).toHaveAttribute('aria-label',/漢中.*葭萌.*地震.*3旬.*190年2月上旬.*37日.*\+22日/);
+ await sign.press('Enter');
+ const note=page.locator('#map-road-key .closed').filter({hasText:'地震'});
+ await expect(note).toBeVisible();await note.click();
+ await expect(map).toHaveAttribute('data-zoom','3');
+ await expect(sign).toBeInViewport();
+ await page.screenshot({path:testInfo.outputPath('road-earthquake.png')});
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await expect(sign).toHaveAttribute('aria-label',/地震.*残り3旬/);
+ await expect(page.locator('#map-road-key .closed').filter({hasText:'残り3旬'})).toBeVisible();
+ await expect(map).toHaveAttribute('data-zoom','3');
  expect(errors.get(page)).toEqual([]);
 });
 
@@ -3535,15 +3568,19 @@ test('published event backdrops decode from the verified web build',async({page}
   return sizes;
  },{all:browserScope.full,updates});
  const fullInventory=browserScope.full||!updates.length;
- expect(result).toHaveLength(fullInventory?110:updates.length);
+ expect(result).toHaveLength(fullInventory?112:updates.length);
  if(fullInventory){
-  const scenes=['city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
+  const scenes=['road-interrupted','road-restored','city-harvest','historical-runan-uprising','historical-runan-liu-pi-joins',
    'historical-runan-first-mission','historical-runan-cao-ren','historical-runan-second-mission',
    'historical-runan-gong-du-joins','historical-runan-cai-yang-defeated',
    'historical-runan-cao-expedition','historical-runan-liu-biao-refuge','historical-xiang-river-boundary'];
   expect(result.map(([path])=>path)).toEqual(expect.arrayContaining(scenes.map(name=>'assets/event-scenes/'+name+'.webp')));
  }
- for(const [path,width,height]of result)expect(width>height&&height>0,path).toBe(true);
+ // The artwork conversion is staged. Keep checking old landscapes and pin the new pair.
+ for(const [path,width,height] of result){
+  expect(width>height&&height>0,path).toBe(true);
+  if(/\/road-(interrupted|restored)\.webp$/.test(path))expect([width,height],path).toEqual([2172,724]);
+ }
 });
 
 test('Dong Zhuo relocation opens in February 190 with its own bilingual historical scene',async({page},testInfo)=>{
@@ -3668,6 +3705,14 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  await expect(settlement.locator('[data-relocation-facilities]')).toContainText('50');
  await assertEventScene(page,event,'historical-dong-zhuo-relocation');
  await historyScreenshot(page,testInfo,'dong-zhuo-relocation-tc',{fullPage:false});
+ const scrollArea=event.locator('.event-overlay');
+ const readingPosition=await scrollArea.evaluate(el=>{el.scrollTop=el.scrollHeight;return el.scrollTop;});
+ expect(readingPosition).toBeGreaterThan(0);
+ await event.locator('[data-scene-open]').click();
+ await expect(scrollArea).toBeHidden();
+ await event.locator('[data-scene-return]').click();
+ expect(await scrollArea.evaluate(el=>el.scrollTop)).toBe(readingPosition);
+ await expect(event.locator('.event-footer')).toBeInViewport({ratio:1});
  await event.locator('[data-language-picker]').selectOption('ja');
  await expect(event.locator('#event-title')).toHaveText('董卓、長安へ遷都');
  await expect(settlement.locator('[data-relocation-moved]')).toContainText(`予備兵 ${effects.moved.reserves} 人`);
@@ -3854,6 +3899,33 @@ test('dialogue exchanges and dated family loyalty remain bilingual without repla
  await expect(event).toBeVisible();await expect(event.locator('[data-dialogue-exchange] .dialogue-turn')).toHaveCount(2);
  await expect(event.locator('[data-dialogue-person="san14-candidate-0521"]')).toBeVisible();
  await expect(event.locator('.event-facts')).not.toBeEmpty();
+ const art=event.locator('.event-scene'),copy=event.locator('.event-overlay'),bar=event.locator('.event-footer');
+ const imageBounds=await art.boundingBox(),reading=await copy.boundingBox();
+ expect(imageBounds.width).toBeGreaterThan(page.viewportSize().width*.9);
+ expect(reading.y).toBeGreaterThan(imageBounds.y);
+ // On portrait screens the image fades into the lower caption. Its centre stays visible.
+ const stage=await event.locator('.event-art').boundingBox();
+ expect(reading.y+reading.height).toBeLessThanOrEqual(stage.y+stage.height+1);
+ expect(imageBounds.y+imageBounds.height-reading.y).toBeGreaterThan(40);
+ expect(reading.y-imageBounds.y).toBeGreaterThan(imageBounds.height*.45);
+ if(page.viewportSize().width>=1100)expect(reading.height).toBeLessThan(imageBounds.height*.5);
+ await expect(bar).toBeInViewport({ratio:1});
+ await art.evaluate(image=>image.decode());
+ await historyScreenshot(page,testInfo,'dialogue-opening-tc',{fullPage:false});
+ const beforeTitle=await event.locator('#event-title').innerText();
+ await copy.evaluate(el=>el.scrollTop=el.scrollHeight);
+ const offset=await copy.evaluate(el=>el.scrollTop);
+ await event.locator('[data-scene-open]').click();
+ await expect(copy).toBeHidden();await expect(art).toBeVisible();
+ await event.locator('[data-scene-size]').click();
+ await expect(event.locator('[data-scene-mode=actual]')).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(copy).toBeVisible();await expect(event.locator('[data-scene-open]')).toBeFocused();
+ expect(await copy.evaluate(el=>el.scrollTop)).toBe(offset);
+ expect(await event.locator('#event-title').innerText()).toBe(beforeTitle);
+ await copy.evaluate(el=>el.scrollTop=0);
+ await art.click({position:{x:48,y:30}});await event.locator('[data-scene-return]').click();
+ await expect(bar).toBeInViewport({ratio:1});
  await event.locator('[data-language-picker]').selectOption('ja');
  await expect(event.locator('[data-dialogue-exchange]')).toHaveAttribute('data-l10n-native','ja');
  await expect(event.locator('.dialogue-words').last()).toContainText('諸将');

@@ -39,18 +39,14 @@ fn rows<'a>(data: &'a Value, name: &str) -> Result<&'a [Value]> {
     }
 }
 
-fn discovered(request: &Value) -> Result<BTreeSet<&str>> {
-    match request.get("discovered") {
-        None => Ok(BTreeSet::new()),
-        Some(Value::Array(items)) => items
-            .iter()
-            .map(|v| {
-                v.as_str()
-                    .ok_or_else(|| "discovered IDs must be strings".into())
-            })
-            .collect(),
-        _ => Err("discovered must be an array".into()),
-    }
+fn identifiers<'a>(request: &'a Value, field: &str) -> Result<BTreeSet<&'a str>> {
+    rows(request, field)?
+        .iter()
+        .map(|id| {
+            id.as_str()
+                .ok_or_else(|| format!("{field} IDs must be strings"))
+        })
+        .collect()
 }
 
 fn known_routes<'a>(
@@ -60,7 +56,10 @@ fn known_routes<'a>(
     excluded: &BTreeSet<&str>,
 ) -> Result<Vec<&'a Value>> {
     let mut declared: Vec<_> = rows(data, "travel_routes")?.iter().collect();
-    let found = discovered(request)?;
+    let found = identifiers(request, "discovered")?;
+    // Policy exclusions are parent routes. Earthquakes affect effective legs:
+    // a blocked through-route must not remove its other usable sections.
+    let interrupted = identifiers(request, "interrupted")?;
     for row in rows(data, "exploration_routes")? {
         if found.contains(string(row, "id")?) {
             declared.push(row);
@@ -129,7 +128,8 @@ fn known_routes<'a>(
                 let via = field(section, "via")?
                     .as_array()
                     .ok_or("Invalid road transit")?;
-                if active.owners.contains_key(a)
+                if (interrupted.is_empty() || !interrupted.contains(string(section, "id")?))
+                    && active.owners.contains_key(a)
                     && active.owners.contains_key(b)
                     && !via
                         .iter()
@@ -138,7 +138,7 @@ fn known_routes<'a>(
                     result.push(section);
                 }
             }
-        } else {
+        } else if interrupted.is_empty() || !interrupted.contains(string(route, "id")?) {
             result.push(route);
         }
     }
@@ -363,6 +363,10 @@ pub(crate) fn path(data: &Value, request: &Value) -> Result<Value> {
             let Some(raw) = exploration(data, source, target)? else {
                 return Ok(Value::Null);
             };
+            let interrupted = identifiers(request, "interrupted")?;
+            if !interrupted.is_empty() && interrupted.contains(string(raw, "id")?) {
+                return Ok(Value::Null);
+            }
             for row in &routes {
                 if row.get("mode").and_then(Value::as_str) == Some("sea")
                     && is_pair(row, source, target)?
@@ -548,7 +552,15 @@ fn adjacency(
 }
 
 type SupplyGraph = BTreeMap<String, Vec<Value>>;
-const GRAPH_INPUTS: [&str; 6] = ["cities", "owner", "year", "month", "discovered", "excluded"];
+const GRAPH_INPUTS: [&str; 7] = [
+    "cities",
+    "owner",
+    "year",
+    "month",
+    "discovered",
+    "excluded",
+    "interrupted",
+];
 
 struct SupplyGraphEntry {
     context: u64,
@@ -561,13 +573,7 @@ thread_local! {
 }
 
 fn build_supply_graph(data: &Value, request: &Value, cities: &Cities) -> Result<SupplyGraph> {
-    let excluded = rows(request, "excluded")?
-        .iter()
-        .map(|id| {
-            id.as_str()
-                .ok_or_else(|| "Invalid excluded road".to_owned())
-        })
-        .collect::<Result<BTreeSet<_>>>()?;
+    let excluded = identifiers(request, "excluded")?;
     let routes = known_routes(data, request, cities, &excluded)?;
     adjacency(
         data,
@@ -670,7 +676,11 @@ pub(crate) fn batch(data: &Value, request: &Value) -> Result<Value> {
     let adjacency = adjacency(data, &cities, &routes, month, None)?;
     let mut explorations: BTreeMap<String, Vec<Value>> =
         cities.order.iter().map(|id| (id.clone(), vec![])).collect();
+    let interrupted = identifiers(request, "interrupted")?;
     for raw in rows(data, "exploration_routes")? {
+        if !interrupted.is_empty() && interrupted.contains(string(raw, "id")?) {
+            continue;
+        }
         let (a, b) = (string(raw, "from")?, string(raw, "to")?);
         let mut known = false;
         for route in &routes {
@@ -765,6 +775,7 @@ mod supply_graph_tests {
             ("owner", json!("wu")),
             ("discovered", json!(["sea"])),
             ("excluded", json!(["land"])),
+            ("interrupted", json!(["road@0-1"])),
             ("context", json!(18)),
         ] {
             let original = read(&request);

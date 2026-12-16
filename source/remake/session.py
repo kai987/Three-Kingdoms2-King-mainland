@@ -146,7 +146,8 @@ class CampaignSession:
         if self.game.state:
             from .march_preview import map_road_status
             state = self.game.state
-            result['catalog']['map_road_status'] = map_road_status(self.game.catalog, state)
+            result['catalog']['map_road_status'] = map_road_status(
+                self.game.catalog, state, game=self.game, quotes=result['catalog'].get('travel_quotes'))
             development = result['catalog']['city_development']['cities']
             city_keys = dict.fromkeys((*self.game.catalog.data.get('city_income', {}), *state.cities))
             income = {key: development[key]['income'] if key in development else monthly_income(self.game, key, state)
