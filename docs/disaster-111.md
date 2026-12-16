@@ -98,3 +98,5 @@ ef357996545e6434a404a438fffeba6dd4ce6ed80321d774712a74a3866b208d  compound.jsonl
 fe3a6a48bbeaf4b8cc32045dadbd2e3e8b062a23f546afc79bc2d9b704d804b7  game/data/campaigns/194-06.json
 f09ec6459b1f11ee1d979ba0abf63b1807d604f2a17e6b9ccf8d6891bffd01eb  game/data/campaigns/217-07.json
 ```
+
+換旬效能、瀏覽器實測、逐旬存檔及亂數比對見[合併驗收紀錄](verification/disaster-111/README.md)。
