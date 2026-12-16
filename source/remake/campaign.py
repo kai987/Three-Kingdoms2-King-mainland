@@ -213,6 +213,11 @@ class Catalog:
                          for edge in ('from', 'to'))
 
     @cached_property
+    def seismic_waterways(self):
+        from .seismic_cascades import geography
+        return geography(self.data)
+
+    @cached_property
     def disaster_land_routes(self):
         from .route_network import variants
         return {r['id']: r for r in variants(self.data.get('travel_routes', ()))
@@ -1013,8 +1018,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         if harvest:
             facilities.settle_harvest(self, state, harvest)
         city_economy.settle_turn_grain(self, state)
-        facilities.month_rollover(self,state)
+        monthly_losses = facilities.month_rollover(self,state)
         city_development.month_rollover(self,state)
+        return monthly_losses
 
     def _complete_turn(self, state):
         """Commit one fixed ten-day turn and begin the next strategic phase."""
@@ -1024,6 +1030,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
         self._process_march_supply(state,through_turn=state.turn+1)
         state.day += 10
         month_changed = state.day > 30
+        monthly_losses = ()
         if month_changed:
             harvest = facilities.close_harvest(self, state)
             state.day = 1
@@ -1031,12 +1038,12 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             if state.month > 12:
                 state.month = 1
                 state.year += 1
-            self._monthly_calendar(state, harvest)
+            monthly_losses = self._monthly_calendar(state, harvest)
         else:
             city_economy.settle_turn_grain(self, state)
         state.turn += 1
         if road_disasters.POOL in state.extension:
-            road_disasters.settle(self, state)
+            road_disasters.settle(self, state, monthly_losses)
         market_pricing.refresh(state)
         if winter_weather.stage(state)>=2:
             from . import staging_supply

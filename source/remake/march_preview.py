@@ -69,6 +69,13 @@ def _disaster_status(catalog, state, game, quotes):
 
 
 def _interruption(state, route):
+    turns = road_disasters.waterways(state).get(route['id'])
+    if turns:
+        reason = 'tsunami' if route['mode'] == 'sea' else 'lake'
+        return dict(reason=reason, turns=turns, date=road_disasters.date_at(state, state.turn+turns),
+                    segments=[dict(mode=route['mode'], d=part['d'], route_id=route['id'], one_way=False,
+                                   **{'from': route['from'], 'to': route['to']})
+                              for part in _route_geometry()[route['id']]['parts'] if part['mode'] == route['mode']])
     if not road_disasters.active(state):
         return None
     index = road_disasters.road_index()
@@ -87,6 +94,22 @@ def map_road_status(catalog, state, *, game=None, quotes=None):
     date = (state.year, state.month)
     rows = list(_disaster_status(catalog, state, game, quotes or {}))
     interrupted = road_disasters.blocked(state)
+    locks = road_disasters.waterways(state)
+    if locks:
+        discovered = set(state.extension['travel']['discovered'])
+        for key, turns in sorted(locks.items()):
+            if key.startswith('explore:') and key not in discovered:
+                continue
+            shape = _route_geometry()[key]
+            a, b = shape['from'], shape['to']
+            if a not in state.cities or b not in state.cities:
+                continue
+            mode = 'sea' if key.endswith(':sea') else 'river'
+            paths = [p['d'] for p in shape['parts'] if p['mode'] == mode]
+            if paths:
+                rows.append(dict(id='water-'+key, source=a, target=b, kind='closed', paths=paths,
+                                 reason='tsunami' if mode == 'sea' else 'lake', turns=turns,
+                                 reopens=road_disasters.date_at(state, state.turn+turns)))
     for route in catalog.marked_land_routes:
         a, b = route['from'], route['to']
         if a not in state.cities or b not in state.cities:
@@ -176,7 +199,7 @@ def _route_restrictions(data, routes, state, source, target):
             via = [city for city in candidate.get('via', ()) if city in state.cities]
             if interruption := _interruption(state, candidate):
                 # Equivalent IDs for the same stroke share one notice.
-                if not any(r['reason'] == 'earthquake' and
+                if not any(r['reason'] == interruption['reason'] and
                            [s['d'] for s in r['segments']] == [s['d'] for s in interruption['segments']]
                            for r in restrictions):
                     restrictions.append(dict(info, **interruption))

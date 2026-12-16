@@ -134,6 +134,34 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "quake-damage",
+      "title": "Disaster 1.5 reports losses and repairs the city wall once",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
+      "id": "quake-tsunami",
+      "title": "Disaster 1.5 tsunami closes ports and shows reopening dates",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "quake-aftershocks",
       "title": "Disaster 1.4 aftershocks damage unrepaired homes and close restored roads",
       "groups": [

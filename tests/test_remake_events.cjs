@@ -46,7 +46,9 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  return{events,modal,parent,doc,i18n,header,portraitRequests,drain,setView:v=>{current=v;},setBusy:v=>{busy=v;},setPreview:v=>{preview=v;}};
 }
 (async()=>{
- const sceneIds=Object.keys(KINDS).map(kind=>sceneForEvent(row(1,kind)));
+ assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['shaking']}})),'earthquake');
+ assert.equal(sceneForEvent(row(1,'quake_damage',{details:{causes:['tsunami']}})),'flood');
+ const sceneIds=Object.keys(KINDS).filter(k=>k!=='quake_damage').map(kind=>sceneForEvent(row(1,kind)));
  assert.equal(sceneIds.length,112);
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));
@@ -77,6 +79,25 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
    if(kind==='road_interrupted')assert.match(ui.modal.innerHTML,/M6.8.*78.*Ⅸ.*長安 Ⅵ/);
    ui.events.dispose();
   }
+ }
+ const waveDetails={
+  before:{damage:1,gold:810,governance:57,grain:26901,industry:84,land:104,population:9500,preparedness:40,reserves:700,wall:0},
+  causes:['tsunami'],degree:6,wave:2,loss:{damage:4,dead:0,displaced:100,gold:11,governance:3,grain:1499,industry:2,land:3,reserves:10,wall:9},
+  offset:{damage:1,grain:99,level:0,monthly:'',people:0},relief:{cutoff:false,damage:0,waiting:0},roster:[],
+  staff:{health:0,injured:0,troops:0},timers:{port:2,water:3}
+ };
+ const wave=row(1,'quake_damage',{audience:'world',person_ids:[],city_ids:['enemy'],factions:[],details:waveDetails});
+ assert(validEvent(wave,2));
+ for(const invalid of [{degree:3},{wave:0},{timers:{port:3}},{causes:['quake']},{causes:['tsunami','tsunami']},
+  {loss:{...waveDetails.loss,dead:9500}},{loss:{...waveDetails.loss,wall:101}},{roster:[[true,2]]}]){
+  assert(!validEvent({...wave,details:{...waveDetails,...invalid}},2));
+ }
+ for(const [locale,pattern] of [['zh-Hant',/震後災情.*海嘯.*新增待安置 100.*封港 2 旬/s],['ja',/震災続報.*津波.*新たな避難者 100.*港閉鎖 2 旬/s]]){
+  const ui=fixture();ui.i18n.locale=locale;
+  ui.events.observe(view([wave]),{newGame:true});ui.drain();
+  assertScene(ui.modal.innerHTML,'flood');
+  assert.match(ui.modal.innerHTML,pattern);
+  ui.events.dispose();
  }
  const origin={lon:12101,lat:2443,depth:13,strike:18,major:2840,minor:1671};
  const quakeDetails={event:'belt-190-taiwan-west',belt:['臺灣西部','台湾西部'],origin,magnitude:77,roads:0,towns:[['enemy',7]]};

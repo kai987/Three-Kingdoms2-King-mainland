@@ -1328,7 +1328,7 @@ test('graded city granary expands once and survives a browser save',async({page}
  expect(errors.get(page)).toEqual([]);
 });
 
-async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftershocks=false){
+async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftershocks=false,cascades=false){
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
  const faction=aftershocks?'ma_teng':recovery?'shi_xie':'liu_yan';
@@ -1339,7 +1339,7 @@ async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftersho
  await page.locator('#seismic-belt-option').check();
  if(losses){
   await page.locator('#public-granary-option').check();
-  await page.locator(aftershocks?'#quake-aftershock-option':recovery?'#quake-recovery-option':'#quake-loss-option').check();
+  await page.locator(cascades?'#quake-cascade-option':aftershocks?'#quake-aftershock-option':recovery?'#quake-recovery-option':'#quake-loss-option').check();
   await expect(page.locator('#seismic-belt-option')).not.toBeChecked();
  }
  await expect(page.locator('#road-disaster-option')).not.toBeChecked();
@@ -1351,6 +1351,70 @@ async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftersho
  await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
  return report;
 }
+
+test('Disaster 1.5 reports losses and repairs the city wall once',async({page},testInfo)=>{
+ const report=await openBeltEarthquake(page,'63996',true,true,true,true);
+ await expect(report.locator('.event-facts')).toContainText(/姑臧 Ⅶ.*9 旬內可能有餘震/);
+ const modal=page.locator('#event-dialog');
+ await modal.locator('[data-event-next]').click();
+ const damage=modal.locator('[data-event-kind="quake_damage"]');
+ await expect(damage.locator('.event-facts')).toContainText(/姑臧.*城牆耐久 −5.*駐軍 −23.*武將受傷 4/);
+ await expect(damage.locator('.dialogue-turn')).toHaveCount(2);
+ await page.screenshot({path:testInfo.outputPath('damage.png'),scale:'css',animations:'disabled'});
+ await dismissHistoryOpening(page);
+ await page.locator('#city-jump').selectOption('wuwei');
+ const original=await tacticalSave(page);
+ const open=async()=>{
+  await clickCityCommand(page,'city-civic');
+  await page.locator('#facility-civic-recovery').click();
+  await page.locator('#recovery-select-rebuild').click();
+ };
+ await open();
+ const panel=page.locator('#facility-recovery-info');
+ await expect(panel).toContainText('城牆耐久 95/100');
+ await expect(panel).toContainText('重建後耐久 100');
+ await expect(panel).toContainText('水源受損 3 旬');
+ await expect(page.locator('#facility-total')).toContainText('金120');
+ await panel.scrollIntoViewIfNeeded();
+ expect(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('rebuild.png'),scale:'css',animations:'disabled'});
+ await closeDialog(page);
+ expect(await tacticalSave(page)).toEqual(original);
+ await open();
+ await page.locator('#facility-rebuild').click();await waitIdle(page);
+ await expect(panel).toContainText('城牆耐久 100/100');
+ await expect(page.locator('#facility-rebuild')).toBeDisabled();
+ await closeDialog(page);
+ const saved=await tacticalSave(page);
+ expect(saved.state.cities.wuwei.gold).toBe(original.state.cities.wuwei.gold-120);
+ expect(saved.state.extension.road_disasters.aftermath.wuwei.wall).toBe(0);
+ expect(saved.state.extension.road_disasters.recovery.wuwei).toMatchObject({waiting:100,damage:0});
+ const download=page.waitForEvent('download');await page.locator('#save').click();
+ const buffer=await readFile(await(await download).path());
+ await page.reload();await enterScenarioMenu(page);await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'damage.json',mimeType:'application/json',buffer});
+ await waitIdle(page);
+ expect(await tacticalSave(page)).toEqual(saved);
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('Disaster 1.5 tsunami closes ports and shows reopening dates',async({page},testInfo)=>{
+ const report=await openBeltEarthquake(page,'94730',true,true,true,true);
+ await expect(report.locator('.event-facts')).toContainText('臺灣東北');
+ const modal=page.locator('#event-dialog');
+ await modal.locator('[data-event-next]').click();
+ await expect(modal.locator('.event-facts')).toContainText(/夷洲.*海嘯.*封港 2 旬/);
+ await page.screenshot({path:testInfo.outputPath('wave.png'),scale:'css',animations:'disabled'});
+ await dismissHistoryOpening(page);
+ const signs=page.locator('#world-map [data-road-sign^="water-"]');
+ await expect(signs).toHaveCount(2);
+ await signs.first().press('Enter');
+ await expect(page.locator('#map-road-key .closed').filter({hasText:'海嘯封港'})).toHaveCount(2);
+ await page.screenshot({path:testInfo.outputPath('ports.png'),scale:'css',animations:'disabled'});
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await expect(signs.first()).toHaveAttribute('aria-label',/津波で港が閉鎖.*残り2旬.*1月下旬に再開予定/);
+ expect(errors.get(page)).toEqual([]);
+});
 
 test('Disaster 1.4 aftershocks damage unrepaired homes and close restored roads',async({page},testInfo)=>{
  const warnings=[];

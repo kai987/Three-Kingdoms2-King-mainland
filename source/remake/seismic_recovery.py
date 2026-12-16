@@ -37,7 +37,6 @@ def structural(degree, loss):
 
 def record(state, report):
     """Index the actual 1.2 losses. One row per origin, including neutral cities."""
-    ledger = sites(state)
     report[FIELD] = []
     for (_, degree), loss in zip(report['towns'], report['losses']):
         key = loss['city']
@@ -46,12 +45,16 @@ def record(state, report):
         report[FIELD].append([key, damage, people])
         if not (damage or people):
             continue
-        site = ledger.setdefault(key, dict(turn=state.turn, damage=0, displaced=0, waiting=0,
-                                           assisted=0, returned=0, moved={}))
-        site['turn'] = state.turn
-        site['damage'] += damage
-        site['waiting'] += people
-        site['displaced'] += people
+        add(state, key, damage, people)
+
+
+def add(state, key, damage, people):
+    site = sites(state).setdefault(key, dict(turn=state.turn, damage=0, displaced=0, waiting=0,
+                                            assisted=0, returned=0, moved={}))
+    site['turn'] = state.turn
+    site['damage'] += damage
+    site['waiting'] += people
+    site['displaced'] += people
 
 
 def repaired(state, key, amount):
@@ -59,10 +62,14 @@ def repaired(state, key, amount):
     site = sites(state).get(key)
     if site:
         site['damage'] = max(0, site['damage']-amount)
+        from . import seismic_damage
+        impact = seismic_damage.sites(state).get(key)
+        if impact:
+            impact['wall'] = max(0, impact['wall']-amount*seismic_damage.WALL_WORK)
 
 
 def rebuild(state, key, amount):
-    state.extension['facilities']['cities'][key]['damage'] -= amount
+    state.extension['facilities']['cities'][key]['damage'] -= min(amount, sites(state)[key]['damage'])
     repaired(state, key, amount)
 
 
@@ -92,29 +99,38 @@ def _free_grain(state, city):
 
 def quote(state, city):
     """Plan from live stock. Normal command validation still runs at commit."""
+    from . import seismic_damage
     site = sites(state).get(city.id, {})
     waiting = site.get('waiting', 0)
     damage = site.get('damage', 0)
-    points = min(WORK, damage)
+    wall = seismic_damage.wall_loss(state, city.id)
+    rate = seismic_damage.WALL_WORK
+    points = min(WORK, max(damage, (wall+rate-1)//rate))
     places = min(BATCH, waiting, _home_room(state, city.id)) if waiting else 0
     grain = min(places, _hundreds(_free_grain(state, city))) if places else 0
-    return dict(damage=damage, waiting=waiting, repair=points, gold=points*GOLD_PER_POINT,
-                places=places, grain=grain, penalty=_penalty(damage),
-                after_penalty=_penalty(damage-points),
-                next_repair=INTERVAL-(state.turn-site['turn'])%INTERVAL if damage else None)
+    next_repair = INTERVAL-(state.turn-site['turn'])%INTERVAL if damage or wall else None
+    offer = dict(damage=damage, waiting=waiting, repair=points, gold=points*GOLD_PER_POINT,
+                 places=places, grain=grain, penalty=_penalty(damage),
+                 after_penalty=_penalty(max(0, damage-points)), next_repair=next_repair)
+    if impact := seismic_damage.sites(state).get(city.id):
+        offer.update(wall=100-wall, wall_after=100-max(0, wall-rate*points),
+                     spirit=seismic_damage.spirit_penalty(wall), dead=impact['dead'],
+                     timers=dict(impact['timers']))
+    return offer
 
 
 def overview(state, cities):
     """Transpose completed moves once per view, never once per candidate."""
-    from . import command_books, strategic_granary
+    from . import command_books, seismic_damage, strategic_granary
+    impacts = seismic_damage.sites(state)
     ledger = sites(state)
-    if not ledger:
+    if not ledger and not impacts:
         return
     received = Counter()
     for site in ledger.values():
         received.update(site['moved'])
     with strategic_granary.quote_commitments(state):
-        for key in sorted(ledger.keys() | received.keys()):
+        for key in sorted(ledger.keys() | received.keys() | impacts.keys()):
             row, city = cities[key], state.cities[key]
             site = ledger.get(key, {})
             offer = quote(state, city)
@@ -162,7 +178,7 @@ def advance(game, state):
     Residents join normal consumption after settlement. Each origin and host
     is bounded to one batch per turn. Slots are consumed as the batch proceeds.
     """
-    from . import strategic_granary
+    from . import seismic_damage, strategic_granary
     ledger = sites(state)
     origins = []
     for key in sorted(ledger):
@@ -170,7 +186,7 @@ def advance(game, state):
         age = state.turn-site['turn']
         if not age:
             continue
-        if site['damage'] and age % INTERVAL == 0:
+        if age % INTERVAL == 0 and (site['damage'] or seismic_damage.wall_loss(state, key)):
             rebuild(state, key, 1)
         if not site['waiting']:
             continue
@@ -240,6 +256,14 @@ def validate_loaded(state, items):
     people, last, damage = Counter(), {}, Counter()
     complete = not items or items[0]['id'] == 1
     for event in items:
+        if event['kind'] == 'quake_damage':
+            key = event['city_ids'][0]
+            loss = event['details']['loss']
+            if loss['damage'] or loss['displaced'] or loss['wall']:
+                people[key] += loss['displaced']
+                damage[key] += loss['damage']
+                last[key] = event['turn']
+            continue
         if event['kind'] != 'earthquake':
             continue
         details = event['details']

@@ -198,6 +198,7 @@
   luzon_settlement_completed:['呂宋築城完成','ルソンの築城完了']
  });
  const KINDS=Object.freeze({
+  quake_damage:['震後災情','震災続報'],
   earthquake:['地震速報','地震速報'],road_interrupted:['地震斷路','地震による通行止め'],road_restored:['道路復通','道路の復旧'],
   ...Object.fromEntries(Object.entries(CHAPTER_TEXT).map(([kind,chapter])=>[kind,chapter.title])),
   ...THREE_VISITS,
@@ -288,6 +289,7 @@
  });
  function sceneForEvent(row){
   if(!Object.hasOwn(KINDS,row?.kind))return undefined;
+  if(row.kind==='quake_damage')return row.details?.causes?.some?.(c=>['outburst','backwater','tsunami'].includes(c))?'flood':'earthquake';
   if(row.kind==='city_disaster')return row.details?.disaster==='flood'?'flood':'drought';
   return ESTABLISHED_SCENES[row.kind]??row.kind.replaceAll('_','-');
  }
@@ -318,12 +320,41 @@
  const BATTLE_HISTORY=new Set(['battle_started','battle_result','battle_supply_exhausted','city_captured',
   'duel_started','duel_result','tactic','ai_campaign','march_weather','march_arrived','march_returned','route_discovered',...SUPPLY]);
  const HISTORY_FILTERS={all:['全部','すべて'],own:['本方勢力','自勢力'],historical:['史實','史実'],battle:['戰鬥・行軍','戦闘・行軍']};
- const WORLD=new Set(['earthquake','road_interrupted','road_restored','campaign_start','officer_appeared','officer_death','succession','faction_ended','faction_founded','faction_founding_skipped','faction_coup','faction_coup_skipped',...Object.keys(HISTORICAL_CAMPAIGNS),'city_founded','city_upgraded','city_renamed','city_captured','new_year','campaign_victory','campaign_defeat']);
+ const WORLD=new Set(['earthquake','quake_damage','road_interrupted','road_restored','campaign_start','officer_appeared','officer_death','succession','faction_ended','faction_founded','faction_founding_skipped','faction_coup','faction_coup_skipped',...Object.keys(HISTORICAL_CAMPAIGNS),'city_founded','city_upgraded','city_renamed','city_captured','new_year','campaign_victory','campaign_defeat']);
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const clone=value=>JSON.parse(JSON.stringify(value));
  const beltId=(event,year)=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*$/.test(event)&&(!year||event.startsWith(`belt-${year}-`));
  const inRange=(x,a,b)=>Number.isSafeInteger(x)&&x>=a&&x<=b;
  const QUAKE_HAZARDS=Object.freeze({none:['',''],landslide:['山崩','山崩れ'],debris_flow:['山崩轉泥石流','山崩れと土石流'],flood:['河岸潰淹','河岸の決壊'],fire:['火災','火災']});
+ const SHOCK_CAUSES=Object.freeze({
+  shaking:['震動','揺れ'],slide:['山崩','山崩れ'],debris:['泥石流','土石流'],fire:['失火','出火'],
+  breach:['河岸潰淹','堤防決壊'],liquefaction:['土壤液化','地盤の液状化'],spread:['延燒','延焼'],
+  lake:['山崩堵江','河道閉塞'],backwater:['堰塞湖回水','土砂ダムの湛水'],outburst:['堰塞湖潰決','土砂ダム決壊'],
+  drained:['堰塞湖消退','湛水解消'],tsunami:['海嘯','津波'],illness:['震後疫病','震災後の疫病']
+ });
+ const DAMAGE_LABELS={
+  dead:['居民死亡','住民死亡'],displaced:['新增待安置','新たな避難者'],wall:['城牆耐久','城壁耐久'],
+  damage:['新增民居震損','家屋被害増加'],land:['耕地','農地'],industry:['產業','産業'],governance:['治理','統治'],
+  gold:['金','資金'],grain:['糧','兵糧'],reserves:['預備兵','予備兵'],troops:['駐軍','駐屯兵'],injured:['武將受傷','武将負傷'],health:['體力合計','体力合計']
+ };
+ function validDamage(row){
+  const d=row.details,b=d?.before,o=d?.offset,r=d?.relief,l=d?.loss;
+  const numbers=(a,keys)=>a&&Object.keys(a).length===keys.length&&keys.every(k=>inRange(a[k],0,Number.MAX_SAFE_INTEGER));
+  const limits={water:3,lake:2,port:2,slope:3,embers:1};
+  return row.audience==='world'&&row.city_ids?.length===1&&!row.person_ids?.length&&!row.factions?.length&&
+   d&&Object.keys(d).length===10&&[0,6,7,8,9].includes(d.degree)&&inRange(d.wave,0,3)&&
+   Array.isArray(d.causes)&&d.causes.length>0&&d.causes.every(c=>typeof c==='string'&&Object.hasOwn(SHOCK_CAUSES,c))&&
+   new Set(d.causes).size===d.causes.length&&!!d.wave===d.causes.includes('tsunami')&&
+   d.timers&&!Array.isArray(d.timers)&&typeof d.timers==='object'&&Object.entries(d.timers).every(([k,n])=>Object.hasOwn(limits,k)&&inRange(n,1,limits[k]))&&
+   numbers(b,['population','gold','grain','wall','damage','land','industry','governance','reserves','preparedness'])&&
+   numbers(l,['dead','displaced','wall','damage','land','industry','governance','gold','grain','reserves'])&&
+   l.dead%100===0&&l.displaced%100===0&&l.dead+l.displaced<=b.population&&b.wall+l.wall<=100&&b.damage+l.damage<=50&&
+   ['land','industry','governance','gold','grain','reserves'].every(k=>l[k]<=b[k])&&
+   Array.isArray(d.roster)&&d.roster.length<=99&&d.roster.every(p=>Array.isArray(p)&&p.length===2&&p.every(n=>inRange(n,0,100000000)))&&
+   numbers(d.staff,['injured','health','troops'])&&d.staff.injured<=d.roster.length&&
+   r&&typeof r.cutoff==='boolean'&&inRange(r.waiting,0,Number.MAX_SAFE_INTEGER)&&inRange(r.damage,0,b.damage)&&
+   o&&['','flood','drought'].includes(o.monthly)&&inRange(o.level,0,3)&&inRange(o.grain,0,1e8)&&inRange(o.people,0,1999999)&&inRange(o.damage,0,b.damage);
+ }
  const aftershockId=event=>typeof event==='string'&&/^belt-[0-9]+-[a-z]+(?:-[a-z]+)*-after-[1-9]$/.test(event);
  function validSource(row){
   const d=row.details;
@@ -377,6 +408,7 @@
   if(row?.kind==='diplomacy_result'&&!validDiplomacyEvent(row))return false;
   if(Object.hasOwn(SOUTHERN_MISSION,row?.kind)&&!validSouthernMission(row))return false;
   if(row?.kind==='city_harvest'&&!validHarvest(row,cityCount))return false;
+  if(row?.kind==='quake_damage'&&!validDamage(row))return false;
   if(row?.kind==='earthquake'&&!validQuake(row,cityCount))return false;
   if(['road_interrupted','road_restored'].includes(row?.kind)&&!validRoadEvent(row))return false;
   return !!row&&Number.isSafeInteger(row.id)&&row.id>0&&Object.hasOwn(KINDS,row.kind)&&['player','world'].includes(row.audience)&&
@@ -801,6 +833,19 @@
      return d.method==='owned'?text(`${who}重新裝備保管中的${gear}，已更新單挑攻防與重量效果。`,`${who}が保管中の${gear}を再装備し、一騎討ちの攻防と重量に反映しました。`):text(`${who}單挑擊敗${names({...row,person_ids:[d.from_person]}).people[0]}，取得${gear}。本次條件機率${d.chance}%；已記錄唯一持有權，不會重複發放。`,`${who}が${names({...row,person_ids:[d.from_person]}).people[0]}を一騎討ちで破り、${gear}を獲得しました。今回の条件確率は${d.chance}%です。唯一の所持権を記録し、重複発行しません。`);
     }
     case 'prevention_improved':return text(`${p}完成${c}防災整備，花費${d.gold}金；防災${d.preparedness_before} → ${d.preparedness_after}，災損${d.damage_before} → ${d.damage_after}。`,`${p}が${c}の防災整備を行いました。支出は資金${d.gold}、防災${d.preparedness_before} → ${d.preparedness_after}、被災度${d.damage_before} → ${d.damage_after}です。`);
+    case 'quake_damage':{
+     if(!validDamage(row))return text('接獲震後災情報告。','震災の続報が届きました。');
+     const names=d.causes.map(k=>text(...SHOCK_CAUSES[k])).join('、');
+     const effects=Object.entries({...d.loss,...d.staff}).filter(([,v])=>v).map(([k,v])=>
+      text(...DAMAGE_LABELS[k])+(['dead','displaced','injured','damage'].includes(k)?' ':' −')+v);
+     const warnings=[];
+     if(d.timers.lake)warnings.push(text('河道阻斷，下游須防潰決','川が塞がれ、下流に決壊の恐れ'));
+     if(d.timers.port)warnings.push(text(`封港 ${d.timers.port} 旬`,`港閉鎖 ${d.timers.port} 旬`));
+     if(d.timers.slope)warnings.push(text('遇雨恐有泥石流','降雨時に土石流の恐れ'));
+     if(d.timers.embers)warnings.push(text('餘火恐延燒','延焼の恐れ'));
+     if(d.timers.water&&(d.relief.waiting||d.loss.displaced))warnings.push(text('水源受損，及早安置可防疫','水源被害。早期の救済で疫病を予防'));
+     return [`${c} · ${names}`,effects.join('、'),warnings.join('。')].filter(Boolean).join('。')+'。';
+    }
     case 'earthquake':{
      if(!validQuake(row,Number.MAX_SAFE_INTEGER))return text('接獲地震報告。','地震の報告が届きました。');
      const o=d.origin,mag='M'+(d.magnitude/10).toFixed(1);
@@ -821,7 +866,7 @@
      const axes=`${(o.major/5).toFixed(1)} × ${(o.minor/5).toFixed(1)} km`;
      const parent=d.aftershock;
      const sequence=parent?text(`主震 M${(parent.magnitude/10).toFixed(1)} 後第 ${parent.delay} 旬，`,`本震 M${(parent.magnitude/10).toFixed(1)} から ${parent.delay} 旬後、`):'';
-     const risk=!parent&&d.magnitude>=60&&view?.game?.extension?.road_disasters?.version===5?
+     const risk=!parent&&d.magnitude>=60&&[5,6].includes(view?.game?.extension?.road_disasters?.version)?
       text('隨後 9 旬內可能有餘震，及早重建可減少追加震損。','今後 9 旬は余震のおそれがあります。早い復旧で追加被害を抑えられます。'):'';
      return sequence+text(
       `${d.belt[0]} ${mag}，震中 ${coords}，深度 ${o.depth} 公里。${o.major?'烈度 Ⅵ 以上範圍約 '+axes+'。':'地表未達烈度 Ⅵ。'}${towns?'城池烈度估計為 '+towns+'。':o.major?'城池均未達 Ⅵ。':''}${d.roads?d.roads+' 段陸路受阻，點地圖紅叉查看復通時間。':'陸路未因本次地震中斷。'}`,

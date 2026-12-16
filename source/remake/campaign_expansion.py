@@ -338,6 +338,8 @@ class ExpandedCampaign:
         def units(ids): return [{'id':i,'troops':state.officers[i].troops,'start':state.officers[i].troops,'martial':state.officers[i].profile.martial_strength} for i in ids]
         support={str(i):{'health':state.officers[i].health,'energy':18,'stunned':0,'guard':0} for i in [*selected,*defenders]}
         from .domestic import unit_morale
+        from . import seismic_damage
+        penalty = seismic_damage.spirit_penalty(seismic_damage.wall_loss(state, target.id))
         for ident in [*selected,*defenders]:
             support[str(ident)]['morale']=unit_morale(self,state,ident)
             if ident in selected and paid:
@@ -345,6 +347,8 @@ class ExpandedCampaign:
             else:
                 home = source.id if ident in selected else target.id
                 spirit = state.extension.get('city_development', {}).get('cities', {}).get(home, {}).get('garrison_spirit', 100)
+            if penalty and ident in defenders:
+                spirit = max(0, spirit-penalty)
             if spirit < 100:
                 support[str(ident)]['garrison_spirit'] = spirit
         state.battle_counter+=1

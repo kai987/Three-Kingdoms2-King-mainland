@@ -13,6 +13,8 @@ from . import seismic
 
 VERSION = 2
 AFTERSHOCK_VERSION = 5
+CASCADE_VERSION = 6
+AFTERSHOCK_VERSIONS = (AFTERSHOCK_VERSION, CASCADE_VERSION)
 MIN_MAIN = 60
 WINDOW = 9  # subsequent ten-day slots, with the first interval starting at rupture
 KM = 111.195
@@ -269,7 +271,7 @@ def shocks_at(seed, year, slot, turn, version):
     Keep simultaneous mainshocks in legacy order before any aftershocks.
     """
     main = calendar(seed, year).get(slot, ())
-    if version != AFTERSHOCK_VERSION or turn <= 1:
+    if version not in AFTERSHOCK_VERSIONS or turn <= 1:
         return main
     past = (_sequences(seed, year-1).get(36+slot, ())
             if slot < WINDOW and turn > slot+1 else ())

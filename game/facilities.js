@@ -3,6 +3,16 @@
 (function(root){
  const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const choose=(locale,tc,ja)=>locale==='ja'?ja:tc;
+ const warnings={lake:['堰塞湖阻航','土砂ダムで運休'],port:['海嘯封港','津波で港閉鎖'],slope:['山坡鬆動','斜面不安定'],embers:['餘火','残り火'],water:['水源受損','水源被害']};
+ function aftermath(r,locale,detail=false){
+  if(r?.wall===undefined)return '';
+  const text=(a,b)=>choose(locale,a,b);
+  const watch=Object.entries(r.timers).filter(([k])=>Object.hasOwn(warnings,k)).map(([k,n])=>text(...warnings[k])+' '+escape(n)+' 旬');
+  const wall=text('城牆耐久','城壁耐久')+' '+escape(r.wall)+'/100';
+  const deaths=r.dead?text(' · 累計死亡 ',' · 累計死者 ')+escape(r.dead)+text(' 人',' 人'):'';
+  const repair=detail&&r.wall<100?text(` · 守軍士氣 −${r.spirit} 點，重建後耐久 ${r.wall_after}`,` · 守備側の士気 −${r.spirit}、復旧後の耐久 ${r.wall_after}`):'';
+  return `<p class="small" data-seismic-status>${wall}${deaths}${escape(repair)}</p>${watch.length?`<p class="small">${watch.join(' · ')}</p>`:''}`;
+ }
  const marketMessages=Object.freeze({
   market_empty:['當地市場庫存不足。','現地の市場在庫が不足しています。'],
   market_full:['當地市場剩餘容量不足。','現地市場の空き容量が不足しています。'],
@@ -50,7 +60,7 @@
   const storage=g?`<p class="small" data-public-granary="${escape(id)}">${escape(choose(locale,`官倉 ${g.grade} 級`,`官倉 ${g.grade} 級`))} · ${escape(stock)} / ${escape(g.capacity)}${g.headquarters?' · 本拠 +50%':''}${g.over?' · '+choose(locale,'超額，只可支取','超過・引出のみ'):''}</p>`:'';
   const r=row.recovery;
   const recovery=r?`<p class="small" data-city-recovery="${escape(id)}">${choose(locale,'震損','震災被害')} ${escape(r.damage)} · ${choose(locale,'待安置','要受け入れ')} ${escape(r.waiting)} · ${choose(locale,'遷入','転入')} ${escape(r.received)}</p>`:'';
-  return `<p class="small facility-city-summary" data-l10n-native="${locale}" data-city-facilities="${escape(id)}">${escape(choose(locale,tc,ja))}</p>${storage}${recovery}`;
+  return `<p class="small facility-city-summary" data-l10n-native="${locale}" data-city-facilities="${escape(id)}">${escape(choose(locale,tc,ja))}</p>${storage}${recovery}${aftermath(r,locale)}`;
  }
  function create(options={}){
   const doc=options.document||root.document,dialog=options.dialog||doc?.querySelector?.('#dialog'),i18n=options.i18n||root.GameI18n,getView=options.getView||(()=>null),cityName=options.cityName||(id=>id),openDialog=options.openDialog,command=options.command,isBusy=options.isBusy||(()=>false),isPreview=options.isPreview||(()=>false);
@@ -194,7 +204,7 @@
      const r=source.recovery;
      if(recoveryKind()==='rebuild_city'){
       id='facility-rebuild';caption=text('確認重建','復興を確定');gold=r?.gold;
-      if(!r?.damage)reason=text('震損已修復。','震災による被害は復旧済みです。');
+      if(!r?.repair)reason=text('震損已修復。','震災による被害は復旧済みです。');
       else if(!affordable(gold))reason=text('重建金不足。','復興資金が不足しています。');
      }else{
       id='facility-relieve';caption=text('開倉賑濟','救済を確定');grain=r?.grain;gold=0;
@@ -292,14 +302,14 @@
    const message=r.waiting?(r.damage?text('下旬起，災民可沿暢通陸路遷至有餘糧和空間的己方鄰城。無路則留下等候。','次の旬から、通れる陸路で食糧と空きのある自勢力の隣接都市に移ります。道がなければ待機します。'):text('民居已修復，下旬可返鄉。','家屋の復旧が完了し、次の旬から帰郷できます。')):'';
    return `<section id="facility-recovery-info" aria-live="polite">
     <dl class="recovery-census">${stat(text('待安置','待機中'),r.waiting)}${stat(text('已賑濟','救済済'),r.assisted)}${stat(text('已返鄉','帰郷済'),r.returned)}${stat(text('鄰城遷入','転入'),r.received)}</dl>
-    ${destination}
+    ${destination}${aftermath(r,locale(),true)}
     <div class="recovery-actions" role="group" aria-label="${text('災後處置','震災対策')}">
      <button type="button" id="recovery-select-relieve" aria-pressed="${!rebuild}">${text('就地安置','現地救済')}<small>${text('本次安置','受け入れ')} ${amount(r.grain)} ${text('人','人')}</small></button>
-     <button type="button" id="recovery-select-rebuild" aria-pressed="${rebuild}">${text('重建民居','家屋の復旧')}<small>${text('震損','震災被害')} ${amount(r.damage)} → ${amount(r.damage-r.repair)}</small></button>
+     <button type="button" id="recovery-select-rebuild" aria-pressed="${rebuild}">${r.wall===undefined?text('重建民居','家屋の復旧'):text('重建民居與城牆','家屋・城壁の復旧')}<small>${text('震損','震災被害')} ${amount(r.damage)} → ${amount(Math.max(0,r.damage-r.repair))}</small></button>
     </div>
     ${g&&r.penalty?`<p>${text('官倉容量','官倉容量')} −${amount(r.penalty)}% · ${text('重建後','復興後')} ${r.after_penalty?`−${amount(r.after_penalty)}%`:text('恢復全額','全容量に回復')}</p>`:''}
     ${r.next_repair?`<p class="small">${text('距自行修復 1 點還有','自然復旧 1 点まであと')} ${amount(r.next_repair)} ${text('旬','旬')}</p>`:''}
-    <p class="small">${rebuild?text('每點花費 40 金，每次最多修復 3 點，同時恢復生產。','被害 1 点につき資金 40。1 回で最大 3 点まで修復し、生産も回復します。'):text('每人耗糧 1，以百人為單位，每次最多 500 人，不動用預留糧。','1 人につき兵糧 1。100 人単位で最大 500 人まで。予約済みの兵糧は使いません。')}</p>
+    <p class="small">${rebuild&&r.wall!==undefined?text('每點 40 金，民居修復 1 點、城牆恢復 5 點耐久，每次最多 3 點。','資金 40 ごとに家屋 1 点、城壁耐久 5 点を回復します。1 回につき最大 3 点です。'):rebuild?text('每點花費 40 金，每次最多修復 3 點，同時恢復生產。','被害 1 点につき資金 40。1 回で最大 3 点まで修復し、生産も回復します。'):text('每人耗糧 1，以百人為單位，每次最多 500 人，不動用預留糧。','1 人につき兵糧 1。100 人単位で最大 500 人まで。予約済みの兵糧は使いません。')}</p>
     ${message?`<p class="small">${message}</p>`:''}
    </section>`;
   }

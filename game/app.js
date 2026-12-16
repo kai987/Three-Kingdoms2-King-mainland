@@ -718,6 +718,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('地震規則','地震ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="quake-cascade-option" type="radio" name="quakes" value="6" ${campaignQuakes===6?'checked':''}> ${battleText('Disaster 1.5 · 餘震、軍民傷亡、城牆受損、堰塞湖、疫病與海嘯','Disaster 1.5 · 余震、軍民の死傷、城壁被害、土砂ダム、疫病と津波')}</label>
    <label class="setup-winter"><input id="quake-aftershock-option" type="radio" name="quakes" value="5" ${campaignQuakes===5?'checked':''}> ${battleText('Disaster 1.4 · 強震後 9 旬內可能發生餘震，民居和道路可再次受損','Disaster 1.4 · 強震後 9 旬は余震の可能性があり、家屋や道路が再び被災します')}</label>
    <label class="setup-winter"><input id="quake-recovery-option" type="radio" name="quakes" value="4" ${campaignQuakes===4?'checked':''}> ${battleText('Disaster 1.3 · 房舍受損、流民安置與重建（建議搭配分級官倉）','Disaster 1.3 · 家屋被害、避難民の受け入れと復興（官倉の等級制を推奨）')}</label>
    <label class="setup-winter"><input id="quake-loss-option" type="radio" name="quakes" value="3" ${campaignQuakes===3?'checked':''}> ${battleText('Disaster 1.2 · 斷路、城池受損、人口流失與糧損','Disaster 1.2 · 通行止め、都市被害、人口流出と兵糧損失')}</label>
@@ -984,6 +985,12 @@ function earthquakeTime(date,turns,ja){
  return ja?`地震で陸路が寸断 · 残り${turns}旬 · ${year}年${month}月${period}に再開予定`:
   `地震中斷陸路 · 尚餘${turns}旬 · 預計${year}年${month}月${period}復通`;
 }
+function waterClosure(row,ja){
+ const [year,month,day]=row.reopens||row.date;
+ const period=['上旬','中旬','下旬'][Math.floor((day-1)/10)];
+ const reason=row.reason==='tsunami'?(ja?'津波で港が閉鎖':'海嘯封港'):(ja?'土砂ダムで川が閉塞':'堰塞湖阻航');
+ return `${reason} · ${ja?'残り':'尚餘'}${row.turns}旬 · ${year}年${month}月${period}${ja?'に再開予定':'預計復航'}`;
+}
 function earthquakeDetour(row,ja){
  if(!Object.hasOwn(row,'alternative'))return '';
  const q=row.alternative;
@@ -1004,7 +1011,7 @@ function roadMapMessage(row){
  const ja=GameI18n.locale==='ja';
  const strength=row.magnitude?`M${(row.magnitude/10).toFixed(1)} · ${ja?'中国震度':'烈度'}${['Ⅶ','Ⅷ','Ⅸ'][row.intensity-7]} · `:'';
  const causeLabel=row.aftershock?text('餘震 · ','余震 · '):'';
- const detail=row.reason==='earthquake'?causeLabel+strength+earthquakeTime(row.reopens,row.turns,ja)+earthquakeDetour(row,ja):cause+until;
+ const detail=['tsunami','lake'].includes(row.reason)?waterClosure(row,ja):row.reason==='earthquake'?causeLabel+strength+earthquakeTime(row.reopens,row.turns,ja)+earthquakeDetour(row,ja):cause+until;
  return `${pair} · ${detail}`;
 }
 
@@ -1100,7 +1107,7 @@ function bindRoadMap(conditions){
   sign.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect();}};
   note.onclick=()=>{mapNavigation.resize();mapNavigation.focus(point.x,point.y,Math.max(3,mapCamera.zoom));};
   const entry={sign,point,offset:0};
-  if(row.reason==='earthquake'){
+  if(['earthquake','tsunami','lake'].includes(row.reason)){
    const key=point.x.toFixed(2)+','+point.y.toFixed(2);
    if(!shared.has(key))shared.set(key,[]);
    shared.get(key).push(entry);
@@ -2635,6 +2642,8 @@ function mapMarchRestriction(row){
  const date=row.date?`${row.date[0]}年${row.date[1]}月`:'';
  const phrasing={
   one_way:()=>battleText(`單向通行（僅限 ${tc([row.from,row.to])}）`,`一方通行（${ja([row.from,row.to])} のみ）`),
+  tsunami:()=>battleText(waterClosure(row,false),waterClosure(row,true)),
+  lake:()=>battleText(waterClosure(row,false),waterClosure(row,true)),
   earthquake:()=>battleText(earthquakeTime(row.date,row.turns,false),earthquakeTime(row.date,row.turns,true)),
   closed:()=>date?battleText(`目前封閉，預計 ${date} 開放。`,`現在は通行止めです。${date}に再開予定です。`):battleText('目前封閉，無法通行。','現在は通行止めです。'),
   not_yet_open:()=>battleText(`尚未開通，預計 ${date} 開放。`,`まだ開通していません。${date}に開通予定です。`),

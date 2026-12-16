@@ -1117,8 +1117,8 @@ class TravelCampaign:
                 result['travel_quotes'] = invoke('batch', data=self.catalog.data,
                                                 **state_input(state, state.player), player=state.player)
         if state is not None and state.player != observer.SEAT:
-            if road_disasters.active(state):
-                result['interrupted_routes'] = sorted(road_disasters.blocked(state))
+            if closed := road_disasters.blocked(state):
+                result['interrupted_routes'] = sorted(closed)
             marches = state.extension['travel'].get('marches', ())
             targets = {row['target'] for row in marches if row['kind'] == 'attack'}
             result['allied_attacks'] = {key: offer for key in sorted(targets)
