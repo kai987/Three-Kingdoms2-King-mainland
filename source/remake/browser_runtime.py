@@ -35,7 +35,7 @@ COMMANDS = frozenset(('new', 'persuade_officer', 'recruit_officer', 'transfer',
                      'dispatch_transport', 'search_treasure', 'reward_officer',
                      'sell_treasure', 'set_governor', 'set_treasury_policy',
                      'develop_land','develop_industry','develop_population',
-                     'develop_town','expand_granary','treat_officer','study_officer','trade_grain','regional_market_order','strategic_granary_order',
+                     'develop_town','expand_granary','rebuild_city','relieve_city','treat_officer','study_officer','trade_grain','regional_market_order','strategic_granary_order',
                      'transshipment_order', 'infrastructure_order', 'dispatch_road_relief', 'road_safety_exit',
                      'buy_equipment','improve_prevention','set_facility_policy','equip_owned'))
 

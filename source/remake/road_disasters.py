@@ -1,4 +1,4 @@
-"""Disaster 1.0 through 1.2. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 through 1.3. Only the campaign clock creates road interruptions.
 
 Legacy rates below are per thousand per region-year. Version 2 has its own
 off-road sources and calendar in seismic_belts. Neither stream consumes the
@@ -11,13 +11,14 @@ from math import hypot
 import re
 from typing import NamedTuple
 
-from . import quake_losses, seismic, seismic_belts as belts
+from . import quake_losses, seismic, seismic_belts as belts, seismic_recovery as recovery
 from .errors import GameError
 
 FIELD = 'disaster_rules_version'
 POOL = 'road_disasters'
 VERSION = 1
-BELT_VERSIONS = (belts.VERSION, quake_losses.VERSION)
+LOSS_VERSIONS = (quake_losses.VERSION, recovery.VERSION)
+BELT_VERSIONS = (belts.VERSION, *LOSS_VERSIONS)
 VERSIONS = (VERSION, *BELT_VERSIONS)
 REGIONS = (
     (4, 'liaodong changli guonei lelang liaoxi liucheng xuantu daifang'),  # 辽东与海东
@@ -236,6 +237,8 @@ def configure(game, state, version):
         raise GameError('道路災害規則版本無效。')
     if version:
         state.extension[POOL] = dict(version=version, settled_turn=0, closures=[])
+        if version == recovery.VERSION:
+            state.extension[POOL][recovery.FIELD] = {}
         settle(game, state)
 
 
@@ -259,10 +262,15 @@ def settle(game, state):
     if reports:
         from .events import emit
         for report in reports:
-            if pool['version'] == quake_losses.VERSION:
+            if pool['version'] in LOSS_VERSIONS:
                 quake_losses.apply(game, state, report)
+            if pool['version'] == recovery.VERSION:
+                recovery.record(state, report)
             emit(game, state, 'earthquake', audience='world', details=report,
                  city_ids=[city for city, _ in report['towns']])
+    if pool['version'] == recovery.VERSION:
+        recovery.advance(game, state)
+    if reports:
         return
     announced = set()
     for row in fresh:
@@ -275,11 +283,16 @@ def validate(game, state):
     if POOL not in state.extension:
         return
     pool = state.extension[POOL]
-    if (type(pool) is not dict or set(pool) != {'version', 'settled_turn', 'closures'}
+    fields = {'version', 'settled_turn', 'closures'}
+    if type(pool) is dict and pool.get('version') == recovery.VERSION:
+        fields.add(recovery.FIELD)
+    if (type(pool) is not dict or set(pool) != fields
             or type(pool['version']) is not int or pool['version'] not in VERSIONS
             or type(pool['settled_turn']) is not int or pool['settled_turn'] != state.turn
             or type(pool['closures']) is not list):
         raise ValueError('Road disaster version or clock')
+    if pool['version'] == recovery.VERSION:
+        recovery.validate(state, pool)
     if not pool['closures']:
         return
     index = road_index()
@@ -335,9 +348,9 @@ def validate_loaded(game, state):
     for row in items:
         if row['kind'] == 'earthquake':
             d = row['details']
-            if version == quake_losses.VERSION:
+            if version in LOSS_VERSIONS:
                 quake_losses.validate(game.catalog, state, row, replay=True)
-                d = {key: value for key, value in d.items() if key != 'losses'}
+                d = {key: value for key, value in d.items() if key not in ('losses', recovery.FIELD)}
             if d['event'] in seen or d not in at(row['turn'])[1]:
                 raise ValueError('Earthquake event replay mismatch')
             seen.add(d['event'])
@@ -350,6 +363,8 @@ def validate_loaded(game, state):
         if not any(r['piece'] == d['piece'] and _receipt(state, r) == d
                    and list(endpoints(r['route'])) == row['city_ids'] for r in at(start)[0]):
             raise ValueError('Road event replay mismatch')
+    if version == recovery.VERSION:
+        recovery.validate_loaded(state, items)
     if version in BELT_VERSIONS:
         # Earlier receipts may have rolled off the bounded log. Within the
         # replay window require even the quakes that did not break any road.
@@ -397,7 +412,12 @@ def validate_event(catalog, state, row):
                 or any(d.get(k) != v for k, v in shock.receipt(row['year']).items())
                 or row['city_ids'] != [city for city, _ in d['towns']]):
             raise ValueError('Earthquake source or calendar')
-        if version == quake_losses.VERSION:
+        if version == recovery.VERSION:
+            quake_losses.validate(catalog, state, row)
+            recovery.validate_event(d)
+        elif recovery.FIELD in d:
+            raise ValueError('Unexpected recovery report')
+        elif version == quake_losses.VERSION:
             quake_losses.validate(catalog, state, row)
         elif 'losses' in d:
             raise ValueError('Unexpected earthquake losses')

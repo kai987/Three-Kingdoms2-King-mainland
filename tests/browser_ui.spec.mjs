@@ -1328,17 +1328,17 @@ test('graded city granary expands once and survives a browser save',async({page}
  expect(errors.get(page)).toEqual([]);
 });
 
-async function openBeltEarthquake(page,seed,losses=false){
+async function openBeltEarthquake(page,seed,losses=false,recovery=false){
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
- await page.locator('input[name=faction][value=liu_yan]').check();
+ await page.locator(recovery?'input[name=faction][value=shi_xie]':'input[name=faction][value=liu_yan]').check();
  await page.locator('#setup-experiments > summary').click();
  await expect(page.locator('#disaster-options input[value="0"]')).toBeChecked();
  await page.locator('#road-disaster-option').check();
  await page.locator('#seismic-belt-option').check();
  if(losses){
   await page.locator('#public-granary-option').check();
-  await page.locator('#quake-loss-option').check();
+  await page.locator(recovery?'#quake-recovery-option':'#quake-loss-option').check();
   await expect(page.locator('#seismic-belt-option')).not.toBeChecked();
  }
  await expect(page.locator('#road-disaster-option')).not.toBeChecked();
@@ -1350,6 +1350,58 @@ async function openBeltEarthquake(page,seed,losses=false){
  await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
  return report;
 }
+
+test('Disaster 1.3 shelters displaced residents and rebuilds the city warehouse',async({page},testInfo)=>{
+ const report=await openBeltEarthquake(page,'28106',true,true);
+ await expect(report.locator('.event-facts')).toContainText(/九真 Ⅶ.*待安置 100.*民居受損.*2 段陸路/);
+ await dismissHistoryOpening(page);
+ await page.locator('#city-jump').selectOption('jiuzhen');
+ const original=await tacticalSave(page);
+ const open=async()=>{await clickCityCommand(page,'city-civic');await page.locator('#facility-civic-recovery').click();};
+ await open();
+ const panel=page.locator('#facility-recovery-info');
+ await expect(panel).toContainText('本次安置 100 人');
+ await expect(panel).toContainText('官倉容量 −6% · 重建後 恢復全額');
+ await expect(page.locator('#facility-total')).toContainText('糧100');
+ await expect(page.locator('#facility-relieve')).toBeEnabled();
+ await panel.scrollIntoViewIfNeeded();
+ expect(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('relief.png')});
+ await page.locator('#recovery-select-rebuild').click();
+ await expect(page.locator('#facility-total')).toContainText('金120');
+ await closeDialog(page);
+ expect(await tacticalSave(page)).toEqual(original);
+ await open();
+ await page.locator('#facility-relieve').click();await waitIdle(page);
+ const aid=await tacticalSave(page);
+ expect(aid.state.cities.jiuzhen.grain).toBe(38768);
+ expect(aid.state.extension.city_development.cities.jiuzhen.population).toBe(25700);
+ expect(aid.state.extension.road_disasters.recovery.jiuzhen).toMatchObject({waiting:0,assisted:100,damage:3});
+ await expect(page.locator('#facility-relieve')).toBeDisabled();
+ await page.locator('#recovery-select-rebuild').click();
+ await page.locator('#facility-rebuild').click();await waitIdle(page);
+ await expect(page.locator('#facility-rebuild')).toBeDisabled();
+ await page.locator('#facility-civic-granary').click();
+ await expect(page.locator('#facility-granary-info')).toContainText('38768 / 80000');
+ await closeDialog(page);
+ const saved=await tacticalSave(page);
+ expect(saved.state.cities.jiuzhen.gold).toBe(original.state.cities.jiuzhen.gold-120);
+ expect(saved.state.extension.facilities.cities.jiuzhen.damage).toBe(0);
+ expect(saved.state.extension.command_books.factions.shi_xie.used).toBe(original.state.extension.command_books.factions.shi_xie.used+2);
+ const download=page.waitForEvent('download');await page.locator('#save').click();
+ const buffer=await readFile(await(await download).path());
+ await page.reload();await enterScenarioMenu(page);
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'disaster-recovery.json',mimeType:'application/json',buffer});
+ await waitIdle(page);
+ expect(await tacticalSave(page)).toEqual(saved);
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await page.locator('#utility-menu summary').click();
+ await page.locator('#city-jump').selectOption('jiuzhen');await open();
+ await expect(panel).toContainText(/救済済.*100/s);
+ await expect(page.locator('#facility-rebuild')).toBeDisabled();
+ expect(errors.get(page)).toEqual([]);
+});
 
 test('Disaster 1.2 posts one city loss with closed roads and restores it without another debit',async({page})=>{
  const report=await openBeltEarthquake(page,'28106',true);

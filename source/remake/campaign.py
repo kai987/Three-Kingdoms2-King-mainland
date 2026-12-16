@@ -689,7 +689,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                                **{action: self._treasury_command(action) for action in
                                   ('search_treasure','reward_officer','sell_treasure','set_governor','set_treasury_policy')},
                                **{action:self._facility_command(action) for action in
-                                  ('develop_town','expand_granary','treat_officer','study_officer','trade_grain',
+                                  ('develop_town','expand_granary','rebuild_city','relieve_city','treat_officer','study_officer','trade_grain',
                                    'buy_equipment','improve_prevention','set_facility_policy')},
                                **{action:self._development_command(action) for action in
                                   ('develop_land','develop_industry','develop_population')},
@@ -782,6 +782,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
 
     def _facility_command(self, kind):
         service = {'expand_granary':facilities.expand_granary,
+                   'rebuild_city':facilities.rebuild_city, 'relieve_city':facilities.relieve_city,
                    'develop_town':facilities.develop, 'treat_officer':facilities.treat,
                    'study_officer':facilities.study, 'trade_grain':facilities.trade,
                    'buy_equipment':facilities.buy, 'improve_prevention':facilities.prevent,

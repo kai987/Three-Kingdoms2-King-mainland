@@ -335,7 +335,7 @@
  function validQuake(row,cityCount){
   const d=row.details,o=d?.origin;
   return row.audience==='world'&&row.person_ids?.length===0&&row.factions?.length===0&&
-   d&&Object.keys(d).length===(Object.hasOwn(d,'losses')?7:6)&&beltId(d.event,row.year)&&inRange(d.magnitude,55,80)&&
+   d&&Object.keys(d).length===(Object.hasOwn(d,'recovery')?8:Object.hasOwn(d,'losses')?7:6)&&beltId(d.event,row.year)&&inRange(d.magnitude,55,80)&&
    Array.isArray(d.belt)&&d.belt.length===2&&d.belt.every(s=>typeof s==='string'&&s.length>0&&s.length<=64)&&
    o&&Object.keys(o).length===6&&inRange(o.lon,9000,13500)&&inRange(o.lat,1500,4400)&&
    inRange(o.strike,0,179)&&inRange(o.depth,1,70)&&inRange(o.major,0,5000)&&
@@ -344,7 +344,10 @@
    new Set(row.city_ids).size===d.towns.length&&d.towns.every((t,i)=>Array.isArray(t)&&t.length===2&&
     row.city_ids[i]===t[0]&&inRange(t[1],6,d.magnitude>=66?9:d.magnitude>=60?8:7))&&
    (!Object.hasOwn(d,'losses')||(Array.isArray(d.losses)&&d.losses.length===d.towns.length&&
-    d.losses.every((loss,i)=>validQuakeLoss(loss,row.city_ids[i]))));
+    d.losses.every((loss,i)=>validQuakeLoss(loss,row.city_ids[i]))))&&
+   (!Object.hasOwn(d,'recovery')||(Array.isArray(d.losses)&&Array.isArray(d.recovery)&&d.recovery.length===d.towns.length&&
+    d.recovery.every((v,i)=>Array.isArray(v)&&v.length===3&&v[0]===row.city_ids[i]&&
+     v[1]===(d.towns[i][1]>=7?d.losses[i].damage_added:0)&&v[2]===d.losses[i].population_loss)));
  }
  function validRoadEvent(row){
   const d=row.details;
@@ -798,7 +801,8 @@
       const items=[cause];
       if(loss.damage_added)items.push(text('設施災損','施設被害')+' +'+loss.damage_added);
       if(loss.grain_loss)items.push(text('倉糧','兵糧')+' −'+loss.grain_loss);
-      if(loss.population_loss)items.push(text('人口流失 ','人口流出 ')+loss.population_loss);
+      if(loss.population_loss)items.push((d.recovery?text('待安置 ','要受け入れ '):text('人口流失 ','人口流出 '))+loss.population_loss);
+      if(d.recovery?.[i][1])items.push(text('民居受損','家屋被害'));
       return title+items.join(' ');
      }).join('、');
      const axes=`${(o.major/5).toFixed(1)} × ${(o.minor/5).toFixed(1)} km`;

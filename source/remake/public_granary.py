@@ -3,7 +3,7 @@
 Version 1 is an optional new-campaign rule. Capacity, headquarters and room are
 derived from the live campaign, never accepted as inputs to a building order.
 """
-from . import city_economy
+from . import city_economy, seismic_recovery
 from .errors import GameError
 
 FIELD = 'public_granary_version'
@@ -66,7 +66,11 @@ def capacity(game, state, city, seats=None, *, town=None):
     if not enabled(state):
         return LIMIT
     grade, hq = _base(game, state, city, seats, town)
-    return _capacity(grade, hq, state.extension[POOL]['levels'].get(city.id, 0))
+    return _usable(state, city.id, _capacity(grade, hq, state.extension[POOL]['levels'].get(city.id, 0)))
+
+
+def _usable(state, key, nominal):
+    return nominal * (100 - seismic_recovery.penalty(state, key)) // 100
 
 
 def room(game, state, city, seats=None):
@@ -92,13 +96,17 @@ def quote(game, state, city, seats=None):
     grade, hq = _base(game, state, city, seats, None)
     pool = state.extension[POOL]
     level = pool['levels'].get(city.id, 0)
-    limit = _capacity(grade, hq, level)
+    nominal = _capacity(grade, hq, level)
+    limit = _usable(state, city.id, nominal)
     full = level == len(COST)
-    return dict(grade=grade, base=BASE[grade-1], headquarters=hq, bonus=HQ if hq else 0,
+    result = dict(grade=grade, base=BASE[grade-1], headquarters=hq, bonus=HQ if hq else 0,
                 level=level, max_level=len(COST), capacity=limit, free=max(0, limit-city.grain),
                 over=max(0, city.grain-limit), uncollected=pool['uncollected'].get(city.id, 0),
-                next_capacity=None if full else _capacity(grade, hq, level+1),
+                next_capacity=None if full else _usable(state, city.id, _capacity(grade, hq, level+1)),
                 gold=None if full else COST[level])
+    if limit < nominal:
+        result['undamaged_capacity'] = nominal
+    return result
 
 
 def configure(game, state, version):
@@ -120,7 +128,7 @@ def configure(game, state, version):
 
 
 def reconcile(game, state):
-    """Tag existing excess after losing a capital or a dated size change.
+    """Tag existing excess after a capital change, size change or quake.
 
     No new deposits until stock drops below the live limit. Consumption and
     sales draw from the same physical grain, with no parallel reserve.

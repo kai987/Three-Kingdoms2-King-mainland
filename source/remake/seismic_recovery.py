@@ -1,0 +1,250 @@
+"""Disaster 1.3. Households displaced by quake_losses stay in a city ledger.
+
+The road-disaster clock is the only automatic writer. Damage here is a subset
+of the facility damage already charged in 1.2. Do not debit it a second time.
+"""
+from collections import Counter, defaultdict
+
+from . import city_development, economy_rules
+
+VERSION = 4
+FIELD = 'recovery'
+BATCH = 500
+GOLD_PER_POINT = 40
+WORK = 3
+INTERVAL = 3
+UNIT = city_development.POPULATION_UNIT
+MAX_POPULATION = city_development.LIMITS['population']
+FIELDS = {'turn', 'damage', 'displaced', 'waiting', 'assisted', 'returned', 'moved'}
+
+
+def sites(state):
+    return state.extension.get('road_disasters', {}).get(FIELD, {})
+
+
+def _penalty(points):
+    return min(30, 2 * points)
+
+
+def penalty(state, key):
+    return _penalty(sites(state).get(key, {}).get('damage', 0))
+
+
+def record(state, report):
+    """Index the actual 1.2 losses. One row per origin, including neutral cities."""
+    ledger = sites(state)
+    report[FIELD] = []
+    for (_, degree), loss in zip(report['towns'], report['losses']):
+        key = loss['city']
+        damage = loss['damage_added'] if degree >= 7 else 0
+        people = loss['population_loss']
+        report[FIELD].append([key, damage, people])
+        if not (damage or people):
+            continue
+        site = ledger.setdefault(key, dict(turn=state.turn, damage=0, displaced=0, waiting=0,
+                                           assisted=0, returned=0, moved={}))
+        site['turn'] = state.turn
+        site['damage'] += damage
+        site['waiting'] += people
+        site['displaced'] += people
+
+
+def repaired(state, key, amount):
+    """Ordinary prevention orders repair structural damage first."""
+    site = sites(state).get(key)
+    if site:
+        site['damage'] = max(0, site['damage']-amount)
+
+
+def rebuild(state, key, amount):
+    state.extension['facilities']['cities'][key]['damage'] -= amount
+    repaired(state, key, amount)
+
+
+def _population(state, key):
+    return state.extension['city_development']['cities'][key]
+
+
+def _hundreds(n):
+    return max(0, n)//UNIT*UNIT
+
+
+def _home_room(state, key):
+    return _hundreds(MAX_POPULATION-_population(state, key)['population'])
+
+
+def house(state, key, people, *, assisted):
+    site = sites(state)[key]
+    _population(state, key)['population'] += people
+    site['waiting'] -= people
+    site['assisted' if assisted else 'returned'] += people
+
+
+def _free_grain(state, city):
+    from . import strategic_granary
+    return strategic_granary.available(state, city)
+
+
+def quote(state, city):
+    """Plan from live stock. Normal command validation still runs at commit."""
+    site = sites(state).get(city.id, {})
+    waiting = site.get('waiting', 0)
+    damage = site.get('damage', 0)
+    points = min(WORK, damage)
+    places = min(BATCH, waiting, _home_room(state, city.id)) if waiting else 0
+    grain = min(places, _hundreds(_free_grain(state, city))) if places else 0
+    return dict(damage=damage, waiting=waiting, repair=points, gold=points*GOLD_PER_POINT,
+                places=places, grain=grain, penalty=_penalty(damage),
+                after_penalty=_penalty(damage-points),
+                next_repair=INTERVAL-(state.turn-site['turn'])%INTERVAL if damage else None)
+
+
+def overview(state, cities):
+    """Transpose completed moves once per view, never once per candidate."""
+    from . import command_books, strategic_granary
+    ledger = sites(state)
+    if not ledger:
+        return
+    received = Counter()
+    for site in ledger.values():
+        received.update(site['moved'])
+    with strategic_granary.quote_commitments(state):
+        for key in sorted(ledger.keys() | received.keys()):
+            row, city = cities[key], state.cities[key]
+            site = ledger.get(key, {})
+            offer = quote(state, city)
+            offer.update(received=received[key], moved=dict(site.get('moved', {})),
+                         displaced=site.get('displaced', 0), assisted=site.get('assisted', 0),
+                         returned=site.get('returned', 0))
+            offer['can_rebuild'] = bool(row['can_act'] and offer['repair'] and city.gold >= offer['gold']
+                                        and command_books.can_spend(state, city.owner, 'rebuild_city'))
+            offer['can_relieve'] = bool(row['can_act'] and offer['grain']
+                                        and command_books.can_spend(state, city.owner, 'relieve_city'))
+            row[FIELD] = offer
+
+
+def _neighbors(game, state, origins):
+    from .route_hazards import route_allowed
+    edges = defaultdict(set)
+    for road in game._known_routes(state):
+        if road['mode'] != 'land':
+            continue
+        a, b = road['from'], road['to']
+        for source, target in ((a, b), (b, a)):
+            if (source in origins and target in state.cities and target != source
+                    and state.cities[source].owner == state.cities[target].owner
+                    and route_allowed(game.catalog.data, road, source, target)):
+                edges[source].add(target)
+    return edges
+
+
+def _host_room(state, key):
+    site = sites(state).get(key)
+    if site and (site['damage'] or site['waiting']):
+        return 0
+    town = state.extension['facilities']['cities'][key]['town']
+    ceiling = economy_rules.TOWN_AGRICULTURE[town].population_cap
+    room = _hundreds(ceiling - _population(state, key)['population'])
+    if not room:
+        return 0
+    return min(BATCH, room, _hundreds(_free_grain(state, state.cities[key])))
+
+
+def advance(game, state):
+    """After current closures and shocks. Newly affected households get a full turn.
+
+    No money or stock is silently spent. Host food is a readiness check.
+    Residents join normal consumption after settlement. Each origin and host
+    is bounded to one batch per turn. Slots are consumed as the batch proceeds.
+    """
+    from . import strategic_granary
+    ledger = sites(state)
+    origins = []
+    for key in sorted(ledger):
+        site = ledger[key]
+        age = state.turn-site['turn']
+        if not age:
+            continue
+        if site['damage'] and age % INTERVAL == 0:
+            rebuild(state, key, 1)
+        if not site['waiting']:
+            continue
+        if not site['damage']:
+            home = min(site['waiting'], _home_room(state, key))
+            if home:
+                house(state, key, home, assisted=False)
+                game._note(state, f'{game.catalog.map_cities[key]["name"]}修復民居，{home}人返鄉。')
+        if site['waiting'] and state.cities[key].owner != 'neutral':
+            origins.append(key)
+    if not origins:
+        return
+
+    # Only this pass may share route and food quotes. A new turn, occupation,
+    # repair, shipment or population change requires a new snapshot.
+    edges = _neighbors(game, state, set(origins))
+    with strategic_granary.quote_commitments(state):
+        slots = {key: _host_room(state, key) for key in sorted(set().union(*edges.values()))}
+    for source in origins:
+        dest = min(edges[source], key=lambda key: (-slots[key], key), default=None)
+        if dest is None or not slots[dest]:
+            continue
+        site = ledger[source]
+        people = min(site['waiting'], slots[dest])
+        slots[dest] -= people
+        _population(state, dest)['population'] += people
+        site['waiting'] -= people
+        site['moved'][dest] = site['moved'].get(dest, 0)+people
+        names = game.catalog.map_cities
+        game._note(state, f'{names[source]["name"]}有{people}名災民遷入{names[dest]["name"]}。')
+
+
+def validate(state, pool):
+    ledger = pool.get(FIELD)
+    if type(ledger) is not dict or not ledger.keys() <= state.cities.keys():
+        raise ValueError('Disaster recovery cities')
+    for key, site in ledger.items():
+        if (type(site) is not dict or set(site) != FIELDS
+                or type(site['turn']) is not int or not 1 <= site['turn'] <= state.turn
+                or type(site['damage']) is not int or not 0 <= site['damage'] <= 50
+                or site['damage'] > state.extension['facilities']['cities'][key]['damage']
+                or type(site['moved']) is not dict or key in site['moved']
+                or not site['moved'].keys() <= state.cities.keys()
+                or any(type(v) is not int or not 0 <= v <= 2**53-1 or v % UNIT
+                       for v in (site['displaced'], site['waiting'], site['returned'],
+                                 site['assisted'], *site['moved'].values()))
+                or any(not n for n in site['moved'].values())
+                or site['waiting'] + site['returned'] + site['assisted']
+                + sum(site['moved'].values()) != site['displaced']):
+            raise ValueError('Disaster recovery balance')
+
+
+def validate_event(report):
+    rows = report.get(FIELD)
+    if type(rows) is not list or len(rows) != len(report['towns']):
+        raise ValueError('Missing displacement receipt')
+    for row, (key, degree), loss in zip(rows, report['towns'], report['losses']):
+        if (type(row) is not list or len(row) != 3 or row[0] != key or type(row[1]) is not int
+                or type(row[2]) is not int or row[1] != (loss['damage_added'] if degree >= 7 else 0)
+                or row[2] != loss['population_loss']):
+            raise ValueError('Invalid displacement receipt')
+
+
+def validate_loaded(state, items):
+    """Where history is complete require the exact original displacement total."""
+    ledger = sites(state)
+    people, last, damage = Counter(), {}, Counter()
+    for event in items:
+        if event['kind'] != 'earthquake':
+            continue
+        for key, points, displaced in event['details'][FIELD]:
+            if points or displaced:
+                people[key] += displaced
+                damage[key] += points
+                last[key] = event['turn']
+    complete = not items or items[0]['id'] == 1
+    if not last.keys() <= ledger.keys() or complete and last.keys() != ledger.keys():
+        raise ValueError('Missing recovery site')
+    for key, site in ledger.items():
+        if (site['displaced'] < people[key] or key in last and site['turn'] != last[key]
+                or complete and (site['displaced'] != people[key] or site['damage'] > damage[key])):
+            raise ValueError('Recovery history mismatch')

@@ -95,3 +95,19 @@ dialog:has([data-facilities-dialog]) .dialog-actions{margin:0;padding-top:12px;b
 .regional-market-list>li{border-block-start:1px solid var(--ink);padding:10px 0}
 .regional-market-list li p{margin:0 0 8px;overflow-wrap:anywhere}
 .regional-market-list .facility-amount{align-items:end;flex-wrap:wrap}
+
+/* Recovery figures and the two competing uses of this order. */
+#facility-recovery-info{display:grid;gap:10px;min-width:0}
+#facility-recovery-info p{margin:0;line-height:1.55;overflow-wrap:anywhere}
+.recovery-census,.recovery-actions{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0}
+.recovery-census{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid currentColor;padding-block:8px}
+.recovery-census div{display:grid;gap:4px;text-align:center;overflow-wrap:anywhere}
+.recovery-census dt{font-size:13px}
+.recovery-census dd{margin:0;font-size:19px;font-variant-numeric:tabular-nums;font-weight:bold}
+.recovery-actions button{min-height:54px;min-width:0;display:grid;gap:4px;padding:8px 4px;align-content:center}
+.recovery-actions button[aria-pressed=true]{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink);font-weight:bold}
+.recovery-actions small{font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+ .facility-civic-tabs:has(#facility-civic-recovery)>button{flex-basis:27%}
+ .recovery-census{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

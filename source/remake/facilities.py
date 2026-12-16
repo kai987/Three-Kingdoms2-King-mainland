@@ -7,7 +7,7 @@ Unverified balance parameters remain explicit, replaceable rules.
 from copy import deepcopy
 from dataclasses import replace
 
-from . import public_granary
+from . import public_granary, seismic_recovery
 from .errors import GameError
 from . import capital_openings, command_books, economy_rules, grain_market, grain_units, market_pricing
 from .officers import parse_officer_ref, deserialize_officer_ref, ref_sort_key, is_generated_ref
@@ -243,6 +243,36 @@ def _charge(state, city, actor, gold, target=None, *, kind):
 def _emit(game, state, kind, city, people, details):
     game._emit_event(state, kind, city_ids=[city.id], factions=[city.owner],
         person_ids=[state.officers[ident].person_id for ident in dict.fromkeys(people)], details=details)
+
+
+def _recovery_order(game, state, payload, owner, kind):
+    _payload(payload, {'city', 'actor'})
+    city = _city(game, state, payload['city'], owner, kind=kind)
+    actor = _actor(game, state, city, payload['actor'])
+    if city.id not in seismic_recovery.sites(state):
+        raise GameError('本城沒有震後待辦事項。')
+    return city, actor, seismic_recovery.quote(state, city)
+
+
+def rebuild_city(game, state, payload, owner):
+    city, actor, plan = _recovery_order(game, state, payload, owner, 'rebuild_city')
+    if not plan['repair']:
+        raise GameError('本城震損已修復。')
+    _charge(state, city, actor, plan['gold'], kind='rebuild_city')
+    seismic_recovery.rebuild(state, city.id, plan['repair'])
+    return dict(kind='rebuild_city', repair=plan['repair'], gold=plan['gold'])
+
+
+def relieve_city(game, state, payload, owner):
+    city, actor, plan = _recovery_order(game, state, payload, owner, 'relieve_city')
+    if not plan['places']:
+        raise GameError('本城無待安置災民，或人口已達上限。')
+    if not plan['grain']:
+        raise GameError('本城可用糧不足以安置一百人。')
+    _charge(state, city, actor, 0, kind='relieve_city')
+    city.grain -= plan['grain']
+    seismic_recovery.house(state, city.id, plan['grain'], assisted=True)
+    return dict(kind='relieve_city', grain=plan['grain'], people=plan['grain'])
 
 
 def expand_granary(game, state, payload, owner):
@@ -517,6 +547,7 @@ def prevent(game, state, payload, owner):
     gain, repair = min(99-before_p, raw_gain), min(before_d, max(1, raw_gain//2))
     _charge(state, city, actor, gold, kind='improve_prevention')
     row.update(preparedness=before_p+gain, damage=before_d-repair)
+    seismic_recovery.repaired(state, city.id, repair)
     details = dict(actor=state.officers[actor].person_id, gold=gold, gain=gain, repair=repair,
         preparedness_before=before_p, preparedness_after=row['preparedness'],
         damage_before=before_d, damage_after=row['damage'])
@@ -947,6 +978,7 @@ def view(game, state):
                 next_restock_year=state.year + (state.month == 12))
             if (city.owner == state.player or state.player == 'observer') and market_pricing.stage(state):
                 result['cities'][key]['market']['price'] = market_pricing.snapshot(game,state,key,row['town'])
+    seismic_recovery.overview(state, result['cities'])
     if economy_rules.version(state) == economy_rules.CURRENT:
         rates = result['rules']['market_sell_rates']
         rates['3'] = min(rates['3'], economy_rules.MARKET_TOWN3_SELL_RATE)

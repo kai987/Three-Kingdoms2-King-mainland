@@ -64,6 +64,30 @@ const reset=()=>{view=clone(base);i18n.locale='zh-Hant';busy=preview=false;nextR
  view.catalog.facilities.cities.home.stock.weapon[0].preview_by_officer[3].eligible=true;ui.refresh();assert(!el('facility-equipment-buy').disabled);
  view.game.cities.home.gold=0;ui.refresh();assert(el('facility-equipment-buy').disabled);select('facility-equipment-mode','owned');assert(!el('facility-equip-owned').disabled);assert(!el('facility-equipment-buy'));assert(el('facility-total').textContent.includes('金0'));select('facility-owned-equipment',35);await el('facility-equip-owned').onclick();assert.deepEqual(submitted.at(-1),{kind:'equip_owned',payload:{city:'home',actor:1,officer:3,slot:'weapon',item:35}},'Owned gear above the original 24-item range is re-equipped without buying it again');
  view.game.cities.home.action_used=true;commandBookFixture.exhaust(view);ui.refresh();const completedOwned=submitted.length;assert(el('facility-equip-owned').disabled);await el('facility-equip-owned').onclick();assert.equal(submitted.length,completedOwned,'Owned gear obeys the shared command-book boundary');
+ reset();
+ assert(ui.open('home',{section:'civic'}));assert(!el('facility-civic-recovery'));
+ const recovery=view.catalog.facilities.cities.home.recovery={damage:5,repair:3,penalty:10,after_penalty:4,gold:120,
+  waiting:200,places:200,grain:0,received:100,assisted:0,returned:0,moved:{neighbor:300},next_repair:2,
+  can_rebuild:true,can_relieve:false};
+ view.catalog.facilities.cities.home.granary={undamaged_capacity:80000};
+ assert(ui.open('home',{section:'civic',action:'recovery'}));
+ assert.match(currentDialog.body,/已遷往 成都 300/);
+ assert.match(currentDialog.body,/鄰城遷入.*100/);
+ assert.match(currentDialog.body,/官倉容量 −10% · 重建後 −4%/);
+ assert(el('facility-relieve').disabled);
+ assert.match(el('facility-disabled-reason').textContent,/可用糧不足/);
+ await el('facility-relieve').onclick();
+ assert.equal(submitted.length,0);
+ recovery.grain=100;recovery.can_relieve=true;ui.refresh();
+ assert(!el('facility-relieve').disabled);
+ await el('facility-relieve').onclick();
+ assert.deepEqual(submitted.at(-1),{kind:'relieve_city',payload:{city:'home',actor:1}});
+ el('recovery-select-rebuild').onclick();
+ assert.match(el('facility-total').textContent,/金120/);
+ await el('facility-rebuild').onclick();
+ assert.deepEqual(submitted.at(-1),{kind:'rebuild_city',payload:{city:'home',actor:1}});
+ i18n.locale='ja';ui.refresh();assert.match(currentDialog.body,/転出先 成都 300/);
+ commandBookFixture.exhaust(view);ui.refresh();assert(el('facility-rebuild').disabled);
  reset();civic('prevention');await el('facility-prevent').onclick();assert.deepEqual(submitted.at(-1),{kind:'improve_prevention',payload:{city:'home',actor:1}});assert(!Object.hasOwn(submitted.at(-1).payload,'amount'),'Original-style prevention has a quoted random fee, not a fake deterministic input');
  reset();view.game.cities.home.gold=1000;view.game.cities.home.grain=3999;
  assert(ui.open('home',{section:'civic'}));assert(el('facility-develop').disabled);assert(!el('facility-patient'));

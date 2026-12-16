@@ -86,6 +86,18 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   secondary:'fire',grain_loss:977,population_loss:100,damage_added:5};
  const damage={...quake,details:{...quakeDetails,losses:[loss]}};
  assert(validEvent(damage,2));
+ const displaced={...damage,details:{...damage.details,recovery:[['enemy',5,100]]}};
+ assert(validEvent(displaced,2));
+ for(const recovery of [null,[],[null],[['home',5,100]],[['enemy',6,100]],[['enemy',5,200]],[['enemy',5,100,0]]]){
+  assert(!validEvent({...damage,details:{...damage.details,recovery}},2));
+ }
+ assert(!validEvent({...quake,details:{...quakeDetails,recovery:displaced.details.recovery}},2));
+ for(const [locale,pattern] of [['zh-Hant',/待安置 100.*民居受損/],['ja',/要受け入れ 100.*家屋被害/]]){
+  const ui=fixture();ui.i18n.locale=locale;ui.events.observe(view([displaced]),{newGame:true});ui.drain();
+  assert.match(ui.modal.innerHTML,pattern);
+  assert.doesNotMatch(ui.modal.innerHTML,/人口流失|人口流出/);
+  ui.events.dispose();
+ }
  for(const losses of [null,[],[null],[loss,loss],...[{stock:1},{city:'home'},{level:4},{prior_damage:48},
      {population_loss:1},{population_loss:30000},{secondary:'invented'},{secondary:'constructor'}].map(change=>[{...loss,...change}])]){
   assert(!validEvent({...quake,details:{...quakeDetails,losses}},2));
