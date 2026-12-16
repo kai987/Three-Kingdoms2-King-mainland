@@ -277,13 +277,18 @@ def advance(game, state, monthly_losses):
 
 
 def crop_percent(state, city, date):
-    data = pool(state)
+    disasters = getattr(state, 'extension', {}).get('road_disasters')
+    data = disasters and disasters.get('regional')
     # A rollover credits next month's grain before starting a new ledger.
     if data and date[0]*12+date[1] in (data['month'],data['month']+1):
         # The dated shock is a monthly amount. Never write it into the ten-day
         # ledger, or it would be applied again at each step and save replay.
         local = data['crop'].get(city,0)
+        if not disasters.get('chronicle'):
+            return local
         dated = historical_disasters.crop_floor(state,city,data['month'])
+        if not (dated and local):
+            return dated or local
         return min(100, local + dated) if compound(state) else max(local, dated)
     return 0
 

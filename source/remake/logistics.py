@@ -246,8 +246,12 @@ def _close_discharged(game, state, row):
 
 def synchronize(game, state):
     pool = _pool(state)
+    rows = pool['cities']
     for key, city in state.cities.items():
-        row = pool['cities'].setdefault(key, _new_city(city))
+        if key not in rows:
+            rows[key] = _new_city(city)
+            continue
+        row = rows[key]
         if row['owner'] != city.owner:
             row.update(owner=city.owner, policy=grain_units.policy(DEFAULT_POLICY))
             if not transport_capacity.enabled(state):
@@ -388,10 +392,23 @@ def _fronts(game, state, owner, *, holdings=None):
         # _neighbors indexes these same dated, directional links once per AI phase.
         cities = holdings if holdings is not None else (c.id for c in state.cities.values() if c.owner == owner)
         graph = game._directional_neighbors(routes, phase[1])
-        allies = {owner, 'neutral'}
-        allies.update(f for pair in historical_campaigns.alliances(state) if owner in pair for f in pair)
-        return [state.cities[k] for k in sorted(cities)
-                if any(n in state.cities and state.cities[n].owner not in allies for n in graph.get(k, ()))]
+        # Most treaties have nothing to do with this supply route. Resolve
+        # each neighbouring owner once and discard the answers after this
+        # query: a treaty, coalition or capture can change within the same turn.
+        hostile = {owner: False, 'neutral': False}
+        fronts = []
+        for key in sorted(cities):
+            for neighbor in graph.get(key, ()):
+                other = state.cities.get(neighbor)
+                if other is None:
+                    continue
+                faction = other.owner
+                if faction not in hostile:
+                    hostile[faction] = not historical_campaigns.allied(state, owner, faction)
+                if hostile[faction]:
+                    fronts.append(state.cities[key])
+                    break
+        return fronts
     found = set()
     for route in routes:
         for a, b in ((route['from'], route['to']), (route['to'], route['from'])):

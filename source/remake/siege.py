@@ -478,6 +478,10 @@ def _step_turn(game,state,row):
 
 def _step(game,state,row):
     before=presentation.snapshot(game,state)
+    if before is None:
+        # No playback receipt for this step. Resolve exactly once without copying the board.
+        _step_turn(game,state,row)
+        return
     old=deepcopy(row)
     captures=getattr(game,'_presentation_capture',None)
     cursor=len(captures)if captures is not None else None

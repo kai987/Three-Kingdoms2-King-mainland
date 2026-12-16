@@ -228,3 +228,22 @@ assert.equal(observing.counts.observer,1);
 assert.equal(observing.counts.city,0,'Observation selects cities without opening faction orders');
 assert.deepEqual(observing.counts.information,['b']);
 console.log('map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed');
+
+// Freeze the visible order and exact bounds of the pre-index layout, including
+// negative positions, labels spanning several strips and a second zoom level.
+{
+ const layoutSource=source.slice(source.indexOf('function layoutCityLabels('),source.indexOf('// The permanent network'));
+ const layout=vm.runInNewContext(layoutSource+';layoutCityLabels',{
+  GameI18n:{t:name=>name},mapPosition:city=>[city.x,city.y]
+ });
+ const cities=Array.from({length:60},(_,id)=>({id,x:-128+64*(id%10),y:40+Math.floor(id/10)*92}));
+ const world={x:-230,y:-65,width:860,height:680};
+ const results=[];
+ for(const size of [12,16,24,44])for(const sparse of [false,true]){
+  const labels=layout(cities,{},world,id=>id%5?'南郡':'安東都護府邊塞據點',
+   c=>c.id%13!==1,{size,sparse,priority:c=>c.id%7});
+  results.push(labels.map(l=>[l.city.id,l.anchor,l.x,l.y,l.bounds]));
+ }
+ const digest=require('node:crypto').createHash('sha256').update(JSON.stringify(results)).digest('hex');
+ assert.equal(digest,'5e4349c36e07fc10f71d67c860df5de0f62e3e303a16a339fbeba52e1f85b394','label placement changed across strip boundaries');
+}

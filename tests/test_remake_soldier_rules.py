@@ -78,6 +78,19 @@ class IndividualSoldierCommandTests(unittest.TestCase):
             self.assertEqual([p['id']for p in ours],['a'+str(i+1)for i in range(len(ours))])
             self.assertEqual(sum(p['troops']for p in ours),total)
 
+    def test_no_playback_resolves_once_without_copying_soldier_frames(self):
+        game, _ = self.start()
+        expected = deepcopy(game.state)
+        siege._step_turn(game, expected, expected.battle['extended']['siege'])
+        self.assertIsNone(siege.presentation.snapshot(game, game.state))
+        with patch.object(siege, 'deepcopy', wraps=deepcopy) as copy_frame, \
+                patch.object(siege, '_step_turn', wraps=siege._step_turn) as resolve:
+            siege._step(game, game.state, game.state.battle['extended']['siege'])
+            self.assertEqual(resolve.call_count, 1)
+            copy_frame.assert_not_called()
+        self.assertEqual(game.state.battle, expected.battle)
+        self.assertEqual(game.state.rng.draws, expected.rng.draws)
+
     def test_individual_orders_only_move_the_selected_squad(self):
         game,ident=self.start();row=game.state.battle['extended']['siege']
         for side in siege.SIDES:

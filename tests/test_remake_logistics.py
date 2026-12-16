@@ -187,6 +187,53 @@ class LogisticsTests(unittest.TestCase):
         self.assertEqual([c.id for c in logistics._fronts(game, game.state, 'shu')], ['nanjun'])
         return game
 
+    def test_policy_defaults_only_for_new_rows_and_reset_after_capture(self):
+        game = self.front_supply_game()
+        state = game.state
+        rows = logistics._pool(state)['cities']
+        with patch.object(logistics, '_new_city', wraps=logistics._new_city) as create:
+            logistics.synchronize(game, state)
+            create.assert_not_called()
+            del rows['nanjun']
+            logistics.synchronize(game, state)
+            logistics.synchronize(game, state)
+            create.assert_called_once_with(state.cities['nanjun'])
+            policy = rows['nanjun']['policy']
+            self.assertIsNot(policy, rows['xiangyang']['policy'])
+            state.cities['nanjun'].owner = None
+            logistics.synchronize(game, state)
+            self.assertIsNone(rows['nanjun']['owner'])
+            self.assertIsNot(rows['nanjun']['policy'], policy)
+            self.assertEqual(rows['nanjun']['policy'], policy)
+            self.assertEqual(create.call_count, 1)
+
+    def test_supply_front_only_checks_neighbors_and_rechecks_after_treaty_or_capture(self):
+        from remake import diplomacy, historical_campaigns
+
+        game = self.front_supply_game()
+        state = game.state
+        treaties = diplomacy._pool(state)['treaties']
+        # Both cities border the same faction. A distant treaty is irrelevant.
+        graph = {'nanjun': ('jiangxia',), 'xiangyang': ('nanjun', 'jiangxia')}
+        treaties['shu|wei'] = state.turn + 3
+        with game._strategy_routes(), patch.object(game, '_directional_neighbors', return_value=graph), \
+                patch.object(historical_campaigns, 'alliances', side_effect=AssertionError('global scan')), \
+                patch.object(historical_campaigns, 'allied', wraps=historical_campaigns.allied) as check:
+            def fronts():
+                check.reset_mock()
+                result = [c.id for c in logistics._fronts(game, state, 'shu')]
+                self.assertEqual(check.call_count, 1)
+                return result
+
+            self.assertEqual(fronts(), ['nanjun', 'xiangyang'])
+            treaties['shu|wu'] = state.turn + 1
+            self.assertEqual(fronts(), [])
+            treaties['shu|wu'] = state.turn
+            self.assertEqual(fronts(), ['nanjun', 'xiangyang'])
+            state.cities['jiangxia'].owner = 'wei'
+            self.assertEqual(fronts(), [])
+            check.assert_called_once_with(state, 'shu', 'wei')
+
     def test_observer_sends_rear_gold_and_grain_before_recruitment(self):
         game = self.front_supply_game()
         front = game.state.cities['nanjun']

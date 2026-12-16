@@ -44,6 +44,24 @@ class DisasterFixture(TestCase):
 
 
 class RoadDisasters(DisasterFixture):
+    def test_no_land_scan_for_empty_roads_and_live_waterway_changes(self):
+        self.open()
+        state = self.session.game.state
+        pool = state.extension[rd.POOL]
+        with patch.object(rd, 'active', wraps=rd.active) as scan:
+            self.assertTrue(rd.blocked(state))
+            scan.assert_called_once_with(state)
+            scan.reset_mock()
+            pool['closures'].clear()
+            self.assertEqual(rd.blocked(state), frozenset())
+            pool['waterways'] = {'crossing': {}}
+            snapshot = rd.blocked(state)
+            self.assertEqual(snapshot, {'crossing'})
+            pool['waterways'].clear()
+            self.assertFalse(rd.blocked(state))
+            self.assertEqual(snapshot, {'crossing'})
+            scan.assert_not_called()
+
     def test_no_change_to_legacy_saves_or_rng(self):
         s = self.session
         with patch.object(rd, '_draw', side_effect=AssertionError('disabled rules drew a quake')):

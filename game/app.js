@@ -952,9 +952,24 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   [-23,5,'end'],[23,5,'start'],[-24,-27,'end'],[24,-27,'start'],
   [-42,43,'end'],[42,43,'start'],[0,-50,'middle']];
  const positions=cities.map(c=>mapPosition(c));
- const icons=positions.map(([x,y])=>[x-17,y-9,x+17,y+17]);
- const placed=[];
+ // Within this layout pass only, compare a label against nearby icons
+ // and placed text. Wide labels occupy every strip they cross.
+ const icons=new Map(),placed=new Map();
  const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ function indexBox(index,box){
+  for(let i=Math.floor(box[0]/64),end=Math.floor(box[2]/64);i<=end;i++){
+   if(!index.has(i))index.set(i,[]);
+   index.get(i).push(box);
+  }
+ }
+ function occupied(index,box){
+  for(let i=Math.floor(box[0]/64),end=Math.floor(box[2]/64);i<=end;i++){
+   const nearby=index.get(i);
+   if(nearby)for(const other of nearby)if(overlaps(box,other))return true;
+  }
+  return false;
+ }
+ for(const [x,y] of positions)indexBox(icons,[x-17,y-9,x+17,y+17]);
  const top=world.y||0;
  const plans=cities.flatMap((city,index)=>{
   if(!visible(city))return [];
@@ -974,16 +989,16 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
    return {x:tx,y:ty,anchor,bounds:[left-pad,ty-size,left+width+pad,ty+pad*2]};
   });
   const fit=({bounds:b})=>b[0]>=world.x&&b[1]>=top&&b[2]<=world.x+world.width&&b[3]<=top+world.height
-   &&!overlaps(b,ownFrame)&&!icons.some(icon=>overlaps(b,icon));
+   &&!overlaps(b,ownFrame)&&!occupied(icons,b);
   return [{city,name,index,rank:priority(city),candidates:candidates.filter(fit),fallback:candidates[0]}];
  });
  // Give the most crowded cities first choice; retain board order for drawing.
  const labels=[];
  for(const {city,name,index,candidates,fallback,rank} of plans.sort((a,b)=>b.rank-a.rank||a.candidates.length-b.candidates.length)){
-  const free=candidates.find(({bounds})=>!placed.some(other=>overlaps(bounds,other)));
+  const free=candidates.find(({bounds})=>!occupied(placed,bounds));
   if(sparse&&!free&&rank<5)continue;
   const label=free||candidates[0]||fallback;
-  placed.push(label.bounds);
+  indexBox(placed,label.bounds);
   labels[index]={city,name,...label};
  }
  return labels;

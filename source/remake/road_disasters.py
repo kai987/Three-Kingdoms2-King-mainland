@@ -112,10 +112,20 @@ def _expanded(pieces):
     return frozenset(route for p in pieces for route in index.routes[p])
 
 
+_NO_BLOCKS = frozenset()
+
+
 def blocked(state):
+    # Route queries also run in campaigns without disasters. Read the live
+    # pool once, retaining only the immutable piece-to-route expansion.
+    pool = getattr(state, 'extension', {}).get(POOL)
+    if not pool:
+        return _NO_BLOCKS
+    water = pool.get('waterways')
+    if not pool.get('closures'):
+        return frozenset(water) if water else _NO_BLOCKS
     rows = active(state)
-    land = _expanded(frozenset(r['piece'] for r in rows)) if rows else frozenset()
-    water = waterways(state)
+    land = _expanded(frozenset(r['piece'] for r in rows)) if rows else _NO_BLOCKS
     return land.union(water) if water else land
 
 
