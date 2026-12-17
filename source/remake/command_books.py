@@ -54,6 +54,12 @@ def cost(kind):
     raise ValueError('Unknown strategic order cost')
 
 
+def _grant(state, city_ids, schema):
+    from .epidemic_effects import court_closed
+    closed = 'henan' in city_ids and court_closed(state)
+    return total(len(city_ids), schema=schema) - int(closed)
+
+
 def initialize(game, state, *, legacy=False):
     """Opening/turn reset only; one conservative import for current old saves."""
     schema = LEGACY_SCHEMA if legacy else SCHEMA
@@ -62,9 +68,10 @@ def initialize(game, state, *, legacy=False):
         if owner == 'neutral':
             continue
         holdings = [c for c in state.cities.values() if c.owner == owner]
-        grant = total(len(holdings), schema=schema)
+        city_ids = sorted(c.id for c in holdings)
+        grant = _grant(state, city_ids, schema)
         used = min(grant, sum(c.action_used for c in holdings)) if legacy else 0
-        factions[owner] = dict(city_count=len(holdings), city_ids=sorted(c.id for c in holdings), total=grant,
+        factions[owner] = dict(city_count=len(holdings), city_ids=city_ids, total=grant,
                                legacy_used=used, used=used, orders=[])
     state.extension['command_books'] = dict(
         schema=schema, turn=state.turn, factions=factions)
@@ -203,7 +210,7 @@ def validate(game, state):
                 or any(type(key) is not str or key not in state.cities for key in row['city_ids'])
                 or row['city_ids'] != sorted(set(row['city_ids']))
                 or snapshot.intersection(row['city_ids'])
-                or type(row['total']) is not int or row['total'] != total(row['city_count'], schema=schema)
+                or type(row['total']) is not int or row['total'] != _grant(state, row['city_ids'], schema)
                 or type(row['legacy_used']) is not int or not 0 <= row['legacy_used'] <= min(row['total'], row['city_count'])
                 or type(row['used']) is not int or not row['legacy_used'] <= row['used'] <= row['total']
                 or not isinstance(row['orders'], list) or len(row['orders']) > row['total']):

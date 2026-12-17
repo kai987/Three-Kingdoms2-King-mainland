@@ -11,7 +11,7 @@ from hashlib import sha256
 from . import capital_openings, command_books, commandery_population, grain_units, large_city_population
 from . import ordinary_population_north, ordinary_population_southeast
 from . import ordinary_population_southwest, ordinary_population_west
-from . import economy_rules, winter_climate
+from . import economy_rules, winter_climate, epidemic_effects, epidemics
 from .city_economy import climate_production, monthly_income, opening_development, tier_at, town_level
 from .errors import GameError
 from .officers import ref_sort_key
@@ -123,16 +123,19 @@ def _rules(game):
     return result
 
 
-def valid_population(value):
+def valid_population(value, state=None):
     # Hitting the cap can leave a partial hundred, which later changes retain.
     cap = LIMITS['population']
-    return _int(value, 0, cap) and value % POPULATION_UNIT in (0, cap % POPULATION_UNIT)
+    # V17 deaths are settled per resident. Other population orders retain
+    # their hundred-person increments, including on a non-round balance.
+    return _int(value, 0, cap) and (value % POPULATION_UNIT in (0, cap % POPULATION_UNIT)
+                                   or epidemics.impacts(state))
 
 
-def _metrics(row):
+def _metrics(row, state=None):
     if (not isinstance(row, dict) or set(row) != set(LIMITS)
             or any(not _int(row[key], 0, cap) for key, cap in LIMITS.items())
-            or not valid_population(row['population'])):
+            or not valid_population(row['population'],state)):
         raise ValueError('City development metrics')
 
 
@@ -654,7 +657,7 @@ def view(game, state):
         else:
             production = dict(income=monthly_income(game, key, state))
         result['cities'][key] = dict(owner=city.owner, **{field: row[field] for field in LIMITS},
-            garrison_spirit=row.get('garrison_spirit', 100),
+            garrison_spirit=max(0, row.get('garrison_spirit', 100)-epidemic_effects.spirit_penalty(state,key,city.owner)),
             baseline=deepcopy(row['baseline']), cooldown=row['cooldown'], tax_rate=tax_rate(row['governance']),
             eligible_actors=actors, actor_quotes=quotes,
             actions=deepcopy(quotes[str(best)]) if best is not None else {},
@@ -688,7 +691,7 @@ def validate(game, state):
                 or not _int(row.get('garrison_spirit', 100), 0, 100) or row['owner'] != city.owner
                 or not _int(row['cooldown'], 0, 6)):
             raise ValueError('City development city fields')
-        _metrics({field: row[field] for field in LIMITS})
+        _metrics({field: row[field] for field in LIMITS},state)
         baseline = opening_view(game.catalog, key, seed=state.seed, schema=schema)
         if 'population_from_founding' in row:
             population = _population_at_founding(game.catalog.data, key)

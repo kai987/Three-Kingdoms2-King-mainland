@@ -1,0 +1,6 @@
+test_columns_one_scan_no_double_hop_and_defence_floor (test_remake_epidemics.Epidemics.test_columns_one_scan_no_double_hop_and_defence_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.115s
+
+OK

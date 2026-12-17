@@ -129,20 +129,28 @@ def _local_free(game, state, pid, city):
             in {YearState.AVAILABLE, YearState.DEATH_YEAR_REVIEW})
 
 
-def _retire(game,state,pid):
-    ident=game.catalog.ids[pid]; officer=state.officers.get(ident)
-    released=officer.troops if officer is not None and officer.alive else 0
-    if officer is not None and officer.alive:
-        home=next((c for c in state.cities.values() if ident in c.roster.officer_ids),None)
-        if released and home is None:raise ValueError('Retiring officer has no soldier destination')
-        if home is not None:
-            from . import domestic
-            domestic.add_reserves(game,state,home,released,morale_value=domestic.morale(state,home.id))
-        officer.alive=False;officer.faction_id=None;officer.loyalty=0;officer.troops=0
-        for city in state.cities.values():
-            if ident in city.roster.officer_ids:city.roster.officer_ids.remove(ident)
-        state.extension['free_locations'].pop(str(ident),None)
+def retire_resident(game, state, officer, home):
+    """Return troops once and remove a resident whose location is already known."""
+    ident = officer.runtime_id
+    released = officer.troops
+    if released and home is None:
+        raise ValueError('Retiring officer has no soldier destination')
+    if home is not None:
+        from . import domestic
+        domestic.add_reserves(game,state,home,released,morale_value=domestic.morale(state,home.id))
+        home.roster.officer_ids.remove(ident)
+    officer.alive=False;officer.faction_id=None;officer.loyalty=0;officer.troops=0
+    state.extension['free_locations'].pop(str(ident),None)
     return released
+
+
+def _retire(game,state,pid):
+    ident = game.catalog.ids[pid]
+    officer = state.officers.get(ident)
+    if officer is None or not officer.alive:
+        return 0
+    home = next((c for c in state.cities.values() if ident in c.roster.officer_ids),None)
+    return retire_resident(game, state, officer, home)
 
 
 def process(game, state):

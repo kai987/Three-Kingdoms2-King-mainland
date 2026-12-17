@@ -652,7 +652,7 @@ test('faction resources show current allies and large factions receive 40 comman
 
 function assertCurrentRules(saved){
  expect(saved.state.extension).toMatchObject({
-  public_granary:{version:1},road_disasters:{version:16,epidemics:{}},
+  public_granary:{version:1},road_disasters:{version:17,epidemics:{}},
   weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
   transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
   strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
@@ -5322,11 +5322,11 @@ test('Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders',asy
  const script=`import json,sys
 sys.path.insert(0,'tests')
 from test_remake_historical_disasters import campaign
-for version, turn in ((15,13),(16,19)):
+for version, turn in ((15,13),(16,19),(17,22)):
     case=campaign('217-07',version=version)
     case.at(turn)
     print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
- const [buffer,expanded]=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+ const [buffer,expanded,severe]=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
   cwd:new URL('../',import.meta.url),timeout:90000,maxBuffer:6*1024*1024
  }).toString().trim().split('\n').map(line=>Buffer.from(line));
  await opening(page);
@@ -5398,6 +5398,20 @@ for version, turn in ((15,13),(16,19)):
  await expect(wave).toContainText('218年1月');
  await expect(wave).toContainText('3 / 3');
  expect(await tacticalSave(page)).toEqual(regional);
+ await page.keyboard.press('Escape');
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'severe.json',mimeType:'application/json',buffer:severe});
+ await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+ const loaded=await tacticalSave(page);
+ expect(loaded.state.extension.road_disasters.version).toBe(17);
+ await page.locator('#map-topics [data-topic=people]').click();
+ await index.click();
+ await list.locator('[data-people-filter=epidemic]').click();
+ await expect(row).toContainText(/Lv\.4 高峰.*18 旬.*3\.30733%/);
+ await expect(row).toContainText('無干預全程疫損 32,700 · 防疫挽救 0');
+ await expect(row).toContainText('產糧 −40% · 商收 −30% · 士氣 −20 · 訓練度 57');
+ expect(await list.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ expect(await tacticalSave(page)).toEqual(loaded);
  expect(errors.get(page)).toEqual([]);
 });
 

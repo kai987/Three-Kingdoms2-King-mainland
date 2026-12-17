@@ -293,12 +293,13 @@
    const total=data.total_crop,failed=total===100;
    const parts=[];
    if(dated?.crop)parts.push(tc('史載災情','史実の災害')+' '+dated.crop+'%');
+   if(data.epidemic_crop)parts.push(tc('疫病','疫病')+' '+data.epidemic_crop+'%');
    if(data.carry)parts.push(tc('上月災損','前月の被害')+' '+data.carry+'%');
    const fresh=data.crop-(data.carry||0);
    if(fresh)parts.push(tc('地域天災','地域の災害')+' '+fresh+'%');
    return `<section data-crop-total="${total}">
     <strong>${failed?tc('本月絕收','今月の収穫なし'):tc('本月累計','今月の合計')} · ${tc('減產','減収')} ${total}%</strong>
-    ${parts.length>1||data.carry?`<div>${parts.join(' ＋ ')}</div>`:''}
+    ${parts.length>1||data.carry||data.epidemic_crop?`<div>${parts.join(' ＋ ')}</div>`:''}
     <div>${failed?tc('減產上限 100%，本月新糧為 0。官倉存糧仍可用，駐軍照常耗糧。','減収の上限は 100% で、今月の収穫は 0。備蓄は使えますが、守備兵は引き続き兵糧を消費します。'):tc('同城當月多災相加，最多減產 100%。','同じ都市の月内の減収を合計し、上限を 100% とします。')}</div>
    </section>`;
   }
@@ -308,7 +309,7 @@
    if(d.crop)stats.push([tc('本事件減產','この災害による減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
    if(d.people)stats.push([tc('人口減少','人口減少'),d.people]);
    if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
-   if(d.wave)stats.push([tc('建安大疫・波次','建安の大疫・流行順'),d.wave+' / 3']);
+   if(d.wave)stats.push([d.episode==='luoyang'?tc('洛陽大疫・波次','洛陽の大疫・流行順'):tc('建安大疫・波次','建安の大疫・流行順'),d.wave+' / 3']);
    if(d.schedule)stats.push([tc('分期疫災 · 詳見人口圖','疫病の推移は人口図へ'),d.schedule+' 旬']);
    if(d.mortality)stats.push([tc('人口減少率（遊戲設定）','人口減少率（ゲーム設定）'),d.mortality+'%']);
    if(d.attrition)stats.push([tc('每將減員率（遊戲設定）','各部隊の減員率（ゲーム設定）'),d.attrition+'%']);
@@ -353,9 +354,9 @@
    if(s.waiting!=null)stats.push([tc('待安置','未救済'),s.waiting]);
    const flight=s.flight,party=flight?.transit;
    if(flight){
-    const quake=s.displaced-flight.war-flight.hunger-flight.weather;
+    const quake=s.displaced-flight.war-flight.hunger-flight.weather-(flight.epidemic||0);
     for(const [value,a,b] of [[quake,'震災失所','震災避難'],[flight.weather,'天災撤離','気象災害避難'],
-        [flight.hunger,'饑荒逃難','飢饉避難'],[flight.war,'戰亂逃難','戦乱避難'],[s.assisted,'已賑濟','救済済'],
+        [flight.epidemic,'避疫流離','疫病避難'],[flight.hunger,'饑荒逃難','飢饉避難'],[flight.war,'戰亂逃難','戦乱避難'],[s.assisted,'已賑濟','救済済'],
         [s.returned,'已返鄉','帰郷済'],[flight.lost,'途中死亡','移動中死亡']]){
      if(value)stats.push([tc(a,b),value]);
     }

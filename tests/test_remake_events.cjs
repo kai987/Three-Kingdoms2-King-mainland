@@ -9,6 +9,16 @@ const supplyRow=(id,kind='march_resupplied',extra={})=>row(id,kind,{details:{uni
  reason:kind==='march_resupplied'?'city':'shortage'},...extra});
 const catalog={scenario_id:'mainland190-01',title:'190年',library:[{id:0,person_id:'person-a',name:'劉備'},{id:1,person_id:'person-b',name:'曹操'}],names:{0:'劉備',1:'曹操'},factions:[{id:'shu',name:'劉備勢力',city:'home'},{id:'wei',name:'曹操勢力',city:'enemy'}],cities:[{id:'home',name:'成都',position:[120,300]},{id:'enemy',name:'長安',position:[600,300]}],world:{x:0,y:0,width:1352,height:1024,background:'/assets/map-navigation.png'},map_presentation:{road_center_corrections:{backgrounds:{'/assets/map-navigation.png':'/assets/map-road-centers.png'}},castle_fill_pixels:[[0,0]],castle_outline_pixels:[[4,4]]},tactics:[{name:'火計'}]};
 const view=(items,seed=2026)=>({revision:4,catalog,game:{seed,player:'shu',year:190,month:1,day:1,turn:1,rng:{state:2026,draws:0},officers:{0:{person_id:'person-a'}},extension:{events:{next_id:(items.at(-1)?.id||0)+1,items}}}});
+// Individual epidemic deaths can leave an uneven population. Ordinary
+// development still increases that balance in hundreds, even under v17.
+{
+ const growth=row(1,'city_developed',{details:{actor:'person-a',development:'population',gold:12,
+  before:130437,after:131437,gain:1000,governance_before:50,governance_after:51}});
+ const modern=items=>({...view(items),catalog:{...catalog,map_epidemics:{impacts:true}}});
+ assert.deepEqual(eventRows(view([growth])),[]);
+ assert.deepEqual(eventRows(modern([growth])),[growth]);
+ assert.deepEqual(eventRows(modern([{...growth,details:{...growth.details,after:131438,gain:1001}}])),[]);
+}
 function assertScene(html,id){
  assert(html.includes(`data-event-scene="${id}"`));
  assert(html.includes(`src="/assets/event-scenes/${id}.webp"`));
@@ -60,6 +70,17 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   ui.i18n.locale=locale;ui.setView(snapshot);ui.events.observe(snapshot,{newGame:true});ui.drain();
   assert.match(ui.modal.innerHTML,first);
   assert.match(ui.modal.innerHTML,region);
+ }
+ for(const [event,year,month,labels] of [
+  [outbreak,217,11,[/四級大疫.*25%/,/Lv\.4.*25%/]],
+  [{...outbreak,city_ids:['henan'],details:{...outbreak.details,episode:'luoyang'}},275,12,[/五級大疫.*50%.*停朝/,/Lv\.5.*50%.*朝会中止/]],
+  [chronicled,208,12,[/逃兵 2%.*士氣/,/脱走2%.*士気/]]]){
+  for(const [n,locale] of ['zh-Hant','ja'].entries()){
+   const ui=fixture(),snapshot=view([{...event,year,month}]);
+   snapshot.catalog={...catalog,map_epidemics:{dynamic:true,impacts:true}};
+   ui.i18n.locale=locale;ui.setView(snapshot);ui.events.observe(snapshot,{newGame:true});ui.drain();
+   assert.match(ui.modal.innerHTML,labels[n]);
+  }
  }
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));

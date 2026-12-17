@@ -222,7 +222,7 @@ async function weightedTransferChecks(){
  assert.equal(lastCommand.kind,'new');
  assert.equal(lastCommand.payload.faction,'observer');
  assert.doesNotMatch(element('#inspector').innerHTML,/setup-experiments|實驗規則|実験ルール/);
- assert.equal(lastCommand.payload.disaster_rules_version,16);
+ assert.equal(lastCommand.payload.disaster_rules_version,17);
  assert.equal(lastCommand.payload.field_ambush_rules_version,310);
  assert.equal(lastCommand.payload.monsoon_followup_rules_version,30810);
  assert.equal(lastCommand.payload.scenario,'mainland187-01');

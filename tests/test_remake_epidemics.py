@@ -1,5 +1,6 @@
-"""Disaster 1.14. Exercise the common clock, incoming journeys and paid orders."""
+"""Disaster 1.14–1.16. Exercise the common clock, incoming journeys and paid orders."""
 from copy import deepcopy
+from fractions import Fraction
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -7,6 +8,8 @@ from test_remake_historical_disasters import campaign
 from test_remake_disaster_response import books, proposals, submit
 from remake import (city_economy, disaster_response, epidemics as epi, historical_disasters as hist,
                     refugees, road_disasters as roads, seismic_damage, seismic_field, seismic_recovery as recovery)
+from remake import (command_books, domestic, epidemic_effects as effects, grain_units,
+                    regional_hazards as weather)
 from remake.campaign import digest
 from remake.errors import GameError
 
@@ -116,7 +119,7 @@ class Epidemics(TestCase):
             self.assertEqual(s.export_save(),saved)
 
     def test_columns_one_scan_no_double_hop_and_defence_floor(self):
-        for version in (15,16):
+        for version in (15,16,17):
             with self.subTest(version=version):
                 self._check_columns(version)
 
@@ -124,6 +127,15 @@ class Epidemics(TestCase):
         case = campaign('217-07',version=version)
         state = case.at(16)
         game = case.session.game
+        if version == 17:
+            # Day 31 remains latent on the six-month clock. The first mixed
+            # turn is day 41, still before the third wave reaches Nanjun.
+            self.assertEqual(epi.view(state)['cities']['wei']['phases'], ['latent'])
+            with patch.object(seismic_field,'columns',wraps=seismic_field.columns) as columns:
+                epi._seed(game,state,epi.sites(state))
+                self.assertEqual(columns.call_count,0)
+            state = case.at(17)
+            self.assertEqual(epi.view(state)['cities']['wei']['phases'], ['latent','spread'])
         a,b,c,d,e,f = 'wei','hepu','cangwu','nanjun','jiangxia','changsha'
         pool = state.extension[roads.POOL]
         pool['field']['moves'] = [dict(origin=a,target=b,people=200),dict(origin=b,target=c,people=100)]
@@ -163,13 +175,13 @@ class Epidemics(TestCase):
         self.assertEqual((camp['waiting'],camp['moved']),(200,{}))
 
     def test_real_quake_and_completed_column(self):
-        for version in (15,16):
+        for version in (15,16,17):
             case = campaign('190-01','dong_zhuo',version=version)
             case.open(24670,version,'dong_zhuo',public_granary_version=1)
             self.assertNotIn('jingzhao',epi.sites(case.at(1)))
             state = case.at(2)
             self.assertEqual(epi.sites(state)['jingzhao']['cause'],'quake')
-            self.assertEqual(len(epi.sites(state)['jingzhao']['ticks'][0]), 3 if version == 16 else 2)
+            self.assertEqual(len(epi.sites(state)['jingzhao']['ticks'][0]), 3 if version >= 16 else 2)
             case.reload(True)
         case = campaign('208-10',version=15)
         case.at(6)
@@ -380,3 +392,287 @@ class RegionalEpidemics(TestCase):
             with self.assertRaises(GameError,msg=field):
                 s.load_save(changed,s.revision)
             self.assertEqual(s.export_save(),before)
+
+
+class SevereEpidemics(TestCase):
+    def test_both_clocks_and_crossing_fractions(self):
+        for name, level, rate in (('jianan',4,2500), ('luoyang',5,5000)):
+            row = dict(duration=18, rate=rate, basis=100000)
+            exact = [Fraction(*epi._fraction(row,i,100,100)) for i in range(18)]
+            self.assertEqual(sum(exact), Fraction(rate,10000))
+            self.assertEqual(exact[4], (exact[3]+exact[5])/2)
+            self.assertEqual(exact[13], (exact[12]+exact[14])/2)
+            self.assertEqual(exact[9], Fraction(rate*55,4500000))
+            self.assertEqual(epi.SEVERE[name], (level,18,rate))
+            for modifier in (100, 80, 50, 40):
+                paid = saved = 0
+                losses = []
+                people = row['basis']
+                for i in range(18):
+                    factor = modifier if 9 <= i < 12 else 100
+                    loss, saved = epi._payment(row,i,factor,people,saved,100,paid=paid)
+                    people -= loss
+                    paid += loss
+                    losses.append(loss)
+                self.assertEqual(paid+saved,rate*10)
+                if modifier == 100:
+                    self.assertEqual(paid,rate*10)
+                    self.assertGreater(min(losses[9:13]),max(losses[:9]+losses[13:]))
+                    self.assertGreater(min(losses[5:9]),max(losses[14:]))
+                    self.assertGreater(min(losses[14:]),max(losses[:4]))
+                else:
+                    self.assertGreater(saved,0)
+                    self.assertLess(paid,rate*10)
+            low,high = [epi._payment(row,9,100,n,0,100,paid=10000)[0] for n in (45000,90000)]
+            self.assertLess(low,high)
+            self.assertEqual(epi._payment(row,17,100,351,0,100,paid=0),(351,0))
+            self.assertEqual(epi._payment(row,17,100,0,0,100,paid=0),(0,0))
+
+    def test_whole_person_targets_and_protected_shares(self):
+        from remake import city_development
+        self.assertFalse(city_development.valid_population(130437))
+        for rate, basis, target in ((2500, 100002, 25001), (5000, 100001, 50001)):
+            row = dict(duration=18, rate=rate, basis=basis)
+            self.assertEqual(epi.target(row), target)
+            for factor in (100, 80, 50, 40):
+                paid = spared = 0
+                for index in range(18):
+                    care = factor if 9 <= index <= 11 else 100
+                    previous = spared
+                    loss, spared = epi._payment(row,index,care,basis-paid,spared,100,paid=paid)
+                    if care == 100:
+                        self.assertEqual(spared, previous)
+                    else:
+                        self.assertEqual(loss, (loss+spared-previous)*care//100)
+                    paid += loss
+                self.assertEqual(paid+spared, target)
+                self.assertEqual(paid == target, factor == 100)
+
+    def test_training_damage_is_persistent_and_separate_from_spirit(self):
+        case = campaign('217-07',version=17)
+        state = case.at(16)
+        home = state.extension['domestic']['cities']['wei']
+        initial = home['morale']
+        state = case.at(17)
+        self.assertEqual(domestic.morale(state,'wei'),initial-2)
+        self.assertEqual(epi.view(state)['cities']['wei']['training'],initial-2)
+        case.reload(True)
+        state = case.at(21)
+        captured = []
+        real = effects.training_step
+        def record(s,k,row,i,m):
+            before = domestic.morale(s,k)
+            real(s,k,row,i,m)
+            if k=='wei':
+                captured.append((i,before-domestic.morale(s,k)))
+        with patch.object(effects,'training_step',side_effect=record):
+            state = case.at(22)
+            roads.settle(case.session.game,state)
+            case.session.view()
+            self.assertEqual(captured,[(9,4)])
+        case.reload(True)
+        state = case.at(31)
+        self.assertEqual(effects.spirit_penalty(state,'wei','wei'),0)
+        self.assertLess(domestic.morale(state,'wei'),initial)
+        self.assertEqual(epi.sites(state)['wei']['lost'],32700)
+        case.reload(True)
+
+    def test_actual_peak_income_flight_and_rollback(self):
+        case = campaign('217-07',version=17)
+        s = case.session
+        game = s.game
+        case.at(21)
+        with patch.object(effects, 'settle_peak', wraps=effects.settle_peak) as peak:
+            state = case.at(22)
+            self.assertEqual(peak.call_count,1)
+            self.assertEqual(set(peak.call_args.args[2]),set(hist.JIANAN_WAVES[0]))
+            disease = epi.sites(state)['wei']
+            profile = epi.view(state)['cities']['wei']
+            self.assertEqual((disease['level'],disease['duration'],disease['rate']),(4,18,2500))
+            self.assertEqual((profile['crop'],profile['trade'],profile['spirit']),(40,30,20))
+            moved = (disease['ticks'][-1][1]-disease['last'])*2//10000*100
+            self.assertGreater(moved,0)
+            self.assertEqual(recovery.sites(state)['wei']['flight']['epidemic'],moved)
+            before = s.export_save()
+            with grain_units.using(state):
+                with patch.object(effects,'monthly',return_value=(0,0)):
+                    normal = city_economy.monthly_income(game,'wei',state)
+                current = city_economy.monthly_income(game,'wei',state)
+                self.assertEqual(current['gold'],normal['gold']*70//100)
+                self.assertEqual(current['grain'],normal['grain']*60//100)
+                with patch.dict(weather.pool(state)['crop'],wei=60):
+                    self.assertEqual(weather.crop_percent(state,'wei',(218,2)),100)
+                    self.assertEqual(city_economy.monthly_income(game,'wei',state)['grain'],0)
+            for _ in range(2):
+                roads.settle(game,state)
+                self.assertEqual(s.view()['catalog']['map_regional']['cities']['wei']['epidemic_crop'],40)
+            self.assertEqual(peak.call_count,1)
+            self.assertEqual(s.export_save(),before)
+        case.reload(True)
+        for attr, value in (('duration',12),('rate',1200),('level',3),('credit',1)):
+            bad = deepcopy(before)
+            bad['state']['extension'][roads.POOL][epi.FIELD]['wei'][attr] = value
+            del bad['checksum']
+            bad['checksum'] = digest(bad)
+            with self.assertRaises(GameError):
+                s.load_save(bad,s.revision)
+            self.assertEqual(before,s.export_save())
+        state = case.at(31)
+        self.assertIsNone(epi.active(state,'wei'))
+        self.assertEqual(effects.monthly(state,'wei',(218,5)), (0,0))
+        self.assertEqual(effects.spirit_penalty(state,'wei','wei'),0)
+        case.reload(True)
+
+    def test_chibi_attrition_spirit_and_training(self):
+        case = campaign('208-10',version=17)
+        case.at(6)
+        case.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
+        g = case.session.game
+        trained = domestic.unit_morale(g,g.state,100)
+        initial = g.state.officers[100].troops
+        case.advance()
+        self.assertEqual(g.state.officers[100].troops,initial-(initial*27+99)//100)
+        case.reload(True)
+        case.order('arrivals')
+        state = case.session.game.state
+        support = state.battle['extended']['support']['100']
+        self.assertEqual(support['morale'],trained-5)
+        self.assertEqual(support['garrison_spirit'],84)
+        self.assertEqual(effects.spirit_penalty(state,'jiangxia','wu'),1)
+        self.assertEqual([hist.military_cost(state,state.battle,'attackers',d) for d in range(1,5)],
+                         [3,3,3,0])
+        case.reload(True)
+
+    def test_illness_does_not_kill_protected_or_remove_troops(self):
+        for lifespan in ('historical','none'):
+            case = campaign('217-07',version=17,lifespan=lifespan)
+            state = case.at(21)
+            g = case.session.game
+            city = state.cities['runan']
+            leader = state.extension['leaders']['wei']
+            state.officers[leader].health = 1
+            ident = next(i for i in city.roster.officer_ids if i != leader and state.officers[i].troops)
+            original = epi._draw
+            def draw(s,key,tag):
+                if key in ('runan','wei') and tag in (f'officer:{ident}',f'critical:{ident}',f'officer:{leader}'):
+                    return 0
+                return original(s,key,tag)
+            with patch.object(epi,'_draw',side_effect=draw):
+                state = case.at(24)
+                self.assertEqual(state.officers[leader].health,1)
+                # March rollover heals eight points before the peak in Runan.
+                state.officers[ident].health = 1
+                state = case.at(25)
+            self.assertEqual(state.officers[ident].alive,lifespan=='none')
+            self.assertEqual(ident in city.roster.officer_ids,lifespan=='none')
+            if lifespan=='historical':
+                self.assertEqual(state.officers[ident].troops,0)
+            self.assertTrue(state.officers[leader].alive)
+            g.validate(state)
+            case.reload(True)
+
+    def test_orders_change_future_income_only_and_closing_month_is_paid_once(self):
+        case = campaign('217-07',version=17)
+        state = case.at(22)
+        session = case.session
+        before = deepcopy(epi.sites(state)['wei']['ticks'])
+        order = next(p for p in proposals(session) if p['city']=='wei'
+                     and p['kind']=='epidemic_response' and p['payload']['action']=='care')
+        submit(session,order)
+        state = session.game.state
+        self.assertEqual(before,epi.sites(state)['wei']['ticks'])
+        self.assertEqual(effects.monthly(state,'wei',(218,2)),(27,20))
+        self.assertEqual(effects.spirit_penalty(state,'wei','wei'),20)
+        state = case.at(23)
+        self.assertEqual(effects.spirit_penalty(state,'wei','wei'),10)
+        order = next(p for p in proposals(session) if p['city']=='wei'
+                     and p['kind']=='epidemic_response' and p['payload']['action']=='isolate')
+        submit(session,order)
+        state = case.at(24)
+        self.assertEqual(effects.monthly(state,'wei',(218,2)),(25,22))
+        self.assertEqual(effects.spirit_penalty(state,'wei','wei'),8)
+        game = session.game
+        closing = []
+        original = city_economy.monthly_income
+        def record(g,key,s,**kw):
+            value = original(g,key,s,**kw)
+            if key == 'wei' and s.turn == 24 and s.day == 1:
+                closing.append((effects.monthly(s,key,(s.year,s.month)),value))
+            return value
+        with patch.object(city_economy,'monthly_income',side_effect=record):
+            case.at(25)
+        self.assertEqual([info for info,_ in closing],[(25,22)])
+        case.reload(True)
+        state = case.at(30)
+        row = epi.view(state)['cities']['wei']
+        self.assertGreater(row['spared'],0)
+        self.assertEqual(row['lost']+row['spared'],32700)
+        self.assertLess(row['lost'],32700)
+        case.reload(True)
+
+    def test_luoyang_local_clock_and_court_books(self):
+        case = campaign('263-05','observer',version=17)
+        g = case.session.game
+        state = g.state
+        state.year,state.month,state.day=275,12,1
+        for i in range(28):
+            state.turn = 1+i
+            state.year, month = divmod(275*12+11+i//3,12)
+            state.month,state.day = month+1,1+10*(i%3)
+            rng = deepcopy(state.rng)
+            hist.advance(g,state)
+            epi.advance(g,state)
+            command_books.initialize(g,state)
+            self.assertEqual(state.rng,rng)
+            self.assertEqual(len(hist.ledger(state)[0]['basis']),1 if i<3 else 4 if i<6 else 8)
+            owner = state.cities['henan'].owner
+            book = state.extension['command_books']['factions'][owner]
+            self.assertEqual(book['total'], command_books.total(book['city_count'])-int(3<=i<6))
+            command_books.validate(g,state)
+            if i==9:
+                row = epi.view(state)['cities']['henan']
+                self.assertEqual((row['level'],row['duration']),(5,18))
+                self.assertGreater(row['rate_percent'],6.11)
+                self.assertTrue(hist.view(state)[0]['cities']['wei']['active'])
+            if i==18:
+                self.assertIsNone(epi.active(state,'henan'))
+                self.assertIsNotNone(epi.active(state,'wei'))
+            hist.validate(g,state)
+            epi.validate(state,replay=True)
+        self.assertFalse(any(r['cause']=='luoyang' for r in epi.sites(state).values()))
+
+    def test_entering_reinforcements_receive_one_spirit_modifier(self):
+        from test_remake_allied_travel import Campaign, _catalog, _alliance
+        from remake import battle_reinforcements
+        game = Campaign(_catalog(wu_days=2,budget=2))
+        game.command('new',dict(faction='shu',seed=2026),0)
+        _alliance(game)
+        state = game.state
+        home,target = state.cities['xiangyang'], state.cities['nanyang']
+        game._start_expanded_battle(state,home,target,home.roster.officer_ids[:1])
+        battle = state.battle
+        with patch.object(effects,'battle_penalty',return_value=20) as penalty:
+            for _ in range(4):
+                game._end_tactical_side(state)
+            joined = battle_reinforcements.joined(battle)
+            ids = [i for i,arrival in joined.items() if arrival['owner']=='wu']
+            self.assertEqual(len(ids),2)
+            self.assertEqual(sum(c.args[3]=='wu' for c in penalty.call_args_list),1)
+            for ident in ids:
+                self.assertEqual(battle['extended']['support'][ident]['garrison_spirit'],80)
+        game.validate(state)
+
+    def test_severe_outbreak_reads_the_absence_roster_once(self):
+        case = campaign('217-07',version=17)
+        state = case.at(21)
+        game = case.session.game
+        original = effects.settle_peak
+        def check(g,s,keys):
+            with patch.object(g,'_march_ids',wraps=g._march_ids) as roster:
+                original(g,s,keys)
+                self.assertEqual(roster.call_count,1)
+        with patch.object(effects,'settle_peak',side_effect=check) as work:
+            case.at(22)
+            state = game.state
+            roads.settle(game,state)
+            self.assertEqual(work.call_count,1)

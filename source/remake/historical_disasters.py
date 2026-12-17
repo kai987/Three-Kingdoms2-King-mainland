@@ -43,29 +43,41 @@ JIANAN_WAVES = {
     6: ('hefei','jiujiang','lujiang','guangling','pengcheng','xiapi','donghai',
         'jingzhao','fengyi','fufeng','nanyang','xiangyang','jiangxia','nanjun'),
 }
-JIANAN_OFFSET = {key: tick for tick, keys in JIANAN_WAVES.items() for key in keys}
+# The outer groups are a campaign scenario, not additional historical claims.
+LUOYANG_WAVES = {
+    0: ('henan',),
+    3: ('henei','hongnong','yingchuan'),
+    6: ('hedong','chenliu','nanyang','wei'),
+}
+WAVES = {'jianan': JIANAN_WAVES, 'luoyang': LUOYANG_WAVES}
+OFFSETS = {name: {key: tick for tick, keys in waves.items() for key in keys}
+           for name, waves in WAVES.items()}
+
+
+def _regional(state, name):
+    return ((name == 'jianan' and epidemics.dynamic(state))
+            or (name == 'luoyang' and epidemics.impacts(state)))
 
 
 def delay(state, name, key):
-    return JIANAN_OFFSET[key] if name == 'jianan' and epidemics.dynamic(state) else 0
+    return OFFSETS[name][key] if _regional(state,name) else 0
 
 
 def _cities(state, name, elapsed=0):
-    if name == 'jianan' and epidemics.dynamic(state):
-        return tuple(key for key, offset in JIANAN_OFFSET.items() if offset <= elapsed)
+    if _regional(state,name):
+        return tuple(key for key, offset in OFFSETS[name].items() if offset <= elapsed)
     return EPISODES[name].sites
 
 
 def _next_wave(state, row):
-    # The initial bulletin retains its original cities. Append residents
-    # only on the scheduled date, after migration and the month's settlement.
-    keys = JIANAN_WAVES.get(state.turn-row['turn'], ())
-    for key in keys:
+    # Only append when due. A later wave must see the population after migration.
+    name = row['episode']
+    for key in WAVES[name].get(state.turn-row['turn'], ()):
         if key not in state.cities or key in row['basis']:
             continue
         residents = state.extension['city_development']['cities'][key]['population']
         row['basis'][key] = [residents, 0, []]
-        epidemics.start(state,key,'jianan')
+        epidemics.start(state,key,name)
 
 
 def ledger(state):
@@ -95,7 +107,9 @@ def military_cost(state, battle, side, day):
 
 
 def chibi_percent(state):
-    # Effective losses, not a historical case-fatality estimate.
+    # Disaster 1.16 folds two points of desertion into the single army receipt.
+    if epidemics.impacts(state):
+        return 27
     return 25 if state.extension['road_disasters']['version'] in seismic_belts.LINKED_VERSIONS else 10
 
 
@@ -207,7 +221,7 @@ def advance(game, state):
     if state.day != 1:
         return
     history = ledger(state)
-    if epidemics.dynamic(state) and history and history[-1]['episode']=='jianan':
+    if history and _regional(state, history[-1]['episode']):
         _next_wave(state,history[-1])
     name = DATES.get((state.year, state.month))
     if not name:
@@ -235,6 +249,9 @@ def advance(game, state):
             from . import refugees
             refugees.displace(state, key, 'hunger', refugees.share(district['population'], 400))
         city.reserves -= recruits
+        if name == 'chibi' and officers:
+            from . import epidemic_effects
+            epidemic_effects.chibi_training(state,key,officers)
         for officer in officers:
             officer.troops -= sick(officer.troops, chibi_percent(state))
         state.soldiers['lost'] += recruits + troops
@@ -319,7 +336,7 @@ def view(state):
             cells[key] = dict(people=people, recruits=recruits, troops=troops)
             if epidemics.enabled(state) and name in epidemics.DATED and (name != 'chibi' or troops):
                 cells[key]['schedule'] = epidemics.dated_profile(state,name)[1]
-                if name == 'jianan' and epidemics.dynamic(state):
+                if _regional(state,name):
                     offset = delay(state,name,key)
                     year, month = divmod(e.year*12+e.month-1+offset//3,12)
                     cells[key].update(wave=1+offset//3, year=year, month=month+1,

@@ -106,8 +106,15 @@
     const phase=d.phases.map(p=>t(...phases[p])).join(' → ')||t('已退疫','終息');
     lines.push(`<span class="people-alert">${t(...causes[d.cause])}${d.origin?' · '+escape(city(d.origin)):''} · Lv.${d.level} ${phase} · ${t('尚餘','残り')} ${d.remaining} / ${d.duration} 旬</span>`);
     if(d.residents!=null){
-     lines.push(`${t('本旬計算','今旬の算定')} ${number(d.residents)} 人 × ${d.rate_percent}%`+
+     if(d.target!=null)lines.push(`${t('本旬居民','今旬の住民')} ${number(d.residents)} 人 · ${t('實際疫損率','実際の損失率')} ${d.rate_percent}%`);
+     else lines.push(`${t('本旬計算','今旬の算定')} ${number(d.residents)} 人 × ${d.rate_percent}%`+
       (d.hardship>100?` · ${t('已含民困加成','困窮補正込み')} +${d.hardship-100}%`:''));
+    }
+    if(d.target!=null){
+     lines.push(`${t('無干預全程疫損','無対策時の総損失')} ${number(d.target)} · ${t('防疫挽救','対策で救済')} ${number(d.spared)}`);
+    }
+    if(d.crop!=null&&(d.phases.length||d.crop||d.trade)){
+     lines.push(`${t('本月疫損預估','今月の疫病予測')} · ${t('產糧','収穫')} −${d.crop}% · ${t('商收','商収入')} −${d.trade}% · ${t('士氣','士気')} −${d.spirit} · ${t('訓練度','訓練度')} ${d.training}`);
     }
     lines.push(`${t('本旬疫損','今旬の損失')} ${number(d.last)} · ${t('本次累計','累計')} ${number(d.lost)}`+
      (d.care?` · ${t('救治','救護')} ${d.care}旬`:'')+(d.isolate?` · 隔離 ${d.isolate}旬`:''));
@@ -127,6 +134,7 @@
    <span>${rows.length} / ${report.rows.length}</span></div>
    <div class="grain-tabs">${tabs('filter',filters)}</div><div class="grain-metrics">${tabs('metric',metrics)}</div></div>
    <p class="grain-hint">${t('密度按常住人口 ÷ 城鎮產糧人口上限計算。圓環隨所選數值變大，箭頭表示遷移方向。','密度は居住者数 ÷ 食糧生産の人口上限。円の大きさは選択値、矢印は移動方向です。')}
+   ${catalog.map_epidemics?.court_closed?t('洛陽停朝，本月河南持有勢力每旬少一枚命令書。','洛陽の朝会中止により今月は河南の領主の命令書が毎旬一枚減ります。'):''}
    ${catalog.map_epidemics?t('疫損留存至退疫後三旬。每城每旬限一令，耗命令書一枚。救治減損一半，隔離減損兩成並暫停流民往來，均自下旬起三旬。','損失は終息後三旬まで表示。都市ごとに今旬一回、命令書一枚。次の三旬は救護で損失半減、隔離で二割減と避難民の移動停止。'):''}</p>
    <div class="topic-rows grain-rows">${body||`<p>${t('無符合條件的城池。','該当する都市はありません。')}</p>`}</div></div>`;
  }

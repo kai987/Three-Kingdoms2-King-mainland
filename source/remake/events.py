@@ -234,7 +234,7 @@ def _validate_facility_event(row, cities):
         raise ValueError('Facility event receipt')
 
 
-def _validate_city_development_event(row):
+def _validate_city_development_event(row, state=None):
     d, kind = row['details'], row['kind']
     fields = CITY_DEVELOPMENT_DETAILS[kind]
     scaled = kind == 'city_developed' and 'gain_scale' in d
@@ -255,7 +255,7 @@ def _validate_city_development_event(row):
             and all(number(key,0,100) for key in ('governance_before','governance_after')))
         if valid:
             unit = POPULATION_UNIT if population else 1
-            valid=((not population or (valid_population(d['before']) and valid_population(d['after'])
+            valid=((not population or (valid_population(d['before'],state) and valid_population(d['after'],state)
                                         and (d['gain'] % unit == 0 or d['after'] == cap)))
                 and (not scaled or (not population and number('gain_scale',10,10) and d['gain'] <= 5))
                 and d['governance_after']==min(100,d['governance_before']+1+(d['gain']//unit >= (4 if scaled else 31)))
@@ -705,7 +705,7 @@ def validate(campaign, state):
                     or any(type(bonus) is not int or not 0 <= bonus <= 100000000 for bonus in bonuses)):
                 raise ValueError('City harvest receipts')
         if row['kind'] in CITY_DEVELOPMENT_DETAILS:
-            _validate_city_development_event(row)
+            _validate_city_development_event(row, state)
         if row['kind']=='battle_supply_exhausted':
             _validate_battle_supply_event(row)
         if coalition_receipt:

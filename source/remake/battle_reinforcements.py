@@ -304,6 +304,8 @@ def arrive(game, state, battle):
         cells = _entry_cells(game, battle, source)
         if len(cells) < len(ids):
             continue
+        from . import epidemic_effects
+        penalty = epidemic_effects.battle_penalty(state, source, battle['target'], row['owner'])
         tactical = battle['extended']['tactical']
         for ident, (x, y) in zip(ids, cells):
             officer = state.officers[ident]
@@ -315,6 +317,8 @@ def arrive(game, state, battle):
             tactical['positions'][key] = dict(x=x, y=y)
             battle['extended']['support'][key] = dict(health=officer.health, energy=18, stunned=0, guard=0,
                                                       morale=domestic.unit_morale(game, state, ident))
+            if penalty:
+                battle['extended']['support'][key]['garrison_spirit'] = max(0,100-penalty)
             order = battle['extended'].get('conditions', {}).get('high_order')
             if order is not None:
                 order.append(key)

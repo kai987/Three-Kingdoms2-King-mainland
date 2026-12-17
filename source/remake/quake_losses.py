@@ -112,7 +112,7 @@ def validate(catalog, state, row, *, replay=False):
                 or any(type(n) is not int or n < 0 for field, n in loss.items()
                        if field not in ('city', 'secondary'))
                 or loss['grain_loss'] > loss['stock'] or loss['stock'] > public_granary.LIMIT
-                or not city_development.valid_population(loss['residents'])
+                or not city_development.valid_population(loss['residents'],state)
                 or loss['population_loss'] > loss['residents']
                 or loss['population_loss'] % city_development.POPULATION_UNIT
                 or loss['preparedness'] > 99 or loss['prior_damage'] + loss['damage_added'] > 50

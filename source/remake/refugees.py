@@ -17,8 +17,13 @@ EVACUATION = {
 }
 
 
-def empty():
-    return dict(war=0, hunger=0, weather=0, last=0, transit=None, lost=0)
+def causes(state):
+    from . import epidemics
+    return (*CAUSES, 'epidemic') if epidemics.impacts(state) else CAUSES
+
+
+def empty(state=None):
+    return dict.fromkeys(causes(state), 0) | dict(last=0, transit=None, lost=0)
 
 
 def share(population, rate):
@@ -29,7 +34,7 @@ def displace(state, key, cause, people):
     if not people:
         return
     district = recovery._population(state, key)
-    if cause not in CAUSES or people % UNIT or not 0 < people <= district['population']:
+    if cause not in causes(state) or people % UNIT or not 0 < people <= district['population']:
         raise ValueError('Invalid evacuation')
     district['population'] -= people
     recovery.add(state, key, 0, people, cause=cause)
@@ -148,13 +153,14 @@ def advance(game, state, hits):
 
 
 def validate(state, key, site, reserved):
+    sources = causes(state)
     flight = site['flight']
-    if (type(flight) is not dict or flight.keys() != empty().keys()
+    if (type(flight) is not dict or flight.keys() != empty(state).keys()
             or any(type(n) is not int or not 0 <= n <= 2**53-1 or n % UNIT
-                   for n in (flight[k] for k in (*CAUSES, 'lost')))
+                   for n in (flight[k] for k in (*sources, 'lost')))
             or type(flight['last']) is not int or not 0 <= flight['last'] <= state.turn
-            or bool(flight['last']) != any(flight[k] for k in CAUSES)
-            or sum(flight[k] for k in CAUSES) > site['displaced']):
+            or bool(flight['last']) != any(flight[k] for k in sources)
+            or sum(flight[k] for k in sources) > site['displaced']):
         raise ValueError('Displacement source totals')
     party = flight['transit']
     if party is None:

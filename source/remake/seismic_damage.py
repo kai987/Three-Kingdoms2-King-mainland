@@ -212,7 +212,7 @@ def validate_event(state, row):
         raise ValueError('Invalid earthquake damage receipt')
     offset, before, relief = d['offset'], d['before'], d['relief']
     if (any(before[k] > cap for k, cap in MAXIMUM.items())
-            or not city_development.valid_population(before['population'])
+            or not city_development.valid_population(before['population'],state)
             or type(offset) is not dict or set(offset) != {'monthly', 'level', 'grain', 'people', 'damage'}
             or offset['monthly'] not in ('', 'flood', 'drought') or not _int(offset['level'], 3)
             or not _int(offset['damage'], before['damage']) or not _int(offset['grain'], 10**8-before['grain'])

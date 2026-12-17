@@ -142,7 +142,9 @@ def monthly_income(game, city_id, state, *, date=None, town=None):
         return climate_production(game, city_id, state, date=date, town=town)[0]
     date = date or (state.year, state.month)
     income = _normal_income(game, city_id, state, date, town)
-    loss = regional_hazards.crop_percent(state, city_id, date)
+    loss, commerce = regional_hazards.production_losses(state, city_id, date)
+    if commerce:
+        income['gold'] = income['gold'] * (100-commerce) // 100
     if loss:
         income['grain'] = income['grain'] * (100-loss) // 100
     return income
@@ -154,7 +156,9 @@ def climate_production(game, city_id, state, *, date=None, town=None):
     income = _normal_income(game, city_id, state, date, town)
     region = winter_agriculture.region_for(game, city_id)
     factor = winter_agriculture.multiplier(state, region, date)
-    loss = regional_hazards.crop_percent(state, city_id, date)
+    loss, commerce = regional_hazards.production_losses(state, city_id, date)
+    if commerce:
+        income['gold'] = income['gold'] * (100-commerce) // 100
     if loss:
         factor = min(factor, 100-loss)
     regular = income['grain']

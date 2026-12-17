@@ -648,7 +648,7 @@ function openRoadSafety(){
 // keep their recorded versions, including rules that were originally off.
 function newCampaignRules(){
  return {
-  public_granary_version:1,disaster_rules_version:16,
+  public_granary_version:1,disaster_rules_version:17,
   weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true},
   ai_logistics_strategy_version:212,army_ration_budget_rules_version:306,
   node_refill_rules_version:3062,node_wait_rules_version:307,

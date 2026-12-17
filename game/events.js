@@ -218,7 +218,7 @@
   jianan:{date:[217,11],title:['建安二十二年・北方大疫','建安二十二年・北方の大疫'],scene:'chronicle-jianan',
    story:['曹植記述貧寒人家受疫尤重，司馬朗隨軍至居巢時也遇上軍中大疫。曹丕致書吳質，追念先後離世的徐幹、陳琳、應瑒與劉楨。本局不因這條記載指定人物死亡。','曹植は貧しい家々の苦境を記し、司馬朗は居巣で軍中の大疫に遭いました。曹丕は呉質への書簡で徐幹、陳琳、応瑒、劉楨を偲びました。本作では特定の人物の死を強制しません。'],sources:['後漢書/卷9','三國志/卷15','三國志/卷21','全三國文/卷18']},
   luoyang:{date:[275,12],title:['咸寧元年・洛陽大疫','咸寧元年・洛陽の大疫'],scene:'chronicle-luoyang',
-   story:['《晉書》記咸寧元年十二月洛陽大疫，次年正月因疫停朝。史書所述死者甚眾，本作以較低比例表現全郡人口損失。','『晋書』によると咸寧元年十二月に洛陽で大疫が起こり、翌年正月の朝会も中止されました。本作では郡全体への影響を抑えています。'],sources:['晉書/卷003']}
+   story:['《晉書》記咸寧元年十二月洛陽大疫，次年正月因疫停朝。遊戲中的受災地區及減員比例為劇本設定。','『晋書』によると咸寧元年十二月に洛陽で大疫が起こり、翌年正月の朝会も中止されました。本作の被災地域と損失率はシナリオ上の設定です。'],sources:['晉書/卷003']}
  };
  function validChronicle(row){
   const d=row.details,entry=d&&Object.hasOwn(CHRONICLE,d.episode)&&CHRONICLE[d.episode];
@@ -438,7 +438,7 @@
    (belt||typeof d.event==='string'&&/^quake-[0-9]+-(?:[0-9]|1[0-8])$/.test(d.event))&&
    typeof d.piece==='string'&&/^[0-9a-f]{16}$/.test(d.piece)&&Number.isSafeInteger(d.duration)&&d.duration>=1&&d.duration<=3;
  }
- function validEvent(row,cityCount=Number.MAX_SAFE_INTEGER,denominator=1000,grainScale=denominator===50?10:1000/denominator){
+ function validEvent(row,cityCount=Number.MAX_SAFE_INTEGER,denominator=1000,grainScale=denominator===50?10:1000/denominator,individual=false){
   if(row?.kind==='diplomacy_result'&&!validDiplomacyEvent(row))return false;
   if(Object.hasOwn(SOUTHERN_MISSION,row?.kind)&&!validSouthernMission(row))return false;
   if(row?.kind==='city_harvest'&&!validHarvest(row,cityCount))return false;
@@ -450,7 +450,7 @@
   return !!row&&Number.isSafeInteger(row.id)&&row.id>0&&Object.hasOwn(KINDS,row.kind)&&['player','world'].includes(row.audience)&&
    Number.isSafeInteger(row.year)&&row.year>0&&Number.isInteger(row.month)&&row.month>=1&&row.month<=12&&[1,11,21].includes(row.day)&&Number.isSafeInteger(row.turn)&&row.turn>0&&
    ['person_ids','city_ids','factions'].every(key=>Array.isArray(row[key])&&row[key].every(id=>typeof id==='string'&&id.length<=128))&&
-   !!row.details&&typeof row.details==='object'&&!Array.isArray(row.details)&&(!STAFF.has(row.kind)||validStaffEvent(row,cityCount))&&(!TREASURY.has(row.kind)||validTreasuryEvent(row))&&(!FACILITIES.has(row.kind)||validFacilityEvent(row,grainScale))&&(!CITY_OPERATIONS.has(row.kind)||validCityDevelopmentEvent(row))&&(row.kind!=='battle_supply_exhausted'||validBattleSupplyEvent(row,denominator))&&(row.kind!=='battle_result'||!Object.hasOwn(row.details,'coalition')||validCoalitionCapture(row))&&(!EQUIPMENT.has(row.kind)||validEquipmentEvent(row))&&(!OPERATIONS.has(row.kind)||validOperationEvent(row,cityCount))&&(!SUPPLY.has(row.kind)||validSupplyEvent(row))&&(!FOUNDINGS.has(row.kind)||validFoundingEvent(row))&&(!COUPS.has(row.kind)||validCoupEvent(row))&&(!Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||validHistoricalCampaign(row,grainScale))&&(!Object.hasOwn(THREE_VISITS,row.kind)||validThreeVisit(row))&&(row.kind!=='city_upgraded'||validSizeEvent(row))&&(row.kind!=='city_renamed'||validNameEvent(row))&&(row.kind!=='tactic'||validTacticEvent(row));
+   !!row.details&&typeof row.details==='object'&&!Array.isArray(row.details)&&(!STAFF.has(row.kind)||validStaffEvent(row,cityCount))&&(!TREASURY.has(row.kind)||validTreasuryEvent(row))&&(!FACILITIES.has(row.kind)||validFacilityEvent(row,grainScale))&&(!CITY_OPERATIONS.has(row.kind)||validCityDevelopmentEvent(row,individual))&&(row.kind!=='battle_supply_exhausted'||validBattleSupplyEvent(row,denominator))&&(row.kind!=='battle_result'||!Object.hasOwn(row.details,'coalition')||validCoalitionCapture(row))&&(!EQUIPMENT.has(row.kind)||validEquipmentEvent(row))&&(!OPERATIONS.has(row.kind)||validOperationEvent(row,cityCount))&&(!SUPPLY.has(row.kind)||validSupplyEvent(row))&&(!FOUNDINGS.has(row.kind)||validFoundingEvent(row))&&(!COUPS.has(row.kind)||validCoupEvent(row))&&(!Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||validHistoricalCampaign(row,grainScale))&&(!Object.hasOwn(THREE_VISITS,row.kind)||validThreeVisit(row))&&(row.kind!=='city_upgraded'||validSizeEvent(row))&&(row.kind!=='city_renamed'||validNameEvent(row))&&(row.kind!=='tactic'||validTacticEvent(row));
  }
  function validHarvest(row,cityCount){
   const {details,city_ids:cities,person_ids:people,factions}=row;
@@ -615,7 +615,7 @@
   if(k==='prevention_improved')return num('gain',0,99)&&num('repair',0,50)&&num('gold',1,100)&&d.preparedness_after-d.preparedness_before===d.gain&&d.damage_before-d.damage_after===d.repair;
   return ['flood','drought'].includes(d.disaster)&&num('rate',0,100)&&num('grain',0,100000000)&&num('reserves',0,100000000)&&d.preparedness_after<=d.preparedness_before&&d.damage_after>=d.damage_before&&(d.disaster==='drought'?d.gold===0:d.reserves===0)&&(d.preparedness_before!==99||!['gold','grain','reserves','rate'].some(key=>d[key]));
  }
- function validCityDevelopmentEvent(row){
+ function validCityDevelopmentEvent(row,individual=false){
   const d=row.details,developed=row.kind==='city_developed',fields=developed?['actor','development','gold','before','after','gain','governance_before','governance_after']:['governance','category','gold_loss','grain_loss','population_loss','land_loss','industry_loss'];
   const scaled=developed&&Object.hasOwn(d,'gain_scale');
   if(scaled)fields.push('gain_scale');
@@ -625,7 +625,7 @@
    const population=d.development==='population',unit=population?100:1,cap=population?CITY_POPULATION_LIMIT:999;
    const validGrowth=['before','after','gain'].every(key=>num(key,0,cap))&&d.after-d.before===d.gain
     &&(!scaled||(!population&&d.gain_scale===10&&d.gain<=5))
-    &&(!population||(['before','after'].every(key=>[0,cap%unit].includes(d[key]%unit))&&(d.gain%unit===0||d.after===cap)));
+    &&(!population||((individual||['before','after'].every(key=>[0,cap%unit].includes(d[key]%unit)))&&(d.gain%unit===0||d.after===cap)));
    return ['land','industry','population'].includes(d.development)&&typeof d.actor==='string'&&!!d.actor&&JSON.stringify(row.person_ids)===JSON.stringify([d.actor])&&num('gold',10,26)&&d.gold%2===0&&validGrowth&&['governance_before','governance_after'].every(key=>num(key,0,100))&&d.governance_after===Math.min(100,d.governance_before+1+(d.gain/unit>=(scaled?4:31)?1:0))&&(d.gain>0||d.governance_after>d.governance_before);
   }
   const categories={population:['population_loss'],resources:['gold_loss','grain_loss'],development:['land_loss','industry_loss']};
@@ -734,7 +734,7 @@
  function campaignKey(view){return view?.game?JSON.stringify([view.catalog?.scenario_id||view.catalog?.title||'',view.game.seed,view.game.player]):null;}
  function eventRows(view){
   const rows=view?.game?.extension?.events?.items,cityCount=view?.catalog?.cities?.length,denominator=view?.catalog?.grain_people_per_day;
-  return Array.isArray(rows)?rows.filter(row=>validEvent(row,cityCount,denominator,view?.catalog?.grain_scale)).sort((a,b)=>a.id-b.id):[];
+  return Array.isArray(rows)?rows.filter(row=>validEvent(row,cityCount,denominator,view?.catalog?.grain_scale,view?.catalog?.map_epidemics?.impacts===true)).sort((a,b)=>a.id-b.id):[];
  }
  function historyRows(view){
   const rows=new Map(eventRows(view).map(row=>[row.id,row]));
@@ -881,16 +881,22 @@
     }
     case 'disaster_chronicle':{
      const affected=row.city_ids.length;
-     const waves=d.episode==='jianan'&&view?.catalog?.map_epidemics?.dynamic;
+     const rules=view?.catalog?.map_epidemics;
+     const waves=(d.episode==='jianan'&&rules?.dynamic)||(d.episode==='luoyang'&&rules?.impacts);
      const losses=[waves?text(`首批波及 ${affected} 城。`,`最初の流行は ${affected} 都市です。`):
       text(`本局波及 ${affected} 城。`,`本作では ${affected} 都市が影響を受けました。`)];
      if(d.crop)losses.push(text(`減產 ${d.crop}%，每批買糧加 ${d.premium} 金。`,`減収 ${d.crop}%、購入単価は ${d.premium} 金上昇。`));
      if(d.people)losses.push(text(`人口減少 ${d.people}。`,`人口が ${d.people} 人減少。`));
-     if(waves){
+     if(waves&&d.episode==='luoyang'){
+      losses.push(text('本局由洛陽分三批波及八城，每城五級大疫持續六個月，無干預時累計疫損為起疫人口的 50%。次年正月停朝，河南持有勢力每旬少一枚命令書。',
+       '洛陽から三段階で八都市に拡大。各都市でLv.5の大疫が半年続き、無対策時の総損失は流行開始時人口の50%。翌年正月の朝会中止で河南の領主の命令書が毎旬一枚減ります。'));
+     }else if(waves){
+      if(rules.impacts)losses.push(text('四級大疫，每城持續六個月，無干預時累計疫損為起疫人口的 25%。','Lv.4の大疫。各都市で半年続き、無対策時の総損失は流行開始時人口の25%。'));
       losses.push(text('本局由北方傳至中原，再波及江淮、關中與荊州。各地分三批起疫，軍隊、運輸和流民也可能帶來疫情。','北方から中原、さらに江淮・関中・荊州へ三段階で広がります。部隊や輸送隊、避難民の移動による流行もあります。'));
      }
      if(view?.catalog?.map_epidemics&&['jianan','luoyang','chibi'].includes(d.episode))losses.push(text('各城疫損逐旬結算，詳見人口圖。','各都市の疫病損失は旬ごとに計上。経過は人口図へ。'));
      if(d.recruits)losses.push(text(`曹軍遣散預備兵 ${d.recruits}。`,`曹操軍の予備兵 ${d.recruits} 人を解散。`));
+     if(d.episode==='chibi'&&rules?.impacts)losses.push(text('減員含疫損 25% 與逃兵 2%，本月當地曹軍士氣額外降低 15 點，受災部隊訓練度降低 5 點。','損失は疫病25%と脱走2%。今月は現地の曹操軍の士気がさらに15低下し、被災部隊の訓練度が5低下します。'));
      if(d.episode==='chibi')losses.push(text(`曹軍減員 ${d.troops}，本月在當地交戰，前三日機動力每日少得 3 點。`,`曹操軍の減員は ${d.troops} 人。今月の現地戦では最初の三日間、機動力が毎日 3 低下します。`));
      return losses.join('');
     }

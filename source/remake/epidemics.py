@@ -1,7 +1,9 @@
 """Fictional campaign losses on the road-disaster clock.
 
-Version 15 keeps its opening budget. Version 16 applies phase shares to
-each turn's residents. Neither changes campaign RNG.
+Version 15 uses the opening population, version 16 the current population.
+Version 17 apportions a fixed opening target by phase and current population.
+The credit field records permanently spared lives in v17, rounding carry
+in older saves. None of these rules change campaign RNG.
 """
 from collections import defaultdict
 from hashlib import sha256
@@ -15,6 +17,8 @@ UNIT = 100
 BANDS = ((2,4,50,200), (3,9,200,500), (9,18,500,1200),
          (18,36,1200,2500), (36,72,2500,5000))
 DATED = {'jianan': (3,12,600), 'luoyang': (4,24,1500), 'chibi': (1,4,50)}
+# Dated campaigns have their own duration. Lv.5 random outbreaks still last 36–72 turns.
+SEVERE = {'jianan': (4,18,2500), 'luoyang': (5,18,5000)}
 PRICES = {'care':60, 'isolate':40}
 SOURCES = {'quake','camp','refugees','march','convoy',*DATED}
 PHASES = ('latent','spread','peak','decline')
@@ -27,10 +31,16 @@ def enabled(state):
 
 
 def dynamic(state):
-    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.DYNAMIC_EPIDEMIC_VERSION
+    return state.extension.get('road_disasters', {}).get('version') in seismic_belts.DYNAMIC_EPIDEMIC_VERSIONS
+
+
+def impacts(state):
+    return getattr(state,'extension',{}).get('road_disasters',{}).get('version') == seismic_belts.EPIDEMIC_IMPACT_VERSION
 
 
 def dated_profile(state, cause):
+    if impacts(state) and cause in SEVERE:
+        return SEVERE[cause]
     return (3,12,1200) if cause == 'jianan' and dynamic(state) else DATED[cause]
 
 
@@ -171,7 +181,36 @@ def _fraction(row, index, multiplier, hardship=None):
     return numerator, denominator
 
 
-def _payment(row, index, multiplier, available, credit, hardship=None):
+def target(row):
+    """Gross whole-person mortality budget at onset, rounded half up."""
+    return (row['basis'] * row['rate'] + 5000) // 10000
+
+
+def _instalment(row, index, multiplier, available, spared, hardship, paid):
+    """V17. Allocate today's share of the outstanding gross budget.
+
+    Today's weight uses actual residents. The rest of the calendar uses the
+    expected surviving population. Equal populations cancel, so a closed
+    city follows the four phase weights. Never re-bill a protected share.
+    """
+    duration = row['duration']
+    weight = sum(PHASE_SHARES[p]*span for p,span in _interval(duration,index))
+    end = 4*(index+1)
+    remaining = sum(w*max(0,min(duration,(p+1)*duration-end))
+                    for p,w in enumerate(PHASE_SHARES))
+    outstanding = target(row) - paid - spared
+    if not available or not outstanding:
+        return 0, spared
+    today = weight * available * hardship
+    later = remaining * max(1,row['basis']-paid) * 100
+    gross = min(available, (outstanding*today + (today+later)//2)//(today+later))
+    net = gross * multiplier // 100
+    return net, spared + gross - net
+
+
+def _payment(row, index, multiplier, available, credit, hardship=None, *, paid=None):
+    if paid is not None:
+        return _instalment(row,index,multiplier,available,credit,hardship,paid)
     numerator, denominator = _fraction(row,index,multiplier,hardship)
     basis = row['basis'] if hardship is None else available
     units, carry = divmod(credit + basis*numerator, denominator*UNIT)
@@ -193,6 +232,10 @@ def advance(game, state):
         if state.turn >= row['start'] + row['duration'] + 3:
             del rows[key]
     _seed(game,state,rows)
+    peaks = []
+    severe = impacts(state)
+    if severe:
+        from . import epidemic_effects
     for key,row in sorted(rows.items()):
         index = state.turn-row['start']
         if index >= row['duration']:
@@ -203,17 +246,24 @@ def advance(game, state):
             multiplier = multiplier*4//5
         people = district['population']
         hardship = _hardship(state,key) if revised else None
-        lost, credit = _payment(row,index,multiplier,people,row['credit'],hardship)
+        lost, credit = _payment(row,index,multiplier,people,row['credit'],hardship,
+                                paid=row['lost'] if severe else None)
         tick = [multiplier,people]
         if hardship is not None:
             tick.append(hardship)
         row['ticks'].append(tick)
         row.update(credit=credit, last=lost, lost=row['lost']+lost)
         district['population'] -= lost
+        if severe:
+            epidemic_effects.training_step(state,key,row,index,multiplier)
+            if row['level'] >= 3 and index == row['duration']//2:
+                peaks.append(key)
         if index in (0,row['duration']-1):
             city = game.catalog.map_cities[key]['name']
             game._note(state, f"{city}疫病初起，預計持續{row['duration']}旬。" if not index else
                        f"{city}疫勢消退，累計損失{row['lost']}人。")
+    if peaks:
+        epidemic_effects.settle_peak(game,state,peaks)
 
 
 def can_order(state, key, kind):
@@ -241,6 +291,7 @@ def execute(game, state, payload, owner):
 
 def view(state):
     revised = dynamic(state)
+    severe = impacts(state)
     result = {}
     for key,row in sites(state).items():
         index = state.turn-row['start']
@@ -253,10 +304,21 @@ def view(state):
                            available=[k for k in PRICES if can_order(state,key,k)])
         if active_now and revised:
             multiplier, people, hardship = row['ticks'][-1]
-            numerator, denominator = _fraction(row,index,multiplier,hardship)
+            if severe:
+                numerator, denominator = row['last'], max(1, people)
+            else:
+                numerator, denominator = _fraction(row,index,multiplier,hardship)
             result[key].update(residents=people, hardship=hardship,
                                rate_percent=round(100*numerator/denominator,5))
     projection = dict(cities=result,prices=dict(PRICES))
+    if severe:
+        from . import epidemic_effects as effects, domestic
+        projection.update(impacts=True, court_closed=effects.court_closed(state))
+        for key, city in result.items():
+            crop, trade = effects.monthly(state,key,(state.year,state.month))
+            item = sites(state)[key]
+            city.update(crop=crop, trade=trade, spirit=effects.spirit_penalty(state,key,state.cities[key].owner),
+                        training=domestic.morale(state,key), target=target(item), spared=item['credit'])
     if revised:
         projection['dynamic'] = True
     return projection
@@ -265,6 +327,7 @@ def view(state):
 def validate(state, *, replay=False):
     from . import city_development
     revised = dynamic(state)
+    severe = impacts(state)
     rows = sites(state)
     if type(rows) is not dict or not rows.keys() <= state.cities.keys():
         raise ValueError('Epidemic ledger')
@@ -274,8 +337,10 @@ def validate(state, *, replay=False):
                 or any(type(row[k]) is not int or row[k]<0 for k in numbers)
                 or not 1 <= row['level'] <= 5 or not 1 <= row['start'] <= state.turn
                 or type(row['cause']) is not str or row['cause'] not in SOURCES
-                or not row['basis'] or not city_development.valid_population(row['basis'])
-                or (not revised and row['lost'] > row['basis']) or row['lost'] % UNIT or row['last'] % UNIT
+                or not row['basis'] or not city_development.valid_population(row['basis'],state)
+                or (not revised and row['lost'] > row['basis'])
+                or (not severe and (row['lost'] % UNIT or row['last'] % UNIT))
+                or (severe and row['lost'] + row['credit'] > target(row))
                 or row['last'] > row['lost'] or row['ordered'] > state.turn
                 or row['care'] and row['care'] == row['isolate']
                 or any(0 < row[k] <= 3 for k in PRICES)
@@ -287,8 +352,11 @@ def validate(state, *, replay=False):
             raise ValueError('Invalid epidemic origin')
         low, high, small, large = BANDS[row['level']-1]
         age = state.turn-row['start']+1
-        if (not low <= row['duration'] <= high or not small <= row['rate'] <= large
-                or row['cause'] in DATED and dated_profile(state,row['cause']) != (row['level'],row['duration'],row['rate'])
+        if row['cause'] in DATED:
+            valid = dated_profile(state,row['cause']) == (row['level'],row['duration'],row['rate'])
+        else:
+            valid = low <= row['duration'] <= high and small <= row['rate'] <= large
+        if (not valid
                 or age > row['duration']+3 or type(row['ticks']) is not list
                 or len(row['ticks']) != min(age,row['duration'])):
             raise ValueError('Invalid epidemic schedule')
@@ -296,7 +364,7 @@ def validate(state, *, replay=False):
             credit = total = 0
             for i,tick in enumerate(row['ticks']):
                 if (type(tick) is not list or len(tick)!=(3 if revised else 2) or type(tick[0]) is not int
-                        or tick[0] not in (40,50,80,100) or not city_development.valid_population(tick[1])
+                        or tick[0] not in (40,50,80,100) or not city_development.valid_population(tick[1],state)
                         or revised and (type(tick[2]) is not int or tick[2] not in (100,125,150)
                                         or i == 0 and row['cause'] in DATED and tick[1] != row['basis'])):
                     raise ValueError('Invalid epidemic tick')
@@ -305,7 +373,8 @@ def validate(state, *, replay=False):
                     expiry = row[action]
                     if turn > expiry and tick[0] in factors or expiry-3 < turn <= expiry and tick[0] not in factors:
                         raise ValueError('Epidemic order duration')
-                lost, credit = _payment(row,i,tick[0],tick[1],credit,tick[2] if revised else None)
+                lost, credit = _payment(row,i,tick[0],tick[1],credit,tick[2] if revised else None,
+                                        paid=total if severe else None)
                 total += lost
             if (credit,total,lost) != (row['credit'],row['lost'],row['last']):
                 raise ValueError('Epidemic balance')

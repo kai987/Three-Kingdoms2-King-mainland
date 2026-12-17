@@ -54,7 +54,7 @@ def add(state, key, damage, people, *, cause=None):
                                             assisted=0, returned=0, moved={}))
     if seismic_belts.refugees(state):
         from . import refugees
-        flight = site.setdefault('flight', refugees.empty())
+        flight = site.setdefault('flight', refugees.empty(state))
         if cause:
             flight[cause] += people
             flight['last'] = state.turn
@@ -300,9 +300,10 @@ def validate_loaded(state, items):
                 damage[key] += points
                 last[key] = event['turn']
     if seismic_belts.refugees(state):
-        from .refugees import CAUSES
+        from .refugees import causes
+        sources = causes(state)
         for key, site in ledger.items():
-            people[key] += sum(site['flight'][k] for k in CAUSES)
+            people[key] += sum(site['flight'][k] for k in sources)
     if not last.keys() <= ledger.keys():
         raise ValueError('Missing recovery site')
     for key, site in ledger.items():

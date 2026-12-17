@@ -2,7 +2,7 @@
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
-from . import seismic_belts, winter_climate, winter_weather, historical_disasters, linked_weather
+from . import seismic_belts, winter_climate, winter_weather, historical_disasters, linked_weather, epidemic_effects, epidemics
 
 VERSION = seismic_belts.REGIONAL_VERSION
 NAMES = dict(dust='沙塵暴', typhoon='颱風', locust='蝗災', cold='寒潮',
@@ -330,21 +330,20 @@ def advance(game, state, monthly_losses):
     return paid
 
 
-def crop_percent(state, city, date):
+def production_losses(state, city, date):
+    # A rollover credits next month's income before starting a new ledger.
     disasters = getattr(state, 'extension', {}).get('road_disasters')
     data = disasters and disasters.get('regional')
-    # A rollover credits next month's grain before starting a new ledger.
+    crop, trade = epidemic_effects.monthly(state,city,date)
     if data and date[0]*12+date[1] in (data['month'],data['month']+1):
-        # The dated shock is a monthly amount. Never write it into the ten-day
-        # ledger, or it would be applied again at each step and save replay.
         local = data['crop'].get(city,0)
-        if not disasters.get('chronicle'):
-            return local
-        dated = historical_disasters.crop_floor(state,city,data['month'])
-        if not (dated and local):
-            return dated or local
-        return min(100, local + dated) if compound(state) else max(local, dated)
-    return 0
+        dated = historical_disasters.crop_floor(state,city,data['month']) if disasters.get('chronicle') else 0
+        crop += local + dated if compound(state) else max(local, dated)
+    return min(100,crop), trade
+
+
+def crop_percent(state, city, date):
+    return production_losses(state,city,date)[0]
 
 
 def current(state):
@@ -390,10 +389,16 @@ def view(state):
     cities = {}
     revised = illustrated(state)
     combined = compound(state)
-    for key in sorted(hits.keys() | data['crop'].keys() | data['density'].keys()):
+    epidemic = {}
+    if epidemics.impacts(state):
+        for key in epidemics.sites(state):
+            amount, _ = epidemic_effects.monthly(state,key,(state.year,state.month))
+            if amount:
+                epidemic[key] = amount
+    for key in sorted(hits.keys() | data['crop'].keys() | data['density'].keys() | epidemic.keys()):
         local = hits.get(key,{})
         n = data['density'].get(key,0)
-        if not local and n < WATCH and key not in data['crop']:
+        if not local and n < WATCH and key not in data['crop'] and key not in epidemic:
             continue
         _, days, points = effects(local,winter)
         cities[key] = dict(hits=local, watch=WATCH <= n < SWARM, density=n, crop=data['crop'].get(key,0),
@@ -405,6 +410,8 @@ def view(state):
         if 'links' in data:
             cities[key]['links'] = list(data['links'].get(key, ()))
             cities[key]['carry'] = data['carry'].get(key, 0)
+        if key in epidemic:
+            cities[key]['epidemic_crop'] = epidemic[key]
         if combined:
             cities[key]['total_crop'] = crop_percent(state,key,(state.year,state.month))
     report = dict(cities=cities, winter=winter, past=[
