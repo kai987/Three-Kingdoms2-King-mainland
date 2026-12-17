@@ -94,3 +94,32 @@ async function decode(env,index=0){env.images[index].onload();await Promise.reso
  assert.equal(install({}),null,'Non-browser callers do not install listeners');
  console.log('map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
+
+{
+ const L=require('../game/map-landscape.js');
+ assert.equal(Array.from({length:12},(_,i)=>L.seasonName(i+1)).join(''),'冬冬春春春夏夏夏秋秋秋冬');
+ const rows=[{id:'a',now:{causes:['shaking','spread','fire','debris','drained'],degree:8},
+  regional:{hits:{cold:3,dust:1},carry:3},chronicle:{active:true,episode:'jianan'}},
+  {id:'b',past:[{causes:['fire']}],warnings:[{key:'embers'}],regional:{hits:{},watch:true},
+   chronicle:{active:false,episode:'swarm'}},
+  {id:'retired',now:{causes:['fire']}}];
+ const active=[{id:'a'},{id:'b'}],where=c=>[c.id==='a'?1:2,3];
+ const frozen=JSON.stringify(rows);
+ let scans=0;
+ const reports=new Proxy(rows,{get(arr,k){if(k==='map')scans++;return arr[k];}});
+ const data=L.project(active,where,null,reports);
+ assert.equal(scans,1);assert.equal(data.length,1);
+ assert.deepEqual(Object.fromEntries(data[0].effects),
+  {cold:3,dust:1,quake:3,fire:3,slide:3,illness:2,blight:1});
+ const html=L.paint(6,data,String);
+ assert.match(html,/map-summer[.]webp/);
+ assert.equal((html.match(/data-impact="fire"/g)||[]).length,1);
+ assert.doesNotMatch(html,/data-impact="locust"/);
+ assert.equal(JSON.stringify(rows),frozen);
+ const kinds=['flood','drought','dust','typhoon','locust','cold','hail','snow','frost'];
+ const result=L.project(active,where,null,[{id:'b',regional:{hits:Object.fromEntries(kinds.map(k=>[k,2]))}}]);
+ for(const kind of kinds)assert(L.paint(7,result,String).includes('data-impact="'+kind+'"'));
+ assert.deepEqual(L.project(active,where,null,null),[]);
+ assert.equal(new Set(['shu','wu','wei','neutral'].map(id=>L.pigment(id))).size,4);
+ console.log('Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed');
+}

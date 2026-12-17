@@ -223,15 +223,13 @@ function factionLedger({observer=false}={}){
  });
  const recoveryView=recoveryRows.length?`<details class="faction-logistics-overview" data-war-recovery><summary>${battleText('戰事與補充','戦況と戦力回復')}</summary><p class="small">${battleText('以下為補充預算與在途預測，實際官倉庫存見勢力後勤總覽。','補充予算と輸送見込みです。実際の備蓄は勢力の兵站で確認できます。')}</p><div class="faction-ledger-scroll"><table><thead><tr>${[['勢力','勢力'],['已承諾戰線／在途部隊','作戦中の戦線／移動部隊'],['待補兵／可配預備兵','要補充兵／配備可能な予備兵'],['補兵金／糧','補充費用・資金／兵糧'],['未支付預留糧／預計到貨糧','確保済み兵糧／到着見込み兵糧'],['預計恢復','回復見込み'],['準備狀態／進攻風險權重','準備状況／進攻評価の重み']].map(([zh,ja])=>`<th scope="col">${battleText(zh,ja)}</th>`).join('')}</tr></thead><tbody>${recoveryRows.join('')}</tbody></table></div></details>`:'';
  const alliances=view.catalog.non_aggression||[];
- const {castle_outline_pixels:outlines,castle_fill_pixels:fills}=view.catalog.map_presentation;
- const borderPath=castlePixelPath(outlines),fillPath=castlePixelPath(fills);
  const rows=standings.map(({f,r})=>{
   const base=observer?factionBase(f):null;
   const allies=alliances.map(([first,second])=>first===f.id?second:second===f.id?first:null)
    .filter(id=>names.has(id)).map(id=>escapeHtml(names.get(id))).join('、')||'—';
-  const [border,fill]=factionCastleColors(f.id);
+  const pigment=globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id);
   return `<tr data-faction-resources="${f.id}">
-  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="16" height="12" viewBox="-16 -8 32 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path class="castle-border" d="${borderPath}" fill="${escapeHtml(border)}"/><path class="castle-fill" d="${fillPath}" fill="${escapeHtml(fill)}"/></svg>${escapeHtml(names.get(f.id))}</th>
+  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="22" height="20" viewBox="-21 -19 42 37" color="${pigment}" aria-hidden="true" focusable="false">${castleSprite(factionCastleColors(f.id),'',globalThis.GameMapLandscape?.tier(view.catalog.city_profiles?.[f.city]))}</svg>${escapeHtml(names.get(f.id))}</th>
   <td data-faction-cities="${f.id}">${r.cities}</td>
   ${observer?`<td data-faction-base="${f.id}" data-city-id="${escapeHtml(base||'')}">${base?escapeHtml(mapCityName(base)):'—'}</td>`:''}<td data-faction-allies="${f.id}">${allies}</td><td data-faction-officers="${f.id}">${r.officers}</td>
   <td data-faction-troops="${f.id}">${r.troops??'—'}</td><td>${r.reserves}</td><td>${r.gold}</td><td>${r.grain}</td></tr>`;
@@ -336,11 +334,9 @@ function factionCastleColors(id){
   default:return ['#000',accent];
  }
 }
-function castleSprite([border,fill],position=''){
- return `<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>`;
-}
-function castlePixelPath(pixels){
- return (pixels||[]).map(([x,y])=>`M${x} ${y}h4v4h-4z`).join('');
+function castleSprite([border,fill],position='',tier='normal'){
+ const walls=globalThis.GameMapLandscape?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
+ return `${walls}<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>`;
 }
 function smoothMapPath(points){
  if(!Array.isArray(points)||points.length<2)return '';
@@ -704,7 +700,7 @@ function selectFaction(){
   ${catalogSummary}${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
   <div class="choice-list">${option.factions.map(f=>`<label class="faction-choice">
     <input type="radio" name="faction" value="${f.id}" ${f.id===preferred?'checked':''}>
-    <svg class="faction-city-icon" width="24" height="18" viewBox="-16 -8 32 24" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id))}</svg>
+    <svg class="faction-city-icon" width="26" height="24" viewBox="-21 -19 42 37" color="${globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id)}" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id),'',globalThis.GameMapLandscape?.tier(option.city_profiles?.[f.city]))}</svg>
     <span class="faction-choice-body"><span class="faction-choice-heading">
       <span class="faction-choice-name">${escapeHtml(factionDisplayName(f))}</span>
       <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
@@ -780,7 +776,8 @@ function setPreviewFaction(id,focus=null,reveal=false){
 }
 function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[]}={}){
  const pad=Math.ceil(size/8);
- const above=[0,-17,'middle'];
+ const tablet=!!globalThis.GameMapLandscape;
+ const above=[0,tablet?-20-2*pad:-17,'middle'];
  const nearby=[above,[0,38,'middle'],[-23,8,'end'],[23,8,'start'],
   [-23,-13,'end'],[23,-13,'start'],[-23,29,'end'],[23,29,'start'],
   [-32,-19,'end'],[32,-19,'start'],[0,-36,'middle'],[0,54,'middle'],
@@ -805,7 +802,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   }
   return false;
  }
- for(const [x,y] of positions)indexBox(icons,[x-17,y-9,x+17,y+17]);
+ for(const [x,y] of positions)indexBox(icons,[x-17,y-(tablet?18:9),x+17,y+17]);
  // The wharf layer is above the grain labels and keeps its full hit target.
  for(const {position:[x,y]} of wharves)indexBox(icons,[x-12,y-12,x+12,y+12]);
  const top=world.y||0;
@@ -815,10 +812,11 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   // Unifont uses half-width digits. Count only the numeric topic suffix this way.
   const translated=GameI18n.t(name),suffix=translated.match(/ [+-]?[0-9,]+$/u);
   const width=(Array.from(translated).length-(suffix?suffix[0].length/2:0))*size;
+  const gutter=tablet?Math.ceil(size*.4):pad;
   const ownFrame=[x-21,y-13,x+21,y+21];
   const offset=offsets[city.id];
   const preferred=offset?.[0]===0&&offset[1]===-24&&offset[2]==='middle'?above:offset||above;
-  const wide=size>16?[[0,-15-pad,'middle'],[0,23+size,'middle'],[-22-pad,size/2,'end'],[22+pad,size/2,'start']]:[];
+  const wide=size>16&&tablet?[above,[0,22+size,'middle'],[-23-gutter,size/2,'end'],[23+gutter,size/2,'start']]:size>16?[[0,-15-pad,'middle'],[0,23+size,'middle'],[-22-pad,size/2,'end'],[22+pad,size/2,'start']]:[];
   const unique=new Map([...wide,preferred,...nearby].map(point=>[point.join(','),point]));
   if(!sparse){
    for(const dy of [-16,25,-28,38,-40,50])for(const dx of [-16,16,-28,28])
@@ -826,7 +824,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   }
   const candidates=[...unique.values()].map(([dx,dy,anchor])=>{
    const tx=x+dx,ty=y+dy,left=tx-(anchor==='middle'?width/2:anchor==='end'?width:0);
-   return {x:tx,y:ty,anchor,bounds:[left-pad,ty-size,left+width+pad,ty+pad*2]};
+   return {x:tx,y:ty,anchor,bounds:[left-gutter,ty-size,left+width+gutter,ty+pad*2]};
   });
   const fit=({bounds:b})=>b[0]>=world.x&&b[1]>=top&&b[2]<=world.x+world.width&&b[3]<=top+world.height
    &&!overlaps(b,ownFrame)&&!occupied(icons,b);
@@ -1029,7 +1027,12 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
   const sparse=auto&&(level<3||metric);
   const options={size,sparse,wharves,priority:sparse?rank:undefined};
   return layoutCityLabels(active,offsets,world,labelFor,visible,options)
-   .map(({city,name,x,y,anchor})=>`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`).join('');
+   .map(({city,name,x,y,anchor,bounds})=>{
+    const text=`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`;
+    if(!globalThis.GameMapLandscape||metric)return text;
+    const [l,t,r,b]=bounds;
+    return `<g class="city-tablet"><path d="M${l+3} ${t}H${r-3}l3 3V${b-3}l-3 3H${l+3}l-3-3V${t+3}Z"/>${text}</g>`;
+   }).join('');
  }
  return {settings,markup};
 }
@@ -1054,6 +1057,8 @@ function renderMap(){
  };
  const added=preview?.added_city_ids||view.catalog.added_city_ids||[],activeIds=new Set(active.map(c=>c.id));
  const reports=!preview&&game&&globalThis.GameMapDisasters?GameMapDisasters.project(game,view.catalog,activeIds):null;
+ const landscape=globalThis.GameMapLandscape;
+ const environment=landscape?.project(active,mapPosition,preview?null:view.catalog.weather,reports)||[];
  const cityProfiles=preview?.city_profiles||view.catalog.city_profiles||{};
  const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused),center=selected?mapPosition(selected):[760,440];
  const world=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
@@ -1068,7 +1073,7 @@ function renderMap(){
   scenario:preview?.id||view.catalog.scenario_id,preview:!!preview,focused,previewFaction:preview?.faction,
   mode:mapMode,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
   positions:board.map(c=>[c.id,mapPosition(c)]),
-  cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
+  cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),mapColor(owners[c.id]||'neutral'),!!c.settlement_site,cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
   added,capitals:factions.map(f=>f.city),player:game?.player,presentation:view.catalog.map_presentation,
   offsets:preview?.city_label_offsets||view.catalog.city_label_offsets||{},
   roads:preview?.road_additions||view.catalog.road_additions,
@@ -1076,7 +1081,7 @@ function renderMap(){
   seas:preview?.sea_routes||view.catalog.sea_routes||[],discovered:!preview?view.catalog.discovered_routes||[]:[],
   rivers:preview?.river_routes||view.catalog.river_routes||[],
   regional:preview?.regional_roads||view.catalog.regional_roads||[],
-  conditions,quakes,reports,regionalHazards:!preview&&!!view.catalog.map_regional,chronicle:preview?null:view.catalog.map_chronicle,field:preview?null:view.catalog.map_field,winter:!preview&&!!view.catalog.weather,
+  conditions,quakes,reports,environment,regionalHazards:!preview&&!!view.catalog.map_regional,chronicle:preview?null:view.catalog.map_chronicle,field:preview?null:view.catalog.map_field,winter:!preview&&!!view.catalog.weather,
   ...(wharves.length?{wharves:wharves.map(n=>[n.id,n.owner,n.status,n.position])}:{}),
   action:mapAction?{kind:mapAction.kind,source:mapAction.source,targets:mapAction.targets}:null
  });
@@ -1091,7 +1096,7 @@ function renderMap(){
  let namePlan,nameKey,roadSigns=[],lastScale;
  if(!reuseMap){
  const spritePixels=pixels=>pixels.map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4"/>`).join('');
- const spriteDefs=`<g id="castle-fill-pixels">${spritePixels(view.catalog.map_presentation.castle_fill_pixels)}</g><g id="castle-outline-pixels">${spritePixels(view.catalog.map_presentation.castle_outline_pixels)}</g>`;
+ const spriteDefs=landscape?.castles||`<g id="castle-fill-pixels">${spritePixels(view.catalog.map_presentation.castle_fill_pixels)}</g><g id="castle-outline-pixels">${spritePixels(view.catalog.map_presentation.castle_outline_pixels)}</g>`;
  const inactiveIds=view.catalog.map_presentation.inactive_castle_ids||[];
  const inactiveGround=view.catalog.map_presentation.inactive_castle_ground;
  const roadBed=view.catalog.map_presentation.city_road_bed;
@@ -1118,15 +1123,18 @@ function renderMap(){
   const [x,y]=mapPosition(c),owner=owners[c.id]||'neutral';
   const outpost=cityProfiles[c.id]?.kind==='frontier_outpost';
   const type=outpost?cityTypeLabel(cityProfiles[c.id]):'';
-  // Redraw the complete sprite over every road layer, including its outline.
-  // The baked outline is below dynamic roads; unowned silhouettes stay white.
+  const site=c.settlement_site&&owner==='neutral';
+  const tier=site?'site':globalThis.GameMapLandscape?.tier(cityProfiles[c.id]);
+  const grade=globalThis.GameMapLandscape?.tierName(tier,GameI18n.locale==='ja')||type;
   const position=outpost?'':` x="${x}" y="${y}"`;
-  const layers=c.settlement_site&&owner==='neutral'
+  const layers=site
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
-   :castleSprite(factionCastleColors(owner),position);
-  const sprite=outpost?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
+   :castleSprite(factionCastleColors(owner),position,tier);
+  const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
+  const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
+  const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}">${seal}</g>`:seal;
   const actionable=mapAction?.targets.includes(c.id);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"><title>${escapeHtml(mapCityName(c.id))} · ${type?escapeHtml(type)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title>${sprite}<rect class="city-hit-area" x="${x-21}" y="${y-21}" width="42" height="42" fill="transparent"/><rect class="city-outline" x="${x-20}" y="${y-11}" width="40" height="30"/></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title>${sprite}<rect class="city-hit-area" x="${x-21}" y="${y-21}" width="42" height="42" fill="transparent"/><rect class="city-outline" x="${x-20}" y="${y-11}" width="40" height="30"/></g>`;
  }).join('');
  const extras=preview?.road_additions||view.catalog.road_additions;
  const hazardous=!!(preview?preview.travel_hazards:view.catalog.travel_hazards);
@@ -1200,7 +1208,8 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
  <div id="map-dock" class="map-dock">
  <button type="button" id="map-roads" aria-controls="map-road-key" aria-pressed="false">${reports?battleText('路網・災情','経路・災害'):battleText('路網','経路')}</button>
@@ -1212,10 +1221,10 @@ function renderMap(){
   <span class="map-key sea">${battleText('海路','海路')}</span>${epicentres.notes}${roadLayers.notes}
  </div>
  ${!preview&&view.catalog.weather?`<div class="map-weather-control"><button id="map-weather" type="button" aria-pressed="false">${battleText('天氣','天候')}</button></div>`:''}
- ${!preview&&view.catalog.weather?`<div id="map-weather-key" hidden>${battleText('雪勢及積雪以圓點標示 · 水路由淺至深為浮冰、部分封凍、完全冰封','降雪・積雪は円で表示。水路は淡い順に流氷、一部結氷、全面結氷。')}</div>`:''}
+ ${!preview&&view.catalog.weather?`<div id="map-weather-key" hidden>${battleText('高山雪線為季節示意，圓點表示實際降雪及積雪 · 水路由淺至深為浮冰、部分封凍、完全冰封','山の雪線は季節の目安。実際の降雪・積雪は円で表示。水路は淡い順に流氷、一部結氷、全面結氷。')}</div>`:''}
  <div class="map-zoom-controls" role="group" aria-label="地图缩放比例（1–4倍）"><button id="map-zoom-out" aria-label="缩小地图" title="缩小地图">−</button><output id="map-zoom" aria-label="地图缩放比例（1–4倍）">100%</output><button id="map-zoom-in" aria-label="放大地图" title="放大地图">＋</button></div>
  <p id="map-gesture-help" class="visually-hidden">拖动地图；滚轮或双指缩放，范围1到4倍。</p>
- <div class="map-bottom-bar">${toolbar}<time id="map-date" datetime="${GameCalendar.iso(date)}" aria-label="${GameCalendar.text(date)}">${date.year}年<span>${date.month}月${GameCalendar.period(date.day)}</span></time></div>
+ <div class="map-bottom-bar">${toolbar}<time id="map-date" data-season="${landscape?.seasonName(date.month)||''}" datetime="${GameCalendar.iso(date)}" aria-label="${GameCalendar.text(date)}">${date.year}年<span>${date.month}月${GameCalendar.period(date.day)}</span></time></div>
  </div>${picker}${reports?'<dialog id="map-disasters" aria-labelledby="disaster-heading"></dialog>':''}${mapAction&&!marchMap?actionPrompt:''}</div>
  ${marchMap?`<div class="map-march-panel" id="map-march-panel">${actionPrompt}<section id="map-march-preview" aria-labelledby="map-march-heading" hidden>
   <h3 id="map-march-heading" tabindex="-1"></h3><div id="map-march-detail" role="status" tabindex="0"></div>
@@ -1322,7 +1331,7 @@ function renderMap(){
  $('#map-zoom-out').onclick=()=>mapNavigation.zoomBy(1/1.25);$('#map-zoom-in').onclick=()=>mapNavigation.zoomBy(1.25);
  $('#city-jump').onchange=()=>choose($('#city-jump').value);
  $('#map-labels').onclick=()=>{cityLabels={major:'giant',giant:'large',large:'all',all:'none',none:'major'}[cityLabels];renderMap();};
- updateMapWeather(active);
+ updateMapWeather(environment);
  if($('#cancel-map-action'))$('#cancel-map-action').onclick=cancelMapAction;
  for(const el of wharves.length ? document.querySelectorAll('[data-map-wharf]') : []){
   const open=()=>{if(!busy&&!mapAction)openInfrastructure(el.dataset.mapWharf);};
@@ -1360,16 +1369,15 @@ const WINTER_REGION_NAMES={
 };
 const WINTER_SNOW_NAMES=[['無雪','降雪なし'],['小雪','小雪'],['大雪','大雪'],['暴雪','吹雪']];
 const WINTER_ICE_NAMES=[['通航','通航'],['浮冰','流氷'],['部分封凍','一部結氷'],['完全冰封','全面結氷']];
-function updateMapWeather(cities){
+function updateMapWeather(environment){
  const button=$('#map-weather'),layer=$('#map-weather-layer'),weather=view.catalog.weather;
  if(!button||!layer||!weather)return;
  const paint=()=>{
   button.setAttribute('aria-pressed',String(weatherLayerVisible));
   $('#map-weather-key').hidden=!weatherLayerVisible;
-  layer.innerHTML=weatherLayerVisible?cities.map(city=>{
-   const row=weather.regions[weather.cities[city.id]?.climate_region_id];
-   if(!row||!row.severity&&!row.depth)return '';
-   const [x,y]=mapPosition(city),level=Math.max(row.severity,row.depth>=5?2:1);
+  layer.innerHTML=weatherLayerVisible?environment.map(({xy:[x,y],severity,depth})=>{
+   if(!severity&&!depth)return '';
+   const level=Math.max(severity,depth>=5?2:1);
    return `<circle cx="${x+15}" cy="${y-11}" r="${5+level}" class="map-weather-snow" data-snow-level="${level}"/>`;
   }).join(''):'';
   for(const path of $('#world-map').querySelectorAll('[data-river-reach]')){

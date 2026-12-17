@@ -587,6 +587,9 @@
   }
   function refresh(keep){
    frame.dataset.layersOff=[...hidden].join(' ');
+   for(const mark of frame.querySelectorAll('.land-impacts [data-impact]')){
+    mark.style.display=hidden.has(mark.dataset.impact)?'none':'';
+   }
    list=visible(rows,hidden);
    trigger.dataset.l10nNative=locale();
    trigger.textContent=tc('圖層・災情','レイヤー・災害')+' '+list.length;

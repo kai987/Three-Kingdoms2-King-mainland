@@ -295,6 +295,23 @@ class WebBuildBoundaries(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Stale regional map'):
                 WEB.verify_regional_map(raw)
 
+    def test_season_layers_publish_static_assets_and_refuse_stale_art(self):
+        names = WEB.static_allowlist()
+        self.assertEqual(names['map-landscape.js'], 'map-landscape.js')
+        self.assertNotIn('map-source/seasons.json', names)
+        assets = {name: WEB.safe_read(WEB.HERE, names[name]) for name in WEB.SEASON_MAPS}
+        WEB.verify_seasons(assets)
+        assets.update({'map-landscape.js': b'test', 'paths.js': b'paths',
+                       'browser-engine.js': b'engine', 'browser-engine-worker.js': b'worker'})
+        tag = b'  <script src="/map-landscape.js" defer></script>'
+        first = WEB.rewrite_html(tag, assets)
+        self.assertRegex(first, rb'data-seasons="[a-f0-9]{64}"')
+        for name in WEB.SEASON_MAPS:
+            changed = {**assets, name: assets[name][:-1]}
+            with self.assertRaisesRegex(ValueError, 'Stale seasonal layers'):
+                WEB.verify_seasons(changed)
+            self.assertNotEqual(first, WEB.rewrite_html(tag, changed))
+
     def test_terrain_image_cache_key_tracks_the_published_bitmap(self):
         assets = {'map-terrain.js': b'terrain-loader',
                   'assets/map-regions.webp': b'current-map-image',

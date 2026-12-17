@@ -65,3 +65,23 @@ realm.reset();
 assert.equal(realm.status(snapshot).targets.size,0);
 assert.equal(scans,3);
 console.log('Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed');
+
+// Labels must stay inside the same realm as the territory under their centres.
+{
+ require('../game/map-relief.js');
+ const source=JSON.parse(require('node:fs').readFileSync('game/data/campaigns/219-07.json'));
+ const active=source.cities.filter(c=>source.active_cities.includes(c.id));
+ const sites=active.map(c=>[c.id,...c.position]);
+ const owners=active.map(c=>source.initial_owners[c.id]||'neutral');
+ const mesh=R.geography(globalThis.GameMapRelief)(sites,source.world);
+ const anchors=R.titleSites(mesh,sites,owners);
+ assert.deepEqual(anchors.map(a=>owners[a.i]).sort(),['gongsun','shi_xie','shu','wei','wu']);
+ for(const {i,x,y} of anchors){
+  const k=Math.floor(y/2)*mesh.grid.width+Math.floor(x/2);
+  assert.equal(owners[mesh.zones[k]-1],owners[i]);
+  assert([1,2].includes(mesh.grid.costs[k]));
+ }
+ assert.deepEqual(R.titleSites(mesh,sites,owners.map(()=>'neutral')),[]);
+ assert(mesh.edges.some(e=>e.d.includes('Q')));
+ console.log('Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed');
+}

@@ -1,0 +1,41 @@
+[WebServer] (node:81754) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:81756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves (6.8s)
+
+
+  1) [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "shi_xie",
+        "shu",
+        "wei",
+        "wu",
+      ]
+
+      61 |   await expect(page.locator('.season-tablet')).toContainText('夏秋冬春'[i]);
+      62 |   const titles=await scene.locator('[data-realm-title]').evaluateAll(items=>items.map(el=>[el.dataset.realmTitle,el.textContent]));
+    > 63 |   expect(titles.map(t=>t[0]).sort()).toEqual(['shu','wei','wu']);
+         |                                      ^
+      64 |   expect(new Set(titles.map(t=>t[1])).size).toBe(3);
+      65 |   await expect(scene.locator('.city-hit .map-fort')).toHaveCount(Object.keys(original.state.cities).length);
+      66 |   await expect(scene.locator('.city-tablet').first()).toBeVisible();
+        at docs/verification/map-26/seasons.spec.mjs:63:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/map26-try/seasons-Map-2-6-seasonal-c-0e91c-ags-survive-four-real-saves-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/map26-try/seasons-Map-2-6-seasonal-c-0e91c-ags-survive-four-real-saves-desktop-chromium/error-context.md
+
+  1 failed
+    [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves

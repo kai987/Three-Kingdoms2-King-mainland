@@ -1,0 +1,55 @@
+[WebServer] (node:82998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 22 tests using 1 worker
+
+(node:82999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (9.4s)
+  ✓   2 [desktop-chromium] › tests/browser_ui.spec.mjs:564:1 › faction resources show current allies and large factions receive 40 command books (12.1s)
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:780:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (9.0s)
+  ✓   4 [desktop-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (5.6s)
+
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:1140:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (8.3s)
+
+  ✓   6 [desktop-chromium] › tests/browser_ui.spec.mjs:1446:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.1s)
+
+  ✓   7 [desktop-chromium] › tests/browser_ui.spec.mjs:1496:1 › Map 2.0 switches live topics without resetting the camera or changing saves (8.0s)
+
+  ✓   8 [desktop-chromium] › tests/browser_ui.spec.mjs:1619:1 › Map 1.3 distinguishes intensity, active fire, warnings and history across turns (11.1s)
+  ✓   9 [desktop-chromium] › tests/browser_ui.spec.mjs:2796:1 › Han Sui and the December 212 Shu opening remain playable with reviewed frontier ownership (11.8s)
+  ✓  10 [desktop-chromium] › tests/browser_ui.spec.mjs:5497:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (11.6s)
+Map 2.3 desktop-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  11 [desktop-chromium] › tests/browser_ui.spec.mjs:5549:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (27.2s)
+(node:83237) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  12 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (10.4s)
+  ✓  13 [touch-chromium] › tests/browser_ui.spec.mjs:564:1 › faction resources show current allies and large factions receive 40 command books (12.1s)
+  ✓  14 [touch-chromium] › tests/browser_ui.spec.mjs:780:1 › observer speed changes cadence without resuming a pause and city counts follow ownership (9.1s)
+  ✓  15 [touch-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (6.1s)
+
+  ✓  16 [touch-chromium] › tests/browser_ui.spec.mjs:1140:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (9.3s)
+
+  ✓  17 [touch-chromium] › tests/browser_ui.spec.mjs:1446:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.6s)
+
+  ✓  18 [touch-chromium] › tests/browser_ui.spec.mjs:1496:1 › Map 2.0 switches live topics without resetting the camera or changing saves (7.9s)
+
+  ✓  19 [touch-chromium] › tests/browser_ui.spec.mjs:1619:1 › Map 1.3 distinguishes intensity, active fire, warnings and history across turns (11.5s)
+  ✓  20 [touch-chromium] › tests/browser_ui.spec.mjs:2796:1 › Han Sui and the December 212 Shu opening remain playable with reviewed frontier ownership (12.8s)
+  ✓  21 [touch-chromium] › tests/browser_ui.spec.mjs:5497:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (12.0s)
+Map 2.3 touch-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  22 [touch-chromium] › tests/browser_ui.spec.mjs:5549:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (27.6s)
+
+  22 passed (4.2m)

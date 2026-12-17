@@ -37,6 +37,7 @@ PYODIDE_HASHES = {
 }
 LICENSE_HASH = '1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5'
 REGIONAL_MAP = 'assets/map-regions.webp'
+SEASON_MAPS = tuple(f'assets/map-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter')) + ('assets/map-land.png',)
 EXTRA_ASSETS = ('paths.js', 'browser-engine.js', 'browser-engine-worker.js')
 BUILD_SCHEMA = 'tk2-static-build-v1'
 
@@ -79,6 +80,18 @@ def verify_regional_map(raw):
             or raw[8:12] != b'WEBP' or record.get('sha256') != sha256(raw)
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}):
         raise ValueError('Stale regional map. Run node game/render_regional_map.cjs')
+
+
+def verify_seasons(assets):
+    record = json.loads(safe_read(HERE, 'map-source/seasons.json'))
+    sources = ('render_seasons.cjs', 'map-relief.js', 'map-source/hydrology-ground.png',
+               'map-source/regional-metres.zlib')
+    if (record.get('schema') != 'map-seasons-v1'
+            or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}
+            or record.get('outputs') != {name: sha256(assets.get(name, b'')) for name in SEASON_MAPS}
+            or max(len(assets[name]) for name in SEASON_MAPS) >= 2*1024*1024
+            or sum(len(assets[name]) for name in SEASON_MAPS) >= 6*1024*1024):
+        raise ValueError('Stale seasonal layers. Run node game/render_seasons.cjs')
 
 
 def static_allowlist():
@@ -146,6 +159,11 @@ def rewrite_html(raw, assets=None):
 
         tag = re.sub(r'\b' + attribute + r'\s*=\s*([\"\'])([^\"\']*)\1',
                      version_url, tag, flags=re.IGNORECASE)
+        if (assets and 'map-landscape.js' in assets and match[1].lower() == 'script'
+                and re.search(r"""\bsrc\s*=\s*(["'])map-landscape\.js(?:[?#][^"']*)?\1""", tag, re.I)):
+            tag = re.sub(r"""\sdata-seasons\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
+            stamp = sha256(json_bytes([sha256(assets[key]) for key in SEASON_MAPS]))
+            tag = tag[:-1] + ' data-seasons="' + stamp + '">'
         terrain = (assets or {}).get(REGIONAL_MAP)
         if (terrain is not None and match[1].lower() == 'script'
                 and re.search(r'\bsrc\s*=\s*([\"\'])map-terrain\.js(?:[?#][^\"\']*)?\1',
@@ -299,6 +317,7 @@ def build(output):
                 raw = rewrite_css(raw, name)
             assets[name] = raw
         verify_regional_map(assets[REGIONAL_MAP])
+        verify_seasons(assets)
         assets['index.html'] = rewrite_html(assets['index.html'], assets)
         for name, raw in assets.items():
             put(staging, name, raw)

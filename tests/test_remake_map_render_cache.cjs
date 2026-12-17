@@ -272,3 +272,61 @@ console.log('map render cache: same-scene SVG/control/focus/navigation reuse, cu
  const digest=require('node:crypto').createHash('sha256').update(JSON.stringify(results)).digest('hex');
  assert.equal(digest,'5e4349c36e07fc10f71d67c860df5de0f62e3e303a16a339fbeba52e1f85b394','label placement changed across strip boundaries');
 }
+
+// Real Map 2.6 layer. No intermediate city lists or scans on camera updates.
+{
+ const check=environment(),land=require('../game/map-landscape.js');
+ const {context,counts}=check;
+ let calls=0,reads=0,draws=0;
+ context.GameMapLandscape={...land,project(...args){calls++;return land.project(...args);},
+  paint(...args){draws++;return land.paint(...args);}};
+ const weather={cities:{a:{climate_region_id:'north'},b:{climate_region_id:'south'}},
+  regions:{north:{severity:1,depth:4,depth_limit:30},south:{severity:0,depth:0}}};
+ context.mapMode='custom'; // Keep camera mode constant when isolating a weather-only update.
+ context.weatherLayerVisible=true;
+ context.cityTypeLabel=()=>land.tierName('outpost',false);
+ context.view.catalog.weather=weather;
+ const position=context.mapPosition;
+ context.mapPosition=c=>{reads++;return position(c);};
+ const saved=JSON.stringify(context.view.game);
+ check.render();
+ assert.match(check.markup(),/data-season="winter"/);
+ assert.match(check.markup(),/data-footprint="a" data-depth="4"/);
+ assert.doesNotMatch(check.markup(),/data-footprint="b"/);
+ const first=reads;
+ context.mapNavigation.zoomBy(1.25);context.mapNavigation.focus(150,170,2);
+ assert.equal(reads,first);assert.equal(calls,1);
+ weather.regions.north.snowpack_risk=9000;
+ check.render();assert.equal(counts.writes,1);assert.equal(draws,1);
+ weather.regions.north.depth=11;
+ check.render();assert.equal(counts.writes,2);assert.equal(draws,2);
+ assert.match(check.markup(),/data-footprint="a" data-depth="11"/);
+ weather.regions.north={depth:0,severity:0};
+ check.render();assert.equal(counts.writes,3);
+ assert.doesNotMatch(check.markup(),/data-footprint=/);
+ assert.equal(JSON.stringify(context.view.game),saved);
+ context.view.game.month=3;
+ check.render();assert.match(check.markup(),/data-season="spring"/);
+ assert.equal(calls,5);assert.equal(draws,4);
+ assert.match(check.markup(),/data-tier="giant"[^>]*><use class="fort-walls" href="#fort-giant"/);
+ for(const [profile,icon] of [[{tier:'normal'},'normal'],[{tier:'large'},'large'],
+   [{tier:'normal',kind:'frontier_outpost'},'outpost'],[{tier:'giant'},'giant']]){
+  context.view.catalog.city_profiles.a=profile;
+  const before=counts.writes;
+  check.render();check.render();
+  assert.equal(counts.writes,before+1);
+  const city=check.markup().split('data-city="a"')[1].split('class="city-hit-area"')[0];
+  assert(city.includes('data-tier="'+icon+'"'));
+  assert(city.includes('href="#fort-'+icon+'"'));
+ }
+ context.view.game.cities.a.owner='neutral';
+ context.view.catalog.cities[0].settlement_site=true;
+ check.render();
+ assert.match(check.markup(),/data-tier="site"/);
+ const old=counts.writes;
+ context.view.catalog.cities[0].settlement_site=false;
+ check.render();
+ assert.equal(counts.writes,old+1);
+ assert.doesNotMatch(check.markup(),/data-tier="site"/);
+ console.log('Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed');
+}

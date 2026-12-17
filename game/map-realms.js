@@ -73,18 +73,20 @@
   const x=v=>(v%stride)*step,y=v=>Math.floor(v/stride)*step;
   const move=v=>'M'+x(v)+' '+y(v);
   const line=(a,b)=>a%stride===b%stride?'V'+y(b):'H'+x(b);
-  function add(id,a,b){
+  function add(id,a,b,d){
    if(!id)return;
    const links=sides[id];
    if(!links.has(a))links.set(a,[]);
-   links.get(a).push(b);
+   links.get(a).push({to:b,d});
   }
   function segment(a,b,start,end){
-   add(a,start,end);add(b,end,start);
-   if(!a||!b)return;
+   if(!a||!b){
+    add(a,start,end,line(start,end));add(b,end,start,line(end,start));
+    return;
+   }
    const left=Math.min(a,b),right=Math.max(a,b),key=left*(count+1)+right;
-   if(!edges.has(key))edges.set(key,{a:left-1,b:right-1,d:''});
-   edges.get(key).d+=move(start)+line(start,end);
+   if(!edges.has(key))edges.set(key,{a:left-1,b:right-1,segments:[]});
+   edges.get(key).segments.push(a===left?[start,end]:[end,start]);
   }
   // Sweep along grid lines, combining collinear unit edges of the same pair.
   for(const vertical of [false,true]){
@@ -102,6 +104,83 @@
     }
    }
   }
+  // A single chain supplies the visible rim and both adjacent colour fills.
+  // Coasts are never moved. Shore contacts and multi-way junctions are fixed.
+  // Eighths and their midpoints are exact in binary, including reversed
+  // traversal. Decimal tenths produced inconsistent scan-line ties.
+  const point=v=>[x(v),y(v)],round=v=>Math.round(v*8)/8;
+  function knots(nodes){
+   const result=[point(nodes[0])],last=nodes.length-1;
+   for(let i=1;i<last;i++){
+    const v=nodes[i],[cx,cy]=point(v);
+    const col=v%stride,row=Math.floor(v/stride);
+    let shore=false,river=false;
+    for(let j=row-2;j<row+2&&!shore;j++)for(let k=col-2;k<col+2;k++){
+     const cost=k>=0&&k<w&&j>=0&&j<h?grid.costs[j*w+k]:0;
+     if(!cost){shore=true;break;}
+     if(cost===3)river=true;
+    }
+    if(shore){
+     // Double controls interpolate the original vertex at a narrow shore.
+     result.push([cx,cy],[cx,cy]);continue;
+    }
+    if(i%2===0&&i<last-1)continue;
+    const radius=Math.min(4,i,last-i);
+    let a=0,b=0;
+    for(let j=-radius;j<=radius;j++){
+     const weight=radius+1-Math.abs(j);
+     a+=x(nodes[i+j])*weight;b+=y(nodes[i+j])*weight;
+    }
+    a/=(radius+1)**2;b/=(radius+1)**2;
+    // Continuous displacement in world coordinates. The same bend crosses
+    // tile boundaries and persists through save/load and changes of owner.
+    const strength=Math.min(1,i/4,(last-i)/4)*(river ? .28 : 1);
+    const dx=strength*(1.95*Math.sin(cy*.124+cx*.043)+.82*Math.sin(cy*.245-cx*.097));
+    const dy=strength*(1.83*Math.cos(cx*.129-cy*.027)+.87*Math.sin(cx*.267+cy*.092));
+    const limit=n=>Math.min(3.125,Math.max(-3.125,n));
+    result.push([round(cx+limit(a-cx+dx)),round(cy+limit(b-cy+dy))]);
+   }
+   result.push(point(nodes[last]));
+   return result;
+  }
+  function curve(points){
+   let d='';
+   for(let i=1;i<points.length-1;i++){
+    const [u,v]=points[i],[a,b]=points[i+1];
+    const end=i===points.length-2;
+    d+='Q'+u+' '+v+' '+(end?a:(u+a)/2)+' '+(end?b:(v+b)/2);
+   }
+   return d;
+  }
+  function link({a,b,segments}){
+   const next=new Map(),degree=new Map(),done=new Set();
+   for(const e of segments){
+    next.set(e[0],e);
+    for(const v of e)degree.set(v,(degree.get(v)||0)+1);
+   }
+   let d='';
+   function follow(edge){
+    if(done.has(edge))return;
+    const start=edge[0],chain=[start];
+    let end=start;
+    while(edge&&!done.has(edge)){
+     done.add(edge);
+     const [p,q]=edge,delta=Math.sign(q-p)*(x(p)===x(q)?stride:1);
+     for(let v=p;v!==q;v+=delta)chain.push(v+delta);
+     end=q;edge=degree.get(q)===2?next.get(q):null;
+    }
+    const straight=chain.length<=4&&segments.length===1;
+    const pts=straight?null:knots(chain);
+    const forward=pts&&pts.length>2?curve(pts):line(start,end);
+    const backward=pts&&pts.length>2?curve(pts.reverse()):line(end,start);
+    add(a+1,start,end,forward);add(b+1,end,start,backward);
+    d+=move(start)+forward;
+   }
+   for(const e of segments)if(degree.get(e[0])!==2)follow(e);
+   for(const e of segments)follow(e);
+   return {a,b,d};
+  }
+  const shared=[...edges.values()].map(link);
   const paths=sides.slice(1).map(links=>{
    let d='';
    while(links.size){
@@ -109,15 +188,15 @@
     let v=first;
     d+=move(v);
     do{
-     const next=links.get(v),to=next.pop();
+     const next=links.get(v),part=next.pop();
      if(!next.length)links.delete(v);
-     d+=line(v,to);v=to;
+     d+=part.d;v=part.to;
     }while(v!==first);
     d+='Z';
    }
    return d;
   });
-  return {paths,edges:[...edges.values()]};
+  return {paths,edges:shared};
  }
 
  function geography(relief){
@@ -128,7 +207,7 @@
    grid??=unpack(relief);
    if(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step)return null;
    const zones=partition(grid,sites);
-   result=trace(grid,zones,sites.length);
+   result={...trace(grid,zones,sites.length),zones,grid};
    key=signature;
    return result;
   };
@@ -178,8 +257,45 @@
   return {frontier,internal};
  }
 
+ // Largest clear square on owned land. Reserve the seals and the common
+ // label positions. Two grid sweeps regardless of the number of factions.
+ function titleSites({grid,zones},sites,owners){
+  const {width:w,height:h,step}=grid,groups=new Map(),lookup=[null];
+  sites.forEach(([,x,y],i)=>{
+   const owner=owners[i];
+   if(owner==='neutral'){lookup.push(null);return;}
+   if(!groups.has(owner))groups.set(owner,{owner,i,count:0,x:0,y:0});
+   const g=groups.get(owner);g.count++;g.x+=x;g.y+=y;lookup.push(g);
+  });
+  const dist=new Uint16Array(zones.length).fill(0xffff);
+  for(const [,x,y] of sites){
+   const a=Math.max(0,Math.floor((x-19)/step)),b=Math.min(w,Math.ceil((x+19)/step));
+   for(let j=Math.max(0,Math.floor((y-36)/step));j<Math.min(h,Math.ceil((y+20)/step));j++)
+    dist.fill(0,j*w+a,j*w+b);
+  }
+  for(let y=0,p=0;y<h;y++)for(let x=0;x<w;x++,p++){
+   const g=lookup[zones[p]];
+   if(!g||g.count<2||!x||!y||x===w-1||y===h-1||
+      g!==lookup[zones[p-1]]||g!==lookup[zones[p+1]]||
+      g!==lookup[zones[p-w]]||g!==lookup[zones[p+w]])dist[p]=0;
+   else dist[p]=Math.min(dist[p],1+Math.min(dist[p-1],dist[p-w-1],dist[p-w],dist[p-w+1]));
+  }
+  const anchors=[];
+  for(let y=h-2;y>0;y--)for(let x=w-2,p=y*w+x;x>0;x--,p--){
+   if(!dist[p])continue;
+   const r=dist[p]=Math.min(dist[p],1+Math.min(dist[p+1],dist[p+w-1],dist[p+w],dist[p+w+1]));
+   if(r*step<16||grid.costs[p]===3)continue;
+   const g=lookup[zones[p]],cx=(x+.5)*step,cy=(y+.5)*step;
+   const score=Math.min(54,r*step)-.11*Math.hypot(cx-g.x/g.count,cy-g.y/g.count);
+   if(!g.best||g.best.score<score)g.best={i:g.i,x:cx,y:cy,r:r*step,score};
+  }
+  for(const g of groups.values())if(g.best)anchors.push(g.best);
+  return anchors;
+ }
+
  const colour=(owner,catalog)=> {
   const value=catalog.faction_colors?.[owner]||catalog.map_presentation?.colors?.[owner];
+  if(root?.GameMapLandscape)return root.GameMapLandscape.pigment(owner,value);
   return owner==='neutral'?'#888d82':/^#[0-9a-f]{6}$/i.test(value)?value:'#ab9883';
  };
  const crown='<path d="M-10-5 -5-1 0-8 5-1 10-5 8 5H-8Z M-8 8H8" fill="#ffda69" stroke="#26160a" stroke-width="3" paint-order="stroke" stroke-linejoin="round"/>';
@@ -198,19 +314,19 @@
    </pattern><path id="realm-border" d="${internal}"/></defs>
    <g class="realm-tints" shape-rendering="crispEdges">${patches.join('')}</g>${hatching.join('')}
    <path class="realm-frontier" d="${frontier}"/>
-   <use class="realm-case" href="#realm-border"/><use class="realm-rim" href="#realm-border"/>`;
+   <use class="realm-halo" href="#realm-border"/><use class="realm-case" href="#realm-border"/><use class="realm-rim" href="#realm-border"/>`;
  }
 
  function create(relief){
   const geometry=geography(relief);
-  let last,layer,marks,mesh,signature,enabled=true;
+  let last,layer,marks,mesh,signature,domain,anchors,enabled=true;
   function status({game,catalog,revision}){
    if(last?.game!==game||last?.catalog!==catalog||last?.revision!==revision){
     last={game,catalog,revision,seats:headquarters(game,catalog),targets:contested(game)};
    }
    return last;
   }
-  function reset(){last=layer=marks=mesh=signature=null;enabled=true;}
+  function reset(){last=layer=marks=mesh=signature=domain=anchors=null;enabled=true;}
   function paint(context){
    const {stage,game,catalog,world,active,position,escape}=context;
    const host=stage.querySelector('#realm-areas'),pins=stage.querySelector('#realm-marks');
@@ -222,15 +338,25 @@
    if(!shape)return;
    const owners=sites.map(([id])=>game.cities[id].owner);
    const colours=owners.map(owner=>colour(owner,catalog));
-   const key=JSON.stringify([owners,colours,[...seats],[...targets]]);
+   const ownership=JSON.stringify(owners);
+   if(mesh!==shape||domain!==ownership){
+    anchors=titleSites(shape,sites,owners);domain=ownership;
+   }
+   const names=anchors.map(({i})=>context.owner(sites[i][0]));
+   const key=JSON.stringify([ownership,colours,names,[...seats],[...targets]]);
    if(mesh!==shape||key!==signature){
     // Build detached once. A date/focus-only scene replacement can reattach
     // the groups without parsing every border or projecting any grid cells.
     layer=host.cloneNode(false);marks=pins.cloneNode(false);
+    const titles=anchors.map(({i,x,y,r},j)=>{
+     const label=names[j],size=Math.min(42,Math.floor((r-1)*1.78/Math.max(2,[...label].length)));
+     if(size<14)return '';
+     return `<text class="realm-title" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" style="--realm-pigment:${colours[i]}">${escape(label)}</text>`;
+    }).join('');
     paintAreas(layer,shape,sites,owners,colours,targets,escape);
-    marks.innerHTML=sites.map(([id,x,y],i)=>{
+    marks.innerHTML=titles+sites.map(([id,x,y],i)=>{
      const base=seats.get(owners[i])===id;
-     return (base?`<g data-headquarters="${escape(id)}" transform="translate(${x} ${y+3})">${crown}</g>`:'')+
+     return (base?`<g data-headquarters="${escape(id)}" transform="translate(${x-11} ${y-11}) scale(.6)">${crown}</g>`:'')+
       (targets.has(id)?`<g data-contested="${escape(id)}" transform="translate(${x+16} ${y-7})">${conflict}</g>`:'');
     }).join('');
     mesh=shape;signature=key;
@@ -264,6 +390,7 @@
     <div><button type="button" data-realm-toggle aria-pressed="${enabled}">${t('疆域著色','領域表示')}</button>
      <button type="button" data-only="seat" aria-pressed="false">${icon(crown)}${base} ${seats.size}</button>
      <button type="button" data-only="conflict" aria-pressed="false" ${targets.size?'':'disabled'}>${icon(conflict)}${battle} ${targets.size}</button></div>
+    ${root?.GameMapLandscape?.legend(context.language==='ja')||''}
     <p>${t('疆域依地形與城主推算。實線分隔勢力，虛線接中立地，斜紋標示可見的進攻目標。','地形と所属都市から推定。実線は勢力境界、破線は中立地との境、斜線は確認済みの攻撃目標です。')}</p>
    </div><div class="topic-rows realm-rows">${sections.join('')}</div>`;
   }
@@ -283,7 +410,7 @@
   }
   return {status,paint,reset,list,control};
  }
- const api={unpack,seed,partition,trace,geography,headquarters,contested,borders,create};
+ const api={unpack,seed,partition,trace,geography,titleSites,headquarters,contested,borders,create};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapRealms=api;
 })(typeof window==='object'?window:null);

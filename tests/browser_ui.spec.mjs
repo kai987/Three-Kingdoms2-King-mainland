@@ -951,6 +951,10 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  // Sample the same world cells on the final 2x painting, including under bridges.
  // A correct hydrology source alone does not prove that players can see it.
  await expect.poll(()=>page.evaluate(async()=>await GameMapTerrain.controller.ready)).toBe(true);
+ await expect(map.locator('#map-landscape')).toHaveAttribute('data-season','autumn');
+ await expect(map.locator('#map-landscape > image')).toHaveAttribute('href',/map-autumn[.]webp[?]v=[a-f0-9]{64}$/);
+ await expect(map.locator('.city-tablet').first()).toBeVisible();
+ await expect(map.locator('.map-fort').first()).toBeVisible();
  const visibleWater=await map.evaluate(async svg=>{
   const background=[...svg.children].find(node=>node.localName==='image');
   const href=background.getAttribute('href'),image=new Image();image.src=href;await image.decode();
@@ -1624,6 +1628,8 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  await modal.locator('[data-locate]').click();
  const mark=map.locator('[data-disaster-city=jingzhao]');
  await expect(mark).toHaveAttribute('data-symbol','fire');
+ const burn=map.locator('[data-footprint=jingzhao] [data-impact=fire]');
+ await expect(burn).toBeVisible();
  await expect(mark).toBeInViewport();
  expect(await mark.evaluate(el=>{
   const rect=el.querySelector('rect').getBoundingClientRect();
@@ -1633,6 +1639,10 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  await page.screenshot({path:testInfo.outputPath('atlas.png'),scale:'css',animations:'disabled'});
  await mark.press('Enter');await expect(modal).toBeVisible();
  await modal.locator('[data-back]').click();
+ await modal.locator('[data-layer=fire]').click();
+ await expect(burn).toBeHidden();
+ await modal.locator('[data-layer=fire]').click();
+ await expect(burn).toBeVisible();
  await modal.locator('[data-layer=history]').click();
  await modal.locator('[data-dismiss]').click();
  for(let i=0;i<2;i++){
@@ -1645,6 +1655,7 @@ test('Map 1.3 distinguishes intensity, active fire, warnings and history across 
  }
  await expect(map.locator('[data-intensity-band]')).toHaveCount(0);
  await expect(map.locator('[data-symbol=fire]')).toHaveCount(0);
+ await expect(burn).toHaveCount(0);
  await page.locator('#map-layers').click();
  await expect(modal.locator('[data-layer=history]')).toHaveAttribute('aria-pressed','true');
  await modal.locator('[data-report=jingzhao]').click();
@@ -5510,6 +5521,8 @@ for turn in (4,7):
   if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
  }
  await loadTurn(0);
+ await expect(page.locator('[data-footprint=yizhou] [data-impact=flood]')).toBeVisible();
+ await expect(page.locator('[data-footprint=yizhou] [data-impact=typhoon]')).toHaveCount(0);
  const snapshot=await tacticalSave(page);
  for(const [locale,cause,carry] of [['zh-Hant','颱風','上月災損'],['ja','台風','前月の被害']]){
   if(locale==='ja'){

@@ -1024,8 +1024,8 @@ max-height:288px
 }
 }
 
-/* Keep the native32px silhouette; unowned castles cover the baked black border in white. */
-.city-hit .castle-fill,.city-hit .castle-border{stroke:none;shape-rendering:crispEdges}
+/* City glyphs are scaled independently of the terrain texture. */
+.city-hit .castle-fill,.city-hit .castle-border{stroke:none;shape-rendering:geometricPrecision}
 .map-bottom-bar{display:contents}
 .map-labels-full{display:none}
 #map-date{grid-row:1;grid-column:5;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px;white-space:nowrap;font:15px/1.2 var(--display);color:#382817}
@@ -1151,7 +1151,6 @@ stroke-dasharray:7 3
 }
 .map-toolbar button.selected:hover:not(:disabled){background:#000;color:var(--paper)}
 
-/* Unowned castles are solid white and have no faction ownership bar. */
 /* Every land surface uses the same ink and casing. Widths are in screen
    pixels, stepped with the fitted camera scale, including mobile overview. */
 #world-map{--road-bed:2.65;--road-ink:1.25;--lane:1.3}
@@ -1351,7 +1350,7 @@ body[data-map-screen] #world-map{height:100%;width:100%;background:#080e0e;aspec
 body[data-map-screen] :is(.mobile-inspector-bar,#map-fullscreen){display:none}
 body[data-map-screen] #notice:not(:empty){
  position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
- z-index:6;max-width:min(90vw,720px);max-height:18dvh;overflow:auto;background:var(--paper)
+ z-index:6;max-width:min(90vw,720px);max-height:18dvh;overflow:auto;background:#112824ed;color:#ffeccc;border:1px solid #d3b674;border-radius:4px
 }
 body[data-map-screen] .map-frame>.map-action-prompt{position:absolute;top:8px;left:8px;right:8px}
 #map-tray:not([hidden]){
@@ -1563,14 +1562,21 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 
 /* Map 2.1. Land below the road network, small insignia above the castles. */
 #stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
-#stage[data-topic=realm][data-realms=on] #world-map image{filter:saturate(.44) brightness(.82)}
-.realm-tints {opacity:.48}
-.realm-tints [data-faction=neutral]{fill-opacity:.31}
-.realm-case,.realm-frontier,.realm-rim{
- fill:none;stroke:#241b16;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;
+#stage[data-topic=realm][data-realms=on] #world-map>image{filter:saturate(1.08) brightness(.97)}
+.realm-tints{opacity:.53;mix-blend-mode:color}
+.realm-tints [data-faction=neutral]{fill-opacity:.07}
+.realm-case,.realm-frontier,.realm-rim,.realm-halo{
+ fill:none;stroke:#473525;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round
 }
-.realm-frontier{stroke:#ffecbd;stroke-width:1.65;stroke-dasharray:4 4;stroke-opacity:.84}
-.realm-rim{stroke:#ffe6aa;stroke-width:1.35}
+.realm-frontier{stroke:#ffe7b0;stroke-width:1.2;stroke-dasharray:4 4;stroke-opacity:.74}
+.realm-halo{stroke:#ffcc6d;stroke-width:5.6;opacity:.23}
+.realm-rim{stroke:#ffe5aa;stroke-width:1.08}
+.realm-title{
+ font-family:"Kaiti TC","STKaiti","KaiTi","YuMincho","Songti TC",serif;
+ fill:color-mix(in srgb,var(--realm-pigment) 20%,#fff8df);font-weight:700;letter-spacing:.055em;
+ stroke:color-mix(in srgb,var(--realm-pigment) 45%,#292418);stroke-width:.09em;
+ paint-order:stroke;stroke-linejoin:round;opacity:.93;pointer-events:none
+}
 #map-topic-list .realm-options{padding:10px 12px 0;background:#1b3330}
 #map-topic-list .realm-options div{display:flex;gap:5px}
 #map-topic-list .realm-options button{
@@ -1708,3 +1714,46 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #grain-routes :is(.haul-head,circle){fill:currentColor;stroke:#102824;stroke-width:1.5}
 #grain-key:has(.haul-key){flex-wrap:wrap;justify-content:center;row-gap:2px;width:max-content;max-width:97%}
 .haul-key [data-leg]{font-weight:bold}
+
+/* Map 2.6. The ground stencil clips local effects, never the routes or targets. */
+#map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
+#world-map>image:not([href*="map-regions.webp"])~#map-landscape{display:none}
+#stage[data-network=true] #map-landscape image{filter:none}
+#stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
+#stage:not([data-topic=disaster]) .land-impacts{opacity:.82}
+#stage[data-topic=realm]:not([data-network=true]) .road-line{stroke:#64462c}
+#stage[data-topic=realm]:not([data-network=true]) :is(.road-underlay,.road-line){opacity:.73}
+.city-tablet path{fill:#111e1c;fill-opacity:.94;stroke:#e2bf78;stroke-width:.9;stroke-linejoin:round;pointer-events:none}
+.city-tablet .map-city-name{
+ font-family:"Songti TC","Hiragino Mincho ProN","Noto Serif CJK TC",serif;
+ fill:#fff0c9;font-weight:600;stroke:none;font-size:.96em
+}
+.map-fort{pointer-events:none}
+#world-map .city-hit:is(:hover,:focus-visible,.selected) .city-outline{
+ stroke:#ffdc76;stroke-dasharray:none;stroke-width:2;rx:5;ry:5;filter:drop-shadow(0 1px 1px #211306)
+}
+#map-date:before{content:attr(data-season);color:#693715;font-weight:bold}
+.season-tablet{display:none}
+body[data-map-screen][data-map-panel=""] .season-tablet{
+ display:flex;position:absolute;top:max(10px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));
+ padding:5px 13px;gap:12px;align-items:center;pointer-events:none;color:#ffedc5;background:#112325ee;
+ border:1px solid #efcf88;outline:1px solid #352717;border-radius:4px;
+ font:600 16px/1.22 "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.05em;
+ box-shadow:inset 0 0 0 2px #594832,0 2px 5px #17100366
+}
+.season-tablet b{color:#ffda87}
+body[data-map-screen] #map-topics{
+ background:linear-gradient(#1f3534,#0c1e1e);border-color:#d8b978;
+ box-shadow:inset 0 0 0 2px #594832,0 2px 6px #07171680;padding:3px
+}
+body[data-map-screen] #map-topics button{font-family:"Songti TC","Hiragino Mincho ProN",serif;font-weight:600}
+body[data-map-screen] #map-topics button[aria-pressed=true]{
+ background:linear-gradient(#ffedb7,#e4b963);border:1px solid #fae6ae;box-shadow:inset 0 0 0 1px #ac7e3b
+}
+@media(max-width:600px){
+ body[data-map-screen][data-map-panel=""] .season-tablet{font-size:13px;padding:4px 9px;gap:6px}
+}
+
+#map-topic-list .fort-key{justify-content:space-around;padding-top:9px}
+.fort-key span{display:grid;justify-items:center;color:#f6d99d;font-size:13px;white-space:nowrap}
+.fort-key svg{display:block}

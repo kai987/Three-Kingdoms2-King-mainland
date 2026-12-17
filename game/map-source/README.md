@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 2.6](../../docs/map-26.md) 新增四季圖層及陸地遮罩。執行 `node game/render_seasons.cjs` 讀取同一份高程、地表格網與水系，用 `--check` 比對 [seasons.json](seasons.json) 和成品。水系或高程更新後須重建兩版顯示圖。
+
 [Map 2.5](../../docs/map-25.md) 的顯示底圖為 `../assets/map-regions.webp`。先按 `elevation-tiles.sha256` 投影並保存 `regional-metres.zlib`，再用 `regional-land.png` 局部筆觸和既有水系渲染。輸入與成品摘要見 `regional-render.json`。下列原有圖資仍供路網、城標、疆域、載入失敗回退與驗證使用。
 
 ## 原有圖資及更新順序
