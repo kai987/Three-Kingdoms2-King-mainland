@@ -1,0 +1,40 @@
+test_directed_parallel_allied_and_neutral_edges (test_remake_map_military.MilitaryMapTests.test_directed_parallel_allied_and_neutral_edges) ... ok
+test_earthquake_and_reopening_change_exposure (test_remake_map_military.MilitaryMapTests.test_earthquake_and_reopening_change_exposure) ... ok
+test_player_and_observer_projection_tracks_same_turn_order (test_remake_map_military.MilitaryMapTests.test_player_and_observer_projection_tracks_same_turn_order) ... ok
+test_worker_rejects_stale_and_ambiguous_reads (test_remake_map_military.MilitaryMapTests.test_worker_rejects_stale_and_ambiguous_reads) ... ok
+test_attack_can_stage_from_a_reachable_owned_city (test_remake_march_preview.MarchPreviewTests.test_attack_can_stage_from_a_reachable_owned_city) ... ok
+test_browser_route_quotes_are_read_only_and_bound_to_the_revision (test_remake_march_preview.MarchPreviewTests.test_browser_route_quotes_are_read_only_and_bound_to_the_revision) ... ok
+test_diplomacy_blocks_an_otherwise_adjacent_target (test_remake_march_preview.MarchPreviewTests.test_diplomacy_blocks_an_otherwise_adjacent_target) ... ok
+test_no_supplied_detour_does_not_replace_the_normal_transfer (test_remake_march_preview.MarchPreviewTests.test_no_supplied_detour_does_not_replace_the_normal_transfer) ... ok
+test_one_way_yellow_river_uses_only_the_downstream_leg (test_remake_march_preview.MarchPreviewTests.test_one_way_yellow_river_uses_only_the_downstream_leg) ... ok
+test_road_signs_track_the_exact_closed_curve_without_advancing_the_campaign (test_remake_march_preview.MarchPreviewTests.test_road_signs_track_the_exact_closed_curve_without_advancing_the_campaign) ... ok
+test_settled_city_requires_stopping_on_the_road (test_remake_march_preview.MarchPreviewTests.test_settled_city_requires_stopping_on_the_road) ... ok
+test_temporarily_closed_and_not_yet_open_corridors (test_remake_march_preview.MarchPreviewTests.test_temporarily_closed_and_not_yet_open_corridors) ... ok
+test_transfer_preview_quotes_and_commits_the_same_supplied_detour (test_remake_march_preview.MarchPreviewTests.test_transfer_preview_quotes_and_commits_the_same_supplied_detour) ... ok
+test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions (test_remake_march_preview.MarchPreviewTests.test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions) ... ok
+test_yinping_legacy_direction_applies_without_a_one_way_flag (test_remake_march_preview.MarchPreviewTests.test_yinping_legacy_direction_applies_without_a_one_way_flag) ... ok
+Ran 15 tests in 203.593s
+OK
+.
+----------------------------------------------------------------------
+Ran 1 test in 2.943s
+
+OK
+map actions: blocked and available route previews, target-bound dialogs, command-book guards, mobile map scroll/focus, shared supply overlay arrows and immutable state passed
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+Map 2.2: pressure, itinerary, reverse arrows, request reuse and late response isolation passed
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+browser scopes: all 79 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+Running 6 tests using 1 worker
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1415:1 › Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign (39.1s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1514:1 › Map 2.0 switches live topics without resetting the camera or changing saves (29.8s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:4408:1 › allied columns share ten attack slots and show the captor, loot and return city (1.1m)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:1415:1 › Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign (43.6s)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:1514:1 › Map 2.0 switches live topics without resetting the camera or changing saves (1.8m)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:4408:1 › allied columns share ten attack slots and show the captor, loot and return city (1.2m)
+  6 passed (6.1m)

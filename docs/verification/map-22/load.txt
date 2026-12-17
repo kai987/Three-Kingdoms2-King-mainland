@@ -1,0 +1,4 @@
+14:32  up 1 day,  9:37, 1 user, load averages: 65.73 92.78 83.93
+14:33  up 1 day,  9:39, 1 user, load averages: 29.67 73.70 77.51
+14:35  up 1 day,  9:41, 1 user, load averages: 58.30 65.99 73.67
+14:37  up 1 day,  9:43, 1 user, load averages: 36.82 55.58 68.55
