@@ -148,6 +148,20 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-topics",
+      "title": "Map 2.0 switches live topics without resetting the camera or changing saves",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-disasters",
       "title": "Map 1.2 combines filtered routes and neutral city losses without changing saves",
       "groups": [

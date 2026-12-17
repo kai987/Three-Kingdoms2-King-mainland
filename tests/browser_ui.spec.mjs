@@ -1408,6 +1408,69 @@ test('Disaster 1.5 reports losses and repairs the city wall once',async({page},t
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
+ await openBeltEarthquake(page,'63996',true,true,true,true);
+ await dismissHistoryOpening(page);
+ const original=await tacticalSave(page),city=original.state.cities.wuwei;
+ const bar=page.locator('#map-topics'),tab=id=>bar.locator('[data-topic='+id+']');
+ const index=bar.locator('#topic-index'),list=page.locator('#map-topic-list'),map=page.locator('#world-map');
+ const label=map.locator('[data-city-label=wuwei]');
+ await expect(tab('realm')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#city-jump').selectOption('wuwei');
+ await page.locator('#region').click();
+ await expect(map).toHaveAttribute('data-zoom','3');
+ const before=await map.getAttribute('viewBox'),svg=await map.elementHandle();
+ for(const [topic,n] of [['grain',city.grain],['army',city.reserves],
+      ['people',original.state.extension.city_development.cities.wuwei.population]]){
+  await tab(topic).click();
+  await expect(tab(topic)).toHaveAttribute('aria-pressed','true');
+  await expect(bar.locator('button[aria-pressed=true]')).toHaveCount(1);
+  await expect(label).toContainText(n.toLocaleString('en-US'));
+  await index.click();
+  await expect(list.locator('[data-locate=wuwei] b')).toHaveText(n.toLocaleString('en-US'));
+  await page.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  await expect(map).toHaveAttribute('viewBox',before);
+ }
+ await tab('transport').click();await index.click();
+ await expect(list).toContainText('目前沒有運輸隊');
+ await list.locator('[data-dismiss]').click();
+ await tab('disaster').click();await index.click();
+ await expect(page.locator('#map-disasters')).toBeVisible();
+ await page.keyboard.press('Escape');await expect(page.locator('#map-disasters')).toBeHidden();
+ await tab('realm').click();
+ await expect(page.locator('#stage')).toHaveAttribute('data-network','false');
+ await expect(label).toHaveText('姑臧');
+ await expect(map).toHaveAttribute('viewBox',before);
+ expect(await svg.evaluate(el=>el.isConnected)).toBe(true);
+ await page.locator('#map-roads').click();await tab('disaster').click();await tab('army').click();
+ await expect(page.locator('#map-road-key')).toBeVisible();
+ await expect(page.locator('#stage')).toHaveAttribute('data-network','true');
+ await page.locator('#map-roads').click();
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await expect(index).toHaveAccessibleName('予備兵');
+ await expect(tab('realm')).toHaveText('領域');
+ await expect(tab('grain')).toHaveText('糧');
+ await page.locator('#map-fullscreen').click();
+ const panel=key=>page.locator('#map-tray [data-map-panel='+key+']');
+ await expect(index).toBeInViewport({ratio:1});
+ expect(await bar.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await panel('fold').click();await expect(bar).toBeHidden();
+ await panel('fold').click();await expect(bar).toBeVisible();
+ await panel('tools').click();await expect(bar).toBeHidden();
+ await panel('tools').click();await expect(bar).toBeVisible();
+ await tab('people').click();await index.click();
+ await expect(list.locator('h2')).toHaveText('都市人口');
+ await list.locator('[data-locate=anding]').click();
+ await expect(list).toBeHidden();await expect(page.locator('#city-jump')).toHaveValue('anding');
+ await expect(map.locator('[data-city=anding]')).toBeInViewport();
+ await expect(tab('people')).toHaveAttribute('aria-pressed','true');
+ await page.screenshot({path:testInfo.outputPath('map-topics.png'),scale:'css',animations:'disabled'});
+ await panel('exit').click();
+ expect(await tacticalSave(page)).toEqual(original);
+ expect(errors.get(page)).toEqual([]);
+});
+
 test('Map 1.2 combines filtered routes and neutral city losses without changing saves',async({page},testInfo)=>{
  await openBeltEarthquake(page,'94730',true,true,true,true);
  await dismissHistoryOpening(page);
@@ -3547,6 +3610,9 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  const source='shujun',target='bajun';await page.locator('#city-jump').selectOption(source);
  const before=await state();expect(before.state.extension.treasury.cities[source].treasure).toBe(6);expect(before.state.extension.treasury.cities[target].treasure).toBe(4);
  expect(before.state.extension.logistics.cities[source].policy.enabled).toBe(false);
+ await page.locator('#map-topics [data-topic=grain]').click();
+ const sourceLabel=page.locator('#map-names [data-city-label='+source+']');
+ await expect(sourceLabel).toContainText(before.state.cities[source].grain.toLocaleString('en-US'));
  await clickCityCommand(page,'city-logistics');await expect(page.locator('[data-treasure-transport]')).toBeVisible();
  await expect(page.locator('#logistics-enabled')).not.toBeChecked();
  await page.locator('#treasure-transport-target').selectOption(target);
@@ -3584,9 +3650,16 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  const event=page.locator('#event-dialog');await expect(event).toBeVisible();await assertOriginalEventArt(page,event,'transport_departed');
  await expect(event.locator('#event-description')).toContainText(/宝6|寶6/,{useInnerText:true});
  const skip=event.locator('[data-event-skip]');await (await skip.count()?skip:event.locator('[data-event-next]')).click();await expect(event).not.toBeVisible();
+ await expect(sourceLabel).toContainText(departing.state.cities[source].grain.toLocaleString('en-US'));
+ await page.locator('#map-topics [data-topic=transport]').click();
+ await page.locator('#topic-index').click();
+ await expect(page.locator('#map-topic-list [data-locate='+target+']')).toHaveCount(1);
+ await page.locator('#map-topic-list [data-dismiss]').click();
+ expect(await state()).toEqual(departing);
  const download=page.waitForEvent('download');await page.locator('#save').click();const raw=await readFile(await(await download).path(),'utf8');
  await page.reload();await enterScenarioMenu(page);await page.locator('#load').click();await page.locator('#load-local').click();
  await waitIdle(page);await expect(page.locator('#dialog')).not.toBeVisible();
+ await expect(page.locator('#map-topics [data-topic=realm]')).toHaveAttribute('aria-pressed','true');
  const restored=page.waitForEvent('download');await page.locator('#save').click();expect(await readFile(await(await restored).path(),'utf8')).toBe(raw);
  await page.locator('#city-jump').selectOption(source);await clickCityCommand(page,'city-logistics');
  await expect(page.locator('#dialog')).toContainText(/宝\s*6|寶\s*6/,{useInnerText:true});

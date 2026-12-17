@@ -25,6 +25,7 @@ document.addEventListener('game-language-change',()=>{localAutosave?.refresh();r
 document.addEventListener('game-language-change',()=>{
  if(!setupPreview&&view?.game&&$('#world-map'))refreshRoadMapLanguage(view.catalog.map_road_status||[]);
  disasterMap?.refresh();
+ mapTopics?.language(GameI18n.locale);
 });
 const difficultyName=id=>({easy:'简单',normal:'普通',hard:'困难'}[id]||'普通');
 const $=s=>document.querySelector(s), dialog=$('#dialog'),survivorPreviews=new WeakMap();
@@ -492,6 +493,7 @@ async function command(kind,payload={}){
    payload.campaign_id=Array.from(bytes,byte=>byte.toString(16).padStart(2,'0')).join('');
   }
   view=await request('/api/command',{kind,payload,revision:view.revision});
+  if(kind==='new'&&typeof resetMapTopics==='function')resetMapTopics();
   if(kind==='new'&&typeof resetAllocationDialogs==='function')resetAllocationDialogs();
   if(kind==='new'&&typeof siegeUI!=='undefined')siegeUI?.reset();
   if(kind==='new'&&typeof battleView!=='undefined')battleView?.reset();
@@ -974,7 +976,9 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
  const plans=cities.flatMap((city,index)=>{
   if(!visible(city))return [];
   const [x,y]=positions[index],name=labelFor(city.id);
-  const width=Array.from(GameI18n.t(name)).length*size;
+  // Unifont uses half-width digits. Count only the numeric topic suffix this way.
+  const translated=GameI18n.t(name),suffix=translated.match(/ [0-9,]+$/u);
+  const width=(Array.from(translated).length-(suffix?suffix[0].length/2:0))*size;
   const ownFrame=[x-21,y-13,x+21,y+21];
   const offset=offsets[city.id];
   const preferred=offset?.[0]===0&&offset[1]===-24&&offset[2]==='middle'?above:offset||above;
@@ -1112,15 +1116,34 @@ function roadMapLayers(conditions){
  return {lines:line.join(''),signs:sign.join(''),notes:notes.join('')};
 }
 
+const mapTopics=globalThis.GameMapTopics?.create();
+function resetMapTopics(){
+ mapTopics?.reset();
+ // A restored save can have exactly the same scene key as the last view.
+ if(mapNavigation){mapNavigation.destroy();mapNavigation=null;}
+ const stage=$('#stage');
+ delete stage.dataset.topic;
+ delete stage.dataset.roadKey;
+ stage.dataset.network='false';
+}
+function updateRoadNetwork(){
+ const stage=$('#stage');
+ // The manual legend can be combined with any topic. Opening the disaster
+ // topic alone must not change the legend height or the map's viewport.
+ const enabled=stage.dataset.roadKey==='true'||stage.dataset.topic==='disaster';
+ const wasEnabled=stage.dataset.network==='true';
+ stage.dataset.network=String(enabled);
+ if(enabled&&!wasEnabled)disasterMap?.paint();
+}
 function bindRoadMap(conditions){
  const svg=$('#world-map'),stage=$('#stage'),toggle=$('#map-roads'),key=$('#map-road-key');
  const set=enabled=>{
-  stage.dataset.network=String(enabled);
+  stage.dataset.roadKey=String(enabled);
   toggle.setAttribute('aria-pressed',String(enabled));
   key.hidden=!enabled;
-  if(enabled)disasterMap?.paint();
+  updateRoadNetwork();
  };
- const active=()=>stage.dataset.network==='true';
+ const active=()=>stage.dataset.roadKey==='true';
  set(active());
  toggle.onclick=()=>set(!active());
  // Different roads can use the same drawn line in opposite directions.
@@ -1161,12 +1184,13 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
   const size=auto&&scale?Math.max(12,Math.min(44,2*Math.ceil(5.5/scale))):16;
   return {level,size,key:level+'-'+size};
  }
- function markup({level,size}){
+ function markup({level,size},labelFor=mapCityName,metric=false){
   if(mode==='none')return '';
   const visible=c=>auto?level>=2||rank(c)>=(level===1||size<=18?1:2):
    mode==='all'||profiles[c.id]?.tier===mode;
-  const options={size,sparse:auto&&level<3,priority:auto&&level<3?rank:undefined};
-  return layoutCityLabels(active,offsets,world,mapCityName,visible,options)
+  const sparse=auto&&(level<3||metric);
+  const options={size,sparse,priority:sparse?rank:undefined};
+  return layoutCityLabels(active,offsets,world,labelFor,visible,options)
    .map(({city,name,x,y,anchor})=>`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`).join('');
  }
  return {settings,markup};
@@ -1175,8 +1199,10 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
 function renderMap(){
  const game=view.game,preview=setupPreview,owners=preview?.initial_owners||Object.fromEntries(Object.values(game?.cities||{}).map(c=>[c.id,c.owner]));
  const board=preview?.map_cities||view.catalog.cities;
- const active=board.filter(c=>(preview?.active_cities||view.catalog.active_cities).includes(c.id));
+ const playable=new Set(preview?.active_cities||view.catalog.active_cities);
+ const active=board.filter(c=>playable.has(c.id));
  const factions=preview?.factions||view.catalog.factions;
+ const factionsById=new Map(factions.map(f=>[f.id,f]));
  const wharves=preview?[]:view.catalog.transport_infrastructure?.nodes||[];
  const conditions=preview?[]:view.catalog.map_road_status||[];
  const quakes=preview?[]:view.catalog.map_earthquakes||[];
@@ -1185,7 +1211,7 @@ function renderMap(){
    const history=(preview?.city_history||view.catalog.city_history)?.[city];
    return history?.neutral_label||(history?.opening?.basis==='unmapped_local_han_administration'?'地方汉郡（中立）':'无主');
   }
-  const row=factions.find(f=>f.id===id);
+  const row=factionsById.get(id);
   return (id==='goguryeo'&&row?.captain)||factionDisplayName(row)||'守备军';
  };
  const added=preview?.added_city_ids||view.catalog.added_city_ids||[],activeIds=new Set(active.map(c=>c.id));
@@ -1204,7 +1230,7 @@ function renderMap(){
   scenario:preview?.id||view.catalog.scenario_id,preview:!!preview,focused,previewFaction:preview?.faction,
   mode:mapMode,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
   positions:board.map(c=>[c.id,mapPosition(c)]),
-  cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),cityName(c.id),ownerName(owners[c.id],c.id),cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
+  cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
   added,capitals:factions.map(f=>f.city),player:game?.player,presentation:view.catalog.map_presentation,
   offsets:preview?.city_label_offsets||view.catalog.city_label_offsets||{},
   roads:preview?.road_additions||view.catalog.road_additions,
@@ -1222,6 +1248,7 @@ function renderMap(){
  if(cameraKey!==mapCameraKey){mapCamera=null;mapCameraKey=cameraKey;}
  const box=`${world.x} ${world.y||0} ${world.width} ${world.height}`;
  if(preview)$('#date').textContent=`${GameCalendar.text(date)} · 选择势力`;
+ const showTopics=!!(mapTopics&&game&&!preview&&!mapAction);
  let namePlan,nameKey,roadSigns=[],lastScale;
  if(!reuseMap){
  const spritePixels=pixels=>pixels.map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4"/>`).join('');
@@ -1329,6 +1356,7 @@ function renderMap(){
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
  $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${castles}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
  <div id="map-dock" class="map-dock">
  <button type="button" id="map-roads" aria-controls="map-road-key" aria-pressed="false">${reports?battleText('路網・災情','経路・災害'):battleText('路網','経路')}</button>
  <div id="map-road-key" hidden>
@@ -1375,7 +1403,7 @@ function renderMap(){
   if(inspect)$(`[data-city="${id}"]`).focus({preventScroll:true});
   if(inspect||preview||game.phase!=='city')showCityInformation(id);
  };
- const navigationControls=scale=>{
+ const navigationControls=(scale,forceNames=false)=>{
   const zoom=mapCamera.zoom;
   if(scale)disasterMap?.resize(scale,zoom);
   if(scale&&lastScale!==scale){
@@ -1384,13 +1412,13 @@ function renderMap(){
    $('#world-map').dataset.ink=ink;
    for(const {sign,point,offset} of roadSigns)sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
   }
-  if(scale&&namePlan&&cityLabels==='major'){
+  if(scale&&namePlan&&(cityLabels==='major'||forceNames)){
    const settings=namePlan.settings(zoom,scale);
-   if(nameKey!==settings.key){
+   if(forceNames||nameKey!==settings.key){
     const names=$('#map-names');
     names.setAttribute('font-size',settings.size);
-    names.innerHTML=namePlan.markup(settings);
-    names.querySelectorAll('[data-city-label]').forEach(bindMapTarget);
+    names.innerHTML=namePlan.markup(settings,showTopics?topicName:mapCityName,showTopics&&mapTopics.hasValues);
+    names.querySelectorAll('[data-city-label]').forEach(mapTopics?.bindTarget||bindMapTarget);
     nameKey=settings.key;
    }
   }
@@ -1398,10 +1426,14 @@ function renderMap(){
   $('#map-zoom-out').disabled=zoom<=1+1e-6;$('#map-zoom-in').disabled=zoom>=4-1e-6;
   for(const[id,selected]of [['region',mapMode==='region'],['all-map',zoom<=1+1e-6&&!mapCamera.filling],['map-fill',!!mapCamera.filling]]){$('#'+id).classList.toggle('selected',selected);$('#'+id).setAttribute('aria-pressed',String(selected));}
  };
+ let topicNames;
+ const topicName=id=>mapTopics.label(id,topicNames.get(id)||id);
  if(!reuseMap){
+  delete $('#stage').dataset.topic;
   disasterMap=null;
   roadSigns=bindRoadMap(conditions);
-  const names=reports?new Map(active.map(c=>[c.id,shortMapName(c.name||c.id)])):null;
+  const names=reports||showTopics?new Map(active.map(c=>[c.id,shortMapName(c.name||c.id)])):null;
+  topicNames=names;
   disasterMap=reports?GameMapDisasters.mount({
    chronicles:view.catalog.map_chronicle,regional:view.catalog.map_regional,field:view.catalog.map_field,onOrder:payload=>command('field_response',payload),
    rows:reports,hidden:hiddenMapLayers,points:new Map(active.map(c=>[c.id,mapPosition(c)])),
@@ -1416,6 +1448,22 @@ function renderMap(){
   let initialCameraUpdate=true;
   mapNavigation=MapNavigation.attach($('#world-map'),{world,initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
  }else navigationControls();
+ if(mapTopics){
+  // The same mounted navigation object owns all scale changes. Resource-only
+  // commands refresh the readout against the new snapshot without reattaching it.
+  mapTopics.refresh({
+   stage:$('#stage'),game,catalog:view.catalog,revision:view.revision,active,language:GameI18n.locale,
+   network:updateRoadNetwork,escape:escapeHtml,busy:()=>busy,
+   bindTarget:bindMapTarget,redraw:reuseMap?null:()=>navigationControls(lastScale,true),
+   translate:value=>GameI18n.t(value),owner:id=>GameI18n.t(ownerName(owners[id],id)),
+   locate:id=>{
+    if(busy||!activeIds.has(id))return;
+    const destination=board.find(c=>c.id===id);
+    mapNavigation.focus(...mapPosition(destination),Math.max(3,mapCamera.zoom));
+    choose(id);$(`[data-city="${id}"]`)?.focus({preventScroll:true});
+   }
+  });
+ }
  $('#city-jump').disabled=busy;
  $('#region').onclick=()=>{mapNavigation.focus(center[0],center[1],3);mapMode='region';navigationControls();};
  $('#all-map').onclick=()=>mapNavigation.reset();
@@ -4049,7 +4097,7 @@ async function loadSave(save,guard=()=>true){
  if(typeof siegeUI!=='undefined')siegeUI?.stop();
  const resumeAutosave=localAutosave?.status().state==='saving';
  localAutosave?.invalidate();let loaded=false;setBusy(true);
- try{view=await request('/api/load',SaveTransfer.loadBody(save,view.revision),{raw:true});if(typeof resetAllocationDialogs==='function')resetAllocationDialogs();if(typeof siegeUI!=='undefined')siegeUI?.reset();battleScene?.reset();if(typeof battleView!=='undefined')battleView?.reset();if(typeof tutorial!=='undefined')tutorial?.loaded();gameEvents?.observe(view,{baseline:true});setupPreview=null;selectedCity=null;actor=target=null;dialog.close();render();notice('进度已恢复。');loaded=true;return true;}
+ try{view=await request('/api/load',SaveTransfer.loadBody(save,view.revision),{raw:true});if(typeof resetAllocationDialogs==='function')resetAllocationDialogs();if(typeof siegeUI!=='undefined')siegeUI?.reset();battleScene?.reset();if(typeof battleView!=='undefined')battleView?.reset();if(typeof tutorial!=='undefined')tutorial?.loaded();gameEvents?.observe(view,{baseline:true});if(typeof resetMapTopics==='function')resetMapTopics();setupPreview=null;selectedCity=null;actor=target=null;dialog.close();render();notice('进度已恢复。');loaded=true;return true;}
  catch(e){showSaveLoadError(e.message);return false;}
  finally{await new Promise(resolve=>setTimeout(resolve,180));setBusy(false);if(view.game?.player!=='observer'&&(loaded||resumeAutosave))void localAutosave?.checkpoint(loaded?'load':'progress');}
 }
