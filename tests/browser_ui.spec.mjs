@@ -1535,7 +1535,8 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
   await expect(list).toBeHidden();
   await expect(map).toHaveAttribute('viewBox',before);
  }
- await tab('transport').click();await index.click();
+ await tab('grain').click();await index.click();
+ await list.locator('[data-grain-panel=teams]').click();
  await expect(list).toContainText('目前沒有運輸隊');
  await list.locator('[data-dismiss]').click();
  await tab('disaster').click();await index.click();
@@ -1553,7 +1554,7 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
  await expect(index).toHaveAccessibleName('軍事情勢');
  await expect(tab('realm')).toHaveText('領域');
- await expect(tab('grain')).toHaveText('糧');
+ await expect(tab('grain')).toHaveText('糧運');
  await page.locator('#map-fullscreen').click();
  const panel=key=>page.locator('#map-tray [data-map-panel='+key+']');
  await expect(index).toBeInViewport({ratio:1});
@@ -3754,8 +3755,15 @@ test('manual treasure transport preserves cargo, rations and saved travel while 
  await expect(event.locator('#event-description')).toContainText(/宝6|寶6/,{useInnerText:true});
  const skip=event.locator('[data-event-skip]');await (await skip.count()?skip:event.locator('[data-event-next]')).click();await expect(event).not.toBeVisible();
  await expect(sourceLabel).toContainText(departing.state.cities[source].grain.toLocaleString('en-US'));
- await page.locator('#map-topics [data-topic=transport]').click();
+ await expect(page.locator('#grain-routes [data-haul] .haul-head').first()).toBeVisible();
  await page.locator('#topic-index').click();
+ await page.locator('[data-grain-panel=teams]').click();
+ await expect(page.locator('[data-haul-row]')).toContainText(/宝 6|寶 6/);
+ await page.locator('[data-grain-traffic=grain]').click();
+ await expect(page.locator('#grain-routes [data-haul]')).toHaveCount(0);
+ await page.locator('[data-grain-traffic=all]').click();
+ await expect(page.locator('#grain-routes [data-haul]')).toHaveCount(1);
+ await historyScreenshot(page,testInfo,'grain-transport',{fullPage:false});
  await expect(page.locator('#map-topic-list [data-locate='+target+']')).toHaveCount(1);
  await page.locator('#map-topic-list [data-dismiss]').click();
  expect(await state()).toEqual(departing);
@@ -5465,7 +5473,7 @@ print(json.dumps(case.session.export_save(compact=True)))`],{
  await expect(key).toBeHidden();
  await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
  await grain.click();await index.click();
- await expect(list.locator('h2')).toHaveText('食糧一覧');
+ await expect(list.locator('h2')).toHaveText('食糧と輸送');
  await expect(list.locator('#grain-owner')).toHaveValue('');
  await filter('crop').click();await expect(locator('yizhou')).toContainText('減収 13%（前月分 5%）');
  await expect(map.locator('[data-grain-city=yizhou] .grain-scar')).toHaveCount(1);

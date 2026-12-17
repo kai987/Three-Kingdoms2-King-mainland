@@ -1497,7 +1497,7 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
  color:#fff3d7;background:var(--atlas-ink);font:15px/1.4 var(--atlas-text);
 }
 #map-topics {
- display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(112px,1.36fr);
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(112px,1.36fr);
  flex:none;gap:1px;padding:3px;border-block:1px solid #b19c6b;
  box-shadow:inset 0 0 0 2px #10201f;
 }
@@ -1515,16 +1515,16 @@ body[data-map-screen]:not([data-map-panel=route]) .map-march-panel{display:none}
 #map-topics button[aria-pressed=true] svg{color:inherit}
 #map-topics #topic-index {border-left:1px solid #a08c5e;color:var(--atlas-gold);font-size:14px}
 #map-topics button:focus-visible,#map-topic-list button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-#stage:is([data-topic=grain],[data-topic=army],[data-topic=people],[data-topic=transport]) #world-map>image {
+#stage:is([data-topic=grain],[data-topic=army],[data-topic=people]) #world-map>image {
  filter:saturate(.48) brightness(.72)
 }
-#stage:is([data-topic=grain],[data-topic=army],[data-topic=people],[data-topic=transport]) .map-city-name {
+#stage:is([data-topic=grain],[data-topic=army],[data-topic=people]) .map-city-name {
  stroke:#0f201f;stroke-width:.24em;fill:#ffedc1
 }
-#stage[data-topic=transport] [data-road-tier=trunk] .road-underlay{stroke:#ffe49c;stroke-width:calc(var(--road-bed) + 1)}
-#stage[data-topic=transport] :is(.river-lane,.coastal-lane){stroke:#b5f5ff}
+#stage[data-topic=grain] [data-road-tier=trunk] .road-underlay{stroke:#ffe49c;stroke-width:calc(var(--road-bed) + 1)}
+#stage[data-topic=grain] :is(.river-lane,.coastal-lane){stroke:#b5f5ff}
 @container (max-width:632px){
- #map-topics{grid-template-columns:repeat(6,minmax(0,1fr)) 68px}
+ #map-topics{grid-template-columns:repeat(5,minmax(0,1fr)) 68px}
  #map-topics button{font-size:14px;gap:4px;padding:3px;min-height:40px}
  #map-topics #topic-index{flex-direction:column;gap:1px;font-size:12px;line-height:1.15}
  #map-topics #topic-index svg{width:16px;height:16px}
@@ -1629,8 +1629,8 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 }
 
 /* Map 2.3. Coverage marks stay in map coordinates. Keep the key out of
-   layout so the same camera survives changes between the six topics. */
-#stage:not([data-topic=grain]) :is(#grain-key,#grain-marks){display:none}
+   layout so the same camera survives changes between topics. */
+#stage:not([data-topic=grain]) :is(#grain-key,#grain-marks,#grain-routes){display:none}
 #stage[data-topic=grain] #map-topics{position:relative}
 body[data-map-screen] #stage[data-topic=grain] #map-topics{position:fixed}
 #grain-key{
@@ -1682,3 +1682,15 @@ body[data-map-screen] #stage[data-topic=grain] #map-topics{position:fixed}
  #map-topic-list .grain-rows [data-locate]{padding:8px 4px;gap:5px}
  .grain-rows small{font-size:12px}
 }
+
+.grain-tabs.grain-panels{grid-template-columns:1fr 1fr;margin-bottom:7px}
+#grain-routes [data-leg],.haul-key [data-leg],.grain-rows [data-leg]{color:#8aeee0}
+:is(#grain-routes,.haul-key,.grain-rows) [data-leg=back]{color:#c5c1ff}
+:is(#grain-routes,.haul-key,.grain-rows) [data-leg=held]{color:#ffad79}
+#grain-routes .haul-bed{stroke:#102824;stroke-width:6;opacity:.85}
+#grain-routes .haul-line{stroke:currentColor;stroke-width:3}
+#grain-routes [data-leg=back] .haul-line{stroke-dasharray:7 4}
+#grain-routes [data-leg=held] .haul-line{stroke-dasharray:2 3}
+#grain-routes :is(.haul-head,circle){fill:currentColor;stroke:#102824;stroke-width:1.5}
+#grain-key:has(.haul-key){flex-wrap:wrap;justify-content:center;row-gap:2px;width:max-content;max-width:97%}
+.haul-key [data-leg]{font-weight:bold}

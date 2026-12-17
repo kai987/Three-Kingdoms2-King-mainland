@@ -75,3 +75,21 @@ assert.deepEqual([scans,loads],[2,2]);
 topics.reset();topics.refresh({...render,revision:2});select('grain');
 assert.deepEqual([scans,loads],[3,3]);
 console.log('Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed');
+{
+ const convoys=[
+  {id:1,source:'c0',target:'c1',cargo:{grain:150},journeys:[{quote:{path:['c0','c2','c1']},supply:{remaining:30}}]},
+  {id:2,target:'c1',cargo:{grain:36},status:'waiting'},
+  {id:3,target:'c1',cargo:{grain:20},target_march:1},
+  {id:4,target:'c1',cargo:{grain:80},delivery_done:true,status:'returning',journeys:[{source:'c3'}]},
+  {id:5,target:'c1',cargo:{grain:40},owner:'wu'}
+ ].map(r=>({owner:'wei',...r}));
+ const local=grain.prepare({...context,game:{...game,player:'wei'},catalog:{logistics:{convoys}}});
+ assert.equal(local.rows[1].inbound,186);
+ assert.deepEqual(local.teams[0].path,['c0','c2','c1']);
+ for(const [traffic,ids] of Object.entries({all:[1,2,3,4],held:[2],grain:[1,2],returning:[4]})){
+  assert.deepEqual(grain.visibleTeams(local,{traffic}).map(t=>t.id),ids);
+ }
+ assert.deepEqual(grain.visibleTeams(local,{scope:'wu'}),[]);
+ assert.equal(local.teams.at(-1).source,'c3');
+ console.log('Unified grain and transport: inbound 186, route, visibility, cargo and filters passed');
+}

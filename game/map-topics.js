@@ -5,8 +5,7 @@
  const topics={
   realm:['疆域','領域','勢力一覽','勢力一覧','M4 21V3m0 2c5-5 10 5 16 0v10c-6 5-11-5-16 0'],
   army:['軍事','軍事','軍情','軍事情勢','M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5L12 2Zm0 5v10m-4-6h8'],
-  grain:['糧食','兵糧','糧情一覽','食糧一覧','M12 22V7m0 0Q8 4 12 1q4 3 0 6Zm0 6Q5 13 5 7q7 1 7 6Zm0 0q7 0 7-6-7 1-7 6Zm0 6q-7 0-7-5 7 0 7 5Zm0 0q7 0 7-5-7 0-7 5Z'],
-  transport:['運輸','輸送','運輸隊','輸送隊','M2 4h3l2 11h12l2-8H6M8 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 1 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 1 0 0 3Z'],
+  grain:['糧運','糧運','糧食與運輸','食糧と輸送','M12 22V7m0 0Q8 4 12 1q4 3 0 6Zm0 6Q5 13 5 7q7 1 7 6Zm0 0q7 0 7-6-7 1-7 6Zm0 6q-7 0-7-5 7 0 7 5Zm0 0q7 0 7-5-7 0-7 5Z'],
   people:['人口','人口','城池人口','都市人口','M10 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8ZM2 21a8 7 0 0 1 16 0M17 5a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 5'],
   disaster:['災情','災害','災情圖層','災害情報','M12 3 1.5 21h21L12 3Zm0 6v5m0 3v.5']
  };
@@ -28,16 +27,9 @@
  // the same convoys; never add the two lists. Returning teams use their live target.
  function project(topic,{game,catalog,active},grainReport,grainMetric='stock'){
   const values=new Map(),routes=[];
-  if(topic==='transport'){
-   for(const row of catalog.logistics?.convoys??game.extension?.logistics?.convoys??[]){
-    if(game.player!=='observer'&&row.owner!==game.player)continue;
-    // source stays at the dispatch city even on an escort's return trip.
-    const source=row.journeys?.at(-1)?.source??row.source;
-    routes.push({source,target:row.target,returning:row.status==='returning',delivered:!!row.delivery_done});
-    values.set(row.target,(values.get(row.target)||0)+1);
-   }
-  }else if(topic==='grain'){
-   return {routes,values:grain.values(grainReport??grain.prepare({game,catalog,active}),grainMetric)};
+  if(topic==='grain'){
+   const summary=grainReport??grain.prepare({game,catalog,active});
+   return {routes:summary.teams,values:grain.values(summary,grainMetric)};
   }else if(topic==='people'){
    for(const {id} of active){
     const value=catalog.city_development?.cities?.[id]?.population??game.extension?.city_development?.cities?.[id]?.population;
@@ -49,7 +41,7 @@
 
  function create(military=root?.GameMapMilitary){
   const reports=military?.create();
-  const grainDefaults=()=>({scope:'',filter:'all',metric:'stock'});
+  const grainDefaults=()=>({scope:'',filter:'all',metric:'stock',panel:'cities',traffic:'all'});
   let grainReport=null,grainSettings=grainDefaults();
   let report=null,metric='active',requestId=0,filter='all';
   function updateLabels(prev,mounted=false){
@@ -146,7 +138,7 @@
    if(topic==='grain'){
     grainReport??=grain.prepare(context);
     if(!grainReport.owners.has(grainSettings.scope))grainSettings.scope='';
-    grain.paint(context,grainReport,grainSettings.metric);
+    grain.paint(context,grainReport,grainSettings.metric,grainSettings);
    }else delete stage.dataset.grainMetric;
    projection=project(topic,context,grainReport,grainSettings.metric);
    stage.dataset.topic=topic;
@@ -180,14 +172,7 @@
    const rows=[];
    const row=(id,description,value)=>rows.push({id,description,value});
    let note='';
-   if(topic==='transport'){
-    note=t('城旁數字為前往該城的隊數，包含返程。','都市の数字は帰路を含む到着予定の隊数です。');
-    for(const r of routes){
-     const destination=city(r.target);
-     const path=r.source===r.target?destination:city(r.source)+' → '+destination;
-     row(r.target,path,r.returning?t('返程','帰路'):r.delivered?t('已卸貨','荷下ろし済み'):t('未卸貨','未荷下ろし'));
-    }
-   }else if(topic==='people'){
+   if(topic==='people'){
     note=t('按城內現有人口排列。','現在の都市人口順です。');
     for(const {id} of [...active].sort((a,b)=>(values.get(b.id)??-1)-(values.get(a.id)??-1))){
      row(id,city(id)+' · '+owner(id),number(values.get(id)));
@@ -199,9 +184,10 @@
     grainSettings[field]=value;
     if(field==='metric'){
      projection.values=grain.values(grainReport,value);
-     grain.paint(context,grainReport,value);
+
      context.redraw?.();
     }
+    if(field!=='panel'&&field!=='filter')grain.paint(context,grainReport,grainSettings.metric,grainSettings);
     modal.querySelector('.grain-body').outerHTML=grainList();
     modal.querySelector(selector).focus({preventScroll:true});
     modal.scrollTop=0;
@@ -213,13 +199,13 @@
     topic==='army'?military.list(context,report,metric,filter,city,t):
     `<p>${note}</p><div class="topic-rows">${rows.map(r=>
      `<button type="button" data-locate="${escape(r.id)}"><span>${escape(r.description)}</span><b>${escape(r.value)}</b></button>`).join('')||
-     `<p>${t('目前沒有運輸隊。','現在、輸送隊はありません。')}</p>`}</div>`;
+     `<p>${t('目前沒有城池。','現在、都市はありません。')}</p>`}</div>`;
    modal.innerHTML=`<header><h2 id="topic-title">${text(topic,ja,true)}</h2><button type="button" autofocus data-dismiss>${close}</button></header>${contents}`;
    modal.onclick=e=>{
     const button=e.target.closest('button');
     if(!button)return;
-    if(topic==='grain'&&(button.dataset.grainFilter||button.dataset.grainMetric)){
-     const field=button.dataset.grainFilter?'filter':'metric';
+    const field=['filter','metric','traffic','panel'].find(k=>button.hasAttribute('data-grain-'+k));
+    if(topic==='grain'&&field){
      const value=button.getAttribute('data-grain-'+field);
      updateGrain(field,value,'[data-grain-'+field+'="'+value+'"]');
      return;
