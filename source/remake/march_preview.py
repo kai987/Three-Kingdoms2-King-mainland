@@ -140,12 +140,12 @@ def map_road_status(catalog, state, *, game=None, quotes=None):
     return rows
 
 
-def _route_segments(data, route, source, target):
-    """Project a quoted leg onto its exact compiled map curves."""
+def route_parts(route, source, target):
+    """Return original SVG curves and the direction along the compiled road."""
     parent = route.get('parent_route')
     geometry = _route_geometry().get(parent or route['id'])
     if geometry is None:
-        return []
+        return [], True
     if parent:
         sections = geometry['city_sections']
         chain = [geometry['from'], *(section['to'] for section in sections)]
@@ -157,6 +157,14 @@ def _route_segments(data, route, source, target):
         parts = geometry['parts']
         forward = geometry['from'] == source
 
+    return parts, forward
+
+
+def _route_segments(data, route, source, target):
+    """Project a quoted leg onto its exact compiled map curves."""
+    parts, forward = route_parts(route, source, target)
+    if not parts:
+        return []
     # A water link's access roads have no directional marker. The audited
     # curves of one-way corridors already follow their permitted direction.
     one_way = not route_allowed(data, route, target, source)

@@ -1412,6 +1412,55 @@ test('Disaster 1.5 reports losses and repairs the city wall once',async({page},t
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign',async({page},testInfo)=>{
+ await openBeltEarthquake(page,'63996',true,true,true,true);
+ await dismissHistoryOpening(page);
+ const original=await tacticalSave(page),map=page.locator('#world-map'),stage=page.locator('#stage');
+ const tab=id=>page.locator('#map-topics [data-topic='+id+']');
+ const open=page.locator('#topic-index'),list=page.locator('#map-topic-list');
+ const marker=map.locator('[data-army-city=wuwei]'),label=map.locator('[data-city-label=wuwei]');
+ const garrison=original.state.cities.wuwei.roster.officer_ids.reduce((n,id)=>n+original.state.officers[id].troops,0);
+ const reserves=original.state.cities.wuwei.reserves;
+ await page.locator('#city-jump').selectOption('wuwei');
+ await page.locator('#region').click();
+ const box=await map.getAttribute('viewBox');
+ await tab('army').click();
+ await expect(stage).toHaveAttribute('data-army','ready');
+ await expect(map.locator('[data-army-city]')).toHaveCount(Object.keys(original.state.cities).length);
+ await expect(marker).toHaveAttribute('data-risk','rear');
+ await expect(label).toContainText(garrison.toLocaleString('en-US'));
+ await open.click();await list.locator('[data-army-metric=reserves]').click();
+ await expect(list.locator('[data-locate=wuwei] b')).toHaveText(reserves.toLocaleString('en-US'));
+ await expect(label).toContainText(reserves.toLocaleString('en-US'));
+ await list.locator('[data-army-filter=front]').click();
+ await expect(list.locator('[data-locate=wuwei]')).toHaveCount(0);
+ await list.locator('[data-army-filter=march]').click();
+ await expect(list).toContainText('目前沒有可見的在途部隊');
+ await list.locator('[data-army-filter=danger]').click();
+ await list.locator('[data-army-metric=active]').click();
+ const danger=map.locator('[data-risk=pressure]');
+ expect(await danger.count()).toBeGreaterThan(0);
+ await expect(list.locator('[data-locate]')).toHaveCount(await danger.count());
+ expect(await list.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await page.screenshot({path:testInfo.outputPath('front.png'),animations:'disabled',scale:'css'});
+ await page.keyboard.press('Escape');
+ await expect(map).toHaveAttribute('viewBox',box);
+ await tab('disaster').click();await expect(marker).toBeHidden();
+ await tab('army').click();await expect(marker).toBeVisible();
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await page.locator('#map-fullscreen').click();await open.click();
+ await expect(list.locator('h2')).toHaveText('軍事情勢');
+ await expect(list.locator('[data-army-filter=danger]')).toHaveAttribute('aria-pressed','true');
+ const city=await list.locator('[data-locate]').first().getAttribute('data-locate');
+ await list.locator('[data-locate]').first().click();
+ await expect(page.locator('#city-jump')).toHaveValue(city);
+ await expect(map.locator('[data-army-city="'+city+'"]')).toBeInViewport();
+ await page.screenshot({path:testInfo.outputPath('military.png'),animations:'disabled',scale:'css'});
+ await page.locator('#map-tray [data-map-panel=exit]').click();
+ expect(await tacticalSave(page)).toEqual(original);
+ expect(errors.get(page)).toEqual([]);
+});
+
 test('Map 2.1 realm boundaries, capitals and visibility share the campaign camera',async({page},testInfo)=>{
  await openBeltEarthquake(page,'63996',true,true,true,true);
  await dismissHistoryOpening(page);
@@ -1474,7 +1523,7 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  await page.locator('#region').click();
  await expect(map).toHaveAttribute('data-zoom','3');
  const before=await map.getAttribute('viewBox'),svg=await map.elementHandle();
- for(const [topic,n] of [['grain',city.grain],['army',city.reserves],
+ for(const [topic,n] of [['grain',city.grain],['army',city.roster.officer_ids.reduce((n,id)=>n+original.state.officers[id].troops,0)],
       ['people',original.state.extension.city_development.cities.wuwei.population]]){
   await tab(topic).click();
   await expect(tab(topic)).toHaveAttribute('aria-pressed','true');
@@ -1502,7 +1551,7 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  await expect(page.locator('#stage')).toHaveAttribute('data-network','true');
  await page.locator('#map-roads').click();
  await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
- await expect(index).toHaveAccessibleName('予備兵');
+ await expect(index).toHaveAccessibleName('軍事情勢');
  await expect(tab('realm')).toHaveText('領域');
  await expect(tab('grain')).toHaveText('糧');
  await page.locator('#map-fullscreen').click();
@@ -4371,6 +4420,10 @@ test('allied columns share ten attack slots and show the captor, loot and return
  await expect(territory).toHaveAttribute('data-faction',fixture.opening.state.cities[fixture.target].owner);
  // The ally's column alone is absent from the player's march ledger.
  await expect(disputed).toHaveCount(0);
+ const army=page.locator('#map-topics [data-topic=army]'),realm=page.locator('#map-topics [data-topic=realm]');
+ const ready=async()=>{await army.click();await expect(page.locator('#stage')).toHaveAttribute('data-army','ready');};
+ const arrows=page.locator('#army-routes [data-column-kind=attack]');
+ await ready();await expect(arrows).toHaveCount(0);await realm.click();
  await jump.selectOption(fixture.source);await clickCityCommand(page,'depart');
  await jump.selectOption(fixture.target);
  await expect(page.locator('#map-march-preview [data-allied-attack]')).toContainText(/5\s*\/\s*10/);
@@ -4394,6 +4447,17 @@ test('allied columns share ten attack slots and show the captor, loot and return
  await expect(disputed).toBeVisible();
  await page.screenshot({path:testInfo.outputPath('contested-city.png'),animations:'disabled'});
 
+ await ready();
+ await expect(arrows.locator('.column-arrow').first()).toBeVisible();
+ await expect(page.locator('[data-army-city="'+fixture.target+'"]')).toHaveAttribute('data-risk','attack');
+ await page.screenshot({path:testInfo.outputPath('attack.png'),animations:'disabled',scale:'css'});
+ await page.locator('#topic-index').click();
+ const ledger=page.locator('#map-topic-list');
+ await ledger.locator('[data-army-filter=march]').click();
+ await expect(ledger.locator('[data-locate]')).toHaveCount(1);
+ const strength=fixture.first.reduce((n,id)=>n+fixture.opening.state.officers[id].troops,0);
+ await expect(ledger.locator('[data-locate] b')).toHaveText(strength.toLocaleString('en-US'));
+ await ledger.locator('[data-locate]').click();await realm.click();
  await load('coalition-placement.json',fixture.placement);
  await expect(page.locator('[data-placement-total="5"]')).toBeVisible();
  await expect(page.locator('[data-placement-roster] [data-battle-unit-faction="shu"]')).toHaveCount(5);
@@ -4427,6 +4491,9 @@ test('allied columns share ten attack slots and show the captor, loot and return
  await expect(news).toContainText(/江夏/);
  await news.locator('.event-facts').scrollIntoViewIfNeeded();
  await historyScreenshot(page,testInfo,'joint-assault-settlement');
+ await tacticalDismiss(page);await ready();
+ await expect(arrows).toHaveCount(0);
+ await expect(page.locator('[data-army-city="'+fixture.target+'"]')).not.toHaveAttribute('data-risk','attack');
  expect(errors.get(page)).toEqual([]);
 });
 

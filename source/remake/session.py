@@ -368,16 +368,29 @@ class CampaignSession:
                     history=d.get('city_history',{}).get(city),frontier_outpost=frontier,
                     **grain_units.stocks(stocks[city])))
 
+    def _check_map_revision(self, revision):
+        if (not isinstance(revision, str) or not 1 <= len(revision) <= 16
+                or not revision.isascii() or not revision.isdecimal()):
+            raise GameError('查询参数无效。')
+        if int(revision) != self.revision:
+            raise GameError('进度已更新，请重新选择操作。', 409)
+
+    def military_map(self, revision):
+        """Read a single committed campaign revision only on the military tab."""
+        from .military_map import snapshot
+
+        with self.lock:
+            self._check_map_revision(revision)
+            if self.game.state is None:
+                raise GameError('查询参数无效。')
+            return snapshot(self.game, self.game.state, self.revision)
+
     def preview_march(self, source, target, revision):
         """Quote from one player-owned city without spending a command or RNG."""
         from .march_preview import preview
 
         with self.lock, grain_units.using(self.game.state):
-            if (not isinstance(revision, str) or not 1 <= len(revision) <= 16
-                    or not revision.isascii() or not revision.isdecimal()):
-                raise GameError('查询参数无效。')
-            if int(revision) != self.revision:
-                raise GameError('进度已更新，请重新选择操作。', 409)
+            self._check_map_revision(revision)
             state = self.game.state
             if (state is None or not isinstance(source, str) or not isinstance(target, str)
                     or source not in state.cities or target not in state.cities

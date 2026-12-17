@@ -148,6 +148,20 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-military",
+      "title": "Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-realms",
       "title": "Map 2.1 realm boundaries, capitals and visibility share the campaign camera",
       "groups": [

@@ -1590,3 +1590,40 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
  #map-topic-list .realm-options button{font-size:13px;padding-inline:3px;gap:2px}
  #map-topic-list .realm-options svg{width:16px}
 }
+
+/* Military map. Keep the hit targets and every road sign above the overlay. */
+#stage:not([data-topic=army][data-army=ready]) :is(#army-marks,#army-routes){display:none}
+#stage[data-army=loading] #topic-index{opacity:.65;cursor:progress}
+#army-marks .army-track{fill:#0e2121;stroke:#e8ebd9;stroke-width:.75}
+#army-marks .army-fill{fill:#76edcd}
+#stage[data-army-metric=reserves] #army-marks .army-fill{fill:#ffdb88}
+#army-marks [data-risk=front] .army-track{stroke:#ffe2a3;stroke-width:1.45}
+.army-pressure,.army-target{stroke:#351a11;stroke-width:1.6;stroke-linejoin:round;fill:#ffd05e}
+.army-target{fill:#c52925;stroke:#fff1c8}
+#army-routes g{color:#64f4ed}
+#army-routes [data-column-kind=attack]{color:#ff6951}
+#army-routes [data-column-kind=return]{color:#fff}
+#army-routes [data-column-kind=past]{color:#ccc6b5;opacity:.55}
+.column-bed,.column-line{fill:none;stroke:#2b1b19;stroke-width:7;stroke-linejoin:round}
+.column-line{stroke:currentColor;stroke-width:4}
+[data-column-kind=return] .column-line{stroke-dasharray:7 4}
+.column-arrow{fill:currentColor;stroke:#231916;stroke-width:1.8;stroke-linejoin:round}
+#map-topic-list:has(.army-controls){width:min(508px,calc(100vw - 18px))}
+#map-topic-list .army-controls{background:#1b3330;padding:10px 12px 0}
+#map-topic-list .army-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#map-topic-list .army-heading{display:flex;align-items:center;padding:7px 0;gap:5px;border-top:1px solid #516459;min-height:43px;color:#ffe1a7;font-size:14px}
+#map-topic-list .army-heading span:first-child{flex:1;padding-left:4px}
+#map-topic-list .army-controls button{padding:4px 8px;font:15px/1.3 var(--atlas-text);min-height:34px;gap:5px}
+#map-topic-list .army-tabs button{min-height:42px}
+#map-topic-list .army-controls [aria-pressed=true]{background:#f2d39a;border-color:#ffe8b7;color:#221812}
+#map-topic-list .army-controls p{padding:9px 4px;color:#e7eada}
+#map-topic-list .army-rows button{min-height:58px}
+.army-rows small{display:block;font:13px/1.5 var(--atlas-text);color:#b4d0c9;margin-top:3px}
+.army-rows [data-army-row=attack] small{color:#ff9e84}
+.army-rows [data-army-row=pressure] small{color:#ffdc88}
+@media(max-width:480px){
+ #map-topic-list .army-controls{padding:7px 7px 0}
+ #map-topic-list .army-tabs button{flex-direction:column;gap:1px;padding-inline:1px;font-size:13px}
+ #map-topic-list .army-tabs strong{font-size:16px}
+ #map-topic-list .army-controls p{font-size:13px}
+}

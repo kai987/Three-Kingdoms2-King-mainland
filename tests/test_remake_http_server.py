@@ -155,6 +155,13 @@ class HTTPBoundaryTests(unittest.TestCase):
         with isolated_server(game) as (server, _, _):
             port = server.server_address[1]
             baseline = exchange(port, path='/api/save')[2]
+            report = '/api/map-military?revision=1'
+            status, _, body = exchange(port, path=report)
+            self.assertEqual(status, 200)
+            self.assertEqual(json.loads(body), game.military_map('1'))
+            self.assertEqual(exchange(port, path=report + '&revision=1')[0], 400)
+            self.assertEqual(exchange(port, path='/api/map-military?revision=0')[0], 409)
+            self.assertEqual(exchange(port, path='/api/map-military?revision=x')[0], 400)
             route = '/api/march-preview?source=shuofang&target=jincheng'
             status, _, body = exchange(port, path=f'{route}&revision=1')
             self.assertEqual(status, 200)

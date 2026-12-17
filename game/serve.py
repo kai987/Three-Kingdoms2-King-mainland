@@ -615,13 +615,17 @@ def make_handler(game, cloud_config, cloud_csp, static, audit=None, here=HERE):
                 if self.path == '/api/march-status':
                     from remake.march_core import backend_status
                     return self.send(200, backend_status())
-                if urlsplit(self.path).path == '/api/march-preview':
+                if urlsplit(self.path).path in ('/api/march-preview', '/api/map-military'):
                     try:
                         query = parse_qs(urlsplit(self.path).query, keep_blank_values=True,
                                          strict_parsing=True, max_num_fields=3,
                                          encoding='utf-8', errors='strict')
                     except (ValueError, UnicodeError):
                         raise GameError('查询参数无效。') from None
+                    if urlsplit(self.path).path == '/api/map-military':
+                        if set(query) != {'revision'} or len(query['revision']) != 1:
+                            raise GameError('查询参数无效。')
+                        return self.send(200, game.military_map(query['revision'][0]))
                     if set(query) != {'source', 'target', 'revision'} or any(len(v) != 1 for v in query.values()):
                         raise GameError('查询参数无效。')
                     return self.send(200, game.preview_march(**{key: value[0] for key, value in query.items()}))
@@ -787,6 +791,7 @@ def main():
               '/view-cache.js': ('view-cache.js', 'text/javascript; charset=utf-8'),
               '/map-relief.js': ('map-relief.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
+              '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),
               '/map-topics.js': ('map-topics.js', 'text/javascript; charset=utf-8'),
               '/map-disasters.js': ('map-disasters.js', 'text/javascript; charset=utf-8'),
               '/map-render-cache.js': ('map-render-cache.js', 'text/javascript; charset=utf-8'),

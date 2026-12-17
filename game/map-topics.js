@@ -3,7 +3,7 @@
 (function(root){
  const topics={
   realm:['疆域','領域','勢力一覽','勢力一覧','M4 21V3m0 2c5-5 10 5 16 0v10c-6 5-11-5-16 0'],
-  army:['軍事','軍事','預備兵','予備兵','M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5L12 2Zm0 5v10m-4-6h8'],
+  army:['軍事','軍事','軍情','軍事情勢','M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5L12 2Zm0 5v10m-4-6h8'],
   grain:['糧食','兵糧','城內存糧','城内の兵糧','M12 22V7m0 0Q8 4 12 1q4 3 0 6Zm0 6Q5 13 5 7q7 1 7 6Zm0 0q7 0 7-6-7 1-7 6Zm0 6q-7 0-7-5 7 0 7 5Zm0 0q7 0 7-5-7 0-7 5Z'],
   transport:['運輸','輸送','運輸隊','輸送隊','M2 4h3l2 11h12l2-8H6M8 20a1.5 1.5 0 1 0 0-3 1.5 1.5 0 1 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 1 0 0 3Z'],
   people:['人口','人口','城池人口','都市人口','M10 12a4 4 0 1 0 0-8 4 4 0 1 0 0 8ZM2 21a8 7 0 0 1 16 0M17 5a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 5'],
@@ -34,10 +34,10 @@
     routes.push({source,target:row.target,returning:row.status==='returning',delivered:!!row.delivery_done});
     values.set(row.target,(values.get(row.target)||0)+1);
    }
-  }else if(['army','grain','people'].includes(topic)){
+  }else if(['grain','people'].includes(topic)){
    for(const {id} of active){
     const city=game.cities[id];
-    const value=topic==='army'?city?.reserves:topic==='grain'?city?.grain:
+    const value=topic==='grain'?city?.grain:
      catalog.city_development?.cities?.[id]?.population??game.extension?.city_development?.cities?.[id]?.population;
     if(Number.isFinite(value))values.set(id,value);
    }
@@ -45,9 +45,50 @@
   return {values,routes};
  }
 
- function create(){
+ function create(military=root?.GameMapMilitary){
+  const reports=military?.create();
+  let report=null,metric='active',requestId=0,filter='all';
+  function updateLabels(prev,mounted=false){
+   const values=projection.values;
+   if((prev?.size||values.size)&&(mounted||!prev||prev.size!==values.size||
+      [...prev].some(([id,n])=>values.get(id)!==n)))context.redraw?.();
+  }
+  function applyArmy(){
+   const prev=projection.values;
+   projection.values=military.values(report,metric);
+   context.stage.dataset.armyMetric=metric;
+   military.paint(context,report,metric);
+   updateLabels(prev);
+  }
+  async function loadArmy(trigger){
+   const id=++requestId;
+   const {stage}=context;
+   report=null;
+   const title=text('army',context.language==='ja',true);
+   trigger.querySelector('span').textContent=title;
+   trigger.setAttribute('aria-label',title);
+   stage.dataset.army='loading';
+   trigger.disabled=true;
+   try{
+    const data=await reports.read(context);
+    if(id!==requestId)return;
+    report=data;
+    applyArmy();
+    stage.dataset.army='ready';
+   }catch(error){
+    if(id!==requestId)return;
+    report=null;
+    stage.dataset.army='error';
+    trigger.querySelector('span').textContent=context.language==='ja'?'再試行':'重試';
+    trigger.setAttribute('aria-label',trigger.querySelector('span').textContent);
+    console.warn('Military map unavailable',error);
+   }finally{
+    if(id===requestId)trigger.disabled=false;
+   }
+  }
   let topic='realm',context=null,installed=null,projection=null;
   function reset(){
+   requestId++;reports?.reset();report=null;metric='active';filter='all';
    topic='realm';projection=null;context=null;installed=null;
   }
   function label(id,name){
@@ -61,12 +102,13 @@
    const {stage,game,catalog,revision,language,active}=next;
    const bar=stage.querySelector('#map-topics');
    if(!bar){
-    installed=null;projection=null;context=null;
+    requestId++;installed=null;projection=null;context=null;report=null;reports?.reset();
     return;
    }
    const mounted=installed!==bar;
-   const changed=mounted||!context||context.game!==game||context.catalog!==catalog||
-    context.revision!==revision||context.language!==language||context.topic!==topic;
+   const newSnapshot=!context||context.game!==game||context.catalog!==catalog||context.revision!==revision;
+   if(newSnapshot){report=null;reports?.reset();}
+   const changed=mounted||newSnapshot||context.language!==language||context.topic!==topic;
    const redraw=next.redraw||context?.redraw;
    context={...next,redraw,topic};
    if(!changed)return;
@@ -81,12 +123,19 @@
     bar.onclick=e=>{
      const target=e.target.closest('button');
      if(!target||!context||context.busy())return;
-     if(target===trigger){showList();return;}
+     if(target===trigger){
+      if(topic==='army'&&!report)loadArmy(trigger);
+      else showList();
+      return;
+     }
      const key=target.dataset.topic;
      if(!keys.includes(key)||topic===key)return;
      topic=key;refresh(context);
     };
    }
+   requestId++;
+   trigger.disabled=false;
+   delete stage.dataset.army;
    const prev=projection?.values;
    projection=project(topic,{game,catalog,active});
    stage.dataset.topic=topic;
@@ -99,11 +148,11 @@
    trigger.setAttribute('aria-label',title);trigger.title=title;
    trigger.querySelector('span').textContent=title;
    trigger.setAttribute('aria-controls',topic==='disaster'?'map-disasters':'map-topic-list');
+   if(topic==='army')loadArmy(trigger);
    next.network();
    // A new command can keep the terrain and camera while changing stores.
    // Reflow only the name group, and only if a displayed value changed.
-   if((prev?.size||projection.values.size)&&(mounted||!prev||prev.size!==projection.values.size||
-      [...prev].some(([id,n])=>projection.values.get(id)!==n)))redraw();
+   updateLabels(prev,mounted);
   }
   function showList(){
    const {stage,language,active,realms,translate,owner,locate,escape}=context;
@@ -127,9 +176,8 @@
      const path=r.source===r.target?destination:city(r.source)+' → '+destination;
      row(r.target,path,r.returning?t('返程','帰路'):r.delivered?t('已卸貨','荷下ろし済み'):t('未卸貨','未荷下ろし'));
     }
-   }else if(topic!=='realm'){
-    note=topic==='army'?t('僅列城內預備兵，不含武將帶兵。','都市の予備兵のみ。武将の兵士は含みません。'):
-     topic==='grain'?t('現有兵糧，不含尚未入城的運糧。','現在の兵糧です。未着の輸送分は含みません。'):
+   }else if(topic!=='realm'&&topic!=='army'){
+    note=topic==='grain'?t('現有兵糧，不含尚未入城的運糧。','現在の兵糧です。未着の輸送分は含みません。'):
      t('按城內現有人口排列。','現在の都市人口順です。');
     for(const {id} of [...active].sort((a,b)=>(values.get(b.id)??-1)-(values.get(a.id)??-1))){
      row(id,city(id)+' · '+owner(id),number(values.get(id)));
@@ -137,6 +185,7 @@
    }
    const close=t('關閉','閉じる');
    const contents=topic==='realm'?realms.list(context,city,t):
+    topic==='army'?military.list(context,report,metric,filter,city,t):
     `<p>${note}</p><div class="topic-rows">${rows.map(r=>
      `<button type="button" data-locate="${escape(r.id)}"><span>${escape(r.description)}</span><b>${escape(r.value)}</b></button>`).join('')||
      `<p>${t('目前沒有運輸隊。','現在、輸送隊はありません。')}</p>`}</div>`;
@@ -145,6 +194,17 @@
     const button=e.target.closest('button');
     if(!button)return;
     if(topic==='realm'&&realms.control(button,modal,context))return;
+    if(topic==='army'&&(button.dataset.armyMetric||button.dataset.armyFilter)){
+     if(button.dataset.armyMetric){metric=button.dataset.armyMetric;applyArmy();}
+     else filter=button.dataset.armyFilter;
+     const selector=button.dataset.armyMetric?'[data-army-metric="'+metric+'"]':'[data-army-filter="'+filter+'"]';
+     modal.querySelector('.army-controls').remove();
+     modal.querySelector('.army-rows').remove();
+     modal.insertAdjacentHTML('beforeend',military.list(context,report,metric,filter,city,t));
+     modal.querySelector(selector).focus({preventScroll:true});
+     modal.scrollTop=0;
+     return;
+    }
     modal.close();
     if(button.dataset.locate)locate(button.dataset.locate);
    };
