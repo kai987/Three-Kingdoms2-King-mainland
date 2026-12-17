@@ -884,6 +884,7 @@
      const losses=[text(`本局波及 ${affected} 城。`,`本作では ${affected} 都市が影響を受けました。`)];
      if(d.crop)losses.push(text(`減產 ${d.crop}%，每批買糧加 ${d.premium} 金。`,`減収 ${d.crop}%、購入単価は ${d.premium} 金上昇。`));
      if(d.people)losses.push(text(`人口減少 ${d.people}。`,`人口が ${d.people} 人減少。`));
+     if(view?.catalog?.map_epidemics&&['jianan','luoyang','chibi'].includes(d.episode))losses.push(text('各城疫損逐旬結算，詳見人口圖。','各都市の疫病損失は旬ごとに計上。経過は人口図へ。'));
      if(d.recruits)losses.push(text(`曹軍遣散預備兵 ${d.recruits}。`,`曹操軍の予備兵 ${d.recruits} 人を解散。`));
      if(d.episode==='chibi')losses.push(text(`曹軍減員 ${d.troops}，本月在當地交戰，前三日機動力每日少得 3 點。`,`曹操軍の減員は ${d.troops} 人。今月の現地戦では最初の三日間、機動力が毎日 3 低下します。`));
      return losses.join('');

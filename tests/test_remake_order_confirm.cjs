@@ -15,13 +15,19 @@ function fixture(){
  return{ui,doc,dialog,buttons,listeners,sounds,original,i18n,get view(){return view;},set view(value){view=value;},click:id=>dialog.querySelector(id).onclick()};
 }
 (async()=>{
- const h=fixture(),before=JSON.stringify(h.view);
+ const h=fixture();
+ h.view.catalog.map_epidemics={prices:{care:60,isolate:40}};
+ const before=JSON.stringify(h.view);
  for(const[kind,amount]of Object.entries(h.view.catalog.command_books.costs))if(amount>0){
   assert(confirmation.ACTIONS[kind],kind+' requires a human action name');
   for(const locale of ['zh-Hant','ja']){
-   const quote=confirmation.quote(h.view,kind,{city:'chengdu'},{books,locale,cityName:()=> '成都'});
+   const quote=confirmation.quote(h.view,kind,{city:'chengdu',...(kind==='epidemic_response'?{action:'care'}:{})},{books,locale,cityName:()=> '成都'});
    assert.equal(quote.amount,1);assert(quote.message.includes('成都'));assert(quote.message.includes(quote.action));assert(quote.message.includes(locale==='ja'?'1枚':'1張'));
   }
+ }
+ for(const [action,gold] of [['care',60],['isolate',40]]){
+  const quote=confirmation.quote(h.view,'epidemic_response',{city:'chengdu',action},{books,locale:'ja'});
+  assert(quote.message.includes(gold+' 金'));
  }
  let pending=h.ui.ask('allocate',{city:'chengdu',flow:null});
  assert(h.ui.pending);assert(h.dialog.open);assert.equal(h.dialog.dataset.commandBookCost,'1');

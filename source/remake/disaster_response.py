@@ -4,7 +4,7 @@ A player view reuses its city quotes. The AI builds one snapshot immediately
 before opening its city queue and commits at most one order per affected city.
 Nothing here advances the disaster clock or persists a second order ledger.
 """
-from . import (city_development, city_economy, command_books, facilities,
+from . import (city_development, city_economy, command_books, facilities, epidemics,
                historical_disasters, public_granary, regional_hazards,
                seismic_belts, seismic_damage, seismic_recovery, strategic_granary)
 from .officers import ref_sort_key
@@ -25,6 +25,7 @@ def _affected(state):
     keys.update(key for key, row in seismic_damage.sites(state).items()
                 if row['wall'] or row['timers'])
     keys.update(key for key, row in state.extension['facilities']['cities'].items() if row['damage'])
+    keys.update(k for k in epidemics.sites(state) if epidemics.active(state, k))
     return keys
 
 
@@ -75,6 +76,13 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
         return dict(kind=kind, city=key, payload=payload, books=command_books.cost(kind),
                     priority=priority, **details)
 
+    outbreak = epidemics.active(state, key)
+    if outbreak:
+        for action in ('care','isolate'):
+            if epidemics.can_order(state, key, action):
+                priority = 105 if action == 'care' and outbreak['level'] >= 3 else 94 if action == 'isolate' else 90
+                yield offer('epidemic_response', priority, payload=dict(base, action=action),
+                            gold=epidemics.PRICES[action], level=outbreak['level'])
     if free < target:
         trade = (facility['trade']['buy'] if facility else
                  facilities._trade_quote(game, state, city, row['town'], 'buy', seats=seats))

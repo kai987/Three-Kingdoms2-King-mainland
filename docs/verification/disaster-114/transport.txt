@@ -1,0 +1,6 @@
+test_luoyang_calendar_and_real_transport_contact (test_remake_epidemics.Epidemics.test_luoyang_calendar_and_real_transport_contact) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 1.125s
+
+OK

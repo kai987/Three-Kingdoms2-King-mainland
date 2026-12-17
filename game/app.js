@@ -716,6 +716,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('災害規則','災害ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="epidemic-disaster-option" type="radio" name="quakes" value="15" ${campaignQuakes===15?'checked':''}> ${battleText('Disaster 1.14 · 含 1.13，持續疫病、跨城傳播、救治與隔離','Disaster 1.14 · 1.13 に加え、疫病の推移・都市間の伝播・救護と隔離')}</label>
    <label class="setup-winter"><input id="refugee-disaster-option" type="radio" name="quakes" value="14" ${campaignQuakes===14?'checked':''}> ${battleText('Disaster 1.13 · 含 1.12，戰亂與饑荒流民、跨境遷徙、震災與疫病加重','Disaster 1.13 · 1.12 に加え、戦乱と飢饉の避難民、越境移住、震災と疫病の深刻化')}</label>
    <label class="setup-winter"><input id="linked-disaster-option" type="radio" name="quakes" value="13" ${campaignQuakes===13?'checked':''}> ${battleText('Disaster 1.12 · 含 1.11，全年水旱、天災連動、跨月減產與赤壁軍疫調整','Disaster 1.12 · 1.11 に加え、通年の水害・干ばつ、災害の連鎖、翌月の減収と赤壁の軍疫調整')}</label>
    <label class="setup-winter"><input id="response-disaster-option" type="radio" name="quakes" value="12" ${campaignQuakes===12?'checked':''}> ${battleText('Disaster 1.11 · 包含 1.10，電腦救災與民政官提案，採納才消耗命令書','Disaster 1.11 · 1.10 に加え、各勢力の災害対応と民政官の提案。採用時のみ命令書を消費')}</label>
@@ -1358,7 +1359,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
  <div id="map-dock" class="map-dock">
  <button type="button" id="map-roads" aria-controls="map-road-key" aria-pressed="false">${reports?battleText('路網・災情','経路・災害'):battleText('路網','経路')}</button>
@@ -1421,7 +1422,7 @@ function renderMap(){
     const names=$('#map-names');
     names.setAttribute('font-size',settings.size);
     names.innerHTML=namePlan.markup(settings,showTopics?topicName:mapCityName,showTopics&&mapTopics.hasValues,
-     showTopics&&$('#stage').dataset.topic==='grain'?wharves:[]);
+     showTopics&&['grain','people'].includes($('#stage').dataset.topic)?wharves:[]);
     names.querySelectorAll('[data-city-label]').forEach(mapTopics?.bindTarget||bindMapTarget);
     nameKey=settings.key;
    }
@@ -1455,6 +1456,7 @@ function renderMap(){
   // commands refresh the readout against the new snapshot without reattaching it.
   mapTopics.refresh({
    stage:$('#stage'),game,catalog:view.catalog,revision:view.revision,active,language:GameI18n.locale,
+   officerName:id=>GameI18n.t(name(id)),respond:payload=>command('epidemic_response',payload),
    network:updateRoadNetwork,escape:escapeHtml,busy:()=>busy,realms:mapRealms,world,position:mapPosition,
    // A late military read must never replace the view of a newer command.
    request:path=>request(path,undefined,{refreshOnConflict:false}),faction:id=>GameI18n.t(faction(id)),
@@ -2343,6 +2345,9 @@ function disasterAdviceDetails(item){
  switch(item.kind){
  case 'trade_grain':
   return [t('市集補糧','兵糧の購入'),t(`減產 ${item.crop}% · 可用糧 ${item.free}，備糧目標 ${item.target}。買入 ${item.grain} 糧。`,`減収 ${item.crop}%・使用可能な兵糧 ${item.free}、備蓄目標 ${item.target}。${item.grain} を購入。`)];
+ case 'epidemic_response':
+  return item.payload.action==='care'?[t('設醫救治','医療救護'),t('未來三旬疫病減員減半。','次の三旬の疫病被害を半減。')]:
+   [t('封城防疫','都市隔離'),t('未來三旬暫停流民出入，阻斷跨城傳疫，疫損減兩成。','次の三旬は避難民の移動と伝播を止め、被害を二割軽減。')];
  case 'relieve_city':
   return [t('開倉安置','避難民の救済'),t(`尚有 ${item.waiting} 人無家可歸。本次安置 ${item.grain} 人，保留一個月軍民口糧。`,`避難民は ${item.waiting} 人。軍民の食糧一か月分を残し、${item.grain} 人を受け入れます。`)];
  case 'rebuild_city':

@@ -12,7 +12,7 @@
   resupply_march:['補給在途部隊','行軍中の部隊への補給'],transport_treasure:['運送寶物','宝の輸送'],
   search_treasure:['探索寶物','宝の探索'],reward_officer:['賞賜武將','武将への褒美'],sell_treasure:['出售寶物','宝の売却'],
   develop_land:['開墾土地','土地の開墾'],develop_industry:['開發產業','産業の開発'],develop_population:['町開發（人口）','町の開発（人口）'],
-  relieve_city:['開倉賑濟','避難民の救済'],rebuild_city:['災後重建','震災復興'],expand_granary:['擴建糧倉','穀倉の増築'],develop_town:['整備設施','施設の整備'],treat_officer:['治療武將','武将の治療'],study_officer:['武將進修','武将の学習'],
+  epidemic_response:['防疫','防疫'],relieve_city:['開倉賑濟','避難民の救済'],rebuild_city:['災後重建','震災復興'],expand_granary:['擴建糧倉','穀倉の増築'],develop_town:['整備設施','施設の整備'],treat_officer:['治療武將','武将の治療'],study_officer:['武將進修','武将の学習'],
   trade_grain:['交易兵糧','兵糧の取引'],regional_market_order:['區域市場訂單','地域市場の注文'],strategic_granary_order:['戰略調糧','戦略備蓄の操作'],buy_equipment:['購買裝備','装備の購入'],equip_owned:['更換裝備','装備の変更'],
   transshipment_order:['派出中轉運隊','中継輸送隊の派遣'],infrastructure_order:['派出接駁運隊','積み替え輸送隊の派遣'],
   improve_prevention:['加強防災','防災の強化'],diplomacy:['外交','外交']
@@ -35,6 +35,10 @@
   const raw=id?(options.cityName?.(id)||id):choose(locale,'本勢力','自勢力');
   const city=options.translate?.(raw,locale)||raw;
   let action=labels?.[locale==='ja'?1:0]||kind,allocation_count=null,allocation_delta=null;
+  if(kind==='epidemic_response'){
+   action=payload.action==='care'?choose(locale,'設醫救治','医療救護'):choose(locale,'封城防疫','都市隔離');
+   action+=' · '+view.catalog.map_epidemics.prices[payload.action]+' 金';
+  }
   if(kind==='field_response'&&payload.action==='repair')action+=' · '+view.catalog.map_field.price+' 金';
   if(kind==='diplomacy')action=root.GameDiplomacy?.actionName(payload.action,locale)||action;
   if(kind==='allocate'&&Array.isArray(payload.allocations)){

@@ -3,7 +3,7 @@ Population, price and force changes are game parameters, not historical estimate
 """
 from typing import NamedTuple
 
-from . import seismic_belts
+from . import seismic_belts, epidemics
 
 VERSION = seismic_belts.HISTORY_VERSION
 EVENT = 'disaster_chronicle'
@@ -71,6 +71,8 @@ def sick(n, percent=10):
 
 
 def mortality(state, name):
+    if epidemics.enabled(state) and name in ('jianan','luoyang'):
+        return 0
     if seismic_belts.refugees(state):
         return {'jianan': 6, 'luoyang': 15}.get(name, EPISODES[name].mortality)
     return EPISODES[name].mortality
@@ -189,6 +191,8 @@ def advance(game, state):
         people, recruits, troops = losses(
             name, basis[key], chibi_percent(state), rate=rate)
         district['population'] -= people
+        if name in epidemics.DATED and (name != 'chibi' or troops):
+            epidemics.start(state, key, name)
         if name == 'famine' and seismic_belts.refugees(state):
             from . import refugees
             refugees.displace(state, key, 'hunger', refugees.share(district['population'], 400))
@@ -275,6 +279,8 @@ def view(state):
             people, recruits, troops = losses(
                 name, basis, chibi_percent(state), rate=row.get('mortality'))
             cells[key] = dict(people=people, recruits=recruits, troops=troops)
+            if epidemics.enabled(state) and name in epidemics.DATED and (name != 'chibi' or troops):
+                cells[key]['schedule'] = epidemics.DATED[name][1]
             if 'mortality' in row:
                 cells[key]['mortality'] = row['mortality']
             if name == 'chibi' and chibi_percent(state) != 10:

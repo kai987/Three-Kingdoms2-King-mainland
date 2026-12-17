@@ -92,6 +92,14 @@ def _migrate(game, state, ledger, origins):
     # Snapshot only this settlement. Rebuild after ownership, damage, population,
     # food commitments, roads or discoveries change. No path search per family.
     edges = recovery._neighbors(game, state, set(origins), cross_border=True)
+    from . import epidemics
+    if epidemics.enabled(state):
+        closed = {k for k in epidemics.sites(state) if epidemics.isolated(state,k)}
+        for key in origins:
+            if key in closed:
+                edges[key].clear()
+            else:
+                edges[key].difference_update(closed)
     targets = set().union(*edges.values())
     slots = {key: recovery._host_room(state, key) for key in targets
              if state.cities[key].owner != 'neutral'}

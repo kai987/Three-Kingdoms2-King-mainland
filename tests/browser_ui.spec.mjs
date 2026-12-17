@@ -5324,6 +5324,64 @@ test('wharf facilities default to current routing and dispatch a real river rela
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_historical_disasters import campaign
+case=campaign('217-07',version=15)
+case.at(13)
+print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const buffer=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),timeout:90000,maxBuffer:4*1024*1024
+ });
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland217-07');
+ await page.locator('input[name=faction][value=wei]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#epidemic-disaster-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(15);
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'epidemic.json',mimeType:'application/json',buffer});
+ await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+ const before=await tacticalSave(page),index=page.locator('#topic-index'),list=page.locator('#map-topic-list');
+ const row=list.locator('[data-locate=wei]');
+ await page.locator('#map-topics [data-topic=people]').click();
+ await expect(page.locator('#people-marks [data-people-city=wei] [data-epidemic]')).toHaveAttribute('data-epidemic','3');
+ await index.click();
+ await list.locator('[data-people-filter=epidemic]').click();
+ await expect(list.locator('[data-locate]')).toHaveCount(7);
+ await list.locator('#people-owner').selectOption('wei');
+ await expect(row.locator('b')).toHaveText(before.state.extension.city_development.cities.wei.population.toLocaleString('en-US'));
+ await list.locator('[data-people-metric=density]').click();
+ await expect(row.locator('b')).toHaveText(/^[0-9,]+%$/);
+ await expect(row).toContainText('潛伏');
+ await expect(row).toContainText('11 / 12');
+ expect(await list.evaluate(el=>el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().bottom<=innerHeight)).toBe(true);
+ await historyScreenshot(page,testInfo,'people-view',{fullPage:false});
+ await row.click();await expect(list).toBeHidden();
+ await expect(page.locator('#world-map')).toHaveAttribute('data-zoom','3');
+ await expect(page.locator('#people-marks [data-people-city]')).toHaveCount(7);
+ await expect(page.locator('#people-key')).toContainText('密度');
+ await historyScreenshot(page,testInfo,'people-map',{fullPage:false});
+ await page.removeLocatorHandler(page.locator('#order-confirm-dialog[open]'));
+ const care=list.locator('[data-people-action=care][data-city-key=wei]');
+ await index.click();await care.click();
+ await expect(page.locator('#order-confirm-message')).toContainText('60');
+ await page.locator('#order-confirm-cancel').click();
+ expect(await tacticalSave(page)).toEqual(before);
+ await index.click();await care.click();
+ await page.locator('#order-confirm-accept').click();await waitIdle(page);
+ const after=await tacticalSave(page);
+ expect(after.state.cities.wei.gold).toBe(before.state.cities.wei.gold-60);
+ expect(after.state.extension.command_books.factions.wei.used).toBe(before.state.extension.command_books.factions.wei.used+1);
+ expect(after.state.extension.road_disasters.epidemics.wei.care).toBe(before.state.turn+3);
+ await index.click();await expect(row).toContainText('救治 3旬');await expect(care).toHaveCount(0);
+ await page.keyboard.press('Escape');
+ expect(errors.get(page)).toEqual([]);
+});
+
 test('Disaster 1.13 shows displaced households in transit and after reception',async({page},testInfo)=>{
  const script=`import json,sys
 sys.path.insert(0,'tests')
@@ -5362,6 +5420,14 @@ for turn in (2,3):
    expect(snapshot.state.extension.road_disasters.recovery.hepu.moved.cangwu).toBe(200);
   }
   await page.keyboard.press('Escape');await expect(modal).toBeHidden();
+  await page.locator('#map-topics [data-topic=people]').click();
+  const flow=page.locator('#people-flows [data-from=hepu][data-to=cangwu]');
+  await expect(flow).toHaveAttribute('data-flow',i===0?'transit':'arrived');
+  await page.locator('#topic-index').click();
+  const list=page.locator('#map-topic-list');
+  await list.locator('[data-people-filter=flow]').click();
+  for(const id of ['hepu','cangwu'])await expect(list.locator('[data-locate='+id+'] [data-flow]').first()).toContainText('200');
+  await page.keyboard.press('Escape');
   expect(await tacticalSave(page)).toEqual(snapshot);
  }
  expect(errors.get(page)).toEqual([]);

@@ -225,6 +225,13 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-people",
+      "title": "Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland217-07"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "disaster-refugees",
       "title": "Disaster 1.13 shows displaced households in transit and after reception",
       "groups": ["map", "economy", "logistics", "save"],

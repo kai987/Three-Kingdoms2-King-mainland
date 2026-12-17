@@ -35,6 +35,7 @@ UI = {
     'paths': set(GROUPS), 'layout': set(GROUPS),
     'map-relief': {'map'}, 'map-realms': {'map', 'logistics', 'save'},
     'map-grain': {'map', 'economy', 'logistics', 'save'},
+    'map-people': {'map', 'economy', 'logistics', 'save'},
     'map-military': {'map', 'economy', 'logistics', 'save'},
     'map-topics': {'map', 'economy', 'logistics', 'save'},
     'map-disasters': {'map', 'economy', 'logistics', 'save'},

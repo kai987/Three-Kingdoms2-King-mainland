@@ -308,12 +308,13 @@
    if(d.crop)stats.push([tc('本事件減產','この災害による減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
    if(d.people)stats.push([tc('人口減少','人口減少'),d.people]);
    if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
+   if(d.schedule)stats.push([tc('分期疫災 · 詳見人口圖','疫病の推移は人口図へ'),d.schedule+' 旬']);
    if(d.mortality)stats.push([tc('人口減少率（遊戲設定）','人口減少率（ゲーム設定）'),d.mortality+'%']);
    if(d.attrition)stats.push([tc('每將減員率（遊戲設定）','各部隊の減員率（ゲーム設定）'),d.attrition+'%']);
    if(d.episode==='chibi')stats.push([tc('曹軍減員','曹操軍の減員'),d.troops],[tc('曹軍前三日機動力','曹操軍の初日から三日間'),'−3 / −3 / −3']);
    return `<section data-chronicle="${d.episode}"><h3>${locale()==='ja'?episodeTitle(d.episode):esc(d.title)}</h3>
     ${panorama(root.GameEvents.chronicles[d.episode].scene,episodeTitle(d.episode))}
-    <p>${d.year}年${d.month}月 · ${d.active?tc('影響中','継続中'):tc('已結束','終了')}</p>
+    <p>${d.year}年${d.month}月 · ${d.schedule?tc('疫程見人口圖','経過は人口図へ'):d.active?tc('影響中','継続中'):tc('已結束','終了')}</p>
     ${metrics(stats)}
     ${d.active&&d.crop&&!regional?.compound?`<p>${tc('與本月其他減產取最重值，官倉現糧不扣。','ほかの減収とは大きい方を適用。備蓄は維持します。')}</p>`:''}
     ${d.active&&d.episode==='chibi'?`<p>${tc('僅曹軍受影響，同日天候取重。','曹操軍のみ。悪天候との重複時は大きい方を適用。')}</p>`:''}

@@ -1630,16 +1630,31 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 
 /* Map 2.3. Coverage marks stay in map coordinates. Keep the key out of
    layout so the same camera survives changes between topics. */
+#stage:not([data-topic=people]) :is(#people-key,#people-flows,#people-marks){display:none}
+#people-key{width:max-content;max-width:97%;flex-wrap:wrap;justify-content:center;row-gap:2px}
+#people-marks .people-ring{stroke:#a6f1f4;stroke-width:2.2;fill:none;filter:drop-shadow(0 1px 1px #061e24)}
+.people-pending{color:#ffcd66;fill:currentColor;stroke:#331f0c}
+.people-alert{color:#ffaf9d}
+#people-marks [data-epidemic] rect{fill:#912e27;stroke:#ffdfae}
+#people-marks [data-epidemic] text{font:bold 11px sans-serif;fill:#fff}
+#people-marks [data-epidemic] path{stroke:#fff;stroke-width:2}
+:is(#people-flows,#people-key,.people-body) [data-flow=transit]{color:#ffd270}
+:is(#people-flows,#people-key,.people-body) [data-flow=arrived]{color:#81f3cf}
+#people-flows path{fill:none;stroke:currentColor;stroke-width:4;filter:drop-shadow(0 1px 1px #092017)}
+#people-flows [data-flow=transit] path{stroke-dasharray:7 4}
+#people-flows polygon{fill:currentColor;stroke:#092017;stroke-width:1.5}
+#map-topic-list .people-orders{display:flex;gap:8px;padding:0 8px 8px}
+#map-topic-list .people-orders button{flex:1;justify-content:center;color:#ffe3a1;background:#254b41;border:1px solid #9a916a}
 #stage:not([data-topic=grain]) :is(#grain-key,#grain-marks,#grain-routes){display:none}
-#stage[data-topic=grain] #map-topics{position:relative}
-body[data-map-screen] #stage[data-topic=grain] #map-topics{position:fixed}
-#grain-key{
+#stage:is([data-topic=grain],[data-topic=people]) #map-topics{position:relative}
+body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-topics{position:fixed}
+#grain-key,#people-key{
  position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
  display:flex;align-items:center;gap:13px;white-space:nowrap;pointer-events:none;
  padding:5px 11px;background:#0a201fee;border:1px solid #ab9466;border-radius:4px;
  box-shadow:0 2px 8px #0006;font-size:13px;line-height:1.35;color:#fff5de
 }
-#grain-key strong{color:var(--atlas-gold);font-weight:600}
+#grain-key strong,#people-key strong{color:var(--atlas-gold);font-weight:600}
 #grain-key span,.grain-amount small{display:flex;gap:5px;align-items:center}
 #grain-key [data-supply]::before,.grain-rows [data-supply]:not([data-supply=none]) .grain-amount small::before{
  content:"";background:var(--supply-color);width:9px;height:9px;flex:none;border-radius:1px;clip-path:var(--supply-shape)

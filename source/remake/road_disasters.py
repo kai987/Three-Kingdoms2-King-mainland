@@ -1,4 +1,4 @@
-"""Disaster 1.0 through 1.13. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 through 1.14. Only the campaign clock creates road interruptions.
 
 Legacy rates below are per thousand per region-year. Version 2 has its own
 off-road sources and calendar in seismic_belts. Neither stream consumes the
@@ -14,7 +14,7 @@ from typing import NamedTuple
 from . import quake_losses, seismic, seismic_belts as belts, seismic_recovery as recovery
 from . import seismic_cascades as cascades, seismic_damage
 from .errors import GameError
-from . import seismic_field, regional_hazards, historical_disasters
+from . import seismic_field, regional_hazards, historical_disasters, epidemics
 
 FIELD = 'disaster_rules_version'
 POOL = 'road_disasters'
@@ -273,6 +273,8 @@ def configure(game, state, version):
             state.extension[POOL]['regional'] = regional_hazards.empty()
         if version in belts.HISTORY_VERSIONS:
             state.extension[POOL]['chronicle'] = []
+        if version == belts.EPIDEMIC_VERSION:
+            state.extension[POOL][epidemics.FIELD] = {}
         settle(game, state)
 
 
@@ -311,7 +313,7 @@ def settle(game, state, monthly_losses=()):
                  city_ids=[city for city, _ in report['towns']])
     if pool['version'] in cascades.VERSIONS:
         seismic_damage.advance(game, state, pool, reports, monthly_losses)
-    if pool['version'] == belts.REFUGEE_VERSION:
+    if pool['version'] in belts.REFUGEE_VERSIONS:
         from . import refugees
         refugees.advance(game, state, regional_hazards.current(state))
     elif pool['version'] in RECOVERY_VERSIONS:
@@ -322,6 +324,8 @@ def settle(game, state, monthly_losses=()):
         regional_hazards.advance(game,state,monthly_losses)
     if pool['version'] in belts.HISTORY_VERSIONS:
         historical_disasters.advance(game, state)
+    if pool['version'] == belts.EPIDEMIC_VERSION:
+        epidemics.advance(game, state)
     if reports:
         return
     announced = set()
@@ -346,6 +350,8 @@ def validate(game, state):
         fields.add('regional')
     if type(pool) is dict and pool.get('version') in belts.HISTORY_VERSIONS:
         fields.add('chronicle')
+    if type(pool) is dict and pool.get('version') == belts.EPIDEMIC_VERSION:
+        fields.add(epidemics.FIELD)
     if (type(pool) is not dict or set(pool) != fields
             or type(pool['version']) is not int or pool['version'] not in VERSIONS
             or type(pool['settled_turn']) is not int or pool['settled_turn'] != state.turn
@@ -353,6 +359,8 @@ def validate(game, state):
         raise ValueError('Road disaster version or clock')
     if pool['version'] in RECOVERY_VERSIONS:
         recovery.validate(state, pool)
+    if pool['version'] == belts.EPIDEMIC_VERSION:
+        epidemics.validate(state)
     if pool['version'] in cascades.VERSIONS:
         seismic_damage.validate(game.catalog, state, pool)
     if pool['version'] in belts.FIELD_VERSIONS:
@@ -442,7 +450,7 @@ def validate_loaded(game, state):
             raise ValueError('Road event replay mismatch')
     if version in RECOVERY_VERSIONS:
         recovery.validate_loaded(state, items)
-    if version == belts.REFUGEE_VERSION:
+    if version in belts.REFUGEE_VERSIONS:
         from . import refugees
         refugees.validate_loaded(game, state)
     if version in cascades.VERSIONS:
@@ -451,6 +459,8 @@ def validate_loaded(game, state):
         regional_hazards.validate_loaded(game,state,items)
     if version in belts.HISTORY_VERSIONS:
         historical_disasters.validate(game,state)
+    if version == belts.EPIDEMIC_VERSION:
+        epidemics.validate(state, replay=True)
     if version in BELT_VERSIONS:
         # Earlier receipts may have rolled off the bounded log. Within the
         # replay window require even the quakes that did not break any road.

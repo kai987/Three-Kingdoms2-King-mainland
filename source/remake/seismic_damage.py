@@ -5,7 +5,7 @@ moves and the army's conserved soldier count are three distinct accounts.
 """
 from collections import Counter, defaultdict
 
-from . import seismic_belts, city_development, seismic_cascades as cascades, seismic_recovery as recovery
+from . import epidemics, seismic_belts, city_development, seismic_cascades as cascades, seismic_recovery as recovery
 from .officers import OFFICER_TROOP_CAP
 
 DETAILS = {'degree', 'wave', 'causes', 'before', 'offset', 'loss', 'roster', 'staff', 'timers', 'relief'}
@@ -38,7 +38,7 @@ def _staff(roster, rate, wound):
         yield lost, min(max(0, health-1), wound)
 
 
-def estimate(degree, wave, causes, before, offset, roster, *, revised=False):
+def estimate(degree, wave, causes, before, offset, roster, *, revised=False, gradual=False):
     """All coefficients are scenario tuning, not historical casualty estimates."""
     grade = max(0, degree-6)
     hazard = max(wave, 3 if 'outburst' in causes else 0,
@@ -63,7 +63,7 @@ def estimate(degree, wave, causes, before, offset, roster, *, revised=False):
     def people(per_10000):
         return before['population']*per_10000*residual//(1000000*UNIT)*UNIT
 
-    dead = people((0, 8, 50, 160)[force] + 30*illness + 60*extra)
+    dead = people((0, 8, 50, 160)[force] + (0 if gradual else 30*illness + 60*extra))
     displaced = min(before['population']-dead, max(0, people(120*hazard)-offset['people']))
     grain = (before['grain']+offset['grain'])*water*4*residual*(100-10*offset['level'])//1000000
     wall = min(100-before['wall'], ((force*6+ground*5)*residual+99)//100)
@@ -97,7 +97,7 @@ def _settle(game, state, key, hit, site, timers, relief, monthly, absent):
                  if facilities._resident(game, state, city, i, absent=absent)]
     roster = [[o.troops, o.health] for o in residents]
     loss, staff, units = estimate(hit.degree, hit.wave, hit.causes, before, offset, roster,
-                                  revised=seismic_belts.refugees(state))
+                                  revised=seismic_belts.refugees(state), gradual=epidemics.enabled(state))
     city.gold -= loss['gold']
     city.grain -= loss['grain']
     city.reserves -= loss['reserves']
@@ -109,6 +109,9 @@ def _settle(game, state, key, hit, site, timers, relief, monthly, absent):
         district[metric] -= loss[metric]
     district['population'] -= loss['dead'] + loss['displaced']
     facility['damage'] += loss['damage']
+    if 'illness' in hit.causes and epidemics.enabled(state):
+        strength = sum(o.troops for o in residents)
+        epidemics.start(state, key, 'quake', pressure=epidemics.pressure_score(state,key,strength))
     site['dead'] += loss['dead']
     site['wall'] += loss['wall']
     if loss['damage'] or loss['displaced'] or loss['wall']:
@@ -254,7 +257,8 @@ def validate_loaded(catalog, state, items):
             # Recalculate only on load. Ordinary orders validate the bounds
             # without recalculating a hundred historical city settlements.
             loss, staff, _ = estimate(d['degree'], d['wave'], set(d['causes']),
-                                      d['before'], d['offset'], d['roster'], revised=seismic_belts.refugees(state))
+                                      d['before'], d['offset'], d['roster'], revised=seismic_belts.refugees(state),
+                                      gradual=epidemics.enabled(state))
             if (loss, staff) != (d['loss'], d['staff']):
                 raise ValueError('Seismic loss mismatch')
             key = item['city_ids'][0]

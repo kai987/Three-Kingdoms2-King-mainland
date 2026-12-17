@@ -1071,6 +1071,16 @@
         "save"
       ]
     },
+    "tests/test_remake_epidemics.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_refugees.py": {
       "tier": "related",
       "groups": [
