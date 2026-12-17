@@ -936,7 +936,7 @@ function setPreviewFaction(id,focus=null,reveal=false){
  }
  return true;
 }
-function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false}={}){
+function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[]}={}){
  const pad=Math.ceil(size/8);
  const above=[0,-17,'middle'];
  const nearby=[above,[0,38,'middle'],[-23,8,'end'],[23,8,'start'],
@@ -964,12 +964,14 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   return false;
  }
  for(const [x,y] of positions)indexBox(icons,[x-17,y-9,x+17,y+17]);
+ // The wharf layer is above the grain labels and keeps its full hit target.
+ for(const {position:[x,y]} of wharves)indexBox(icons,[x-12,y-12,x+12,y+12]);
  const top=world.y||0;
  const plans=cities.flatMap((city,index)=>{
   if(!visible(city))return [];
   const [x,y]=positions[index],name=labelFor(city.id);
   // Unifont uses half-width digits. Count only the numeric topic suffix this way.
-  const translated=GameI18n.t(name),suffix=translated.match(/ [0-9,]+$/u);
+  const translated=GameI18n.t(name),suffix=translated.match(/ [+-]?[0-9,]+$/u);
   const width=(Array.from(translated).length-(suffix?suffix[0].length/2:0))*size;
   const ownFrame=[x-21,y-13,x+21,y+21];
   const offset=offsets[city.id];
@@ -1178,12 +1180,12 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
   const size=auto&&scale?Math.max(12,Math.min(44,2*Math.ceil(5.5/scale))):16;
   return {level,size,key:level+'-'+size};
  }
- function markup({level,size},labelFor=mapCityName,metric=false){
+ function markup({level,size},labelFor=mapCityName,metric=false,wharves=[]){
   if(mode==='none')return '';
   const visible=c=>auto?level>=2||rank(c)>=(level===1||size<=18?1:2):
    mode==='all'||profiles[c.id]?.tier===mode;
   const sparse=auto&&(level<3||metric);
-  const options={size,sparse,priority:sparse?rank:undefined};
+  const options={size,sparse,wharves,priority:sparse?rank:undefined};
   return layoutCityLabels(active,offsets,world,labelFor,visible,options)
    .map(({city,name,x,y,anchor})=>`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`).join('');
  }
@@ -1355,7 +1357,7 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
  <div id="map-dock" class="map-dock">
  <button type="button" id="map-roads" aria-controls="map-road-key" aria-pressed="false">${reports?battleText('路網・災情','経路・災害'):battleText('路網','経路')}</button>
@@ -1417,7 +1419,8 @@ function renderMap(){
    if(forceNames||nameKey!==settings.key){
     const names=$('#map-names');
     names.setAttribute('font-size',settings.size);
-    names.innerHTML=namePlan.markup(settings,showTopics?topicName:mapCityName,showTopics&&mapTopics.hasValues);
+    names.innerHTML=namePlan.markup(settings,showTopics?topicName:mapCityName,showTopics&&mapTopics.hasValues,
+     showTopics&&$('#stage').dataset.topic==='grain'?wharves:[]);
     names.querySelectorAll('[data-city-label]').forEach(mapTopics?.bindTarget||bindMapTarget);
     nameKey=settings.key;
    }

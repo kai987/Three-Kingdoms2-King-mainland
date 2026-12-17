@@ -5366,3 +5366,111 @@ for turn in (4,7):
  await modal.locator('[data-locate]').click();
  expect(errors.get(page)).toEqual([]);
 });
+
+test('Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city',async({page},testInfo)=>{
+ const read=()=>page.evaluate(async()=>{
+  const response=await fetch('/api/state');
+  if(!response.ok)throw Error('Missing city accounts');
+  const value=await response.json();
+  return (value.view||value).catalog;
+ });
+ const num=n=>n.toLocaleString('en-US');
+ const warnings=[];
+ page.on('console',message=>{if(message.type()==='warning')warnings.push(message.text());});
+ await opening(page);
+ await expect(page).toHaveTitle('三國·大陸戰役');
+ expect(new URL(page.url()).pathname).toBe('/Three-Kingdoms2-King-mainland/');
+ await page.locator('#scenario').selectOption('mainland208-10');
+ await page.locator('input[name=faction][value=wei]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#linked-disaster-option').check();
+ await page.locator('#public-granary-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
+ const original=await tacticalSave(page),catalog=await read();
+ const city='nanjun',base=original.state.cities[city],balance=catalog.city_grain_balance[city];
+ const net=catalog.city_agriculture[city].net_grain,days=Math.floor(30*base.grain/(balance.production-net));
+ const grain=page.locator('#map-topics [data-topic=grain]'),key=page.locator('#grain-key');
+ const index=page.locator('#topic-index'),list=page.locator('#map-topic-list');
+ const metric=id=>list.locator('[data-grain-metric='+id+']'),filter=id=>list.locator('[data-grain-filter='+id+']');
+ const locator=id=>list.locator('[data-locate='+id+']'),row=locator(city);
+ const map=page.locator('#world-map');
+ await page.locator('#city-jump').selectOption(city);
+ await page.locator('#region').click();
+ const viewBox=await map.getAttribute('viewBox');
+ await grain.click();
+ await expect(key).toBeVisible();
+ await expect(map.locator('[data-grain-city=nanjun]')).toHaveCount(1);
+ await index.click();await expect(row.locator('b')).toHaveText(num(base.grain));
+ await expect(row).toContainText(num(catalog.facilities.cities[city].granary.capacity));
+ await list.locator('#grain-owner').selectOption('wei');
+ await expect(locator('jiangxia')).toHaveCount(0);
+ await metric('production').click();await expect(row.locator('b')).toHaveText(num(balance.production));
+ await metric('days').click();await expect(row.locator('b')).toHaveText(num(days));
+ await filter('low').click();await expect(row).toHaveCount(days<90?1:0);
+ await filter('loss').click();await metric('net').click();
+ expect(net).toBeLessThan(0);await expect(row.locator('b')).toHaveText(num(net));
+ expect(await list.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await historyScreenshot(page,testInfo,'grain-budget',{fullPage:false});
+ await page.keyboard.press('Escape');await expect(list).toBeHidden();
+ await expect(map).toHaveAttribute('viewBox',viewBox);
+ await expect(map.locator('[data-city-label=nanjun]')).toContainText(num(net));
+ expect(await tacticalSave(page)).toEqual(original);
+ await page.locator('#map-fullscreen').click();
+ await expect(key).toBeInViewport({ratio:1});
+ const collisions=await map.evaluate(svg=>{
+  const docks=Array.from(svg.querySelectorAll('[data-map-wharf]'),n=>n.getBoundingClientRect());
+  return [...svg.querySelectorAll('[data-city-label]')].filter(n=>{
+   const a=n.getBoundingClientRect();
+   return docks.some(b=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top);
+  }).map(n=>n.dataset.cityLabel);
+ });
+ expect(collisions).toEqual([]);
+ await historyScreenshot(page,testInfo,'grain-map',{fullPage:false});
+ await index.click();await metric('stock').click();await filter('all').click();await row.click();
+ await expect(page.locator('#city-jump')).toHaveValue(city);
+ await page.locator('#map-tray [data-map-panel=exit]').click();
+ expect(await tacticalSave(page)).toEqual(original);
+ // Buy one batch through the real facility command. The selected topic must
+ // follow that revision even though the clock and camera have not advanced.
+ const market=Object.keys(catalog.facilities.cities).find(id=>{
+  const f=catalog.facilities.cities[id];
+  return f.owner==='wei'&&f.can_act&&f.trade.buy.max_batches>0;
+ });
+ expect(market).toBeTruthy();
+ await page.locator('#city-jump').selectOption(market);
+ await clickCityCommand(page,'city-facilities');await page.locator('#facility-tab-market').click();
+ await page.locator('#facility-trade-batches').fill('1');
+ await page.locator('#facility-trade').click();await waitIdle(page);
+ const changed=await tacticalSave(page);
+ expect(changed.state.turn).toBe(original.state.turn);
+ const stock=changed.state.cities[market].grain;
+ expect(stock).toBe(original.state.cities[market].grain+catalog.facilities.cities[market].trade.buy.batch_grain);
+ await closeDialog(page);await dismissHistoryOpening(page);
+ await index.click();await expect(locator(market).locator('b')).toHaveText(num(stock));
+ await list.locator('[data-dismiss]').click();
+ const save=execFileSync(process.env.PYTHON||'python3',['-B','-c',`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_historical_disasters import campaign
+case=campaign('208-10',version=13)
+case.open(2,13,'wei')
+case.at(4)
+print(json.dumps(case.session.export_save(compact=True)))`],{
+  cwd:new URL('../',import.meta.url),timeout:60000,maxBuffer:4*1024*1024
+ });
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'grain.json',mimeType:'application/json',buffer:save});
+ await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+ await expect(page.locator('#stage')).toHaveAttribute('data-topic','realm');
+ await expect(key).toBeHidden();
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await grain.click();await index.click();
+ await expect(list.locator('h2')).toHaveText('食糧一覧');
+ await expect(list.locator('#grain-owner')).toHaveValue('');
+ await filter('crop').click();await expect(locator('yizhou')).toContainText('減収 13%（前月分 5%）');
+ await expect(map.locator('[data-grain-city=yizhou] .grain-scar')).toHaveCount(1);
+ await locator('yizhou').click();await expect(page.locator('#city-jump')).toHaveValue('yizhou');
+ await expect(page.locator('nextjs-portal,vite-error-overlay')).toHaveCount(0);
+ expect(errors.get(page)).toEqual([]);
+ console.log('Map 2.3',testInfo.project.name,{net,days,market,stock,warnings});
+});

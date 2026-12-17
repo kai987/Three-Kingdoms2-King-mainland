@@ -256,6 +256,13 @@ console.log('map render cache: same-scene SVG/control/focus/navigation reuse, cu
  });
  const cities=Array.from({length:60},(_,id)=>({id,x:-128+64*(id%10),y:40+Math.floor(id/10)*92}));
  const world={x:-230,y:-65,width:860,height:680};
+ const city=[{id:0,x:100,y:100}];
+ const baseline=layout(city,{},world,()=>'江陵 -12,962')[0];
+ const [left,top,right,bottom]=baseline.bounds;
+ assert.equal(right-left,100,'signed numeric suffix uses half-width glyphs');
+ const dock=[(left+right)/2,(top+bottom)/2];
+ const [a,b,c,d]=layout(city,{},world,()=>'江陵 -12,962',undefined,{wharves:[{position:dock}]})[0].bounds;
+ assert(a>=dock[0]+12||c<=dock[0]-12||b>=dock[1]+12||d<=dock[1]-12,'grain amount must clear the wharf target');
  const results=[];
  for(const size of [12,16,24,44])for(const sparse of [false,true]){
   const labels=layout(cities,{},world,id=>id%5?'南郡':'安東都護府邊塞據點',

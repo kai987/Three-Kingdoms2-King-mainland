@@ -1627,3 +1627,58 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
  #map-topic-list .army-tabs strong{font-size:16px}
  #map-topic-list .army-controls p{font-size:13px}
 }
+
+/* Map 2.3. Coverage marks stay in map coordinates. Keep the key out of
+   layout so the same camera survives changes between the six topics. */
+#stage:not([data-topic=grain]) :is(#grain-key,#grain-marks){display:none}
+#stage[data-topic=grain] #map-topics{position:relative}
+body[data-map-screen] #stage[data-topic=grain] #map-topics{position:fixed}
+#grain-key{
+ position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:13px;white-space:nowrap;pointer-events:none;
+ padding:5px 11px;background:#0a201fee;border:1px solid #ab9466;border-radius:4px;
+ box-shadow:0 2px 8px #0006;font-size:13px;line-height:1.35;color:#fff5de
+}
+#grain-key strong{color:var(--atlas-gold);font-weight:600}
+#grain-key span,.grain-amount small{display:flex;gap:5px;align-items:center}
+#grain-key [data-supply]::before,.grain-rows [data-supply]:not([data-supply=none]) .grain-amount small::before{
+ content:"";background:var(--supply-color);width:9px;height:9px;flex:none;border-radius:1px;clip-path:var(--supply-shape)
+}
+:is(#grain-key,#grain-marks,.grain-rows) [data-supply=urgent]{--supply-color:#ff8b65;--supply-shape:polygon(50% 0,100% 100%,0 100%)}
+:is(#grain-key,#grain-marks,.grain-rows) [data-supply=low]{--supply-color:#ffcf60;--supply-shape:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+:is(#grain-key,#grain-marks,.grain-rows) [data-supply=safe]{--supply-color:#6ce4c0}
+#grain-marks [data-balance=minus]{fill:#ff967e}
+#grain-marks [data-balance=plus]{fill:#72edcd}
+#grain-key [data-balance=minus],#map-topic-list .grain-amount b[data-balance=minus]{color:#ffad8f}
+#grain-key [data-balance=plus],#map-topic-list .grain-amount b[data-balance=plus]{color:#81edc7}
+#grain-marks g{fill:var(--supply-color,#c0b7ab)}
+#grain-marks .grain-track{fill:#112322;stroke:#ffedcd;stroke-width:.8}
+#grain-marks .grain-warn{stroke:#301b12;stroke-width:1.6;stroke-linejoin:round}
+#grain-marks .grain-scar{fill:none;stroke:#ffbb82;stroke-width:3.5;stroke-linejoin:round;filter:drop-shadow(0 1px 1px #240901)}
+#map-topic-list:has(.grain-body){width:min(528px,calc(100vw - 16px));max-height:min(84dvh,710px)}
+#map-topic-list .grain-controls{padding:9px 12px 0;background:#1c3631}
+.grain-faction{display:flex;gap:10px;align-items:center;font-size:14px;color:#e6efdf;padding:0 2px 9px}
+.grain-faction select{width:auto;min-width:0;flex:1;background:#102520;color:#ffe4a9;border:1px solid #738469;min-height:35px;border-radius:4px;padding:4px 8px;font:inherit}
+.grain-faction span{font-variant-numeric:tabular-nums}
+.grain-tabs,.grain-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#map-topic-list .grain-controls button{min-height:40px;gap:5px;font-size:14px;padding:5px}
+#map-topic-list .grain-tabs button{border-color:#516c5e}
+#map-topic-list .grain-tabs [aria-pressed=true]{background:#ebcc90;color:#211b0e;border-color:#ffe2a6;font-weight:600}
+#map-topic-list .grain-metrics{margin-top:6px}
+#map-topic-list .grain-metrics button{color:#d1dfd3;border-bottom:3px solid transparent;border-radius:0}
+#map-topic-list .grain-metrics [aria-pressed=true]{border-bottom-color:#f5ce80;color:#ffdf9e;font-weight:600}
+#map-topic-list .grain-hint{font-size:13px;background:#162e2b;color:#c6d8cc;padding:8px 15px}
+#map-topic-list .grain-rows [data-locate]{padding:10px;min-height:64px}
+.grain-rows em{font:13px var(--atlas-text);color:#acc5bb;margin-left:4px}
+.grain-rows small{display:block;line-height:1.45;font-size:13px;margin-top:3px;color:#c3dbd1;font-variant-numeric:tabular-nums}
+.grain-rows .grain-notes{color:#edca89}
+#map-topic-list .grain-rows .grain-amount{flex:none;text-align:right}
+#map-topic-list .grain-amount b{font-size:17px}
+#map-topic-list .grain-amount small{display:flex;justify-content:end;color:var(--supply-color,#c3dbd1)}
+@container (max-width:510px){
+ #grain-key{font-size:12px;gap:8px;padding-inline:7px}
+ #map-topic-list .grain-controls{padding-inline:6px}
+ #map-topic-list .grain-tabs button{flex-direction:column;gap:0;font-size:13px;line-height:1.3}
+ #map-topic-list .grain-rows [data-locate]{padding:8px 4px;gap:5px}
+ .grain-rows small{font-size:12px}
+}

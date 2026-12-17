@@ -148,6 +148,13 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-grain",
+      "title": "Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-military",
       "title": "Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign",
       "groups": [

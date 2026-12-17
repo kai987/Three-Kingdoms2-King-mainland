@@ -1,0 +1,77 @@
+'use strict';
+const assert=require('node:assert/strict');
+const grain=require('../game/map-grain.js');
+const {create,toolbar}=require('../game/map-topics.js');
+const cities=Object.fromEntries([0,29,30,89,90,300].map((grain,i)=>['c'+i,{grain,owner:i<3?'wei':'wu'}]));
+cities.empty={owner:'neutral',grain:0};
+cities.missing={owner:'wei'};
+const teams=[
+ {owner:'wei',target:'c0',cargo:{grain:15}},
+ {owner:'wei',target:'c0',cargo:{grain:8},delivery_done:true},
+ {owner:'wei',target:'c0',cargo:{grain:100},status:'returning'},
+ {owner:'wei',target:'c0',cargo:{grain:200},target_march:1},
+ {owner:'wu',target:'c3',cargo:{grain:40}},
+ {owner:'wei',target:'c0',cargo:{grain:11}}
+];
+let scans=0,loads=0;
+const game={player:'wei',cities,extension:{logistics:{convoys:teams}}};
+const active=Object.keys(cities).map(id=>({id,name:id}));
+const catalog={
+ city_grain_balance:Object.fromEntries(active.slice(0,6).map(({id},i)=>[id,{upkeep:15,civilian:10,production:i*10,net:i*10-25}])),
+ city_agriculture:Object.fromEntries(active.slice(0,5).map(({id},i)=>[id,{net_grain:i*10-30,wage_grain:5}])),
+ military_logistics:{c5:{wage_grain:5}},
+ map_regional:{cities:{c0:{crop:13,carry:5,total_crop:68},c1:{crop:30}}},
+ map_chronicle:[{active:true,crop:55,cities:{c0:{},c1:{},c4:{}}},{active:false,crop:75,cities:{c3:{}}}],
+ facilities:{cities:{c0:{granary:{capacity:100}},c4:{granary:{capacity:80}}}},
+ logistics:{convoys:{*[Symbol.iterator](){loads++;yield* teams;}}}
+};
+const saved=JSON.stringify({game,catalog});
+const context={game,catalog,active:{*[Symbol.iterator](){scans++;yield* active;}}};
+const report=grain.prepare(context);
+assert.deepEqual([scans,loads],[1,1]);
+assert.deepEqual(report.rows.map(r=>r.days),[0,29,30,89,90,300,null,null]);
+assert.deepEqual(report.rows.map(r=>r.risk),['urgent','urgent','low','low','safe','safe','none','none']);
+assert.deepEqual(report.rows.map(r=>r.crop),[68,55,0,0,55,0,0,0]);
+assert.equal(report.rows[0].carry,5);
+assert.equal(report.rows[0].inbound,26);
+assert.equal(report.rows[3].inbound,0);
+assert.equal(report.rows[4].capacity,80);
+assert.equal(report.rows[0].stock,0);
+assert.equal(report.rows[2].net,-10);
+assert.equal(report.rows[5].net,20);
+assert.equal(grain.display(-3456,'net'),'-3,456');
+assert.equal(grain.display(3000,'net'),'+3,000');
+assert.equal(grain.display(null,'days'),'—');
+assert.equal(grain.values(report,'days').has('empty'),false);
+for(const metric of ['days','stock','net','production']){
+ const {rows,groups}=grain.select(report,'wei','loss',metric);
+ assert.equal(groups.all.length,4);
+ assert.equal(groups.low.length,3);
+ assert.equal(groups.crop.length,2);
+ assert.equal(rows.length,3);
+ assert.equal(rows[0].id,['stock','production'].includes(metric)?'c2':'c0');
+}
+assert.deepEqual([scans,loads],[1,1]);
+assert.equal(grain.prepare({...context,game:{...game,player:'observer'}}).rows[3].inbound,40);
+assert.equal(grain.prepare({...context,catalog:{logistics:{convoys:[]}}}).rows[0].inbound,0);
+assert.equal(grain.prepare({...context,catalog:{}}).rows[0].inbound,26);
+assert.equal(JSON.stringify({game,catalog}),saved);
+const topics=create(),span={},trigger={setAttribute(){},querySelector:()=>span};
+const buttons=Object.fromEntries([...toolbar('zh-Hant').matchAll(/data-topic="(\w+)"/g)].map(([,topic])=>
+ [topic,{dataset:{topic},querySelector:()=>({}),setAttribute(){}}]));
+const bar={dataset:{},setAttribute(){},querySelector:()=>trigger,querySelectorAll:()=>Object.values(buttons)};
+const stage={dataset:{},querySelector:sel=>sel==='#map-topics'?bar:null};
+const render={...context,stage,revision:1,language:'zh-Hant',busy:()=>false,network(){},request(){throw Error('unexpected request');}};
+const select=topic=>bar.onclick({target:{closest:()=>buttons[topic]}});
+scans=loads=0;
+topics.refresh(render);
+assert.deepEqual([scans,loads],[0,0]);
+select('grain');topics.language('ja');select('realm');select('grain');
+assert.deepEqual([scans,loads],[1,1]);
+cities.c0.grain=100;
+topics.refresh({...render,revision:2});
+assert.equal(topics.label('c0','甲'),'甲 100');
+assert.deepEqual([scans,loads],[2,2]);
+topics.reset();topics.refresh({...render,revision:2});select('grain');
+assert.deepEqual([scans,loads],[3,3]);
+console.log('Map 2.3: days, bills, neutral and missing cities, crop carry, convoys, cache invalidation and read-only projection passed');

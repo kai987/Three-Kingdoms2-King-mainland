@@ -20,7 +20,8 @@ assert.equal(cityScans,0);
 assert.equal(project('army',data).values.size,0);
 assert.deepEqual([...project('grain',data).values],[['a',0],['b',20]]);
 assert.deepEqual([...project('people',data).values],[['a',65000]]);
-assert.equal(cityScans,2);assert.equal(teamScans,0);
+assert.equal(cityScans,2);assert.equal(teamScans,1); // The grain lens totals visible inbound cargo once.
+teamScans=0;
 const local=project('transport',data);
 assert.deepEqual([...local.values],[['b',2]]);
 assert.deepEqual(local.routes.map(r=>r.delivered),[true,false]);
