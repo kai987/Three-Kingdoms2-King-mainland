@@ -1,12 +1,13 @@
-"""Disaster 1.7–1.11. Regional weather on the existing ten-day clock.
+"""Disaster 1.7–1.12. Regional weather on the existing ten-day clock.
 Season windows, masks, damage and thresholds are campaign parameters.
 """
 from hashlib import sha256
-from . import seismic_belts, winter_climate, winter_weather, historical_disasters
+from . import seismic_belts, winter_climate, winter_weather, historical_disasters, linked_weather
 
 VERSION = seismic_belts.REGIONAL_VERSION
 NAMES = dict(dust='沙塵暴', typhoon='颱風', locust='蝗災', cold='寒潮',
              hail='雹災', snow='雪災', frost='霜災')
+BATTLE_NAMES = dict(NAMES, flood='水災', drought='旱災')
 # Each severity gives (crop percentage points, days, tactical grant reduction).
 RULES = {
     'dust':    ((0, 1, 1), (1, 2, 2), (2, 3, 3)),
@@ -16,6 +17,8 @@ RULES = {
     'hail':    ((3, 1, 1), (6, 1, 2), (9, 1, 3)),
     'snow':    ((0, 2, 1), (0, 3, 2), (0, 5, 3)),
     'frost':   ((3, 0, 0), (6, 0, 0), (10, 0, 0)),
+    'flood':   ((8, 1, 1), (22, 2, 2), (45, 3, 3)),
+    'drought': ((7, 0, 0), (20, 0, 0), (40, 0, 0)),
 }
 HARVEST_VERSION = seismic_belts.HARVEST_VERSION
 EVENT = 'regional_disaster'
@@ -39,7 +42,9 @@ def crop_cap(state):
     return 100 if compound(state) else 30
 
 
-def crop_rates(kind, month):
+def crop_rates(kind, month, linked=False):
+    if linked:
+        return linked_weather.rates(kind, month)
     if kind == 'cold' and month in (2,3):
         return SPRING_COLD
     return CROP_RATES[kind]
@@ -122,35 +127,11 @@ def events(catalog, state, data, date, turn, active):
         if city in active:
             hits.setdefault(city, {})[kind] = level
 
-    wet, dry, dry_soil = set(), set(), set()
-    for key, record in data['habitat'].items():
-        age = turn-int(key)
-        if 1 <= age <= 3:
-            wet.update(record.get('flood', ()))
-        # Dry surface soil can outlast the short habitat pulse into autumn.
-        if 0 <= age <= 5:
-            dry_soil.update(record.get('drought', ()))
-        if 0 <= age <= 2:
-            dry.update(record.get('drought', ()))
-    flooded = set(data['habitat'].get(str(turn), {}).get('flood', ()))
-    levels = {}
-    if 4 <= month <= 10:
-        for city in sorted(HABITAT & active):
-            value = pressure(data['density'].get(city, 0), city in dry, city in wet,
-                             city in flooded, draw('habitat',city) < 32)
-            if value:
-                levels[city] = value
-            if value >= SWARM:
-                strike(city, 'locust', min(3, 1+(value-SWARM)//2))
-    data['density'] = levels
-
-    if draw('dust') < {2:8,3:24,4:29,5:20,6:6,10:5,11:6}.get(month,0):
-        corridor = DUST[draw('dust-path',limit=len(DUST))]
-        strength = 1+draw('dust-level',limit=3)
-        for city in corridor:
-            if draw('dust-cell',city) < (95 if city in dry_soil else 61):
-                strike(city, 'dust', min(3,strength + (city in dry_soil)))
-
+    linked = linked_weather.enabled(state)
+    if not linked:
+        # In legacy campaigns this insertion order is part of the saved turn log.
+        _land_events(data, month, turn, active, draw, strike, linked)
+    previous = data['history'][-1]['hits'] if linked and data['history'] else {}
     if draw('storm') < {5:3,6:8,7:19,8:26,9:23,10:13,11:4}.get(month,0):
         choices = (0,1,1,2,2,3,3,4,5) if 7 <= month <= 9 else (0,0,1,1,2,3)
         coast, inland = TRACKS[choices[draw('track',limit=len(choices))]]
@@ -180,12 +161,66 @@ def events(catalog, state, data, date, turn, active):
             strike(city,'cold',1+draw('cold-level',region,limit=3 if north else 2))
         if region not in ('tropical_islands','lingnan'):
             shoulder = month in ((3,4,5,9,10) if north or high else (2,3,11))
-            if shoulder and draw('frost',city) < (36 if spring or wave else 4 if high else 2):
-                strike(city,'frost',1+draw('frost-level',city,limit=3))
+            if shoulder:
+                odds = 36 if spring or wave else 4 if high else 2
+                prior_cold = previous.get(city, {}).get('cold', 0)
+                frost = draw('frost',city)
+                if frost < odds + 9*prior_cold:
+                    strike(city,'frost',1+draw('frost-level',city,limit=3))
+                    if frost >= odds:
+                        data['links'][city] = ['coldFrost']
         season = (5,6,7,8,9) if north else (3,4,5,6)
         if month in season and draw('hail',city,limit=1000) < (24 if high else 10 if north else 5):
             strike(city,'hail',1+draw('hail-level',city,limit=3))
+    if linked:
+        causes = linked_weather.water(catalog, data, date, turn, active, hits, draw)
+        for city, cause in causes.items():
+            data['links'].setdefault(city, []).append(cause)
+        _land_events(data, month, turn, active, draw, strike, linked)
     return hits
+
+
+def _land_events(data, month, turn, active, draw, strike, linked):
+    wet, dry, dry_soil = set(), set(), set()
+    rewetted = set()
+    # Ignore dry ground superseded by later rain, including after JSON reload.
+    for key in sorted(data['habitat'], key=int, reverse=True):
+        record = data['habitat'][key]
+        age = turn-int(key)
+        rewetted.update(record.get('wet', ()))
+        if 1 <= age <= 3:
+            wet.update(record.get('flood', ()))
+        # Dry surface soil can outlast the short habitat pulse into autumn.
+        if 0 <= age <= 5:
+            dry_soil.update(set(record.get('drought', ())) - rewetted)
+        if 0 <= age <= 2:
+            dry.update(set(record.get('drought', ())) - rewetted)
+    current_water = data['habitat'].get(str(turn), {})
+    flooded = set(current_water.get('flood', ()))
+    raining = set(current_water.get('wet', ()))
+    levels = {}
+    if 4 <= month <= 10:
+        for city in sorted(HABITAT & active):
+            value = pressure(data['density'].get(city, 0), city in dry, city in wet,
+                             city in flooded, draw('habitat',city) < 32)
+            if value:
+                levels[city] = value
+            if value >= SWARM:
+                strike(city, 'locust', min(3, 1+(value-SWARM)//2))
+                if linked and (city in dry or city in wet):
+                    data['links'].setdefault(city, []).append('dryLocust' if city in dry else 'receding')
+    data['density'] = levels
+
+    if draw('dust') < {2:8,3:24,4:29,5:20,6:6,10:5,11:6}.get(month,0):
+        corridor = DUST[draw('dust-path',limit=len(DUST))]
+        strength = 1+draw('dust-level',limit=3)
+        for city in corridor:
+            if draw('dust-cell',city) < (95 if city in dry_soil else 61):
+                if linked and city in raining:
+                    continue
+                strike(city, 'dust', min(3,strength + (city in dry_soil)))
+                if linked and city in dry_soil and city in active:
+                    data['links'].setdefault(city, []).append('dryDust')
 
 
 def effects(hits, winter=False):
@@ -203,10 +238,16 @@ def effects(hits, winter=False):
 def step(catalog, state, data, date, turn, active, water):
     year, month, _ = date
     stamp = year*12+month
+    linked = linked_weather.enabled(state)
+    if linked:
+        data['links'] = {}
+        data['habitat'] = {k:v for k,v in data['habitat'].items() if turn-int(k) <= 5}
     if data['month'] != stamp:
-        if month == 1:
+        if linked:
+            data['carry'] = linked_weather.carry(data['history'], month)
+        elif month == 1:
             data.update(empty())
-        data.update(month=stamp, crop={})
+        data.update(month=stamp, crop=data.get('carry', {}).copy())
     if water:
         data['habitat'][str(turn)] = water
     hits = events(catalog,state,data,date,turn,active)
@@ -217,14 +258,14 @@ def step(catalog, state, data, date, turn, active, water):
     combine = sum if compound(state) else max
     for city, kinds in hits.items():
         if revised:
-            loss = combine(crop_rates(kind,month)[level-1] for kind,level in kinds.items())
+            loss = combine(crop_rates(kind,month,linked)[level-1] for kind,level in kinds.items())
         else:
             loss = effects(kinds)[0]
         if loss:
             data['crop'][city] = min(cap, data['crop'].get(city,0) + loss)
 
 
-def bulletins(hits, month):
+def bulletins(hits, month, linked=False):
     # One scan for the whole map. Keep only a few examples in the headline,
     # ordered by severity and city ID irrespective of save serialization order.
     grouped = {}
@@ -236,7 +277,7 @@ def bulletins(hits, month):
             groups = grouped[kind]
             keys = [key for group in reversed(groups) for key in sorted(group)]
             yield keys, dict(hazard=kind, counts=list(map(len,groups)),
-                             rates=list(crop_rates(kind,month)))
+                             rates=list(crop_rates(kind,month,linked)))
 
 
 def validate_event(state, row):
@@ -247,7 +288,7 @@ def validate_event(state, row):
             or any(type(n) is not int or n < 0 for n in d['counts'])
             or not 1 <= sum(d['counts']) <= len(state.cities)
             or len(row['city_ids']) != min(4,sum(d['counts']))
-            or d['rates'] != list(crop_rates(d['hazard'],row['month']))
+            or d['rates'] != list(crop_rates(d['hazard'],row['month'],linked_weather.enabled(state)))
             or any(type(n) is not int for n in d['rates'])):
         raise ValueError('Regional disaster bulletin')
 
@@ -261,8 +302,18 @@ def advance(game, state, monthly_losses):
             water.setdefault(row['disaster'], []).append(row['city'])
     step(game.catalog,state,data,(state.year,state.month,state.day),state.turn,set(state.cities),water)
     hits = data['history'][-1]['hits']
+    paid = []
+    linked = linked_weather.enabled(state)
+    if linked:
+        from . import facilities
+        for kind in linked_weather.WATER:
+            for key in data['habitat'].get(str(state.turn), {}).get(kind, ()):
+                city = state.cities[key]
+                if city.owner != 'neutral':
+                    paid.append(facilities.apply_water_loss(game, state, city, kind,
+                        severity=hits[key][kind], weather_roll=roll(state.seed,state.turn,'defence',key)))
     if illustrated(state):
-        for keys, details in bulletins(hits,state.month):
+        for keys, details in bulletins(hits,state.month,linked):
             owners = sorted({state.cities[k].owner for k in keys} - {'neutral'})
             game._emit_event(state, EVENT, city_ids=keys[:4], factions=owners,
                              audience='world', details=details)
@@ -270,10 +321,13 @@ def advance(game, state, monthly_losses):
     for key, kinds in hits.items():
         if state.player in (state.cities[key].owner, 'observer'):
             for kind in kinds:
+                if kind not in NAMES:
+                    continue
                 seen.setdefault(kind, []).append(game.catalog.map_cities[key]['name'])
     if seen:
         game._note(state, '本旬災情 · ' + '，'.join(NAMES[k]+' '+ '、'.join(v[:4]) +
                    (f'等{len(v)}城' if len(v)>4 else '') for k,v in seen.items()))
+    return paid
 
 
 def crop_percent(state, city, date):
@@ -346,12 +400,17 @@ def view(state):
                            delay=days, sea=2*local.get('typhoon',0), points=points,
                            battle=list(filter(None,(penalty(local,i) for i in range(1,6)))))
         if revised:
-            cities[key]['losses'] = {kind:crop_rates(kind,state.month)[level-1]
+            cities[key]['losses'] = {kind:crop_rates(kind,state.month,linked_weather.enabled(state))[level-1]
                                      for kind,level in local.items()}
+        if 'links' in data:
+            cities[key]['links'] = list(data['links'].get(key, ()))
+            cities[key]['carry'] = data['carry'].get(key, 0)
         if combined:
             cities[key]['total_crop'] = crop_percent(state,key,(state.year,state.month))
     report = dict(cities=cities, winter=winter, past=[
         dict(date=date_at(state, r['turn']), hits=r['hits']) for r in data['history'][:-1] if r['hits']])
+    if 'links' in data:
+        report['linked'] = True
     if combined:
         report['compound'] = True
     return report
@@ -359,15 +418,22 @@ def view(state):
 
 def validate(state, data):
     history = data.get('history') if isinstance(data,dict) else None
-    if (not isinstance(history,list) or not history or set(data) != set(empty())
+    linked = linked_weather.enabled(state)
+    fields = set(empty()) | ({'links','carry'} if linked else set())
+    kinds_allowed = RULES.keys() if linked else NAMES.keys()
+    if (not isinstance(history,list) or not history or set(data) != fields
             or data['month'] != state.year*12+state.month or len(history)>HISTORY
             or any(not isinstance(data[k],dict) for k in ('crop','density','habitat'))):
         raise ValueError('Regional disaster clock')
+    if linked and (not isinstance(data['links'], dict) or not isinstance(data['carry'], dict)
+                   or not data['carry'].keys() <= state.cities.keys()
+                   or any(type(n) is not int or not 1 <= n <= 33 for n in data['carry'].values())):
+        raise ValueError('Linked weather ledger')
     for i,row in enumerate(reversed(history)):
         if (not isinstance(row,dict) or set(row) != {'turn','hits'} or type(row['turn']) is not int
                 or row['turn'] != state.turn-i or not isinstance(row['hits'],dict)
                 or not row['hits'].keys() <= state.cities.keys()
-                or any(not isinstance(kinds,dict) or not kinds or not kinds.keys() <= RULES.keys()
+                or any(not isinstance(kinds,dict) or not kinds or not kinds.keys() <= kinds_allowed
                        or any(type(n) is not int or not 1 <= n <= 3 for n in kinds.values())
                        for kinds in row['hits'].values())):
             raise ValueError('Regional disaster report')
@@ -378,12 +444,16 @@ def validate(state, data):
 
 
 def validate_loaded(game, state, items):
-    """Replay at most the current year. Check retained monthly receipts."""
+    """Replay this year, warming up linked weather before the year boundary."""
     from .road_disasters import date_at
     data = pool(state)
     evidence = {}
     recorded = {}
+    linked = linked_weather.enabled(state)
     start = max(1,state.turn-(state.month-1)*3-(state.day-1)//10)
+    # Autumn warms up the six retained slots. Breeding density resets in
+    # November, so December and January need no untrusted saved initial state.
+    first = max(1, start-12) if linked else start
     for item in items:
         if item['kind'] == EVENT:
             key = (item['turn'],item['details']['hazard'])
@@ -393,14 +463,21 @@ def validate_loaded(game, state, items):
                 recorded[key] = (item['city_ids'],item['details'])
         if item['kind']=='city_disaster' and item['turn']+1 >= start:
             key = item['city_ids'][0]
-            if key in WATER_SITES:
+            if linked:
+                if item['turn'] >= start:
+                    turn = item['turn']
+                    local = evidence.setdefault(turn, {})
+                    if key in local or date_at(state,turn) != [item['year'], item['month'], item['day']]:
+                        raise ValueError('Linked disaster receipt')
+                    local[key] = item['details']['disaster']
+            elif key in WATER_SITES:
                 evidence.setdefault(str(item['turn']+1),{}).setdefault(item['details']['disaster'],[]).append(key)
     cutoff = items[0]['turn'] if items and items[0]['id'] != 1 else 0
     replay = empty()
-    for turn in range(start,state.turn+1):
+    for turn in range(first,state.turn+1):
         date = date_at(state,turn)
         active = set(game.catalog.active_city_ids(*date[:2]))
-        water = data['habitat'].get(str(turn),{})
+        water = {} if linked else data['habitat'].get(str(turn),{})
         if (not isinstance(water,dict) or not water.keys() <= {'flood','drought'}
                 or water and (date[2]!=1 or turn==1)
                 or any(not isinstance(keys,list) or not keys or sorted(set(keys))!=keys
@@ -408,8 +485,13 @@ def validate_loaded(game, state, items):
                 or turn-1 > cutoff and water != evidence.get(str(turn),{})):
             raise ValueError('Regional rainfall evidence')
         step(game.catalog,state,replay,date,turn,active,water)
+        if turn < start:
+            continue
+        hits = replay['history'][-1]['hits']
+        if linked and any(kind not in hits.get(city, {}) for city, kind in evidence.get(turn, {}).items()):
+            raise ValueError('Linked water replay')
         if illustrated(state) and turn >= cutoff:
-            for keys, details in bulletins(replay['history'][-1]['hits'],date[1]):
+            for keys, details in bulletins(hits,date[1],linked):
                 row = recorded.pop((turn,details['hazard']),None)
                 if (row is not None or turn > cutoff) and row != (keys[:4],details):
                     raise ValueError('Regional bulletin replay')

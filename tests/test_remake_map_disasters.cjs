@@ -77,6 +77,13 @@ for(const hits of [{snow:1,dust:2},{dust:2,snow:1}]){
  assert.equal(shown('b',[],weather)[0].phase,'risk');
  assert.equal(visible(weather,new Set(['locust','snow','dust'])).length,0);
 }
+const linked=project(bare,{map_regional:{linked:true,cities:{
+ a:{hits:{flood:3},links:['typhoon'],carry:5},b:{hits:{drought:2}},c:{hits:{},carry:12}
+}}},active);
+assert.deepEqual(shown('a',[],linked).map(t=>t.key),['flood','carry']);
+assert.equal(shown('b',[],linked)[0].key,'drought');
+assert.equal(shown('c',[],linked)[0].key,'carry');
+assert.equal(visible(linked,new Set(['drought','flood','carry'])).length,0);
 const snapshot={map_chronicle:[{episode:'swarm',active:true,cities:{a:{people:0}}}],
  map_regional:{cities:{a:{hits:{},watch:true}}}};
 const recorded=project(bare,snapshot,active);

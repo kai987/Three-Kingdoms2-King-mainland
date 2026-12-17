@@ -1,0 +1,164 @@
+[legacy]
+======================================================================
+FAIL: test_both_sides_fire_collapse_and_day_two_once (test_remake_seismic_damage.FieldDamage.test_both_sides_fire_collapse_and_day_two_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "./tests/test_remake_seismic_damage.py", line 552, in test_both_sides_fire_collapse_and_day_two_once
+    self.assertEqual((hit['attackers'],hit['defenders']),losses)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (129, 1685) != (129, 2083)
+
+First differing element 1:
+1685
+2083
+
+- (129, 1685)
++ (129, 2083)
+
+----------------------------------------------------------------------
+Ran 76 tests in 117.631s
+
+FAILED (failures=1)
+
+[web1]
+Error: Browser test scope: unregistered acceptance case "Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition"
+
+[replay]
+docs/verification/disaster-112/base.jsonl docs/verification/disaster-112/candidate.jsonl differ: char 2620, line 11
+
+[replay2]
+      31 docs/verification/disaster-112/base.jsonl
+      31 docs/verification/disaster-112/candidate.jsonl
+      62 total
+
+[final]
+test_chibi_dispatch_vs_garrison_old_and_new (test_remake_linked_weather.LinkedWeatherTests.test_chibi_dispatch_vs_garrison_old_and_new) ... ok
+test_cold_front_frost_dry_dust_and_receding_swarm (test_remake_linked_weather.LinkedWeatherTests.test_cold_front_frost_dry_dust_and_receding_swarm) ... ok
+test_dry_then_storm_flood_cross_year_and_once_per_turn (test_remake_linked_weather.LinkedWeatherTests.test_dry_then_storm_flood_cross_year_and_once_per_turn) ... ok
+test_hydrology_and_carry_reject_rehashed_mutations (test_remake_linked_weather.LinkedWeatherTests.test_hydrology_and_carry_reject_rehashed_mutations) ... ok
+test_three_dry_slots_rain_break_thaw_and_seasonal_river (test_remake_linked_weather.LinkedWeatherTests.test_three_dry_slots_rain_break_thaw_and_seasonal_river) ... ok
+test_yield_does_not_compound_carry_or_charge_the_warehouse (test_remake_linked_weather.LinkedWeatherTests.test_yield_does_not_compound_carry_or_charge_the_warehouse) ... ok
+test_all_crop_tiers_winter_overlap_cap_and_light_snow (test_remake_regional_hazards.Regional.test_all_crop_tiers_winter_overlap_cap_and_light_snow) ... ok
+test_autumn_dry_ground_and_single_harvest_cap (test_remake_regional_hazards.Regional.test_autumn_dry_ground_and_single_harvest_cap) ... ok
+test_changed_reports_rejected_atomically (test_remake_regional_hazards.Regional.test_changed_reports_rejected_atomically) ... ok
+test_crowding_and_receding_water (test_remake_regional_hazards.Regional.test_crowding_and_receding_water) ... ok
+test_illustrated_bulletins_once_per_kind_and_calendar_replay (test_remake_regional_hazards.Regional.test_illustrated_bulletins_once_per_kind_and_calendar_replay) ... ok
+test_illustrated_monthly_income_and_stock (test_remake_regional_hazards.Regional.test_illustrated_monthly_income_and_stock) ... ok
+test_march_and_convoy_wait_days_still_cost_food (test_remake_regional_hazards.Regional.test_march_and_convoy_wait_days_still_cost_food) ... ok
+test_once_across_views_and_calendar_replay (test_remake_regional_hazards.Regional.test_once_across_views_and_calendar_replay) ... ok
+test_one_real_monthly_debit_and_reset (test_remake_regional_hazards.Regional.test_one_real_monthly_debit_and_reset) ... ok
+test_opening_and_daily_grants_both_sides (test_remake_regional_hazards.Regional.test_opening_and_daily_grants_both_sides) ... ok
+test_real_ai_turns_through_battle_arrival (test_remake_regional_hazards.Regional.test_real_ai_turns_through_battle_arrival) ... ok
+test_regional_ownership_and_geography (test_remake_regional_hazards.Regional.test_regional_ownership_and_geography) ... ok
+test_regional_total_saturates_and_never_produces_negative_grain (test_remake_regional_hazards.Regional.test_regional_total_saturates_and_never_produces_negative_grain) ... ok
+test_reject_forged_weather_report (test_remake_regional_hazards.Regional.test_reject_forged_weather_report) ... ok
+test_same_turn_addition_and_compound_ledger_validation (test_remake_regional_hazards.Regional.test_same_turn_addition_and_compound_ledger_validation) ... ok
+test_sea_delay_is_not_restarted_each_day (test_remake_regional_hazards.Regional.test_sea_delay_is_not_restarted_each_day) ... ok
+test_winter_options_and_save_replay (test_remake_regional_hazards.Regional.test_winter_options_and_save_replay) ... ok
+test_calendar_once_player_and_observer (test_remake_historical_disasters.HistoricalDisasters.test_calendar_once_player_and_observer) ... ok
+test_changed_receipts_rejected_atomically (test_remake_historical_disasters.HistoricalDisasters.test_changed_receipts_rejected_atomically) ... ok
+test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant) ... ok
+test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians) ... ok
+test_compound_famine_zero_income_once_then_recovery (test_remake_historical_disasters.HistoricalDisasters.test_compound_famine_zero_income_once_then_recovery) ... ok
+test_famine_production_and_actual_trade (test_remake_historical_disasters.HistoricalDisasters.test_famine_production_and_actual_trade) ... ok
+test_illustrated_harvest_preserves_historical_floor_and_report (test_remake_historical_disasters.HistoricalDisasters.test_illustrated_harvest_preserves_historical_floor_and_report) ... ok
+test_prior_fronts_keep_the_same_disaster_receipts (test_remake_historical_disasters.HistoricalDisasters.test_prior_fronts_keep_the_same_disaster_receipts) ... ok
+test_ai_once_in_player_and_observer_and_old_version_unchanged (test_remake_disaster_response.DisasterResponse.test_ai_once_in_player_and_observer_and_old_version_unchanged) ... ok
+test_ai_shared_scans_owner_budget_and_interrupted_queue (test_remake_disaster_response.DisasterResponse.test_ai_shared_scans_owner_budget_and_interrupted_queue) ... ok
+test_civil_availability_player_only_books_and_actor_revalidation (test_remake_disaster_response.DisasterResponse.test_civil_availability_player_only_books_and_actor_revalidation) ... ok
+test_crop_failure_shortage_market_limit_and_stock_protection (test_remake_disaster_response.DisasterResponse.test_crop_failure_shortage_market_limit_and_stock_protection) ... ok
+test_each_service_goes_through_a_single_normal_receipt (test_remake_disaster_response.DisasterResponse.test_each_service_goes_through_a_single_normal_receipt) ... ok
+test_plague_population_investment_is_paid_and_does_not_erase_losses (test_remake_disaster_response.DisasterResponse.test_plague_population_investment_is_paid_and_does_not_erase_losses) ... ok
+test_read_only_reuse_same_turn_two_decisions_stale_resubmit_and_load (test_remake_disaster_response.DisasterResponse.test_read_only_reuse_same_turn_two_decisions_stale_resubmit_and_load) ... ok
+test_two_columns_one_repair_one_payment (test_remake_disaster_response.DisasterResponse.test_two_columns_one_repair_one_payment) ... ok
+test_closure_validation_shares_current_month_city_lookup (test_remake_road_disasters.BeltDisasters.test_closure_validation_shares_current_month_city_lookup) ... ok
+test_ellipses_rotate_at_constant_area_and_attenuate_with_depth (test_remake_road_disasters.BeltDisasters.test_ellipses_rotate_at_constant_area_and_attenuate_with_depth) ... ok
+test_marker_survives_log_rollover_but_not_a_missing_receipt (test_remake_road_disasters.BeltDisasters.test_marker_survives_log_rollover_but_not_a_missing_receipt) ... ok
+test_player_observer_restoration_and_map_expiry (test_remake_road_disasters.BeltDisasters.test_player_observer_restoration_and_map_expiry) ... ok
+test_real_coastal_and_peninsula_openings_with_and_without_roads (test_remake_road_disasters.BeltDisasters.test_real_coastal_and_peninsula_openings_with_and_without_roads) ... ok
+test_replay_rejects_forged_belt_or_impact_without_mutation (test_remake_road_disasters.BeltDisasters.test_replay_rejects_forged_belt_or_impact_without_mutation) ... ok
+test_reproducible_belts_and_magnitude_depth_limits (test_remake_road_disasters.BeltDisasters.test_reproducible_belts_and_magnitude_depth_limits) ... ok
+test_seed_not_road_dependent_and_no_duplicate_surveys (test_remake_road_disasters.BeltDisasters.test_seed_not_road_dependent_and_no_duplicate_surveys) ... ok
+test_interruption_supersedes_only_the_affected_pass_icon (test_remake_road_disasters.RoadDisasters.test_interruption_supersedes_only_the_affected_pass_icon) ... ok
+test_land_only_parallel_river_open_refusal_is_free (test_remake_road_disasters.RoadDisasters.test_land_only_parallel_river_open_refusal_is_free) ... ok
+test_load_rejects_forged_closures_or_events_without_mutating_session (test_remake_road_disasters.RoadDisasters.test_load_rejects_forged_closures_or_events_without_mutating_session) ... ok
+test_no_change_to_legacy_saves_or_rng (test_remake_road_disasters.RoadDisasters.test_no_change_to_legacy_saves_or_rng) ... ok
+test_no_land_scan_for_empty_roads_and_live_waterway_changes (test_remake_road_disasters.RoadDisasters.test_no_land_scan_for_empty_roads_and_live_waterway_changes) ... ok
+test_one_epicentre_different_local_intensities_and_repair_times (test_remake_road_disasters.RoadDisasters.test_one_epicentre_different_local_intensities_and_repair_times) ... ok
+test_overlap_expires_once_and_dated_rules_still_apply (test_remake_road_disasters.RoadDisasters.test_overlap_expires_once_and_dated_rules_still_apply) ... ok
+test_shared_section_endpoints_batches_and_transport_cache (test_remake_road_disasters.RoadDisasters.test_shared_section_endpoints_batches_and_transport_cache) ... ok
+test_state_changes_once_per_turn_preview_observer_and_month_rollover (test_remake_road_disasters.RoadDisasters.test_state_changes_once_per_turn_preview_observer_and_month_rollover) ... ok
+test_survey_distance_magnitude_and_terrain (test_remake_road_disasters.RoadDisasters.test_survey_distance_magnitude_and_terrain) ... ok
+test_transport_and_transfer_wait_eat_reload_and_arrive_once (test_remake_road_disasters.RoadDisasters.test_transport_and_transfer_wait_eat_reload_and_arrive_once) ... ok
+test_zone_partition_physical_index_and_independent_calendar (test_remake_road_disasters.RoadDisasters.test_zone_partition_physical_index_and_independent_calendar) ... ok
+test_actual_month_boundary_passes_its_inundated_cities_to_the_new_clock (test_remake_seismic_damage.EarthquakeDamage.test_actual_month_boundary_passes_its_inundated_cities_to_the_new_clock) ... ok
+test_alluvial_and_inland_filters (test_remake_seismic_damage.EarthquakeDamage.test_alluvial_and_inland_filters) ... ok
+test_away_officers_and_prior_casualties_do_not_count_again (test_remake_seismic_damage.EarthquakeDamage.test_away_officers_and_prior_casualties_do_not_count_again) ... ok
+test_drainage_branch_without_downstream_damage (test_remake_seismic_damage.EarthquakeDamage.test_drainage_branch_without_downstream_damage) ... ok
+test_enemy_wall_changes_only_defender_snapshot_and_real_repairs (test_remake_seismic_damage.EarthquakeDamage.test_enemy_wall_changes_only_defender_snapshot_and_real_repairs) ... ok
+test_fire_and_disease_are_conditional_and_not_two_debits (test_remake_seismic_damage.EarthquakeDamage.test_fire_and_disease_are_conditional_and_not_two_debits) ... ok
+test_invalid_rechecksummed_save_cannot_change_losses_or_close_ports (test_remake_seismic_damage.EarthquakeDamage.test_invalid_rechecksummed_save_cannot_change_losses_or_close_ports) ... ok
+test_map_bands_and_lake_follow_settled_clock_only (test_remake_seismic_damage.EarthquakeDamage.test_map_bands_and_lake_follow_settled_clock_only) ... ok
+test_monthly_and_simultaneous_overlap_caps_and_zero_stocks (test_remake_seismic_damage.EarthquakeDamage.test_monthly_and_simultaneous_overlap_caps_and_zero_stocks) ... ok
+test_no_repeated_staff_scan_or_schedule_roll_in_multi_city_views (test_remake_seismic_damage.EarthquakeDamage.test_no_repeated_staff_scan_or_schedule_roll_in_multi_city_views) ... ok
+test_opening_once_even_with_three_blocked_roads_and_repeated_views (test_remake_seismic_damage.EarthquakeDamage.test_opening_once_even_with_three_blocked_roads_and_repeated_views) ... ok
+test_truncated_history_drops_old_reports_but_not_reopening_clock (test_remake_seismic_damage.EarthquakeDamage.test_truncated_history_drops_old_reports_but_not_reopening_clock) ... ok
+test_tsunami_blocks_port_and_exploration_until_reopening (test_remake_seismic_damage.EarthquakeDamage.test_tsunami_blocks_port_and_exploration_until_reopening) ... ok
+test_tsunami_without_any_local_intensity_vi (test_remake_seismic_damage.EarthquakeDamage.test_tsunami_without_any_local_intensity_vi) ... ok
+test_unchanged_14_shocks_and_legacy_saves (test_remake_seismic_damage.EarthquakeDamage.test_unchanged_14_shocks_and_legacy_saves) ... ok
+test_upstream_before_downstream_and_no_repeat_when_flood_and_debris_overlap (test_remake_seismic_damage.EarthquakeDamage.test_upstream_before_downstream_and_no_repeat_when_flood_and_debris_overlap) ... ok
+test_wall_only_and_auto_work_do_not_repair_unrelated_damage (test_remake_seismic_damage.EarthquakeDamage.test_wall_only_and_auto_work_do_not_repair_unrelated_damage) ... ok
+test_ai_once_and_no_repeated_migration_projection (test_remake_seismic_damage.FieldDamage.test_ai_once_and_no_repeated_migration_projection) ... ok
+test_arrival_before_closure_is_not_a_new_departure (test_remake_seismic_damage.FieldDamage.test_arrival_before_closure_is_not_a_new_departure) ... ok
+test_both_sides_fire_collapse_and_day_two_once (test_remake_seismic_damage.FieldDamage.test_both_sides_fire_collapse_and_day_two_once) ... ok
+test_exposure_and_cargo_replay_with_no_second_impact (test_remake_seismic_damage.FieldDamage.test_exposure_and_cargo_replay_with_no_second_impact) ... ok
+test_fire_and_collapse_before_luoyang_reinforcement (test_remake_seismic_damage.FieldDamage.test_fire_and_collapse_before_luoyang_reinforcement) ... ok
+test_repair_wait_detour_return_and_delivery (test_remake_seismic_damage.FieldDamage.test_repair_wait_detour_return_and_delivery) ... ok
+test_slide_before_and_after_the_same_break (test_remake_seismic_damage.FieldDamage.test_slide_before_and_after_the_same_break) ... ok
+test_five_disaster_months_and_twenty_percent_threshold (test_remake_facilities.FacilityTests.test_five_disaster_months_and_twenty_percent_threshold) ... ok
+test_monthly_disasters_are_bounded_once_and_do_not_touch_officers_or_cargo (test_remake_facilities.FacilityTests.test_monthly_disasters_are_bounded_once_and_do_not_touch_officers_or_cargo) ... ok
+test_disasters_reuse_residual_and_do_not_draw_or_touch_governance (test_remake_city_development.DevelopmentTests.test_disasters_reuse_residual_and_do_not_draw_or_touch_governance) ... ok
+
+----------------------------------------------------------------------
+Ran 86 tests in 132.760s
+
+OK
+
+[ai]
+test_ai_once_in_player_and_observer_and_old_version_unchanged (test_remake_disaster_response.DisasterResponse.test_ai_once_in_player_and_observer_and_old_version_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.366s
+
+OK
+
+[finalweb]
+flood 76 89 109 117 148 256 364 355 229 134 105 74 total 2056
+drought 107 97 98 130 178 205 175 196 170 54 103 103 total 1616
+1 {'total': 175, 'baseline': 4, 'linked': 53} gain (pp) 28.0
+2 {'total': 181, 'baseline': 7, 'linked': 102} gain (pp) 52.49
+3 {'total': 108, 'baseline': 1, 'linked': 77} gain (pp) 70.37
+all {'total': 464, 'baseline': 12, 'linked': 232} gain (pp) 47.41
+before-order-fix mismatches by version {11: 1, 12: 9}
+candidate mismatches by version {}
+browser scopes: all 80 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
+Map 1.2–1.8: layers, receipts, live warnings, repairs and stable multi-hazard markers passed
+events: 115 bilingual kinds, strict event snapshots, deduplicated visit control, read-only history, locale continuity and immutable presentation passed
+{"output": "./build/web", "files": 5157, "bytes": 690164279, "commit": "48b7e80dd22f43e5f194b799f94267358c5282c2", "content_sha256": "c38c57b8508f7488f007d32a9162bccc05be113faa2ff4d8d770fe87793fe680"}
+[WebServer] (node:85730) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:85731) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1668:1 › Disaster 1.11 civil advice defers freely and spends one confirmed book per order (9.9s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5319:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (12.3s)
+(node:87819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1668:1 › Disaster 1.11 civil advice defers freely and spends one confirmed book per order (10.7s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5319:1 › Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition (12.0s)
+
+  4 passed (47.1s)

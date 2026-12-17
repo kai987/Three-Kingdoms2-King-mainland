@@ -11,7 +11,7 @@ from .officers import ref_sort_key
 
 
 def enabled(state):
-    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.RESPONSE_VERSION
+    return state.extension.get('road_disasters', {}).get('version') in seismic_belts.RESPONSE_VERSIONS
 
 
 def _affected(state):

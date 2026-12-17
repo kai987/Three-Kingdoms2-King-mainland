@@ -688,6 +688,9 @@ def month_rollover(game, state):
         return []
     if 'harvest' not in pool:
         pool['harvest'] = _recover_harvest_history(game, state)
+    from . import linked_weather
+    if linked_weather.enabled(state):
+        return []  # The shared ten-day clock now owns flood and drought.
     kind = ('flood' if state.month in _rule(game, 'flood_months') else
             'drought' if state.month in _rule(game, 'drought_months') else None)
     if kind is None:
@@ -703,28 +706,38 @@ def month_rollover(game, state):
             else _rule(game, 'flood_plain_chance')) if kind == 'flood' else _rule(game, 'drought_chance')
         if state.rng.next() % 100 >= chance:
             continue
-        pool['harvest']['disasters'][key] = state.year
-        row = pool['cities'][key]
-        before_p, before_d = row['preparedness'], row['damage']
-        residual, low, high = _disaster_band(before_p)
-        rate = _rule(game, 'disaster_base_rate') * residual // 100
-        gold = city.gold * rate // 100 if kind == 'flood' else 0
-        grain = city.grain * rate // 100
-        reserves = city.reserves * rate // 100 if kind == 'drought' else 0
-        drop = low + state.rng.next() % (high-low+1) if high else 0
-        city.gold -= gold
-        city.grain -= grain
-        city.reserves -= reserves
-        state.soldiers['lost'] += reserves
-        row.update(preparedness=max(0, before_p-drop), damage=min(50, before_d+rate))
-        from .city_development import on_disaster
-        on_disaster(game, state, key, kind, rate)
-        details = dict(disaster=kind, gold=gold, grain=grain, reserves=reserves, rate=rate,
-            preparedness_before=before_p, preparedness_after=row['preparedness'],
-            damage_before=before_d, damage_after=row['damage'])
-        _emit(game, state, 'city_disaster', city, [], details)
-        results.append(dict(city=key, **details))
+        results.append(apply_water_loss(game, state, city, kind))
     return results
+
+
+def apply_water_loss(game, state, city, kind, *, severity=3, weather_roll=None):
+    """One material settlement per affected owner, shared with legacy months."""
+    key = city.id
+    pool = _pool(state)
+    pool['harvest']['disasters'][key] = state.year
+    row = pool['cities'][key]
+    before_p, before_d = row['preparedness'], row['damage']
+    residual, low, high = _disaster_band(before_p)
+    rate = _rule(game, 'disaster_base_rate') * residual * severity // 300
+    gold = city.gold * rate // 100 if kind == 'flood' else 0
+    grain = city.grain * rate // 100
+    reserves = city.reserves * rate // 100 if kind == 'drought' else 0
+    drop = 0
+    if high:
+        draw = state.rng.next() if weather_roll is None else weather_roll
+        drop = low + draw % (high-low+1)
+    city.gold -= gold
+    city.grain -= grain
+    city.reserves -= reserves
+    state.soldiers['lost'] += reserves
+    row.update(preparedness=max(0, before_p-drop), damage=min(50, before_d+rate))
+    from .city_development import on_disaster
+    on_disaster(game, state, key, kind, rate)
+    details = dict(disaster=kind, gold=gold, grain=grain, reserves=reserves, rate=rate,
+        preparedness_before=before_p, preparedness_after=row['preparedness'],
+        damage_before=before_d, damage_after=row['damage'])
+    _emit(game, state, 'city_disaster', city, [], details)
+    return dict(city=key, **details)
 
 
 def _ai_uses_population_cap(game, state, owner):

@@ -98,7 +98,7 @@ def waves(catalog, cities, report, seed, turn):
             yield key, 1 + int(km <= radius*.65) + int(km <= radius*.35 and mag >= 75)
 
 
-def collect(catalog, cities, seed, turn, month, reports, previous):
+def collect(catalog, cities, seed, turn, month, reports, previous, *, weather=None):
     """Reduce concurrent sources and delayed flows before any new loss is charged."""
     impacts = defaultdict(Exposure)
     ports, rivers = catalog.seismic_waterways
@@ -125,7 +125,8 @@ def collect(catalog, cities, seed, turn, month, reports, previous):
             continue
         remaining = {k: n-1 for k, n in timers.items() if n > 1}
         following[key] = remaining
-        wet = rainy(catalog, key, month)
+        water = weather.get(key) if weather else None
+        wet = water == 'flood' if water else rainy(catalog, key, month)
         if timers.get('lake') == 2:
             impacts[key].causes.add('backwater')
         elif timers.get('lake') == 1:
@@ -154,10 +155,10 @@ def rainy(catalog, key, month):
     return (4 if catalog.data['city_coordinates'][key][1] < 30 else 6) <= month <= 9
 
 
-def local(catalog, seed, turn, month, key, hit, timers, remaining, relief, preparedness):
+def local(catalog, seed, turn, month, key, hit, timers, remaining, relief, preparedness, *, water=None):
     """Player relief, new safety works and actual shelter damage affect the next roll."""
     causes = hit.causes
-    wet = rainy(catalog, key, month)
+    wet = water == 'flood' if water else rainy(catalog, key, month)
     if 'embers' in timers and relief['damage'] and chance(
             seed, turn, key, 'wind', (20 if wet else 55)*(100-preparedness)):
         causes.add('spread')

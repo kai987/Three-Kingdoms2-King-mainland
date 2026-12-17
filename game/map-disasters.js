@@ -11,7 +11,17 @@
   dust:['沙塵暴','砂塵嵐'],typhoon:['颱風','台風'],locust:['蝗災','蝗害'],
   cold:['寒潮','寒波'],hail:['雹災','雹害'],snow:['雪災','雪害'],frost:['霜災','霜害']
  };
- const weatherKeys=Object.keys(regionalLayers);
+ const weatherKeys=[...Object.keys(regionalLayers),'flood','drought'];
+ const links={
+  typhoon:['前一旬颱風帶來的降雨引發洪水','前の旬の台風による雨で洪水が発生'],
+  saturation:['前期土壤濕潤，降雨引發洪水','前の旬の雨で地盤が湿り、降雨で洪水が発生'],
+  thaw:['積雪消融，河水暴漲','雪解けで増水し、洪水が発生'],
+  deficit:['連續三旬少雨，形成旱災','三旬続く少雨で干ばつが発生'],
+  coldFrost:['前一旬寒潮提高霜害風險','前の旬の寒波で霜害の危険が上昇'],
+  dryDust:['旱後地表乾燥，風沙加劇','干ばつ後の乾いた土壌で砂塵が悪化'],
+  dryLocust:['旱後灘地利於蝗群聚集','干ばつ後の干潟でイナゴが密集'],
+  receding:['洪水退去後，灘地利於蝗群聚集','洪水が引いた後の干潟でイナゴが密集']
+ };
  const orderedWeather=hits=>weatherKeys.filter(key=>hits[key]).map(key=>[key,hits[key]]);
  const risks={
   embers:['fire','餘火可能延燒','残り火に注意'],water:['illness','水源受損，留意防疫','水源被害・防疫に注意'],
@@ -130,6 +140,7 @@
     add(causeLayer[cause]||'quake','now');
    }
    if(row.regional?.watch)add('locust','risk','crowding');
+   if(row.regional?.carry)add('carry','now');
    for(const warning of row.warnings)add(risks[warning.key][0],'risk',warning.key);
    if(s.damage||s.facilities||s.wall<100)add('wall','damage');
    if(s.waiting)add('people','damage');
@@ -149,6 +160,7 @@
  // Original 16-unit glyphs. The outline and caption also distinguish warnings
  // and ended incidents when the player cannot distinguish the palette.
  const symbols={
+  carry:['#d7b774','M8 15V4M8 12Q2 12 2 7Q7 7 8 12M8 9Q14 9 14 4Q9 4 8 9M8 5L6 3L8 1L10 3Z'],
   cropFailure:['#ff9d80','M8 15V9M8 12L3 9V6L6 8M8 8L13 5V8L10 10M8 6L6 3L8 1L10 3ZM1 1L15 15'],
   chronicle:['#ffc566','M1 3H13V12H3V3M13 4H15V14H3V12M5 6H11M5 9H10'],
   dust:['#ffcc79','M1 5H9Q14 5 13 2Q11 0 10 2M3 9H13M6 12H10Q15 12 12 15M1 13H3M4 2H6'],
@@ -193,6 +205,7 @@
   const tc=(a,b)=>locale()==='ja'?b:a;
   const available=field?{...layers,field:['在途災情','行軍被害'],rescue:['救援路線','救援経路']}:{...layers};
   if(regional)Object.assign(available,regionalLayers);
+  if(regional?.linked)available.carry=['上月災損','前月の被害'];
   if(regional?.compound)available.cropFailure=['本月絕收','今月の収穫なし'];
   if(chronicles)available.chronicle=['史載災情','史書の災害'];
   const episodeTitle=id=>tc(...root.GameEvents.chronicles[id].title);
@@ -278,10 +291,12 @@
    const total=data.total_crop,failed=total===100;
    const parts=[];
    if(dated?.crop)parts.push(tc('史載災情','史実の災害')+' '+dated.crop+'%');
-   if(data.crop)parts.push(tc('地域天災','地域の災害')+' '+data.crop+'%');
+   if(data.carry)parts.push(tc('上月災損','前月の被害')+' '+data.carry+'%');
+   const fresh=data.crop-(data.carry||0);
+   if(fresh)parts.push(tc('地域天災','地域の災害')+' '+fresh+'%');
    return `<section data-crop-total="${total}">
     <strong>${failed?tc('本月絕收','今月の収穫なし'):tc('本月累計','今月の合計')} · ${tc('減產','減収')} ${total}%</strong>
-    ${parts.length>1?`<div>${parts.join(' ＋ ')}</div>`:''}
+    ${parts.length>1||data.carry?`<div>${parts.join(' ＋ ')}</div>`:''}
     <div>${failed?tc('減產上限 100%，本月新糧為 0。官倉存糧仍可用，駐軍照常耗糧。','減収の上限は 100% で、今月の収穫は 0。備蓄は使えますが、守備兵は引き続き兵糧を消費します。'):tc('同城當月多災相加，最多減產 100%。','同じ都市の月内の減収を合計し、上限を 100% とします。')}</div>
    </section>`;
   }
@@ -291,6 +306,7 @@
    if(d.crop)stats.push([tc('本事件減產','この災害による減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
    if(d.people)stats.push([tc('人口減少','人口減少'),d.people]);
    if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
+   if(d.attrition)stats.push([tc('每將減員率（遊戲設定）','各部隊の減員率（ゲーム設定）'),d.attrition+'%']);
    if(d.episode==='chibi')stats.push([tc('曹軍減員','曹操軍の減員'),d.troops],[tc('曹軍前三日機動力','曹操軍の初日から三日間'),'−3 / −3 / −3']);
    return `<section data-chronicle="${d.episode}"><h3>${locale()==='ja'?episodeTitle(d.episode):esc(d.title)}</h3>
     ${panorama(root.GameEvents.chronicles[d.episode].scene,episodeTitle(d.episode))}
@@ -310,9 +326,10 @@
    if(battle.length)stats.push([tc('雙方每日機動力','両軍の機動力'),battle.map(n=>'−'+n).join(' / ')]);
    if(watch||hits.locust)stats.push([tc('蝗群密度指數','群生密度指数'),density+' / 12']);
    return `<section data-weather-report><h3>${tc('本旬天災','今旬の災害')}</h3>
+    ${(data.links||[]).filter(k=>Object.hasOwn(links,k)).map(k=>`<p class="disaster-key" data-weather-cause="${k}">${tc(...links[k])}</p>`).join('')}
     ${orderedWeather(hits).map(([k,n])=>{
      const rate=data.losses?.[k];
-     return `<figure class="disaster-illustration">${panorama('weather-'+k,title(k))}
+     return `<figure class="disaster-illustration">${panorama(regionalLayers[k]?'weather-'+k:k,title(k))}
       <figcaption data-weather="${k}">${icon(k)}${title(k)} · ${tc(...grades[n])}${rate?' · '+tc('減產 ','減収 ')+rate+'%':''}</figcaption></figure>`;
     }).join('')}
     ${!regional.compound&&data.losses&&Object.keys(hits).length>1?`<p class="disaster-key">${tc('同旬多災只計最高減產率。','同じ旬は最も大きい減収率だけを適用します。')}</p>`:''}

@@ -5315,3 +5315,54 @@ test('wharf facilities default to current routing and dispatch a real river rela
  expect((await tacticalSave(page)).state.extension.transport_capacity_rules_version).toBeUndefined();
  expect(errors.get(page)).toEqual([]);
 });
+
+test('Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition',async({page})=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_historical_disasters import campaign
+case=campaign('208-10','wei',version=13)
+case.open(2,13,'wei')
+for turn in (4,7):
+    case.at(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland208-10');
+ await page.locator('input[name=faction][value=wei]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#linked-disaster-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(13);
+ const modal=page.locator('#map-disasters');
+ async function loadTurn(i){
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'weather.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+ }
+ await loadTurn(0);
+ const snapshot=await tacticalSave(page);
+ for(const [locale,cause,carry] of [['zh-Hant','颱風','上月災損'],['ja','台風','前月の被害']]){
+  if(locale==='ja'){
+   await page.locator('#utility-menu summary').click();
+   await page.locator('#language').selectOption(locale);
+  }
+  await page.locator('#map-layers').click();
+  await modal.locator('[data-report=yizhou]').click();
+  await expect(modal.locator('[data-weather-cause=typhoon]')).toContainText(cause);
+  await expect(modal.locator('[data-crop-total="13"]')).toContainText(carry+' 5%');
+  await expect(modal.locator('[data-weather=flood]')).toContainText('8%');
+  await expect(modal.locator('[data-weather-report] img')).toHaveAttribute('src',/flood[.]webp$/);
+  await modal.locator('[data-locate]').click();
+  expect(await tacticalSave(page)).toEqual(snapshot);
+ }
+ await loadTurn(1);
+ await page.locator('#map-layers').click();
+ await modal.locator('[data-report=nanjun]').click();
+ await expect(modal.locator('[data-chronicle=chibi]')).toContainText('25%');
+ await modal.locator('[data-locate]').click();
+ expect(errors.get(page)).toEqual([]);
+});

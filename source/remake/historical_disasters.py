@@ -61,14 +61,19 @@ def military_cost(state, battle, side, day):
     return 3 if battle['attacker' if side == 'attackers' else 'defender'] == 'wei' else 0
 
 
-def sick(n):
-    return max(0, min(n-1, (n+9)//10))
+def chibi_percent(state):
+    # Effective losses, not a historical case-fatality estimate.
+    return 25 if state.extension['road_disasters']['version'] == seismic_belts.LINKED_VERSION else 10
 
 
-def losses(name, basis):
+def sick(n, percent=10):
+    return max(0, min(n-1, (n*percent+99)//100))
+
+
+def losses(name, basis, percent=10):
     population, recruits, troops = basis
     people = population * EPISODES[name].mortality // 10000 * 100
-    return people, recruits // 10, sum(sick(n) for n in troops)
+    return people, recruits // 10, sum(sick(n, percent) for n in troops)
 
 
 def crop_floor(state, city, stamp):
@@ -91,8 +96,8 @@ def exposure_key(journey, keys, work=None):
     return next((k for k in endpoints if k in keys), None)
 
 
-def march_losses(before):
-    return {key: n-sick(n) for key,n in before.items()}
+def march_losses(before, percent=10):
+    return {key: n-sick(n, percent) for key,n in before.items()}
 
 
 def validate_march(book, quote, positions, state, owner):
@@ -108,7 +113,7 @@ def validate_march(book, quote, positions, state, owner):
             or type(r['after_risks']) is not int or r['after_risks'] != 0
             or any(type(n) is not int or not 1 <= n <= OFFICER_TROOP_CAP
                    for n in (*r['before'].values(),*r['after'].values()))
-            or r['after'] != march_losses(r['before'])):
+            or r['after'] != march_losses(r['before'], chibi_percent(state))):
         raise ValueError('Battlefront sickness receipt')
     scale = 1 if 'winter' in book else winter_travel.QUANTA
     key = exposure_key(dict(quote=quote), RIVER, positions[r['tick']]*scale)
@@ -140,15 +145,16 @@ def exposed(game, state, keys):
             if ids:
                 before = {str(i): state.officers[i].troops for i in ids}
                 book['chibi'] = dict(tick=tick, after_risks=0, before=before,
-                                     after=march_losses(before), city=key)
+                                     after=march_losses(before, chibi_percent(state)), city=key)
                 units[key].extend(ids)
     return units
 
 
 def details(row):
+    percent = row.get('attrition', 10)
     name = row['episode']
     e = EPISODES[name]
-    people, recruits, soldiers = map(sum, zip(*(losses(name, v) for v in row['basis'].values())))
+    people, recruits, soldiers = map(sum, zip(*(losses(name, v, percent) for v in row['basis'].values())))
     return dict(episode=name, crop=e.crop, premium=e.premium, people=people,
                 recruits=recruits, troops=soldiers)
 
@@ -171,13 +177,15 @@ def advance(game, state):
         basis[key] = [district['population'] if e.mortality else 0,
                       city.reserves if name == 'famine' and city.owner == 'wei' else 0,
                       [o.troops for o in officers]]
-        people, recruits, troops = losses(name, basis[key])
+        people, recruits, troops = losses(name, basis[key], chibi_percent(state))
         district['population'] -= people
         city.reserves -= recruits
         for officer in officers:
-            officer.troops -= sick(officer.troops)
+            officer.troops -= sick(officer.troops, chibi_percent(state))
         state.soldiers['lost'] += recruits + troops
     row = dict(episode=name, turn=state.turn, basis=basis)
+    if name == 'chibi' and chibi_percent(state) != 10:
+        row['attrition'] = chibi_percent(state)
     ledger(state).append(row)
     game._emit_event(state, EVENT, city_ids=keys, audience='world', details=details(row))
     game._note(state, e.title + '。可於路網・災情查看各城影響。')
@@ -201,7 +209,12 @@ def validate(game, state):
     if len(required) != len(rows):
         raise ValueError('Historical disaster count')
     for row, (name, turn, keys) in zip(rows, required):
-        if (type(row) is not dict or set(row) != {'turn','episode','basis'}
+        fields = {'turn','episode','basis'}
+        if name == 'chibi' and chibi_percent(state) != 10:
+            fields.add('attrition')
+        if (type(row) is not dict or set(row) != fields
+                or 'attrition' in fields and (type(row['attrition']) is not int
+                                              or row['attrition'] != chibi_percent(state))
                 or row['episode'] != name or type(row['turn']) is not int or row['turn'] != turn
                 or type(row['basis']) is not dict or row['basis'].keys() != keys):
             raise ValueError('Historical disaster date or place')
@@ -240,8 +253,10 @@ def view(state):
         e = EPISODES[name]
         cells = {}
         for key, basis in row['basis'].items():
-            people, recruits, troops = losses(name, basis)
+            people, recruits, troops = losses(name, basis, chibi_percent(state))
             cells[key] = dict(people=people, recruits=recruits, troops=troops)
+            if name == 'chibi' and chibi_percent(state) != 10:
+                cells[key]['attrition'] = chibi_percent(state)
         records.append(dict(episode=name, year=e.year, month=e.month, title=e.title,
                             crop=e.crop, premium=e.premium, cities=cells, active=e is current))
     return records

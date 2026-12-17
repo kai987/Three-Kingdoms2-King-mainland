@@ -714,8 +714,9 @@ function selectFaction(){
   </label>`).join('')}</div>
   <p id="setup-summary" class="small" aria-live="polite"></p><details class="setup-options" id="setup-experiments"><summary>${battleText('實驗規則','実験ルール')}</summary>
   <fieldset id="disaster-options">
-   <legend>${battleText('地震規則','地震ルール')}</legend>
+   <legend>${battleText('災害規則','災害ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="linked-disaster-option" type="radio" name="quakes" value="13" ${campaignQuakes===13?'checked':''}> ${battleText('Disaster 1.12 · 含 1.11，全年水旱、天災連動、跨月減產與赤壁軍疫調整','Disaster 1.12 · 1.11 に加え、通年の水害・干ばつ、災害の連鎖、翌月の減収と赤壁の軍疫調整')}</label>
    <label class="setup-winter"><input id="response-disaster-option" type="radio" name="quakes" value="12" ${campaignQuakes===12?'checked':''}> ${battleText('Disaster 1.11 · 包含 1.10，電腦救災與民政官提案，採納才消耗命令書','Disaster 1.11 · 1.10 に加え、各勢力の災害対応と民政官の提案。採用時のみ命令書を消費')}</label>
    <label class="setup-winter"><input id="compound-disaster-option" type="radio" name="quakes" value="11" ${campaignQuakes===11?'checked':''}> ${battleText('Disaster 1.10 · 包含 1.9，同城多災累加，減產達 100% 即絕收','Disaster 1.10 · 1.9 に加え、同じ都市の災害が重なり減収が 100% に達すると収穫なし')}</label>
    <label class="setup-winter"><input id="harvest-disaster-option" type="radio" name="quakes" value="10" ${campaignQuakes===10?'checked':''}> ${battleText('Disaster 1.9 · 包含 1.8，七類天災分級減產與圖文災報','Disaster 1.9 · 1.8 に加えて七種の災害による段階別の減収と絵入りの報告')}</label>

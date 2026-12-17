@@ -149,7 +149,8 @@ class DisasterResponse(TestCase):
         r.reload(True)
 
     def test_ai_once_in_player_and_observer_and_old_version_unchanged(self):
-        for version, seat in ((11, 'observer'), (12, 'observer'), (12, 'liu_yan'), (12, 'ma_teng')):
+        for version, seat in ((11, 'observer'), (12, 'observer'), (12, 'liu_yan'), (12, 'ma_teng'),
+                              (13, 'observer'), (13, 'liu_yan'), (13, 'ma_teng')):
             with self.subTest(version=version, seat=seat):
                 case = opening(seat, version)
                 s = case.session
@@ -162,8 +163,8 @@ class DisasterResponse(TestCase):
                     else:
                         case.order('end_turn')
                         case.order('ai', turn=1)
-                    self.assertEqual(calls.call_count, int(version == 12))
-                    expected = int(version == 12 and seat != 'ma_teng')
+                    self.assertEqual(calls.call_count, int(version in (12, 13)))
+                    expected = int(version in (12, 13) and seat != 'ma_teng')
                     self.assertEqual(relief.call_count, expected)
                 t = s.game.state
                 self.assertEqual(seismic_recovery.sites(t)['wuwei']['assisted'], expected*100)

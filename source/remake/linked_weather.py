@@ -1,0 +1,112 @@
+"""Disaster 1.12. Short, replayable weather memory on the ten-day clock.
+
+Rates are game parameters, not measured probabilities for ancient China.
+Only rainfall classes and outcomes are retained, never random generator state.
+"""
+from . import seismic_belts
+
+WATER = ('flood', 'drought')
+RATES = {
+    'dust': (3, 9, 20), 'typhoon': (6, 15, 30), 'locust': (15, 35, 65),
+    'cold': (3, 8, 18), 'hail': (6, 16, 32), 'snow': (2, 7, 16),
+    'frost': (7, 18, 38), 'flood': (8, 22, 45), 'drought': (7, 20, 40),
+}
+DRY = {'northwest', 'northern_frontier', 'north_china', 'qinling_highlands'}
+SOUTH = {'lingnan', 'tropical_islands', 'southern_highlands'}
+# Local flood threshold per thousand per ten days, before runoff modifiers.
+RAIN = (2, 2, 3, 4, 7, 11, 14, 12, 8, 4, 3, 2)
+
+
+def enabled(state):
+    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.LINKED_VERSION
+
+
+def rates(kind, month):
+    # Frozen dormant crops and vulnerable spring growth have different exposure.
+    if kind == 'cold' and month in (2, 3):
+        return (6, 15, 30)
+    if kind == 'frost' and month in (3, 4, 5):
+        return (10, 25, 48)
+    return RATES[kind]
+
+
+def carry(history, month):
+    """One third of physical damage for one more month, without recursion."""
+    previous = (month-2) % 12 + 1
+    totals = {}
+    for row in history[-3:]:
+        for key, hits in row['hits'].items():
+            totals[key] = totals.get(key, 0) + sum(rates(k, previous)[n-1] for k,n in hits.items())
+    return {key: min(100, loss)//3 for key, loss in totals.items() if loss >= 3}
+
+
+def water(catalog, data, date, turn, active, hits, draw):
+    """Classify precipitation, then apply runoff or persistent soil deficit."""
+    if not catalog.data.get('facility_rules', {}).get('disasters_enabled', True):
+        return {}
+    _, month, day = date
+    configured = catalog.data.get('facility_disaster_cities', {})
+    allowed = {k: set(configured[k]) if k in configured else active for k in WATER}
+    prior = data['history'][-1]['hits'] if data['history'] else {}
+    since = (day-1)//10
+    paid = {kind: set() for kind in WATER}
+    for row in data['history'][-since:] if since else ():
+        for city, kinds in row['hits'].items():
+            for kind in WATER:
+                if kind in kinds:
+                    paid[kind].add(city)
+    last = data['habitat'].get(str(turn-1), {})
+    earlier = data['habitat'].get(str(turn-2), {})
+    deficits = set(last.get('deficit', ())).intersection(earlier.get('deficit', ()))
+    soaked = set(last.get('wet', ()))
+    record, links, zones = {}, {}, {}
+    for city in sorted(active):
+        site = catalog.climate.cities[city]
+        region = site['climate_region_id']
+        if region not in zones:
+            # Neighbours share a wet/dry tendency but not the same rainfall.
+            zones[region] = draw('rain-band', region, limit=5)
+        band = zones[region]
+        low = site['elevation_class'] == 'lowland'
+        river = city in catalog.disaster_river_cities
+        previous = prior.get(city, {})
+        now = hits.get(city, {})
+        storm = previous.get('typhoon', 0)
+        melt = (previous.get('snow', 0) if month in (2, 3, 4, 5)
+                and not ('cold' in now or 'snow' in now) else 0)
+        rain = draw('precipitation', city, limit=1000)
+        # Wet weather breaks a sequence of dry intervals. No drought under
+        # current rain/snow, even in the drier northern corridors.
+        wet = rain < 100 + 35*band or 'typhoon' in now or 'snow' in now or storm or melt
+        dry_limit = (195 + 55*(region in DRY) - 45*(region in SOUTH)
+                     + 40*(4 <= month <= 9) + 35*(2-band))
+        dry = not wet and rain >= 1000-dry_limit
+        if wet or dry:
+            record.setdefault('wet' if wet else 'deficit', []).append(city)
+
+        base = RAIN[month-1] + band + (4 if region in SOUTH else 0)
+        if region in DRY and month not in (6, 7, 8):
+            base = max(1, base//2)
+        if river and low:
+            base *= 2
+        saturated = base if city in soaked else 0
+        thaw = melt * (48 if river else 20)
+        storm_rain = (0, 260, 500, 730)[storm]
+        threshold = base + saturated + thaw + storm_rain
+        if (city in allowed['flood'] and city not in paid['flood'] and rain < threshold
+                and 'snow' not in now):
+            level = 1 + int(rain*2 < threshold) + int(rain*5 < threshold)
+            hits.setdefault(city, {})['flood'] = level
+            record.setdefault('flood', []).append(city)
+            if rain >= base:
+                links[city] = ('saturation' if rain < base+saturated else
+                               'thaw' if rain < base+saturated+thaw else 'typhoon')
+        elif (dry and city in deficits and city in allowed['drought']
+              and city not in paid['drought']):
+            level = 1 + int(rain >= 900) + int(rain >= 970)
+            hits.setdefault(city, {})['drought'] = level
+            record.setdefault('drought', []).append(city)
+            links[city] = 'deficit'
+    if record:
+        data['habitat'][str(turn)] = record
+    return links

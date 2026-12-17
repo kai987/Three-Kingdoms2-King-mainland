@@ -122,14 +122,15 @@ def _settle(game, state, key, hit, site, timers, relief, monthly, absent):
 
 def advance(game, state, pool, reports, monthly_losses):
     """Run only inside the guarded road-disaster clock, before automatic rehousing."""
-    from . import facilities, road_disasters
+    from . import facilities, linked_weather, road_disasters
     ledger = pool[cascades.FIELD]
     previous = {key: site['timers'] for key, site in ledger.items() if site['timers']}
     if not reports and not previous:
         return
-    impacts, following = cascades.collect(game.catalog, state.cities, state.seed, state.turn,
-                                          state.month, reports, previous)
     paid = {r['city']: r['disaster'] for r in monthly_losses}
+    weather = paid if linked_weather.enabled(state) else {}
+    impacts, following = cascades.collect(game.catalog, state.cities, state.seed, state.turn,
+                                          state.month, reports, previous, weather=weather)
     cut = {key for row in road_disasters.active(state) for key in road_disasters.endpoints(row['route'])}
     absent = None
     for key in sorted(impacts.keys() | previous.keys()):
@@ -143,7 +144,7 @@ def advance(game, state, pool, reports, monthly_losses):
                       or state.cities[key].grain < waiting)
         preparedness = state.extension['facilities']['cities'][key]['preparedness']
         cascades.local(game.catalog, state.seed, state.turn, state.month, key, hit, old,
-                       timers, relief, preparedness)
+                       timers, relief, preparedness, water=weather.get(key))
         if not hit.causes and key not in ledger:
             continue
         site = ledger.setdefault(key, dict(dead=0, wall=0, timers={}))
@@ -233,7 +234,9 @@ def validate_loaded(catalog, state, items):
     """
     from .road_disasters import date_at
     ledger = sites(state)
-    reports, receipts, monthly = defaultdict(list), defaultdict(dict), {}
+    from . import linked_weather
+    linked = linked_weather.enabled(state)
+    reports, receipts, monthly = defaultdict(list), defaultdict(dict), defaultdict(dict)
     deaths, walls = Counter(), Counter()
     latest = {}
     complete = not items or items[0]['id'] == 1
@@ -243,8 +246,8 @@ def validate_loaded(catalog, state, items):
         if item['kind'] == 'earthquake':
             reports[turn].append(d)
         elif item['kind'] == 'city_disaster':
-            # The monthly pass runs just before the turn counter increments.
-            monthly[turn+1, item['city_ids'][0]] = d['disaster']
+            # Linked weather runs after turn increment, legacy water before it.
+            monthly[turn if linked else turn+1][item['city_ids'][0]] = d['disaster']
         elif item['kind'] == 'quake_damage':
             # Recalculate only on load. Ordinary orders validate the bounds
             # without recalculating a hundred historical city settlements.
@@ -269,8 +272,9 @@ def validate_loaded(catalog, state, items):
     previous = {}
     for turn in turns:
         year, month, _ = date_at(state, turn)
+        weather = monthly[turn] if linked else {}
         hits, following = cascades.collect(catalog, catalog.active_city_ids(year, month),
-                                          state.seed, turn, month, reports[turn], previous)
+                                          state.seed, turn, month, reports[turn], previous, weather=weather)
         strict = complete or turn > cutoff+horizon
         for key in hits.keys() | previous.keys() | receipts[turn].keys():
             hit = hits[key]
@@ -281,13 +285,13 @@ def validate_loaded(catalog, state, items):
                 continue
             timers = following.setdefault(key, {})
             cascades.local(catalog, state.seed, turn, month, key, hit, previous.get(key, {}),
-                           timers, d['relief'], d['before']['preparedness'])
+                           timers, d['relief'], d['before']['preparedness'], water=weather.get(key))
             offset = d['offset']
             if strict and (sorted(hit.causes) != d['causes'] or hit.degree != d['degree']
                            or hit.wave != d['wave'] or timers != d['timers']
                            or (hit.damage, hit.grain, hit.people) !=
                            (offset['damage'], offset['grain'], offset['people'])
-                           or offset['monthly'] != monthly.get((turn, key), '')):
+                           or offset['monthly'] != monthly[turn].get(key, '')):
                 raise ValueError('Seismic cascade history mismatch')
             following[key] = d['timers']
         previous = {k: v for k, v in following.items() if v}

@@ -202,7 +202,7 @@
   const d=row.details;
   if(!d||Object.keys(d).length!==3||typeof d.hazard!=='string'||!Object.hasOwn(HAZARDS,d.hazard)||row.audience!=='world'||row.person_ids?.length!==0)return false;
   const triple=(a,lo,hi)=>Array.isArray(a)&&a.length===3&&a.every(n=>Number.isSafeInteger(n)&&n>=lo&&n<=hi);
-  if(!triple(d.counts,0,limit)||!triple(d.rates,1,30))return false;
+  if(!triple(d.counts,0,limit)||!triple(d.rates,1,100))return false;
   const total=d.counts.reduce((a,b)=>a+b,0);
   return total>0&&total<=limit&&row.city_ids?.length===Math.min(4,total);
  }

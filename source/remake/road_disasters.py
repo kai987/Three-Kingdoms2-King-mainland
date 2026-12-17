@@ -1,4 +1,4 @@
-"""Disaster 1.0 through 1.11. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 through 1.12. Only the campaign clock creates road interruptions.
 
 Legacy rates below are per thousand per region-year. Version 2 has its own
 off-road sources and calendar in seismic_belts. Neither stream consumes the
@@ -283,6 +283,10 @@ def settle(game, state, monthly_losses=()):
         return
     if pool['settled_turn'] != state.turn-1:
         raise ValueError('Road disaster clock')
+    linked = pool['version'] == belts.LINKED_VERSION
+    if linked:
+        # Apply water once before seismic losses so their offsets see it.
+        monthly_losses = regional_hazards.advance(game, state, ())
     previous = active(state)
     old = pool['closures']
     fresh, reports = _impacts(game, state, pool['version'])
@@ -311,7 +315,7 @@ def settle(game, state, monthly_losses=()):
         recovery.advance(game, state)
     if pool['version'] in belts.FIELD_VERSIONS:
         seismic_field.settle(game, state, reports, fresh)
-    if pool['version'] in belts.REGIONAL_VERSIONS:
+    if not linked and pool['version'] in belts.REGIONAL_VERSIONS:
         regional_hazards.advance(game,state,monthly_losses)
     if pool['version'] in belts.HISTORY_VERSIONS:
         historical_disasters.advance(game, state)

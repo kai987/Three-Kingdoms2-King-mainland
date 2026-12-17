@@ -169,7 +169,7 @@ def initialize(game, state, battle, *, directional=False, arrival_city=None):
     hazards = regional_hazards.current(state).get(battle['target'], {})
     cost = regional_hazards.penalty(hazards,1)
     if cost and battle['defenders']:
-        label = '、'.join(name for k,name in regional_hazards.NAMES.items()
+        label = '、'.join(name for k,name in regional_hazards.BATTLE_NAMES.items()
                          if k in hazards and regional_hazards.RULES[k][hazards[k]-1][2])
         battle['log'].append(f'戰場天候 · {label}，首日雙方機動力各減 {cost}。')
     military = {side: historical_disasters.military_cost(state,battle,side,1) for side in SIDES}

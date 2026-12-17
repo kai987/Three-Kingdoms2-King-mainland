@@ -533,13 +533,24 @@ class FieldDamage(DisasterFixture):
                          [dict(origin='jiangyang',target='bajun',people=300)])
 
     def test_both_sides_fire_collapse_and_day_two_once(self):
+        # The 190 historical front now draws reinforcements from Chang'an.
+        self.check_fire_and_collapse((1_685, 269))
+
+    def test_fire_and_collapse_before_luoyang_reinforcement(self):
+        from remake import starting_garrisons
+        catalog = self.session.game.catalog
+        with patch.dict(starting_garrisons.FRONTS, clear=True), patch.object(
+                catalog, 'opening_garrisons', starting_garrisons.resolve(catalog)):
+            self.check_fire_and_collapse((2_083, 330))
+
+    def check_fire_and_collapse(self, defenders):
         from remake import seismic_field as field
         self.open(24670,7,'ma_teng',public_granary_version=1)
         g = self.session.game
         t = g.state
         g._start_expanded_battle(t,t.cities['anding'],t.cities['jingzhao'],[968])
         treasures.synchronize(g,t)
-        for day,losses in [(1,(129,2083)),(2,(31,330))]:
+        for day,losses in [(1,(129,defenders[0])),(2,(31,defenders[1]))]:
             if day == 2:
                 g._end_tactical_side(t)
                 g._end_tactical_side(t)

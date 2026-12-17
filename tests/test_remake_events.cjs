@@ -66,7 +66,8 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   const details={hazard,counts:[0,1,0],rates:[1,3,6]};
   const report=row(1,'regional_disaster',{details,person_ids:[],audience:'world'});
   assert(validEvent(report,2));
-  for(const change of [{counts:[1,2,3]},{rates:[0,2,3]},{hazard:'__proto__'},{counts:[true,0,0]}]){
+  assert(validEvent({...report,details:{...details,rates:[15,35,65]}},2));
+  for(const change of [{counts:[1,2,3]},{rates:[0,2,3]},{rates:[5,15,101]},{hazard:'__proto__'},{counts:[true,0,0]}]){
    assert(!validEvent({...report,details:{...details,...change}},2));
   }
   const scene=sceneForEvent(report);
