@@ -387,7 +387,7 @@
      return `<button type="button" data-locate="${escape(id)}"${hq?' data-seat':''}${attack?' data-conflict':''}><span>${escape(city(id))}</span><b>${escape(tags)}</b></button>`;
     });
     const hue=colour(key,catalog);
-    const flag=root?.GameMapLandscape?.banner(hue)||`<i style="background:${hue}"></i>`;
+    const flag=root?.GameMapLandscape?.banner(hue,neutral?'':name)||`<i style="background:${hue}"></i>`;
     return `<section><h3>${flag}${escape(name)} · ${ids.length}</h3>${rows.join('')}</section>`;
    });
    return `<div class="realm-options">

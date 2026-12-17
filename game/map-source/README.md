@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 2.10](../../docs/map-210.md) 沿用 [河道控制點](../config/river-bends-29.json) 的檔名。新增的 `tributaries` 依上游至下游排列，終點必須接入指定水道或海格。先用 `build_map_relief.py` 從海岸與河網重建疆域地貌，再用 `build_atlas_water.py` 匯出同一份水面。陸路編譯同時產生名牌選位用的四單位格，更新河岸、城址、道路或橋梁後依[建置次序與驗收](../../docs/verification/map-210/)重建。
+
 [Map 2.9](../../docs/map-29.md) 依 [南部地形](../config/southern-29.json) 重新取樣水陸與數值高程。以 [河道控制點](../config/river-bends-29.json) 及既有水道重建 `atlas-water.json`。其中 `spans` 包含完整內陸水面，`added`、`removed` 用於核對原始網格的增減。以 `python3 -B game/build_road_atlas.py` 編譯陸路及同一樣條曲線的船路，之後才產生橋梁。[重建次序與驗收](../../docs/verification/map-29/) 包含四季及前版存檔。
 
 [Map 2.8](../../docs/map-28.md) 先用 `python3 -B game/build_atlas_water.py` 按 [atlas-28.json](../config/atlas-28.json) 生成 [atlas-water.json](atlas-water.json)，再依序重建地表、四季、橋梁和展示資料。城址及郡界在 [map-registration.js](../map-registration.js)。[驗收紀錄](../../docs/verification/map-28/) 列出步驟、對照與例外。

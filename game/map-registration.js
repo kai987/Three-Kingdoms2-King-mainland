@@ -1,4 +1,4 @@
-/* Map 2.9. Only the displayed coordinates change. Saved positions, route
+/* Map 2.10. Only the displayed coordinates change. Saved positions, route
  * lengths, campaign timing, ports and their navigation paths stay canonical. */
 'use strict';
 (function(root){
@@ -13,7 +13,7 @@
   xiangdong:[[772,656],[716,649]],
   leping:[[747,225],[764,190]],
   hepu:[[552,829],[550,807]],
-  leling:[[940,227],[975,201]],
+  leling:[[940,227],[974,212]],
   lean:[[1005,259],[1000,209]],
   pingyuan:[[918,202],[906,210]],
   zhao:[[780,218],[785,225]],
@@ -25,7 +25,21 @@
   chengyang:[[1052,300],[1051,298]],
   qinghe:[[873,245],[876,238]],
   wuling:[[660,545],[656,548]],
-  xiapi:[[996,351],[998,348]],
+  xiapi:[[996,351],[998,345]],
+  dai:[[808,100],[807,97]],
+  xinxing:[[741,141],[737,140]],
+  guangping:[[829,243],[825,241]],
+  zhangwu:[[918,134],[921,133]],
+  julu:[[826,210],[828,210]],
+  anping:[[860,181],[859,179]],
+  bohai:[[951,191],[948,182]],
+  ruyin:[[876,392],[877,387]],
+  nanyang:[[709,400],[712,400]],
+  pengcheng:[[949,335],[958,337]],
+  chaisang:[[892,552],[900,552]],
+  wuchang:[[857,474],[854,484]],
+  jinan:[[973,227],[964,237]],
+  liang:[[860,340],[872,338]],
   wenshan:[[173,454],[170,454]]
  };
  const anchors=new Map();
@@ -43,7 +57,7 @@
  const bends={
   '638 363:hedong':[634,327], 'hedong:695 346':[679,327],
   '642 321:henei':[670,289], 'henei:682 322':[704,303],
-  '709 400:xiangyang':[699,423], '748 436:xiangyang':[730,445],
+  'nanyang:xiangyang':[699,423], '748 436:xiangyang':[730,445],
   'xiangyang:835 410':[781,398], '776 351:xiangyang':[766,393],
   '690 273:hedong':[654,280], '827 340:henei':[785,315],
   'hedong:657 325':[654,314], 'henei:710 316':[718,305],
@@ -52,7 +66,7 @@
   '716 623:xiangdong':[721,636], 'xiangdong:730 671':[727,655],
   'xiangdong:687 643':[700,651],
   '1010 233:lean':[1004,224], '972 263:lean':[988,248],
-  'pingyuan:leling':[940,207], '973 227:leling':[980,219],
+  'pingyuan:leling':[940,207], 'jinan:leling':[970,224],
   'qinghe:pingyuan':[890,229], 'pingyuan:932 218':[919,210],
   '922 254:pingyuan':[925,229], '891.5 163.5:pingyuan':[909,185],
   'pingyuan:925.5 172':[922,194], '696 248:xihe':[692,233],
@@ -215,5 +229,30 @@
    }
   }
  }
- root.GameMapRegistration=Object.freeze({position,path,bed,applyDivides});
+ // Build once per atlas. Labels query a rectangle in constant time, even
+ // when the camera changes scale. A replaced atlas invalidates the sums.
+ let source,totals;
+ function labelCost([l,t,r,b]){
+  const data=root.GameMapLabelCosts;
+  if(!data)return 0;
+  const {width,height,step}=data,stride=width+1;
+  if(source!==data){
+   const sums=new Uint32Array(stride*(height+1));
+   let i=0;
+   for(const run of atob(data.runs)){
+    const code=run.charCodeAt(0);
+    for(let j=0;j<=(code&15);j++,i++){
+     const k=i+Math.floor(i/width)+stride+1;
+     sums[k]=(code>>4)+sums[k-1]+sums[k-stride]-sums[k-stride-1];
+    }
+   }
+   if(i!==width*height)throw Error('Label atlas length mismatch');
+   totals=sums;
+   source=data;
+  }
+  const x=Math.max(0,Math.floor(l/step)),u=Math.min(width,Math.ceil(r/step));
+  const y=Math.max(0,Math.floor(t/step)),v=Math.min(height,Math.ceil(b/step));
+  return u>x&&v>y?(totals[v*stride+u]-totals[v*stride+x]-totals[y*stride+u]+totals[y*stride+x])/((u-x)*(v-y)):0;
+ }
+ root.GameMapRegistration=Object.freeze({position,path,bed,applyDivides,labelCost});
 })(globalThis);

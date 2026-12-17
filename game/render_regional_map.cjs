@@ -441,8 +441,10 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
         const v=6*speckle+17*fine+19*noise(x/14,y/8)+17*wave+28*glint;
         const deep=clamp((channel-.45)/1.92);
         rgb[k]=mix(mix(rgb[k],211,bank),36-16*deep,water)+v;
-        rgb[k+1]=mix(mix(rgb[k+1],200,bank),164-43*deep,water)+v;
-        rgb[k+2]=mix(mix(rgb[k+2],160,bank),188-21*deep,water)+v;
+        rgb[k+1]=mix(mix(rgb[k+1],200,bank),155-34*deep,water)+v;
+        // Shallow tributaries lose blue to adjacent ochre banks under
+        // WebP chroma subsampling. Preserve the original deep-water tone.
+        rgb[k+2]=mix(mix(rgb[k+2],160,bank),210-43*deep,water)+v;
       }
     }
   }

@@ -588,6 +588,9 @@ test('faction resources show current allies and large factions receive 40 comman
    const fort=page.locator('#world-map .city-hit[data-owner="'+id+'"] .map-fort').first();
    await expect(choice(id)).toHaveAttribute('color',await fort.getAttribute('color'));
    await expect(choice(id).locator('.castle-fill')).toBeVisible();
+   const banner=choice(id).locator('.banner-mark');
+   await expect(banner).toHaveText({wei:'曹',shu:/[刘劉]/,wu:/[孙孫]/}[id]);
+   await expect(fort.locator('.banner-mark')).toHaveText(await banner.textContent());
    await expect(choice(id).locator('.fort-walls')).toHaveCount(0);
   }
   await expectColors(choice('wu'),'#000','#f85898');
@@ -610,6 +613,7 @@ test('faction resources show current allies and large factions receive 40 comman
  const weiLedgerIcon=ledger.locator('tr[data-faction-resources="wei"] .faction-city-icon');
  await expectColors(weiLedgerIcon,'#000','#0078f8');
  await expect(weiLedgerIcon).toHaveAttribute('color','#2467ac');
+ await expect(weiLedgerIcon.locator('.banner-mark')).toHaveText('曹');
  await expect(weiLedgerIcon.locator('.fort-walls')).toHaveCount(0);
  const maLedgerIcon=ledger.locator('tr[data-faction-resources="ma_teng"] .faction-city-icon');
  await expectColors(maLedgerIcon,'#000','#ffffff');
@@ -984,7 +988,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
   return {href,size:[image.naturalWidth,image.naturalHeight],filter:getComputedStyle(background).imageRendering,
-   points:[[316,462],[328,486],[340,494],[352,506],[360,516],[362,526],[370,536],[160,480],[160,498]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
+   points:[[316,462],[328,486],[340,494],[352,506],[360,516],[362,526],[370,536],[956,134],[796,166],[866,130],[900,108],[894,392],[160,480],[160,498]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
  });
  expect(visibleWater.href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
  expect(visibleWater.size).toEqual([5408,4096]);
@@ -1024,7 +1028,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   expect(width,id).toBe({giant:44,large:38,normal:31,outpost:26}[tier]);
   for(const gap of gaps)expect(Math.abs(gap-1),id).toBeLessThan(.1);
  }
- for(const[name,box]of [['taiwan-strait','952 598 299 195'],['isan','85 806 310 218'],['luzon-plains','1075 901 155 123'],['southern','270 758 466 266'],['leizhou','434 735 422 280'],['leizhou-matched','478 774 255 179'],['pearl-estuary','682 724 164 115'],['ryukyu','1095 560 257 181'],['han-yangtze','418 345 560 370'],['yellow-course','207 0 868 610'],['pujin','530 245 245 145'],['qinshu','180 307 372 228'],['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['hexi','0 8 430 265'],['sichuan-rivers','0 411 510 320'],['plains','600 238 320 238'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
+ for(const[name,box]of [['haihe','697 7 407 287'],['huai-basin','727 273 413 291'],['standards','723 200 181 127'],['taiwan-strait','952 598 299 195'],['isan','85 806 310 218'],['luzon-plains','1075 901 155 123'],['southern','270 758 466 266'],['leizhou','434 735 422 280'],['leizhou-matched','478 774 255 179'],['pearl-estuary','682 724 164 115'],['ryukyu','1095 560 257 181'],['han-yangtze','418 345 560 370'],['yellow-course','207 0 868 610'],['pujin','530 245 245 145'],['qinshu','180 307 372 228'],['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['hexi','0 8 430 265'],['sichuan-rivers','0 411 510 320'],['plains','600 238 320 238'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
   await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),box);const path=join(testInfo.outputDir,name+'.png');await map.screenshot({path});await testInfo.attach(name,{path,contentType:'image/png'});
  }
  const hidden=await page.addStyleTag({content:'#world-map .city-hit,#world-map .map-city-name{visibility:hidden}'});const emptyPath=join(testInfo.outputDir,'road-junction-without-city-icons.png');await map.screenshot({path:emptyPath});await testInfo.attach('road-junction-without-city-icons',{path:emptyPath,contentType:'image/png'});await hidden.evaluate(node=>node.remove());await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),originalBox);
@@ -2553,6 +2557,13 @@ test('city size labels and the report adapt to available space while retaining m
    for(const city of ['shuofang','wuyuan','yunzhong'])
     await expect(page.locator(`[data-city-label="${city}"]`)).toHaveCount(1);
    await expect(page.locator('[data-city-label=liucheng]')).toHaveText('柳城');
+   const atlas=page.locator('#world-map');
+   const original=await atlas.getAttribute('viewBox');
+   const small=atlas.locator('.city-tablet[font-size] .map-city-name').first();
+   await expect(small).toHaveCSS('font-size','11.52px');
+   await atlas.evaluate(svg=>svg.setAttribute('viewBox','716 135 348 238'));
+   await atlas.screenshot({path:testInfo.outputPath('hebei-labels.png')});
+   await atlas.evaluate((svg,box)=>svg.setAttribute('viewBox',box),original);
   }
  }
  await labels.click();await labels.click();

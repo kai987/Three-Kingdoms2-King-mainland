@@ -6,7 +6,8 @@ import json
 from pathlib import Path
 
 from build_portrait_manifest import png_pixels
-from world_surface import CELL, is_blue, ocean_cells
+from build_atlas_water import build as compile_water
+from world_surface import CELL, ocean_cells
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -68,8 +69,12 @@ def build():
         y, x = divmod(i, width)
         offset = 4 * CELL * (y * size[0] + x)
         r, g, b = pixels[offset:offset+3]
-        costs[i] = 3 if is_blue((r, g, b)) else 2 if (r > g+26 and b < 95) else 1
+        costs[i] = 2 if (r > g+26 and b < 95) else 1
     southern_shores(costs, width)
+    # Derive the river cost from the same grid as the painted channels.
+    water = compile_water({i for i,c in enumerate(costs) if not c})
+    for first, n in water['spans']:
+        costs[first:first+n] = bytes([3])*n
     # One byte per run: two bits of cost, six bits of (length - 1).
     packed = bytearray()
     start = 0

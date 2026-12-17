@@ -319,6 +319,16 @@ console.log('map render cache: same-scene SVG/control/focus/navigation reuse, cu
   assert(city.includes('data-tier="'+icon+'"'));
   assert(city.includes('href="#fort-'+icon+'"'));
  }
+ const start=counts.writes;
+ context.view.catalog.factions[0].captain='曹操';
+ check.render();check.render();
+ assert.equal(counts.writes,start+1);
+ assert.match(check.markup(),/class="banner-mark" x="100" y="100"[^>]*>曹<\/text>/);
+ context.view.catalog.factions[0].captain='司馬懿';
+ check.render();check.render();
+ assert.equal(counts.writes,start+2);
+ assert.match(check.markup(),/class="banner-mark" x="100" y="100"[^>]*>司<\/text>/);
+ assert.equal(land.insignia('<script>'),'');
  context.view.game.cities.a.owner='neutral';
  context.view.catalog.cities[0].settlement_site=true;
  check.render();

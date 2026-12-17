@@ -87,7 +87,7 @@ assert(!source.includes('<image href="${world.background}"'));
 // Existing owned castles need their outline above roads just as new castles
 // do. Relying on the background outline lets dynamic center-bound paths
 // paint across their black edge. Both masks keep the same native geometry.
-const castleContext={active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
+const castleContext={factionsById:new Map(),active:[{id:'old',position:[100,200]},{id:'empty',position:[300,400]},{id:'outpost',position:[500,600]}],
  owners:{old:'shu',empty:'neutral'},mapPosition:c=>c.position,mapColor:id=>id==='neutral'?'#ffffff':'#0088ff',
  cityProfiles:{outpost:{kind:'frontier_outpost'}},cityTypeLabel:()=> '邊塞據點',
  focused:null,preview:null,mapAction:null,mapCityName:id=>id,ownerName:id=>id,escapeHtml:String};
@@ -115,12 +115,24 @@ for(const layer of ['${roads}','${expansionRoads}','${regionalRoads}','${navigab
 }
 console.log('road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed');
 
-// Map 2.9 registration is shared by the road bed, military columns and march
+// Map 2.10 registration is shared by the road bed, military columns and march
 // previews. All surveyed legs must connect with the same ports on the road and river sides.
 {
  require('../game/map-corridors.js');
  require('../game/map-registration.js');
- const {position,path}=globalThis.GameMapRegistration;
+ const {position,path,labelCost}=globalThis.GameMapRegistration;
+ const atlas=GameMapLabelCosts;
+ // Check summed-area indexing, including a run spanning two rows and a
+ // new atlas with the same dimensions. No label should read the old grid.
+ try{
+  globalThis.GameMapLabelCosts={width:3,height:2,step:4,runs:btoa('\x13\x51')};
+  assert.equal(labelCost([0,0,12,8]),14/6);
+  assert.equal(labelCost([4,4,12,8]),5);
+  assert.equal(labelCost([0,0,4,8]),1);
+  globalThis.GameMapLabelCosts={...GameMapLabelCosts,runs:btoa('\x05')};
+  assert.equal(labelCost([0,0,12,8]),0);
+ }finally{globalThis.GameMapLabelCosts=atlas;}
+ assert(labelCost([956,132,960,136])>0,'Hai confluence is not clear ground');
  const catalog=require('../game/data/campaigns/200-01.json');
  const sites=Object.fromEntries(catalog.cities.map(c=>[c.id,position(c).join(' ')]));
  const routes=Object.values(require('../game/config/route-geometry.json').routes);
@@ -129,7 +141,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
  const changes=catalog.cities.filter(c=>position(c)!==c.position);
- assert.equal(changes.length,24);
+ assert.equal(changes.length,38);
  assert.deepEqual(position({id:'hedong',position:[11,22]}),[11,22]);
  assert.equal(sites.hedong,'650 308');
  assert.equal(sites.xiangyang,'707 437');
@@ -177,5 +189,5 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const trunks=GameMapRegistration.bed(city_road_bed.path).split(/(?=M)/);
  const unmatched=trunks.map(d=>[first(d),last(d)].sort().join(':')).filter(k=>!connections.has(k));
  assert.deepEqual(unmatched,[],'every visible trunk belongs to a usable route');
- console.log('Map 2.9:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
+ console.log('Map 2.10:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
 }

@@ -229,7 +229,7 @@ function factionLedger({observer=false}={}){
    .filter(id=>names.has(id)).map(id=>escapeHtml(names.get(id))).join('、')||'—';
   const pigment=globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id);
   return `<tr data-faction-resources="${f.id}">
-  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="25" height="26" viewBox="3 -25 21 23" color="${pigment}" aria-hidden="true" focusable="false">${castleSprite(factionCastleColors(f.id),'','banner')}</svg>${escapeHtml(names.get(f.id))}</th>
+  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="25" height="26" viewBox="0 -33 26 31" color="${pigment}" aria-hidden="true" focusable="false">${castleSprite(factionCastleColors(f.id),'','banner',f.captain)}</svg>${escapeHtml(names.get(f.id))}</th>
   <td data-faction-cities="${f.id}">${r.cities}</td>
   ${observer?`<td data-faction-base="${f.id}" data-city-id="${escapeHtml(base||'')}">${base?escapeHtml(mapCityName(base)):'—'}</td>`:''}<td data-faction-allies="${f.id}">${allies}</td><td data-faction-officers="${f.id}">${r.officers}</td>
   <td data-faction-troops="${f.id}">${r.troops??'—'}</td><td>${r.reserves}</td><td>${r.gold}</td><td>${r.grain}</td></tr>`;
@@ -334,9 +334,9 @@ function factionCastleColors(id){
   default:return ['#000',accent];
  }
 }
-function castleSprite([border,fill],position='',tier='normal'){
+function castleSprite([border,fill],position='',tier='normal',captain=''){
  const walls=globalThis.GameMapLandscape&&tier!=='banner'?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
- return `${walls}<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>`;
+ return `${walls}<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>${globalThis.GameMapLandscape?.insignia?.(captain,position)||''}`;
 }
 function smoothMapPath(points){
  if(!Array.isArray(points)||points.length<2)return '';
@@ -700,7 +700,7 @@ function selectFaction(){
   ${catalogSummary}${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
   <div class="choice-list">${option.factions.map(f=>`<label class="faction-choice">
     <input type="radio" name="faction" value="${f.id}" ${f.id===preferred?'checked':''}>
-    <svg class="faction-city-icon" width="32" height="34" viewBox="3 -25 21 23" color="${globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id)}" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id),'','banner')}</svg>
+    <svg class="faction-city-icon" width="32" height="34" viewBox="0 -33 26 31" color="${globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id)}" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id),'','banner',f.captain)}</svg>
     <span class="faction-choice-body"><span class="faction-choice-heading">
       <span class="faction-choice-name">${escapeHtml(factionDisplayName(f))}</span>
       <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
@@ -774,7 +774,7 @@ function setPreviewFaction(id,focus=null,reveal=false){
  }
  return true;
 }
-function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[]}={}){
+function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>true,{size=16,priority=()=>0,sparse=false,wharves=[],profiles={},owners={},metric=false}={}){
  const pad=Math.ceil(size/8);
  const tablet=!!globalThis.GameMapLandscape;
  const above=[0,tablet?-20-2*pad:-17,'middle'];
@@ -802,7 +802,18 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   }
   return false;
  }
- for(const [x,y] of positions)indexBox(icons,[x-17,y-(tablet?18:9),x+17,y+17]);
+ const art=globalThis.GameMapLandscape;
+ for(const [i,[x,y]] of positions.entries()){
+  if(!tablet){indexBox(icons,[x-17,y-9,x+17,y+17]);continue;}
+  const city=cities[i],site=city.settlement_site&&(owners[city.id]||'neutral')==='neutral';
+  const tier=site?'site':art.tier(profiles[city.id]);
+  const [l,t,w,h]=art.frame(tier,x,y);
+  indexBox(icons,[l-1,t-1,l+w+1,t+h+1]);
+  if(!site){
+   const k=tier==='outpost'?.75:1;
+   indexBox(icons,[x,y-33*k,x+26*k,y-4*k]);
+  }
+ }
  // The wharf layer is above the grain labels and keeps its full hit target.
  for(const {position:[x,y]} of wharves)indexBox(icons,[x-12,y-12,x+12,y+12]);
  const top=world.y||0;
@@ -817,7 +828,10 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   const offset=offsets[city.id];
   const preferred=offset?.[0]===0&&offset[1]===-24&&offset[2]==='middle'?above:offset||above;
   const wide=size>16&&tablet?[above,[0,22+size,'middle'],[-23-gutter,size/2,'end'],[23+gutter,size/2,'start']]:size>16?[[0,-15-pad,'middle'],[0,23+size,'middle'],[-22-pad,size/2,'end'],[22+pad,size/2,'start']]:[];
-  const unique=new Map([...wide,preferred,...nearby].map(point=>[point.join(','),point]));
+  const clear=tablet?[[0,size+19,'middle'],[0,-34-2*pad,'middle'],
+   [-23-gutter,size/2,'end'],[27+gutter,size/2,'start'],
+   [-gutter-1,-17-2*pad,'end'],[gutter+27,-17-2*pad,'start']]:[];
+  const unique=new Map([...clear,...wide,preferred,...nearby].map(point=>[point.join(','),point]));
   if(!sparse){
    for(const dy of [-16,25,-28,38,-40,50])for(const dx of [-16,16,-28,28])
     unique.set([dx,dy,'middle'].join(','),[dx,dy,'middle']);
@@ -826,16 +840,49 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
    const tx=x+dx,ty=y+dy,left=tx-(anchor==='middle'?width/2:anchor==='end'?width:0);
    return {x:tx,y:ty,anchor,bounds:[left-gutter,ty-size,left+width+gutter,ty+pad*2]};
   });
-  const fit=({bounds:b})=>b[0]>=world.x&&b[1]>=top&&b[2]<=world.x+world.width&&b[3]<=top+world.height
-   &&!overlaps(b,ownFrame)&&!occupied(icons,b);
-  return [{city,name,index,rank:priority(city),candidates:candidates.filter(fit),fallback:candidates[0]}];
+  const inside=b=>b[0]>=world.x&&b[1]>=top&&b[2]<=world.x+world.width&&b[3]<=top+world.height;
+  const fit=({bounds:b})=>inside(b)&&(tablet||!overlaps(b,ownFrame))&&!occupied(icons,b);
+  const valid=candidates.filter(fit);
+  if(tablet){
+   // Price only feasible locations. Keep a nearby name preferable to a
+   // remote patch of clear ground, even in the floodplain.
+   const score=new Map(valid.map(c=>{
+    const [l,t,r,b]=c.bounds;
+    const distance=Math.hypot((l+r)/2-x,(t+b)/2-y);
+    return [c,distance+9*(globalThis.GameMapRegistration?.labelCost?.(c.bounds)||0)];
+   }));
+   valid.sort((a,b)=>score.get(a)-score.get(b));
+  }
+  // In a crowded full-name view try a smaller tablet in the gaps.
+  // Never shrink the zoom-dependent topic values.
+  function compact(){
+   if(!tablet||metric||sparse)return;
+   const scale=.75,half=width*scale/2+3;
+   let best,score=Infinity;
+   for(let dy=-52;dy<=52;dy+=3)for(let dx=-52;dx<=52;dx+=3){
+    const distance=Math.hypot(dx,dy-4);
+    if(distance>score||distance>52)continue;
+    const tx=x+dx,ty=y+dy;
+    const c={x:tx,y:ty,anchor:'middle',scale,bounds:[tx-half,ty-size*scale,tx+half,ty+3]};
+    if(!inside(c.bounds)||occupied(placed,c.bounds))continue;
+    // Allow a small intrusion into the decorative trim only as a last resort.
+    const [l,t,r,b]=c.bounds;
+    let trim=0;
+    while(trim<=6&&occupied(icons,[l+trim,t+trim,r-trim,b-trim]))trim+=3;
+    if(trim>6)continue;
+    const weight=distance+trim*25+6*(globalThis.GameMapRegistration?.labelCost?.(c.bounds)||0);
+    if(weight<score){score=weight;best=c;}
+   }
+   return best;
+  }
+  return [{city,name,index,rank:priority(city),candidates:valid,compact,fallback:candidates[0]}];
  });
  // Give the most crowded cities first choice; retain board order for drawing.
  const labels=[];
- for(const {city,name,index,candidates,fallback,rank} of plans.sort((a,b)=>b.rank-a.rank||a.candidates.length-b.candidates.length)){
+ for(const {city,name,index,candidates,fallback,rank,compact} of plans.sort((a,b)=>b.rank-a.rank||a.candidates.length-b.candidates.length)){
   const free=candidates.find(({bounds})=>!occupied(placed,bounds));
   if(sparse&&!free&&rank<5)continue;
-  const label=free||candidates[0]||fallback;
+  const label=free||compact()||candidates[0]||fallback;
   indexBox(placed,label.bounds);
   labels[index]={city,name,...label};
  }
@@ -1026,13 +1073,13 @@ function mapNamePlan({active,offsets,world,profiles,owners,focused,capitals,play
   const visible=c=>auto?level>=2||rank(c)>=(level===1||size<=18?1:2):
    mode==='all'||profiles[c.id]?.tier===mode;
   const sparse=auto&&(level<3||metric);
-  const options={size,sparse,wharves,priority:sparse?rank:undefined};
+  const options={size,sparse,wharves,profiles,owners,metric,priority:sparse?rank:undefined};
   return layoutCityLabels(active,offsets,world,labelFor,visible,options)
-   .map(({city,name,x,y,anchor,bounds})=>{
+   .map(({city,name,x,y,anchor,bounds,scale})=>{
     const text=`<text class="map-city-name" x="${x}" y="${y}" text-anchor="${anchor}" data-city-label="${city.id}" aria-hidden="true">${escapeHtml(name)}</text>`;
     if(!globalThis.GameMapLandscape||metric)return text;
     const [l,t,r,b]=bounds;
-    return `<g class="city-tablet"><path d="M${l+3} ${t}H${r-3}l3 3V${b-3}l-3 3H${l+3}l-3-3V${t+3}Z"/>${text}</g>`;
+    return `<g class="city-tablet"${scale?' font-size="'+(scale*size)+'"':''}><path d="M${l+3} ${t}H${r-3}l3 3V${b-3}l-3 3H${l+3}l-3-3V${t+3}Z"/>${text}</g>`;
    }).join('');
  }
  return {settings,markup};
@@ -1075,7 +1122,7 @@ function renderMap(){
   mode:mapMode,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
   positions:board.map(c=>[c.id,mapPosition(c)]),
   cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),mapColor(owners[c.id]||'neutral'),!!c.settlement_site,cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
-  added,capitals:factions.map(f=>f.city),player:game?.player,presentation:view.catalog.map_presentation,
+  added,capitals:factions.map(f=>[f.city,f.captain]),player:game?.player,presentation:view.catalog.map_presentation,
   offsets:preview?.city_label_offsets||view.catalog.city_label_offsets||{},
   roads:preview?.road_additions||view.catalog.road_additions,
   hazards:!!(preview?preview.travel_hazards:view.catalog.travel_hazards),
@@ -1130,7 +1177,7 @@ function renderMap(){
   const position=outpost?'':` x="${x}" y="${y}"`;
   const layers=site
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
-   :castleSprite(factionCastleColors(owner),position,tier);
+   :castleSprite(factionCastleColors(owner),position,tier,factionsById.get(owner)?.captain);
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
   const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}">${seal}</g>`:seal;

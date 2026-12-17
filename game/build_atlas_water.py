@@ -64,13 +64,14 @@ def spans(cells):
     return result
 
 
-def surface():
-    data = json.loads((ROOT/'map-relief.js').read_text().split('=',1)[1].strip(' ;\n'))
-    costs = bytes(v>>6 for v in base64.b64decode(data['runs']) for _ in range((v&63)+1))
-    assert len(costs) == W*H
+def surface(sea=None):
+    if sea is None:
+        data = json.loads((ROOT/'map-relief.js').read_text().split('=',1)[1].strip(' ;\n'))
+        costs = bytes(v>>6 for v in base64.b64decode(data['runs']) for _ in range((v&63)+1))
+        assert len(costs) == W*H
+        sea = {i for i,c in enumerate(costs) if not c}
     _, img = png_pixels((ROOT/'map-source/hydrology-ground.png').read_bytes(), (W*2,H*2))
-    sea = {i for i,c in enumerate(costs) if not c}
-    old = {i for i in range(len(costs)) if i not in sea and
+    old = {i for i in range(W*H) if i not in sea and
            img[(k:=8*((i//W)*2*W+i%W)):k+3] in (b'\x00\x2a\xf8', b'\x21\x45\xff')}
     return sea,old
 
@@ -127,7 +128,7 @@ def redraw(old,sea):
             for j in range(y,y+h,2):
                 for i in range(x-136,x+w-136,2):
                     replace = (name=='yellow' and i>=292 or name=='yangtze' and i>=335
-                               or name=='han' or name=='pearl' and i>=611)
+                               or name in ('han','huai') or name=='pearl' and i>=611)
                     (retired if replace else protected).add(j//2*W+i//2)
     water = old - (retired-protected)
     changes = json.loads(BENDS.read_bytes())
@@ -144,11 +145,12 @@ def redraw(old,sea):
     return water
 
 
-def build():
+def build(sea=None):
     spec = json.loads(SPEC.read_bytes())
     southern = json.loads((ROOT/'config/southern-29.json').read_bytes())
     spec['rivers'].update(southern['rivers'])
-    sea,base = surface()
+    spec['rivers'].update(json.loads(BENDS.read_bytes())['tributaries'])
+    sea,base = surface(sea)
     old = redraw(base,sea)
     drawn = {key:lake(pts) for key,(_,pts) in spec['lakes'].items()}
     for key,(_,_,width,pts) in spec['rivers'].items():

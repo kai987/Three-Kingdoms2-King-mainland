@@ -42,24 +42,32 @@
    <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
  }).join('');
- // Draw the cloth in the exact territory colour. The black and gold
- // piping keeps both pale and dark factions readable on grass and on snow.
- const cloth='M6-21C11-24 15-18 22-20L19-15 22-10C15-8 12-14 6-11Z';
+ // A lance, a red knot and a gold-edged field with trailing silk.
+ // All three views reuse the same cloth. Only the commander's seal varies.
+ const cloth='M5.7-25.5C11-27.4 15.5-23.4 21-24.7L20.3-9.3C14.8-8 11-12.1 5.7-10Z';
  const castles=`${paintings}
- <g id="castle-outline-pixels" shape-rendering="geometricPrecision">
-  <path d="M5-4V-22" stroke="#352012" stroke-width="1.9"/>
-  <path d="M5-4V-22" stroke="#ffe2a0" stroke-width=".88"/>
-  <circle cx="5" cy="-22.6" r="1.05" fill="#ffe4a6" stroke="#553317" stroke-width=".45"/>
-  <path d="${cloth}" fill="none" stroke="#2e1b10" stroke-width="2.2" stroke-linejoin="round"/>
+ <g id="castle-outline-pixels" shape-rendering="geometricPrecision" stroke="#361d10" stroke-linejoin="round">
+  <path d="M5-4V-28" stroke-width="2.2"/><path d="M5-4V-28" stroke="#efbf69" stroke-width="1"/>
+  <path d="M5-32.2L6.55-28.5 5-27 3.45-28.5Z" fill="#ffdf85" stroke-width=".7"/>
+  <path d="M5-27Q1-27 1-22L3-24 2.8-22 5-25" fill="#d92e16" stroke-width=".55"/>
+  <path d="M18-24.4Q22-25.7 25-23L22-22.8 24-21Q21-22.5 18-21ZM19-18Q22-19 24-16L21-16.6 23-14 19-15ZM19-12.8Q22-13 24-9L21.6-10 23-7 18-10Z" fill="currentColor" stroke-width="1"/>
+  <path d="${cloth}" fill="none" stroke-width="2"/>
  </g>
  <g id="castle-fill-pixels" shape-rendering="geometricPrecision">
-  <path class="banner-silk" d="${cloth}" fill="currentColor" stroke="#ffda85" stroke-width=".72" stroke-linejoin="round"/>
-  <path d="M7-20Q10-21 14-19" fill="none" stroke="white" stroke-opacity=".45" stroke-width=".68"/>
-  <path d="M12-18.9L14.8-15.8 12-13.1 9.2-16Z" fill="#fff0ad" stroke="#5c3515" stroke-width=".52"/>
+  <path class="banner-silk" d="${cloth}" fill="currentColor" stroke="#ffda85" stroke-width=".82" stroke-linejoin="round"/>
+  <path d="M6.9-24.2Q9-25.1 13-24T19.7-23.4L19.2-10.5Q17-10.1 13-11.1T6.9-11.6Z" fill="none" stroke="#401909" stroke-opacity=".7" stroke-width=".55"/>
+  <path d="M7.1-24Q8.5-24.8 10.6-24L9.3-12.4 7-12Z" fill="#fff4cb" opacity=".26"/>
+  <path d="M15-23L18.3-22.5 17.6-10.8 14.3-11.5Z" fill="#351106" opacity=".2"/>
+  <path d="M4-26.4H6.8M4.2-10H6.4" stroke="#f5ba54" stroke-width="1"/>
  </g>`;
- function banner(colour){
-  return `<svg class="realm-banner" viewBox="3 -25 21 23" width="27" height="28" color="${colour}" aria-hidden="true">
-   <use href="#castle-outline-pixels"/><use href="#castle-fill-pixels"/></svg>`;
+ function insignia(name,position=''){
+  const mark=/^\p{Script=Han}/u.exec(name||'')?.[0];
+  if(!mark)return '';
+  return `<text class="banner-mark"${position} dx="13.1" dy="-13.5" text-anchor="middle" font-family="Kaiti TC, KaiTi, Songti TC, serif" font-weight="900" font-size="10.8" fill="#fff3c0" stroke="#361909" stroke-width="1" paint-order="stroke" aria-hidden="true">${mark}</text>`;
+ }
+ function banner(colour,name){
+  return `<svg class="realm-banner" viewBox="0 -33 26 31" width="27" height="32" color="${colour}" aria-hidden="true">
+   <use href="#castle-outline-pixels"/><use href="#castle-fill-pixels"/>${insignia(name)}</svg>`;
  }
  function frame(key,x,y){
   const [w,h]=key==='site'?[18,18]:towns[key];
@@ -132,7 +140,7 @@
    ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="1352" height="1024"><image width="1352" height="1024" href="${asset('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
- const api={season,pigment,project,paint,castles,banner,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={season,pigment,project,paint,castles,banner,insignia,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);
