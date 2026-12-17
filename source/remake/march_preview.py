@@ -181,7 +181,7 @@ def _quote_segments(data, legs):
             for segment in _route_segments(data, leg, leg['from'], leg['to'])]
 
 
-def _route_restrictions(data, routes, state, source, target):
+def _route_restrictions(data, routes, state, source, target, denied=()):
     """Find known direct corridors rejected before the path search."""
     pair = {source, target}
     date = (state.year, state.month)
@@ -218,6 +218,11 @@ def _route_restrictions(data, routes, state, source, target):
             elif not route_allowed(data, candidate, source, target):
                 restrictions.append({**info, 'reason': 'one_way', 'from': target, 'to': source,
                                      'segments': _route_segments(data, candidate, target, source)})
+            elif candidate['id'] in denied:
+                via = [k for k in data['transit_control'][candidate['id']][2:]
+                       if k in state.cities and state.cities[k].owner != state.cities[target].owner
+                       and not historical_campaigns.transit_allowed(state, state.player, state.cities[k].owner)]
+                restrictions.append(dict(info, reason='foreign_territory', via=via))
             elif winter_weather.blocked(state,candidate):
                 restrictions.append(dict(info,reason='river_frozen',
                                           segments=_route_segments(data,candidate,source,target)))
@@ -314,7 +319,9 @@ def preview(game, state, source, target, revision):
     known = game._known_routes(state)
     direct_routes = [route for route in known if {route['from'], route['to']} == {source, target}
                      and route_allowed(data, route, source, target)]
-    result['restrictions'] = _route_restrictions(data, routes, state, source, target)
+    from .route_network import denied
+    closed = denied(game, state, state.player, attacks=True)
+    result['restrictions'] = _route_restrictions(data, routes, state, source, target, closed)
     own_destination = owner == state.player
     quotes = list(_pair_quotes(game, state, source, target, direct_routes,
                                own_destination=own_destination))

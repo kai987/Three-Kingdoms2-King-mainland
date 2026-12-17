@@ -512,7 +512,15 @@ class Planner:
         quotes = (self.route_query or logistics._supply_routes)(game,state,source.owner,pairs,policy) if pairs else {}
         self.stats['route_pairs'] += len(pairs)
         results, blocked = [], 'no_route'
+        assault_quotes = {}
         for ident,(demand, booked) in remaining.items():
+            routing = logistics.relief_engine(game, state, self.armies[ident])
+            outbound_quotes = quotes
+            if routing is not game and pairs:
+                enemy = routing._relief_enemy
+                if enemy not in assault_quotes:
+                    assault_quotes[enemy] = logistics._supply_routes(routing, state, source.owner, pairs, policy)
+                outbound_quotes = assault_quotes[enemy]
             for slot in self.windows.get(ident,()):
                 if selected is not None and slot.city!=selected['city']:
                     continue
@@ -521,12 +529,12 @@ class Planner:
                 if slot.city==origin.id:
                     options=[('land',game._quote([origin.id],[]))]
                 elif selected is not None and selected['mode'] not in ('land','fastest'):
-                    quoted=logistics._safe_path(game,state,origin.id,slot.city,source.owner,selected['mode'],policy,
+                    quoted=logistics._safe_path(routing,state,origin.id,slot.city,source.owner,selected['mode'],policy,
                                                 officers=ids,cargo=cargo or 0)
                     options=[(selected['mode'],quoted)] if quoted is not None else []
                 else:
-                    options=logistics._safe_options(game,state,origin,state.cities[slot.city],policy,
-                        quotes=quotes if state.cities[origin.id].owner==source.owner else None)
+                    options=logistics._safe_options(routing,state,origin,state.cities[slot.city],policy,
+                        quotes=outbound_quotes if state.cities[origin.id].owner==source.owner else None)
                 for mode,route in options:
                     if logistics._dangerous(route,policy):
                         continue

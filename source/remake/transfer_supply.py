@@ -4,6 +4,7 @@ from itertools import count
 from math import gcd
 
 from .historical_campaigns import transit_allowed
+from .route_network import usable
 from . import logistics_rules as rules
 from . import node_refill, winter_travel, winter_weather
 from .march_supply import denominator, OFFICER_UNITS, estimate, travel_rules
@@ -24,7 +25,7 @@ def _routes(game, state, owner, mode):
     outbound = {key: [] for key in allowed}
     incoming = {key: [] for key in allowed}
     data = game.catalog.data
-    for route in game._known_routes(state):
+    for route in usable(game, state, owner):
         start, end = route['from'], route['to']
         if start not in allowed or end not in allowed or mode == 'land' and route['mode'] != 'land':
             continue
@@ -158,11 +159,11 @@ def minimum_grain(game, state, source, target, owner, ids, *, adjacent=False, ca
     policy = travel_rules(game)
     dynamic=winter_weather.movement(state)
     if adjacent:
-        routes = [row for row in game._known_routes(state)
+        routes = [row for row in usable(game, state, owner, attacks=True)
                   if {row['from'],row['to']} == {source,target}]
         valid = {source,target}
     else:
-        routes = game._known_routes(state)
+        routes = usable(game, state, owner)
         valid = {key for key,city in state.cities.items() if transit_allowed(state,owner,city.owner)}
         valid.add(source)
     outgoing = {key: [] for key in valid}

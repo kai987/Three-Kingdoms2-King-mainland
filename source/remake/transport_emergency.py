@@ -176,7 +176,8 @@ class Review:
         allowed = self.allowed(owner)
         edges = defaultdict(list)
         frozen = set()
-        for raw in game._known_routes(state):
+        from .route_network import usable
+        for raw in usable(game, state, owner):
             if not logistics._permitted_route(game, policy, raw):
                 continue
             for a, b in ((raw['from'], raw['to']), (raw['to'], raw['from'])):

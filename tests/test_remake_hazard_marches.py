@@ -53,6 +53,14 @@ class HazardMarchTests(unittest.TestCase):
                              and len(c.roster.officer_ids)<game.catalog.rules.city_officer_capacity)
             destination.roster.officer_ids.append(ident)
         city.roster.officer_ids.clear();city.owner=owner
+        if key == 'shujun' and owner == 'wei':
+            # Wenshan remains Shu territory. This transfer requires passage.
+            from remake import diplomacy
+            pool = diplomacy._pool(game.state)
+            pool['relations']['shu|wei'] = diplomacy.historic_floor(game.state)
+            pool['treaties']['shu|wei'] = game.state.turn + 10
+        elif key == 'shujun':
+            game.state.extension['diplomacy']['treaties'].pop('shu|wei', None)
         # Fixture-only ownership edits must update the independent staff ledger
         # just as a committed capture would, without monthly checks or payroll.
         logistics.synchronize(game, game.state)

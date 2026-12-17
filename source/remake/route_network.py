@@ -51,3 +51,47 @@ def effective(routes, cities=None, year=None, month=None, *, blocked=()):
                     and not active.intersection(section['via'])):
                 result.append(section)
     return result
+
+
+def denied(game, state, owner, *, attacks=False):
+    """Filter physical legs before path search, without changing geography.
+
+    Shared inputs are immutable city catchments. Only the current owners of
+    active cities matter. Open sea has no owner. During an AI phase reuse one
+    decision per ownership/alliance snapshot, never per date alone.
+    """
+    from .historical_campaigns import transit_allowed
+    data = game.catalog.data
+    control = data.get('transit_control')
+    if not control:
+        return frozenset()
+    owners = {k: c.owner for k, c in state.cities.items()}
+    permitted = frozenset(f for f in set(owners.values()) if transit_allowed(state, owner, f))
+    enemy = getattr(game, '_relief_enemy', None)
+    phase = getattr(game, '_ai_routes', None)
+    cache = phase[1] if phase is not None and phase[0] is data else None
+    if cache is not None:
+        key = 'transit', owner, attacks, enemy, tuple(owners.items()), permitted
+        if key in cache:
+            return cache[key]
+    closed = set()
+    for ident, (a, b, *via) in control.items():
+        # A direct attack may enter only the target's own territory. For
+        # ordinary movement even a friendly destination grants no exemption.
+        exempt = enemy
+        if attacks:
+            if owners.get(a) == owner:
+                exempt = owners.get(b)
+            elif owners.get(b) == owner:
+                exempt = owners.get(a)
+        if any(k in owners and owners[k] not in permitted and owners[k] != exempt for k in via):
+            closed.add(ident)
+    result = frozenset(closed)
+    if cache is not None:
+        cache[key] = result
+    return result
+
+
+def usable(game, state, owner, *, attacks=False):
+    blocked = denied(game, state, owner, attacks=attacks)
+    return (r for r in game._known_routes(state) if r['id'] not in blocked)

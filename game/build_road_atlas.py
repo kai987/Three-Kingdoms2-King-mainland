@@ -191,8 +191,8 @@ def shoals(voyages):
 
 def navigable_streams():
     """Bind new channels to the same knots as the water mask."""
-    from maritime_network import NETWORK
-    spec = json.loads((GAME/'config/river-bends-29.json').read_bytes())
+    from maritime_network import NETWORK, channels
+    spec = channels()
     lines = river_lines()
     keys = {k for _, _, _, ids, _ in NETWORK['rivers'] for k in ids}
     keys.update(k for ids in NETWORK['outlets'].values() for k in ids)
@@ -241,6 +241,16 @@ def build():
     for key,knots in navigable_streams().items():
         samples = [[round(x,2),round(y,2)] for x,y in list(curve(knots))[2:-2:3]]
         rendered[key] = [knots[0],*samples,knots[-1]]
+    # Splitting the Qiantang at a dock must preserve the tangent at either
+    # side. Sample the original river before taking its navigable subranges.
+    qian = json.loads((GAME/'config/atlas-28.json').read_bytes())['rivers']['qian'][3]
+    channel = list(curve(qian))
+    for a, b in ((3, 6), (6, 7), (7, 8)):
+        start, end = qian[a], qian[b]
+        key = ':'.join(' '.join(map(str, p)) for p in (start,end))
+        first = channel.index(tuple(start))
+        last = channel.index(tuple(end)) if end != qian[-1] else len(channel)-1
+        rendered[key] = [start, *[[round(x,2), round(y,2)] for x,y in channel[first+2:last-2:3]], end]
     # Old unsurveyed lanes graze six dry cells at subpixel bends. Keep
     # original piers and route IDs, correcting only the on-screen knots.
     banks = {

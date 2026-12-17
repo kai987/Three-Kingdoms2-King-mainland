@@ -8,7 +8,7 @@ from copy import copy, deepcopy
 from contextvars import ContextVar
 
 from . import seismic_field
-from . import public_granary
+from . import public_granary, route_network
 from . import grain_units
 from .errors import GameError
 from . import winter_climate, winter_travel, winter_weather
@@ -506,7 +506,8 @@ def _supply_routes(game, state, owner, pairs, policy, *, prepared_directions=Non
         # Only immutable adjacency belongs to this dated graph. Recheck
         # requested direction, policy, ownership and hazards on every batch.
         directions = set(pairs)
-        routes, adjoining, prepare = game._python_route_graph(state, scoped=({}, {}))
+        routes, adjoining, prepare = game._python_route_graph(
+            state, scoped=({}, {}), denied=route_network.denied(game, state, owner))
         if 'water_links' not in adjoining:
             adjoining['water_links'] = [((a, b), route)
                 for route in routes if route['mode'] != 'land'
@@ -717,8 +718,24 @@ def _army(state, ident, owner):
         if row['id']==ident and row['owner']==owner and row['officers']),None)
 
 
+def relief_engine(game, state, army):
+    # Scope the exception to cargo explicitly assigned to a live assault.
+    # This never changes the ownership of a node or makes it a friendly depot.
+    if (not army or army.get('kind') != 'attack' or army.get('returning') or army.get('retreating')
+            or army.get('status') == 'returning' or army.get('supply', {}).get('retreat_requested')
+            or army.get('target') not in state.cities):
+        return game
+    target = state.cities[army['target']].owner
+    if historical_campaigns.transit_allowed(state, army['owner'], target):
+        return game
+    scoped = copy(game)
+    scoped._relief_enemy = target
+    return scoped
+
+
 def _meeting_quote(game, state, source, army, policy):
     """A supply party walks to an actual future city, never a map coordinate."""
+    game = relief_engine(game, state, army)
     from . import winter_travel
     dynamic='winter' in army['supply']
     position=winter_travel.work(army['supply'])
@@ -1154,9 +1171,14 @@ def dispatch(game, state, payload, owner, *, emergency_grain=None, relief_planne
         selected=_meeting_quote(game,state,source,army,policy)
         if selected is None or selected[0]!=target.id:
             raise GameError('部队已移动，请重新选择实际会合城池。')
+    routing = relief_engine(game, state, army)
     quote = road_order['out'] if road_order is not None else transshipment_quote['quote'] if transshipment_quote is not None else special['quote'] if special else relief['quote'] if relief else (game._quote([source.id],[]) if source.id==target.id else
-             _safe_path(game,state,source.id,target.id,owner,mode,policy,
+             _safe_path(routing,state,source.id,target.id,owner,mode,policy,
                         officers=ids,cargo=cargo['grain'],reserves=cargo['reserves']))
+    if quote:
+        denied = route_network.denied(routing, state, owner)
+        if any(leg['id'] in denied for leg in quote['routes']):
+            raise GameError('途中經過未結盟勢力的轄區，無法借道運輸。')
     if quote is None or _dangerous(quote, policy) or not safe_capacity_route(game,state,quote):
         raise GameError('没有符合方针的安全运输路线。')
     if coordination_offer is not None:

@@ -268,7 +268,13 @@ class Catalog:
             remember(dict(rules, **previous))
 
         if any(row.get('maritime') for row in data.get('travel_routes', ())):
-            from .restore_routes import pre_passage_leg
+            from .restore_routes import before_qiantang, pre_passage_leg
+            if data.pop('transit_control', None) is not None:
+                for field in ('travel_routes', 'river_routes', 'sea_routes'):
+                    data[field] = [before_qiantang(row) for row in data[field]
+                                   if not (row.get('maritime') and row['from'] == 'xindu')]
+                data['travel_rules']['geometry_sha256'] = '74ac2f754ba4b5701fc1ec1c364ad507609fd2a8d6e222ba05153d474bc5f247'
+                remember(rules)
             for faction in data['factions']:
                 faction.pop('standard', None)
             for field in ('travel_routes', 'river_routes', 'sea_routes', 'exploration_routes'):

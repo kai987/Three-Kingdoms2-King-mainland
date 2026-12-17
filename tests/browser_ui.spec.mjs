@@ -3154,6 +3154,20 @@ test('map march preview shows the downstream route and a usable detour against a
   expect(directions.some(direction=>direction.uncovered)).toBe(true);
  };
  await start('mainland188-06','han_sui','jincheng');
+ await clickCityCommand(page,'depart');
+ await cityJump.selectOption('shuofang');
+ await expect(preview.locator('[data-march-reason="foreign_territory"]')).toContainText(/隴西.*同盟/);
+ await expect(preview.locator('[data-march-option]')).toHaveCount(0);
+ await expect(page.locator('#continue-map-departure:enabled')).toHaveCount(0);
+ // The player can still attack the faction that controls this stretch.
+ await cityJump.selectOption('longxi');
+ await expect(preview.locator('[data-march-status="available"]')).toBeVisible();
+ await continueDeparture.click();
+ await expect(page.locator('#departure-target')).toHaveValue('longxi');
+ await expect(segments('available')).toHaveCount(0);
+ await closeDialog(page);
+ await page.locator('#main-menu').click();
+ await start('mainland225-07','wei','jincheng');
  const forwardSave=await tacticalSave(page);
  await clickCityCommand(page,'depart');
  await cityJump.selectOption('shuofang');
@@ -3161,7 +3175,8 @@ test('map march preview shows the downstream route and a usable detour against a
  await expect(page.locator('#world-map .march-preview-target')).toHaveAttribute('data-city','shuofang');
  await expect(preview.locator('[data-march-status="available"]')).toBeVisible();
  const downstream=preview.locator('[data-march-option]').filter({hasText:/水路/});
- await expect(downstream).toContainText(/金城.*朔方/);
+ // This later opening labels the same Shuofang site by its county seat.
+ await expect(downstream).toContainText(/金城.*臨戎/);
  await expect(downstream).toContainText(/17\s*日/);
  await expect(downstream.locator('.map-march-path')).toBeInViewport({ratio:0.98});
  const availableLine=segments('available').locator('.map-march-line').first();
@@ -3173,10 +3188,9 @@ test('map march preview shows the downstream route and a usable detour against a
  await assertDownriverArrows('available');
  expect(await tacticalSave(page)).toEqual(forwardSave,'Inspecting the downstream route does not change the save or RNG');
  await historyScreenshot(page,testInfo,'march-preview-yellow-river-downstream',{fullPage:false});
- await continueDeparture.click();
- await expect(page.locator('#departure-target')).toHaveValue('shuofang');
- await expect(segments('available')).toHaveCount(0);
- await closeDialog(page);
+ // In 225 Jincheng has a clear downstream route but no officer stationed.
+ await expect(continueDeparture).toBeDisabled();
+ await expect(preview).toContainText('出陣できる部隊がいません');
 
  await page.locator('#main-menu').click();
  await start('mainland235-01','wei','shuofang');

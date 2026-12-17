@@ -4,6 +4,8 @@
     "yuan_shu": ["仲",197,2], "goguryeo": ["高",0,1], "wuhuan": ["烏",0,1]
   },
   "rivers": [
+    ["xindu","wujun",0,["qian:3:6","taihu_east:6:0"],[[118.43,29.87],[120.14,30.18],[120.62,31.25]]],
+    ["xindu","kuaiji",0,["qian:3:6","qian:6:7"],[[118.43,29.87],[120.14,30.18],[120.52,30.10]]],
     ["xuantu","liaodong",0,["liao:1:7","taizi:5:3"],[[123.55,41.92],[122.63,40.98],[123.18,41.21]]],
     ["langya","xiapi",0,["yi_shu:2:7"],[[118.37,35.09],[117.97,34.08]]],
     ["wei","qinghe",204,["baigou:0:3","zhang:8:10"],[[114.48,36.09],[114.92,36.52],[115.72,37.08]]],
@@ -15,6 +17,7 @@
     ["yan","yuyang",206,["lu:3:5","quanzhou:4:0"],[[116.54,39.86],[116.85,39.55],[117.01,40.28]]]
   ],
   "outlets": {
+    "xindu":["qian:3:6","qian:6:7","qian:7:8"],
     "liaodong":["taizi:3:5","liao:7:10"],
     "bohai":["zhang:15:17","hai:0:5"],
     "zhangwu":["daqing:8:10","hai:0:5"],
@@ -24,6 +27,7 @@
     "jianan":["min_fujian:4:6"]
   },
   "nodes": {
+    "xindu":[1146,483,121.07,30.36,118.43,29.87],
     "liaodong":[1146,101,122.14,40.68,123.18,41.21],
     "liaoxi":[1056,140,119.38,39.82],
     "hai":[992,154,117.83,38.96],
@@ -71,11 +75,12 @@
     "liaoxi north strait cape east bay lelang daifang",
     "jinan west beihai strait donglai",
     "cape shandong islands shoal jiangsu banks delta wujun",
-    "xiapi jiangsu", "danyang delta",
+    "xindu zhoushan", "xiapi jiangsu", "danyang delta",
     "delta zhoushan zhejiang wenzhou fujian quanzhou shan south pearl maoming east_gate west_gate tonkin jiaozhi",
     "zhejiang kuaiji", "fujian jianan", "pearl nanhai", "tonkin hepu"
   ],
   "voyages": {
+    "xindu":["liaodong","nanhai","hepu","jiaozhi"],
     "liaodong":["lelang","daifang"],
     "liaoxi":["liaodong"],
     "zhangwu":["liaoxi","liaodong"],

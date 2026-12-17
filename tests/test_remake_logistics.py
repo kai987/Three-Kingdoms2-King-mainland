@@ -298,6 +298,26 @@ class LogisticsTests(unittest.TestCase):
         game.command('observe_turn', {}, game.revision)
         self.assertFalse([row for row in game.state.extension['logistics']['reports'] if row['owner'] == 'shu'])
 
+    def test_foreign_territory_convoy_refuses_before_debit_and_reopens_on_alliance(self):
+        for backend in ('python', 'rust'):
+            with self.subTest(backend=backend), using_backend(backend):
+                game = self.game()
+                data = game.catalog.data
+                state = game.state
+                key = next(k for k,c in state.cities.items() if c.owner == 'wei')
+                data['transit_control'] = {r['id']:[r['from'],r['to'],key]
+                                           for r in data['travel_routes']}
+                before = game.export_save()
+                with self.assertRaises(GameError):
+                    self.dispatch(game)
+                self.assertEqual(game.export_save(), before)
+                from remake import diplomacy
+                pool = diplomacy._pool(game.state)
+                pool['relations']['shu|wei'] = diplomacy.historic_floor(game.state)
+                pool['treaties']['shu|wei'] = game.state.turn + 10
+                self.dispatch(game)
+                self.assertEqual(len(game.state.extension['logistics']['convoys']),1)
+
     def test_actual_dispatch_arrival_cargo_and_personnel_are_conserved(self):
         game = self.game()
         source = game.state.cities['xiangyang']; target = game.state.cities['nanjun']

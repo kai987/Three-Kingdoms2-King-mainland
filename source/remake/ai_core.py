@@ -80,7 +80,9 @@ def routes(game, state, owner, pairs, *, excluded=(), prepared_directions=None):
     phase = getattr(game, '_ai_routes', None)
     if not winter:
         if not getattr(game, '_supply_search', None) or phase is None or phase[0] is not game.catalog.data:
-            return invoke('strategic_routes', data=game.catalog.data, **march_core.state_input(state, owner),
+            from .route_network import denied
+            snapshot = march_core.state_input(state, owner, denied=denied(game, state, owner))
+            return invoke('strategic_routes', data=game.catalog.data, **snapshot,
                           owner=owner, pairs=tuple(pairs), excluded=excluded)
         # The clear-weather native batch accepts only friendly endpoints.
         pairs = [(a, b) for a, b in pairs if a != b and a in state.cities and b in state.cities

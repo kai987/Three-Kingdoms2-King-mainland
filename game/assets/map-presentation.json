@@ -4276,10 +4276,10 @@
     ],
     "policy": "Presentation-only bridges over blue inland water along actual rendered land paths; sea lanes and terminal harbour water are excluded. Shared bridge IDs are drawn once, before castle sprites.",
     "sources": {
-      "corridors_sha256": "c0b3c7b5b9977dae1ac2a38c2c19e78f6b36206a376ae4d2ba11a93bf770dd55",
+      "corridors_sha256": "bc4f990e243b28c668edb18256ebad3932df4e6b190fc8d1916ae91472a02294",
       "registration_sha256": "8f5b26344fc26968314a3d188fb03d4f5157afec1e2bd04b7d52117b049d54af",
-      "atlas_sha256": "72aaca20f4b682aa604378af708a71660429bf6e8b58042b93269e15435e9ff1",
-      "compiler_sha256": "7de71fccd752fec673741a53cc743d553e8ca095583af88231e3aab86f110ebc",
+      "atlas_sha256": "58e6c88fd155301185e8cbb7b20ec303597eb93df499e383d4927c2f5849524b",
+      "compiler_sha256": "c1f2b799d8a40f7b6f2a39af194dda90c8ae34016dd8bc93e786d40746ba0817",
       "ground": {
         "path": "game/map-source/hydrology-ground.png",
         "sha256": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee"
@@ -4287,35 +4287,35 @@
       "road_geometry_sha256": "d1797224ab37bf826847bff9edcf55d577eca85750d084fff3c51e7d432808a5",
       "land_path_sha256": "54d3ce279ff2650c1da9e768f9c91cd7601b2611bcca94ae2f372bc29dd9ea40",
       "catalogs": {
-        "game/data/campaigns/184-02.json": "27da8944ebcaa5ecc1ee7e07b4b76f90f4ca9e6ed71c41615509ad1e8059c53b",
-        "game/data/campaigns/188-06.json": "362a137e20afd7a1daafad0d34e71d7e71488a69d739435c0fbb79a9497c833f",
-        "game/data/campaigns/190-01.json": "328bc46443675af7fc03ac6d142bbf4a38b076d5e5bdf040fd84b013425d1587",
-        "game/data/campaigns/191-10.json": "7a19c2acd13fdcb896fd2a341e98050e18d3f43d9b830ee84f9fc6ad731eb05b",
-        "game/data/campaigns/194-06.json": "305737efb98c1d7e62fd4e3203ef19bd32c8560e6ec166e3f595556e40c39fda",
-        "game/data/campaigns/196-06.json": "8effaccbad250469aee48618ce67395b5f40c31348a362542660b29af3604497",
-        "game/data/campaigns/197-07.json": "c5b2ffabfbc68e280381dd4c9bb5751e51fdca0d2b7a3c98bc9002e2b3d1a508",
-        "game/data/campaigns/198-03.json": "53486a4d421d82220d92b21dbd14c5684b27ecea4ef1a388c8b9f61b8bb7e1c8",
-        "game/data/campaigns/200-01.json": "6448913e9d6ee3803ed7f1d77dc90215995c69c757c989c4d419ad4d82fa9d3d",
-        "game/data/campaigns/201-05.json": "3cefb19744e53913693cf77fa68bfe1b57e5ee0ba85952af5c0d98f1b27f3510",
-        "game/data/campaigns/202-06.json": "e38931a9795b0a9e5011dcf4d9cd8b41b6203f147e25d62d287c107e990b6c67",
-        "game/data/campaigns/207-09.json": "801cb7cf5bd5b90cce5e018bd23c0d0ac0424c0c45164128b43aa7bbf9e4d133",
-        "game/data/campaigns/208-10.json": "259eaa5ac69420232a6b5ab3b0806ae1f1fd661851484d3ff308ba9439ce9f6f",
-        "game/data/campaigns/209-06.json": "4c0e3b1eef267eef4cc169a168387f9f0f226014d2a43502ec26e50cccf7e491",
-        "game/data/campaigns/210-11.json": "22ecc66a9d6a5e34127ac1d223f4b5d788b38c73b143d38640f526cc0b49f801",
-        "game/data/campaigns/211-07-tongguan.json": "43bf736ac2fda6e7bdc5d361589eb7a45a4d6db707c7ee018b6cca76b6055049",
-        "game/data/campaigns/212-06.json": "213f72fccd05bf85131152c3d3377e714aa2e285fe27ee96aad5bb889b68d18b",
-        "game/data/campaigns/212-12.json": "f9d40e59752b0683dc3aed36331e9070d6b005ca64d338f9cb7806c79ef4e593",
-        "game/data/campaigns/215-08.json": "b7a4f594d5667d8bb0bbfb28304690a925d59064bedcc4e96ce8f55225d2cdde",
-        "game/data/campaigns/217-07.json": "152534334c71264006aae601ee86fe8370b7c448b64fdac96c594aabc072c180",
-        "game/data/campaigns/219-07.json": "f0903332fcba46312b7ec4484b1d2b97fe18e33caebc093025aad317caef7194",
-        "game/data/campaigns/221-07.json": "5a3239dd8ecbf9f48b29522eadbea017c46fe0f89cf0694930d4770b84a8add7",
-        "game/data/campaigns/225-07.json": "30b61973480c203e2521215dc17b4116d3d47c3c031539986d24258af0991fa2",
-        "game/data/campaigns/227-02.json": "514e12098ecb0709d77803359fa9dc8f1dee223e2991a2e8348bd9cad99910c8",
-        "game/data/campaigns/234-02.json": "34dc851b2ce8a96eb15c8c4b77f32e5286defdd0baa5405543deb7c999bee9ef",
-        "game/data/campaigns/235-01.json": "07bc93149e6f51dd78a1a2265a13b580e0317f8cbcf5cb356848be839fabe11b",
-        "game/data/campaigns/238-01.json": "c7ed7619a1d2f12dc40bcf44cb02a11d9e8937abf7d71a6294de8b2df8bdf1bf",
-        "game/data/campaigns/249-01.json": "fbaa9baec0b3be0ddc41d1900469feceeb37563da159be4e0477e4af5849c4d3",
-        "game/data/campaigns/263-05.json": "3d1516991045fc61ac4ca49fc6434e1c145bc23e3ff9d6e476f4e44556f85877"
+        "game/data/campaigns/184-02.json": "c700f00b444b793ddfec750b31a0c91f2b26f11cb3bc2b830efb6e4224c90ecc",
+        "game/data/campaigns/188-06.json": "1488000bdc0c6f97e2cb98ea43f22125559a0c475c65e78be3d691cd19de8da3",
+        "game/data/campaigns/190-01.json": "040934cefdc81b74294626a96f832dda9527e33a600ca5e5e2f71f3198c126db",
+        "game/data/campaigns/191-10.json": "b9ff2806c84d59ec05cc12d23f7d1397f0023488799fb7f4506d61f5456ac562",
+        "game/data/campaigns/194-06.json": "dd006cd24c894bbff070a4ab353dfbf07bc7b708bbf029cf2bcc482a52a85201",
+        "game/data/campaigns/196-06.json": "67fcf814838f3053d25d4be51412466196a8ef0c284fafa56e9c3dd406935d9d",
+        "game/data/campaigns/197-07.json": "e90fab78a084ff024d7ee65604d5cf5f8146229fb11d52e71d3c116f39bd0f2c",
+        "game/data/campaigns/198-03.json": "37a85b0e5456afcb3bdc6e06e018b04d6889f5e0f3fa85fad41e6ac9b4d87ae6",
+        "game/data/campaigns/200-01.json": "31b5fe046a857a58b0268a0d79433f709234ed311331ac208901abd293e18c12",
+        "game/data/campaigns/201-05.json": "834eda7bed41cef278a4f53ada57ec3e1571ad60b01fab563ceb3e2e385ff7bc",
+        "game/data/campaigns/202-06.json": "4b69f8587e3b7ac97cc13a6a04b3059333c11c902b45a44b127628808a12b458",
+        "game/data/campaigns/207-09.json": "6469faf4c22cd088b365e4c336e40dde8aa0d9beb284cd20ff318dbd32fbf68d",
+        "game/data/campaigns/208-10.json": "ff02d05747df4bea6b8df50fea20608f4f6a99df0900cd90a87a57a65b51b718",
+        "game/data/campaigns/209-06.json": "e4c015f53ba8baa1701b6c688c7dcab8d0c33547400fdebf6bccaa408bf3a08c",
+        "game/data/campaigns/210-11.json": "b41a6eec92494d0af5f58484453ecd0606ccd008e6cfbb8c10b94fc74dd1b948",
+        "game/data/campaigns/211-07-tongguan.json": "f15d2778b80478a0201908362ab28be030b0056be35d706b593086cc26dd88ef",
+        "game/data/campaigns/212-06.json": "ae1eb79b38bffb74869d087739205156037918d69aa7c8b8b7ef77be2b366626",
+        "game/data/campaigns/212-12.json": "3572ab717923bb88aa491dc90639b8557f510507621b672daf6980993ec8fcb5",
+        "game/data/campaigns/215-08.json": "c8e51cdd7cbe3c471a9442bba2b565799d70a245422c37a46fda1a66d5af928e",
+        "game/data/campaigns/217-07.json": "f1b0e12f0b6c54c8e47a39c75f5b5a0e86946c2b729e0fcb93c717d1d6fca20c",
+        "game/data/campaigns/219-07.json": "a5d60e13480febb813526b930fa693da929e5c0ededf052a7f9d029eae42cd4f",
+        "game/data/campaigns/221-07.json": "376eb950e3616ff77d8e03f19768c4bdeb3a42d2183f87f22f651dfffb578518",
+        "game/data/campaigns/225-07.json": "f1f6b9a1f1d8fa7c345bf75d2e0c3406d4137c34aeeff62fd8396520a6f06a18",
+        "game/data/campaigns/227-02.json": "72b60cb16d726bbcd3944b2f6ac9dad36b82ff0e30d82139803264f3e0bf5c3b",
+        "game/data/campaigns/234-02.json": "74c51cdbeeb023ddcb3b2f6bb0df789802e5b540ee95108c3e1690e7df758947",
+        "game/data/campaigns/235-01.json": "14844428432fec89eae6740496e04c0d222f78c24c926d062edc914a398ad008",
+        "game/data/campaigns/238-01.json": "a9373f2a3b4b5526ec6b832ba63c0e167be811a0a9eb1c1df6cc4e5a9da7f804",
+        "game/data/campaigns/249-01.json": "981ac82500f3fba1b87aeecb71bdcd614c561f6bcf2058b99ffbb41404601366",
+        "game/data/campaigns/263-05.json": "21be3be6b21f1fa3420179ef53d8b2772b4fc1c213d9599186eb83e7192ec928"
       }
     },
     "style": [
@@ -5626,28 +5626,28 @@
         "water_length": 2.5
       },
       "bridge-109": {
-        "d": "M1108.74 494.68L1109.18 494.43L1110.04 493.93L1110.48 493.68L1110.91 493.43L1111.34 493.16L1111.75 492.89L1112.16 492.6L1112.56 492.29L1112.94 491.97",
+        "d": "M1110.84 494.42L1111.32 494.28L1111.79 494.12L1112.27 493.95L1112.73 493.76L1113.18 493.56L1113.63 493.33L1114.06 493.08L1114.48 492.81L1114.89 492.52L1115.29 492.22L1115.66 491.89L1116.02 491.54L1116.36 491.17L1116.68 490.79L1116.98 490.39L1117.27 489.98L1117.53 489.55L1117.78 489.12L1118.02 488.68L1118.48 487.8",
         "center": [
-          1110.91,
-          493.43
+          1115.29,
+          492.22
         ],
         "axis": [
-          0.841,
-          -0.541
+          0.755,
+          -0.655
         ],
-        "water_length": 2.5
+        "water_length": 8
       },
       "bridge-110": {
-        "d": "M1111.75 492.89L1112.16 492.6L1112.56 492.29L1112.94 491.97L1113.31 491.64L1113.68 491.3L1114.03 490.94L1114.36 490.57L1114.69 490.19",
+        "d": "M1133.77 465.05L1134.11 464.68L1134.44 464.31L1135.12 463.57L1135.45 463.2L1136.13 462.46L1136.46 462.09L1136.8 461.72",
         "center": [
-          1113.31,
-          491.64
+          1135.12,
+          463.57
         ],
         "axis": [
-          0.736,
-          -0.677
+          0.673,
+          -0.74
         ],
-        "water_length": 1.5
+        "water_length": 2
       },
       "bridge-111": {
         "d": "M1133.15 496.96L1133.41 497.39L1133.66 497.82L1133.91 498.26L1134.17 498.69L1134.42 499.12L1134.68 499.55L1135.18 500.41L1135.44 500.84L1135.94 501.7L1136.2 502.13L1136.45 502.57L1136.7 503",
@@ -7175,9 +7175,9 @@
       ]
     },
     "audit": {
-      "land_strokes": 514,
+      "land_strokes": 517,
       "baked_strokes": 218,
-      "dynamic_strokes": 304,
+      "dynamic_strokes": 307,
       "water_crossings": 220,
       "unique_bridges": 205,
       "baked_bridges": 115,
@@ -7520,6 +7520,8 @@
         "chaisang:poyang": [],
         "lingling:xiangdong": [],
         "jincheng:shuofang": [],
+        "wujun:xindu": [],
+        "kuaiji:xindu": [],
         "langya:xiapi": [],
         "qinghe:wei": [],
         "bohai:qinghe": [],
@@ -7548,6 +7550,10 @@
         "hepu:zhuya": [],
         "jiaozhi:rinan": [],
         "luzon:yizhou": [],
+        "liaodong:xindu": [],
+        "nanhai:xindu": [],
+        "hepu:xindu": [],
+        "jiaozhi:xindu": [],
         "lelang:liaodong": [
           "bridge-198",
           "bridge-196",

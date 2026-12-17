@@ -136,9 +136,41 @@ def pre_passage_leg(leg):
     return old
 
 
+# The first Map 2.11 preview (ad2e67f4) used a different coastal survey
+# for these three legs and one fewer bridge beside Lake Tai.
+_PREVIOUS_SEA = {
+    'jianan:nanhai:sea': (1267.3, 962.5),
+    'jianan:hepu:sea': (2056.9, 1804.2),
+    'jianan:jiaozhi:sea': (2210.6, 1934.3),
+}
+
+
+def before_qiantang(leg):
+    from math import ceil
+    if leg.get('id') == 'kuaiji:wujun:land' and leg.get('bridge_days') == 2:
+        return dict(leg, bridge_days=1, days=leg['days']-1)
+    if leg.get('id') not in _PREVIOUS_SEA or not leg.get('maritime'):
+        return leg
+    distance, sea = _PREVIOUS_SEA[leg['id']]
+    parts = list(leg['timing_geometry']['parts'])
+    parts[3:7] = [dict(mode='sea', length_px=length, chord_px=chord, shape_ratio=ratio)
+                  for length, chord, ratio in (
+                      (67.917702,65.115282,1.043037823), (138.603622,108.406642,1.278552858),
+                      (153.748169,124.338248,1.23653157), (85.81163,82.219219,1.043693081))]
+    result = dict(leg, distance_km=distance, sea_km=sea, timing_geometry=dict(leg['timing_geometry'], parts=parts))
+    if 'base_days' in leg:
+        result['base_days'] = ceil(distance/30)
+    if leg.get('hazard'):
+        speed = leg['hazard']['speed_km_per_day']
+        result['days'] += ceil(sea/speed)-ceil(leg['sea_km']/speed)
+    return result
+
+
 def departure_quote(expected, stored):
     # An army already in transit retains its original paid order. Reject
     # partial discounts, edited legs and legacy tariffs on newly charted links.
     if 'bridge_days' not in stored and 'transfer_days' not in stored:
         return pre_passage_leg(expected)
+    if stored != expected and before_qiantang(expected) == stored:
+        return stored
     return expected

@@ -12,7 +12,7 @@
     "game/build_terrain_art.py": "2954ebb68b399a735ff73d99b62ef4ee419b99540db6ca73563b819675989e54",
     "game/config/campaigns/shared.json": "2f7037259adce1770e44940738f39b46e6fe4d5a07dacf1c33400a255f10bde9",
     "game/config/road-centers.json": "d1797224ab37bf826847bff9edcf55d577eca85750d084fff3c51e7d432808a5",
-    "game/config/route-geometry.json": "350f3ca9e26b36524b0865895c842ac854e59d920792ade01a9742cf6848bba7",
+    "game/config/route-geometry.json": "797f8bfc901d1d9b0d8c7edca723248fc30ba4dd6500ec3334585f83bfb56272",
     "game/config/terrain-art.json": "dbd1ac2233fb8ff4bc07f5178933956f5c421d2b62d07ecd0a09d5a02472e6ec",
     "game/config/water-corrections.json": "26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2",
     "game/island_art.py": "0f29ac4cf21cd3bf183844b0c653d535fdae94d3c30777f98479b6405bc18447",

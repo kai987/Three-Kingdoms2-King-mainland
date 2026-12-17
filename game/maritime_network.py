@@ -105,8 +105,15 @@ def passage(graph, start, end):
     raise ValueError(f'Unconnected coasts {start}-{end}')
 
 
-def build_routes(data):
+def channels():
     bends = json.loads((CONFIG/'river-bends-29.json').read_text())
+    bends['tributaries'] = {**json.loads((CONFIG/'atlas-28.json').read_text())['rivers'],
+                            **bends['tributaries']}
+    return bends
+
+
+def build_routes(data):
+    bends = channels()
     positions = {c['id']: c['position'] for c in data['cities']}
     trunk = {p['reach_id']: p for r in data['travel_routes'] if r['id'] == 'danyang:wujun:river'
              for p in r['draw'] if p['mode'] == 'river'}

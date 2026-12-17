@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /* Audit every rendered land stroke against the approved road-free water pixels.
- * The output is presentation metadata only; campaign routes and saves are not
- * rewritten. SVG sampling follows the game's actual landMapPath implementation.
+ * The optional --passages pass also compiles bridge and territorial controls. SVG sampling follows the game's actual landMapPath implementation.
  */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm');
 const {execFileSync}=require('node:child_process');
@@ -61,21 +60,34 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
  }
  // Compile costs per actual leg, including subranges which bypass inactive cities.
  // This pass consumes geometry only, so it runs before building the catalogs.
- const passages=process.argv.includes('--passages'),legs={};
+ const passages=process.argv.includes('--passages'),legs={},checks={};
+ let terrain=null;
  if(passages){
+  require('./map-relief.js');
+  const {unpack,partition}=require('./map-realms.js');
+  const grid=unpack(globalThis.GameMapRelief);
+  const sites=catalogs[0].data.cities.map(c=>[c.id,...registration.position(c)]);
+  terrain={zones:partition(grid,sites),keys:sites.map(s=>s[0]),width:grid.width,step:grid.step};
+  // Only inland channel, port approach and land pixels can belong to a city.
+  const inland=row=>row.parts.filter(p=>p.mode!=='sea').map(p=>registration.path(p.d,row.to));
   const land=row=>row.parts.filter(p=>p.mode==='land').flatMap(p=>registration.path(p.d,row.to).split(/(?=M)/).filter(Boolean));
   for(const [id,row] of Object.entries(json('game/config/route-geometry.json').routes)){
    legs[id]=land(row);
+   checks[id]=[row.from,row.to,inland(row)];
    const sections=row.city_sections||[];
    if(sections.length<2)continue;
    const paths=sections.map(land);
-   for(let i=0;i<paths.length;i++)for(let j=i+1;j<=paths.length;j++)legs[id+'@'+i+'-'+j]=paths.slice(i,j).flat();
+   for(let i=0;i<paths.length;i++)for(let j=i+1;j<=paths.length;j++){
+    const key=id+'@'+i+'-'+j;
+    legs[key]=paths.slice(i,j).flat();
+    checks[key]=[sections[i].from,sections[j-1].to,legs[key]];
+   }
   }
  }
- const all=[...new Set(passages?Object.values(legs).flat():[...baked,...dynamic.keys()])],browser=await chromium.launch({channel:'chrome',headless:true});let analyzed;
+ const all=[...new Set(passages?[...Object.values(legs).flat(),...Object.values(checks).flatMap(row=>row[2])]:[...baked,...dynamic.keys()])],browser=await chromium.launch({channel:'chrome',headless:true});let analyzed;
  try{
   const page=await browser.newPage();
-  analyzed=await page.evaluate(async({ground,paths,algorithm,spans})=>{
+  analyzed=await page.evaluate(async({ground,paths,algorithm,spans,terrain})=>{
    const image=new Image();image.src=ground;await image.decode();
    if(image.width!==1352||image.height!==1024)throw Error('Unexpected bridge grid');
    const extra=new Uint8Array(image.width*image.height/4);
@@ -91,10 +103,18 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
    for(const d of paths){element.setAttribute('d',d);const length=element.getTotalLength(),samples=[];
     for(let s=0;s<length;s+=.5){const p=element.getPointAtLength(s);samples.push({x:p.x,y:p.y,water:water(p.x,p.y)});}
     if(length){const p=element.getPointAtLength(length);samples.push({x:p.x,y:p.y,water:water(p.x,p.y)});}
-    records.push({d,length,crossings:find(samples)});
+    const sites=new Set();
+    if(terrain){
+     const {zones,keys,width,step}=terrain;
+     for(const {x,y} of samples){
+      const zone=zones[Math.floor(y/step)*width+Math.floor(x/step)];
+      if(zone)sites.add(keys[zone-1]);
+     }
+    }
+    records.push({d,length,sites:[...sites],crossings:find(samples)});
    }
    return {width:image.width,height:image.height,records};
-  },{ground:'data:image/png;base64,'+read(ground).toString('base64'),spans:json(atlas).spans,paths:all,algorithm:findWaterRuns.toString()});
+  },{ground:'data:image/png;base64,'+read(ground).toString('base64'),spans:json(atlas).spans,paths:all,terrain,algorithm:findWaterRuns.toString()});
  }finally{await browser.close();}
  const bridges={},bakedIds=new Set(),byPath={},assignments={},longCrossings=[];
  function register(crossing){
@@ -103,8 +123,10 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
   const id='bridge-'+String(Object.keys(bridges).length+1).padStart(3,'0');
   bridges[id]={d:bridgePath(crossing.points),center:crossing.center.map(n=>Math.round(n*100)/100),axis:crossing.axis.map(n=>Math.round(n*1000)/1000),water_length:Math.round(crossing.water_length*100)/100};return id;
  }
+ const billed=new Set(Object.values(legs).flat());
  const bakedSet=new Set(baked);
  for(const row of analyzed.records){
+  if(passages&&!billed.has(row.d))continue;
   const ids=[...new Set(row.crossings.map(crossing=>{if(crossing.water_length>50)longCrossings.push({path:row.d,...crossing});return register(crossing);}))];
   assignments[row.d]=ids;
   if(bakedSet.has(row.d))ids.forEach(id=>bakedIds.add(id));
@@ -112,8 +134,15 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
  }
  if(passages){
   const crossings=Object.fromEntries(Object.entries(legs).map(([id,paths])=>[id,new Set(paths.flatMap(d=>assignments[d])).size]));
-  const sources=Object.fromEntries(['game/config/route-geometry.json','game/config/maritime-211.json','game/config/river-bends-29.json','game/maritime_network.py','game/map-relief.js','game/map-corridors.js','game/map-registration.js',atlas,ground,'game/build_map_bridges.cjs'].map(file=>[file,sha(read(file))]));
-  fs.writeFileSync(path.resolve(ROOT,'game/config/route-passages.json'),JSON.stringify({sources,crossings},null,2)+'\n');
+  const areas=new Map(analyzed.records.map(row=>[row.d,row.sites]));
+  const control={};
+  for(const [id,[from,to,paths]] of Object.entries(checks)){
+   const via=new Set(paths.flatMap(d=>areas.get(d)));
+   via.delete(from);via.delete(to);
+   if(via.size)control[id]=[from,to,...via];
+  }
+  const sources=Object.fromEntries(['game/config/atlas-28.json','game/map-realms.js','game/config/route-geometry.json','game/config/maritime-211.json','game/config/river-bends-29.json','game/maritime_network.py','game/map-relief.js','game/map-corridors.js','game/map-registration.js',atlas,ground,'game/build_map_bridges.cjs'].map(file=>[file,sha(read(file))]));
+  fs.writeFileSync(path.resolve(ROOT,'game/config/route-passages.json'),JSON.stringify({sources,crossings,control},null,2)+'\n');
   return {audit:{legs:Object.keys(legs).length,bridges:Object.keys(bridges).length,route_bridges:{}}};
  }
  const routeBridges=Object.fromEntries(Object.entries(routePaths).map(([key,paths])=>[key,[...new Set(paths.flatMap(d=>assignments[d]||[]))]]));

@@ -200,7 +200,10 @@ class InfrastructureTests(unittest.TestCase):
         self.assertIn(payload['escort'],g._march_ids(g.state))
         g=restore(g,True)
         advance(g,4)
-        self.assertEqual(g.state.extension[wharf.POOL]['history'][-1]['terminal']['city'],SOURCE)
+        self.assertEqual(current(g)['phase'], 'returning')
+        advance(g)
+        self.assertEqual(g.state.extension[wharf.POOL]['history'][-1]['terminal'],
+                         dict(tick=51, city=SOURCE, reason='returned'))
 
     def test_frozen_bank_rejects_without_any_debit(self):
         g=world(faction='wei',weather_rules_version=23)
@@ -241,9 +244,12 @@ class InfrastructureTests(unittest.TestCase):
             self.assertTrue(choice['selected'])
             self.assertEqual(choice['direct']['eta'],20)
             advance(game,4)
+            self.assertEqual(current(game)['phase'],'returning')
+            advance(game)
         paid=[row for kind,row in events if kind=='delivery']
-        self.assertEqual([(row['tick'],row['grain'],row['timely']) for row in paid],[(17,786,True)])
-        self.assertEqual(game.state.extension[wharf.POOL]['history'][0]['terminal']['city'],SOURCE)
+        self.assertEqual([(row['tick'],row['grain'],row['timely']) for row in paid],[(19,786,True)])
+        self.assertEqual(game.state.extension[wharf.POOL]['history'][0]['terminal'],
+                         dict(tick=41, city=SOURCE, reason='returned'))
 
     def test_cost_comparison_requires_an_explainable_gain(self):
         # Fixture for the quoted V3042 counterexample. It does not simulate a campaign.

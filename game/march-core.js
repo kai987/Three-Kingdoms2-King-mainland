@@ -10,7 +10,7 @@
  const stateKey=view=>view?.game&&view.catalog?.travel_rules?JSON.stringify([
   view.catalog.scenario_id,geometryKey(view),view.game.player,view.game.year,view.game.month,
   Object.values(view.game.cities).map(({id,owner})=>[id,owner]).sort(([a],[b])=>a<b?-1:a>b?1:0),
-  [...(view.game.extension?.travel?.discovered||[])].sort(),alliesOf(view),view.catalog.interrupted_routes||[]
+  [...(view.game.extension?.travel?.discovered||[])].sort(),alliesOf(view),view.catalog.interrupted_routes||[],view.catalog.denied_transit||[]
  ]):null;
  function createMarchCore({workerFactory=()=>new Worker(root.GamePaths?.asset('/march-worker.js')||'/march-worker.js'),fetcher=(...args)=>fetch(...args),timeout=30000}={}){
   let worker=null,failed=false,sequence=0,key=null,quotes=null,pendingUpdate=null,engine='idle',lastError=null,updateGeneration=0;
@@ -84,7 +84,7 @@
    engine='loading';
    const allies=new Set(alliesOf(view));
    const snapshot={scenario:view.catalog.scenario_id,geometry:geometryKey(view),
-    interrupted:view.catalog.interrupted_routes?.slice(),
+    interrupted:[...(view.catalog.interrupted_routes||[]),...(view.catalog.denied_transit||[])],
     cities:Object.values(view.game.cities).map(({id,owner})=>({id,owner:allies.has(owner)?'neutral':owner})),
     year:view.game.year,month:view.game.month,discovered:[...(view.game.extension?.travel?.discovered||[])],player:view.game.player};
    pendingUpdate=(async()=>{

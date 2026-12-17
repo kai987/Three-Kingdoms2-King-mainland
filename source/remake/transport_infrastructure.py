@@ -165,6 +165,8 @@ def _access(game, state, job, start, end):
     if (not {raw['from'],raw['to']} <= cities.keys() or not route_network.available(raw, state.year, state.month)
             or raw['id'] in road_disasters.blocked(state)):
         return 'road_closed'
+    if raw['id'] in route_network.denied(game, state, job['owner']):
+        return 'permission'
     origin = job['target'] if job.get('returning') else job['source']
     dest = job['source'] if job.get('returning') else job['target']
     if not route_hazards.route_allowed(game.catalog.data, raw, origin, dest):

@@ -230,7 +230,7 @@ class RouteCorridorTests(unittest.TestCase):
                                  {k: row[k] for k in identity_fields}, (catalog.data['id'], key))
                 self.assertEqual(compiled[key]['timing_geometry']['schema'], 'tk2-route-timing-v1')
             self.assertEqual(len(compiled), len(original) + len(self.navigation['land_roads'])
-                             + len(self.navigation.get('river_routes', [])) + 1 + 9 + 22)
+                             + len(self.navigation.get('river_routes', [])) + 1 + 11 + 26)
             self.assertEqual(compiled['yizhou:luzon:sea']['mode'], 'sea')
 
     def test_northwest_city_positions_follow_the_yellow_and_wei_banks(self):

@@ -1,15 +1,17 @@
 {
   "sources": {
-    "game/config/route-geometry.json": "350f3ca9e26b36524b0865895c842ac854e59d920792ade01a9742cf6848bba7",
-    "game/config/maritime-211.json": "f7f7e77ef11cc63cf69ad87b96c8819434e96427421ea89cb337acac8518dc5b",
-    "game/config/river-bends-29.json": "41693e427b3180f486d4a3caf200b657b356daadf87302ad9dd61cb4e48535ec",
-    "game/maritime_network.py": "35341fb335251bab030bdbbd8dcd341d3df6835231d1450ebf030c64c0897378",
-    "game/map-relief.js": "fb6345c836c99bf8de2147327032ff15328deff2d9bf2390162dbe7991db5a13",
-    "game/map-corridors.js": "c0b3c7b5b9977dae1ac2a38c2c19e78f6b36206a376ae4d2ba11a93bf770dd55",
+    "game/config/atlas-28.json": "1c54342dc51868140060b7db966b85bed8e163d3708c717b5e7d601479074ded",
+    "game/map-realms.js": "352365a46bfb6d0a14804d20b9d626571d2d433b09742c9257c90f8168aa776b",
+    "game/config/route-geometry.json": "797f8bfc901d1d9b0d8c7edca723248fc30ba4dd6500ec3334585f83bfb56272",
+    "game/config/maritime-211.json": "306fcf1dfde4724d5ec52bba53dc07d38552561e2a4131a81da426491075ff54",
+    "game/config/river-bends-29.json": "da072fa5fb1e025c79dc3b0168e645419437f4dcc6f1f7ee3ee2c17dff72338b",
+    "game/maritime_network.py": "5552614964a1802b51726d409c1cb3230a64cb72ef1301f94e3d737ff78db3c8",
+    "game/map-relief.js": "4f5eaa770a32491c736b47c344056fd8e404c4c707e12ac43e413f25951b2047",
+    "game/map-corridors.js": "bc4f990e243b28c668edb18256ebad3932df4e6b190fc8d1916ae91472a02294",
     "game/map-registration.js": "8f5b26344fc26968314a3d188fb03d4f5157afec1e2bd04b7d52117b049d54af",
-    "game/map-source/atlas-water.json": "72aaca20f4b682aa604378af708a71660429bf6e8b58042b93269e15435e9ff1",
+    "game/map-source/atlas-water.json": "58e6c88fd155301185e8cbb7b20ec303597eb93df499e383d4927c2f5849524b",
     "game/map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
-    "game/build_map_bridges.cjs": "7de71fccd752fec673741a53cc743d553e8ca095583af88231e3aab86f110ebc"
+    "game/build_map_bridges.cjs": "c1f2b799d8a40f7b6f2a39af194dda90c8ae34016dd8bc93e786d40746ba0817"
   },
   "crossings": {
     "anding:fufeng:land": 1,
@@ -181,7 +183,7 @@
     "jiujiang:yuzhang:land@1-2": 2,
     "jiuzhen:rinan:land": 0,
     "jiyin:shanyang:land": 0,
-    "kuaiji:wujun:land": 1,
+    "kuaiji:wujun:land": 2,
     "kuaiji:xindu:land": 1,
     "lelang:liaodong:land": 4,
     "liaodong:liaoxi:land": 4,
@@ -469,6 +471,8 @@
     "xiangdong:lingling:river": 0,
     "jincheng:shuofang:river": 0,
     "qiao:xiapi:river": 1,
+    "xindu:wujun:river": 0,
+    "xindu:kuaiji:river": 0,
     "xuantu:liaodong:river": 0,
     "langya:xiapi:river": 0,
     "wei:qinghe:river": 0,
@@ -478,6 +482,10 @@
     "julu:zhangwu:river": 0,
     "zhangwu:yan:river": 0,
     "yan:yuyang:river": 0,
+    "xindu:liaodong:sea": 0,
+    "xindu:nanhai:sea": 0,
+    "xindu:hepu:sea": 0,
+    "xindu:jiaozhi:sea": 0,
     "liaodong:lelang:sea": 1,
     "liaodong:daifang:sea": 2,
     "liaoxi:liaodong:sea": 0,
@@ -642,5 +650,1517 @@
     "explore:rinan:zhuya:sea": 0,
     "explore:rinan:yizhou:sea": 0,
     "explore:zhuya:yizhou:sea": 0
+  },
+  "control": {
+    "anding:fufeng:land": [
+      "anding",
+      "fufeng",
+      "xinping",
+      "guangwei"
+    ],
+    "anding:jincheng:land": [
+      "anding",
+      "jincheng",
+      "guangwei",
+      "longxi"
+    ],
+    "anding:jingzhao:land": [
+      "anding",
+      "jingzhao",
+      "xinping",
+      "fufeng"
+    ],
+    "anding:tianshui:land": [
+      "anding",
+      "tianshui",
+      "xinping",
+      "guangwei",
+      "fufeng"
+    ],
+    "anding:tianshui:land@0-1": [
+      "anding",
+      "fufeng",
+      "xinping",
+      "guangwei"
+    ],
+    "anding:tianshui:land@0-2": [
+      "anding",
+      "tianshui",
+      "xinping",
+      "guangwei",
+      "fufeng"
+    ],
+    "anding:xihe:land": [
+      "anding",
+      "xihe",
+      "beidi",
+      "fengyi"
+    ],
+    "anping:bohai:land": [
+      "anping",
+      "bohai",
+      "hejian",
+      "zhangwu"
+    ],
+    "anping:changshan:land": [
+      "anping",
+      "changshan",
+      "zhongshan"
+    ],
+    "anping:pingyuan:land": [
+      "anping",
+      "pingyuan",
+      "hejian"
+    ],
+    "anping:wei:land": [
+      "anping",
+      "wei",
+      "julu",
+      "zhao"
+    ],
+    "anping:wei:land@0-2": [
+      "anping",
+      "zhao",
+      "julu"
+    ],
+    "anping:wei:land@0-3": [
+      "anping",
+      "wei",
+      "julu",
+      "zhao"
+    ],
+    "anping:wei:land@1-3": [
+      "julu",
+      "wei",
+      "zhao"
+    ],
+    "anping:zhongshan:land": [
+      "anping",
+      "zhongshan",
+      "changshan"
+    ],
+    "badong:fuling:land": [
+      "badong",
+      "fuling",
+      "dangqu"
+    ],
+    "badong:xincheng:land": [
+      "badong",
+      "xincheng",
+      "jianping",
+      "shangyong"
+    ],
+    "badong:yidu:land": [
+      "badong",
+      "yidu",
+      "jianping",
+      "yiling"
+    ],
+    "bajun:fuling:land": [
+      "bajun",
+      "fuling",
+      "dangqu"
+    ],
+    "baxi:hanzhong:land": [
+      "baxi",
+      "hanzhong",
+      "jiameng",
+      "wudu"
+    ],
+    "baxi:yinping:land": [
+      "baxi",
+      "yinping",
+      "jiameng",
+      "zitong",
+      "fuxian"
+    ],
+    "baxi:yinping:land@0-1": [
+      "baxi",
+      "zitong",
+      "jiameng"
+    ],
+    "baxi:yinping:land@0-2": [
+      "baxi",
+      "yinping",
+      "jiameng",
+      "zitong",
+      "fuxian"
+    ],
+    "baxi:yinping:land@1-2": [
+      "zitong",
+      "yinping",
+      "fuxian"
+    ],
+    "baxi:zitong:land": [
+      "baxi",
+      "zitong",
+      "jiameng"
+    ],
+    "beihai:donghai:land": [
+      "beihai",
+      "donghai",
+      "qi",
+      "dongguan",
+      "langya",
+      "chengyang"
+    ],
+    "cangwu:gaoliang:land": [
+      "cangwu",
+      "gaoliang",
+      "linhe"
+    ],
+    "cangwu:nanhai:land": [
+      "cangwu",
+      "nanhai",
+      "linhe"
+    ],
+    "cangwu:yulin:land": [
+      "cangwu",
+      "yulin",
+      "hepu"
+    ],
+    "changsha:guiyang:land": [
+      "changsha",
+      "guiyang",
+      "hengyang",
+      "xiangdong"
+    ],
+    "changsha:lingling:land": [
+      "changsha",
+      "lingling",
+      "hengyang",
+      "xiangdong"
+    ],
+    "changsha:luling:land": [
+      "changsha",
+      "luling",
+      "hengyang",
+      "guiyang"
+    ],
+    "changshan:taiyuan:land": [
+      "changshan",
+      "taiyuan",
+      "leping"
+    ],
+    "changshan:wei:land": [
+      "changshan",
+      "wei",
+      "zhao"
+    ],
+    "chenliu:henei:land": [
+      "chenliu",
+      "henei",
+      "yingchuan"
+    ],
+    "chenliu:jiyin:land": [
+      "chenliu",
+      "jiyin",
+      "liang"
+    ],
+    "chenliu:qiao:land": [
+      "chenliu",
+      "qiao",
+      "liang",
+      "jiyin"
+    ],
+    "dai:fanyang:land": [
+      "dai",
+      "fanyang",
+      "shanggu"
+    ],
+    "dai:fanyang:land@0-2": [
+      "dai",
+      "fanyang",
+      "shanggu"
+    ],
+    "dai:taiyuan:land": [
+      "dai",
+      "taiyuan",
+      "xinxing"
+    ],
+    "dai:yan:land": [
+      "dai",
+      "yan",
+      "shanggu",
+      "fanyang"
+    ],
+    "dai:yan:land@0-2": [
+      "dai",
+      "yan",
+      "shanggu",
+      "fanyang"
+    ],
+    "dai:yan:land@1-2": [
+      "shanggu",
+      "yan",
+      "fanyang"
+    ],
+    "danyang:jiujiang:land": [
+      "danyang",
+      "jiujiang",
+      "hefei"
+    ],
+    "danyang:lujiang:land": [
+      "danyang",
+      "lujiang",
+      "hefei",
+      "jiujiang"
+    ],
+    "danyang:lujiang:land@0-1": [
+      "danyang",
+      "jiujiang",
+      "hefei"
+    ],
+    "danyang:lujiang:land@0-2": [
+      "danyang",
+      "lujiang",
+      "hefei",
+      "jiujiang"
+    ],
+    "danyang:wujun:land": [
+      "danyang",
+      "wujun",
+      "wuxing"
+    ],
+    "danyang:wujun:land@0-2": [
+      "danyang",
+      "wujun",
+      "wuxing"
+    ],
+    "danyang:xindu:land": [
+      "danyang",
+      "xindu",
+      "wuxing"
+    ],
+    "donghai:shanyang:land": [
+      "donghai",
+      "shanyang",
+      "xiapi",
+      "langya",
+      "pengcheng",
+      "lu"
+    ],
+    "dongjun:dongping:land": [
+      "dongjun",
+      "dongping",
+      "jiyin",
+      "shanyang"
+    ],
+    "dongjun:jiyin:land": [
+      "dongjun",
+      "jiyin",
+      "liang"
+    ],
+    "dongjun:shanyang:land": [
+      "dongjun",
+      "shanyang",
+      "jiyin",
+      "dongping"
+    ],
+    "dongping:jinan:land": [
+      "dongping",
+      "jinan",
+      "leling"
+    ],
+    "dongping:jiyin:land": [
+      "dongping",
+      "jiyin",
+      "shanyang"
+    ],
+    "fanyang:zhongshan:land": [
+      "fanyang",
+      "zhongshan",
+      "hejian"
+    ],
+    "fengyi:hedong:land": [
+      "fengyi",
+      "hedong",
+      "hongnong"
+    ],
+    "fengyi:hedong:land@0-2": [
+      "fengyi",
+      "hedong",
+      "hongnong"
+    ],
+    "fengyi:jingzhao:land": [
+      "fengyi",
+      "jingzhao",
+      "beidi"
+    ],
+    "fufeng:hanzhong:land": [
+      "fufeng",
+      "hanzhong",
+      "tianshui",
+      "wudu"
+    ],
+    "gaoliang:hepu:land": [
+      "gaoliang",
+      "hepu",
+      "linhe",
+      "cangwu",
+      "yulin"
+    ],
+    "gaoliang:hepu:land@0-1": [
+      "gaoliang",
+      "cangwu",
+      "linhe"
+    ],
+    "gaoliang:hepu:land@0-2": [
+      "gaoliang",
+      "hepu",
+      "linhe",
+      "cangwu",
+      "yulin"
+    ],
+    "gaoliang:hepu:land@1-2": [
+      "cangwu",
+      "hepu",
+      "yulin"
+    ],
+    "gaoliang:yulin:land": [
+      "gaoliang",
+      "yulin",
+      "linhe",
+      "cangwu",
+      "hepu"
+    ],
+    "gaoliang:yulin:land@0-1": [
+      "gaoliang",
+      "cangwu",
+      "linhe"
+    ],
+    "gaoliang:yulin:land@0-2": [
+      "gaoliang",
+      "yulin",
+      "linhe",
+      "cangwu",
+      "hepu"
+    ],
+    "gaoliang:yulin:land@1-2": [
+      "cangwu",
+      "yulin",
+      "hepu"
+    ],
+    "guanghan:wenshan:land": [
+      "guanghan",
+      "wenshan",
+      "shujun",
+      "hanjia"
+    ],
+    "guanghan:wenshan:land@0-2": [
+      "guanghan",
+      "wenshan",
+      "shujun",
+      "hanjia"
+    ],
+    "guanghan:wenshan:land@1-2": [
+      "shujun",
+      "wenshan",
+      "hanjia"
+    ],
+    "guanghan:yinping:land": [
+      "guanghan",
+      "yinping",
+      "fuxian"
+    ],
+    "guanghan:zitong:land": [
+      "guanghan",
+      "zitong",
+      "fuxian"
+    ],
+    "guanghan:zitong:land@0-2": [
+      "guanghan",
+      "zitong",
+      "fuxian"
+    ],
+    "guiyang:lingling:land": [
+      "guiyang",
+      "lingling",
+      "xiangdong"
+    ],
+    "guiyang:luling:land": [
+      "guiyang",
+      "luling",
+      "xiangdong",
+      "hengyang"
+    ],
+    "hanjia:qianwei:land": [
+      "hanjia",
+      "qianwei",
+      "shujun"
+    ],
+    "hanjia:shujun:land": [
+      "hanjia",
+      "shujun",
+      "wenshan"
+    ],
+    "hanzhong:xincheng:land": [
+      "hanzhong",
+      "xincheng",
+      "xicheng",
+      "shangyong",
+      "jianping"
+    ],
+    "hanzhong:zitong:land": [
+      "hanzhong",
+      "zitong",
+      "wudu",
+      "jiameng"
+    ],
+    "hanzhong:zitong:land@0-1": [
+      "hanzhong",
+      "jiameng",
+      "wudu"
+    ],
+    "hanzhong:zitong:land@0-2": [
+      "hanzhong",
+      "zitong",
+      "wudu",
+      "jiameng"
+    ],
+    "hedong:henei:land": [
+      "hedong",
+      "henei",
+      "pingyang"
+    ],
+    "hedong:shangdang:land": [
+      "hedong",
+      "shangdang",
+      "pingyang",
+      "henei"
+    ],
+    "hedong:xihe:land": [
+      "hedong",
+      "xihe",
+      "pingyang",
+      "henei",
+      "shangdang"
+    ],
+    "hedong:xihe:land@0-1": [
+      "hedong",
+      "shangdang",
+      "pingyang",
+      "henei"
+    ],
+    "hedong:xihe:land@0-2": [
+      "hedong",
+      "xihe",
+      "pingyang",
+      "henei",
+      "shangdang"
+    ],
+    "hedong:xihe:land@1-2": [
+      "shangdang",
+      "xihe",
+      "pingyang"
+    ],
+    "henei:yingchuan:land": [
+      "henei",
+      "yingchuan",
+      "henan"
+    ],
+    "henei:yingchuan:land@0-2": [
+      "henei",
+      "yingchuan",
+      "henan"
+    ],
+    "jiangxia:lujiang:land": [
+      "jiangxia",
+      "lujiang",
+      "wuchang",
+      "qichun"
+    ],
+    "jiangxia:nanjun:land": [
+      "jiangxia",
+      "nanjun",
+      "yiyang"
+    ],
+    "jiangxia:qichun:land": [
+      "jiangxia",
+      "qichun",
+      "wuchang"
+    ],
+    "jiangyang:zhuti:land": [
+      "jiangyang",
+      "zhuti",
+      "qianwei"
+    ],
+    "jianning:yunnan:land": [
+      "jianning",
+      "yunnan",
+      "zhuti"
+    ],
+    "jiaozhi:yulin:land": [
+      "jiaozhi",
+      "yulin",
+      "hepu"
+    ],
+    "jinan:pingyuan:land": [
+      "jinan",
+      "pingyuan",
+      "leling",
+      "bohai"
+    ],
+    "jinan:qi:land": [
+      "jinan",
+      "qi",
+      "leling",
+      "lean"
+    ],
+    "jiujiang:runan:land": [
+      "jiujiang",
+      "runan",
+      "ruyin"
+    ],
+    "jiujiang:yuzhang:land": [
+      "jiujiang",
+      "yuzhang",
+      "lujiang",
+      "qichun",
+      "chaisang"
+    ],
+    "jiujiang:yuzhang:land@0-2": [
+      "jiujiang",
+      "yuzhang",
+      "lujiang",
+      "qichun",
+      "chaisang"
+    ],
+    "jiujiang:yuzhang:land@1-2": [
+      "lujiang",
+      "yuzhang",
+      "qichun",
+      "chaisang"
+    ],
+    "lelang:liaodong:land": [
+      "lelang",
+      "liaodong",
+      "guonei"
+    ],
+    "liaodong:liaoxi:land": [
+      "liaodong",
+      "liaoxi",
+      "changli",
+      "liucheng"
+    ],
+    "liaodong:liaoxi:land@0-2": [
+      "liaodong",
+      "liaoxi",
+      "changli",
+      "liucheng"
+    ],
+    "liaodong:liaoxi:land@1-2": [
+      "changli",
+      "liaoxi",
+      "liucheng"
+    ],
+    "liaoxi:yuyang:land": [
+      "liaoxi",
+      "yuyang",
+      "youbeiping"
+    ],
+    "lingling:zangke:land": [
+      "lingling",
+      "zangke",
+      "shian"
+    ],
+    "longxi:tianshui:land": [
+      "longxi",
+      "tianshui",
+      "nanan"
+    ],
+    "longxi:tianshui:land@0-2": [
+      "longxi",
+      "tianshui",
+      "nanan"
+    ],
+    "longxi:wudu:land": [
+      "longxi",
+      "wudu",
+      "nanan",
+      "tianshui"
+    ],
+    "longxi:wudu:land@0-2": [
+      "longxi",
+      "wudu",
+      "nanan",
+      "tianshui"
+    ],
+    "longxi:wudu:land@1-2": [
+      "nanan",
+      "wudu",
+      "tianshui"
+    ],
+    "lujiang:poyang:land": [
+      "lujiang",
+      "poyang",
+      "qichun",
+      "chaisang",
+      "yuzhang"
+    ],
+    "lujiang:runan:land": [
+      "lujiang",
+      "runan",
+      "wuchang",
+      "yiyang_runan"
+    ],
+    "nanjun:xiangyang:land": [
+      "nanjun",
+      "xiangyang",
+      "yiyang"
+    ],
+    "nanjun:xiangyang:land@0-2": [
+      "nanjun",
+      "xiangyang",
+      "yiyang"
+    ],
+    "poyang:qichun:land": [
+      "poyang",
+      "qichun",
+      "yuzhang",
+      "chaisang"
+    ],
+    "qi:shanyang:land": [
+      "qi",
+      "shanyang",
+      "lean",
+      "leling",
+      "jinan",
+      "dongping"
+    ],
+    "qi:shanyang:land@0-1": [
+      "qi",
+      "dongping",
+      "lean",
+      "leling",
+      "jinan"
+    ],
+    "qi:shanyang:land@0-2": [
+      "qi",
+      "shanyang",
+      "lean",
+      "leling",
+      "jinan",
+      "dongping"
+    ],
+    "qiao:runan:land": [
+      "qiao",
+      "runan",
+      "ruyin"
+    ],
+    "qiao:shanyang:land": [
+      "qiao",
+      "shanyang",
+      "liang",
+      "jiyin"
+    ],
+    "qichun:yuzhang:land": [
+      "qichun",
+      "yuzhang",
+      "chaisang"
+    ],
+    "runan:yingchuan:land": [
+      "runan",
+      "yingchuan",
+      "ruyin",
+      "chenliu"
+    ],
+    "runan:yingchuan:land@0-1": [
+      "runan",
+      "chenliu",
+      "ruyin"
+    ],
+    "runan:yingchuan:land@0-2": [
+      "runan",
+      "yingchuan",
+      "ruyin",
+      "chenliu"
+    ],
+    "runan:yiyang:land": [
+      "runan",
+      "yiyang",
+      "yingchuan",
+      "nanyang",
+      "xiangyang"
+    ],
+    "runan:yiyang:land@0-1": [
+      "runan",
+      "xiangyang",
+      "yingchuan",
+      "yiyang",
+      "nanyang"
+    ],
+    "runan:yiyang:land@0-2": [
+      "runan",
+      "yiyang",
+      "yingchuan",
+      "nanyang",
+      "xiangyang"
+    ],
+    "shangdang:taiyuan:land": [
+      "shangdang",
+      "taiyuan",
+      "leping"
+    ],
+    "shangdang:xihe:land": [
+      "shangdang",
+      "xihe",
+      "pingyang"
+    ],
+    "shanggu:yan:land": [
+      "shanggu",
+      "yan",
+      "fanyang"
+    ],
+    "shanggu:yuyang:land": [
+      "shanggu",
+      "yuyang",
+      "fanyang",
+      "yan"
+    ],
+    "shanggu:yuyang:land@0-1": [
+      "shanggu",
+      "yan",
+      "fanyang"
+    ],
+    "shanggu:yuyang:land@0-2": [
+      "shanggu",
+      "yuyang",
+      "fanyang",
+      "yan"
+    ],
+    "shujun:wenshan:land": [
+      "shujun",
+      "wenshan",
+      "hanjia"
+    ],
+    "shujun:yuexi:land": [
+      "shujun",
+      "yuexi",
+      "qianwei"
+    ],
+    "taiyuan:xihe:land": [
+      "taiyuan",
+      "xihe",
+      "leping",
+      "pingyang"
+    ],
+    "tianshui:wudu:land": [
+      "tianshui",
+      "wudu",
+      "nanan"
+    ],
+    "tianshui:wudu:land@0-2": [
+      "tianshui",
+      "wudu",
+      "nanan"
+    ],
+    "tianshui:wudu:land@1-2": [
+      "nanan",
+      "wudu",
+      "tianshui"
+    ],
+    "wenshan:yinping:land": [
+      "wenshan",
+      "yinping",
+      "guanghan"
+    ],
+    "wenshan:zitong:land": [
+      "wenshan",
+      "zitong",
+      "guanghan",
+      "yinping",
+      "fuxian"
+    ],
+    "wenshan:zitong:land@0-1": [
+      "wenshan",
+      "yinping",
+      "guanghan"
+    ],
+    "wenshan:zitong:land@0-2": [
+      "wenshan",
+      "zitong",
+      "guanghan",
+      "yinping",
+      "fuxian"
+    ],
+    "wenshan:zitong:land@1-2": [
+      "yinping",
+      "zitong",
+      "fuxian"
+    ],
+    "wudu:yinping:land": [
+      "wudu",
+      "yinping",
+      "zitong"
+    ],
+    "wujun:xindu:land": [
+      "wujun",
+      "xindu",
+      "kuaiji"
+    ],
+    "wuling:yidu:land": [
+      "wuling",
+      "yidu",
+      "nanjun"
+    ],
+    "wuling:zangke:land": [
+      "wuling",
+      "zangke",
+      "lingling",
+      "shian",
+      "fuling"
+    ],
+    "xiangyang:xincheng:land": [
+      "xiangyang",
+      "xincheng",
+      "nanyang",
+      "nanxiang"
+    ],
+    "xiangyang:xincheng:land@0-2": [
+      "xiangyang",
+      "xincheng",
+      "nanyang",
+      "nanxiang"
+    ],
+    "xiangyang:xincheng:land@1-2": [
+      "nanyang",
+      "xincheng",
+      "xiangyang",
+      "nanxiang"
+    ],
+    "yuexi:zhuti:land": [
+      "yuexi",
+      "zhuti",
+      "qianwei"
+    ],
+    "yinping:shujun:land": [
+      "yinping",
+      "shujun",
+      "wenshan"
+    ],
+    "wuwei:zhangye:land": [
+      "wuwei",
+      "zhangye",
+      "xijun"
+    ],
+    "xiping:jincheng:land": [
+      "xiping",
+      "jincheng",
+      "wuwei"
+    ],
+    "hejian:bohai:land": [
+      "hejian",
+      "bohai",
+      "zhangwu"
+    ],
+    "yanmen:taiyuan:land": [
+      "yanmen",
+      "taiyuan",
+      "xinxing"
+    ],
+    "jianan:xindu:land": [
+      "jianan",
+      "xindu",
+      "linhai"
+    ],
+    "linchuan:luling:land": [
+      "linchuan",
+      "luling",
+      "yuzhang"
+    ],
+    "jiameng:hanzhong:land": [
+      "jiameng",
+      "hanzhong",
+      "wudu"
+    ],
+    "hanzhong:jingzhao:ziwu": [
+      "hanzhong",
+      "jingzhao",
+      "xicheng"
+    ],
+    "yuyang:liaoxi:lulong:land": [
+      "yuyang",
+      "liaoxi",
+      "youbeiping"
+    ],
+    "yan:bohai:land": [
+      "yan",
+      "bohai",
+      "zhangwu"
+    ],
+    "xiapi:danyang:land": [
+      "xiapi",
+      "danyang",
+      "donghai",
+      "hefei"
+    ],
+    "nanjun:xiangyang:dangyang:land": [
+      "nanjun",
+      "xiangyang",
+      "yidu"
+    ],
+    "anding:xinping:land": [
+      "anding",
+      "xinping",
+      "guangwei"
+    ],
+    "fufeng:xinping:land": [
+      "fufeng",
+      "xinping",
+      "guangwei"
+    ],
+    "fengyi:beidi:land": [
+      "fengyi",
+      "beidi",
+      "jingzhao"
+    ],
+    "fufeng:guangwei:land": [
+      "fufeng",
+      "guangwei",
+      "tianshui"
+    ],
+    "guangling:xiapi:land": [
+      "guangling",
+      "xiapi",
+      "donghai"
+    ],
+    "yiling:nanjun:land": [
+      "yiling",
+      "nanjun",
+      "yidu"
+    ],
+    "yingchuan:xiangyang:land": [
+      "yingchuan",
+      "xiangyang",
+      "nanyang",
+      "yiyang"
+    ],
+    "taiyuan:pingyang:land": [
+      "taiyuan",
+      "pingyang",
+      "xihe"
+    ],
+    "yunzhong:yanmen:land": [
+      "yunzhong",
+      "yanmen",
+      "xinxing"
+    ],
+    "qiao:xiapi:land": [
+      "qiao",
+      "xiapi",
+      "pengcheng"
+    ],
+    "beihai:langya:land": [
+      "beihai",
+      "langya",
+      "qi",
+      "dongguan"
+    ],
+    "langya:donghai:land": [
+      "langya",
+      "donghai",
+      "dongguan",
+      "chengyang"
+    ],
+    "taishan:shanyang:land": [
+      "taishan",
+      "shanyang",
+      "dongping"
+    ],
+    "liaoxi:liucheng:land": [
+      "liaoxi",
+      "liucheng",
+      "youbeiping"
+    ],
+    "yuyang:liucheng:land": [
+      "yuyang",
+      "liucheng",
+      "youbeiping"
+    ],
+    "liaodong:xuantu:land": [
+      "liaodong",
+      "xuantu",
+      "guonei"
+    ],
+    "shanyang:pengcheng:land": [
+      "shanyang",
+      "pengcheng",
+      "lu"
+    ],
+    "pingyuan:leling:land": [
+      "pingyuan",
+      "leling",
+      "bohai"
+    ],
+    "taishan:lean:land": [
+      "taishan",
+      "lean",
+      "qi"
+    ],
+    "taiyuan:leping:land": [
+      "taiyuan",
+      "leping",
+      "shangdang"
+    ],
+    "langya:chengyang:land": [
+      "langya",
+      "chengyang",
+      "dongguan"
+    ],
+    "jiangyang:bajun:river": [
+      "jiangyang",
+      "bajun",
+      "nanguang"
+    ],
+    "badong:yidu:river": [
+      "badong",
+      "yidu",
+      "jianping",
+      "yiling"
+    ],
+    "yidu:nanjun:river": [
+      "yidu",
+      "nanjun",
+      "wuling"
+    ],
+    "nanjun:jiangxia:river": [
+      "nanjun",
+      "jiangxia",
+      "changsha"
+    ],
+    "jiangxia:wuchang:river": [
+      "jiangxia",
+      "wuchang",
+      "qichun"
+    ],
+    "wuchang:qichun:river": [
+      "wuchang",
+      "qichun",
+      "chaisang"
+    ],
+    "qichun:lujiang:river": [
+      "qichun",
+      "lujiang",
+      "chaisang",
+      "poyang"
+    ],
+    "lujiang:danyang:river": [
+      "lujiang",
+      "danyang",
+      "hefei",
+      "xindu"
+    ],
+    "danyang:wujun:river": [
+      "danyang",
+      "wujun",
+      "guangling",
+      "wuxing"
+    ],
+    "jiangxia:changsha:river": [
+      "jiangxia",
+      "changsha",
+      "nanjun"
+    ],
+    "hanzhong:xincheng:river": [
+      "hanzhong",
+      "xincheng",
+      "xicheng",
+      "badong",
+      "jianping"
+    ],
+    "xincheng:xiangyang:river": [
+      "xincheng",
+      "xiangyang",
+      "jianping",
+      "yiling",
+      "yidu",
+      "nanxiang"
+    ],
+    "xiangyang:jiangxia:river": [
+      "xiangyang",
+      "jiangxia",
+      "yiyang",
+      "nanjun",
+      "qichun"
+    ],
+    "jingzhao:fengyi:river": [
+      "jingzhao",
+      "fengyi",
+      "beidi"
+    ],
+    "fengyi:hongnong:river": [
+      "fengyi",
+      "hongnong",
+      "hedong"
+    ],
+    "henei:wei:river": [
+      "henei",
+      "wei",
+      "henan",
+      "yingchuan",
+      "chenliu",
+      "dongjun"
+    ],
+    "pingyuan:jinan:river": [
+      "pingyuan",
+      "jinan",
+      "bohai",
+      "leling"
+    ],
+    "qianwei:nanguang:river": [
+      "qianwei",
+      "nanguang",
+      "jiangyang"
+    ],
+    "baxi:bajun:river": [
+      "baxi",
+      "bajun",
+      "zitong"
+    ],
+    "lingling:changsha:river": [
+      "lingling",
+      "changsha",
+      "hengyang"
+    ],
+    "wuling:jiangxia:river": [
+      "wuling",
+      "jiangxia",
+      "changsha",
+      "nanjun"
+    ],
+    "yuzhang:poyang:river": [
+      "yuzhang",
+      "poyang",
+      "chaisang"
+    ],
+    "poyang:lujiang:river": [
+      "poyang",
+      "lujiang",
+      "chaisang"
+    ],
+    "runan:jiujiang:river": [
+      "runan",
+      "jiujiang",
+      "yiyang_runan",
+      "ruyin",
+      "qiao"
+    ],
+    "cangwu:nanhai:river": [
+      "cangwu",
+      "nanhai",
+      "gaoliang"
+    ],
+    "badong:nanjun:river": [
+      "badong",
+      "nanjun",
+      "jianping",
+      "yiling",
+      "yidu",
+      "wuling"
+    ],
+    "jiangxia:qichun:river": [
+      "jiangxia",
+      "qichun",
+      "chaisang"
+    ],
+    "luling:yuzhang:river": [
+      "luling",
+      "yuzhang",
+      "linchuan"
+    ],
+    "qiao:jiujiang:river": [
+      "qiao",
+      "jiujiang",
+      "ruyin"
+    ],
+    "fuxian:bajun:river": [
+      "fuxian",
+      "bajun",
+      "baxi"
+    ],
+    "guangling:wujun:river": [
+      "guangling",
+      "wujun",
+      "wuxing"
+    ],
+    "chaisang:lujiang:river": [
+      "chaisang",
+      "lujiang",
+      "poyang"
+    ],
+    "xicheng:shangyong:river": [
+      "xicheng",
+      "shangyong",
+      "badong"
+    ],
+    "shangyong:xincheng:river": [
+      "shangyong",
+      "xincheng",
+      "badong",
+      "jianping"
+    ],
+    "yiling:nanjun:river": [
+      "yiling",
+      "nanjun",
+      "yidu",
+      "wuling"
+    ],
+    "jianping:badong:river": [
+      "jianping",
+      "badong",
+      "yiling"
+    ],
+    "hengyang:xiangdong:river": [
+      "hengyang",
+      "xiangdong",
+      "lingling"
+    ],
+    "jincheng:shuofang:river": [
+      "jincheng",
+      "shuofang",
+      "longxi",
+      "guangwei",
+      "anding"
+    ],
+    "qiao:xiapi:river": [
+      "qiao",
+      "xiapi",
+      "ruyin",
+      "jiujiang",
+      "pengcheng",
+      "hefei"
+    ],
+    "xindu:wujun:river": [
+      "xindu",
+      "wujun",
+      "kuaiji"
+    ],
+    "wei:qinghe:river": [
+      "wei",
+      "qinghe",
+      "dongjun",
+      "guangping",
+      "julu"
+    ],
+    "qinghe:bohai:river": [
+      "qinghe",
+      "bohai",
+      "pingyuan"
+    ],
+    "julu:hejian:river": [
+      "julu",
+      "hejian",
+      "anping"
+    ],
+    "hejian:zhangwu:river": [
+      "hejian",
+      "zhangwu",
+      "anping"
+    ],
+    "julu:zhangwu:river": [
+      "julu",
+      "zhangwu",
+      "anping",
+      "hejian"
+    ],
+    "xindu:liaodong:sea": [
+      "xindu",
+      "liaodong",
+      "kuaiji",
+      "wujun",
+      "changli"
+    ],
+    "xindu:nanhai:sea": [
+      "xindu",
+      "nanhai",
+      "kuaiji",
+      "wujun"
+    ],
+    "xindu:hepu:sea": [
+      "xindu",
+      "hepu",
+      "kuaiji",
+      "wujun"
+    ],
+    "xindu:jiaozhi:sea": [
+      "xindu",
+      "jiaozhi",
+      "kuaiji",
+      "wujun"
+    ],
+    "liaodong:lelang:sea": [
+      "liaodong",
+      "lelang",
+      "changli"
+    ],
+    "liaodong:daifang:sea": [
+      "liaodong",
+      "daifang",
+      "changli"
+    ],
+    "liaoxi:liaodong:sea": [
+      "liaoxi",
+      "liaodong",
+      "changli"
+    ],
+    "zhangwu:liaoxi:sea": [
+      "zhangwu",
+      "liaoxi",
+      "bohai"
+    ],
+    "zhangwu:liaodong:sea": [
+      "zhangwu",
+      "liaodong",
+      "bohai",
+      "changli"
+    ],
+    "bohai:liaoxi:sea": [
+      "bohai",
+      "liaoxi",
+      "zhangwu"
+    ],
+    "bohai:liaodong:sea": [
+      "bohai",
+      "liaodong",
+      "zhangwu",
+      "changli"
+    ],
+    "bohai:beihai:sea": [
+      "bohai",
+      "beihai",
+      "zhangwu"
+    ],
+    "jinan:liaodong:sea": [
+      "jinan",
+      "liaodong",
+      "leling",
+      "bohai",
+      "changli"
+    ],
+    "jinan:donglai:sea": [
+      "jinan",
+      "donglai",
+      "leling",
+      "bohai"
+    ],
+    "xiapi:liaodong:sea": [
+      "xiapi",
+      "liaodong",
+      "hefei",
+      "donghai",
+      "guangling",
+      "changli"
+    ],
+    "xiapi:wujun:sea": [
+      "xiapi",
+      "wujun",
+      "hefei",
+      "donghai",
+      "guangling"
+    ],
+    "danyang:liaodong:sea": [
+      "danyang",
+      "liaodong",
+      "guangling",
+      "wuxing",
+      "changli"
+    ],
+    "jianan:danyang:sea": [
+      "jianan",
+      "danyang",
+      "guangling",
+      "wuxing"
+    ],
+    "jianan:liaodong:sea": [
+      "jianan",
+      "liaodong",
+      "changli"
+    ],
+    "explore:liaodong:bohai:sea": [
+      "liaodong",
+      "bohai",
+      "leling"
+    ],
+    "explore:liaoxi:bohai:sea": [
+      "liaoxi",
+      "bohai",
+      "leling"
+    ],
+    "explore:bohai:donghai:sea": [
+      "bohai",
+      "donghai",
+      "leling"
+    ],
+    "explore:bohai:beihai:sea": [
+      "bohai",
+      "beihai",
+      "leling"
+    ],
+    "explore:bohai:lelang:sea": [
+      "bohai",
+      "lelang",
+      "leling"
+    ],
+    "explore:bohai:daifang:sea": [
+      "bohai",
+      "daifang",
+      "leling"
+    ],
+    "explore:bohai:wujun:sea": [
+      "bohai",
+      "wujun",
+      "leling"
+    ],
+    "explore:bohai:kuaiji:sea": [
+      "bohai",
+      "kuaiji",
+      "leling"
+    ],
+    "explore:bohai:linhai:sea": [
+      "bohai",
+      "linhai",
+      "leling"
+    ],
+    "explore:bohai:nanhai:sea": [
+      "bohai",
+      "nanhai",
+      "leling"
+    ],
+    "explore:bohai:gaoliang:sea": [
+      "bohai",
+      "gaoliang",
+      "leling"
+    ],
+    "explore:bohai:hepu:sea": [
+      "bohai",
+      "hepu",
+      "leling"
+    ],
+    "explore:bohai:jiaozhi:sea": [
+      "bohai",
+      "jiaozhi",
+      "leling"
+    ],
+    "explore:bohai:jiuzhen:sea": [
+      "bohai",
+      "jiuzhen",
+      "leling"
+    ],
+    "explore:bohai:rinan:sea": [
+      "bohai",
+      "rinan",
+      "leling"
+    ],
+    "explore:bohai:zhuya:sea": [
+      "bohai",
+      "zhuya",
+      "leling"
+    ],
+    "explore:bohai:yizhou:sea": [
+      "bohai",
+      "yizhou",
+      "leling"
+    ]
   }
 }

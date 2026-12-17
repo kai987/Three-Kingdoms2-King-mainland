@@ -298,8 +298,8 @@ class ReturnPreview(TestCase):
         self.protected_forward(view, '778fa172563409988e8432da3f41349148980b110fc1236781e01c04409263b4')
 
         # Red Cliffs moved part of the Poyang escort to the Yangtze front.
-        # Check the archived quote at its original strength and the new opening
-        # at its actual strength. No transport settings change between cases.
+        # Xindu now faces Liaodong by sea. Its frontier allocation changes
+        # both starting rosters. Keep identical convoy settings for both.
         def convoy_quote():
             carrying = CampaignSession([RETURN_CATALOG])
             carrying.command('new', dict(faction='wu', seed=2026, weather_rules_version=23,
@@ -313,8 +313,8 @@ class ReturnPreview(TestCase):
             legacy = convoy_quote()
         current = convoy_quote()
         for (troops, convoy), strength, rations, reference in (
-            (legacy, 702, 664, 'ee7f6f51b2cd015bae9092d52e6cebd22eb4e76efd62badbe81c7d80841b931a'),
-            (current, 399, 448, '569a7bd22b624829943c96ee4d7bcef27391c8a52440764d6da477d767439b75'),
+            (legacy, 691, 657, 'b50b46e7b32fc83cd6b5940301e2d0060872bc3cd952ea2d9b366f75505efd46'),
+            (current, 393, 444, 'bc2db7ee6b11670d641eef6d695be06da088ef6ddc8d09c187ed987081621a50'),
         ):
             with self.subTest(escort=strength):
                 self.assertEqual(troops, strength)

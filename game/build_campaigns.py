@@ -739,6 +739,7 @@ def load_sources(*, timing=True):
         add_navigation(data, maritime)
         if timing:
             apply_route_timing(data, geometry, geometry_sha256, passages['crossings'])
+            data['transit_control'] = passages['control']
         date = f'{data["start_year"]}-{data["start_month"]:02d}'
         variant = data.get('scenario_variant')
         if (match['date'] != date or match['variant'] != variant

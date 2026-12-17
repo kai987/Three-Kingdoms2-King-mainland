@@ -37,6 +37,11 @@ class MarchPreviewTests(unittest.TestCase):
         ):
             with self.subTest(source=source, target=target):
                 session = opening('198-03', faction)
+                blocked = preview(session, source, target)
+                self.assertEqual([row['mode'] for row in blocked['options']], ['land'])
+                self.assertEqual(blocked['restrictions'][0]['reason'], 'foreign_territory')
+                state = session.game.state
+                state.extension['diplomacy']['treaties'][f'{faction}|yuan_shu'] = state.turn + 2
                 result = preview(session, source, target)
                 self.assertEqual((result['status'], result['restrictions'], result['detour']),
                                  ('available', [], None))
@@ -57,6 +62,10 @@ class MarchPreviewTests(unittest.TestCase):
 
     def test_one_way_yellow_river_uses_only_the_downstream_leg(self):
         early = opening('188-06', 'han_sui')
+        blocked = preview(early, 'jincheng', 'shuofang')
+        self.assertEqual(blocked['options'], [])
+        self.assertEqual(blocked['restrictions'][0]['via'], ['longxi'])
+        early.game.state.extension['diplomacy']['treaties']['han_sui|song_jian'] = 10
         downstream = preview(early, 'jincheng', 'shuofang')
         self.assertEqual(downstream['status'], 'available')
         self.assertEqual([quote_details(row) for row in downstream['options']],

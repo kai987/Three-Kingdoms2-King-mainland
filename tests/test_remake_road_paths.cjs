@@ -139,7 +139,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const catalog=require('../game/data/campaigns/200-01.json');
  const sites=Object.fromEntries(catalog.cities.map(c=>[c.id,position(c).join(' ')]));
  const routes=Object.values(require('../game/config/route-geometry.json').routes);
- assert.equal(routes.length,546);
+ assert.equal(routes.length,552);
  let straits=0;
  const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
@@ -188,7 +188,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
   assert.equal(last(military),sites[row.to],label);
   assert.equal(military,row.parts.map(part=>path(part.d,row.to)).join(''),label+' columns match preview');
  }
- assert.equal(straits,52+2,'Old strait transits plus Jianan to Hepu and Jiaozhi');
+ assert.equal(straits,52+2+2,'Old strait transits plus Jianan and Xindu to Hepu and Jiaozhi');
  for(const key of Object.keys(GameMapCorridors))assert(connections.has(key),key);
  const {city_road_bed}=require('../game/assets/map-presentation.json');
  const trunks=GameMapRegistration.bed(city_road_bed.path).split(/(?=M)/);

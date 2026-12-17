@@ -23,9 +23,10 @@ class MaritimeTests(unittest.TestCase):
 
     def test_new_connections_and_calendar(self):
         routes = [r for r in self.routes.values() if r.get('maritime')]
-        self.assertEqual(len(routes), 31)
-        self.assertEqual(sum(r['mode'] == 'sea' for r in routes), 22)
+        self.assertEqual(len(routes), 37)
+        self.assertEqual(sum(r['mode'] == 'sea' for r in routes), 26)
         for a, targets in {
+            'xindu': ['liaodong','nanhai','hepu','jiaozhi'],
             'jianan': ['wujun','danyang','kuaiji','liaodong','nanhai','hepu','jiaozhi'],
             'liaodong': ['lelang','daifang'], 'xiapi': ['liaodong','wujun'],
             'danyang': ['liaodong'], 'jinan': ['liaodong'], 'bohai': ['liaodong','liaoxi'],
@@ -78,20 +79,89 @@ class MaritimeTests(unittest.TestCase):
             with self.subTest(backend=backend), using_backend(backend):
                 game = Campaign(self.catalog)
                 game.command('new', dict(faction='wu', seed=2026), 0)
-                a, b = 'danyang', 'jianan'
-                quote = game._travel_path(game.state,a,b,'wu','sea')
-                self.assertEqual(quote['routes'][0]['id'],'jianan:danyang:sea')
+                a, b = 'wujun', 'xindu'
+                quote = game._travel_path(game.state,a,b,'wu','river')
+                self.assertEqual(quote['routes'][0]['id'],'xindu:wujun:river')
                 self.assertEqual(quote['turns'],ceil(quote['days']/10))
                 officer = next(i for i in game.state.cities[a].roster.officer_ids
                                if game.state.officers[i].troops > 0)
                 game.command('transfer', dict(source=a, target=b, officers=[officer],
-                                               route_mode='sea'),game.revision)
+                                               route_mode='river'),game.revision)
                 march, = game.state.extension['travel']['marches']
                 self.assertEqual(march['quote'],quote)
                 saved = game.export_save()
                 restored = Campaign(self.catalog)
                 restored.load_save(saved,0)
                 self.assertEqual(restored.export_save(),saved)
+
+    def test_qiantang_and_hostile_territory(self):
+        from remake import logistics, march_preview
+        for backend in ('python','rust'):
+            with self.subTest(backend=backend), using_backend(backend):
+                game = Campaign(self.catalog)
+                game.command('new', dict(faction='wu',seed=2026),0)
+                s = game.state
+                game._ai_routes = self.data, {}
+                def path(a,b,mode='river',attack=False):
+                    return game._travel_path(s,a,b,'wu',mode,adjacent=attack)
+                for dest in ('wujun','kuaiji'):
+                    for a,b in (('xindu',dest),(dest,'xindu')):
+                        q = path(a,b)
+                        self.assertEqual(q['routes'][0]['id'],f'xindu:{dest}:river')
+                for dest in ('liaodong','nanhai','hepu','jiaozhi'):
+                    q = path('xindu',dest,'sea',dest=='liaodong')
+                    self.assertEqual(q['routes'][0]['transfer_days'],4 if dest=='liaodong' else 3)
+                self.assertIsNone(path('danyang','liaodong','sea',True))
+                blocked = march_preview.preview(game,s,'danyang','liaodong',0)
+                self.assertIn('guangling',blocked['restrictions'][0]['via'])
+                self.assertIsNotNone(path('danyang','jiujiang','land',True))
+                s.cities['hefei'].owner = 'shu'
+                s.extension['diplomacy']['treaties'].pop('shu|wu',None)
+                self.assertIsNone(path('danyang','jiujiang','land',True))
+                s.cities['kuaiji'].owner = 'wei'
+                one = route_network.denied(game,s,'wu')
+                self.assertIs(one,route_network.denied(game,s,'wu'))
+                self.assertIsNone(path('xindu','wujun'))
+                self.assertIsNone(path('wujun','xindu'))
+                self.assertIsNone(path('xindu','liaodong','sea',True))
+                self.assertIsNotNone(path('xindu','kuaiji','river',True))
+                policy = dict(allow_sea=True,allow_special=True)
+                self.assertIsNone(logistics._safe_path(game,s,'xindu','wujun','wu','river',policy))
+                assault = dict(kind='attack',target='kuaiji',owner='wu')
+                relief = logistics.relief_engine(game,s,assault)
+                self.assertIsNotNone(logistics._safe_path(relief,s,'xindu','wujun','wu','river',policy))
+                self.assertIs(game,logistics.relief_engine(game,s,dict(assault,returning=True)))
+                self.assertIsNone(path('xindu','wujun'))
+                s.extension['diplomacy']['treaties']['wei|wu'] = s.turn + 1
+                self.assertIsNotNone(path('xindu','wujun'))
+                self.assertIsNotNone(path('danyang','jianan','sea'))
+                s.extension['diplomacy']['treaties'].pop('wei|wu')
+                self.assertIsNone(path('xindu','wujun'))
+                s.cities['kuaiji'].owner = 'neutral'
+                self.assertIsNotNone(path('xindu','wujun'))
+
+    def test_command_and_batch_cannot_bypass_a_third_country(self):
+        from remake.errors import GameError
+        for backend in ('python','rust'):
+            with self.subTest(backend=backend), using_backend(backend):
+                game = Campaign(self.catalog)
+                game.command('new',dict(faction='wu',seed=2026),0)
+                town = game.state.cities['danyang']
+                officer = next(i for i in town.roster.officer_ids if game.state.officers[i].troops)
+                view = game._travel_view(game.state)
+                self.assertIn('danyang:liaodong:sea',view['denied_transit'])
+                self.assertNotIn('danyang:liaodong:sea',view['travel_quotes'])
+                self.assertNotIn('danyang:jianan:sea',view['travel_quotes'])
+                before = game.export_save()
+                for command, target in [('depart','liaodong'),('transfer','jianan')]:
+                    with self.assertRaisesRegex(GameError,'路线'):
+                        game.command(command,dict(source='danyang',target=target,
+                                                  officers=[officer],route_mode='sea'),game.revision)
+                    self.assertEqual(before,game.export_save())
+                game.command('depart',dict(source='danyang',target='jiujiang',
+                                            officers=[officer],route_mode='land'),game.revision)
+                attack, = game.state.extension['travel']['marches']
+                self.assertEqual(attack['quote']['routes'][0]['id'],'danyang:jiujiang:land')
 
     def test_only_exact_predecessor_quotes_match(self):
         raw = self.routes['qiao:xiapi:river']

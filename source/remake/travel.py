@@ -159,16 +159,23 @@ class TravelCampaign:
         if enabled() and not winter_weather.movement(state):
             if mode not in self._travel_modes():
                 raise GameError('请选择有效的行军路线。')
-            return invoke('path', data=self.catalog.data, **state_input(state, owner),
+            denied = route_network.denied(self, state, owner, attacks=adjacent)
+            return invoke('path', data=self.catalog.data, **state_input(state, owner, denied=denied),
                           source=source, target=target, owner=owner, mode=mode,
                           adjacent=adjacent)
         return self._python_travel_path(state, source, target, owner, mode, adjacent=adjacent)
 
-    def _python_route_graph(self, state, *, scoped=None, batch_supply=False):
+    def _python_route_graph(self, state, *, scoped=None, batch_supply=False, denied=frozenset()):
         from .route_hazards import evaluate_leg, route_allowed
         routes = self._known_routes(state)
         winter = winter_weather.movement(state)
         phase = getattr(self, '_ai_routes', None)
+        if denied:
+            cache = phase[1] if phase is not None and phase[0] is self.catalog.data else {}
+            key = 'permitted_routes', id(routes), denied
+            if key not in cache:
+                cache[key] = [r for r in routes if r['id'] not in denied]
+            routes = cache[key]
         if phase is not None and phase[0] is self.catalog.data:
             conditions = None
             if winter:
@@ -242,7 +249,8 @@ class TravelCampaign:
             return None
         if not adjacent and state.cities[target].owner != owner:
             return None
-        graph = self._python_route_graph(state)
+        denied = route_network.denied(self, state, owner, attacks=adjacent)
+        graph = self._python_route_graph(state, denied=denied)
         if mode in ('river','sea','special','explore'):
             routes, adjoining, prepared = graph
             # A phase's dated adjacency is already shared with fastest-path
@@ -251,7 +259,7 @@ class TravelCampaign:
                 routes = self._neighbors_by_origin(routes, adjoining, 'fastest').get(source, ())
             if mode == 'explore':
                 raw = self._exploration_route(source,target)
-                if raw is None or raw['id'] in road_disasters.blocked(state) or any(row['mode']=='sea' and {row['from'],row['to']}=={source,target}
+                if raw is None or raw['id'] in denied or raw['id'] in road_disasters.blocked(state) or any(row['mode']=='sea' and {row['from'],row['to']}=={source,target}
                                       for row in routes):
                     return None
                 candidates = [raw]
@@ -286,7 +294,8 @@ class TravelCampaign:
         # Unfiltered AI batches can share weather-adjusted legs and adjacency
         # within the current route phase. Access and paths are still per query.
         scoped = None if prepared_directions is None else (prepared_directions, {})
-        graph = self._python_route_graph(state, scoped=scoped, batch_supply=len(targets) > 1)
+        graph = self._python_route_graph(state, scoped=scoped, batch_supply=len(targets) > 1,
+                                         denied=route_network.denied(self, state, owner))
         allowed = {}
         if getattr(self, '_supply_search', None) is not None:
             # Only settled physical paths survive successive queries. Territory
@@ -1109,20 +1118,24 @@ class TravelCampaign:
 
     def _travel_view(self, state):
         from .march_core import enabled, invoke, state_input
+        denied = (route_network.denied(self, state, state.player, attacks=True)
+                  if state is not None and state.player != observer.SEAT else frozenset())
         rust_enabled = enabled() and not winter_weather.movement(state)
         if rust_enabled:
             # Reuse metadata construction without a second route search.
             result = self._python_travel_view(None)
         else:
-            result = self._python_travel_view(state)
+            result = self._python_travel_view(state, denied=denied)
         if rust_enabled and state is not None:
             discovered = set(state.extension['travel']['discovered'])
             result['discovered_routes'] = [row for row in self.catalog.data.get('exploration_routes', [])
                                            if row['id'] in discovered]
             if state.player != observer.SEAT:
                 result['travel_quotes'] = invoke('batch', data=self.catalog.data,
-                                                **state_input(state, state.player), player=state.player)
+                                                **state_input(state, state.player, denied=denied), player=state.player)
         if state is not None and state.player != observer.SEAT:
+            if denied:
+                result['denied_transit'] = sorted(denied)
             if closed := road_disasters.blocked(state):
                 result['interrupted_routes'] = sorted(closed)
             marches = state.extension['travel'].get('marches', ())
@@ -1131,7 +1144,7 @@ class TravelCampaign:
                 if (offer := self._allied_attack_info(state, state.cities[key], state.player)) is not None}
         return result
 
-    def _python_travel_view(self, state):
+    def _python_travel_view(self, state, *, denied=None):
         """Quote each friendly route tree once, without advancing saved RNG."""
         from .route_hazards import evaluate_leg
         quotes={}
@@ -1142,7 +1155,9 @@ class TravelCampaign:
                     coastal_city_ids=list(self.catalog.data['travel_hazards'].get('coastal_cities',[])))
         if state is None or state.player == observer.SEAT:
             return result
-        graph = self._python_route_graph(state)
+        if denied is None:
+            denied = route_network.denied(self, state, state.player, attacks=True)
+        graph = self._python_route_graph(state, denied=denied)
         routes, _, prepared = graph
         adjacency = {key: [] for key in state.cities}
         duration = {}
@@ -1157,7 +1172,7 @@ class TravelCampaign:
                         adjacency[a].append(leg)
         known_sea={frozenset((r['from'],r['to'])) for r in routes if r['mode']=='sea'}
         explorations={key:[] for key in state.cities}
-        interrupted = road_disasters.blocked(state)
+        interrupted = road_disasters.blocked(state).union(denied)
         for raw in self.catalog.data.get('exploration_routes',[]):
             if raw['id'] in interrupted or frozenset((raw['from'],raw['to'])) in known_sea:
                 continue

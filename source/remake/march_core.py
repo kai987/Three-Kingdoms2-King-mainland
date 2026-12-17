@@ -187,10 +187,10 @@ def invoke(operation, *, data=None, **payload):
         return _call(lib, dict(payload, op=operation))
 
 
-def state_input(state, owner=None):
+def state_input(state, owner=None, *, denied=()):
     from .historical_campaigns import allied
     from .road_disasters import blocked
-    closed = blocked(state)
+    closed = blocked(state).union(denied)
     allies = {faction for faction in {city.owner for city in state.cities.values()}
               if owner is not None and allied(state, owner, faction)}
     # Rust treats neutral nodes as pass-through but never as destinations for

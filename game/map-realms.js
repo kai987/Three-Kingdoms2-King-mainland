@@ -1,4 +1,4 @@
-/* Map 2.1. Land catchments are a display convention. No travel or ownership rules. */
+/* Map 2.1. The route compiler also samples these catchments for transit checks. */
 'use strict';
 (function(root){
  function unpack({width,height,step,runs}){
