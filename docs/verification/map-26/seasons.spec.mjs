@@ -13,9 +13,12 @@ async function ready(page){
  await expect(dialog).toBeHidden();
 }
 test('Map 2.6 seasonal campaign ground and flags survive four real saves',async({page},info)=>{
- const errors=[],responses=[],network=[];
+ const errors=[],responses=[],network=[],terrain=[];
+ const local=new URL(info.project.use.baseURL).pathname==='/';
+ const suffix=local?'':'[?]v=[a-f0-9]{64}';
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{
+  if(new URL(r.url()).pathname.endsWith('/map-regions.webp'))terrain.push(r.status());
   if(/\/map-(spring|summer|autumn|winter|land)\./.test(r.url()))responses.push([new URL(r.url()).pathname.split('/').pop(),r.status()]);
  });
  page.on('request',r=>{if(r.url().startsWith('http')&&!r.url().startsWith('http://127.0.0.1:'))network.push(new URL(r.url()).hostname);});
@@ -51,7 +54,8 @@ test('Map 2.6 seasonal campaign ground and flags survive four real saves',async(
    for(const event of Object.keys(hit))expect(site?.marks,city).toContain(event);
   }
   const url=await ground.locator(':scope > image').getAttribute('href');
-  expect(url).toMatch(new RegExp('/map-'+season+'[.]webp[?]v=[a-f0-9]{64}$'));
+  expect(url).toMatch(new RegExp('/map-'+season+'[.]webp'+suffix+'$'));
+  await expect(scene.locator(':scope > image').first()).toHaveAttribute('href',new RegExp('/map-regions[.]webp'+suffix+'$'));
   await ground.evaluate(async g=>Promise.all([...g.querySelectorAll('image')].map(async n=>{
    const bitmap=new Image();bitmap.src=n.getAttribute('href');await bitmap.decode();
    if(bitmap.naturalWidth!==1352||bitmap.naturalHeight!==1024)throw Error('dimensions');
@@ -59,6 +63,9 @@ test('Map 2.6 seasonal campaign ground and flags survive four real saves',async(
   await page.locator('#all-map').click();
   await page.locator('#map-fullscreen').click();
   await expect(page.locator('.season-tablet')).toContainText('夏秋冬春'[i]);
+  const inks=await scene.locator('[data-realm-title]').evaluateAll(items=>items.map(el=>getComputedStyle(el).fill));
+  expect(new Set(inks).size).toBe(4);
+  expect(inks).not.toContain('rgb(0, 0, 0)');
   const titles=await scene.locator('[data-realm-title]').evaluateAll(items=>items.map(el=>[el.dataset.realmTitle,el.textContent]));
   expect(titles.map(t=>t[0]).sort()).toEqual(['shi_xie','shu','wei','wu']);
   expect(new Set(titles.map(t=>t[1])).size).toBe(4);
@@ -102,10 +109,12 @@ test('Map 2.6 seasonal campaign ground and flags survive four real saves',async(
   expect(await save(page)).toEqual(original);
   const received=responses.slice(before);
   expect(received.filter(([f])=>f.endsWith('.webp')&&f!=='map-'+season+'.webp')).toEqual([]);
-  measurements.push({season,turn,titles,received,effects,
+  measurements.push({season,turn,titles,inks,received,effects,
    emblems:Object.fromEntries(['wei','danyang','wuwei'].map(id=>[id,emblems[id]]))});
  }
  expect(errors).toEqual([]);expect(network).toEqual([]);
+ expect(terrain.length).toBeGreaterThan(0);
+ for(const code of terrain)expect(code).toBe(200);
  for(const [,code] of responses)expect(code).toBe(200);
- writeFileSync(info.outputPath('observations.json'),JSON.stringify({responses,measurements,errors,network},null,2)+'\n');
+ writeFileSync(info.outputPath('observations.json'),JSON.stringify({terrain,responses,measurements,errors,network},null,2)+'\n');
 });

@@ -1573,8 +1573,8 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 .realm-rim{stroke:#ffe5aa;stroke-width:1.08}
 .realm-title{
  font-family:"Kaiti TC","STKaiti","KaiTi","YuMincho","Songti TC",serif;
- fill:color-mix(in srgb,var(--realm-pigment) 20%,#fff8df);font-weight:700;letter-spacing:.055em;
- stroke:color-mix(in srgb,var(--realm-pigment) 45%,#292418);stroke-width:.09em;
+ fill:color-mix(in srgb,currentColor 20%,#fff8df);font-weight:700;letter-spacing:.055em;
+ stroke:color-mix(in srgb,currentColor 45%,#292418);stroke-width:.09em;
  paint-order:stroke;stroke-linejoin:round;opacity:.93;pointer-events:none
 }
 #map-topic-list .realm-options{padding:10px 12px 0;background:#1b3330}

@@ -351,7 +351,7 @@
     const titles=anchors.map(({i,x,y,r},j)=>{
      const label=names[j],size=Math.min(42,Math.floor((r-1)*1.78/Math.max(2,[...label].length)));
      if(size<14)return '';
-     return `<text class="realm-title" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" style="--realm-pigment:${colours[i]}">${escape(label)}</text>`;
+     return `<text class="realm-title" data-realm-title="${escape(owners[i])}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" color="${colours[i]}">${escape(label)}</text>`;
     }).join('');
     paintAreas(layer,shape,sites,owners,colours,targets,escape);
     marks.innerHTML=titles+sites.map(([id,x,y],i)=>{

@@ -13,8 +13,9 @@
   let active=false,destroyed=false,image=null,retryTimer=null,retryCount=0;
   const source=root?.GamePaths?.asset(SOURCE)||SOURCE;
   const artHash=document.currentScript?.getAttribute?.('data-art-sha256');
-  const revision=/^[a-f0-9]{64}$/i.test(artHash||'')?artHash:'regional-map-v1';
-  const asset=(root?.GamePaths?.asset(ASSET)||ASSET)+'?v='+encodeURIComponent(revision);
+  // build_web injects content hashes. Local serve.py revalidates bare paths by ETag.
+  const suffix=/^[a-f0-9]{64}$/i.test(artHash||'')?'?v='+artHash:'';
+  const asset=(root?.GamePaths?.asset(ASSET)||ASSET)+suffix;
   const href=node=>node.getAttribute('href')||node.getAttributeNS(XLINK,'href');
   function replace(svg){
    if(destroyed||!active||!svg?.matches?.(MAPS)||!svg.isConnected)return false;

@@ -3,8 +3,9 @@
 (function(root){
  const seasons=['spring','summer','autumn','winter'];
  const season=month=>Math.floor(((month+9)%12)/3);
- const version=root?.document?.currentScript?.getAttribute('data-seasons')||'map26';
- const asset=file=>(root?.GamePaths?.asset('/assets/map-'+file)||'/assets/map-'+file)+'?v='+version;
+ const version=root?.document?.currentScript?.getAttribute('data-seasons');
+ const suffix=/^[a-f0-9]{64}$/i.test(version||'')?'?v='+version:'';
+ const asset=file=>(root?.GamePaths?.asset('/assets/map-'+file)||'/assets/map-'+file)+suffix;
  const palette={wei:'#2467ac',shu:'#318345',wu:'#c44632',neutral:'#c3b9a0'};
  function pigment(owner,accent){
   if(palette[owner])return palette[owner];

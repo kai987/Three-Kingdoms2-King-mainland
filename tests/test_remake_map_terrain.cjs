@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {install,SOURCE,ASSET}=require('../game/map-terrain.js');
-const MAPS='svg#world-map, svg.event-map, svg[data-transfer-supply-svg]',VERSIONED_ASSET=ASSET+'?v=regional-map-v1';
+const MAPS='svg#world-map, svg.event-map, svg[data-transfer-supply-svg]';
 class Node{
  constructor(localName,attributes={}){this.localName=localName;this.attributes={...attributes};this.children=[];this.parentNode=null;this.nodeType=1;this.writes=0;}
  get isConnected(){return this.root===this.ownerDocument?.documentElement;}
@@ -50,17 +50,17 @@ async function decode(env,index=0){env.images[index].onload();await Promise.reso
  world.svg.append(new Node('g',{'data-terrain-repair':''}));
  const controller=install(env);
  assert.equal(install(env),controller,'One preload per document');assert.equal(env.images.length,1);
- assert.equal(env.images[0].src,VERSIONED_ASSET);
+ assert.equal(env.images[0].src,ASSET);
  assert.equal(controller.active,false);assert.equal(world.background.getAttribute('href'),SOURCE);assert(world.svg.children.includes(world.filter),'Original art and recolor remain together until decoding');
  assert.equal(controller.resolve(SOURCE),SOURCE);
  await decode(env);assert.equal(await controller.ready,true);assert.equal(controller.active,true);assert(env.images[0].decoded);
- for(const row of [world,event]){assert.equal(row.background.getAttribute('href'),VERSIONED_ASSET);assert.equal(row.background.getAttribute('data-terrain-art'),'map-regions-v1');assert(!row.svg.children.includes(row.filter));assert.deepEqual(row.svg.children,[row.defs,row.background,row.road,row.city],'Only old recolor is removed; remaining layer order stays intact');}
+ for(const row of [world,event]){assert.equal(row.background.getAttribute('href'),ASSET);assert.equal(row.background.getAttribute('data-terrain-art'),'map-regions-v1');assert(!row.svg.children.includes(row.filter));assert.deepEqual(row.svg.children,[row.defs,row.background,row.road,row.city],'Only old recolor is removed; remaining layer order stays intact');}
  assert.equal(nested.getAttribute('href'),SOURCE);assert.equal(offMap.getAttribute('href'),SOURCE);assert.equal(other.background.getAttribute('href'),'/assets/map-basin.png');assert(other.svg.children.includes(other.filter));
  assert.equal(JSON.stringify({viewBox:world.svg.attributes.viewBox,road:world.road.attributes,city:world.city.attributes}),before);
  for(const name of names.filter(name=>name!=='href'))assert.equal(world.background.getAttribute(name),{x:'0',y:'0',width:'1352',height:'1024'}[name]);
- assert.equal(xlink.background.getAttributeNS('', 'href'),VERSIONED_ASSET);
+ assert.equal(xlink.background.getAttributeNS('', 'href'),ASSET);
  const writes=world.background.writes;assert.equal(controller.refresh(),0);assert.equal(world.background.writes,writes);
- assert.equal(controller.resolve(SOURCE),VERSIONED_ASSET,'Resolve the decoded URL before inserting a new image');
+ assert.equal(controller.resolve(SOURCE),ASSET,'Resolve the decoded URL before inserting a new image');
  assert.equal(controller.resolve('/assets/map-basin.png'),'/assets/map-basin.png');
  env.network.dispatchEvent(new Event('online'));assert.equal(env.images.length,1,'An online event does not reload decoded art');
  controller.destroy();assert.equal(controller.resolve(SOURCE),SOURCE);assert.equal(controller.refresh(),0);
@@ -79,18 +79,18 @@ async function decode(env,index=0){env.images[index].onload();await Promise.reso
  offline.network.navigator.onLine=true;offline.network.dispatchEvent(new Event('online'));
  offline.network.dispatchEvent(new Event('online'));assert.equal(offline.images.length,2);
  await decode(offline,1);
- assert.equal(recover.active,true);assert.equal(fallback.background.getAttribute('href'),VERSIONED_ASSET);
+ assert.equal(recover.active,true);assert.equal(fallback.background.getAttribute('href'),ASSET);
  assert(!fallback.svg.children.includes(fallback.filter));recover.destroy();
  const transient=environment(),delayed=install(transient);
  transient.images[0].onerror();
  const [[timerId,timer]]=[...transient.timers];
  transient.timers.delete(timerId);timer.fn();
  await decode(transient,1);
- assert.equal(delayed.resolve(SOURCE),VERSIONED_ASSET);delayed.destroy();
+ assert.equal(delayed.resolve(SOURCE),ASSET);delayed.destroy();
  const hashed=environment(),sha='a'.repeat(64);hashed.document.currentScript={getAttribute:()=>sha};
  const hashedMap=map(hashed),hashedController=install(hashed);assert.equal(hashed.images[0].src,ASSET+'?v='+sha);
  await decode(hashed);assert.equal(hashedMap.background.getAttribute('href'),ASSET+'?v='+sha);hashedController.destroy();
- const invalid=environment();invalid.document.currentScript={getAttribute:()=>'<untrusted>&token'};const invalidController=install(invalid);assert.equal(invalid.images[0].src,VERSIONED_ASSET);invalidController.destroy();
+ const invalid=environment();invalid.document.currentScript={getAttribute:()=>'<untrusted>&token'};const invalidController=install(invalid);assert.equal(invalid.images[0].src,ASSET);invalidController.destroy();
  assert.equal(install({}),null,'Non-browser callers do not install listeners');
  console.log('map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});
@@ -112,7 +112,12 @@ async function decode(env,index=0){env.images[index].onload();await Promise.reso
  assert.deepEqual(Object.fromEntries(data[0].effects),
   {cold:3,dust:1,quake:3,fire:3,slide:3,illness:2,blight:1});
  const html=L.paint(6,data,String);
- assert.match(html,/map-summer[.]webp/);
+ // Local serve.py revalidates unversioned assets by ETag. Only the published
+ // site has HTML-injected hashes. A made-up query key returns 404 locally.
+ for(const [month,key] of [[3,'spring'],[6,'summer'],[9,'autumn'],[12,'winter']]){
+  const images=[...L.paint(month,data,String).matchAll(/<image [^>]*?href="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(images,['/assets/map-'+key+'.webp','/assets/map-land.png']);
+ }
  assert.equal((html.match(/data-impact="fire"/g)||[]).length,1);
  assert.doesNotMatch(html,/data-impact="locust"/);
  assert.equal(JSON.stringify(rows),frozen);
