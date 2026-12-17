@@ -60,7 +60,7 @@
     if(!curve?.d)continue; // A missing surveyed curve must not imply a straight shortcut.
     const kind=leg.done?'past':column.kind;
     const key=[leg.id,leg.from,kind].join('|');
-    if(!strokes.has(key))strokes.set(key,{...leg,kind,curve});
+    if(!strokes.has(key))strokes.set(key,{...leg,kind,curve:{...curve,d:globalThis.GameMapRegistration?.path(curve.d)??curve.d}});
    }
   }
   const legs=[...strokes.values()].sort((a,b)=>Number(b.done)-Number(a.done));

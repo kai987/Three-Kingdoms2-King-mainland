@@ -50,6 +50,7 @@ function renderCalls(start,end,extra){
   landMapPath:(points,options)=>{calls.push({points,options});return 'LAND';},...extra};
  const at=source.indexOf(start),until=source.indexOf(end,at);assert(at>=0&&until>at);
  vm.createContext(ctx);
+ vm.runInContext(source.slice(source.indexOf(' const registeredPath='),source.indexOf(' const extras=preview?.road_additions')),ctx);
  if(start===' const regionalRoads=')vm.runInContext(source.slice(source.indexOf(' const roadAvailable='),at),ctx);
  vm.runInContext(source.slice(at,until),ctx);return calls.map(row=>JSON.parse(JSON.stringify(row)));
 }
@@ -113,3 +114,35 @@ for(const layer of ['${roads}','${expansionRoads}','${regionalRoads}','${navigab
   previousLayer=index;
 }
 console.log('road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed');
+
+// Map 2.8 registration is shared by the road bed, military columns and march
+// previews. All surveyed legs must connect without moving a navigable reach.
+{
+ require('../game/map-registration.js');
+ const {position,path}=globalThis.GameMapRegistration;
+ const catalog=require('../game/data/campaigns/200-01.json');
+ const sites=Object.fromEntries(catalog.cities.map(c=>[c.id,position(c).join(' ')]));
+ const routes=Object.values(require('../game/config/route-geometry.json').routes);
+ const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
+ const changes=catalog.cities.filter(c=>position(c)!==c.position);
+ assert.equal(changes.length,23);
+ assert.deepEqual(position({id:'hedong',position:[11,22]}),[11,22]);
+ assert.equal(sites.hedong,'650 308');
+ assert.equal(sites.xiangyang,'707 437');
+ for(const row of routes){
+  const label=row.from+'→'+row.to;
+  let endpoint=sites[row.from];
+  for(const part of row.parts){
+   const d=path(part.d,row.to);
+   assert.equal(first(d),endpoint,label);
+   if(part.mode!=='land')assert.equal(d,part.d,label+' water geometry');
+   endpoint=last(d);
+  }
+  assert.equal(endpoint,sites[row.to],label);
+  const military=path(row.parts.map(part=>part.d).join(''));
+  assert.equal(first(military),sites[row.from],label);
+  assert.equal(last(military),sites[row.to],label);
+  assert.equal(military,row.parts.map(part=>path(part.d,row.to)).join(''),label+' columns match preview');
+ }
+ console.log('Map 2.8: '+changes.length+' moved sites, '+routes.length+' connected routes, unchanged waterways and matching military curves passed');
+}

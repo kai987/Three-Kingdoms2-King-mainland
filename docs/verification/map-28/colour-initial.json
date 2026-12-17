@@ -1,0 +1,24 @@
+{
+  "windows": {
+    "chengdu": [
+      169,
+      340,
+      275,
+      454
+    ],
+    "plains": [
+      420,
+      115,
+      865,
+      320
+    ]
+  },
+  "before": {
+    "chengdu": 46.06,
+    "plains": 32.4
+  },
+  "after": {
+    "chengdu": 44.44,
+    "plains": 40.06
+  }
+}

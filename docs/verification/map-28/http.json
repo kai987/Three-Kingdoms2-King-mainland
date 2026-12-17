@@ -1,0 +1,86 @@
+{
+  "index.html": [
+    200,
+    6451,
+    "cbcff46f18e26107cac3554f80786d2f70ee5968c586c5704f1bf71012ca6a5d",
+    304
+  ],
+  "map-registration.js": [
+    200,
+    4826,
+    "2c667f2ea7c24e4ae4c721a548fc04cce2067520e854e426618a6adbbaf39dbd",
+    304
+  ],
+  "app.js": [
+    200,
+    389076,
+    "19bb5bcb551ae662a5b5be06b3109dc385d808c2b20d6bf6f7454b1541a6d3e1",
+    304
+  ],
+  "map-realms.js": [
+    200,
+    18464,
+    "a8e2f82230c1753ec274fbbb7b7adb320075cef1d07a5b32b81b8a27a50fa3d5",
+    304
+  ],
+  "map-military.js": [
+    200,
+    8499,
+    "55a191d42c8ed835886df2ed939f1b52c43bc850864fd9f1d4005dc9af24b305",
+    304
+  ],
+  "map-landscape.js": [
+    200,
+    8190,
+    "fd16c27347dca02edc26b6a23a0ddb26575acf8c01e8b8c98bb928d1a111a873",
+    304
+  ],
+  "map-terrain.js": [
+    200,
+    4694,
+    "1cdb30bc057beb368217980181910964fc888167322612d713a6f0638d93789c",
+    304
+  ],
+  "style.css": [
+    200,
+    73410,
+    "d27b0205bfc2f6fa9ca026e51da4e124327015c9b109f9830a0233eca818dc9e",
+    304
+  ],
+  "assets/map-regions.webp": [
+    200,
+    8921610,
+    "474b9304dc5450c54988550722d2f68140f26d34bd8d04b2487c184b1f31a589",
+    304
+  ],
+  "assets/map-fort-normal.webp": [
+    200,
+    78904,
+    "ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c",
+    304
+  ],
+  "assets/map-fort-large.webp": [
+    200,
+    136640,
+    "c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8",
+    304
+  ],
+  "assets/map-fort-giant.webp": [
+    200,
+    165478,
+    "379fb84ce9522b57300fe468c54ad7e968ab98c84b3b3deea7813b62ab45b6e9",
+    304
+  ],
+  "assets/map-fort-outpost.webp": [
+    200,
+    91608,
+    "eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d",
+    304
+  ],
+  "assets/map-summer.webp": [
+    200,
+    848474,
+    "9d621b4794e35a2e06796ebeb9a131970159f74b782cbbcef6b86afb478bbdac",
+    304
+  ]
+}

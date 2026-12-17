@@ -790,6 +790,7 @@ def main():
               '/autosave.js': ('autosave.js', 'text/javascript; charset=utf-8'),
               '/view-cache.js': ('view-cache.js', 'text/javascript; charset=utf-8'),
               '/map-relief.js': ('map-relief.js', 'text/javascript; charset=utf-8'),
+              '/map-registration.js': ('map-registration.js', 'text/javascript; charset=utf-8'),
               '/map-landscape.js': ('map-landscape.js', 'text/javascript; charset=utf-8'),
               '/map-realms.js': ('map-realms.js', 'text/javascript; charset=utf-8'),
               '/map-military.js': ('map-military.js', 'text/javascript; charset=utf-8'),

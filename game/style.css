@@ -1562,8 +1562,8 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 
 /* Map 2.1. Land below the road network, small insignia above the castles. */
 #stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
-#stage[data-topic=realm][data-realms=on] #world-map>image{filter:saturate(1.08) brightness(.97)}
-.realm-tints{opacity:.37;mix-blend-mode:color}
+#stage[data-topic=realm][data-realms=on] #world-map>image{filter:saturate(1.23)}
+.realm-tints{opacity:.18;mix-blend-mode:color}
 .realm-tints [data-faction=neutral]{fill-opacity:.07}
 .realm-case,.realm-frontier,.realm-rim,.realm-halo{
  fill:none;stroke:#473525;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round
@@ -1715,7 +1715,7 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #grain-key:has(.haul-key){flex-wrap:wrap;justify-content:center;row-gap:2px;width:max-content;max-width:97%}
 .haul-key [data-leg]{font-weight:bold}
 
-/* Map 2.7. Keep the ink visible below seasonal and territorial washes. */
+/* Map 2.8. Keep the ink visible below seasonal and territorial washes. */
 .fort-art{image-rendering:auto}
 /* Timber boards on the illustrated map. Keep the high-contrast network overlay. */
 #stage:not([data-network=true]) [data-river-bridge]>path:first-child{
@@ -1724,8 +1724,8 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #stage:not([data-network=true]) [data-river-bridge]>path:last-child{
  stroke:#edc783;stroke-width:2.75;stroke-dasharray:1.36 .21
 }
-#map-landscape>image{opacity:.74;mix-blend-mode:color}
-#map-landscape[data-season=winter]>image{mix-blend-mode:normal;opacity:.84}
+#map-landscape>image{opacity:.42;mix-blend-mode:color}
+#map-landscape[data-season=winter]>image{mix-blend-mode:normal;opacity:.77}
 #map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
 #world-map>image:not([href*="map-regions.webp"])~#map-landscape{display:none}
 #stage[data-network=true] #map-landscape image{filter:none}

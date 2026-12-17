@@ -12,13 +12,14 @@ const ground = 'map-source/regional-land.png', water = 'map-source/hydrology-gro
 const bitmap = 'assets/map-regions.webp', receipt = 'map-source/regional-render.json';
 const heights = 'map-source/regional-metres.zlib';
 const peaks='map-source/ridges.png', forts='map-source/forts.png';
-const inputs = ['render_regional_map.cjs', ground, peaks, forts, water, 'map-relief.js', heights,
+const atlas='config/atlas-28.json', extra='map-source/atlas-water.json';
+const inputs = ['render_regional_map.cjs',atlas,extra,'build_atlas_water.py', ground, peaks, forts, water, 'map-relief.js', heights,
                 'build_regional_relief.py','map-source/elevation-tiles.sha256','config/water-corrections.json'];
 require('./map-relief.js');
 
 // Keep the same two-pixel world grid as the realm layer. Recover rivers from
 // the clean water raster under bridges and castles, never from road colours.
-async function paint({grid, land, hydro, levels, ridges}) {
+async function paint({grid, land, hydro, levels, ridges, geography, additions}) {
   const {width:w, height:h, step} = grid;
   const W = w*step, H = h*step, scale = 4;
   const canvas = document.createElement('canvas');
@@ -48,6 +49,7 @@ async function paint({grid, land, hydro, levels, ridges}) {
     }
   }
   if (n!==ocean.length) throw Error('Incomplete world grid');
+  for(const [start,length] of additions)river.fill(1,start,start+length);
   // Signed distance at cell centres. Interpolation softens the two-pixel
   // stair steps without moving any land/sea or river sample across the bank.
   function field(mask) {
@@ -130,6 +132,21 @@ async function paint({grid, land, hydro, levels, ridges}) {
     [[1,222,140,350],[1,370,119,291]],                      // snowfields
     [[239,33,202,161],[162,90,202,127]],                   // dry foothills
   ];
+  // Distance to the axes of the parallel Qilian ridges and the eastern
+  // margin of the plateau. Preserve the low Hexi corridor between them.
+  function distance(line,x,y) {
+    let near=Infinity;
+    for(let i=1;i<line.length;i++){
+      const [a,b]=line[i-1], dx=line[i][0]-a,dy=line[i][1]-b;
+      const t=clamp(((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy));
+      near=Math.min(near,(x-a-t*dx)**2+(y-b-t*dy)**2);
+    }
+    return Math.sqrt(near);
+  }
+  const ranges=Object.entries(geography.ridges);
+  const basin=geography.dry_basin[1];
+  const crest=(x,y)=>Math.min(...ranges.map(([,line])=>distance(line[1],x,y)));
+  const basinMask=new Float32Array(W*H);
   const biome=new Uint8Array(W*H*2),weight=new Float32Array(W*H),light=new Float32Array(W*H);
   for(let y=0,p=0;y<H;y++)for(let x=0;x<W;x++,p++){
     const z=metres[p],rise=rolling(x,y),wet=noise(x/46,y/41),broken=noise(x/14,y/10);
@@ -153,6 +170,22 @@ async function paint({grid, land, hydro, levels, ridges}) {
       extra=3;k=clamp((rise-50)/379+humid*.28+broken*.28+(z-300)/1330);
     }else if(z<330&&rise<135){
       extra=4;k=clamp(wet*1.8+broken*.43);
+    }
+    if(x<425 && y<300){
+      const q=x+broken*7, r=y+wet*9+broken*5;
+      const axis=crest(q,r);
+      const margin=basin.slice(0,-1).map((pt,i)=>{
+        const [a,b]=pt,[c,d]=basin[i+1];
+        return ((c-a)*(r-b)-(d-b)*(q-a))/Math.hypot(c-a,d-b);
+      });
+      const salt=basinMask[p]=clamp((Math.min(...margin)+7)/14);
+      if(salt>.06){
+        base=7;extra=1;k=.55+.3*broken;
+      }else if(axis<12+7*slope){
+        base=5;extra=z>3400?6:7;k=z>3400?clamp((z-3400)/1200):.34;
+      }else if(x<295 && r>60 && r<78+.49*x && z<2800){
+        base=2;extra=1;k=.4+.4*wet;
+      }
     }
     biome[2*p]=base;biome[2*p+1]=extra;weight[p]=k;
     light[p]=Math.max(-33,Math.min(32,delta*.074))+wet*18+broken*8;
@@ -216,7 +249,7 @@ async function paint({grid, land, hydro, levels, ridges}) {
       }
     }
   }
-  smooth(light,1);
+  smooth(light,1);smooth(basinMask,4);
   for(const [band,tile] of terrain.entries()){
     const density=tile.density=new Float32Array(W*H);
     for(let p=0;p<density.length;p++){
@@ -240,6 +273,15 @@ async function paint({grid, land, hydro, levels, ridges}) {
         const m=4*((v%th)*tw+u%tw);
         r+=px[m]*amount;g+=px[m+1]*amount;b+=px[m+2]*amount;
       }
+      // Pale salt pans and alternating gravel fans at the eastern limit of
+      // Qaidam. No extra snow on the low basin floor.
+      if(x<95&&y<260){
+        const dry=interpolate(basinMask);
+        const fan=clamp(.43+noise(i/64,j/17)+.7*noise(i/19,j/8));
+        const sheen=fan*43+noise(i/23,j/3)*16;
+        r=mix(r,166+sheen+r*.18,dry);g=mix(g,123+sheen+g*.25,dry);
+        b=mix(b,73+sheen*1.55+b*.26,dry);
+      }
       groundPixels[k]=r;groundPixels[k+1]=g;groundPixels[k+2]=b;groundPixels[k+3]=255;
     }
   }
@@ -261,6 +303,7 @@ async function paint({grid, land, hydro, levels, ridges}) {
       }
       if(x===undefined)continue;
       const z=elevation(x,y),rise=rolling(x,y),t=grain(x,y)+.5,u=grain(y,x)+.5;
+      if(x<420 && y<300 && (basinMask[y*W+x]>.1 || crest(x,y)<18))continue;
       const south=y>485+noise(x/41,y/51)*70,high=z>3490&&x<345;
       const shelf=loess(x,y,z)>.28;
       const dry=x<477&&y<236;
@@ -294,12 +337,25 @@ async function paint({grid, land, hydro, levels, ridges}) {
       }
     }
   }
+  // Orient the ridge silhouettes by the line of each range. A shear
+  // keeps vertical cliffs upright in the oblique view.
+  for(const [name,[,pts]] of ranges){
+    for(let i=1;i<pts.length;i++){
+      const [a,b]=pts[i-1],[c,d]=pts[i],t=grain(a,b);
+      const steep=name==='helan',width=steep?21+t*5:Math.abs(c-a)*1.62;
+      const height=steep?25:width*(.38+.09*t);
+      const kind=steep?2:name==='qilian'&&i%2===0?3:0;
+      sites.push({kind,x:(a+c)/2,y:(b+d)/2,width,height,flip:t>0,
+        lean:steep?-.48:(d-b)/(c-a)});
+      counts[kind]++;
+    }
+  }
   ctx.scale(scale,scale);ctx.imageSmoothingQuality='high';
-  for(const {x,y,width,height,kind,flip} of sites.sort((a,b)=>a.y-b.y)){
+  for(const {x,y,width,height,kind,flip,lean} of sites.sort((a,b)=>a.y-b.y)){
     ctx.save();
     ctx.translate(x,y);
+    ctx.transform(1,lean??grain(x*2,y)*.23,0,1,0,0);
     if(flip)ctx.scale(-1,1);
-    ctx.transform(1,grain(x*2,y)*.23,0,1,0,0);
     ctx.globalAlpha=.88+grain(x,y)*.18;
     const sx=[0,593,1184][kind%3],sy=[44,326,622][Math.floor(kind/3)];
     ctx.drawImage(mountains,sx,sy,590,224,-width/2,-height*.64,width,height);
@@ -327,6 +383,12 @@ async function paint({grid, land, hydro, levels, ridges}) {
         rgb[k+1]=82+51*shelf+35*shallows+wash+foam*.98;
         rgb[k+2]=108+43*shelf+33*shallows+wash+foam*.94;
       } else {
+        // Raise chroma in midtones while protecting pale snow and dark
+        // crevices. Ochre highlights and green canopies retain separate hues.
+        const ink=.30*rgb[k]+.59*rgb[k+1]+.11*rgb[k+2];
+        const tone=clamp((230-ink)/55)*clamp(ink/64);
+        const sun=tone*(6+.075*(ink-90));
+        for(let c=0;c<3;c++)rgb[k+c]+=sun+tone*(rgb[k+c]-ink)*.23;
         // Retain the painted surface up to the bank.
         const edge=clamp((shore+2.2)/1.76);
         const shadow=clamp(1-Math.abs(shore+.52)*2);
@@ -344,9 +406,9 @@ async function paint({grid, land, hydro, levels, ridges}) {
         const wave=noise(x/2,y*2.7+fine),glint=clamp((wave-.31)*9);
         const v=6*speckle+17*fine+19*noise(x/14,y/8)+17*wave+28*glint;
         const deep=clamp((channel-.45)/1.92);
-        rgb[k]=mix(mix(rgb[k],211,bank),44-22*deep,water)+v;
-        rgb[k+1]=mix(mix(rgb[k+1],200,bank),148-39*deep,water)+v;
-        rgb[k+2]=mix(mix(rgb[k+2],160,bank),180-14*deep,water)+v;
+        rgb[k]=mix(mix(rgb[k],211,bank),36-16*deep,water)+v;
+        rgb[k+1]=mix(mix(rgb[k+1],200,bank),164-43*deep,water)+v;
+        rgb[k+2]=mix(mix(rgb[k+2],160,bank),188-21*deep,water)+v;
       }
     }
   }
@@ -378,7 +440,9 @@ async function main() {
     const page=await browser.newPage();
     const data=name=>'data:image/png;base64,'+read(name).toString('base64');
     const levels=require('node:zlib').inflateSync(read(heights)).toString('base64');
-    const {webp,...stats}=await page.evaluate(paint,{grid:global.GameMapRelief,land:data(ground),ridges:data(peaks),hydro:data(water),levels});
+    const spec=JSON.parse(read(atlas)),layer=JSON.parse(read(extra));
+    if(layer.sha256!==sha(read(atlas)))throw Error('Rebuild atlas water');
+    const {webp,...stats}=await page.evaluate(paint,{geography:spec,additions:layer.spans,grid:global.GameMapRelief,land:data(ground),ridges:data(peaks),hydro:data(water),levels});
     const output=Buffer.from(webp,'base64');
     const sprites=await page.evaluate(towns,data(forts));
     const townsByName={};

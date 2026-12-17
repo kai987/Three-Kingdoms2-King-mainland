@@ -69,7 +69,8 @@ def safe_read(root, name):
 def verify_regional_map(raw, assets=None):
     """Reject stale artwork without needing a browser to package the site."""
     record = json.loads(safe_read(HERE, 'map-source/regional-render.json'))
-    sources = ('render_regional_map.cjs', 'map-source/regional-land.png',
+    sources = ('render_regional_map.cjs', 'config/atlas-28.json', 'map-source/atlas-water.json',
+               'build_atlas_water.py', 'map-source/regional-land.png',
                'map-source/ridges.png', 'map-source/forts.png',
                'map-source/hydrology-ground.png', 'map-relief.js', 'map-source/regional-metres.zlib',
                'build_regional_relief.py', 'map-source/elevation-tiles.sha256', 'config/water-corrections.json')
@@ -91,7 +92,7 @@ def verify_regional_map(raw, assets=None):
 def verify_seasons(assets):
     record = json.loads(safe_read(HERE, 'map-source/seasons.json'))
     sources = ('render_seasons.cjs', 'map-relief.js', 'map-source/hydrology-ground.png',
-               'map-source/regional-metres.zlib')
+               'map-source/regional-metres.zlib', 'map-source/atlas-water.json')
     if (record.get('schema') != 'map-seasons-v1'
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}
             or record.get('outputs') != {name: sha256(assets.get(name, b'')) for name in SEASON_MAPS}

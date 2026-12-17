@@ -10,7 +10,9 @@
    costs.fill(code>>6,start,end);
   }
   if(end!==costs.length)throw Error('Map relief length mismatch');
-  return {costs,width,height,step};
+  const grid={costs,width,height,step};
+  globalThis.GameMapRegistration?.applyDivides(grid);
+  return grid;
  }
 
  // A coastal icon may sit just outside the shoreline. Snap the seed only,

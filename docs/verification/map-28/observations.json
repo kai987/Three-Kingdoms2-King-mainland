@@ -1,0 +1,1425 @@
+{
+  "terrain": [
+    200
+  ],
+  "responses": [
+    [
+      "map-winter.webp",
+      200
+    ],
+    [
+      "map-summer.webp",
+      200
+    ],
+    [
+      "map-land.png",
+      200
+    ],
+    [
+      "map-autumn.webp",
+      200
+    ],
+    [
+      "map-winter.webp",
+      200
+    ],
+    [
+      "map-spring.webp",
+      200
+    ]
+  ],
+  "measurements": [
+    {
+      "season": "summer",
+      "turn": 1,
+      "titles": [
+        [
+          "wei",
+          "曹操"
+        ],
+        [
+          "wu",
+          "孫權"
+        ],
+        [
+          "shi_xie",
+          "士燮"
+        ],
+        [
+          "shu",
+          "劉備"
+        ]
+      ],
+      "inks": [
+        "color(srgb 0.828235 0.858824 0.83451)",
+        "color(srgb 0.953726 0.832941 0.738824)",
+        "color(srgb 0.919216 0.802353 0.790588)",
+        "color(srgb 0.838431 0.880784 0.753725)"
+      ],
+      "received": [],
+      "effects": [
+        {
+          "id": "shujun",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood"
+          ]
+        },
+        {
+          "id": "guanghan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood"
+          ]
+        },
+        {
+          "id": "hongnong",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood"
+          ]
+        },
+        {
+          "id": "wuchang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood"
+          ]
+        }
+      ],
+      "emblems": {
+        "wei": [
+          "giant",
+          "#fort-giant",
+          42,
+          42,
+          "巨城"
+        ],
+        "danyang": [
+          "large",
+          "#fort-large",
+          36,
+          42,
+          "大城"
+        ],
+        "wuwei": [
+          "normal",
+          "#fort-normal",
+          29,
+          42,
+          "普通城"
+        ]
+      }
+    },
+    {
+      "season": "autumn",
+      "turn": 7,
+      "titles": [
+        [
+          "wei",
+          "曹操"
+        ],
+        [
+          "wu",
+          "孫權"
+        ],
+        [
+          "shi_xie",
+          "士燮"
+        ],
+        [
+          "shu",
+          "劉備"
+        ]
+      ],
+      "inks": [
+        "color(srgb 0.828235 0.858824 0.83451)",
+        "color(srgb 0.953726 0.832941 0.738824)",
+        "color(srgb 0.919216 0.802353 0.790588)",
+        "color(srgb 0.838431 0.880784 0.753725)"
+      ],
+      "received": [
+        [
+          "map-autumn.webp",
+          200
+        ]
+      ],
+      "effects": [
+        {
+          "id": "liaodong",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "frost"
+          ]
+        },
+        {
+          "id": "anding",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "jingzhao",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "frost"
+          ]
+        },
+        {
+          "id": "shanyang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "henan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "jiujiang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood"
+          ]
+        },
+        {
+          "id": "dongjun",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "qianwei",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "drought"
+          ]
+        },
+        {
+          "id": "yuexi",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "frost",
+            "flood"
+          ]
+        },
+        {
+          "id": "yidu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "qichun",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood",
+            "blight"
+          ]
+        },
+        {
+          "id": "nanhai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "typhoon"
+          ]
+        },
+        {
+          "id": "gaoliang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "typhoon"
+          ]
+        },
+        {
+          "id": "hepu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "typhoon"
+          ]
+        },
+        {
+          "id": "rinan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "changshan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "zhongshan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "jinan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "fufeng",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood"
+          ]
+        },
+        {
+          "id": "zhuya",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "typhoon"
+          ]
+        },
+        {
+          "id": "jiuquan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "frost"
+          ]
+        },
+        {
+          "id": "jiameng",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "fuxian",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "flood"
+          ]
+        },
+        {
+          "id": "nanguang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "drought",
+            "blight"
+          ]
+        },
+        {
+          "id": "guangling",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "donglai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "liang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "zhangwu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "lean",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        }
+      ],
+      "emblems": {
+        "wei": [
+          "giant",
+          "#fort-giant",
+          42,
+          42,
+          "巨城"
+        ],
+        "danyang": [
+          "large",
+          "#fort-large",
+          36,
+          42,
+          "大城"
+        ],
+        "wuwei": [
+          "normal",
+          "#fort-normal",
+          29,
+          42,
+          "普通城"
+        ]
+      }
+    },
+    {
+      "season": "winter",
+      "turn": 19,
+      "titles": [
+        [
+          "wei",
+          "曹操"
+        ],
+        [
+          "wu",
+          "孫權"
+        ],
+        [
+          "shi_xie",
+          "士燮"
+        ],
+        [
+          "shu",
+          "劉備"
+        ]
+      ],
+      "inks": [
+        "color(srgb 0.828235 0.858824 0.83451)",
+        "color(srgb 0.953726 0.832941 0.738824)",
+        "color(srgb 0.919216 0.802353 0.790588)",
+        "color(srgb 0.838431 0.880784 0.753725)"
+      ],
+      "received": [
+        [
+          "map-winter.webp",
+          200
+        ]
+      ],
+      "effects": [
+        {
+          "id": "liaodong",
+          "depth": 10,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "taiyuan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "wei",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "xihe",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "jingzhao",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "donghai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "henan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yingchuan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yulin",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yunnan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold"
+          ]
+        },
+        {
+          "id": "bohai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold",
+            "blight"
+          ]
+        },
+        {
+          "id": "beihai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "dongjun",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "qiao",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "badong",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "lelang",
+          "depth": 10,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "daifang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold",
+            "blight"
+          ]
+        },
+        {
+          "id": "jianning",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold"
+          ]
+        },
+        {
+          "id": "hepu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold"
+          ]
+        },
+        {
+          "id": "yuyang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold",
+            "blight"
+          ]
+        },
+        {
+          "id": "shanggu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold",
+            "blight"
+          ]
+        },
+        {
+          "id": "dai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold"
+          ]
+        },
+        {
+          "id": "liaoxi",
+          "depth": 10,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "changshan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "zhongshan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold",
+            "blight"
+          ]
+        },
+        {
+          "id": "jinan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "dongping",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "henei",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "hedong",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "hongnong",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "fengyi",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "julu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "hejian",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "qinghe",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yanmen",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold"
+          ]
+        },
+        {
+          "id": "xinxing",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold",
+            "blight"
+          ]
+        },
+        {
+          "id": "liucheng",
+          "depth": 10,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "shuofang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "wuyuan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "cold"
+          ]
+        },
+        {
+          "id": "taishan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "xuantu",
+          "depth": 10,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "guonei",
+          "depth": 10,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "xinping",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "liang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "pengcheng",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "leling",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "lean",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "leping",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "chengyang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        }
+      ],
+      "emblems": {
+        "wei": [
+          "giant",
+          "#fort-giant",
+          42,
+          42,
+          "巨城"
+        ],
+        "danyang": [
+          "large",
+          "#fort-large",
+          36,
+          42,
+          "大城"
+        ],
+        "wuwei": [
+          "normal",
+          "#fort-normal",
+          29,
+          42,
+          "普通城"
+        ]
+      }
+    },
+    {
+      "season": "spring",
+      "turn": 28,
+      "titles": [
+        [
+          "wei",
+          "曹操"
+        ],
+        [
+          "wu",
+          "孫權"
+        ],
+        [
+          "shi_xie",
+          "士燮"
+        ],
+        [
+          "shu",
+          "劉備"
+        ]
+      ],
+      "inks": [
+        "color(srgb 0.828235 0.858824 0.83451)",
+        "color(srgb 0.953726 0.832941 0.738824)",
+        "color(srgb 0.919216 0.802353 0.790588)",
+        "color(srgb 0.838431 0.880784 0.753725)"
+      ],
+      "received": [
+        [
+          "map-spring.webp",
+          200
+        ]
+      ],
+      "effects": [
+        {
+          "id": "liaodong",
+          "depth": 47,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "fanyang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "taiyuan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "wei",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "wuwei",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "frost",
+            "blight"
+          ]
+        },
+        {
+          "id": "anding",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "henan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "danyang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yuzhang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yulin",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "cangwu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "hanzhong",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "yongchang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "xincheng",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "tianshui",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "xiapi",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "wudu",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "wujun",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "hail"
+          ]
+        },
+        {
+          "id": "lelang",
+          "depth": 47,
+          "severity": 0,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "zitong",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "hanjia",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "zhuti",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yinping",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "linhe",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "nanhai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "gaoliang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "hepu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "rinan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yuyang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "liaoxi",
+          "depth": 47,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "changshan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "frost"
+          ]
+        },
+        {
+          "id": "zhongshan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "anping",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "pingyuan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "henei",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "hongnong",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "shangdang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "xiangyang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "zhangye",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "jiuquan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "dunhuang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "zhao",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "julu",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yanmen",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "jianan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "jiameng",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "fuxian",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "chaisang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "xicheng",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "shangyong",
+          "depth": 6,
+          "severity": 2,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "liucheng",
+          "depth": 47,
+          "severity": 0,
+          "marks": [
+            "snow"
+          ]
+        },
+        {
+          "id": "wuyuan",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "yunzhong",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "donglai",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "xuantu",
+          "depth": 47,
+          "severity": 0,
+          "marks": [
+            "snow",
+            "blight"
+          ]
+        },
+        {
+          "id": "guonei",
+          "depth": 47,
+          "severity": 0,
+          "marks": [
+            "snow",
+            "frost",
+            "blight"
+          ]
+        },
+        {
+          "id": "pengcheng",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "nanxiang",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        },
+        {
+          "id": "lean",
+          "depth": 0,
+          "severity": 0,
+          "marks": [
+            "blight"
+          ]
+        }
+      ],
+      "emblems": {
+        "wei": [
+          "giant",
+          "#fort-giant",
+          42,
+          42,
+          "巨城"
+        ],
+        "danyang": [
+          "large",
+          "#fort-large",
+          36,
+          42,
+          "大城"
+        ],
+        "wuwei": [
+          "normal",
+          "#fort-normal",
+          29,
+          42,
+          "普通城"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "network": []
+}

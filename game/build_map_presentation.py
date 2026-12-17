@@ -108,6 +108,9 @@ def build():
             raise ValueError('Unknown road bridge presentation schema')
         if hashlib.sha256((ROOT / 'game/build_map_bridges.cjs').read_bytes()).hexdigest() != bridges['sources']['compiler_sha256']:
             raise ValueError('Road bridges do not match current bridge compiler')
+        for key, name in [('registration', 'map-registration.js'), ('atlas', 'map-source/atlas-water.json')]:
+            if hashlib.sha256((ROOT / 'game' / name).read_bytes()).hexdigest() != bridges['sources'][key+'_sha256']:
+                raise ValueError('Road bridges do not match '+name)
         ground = bridges['sources']['ground']
         if ground['path'] != 'game/map-source/hydrology-ground.png' or hashlib.sha256((ROOT / ground['path']).read_bytes()).hexdigest() != ground['sha256']:
             raise ValueError('Road bridges do not match current river ground')

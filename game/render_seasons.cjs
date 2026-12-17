@@ -7,9 +7,10 @@ const {chromium}=require('../tools/browser-tests/node_modules/playwright');
 const read=name=>fs.readFileSync(path.join(__dirname,name));
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const grid='map-source/regional-metres.zlib', water='map-source/hydrology-ground.png';
+const extra='map-source/atlas-water.json';
 require('./map-relief.js');
 
-async function draw({heights,relief,hydro}){
+async function draw({heights,relief,hydro,additions}){
  const w=1352,h=1024,canvas=document.createElement('canvas');
  canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
@@ -30,6 +31,10 @@ async function draw({heights,relief,hydro}){
   }
  }
  if(ground.length!==levels.length||n*4!==w*h)throw Error('Invalid elevation or land grid');
+ for(const [start,length] of additions){
+  const p=Math.floor(start/relief.width)*2*w+2*(start%relief.width);
+  ground.fill(0,p,p+length*2);ground.fill(0,p+w,p+w+length*2);
+ }
  const clamp=x=>Math.max(0,Math.min(1,x));
  const mix=(a,b,t)=>a+(b-a)*t;
  const units=(x,y)=>{
@@ -91,7 +96,7 @@ async function draw({heights,relief,hydro}){
 async function main(){
  const browser=await chromium.launch({channel:'chromium'});
  const receipt={schema:'map-seasons-v1',chromium:browser.version(),inputs:{},outputs:{}};
- for(const file of ['render_seasons.cjs','map-relief.js',water,grid])receipt.inputs[file]=digest(read(file));
+ for(const file of ['render_seasons.cjs','map-relief.js',water,grid,extra])receipt.inputs[file]=digest(read(file));
  const check=process.argv.includes('--check');
  const save=(file,data)=>{
   if(!check)fs.writeFileSync(path.join(__dirname,file),data);
@@ -99,7 +104,7 @@ async function main(){
  };
  try{
   const page=await browser.newPage();
-  const result=await page.evaluate(draw,{relief:global.GameMapRelief,heights:zlib.inflateSync(read(grid)).toString('base64'),
+  const result=await page.evaluate(draw,{additions:JSON.parse(read(extra)).spans,relief:global.GameMapRelief,heights:zlib.inflateSync(read(grid)).toString('base64'),
    hydro:'data:image/png;base64,'+read(water).toString('base64')});
   let total=0;
   for(const [file,encoded] of Object.entries(result)){

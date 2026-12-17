@@ -993,8 +993,14 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  const layers=await map.evaluate(svg=>{const nodes=[...svg.children];return {bed:nodes.findIndex(n=>n.hasAttribute('data-city-road-bed')),firstCastle:nodes.findIndex(n=>n.classList.contains('city-hit'))};});expect(layers.bed).toBeLessThan(layers.firstCastle);
  // Diagnostic camera changes affect only SVG presentation in this isolated
  // browser. They never inject campaign state, move cities or execute orders.
+ for(const [id,x,y] of [['hedong',650,308],['henei',732,306],['xiangyang',707,437]]){
+  const hit=map.locator('.city-hit[data-city="'+id+'"] .city-hit-area');
+  await expect(hit).toHaveAttribute('x',String(x-21));
+  await expect(hit).toHaveAttribute('y',String(y-21));
+  expect(paths).toContain(x+' '+y);
+ }
  const originalBox=await map.getAttribute('viewBox');await map.scrollIntoViewIfNeeded();
- for(const[name,box]of [['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
+ for(const[name,box]of [['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['hexi','0 8 430 265'],['sichuan-rivers','0 411 510 320'],['plains','600 238 320 238'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
   await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),box);const path=join(testInfo.outputDir,name+'.png');await map.screenshot({path});await testInfo.attach(name,{path,contentType:'image/png'});
  }
  const hidden=await page.addStyleTag({content:'#world-map .city-hit,#world-map .map-city-name{visibility:hidden}'});const emptyPath=join(testInfo.outputDir,'road-junction-without-city-icons.png');await map.screenshot({path:emptyPath});await testInfo.attach('road-junction-without-city-icons',{path:emptyPath,contentType:'image/png'});await hidden.evaluate(node=>node.remove());await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),originalBox);
