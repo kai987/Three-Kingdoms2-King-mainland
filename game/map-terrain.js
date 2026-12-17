@@ -1,7 +1,7 @@
-/* Map 2.5. Two display pixels per world unit, with the native road map as fallback. */
+/* Map 2.7. Four display pixels per world unit, with the native road map as fallback. */
 'use strict';
 (function(root){
- const VERSION='map-regions-v1',SOURCE='/assets/map-road-centers.png',ASSET='/assets/map-regions.webp';
+ const VERSION='map-regions-v2',SOURCE='/assets/map-road-centers.png',ASSET='/assets/map-regions.webp';
  const MAPS='svg#world-map, svg.event-map, svg[data-transfer-supply-svg]',XLINK='http://www.w3.org/1999/xlink';
  const RETRY_DELAYS=[1000,4000,16000];
  if(root?.GameMapTerrain?.version===VERSION&&root.GameMapTerrain.controller)return;
@@ -57,7 +57,7 @@
    function loaded(ok){
     if(destroyed||image!==candidate||active)return;
     candidate.onload=candidate.onerror=null;
-    active=ok&&candidate.naturalWidth===2704&&candidate.naturalHeight===2048;
+    active=ok&&candidate.naturalWidth===5408&&candidate.naturalHeight===4096;
     if(active){
      // Retain the decoded image so new SVGs can reuse it during an outage.
      refresh();

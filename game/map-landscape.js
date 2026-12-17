@@ -1,11 +1,11 @@
-/* Map 2.6. Paint the current snapshot. No simulation, timers or random draws. */
+/* Map 2.7. Paint the current snapshot. No simulation, timers or random draws. */
 'use strict';
 (function(root){
  const seasons=['spring','summer','autumn','winter'];
  const season=month=>Math.floor(((month+9)%12)/3);
  const version=root?.document?.currentScript?.getAttribute('data-seasons');
  const suffix=/^[a-f0-9]{64}$/i.test(version||'')?'?v='+version:'';
- const asset=file=>(root?.GamePaths?.asset('/assets/map-'+file)||'/assets/map-'+file)+suffix;
+ const asset=(file,query=suffix)=>(root?.GamePaths?.asset('/assets/map-'+file)||'/assets/map-'+file)+query;
  const palette={wei:'#2467ac',shu:'#318345',wu:'#c44632',neutral:'#c3b9a0'};
  function pigment(owner,accent){
   if(palette[owner])return palette[owner];
@@ -24,86 +24,36 @@
  function tierName(key,ja){return tiers[key][ja?1:0];}
  function legend(ja){
   return '<div class="fort-key">'+['normal','large','giant','outpost'].map(key=>
-   `<span><svg viewBox="-21 -20 42 38" width="44" height="40" aria-hidden="true" focusable="false">
+   `<span><svg viewBox="-21 -20 42 38" width="66" height="58" aria-hidden="true" focusable="false">
      <use href="#fort-${key}"/></svg>${tierName(key,ja)}</span>`).join('')+'</div>';
  }
 
- // The architecture follows the current profile. Keep the two faction colours
- // on the separate edge and field of the banner in every view.
- const castles=`
- <linearGradient id="tile-glaze" x2="0" y2="1">
-  <stop stop-color="#567875"/><stop offset=".7" stop-color="#233e40"/><stop offset="1" stop-color="#10252d"/>
- </linearGradient>
- <g id="watch-tower" stroke="#392e20" stroke-linejoin="round" stroke-width=".41">
-  <path d="M-1.7 1V-1.9H1.7V1Z" fill="#fae1a9"/>
-  <path d="M-.35 1V-1.7H1.7V1Z" fill="#8b6040"/>
-  <path d="M-3-2.3Q-1.4-2 -.55-4L.8-4Q1.5-2 3-2.3L.55-.9-3-2.1Z" fill="url(#tile-glaze)"/>
-  <path d="M-2.9-2.3L.5-1.1 2.9-2.3" fill="none" stroke="#eec988"/>
- </g>
- <g id="fort-normal" stroke-linejoin="round" stroke="#423220" stroke-width=".75">
-  <path d="M-12 3L-2-3 12 1 12 6 2 12-12 8Z" fill="#382617" opacity=".62"/>
-  <path d="M-12 2L-2-4 12 0 2 6Z" fill="#a47b50"/>
-  <path d="M-5 3V-2L2-4 5-2V4Z" fill="#e4bd86"/>
-  <path d="M-7-2Q-4-2-3-5L2-6Q3-4 7-4L1-.5Z" fill="#364e50"/>
-  <path d="M-7-2L1-.5 7-4" fill="none" stroke="#f0c782"/>
-  <path d="M-12 2L2 6V11L-12 7Z" fill="#c5ae88"/>
-  <path d="M2 6L12 0V5L2 11Z" fill="#86745b"/>
-  <path d="M-12 2L2 6 12 0" stroke="#f0dfb3" stroke-width="1.4" fill="none"/>
-  <path d="M-7 8V5Q-5 3.7-3 6V9Z" fill="#372317"/>
-  <use href="#watch-tower" x="-5" y="3.6"/>
- </g>
- <g id="fort-outpost" stroke="#3e281a" stroke-width=".9" stroke-linejoin="round">
-  <path d="M-12 3L-3-2 11 2V7L1 12-12 8Z" fill="#75502c"/>
-  <path d="M-12 1V8M-9 2V9M-6 3V10M-3 4V11M0 5V12M3 4V11M6 3V10M9 1V8" stroke="#e3b472" stroke-width="1.6"/>
-  <path d="M-5 5L-4-9H3L5 5M-5 4L3-8M4 4L-3-8" fill="none" stroke-width="2"/>
-  <path d="M-6-5V-10H5V-5Z" fill="#d58b43"/>
-  <path d="M-8-10L-1-16 7-10Z" fill="#4c4240" stroke="#f4d696"/>
- </g>
- <g id="fort-large" shape-rendering="geometricPrecision">
-  <path d="M-16 3L-3-5 16 2 14 7 3 14-16 8Z" fill="#332210" opacity=".6"/>
-  <path d="M-15 3L-3-5 15 0 3 9Z" fill="#c1a77b" stroke="#3f3427" stroke-width="1.6"/>
-  <path d="M-13 3L-4-3 12 1 3 7Z" fill="#79573b"/>
-  <g stroke="#342821" stroke-width=".62" stroke-linejoin="round">
-   <path d="M-6.6 3V-2L.3-4 6-2V3L.3 5Z" fill="#eaa863"/>
-   <path d="M.3 5V-1L6-2V3Z" fill="#713921"/>
-   <path d="M-9-3Q-6-2-4-6L2-7Q4-3 8-4L1 0Z" fill="url(#tile-glaze)"/>
-   <path d="M-5-5V-8H3V-5Z" fill="#efbb74"/>
-   <path d="M-7.5-7.9Q-4-7-3-11L.5-11Q2-8.5 5-9L1-6Z" fill="url(#tile-glaze)"/>
-   <path d="M-3.7-11.2L.5-11M-7-7.9L1-6.4 4.7-9M-8.6-3L.8-.4 7.7-4" stroke="#f9d481" fill="none"/>
-   <path d="M-15 2L3 7 3 12-15 7Z" fill="#d7c79d"/>
-   <path d="M3 7L15-1 15 4 3 12Z" fill="#77664e"/>
-   <path d="M-15 2L3 7 15-1" fill="none" stroke="#fff0c3" stroke-width="1.5"/>
-   <path d="M-15 2L3 7 15-1" fill="none" stroke="#675337" stroke-dasharray="1.1 1.7"/>
-   <path d="M-8 8V5.5Q-6 3.5-4 6.5V10Z" fill="#342212"/>
-  </g>
-  <use href="#watch-tower" x="-13" y="2"/><use href="#watch-tower" x="3" y="6"/>
-  <use href="#watch-tower" x="13" y="-.6"/><use href="#watch-tower" x="-6" y="4"/>
- </g>
- <g id="fort-giant" stroke-linejoin="round">
-  <path d="M-20 6L-6-6 19-1V7L4 17-20 11Z" fill="#30271a" opacity=".7"/>
-  <path d="M-19 5L-5-5 19 0V6L4 16-19 10Z" fill="#bd9352" stroke="#49331c" stroke-width="1.2"/>
-  <path d="M4 10L19 0V6L4 16Z" fill="#7e542c"/>
-  <path d="M-19 5L4 11 19 0" fill="none" stroke="#ffe59b" stroke-width="2"/>
-  <path d="M-19 5L4 11 19 0" fill="none" stroke="#895430" stroke-dasharray="1 2"/>
-  <use href="#fort-large" y="-2"/>
-  <use href="#watch-tower" x="-17" y="5"/><use href="#watch-tower" x="16" y="2"/>
-  <use href="#watch-tower" x="4" y="11"/>
-  <path d="M-10 12V7L-4 9V14Z" fill="#a84929" stroke="#55351b"/>
-  <path d="M-9 12V10Q-7 8-5 11V13Z" fill="#302219"/>
-  <path d="M-13 6Q-9 6-8 3L-5 4Q-4 7-1 9L-6 9Z" fill="#b57820" stroke="#ffde8a" stroke-width=".85"/>
-  <path d="M-6-10V-14H3V-10L-1-9Z" fill="#bb4720" stroke="#593213"/>
-  <path d="M-10-14Q-6-13-4-17L1-17Q2-15 6-15L1-12ZM-9-9L-4-12H2L6-10L0-7Z" fill="#db8f28" stroke="#674413"/>
-  <path d="M-10-14L1-12 6-15M-9-9L0-7 6-10M-4-17H1" fill="none" stroke="#ffe39d" stroke-width="1.2"/>
- </g>
+ // The dimensions are in world units, independent of the 42-unit hit box.
+ // One texture per tier, reused by the map, cover, ledger and legend.
+ // A small gate behind its opaque centre keeps the marker legible while loading.
+ const towns={normal:[29,19],large:[36,27],giant:[42,31],outpost:[32,23]};
+ const fortHash=root?.document?.currentScript?.getAttribute('data-forts');
+ const fortSuffix=/^[a-f0-9]{64}$/i.test(fortHash||'')?'?v='+fortHash:'';
+ const paintings=Object.entries(towns).map(([key,[w,h]])=>{
+  const src=asset('fort-'+key+'.webp',fortSuffix);
+  return `<g id="fort-${key}">
+   <ellipse cx="0" cy="${h*.21}" rx="${w*.43}" ry="${h*.27}" fill="#35230f" opacity=".44"/>
+   <path d="M-6 4V-1L0-4 6-1V4L1 5V2H-1V5Z" fill="#e6bd77" stroke="#432a18" stroke-width=".8"/>
+   <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
+  </g>`;
+ }).join('');
+ const castles=`${paintings}
  <g id="castle-outline-pixels" shape-rendering="geometricPrecision">
-  <path d="M7-1V-17" stroke="#40271a" stroke-width="1.6"/>
-  <path d="M7-1V-17" stroke="#ffe0a2" stroke-width=".7"/>
+  <path d="M7-4V-17" stroke="#40271a" stroke-width="1.35"/>
+  <path d="M7-4V-17" stroke="#ffe0a2" stroke-width=".7"/>
   <circle cx="7" cy="-17.2" r=".78" fill="#ffdf8d"/>
   <path d="M7.3-16Q11-17 13-14L16-13 14-11 15-8Q11-10 7.3-9Z" stroke="#d6b76f" stroke-width=".55"/>
  </g>
  <g id="castle-fill-pixels" shape-rendering="geometricPrecision">
   <path d="M8-15.3Q10.5-16 12.5-13.6L15-13 13-11.3 14-9Q11.1-10.6 8-9.9Z"/>
   <path d="M8-15.3Q10.5-16 12.5-13.6L15-13 13-11.3 14-9Q11.1-10.6 8-9.9Z" fill="currentColor" fill-opacity=".8"/>
+  <path d="M8-15.3Q10.5-16 12.5-13.6L15-13 12-13Q10.2-15 8-14Z" fill="#ffdf9c" fill-opacity=".47"/>
+  <path d="M8-11.4Q10-12 12-10.8L14-9Q11.1-10.6 8-9.9Z" fill="#311e16" fill-opacity=".47"/>
   <path d="M10.4-14.5L12-12.5 10.4-10.9 8.9-12.9Z" fill="#fff0ad" stroke="#6b4622" stroke-width=".3"/>
  </g>`;
 

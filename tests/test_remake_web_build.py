@@ -295,6 +295,23 @@ class WebBuildBoundaries(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Stale regional map'):
                 WEB.verify_regional_map(raw)
 
+    def test_painted_city_textures_are_published_versioned_and_checked(self):
+        names = WEB.static_allowlist()
+        self.assertNotIn('map-source/forts.png', names)
+        self.assertNotIn('map-source/ridges.png', names)
+        raw = WEB.safe_read(WEB.HERE, WEB.REGIONAL_MAP)
+        assets = {name: WEB.safe_read(WEB.HERE, names[name])
+                  for name in (*WEB.SEASON_MAPS, *WEB.FORT_MAPS, 'map-landscape.js')}
+        WEB.verify_regional_map(raw, assets)
+        tag = b'  <script src="/map-landscape.js" defer></script>'
+        first = WEB.rewrite_html(tag, assets)
+        self.assertRegex(first, rb'data-forts="[a-f0-9]{64}"')
+        for name in WEB.FORT_MAPS:
+            changed = {**assets, name: assets[name][:-1]}
+            with self.assertRaisesRegex(ValueError, 'Stale regional map'):
+                WEB.verify_regional_map(raw, changed)
+            self.assertNotEqual(first, WEB.rewrite_html(tag, changed))
+
     def test_season_layers_publish_static_assets_and_refuse_stale_art(self):
         names = WEB.static_allowlist()
         self.assertEqual(names['map-landscape.js'], 'map-landscape.js')

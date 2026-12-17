@@ -27,7 +27,7 @@ function environment(){
  document.documentElement=new Node('html');document.documentElement.ownerDocument=document;
  const images=[];
  class Image{
-  constructor(){images.push(this);this.naturalWidth=2704;this.naturalHeight=2048;}
+  constructor(){images.push(this);this.naturalWidth=5408;this.naturalHeight=4096;}
   decode(){this.decoded=true;return Promise.resolve();}
  }
  return {document,Image,images,network,timers};
@@ -54,7 +54,7 @@ async function decode(env,index=0){env.images[index].onload();await Promise.reso
  assert.equal(controller.active,false);assert.equal(world.background.getAttribute('href'),SOURCE);assert(world.svg.children.includes(world.filter),'Original art and recolor remain together until decoding');
  assert.equal(controller.resolve(SOURCE),SOURCE);
  await decode(env);assert.equal(await controller.ready,true);assert.equal(controller.active,true);assert(env.images[0].decoded);
- for(const row of [world,event]){assert.equal(row.background.getAttribute('href'),ASSET);assert.equal(row.background.getAttribute('data-terrain-art'),'map-regions-v1');assert(!row.svg.children.includes(row.filter));assert.deepEqual(row.svg.children,[row.defs,row.background,row.road,row.city],'Only old recolor is removed; remaining layer order stays intact');}
+ for(const row of [world,event]){assert.equal(row.background.getAttribute('href'),ASSET);assert.equal(row.background.getAttribute('data-terrain-art'),'map-regions-v2');assert(!row.svg.children.includes(row.filter));assert.deepEqual(row.svg.children,[row.defs,row.background,row.road,row.city],'Only old recolor is removed; remaining layer order stays intact');}
  assert.equal(nested.getAttribute('href'),SOURCE);assert.equal(offMap.getAttribute('href'),SOURCE);assert.equal(other.background.getAttribute('href'),'/assets/map-basin.png');assert(other.svg.children.includes(other.filter));
  assert.equal(JSON.stringify({viewBox:world.svg.attributes.viewBox,road:world.road.attributes,city:world.city.attributes}),before);
  for(const name of names.filter(name=>name!=='href'))assert.equal(world.background.getAttribute(name),{x:'0',y:'0',width:'1352',height:'1024'}[name]);

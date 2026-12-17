@@ -37,6 +37,7 @@ PYODIDE_HASHES = {
 }
 LICENSE_HASH = '1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5'
 REGIONAL_MAP = 'assets/map-regions.webp'
+FORT_MAPS = tuple(f'assets/map-fort-{s}.webp' for s in ('normal', 'large', 'giant', 'outpost'))
 SEASON_MAPS = tuple(f'assets/map-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter')) + ('assets/map-land.png',)
 EXTRA_ASSETS = ('paths.js', 'browser-engine.js', 'browser-engine-worker.js')
 BUILD_SCHEMA = 'tk2-static-build-v1'
@@ -65,18 +66,23 @@ def safe_read(root, name):
     return target.read_bytes()
 
 
-def verify_regional_map(raw):
+def verify_regional_map(raw, assets=None):
     """Reject stale artwork without needing a browser to package the site."""
     record = json.loads(safe_read(HERE, 'map-source/regional-render.json'))
     sources = ('render_regional_map.cjs', 'map-source/regional-land.png',
+               'map-source/ridges.png', 'map-source/forts.png',
                'map-source/hydrology-ground.png', 'map-relief.js', 'map-source/regional-metres.zlib',
                'build_regional_relief.py', 'map-source/elevation-tiles.sha256', 'config/water-corrections.json')
     campaign = json.loads(safe_read(HERE, 'data/campaigns/200-01.json'))
     anchors = [[c['id'], c['position'], [round(v*1e6) for v in campaign['city_coordinates'][c['id']]]]
                for c in campaign['cities']]
-    if (record.get('schema') != 'regional-map-v1' or record.get('output') != REGIONAL_MAP
+    forts = {key: safe_read(HERE, key) if assets is None else assets.get(key, b'') for key in FORT_MAPS}
+    if (record.get('schema') != 'regional-map-v2'
+            or record.get('forts') != {name: sha256(body) for name, body in forts.items()}
+            or any(body[8:12] != b'WEBP' or len(body) > 512*1024 for body in forts.values())
+            or record.get('output') != REGIONAL_MAP
             or record.get('anchors') != sha256(json_bytes(anchors))
-            or record.get('pixels') != [2704, 2048] or len(raw) > 4*1024*1024
+            or record.get('pixels') != [5408, 4096] or len(raw) > 16*1024*1024
             or raw[8:12] != b'WEBP' or record.get('sha256') != sha256(raw)
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}):
         raise ValueError('Stale regional map. Run node game/render_regional_map.cjs')
@@ -161,9 +167,12 @@ def rewrite_html(raw, assets=None):
                      version_url, tag, flags=re.IGNORECASE)
         if (assets and 'map-landscape.js' in assets and match[1].lower() == 'script'
                 and re.search(r"""\bsrc\s*=\s*(["'])map-landscape\.js(?:[?#][^"']*)?\1""", tag, re.I)):
-            tag = re.sub(r"""\sdata-seasons\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
+            tag = re.sub(r"""\sdata-(?:seasons|forts)\s*=\s*(["'])[^"']*\1""", '', tag, flags=re.I)
             stamp = sha256(json_bytes([sha256(assets[key]) for key in SEASON_MAPS]))
             tag = tag[:-1] + ' data-seasons="' + stamp + '">'
+            if all(key in assets for key in FORT_MAPS):
+                forts = sha256(json_bytes([sha256(assets[key]) for key in FORT_MAPS]))
+                tag = tag[:-1] + ' data-forts="' + forts + '">'
         terrain = (assets or {}).get(REGIONAL_MAP)
         if (terrain is not None and match[1].lower() == 'script'
                 and re.search(r'\bsrc\s*=\s*([\"\'])map-terrain\.js(?:[?#][^\"\']*)?\1',
@@ -316,7 +325,7 @@ def build(output):
             if name.endswith('.css'):
                 raw = rewrite_css(raw, name)
             assets[name] = raw
-        verify_regional_map(assets[REGIONAL_MAP])
+        verify_regional_map(assets[REGIONAL_MAP], assets)
         verify_seasons(assets)
         assets['index.html'] = rewrite_html(assets['index.html'], assets)
         for name, raw in assets.items():

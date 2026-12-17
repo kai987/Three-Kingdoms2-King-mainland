@@ -11,15 +11,16 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const ground = 'map-source/regional-land.png', water = 'map-source/hydrology-ground.png';
 const bitmap = 'assets/map-regions.webp', receipt = 'map-source/regional-render.json';
 const heights = 'map-source/regional-metres.zlib';
-const inputs = ['render_regional_map.cjs', ground, water, 'map-relief.js', heights,
+const peaks='map-source/ridges.png', forts='map-source/forts.png';
+const inputs = ['render_regional_map.cjs', ground, peaks, forts, water, 'map-relief.js', heights,
                 'build_regional_relief.py','map-source/elevation-tiles.sha256','config/water-corrections.json'];
 require('./map-relief.js');
 
 // Keep the same two-pixel world grid as the realm layer. Recover rivers from
 // the clean water raster under bridges and castles, never from road colours.
-async function paint({grid, land, hydro, levels}) {
+async function paint({grid, land, hydro, levels, ridges}) {
   const {width:w, height:h, step} = grid;
-  const W = w*step, H = h*step, scale = 2;
+  const W = w*step, H = h*step, scale = 4;
   const canvas = document.createElement('canvas');
   canvas.width = W*scale;
   canvas.height = H*scale;
@@ -74,8 +75,15 @@ async function paint({grid, land, hydro, levels}) {
                   d[i-w-1]+d[i-w+1]+d[i+w-1]+d[i+w+1])/16;
       // Preserve tiny islands, spits and single-cell bars against chroma
       // bleed from the water on three or four sides of the same cell.
-      const sides=mask[i-w]+mask[i+w]+mask[i-1]+mask[i+1];
-      smooth[i]=mask[i]?Math.max(sides<=1?1.47:.94,mean):Math.min(sides>=3?-1.62:sides===2?-1.06:-.88,mean);
+      let total=0,weights=0;
+      for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){
+        const k=i+a*w+b;
+        if(k<0||k>=n||Math.abs(k%w-i%w)>2)continue;
+        const wt=(3-Math.abs(a))*(3-Math.abs(b));
+        total+=d[k]*wt;weights+=wt;
+      }
+      const curve=.24*mean+.76*total/weights;
+      smooth[i]=mask[i]?Math.max(.52,curve):Math.min(-.88,curve);
     }
     return smooth;
   }
@@ -98,79 +106,207 @@ async function paint({grid, land, hydro, levels}) {
     const i=Math.floor(x), j=Math.floor(y);
     return mix(mix(grain(i,j),grain(i+1,j),x-i),mix(grain(i,j+1),grain(i+1,j+1),x-i),y-j);
   }
-  ctx.scale(scale,scale);
-  ctx.drawImage(atlas,0,0,W,H);
-  // The painting supplies brushwork only. Sample meadow, lowland fields,
-  // rock and woodland separately, so an arbitrary painted ridge cannot
-  // cross a real valley. Broad forms and lighting come from the DEM.
-  const terrain=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  // The source scroll is a palette of *whole* painted landscapes. Join pieces
+  // along feathered, irregular seams rather than averaging unrelated ridges.
   const metres=new Uint16Array(Uint8Array.from(atob(levels),ch=>ch.charCodeAt(0)).buffer);
   if(metres.length!==W*H)throw Error('Incomplete elevation grid');
-  function height(x,y) {
-    const a=Math.max(0,Math.min(W-2,Math.floor(x))),b=Math.max(0,Math.min(H-2,Math.floor(y)));
-    const p=b*W+a,u=clamp(x-a),v=clamp(y-b);
-    return mix(mix(metres[p],metres[p+1],u),mix(metres[p+W],metres[p+W+1],u),v);
+  const elevation=(x,y)=>metres[Math.max(0,Math.min(H-1,y))*W+Math.max(0,Math.min(W-1,x))];
+  const rolling=(x,y)=> {
+    const z=elevation(x,y),a=elevation(x-6,y-5),b=elevation(x+6,y-5),
+          c=elevation(x-6,y+5),d=elevation(x+6,y+5);
+    return Math.max(z,a,b,c,d)-Math.min(z,a,b,c,d);
+  };
+  const loess=(x,y,z)=>clamp((z-410)/360)*clamp((2220-z)/520)*
+    clamp((1-((x-512)/185)**2-((y-229)/108)**2)*3);
+  // Each tile is a rect of the art atlas in native pixels. The hinterland
+  // has a different mix of vegetation from the valley floors.
+  const pieces=[
+    [[800,293,492,212],[863,303,519,174],[741,317,413,177]],  // cultivated plains
+    [[399,3,444,96],[600,33,351,110]],                       // open steppe
+    [[0,0,271,123],[16,0,301,103]],                         // dunes
+    [[760,691,670,382],[212,745,553,330],[770,536,584,334]],// wooded hills
+    [[114,456,350,118],[830,298,402,175]],                  // basins
+    [[324,300,352,160],[375,100,422,181],[974,6,449,209]], // rocky uplands
+    [[1,222,140,350],[1,370,119,291]],                      // snowfields
+    [[239,33,202,161],[162,90,202,127]],                   // dry foothills
+  ];
+  const biome=new Uint8Array(W*H*2),weight=new Float32Array(W*H),light=new Float32Array(W*H);
+  for(let y=0,p=0;y<H;y++)for(let x=0;x<W;x++,p++){
+    const z=metres[p],rise=rolling(x,y),wet=noise(x/46,y/41),broken=noise(x/14,y/10);
+    const north=y+wet*87+broken*21,west=x+wet*86+broken*18;
+    const delta=(elevation(x+2,y)-elevation(x-2,y))*.64+(elevation(x,y+2)-elevation(x,y-2))*.43;
+    const plateau=loess(west,north,z);
+    const slope=clamp((rise-100)/560+broken*.25);
+    let base=0,extra=5,k=slope;
+    if(west<450+noise(x/110,y/84)*122&&north<238){
+      base=1;extra=7;k=clamp((rise-95)/450+(z-820)/1700);
+      if(north<136+.12*x&&z<2650){base=2;k=clamp(.2+k*.52+wet*.5+(north-65-.08*x)/118);}
+    }else if(plateau>.18){
+      base=1;extra=7;k=clamp(plateau*.37+broken*.35+slope*.15);
+    }else if(z>3030&&west<371){
+      base=5;extra=6;k=clamp((z-3030)/1160);
+    }else if(north<176){
+      base=1;k=clamp(k+(z-380)/1150);
+    }else if(north>445||west<393){
+      const humid=clamp((north-465)/176);
+      base=west<478||north>590?4:0;
+      extra=3;k=clamp((rise-50)/379+humid*.28+broken*.28+(z-300)/1330);
+    }else if(z<330&&rise<135){
+      extra=4;k=clamp(wet*1.8+broken*.43);
+    }
+    biome[2*p]=base;biome[2*p+1]=extra;weight[p]=k;
+    light[p]=Math.max(-33,Math.min(32,delta*.074))+wet*18+broken*8;
   }
-  function mirror(t,size) {
-    return size-Math.abs(size-((t%(size*2)+size*2)%(size*2)));
-  }
-  function brush(x,y,left,top,across,down) {
-    return 4*(Math.floor((top+mirror(y,down))*scale)*canvas.width+Math.floor((left+mirror(x,across))*scale));
-  }
-  // Soft regional limits guide pigments, not ridge positions. Use the relief
-  // range rather than absolute altitude so high basins can remain level.
-  function oval(x,y,cx,cy,rx,ry) {
-    return clamp((1-((x-cx)/rx)**2-((y-cy)/ry)**2)*1.6);
-  }
-  function landform(x,y,k,speckle,fine) {
-    const z=height(x,y);
-    const broken=noise(x/13,y/12), wash=noise(x/48,y/33);
-    const h=x+wash*27, t=y+broken*15;
-    const loess=Math.max(oval(h,t,538,226,160,98),oval(h,t,416,277,124,65),
-                         oval(h,t,591,183,109,76))*clamp((z-460)/440)*clamp((2200-z)/660);
-    const north=clamp((242-y)/120), west=clamp((457-x)/174);
-    const dry=clamp((223-y-.16*x+wash*36)/85)*west;
-    const wu=clamp((y-334)/199);
-    const nw=height(x-4,y-3), ne=height(x+4,y-3), se=height(x+4,y+3), sw=height(x-4,y+3);
-    const high=Math.max(nw,ne,sw,se,z), low=Math.min(nw,ne,sw,se,z);
-    const rough=clamp((high-low-55)/510);
-    const rugged=clamp(.77*rough+clamp((z-520)/1250)*.56+broken*.14)*(1-.65*loess);
-    const dx=height(x+1,y)-height(x-1,y), dy=height(x,y+1)-height(x,y-1);
-    const gradient=.86*dx+.61*dy;
-    const ridge=z-(nw+ne+se+sw)*.25;
-    const shade=clamp(.5+(gradient+.47*(se-nw)+ridge*.7)/(800+z*.22-loess*380))-.5;
-    const shadow=clamp((nw-z-110)/(550+z*.2));
-    const relief=shade*76-shadow*25+clamp((ridge+30)/340)*15;
-    const snow=clamp((z-3390+ridge*.45)/1070)*clamp((381-x)/149);
-    const dune=dry*(1-rugged)*clamp((2550-z)/690)*clamp((142-y+.23*x)/62);
-    const wood=clamp(.38+wu*.55+wash*.18);
-    const upland=clamp((z-150)/640);
-    const u=x+noise(x/37,y/49)*24,v=y+noise(x/29,y/26)*10;
-    const plain=brush(u+.19*y,v,729,289,507,211);
-    const grass=brush(u,v,406,3,400,89);
-    const sand=brush(u,v,2,1,272,111);
-    const rock=brush(u*1.2,v*1.2,284,341,355,79);
-    const forest=brush(u+.2*y,v,269,603,713,372);
-    const arid=clamp(north+upland*.8-wu);
-    const piedmont=clamp((z-110)/460)*clamp((high-low)/220);
-    const woods=clamp(rugged*1.1+piedmont*.25);
-    const amber=loess*(.87+.13*broken);
-    for(let c=0;c<3;c++) {
-      let valley=mix(terrain[plain+c],terrain[grass+c],arid);
-      valley=mix(valley,terrain[forest+c],wu*.16+upland*wu*.54);
-      const mountain=mix(terrain[rock+c],terrain[forest+c],wood)*.8+[98,111,76][c]*.2;
-      let base=mix(valley,mountain,woods);
-      // Loess is dissected into tableland, rounded interfluves and ravines.
-      // A pale warm wash on the divides and darker gullies follows curvature.
-      const earth=[181,143,82][c]+wash*30+broken*23+fine*24+ridge*.035;
-      base=mix(base,earth,amber);
-      base=mix(base,terrain[sand+c]*.74+[193,149,81][c]*.26,dune);
-      base=mix(base,[189,192,189][c]+fine*23,snow);
-      const tone=[-4,2,6][c]+wu*[-12,1,10][c]+upland*[-4,-2,3][c];
-      rgb[k+c]=base+tone+relief*(1+loess*.42)+fine*10+speckle*8;
+  // Weighted biome masks are sampled at artwork resolution. Only transitions
+  // need a second texture. Avoid repeating rows or upside-down hills.
+  const layer=ctx.createImageData(canvas.width,canvas.height),groundPixels=layer.data;
+  const terrain=pieces.map((set,b)=>{
+    const tile=document.createElement('canvas');
+    const [tw,th]=[[920,543],[929,317],[620,384],[1200,886],[789,451],[947,618],[462,798],[720,436]][b];
+    tile.width=tw;tile.height=th;
+    const paper=tile.getContext('2d');
+    paper.imageSmoothingQuality='high';
+    // Tiles wrap across both axes. Overlap only a thin fringe at each edge.
+    const cols=3,rows=4,dx=tw/cols,dy=th/rows,pad=20;
+    const stamp=document.createElement('canvas');
+    stamp.width=Math.ceil(dx)+2*pad;stamp.height=Math.ceil(dy)+2*pad;
+    const ink=stamp.getContext('2d');
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const pick=(s)=>grain(i+17*b+s,j*67+s)+.5;
+      const [left,top,width,height]=set[Math.floor(pick(1)*set.length)];
+      const sw=Math.min(width,(dx+2*pad)*(.72+.26*pick(2))),sh=Math.min(height,(dy+2*pad)*(.73+.27*pick(3)));
+      ink.clearRect(0,0,stamp.width,stamp.height);
+      ink.save();
+      if(pick(7)>.5){ink.translate(stamp.width,0);ink.scale(-1,1);}
+      ink.drawImage(atlas,left+(width-sw)*pick(4),top+(height-sh)*pick(5),sw,sh,0,0,stamp.width,stamp.height);
+      ink.restore();
+      ink.save();ink.globalCompositeOperation='destination-in';
+      for(const [a,c] of [[stamp.width,0],[0,stamp.height]]){
+        const fade=ink.createLinearGradient(0,0,a,c),e=pad/(a+c);
+        fade.addColorStop(0,'transparent');fade.addColorStop(e,'black');
+        fade.addColorStop(1-e,'black');fade.addColorStop(1,'transparent');
+        ink.fillStyle=fade;ink.fillRect(0,0,stamp.width,stamp.height);
+      }
+      ink.restore();
+      const x=Math.round(i*dx+j*dx*.37)%tw-pad,y=Math.round(j*dy)-pad;
+      for(const u of [x,x-tw,x+tw])for(const v of [y,y-th,y+th])
+        if(u<tw&&v<th&&u+stamp.width>0&&v+stamp.height>0)paper.drawImage(stamp,u,v);
+    }
+    return {tw,th,px:paper.getImageData(0,0,tw,th).data};
+  });
+  // Feather the biome *weights*, not the painted textures. This removes
+  // square changes of terrain at projection cell boundaries.
+  const tmp=new Float32Array(W*H);
+  function smooth(values,r){
+    for(let y=0;y<H;y++){
+      const row=y*W;
+      let total=0;
+      for(let x=-r;x<W;x++){
+        total+=values[row+Math.min(W-1,x+r)];
+        if(x>r)total-=values[row+x-r-1];
+        if(x>=0)tmp[row+x]=total/Math.min(2*r+1,x+r+1);
+      }
+    }
+    for(let x=0;x<W;x++){
+      let total=0;
+      for(let y=-r;y<H;y++){
+        total+=tmp[Math.min(H-1,y+r)*W+x];
+        if(y>r)total-=tmp[(y-r-1)*W+x];
+        if(y>=0)values[y*W+x]=total/Math.min(2*r+1,y+r+1);
+      }
     }
   }
-  const layer=ctx.createImageData(canvas.width,canvas.height), rgb=layer.data;
+  smooth(light,1);
+  for(const [band,tile] of terrain.entries()){
+    const density=tile.density=new Float32Array(W*H);
+    for(let p=0;p<density.length;p++){
+      if(biome[2*p]===band)density[p]=1-weight[p];
+      if(biome[2*p+1]===band)density[p]+=weight[p];
+    }
+    smooth(density,5);smooth(density,3);
+  }
+  for(let j=0,k=0;j<canvas.height;j++){
+    const y=Math.floor(j/scale),dy=j/scale-y;
+    for(let i=0;i<canvas.width;i++,k+=4){
+      const x=Math.floor(i/scale),p=y*W+x,dx=i/scale-x;
+      const u=i+Math.round(40*noise(i/249,j/303)+7*noise(i/66,j/70))+42;
+      const v=j+Math.round(24*noise(j/189,i/224)+4*noise(j/61,i/79))+22;
+      const right=x===W-1?0:1,down=y===H-1?0:W;
+      const interpolate=a=>mix(mix(a[p],a[p+right],dx),mix(a[p+down],a[p+down+right],dx),dy);
+      let r=interpolate(light),g=r,b=r;
+      for(const {px,tw,th,density} of terrain){
+        const amount=interpolate(density);
+        if(amount<.0001)continue;
+        const m=4*((v%th)*tw+u%tw);
+        r+=px[m]*amount;g+=px[m+1]*amount;b+=px[m+2]*amount;
+      }
+      groundPixels[k]=r;groundPixels[k+1]=g;groundPixels[k+2]=b;groundPixels[k+3]=255;
+    }
+  }
+  ctx.putImageData(layer,0,0);
+  // Fit overlapping ridge paintings to the high ground, back to front.
+  // No summit is placed from the decorative scroll's original geography.
+  const mountains=await texture(ridges),sites=[],counts=Array(9).fill(0);
+  const placed=new Uint8Array(W*H);
+  for(const spacing of [48,28]){
+    for(let sy=2;sy<H;sy+=spacing)for(let sx=1;sx<W;sx+=spacing){
+      let x,y,score=-Infinity;
+      for(let j=sy;j<Math.min(H,sy+spacing);j+=3)for(let i=sx;i<Math.min(W,sx+spacing);i+=3){
+        const p=j*W+i,z=metres[p];
+        if(placed[p]||z<155||sample(coast,i,j)>-3||sample(channels,i,j)>-2)continue;
+        const rise=rolling(i,j);
+        if(rise<182&&z<1900)continue;
+        const value=.63*z+rise*.49+grain(i,j)*183;
+        if(value>score){score=value;x=i;y=j;}
+      }
+      if(x===undefined)continue;
+      const z=elevation(x,y),rise=rolling(x,y),t=grain(x,y)+.5,u=grain(y,x)+.5;
+      const south=y>485+noise(x/41,y/51)*70,high=z>3490&&x<345;
+      const shelf=loess(x,y,z)>.28;
+      const dry=x<477&&y<236;
+      const size=clamp(.22+rise/1390+z/5800);
+      if(spacing===28&&(t>.21||high||shelf||dry))continue;
+      if(dry&&(y<130+.13*x||t<.52))continue;
+      if(shelf&&t<.45)continue;
+      if(high&&u<.50)continue;
+      if(z<400&&rise<320&&t>.23)continue;
+      const kind=high?0:shelf?1:dry?2:
+        south?(x<593&&y>635&&u>.59?8:rise>530?6:7):
+        rise<350?7:u<.27&&z>1800?3:u<.59?4:5;
+      const width=(spacing===48?1:.53)*(39+size*78)*(grain(x+23,y)*.53+1);
+      const height=width*(.33+grain(x,y+33)*.14)*(kind===1?.83:1.13);
+      // Keep flat neighbouring basins visible even on the steeper scarps.
+      const extent=(dir)=>{
+        for(let i=6;i<width/2;i+=4){
+          const a=elevation(x+dir*i,y),b=elevation(x+dir*i,y+4);
+          if(Math.max(a,b)<Math.min(350,z*.51))return i;
+        }
+        return width*.5;
+      };
+      const a=extent(-1),b=extent(1),span=Math.max(15,a+b);
+      const ht=Math.min(height,span*.55);
+      sites.push({x:x+(b-a)/2,y,width:span,height:ht,kind,flip:t>.6});
+      counts[kind]++;
+      const rx=Math.round(span*.65),ry=Math.round(ht*.83);
+      for(let j=Math.max(0,y-ry);j<=Math.min(y+ry,H-1);j++){
+        const half=Math.round(rx*Math.sqrt(1-((j-y)/ry)**2));
+        placed.fill(1,j*W+Math.max(0,x-half),j*W+Math.min(W,x+half+1));
+      }
+    }
+  }
+  ctx.scale(scale,scale);ctx.imageSmoothingQuality='high';
+  for(const {x,y,width,height,kind,flip} of sites.sort((a,b)=>a.y-b.y)){
+    ctx.save();
+    ctx.translate(x,y);
+    if(flip)ctx.scale(-1,1);
+    ctx.transform(1,grain(x*2,y)*.23,0,1,0,0);
+    ctx.globalAlpha=.88+grain(x,y)*.18;
+    const sx=[0,593,1184][kind%3],sy=[44,326,622][Math.floor(kind/3)];
+    ctx.drawImage(mountains,sx,sy,590,224,-width/2,-height*.64,width,height);
+    ctx.restore();
+  }
+  // Draw water last. The bank is continuous over every brush and river mouth.
+  const final=ctx.getImageData(0,0,canvas.width,canvas.height),rgb=final.data;
   for(let j=0,k=0;j<canvas.height;j++) {
     const y=(j+.5)/scale;
     for(let i=0;i<canvas.width;i++,k+=4) {
@@ -178,7 +314,7 @@ async function paint({grid, land, hydro, levels}) {
       const x=(i+.5)/scale, d=sample(coast,x,y), r=sample(channels,x,y);
       const speckle=grain(i,j);
       const fine=noise(x/3,y/2);
-      const shore=d+.36*fine+.14*speckle;
+      const shore=d+.32*fine+.12*speckle;
       if(shore>0) {
         const brush=noise(x/18,y/9), swell=noise(x/74,y/56);
         const depth=Math.max(0,shore*(1+.21*brush+.35*swell));
@@ -191,8 +327,8 @@ async function paint({grid, land, hydro, levels}) {
         rgb[k+1]=82+51*shelf+35*shallows+wash+foam*.98;
         rgb[k+2]=108+43*shelf+33*shallows+wash+foam*.94;
       } else {
-        landform(x,y,k,speckle,fine);
-        const edge=clamp((shore+2.55)/2.1);
+        // Retain the painted surface up to the bank.
+        const edge=clamp((shore+2.2)/1.76);
         const shadow=clamp(1-Math.abs(shore+.52)*2);
         const value=4*speckle-shadow*60;
         rgb[k]=mix(rgb[k],207,edge)+value;
@@ -202,20 +338,38 @@ async function paint({grid, land, hydro, levels}) {
         rgb[k]=Math.max(rgb[k],rgb[k+2]-21);
       }
       if (r>-1.55 && d<=0) {
-        const channel = r+.30*fine+.09*speckle;
-        const water=clamp((channel+.32)*1.85);
+        const channel = r+.32*fine+.06*speckle+.45*noise(x/17,y/13);
+        const water=clamp((channel+.28)*1.92);
         const bank=clamp(1-Math.abs(channel+.64)*1.1)*.56;
-        const v=6*speckle+8*fine+7*noise(x/14,y/8);
-        const deep=clamp((channel-.55)/2.5);
-        rgb[k]=mix(mix(rgb[k],211,bank),37-14*deep,water)+v;
-        rgb[k+1]=mix(mix(rgb[k+1],200,bank),125-29*deep,water)+v;
-        rgb[k+2]=mix(mix(rgb[k+2],160,bank),176-28*deep,water)+v;
+        const wave=noise(x/2,y*2.7+fine),glint=clamp((wave-.31)*9);
+        const v=6*speckle+17*fine+19*noise(x/14,y/8)+17*wave+28*glint;
+        const deep=clamp((channel-.45)/1.92);
+        rgb[k]=mix(mix(rgb[k],211,bank),44-22*deep,water)+v;
+        rgb[k+1]=mix(mix(rgb[k+1],200,bank),148-39*deep,water)+v;
+        rgb[k+2]=mix(mix(rgb[k+2],160,bank),180-14*deep,water)+v;
       }
     }
   }
-  ctx.putImageData(layer,0,0);
-  return {webp:canvas.toDataURL('image/webp',.94).split(',')[1],
+  ctx.putImageData(final,0,0);
+  return {ridges:counts,webp:canvas.toDataURL('image/webp',.91).split(',')[1],
           pixels:[canvas.width,canvas.height],sea:ocean.reduce((a,b)=>a+b),water:river.reduce((a,b)=>a+b)};
+}
+
+// Crop the transparent sprite sheet only at build time. Individual textures
+// let the browser mipmap each tiny town without borrowing its neighbours.
+async function towns(source){
+  const img=new Image();img.src=source;await img.decode();
+  if(img.width!==1254||img.height!==1254)throw Error('Unexpected town sheet');
+  const rects={normal:[68,160,488,315],large:[638,80,600,446],
+    giant:[2,713,624,458],outpost:[688,765,504,352]};
+  const result={};
+  for(const [city,[x,y,w,h]] of Object.entries(rects)){
+    const paper=document.createElement('canvas');
+    paper.width=w;paper.height=h;
+    paper.getContext('2d').drawImage(img,x,y,w,h,0,0,w,h);
+    result['assets/map-fort-'+city+'.webp']=paper.toDataURL('image/webp',.94).split(',')[1];
+  }
+  return result;
 }
 
 async function main() {
@@ -224,13 +378,23 @@ async function main() {
     const page=await browser.newPage();
     const data=name=>'data:image/png;base64,'+read(name).toString('base64');
     const levels=require('node:zlib').inflateSync(read(heights)).toString('base64');
-    const {webp,...stats}=await page.evaluate(paint,{grid:global.GameMapRelief,land:data(ground),hydro:data(water),levels});
+    const {webp,...stats}=await page.evaluate(paint,{grid:global.GameMapRelief,land:data(ground),ridges:data(peaks),hydro:data(water),levels});
     const output=Buffer.from(webp,'base64');
-    if(output.toString('ascii',8,12)!=='WEBP' || output.length>4*1024*1024) throw Error('Invalid map format or size');
+    const sprites=await page.evaluate(towns,data(forts));
+    const townsByName={};
+    for(const [name,encoded] of Object.entries(sprites)){
+      const bytes=Buffer.from(encoded,'base64');
+      if(bytes.length>512*1024||bytes.toString('ascii',8,12)!=='WEBP')throw Error('Invalid town texture');
+      townsByName[name]=sha(bytes);
+      if(process.argv.includes('--check')){
+        if(!bytes.equals(read(name)))throw Error('Outdated town texture '+name);
+      }else fs.writeFileSync(path.join(root,name),bytes);
+    }
+    if(output.toString('ascii',8,12)!=='WEBP' || output.length>16*1024*1024) throw Error('Invalid map format or size');
     const campaign=JSON.parse(read('data/campaigns/200-01.json'));
     const positions=campaign.cities.map(c=>[c.id,c.position,campaign.city_coordinates[c.id].map(v=>Math.round(v*1e6))]);
     const anchors=sha(JSON.stringify(positions)+'\n');
-    const record={schema:'regional-map-v1',chromium:browser.version(),...stats,anchors,
+    const record={schema:'regional-map-v2',chromium:browser.version(),...stats,anchors,forts:townsByName,
       inputs:Object.fromEntries(inputs.map(key=>[key,sha(read(key))])),output:bitmap,sha256:sha(output),bytes:output.length};
     if(process.argv.includes('--check')) {
       if(sha(read(bitmap))!==record.sha256 || read(receipt).toString()!==JSON.stringify(record,null,2)+'\n')

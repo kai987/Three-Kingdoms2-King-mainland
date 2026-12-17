@@ -1563,7 +1563,7 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 /* Map 2.1. Land below the road network, small insignia above the castles. */
 #stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
 #stage[data-topic=realm][data-realms=on] #world-map>image{filter:saturate(1.08) brightness(.97)}
-.realm-tints{opacity:.53;mix-blend-mode:color}
+.realm-tints{opacity:.37;mix-blend-mode:color}
 .realm-tints [data-faction=neutral]{fill-opacity:.07}
 .realm-case,.realm-frontier,.realm-rim,.realm-halo{
  fill:none;stroke:#473525;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round
@@ -1715,14 +1715,24 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #grain-key:has(.haul-key){flex-wrap:wrap;justify-content:center;row-gap:2px;width:max-content;max-width:97%}
 .haul-key [data-leg]{font-weight:bold}
 
-/* Map 2.6. The ground stencil clips local effects, never the routes or targets. */
+/* Map 2.7. Keep the ink visible below seasonal and territorial washes. */
+.fort-art{image-rendering:auto}
+/* Timber boards on the illustrated map. Keep the high-contrast network overlay. */
+#stage:not([data-network=true]) [data-river-bridge]>path:first-child{
+ stroke:#603f25;stroke-width:3.8
+}
+#stage:not([data-network=true]) [data-river-bridge]>path:last-child{
+ stroke:#edc783;stroke-width:2.75;stroke-dasharray:1.36 .21
+}
+#map-landscape>image{opacity:.74;mix-blend-mode:color}
+#map-landscape[data-season=winter]>image{mix-blend-mode:normal;opacity:.84}
 #map-landscape image,.loading-cover-world-map image[href*="/map-"]{image-rendering:auto}
 #world-map>image:not([href*="map-regions.webp"])~#map-landscape{display:none}
 #stage[data-network=true] #map-landscape image{filter:none}
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}
 #stage[data-topic=realm]:not([data-network=true]) .road-line{stroke:#64462c}
-#stage[data-topic=realm]:not([data-network=true]) :is(.road-underlay,.road-line){opacity:.73}
+#stage[data-topic=realm]:not([data-network=true]) :is(.road-underlay,.road-line){opacity:.63}
 .city-tablet path{fill:#111e1c;fill-opacity:.94;stroke:#e2bf78;stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .city-tablet .map-city-name{
  font-family:"Songti TC","Hiragino Mincho ProN","Noto Serif CJK TC",serif;

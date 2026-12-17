@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 2.7](../../docs/map-27.md) 沿用 `regional-land.png` 的區域畫稿。新增的 `ridges.png`（九種山脊）與 `forts.png`（四種城郭）由 ImageGen 繪製，[提示詞及驗收](../../docs/verification/map-27/) 隨版本保存。以 `node game/render_regional_map.cjs` 建置 5408 × 4096 底圖和四個透明 WebP，加入 `--check` 只比對結果。網站僅打包成品。城郭圖與旗幟、金冠分開。
+
 [Map 2.6](../../docs/map-26.md) 新增四季圖層及陸地遮罩。執行 `node game/render_seasons.cjs` 讀取同一份高程、地表格網與水系，用 `--check` 比對 [seasons.json](seasons.json) 和成品。水系或高程更新後須重建兩版顯示圖。
 
 [Map 2.5](../../docs/map-25.md) 的顯示底圖為 `../assets/map-regions.webp`。先按 `elevation-tiles.sha256` 投影並保存 `regional-metres.zlib`，再用 `regional-land.png` 局部筆觸和既有水系渲染。輸入與成品摘要見 `regional-render.json`。下列原有圖資仍供路網、城標、疆域、載入失敗回退與驗證使用。
@@ -39,6 +41,6 @@
 
 水系修正來源為 `../config/water-corrections.json`、`terrain-under-water.png`、`historic-water.svg` 與 `sea-shadow.svg`。這些已從原場景提取並固定雜湊，重建時無須歷史開發目錄。原始 `road-ground.png` 和五張底圖均保留。`node game/render_water_corrections.cjs` 在 2px 水系網格上將渭水下游接至黃河 `[639,326]` 拐彎，截去五處入海口海中延長線，並產生清除舊深藍海路的逐行遮罩；移山區與其餘水系不重畫。接著執行 `node game/render_road_centers.cjs`、更新 `map-source.json` 的輸出圖雜湊，最後執行 `python3 -B game/build_map_presentation.py`。
 
-新增的金沙江北延與涪江使用相同藍色的連續4px河線，邊緣維持2px網格。完整更新次序是水系渲染、道路渲染、批准道路圖雜湊、導航與道路幾何、29篇劇本、橋梁、地圖展示資料，最後重建 `build_terrain_art.py` 和 [Map 2.5 底圖](../../docs/map-25.md)，再建立Web版本。美術合成器也依賴當前道路幾何，因此應在幾何產生後執行。瀏覽器測試另讀取實際顯示底圖的像素，檢查涪江與金沙江北延確實可見，而非只檢查中間來源PNG。
+新增的金沙江北延與涪江使用相同藍色的連續4px河線，邊緣維持2px網格。完整更新次序是水系渲染、道路渲染、批准道路圖雜湊、導航與道路幾何、29篇劇本、橋梁、地圖展示資料，最後重建 `build_terrain_art.py`、[地貌與城郭](../../docs/map-27.md)及[四季圖層](../../docs/map-26.md)，再建立Web版本。美術合成器也依賴當前道路幾何，因此應在幾何產生後執行。瀏覽器測試另讀取實際顯示底圖的像素，檢查涪江與金沙江北延確實可見，而非只檢查中間來源PNG。
 
 `node game/build_map_bridges.cjs` 依修正後的 `hydrology-ground.png` 及前端實際 SVG 陸路曲線，以 0.5px 間隔掃描跨水段，產生 `../assets/map-bridges.json`。橋段延伸至兩岸，沿岸港口的末端水段不算跨河橋；共用橋去重後，在陸路與海路上方、城標下方繪製原版深棕及淺棕雙層橋面。所有劇本使用相同幾何來源，編譯器、地形、道路及劇本雜湊由展示層建置器核對；未改變戰役路網、行軍計算或存檔資料。

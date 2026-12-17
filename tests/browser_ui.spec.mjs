@@ -426,7 +426,11 @@ test('pixel loading cover animates, plays the original title and waits for Start
   });
   await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.active)).toBe(true);
   const actualGeography=await sourceMap.evaluate(mapSignature);
-  expect(actualGeography.terrain[0].href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
+  const painted=actualGeography.terrain.map(row=>row.href);
+  expect(painted.filter(href=>/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/.test(href))).toHaveLength(1);
+  for(const tier of ['normal','large','giant','outpost']){
+   expect(painted.filter(href=>new RegExp('/assets/map-fort-'+tier+'[.]webp[?]v=[a-f0-9]{64}$').test(href))).toHaveLength(1);
+  }
   expect(actualGeography.cities.length).toBeGreaterThan(0);
   expect(new Set(actualGeography.cities.map(city=>city.id)).size).toBe(actualGeography.cities.length);
   await expect.poll(()=>coverMap.evaluate(mapSignature)).toEqual(actualGeography);
@@ -948,23 +952,34 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  expect(aligned.height).toBe(40);expect(Math.abs(aligned.portrait-aligned.copy)).toBeLessThan(.6);
  await historyScreenshot(page,testInfo,'ruler-portrait-centered',{fullPage:false});
  const map=page.locator('#world-map');await expect(map.locator('[data-city-road-bed]')).toHaveCount(1);await expect(map.locator('.city-hit[data-city=yidu]')).toHaveCount(0);await expect(map.locator('[data-inactive-city=yidu]')).toHaveCount(1);
- // Sample the same world cells on the final 2x painting, including under bridges.
+ // Sample the same world cells on the final 4x painting, including under bridges.
  // A correct hydrology source alone does not prove that players can see it.
  await expect.poll(()=>page.evaluate(async()=>await GameMapTerrain.controller.ready)).toBe(true);
  await expect(map.locator('#map-landscape')).toHaveAttribute('data-season','autumn');
  await expect(map.locator('#map-landscape > image')).toHaveAttribute('href',/map-autumn[.]webp[?]v=[a-f0-9]{64}$/);
  await expect(map.locator('.city-tablet').first()).toBeVisible();
  await expect(map.locator('.map-fort').first()).toBeVisible();
+ const fortArt=await map.locator('image.fort-art').evaluateAll(nodes=>Promise.all(nodes.map(async node=>{
+  const img=new Image();img.src=node.getAttribute('href');await img.decode();
+  return {src:img.src,width:img.naturalWidth,filter:getComputedStyle(node).imageRendering};
+ })));
+ expect(fortArt).toHaveLength(4);
+ for(const fort of fortArt){
+  expect(fort.src).toMatch(/\/assets\/map-fort-(normal|large|giant|outpost)\.webp\?v=[a-f0-9]{64}$/);
+  expect(fort.width).toBeGreaterThanOrEqual(192);
+  expect(fort.filter).toBe('auto');
+ }
+ expect(new Set(fortArt.map(f=>f.src)).size).toBe(4);
  const visibleWater=await map.evaluate(async svg=>{
   const background=[...svg.children].find(node=>node.localName==='image');
   const href=background.getAttribute('href'),image=new Image();image.src=href;await image.decode();
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
   return {href,size:[image.naturalWidth,image.naturalHeight],filter:getComputedStyle(background).imageRendering,
-   points:[[316,462],[328,486],[340,494],[352,506],[360,516],[362,526],[370,536],[160,480],[160,498]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*2+2,y*2+2,1,1).data]}))};
+   points:[[316,462],[328,486],[340,494],[352,506],[360,516],[362,526],[370,536],[160,480],[160,498]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
  });
  expect(visibleWater.href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
- expect(visibleWater.size).toEqual([2704,2048]);
+ expect(visibleWater.size).toEqual([5408,4096]);
  expect(visibleWater.filter).toBe('auto');
  for(const {x,y,rgba:[r,g,b,a]} of visibleWater.points){
   expect(a).toBe(255);
@@ -979,7 +994,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  // Diagnostic camera changes affect only SVG presentation in this isolated
  // browser. They never inject campaign state, move cities or execute orders.
  const originalBox=await map.getAttribute('viewBox');await map.scrollIntoViewIfNeeded();
- for(const[name,box]of [['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
+ for(const[name,box]of [['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
   await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),box);const path=join(testInfo.outputDir,name+'.png');await map.screenshot({path});await testInfo.attach(name,{path,contentType:'image/png'});
  }
  const hidden=await page.addStyleTag({content:'#world-map .city-hit,#world-map .map-city-name{visibility:hidden}'});const emptyPath=join(testInfo.outputDir,'road-junction-without-city-icons.png');await map.screenshot({path:emptyPath});await testInfo.attach('road-junction-without-city-icons',{path:emptyPath,contentType:'image/png'});await hidden.evaluate(node=>node.remove());await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),originalBox);
