@@ -63,18 +63,15 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
  try{
   const page=await browser.newPage();
   analyzed=await page.evaluate(async({ground,paths,algorithm,spans})=>{
-   const image=new Image();image.src=ground;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
-   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);const pixels=ctx.getImageData(0,0,image.width,image.height).data;
+   const image=new Image();image.src=ground;await image.decode();
+   if(image.width!==1352||image.height!==1024)throw Error('Unexpected bridge grid');
    const extra=new Uint8Array(image.width*image.height/4);
    for(const [start,n] of spans)extra.fill(1,start,start+n);
    // Use the same two-unit samples and exact water colours as the painter.
    const water=(x,y)=>{
     const xx=Math.floor(x/2)*2,yy=Math.floor(y/2)*2;
     if(xx<0||yy<0||xx>=image.width||yy>=image.height)return false;
-    const i=(yy*image.width+xx)*4;
-    return !!extra[(yy>>1)*(image.width/2)+(xx>>1)]||
-     (pixels[i]===0&&pixels[i+1]===42&&pixels[i+2]===248)||
-     (pixels[i]===33&&pixels[i+1]===69&&pixels[i+2]===255);
+    return !!extra[(yy>>1)*(image.width/2)+(xx>>1)];
    };
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),element=document.createElementNS(svg.namespaceURI,'path');svg.append(element);document.body.append(svg);
    const find=(0,eval)('('+algorithm+')'),records=[];

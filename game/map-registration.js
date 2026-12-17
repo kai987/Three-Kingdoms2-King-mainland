@@ -18,7 +18,8 @@
   pingyuan:[[918,202],[906,210]],
   zhao:[[780,218],[785,225]],
   yizhou:[[1140,703],[1145,707]],
-  zhuya:[[565,885],[596,906]],
+  zhuya:[[565,885],[607,927]],
+  nanhai:[[741,775],[739,754]],
   luzon:[[1145,949],[1152,933]],
   yiling:[[614,487],[619,478]],
   chengyang:[[1052,300],[1051,298]],
@@ -101,42 +102,61 @@
  // passage before smoothing. A single voyage can use both channels.
  function voyages(d,a,b){
   const points=[a.split(' ').map(Number),...Array.from(d.matchAll(/Q([\d.]+) ([\d.]+)/g),m=>[+m[1],+m[2]]),b.split(' ').map(Number)];
-  if(a==='745 787'||b==='745 787'){
+  if(a==='743 779'||b==='743 779'){
    // From the estuary, fork outside the islands. Westbound traffic
    // skips the old eastern approach instead of doubling back to it.
-   const arriving=b==='745 787';
+   const arriving=b==='743 779';
    if(arriving)points.reverse();
-   const channel=[[744,795],[742,805],[749,816]];
+   const channel=[[743,788],[743,799],[745,805],[746,811],[747,815],[745,822],[745,826]];
    if(points.at(-1)[0]<745){
     const join=points.findIndex(([x],index)=>index>0&&x<=740);
-    points.splice(1,join-1,...channel,[751,830]);
-   }else points.splice(1,0,...channel,[767,826]);
+    points.splice(1,join-1,...channel,[748,837]);
+   }else points.splice(1,0,...channel,[768,832]);
    if(arriving)points.reverse();
   }
   const eastbound=points[0][0]<points.at(-1)[0];
   if(eastbound)points.reverse();
+  // Round the Red River delta outside the coastal islands. Preserve
+  // both port endpoints even on the short Hepu–Jiaozhi crossing.
+  if(points.at(-1)[0]<=455){
+   const west=points.at(-1)[0];
+   const first=points.findIndex(([x,y],i)=>i>0&&x<532&&x>=444&&y<899);
+   if(first>0){
+    let end=first;
+    while(end<points.length-1&&points[end][0]>=444&&points[end][1]<899)end++;
+    const via=points[0][0]===455?[[462,886],[459,900]]:
+      [[510,875],[486,887],...(west===455?[[470,889]]:[[463,898],[441,904]])];
+    points.splice(first,end-first,...via);
+   }else if(points[0][0]===455)points.splice(1,0,[462,886],[459,900]);
+  }
   const southern=points.some(([x,y])=>x===564&&y===980);
   const i=points.findIndex(([x,y])=>x>=572&&x<670&&y>=868&&y<=908);
   if(i<1)return series(eastbound?points.reverse():points);
   let j=i;
   while(j<points.length-1&&points[j][0]>=(southern?540:566))j++;
-  const channel=southern?[[654,909],[636,939],[596,978],[564,991]]
-                         :[[665,889],[640,888],[622,891],[600,892],[578,892],[565,889]];
+  const channel=southern?[[675,938],[648,970],[615,998],[580,1012],[539,1002]]
+                         :[[671,899],[646,908],[622,908],[601,911],[581,911],[565,904]];
   points.splice(i,j-i,...channel);
   return series(eastbound?points.reverse():points);
  }
  // Published campaigns retain the canonical port and travel time. Move
  // each visual endpoint on both sides of the sea/land transfer.
- const harbours={'552 868':'552 903','1120 688':'1132 696','1134 925':'1132 923',
-   '796 824':'745 787','716 852':'709 823','532 844':'532 836'};
+ const harbours={'552 868':'567 921','1120 688':'1132 696','1134 925':'1132 923',
+   '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879','763 432':'710 426'};
  function project(piece,arriving){
+  const pair0=endpoints(piece),rivers=root.GameMapRivers;
+  if(pair0&&rivers){
+   const [from,to]=pair0;
+   const line=rivers[from+':'+to],back=rivers[to+':'+from];
+   if(line||back)return 'M'+(line||back.slice().reverse()).map(p=>p.join(' ')).join('L');
+  }
   const pier=piece.replace(/^M([\d.]+ [\d.]+)(?=[LQ])|L([\d.]+ [\d.]+)$/g,
    (match,first,last)=>harbours[first||last]?match[0]+harbours[first||last]:match);
   const base=stroke(pier,arriving),pair=endpoints(base);
   if(!pair)return base;
   const [a,b]=pair;
   if(base.includes('Q580 872 ')||base.includes('Q596 876 ')||base.includes('Q564 980 ')||
-     ((a==='745 787'||b==='745 787')&&base.includes('Q')))return voyages(base,a,b);
+     (([a,b].some(p=>['743 779','455 879','532 842'].includes(p)))&&base.includes('Q')))return voyages(base,a,b);
   const south='638 363',north='642 321';
   const start=a===south&&b===north?'650 308':forks[a]||a;
   const end=b===south&&a===north?'650 308':forks[b]||b;

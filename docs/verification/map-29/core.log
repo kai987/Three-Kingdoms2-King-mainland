@@ -1,23 +1,23 @@
-[WebServer] (node:34254) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (node:2784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 8 tests using 1 worker
 
-(node:34273) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:2785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:568:1 › faction resources show current allies and large factions receive 40 command books (13.2s)
-  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:956:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (8.6s)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:568:1 › faction resources show current allies and large factions receive 40 command books (12.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:956:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (9.1s)
 
-  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1501:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.7s)
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1501:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.3s)
 
-  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1552:1 › Map 2.0 switches live topics without resetting the camera or changing saves (9.4s)
-(node:37705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1552:1 › Map 2.0 switches live topics without resetting the camera or changing saves (8.2s)
+(node:6109) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:568:1 › faction resources show current allies and large factions receive 40 command books (12.8s)
-  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:956:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (9.3s)
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:956:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (10.1s)
 
-  ✓  7 [touch-chromium] › tests/browser_ui.spec.mjs:1501:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.0s)
+  ✓  7 [touch-chromium] › tests/browser_ui.spec.mjs:1501:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.7s)
 
-  ✓  8 [touch-chromium] › tests/browser_ui.spec.mjs:1552:1 › Map 2.0 switches live topics without resetting the camera or changing saves (8.3s)
+  ✓  8 [touch-chromium] › tests/browser_ui.spec.mjs:1552:1 › Map 2.0 switches live topics without resetting the camera or changing saves (8.4s)
 
   8 passed (1.3m)

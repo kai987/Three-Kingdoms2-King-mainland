@@ -116,7 +116,7 @@ for(const layer of ['${roads}','${expansionRoads}','${regionalRoads}','${navigab
 console.log('road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed');
 
 // Map 2.9 registration is shared by the road bed, military columns and march
-// previews. All surveyed legs must connect without moving a navigable reach.
+// previews. All surveyed legs must connect with the same ports on the road and river sides.
 {
  require('../game/map-corridors.js');
  require('../game/map-registration.js');
@@ -129,7 +129,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
  const changes=catalog.cities.filter(c=>position(c)!==c.position);
- assert.equal(changes.length,23);
+ assert.equal(changes.length,24);
  assert.deepEqual(position({id:'hedong',position:[11,22]}),[11,22]);
  assert.equal(sites.hedong,'650 308');
  assert.equal(sites.xiangyang,'707 437');
@@ -146,15 +146,23 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
     if(part.mode==='land')connections.add([first(piece),last(piece)].sort().join(':'));
    }
    if(part.mode==='sea'){
-    const ports={'1120 688':'1132 696','1134 925':'1132 923','552 868':'552 903',
-                 '796 824':'745 787','716 852':'709 823','532 844':'532 836'};
-    if(d.includes('Q622 891 '))straits++;
-    if(!ports[first(part.d)]&&!ports[last(part.d)]&&!d.includes('Q622 891 ')&&!d.includes('Q596 978 ')){
+    const ports={'1120 688':'1132 696','1134 925':'1132 923','552 868':'567 921',
+                 '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879'};
+    if(d.includes('Q622 908 '))straits++;
+    if(!ports[first(part.d)]&&!ports[last(part.d)]&&!d.includes('Q622 908 ')&&!d.includes('Q615 998 ')){
      assert.equal(d,part.d,label+' outside new coasts');
     }
     assert.equal(first(d),ports[first(part.d)]||first(part.d));
     assert.equal(last(d),ports[last(part.d)]||last(part.d));
-   }else if(part.mode!=='land')assert.equal(d,part.d,label+' water geometry');
+   }else if(part.mode==='river'){
+    const a=first(part.d),b=last(part.d);
+    const revised=GameMapRivers[a+':'+b]||GameMapRivers[b+':'+a];
+    if(!revised)assert.equal(d,part.d,label+' unsurveyed river geometry');
+    else{
+     const knots=GameMapRivers[a+':'+b]?revised:revised.slice().reverse();
+     assert.equal(d,'M'+knots.map(p=>p.join(' ')).join('L'),label+' surveyed water geometry');
+    }
+   }
    endpoint=last(d);
   }
   assert.equal(endpoint,sites[row.to],label);
@@ -169,5 +177,5 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const trunks=GameMapRegistration.bed(city_road_bed.path).split(/(?=M)/);
  const unmatched=trunks.map(d=>[first(d),last(d)].sort().join(':')).filter(k=>!connections.has(k));
  assert.deepEqual(unmatched,[],'every visible trunk belongs to a usable route');
- console.log('Map 2.9:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, unchanged rivers and matching military curves');
+ console.log('Map 2.9:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
 }

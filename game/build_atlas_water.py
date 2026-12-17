@@ -5,6 +5,7 @@ import hashlib
 import json
 from math import floor, hypot
 from pathlib import Path
+from xml.etree import ElementTree
 
 from build_portrait_manifest import png_pixels
 
@@ -89,11 +90,66 @@ def connected(cells):
     return not rest
 
 
+BENDS = ROOT/'config/river-bends-29.json'
+NETWORK = ROOT/'config/river-network.json'
+HISTORIC = ROOT/'map-source/historic-water.svg'
+
+
+def river_lines():
+    """Key each display curve by the original, directed navigation terminals."""
+    changes = json.loads(BENDS.read_bytes())
+    network = json.loads(NETWORK.read_bytes())
+    reaches = {r['id']:r for r in network['reaches']}
+    def terminal(node):
+        return changes['ports'].get(node,network['nodes'][node]['position'])
+
+    lines = {}
+    for name,via in changes['reaches'].items():
+        reach = reaches[name]
+        start,end = reach['points'][0],reach['points'][-1]
+        key = ' '.join(map(str,start))+':'+' '.join(map(str,end))
+        lines[key] = [terminal(reach['from']),*via,terminal(reach['to'])]
+    return lines
+
+
+def redraw(old,sea):
+    # Remove only the named strokes being retraced. Keep lakes and every
+    # tributary at a shared confluence. The source SVG includes a west inset.
+    svg = ElementTree.parse(HISTORIC).getroot()[0]
+    assert svg.get('transform')=='translate(-136 0)'
+    retired,protected = set(),set()
+    for group in svg:
+        name = group.get('data-river')
+        for rect in group:
+            if rect.get('x') is None:
+                continue
+            x,y,w,h = (int(rect.get(k)) for k in ('x','y','width','height'))
+            for j in range(y,y+h,2):
+                for i in range(x-136,x+w-136,2):
+                    replace = (name=='yellow' and i>=292 or name=='yangtze' and i>=335
+                               or name=='han' or name=='pearl' and i>=611)
+                    (retired if replace else protected).add(j//2*W+i//2)
+    water = old - (retired-protected)
+    changes = json.loads(BENDS.read_bytes())
+    routes = river_lines()
+    for key,pts in list(routes.items())+list(changes['unserved'].items()):
+        # Use the same Catmull-Rom knots for the navigable centre lines.
+        width = 6.0 if 480<=pts[0][1]<740 else 4.8
+        cells = stroke(pts,width)
+        if not connected(cells-sea):
+            raise ValueError('disconnected river '+key)
+        water |= cells-sea
+    # Very short reaches kept at their surveyed piers at Tongguan.
+    water |= stroke([[639,326],[641,326],[657,325]],4.8)
+    return water
+
+
 def build():
     spec = json.loads(SPEC.read_bytes())
     southern = json.loads((ROOT/'config/southern-29.json').read_bytes())
     spec['rivers'].update(southern['rivers'])
-    sea,old = surface()
+    sea,base = surface()
+    old = redraw(base,sea)
     drawn = {key:lake(pts) for key,(_,pts) in spec['lakes'].items()}
     for key,(_,_,width,pts) in spec['rivers'].items():
         drawn[key] = stroke(pts,width)
@@ -110,9 +166,13 @@ def build():
         elif y//2*W+x//2 not in target or not (drawn[key]&target):
             raise ValueError('bad outlet '+key)
     extra = set.union(*drawn.values()) - sea - old
+    complete = old | extra
     return dict(sha256=hashlib.sha256(SPEC.read_bytes()).hexdigest(),
+                inputs={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest()
+                        for f in (BENDS,NETWORK,HISTORIC,ROOT/'config/southern-29.json')},
+                removed=spans(base-complete), added=spans(complete-base),
                 lakes=len(spec['lakes']),rivers=len(spec['rivers']),additional=len(extra),
-                spans=spans(extra))
+                spans=spans(complete))
 
 
 if __name__ == '__main__':
@@ -125,4 +185,4 @@ if __name__ == '__main__':
             raise SystemExit('Rebuild atlas-water.json')
     else:
         OUT.write_text(raw)
-    print(json.dumps({k:v for k,v in result.items() if k!='spans'}))
+    print(json.dumps({k:v for k,v in result.items() if k not in ('spans','added','removed')}))

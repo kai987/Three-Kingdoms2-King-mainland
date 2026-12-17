@@ -38,7 +38,7 @@ y,x = np.mgrid[:1024:2,:1352:2]
 xy = np.column_stack((x.ravel(),y.ravel()))
 tree = cKDTree(warp(xy))
 islands = {'yizhou': (1155,719,120.97,23.75,32,33,.33),
-           'zhuya': (582,900,110,20,41,42,0),
+           'zhuya': (588,911,110,20,42,44,0),
            'luzon': (1140,920,121,18.6,29,25,.09)}
 
 def project(key):
@@ -49,7 +49,8 @@ def project(key):
         return [round(cx+(lon-e)*sx-tilt*dy),round(cy+dy)]
     return xy[tree.query(geo[key])[1]].tolist()
 
-sea,water = surface()
+sea,_ = surface()
+water = set()
 for start,n in json.loads((GAME/'map-source/atlas-water.json').read_bytes())['spans']:
     water.update(range(start,start+n))
 wet = sea | water

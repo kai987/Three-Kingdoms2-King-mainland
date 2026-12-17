@@ -17,9 +17,9 @@ const inputs = ['render_regional_map.cjs','config/southern-29.json','build_map_r
                 'build_regional_relief.py','map-source/elevation-tiles.sha256','config/water-corrections.json'];
 require('./map-relief.js');
 
-// Keep the same two-pixel world grid as the realm layer. Recover rivers from
-// the clean water raster under bridges and castles, never from road colours.
-async function paint({grid, land, hydro, levels, ridges, geography, additions}) {
+// Keep the same two-pixel world grid as the realm layer. Use the compiled
+// hydrography, including replacements for the retired river corridors.
+async function paint({grid, land, levels, ridges, geography, additions}) {
   const {width:w, height:h, step} = grid;
   const W = w*step, H = h*step, scale = 4;
   const canvas = document.createElement('canvas');
@@ -32,20 +32,15 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
     await image.decode();
     return image;
   }
-  const atlas = await texture(land), streams = await texture(hydro);
-  if (step!==2 || W!==1352 || H!==1024 || streams.naturalWidth!==W || streams.naturalHeight!==H
-      || atlas.naturalWidth!==1448 || atlas.naturalHeight!==1086) throw Error('Unexpected regional source dimensions');
-  ctx.drawImage(streams,0,0);
-  const pixels = ctx.getImageData(0,0,W,H).data;
+  const atlas = await texture(land);
+  if (step!==2 || W!==1352 || H!==1024 || atlas.naturalWidth!==1448 || atlas.naturalHeight!==1086)
+    throw Error('Unexpected regional source dimensions');
   const ocean = new Uint8Array(w*h), river = new Uint8Array(w*h);
   let n=0;
   for (const ch of atob(grid.runs)) {
     const run=ch.charCodeAt(0);
     for (let i=0;i<=(run&63);i++,n++) {
-      const p=4*step*(Math.floor(n/w)*W+n%w);
       ocean[n]=Number(run<64);
-      river[n]=Number(!ocean[n] && ((pixels[p]===0 && pixels[p+1]===42 && pixels[p+2]===248) ||
-                          (pixels[p]===33 && pixels[p+1]===69 && pixels[p+2]===255)));
     }
   }
   if (n!==ocean.length) throw Error('Incomplete world grid');
@@ -85,7 +80,9 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
         total+=d[k]*wt;weights+=wt;
       }
       const curve=.24*mean+.76*total/weights;
-      smooth[i]=mask[i]?Math.max(.52,curve):Math.min(-.88,curve);
+      // Leave room for the wave perturbation inside one-cell tidal inlets.
+      const core=mask===ocean ? .80 : .52;
+      smooth[i]=mask[i]?Math.max(core,curve):Math.min(-.88,curve);
     }
     return smooth;
   }
@@ -366,7 +363,7 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
   // between the Cordillera and the Sierra Madre for the Cagayan Valley.
   for(const [x,y,width,height,lean] of [[1140,939,14,24,-.16],[1137,956,18,25,-.12],
        [1130,969,16,21,-.24],[1169,942,9,19,-.06],[1164,957,10,18,-.35],
-       [1149,978,10,24,-.46],[1111,995,9,18,.22],[563,946,25,16,-.31]]){
+       [1149,978,10,24,-.46],[1111,995,9,18,.22],[570,962,25,16,-.31]]){
     sites.push({kind:6,x,y,width,height,lean,flip:false});counts[6]++;
   }
   // Follow the low Phu Phan watershed between Songkhram and Chi.
@@ -478,8 +475,8 @@ async function main() {
     const data=name=>'data:image/png;base64,'+read(name).toString('base64');
     const levels=require('node:zlib').inflateSync(read(heights)).toString('base64');
     const spec=JSON.parse(read(atlas)),layer=JSON.parse(read(extra));
-    if(layer.sha256!==sha(read(atlas)))throw Error('Rebuild atlas water');
-    const {webp,...stats}=await page.evaluate(paint,{geography:spec,additions:layer.spans,grid:global.GameMapRelief,land:data(ground),ridges:data(peaks),hydro:data(water),levels});
+    if(layer.sha256!==sha(read(atlas))||Object.entries(layer.inputs).some(([name,sum])=>sha(read(name))!==sum))throw Error('Rebuild atlas water');
+    const {webp,...stats}=await page.evaluate(paint,{geography:spec,additions:layer.spans,grid:global.GameMapRelief,land:data(ground),ridges:data(peaks),levels});
     const output=Buffer.from(webp,'base64');
     const sprites=await page.evaluate(towns,data(forts));
     const townsByName={};

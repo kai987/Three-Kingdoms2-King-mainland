@@ -69,6 +69,11 @@ def safe_read(root, name):
 def verify_regional_map(raw, assets=None):
     """Reject stale artwork without needing a browser to package the site."""
     record = json.loads(safe_read(HERE, 'map-source/regional-render.json'))
+    water = json.loads(safe_read(HERE, 'map-source/atlas-water.json'))
+    for name in ('config/river-bends-29.json', 'config/river-network.json',
+                 'map-source/historic-water.svg', 'config/southern-29.json'):
+        if water.get('inputs',{}).get(name) != sha256(safe_read(HERE, name)):
+            raise ValueError('Stale atlas water. Run game/build_atlas_water.py')
     sources = ('render_regional_map.cjs', 'config/southern-29.json', 'build_map_relief.py', 'config/atlas-28.json', 'map-source/atlas-water.json',
                'build_atlas_water.py', 'map-source/regional-land.png',
                'map-source/ridges.png', 'map-source/forts.png',

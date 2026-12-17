@@ -38,6 +38,21 @@ function crossed(d){
  return [...hits];
 }
 const audit={seaLegs:0,detoured:0,pearlWest:[],before:{},after:{}};
+const inland=new Set(),water=require(root+'map-source/atlas-water.json');
+for(const [start,n] of water.spans)for(let j=0;j<n;j++)inland.add(start+j);
+audit.waterways={};
+for(const [id,row] of Object.entries(routes))for(const part of row.parts)if(part.mode==='river'){
+ const d=GameMapRegistration.path(part.d,row.to);
+ if(d===part.d)continue;
+ let count=0;
+ for(const [x,y] of points(d)){
+  const index=Math.floor(y/2)*width+Math.floor(x/2);
+  assert.ok(inland.has(index)||!cells[index],id+' dry river at '+[x,y]);
+  count++;
+ }
+ (audit.waterways[id]??=[]).push(count);
+}
+assert.equal(Object.values(audit.waterways).flat().length,57);
 const bank=routes['cangwu:nanhai:river'].parts.at(-1);
 assert.equal(bank.mode,'land');
 const bankPath=GameMapRegistration.path(bank.d,'nanhai');
@@ -49,7 +64,7 @@ for(const [id,row] of Object.entries(routes))for(const part of row.parts)if(part
  audit.seaLegs++;
  const d=GameMapRegistration.path(part.d);
  if(d!==part.d)audit.detoured++;
- if(d.startsWith('M745 787')&&+d.split('L').at(-1).split(' ')[0]<745){
+ if(d.startsWith('M743 779')&&+d.split('L').at(-1).split(' ')[0]<745){
   const east=Math.max(...Array.from(points(d),p=>p[0]));
   assert.ok(east<755);
   audit.pearlWest.push(id);

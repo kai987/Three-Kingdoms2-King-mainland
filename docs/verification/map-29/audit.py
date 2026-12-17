@@ -52,7 +52,9 @@ def audit():
 
     spec = json.loads((GAME/'map-source/atlas-water.json').read_bytes())
     extra = {p for start,length in spec['spans'] for p in range(start,start+length)}
-    assert len(extra) == spec['additional']
+    additions = {p for start,n in spec['added'] for p in range(start,start+n)}
+    retired = {p for start,n in spec['removed'] for p in range(start,start+n)}
+    assert not (additions & retired)
     counts = collections.Counter()
     differences = collections.defaultdict(list)
     errors = []
@@ -61,7 +63,9 @@ def audit():
         y,x = divmod(cell,width)
         u,v = x*2,y*2
         offset = (1352*v+u)*4
-        inland = cell in extra or water[offset:offset+3] in (bytes([0,42,248]),bytes([33,69,255]))
+        original = cost and water[offset:offset+3] in (bytes([0,42,248]),bytes([33,69,255]))
+        inland = cell in additions or (original and cell not in retired)
+        assert bool(inland)==(cell in extra),cell
         category = 'sea' if not cost else 'river' if inland else 'land'
         counts[category] += 1
         # Average the four central display pixels of each two-unit world cell.
@@ -87,7 +91,7 @@ def audit():
         assert aliases[world['background']]=='/assets/map-road-centers.png'
         scenarios.append(file.stem)
     assert len(scenarios)==29
-    assert counts == {'land':251675-len(extra), 'river':8680+len(extra), 'sea':85757}
+    assert counts == {'land':247777, 'river':13212, 'sea':85123}
     return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), scenarios=scenarios,
                 cells=counts, blue_minus_red={k:[min(d),max(d)] for k,d in differences.items()},
                 errors=errors, regions_rgb=regions, projected_metres=profiles())

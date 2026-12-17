@@ -17,7 +17,6 @@ assets = GAME/'assets'
 relief = json.loads((GAME/'map-relief.js').read_text().split('=', 1)[1].strip(' ;\n'))
 codes = bytes(v >> 6 for v in base64.b64decode(relief['runs']) for _ in range((v & 63)+1))
 assert len(codes) == 676*512
-_, water = png_pixels((GAME/'map-source/hydrology-ground.png').read_bytes(), SIZE)
 mask = assets/'map-land.png'
 _, rgba = png_pixels(mask.read_bytes(), SIZE)
 land = bytearray(W*H)
@@ -26,9 +25,9 @@ extra = {p for start,length in addition['spans'] for p in range(start,start+leng
 for n, cost in enumerate(codes):
     y, x = divmod(n, W//2)
     i = y*2*W+x*2
-    if cost and n not in extra and water[4*i:4*i+3] not in (b'\0\x2a\xf8', b'\x21\x45\xff'):
+    if cost and n not in extra:
         land[i] = land[i+1] = land[i+W] = land[i+W+1] = 1
-assert sum(land) == (251675-len(extra))*4
+assert sum(land) == 247777*4
 assert all(pixel == 255*expected for pixel, expected in zip(rgba[3::4], land))
 sites = dict(western_mountains=(58,360), central_plain=(815,330), northern_steppe=(534,42),
              southern_hills=(310,760), sichuan=(381,510), luzon=(1143,962))

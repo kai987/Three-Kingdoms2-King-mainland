@@ -10,23 +10,19 @@ const grid='map-source/regional-metres.zlib', water='map-source/hydrology-ground
 const extra='map-source/atlas-water.json';
 require('./map-relief.js');
 
-async function draw({heights,relief,hydro,additions}){
+async function draw({heights,relief,additions}){
  const w=1352,h=1024,canvas=document.createElement('canvas');
  canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
- const source=new Image();source.src=hydro;await source.decode();
- if(source.width!==w||source.height!==h||relief.step!==2)throw Error('Unexpected hydrology');
- ctx.drawImage(source,0,0);
+ if(relief.step!==2)throw Error('Unexpected hydrology');
  const levels=new Uint16Array(Uint8Array.from(atob(heights),c=>c.charCodeAt(0)).buffer);
- const stream=ctx.getImageData(0,0,w,h).data,ground=new Uint8Array(w*h);
+ const ground=new Uint8Array(w*h);
  let n=0;
  for(const c of atob(relief.runs)){
   const run=c.charCodeAt(0);
   for(let i=0;i<=(run&63);i++,n++){
    if(run<64)continue;
-   const p=Math.floor(n/relief.width)*2*w+2*(n%relief.width),k=p*4;
-   if((stream[k]===0&&stream[k+1]===42&&stream[k+2]===248)||
-      (stream[k]===33&&stream[k+1]===69&&stream[k+2]===255))continue;
+   const p=Math.floor(n/relief.width)*2*w+2*(n%relief.width);
    ground[p]=ground[p+1]=ground[p+w]=ground[p+w+1]=1;
   }
  }
@@ -104,8 +100,7 @@ async function main(){
  };
  try{
   const page=await browser.newPage();
-  const result=await page.evaluate(draw,{additions:JSON.parse(read(extra)).spans,relief:global.GameMapRelief,heights:zlib.inflateSync(read(grid)).toString('base64'),
-   hydro:'data:image/png;base64,'+read(water).toString('base64')});
+  const result=await page.evaluate(draw,{additions:JSON.parse(read(extra)).spans,relief:global.GameMapRelief,heights:zlib.inflateSync(read(grid)).toString('base64')});
   let total=0;
   for(const [file,encoded] of Object.entries(result)){
    const bytes=Buffer.from(encoded,'base64');total+=bytes.length;

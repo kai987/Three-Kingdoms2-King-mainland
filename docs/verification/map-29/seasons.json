@@ -1,13 +1,13 @@
 {
-  "mask_sha256": "b3f3037d9b6c5d819f17a7fa62ec679b1c302b66193dc425e2354cc895d34052",
-  "mask_bytes": 58315,
-  "water_pixels": 394932,
-  "land_pixels": 989516,
-  "total_bytes": 3386557,
+  "mask_sha256": "a8831f44df1c73dd82c2eb5609d46842ab12620b58bc6db062061b75d1a395e9",
+  "mask_bytes": 59363,
+  "water_pixels": 393340,
+  "land_pixels": 991108,
+  "total_bytes": 3404253,
   "layers": {
     "spring": {
-      "bytes": 858204,
-      "sha256": "1a735885e0f701423acb4da20e459d7096d35a550842663a3e916fa2dc77502e",
+      "bytes": 862236,
+      "sha256": "b95107c32385d6c64c1dc2f0e252dbaed8592621380a374f9ac43a801dd27ad7",
       "water_errors": 0,
       "rgba": {
         "western_mountains": [
@@ -49,8 +49,8 @@
       }
     },
     "summer": {
-      "bytes": 835128,
-      "sha256": "b6e9d6c3f73e8e7d34b6003f431412049875e7e62d79aa2febbf89db204b2f92",
+      "bytes": 841866,
+      "sha256": "6347351575639003d3cc3b5778af8a2dc1ccf63177f67214bd6885f5c40107cc",
       "water_errors": 0,
       "rgba": {
         "western_mountains": [
@@ -62,23 +62,23 @@
         "central_plain": [
           57,
           140,
-          49,
+          48,
           102
         ],
         "northern_steppe": [
           41,
-          127,
-          47,
+          126,
+          45,
           55
         ],
         "southern_hills": [
           40,
-          125,
+          124,
           55,
           113
         ],
         "sichuan": [
-          50,
+          51,
           130,
           53,
           109
@@ -92,8 +92,8 @@
       }
     },
     "autumn": {
-      "bytes": 967284,
-      "sha256": "d47f6e6a293b04a9010b18a001bf5db404427950a687a2b522b7fcf423270e06",
+      "bytes": 971970,
+      "sha256": "af0425615479bba93b26207e554cd3588f742d8e08b9e55e14f7af93e55c80b0",
       "water_errors": 0,
       "rgba": {
         "western_mountains": [
@@ -105,7 +105,7 @@
         "central_plain": [
           218,
           155,
-          32,
+          33,
           74
         ],
         "northern_steppe": [
@@ -117,13 +117,13 @@
         "southern_hills": [
           134,
           128,
-          45,
+          44,
           85
         ],
         "sichuan": [
-          213,
+          212,
           155,
-          38,
+          37,
           79
         ],
         "luzon": [
@@ -135,12 +135,12 @@
       }
     },
     "winter": {
-      "bytes": 667626,
-      "sha256": "12c9309921e8f2ebd4109860a144b45c86fc43cedc1234b05b97350267981a53",
+      "bytes": 668818,
+      "sha256": "2962cd135b63d0aa8e92ec5ede8080da129860a16ab0525f903c9510e5064744",
       "water_errors": 0,
       "rgba": {
         "western_mountains": [
-          211,
+          210,
           222,
           229,
           207
@@ -170,9 +170,9 @@
           70
         ],
         "luzon": [
-          57,
-          97,
-          81,
+          56,
+          96,
+          80,
           48
         ]
       }

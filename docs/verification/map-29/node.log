@@ -14,7 +14,7 @@ Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional 
 map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
 Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
 road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
-Map 2.9: 23 moved sites, 515 connected routes, 52 strait passages, unchanged rivers and matching military curves
+Map 2.9: 24 moved sites, 515 connected routes, 52 strait passages, registered rivers and matching military curves
 loading cover: explicit bilingual start, inert application, truthful progress, shared title music and mute, retained retry/errors, pixel artwork and reduced motion passed
 browser scopes: all 83 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed
 capacity UI: original four-group commands, keyboard focus and city/campaign selection, unchanged action guards, concise 99-member roster, 10-member deployment, weighted daily ration selection, route/destination limits, exploration guards and atomic overflow passed

@@ -101,10 +101,14 @@ def project(dem):
     dx,dy = south["taiwan"]["move"]
     for region,cx,cy,e,n,sx,sy,tilt in [
             ((abs(x-1143-dx)<48)&(abs(y-711-dy)<65),1143+dx,711+dy,120.97,23.75,32,33,.33),
-            ((x>=524)&(x<672)&(y>=818)&(y<962),*south['projection']['hainan']),
+            ((x>=526)&(x<670)&(y>=835)&(y<1010),*south['projection']['hainan']),
             ((x>=1074)&(x<1200)&(y>=908),*south['projection']['luzon'])]:
         lon[region]=(e+(x-cx+tilt*(y-cy))/sx)[region]
         lat[region]=np.broadcast_to(n-(y-cy)/sy,lat.shape)[region]
+    cx,cy,e,n,sx,sy = south['projection']['ryukyu']
+    area = (x>=1196)&(y>=566)&(y<728)
+    lon[area] = np.broadcast_to(e+(x-cx)/sx,lon.shape)[area]
+    lat[area] = np.broadcast_to(n-(y-cy)/sy,lat.shape)[area]
     # Match the existing Viet Tri–Hanoi–Gulf alignment. Blend the margins
     # into the campaign warp so that the uplands join Laos continuously.
     weight=np.clip(np.minimum(1-abs(x-382)/126,1-abs(y-872)/115)*3,0,1)

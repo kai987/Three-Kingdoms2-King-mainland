@@ -1166,7 +1166,8 @@ function renderMap(){
  const navigableRivers=(preview?.river_routes||view.catalog.river_routes||[]).filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(!firstAccess(part))return '';
   if(part.mode==='river'){const forward=JSON.stringify(part.points),backward=JSON.stringify([...part.points].reverse()),key=forward<backward?forward:backward;if(drawnRiverReaches.has(key))return '';drawnRiverReaches.add(key);}
-  const d=part.mode==='river'?smoothMapPath(part.points):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});
+  const stream=part.mode==='river'?smoothMapPath(part.points):null;
+  const d=stream?(globalThis.GameMapRegistration?.path(stream)??stream):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});
   const arrow=r.one_way&&index===r.draw.length-2?' marker-end="url(#oneway-river-arrow)"':'';
   return part.mode==='river'?`<path class="river-lane" d="${d}" data-river-route="${escapeHtml(r.id)}"${part.reach_id?' data-river-reach="'+escapeHtml(part.reach_id)+'"':''}${arrow}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');

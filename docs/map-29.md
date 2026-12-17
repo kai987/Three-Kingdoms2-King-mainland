@@ -8,7 +8,7 @@
 
 ## 海岸與山河
 
-雷州半島與海南的投影原點往南移了 26 個地圖單位。依最新參照圖，合浦以西的岸線斜向交趾，雷州東岸收窄後向南展開，高涼沿岸逐步轉向東北。珠江口向內展開，保留水道與離岸島，南海港靠近河口內側。
+雷州半島、海南與珠江口按使用者交州參照圖的同一比例定位。[舊圖](verification/map-29/leizhou-before.png)與[相同視角的新圖](verification/map-29/leizhou-matched.png)可比較徐聞南端及海南北岸的位置。依最新參照圖，合浦以西的岸線斜向交趾，雷州東岸收窄後向南展開，高涼沿岸逐步轉向東北。珠江口向內展開，保留水道與離岸島，南海港靠近河口內側。
 
 ![南海郡與珠江口](verification/map-29/pearl-estuary.png)
 
@@ -20,11 +20,19 @@
 
 ![呂宋北部兩平原](verification/map-29/luzon-plains.png)
 
-## 臺灣海峽與泰東北
+## 長江、黃河與漢江
+
+從[長江與漢水](verification/map-29/han-yangtze.png)看，巴郡至巴東一段折向東北，穿過三峽才進入荊江。洞庭湖出口往江夏的河段留有曲流，下游經彭蠡折向東北。漢水由[漢中](https://hzdqw.hanzhong.gov.cn/hzdfz/zyhj/202508/f98baa5ed1f1493bb77c29e6c4ff3eb4.shtml)穿越秦巴山區，過襄陽南折，在漢口匯入長江。襄陽船埠靠近城北，陸路和航線一同接回。
+
+[黃河](verification/map-29/yellow-course.png)由金城往北經河套，沿晉陝間峽谷南下，在潼關折東。下游按[東漢王景治河後的入海方向](https://sdb.yrcc.gov.cn/means/83)處理。比對 [Natural Earth 水系](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/)，參考現代河谷走向，保留古地圖海岸、渡口和通航關係。曲流取捨、河寬及支流位置受圖幅限制，無法精確還原每個年代的灘岸。
+
+## 臺灣海峽、琉球與泰東北
 
 臺灣本島連同夷洲及港口向東移 12、向南移 8 個地圖單位，離島保持原位。海峽中央橫斷面從 70 拓寬到 82 單位，航程與天數不變。
 
 ![臺灣海峽](verification/map-29/taiwan-strait.png)
+
+從臺灣東側往東北，可見八重山、宮古、沖繩與奄美一帶的[琉球島鏈](verification/map-29/ryukyu.png)。採 [Natural Earth](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-coastline/) 島岸輪廓，限制在現有圖幅，小島適度放大以便辨識。島嶼僅作地形，沒有新增城池或航線。
 
 泰東北南端超出原先的地圖範圍，因此只在南緣壓縮緯距。以[普潘山脈](https://link.springer.com/article/10.1007/s10708-024-11210-7)為分界，北面為沙功那空（色軍）盆地，南面為呵叻盆地。沿[湄公河](https://www.mrcmekong.org/geography/)補繪[頌堪河流域](https://portals.iucn.org/library/sites/library/files/documents/2006-017.pdf)、蒙河及奇河。山脊與低地取用投影後的高程，水系和耕地採示意畫法。
 

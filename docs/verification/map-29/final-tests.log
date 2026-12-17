@@ -19,6 +19,6 @@ test_server_allowlist_does_not_publish_private_config_or_history (test_remake_we
 test_terrain_image_cache_key_tracks_the_published_bitmap (test_remake_web_build.WebBuildBoundaries.test_terrain_image_cache_key_tracks_the_published_bitmap) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 13.193s
+Ran 19 tests in 13.432s
 
 OK

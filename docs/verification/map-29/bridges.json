@@ -3,18 +3,18 @@
   "land_strokes": 481,
   "baked_strokes": 218,
   "dynamic_strokes": 271,
-  "water_crossings": 148,
-  "unique_bridges": 138,
-  "baked_bridges": 84,
+  "water_crossings": 153,
+  "unique_bridges": 139,
+  "baked_bridges": 87,
   "dynamic_bridge_paths": 52,
   "existing_bridge_marks": 47,
   "long_crossings": [],
   "zangke_jiangzhou": [
-    "bridge-102",
-    "bridge-103"
+    "bridge-104",
+    "bridge-105"
   ],
   "zangke_fuling": [
-    "bridge-102",
-    "bridge-104"
+    "bridge-104",
+    "bridge-106"
   ]
 }

@@ -1,6 +1,6 @@
 Running 1 test using 1 worker
 
-(node:41198) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:9485) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
   ✓  1 [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves (12.2s)
 
