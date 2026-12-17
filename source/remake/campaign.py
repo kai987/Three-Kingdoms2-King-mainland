@@ -240,8 +240,9 @@ class Catalog:
         return ClimateMap(self.data)
 
     @cached_property
-    def previous_weather_hashes(self):
-        # Preserve strict identity for all rules outside the two earlier weather schedules.
+    def previous_catalog_hashes(self):
+        # Reconstruct only known predecessors. Hash the full catalog for each
+        # one, so unrelated changes still fail the edition check.
         try:
             raw = self.path.read_bytes()
         except OSError:
@@ -257,10 +258,29 @@ class Catalog:
         if any(rules.get(key) != facilities.RULES[key] for key in keys):
             return ()
         hashes = []
-        for previous in historical:
-            data['facility_rules'] = dict(rules, **previous)
+
+        def remember(schedule):
+            data['facility_rules'] = schedule
             encoded = (json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
             hashes.append(hashlib.sha256(encoded).hexdigest())
+
+        for previous in historical:
+            remember(dict(rules, **previous))
+
+        # Map 2.9 only adds two independent alternatives. The prior 513
+        # paths, slot IDs, transit variants and timings are unchanged.
+        travel = data.get('travel_rules', {})
+        if travel.get('geometry_sha256') == '827632507b43eb38d067a8326d558ea0661bc6ea782a7f7479ac1bfd0e099611':
+            additions = {'fengyi:hedong:pujin:land', 'nanjun:xiangyang:dangyang:land'}
+            for field in ('travel_routes', 'regional_roads'):
+                rows = data.get(field, [])
+                if sorted(r.get('id') for r in rows if r.get('id') in additions) != sorted(additions):
+                    return tuple(hashes)
+                data[field] = [r for r in rows if r.get('id') not in additions]
+            travel['geometry_sha256'] = '3c431d728f77f02e42e7f3ad5197e484c3d5e246c8608021192c3c3ab49bc70a'
+            remember(rules)
+            for previous in historical:
+                remember(dict(rules, **previous))
         return tuple(hashes)
 
     @cached_property
@@ -1118,7 +1138,7 @@ class Campaign(TravelCampaign, ExpandedCampaign):
             content = verified_save_content(payload)
             if content['scenario'] != self.catalog.data['id']:
                 raise GameError(INVALID_SAVE_MESSAGE)
-            if content['catalog_sha256'] != self.catalog.sha256 and content['catalog_sha256'] not in self.catalog.previous_weather_hashes:
+            if content['catalog_sha256'] != self.catalog.sha256 and content['catalog_sha256'] not in self.catalog.previous_catalog_hashes:
                 raise GameError('此存档与当前剧本版本不兼容。请使用创建存档时的游戏版本。')
             try:
                 raw = content['state'] if payload['version'] == 3 else deepcopy(content['state'])

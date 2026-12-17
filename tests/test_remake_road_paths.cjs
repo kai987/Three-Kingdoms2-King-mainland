@@ -115,14 +115,18 @@ for(const layer of ['${roads}','${expansionRoads}','${regionalRoads}','${navigab
 }
 console.log('road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed');
 
-// Map 2.8 registration is shared by the road bed, military columns and march
+// Map 2.9 registration is shared by the road bed, military columns and march
 // previews. All surveyed legs must connect without moving a navigable reach.
 {
+ require('../game/map-corridors.js');
  require('../game/map-registration.js');
  const {position,path}=globalThis.GameMapRegistration;
  const catalog=require('../game/data/campaigns/200-01.json');
  const sites=Object.fromEntries(catalog.cities.map(c=>[c.id,position(c).join(' ')]));
  const routes=Object.values(require('../game/config/route-geometry.json').routes);
+ assert.equal(routes.length,515);
+ let straits=0;
+ const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
  const changes=catalog.cities.filter(c=>position(c)!==c.position);
  assert.equal(changes.length,23);
@@ -135,7 +139,22 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
   for(const part of row.parts){
    const d=path(part.d,row.to);
    assert.equal(first(d),endpoint,label);
-   if(part.mode!=='land')assert.equal(d,part.d,label+' water geometry');
+   const pieces=d.split(/(?=M)/);
+   for(let i=0;i<pieces.length;i++){
+    const piece=pieces[i];
+    if(i)assert.equal(first(piece),last(pieces[i-1]),label+' internal junction');
+    if(part.mode==='land')connections.add([first(piece),last(piece)].sort().join(':'));
+   }
+   if(part.mode==='sea'){
+    const ports={'1120 688':'1132 696','1134 925':'1132 923','552 868':'552 903',
+                 '796 824':'745 787','716 852':'709 823','532 844':'532 836'};
+    if(d.includes('Q622 891 '))straits++;
+    if(!ports[first(part.d)]&&!ports[last(part.d)]&&!d.includes('Q622 891 ')&&!d.includes('Q596 978 ')){
+     assert.equal(d,part.d,label+' outside new coasts');
+    }
+    assert.equal(first(d),ports[first(part.d)]||first(part.d));
+    assert.equal(last(d),ports[last(part.d)]||last(part.d));
+   }else if(part.mode!=='land')assert.equal(d,part.d,label+' water geometry');
    endpoint=last(d);
   }
   assert.equal(endpoint,sites[row.to],label);
@@ -144,5 +163,11 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
   assert.equal(last(military),sites[row.to],label);
   assert.equal(military,row.parts.map(part=>path(part.d,row.to)).join(''),label+' columns match preview');
  }
- console.log('Map 2.8: '+changes.length+' moved sites, '+routes.length+' connected routes, unchanged waterways and matching military curves passed');
+ assert.equal(straits,52);
+ for(const key of Object.keys(GameMapCorridors))assert(connections.has(key),key);
+ const {city_road_bed}=require('../game/assets/map-presentation.json');
+ const trunks=GameMapRegistration.bed(city_road_bed.path).split(/(?=M)/);
+ const unmatched=trunks.map(d=>[first(d),last(d)].sort().join(':')).filter(k=>!connections.has(k));
+ assert.deepEqual(unmatched,[],'every visible trunk belongs to a usable route');
+ console.log('Map 2.9:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, unchanged rivers and matching military curves');
 }

@@ -229,7 +229,7 @@ function factionLedger({observer=false}={}){
    .filter(id=>names.has(id)).map(id=>escapeHtml(names.get(id))).join('、')||'—';
   const pigment=globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id);
   return `<tr data-faction-resources="${f.id}">
-  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="22" height="20" viewBox="-21 -19 42 37" color="${pigment}" aria-hidden="true" focusable="false">${castleSprite(factionCastleColors(f.id),'',globalThis.GameMapLandscape?.tier(view.catalog.city_profiles?.[f.city]))}</svg>${escapeHtml(names.get(f.id))}</th>
+  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="25" height="26" viewBox="3 -25 21 23" color="${pigment}" aria-hidden="true" focusable="false">${castleSprite(factionCastleColors(f.id),'','banner')}</svg>${escapeHtml(names.get(f.id))}</th>
   <td data-faction-cities="${f.id}">${r.cities}</td>
   ${observer?`<td data-faction-base="${f.id}" data-city-id="${escapeHtml(base||'')}">${base?escapeHtml(mapCityName(base)):'—'}</td>`:''}<td data-faction-allies="${f.id}">${allies}</td><td data-faction-officers="${f.id}">${r.officers}</td>
   <td data-faction-troops="${f.id}">${r.troops??'—'}</td><td>${r.reserves}</td><td>${r.gold}</td><td>${r.grain}</td></tr>`;
@@ -335,7 +335,7 @@ function factionCastleColors(id){
  }
 }
 function castleSprite([border,fill],position='',tier='normal'){
- const walls=globalThis.GameMapLandscape?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
+ const walls=globalThis.GameMapLandscape&&tier!=='banner'?`<use class="fort-walls" href="#fort-${tier}"${position}/>`:'';
  return `${walls}<use class="castle-border" href="#castle-outline-pixels"${position} fill="${escapeHtml(border)}"/><use class="castle-fill" href="#castle-fill-pixels"${position} fill="${escapeHtml(fill)}"/>`;
 }
 function smoothMapPath(points){
@@ -700,7 +700,7 @@ function selectFaction(){
   ${catalogSummary}${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
   <div class="choice-list">${option.factions.map(f=>`<label class="faction-choice">
     <input type="radio" name="faction" value="${f.id}" ${f.id===preferred?'checked':''}>
-    <svg class="faction-city-icon" width="26" height="24" viewBox="-21 -19 42 37" color="${globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id)}" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id),'',globalThis.GameMapLandscape?.tier(option.city_profiles?.[f.city]))}</svg>
+    <svg class="faction-city-icon" width="32" height="34" viewBox="3 -25 21 23" color="${globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id)}" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id),'','banner')}</svg>
     <span class="faction-choice-body"><span class="faction-choice-heading">
       <span class="faction-choice-name">${escapeHtml(factionDisplayName(f))}</span>
       <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
@@ -1108,7 +1108,7 @@ function renderMap(){
  const bakedRoads=baseBackgroundHref===mapBackgroundHref('/assets/map-road-centers.png');
  const bedCities=regional?[]:bakedRoads?board.filter(c=>!activeIds.has(c.id)||cityProfiles[c.id]?.kind==='frontier_outpost'):board;
  const repair=hasRoadBed&&!regional?`<g data-terrain-repair><defs><mask id="city-road-bed-mask" maskUnits="userSpaceOnUse" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}">${bakedRoads?'':`<path d="${escapeHtml(roadBed.repair_path||'')}" fill="none" stroke="white" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>`}<g shape-rendering="crispEdges">${bedCities.map(c=>{const[x,y]=mapPosition(c);return [...view.catalog.map_presentation.castle_fill_pixels,...view.catalog.map_presentation.castle_outline_pixels].map(([dx,dy])=>`<rect x="${x+dx}" y="${y+dy}" width="4" height="4" fill="white"/>`).join('');}).join('')}</g></mask></defs><g mask="url(#city-road-bed-mask)"><image href="${mapBackgroundHref(roadBed.ground)}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/></g></g>`:'';
- const cityRoadBed=hasRoadBed?`<g data-city-road-bed pointer-events="none">${repair}<defs><path id="map-land-geometry" d="${escapeHtml(globalThis.GameMapRegistration?.path(roadBed.path)??roadBed.path)}" fill="none"/></defs></g>`:'';
+ const cityRoadBed=hasRoadBed?`<g data-city-road-bed pointer-events="none">${repair}<defs><path id="map-land-geometry" d="${escapeHtml(globalThis.GameMapRegistration?.bed(roadBed.path)??roadBed.path)}" fill="none"/></defs></g>`:'';
  const permanentRoads=cityRoadBed?`<g data-road-tier="trunk" pointer-events="none"><use class="road-underlay" href="#map-land-geometry"/><use class="road-line" href="#map-land-geometry"/></g>`:'';
  const inactiveCastles=inactiveGround?board.filter(c=>inactiveIds.includes(c.id)&&!activeIds.has(c.id)).map(c=>{
   if(cityRoadBed||regional)return `<g data-inactive-city="${c.id}" pointer-events="none"/>`;
@@ -1134,8 +1134,9 @@ function renderMap(){
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
   const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}">${seal}</g>`:seal;
+  const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y)??[x-20,y-11,40,30];
   const actionable=mapAction?.targets.includes(c.id);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title>${sprite}<rect class="city-hit-area" x="${x-21}" y="${y-21}" width="42" height="42" fill="transparent"/><rect class="city-outline" x="${x-20}" y="${y-11}" width="40" height="30"/></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}<rect class="city-hit-area" x="${x-21}" y="${y-21}" width="42" height="42" fill="transparent"/></g>`;
  }).join('');
  const registeredPath=(points,options)=>{
   const d=landMapPath(points,options);
@@ -1150,7 +1151,7 @@ function renderMap(){
  }).join('');
  const drawnAccess=new Set(),drawnRiverReaches=new Set();
  const firstAccess=part=>{if(part.mode!=='land')return true;const key=mapAccessKey(part.points);if(drawnAccess.has(key))return false;drawnAccess.add(key);return true;};
- const expansionRoads=preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||!firstAccess(part)))return '';const d=part.mode==='sea'?smoothMapPath(part.points):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
+ const expansionRoads=preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
  const seaRoutes=hazardous?[...(preview?.sea_routes||view.catalog.sea_routes||[]),...(!preview?view.catalog.discovered_routes||[]:[])]:[];
  const discoveredIds=new Set(!preview?(view.catalog.discovered_routes||[]).map(r=>r.id||[r.from,r.to].sort().join(':')):[]);
  const seaPairs=new Set();
@@ -1158,7 +1159,7 @@ function renderMap(){
   const key=[r.from,r.to].sort().join(':');if(seaPairs.has(key)||!activeIds.has(r.from)||!activeIds.has(r.to))return false;seaPairs.add(key);return true;
  }).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(!firstAccess(part))return '';
-  const d=part.mode==='sea'?smoothMapPath(part.points):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';
+  const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';
   const discovered=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
   return part.mode==='sea'?`<path class="coastal-lane${discovered?' discovered-lane':''}" d="${d}" data-coastal-route="${r.from}-${r.to}" data-sea-route="${escapeHtml(r.id||r.from+'-'+r.to)}"${discovered?' data-discovered-route="'+escapeHtml(r.id||r.from+'-'+r.to)+'"':''}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');

@@ -1,4 +1,4 @@
-/* Map 2.8. Only the displayed coordinates change. Saved positions, route
+/* Map 2.9. Only the displayed coordinates change. Saved positions, route
  * lengths, campaign timing, ports and their navigation paths stay canonical. */
 'use strict';
 (function(root){
@@ -17,9 +17,9 @@
   lean:[[1005,259],[1000,209]],
   pingyuan:[[918,202],[906,210]],
   zhao:[[780,218],[785,225]],
-  yizhou:[[1140,703],[1133,699]],
-  zhuya:[[565,885],[568,882]],
-  luzon:[[1145,949],[1158,933]],
+  yizhou:[[1140,703],[1145,707]],
+  zhuya:[[565,885],[596,906]],
+  luzon:[[1145,949],[1152,933]],
   yiling:[[614,487],[619,478]],
   chengyang:[[1052,300],[1051,298]],
   qinghe:[[873,245],[876,238]],
@@ -78,8 +78,97 @@
   if(bend)return 'M'+start+'Q'+bend.join(' ')+' '+end;
   return 'M'+start+d.slice(1+pair[1].length,-pair[2].length)+end;
  }
+ // Canonical junctions shared with old orders, mapped to their respective
+ // banks. The north route turns at Hedong instead of revisiting the south bank.
+ const forks={'638 363':'643 334','642 321':'664 305','682 322':'698 310'};
+ const ends=/^M([\d.]+ [\d.]+).*?[LQ ]([\d.]+ [\d.]+)$/;
+ function endpoints(d){
+  const m=ends.exec(d);
+  if(!m)return null;
+  return [m[1],m[2]];
+ }
+ function series(points){
+  const n=points.length;
+  let d='M'+points[0].join(' ');
+  if(n>2)d+='L'+((points[0][0]+points[1][0])/2)+' '+((points[0][1]+points[1][1])/2);
+  for(let i=1;i<n-1;i++){
+   const [x,y]=points[i],[u,v]=points[i+1];
+   d+='Q'+x+' '+y+' '+((x+u)/2)+' '+((y+v)/2);
+  }
+  return d+'L'+points[n-1].join(' ');
+ }
+ // Join the Pearl estuary approach to the strait or to Rinan's offshore
+ // passage before smoothing. A single voyage can use both channels.
+ function voyages(d,a,b){
+  const points=[a.split(' ').map(Number),...Array.from(d.matchAll(/Q([\d.]+) ([\d.]+)/g),m=>[+m[1],+m[2]]),b.split(' ').map(Number)];
+  if(a==='745 787'||b==='745 787'){
+   // From the estuary, fork outside the islands. Westbound traffic
+   // skips the old eastern approach instead of doubling back to it.
+   const arriving=b==='745 787';
+   if(arriving)points.reverse();
+   const channel=[[744,795],[742,805],[749,816]];
+   if(points.at(-1)[0]<745){
+    const join=points.findIndex(([x],index)=>index>0&&x<=740);
+    points.splice(1,join-1,...channel,[751,830]);
+   }else points.splice(1,0,...channel,[767,826]);
+   if(arriving)points.reverse();
+  }
+  const eastbound=points[0][0]<points.at(-1)[0];
+  if(eastbound)points.reverse();
+  const southern=points.some(([x,y])=>x===564&&y===980);
+  const i=points.findIndex(([x,y])=>x>=572&&x<670&&y>=868&&y<=908);
+  if(i<1)return series(eastbound?points.reverse():points);
+  let j=i;
+  while(j<points.length-1&&points[j][0]>=(southern?540:566))j++;
+  const channel=southern?[[654,909],[636,939],[596,978],[564,991]]
+                         :[[665,889],[640,888],[622,891],[600,892],[578,892],[565,889]];
+  points.splice(i,j-i,...channel);
+  return series(eastbound?points.reverse():points);
+ }
+ // Published campaigns retain the canonical port and travel time. Move
+ // each visual endpoint on both sides of the sea/land transfer.
+ const harbours={'552 868':'552 903','1120 688':'1132 696','1134 925':'1132 923',
+   '796 824':'745 787','716 852':'709 823','532 844':'532 836'};
+ function project(piece,arriving){
+  const pier=piece.replace(/^M([\d.]+ [\d.]+)(?=[LQ])|L([\d.]+ [\d.]+)$/g,
+   (match,first,last)=>harbours[first||last]?match[0]+harbours[first||last]:match);
+  const base=stroke(pier,arriving),pair=endpoints(base);
+  if(!pair)return base;
+  const [a,b]=pair;
+  if(base.includes('Q580 872 ')||base.includes('Q596 876 ')||base.includes('Q564 980 ')||
+     ((a==='745 787'||b==='745 787')&&base.includes('Q')))return voyages(base,a,b);
+  const south='638 363',north='642 321';
+  const start=a===south&&b===north?'650 308':forks[a]||a;
+  const end=b===south&&a===north?'650 308':forks[b]||b;
+  const roads=root.GameMapCorridors;
+  const forward=roads?.[start+':'+end],back=roads?.[end+':'+start];
+  if(forward||back)return series(forward||back.slice().reverse());
+  if(start!==a||end!==b)return 'M'+start+'L'+end;
+  return base;
+ }
  function path(d,to){
-  return d.split(/(?=M)/).map((piece,i)=>stroke(piece,i>0||to==='qinghe')).join('');
+  const pieces=d.split(/(?=M)/);
+  return pieces.map((piece,i)=>{
+   const pair=endpoints(piece);
+   if(pair&&pair.includes('657 385')&&pair.includes('638 363')&&
+      [pieces[i-1],pieces[i+1]].some(s=>s&&endpoints(s)?.includes('642 321')))return '';
+   return project(piece,i>0||to==='qinghe');
+  }).join('');
+ }
+
+ // These four old brush strokes have no matching land leg. The remaining
+ // multi-leg trunks are split at the same waypoints as the route compiler.
+ const unused=new Set(['370 442:382 438','855 389:880 330','896.5 319:904.5 289','949.5 389.5:958.5 323']);
+ const splits={'420 341:434 270':'402 300.72','733 266:752 196':'736 232.047715405016',
+  '1050 427:1142 456':'1094 448'};
+ function bed(d){
+  return d.split(/(?=M)/).map(piece=>{
+   const pair=endpoints(piece),key=pair.slice().sort().join(':');
+   if(unused.has(key))return '';
+   const mid=splits[key];
+   if(mid)return path('M'+pair[0]+'L'+mid+'M'+mid+'L'+pair[1]);
+   return path(piece);
+  }).join('');
  }
 
  // Broad administrative divides, compared with CCTS ad0262. These raise
@@ -106,5 +195,5 @@
    }
   }
  }
- root.GameMapRegistration=Object.freeze({position,path,applyDivides});
+ root.GameMapRegistration=Object.freeze({position,path,bed,applyDivides});
 })(globalThis);

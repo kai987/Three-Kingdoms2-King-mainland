@@ -42,20 +42,30 @@
    <image class="fort-art" x="${-w/2}" y="${1-h/2}" width="${w}" height="${h}" href="${src}"/>
   </g>`;
  }).join('');
+ // Draw the cloth in the exact territory colour. The black and gold
+ // piping keeps both pale and dark factions readable on grass and on snow.
+ const cloth='M6-21C11-24 15-18 22-20L19-15 22-10C15-8 12-14 6-11Z';
  const castles=`${paintings}
  <g id="castle-outline-pixels" shape-rendering="geometricPrecision">
-  <path d="M7-4V-17" stroke="#40271a" stroke-width="1.35"/>
-  <path d="M7-4V-17" stroke="#ffe0a2" stroke-width=".7"/>
-  <circle cx="7" cy="-17.2" r=".78" fill="#ffdf8d"/>
-  <path d="M7.3-16Q11-17 13-14L16-13 14-11 15-8Q11-10 7.3-9Z" stroke="#d6b76f" stroke-width=".55"/>
+  <path d="M5-4V-22" stroke="#352012" stroke-width="1.9"/>
+  <path d="M5-4V-22" stroke="#ffe2a0" stroke-width=".88"/>
+  <circle cx="5" cy="-22.6" r="1.05" fill="#ffe4a6" stroke="#553317" stroke-width=".45"/>
+  <path d="${cloth}" fill="none" stroke="#2e1b10" stroke-width="2.2" stroke-linejoin="round"/>
  </g>
  <g id="castle-fill-pixels" shape-rendering="geometricPrecision">
-  <path d="M8-15.3Q10.5-16 12.5-13.6L15-13 13-11.3 14-9Q11.1-10.6 8-9.9Z"/>
-  <path d="M8-15.3Q10.5-16 12.5-13.6L15-13 13-11.3 14-9Q11.1-10.6 8-9.9Z" fill="currentColor" fill-opacity=".8"/>
-  <path d="M8-15.3Q10.5-16 12.5-13.6L15-13 12-13Q10.2-15 8-14Z" fill="#ffdf9c" fill-opacity=".47"/>
-  <path d="M8-11.4Q10-12 12-10.8L14-9Q11.1-10.6 8-9.9Z" fill="#311e16" fill-opacity=".47"/>
-  <path d="M10.4-14.5L12-12.5 10.4-10.9 8.9-12.9Z" fill="#fff0ad" stroke="#6b4622" stroke-width=".3"/>
+  <path class="banner-silk" d="${cloth}" fill="currentColor" stroke="#ffda85" stroke-width=".72" stroke-linejoin="round"/>
+  <path d="M7-20Q10-21 14-19" fill="none" stroke="white" stroke-opacity=".45" stroke-width=".68"/>
+  <path d="M12-18.9L14.8-15.8 12-13.1 9.2-16Z" fill="#fff0ad" stroke="#5c3515" stroke-width=".52"/>
  </g>`;
+ function banner(colour){
+  return `<svg class="realm-banner" viewBox="3 -25 21 23" width="27" height="28" color="${colour}" aria-hidden="true">
+   <use href="#castle-outline-pixels"/><use href="#castle-fill-pixels"/></svg>`;
+ }
+ function frame(key,x,y){
+  const [w,h]=key==='site'?[18,18]:towns[key];
+  const scale=key==='outpost'?.75:1;
+  return [x-w*scale/2-1,y+(key==='site'?0:scale)-h*scale/2-1,w*scale+2,h*scale+2];
+ }
 
  // Only observed effects are mapped. A risk, a past receipt and a future
  // weather forecast do not count as an occurrence. Use one index per draw.
@@ -122,7 +132,7 @@
    ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="1352" height="1024"><image width="1352" height="1024" href="${asset('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
- const api={season,pigment,project,paint,castles,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={season,pigment,project,paint,castles,banner,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

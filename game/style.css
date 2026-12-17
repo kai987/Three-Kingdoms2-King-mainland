@@ -541,7 +541,7 @@ margin:0
 .faction-choice .faction-choice-heading span{
 margin:0
 }
-.faction-city-icon{flex:none}
+.faction-city-icon,.realm-banner{flex:none;shape-rendering:geometricPrecision;filter:drop-shadow(0 1px 1px #39201055)}
 .faction-choice .faction-choice-resources{
 font-size:14px;
 line-height:1.45;
@@ -1202,7 +1202,7 @@ stroke-dasharray:7 3
 .faction-ledger .faction-ledger-with-base{min-width:31.5rem}
 .faction-ledger th,.faction-ledger td{padding:6px 4px;border-bottom:1px solid #000;text-align:center;white-space:nowrap}
 .faction-ledger :is(th[scope="row"],[data-faction-base],[data-faction-allies]){white-space:normal;overflow-wrap:anywhere}
-.ledger-swatch{margin-right:6px;vertical-align:-1px}
+.ledger-swatch{margin-right:6px;vertical-align:middle}
 .marches{border-top:3px double #000;margin-top:20px;padding-top:8px;font-size:15px;overflow-wrap:anywhere}
 .marches h3{font-size:18px;margin:4px 0 12px}.marches p{margin:10px 0}
 
@@ -1731,8 +1731,8 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #stage[data-network=true] #map-landscape image{filter:none}
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}
-#stage[data-topic=realm]:not([data-network=true]) .road-line{stroke:#64462c}
-#stage[data-topic=realm]:not([data-network=true]) :is(.road-underlay,.road-line){opacity:.63}
+#stage[data-topic=realm]:not([data-network=true]) .road-line{stroke:#805735}
+#stage[data-topic=realm]:not([data-network=true]) :is(.road-underlay,.road-line){opacity:.78}
 .city-tablet path{fill:#111e1c;fill-opacity:.94;stroke:#e2bf78;stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .city-tablet .map-city-name{
  font-family:"Songti TC","Hiragino Mincho ProN","Noto Serif CJK TC",serif;
@@ -1740,7 +1740,7 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 }
 .map-fort{pointer-events:none}
 #world-map .city-hit:is(:hover,:focus-visible,.selected) .city-outline{
- stroke:#ffdc76;stroke-dasharray:none;stroke-width:2;rx:5;ry:5;filter:drop-shadow(0 1px 1px #211306)
+ stroke:#ffdc76;stroke-dasharray:none;stroke-width:2;rx:3;ry:3;shape-rendering:geometricPrecision;filter:drop-shadow(0 1px 1px #211306)
 }
 #map-date:before{content:attr(data-season);color:#693715;font-weight:bold}
 .season-tablet{display:none}

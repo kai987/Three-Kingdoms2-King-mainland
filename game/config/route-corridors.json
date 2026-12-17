@@ -1146,6 +1146,14 @@
   "river_routes": [],
   "river_network_source": "game/config/river-network.json",
   "land_path_constraints": {
+    "fengyi:hedong:land": {
+      "waypoints": [[620, 346]],
+      "basis": "保留原有經弘農的分段與存檔識別，蒲阪渡口另成一路。"
+    },
+    "nanjun:xiangyang:land": {
+      "waypoints": [[736, 449]],
+      "basis": "保留原有經義陽的分段與存檔識別，當陽方向另成一路。"
+    },
     "hedong:shangdang:land": {
       "waypoints": [
         [

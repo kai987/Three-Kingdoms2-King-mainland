@@ -87,7 +87,15 @@ class RoadDisasters(DisasterFixture):
         self.assertEqual(sum(len(ids.split()) for _, ids in rd.REGIONS), len(rd.ZONES))
         self.assertEqual(set(rd.ZONES), set(self.session.game.catalog.map_cities))
         index = rd.road_index()
-        self.assertEqual(len(index.curves), 475)
+        self.assertEqual(len(index.curves), 477)
+        state = self.session.game.state
+        for road in ('fengyi:hedong:pujin:land', 'nanjun:xiangyang:dangyang:land'):
+            (piece,) = index.sections[road]
+            with patch.dict(state.extension, {rd.POOL: {'closures':[{'piece':piece}]}}):
+                self.assertEqual(rd.blocked(state), {road})
+                self.assertEqual(rd.blocked(state), {road})
+                state.extension[rd.POOL]['closures'].clear()
+                self.assertFalse(rd.blocked(state))
         self.assertIs(rd.road_index(), index)
         for key, pieces in index.sections.items():
             for piece in pieces:

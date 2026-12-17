@@ -584,6 +584,12 @@ test('faction resources show current allies and large factions receive 40 comman
   await expectColors(marker('wei'),'#ffffff','#000000');
   await expectColors(choice(yuan),'#ffffff','#000000');
   await expectColors(choice('wei'),'#000','#0078f8');
+  for(const id of ['wei','shu','wu']){
+   const fort=page.locator('#world-map .city-hit[data-owner="'+id+'"] .map-fort').first();
+   await expect(choice(id)).toHaveAttribute('color',await fort.getAttribute('color'));
+   await expect(choice(id).locator('.castle-fill')).toBeVisible();
+   await expect(choice(id).locator('.fort-walls')).toHaveCount(0);
+  }
   await expectColors(choice('wu'),'#000','#f85898');
   await expectColors(choice('shu'),'#000','#f8b800');
   await expectColors(choice('song_jian'),'#000','#f000ff');
@@ -603,6 +609,8 @@ test('faction resources show current allies and large factions receive 40 comman
  await expect(allies('wei')).toHaveText('—');
  const weiLedgerIcon=ledger.locator('tr[data-faction-resources="wei"] .faction-city-icon');
  await expectColors(weiLedgerIcon,'#000','#0078f8');
+ await expect(weiLedgerIcon).toHaveAttribute('color','#2467ac');
+ await expect(weiLedgerIcon.locator('.fort-walls')).toHaveCount(0);
  const maLedgerIcon=ledger.locator('tr[data-faction-resources="ma_teng"] .faction-city-icon');
  await expectColors(maLedgerIcon,'#000','#ffffff');
  await expectColors(page.locator('#world-map .city-hit[data-owner="ma_teng"]').first(),'#000','#ffffff');
@@ -1000,11 +1008,37 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   expect(paths).toContain(x+' '+y);
  }
  const originalBox=await map.getAttribute('viewBox');await map.scrollIntoViewIfNeeded();
- for(const[name,box]of [['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['hexi','0 8 430 265'],['sichuan-rivers','0 411 510 320'],['plains','600 238 320 238'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
+ expect(await map.evaluate(svg=>svg.querySelector('.banner-silk').getBBox().width)).toBeGreaterThanOrEqual(13);
+ await expect(map.locator('.banner-silk')).toHaveAttribute('fill','currentColor');
+ const geometry=await map.evaluate(svg=>Array.from(svg.querySelectorAll('.city-hit'),hit=>{
+  const image=hit.querySelector('.fort-walls');
+  if(!image)return null;
+  const outline=hit.querySelector('.city-outline').getBoundingClientRect(),castle=image.getBoundingClientRect();
+  const scale=svg.getScreenCTM().a;
+  return [hit.dataset.city,hit.querySelector('.map-fort').dataset.tier,
+   hit.querySelector('.city-hit-area').getBBox().width,hit.querySelector('.city-outline').getBBox().width,
+   [castle.left-outline.left,castle.top-outline.top,outline.right-castle.right,outline.bottom-castle.bottom].map(n=>n/scale)];
+ }).filter(Boolean));
+ for(const [id,tier,hit,width,gaps] of geometry){
+  expect(hit,id).toBe(42);
+  expect(width,id).toBe({giant:44,large:38,normal:31,outpost:26}[tier]);
+  for(const gap of gaps)expect(Math.abs(gap-1),id).toBeLessThan(.1);
+ }
+ for(const[name,box]of [['taiwan-strait','952 598 299 195'],['isan','85 806 310 218'],['luzon-plains','1075 901 155 123'],['southern','270 758 466 266'],['leizhou','438 762 410 230'],['pearl-estuary','682 744 164 115'],['pujin','530 245 245 145'],['qinshu','180 307 372 228'],['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['hexi','0 8 430 265'],['sichuan-rivers','0 411 510 320'],['plains','600 238 320 238'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
   await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),box);const path=join(testInfo.outputDir,name+'.png');await map.screenshot({path});await testInfo.attach(name,{path,contentType:'image/png'});
  }
  const hidden=await page.addStyleTag({content:'#world-map .city-hit,#world-map .map-city-name{visibility:hidden}'});const emptyPath=join(testInfo.outputDir,'road-junction-without-city-icons.png');await map.screenshot({path:emptyPath});await testInfo.attach('road-junction-without-city-icons',{path:emptyPath,contentType:'image/png'});await hidden.evaluate(node=>node.remove());await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),originalBox);
  await page.locator('#begin').click();await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});await waitIdle(page);await dismissHistoryOpening(page);await expect(page.locator('#map-date')).toHaveAttribute('datetime','0207-09-01');await expect(page.locator('#world-map [data-city-road-bed]')).toHaveCount(1);
+ if(!testInfo.project.use.hasTouch){
+  const city=map.locator('.city-hit[data-city=wei]');
+  await map.evaluate(svg=>{
+   const hit=svg.querySelector('[data-city="wei"] .city-hit-area').getBBox();
+   svg.setAttribute('viewBox',[hit.x-74,hit.y-39,190,120].join(' '));
+  });
+  await city.locator('.city-hit-area').hover();
+  await expect(city.locator('.city-outline')).toHaveCSS('stroke','rgb(255, 220, 118)');
+  await map.screenshot({path:join(testInfo.outputDir,'hover.png')});
+ }
  expect(errors.get(page)).toEqual([]);
 });
 
@@ -1481,6 +1515,7 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
  const viewBox=await map.getAttribute('viewBox');
  await index.click();
  await expect(list.locator('button[data-only=conflict]')).toBeDisabled();
+ await expect(list.locator('h3 .realm-banner').first()).toBeVisible();
  await list.locator('button[data-only=seat]').click();
  await expect(list.locator('[data-locate]:visible')).toHaveCount(baseCount);
  await list.locator('[data-realm-toggle]').click();

@@ -1,0 +1,74 @@
+{
+ "seaLegs": 155,
+ "detoured": 52,
+ "before": {
+  "618,890 616,890 614,890 614,888 612,888 610,888 608,888 606,888 604,888 602,888 602,886 600,886 598,886 596,886 596,884 594,884 592,884 592,882 590,882 588,880 586,878 584,876 582,876 580,874": [
+   "kuaiji:jiaozhi:sea",
+   "explore:liaodong:jiaozhi:sea",
+   "explore:liaodong:jiuzhen:sea",
+   "explore:liaoxi:jiaozhi:sea",
+   "explore:liaoxi:jiuzhen:sea",
+   "explore:bohai:jiaozhi:sea",
+   "explore:bohai:jiuzhen:sea",
+   "explore:donghai:jiaozhi:sea",
+   "explore:donghai:jiuzhen:sea",
+   "explore:beihai:jiaozhi:sea",
+   "explore:beihai:jiuzhen:sea",
+   "explore:lelang:jiaozhi:sea",
+   "explore:lelang:jiuzhen:sea",
+   "explore:daifang:jiaozhi:sea",
+   "explore:daifang:jiuzhen:sea",
+   "explore:wujun:jiaozhi:sea",
+   "explore:wujun:jiuzhen:sea",
+   "explore:kuaiji:jiuzhen:sea",
+   "explore:linhai:jiaozhi:sea",
+   "explore:linhai:jiuzhen:sea",
+   "explore:nanhai:jiaozhi:sea",
+   "explore:nanhai:jiuzhen:sea",
+   "explore:gaoliang:jiaozhi:sea",
+   "explore:gaoliang:jiuzhen:sea"
+  ],
+  "622,884 620,884 618,882 616,882 614,882 612,880 610,880 608,878 606,878 604,876 602,876 600,876 598,874 596,874 594,874": [
+   "gaoliang:hepu:sea",
+   "explore:liaodong:hepu:sea",
+   "explore:liaoxi:hepu:sea",
+   "explore:bohai:hepu:sea",
+   "explore:donghai:hepu:sea",
+   "explore:beihai:hepu:sea",
+   "explore:lelang:hepu:sea",
+   "explore:daifang:hepu:sea",
+   "explore:wujun:hepu:sea",
+   "explore:kuaiji:hepu:sea",
+   "explore:linhai:hepu:sea",
+   "explore:nanhai:hepu:sea"
+  ],
+  "1134,922 1134,924": [
+   "yizhou:luzon:sea"
+  ],
+  "618,890 616,890 614,890 612,890 610,890 608,890 606,890 604,890 602,890 600,888 598,888 596,886 594,886 594,884 592,884 590,882 588,880 586,878 584,876 580,874": [
+   "explore:liaodong:zhuya:sea",
+   "explore:liaoxi:zhuya:sea",
+   "explore:bohai:zhuya:sea",
+   "explore:donghai:zhuya:sea",
+   "explore:beihai:zhuya:sea",
+   "explore:lelang:zhuya:sea",
+   "explore:daifang:zhuya:sea",
+   "explore:wujun:zhuya:sea",
+   "explore:kuaiji:zhuya:sea",
+   "explore:linhai:zhuya:sea",
+   "explore:nanhai:zhuya:sea",
+   "explore:gaoliang:zhuya:sea"
+  ],
+  "596,874 598,874 600,874 602,874 604,874 606,874 608,874 610,874 612,874 614,874 616,874 618,874": [
+   "explore:hepu:yizhou:sea",
+   "explore:jiaozhi:yizhou:sea",
+   "explore:jiuzhen:yizhou:sea",
+   "explore:zhuya:yizhou:sea"
+  ]
+ },
+ "after": {
+  "1134,922 1134,924": [
+   "yizhou:luzon:sea"
+  ]
+ }
+}

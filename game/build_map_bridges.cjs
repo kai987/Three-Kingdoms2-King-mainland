@@ -34,6 +34,7 @@ function compactPoints(points){
 function bridgePath(points){return compactPoints(points).map((p,i)=>(i?'L':'M')+p.join(' ')).join('');}
 function appPathSource(){const source=read('game/app.js').toString('utf8');return source.slice(source.indexOf('function smoothMapPath('),source.indexOf('function mapBackgroundHref('));}
 async function build({ground='game/map-source/hydrology-ground.png',output='game/assets/map-bridges.json'}={}){
+ require('./map-corridors.js');
  require('./map-registration.js');
  const registration=globalThis.GameMapRegistration;
  const atlas='game/map-source/atlas-water.json';
@@ -41,7 +42,7 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
  const index=json('game/data/campaigns/index.json'),catalogs=index.catalogs.map(name=>({path:'game/data/'+name,data:json('game/data/'+name)}));
  const geometry=JSON.parse(execFileSync('python3',['-B','-c',"import json,sys;sys.path.insert(0,'game');from road_centers import build;s=json.load(open('game/config/road-centers.json'));c=json.load(open('game/config/campaigns/shared.json'));print(json.dumps(build(s,{v['id']:v['position'] for v in c['catalog']['cities']})))"],{cwd:ROOT,encoding:'utf8'}));
  const changed=new Map(geometry.changes.map(row=>[row.index,row.new_d])),removed=new Set(geometry.removed_obsolete_paths.map(row=>row.index));
- const baked=source.original_paths.map((d,i)=>removed.has(i)?'':changed.has(i)?changed.get(i):d).filter(Boolean).map(registration.path);
+ const baked=source.original_paths.map((d,i)=>removed.has(i)?'':changed.has(i)?changed.get(i):d).filter(Boolean).flatMap(d=>registration.bed(d).split(/(?=M)/)).filter(Boolean);
  const dynamic=new Map(),routePaths={};
  for(const {data:catalog}of catalogs){
   const context={view:{catalog},setupPreview:null,mapPosition:registration.position};vm.createContext(context);vm.runInContext(appSource,context);
@@ -102,7 +103,7 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
  const routeBridges=Object.fromEntries(Object.entries(routePaths).map(([key,paths])=>[key,[...new Set(paths.flatMap(d=>assignments[d]||[]))]]));
  const result={schema:'tk2-map-bridges-v1',world:[0,0,analyzed.width,analyzed.height],
   policy:'Presentation-only bridges over blue inland water along actual rendered land paths; sea lanes and terminal harbour water are excluded. Shared bridge IDs are drawn once, before castle sprites.',
-  sources:{registration_sha256:sha(read('game/map-registration.js')),atlas_sha256:sha(read(atlas)),compiler_sha256:sha(read('game/build_map_bridges.cjs')),ground:{path:ground,sha256:sha(read(ground))},road_geometry_sha256:sha(read('game/config/road-centers.json')),land_path_sha256:sha(Buffer.from(appSource)),catalogs:Object.fromEntries(catalogs.map(c=>[c.path,sha(read(c.path))]))},
+  sources:{corridors_sha256:sha(read('game/map-corridors.js')),registration_sha256:sha(read('game/map-registration.js')),atlas_sha256:sha(read(atlas)),compiler_sha256:sha(read('game/build_map_bridges.cjs')),ground:{path:ground,sha256:sha(read(ground))},road_geometry_sha256:sha(read('game/config/road-centers.json')),land_path_sha256:sha(Buffer.from(appSource)),catalogs:Object.fromEntries(catalogs.map(c=>[c.path,sha(read(c.path))]))},
   style:[{stroke:'#51371e',width:5.4},{stroke:'#e9bf7a',width:2.8}],bridges,baked:[...bakedIds],by_path:byPath,
   audit:{land_strokes:all.length,baked_strokes:baked.length,dynamic_strokes:dynamic.size,water_crossings:analyzed.records.reduce((n,r)=>n+r.crossings.length,0),unique_bridges:Object.keys(bridges).length,baked_bridges:bakedIds.size,dynamic_bridge_paths:Object.keys(byPath).length,existing_bridge_marks:source.crossings.length/2,route_bridges:routeBridges,long_crossings:longCrossings.map(r=>({center:r.center,water_length:r.water_length}))}};
  fs.writeFileSync(path.resolve(ROOT,output),JSON.stringify(result,null,2)+'\n');return result;

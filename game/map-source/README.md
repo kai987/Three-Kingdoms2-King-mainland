@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 2.9](../../docs/map-29.md) 依 [南部地形](../config/southern-29.json) 重新取樣水陸與數值高程。以 `python3 -B game/build_road_atlas.py` 編譯顯示道路，之後才產生橋梁。[重建次序與驗收](../../docs/verification/map-29/) 包含四季及前版存檔。
+
 [Map 2.8](../../docs/map-28.md) 先用 `python3 -B game/build_atlas_water.py` 按 [atlas-28.json](../config/atlas-28.json) 生成 [atlas-water.json](atlas-water.json)，再依序重建地表、四季、橋梁和展示資料。城址及郡界在 [map-registration.js](../map-registration.js)。[驗收紀錄](../../docs/verification/map-28/) 列出步驟、對照與例外。
 
 [Map 2.7](../../docs/map-27.md) 沿用 `regional-land.png` 的區域畫稿。新增的 `ridges.png`（九種山脊）與 `forts.png`（四種城郭）由 ImageGen 繪製，[提示詞及驗收](../../docs/verification/map-27/) 隨版本保存。以 `node game/render_regional_map.cjs` 建置 5408 × 4096 底圖和四個透明 WebP，加入 `--check` 只比對結果。網站僅打包成品。城郭圖與旗幟、金冠分開。

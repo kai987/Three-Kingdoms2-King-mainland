@@ -8,16 +8,16 @@
     4,
     44,
     44,
-    122,
-    54,
-    21
+    118,
+    60,
+    31
   ],
   "pixels": [
     5408,
     4096
   ],
-  "sea": 82854,
-  "water": 12072,
+  "sea": 85757,
+  "water": 12976,
   "anchors": "f3fbbf28aa6397528dbfdf2e0e010ceea25e44aae3ccbf15ceee0325d006f97c",
   "forts": {
     "assets/map-fort-normal.webp": "ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c",
@@ -26,21 +26,23 @@
     "assets/map-fort-outpost.webp": "eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"
   },
   "inputs": {
-    "render_regional_map.cjs": "29d7defd5ab9c109323c66fb5634ea44c6ec12b5716c0e9ac3c788bf9a779db9",
+    "render_regional_map.cjs": "8f45bb6b5d7da2eec77f20b65ed3af0b469a1d748016ab6a463987510549b932",
+    "config/southern-29.json": "6751a2f07f402a68ccf28e3a0bad6e301e70c29a7ab521ad2a2f553705d5018b",
+    "build_map_relief.py": "6f7aacdcab357f67b1c25a49ed27b793f3547aac3fed0c5dc03a66fb6105f0aa",
     "config/atlas-28.json": "1c54342dc51868140060b7db966b85bed8e163d3708c717b5e7d601479074ded",
-    "map-source/atlas-water.json": "5b06a2163fe722cd75ca9a512c9849df6fd430335260ab9a7a70e7b27b3d04de",
-    "build_atlas_water.py": "1249b6b08e91d1ac0619c111c38248509ec6579ac81c4640bccfe5a8ebc0c122",
+    "map-source/atlas-water.json": "58e5386638020995b4539a5d2076ad040e8500d39cb77a21631327f8b8585b55",
+    "build_atlas_water.py": "e9d5185c1a6f0d71c907b2aba4e1815963d6479d7fed694d9a6113eae0e59357",
     "map-source/regional-land.png": "e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7",
     "map-source/ridges.png": "cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8",
     "map-source/forts.png": "046b5f4ab4aa85848843e306525f6f6dbd2164254071717b1a3680728585af4f",
     "map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
-    "map-relief.js": "fa59c1eccedf6887a15a525b70d74b22917e0d1155e0ed696691482a1647b4c6",
-    "map-source/regional-metres.zlib": "3d5265bc3d80a890ee5b88d81baa2927d40c3a80fa60e50e39c50543fb7d5158",
-    "build_regional_relief.py": "ed4397b308c1dfbea74baa7ed133a74d5d19e11985cfcf8facc128e1f288f1bc",
-    "map-source/elevation-tiles.sha256": "7ad00aa7c29eabc31f82e833ab8a50616ef4b1d5bab87b00c5e0bdc42ac78a58",
+    "map-relief.js": "865f74a417d7d0745c405b834a9594d9823ab88660851b3d202bfa7e6bbc2e96",
+    "map-source/regional-metres.zlib": "f57f3852aad9842ab0ac08370debc797cd00e6fd85f1c18263132f11f514aa39",
+    "build_regional_relief.py": "1b6b1a0073c843a5f2a3fcabffebf3953f5d51430de0c1e209f990515ee7e43e",
+    "map-source/elevation-tiles.sha256": "5c6f8b3d131ae65e39846f9b7f27bf18307e0f3c9c71692c0fd45f13794e7491",
     "config/water-corrections.json": "26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2"
   },
   "output": "assets/map-regions.webp",
-  "sha256": "474b9304dc5450c54988550722d2f68140f26d34bd8d04b2487c184b1f31a589",
-  "bytes": 8921610
+  "sha256": "b01ec9b1a70471a92e471d7ea6b9d7e9ccf0cbbe0dc88525778b97e932d7edbf",
+  "bytes": 8616502
 }

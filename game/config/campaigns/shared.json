@@ -55487,6 +55487,88 @@
         "land_km": 288.2,
         "sea_km": 0,
         "days": 10
+      },
+      {
+        "id": "fengyi:hedong:pujin:land",
+        "from": "fengyi",
+        "to": "hedong",
+        "mode": "land",
+        "terrain": "plain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                576,
+                299
+              ],
+              [
+                600,
+                314
+              ],
+              [
+                618,
+                337
+              ],
+              [
+                642,
+                354
+              ],
+              [
+                657,
+                385
+              ]
+            ]
+          }
+        ],
+        "history": {
+          "classification": "attested_regional_corridor",
+          "basis": "蒲阪津兩岸往來，依建安十六年徐晃、朱靈軍渡河紀錄概化。渡口不等於固定橋梁。",
+          "sources": [
+            "https://zh.wikisource.org/wiki/三國志/卷01"
+          ]
+        }
+      },
+      {
+        "id": "nanjun:xiangyang:dangyang:land",
+        "from": "nanjun",
+        "to": "xiangyang",
+        "mode": "land",
+        "terrain": "plain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                691,
+                503
+              ],
+              [
+                697,
+                472
+              ],
+              [
+                720,
+                449
+              ],
+              [
+                739,
+                435
+              ],
+              [
+                764,
+                403
+              ]
+            ]
+          }
+        ],
+        "history": {
+          "classification": "attested_regional_corridor",
+          "basis": "依襄陽、當陽長坂、江陵方向的行軍記載抽象荊襄通路。當陽不另設城。",
+          "sources": [
+            "https://zh.wikisource.org/wiki/三國志/卷32"
+          ]
+        }
       }
     ],
     "city_count": 115,
@@ -57033,6 +57115,88 @@
           "date_policy": "attested_movement_is_not_a_first_opening_date",
           "is_proven_exact_Han_alignment": false,
           "is_proven_permanent_bridge": false
+        }
+      },
+      {
+        "id": "fengyi:hedong:pujin:land",
+        "from": "fengyi",
+        "to": "hedong",
+        "mode": "land",
+        "terrain": "plain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                576,
+                299
+              ],
+              [
+                600,
+                314
+              ],
+              [
+                618,
+                337
+              ],
+              [
+                642,
+                354
+              ],
+              [
+                657,
+                385
+              ]
+            ]
+          }
+        ],
+        "history": {
+          "classification": "attested_regional_corridor",
+          "basis": "蒲阪津兩岸往來，依建安十六年徐晃、朱靈軍渡河紀錄概化。渡口不等於固定橋梁。",
+          "sources": [
+            "https://zh.wikisource.org/wiki/三國志/卷01"
+          ]
+        }
+      },
+      {
+        "id": "nanjun:xiangyang:dangyang:land",
+        "from": "nanjun",
+        "to": "xiangyang",
+        "mode": "land",
+        "terrain": "plain",
+        "draw": [
+          {
+            "mode": "land",
+            "points": [
+              [
+                691,
+                503
+              ],
+              [
+                697,
+                472
+              ],
+              [
+                720,
+                449
+              ],
+              [
+                739,
+                435
+              ],
+              [
+                764,
+                403
+              ]
+            ]
+          }
+        ],
+        "history": {
+          "classification": "attested_regional_corridor",
+          "basis": "依襄陽、當陽長坂、江陵方向的行軍記載抽象荊襄通路。當陽不另設城。",
+          "sources": [
+            "https://zh.wikisource.org/wiki/三國志/卷32"
+          ]
         }
       }
     ],

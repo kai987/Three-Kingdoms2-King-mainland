@@ -69,9 +69,12 @@ console.log('Map 2.1: land, water, seams, annexation, active domain, headquarter
 // Labels must stay inside the same realm as the territory under their centres.
 {
  require('../game/map-relief.js');
+ require('../game/map-registration.js');
  const source=JSON.parse(require('node:fs').readFileSync('game/data/campaigns/219-07.json'));
  const active=source.cities.filter(c=>source.active_cities.includes(c.id));
- const sites=active.map(c=>[c.id,...c.position]);
+ // Test the displayed anchors: the canonical Hepu position is now offshore.
+ const sites=active.map(c=>[c.id,...GameMapRegistration.position(c)]);
+ assert.deepEqual(sites.find(([id])=>id==='hepu'),['hepu',550,807]);
  const owners=active.map(c=>source.initial_owners[c.id]||'neutral');
  const mesh=R.geography(globalThis.GameMapRelief)(sites,source.world);
  const anchors=R.titleSites(mesh,sites,owners);

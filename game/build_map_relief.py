@@ -13,6 +13,43 @@ ROOT = HERE.parent
 OUTPUT = HERE / 'map-relief.js'
 
 
+def southern_shores(costs, width):
+    """Sample reviewed island and peninsula outlines on the same grid as the sea mask."""
+    atlas = json.loads((HERE/'config/southern-29.json').read_bytes())
+    # Translate just the connected island. Keep neighbouring islets and
+    # their coastlines independent, even when the rectangles overlap.
+    island = atlas['taiwan']
+    dx,dy = island['move']
+    x,y = island['seed']
+    assert not (dx%2 or dy%2)
+    pending = [y//2*width+x//2]
+    patch = {}
+    while pending:
+        i = pending.pop()
+        if i in patch or not costs[i]:
+            continue
+        patch[i] = costs[i]
+        pending.extend((i-width,i+width,i-1,i+1))
+    for i in patch:
+        costs[i]=0
+    for i,value in patch.items():
+        target=i+dy//2*width+dx//2
+        assert not costs[target]
+        costs[target]=value
+    for region in atlas['coasts']:
+        left,top,right,bottom = region['window']
+        for y in range(top+1,bottom,2):
+            offset = y//2*width
+            costs[offset+left//2:offset+right//2] = bytes((right-left)//2)
+            for points in region['land']:
+                xs = sorted(a+(y-b)*(c-a)/(d-b) for (a,b),(c,d) in zip(points,points[1:]+points[:1])
+                            if (b>y)!=(d>y))
+                for a,b in zip(xs[::2],xs[1::2]):
+                    for x in range(left+1,right,2):
+                        if a<=x<b:
+                            costs[offset+x//2]=1
+
+
 def build():
     spec = json.loads((HERE / 'config/terrain-art.json').read_text())
     raw = (HERE / 'assets/map-western-range.png').read_bytes()
@@ -32,6 +69,7 @@ def build():
         offset = 4 * CELL * (y * size[0] + x)
         r, g, b = pixels[offset:offset+3]
         costs[i] = 3 if is_blue((r, g, b)) else 2 if (r > g+26 and b < 95) else 1
+    southern_shores(costs, width)
     # One byte per run: two bits of cost, six bits of (length - 1).
     packed = bytearray()
     start = 0

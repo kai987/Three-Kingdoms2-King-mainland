@@ -1,0 +1,16 @@
+Terrain art failed: Terrain art is stale; rebuild with python3 -B game/build_terrain_art.py. Rebuild command: python3 -B game/build_terrain_art.py
+Traceback (most recent call last):
+  File "game/build_web.py", line 374, in <module>
+    main()
+    ~~~~^^
+  File "game/build_web.py", line 367, in main
+    result = build(args.output)
+  File "game/build_web.py", line 317, in build
+    subprocess.run([sys.executable, '-B', str(HERE / 'build_terrain_art.py'), '--check'],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   cwd=ROOT, check=True, stdout=subprocess.PIPE)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.13/bin/python3', '-B', 'game/build_terrain_art.py', '--check']' returned non-zero exit status 1.

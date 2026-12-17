@@ -1,0 +1,40 @@
+Running 1 test using 1 worker
+
+(node:98711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves (33.5s)
+
+
+  1) [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#dialog')
+    Expected: hidden
+    Received: visible
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#dialog') with timeout 30000ms
+      - waiting for locator('#dialog')
+        63 × locator resolved to <dialog open="" id="dialog" aria-labelledby="dialog-title">…</dialog>
+           - unexpected value "visible"
+
+
+      39 |   await page.locator('#load').click();
+      40 |   await page.locator('#save-file').setInputFiles({name:'map.json',mimeType:'application/json',buffer});
+    > 41 |   await expect(page.locator('#dialog')).toBeHidden();await ready(page);
+         |                                         ^
+      42 |   await expect(ground).toHaveAttribute('data-season',season);
+      43 |   const original=await save(page);
+      44 |   expect(original.state.month).toBe(month);
+        at docs/verification/map-26/seasons.spec.mjs:41:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/map29-local-desktop/seasons-Map-2-6-seasonal-c-0e91c-ags-survive-four-real-saves-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/map29-local-desktop/seasons-Map-2-6-seasonal-c-0e91c-ags-survive-four-real-saves-desktop-chromium/error-context.md
+
+  1 failed
+    [desktop-chromium] › docs/verification/map-26/seasons.spec.mjs:15:1 › Map 2.6 seasonal campaign ground and flags survive four real saves

@@ -91,6 +91,8 @@ def connected(cells):
 
 def build():
     spec = json.loads(SPEC.read_bytes())
+    southern = json.loads((ROOT/'config/southern-29.json').read_bytes())
+    spec['rivers'].update(southern['rivers'])
     sea,old = surface()
     drawn = {key:lake(pts) for key,(_,pts) in spec['lakes'].items()}
     for key,(_,_,width,pts) in spec['rivers'].items():
@@ -103,6 +105,8 @@ def build():
         target = sea if outlet=='sea' else drawn.get(outlet,old)
         if outlet=='edge':
             assert x==0
+        elif outlet=='south_edge':
+            assert y==H*2-1
         elif y//2*W+x//2 not in target or not (drawn[key]&target):
             raise ValueError('bad outlet '+key)
     extra = set.union(*drawn.values()) - sea - old

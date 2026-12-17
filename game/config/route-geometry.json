@@ -7,7 +7,7 @@
     "game/config/road-centers.json": "d1797224ab37bf826847bff9edcf55d577eca85750d084fff3c51e7d432808a5",
     "game/road_centers.py": "16e16ab039fe15605f27d9e46df18ad945014b2aec9f5dd9eb4e9df32f74cdea",
     "game/config/navigation-geometry.json": "2709e86f84874c6c9681addc2f5fb9e5c421a4774de8d804131c7043cba7c4a1",
-    "game/config/route-corridors.json": "ead07263c85d46cf6c821eb957998e9385c8e2bc885699d7b0cec077e7bc1258",
+    "game/config/route-corridors.json": "3a0f6e4396423f37c2d9762cbe646b66fd5960fbc54d8d1883453c069baa4002",
     "game/road_history.py": "4513459c4f635d2b617d6e04d87207fb987bcfe3a87b6168c4228dbd104c18d6",
     "game/config/road-history.json": "e5bfbeaedead741da1dc49dd560c97d1bb39a52550f85a24fbedfdaa53bdfbec",
     "game/build_navigation_geometry.cjs": "0bdc3a6c33197b86fc59265a7f6fbaf419ad61e1c3bf0e5af06eeee8ab0151a6",
@@ -16,7 +16,7 @@
     "game/config/map-source.json": "055d22bbab4cebf587d20cf2a34ca74b184b21580a70bb12dffacff67da00c2f",
     "game/app.js": "35d7ec8aa5056b75674f9dc16e343498a348041cc36112cbc32253ad35c59585",
     "game/config/route-render-source.json": "7e8ca189983c6924f5e5aea806492c1e10ef4ca18bf050a1e9cee93d8de92944",
-    "game/config/campaigns/shared.json": "4efd7c72490fd2e182fb1c7e78c95f261fa62fdc3c428ba0165dac0f2ce2b213",
+    "game/config/campaigns/shared.json": "2f7037259adce1770e44940738f39b46e6fe4d5a07dacf1c33400a255f10bde9",
     "game/config/campaigns/city-expansion-map.json": "7d830029f79e2d2237d62886bc8ab03836fc9585bba120ce4ffe7b008800ac65",
     "game/config/campaigns/city-expansion-openings.json": "508ef47a1931f113f654be2aa282dd032db15ece8a66ea593d8007f83e8b262f",
     "game/config/campaigns/index.json": "0b5095ca8de43f8201f979d88d289015da7536e5b3795a2ca8cc519e555699d3",
@@ -50,7 +50,7 @@
     "game/config/campaigns/scenarios/249-01.json": "ccebcc3920b107bf30675612a7457c7e2a292245d102fa71984e35f59c3dc270",
     "game/config/campaigns/scenarios/263-05.json": "853b6df7b1b9f85d132e3c8115af8a59c9a56900719cef35f893a635d6983d5f"
   },
-  "input_geometry_sha256": "bf7fb571c54587b29f0fc05e55e00855ee52fff320aacdfe63ee87421f5b3697",
+  "input_geometry_sha256": "74b5db73d4f463bb7216fd5054008854463e9dcf4c03bc3cb589e58237bad14c",
   "routes": {
     "anding:fufeng:land": {
       "from": "anding",
@@ -15009,6 +15009,116 @@
                 },
                 {
                   "d": "M1029 364L1032 369Q1035 374 1036.5 381Q1038 388 1044 397.5Q1050 407 1050 417L1050 427",
+                  "reverse": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fengyi:hedong:pujin:land": {
+      "from": "fengyi",
+      "to": "hedong",
+      "mode": "land",
+      "parts": [
+        {
+          "mode": "land",
+          "start": [
+            576,
+            299
+          ],
+          "end": [
+            657,
+            385
+          ],
+          "d": "M576 299L588 306.5Q600 314 609 325.5Q618 337 630 345.5Q642 354 649.5 369.5L657 385",
+          "length_px": 120.196533,
+          "chord_px": 118.139748,
+          "pieces": [
+            {
+              "d": "M576 299L588 306.5Q600 314 609 325.5Q618 337 630 345.5Q642 354 649.5 369.5L657 385",
+              "reverse": false
+            }
+          ]
+        }
+      ],
+      "city_sections": [
+        {
+          "from": "fengyi",
+          "to": "hedong",
+          "parts": [
+            {
+              "mode": "land",
+              "start": [
+                576,
+                299
+              ],
+              "end": [
+                657,
+                385
+              ],
+              "d": "M576 299L588 306.5Q600 314 609 325.5Q618 337 630 345.5Q642 354 649.5 369.5L657 385",
+              "length_px": 120.196533,
+              "chord_px": 118.139748,
+              "pieces": [
+                {
+                  "d": "M576 299L588 306.5Q600 314 609 325.5Q618 337 630 345.5Q642 354 649.5 369.5L657 385",
+                  "reverse": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "nanjun:xiangyang:dangyang:land": {
+      "from": "nanjun",
+      "to": "xiangyang",
+      "mode": "land",
+      "parts": [
+        {
+          "mode": "land",
+          "start": [
+            691,
+            503
+          ],
+          "end": [
+            764,
+            403
+          ],
+          "d": "M691 503L694 487.5Q697 472 708.5 460.5Q720 449 729.5 442Q739 435 751.5 419L764 403",
+          "length_px": 127.140564,
+          "chord_px": 123.810339,
+          "pieces": [
+            {
+              "d": "M691 503L694 487.5Q697 472 708.5 460.5Q720 449 729.5 442Q739 435 751.5 419L764 403",
+              "reverse": false
+            }
+          ]
+        }
+      ],
+      "city_sections": [
+        {
+          "from": "nanjun",
+          "to": "xiangyang",
+          "parts": [
+            {
+              "mode": "land",
+              "start": [
+                691,
+                503
+              ],
+              "end": [
+                764,
+                403
+              ],
+              "d": "M691 503L694 487.5Q697 472 708.5 460.5Q720 449 729.5 442Q739 435 751.5 419L764 403",
+              "length_px": 127.140564,
+              "chord_px": 123.810339,
+              "pieces": [
+                {
+                  "d": "M691 503L694 487.5Q697 472 708.5 460.5Q720 449 729.5 442Q739 435 751.5 419L764 403",
                   "reverse": false
                 }
               ]
@@ -34178,10 +34288,10 @@
   },
   "audit": {
     "catalogs": 29,
-    "input_routes": 513,
-    "compiled_routes": 513,
+    "input_routes": 515,
+    "compiled_routes": 515,
     "graph_nodes": 198,
-    "graph_strokes": 272,
+    "graph_strokes": 274,
     "unmatched": [],
     "shared_city_pass_through": [
       {

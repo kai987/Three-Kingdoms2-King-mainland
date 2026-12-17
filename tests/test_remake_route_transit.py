@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'game'))
 sys.path.insert(0, str(ROOT / 'source'))
 from route_timing import apply_route_timing, compile_transit
-from remake.campaign import canonical
+from remake.campaign import Catalog, canonical
 from remake import grain_units
 from remake.march_core import CoreUnavailable, invoke, using_backend
 from remake.march_supply import advance_unit, create, estimate, initial_days
@@ -81,6 +81,31 @@ def quote_for(data, state, source='s', target='t', adjacent=False):
 class HistoricalTransitTests(unittest.TestCase):
     def setUp(self):
         self.enterContext(grain_units.using({}))
+
+    def test_pre_corridor_catalog_matches_authentic_save_without_changing_live_data(self):
+        catalog = Catalog(ROOT/'game/data/campaigns/219-07.json')
+        snapshot = digest(catalog.data)
+        # Catalog hash recorded in the unmodified four-season fixtures.
+        previous = '6562a758571aad5d285758be5d732f77c896049eb6d02e02e711348a0a5b1be6'
+        accepted = catalog.previous_catalog_hashes
+        self.assertIn(previous,accepted)
+        self.assertIs(accepted,catalog.previous_catalog_hashes)
+        self.assertNotIn('0'*64,accepted)
+        self.assertEqual(snapshot,digest(catalog.data))
+
+    def test_pujin_and_dangyang_connect_across_a_hostile_detour_both_ways(self):
+        data = json.loads((ROOT/'game/data/campaigns/211-07-tongguan.json').read_bytes())
+        for a,b,stop,tag,days in [('fengyi','hedong','hongnong','pujin',5),
+                                  ('nanjun','xiangyang','yiyang','dangyang',8)]:
+            state = state_for([c['id'] for c in data['cities']], {stop:'rival'}, 211, 7)
+            for start,end in [(a,b),(b,a)]:
+                result = quote_for(data,state,start,end,adjacent=True)
+                self.assertEqual(result['path'],[start,end])
+                self.assertEqual([(r['id'],r['days']) for r in result['routes']],
+                                 [(f'{a}:{b}:{tag}:land',days)])
+            # The old route remains meaningful to orders saved via the third city.
+            old = next(r for r in data['travel_routes'] if r['id']==f'{a}:{b}:land')
+            self.assertTrue(any(stop in v.get('via',[]) for v in old['transit_variants']))
 
     def test_compilation_keeps_every_contiguous_variant_and_exact_section_distance(self):
         data, geometry = fixture()

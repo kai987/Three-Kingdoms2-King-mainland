@@ -69,7 +69,7 @@ def safe_read(root, name):
 def verify_regional_map(raw, assets=None):
     """Reject stale artwork without needing a browser to package the site."""
     record = json.loads(safe_read(HERE, 'map-source/regional-render.json'))
-    sources = ('render_regional_map.cjs', 'config/atlas-28.json', 'map-source/atlas-water.json',
+    sources = ('render_regional_map.cjs', 'config/southern-29.json', 'build_map_relief.py', 'config/atlas-28.json', 'map-source/atlas-water.json',
                'build_atlas_water.py', 'map-source/regional-land.png',
                'map-source/ridges.png', 'map-source/forts.png',
                'map-source/hydrology-ground.png', 'map-relief.js', 'map-source/regional-metres.zlib',

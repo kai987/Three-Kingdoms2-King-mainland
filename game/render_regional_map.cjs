@@ -13,7 +13,7 @@ const bitmap = 'assets/map-regions.webp', receipt = 'map-source/regional-render.
 const heights = 'map-source/regional-metres.zlib';
 const peaks='map-source/ridges.png', forts='map-source/forts.png';
 const atlas='config/atlas-28.json', extra='map-source/atlas-water.json';
-const inputs = ['render_regional_map.cjs',atlas,extra,'build_atlas_water.py', ground, peaks, forts, water, 'map-relief.js', heights,
+const inputs = ['render_regional_map.cjs','config/southern-29.json','build_map_relief.py',atlas,extra,'build_atlas_water.py', ground, peaks, forts, water, 'map-relief.js', heights,
                 'build_regional_relief.py','map-source/elevation-tiles.sha256','config/water-corrections.json'];
 require('./map-relief.js');
 
@@ -146,7 +146,7 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
   const ranges=Object.entries(geography.ridges);
   const basin=geography.dry_basin[1];
   const crest=(x,y)=>Math.min(...ranges.map(([,line])=>distance(line[1],x,y)));
-  const basinMask=new Float32Array(W*H);
+  const basinMask=new Float32Array(W*H),paddy=new Float32Array(W*H);
   const biome=new Uint8Array(W*H*2),weight=new Float32Array(W*H),light=new Float32Array(W*H);
   for(let y=0,p=0;y<H;y++)for(let x=0;x<W;x++,p++){
     const z=metres[p],rise=rolling(x,y),wet=noise(x/46,y/41),broken=noise(x/14,y/10);
@@ -185,6 +185,26 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
         base=5;extra=z>3400?6:7;k=z>3400?clamp((z-3400)/1200):.34;
       }else if(x<295 && r>60 && r<78+.49*x && z<2800){
         base=2;extra=1;k=.4+.4*wet;
+      }
+    }
+    // Tropical floodplains use the paddy swatches, even when a steep
+    // hillside immediately outside the valley raises the relief sample.
+    // Follow lowland contours across the Gulf rather than tinting rectangular
+    // source windows. Feather inland limits before sampling at display scale.
+    const monsoon=(x>1080&&y>913)?1:clamp(Math.min((x-245)/76,(768-x)/90,(y-773)/70+wet*.28));
+    if(monsoon>0){
+      paddy[p]=monsoon*clamp((235-z)/180);
+      if(z<160){base=0;extra=4;k=mix(k,clamp(.14+z/240+wet*.35),monsoon);}
+      else if(monsoon>.5){base=3;extra=5;k=clamp((z-450)/2300);}
+    }
+    // The two Isan basins are slightly higher than the coastal deltas.
+    // Keep their alluvial floors clear and the Phu Phan divide forested.
+    const isan=clamp(Math.min((x-126)/36,(310-x)/34,(y-916)/25));
+    const floodplain=isan*clamp((270-z)/95);
+    if(floodplain>0){
+      paddy[p]=Math.max(paddy[p],floodplain);
+      if(floodplain>.3){
+        base=0;extra=4;k=mix(k,clamp(.28+wet*.32+(985-y)/122),floodplain);
       }
     }
     biome[2*p]=base;biome[2*p+1]=extra;weight[p]=k;
@@ -249,7 +269,7 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
       }
     }
   }
-  smooth(light,1);smooth(basinMask,4);
+  smooth(light,1);smooth(basinMask,4);smooth(paddy,5);
   for(const [band,tile] of terrain.entries()){
     const density=tile.density=new Float32Array(W*H);
     for(let p=0;p<density.length;p++){
@@ -282,6 +302,10 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
         r=mix(r,166+sheen+r*.18,dry);g=mix(g,123+sheen+g*.25,dry);
         b=mix(b,73+sheen*1.55+b*.26,dry);
       }
+      if(y>750){
+        const verdure=interpolate(paddy);
+        r-=verdure*23;g+=verdure*13;b+=verdure*4;
+      }
       groundPixels[k]=r;groundPixels[k+1]=g;groundPixels[k+2]=b;groundPixels[k+3]=255;
     }
   }
@@ -302,6 +326,7 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
         if(value>score){score=value;x=i;y=j;}
       }
       if(x===undefined)continue;
+      if((x>1074&&y>908)||(x>=155&&x<=278&&y>=936&&y<=1015))continue;
       const z=elevation(x,y),rise=rolling(x,y),t=grain(x,y)+.5,u=grain(y,x)+.5;
       if(x<420 && y<300 && (basinMask[y*W+x]>.1 || crest(x,y)<18))continue;
       const south=y>485+noise(x/41,y/51)*70,high=z>3490&&x<345;
@@ -336,6 +361,18 @@ async function paint({grid, land, hydro, levels, ridges, geography, additions}) 
         placed.fill(1,j*W+Math.max(0,x-half),j*W+Math.min(W,x+half+1));
       }
     }
+  }
+  // Island spines are narrow in this projection. Leave an open strip
+  // between the Cordillera and the Sierra Madre for the Cagayan Valley.
+  for(const [x,y,width,height,lean] of [[1140,939,14,24,-.16],[1137,956,18,25,-.12],
+       [1130,969,16,21,-.24],[1169,942,9,19,-.06],[1164,957,10,18,-.35],
+       [1149,978,10,24,-.46],[1111,995,9,18,.22],[563,946,25,16,-.31]]){
+    sites.push({kind:6,x,y,width,height,lean,flip:false});counts[6]++;
+  }
+  // Follow the low Phu Phan watershed between Songkhram and Chi.
+  for(const [x,y,width,height,lean] of [[185,959,19,9,.15],[202,962,23,11,.08],
+       [222,965,25,12,.22],[240,969,21,10,.19],[253,973,15,8,.31]]){
+    sites.push({kind:7,x,y,width,height,lean,flip:grain(x,y)>0});counts[7]++;
   }
   // Orient the ridge silhouettes by the line of each range. A shear
   // keeps vertical cliffs upright in the oblique view.

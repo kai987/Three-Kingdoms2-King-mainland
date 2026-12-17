@@ -97,12 +97,26 @@ def project(dem):
     lon,lat = [map_coordinates(a,points,order=1) for a in (lon,lat)]
     # The game draws islands at different scales from the mainland. Map
     # their spines separately. Only the historical land grid defines coast.
-    for cx,cy,w,h,e,n,sx,sy,tilt in [(1143,711,48,65,120.97,23.75,32,33,.33),
-                                      (543,915,47,47,109.7,19.13,30,39,.16),
-                                      (1140,970,57,57,121.2,17.23,36,38,.07)]:
-        region=(abs(x-cx)<w)&(abs(y-cy)<h)
+    south = json.loads((GAME/'config/southern-29.json').read_bytes())
+    dx,dy = south["taiwan"]["move"]
+    for region,cx,cy,e,n,sx,sy,tilt in [
+            ((abs(x-1143-dx)<48)&(abs(y-711-dy)<65),1143+dx,711+dy,120.97,23.75,32,33,.33),
+            ((x>=524)&(x<672)&(y>=818)&(y<962),*south['projection']['hainan']),
+            ((x>=1074)&(x<1200)&(y>=908),*south['projection']['luzon'])]:
         lon[region]=(e+(x-cx+tilt*(y-cy))/sx)[region]
         lat[region]=np.broadcast_to(n-(y-cy)/sy,lat.shape)[region]
+    # Match the existing Viet Tri–Hanoi–Gulf alignment. Blend the margins
+    # into the campaign warp so that the uplands join Laos continuously.
+    weight=np.clip(np.minimum(1-abs(x-382)/126,1-abs(y-872)/115)*3,0,1)
+    lon += weight*(105.85+(x-387)/47-lon)
+    lat += weight*(21.03-(y-853)/42-lat)
+    # Compress latitude only near the southern margin, fitting the two
+    # Khorat Plateau basins into the existing map without moving cities.
+    cx,cy,e,n,sx,sy = south['projection']['isan']
+    d = np.minimum(np.minimum((x-56)/80,(369-x)/67),(y-864)/55)
+    blend = np.clip(d,0,1)
+    lon += blend*(e+(x-cx)/sx-lon)
+    lat += blend*(n-(y-cy)/sy-lat)
     tx = (lon+180)*16384/360-48*256-.5
     ty = (1-np.arcsinh(np.tan(np.radians(lat)))/np.pi)*8192-23*256-.5
     meters = map_coordinates(dem,[ty,tx],order=1,cval=np.nan)
