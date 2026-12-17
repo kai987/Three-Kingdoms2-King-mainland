@@ -861,6 +861,10 @@ test('observer speed changes cadence without resuming a pause and city counts fo
    count:Number(row.querySelector('[data-faction-cities]')?.textContent),
    base:row.querySelector('[data-faction-base]')?.dataset.cityId
   })));
+  const expectedSeats=rows.map(r=>r.base).filter(Boolean).sort();
+  const mapSeats=await page.locator('#realm-marks [data-headquarters]').evaluateAll(
+   pins=>pins.map(pin=>pin.dataset.headquarters).sort());
+  expect(mapSeats).toEqual(expectedSeats);
   const sorted=rows.map(row=>row.count);
   expect(sorted).toEqual([...sorted].sort((a,b)=>b-a));
   const shown=Object.fromEntries(rows.map(row=>[row.faction,row.count]));
@@ -1405,6 +1409,56 @@ test('Disaster 1.5 reports losses and repairs the city wall once',async({page},t
  await page.locator('#save-file').setInputFiles({name:'damage.json',mimeType:'application/json',buffer});
  await waitIdle(page);await checkMapRepair();
  expect(await tacticalSave(page)).toEqual(saved);
+ expect(errors.get(page)).toEqual([]);
+});
+
+test('Map 2.1 realm boundaries, capitals and visibility share the campaign camera',async({page},testInfo)=>{
+ await openBeltEarthquake(page,'63996',true,true,true,true);
+ await dismissHistoryOpening(page);
+ const original=await tacticalSave(page),stage=page.locator('#stage'),map=page.locator('#world-map');
+ const zones=map.locator('[data-territory]'),marks=map.locator('#realm-marks');
+ const index=page.locator('#topic-index'),list=page.locator('#map-topic-list');
+ await expect(stage).toHaveAttribute('data-realms','on');
+ const owners=await zones.evaluateAll(all=>Object.fromEntries(all.map(p=>[p.dataset.territory,p.dataset.faction])));
+ expect(owners).toEqual(Object.fromEntries(Object.entries(original.state.cities).map(([id,c])=>[id,c.owner])));
+ await expect(marks.locator('[data-headquarters=wuwei]')).toBeVisible();
+ const baseCount=await marks.locator('[data-headquarters]').count();
+ expect(baseCount).toBe(new Set(Object.values(owners).filter(owner=>owner!=='neutral')).size);
+ const border=await map.locator('#realm-border').getAttribute('d');
+ expect(border.length).toBeGreaterThan(0);
+ const viewBox=await map.getAttribute('viewBox');
+ await index.click();
+ await expect(list.locator('button[data-only=conflict]')).toBeDisabled();
+ await list.locator('button[data-only=seat]').click();
+ await expect(list.locator('[data-locate]:visible')).toHaveCount(baseCount);
+ await list.locator('[data-realm-toggle]').click();
+ await page.keyboard.press('Escape');
+ await expect(marks).toBeHidden();
+ await expect(map).toHaveAttribute('viewBox',viewBox);
+ await page.locator('#map-topics [data-topic=grain]').click();
+ await page.locator('#map-topics [data-topic=realm]').click();
+ await expect(marks).toBeHidden();
+ await index.click();await list.locator('[data-realm-toggle]').click();
+ await list.locator('[data-locate=anding]').click();
+ await expect(page.locator('#city-jump')).toHaveValue('anding');
+ await expect(map).toHaveAttribute('data-zoom','3');
+ await expect(marks).toBeVisible();
+ await expect(map.locator('#realm-border')).toHaveAttribute('d',border);
+ await page.locator('#utility-menu summary').click();await page.locator('#language').selectOption('ja');
+ await page.locator('#map-fullscreen').click();
+ await index.click();
+ await expect(list.locator('[data-realm-toggle]')).toHaveText('領域表示');
+ expect(await list.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await list.locator('button[data-only=seat]').click();
+ await list.locator('[data-locate=wuwei]').click();
+ await expect(page.locator('#city-jump')).toHaveValue('wuwei');
+ await expect(marks.locator('[data-headquarters=wuwei]')).toBeInViewport();
+ await page.locator('#map-topics [data-topic=disaster]').click();
+ await expect(marks).toBeHidden();
+ await page.locator('#map-topics [data-topic=realm]').click();await expect(marks).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath('realm-map.png'),animations:'disabled'});
+ await page.locator('#map-tray [data-map-panel=exit]').click();
+ expect(await tacticalSave(page)).toEqual(original);
  expect(errors.get(page)).toEqual([]);
 });
 
@@ -4312,6 +4366,11 @@ test('allied columns share ten attack slots and show the captor, loot and return
   await waitIdle(page);await expect(dialog).toBeHidden();
  };
  await load('ally-en-route.json',fixture.opening);
+ const disputed=page.locator('[data-disputed="'+fixture.target+'"]');
+ const territory=page.locator('[data-territory="'+fixture.target+'"]');
+ await expect(territory).toHaveAttribute('data-faction',fixture.opening.state.cities[fixture.target].owner);
+ // The ally's column alone is absent from the player's march ledger.
+ await expect(disputed).toHaveCount(0);
  await jump.selectOption(fixture.source);await clickCityCommand(page,'depart');
  await jump.selectOption(fixture.target);
  await expect(page.locator('#map-march-preview [data-allied-attack]')).toContainText(/5\s*\/\s*10/);
@@ -4324,6 +4383,16 @@ test('allied columns share ten attack slots and show the captor, loot and return
  await dialog.locator('#confirm-departure').click();await waitIdle(page);await expect(dialog).toBeHidden();await tacticalDismiss(page);
  const sent=(await tacticalSave(page)).state.extension.travel.marches.filter(row=>row.target===fixture.target&&row.kind==='attack');
  expect(sent.map(row=>[row.owner,row.officers.length])).toEqual([['shu',5],['wu',5]]);
+
+ await expect(disputed).toBeVisible();
+ await expect(page.locator('[data-contested="'+fixture.target+'"]')).toBeVisible();
+ await page.locator('#topic-index').click();
+ await page.locator('#map-topic-list button[data-only=conflict]').click();
+ await expect(page.locator('#map-topic-list [data-locate]:visible')).toHaveCount(1);
+ await page.locator('#map-topic-list [data-locate="'+fixture.target+'"]').click();
+ await expect(jump).toHaveValue(fixture.target);
+ await expect(disputed).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath('contested-city.png'),animations:'disabled'});
 
  await load('coalition-placement.json',fixture.placement);
  await expect(page.locator('[data-placement-total="5"]')).toBeVisible();
@@ -4346,6 +4415,8 @@ test('allied columns share ten attack slots and show the captor, loot and return
  await tacticalControl(page,'settle');await waitIdle(page);
  const after=(await tacticalSave(page)).state;
  expect(after.cities[fixture.target].owner).toBe('wu');
+ await expect(territory).toHaveAttribute('data-faction','wu');
+ await expect(disputed).toHaveCount(0);
  expect(after.cities[fixture.target].roster.officer_ids).toEqual(fixture.first);
  const result=after.extension.events.items.filter(row=>row.kind==='battle_result').at(-1).details.coalition;
  expect(result).toMatchObject({captor:'wu',ally:'shu',returns:['jiangxia']});

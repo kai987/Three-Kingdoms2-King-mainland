@@ -33,6 +33,7 @@ UI = {
     'loading-cover': {'boot', 'audio'}, 'audio': {'boot', 'audio'},
     'browser-engine': set(GROUPS), 'browser-engine-worker': set(GROUPS),
     'paths': set(GROUPS), 'layout': set(GROUPS),
+    'map-relief': {'map'}, 'map-realms': {'map', 'logistics', 'save'},
     'map-topics': {'map', 'economy', 'logistics', 'save'},
     'map-disasters': {'map', 'economy', 'logistics', 'save'},
     'map-navigation': {'map'}, 'map-render-cache': {'map'}, 'map-terrain': {'map'},

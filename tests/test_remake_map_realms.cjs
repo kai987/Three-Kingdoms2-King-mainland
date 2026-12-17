@@ -1,0 +1,67 @@
+'use strict';
+const assert=require('node:assert/strict');
+const R=require('../game/map-realms.js');
+const land={width:7,height:3,step:1,costs:Uint8Array.from([
+ 1,1,1,1,0,1,1,
+ 1,1,1,1,0,1,1,
+ 1,1,1,1,0,1,1
+])};
+const sites=[['a',0,1],['b',3,1],['c',6,1]];
+const zones=R.partition(land,sites);
+assert.deepEqual([...zones],[1,1,2,2,0,3,3,1,1,2,2,0,3,3,1,1,2,2,0,3,3]);
+assert.equal(R.partition(land,sites.slice(0,2))[6],0,'No expansion to an unseeded island');
+const cut={width:2,height:2,step:1,costs:[1,0,0,1]};
+assert.deepEqual([...R.partition(cut,[['a',0,0]])],[1,0,0,0]);
+const line={width:7,height:1,step:1,costs:[1,3,3,1,1,1,1]};
+assert.equal(R.partition(line,[['a',0,0],['b',6,0]])[3],2,'River cost influences the divide');
+const mesh=R.trace(land,zones,3);
+assert.equal(mesh.edges.length,1);
+assert.deepEqual(mesh.edges[0],{a:0,b:1,d:'M2 0V3'});
+assert.deepEqual(R.borders(mesh.edges,['wu','wei','wu']),{internal:'M2 0V3',frontier:''});
+assert.deepEqual(R.borders(mesh.edges,['wu','wu','wei']),{internal:'',frontier:''});
+assert.deepEqual(R.borders(mesh.edges,['wu','neutral','wu']),{internal:'',frontier:'M2 0V3'});
+assert.deepEqual(R.borders(mesh.edges,['neutral','neutral','wu']),{internal:'',frontier:''});
+
+const packed={width:7,height:3,step:1,runs:btoa(String.fromCharCode(67,0,69,0,69,0,65))};
+assert.deepEqual(R.unpack(packed),land);
+const build=R.geography(packed);
+const geometry=build(sites,land);
+assert.equal(build(structuredClone(sites),land),geometry,'Same coordinates share the traced geometry');
+assert.equal(build(sites,{...land,width:8}),null);
+assert.notEqual(build(sites.slice(1),land),geometry,'Founding or retiring a city invalidates geometry');
+const city=(id,owner,...officers)=>({id,owner,roster:{officer_ids:officers}});
+const game={player:'wu',cities:{a:city('a','wu'),b:city('b','wei'),c:city('c','wu',38),d:city('d','neutral')},
+ extension:{leaders:{wu:38},travel:{marches:[]}}};
+const catalog={factions:[{id:'wu',city:'a'},{id:'wei',city:'b'}],city_profiles:{a:{tier:'giant'}}};
+assert.equal(R.headquarters(game,catalog).get('wu'),'a');
+catalog.factions[0].city='b';
+assert.equal(R.headquarters(game,catalog).get('wu'),'c');
+game.extension.leaders.wu=42;
+assert.equal(R.headquarters(game,catalog).get('wu'),'a');
+catalog.facilities={headquarters:{wu:'c',wei:'b',neutral:'d'}};
+assert.deepEqual([...R.headquarters(game,catalog)],[['wu','c'],['wei','b']]);
+delete catalog.facilities;
+const attack={kind:'attack',owner:'wu',target:'b',status:'outbound'};
+const marches=[attack,{...attack},{...attack,owner:'wei',target:'a'},{...attack,target:'c'},
+ {...attack,target:'d',kind:'transfer'},{...attack,target:'d',status:'returning'},
+ {...attack,target:'d',supply:{retreat_requested:true}}];
+assert.deepEqual([...R.contested({...game,player:'observer',extension:{travel:{marches}}})],['b','a']);
+let scans=0;
+game.extension.travel.marches={*[Symbol.iterator](){scans++;yield* marches;}};
+const realm=R.create(packed);
+const snapshot={game,catalog,revision:1};
+const first=realm.status(snapshot);
+assert.equal(first,realm.status(snapshot));
+assert.equal(scans,1);
+assert.deepEqual([...first.targets],['b']);
+assert.equal(first.seats.get('wei'),'b');
+game.cities.b.owner='wu';
+const next=realm.status({...snapshot,revision:2});
+assert.equal(scans,2);
+assert.equal(next.seats.has('wei'),false);
+assert.equal(next.seats.get('wu'),'b');
+assert.equal(next.targets.size,0);
+realm.reset();
+assert.equal(realm.status(snapshot).targets.size,0);
+assert.equal(scans,3);
+console.log('Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed');

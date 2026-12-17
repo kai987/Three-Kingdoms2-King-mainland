@@ -90,6 +90,7 @@
    const prev=projection?.values;
    projection=project(topic,{game,catalog,active});
    stage.dataset.topic=topic;
+   if(topic==='realm')next.realms?.paint(next);
    for(const b of bar.querySelectorAll('[data-topic]')){
     b.setAttribute('aria-pressed',String(b.dataset.topic===topic));
     b.title=text(b.dataset.topic,ja,true);
@@ -105,7 +106,7 @@
       [...prev].some(([id,n])=>projection.values.get(id)!==n)))redraw();
   }
   function showList(){
-   const {stage,language,active,game,translate,owner,locate,escape}=context;
+   const {stage,language,active,realms,translate,owner,locate,escape}=context;
    if(topic==='disaster'){
     stage.querySelector('#map-layers').click();
     return;
@@ -116,7 +117,7 @@
    const names=new Map(active.map(c=>[c.id,translate(c.name||c.id)]));
    const city=id=>names.get(id)||id;
    const {values,routes}=projection;
-   const rows=[],groups=new Map();
+   const rows=[];
    const row=(id,description,value)=>rows.push({id,description,value});
    let note='';
    if(topic==='transport'){
@@ -126,20 +127,7 @@
      const path=r.source===r.target?destination:city(r.source)+' → '+destination;
      row(r.target,path,r.returning?t('返程','帰路'):r.delivered?t('已卸貨','荷下ろし済み'):t('未卸貨','未荷下ろし'));
     }
-   }else if(topic==='realm'){
-    for(const {id} of active){
-     const key=game.cities[id].owner;
-     if(!groups.has(key))groups.set(key,[]);
-     groups.get(key).push(id);
-    }
-    const sorted=[...groups.values()].sort((a,b)=>b.length-a.length);
-    note=t('按所領城數排列，選城可在地圖定位。','領有都市数順です。都市を選んで地図上に表示します。');
-    for(const ids of sorted){
-     const first=ids[0];
-     rows.push({heading:game.cities[first].owner==='neutral'?t('中立與空城','中立・空白地'):owner(first),count:ids.length});
-     for(const id of ids)row(id,city(id),game.cities[id].owner==='neutral'?owner(id):'');
-    }
-   }else{
+   }else if(topic!=='realm'){
     note=topic==='army'?t('僅列城內預備兵，不含武將帶兵。','都市の予備兵のみ。武将の兵士は含みません。'):
      topic==='grain'?t('現有兵糧，不含尚未入城的運糧。','現在の兵糧です。未着の輸送分は含みません。'):
      t('按城內現有人口排列。','現在の都市人口順です。');
@@ -148,14 +136,15 @@
     }
    }
    const close=t('關閉','閉じる');
-   modal.innerHTML=`<header><h2 id="topic-title">${text(topic,ja,true)}</h2><button type="button" autofocus data-dismiss>${close}</button></header>
-    <p>${note}</p><div class="topic-rows">${rows.map(r=>r.id===undefined?
-     `<h3>${escape(r.heading)} · ${r.count}</h3>`:
+   const contents=topic==='realm'?realms.list(context,city,t):
+    `<p>${note}</p><div class="topic-rows">${rows.map(r=>
      `<button type="button" data-locate="${escape(r.id)}"><span>${escape(r.description)}</span><b>${escape(r.value)}</b></button>`).join('')||
      `<p>${t('目前沒有運輸隊。','現在、輸送隊はありません。')}</p>`}</div>`;
+   modal.innerHTML=`<header><h2 id="topic-title">${text(topic,ja,true)}</h2><button type="button" autofocus data-dismiss>${close}</button></header>${contents}`;
    modal.onclick=e=>{
     const button=e.target.closest('button');
     if(!button)return;
+    if(topic==='realm'&&realms.control(button,modal,context))return;
     modal.close();
     if(button.dataset.locate)locate(button.dataset.locate);
    };

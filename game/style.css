@@ -1561,3 +1561,32 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 #map-topic-list [data-locate] b{font-variant-numeric:tabular-nums;color:#ffe1a7;flex:none}
 #map-topic-list [data-locate] span{overflow-wrap:anywhere;flex:1}
 #map-topic-list [data-locate]::after{content:"›";font:20px/1 sans-serif;color:var(--atlas-gold)}
+
+/* Map 2.1. Land below the road network, small insignia above the castles. */
+#stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
+#stage[data-topic=realm][data-realms=on] #world-map image{filter:saturate(.44) brightness(.82)}
+.realm-tints {opacity:.48}
+.realm-tints [data-faction=neutral]{fill-opacity:.31}
+.realm-case,.realm-frontier,.realm-rim{
+ fill:none;stroke:#241b16;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;
+}
+.realm-frontier{stroke:#ffecbd;stroke-width:1.65;stroke-dasharray:4 4;stroke-opacity:.84}
+.realm-rim{stroke:#ffe6aa;stroke-width:1.35}
+#map-topic-list .realm-options{padding:10px 12px 0;background:#1b3330}
+#map-topic-list .realm-options div{display:flex;gap:5px}
+#map-topic-list .realm-options button{
+ flex:auto;gap:4px;min-height:42px;font-size:14px;border:1px solid #789385
+}
+#map-topic-list .realm-options p{padding:10px 2px}
+#map-topic-list .realm-options [aria-pressed=true]{color:#211807;background:#efcf92;border-color:#ffe7b7}
+#map-topic-list .realm-options button:disabled{opacity:.6}
+#map-topic-list .realm-rows h3{display:flex;gap:10px;align-items:center}
+#map-topic-list .realm-rows i{width:14px;height:14px;border:1px solid #fff8}
+#map-topic-list .realm-rows [data-conflict] b{color:#ffab89}
+.realm-rows[data-only=seat] :is(section:not(:has([data-seat])),button:not([data-seat])),
+.realm-rows[data-only=conflict] :is(section:not(:has([data-conflict])),button:not([data-conflict])){display:none!important}
+@media(max-width:450px){
+ #map-topic-list .realm-options{padding-inline:6px}
+ #map-topic-list .realm-options button{font-size:13px;padding-inline:3px;gap:2px}
+ #map-topic-list .realm-options svg{width:16px}
+}

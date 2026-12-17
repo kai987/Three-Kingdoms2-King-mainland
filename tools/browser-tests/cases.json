@@ -148,6 +148,20 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "map-realms",
+      "title": "Map 2.1 realm boundaries, capitals and visibility share the campaign camera",
+      "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ],
+      "scenario_ids": [
+        "mainland190-01"
+      ],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "map-topics",
       "title": "Map 2.0 switches live topics without resetting the camera or changing saves",
       "groups": [
