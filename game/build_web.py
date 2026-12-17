@@ -36,6 +36,7 @@ PYODIDE_HASHES = {
     'pyodide-lock.json': '5dc2fc119108bc148c7457dc86e7675b5c87e1cafd420b9c34c1eaef7b36c010',
 }
 LICENSE_HASH = '1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5'
+REGIONAL_MAP = 'assets/map-regions.webp'
 EXTRA_ASSETS = ('paths.js', 'browser-engine.js', 'browser-engine-worker.js')
 BUILD_SCHEMA = 'tk2-static-build-v1'
 
@@ -61,6 +62,23 @@ def safe_read(root, name):
             raise ValueError('Symlink cannot be published: ' + name)
     target.resolve().relative_to(root.resolve())
     return target.read_bytes()
+
+
+def verify_regional_map(raw):
+    """Reject stale artwork without needing a browser to package the site."""
+    record = json.loads(safe_read(HERE, 'map-source/regional-render.json'))
+    sources = ('render_regional_map.cjs', 'map-source/regional-land.png',
+               'map-source/hydrology-ground.png', 'map-relief.js', 'map-source/regional-metres.zlib',
+               'build_regional_relief.py', 'map-source/elevation-tiles.sha256', 'config/water-corrections.json')
+    campaign = json.loads(safe_read(HERE, 'data/campaigns/200-01.json'))
+    anchors = [[c['id'], c['position'], [round(v*1e6) for v in campaign['city_coordinates'][c['id']]]]
+               for c in campaign['cities']]
+    if (record.get('schema') != 'regional-map-v1' or record.get('output') != REGIONAL_MAP
+            or record.get('anchors') != sha256(json_bytes(anchors))
+            or record.get('pixels') != [2704, 2048] or len(raw) > 4*1024*1024
+            or raw[8:12] != b'WEBP' or record.get('sha256') != sha256(raw)
+            or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}):
+        raise ValueError('Stale regional map. Run node game/render_regional_map.cjs')
 
 
 def static_allowlist():
@@ -128,7 +146,7 @@ def rewrite_html(raw, assets=None):
 
         tag = re.sub(r'\b' + attribute + r'\s*=\s*([\"\'])([^\"\']*)\1',
                      version_url, tag, flags=re.IGNORECASE)
-        terrain = (assets or {}).get('assets/map-western-range.png')
+        terrain = (assets or {}).get(REGIONAL_MAP)
         if (terrain is not None and match[1].lower() == 'script'
                 and re.search(r'\bsrc\s*=\s*([\"\'])map-terrain\.js(?:[?#][^\"\']*)?\1',
                               tag, flags=re.IGNORECASE)):
@@ -280,6 +298,7 @@ def build(output):
             if name.endswith('.css'):
                 raw = rewrite_css(raw, name)
             assets[name] = raw
+        verify_regional_map(assets[REGIONAL_MAP])
         assets['index.html'] = rewrite_html(assets['index.html'], assets)
         for name, raw in assets.items():
             put(staging, name, raw)

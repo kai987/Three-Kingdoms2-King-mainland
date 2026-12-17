@@ -1,8 +1,8 @@
-/* Native map art replacement. Route geometry, camera and campaign data stay intact. */
+/* Map 2.5. Two display pixels per world unit, with the native road map as fallback. */
 'use strict';
 (function(root){
- const VERSION='western-range-v1',SOURCE='/assets/map-road-centers.png',ASSET='/assets/map-western-range.png';
- const MAPS='svg#world-map, svg.event-map',XLINK='http://www.w3.org/1999/xlink';
+ const VERSION='map-regions-v1',SOURCE='/assets/map-road-centers.png',ASSET='/assets/map-regions.webp';
+ const MAPS='svg#world-map, svg.event-map, svg[data-transfer-supply-svg]',XLINK='http://www.w3.org/1999/xlink';
  const RETRY_DELAYS=[1000,4000,16000];
  if(root?.GameMapTerrain?.version===VERSION&&root.GameMapTerrain.controller)return;
  const installed=new WeakMap();
@@ -13,7 +13,7 @@
   let active=false,destroyed=false,image=null,retryTimer=null,retryCount=0;
   const source=root?.GamePaths?.asset(SOURCE)||SOURCE;
   const artHash=document.currentScript?.getAttribute?.('data-art-sha256');
-  const revision=/^[a-f0-9]{64}$/i.test(artHash||'')?artHash:'current-map-v2';
+  const revision=/^[a-f0-9]{64}$/i.test(artHash||'')?artHash:'regional-map-v1';
   const asset=(root?.GamePaths?.asset(ASSET)||ASSET)+'?v='+encodeURIComponent(revision);
   const href=node=>node.getAttribute('href')||node.getAttributeNS(XLINK,'href');
   function replace(svg){
@@ -28,9 +28,11 @@
     if(background.hasAttributeNS(XLINK,'href'))background.setAttributeNS(XLINK,'xlink:href',asset);
     background.setAttribute('data-terrain-art',VERSION);changed=true;
    }
-   // The replacement already contains the complete mountain range. Applying
-   // the previous three clipped color filters would tint those pixels twice.
-   for(const layer of svg.querySelectorAll('g[data-terrain-recolor="chengdu-west"]')){layer.remove();changed=true;}
+   // Late decode can land after the old raster and its patch masks were
+   // inserted. Keep the vector path referenced by the road layer intact.
+   for(const selector of ['g[data-terrain-recolor="chengdu-west"]','g[data-terrain-repair]']){
+    for(const layer of svg.querySelectorAll(selector)){layer.remove();changed=true;}
+   }
    return changed;
   }
   function refresh(){
@@ -54,7 +56,7 @@
    function loaded(ok){
     if(destroyed||image!==candidate||active)return;
     candidate.onload=candidate.onerror=null;
-    active=ok&&candidate.naturalWidth===1352&&candidate.naturalHeight===1024;
+    active=ok&&candidate.naturalWidth===2704&&candidate.naturalHeight===2048;
     if(active){
      // Retain the decoded image so new SVGs can reuse it during an outage.
      refresh();

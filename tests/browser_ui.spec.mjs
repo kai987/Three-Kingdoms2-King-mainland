@@ -426,7 +426,7 @@ test('pixel loading cover animates, plays the original title and waits for Start
   });
   await expect.poll(()=>page.evaluate(()=>window.GameMapTerrain?.controller?.active)).toBe(true);
   const actualGeography=await sourceMap.evaluate(mapSignature);
-  expect(actualGeography.terrain[0].href).toMatch(/\/assets\/map-western-range\.png(?:\?|$)/);
+  expect(actualGeography.terrain[0].href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
   expect(actualGeography.cities.length).toBeGreaterThan(0);
   expect(new Set(actualGeography.cities.map(city=>city.id)).size).toBe(actualGeography.cities.length);
   await expect.poll(()=>coverMap.evaluate(mapSignature)).toEqual(actualGeography);
@@ -948,7 +948,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  expect(aligned.height).toBe(40);expect(Math.abs(aligned.portrait-aligned.copy)).toBeLessThan(.6);
  await historyScreenshot(page,testInfo,'ruler-portrait-centered',{fullPage:false});
  const map=page.locator('#world-map');await expect(map.locator('[data-city-road-bed]')).toHaveCount(1);await expect(map.locator('.city-hit[data-city=yidu]')).toHaveCount(0);await expect(map.locator('[data-inactive-city=yidu]')).toHaveCount(1);
- // Inspect the actual displayed background after the mountain-art replacement.
+ // Sample the same world cells on the final 2x painting, including under bridges.
  // A correct hydrology source alone does not prove that players can see it.
  await expect.poll(()=>page.evaluate(async()=>await GameMapTerrain.controller.ready)).toBe(true);
  const visibleWater=await map.evaluate(async svg=>{
@@ -956,18 +956,26 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   const href=background.getAttribute('href'),image=new Image();image.src=href;await image.decode();
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
-  return {href,points:[[316,462],[328,486],[340,494],[352,506],[360,516],[362,526],[370,536],[160,480],[160,498]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x,y,1,1).data]}))};
+  return {href,size:[image.naturalWidth,image.naturalHeight],filter:getComputedStyle(background).imageRendering,
+   points:[[316,462],[328,486],[340,494],[352,506],[360,516],[362,526],[370,536],[160,480],[160,498]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*2+2,y*2+2,1,1).data]}))};
  });
- expect(visibleWater.href).toMatch(/\/assets\/map-western-range\.png(?:\?|$)/);
- for(const point of visibleWater.points)expect(point.rgba,`Visible river at ${point.x},${point.y}`).toEqual([0,42,248,255]);
- await expect(map.locator('#city-road-bed-mask rect[x="647"][y="472"]')).toHaveCount(1);
- const paths=await map.locator('[data-city-road-bed] > g > path').last().getAttribute('d');expect(paths).toMatch(/(?:M|L)647 472/);expect(paths).toMatch(/(?:M|L)695 346/);expect(paths).toMatch(/(?:M|L)620 346/);
+ expect(visibleWater.href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
+ expect(visibleWater.size).toEqual([2704,2048]);
+ expect(visibleWater.filter).toBe('auto');
+ for(const {x,y,rgba:[r,g,b,a]} of visibleWater.points){
+  expect(a).toBe(255);
+  expect(b-r,`River at ${x},${y}`).toBeGreaterThan(65);
+  expect(b-g,`River at ${x},${y}`).toBeGreaterThan(8);
+ }
+ await expect(map.locator('#city-road-bed-mask,[data-terrain-repair],image[href*="map-city-ground"]')).toHaveCount(0);
+ const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)647 472/);expect(paths).toMatch(/(?:M|L)695 346/);expect(paths).toMatch(/(?:M|L)620 346/);
+ await expect(map.locator('use.road-line[href="#map-land-geometry"]')).toHaveCount(1);
  const reachKeys=await map.locator('path.river-lane').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-river-reach')));expect(reachKeys.length).toBeGreaterThan(15);expect(reachKeys.every(Boolean)).toBe(true);expect(new Set(reachKeys).size).toBe(reachKeys.length);
  const layers=await map.evaluate(svg=>{const nodes=[...svg.children];return {bed:nodes.findIndex(n=>n.hasAttribute('data-city-road-bed')),firstCastle:nodes.findIndex(n=>n.classList.contains('city-hit'))};});expect(layers.bed).toBeLessThan(layers.firstCastle);
  // Diagnostic camera changes affect only SVG presentation in this isolated
  // browser. They never inject campaign state, move cities or execute orders.
  const originalBox=await map.getAttribute('viewBox');await map.scrollIntoViewIfNeeded();
- for(const[name,box]of [['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
+ for(const[name,box]of [['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
   await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),box);const path=join(testInfo.outputDir,name+'.png');await map.screenshot({path});await testInfo.attach(name,{path,contentType:'image/png'});
  }
  const hidden=await page.addStyleTag({content:'#world-map .city-hit,#world-map .map-city-name{visibility:hidden}'});const emptyPath=join(testInfo.outputDir,'road-junction-without-city-icons.png');await map.screenshot({path:emptyPath});await testInfo.attach('road-junction-without-city-icons',{path:emptyPath,contentType:'image/png'});await hidden.evaluate(node=>node.remove());await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),originalBox);
@@ -1482,6 +1490,8 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
 });
 
 test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
+ const terrain=[];
+ page.on('response',response=>{if(response.url().includes('/assets/map-regions.webp'))terrain.push(response.url());});
  await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),city=original.state.cities.wuwei;
@@ -1489,6 +1499,10 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  const index=bar.locator('#topic-index'),list=page.locator('#map-topic-list'),map=page.locator('#world-map');
  const label=map.locator('[data-city-label=wuwei]');
  await expect(tab('realm')).toHaveAttribute('aria-pressed','true');
+ await page.locator('#map-fullscreen').click();
+ await expect(page.locator('#map-tray')).toBeVisible();
+ await page.screenshot({path:testInfo.outputPath('regional-campaign.png'),scale:'css',animations:'disabled'});
+ await page.locator('#map-tray [data-map-panel=exit]').click();
  await page.locator('#city-jump').selectOption('wuwei');
  await page.locator('#region').click();
  await expect(map).toHaveAttribute('data-zoom','3');
@@ -1540,6 +1554,10 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
  await expect(map.locator('[data-city=anding]')).toBeInViewport();
  await expect(tab('people')).toHaveAttribute('aria-pressed','true');
  await page.screenshot({path:testInfo.outputPath('map-topics.png'),scale:'css',animations:'disabled'});
+ expect(terrain).toHaveLength(1);
+ const url=new URL(terrain[0]);
+ await expect(map.locator(':scope > image')).toHaveAttribute('href',url.pathname+url.search);
+ await expect(map.locator('[data-terrain-repair]')).toHaveCount(0);
  await panel('exit').click();
  expect(await tacticalSave(page)).toEqual(original);
  expect(errors.get(page)).toEqual([]);

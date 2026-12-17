@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {install,SOURCE,ASSET}=require('../game/map-terrain.js');
-const MAPS='svg#world-map, svg.event-map',VERSIONED_ASSET=ASSET+'?v=current-map-v2';
+const MAPS='svg#world-map, svg.event-map, svg[data-transfer-supply-svg]',VERSIONED_ASSET=ASSET+'?v=regional-map-v1';
 class Node{
  constructor(localName,attributes={}){this.localName=localName;this.attributes={...attributes};this.children=[];this.parentNode=null;this.nodeType=1;this.writes=0;}
  get isConnected(){return this.root===this.ownerDocument?.documentElement;}
@@ -13,7 +13,7 @@ class Node{
  hasAttributeNS(ns,name){return Object.hasOwn(this.attributes,'xlink:'+name);}
  setAttribute(name,value){this.attributes[name]=value;this.writes++;}
  setAttributeNS(ns,name,value){this.setAttribute(name,value);}
- matches(selector){if(selector===MAPS)return this.localName==='svg'&&(this.attributes.id==='world-map'||this.attributes.class?.split(' ').includes('event-map'));return selector==='g[data-terrain-recolor="chengdu-west"]'&&this.localName==='g'&&this.attributes['data-terrain-recolor']==='chengdu-west';}
+ matches(selector){if(selector===MAPS)return this.localName==='svg'&&(this.attributes.id==='world-map'||this.attributes.class?.split(' ').includes('event-map'));if(selector==='g[data-terrain-repair]')return this.attributes['data-terrain-repair']!==undefined;return selector==='g[data-terrain-recolor="chengdu-west"]'&&this.localName==='g'&&this.attributes['data-terrain-recolor']==='chengdu-west';}
  closest(selector){return this.matches(selector)?this:this.parentNode?.closest(selector)||null;}
  querySelectorAll(selector){return this.children.flatMap(node=>[...(node.matches(selector)?[node]:[]),...node.querySelectorAll(selector)]);}
  remove(){const parent=this.parentNode;if(parent)parent.children.splice(parent.children.indexOf(this),1);this.parentNode=null;}
@@ -27,7 +27,7 @@ function environment(){
  document.documentElement=new Node('html');document.documentElement.ownerDocument=document;
  const images=[];
  class Image{
-  constructor(){images.push(this);this.naturalWidth=1352;this.naturalHeight=1024;}
+  constructor(){images.push(this);this.naturalWidth=2704;this.naturalHeight=2048;}
   decode(){this.decoded=true;return Promise.resolve();}
  }
  return {document,Image,images,network,timers};
@@ -47,13 +47,14 @@ async function decode(env,index=0){env.images[index].onload();await Promise.reso
  const nested=world.defs.append(new Node('image',{href:SOURCE}));
  const xlink=map(env);delete xlink.background.attributes.href;xlink.background.attributes['xlink:href']=SOURCE;
  const names=Object.keys(world.background.attributes),before=JSON.stringify({viewBox:world.svg.attributes.viewBox,road:world.road.attributes,city:world.city.attributes});
+ world.svg.append(new Node('g',{'data-terrain-repair':''}));
  const controller=install(env);
  assert.equal(install(env),controller,'One preload per document');assert.equal(env.images.length,1);
  assert.equal(env.images[0].src,VERSIONED_ASSET);
  assert.equal(controller.active,false);assert.equal(world.background.getAttribute('href'),SOURCE);assert(world.svg.children.includes(world.filter),'Original art and recolor remain together until decoding');
  assert.equal(controller.resolve(SOURCE),SOURCE);
  await decode(env);assert.equal(await controller.ready,true);assert.equal(controller.active,true);assert(env.images[0].decoded);
- for(const row of [world,event]){assert.equal(row.background.getAttribute('href'),VERSIONED_ASSET);assert.equal(row.background.getAttribute('data-terrain-art'),'western-range-v1');assert(!row.svg.children.includes(row.filter));assert.deepEqual(row.svg.children,[row.defs,row.background,row.road,row.city],'Only old recolor is removed; remaining layer order stays intact');}
+ for(const row of [world,event]){assert.equal(row.background.getAttribute('href'),VERSIONED_ASSET);assert.equal(row.background.getAttribute('data-terrain-art'),'map-regions-v1');assert(!row.svg.children.includes(row.filter));assert.deepEqual(row.svg.children,[row.defs,row.background,row.road,row.city],'Only old recolor is removed; remaining layer order stays intact');}
  assert.equal(nested.getAttribute('href'),SOURCE);assert.equal(offMap.getAttribute('href'),SOURCE);assert.equal(other.background.getAttribute('href'),'/assets/map-basin.png');assert(other.svg.children.includes(other.filter));
  assert.equal(JSON.stringify({viewBox:world.svg.attributes.viewBox,road:world.road.attributes,city:world.city.attributes}),before);
  for(const name of names.filter(name=>name!=='href'))assert.equal(world.background.getAttribute(name),{x:'0',y:'0',width:'1352',height:'1024'}[name]);

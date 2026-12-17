@@ -1095,21 +1095,22 @@ function renderMap(){
  const inactiveIds=view.catalog.map_presentation.inactive_castle_ids||[];
  const inactiveGround=view.catalog.map_presentation.inactive_castle_ground;
  const roadBed=view.catalog.map_presentation.city_road_bed;
- // The corrected raster already contains the current road repairs. A second
- // pass with raw hydrology here would cut through its finished shore texture.
+ // Map 2.5 has no baked castles or roads. Only patch the old ground
+ // before decode or on fallback. Keep the same path for every zoom level.
+ const hasRoadBed=roadBed?.schema==='tk2-city-road-bed-v1'&&roadBed.path;
+ const regional=backgroundHref!==baseBackgroundHref;
  const bakedRoads=baseBackgroundHref===mapBackgroundHref('/assets/map-road-centers.png');
- const bedCities=bakedRoads?board.filter(c=>!activeIds.has(c.id)||cityProfiles[c.id]?.kind==='frontier_outpost'):board;
- const cityRoadBed=roadBed?.schema==='tk2-city-road-bed-v1'&&roadBed.path?`<g data-city-road-bed pointer-events="none"><defs><mask id="city-road-bed-mask" maskUnits="userSpaceOnUse" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}">${bakedRoads?'':`<path d="${escapeHtml(roadBed.repair_path||'')}" fill="none" stroke="white" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>`}<g shape-rendering="crispEdges">${bedCities.map(c=>{const[x,y]=mapPosition(c);return [...view.catalog.map_presentation.castle_fill_pixels,...view.catalog.map_presentation.castle_outline_pixels].map(([dx,dy])=>`<rect x="${x+dx}" y="${y+dy}" width="4" height="4" fill="white"/>`).join('');}).join('')}</g></mask></defs><g mask="url(#city-road-bed-mask)"><image href="${mapBackgroundHref(roadBed.ground)}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/><path id="map-land-geometry" d="${escapeHtml(roadBed.path)}" fill="none"/></g></g>`:'';
- // Reuse the approved continuous centerline under the city mask. Repeating
- // this as a second raster would blur the old roads again at low zoom.
+ const bedCities=regional?[]:bakedRoads?board.filter(c=>!activeIds.has(c.id)||cityProfiles[c.id]?.kind==='frontier_outpost'):board;
+ const repair=hasRoadBed&&!regional?`<g data-terrain-repair><defs><mask id="city-road-bed-mask" maskUnits="userSpaceOnUse" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}">${bakedRoads?'':`<path d="${escapeHtml(roadBed.repair_path||'')}" fill="none" stroke="white" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>`}<g shape-rendering="crispEdges">${bedCities.map(c=>{const[x,y]=mapPosition(c);return [...view.catalog.map_presentation.castle_fill_pixels,...view.catalog.map_presentation.castle_outline_pixels].map(([dx,dy])=>`<rect x="${x+dx}" y="${y+dy}" width="4" height="4" fill="white"/>`).join('');}).join('')}</g></mask></defs><g mask="url(#city-road-bed-mask)"><image href="${mapBackgroundHref(roadBed.ground)}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/></g></g>`:'';
+ const cityRoadBed=hasRoadBed?`<g data-city-road-bed pointer-events="none">${repair}<defs><path id="map-land-geometry" d="${escapeHtml(roadBed.path)}" fill="none"/></defs></g>`:'';
  const permanentRoads=cityRoadBed?`<g data-road-tier="trunk" pointer-events="none"><use class="road-underlay" href="#map-land-geometry"/><use class="road-line" href="#map-land-geometry"/></g>`:'';
  const inactiveCastles=inactiveGround?board.filter(c=>inactiveIds.includes(c.id)&&!activeIds.has(c.id)).map(c=>{
-  if(cityRoadBed)return `<g data-inactive-city="${c.id}" pointer-events="none"/>`;
+  if(cityRoadBed||regional)return `<g data-inactive-city="${c.id}" pointer-events="none"/>`;
   const [x,y]=mapPosition(c),clip=`inactive-castle-${c.id}`;
   const mask=[...view.catalog.map_presentation.castle_fill_pixels,...view.catalog.map_presentation.castle_outline_pixels].map(([dx,dy])=>`<rect x="${x+dx}" y="${y+dy}" width="4" height="4"/>`).join('');
   return `<g data-inactive-city="${c.id}" pointer-events="none"><defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse">${mask}</clipPath></defs><image href="${mapBackgroundHref(inactiveGround)}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}" clip-path="url(#${clip})"/></g>`;
  }).join(''):'';
- const recolor=backgroundHref===baseBackgroundHref?view.catalog.map_presentation.mountain_recolors:null;
+ const recolor=!regional?view.catalog.map_presentation.mountain_recolors:null;
  const mountainMask=recolor?.patches.map(p=>p.runs.map(([y,x,n])=>`M${x} ${y}h${n}v1h-${n}z`).join('')).join('')||'';
  const mountainDefs=mountainMask?`<clipPath id="western-mountain-faces"><path d="${mountainMask}"/></clipPath><filter id="western-mountain-color" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${recolor.color_matrix.join(' ')}"/></filter>`:'';
  const mountainColors=mountainMask?`<g clip-path="url(#western-mountain-faces)" data-terrain-recolor="chengdu-west"><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}" filter="url(#western-mountain-color)"/></g>`:'';

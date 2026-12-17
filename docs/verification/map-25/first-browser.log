@@ -1,0 +1,79 @@
+[WebServer] (node:78448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:78449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (9.6s)
+  ✘  2 [desktop-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (3.7s)
+(node:78518) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1442:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.3s)
+
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1492:1 › Map 2.0 switches live topics without resetting the camera or changing saves (7.6s)
+(node:78574) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:309:1 › pixel loading cover animates, plays the original title and waits for Start before the 184 chooser (10.4s)
+  ✘  6 [touch-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (3.8s)
+(node:78620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  7 [touch-chromium] › tests/browser_ui.spec.mjs:1442:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.8s)
+
+  ✓  8 [touch-chromium] › tests/browser_ui.spec.mjs:1492:1 › Map 2.0 switches live topics without resetting the camera or changing saves (7.7s)
+
+
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered
+
+    Error: River at 316,462
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 8
+    Received:   6
+
+      966 |   expect(a).toBe(255);
+      967 |   expect(b-r,`River at ${x},${y}`).toBeGreaterThan(65);
+    > 968 |   expect(b-g,`River at ${x},${y}`).toBeGreaterThan(8);
+          |                                    ^
+      969 |  }
+      970 |  await expect(map.locator('#city-road-bed-mask,[data-terrain-repair],image[href*="map-city-ground"]')).toHaveCount(0);
+      971 |  const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)647 472/);expect(paths).toMatch(/(?:M|L)695 346/);expect(paths).toMatch(/(?:M|L)620 346/);
+        at tests/browser_ui.spec.mjs:968:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/map25-web/browser_ui-city-road-beds--7300f-ler-portraits-stay-centered-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/map25-web/browser_ui-city-road-beds--7300f-ler-portraits-stay-centered-desktop-chromium/error-context.md
+
+  2) [touch-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered
+
+    Error: River at 316,462
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 8
+    Received:   6
+
+      966 |   expect(a).toBe(255);
+      967 |   expect(b-r,`River at ${x},${y}`).toBeGreaterThan(65);
+    > 968 |   expect(b-g,`River at ${x},${y}`).toBeGreaterThan(8);
+          |                                    ^
+      969 |  }
+      970 |  await expect(map.locator('#city-road-bed-mask,[data-terrain-repair],image[href*="map-city-ground"]')).toHaveCount(0);
+      971 |  const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)647 472/);expect(paths).toMatch(/(?:M|L)695 346/);expect(paths).toMatch(/(?:M|L)620 346/);
+        at tests/browser_ui.spec.mjs:968:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/map25-web/browser_ui-city-road-beds--7300f-ler-portraits-stay-centered-touch-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: build/map25-web/browser_ui-city-road-beds--7300f-ler-portraits-stay-centered-touch-chromium/error-context.md
+
+  2 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered
+    [touch-chromium] › tests/browser_ui.spec.mjs:944:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered
+  6 passed (1.0m)

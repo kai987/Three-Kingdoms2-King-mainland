@@ -280,14 +280,29 @@ class WebBuildBoundaries(unittest.TestCase):
                     WEB.safe_read(root, path)
             self.assertEqual(WEB.safe_read(root, 'target'), b'public')
 
+    def test_regional_map_is_current_and_its_inputs_are_not_published(self):
+        names = WEB.static_allowlist()
+        self.assertEqual(names[WEB.REGIONAL_MAP], WEB.REGIONAL_MAP)
+        self.assertNotIn('map-source/regional-land.png', names)
+        raw = WEB.safe_read(WEB.HERE, WEB.REGIONAL_MAP)
+        WEB.verify_regional_map(raw)
+        with self.assertRaisesRegex(ValueError, 'Stale regional map'):
+            WEB.verify_regional_map(raw[:-1])
+        original = WEB.safe_read
+        def stale(root, name):
+            return b'changed' if name == 'map-relief.js' else original(root, name)
+        with patch.object(WEB, 'safe_read', side_effect=stale):
+            with self.assertRaisesRegex(ValueError, 'Stale regional map'):
+                WEB.verify_regional_map(raw)
+
     def test_terrain_image_cache_key_tracks_the_published_bitmap(self):
         assets = {'map-terrain.js': b'terrain-loader',
-                  'assets/map-western-range.png': b'current-map-image',
+                  'assets/map-regions.webp': b'current-map-image',
                   'paths.js': b'paths', 'browser-engine.js': b'engine',
                   'browser-engine-worker.js': b'worker'}
         raw = b'  <script src="/map-terrain.js" data-art-sha256="stale" defer></script>'
         first = WEB.rewrite_html(raw, assets)
-        assets['assets/map-western-range.png'] = b'updated-map-image'
+        assets['assets/map-regions.webp'] = b'updated-map-image'
         second = WEB.rewrite_html(raw, assets)
         self.assertNotEqual(first, second)
         self.assertIn(('data-art-sha256="' + WEB.sha256(b'updated-map-image') + '"').encode(), second)
