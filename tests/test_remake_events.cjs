@@ -51,6 +51,16 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  const chronicled=row(1,'disaster_chronicle',{year:208,month:12,day:1,person_ids:[],city_ids:['nanjun'],factions:[],audience:'world',
   details:{episode:'chibi',people:0,recruits:0,troops:11,crop:0,premium:0}});
  assert(validEvent(chronicled));
+ const outbreak={...chronicled,year:217,month:11,
+  city_ids:['wei','zhao','julu','anping','qinghe','pingyuan','henei','bohai'],
+  details:{...chronicled.details,episode:'jianan',troops:0}};
+ for(const [locale,first,region] of [['zh-Hant',/首批波及 8 城/,/江淮、關中與荊州/],['ja',/最初の流行は 8 都市/,/江淮・関中・荊州/]]){
+  const ui=fixture(),snapshot=view([outbreak]);
+  snapshot.catalog={...catalog,map_epidemics:{dynamic:true}};
+  ui.i18n.locale=locale;ui.setView(snapshot);ui.events.observe(snapshot,{newGame:true});ui.drain();
+  assert.match(ui.modal.innerHTML,first);
+  assert.match(ui.modal.innerHTML,region);
+ }
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
  const sceneIds=Object.keys(KINDS).filter(k=>!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));

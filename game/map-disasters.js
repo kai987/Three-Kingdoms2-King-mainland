@@ -81,7 +81,7 @@
    for(const [id,losses] of Object.entries(cities)){
     const row=city(id);if(!row)continue;
     const report={...event,...losses};
-    if(event.active)row.chronicle=report;
+    if(report.active)row.chronicle=report;
     else (row.chroniclePast??=[]).unshift(report);
    }
   }
@@ -308,6 +308,7 @@
    if(d.crop)stats.push([tc('本事件減產','この災害による減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
    if(d.people)stats.push([tc('人口減少','人口減少'),d.people]);
    if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
+   if(d.wave)stats.push([tc('建安大疫・波次','建安の大疫・流行順'),d.wave+' / 3']);
    if(d.schedule)stats.push([tc('分期疫災 · 詳見人口圖','疫病の推移は人口図へ'),d.schedule+' 旬']);
    if(d.mortality)stats.push([tc('人口減少率（遊戲設定）','人口減少率（ゲーム設定）'),d.mortality+'%']);
    if(d.attrition)stats.push([tc('每將減員率（遊戲設定）','各部隊の減員率（ゲーム設定）'),d.attrition+'%']);

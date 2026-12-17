@@ -1,7 +1,7 @@
-"""Disaster 1.14. Fictional campaign events on the road-disaster clock.
+"""Fictional campaign losses on the road-disaster clock.
 
-The city at onset fixes the population budget. A single integer accumulator
-apportions it over strategic turns. No real-world disease model or campaign RNG.
+Version 15 keeps its opening budget. Version 16 applies phase shares to
+each turn's residents. Neither changes campaign RNG.
 """
 from collections import defaultdict
 from hashlib import sha256
@@ -19,10 +19,19 @@ PRICES = {'care':60, 'isolate':40}
 SOURCES = {'quake','camp','refugees','march','convoy',*DATED}
 PHASES = ('latent','spread','peak','decline')
 WEIGHTS = (0,2,5,1)
+PHASE_SHARES = (5,25,55,15)  # Relative shares, independent of duration.
 
 
 def enabled(state):
-    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.EPIDEMIC_VERSION
+    return state.extension.get('road_disasters', {}).get('version') in seismic_belts.EPIDEMIC_VERSIONS
+
+
+def dynamic(state):
+    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.DYNAMIC_EPIDEMIC_VERSION
+
+
+def dated_profile(state, cause):
+    return (3,12,1200) if cause == 'jianan' and dynamic(state) else DATED[cause]
 
 
 def sites(state):
@@ -87,7 +96,7 @@ def start(state, key, cause, *, origin=None, pressure=0):
     if not population or (key in rows and cause not in DATED):
         return
     if cause in DATED:
-        level, duration, rate = DATED[cause]
+        level, duration, rate = dated_profile(state,cause)
     else:
         level = min(5,1+pressure//2)
         low, high, small, large = BANDS[level-1]
@@ -151,16 +160,35 @@ def _seed(game, state, rows):
             start(state,key,cause,origin=origin,pressure=pressure)
 
 
-def _payment(row, index, multiplier, available, credit):
-    weight = sum(WEIGHTS[p]*span for p,span in _interval(row['duration'],index))
-    amount = credit + row['basis']*row['rate']*weight*multiplier
-    units, carry = divmod(amount, row['duration']*sum(WEIGHTS)*10000*100*UNIT)
+def _fraction(row, index, multiplier, hardship=None):
+    weights = WEIGHTS if hardship is None else PHASE_SHARES
+    weight = sum(weights[p]*span for p,span in _interval(row['duration'],index))
+    numerator = row['rate']*weight*multiplier
+    denominator = row['duration']*sum(weights)*10000*100
+    if hardship is not None:
+        numerator *= hardship
+        denominator *= 100
+    return numerator, denominator
+
+
+def _payment(row, index, multiplier, available, credit, hardship=None):
+    numerator, denominator = _fraction(row,index,multiplier,hardship)
+    basis = row['basis'] if hardship is None else available
+    units, carry = divmod(credit + basis*numerator, denominator*UNIT)
     return min(available//UNIT,units)*UNIT,carry
+
+
+def _hardship(state, key):
+    # Proxy for access to relief. Waiting households are not counted twice.
+    from . import seismic_recovery
+    waiting = seismic_recovery.sites(state).get(key,{}).get('waiting',0)
+    return 100 + 25*int(not state.cities[key].grain) + 25*int(waiting >= 500)
 
 
 def advance(game, state):
     """Last operation inside road_disasters.settle. Freeze sources before new events."""
     rows = sites(state)
+    revised = dynamic(state)
     for key,row in list(rows.items()):
         if state.turn >= row['start'] + row['duration'] + 3:
             del rows[key]
@@ -174,8 +202,12 @@ def advance(game, state):
         if row['isolate'] >= state.turn:
             multiplier = multiplier*4//5
         people = district['population']
-        lost, credit = _payment(row,index,multiplier,people,row['credit'])
-        row['ticks'].append([multiplier,people])
+        hardship = _hardship(state,key) if revised else None
+        lost, credit = _payment(row,index,multiplier,people,row['credit'],hardship)
+        tick = [multiplier,people]
+        if hardship is not None:
+            tick.append(hardship)
+        row['ticks'].append(tick)
         row.update(credit=credit, last=lost, lost=row['lost']+lost)
         district['population'] -= lost
         if index in (0,row['duration']-1):
@@ -208,6 +240,7 @@ def execute(game, state, payload, owner):
 
 
 def view(state):
+    revised = dynamic(state)
     result = {}
     for key,row in sites(state).items():
         index = state.turn-row['start']
@@ -218,11 +251,20 @@ def view(state):
                            lost=row['lost'],last=row['last'] if active_now else 0,
                            care=max(0,row['care']-state.turn), isolate=max(0,row['isolate']-state.turn),
                            available=[k for k in PRICES if can_order(state,key,k)])
-    return dict(cities=result,prices=dict(PRICES))
+        if active_now and revised:
+            multiplier, people, hardship = row['ticks'][-1]
+            numerator, denominator = _fraction(row,index,multiplier,hardship)
+            result[key].update(residents=people, hardship=hardship,
+                               rate_percent=round(100*numerator/denominator,5))
+    projection = dict(cities=result,prices=dict(PRICES))
+    if revised:
+        projection['dynamic'] = True
+    return projection
 
 
 def validate(state, *, replay=False):
     from . import city_development
+    revised = dynamic(state)
     rows = sites(state)
     if type(rows) is not dict or not rows.keys() <= state.cities.keys():
         raise ValueError('Epidemic ledger')
@@ -233,7 +275,7 @@ def validate(state, *, replay=False):
                 or not 1 <= row['level'] <= 5 or not 1 <= row['start'] <= state.turn
                 or type(row['cause']) is not str or row['cause'] not in SOURCES
                 or not row['basis'] or not city_development.valid_population(row['basis'])
-                or row['lost'] > row['basis'] or row['lost'] % UNIT or row['last'] % UNIT
+                or (not revised and row['lost'] > row['basis']) or row['lost'] % UNIT or row['last'] % UNIT
                 or row['last'] > row['lost'] or row['ordered'] > state.turn
                 or row['care'] and row['care'] == row['isolate']
                 or any(0 < row[k] <= 3 for k in PRICES)
@@ -246,22 +288,24 @@ def validate(state, *, replay=False):
         low, high, small, large = BANDS[row['level']-1]
         age = state.turn-row['start']+1
         if (not low <= row['duration'] <= high or not small <= row['rate'] <= large
-                or row['cause'] in DATED and DATED[row['cause']] != (row['level'],row['duration'],row['rate'])
+                or row['cause'] in DATED and dated_profile(state,row['cause']) != (row['level'],row['duration'],row['rate'])
                 or age > row['duration']+3 or type(row['ticks']) is not list
                 or len(row['ticks']) != min(age,row['duration'])):
             raise ValueError('Invalid epidemic schedule')
         if replay:
             credit = total = 0
             for i,tick in enumerate(row['ticks']):
-                if (type(tick) is not list or len(tick)!=2 or type(tick[0]) is not int
-                        or tick[0] not in (40,50,80,100) or not city_development.valid_population(tick[1])):
+                if (type(tick) is not list or len(tick)!=(3 if revised else 2) or type(tick[0]) is not int
+                        or tick[0] not in (40,50,80,100) or not city_development.valid_population(tick[1])
+                        or revised and (type(tick[2]) is not int or tick[2] not in (100,125,150)
+                                        or i == 0 and row['cause'] in DATED and tick[1] != row['basis'])):
                     raise ValueError('Invalid epidemic tick')
                 turn = row['start'] + i
                 for action, factors in (('care',(40,50)), ('isolate',(40,80))):
                     expiry = row[action]
                     if turn > expiry and tick[0] in factors or expiry-3 < turn <= expiry and tick[0] not in factors:
                         raise ValueError('Epidemic order duration')
-                lost, credit = _payment(row,i,*tick,credit)
+                lost, credit = _payment(row,i,tick[0],tick[1],credit,tick[2] if revised else None)
                 total += lost
             if (credit,total,lost) != (row['credit'],row['lost'],row['last']):
                 raise ValueError('Epidemic balance')
@@ -280,14 +324,18 @@ def _check_history(state, rows):
     dated = {}
     for item in historical_disasters.ledger(state):
         name, start_turn = item['episode'], item['turn']
-        if name not in DATED or state.turn >= start_turn + DATED[name][1]+3:
+        if name not in DATED:
             continue
+        duration = dated_profile(state,name)[1]
         for key, basis in item['basis'].items():
+            onset = start_turn + historical_disasters.delay(state,name,key)
+            if state.turn >= onset + duration + 3:
+                continue
             if name == 'chibi':
                 if historical_disasters.losses(name,basis,historical_disasters.chibi_percent(state))[2]:
-                    dated[key] = (name,start_turn)
+                    dated[key] = (name,onset)
             elif basis[0]:
-                dated[key] = (name,start_turn)
+                dated[key] = (name,onset)
                 if key not in rows or rows[key]['basis'] != basis[0]:
                     raise ValueError('Missing historical epidemic')
     for key, row in rows.items():

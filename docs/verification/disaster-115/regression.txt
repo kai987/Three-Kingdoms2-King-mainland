@@ -1,0 +1,21 @@
+test_ai_uses_same_service_and_quake_does_not_double_debit (test_remake_epidemics.Epidemics.test_ai_uses_same_service_and_quake_does_not_double_debit) ... ok
+test_columns_one_scan_no_double_hop_and_defence_floor (test_remake_epidemics.Epidemics.test_columns_one_scan_no_double_hop_and_defence_floor) ... ok
+test_five_bands_all_durations_carry_and_caps (test_remake_epidemics.Epidemics.test_five_bands_all_durations_carry_and_caps) ... ok
+test_in_transit_isolation_returns_people_and_prevents_departure (test_remake_epidemics.Epidemics.test_in_transit_isolation_returns_people_and_prevents_departure) ... ok
+test_jianan_once_per_turn_both_seats_and_expiry (test_remake_epidemics.Epidemics.test_jianan_once_per_turn_both_seats_and_expiry) ... ok
+test_legacy_chibi_and_real_turn_commands (test_remake_epidemics.Epidemics.test_legacy_chibi_and_real_turn_commands) ... ok
+test_luoyang_calendar_and_real_transport_contact (test_remake_epidemics.Epidemics.test_luoyang_calendar_and_real_transport_contact) ... ok
+test_paid_care_and_isolation_repeat_declined_and_replay (test_remake_epidemics.Epidemics.test_paid_care_and_isolation_repeat_declined_and_replay) ... ok
+test_real_quake_and_completed_column (test_remake_epidemics.Epidemics.test_real_quake_and_completed_column) ... ok
+test_tampering_never_replaces_live_campaign (test_remake_epidemics.Epidemics.test_tampering_never_replaces_live_campaign) ... ok
+test_dynamic_ledger_rejects_invalid_waves_and_credits (test_remake_epidemics.RegionalEpidemics.test_dynamic_ledger_rejects_invalid_waves_and_credits) ... ok
+test_dynamic_population_credit_orders_and_distress (test_remake_epidemics.RegionalEpidemics.test_dynamic_population_credit_orders_and_distress) ... ok
+test_four_phase_weights_and_short_episodes (test_remake_epidemics.RegionalEpidemics.test_four_phase_weights_and_short_episodes) ... ok
+test_wave_clock_and_replay (test_remake_epidemics.RegionalEpidemics.test_wave_clock_and_replay) ... ok
+test_registry_is_explicit_complete_and_unknown_modules_fail_closed (test_remake_ci_scoped_runner.ScopedRunnerTests.test_registry_is_explicit_complete_and_unknown_modules_fail_closed) ... ok
+test_global_ui_has_all_browser_groups_without_full_rule_matrix (test_remake_ci_scope.ScopePlanTests.test_global_ui_has_all_browser_groups_without_full_rule_matrix) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 61.703s
+
+OK

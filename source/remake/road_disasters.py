@@ -273,7 +273,7 @@ def configure(game, state, version):
             state.extension[POOL]['regional'] = regional_hazards.empty()
         if version in belts.HISTORY_VERSIONS:
             state.extension[POOL]['chronicle'] = []
-        if version == belts.EPIDEMIC_VERSION:
+        if version in belts.EPIDEMIC_VERSIONS:
             state.extension[POOL][epidemics.FIELD] = {}
         settle(game, state)
 
@@ -324,7 +324,7 @@ def settle(game, state, monthly_losses=()):
         regional_hazards.advance(game,state,monthly_losses)
     if pool['version'] in belts.HISTORY_VERSIONS:
         historical_disasters.advance(game, state)
-    if pool['version'] == belts.EPIDEMIC_VERSION:
+    if pool['version'] in belts.EPIDEMIC_VERSIONS:
         epidemics.advance(game, state)
     if reports:
         return
@@ -350,7 +350,7 @@ def validate(game, state):
         fields.add('regional')
     if type(pool) is dict and pool.get('version') in belts.HISTORY_VERSIONS:
         fields.add('chronicle')
-    if type(pool) is dict and pool.get('version') == belts.EPIDEMIC_VERSION:
+    if type(pool) is dict and pool.get('version') in belts.EPIDEMIC_VERSIONS:
         fields.add(epidemics.FIELD)
     if (type(pool) is not dict or set(pool) != fields
             or type(pool['version']) is not int or pool['version'] not in VERSIONS
@@ -359,7 +359,7 @@ def validate(game, state):
         raise ValueError('Road disaster version or clock')
     if pool['version'] in RECOVERY_VERSIONS:
         recovery.validate(state, pool)
-    if pool['version'] == belts.EPIDEMIC_VERSION:
+    if pool['version'] in belts.EPIDEMIC_VERSIONS:
         epidemics.validate(state)
     if pool['version'] in cascades.VERSIONS:
         seismic_damage.validate(game.catalog, state, pool)
@@ -459,7 +459,7 @@ def validate_loaded(game, state):
         regional_hazards.validate_loaded(game,state,items)
     if version in belts.HISTORY_VERSIONS:
         historical_disasters.validate(game,state)
-    if version == belts.EPIDEMIC_VERSION:
+    if version in belts.EPIDEMIC_VERSIONS:
         epidemics.validate(state, replay=True)
     if version in BELT_VERSIONS:
         # Earlier receipts may have rolled off the bounded log. Within the

@@ -105,6 +105,10 @@
    if(d){
     const phase=d.phases.map(p=>t(...phases[p])).join(' → ')||t('已退疫','終息');
     lines.push(`<span class="people-alert">${t(...causes[d.cause])}${d.origin?' · '+escape(city(d.origin)):''} · Lv.${d.level} ${phase} · ${t('尚餘','残り')} ${d.remaining} / ${d.duration} 旬</span>`);
+    if(d.residents!=null){
+     lines.push(`${t('本旬計算','今旬の算定')} ${number(d.residents)} 人 × ${d.rate_percent}%`+
+      (d.hardship>100?` · ${t('已含民困加成','困窮補正込み')} +${d.hardship-100}%`:''));
+    }
     lines.push(`${t('本旬疫損','今旬の損失')} ${number(d.last)} · ${t('本次累計','累計')} ${number(d.lost)}`+
      (d.care?` · ${t('救治','救護')} ${d.care}旬`:'')+(d.isolate?` · 隔離 ${d.isolate}旬`:''));
    }

@@ -216,7 +216,7 @@
   chibi:{date:[208,12],title:['建安十三年・赤壁軍疫','建安十三年・赤壁の軍疫'],scene:'chronicle-chibi',
    story:['《周瑜傳》記交鋒前曹軍已有疾患，《武帝紀》另記戰事不利、疫病與撤軍。本局由實際部署決定損失與勝負。','『周瑜伝』は開戦前の病を、『武帝紀』は敗戦と疫病、撤兵を伝えます。本作では実際の配置と戦況で結果が決まります。'],sources:['三國志/卷54','三國志/卷01']},
   jianan:{date:[217,11],title:['建安二十二年・北方大疫','建安二十二年・北方の大疫'],scene:'chronicle-jianan',
-   story:['大疫波及百姓與士人。曹丕致書吳質，追念先後離世的徐幹、陳琳、應瑒與劉楨。本局不因這條記載指定人物死亡。','疫病は民衆にも文人にも及び、曹丕は呉質への書簡で徐幹、陳琳、応瑒、劉楨を偲びました。本作では特定の人物の死を強制しません。'],sources:['與吳質書','三國志/卷01']},
+   story:['曹植記述貧寒人家受疫尤重，司馬朗隨軍至居巢時也遇上軍中大疫。曹丕致書吳質，追念先後離世的徐幹、陳琳、應瑒與劉楨。本局不因這條記載指定人物死亡。','曹植は貧しい家々の苦境を記し、司馬朗は居巣で軍中の大疫に遭いました。曹丕は呉質への書簡で徐幹、陳琳、応瑒、劉楨を偲びました。本作では特定の人物の死を強制しません。'],sources:['後漢書/卷9','三國志/卷15','三國志/卷21','全三國文/卷18']},
   luoyang:{date:[275,12],title:['咸寧元年・洛陽大疫','咸寧元年・洛陽の大疫'],scene:'chronicle-luoyang',
    story:['《晉書》記咸寧元年十二月洛陽大疫，次年正月因疫停朝。史書所述死者甚眾，本作以較低比例表現全郡人口損失。','『晋書』によると咸寧元年十二月に洛陽で大疫が起こり、翌年正月の朝会も中止されました。本作では郡全体への影響を抑えています。'],sources:['晉書/卷003']}
  };
@@ -881,9 +881,14 @@
     }
     case 'disaster_chronicle':{
      const affected=row.city_ids.length;
-     const losses=[text(`本局波及 ${affected} 城。`,`本作では ${affected} 都市が影響を受けました。`)];
+     const waves=d.episode==='jianan'&&view?.catalog?.map_epidemics?.dynamic;
+     const losses=[waves?text(`首批波及 ${affected} 城。`,`最初の流行は ${affected} 都市です。`):
+      text(`本局波及 ${affected} 城。`,`本作では ${affected} 都市が影響を受けました。`)];
      if(d.crop)losses.push(text(`減產 ${d.crop}%，每批買糧加 ${d.premium} 金。`,`減収 ${d.crop}%、購入単価は ${d.premium} 金上昇。`));
      if(d.people)losses.push(text(`人口減少 ${d.people}。`,`人口が ${d.people} 人減少。`));
+     if(waves){
+      losses.push(text('本局由北方傳至中原，再波及江淮、關中與荊州。各地分三批起疫，軍隊、運輸和流民也可能帶來疫情。','北方から中原、さらに江淮・関中・荊州へ三段階で広がります。部隊や輸送隊、避難民の移動による流行もあります。'));
+     }
      if(view?.catalog?.map_epidemics&&['jianan','luoyang','chibi'].includes(d.episode))losses.push(text('各城疫損逐旬結算，詳見人口圖。','各都市の疫病損失は旬ごとに計上。経過は人口図へ。'));
      if(d.recruits)losses.push(text(`曹軍遣散預備兵 ${d.recruits}。`,`曹操軍の予備兵 ${d.recruits} 人を解散。`));
      if(d.episode==='chibi')losses.push(text(`曹軍減員 ${d.troops}，本月在當地交戰，前三日機動力每日少得 3 點。`,`曹操軍の減員は ${d.troops} 人。今月の現地戦では最初の三日間、機動力が毎日 3 低下します。`));

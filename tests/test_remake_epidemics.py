@@ -116,7 +116,12 @@ class Epidemics(TestCase):
             self.assertEqual(s.export_save(),saved)
 
     def test_columns_one_scan_no_double_hop_and_defence_floor(self):
-        case = campaign('217-07',version=15)
+        for version in (15,16):
+            with self.subTest(version=version):
+                self._check_columns(version)
+
+    def _check_columns(self,version):
+        case = campaign('217-07',version=version)
         state = case.at(16)
         game = case.session.game
         a,b,c,d,e,f = 'wei','hepu','cangwu','nanjun','jiangxia','changsha'
@@ -158,12 +163,14 @@ class Epidemics(TestCase):
         self.assertEqual((camp['waiting'],camp['moved']),(200,{}))
 
     def test_real_quake_and_completed_column(self):
-        case = campaign('190-01','dong_zhuo',version=15)
-        case.open(24670,15,'dong_zhuo',public_granary_version=1)
-        self.assertNotIn('jingzhao',epi.sites(case.at(1)))
-        state = case.at(2)
-        self.assertEqual(epi.sites(state)['jingzhao']['cause'],'quake')
-        case.reload(True)
+        for version in (15,16):
+            case = campaign('190-01','dong_zhuo',version=version)
+            case.open(24670,version,'dong_zhuo',public_granary_version=1)
+            self.assertNotIn('jingzhao',epi.sites(case.at(1)))
+            state = case.at(2)
+            self.assertEqual(epi.sites(state)['jingzhao']['cause'],'quake')
+            self.assertEqual(len(epi.sites(state)['jingzhao']['ticks'][0]), 3 if version == 16 else 2)
+            case.reload(True)
         case = campaign('208-10',version=15)
         case.at(6)
         case.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
@@ -246,3 +253,130 @@ class Epidemics(TestCase):
                 break
         self.assertEqual(len(seen),1)
         case.reload(True)
+
+
+class RegionalEpidemics(TestCase):
+    def test_wave_clock_and_replay(self):
+        case = campaign('217-07', version=16)
+        session = case.session
+        case.at(12)
+
+        def checked(fn):
+            def settle(game, state):
+                rng = deepcopy(state.rng)
+                fn(game, state)
+                self.assertEqual(state.rng, rng)
+            return settle
+
+        with patch.object(hist, 'advance', wraps=checked(hist.advance)) as history, \
+                patch.object(epi, 'advance', wraps=checked(epi.advance)) as advance:
+            for turn, count, sample in ((13, 8, 'wei'), (16, 20, 'henan'), (19, 34, 'hefei')):
+                state = case.at(turn)
+                saved = session.export_save()
+                rows = epi.sites(state)
+                receipt = hist.ledger(state)[-1]
+                self.assertEqual(len(receipt['basis']), count)
+                self.assertEqual(set(rows), set(receipt['basis']))
+                self.assertEqual(rows[sample]['start'], turn)
+                self.assertEqual(rows[sample]['basis'], rows[sample]['ticks'][0][1])
+                self.assertEqual(rows[sample]['basis'], receipt['basis'][sample][0])
+                self.assertEqual(len(rows['wei']['ticks']), turn-12)
+                roads.settle(session.game, state)
+                session.view()
+                self.assertEqual((advance.call_count, history.call_count), (turn-12, turn-12))
+                self.assertEqual(session.export_save(), saved)
+                case.reload(True)
+        state = session.game.state
+        self.assertEqual(len(hist.ledger(state)), 1)
+        current = epi.view(state)['cities']
+        self.assertEqual([current[k]['phases'][0] for k in ('wei','henan','hefei')],
+                         ['peak','spread','latent'])
+        self.assertEqual(current['wei']['rate_percent'], 2.2)
+        periods = hist.view(state)[-1]['cities']
+        self.assertEqual([(periods[k]['year'],periods[k]['month']) for k in ('wei','henan','hefei')],
+                         [(217,11),(217,12),(218,1)])
+        self.assertTrue({'xiangyang','jiangxia','jingzhao','guangling','qi'} <= set(current))
+        for turn, present in ((28, {'henan','hefei'}), (31, {'hefei'}), (34, set())):
+            state = case.at(turn)
+            self.assertEqual({k for k in ('wei','henan','hefei')
+                              if epi.sites(state).get(k,{}).get('cause') == 'jianan'}, present)
+            case.reload(True)
+
+    def test_dynamic_population_credit_orders_and_distress(self):
+        case = campaign('217-07', version=16)
+        state = case.at(13)
+        district = state.extension['city_development']['cities']['wei']
+        start = epi.sites(state)['wei']
+        self.assertEqual(start['last'], start['basis']*2//100000*100)
+        self.assertEqual(epi._hardship(state,'wei'), 100)
+        with patch.object(recovery,'sites',return_value={'wei':{'waiting':500}}):
+            self.assertEqual(epi._hardship(state,'wei'), 125)
+            with patch.object(state.cities['wei'], 'grain', 0):
+                self.assertEqual(epi._hardship(state,'wei'), 150)
+        # A controlled influx after the first payment. The next turn must
+        # use the increased resident count and yesterday's unrounded carry.
+        district['population'] = 200000
+        state = case.at(14)
+        row = epi.sites(state)['wei']
+        self.assertEqual(row['ticks'][-1], [100,200000,100])
+        self.assertEqual(row['last'],400)
+        self.assertEqual(epi.view(state)['cities']['wei']['residents'],200000)
+        order = next(p for p in proposals(case.session) if p['city']=='wei'
+                     and p['kind']=='epidemic_response' and p['payload']['action']=='care')
+        submit(case.session,order)
+        state = case.session.game.state
+        state.extension['city_development']['cities']['wei']['population'] = 50000
+        state = case.at(15)
+        row = epi.sites(state)['wei']
+        self.assertEqual(row['ticks'][-1], [50,50000,100])
+        self.assertEqual(row['lost'], (row['basis']*2+400000+50000)//100000*100)
+        self.assertEqual(epi.view(state)['cities']['wei']['rate_percent'],0.1)
+        case.reload(True)
+
+    def test_four_phase_weights_and_short_episodes(self):
+        row = dict(basis=100000,rate=1200,duration=12)
+        residents = row['basis']
+        carry = 0
+        phases = [0]*4
+        for i, rate in enumerate([2]*3+[10]*3+[22]*3+[6]*3):
+            n,d = epi._fraction(row,i,100,100)
+            self.assertEqual(n*1000, d*rate)
+            loss, carry = epi._payment(row,i,100,residents,carry,100)
+            residents -= loss
+            phases[i//3] += loss
+        self.assertTrue(phases[2] > phases[1] > phases[3] > phases[0] > 0)
+        self.assertEqual(epi._payment(row,7,100,0,carry,150)[0],0)
+        self.assertEqual(epi._payment(row,7,40,100000,0,125)[0],1100)
+        for duration in range(2,73):
+            row['duration'] = duration
+            values = [epi._fraction(row,i,100,100) for i in range(duration)]
+            self.assertEqual(sum(n for n,_ in values)*100, values[0][1]*12)
+
+    def test_dynamic_ledger_rejects_invalid_waves_and_credits(self):
+        case = campaign('217-07', version=16)
+        case.at(19)
+        s = case.session
+        before = s.export_save()
+        for field in ('wave','basis','date','hardship','credit','population','shape'):
+            changed = deepcopy(before)
+            pool = changed['state']['extension'][roads.POOL]
+            row = pool[epi.FIELD]['jingzhao']
+            if field == 'wave':
+                del pool['chronicle'][-1]['basis']['hefei']
+            elif field == 'basis':
+                row['basis'] += 100
+            elif field == 'date':
+                row['start'] -= 3
+            elif field == 'hardship':
+                row['ticks'][0][2] = 130
+            elif field == 'credit':
+                row['credit'] += 1
+            elif field == 'population':
+                pool[epi.FIELD]['wei']['ticks'][1][1] += 100
+            else:
+                row['ticks'][0].pop()
+            del changed['checksum']
+            changed['checksum'] = digest(changed)
+            with self.assertRaises(GameError,msg=field):
+                s.load_save(changed,s.revision)
+            self.assertEqual(s.export_save(),before)

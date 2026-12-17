@@ -652,7 +652,7 @@ test('faction resources show current allies and large factions receive 40 comman
 
 function assertCurrentRules(saved){
  expect(saved.state.extension).toMatchObject({
-  public_granary:{version:1},road_disasters:{version:15,epidemics:{}},
+  public_granary:{version:1},road_disasters:{version:16,epidemics:{}},
   weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
   transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
   strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
@@ -5322,12 +5322,13 @@ test('Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders',asy
  const script=`import json,sys
 sys.path.insert(0,'tests')
 from test_remake_historical_disasters import campaign
-case=campaign('217-07',version=15)
-case.at(13)
-print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
- const buffer=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
-  cwd:new URL('../',import.meta.url),timeout:90000,maxBuffer:4*1024*1024
- });
+for version, turn in ((15,13),(16,19)):
+    case=campaign('217-07',version=version)
+    case.at(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const [buffer,expanded]=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),timeout:90000,maxBuffer:6*1024*1024
+ }).toString().trim().split('\n').map(line=>Buffer.from(line));
  await opening(page);
  await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=wei]').check();
@@ -5371,6 +5372,32 @@ print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separ
  expect(after.state.extension.road_disasters.epidemics.wei.care).toBe(before.state.turn+3);
  await index.click();await expect(row).toContainText('救治 3旬');await expect(care).toHaveCount(0);
  await page.keyboard.press('Escape');
+ // Compare the V15 save above with the third regional wave in V16.
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'regional.json',mimeType:'application/json',buffer:expanded});
+ await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+ const regional=await tacticalSave(page);
+ expect(regional.state.extension.road_disasters.version).toBe(16);
+ await page.locator('#map-topics [data-topic=people]').click();
+ await index.click();
+ await list.locator('[data-people-filter=epidemic]').click();
+ await expect(list.locator('[data-locate]')).toHaveCount(34);
+ await expect(row).toContainText(/高峰.*125,800 人 × 2\.2%/);
+ await expect(list.locator('[data-locate=henan]')).toContainText(/擴散.*× 1%/);
+ await expect(list.locator('[data-locate=hefei]')).toContainText(/潛伏.*× 0\.2%/);
+ await expect(list.locator('[data-locate=jingzhao]')).toContainText('建安大疫');
+ await expect(list.locator('[data-locate=xiangyang]')).toContainText('建安大疫');
+ expect(await list.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+ await historyScreenshot(page,testInfo,'jianan-regions',{fullPage:false});
+ await page.keyboard.press('Escape');
+ if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+ await page.locator('#map-layers').click();
+ const reports=page.locator('#map-disasters');
+ await reports.locator('[data-report=hefei]').click();
+ const wave=reports.locator('[data-chronicle=jianan]');
+ await expect(wave).toContainText('218年1月');
+ await expect(wave).toContainText('3 / 3');
+ expect(await tacticalSave(page)).toEqual(regional);
  expect(errors.get(page)).toEqual([]);
 });
 

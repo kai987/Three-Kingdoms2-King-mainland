@@ -34,6 +34,39 @@ EPISODES = {
 }
 DATES = {(e.year, e.month): name for name, e in EPISODES.items()}
 
+# Scenario pacing only. No city-by-city chronology survives. The original
+# seven-city entry above stays intact for historical saves.
+JIANAN_WAVES = {
+    0: ('wei','zhao','julu','anping','qinghe','pingyuan','henei','bohai'),
+    3: ('yingchuan','henan','chenliu','dongjun','qiao','runan',
+        'jiyin','shanyang','dongping','taishan','jinan','qi'),
+    6: ('hefei','jiujiang','lujiang','guangling','pengcheng','xiapi','donghai',
+        'jingzhao','fengyi','fufeng','nanyang','xiangyang','jiangxia','nanjun'),
+}
+JIANAN_OFFSET = {key: tick for tick, keys in JIANAN_WAVES.items() for key in keys}
+
+
+def delay(state, name, key):
+    return JIANAN_OFFSET[key] if name == 'jianan' and epidemics.dynamic(state) else 0
+
+
+def _cities(state, name, elapsed=0):
+    if name == 'jianan' and epidemics.dynamic(state):
+        return tuple(key for key, offset in JIANAN_OFFSET.items() if offset <= elapsed)
+    return EPISODES[name].sites
+
+
+def _next_wave(state, row):
+    # The initial bulletin retains its original cities. Append residents
+    # only on the scheduled date, after migration and the month's settlement.
+    keys = JIANAN_WAVES.get(state.turn-row['turn'], ())
+    for key in keys:
+        if key not in state.cities or key in row['basis']:
+            continue
+        residents = state.extension['city_development']['cities'][key]['population']
+        row['basis'][key] = [residents, 0, []]
+        epidemics.start(state,key,'jianan')
+
 
 def ledger(state):
     return getattr(state, 'extension', {}).get('road_disasters', {}).get('chronicle')
@@ -171,11 +204,16 @@ def details(row):
 
 def advance(game, state):
     """After the new period's ordinary impacts, under road_disasters.settle."""
+    if state.day != 1:
+        return
+    history = ledger(state)
+    if epidemics.dynamic(state) and history and history[-1]['episode']=='jianan':
+        _next_wave(state,history[-1])
     name = DATES.get((state.year, state.month))
-    if not name or state.day != 1:
+    if not name:
         return
     e = EPISODES[name]
-    keys = [k for k in e.sites if k in state.cities]
+    keys = [k for k in _cities(state,name) if k in state.cities]
     if not keys:
         return
     groups = exposed(game, state, keys) if name == 'chibi' else {}
@@ -222,7 +260,7 @@ def validate(game, state):
     for name, e in EPISODES.items():
         turn = state.turn - ((state.year-e.year)*12+state.month-e.month)*3 - (state.day-1)//10
         if 1 <= turn <= state.turn:
-            keys = set(e.sites).intersection(game.catalog.active_city_ids(e.year, e.month))
+            keys = set(_cities(state,name,state.turn-turn)).intersection(game.catalog.active_city_ids(e.year, e.month))
             if keys:
                 required.append((name, turn, keys))
     if len(required) != len(rows):
@@ -262,7 +300,7 @@ def validate(game, state):
         row = next((r for r in rows if r['turn'] == item['turn']), None)
         if (not row or item['audience'] != 'world' or item['person_ids'] or item['factions']
                 or date_at(state,row['turn']) != [item['year'],item['month'],item['day']]
-                or item['city_ids'] != [k for k in EPISODES[row['episode']].sites if k in row['basis']]
+                or item['city_ids'] != [k for k in _cities(state,row['episode']) if k in row['basis']]
                 or item['details'] != details(row)
                 or any(type(v) is not int for k,v in item['details'].items() if k != 'episode')):
             raise ValueError('Historical disaster report')
@@ -280,7 +318,12 @@ def view(state):
                 name, basis, chibi_percent(state), rate=row.get('mortality'))
             cells[key] = dict(people=people, recruits=recruits, troops=troops)
             if epidemics.enabled(state) and name in epidemics.DATED and (name != 'chibi' or troops):
-                cells[key]['schedule'] = epidemics.DATED[name][1]
+                cells[key]['schedule'] = epidemics.dated_profile(state,name)[1]
+                if name == 'jianan' and epidemics.dynamic(state):
+                    offset = delay(state,name,key)
+                    year, month = divmod(e.year*12+e.month-1+offset//3,12)
+                    cells[key].update(wave=1+offset//3, year=year, month=month+1,
+                                      active=bool(basis[0]) and state.turn < row['turn']+offset+cells[key]['schedule'])
             if 'mortality' in row:
                 cells[key]['mortality'] = row['mortality']
             if name == 'chibi' and chibi_percent(state) != 10:
