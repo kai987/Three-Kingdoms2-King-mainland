@@ -1,0 +1,68 @@
+### terrain
+{"check": false, "output": {"path": "game/assets/map-western-range.png", "sha256": "a81b045168ed0c3a6229d80fb9a296fe3f6a3d15dd4846747d4f62869ea1fe23", "rgba_sha256": "0963f1cfa8341685859f0acea52209d782dd973a2ac14dffdf5ec706a5260244"}, "art_pixels": 63868, "applied_pixels": 62250, "protected_art_pixels": 1618, "protected_pixels": 558485, "island_pixels_changed": 32644, "surface_pixels_changed": 360272, "outside_art_pixels_unchanged": 952508}
+
+### campaign_check
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+
+### build
+{"output": "./build/web", "files": 5172, "bytes": 703579536, "commit": "7c1924cdc4834adb28eb913bdbd207f00e701abb", "content_sha256": "17d4e4dee6ab0c190170c102602d8b90be35205d0c9099fe73299ae47d6ce813"}
+
+### core
+[WebServer] (node:43264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:43265) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:568:1 › faction resources show current allies and large factions receive 40 command books (13.7s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (10.2s)
+
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.6s)
+
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:1569:1 › Map 2.0 switches live topics without resetting the camera or changing saves (9.1s)
+  ✓  5 [desktop-chromium] › tests/browser_ui.spec.mjs:2560:1 › city size labels and the report adapt to available space while retaining map controls (5.8s)
+
+  5 passed (48.2s)
+
+### movement
+[WebServer] (node:48058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:48072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:2432:1 › daily marching grain loads once and consumes actual days through visible transfer controls (14.7s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (10.4s)
+
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:4673:1 › march preview discloses a downstream depot shortage before moving officers (10.5s)
+
+  3 passed (37.5s)
+
+### pan
+[WebServer] (node:56224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:56263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (9.6s)
+(node:58501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (10.5s)
+
+  2 passed (22.1s)
+
+### chart
+Running 1 test using 1 worker
+
+(node:73462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+234-02 Danyang to Liaodong 221 days 18 segments
+  ✓  1 [desktop-chromium] › docs/verification/map-211/chart.spec.mjs:3:1 › 234 coastline, fleet approaches and island bearings (6.3s)
+
+  1 passed (10.2s)

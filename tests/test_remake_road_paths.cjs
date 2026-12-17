@@ -51,7 +51,10 @@ function renderCalls(start,end,extra){
  const at=source.indexOf(start),until=source.indexOf(end,at);assert(at>=0&&until>at);
  vm.createContext(ctx);
  vm.runInContext(source.slice(source.indexOf(' const registeredPath='),source.indexOf(' const extras=preview?.road_additions')),ctx);
- if(start===' const regionalRoads=')vm.runInContext(source.slice(source.indexOf(' const roadAvailable='),at),ctx);
+ if([' const regionalRoads=',' const navigableSeas='].includes(start)){
+  ctx.drawnRiverReaches=new Set();
+  vm.runInContext(source.slice(source.indexOf(' const roadAvailable='),source.indexOf(' const seaPairs=')),ctx);
+ }
  vm.runInContext(source.slice(at,until),ctx);return calls.map(row=>JSON.parse(JSON.stringify(row)));
 }
 let calls=renderCalls(' const expansionRoads=',' const seaRoutes=',{view:{catalog:{world:{},map_presentation:{expansion_connections:[draws.single,draws.sea]}}}});
@@ -136,7 +139,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const catalog=require('../game/data/campaigns/200-01.json');
  const sites=Object.fromEntries(catalog.cities.map(c=>[c.id,position(c).join(' ')]));
  const routes=Object.values(require('../game/config/route-geometry.json').routes);
- assert.equal(routes.length,515);
+ assert.equal(routes.length,546);
  let straits=0;
  const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
@@ -158,10 +161,12 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
     if(part.mode==='land')connections.add([first(piece),last(piece)].sort().join(':'));
    }
    if(part.mode==='sea'){
-    const ports={'1120 688':'1132 696','1134 925':'1132 923','552 868':'567 921',
+    const ports={'1112 208':'1113 205','1048 233':'1047 229','1283 201':'1283 203','1120 688':'1132 696','1134 925':'1132 923','552 868':'567 921',
                  '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879'};
-    if(d.includes('Q622 908 '))straits++;
-    if(!ports[first(part.d)]&&!ports[last(part.d)]&&!d.includes('Q622 908 ')&&!d.includes('Q615 998 ')){
+    if(/Q(?:622 908|623 909) /.test(d))straits++;
+    const rerouted=GameMapSeaLanes[first(part.d)+':'+last(part.d)];
+    if(rerouted)assert.equal(d,context.smoothMapPath(rerouted),label+' new shoal detour');
+    else if(!ports[first(part.d)]&&!ports[last(part.d)]&&!d.includes('Q622 908 ')&&!d.includes('Q615 998 ')){
      assert.equal(d,part.d,label+' outside new coasts');
     }
     assert.equal(first(d),ports[first(part.d)]||first(part.d));
@@ -183,11 +188,11 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
   assert.equal(last(military),sites[row.to],label);
   assert.equal(military,row.parts.map(part=>path(part.d,row.to)).join(''),label+' columns match preview');
  }
- assert.equal(straits,52);
+ assert.equal(straits,52+2,'Old strait transits plus Jianan to Hepu and Jiaozhi');
  for(const key of Object.keys(GameMapCorridors))assert(connections.has(key),key);
  const {city_road_bed}=require('../game/assets/map-presentation.json');
  const trunks=GameMapRegistration.bed(city_road_bed.path).split(/(?=M)/);
  const unmatched=trunks.map(d=>[first(d),last(d)].sort().join(':')).filter(k=>!connections.has(k));
  assert.deepEqual(unmatched,[],'every visible trunk belongs to a usable route');
- console.log('Map 2.10:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
+ console.log('Map 2.11:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
 }

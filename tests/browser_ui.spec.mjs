@@ -578,6 +578,19 @@ test('faction resources show current allies and large factions receive 40 comman
  await expectColors(choice('sun_jian'),'#000','#f85898');
  await expectColors(choice('dong_zhuo'),'#000','#a40000');
  await expectColors(choice('gongsun_zan'),'#a00000','#ffffff');
+ for(const [scenario,marks] of [
+  ['mainland198-03',{yuan_shu:'仲'}],
+  ['mainland200-01',{goguryeo:'高',wuhuan:/[烏乌]/}],
+  ['mainland221-07',{wei:'魏',shu:/[漢汉]/,wu:/[孫孙]/}],
+  ['mainland234-02',{wei:'魏',shu:/[漢汉]/,wu:/[吳吴呉]/}]
+ ]){
+  await scenarios.selectOption(scenario);
+  for(const [id,mark] of Object.entries(marks)){
+   await expect(choice(id).locator('.banner-mark')).toHaveText(mark);
+   const fort=page.locator('#world-map .city-hit[data-owner="'+id+'"] .map-fort').first();
+   await expect(fort.locator('.banner-mark')).toHaveText(mark);
+  }
+ }
  for(const [scenario,yuan] of [['mainland200-01','yuan_shao'],['mainland202-06','yuan_shang']]){
   await scenarios.selectOption(scenario);
   await expect(marker('wei')).toHaveAttribute('data-owner',yuan);
@@ -1322,7 +1335,7 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await dismissHistoryOpening(page);
  const sign=map.locator('[data-road-sign^="quake-"]');
  await expect(sign).toHaveCount(1);await expect(sign).toBeVisible();
- await expect(sign).toHaveAttribute('aria-label',/漢中.*葭萌.*地震.*3旬.*190年2月上旬.*37日.*\+22日/);
+ await expect(sign).toHaveAttribute('aria-label',/漢中.*葭萌.*地震.*3旬.*190年2月上旬.*39日.*\+24日/);
  await sign.press('Enter');
  const note=page.locator('#map-road-key .closed').filter({hasText:'地震'});
  await expect(note).toBeVisible();await note.click();
@@ -3149,7 +3162,7 @@ test('map march preview shows the downstream route and a usable detour against a
  await expect(preview.locator('[data-march-status="available"]')).toBeVisible();
  const downstream=preview.locator('[data-march-option]').filter({hasText:/水路/});
  await expect(downstream).toContainText(/金城.*朔方/);
- await expect(downstream).toContainText(/15\s*日/);
+ await expect(downstream).toContainText(/17\s*日/);
  await expect(downstream.locator('.map-march-path')).toBeInViewport({ratio:0.98});
  const availableLine=segments('available').locator('.map-march-line').first();
  await expect(availableLine).toBeVisible();
@@ -3177,7 +3190,7 @@ test('map march preview shows the downstream route and a usable detour against a
  await expect(preview.locator('[data-march-reason="one_way"]')).toContainText(/一方通行.*金城.*朔方/);
  const detour=preview.locator('[data-march-detour="transfer"]');
  await expect(detour).toContainText(/朔方.*安定.*金城/);
- await expect(detour).toContainText(/72\s*日/);
+ await expect(detour).toContainText(/73\s*日/);
  await expect(page.locator('#continue-map-departure:enabled')).toHaveCount(0);
  await expect(detour.locator('.map-march-path')).toBeInViewport({ratio:0.98});
  await expect(segments('available')).toHaveCount(0);
@@ -4689,9 +4702,9 @@ test('march preview discloses a downstream depot shortage before moving officers
  await page.locator('#dialog-language').selectOption('ja');
  await expect(depot).toContainText('補給待ち',{useInnerText:true});
  await expect(detour).toContainText('補給できる迂回路',{useInnerText:true});
- await expect(estimate).toContainText(/45\s*日/);
- await expect(detour).toHaveAttribute('data-transfer-detour-days','56');
- await expect(detour).toContainText(/56\s*日/);
+ await expect(estimate).toContainText(/54\s*日/);
+ await expect(detour).toHaveAttribute('data-transfer-detour-days','67');
+ await expect(detour).toContainText(/67\s*日/);
  await expect(page.locator('#confirm-transfer')).toBeEnabled();
 
  const map=page.locator('#transfer-supply-detour [data-transfer-supply-map]');
@@ -4709,34 +4722,35 @@ test('march preview discloses a downstream depot shortage before moving officers
 
  await chooseDetour.click();
  await expect(chooseDetour).toHaveAttribute('aria-pressed','true');
- await expect(estimate).toContainText(/56\s*日/);
+ await expect(estimate).toContainText(/67\s*日/);
 
  // A direct route clears the recommendation and any explicit detour choice.
  await destination.selectOption('qianwei');
  await expect(detour).toHaveCount(0);
  await expect(map).toHaveCount(0);
- await expect(estimate).toContainText(/4\s*日/);
+ await expect(estimate).toContainText(/6\s*日/);
+ await expect(estimate.locator('.passage-days')).toContainText('水陸の乗換 +2日',{useInnerText:true});
  await destination.selectOption('nanjun');
  await expect(detour).toBeVisible();
  await expect(chooseDetour).toHaveAttribute('aria-pressed','false');
- await expect(estimate).toContainText(/45\s*日/);
+ await expect(estimate).toContainText(/54\s*日/);
  await closeDialog(page);
  expect(await tacticalSave(page)).toEqual(before);
 
  // The recommendation is explicit and the selected quote is the saved journey.
  await openTransfer();
- await expect(estimate).toContainText(/45\s*日/);
+ await expect(estimate).toContainText(/54\s*日/);
  await chooseDetour.click();
  await expect(chooseDetour).toHaveAttribute('aria-pressed','true');
- await expect(estimate).toContainText(/56\s*日/);
+ await expect(estimate).toContainText(/67\s*日/);
  await page.locator('#confirm-transfer').click();
  await waitIdle(page);
  await expect(page.locator('#dialog')).toBeHidden();
  const after=await tacticalSave(page);
  const march=after.state.extension.travel.marches.find(row=>row.source==='shujun'&&row.target==='nanjun');
- expect(march).toMatchObject({officers:[370],quote:{days:56,path:['shujun','qianwei','jiangyang','bajun','fuling','badong','nanjun']}});
- // The first leg has one land-access day, one embarkation day and two downstream days.
- const firstLegRationDays=1.25+1.10+2*1.05;
+ expect(march).toMatchObject({officers:[370],quote:{days:67,path:['shujun','qianwei','jiangyang','bajun','fuling','badong','nanjun']}});
+ // The first leg has one land-access day, one embarkation day, two transfers and two downstream days.
+ const firstLegRationDays=1.25+3*1.10+2*1.05;
  expect(march.supply.loaded).toBe(Math.ceil((before.state.officers[370].troops+100)*firstLegRationDays/50));
  expect(after.state.cities.shujun.grain).toBe(before.state.cities.shujun.grain-march.supply.loaded);
  expect(after.state.cities.guanghan.grain).toBe(0);

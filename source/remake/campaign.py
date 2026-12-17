@@ -267,6 +267,17 @@ class Catalog:
         for previous in historical:
             remember(dict(rules, **previous))
 
+        if any(row.get('maritime') for row in data.get('travel_routes', ())):
+            from .restore_routes import pre_passage_leg
+            for faction in data['factions']:
+                faction.pop('standard', None)
+            for field in ('travel_routes', 'river_routes', 'sea_routes', 'exploration_routes'):
+                data[field] = [pre_passage_leg(row) for row in data[field] if not row.get('maritime')]
+            data['travel_rules']['geometry_sha256'] = '827632507b43eb38d067a8326d558ea0661bc6ea782a7f7479ac1bfd0e099611'
+            remember(rules)
+            for previous in historical:
+                remember(dict(rules, **previous))
+
         # Map 2.9 only adds two independent alternatives. The prior 513
         # paths, slot IDs, transit variants and timings are unchanged.
         travel = data.get('travel_rules', {})

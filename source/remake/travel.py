@@ -11,6 +11,7 @@ from heapq import heappop, heappush
 from itertools import count
 from math import asin, ceil, cos, radians, sin, sqrt
 from . import seismic_field
+from .restore_routes import departure_quote
 from . import public_granary
 from . import ai_core, logistics, road_disasters, route_network, transport_infrastructure
 from .errors import GameError
@@ -1224,7 +1225,7 @@ class TravelCampaign:
                 if old['mode']=='land' and raw['mode']!='land':
                     raise ValueError('March history land route uses water')
                 expected=evaluate_leg(self.catalog.data,raw,a,b,old['departure_month'])
-                if expected!=leg:raise ValueError('March history weather')
+                if departure_quote(expected, leg)!=leg:raise ValueError('March history weather')
                 legs.append(leg)
             if old['mode'] in ('river','sea') and (len(legs)!=1 or legs[0]['mode']!=old['mode']):
                 raise ValueError('March history direct water mode')
@@ -1410,7 +1411,8 @@ class TravelCampaign:
                     raise ValueError('march direction')
                 if row['mode']=='land' and raw['mode']!='land':
                     raise ValueError('land march uses water')
-                if leg!=evaluate_leg(self.catalog.data,raw,a,b,row['departure_month']):
+                expected = evaluate_leg(self.catalog.data,raw,a,b,row['departure_month'])
+                if leg != departure_quote(expected, leg):
                     raise ValueError('altered departure weather or route')
                 sailed={r['id'] for h in row['history'] for r in h['quote']['routes']}
                 if (leg['id'] in exploration and row['mode']!='explore' and leg['id'] not in discovered

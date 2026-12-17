@@ -229,7 +229,7 @@ function factionLedger({observer=false}={}){
    .filter(id=>names.has(id)).map(id=>escapeHtml(names.get(id))).join('、')||'—';
   const pigment=globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id);
   return `<tr data-faction-resources="${f.id}">
-  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="25" height="26" viewBox="0 -33 26 31" color="${pigment}" aria-hidden="true" focusable="false">${castleSprite(factionCastleColors(f.id),'','banner',f.captain)}</svg>${escapeHtml(names.get(f.id))}</th>
+  <th scope="row"><svg class="faction-city-icon ledger-swatch" width="25" height="26" viewBox="0 -33 26 31" color="${pigment}" aria-hidden="true" focusable="false">${castleSprite(factionCastleColors(f.id),'','banner',globalThis.GameMapLandscape?.standard?.(f,view.game)||f.captain)}</svg>${escapeHtml(names.get(f.id))}</th>
   <td data-faction-cities="${f.id}">${r.cities}</td>
   ${observer?`<td data-faction-base="${f.id}" data-city-id="${escapeHtml(base||'')}">${base?escapeHtml(mapCityName(base)):'—'}</td>`:''}<td data-faction-allies="${f.id}">${allies}</td><td data-faction-officers="${f.id}">${r.officers}</td>
   <td data-faction-troops="${f.id}">${r.troops??'—'}</td><td>${r.reserves}</td><td>${r.gold}</td><td>${r.grain}</td></tr>`;
@@ -261,7 +261,12 @@ function travelEstimate(source,target,mode='fastest',q=travelQuote(source,target
  const delay=cities?Math.max(...q.path.slice(0,2).map(id=>cities[id]?.[delayKey]||0)):0;
  const days=(q.logistics?.weather?.days??q.days)+delay,turns=Math.max(1,Math.ceil(days/10));
  const arrival=GameCalendar.advance(view.game,turns);
- return `<p class="travel-estimate">${q.path.map(id=>escapeHtml(cityName(id))).join(' → ')}<br>约${q.distance_km}公里 · 估算${days}日 · ${turns}旬（每旬10日）<br>预计${GameCalendar.text(arrival)}到达。${q.modes.includes('sea')?'含海路及上岸接驳。':q.modes.includes('river')?'含内河水路及陆地接入。':'陆路行军。'}</p>${delay?`<p class="route-risks" data-weather-delay="${delay}">${battleText(`已計入首段旬初天候停行 ${delay} 日，等待期間仍耗糧。`,`最初の区間で天候による ${delay} 日の待機を含みます。待機中も兵糧が必要です。`)}</p>`:''}${routeRisk(q)}`;
+ const legs=q.routes||[],bridges=legs.reduce((n,r)=>n+(r.bridge_days||0),0);
+ const riverSea=legs.reduce((n,r)=>n+(r.draw||[]).filter((p,i,a)=>i&&p.mode!==a[i-1].mode&&p.mode!=='land'&&a[i-1].mode!=='land').length,0);
+ const landWater=legs.reduce((n,r)=>n+(r.transfer_days||0),0)-riverSea;
+ const pauses=[[bridges,'過橋','渡橋'],[landWater,'水陸轉換','水陸の乗換'],[riverSea,'河海轉換','河川・海の乗換']]
+  .filter(([days])=>days>0).map(([days,tc,ja])=>battleText(tc,ja)+' +'+days+'日').join(' · ');
+ return `<p class="travel-estimate">${q.path.map(id=>escapeHtml(cityName(id))).join(' → ')}<br>约${q.distance_km}公里 · 估算${days}日 · ${turns}旬（每旬10日）${pauses?`<br><span class="passage-days">${battleText('已計入','内訳')}  ${pauses}</span>`:''}<br>预计${GameCalendar.text(arrival)}到达。${q.modes.includes('sea')?'含海路及上岸接驳。':q.modes.includes('river')?'含内河水路及陆地接入。':'陆路行军。'}</p>${delay?`<p class="route-risks" data-weather-delay="${delay}">${battleText(`已計入首段旬初天候停行 ${delay} 日，等待期間仍耗糧。`,`最初の区間で天候による ${delay} 日の待機を含みます。待機中も兵糧が必要です。`)}</p>`:''}${routeRisk(q)}`;
 }
 function previewSurvivors(element,quote,ids){
  if(!element)return;
@@ -700,7 +705,7 @@ function selectFaction(){
   ${catalogSummary}${catalogWarning}<p class="intro">${option.year}年${option.month}月 · ${option.cities}城 · 每城${option.capacity}人<br>开局在籍${option.serving}人，在野${option.free}人。</p>
   <div class="choice-list">${option.factions.map(f=>`<label class="faction-choice">
     <input type="radio" name="faction" value="${f.id}" ${f.id===preferred?'checked':''}>
-    <svg class="faction-city-icon" width="32" height="34" viewBox="0 -33 26 31" color="${globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id)}" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id),'','banner',f.captain)}</svg>
+    <svg class="faction-city-icon" width="32" height="34" viewBox="0 -33 26 31" color="${globalThis.GameMapLandscape?.pigment(f.id,mapColor(f.id))||mapColor(f.id)}" aria-hidden="true" focusable="false" shape-rendering="crispEdges">${castleSprite(factionCastleColors(f.id),'','banner',globalThis.GameMapLandscape?.standard?.(f,option)||f.captain)}</svg>
     <span class="faction-choice-body"><span class="faction-choice-heading">
       <span class="faction-choice-name">${escapeHtml(factionDisplayName(f))}</span>
       <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
@@ -1122,7 +1127,7 @@ function renderMap(){
   mode:mapMode,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
   positions:board.map(c=>[c.id,mapPosition(c)]),
   cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),mapColor(owners[c.id]||'neutral'),!!c.settlement_site,cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
-  added,capitals:factions.map(f=>[f.city,f.captain]),player:game?.player,presentation:view.catalog.map_presentation,
+  added,capitals:factions.map(f=>[f.city,f.captain,f.standard]),player:game?.player,presentation:view.catalog.map_presentation,
   offsets:preview?.city_label_offsets||view.catalog.city_label_offsets||{},
   roads:preview?.road_additions||view.catalog.road_additions,
   hazards:!!(preview?preview.travel_hazards:view.catalog.travel_hazards),
@@ -1177,7 +1182,7 @@ function renderMap(){
   const position=outpost?'':` x="${x}" y="${y}"`;
   const layers=site
    ?`<path d="M${x-9},${y} L${x},${y-9} L${x+9},${y} L${x},${y+9} Z" fill="#102824" fill-opacity=".75" stroke="#fff" stroke-width="2" stroke-dasharray="4 2"/>`
-   :castleSprite(factionCastleColors(owner),position,tier,factionsById.get(owner)?.captain);
+   :castleSprite(factionCastleColors(owner),position,tier,globalThis.GameMapLandscape?.standard?.(factionsById.get(owner),date)||factionsById.get(owner)?.captain);
   const pigment=globalThis.GameMapLandscape?.pigment(owner,mapColor(owner));
   const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}">${seal}</g>`:seal;
@@ -1201,24 +1206,32 @@ function renderMap(){
  const expansionRoads=preview?.world||!preview&&view.catalog.world?view.catalog.map_presentation.expansion_connections.filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>r.draw.map((part,index)=>{if(hazardous&&(part.mode==='sea'||!firstAccess(part)))return '';const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});return part.mode==='sea'?`<path class="coastal-lane" d="${d}" data-coastal-route="${r.from}-${r.to}"/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;})).join(''):'';
  const seaRoutes=hazardous?[...(preview?.sea_routes||view.catalog.sea_routes||[]),...(!preview?view.catalog.discovered_routes||[]:[])]:[];
  const discoveredIds=new Set(!preview?(view.catalog.discovered_routes||[]).map(r=>r.id||[r.from,r.to].sort().join(':')):[]);
+ const roadAvailable=r=>{const n=date.year*12+date.month,w=r.availability;return (!w||(!w.from||n>=w.from[0]*12+w.from[1])&&(!w.to||n<w.to[0]*12+w.to[1]))&&!(r.closures||[]).some(p=>n>=p.from[0]*12+p.from[1]&&n<p.to[0]*12+p.to[1]);};
+ const firstLane=part=>{
+  const forward=JSON.stringify(part.points),backward=JSON.stringify([...part.points].reverse());
+  const key=part.mode+':'+(forward<backward?forward:backward);
+  if(drawnRiverReaches.has(key))return false;
+  drawnRiverReaches.add(key);return true;
+ };
  const seaPairs=new Set();
  const navigableSeas=seaRoutes.filter(r=>{
   const key=[r.from,r.to].sort().join(':');if(seaPairs.has(key)||!activeIds.has(r.from)||!activeIds.has(r.to))return false;seaPairs.add(key);return true;
  }).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(!firstAccess(part))return '';
-  const d=part.mode==='sea'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';
+  if(part.mode!=='land'&&!firstLane(part))return '';
+  const d=part.mode!=='land'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';
+  if(part.mode==='river')return `<path class="river-lane" d="${d}" data-river-reach="${escapeHtml(part.reach_id)}" data-river-route="${escapeHtml(r.id)}"/>`;
   const discovered=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
   return part.mode==='sea'?`<path class="coastal-lane${discovered?' discovered-lane':''}" d="${d}" data-coastal-route="${r.from}-${r.to}" data-sea-route="${escapeHtml(r.id||r.from+'-'+r.to)}"${discovered?' data-discovered-route="'+escapeHtml(r.id||r.from+'-'+r.to)+'"':''}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
- const navigableRivers=(preview?.river_routes||view.catalog.river_routes||[]).filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
+ const navigableRivers=(preview?.river_routes||view.catalog.river_routes||[]).filter(r=>roadAvailable(r)&&activeIds.has(r.from)&&activeIds.has(r.to)).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(!firstAccess(part))return '';
-  if(part.mode==='river'){const forward=JSON.stringify(part.points),backward=JSON.stringify([...part.points].reverse()),key=forward<backward?forward:backward;if(drawnRiverReaches.has(key))return '';drawnRiverReaches.add(key);}
+  if(part.mode==='river'&&!firstLane(part))return '';
   const stream=part.mode==='river'?smoothMapPath(part.points):null;
   const d=stream?(globalThis.GameMapRegistration?.path(stream)??stream):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});
   const arrow=r.one_way&&index===r.draw.length-2?' marker-end="url(#oneway-river-arrow)"':'';
   return part.mode==='river'?`<path class="river-lane" d="${d}" data-river-route="${escapeHtml(r.id)}"${part.reach_id?' data-river-reach="'+escapeHtml(part.reach_id)+'"':''}${arrow}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;
  })).join('');
- const roadAvailable=r=>{const n=date.year*12+date.month,w=r.availability;return (!w||(!w.from||n>=w.from[0]*12+w.from[1])&&(!w.to||n<w.to[0]*12+w.to[1]))&&!(r.closures||[]).some(p=>n>=p.from[0]*12+p.from[1]&&n<p.to[0]*12+p.to[1]);};
  const regionalRoads=(preview?.regional_roads||view.catalog.regional_roads||[]).filter(r=>activeIds.has(r.from)&&activeIds.has(r.to)&&roadAvailable(r)).flatMap(r=>r.draw.map((part,index)=>{
   if(!firstAccess(part))return '';
   const d=registeredPath(part.points,{from:index===0&&!r.shared_junction?r.from:null,to:index===r.draw.length-1?r.to:null});
@@ -1365,6 +1378,7 @@ function renderMap(){
    // A late military read must never replace the view of a newer command.
    request:path=>request(path,undefined,{refreshOnConflict:false}),faction:id=>GameI18n.t(faction(id)),
    bindTarget:bindMapTarget,redraw:reuseMap?null:()=>{if(lastScale)navigationControls(lastScale,true);},
+   standard:id=>globalThis.GameMapLandscape?.standard?.(factionsById.get(id),date),
    translate:value=>GameI18n.t(value),owner:id=>GameI18n.t(ownerName(owners[id],id)),
    locate:id=>{
     if(busy||!activeIds.has(id))return;

@@ -59,7 +59,20 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
    (routePaths[key]??=[]);if(!routePaths[key].includes(d))routePaths[key].push(d);
   }
  }
- const all=[...new Set([...baked,...dynamic.keys()])],browser=await chromium.launch({channel:'chrome',headless:true});let analyzed;
+ // Compile costs per actual leg, including subranges which bypass inactive cities.
+ // This pass consumes geometry only, so it runs before building the catalogs.
+ const passages=process.argv.includes('--passages'),legs={};
+ if(passages){
+  const land=row=>row.parts.filter(p=>p.mode==='land').flatMap(p=>registration.path(p.d,row.to).split(/(?=M)/).filter(Boolean));
+  for(const [id,row] of Object.entries(json('game/config/route-geometry.json').routes)){
+   legs[id]=land(row);
+   const sections=row.city_sections||[];
+   if(sections.length<2)continue;
+   const paths=sections.map(land);
+   for(let i=0;i<paths.length;i++)for(let j=i+1;j<=paths.length;j++)legs[id+'@'+i+'-'+j]=paths.slice(i,j).flat();
+  }
+ }
+ const all=[...new Set(passages?Object.values(legs).flat():[...baked,...dynamic.keys()])],browser=await chromium.launch({channel:'chrome',headless:true});let analyzed;
  try{
   const page=await browser.newPage();
   analyzed=await page.evaluate(async({ground,paths,algorithm,spans})=>{
@@ -96,6 +109,12 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
   assignments[row.d]=ids;
   if(bakedSet.has(row.d))ids.forEach(id=>bakedIds.add(id));
   if(dynamic.has(row.d)&&ids.length)byPath[row.d]=ids;
+ }
+ if(passages){
+  const crossings=Object.fromEntries(Object.entries(legs).map(([id,paths])=>[id,new Set(paths.flatMap(d=>assignments[d])).size]));
+  const sources=Object.fromEntries(['game/config/route-geometry.json','game/config/maritime-211.json','game/config/river-bends-29.json','game/maritime_network.py','game/map-relief.js','game/map-corridors.js','game/map-registration.js',atlas,ground,'game/build_map_bridges.cjs'].map(file=>[file,sha(read(file))]));
+  fs.writeFileSync(path.resolve(ROOT,'game/config/route-passages.json'),JSON.stringify({sources,crossings},null,2)+'\n');
+  return {audit:{legs:Object.keys(legs).length,bridges:Object.keys(bridges).length,route_bridges:{}}};
  }
  const routeBridges=Object.fromEntries(Object.entries(routePaths).map(([key,paths])=>[key,[...new Set(paths.flatMap(d=>assignments[d]||[]))]]));
  const result={schema:'tk2-map-bridges-v1',world:[0,0,analyzed.width,analyzed.height],

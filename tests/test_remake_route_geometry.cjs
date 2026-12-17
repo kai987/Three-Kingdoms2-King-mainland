@@ -68,7 +68,10 @@ if(fs.existsSync(file)){
  assert.equal(compiled.schema,'tk2-route-geometry-v1');assert.equal(compiled.audit.input_routes,declared.length);assert.equal(compiled.audit.compiled_routes,declared.length);assert.deepEqual(compiled.audit.unmatched,[]);
  assert.deepEqual(Object.keys(compiled.routes).sort(),[...byId.keys()].sort(),'Every declared road and water leg is compiled once');
  for(const [id,r]of Object.entries(compiled.routes)){
-  assert.equal(r.parts.length,r.mode==='sea'?3:r.mode==='river'?byId.get(id).river_segments.length+2:1,id);
+  if(byId.get(id).maritime){
+   assert.deepEqual(r.parts.map(p=>p.mode),byId.get(id).draw.map(p=>p.mode),id+' port order');
+   if(r.mode==='sea')assert.equal(r.parts.filter(p=>p.mode==='sea').length,byId.get(id).geo.length-1,id);
+  }else assert.equal(r.parts.length,r.mode==='sea'?3:r.mode==='river'?byId.get(id).river_segments.length+2:1,id);
   assert(r.parts.every(p=>p.length_px>=0&&p.chord_px>=0&&p.length_px+1e-4>=p.chord_px&&(p.length_px>0&&p.chord_px>0||p.mode==='land'&&p.length_px===0&&p.chord_px===0)),id+': only an approach already at its port can have zero length');
   assert(r.parts.every(p=>p.d.startsWith('M'+p.start.join(' '))),id+': ordered SVG starts at the named part origin');
   for(let n=1;n<r.parts.length;n++)assert.deepEqual(r.parts[n].start,r.parts[n-1].end,id+': complete harbour connections');

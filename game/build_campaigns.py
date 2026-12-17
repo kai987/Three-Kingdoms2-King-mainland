@@ -27,6 +27,7 @@ from remake.equipment import RULES as EQUIPMENT_RULES, build_initials
 from route_timing import apply_route_timing, kilometers
 from river_network import build as build_river_network
 from road_history import apply_history
+from maritime_network import add_navigation, build_routes
 from route_render_source import validate_geometry_sources
 from officer_stat_sources import validate_original_virtue, validate_campaign_stats
 from import_campaign_stats import validate_reference as validate_public_reference
@@ -582,6 +583,8 @@ def load_sources(*, timing=True):
                             + (ROOT/'game/route_timing.py').read_bytes()).hexdigest() if timing else None
     if timing:
         validate_geometry_sources(ROOT, geometry['sources'])
+        passages = read('game/config/route-passages.json')
+        validate_geometry_sources(ROOT, passages['sources'])
     coastal_revision = read('game/config/route-corridors.json').get('coastal_revision')
     if coastal_revision:
         coast = 'game/map-source/hydrology-ground.png'
@@ -589,6 +592,7 @@ def load_sources(*, timing=True):
                         source_sha256=sha256((ROOT / coast).read_bytes()).hexdigest())
         if navigation.get('coastal_revision') != expected:
             raise ValueError('Northeast coast navigation is stale; rebuild navigation geometry')
+    maritime = None
     river_network = build_river_network()
     if (navigation.get('river_network', {}).get('source_sha256') != river_network['source_sha256']
             or navigation.get('river_routes') != river_network['routes']):
@@ -730,8 +734,11 @@ def load_sources(*, timing=True):
         data['design_notes'].append(f"初始裝備按{len(equipment_reference['records'])}名原版對照及名將專屬覆蓋配置；隱藏武具按條件唯一取得，重量會影響單挑命中、回避、先手與退卻。未證的精確倍率為本作規則。")
         apply_navigation_sources(data, navigation)
         apply_history(data)
+        if maritime is None:
+            maritime = list(build_routes(data))
+        add_navigation(data, maritime)
         if timing:
-            apply_route_timing(data, geometry, geometry_sha256)
+            apply_route_timing(data, geometry, geometry_sha256, passages['crossings'])
         date = f'{data["start_year"]}-{data["start_month"]:02d}'
         variant = data.get('scenario_variant')
         if (match['date'] != date or match['variant'] != variant

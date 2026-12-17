@@ -90,7 +90,8 @@ class RiverRouteTests(unittest.TestCase):
                                      ('changsha', 'jiangxia', 'downstream')):
             expected = (ceil(raw['land_km'] / data['travel_rules']['speeds']['plain'])
                 + ceil(sum(r['distance_km'] / data['travel_rules']['river_speeds'][r['speed_key']][flow]
-                    for r in raw['river_segments'])) + data['travel_rules']['river_embark_days'])
+                    for r in raw['river_segments'])) + data['travel_rules']['river_embark_days']
+                + raw['bridge_days'] + 2)
             for month in range(1, 13):
                 quote = evaluate_leg(data, raw, source, target, month)
                 self.assertEqual(quote['days'], expected)

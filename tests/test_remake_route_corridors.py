@@ -142,10 +142,11 @@ class RouteCorridorTests(unittest.TestCase):
                 for field in ('travel_routes', 'sea_routes'):
                     routes[field] = [r for r in data[field]
                                      if r['mode'] == 'sea' and city in (r['from'], r['to'])]
-                    self.assertEqual([r['id'] for r in routes[field]], [route_id])
+                    self.assertEqual([r['id'] for r in routes[field]],
+                                     [route_id, 'beihai:donglai:sea', 'jinan:donglai:sea'])
                 self.assertEqual(routes['travel_routes'], routes['sea_routes'])
                 self.assertFalse(any(city in (r['from'], r['to']) for r in data['exploration_routes']))
-                route, = routes['sea_routes']
+                route = routes['sea_routes'][0]
                 self.assertFalse(route['discovery_candidate'])
                 self.assertIn('《三國志・公孫度傳》', route['history']['basis'])
         approaches = self.spec['shore_access_overrides'][city]
@@ -229,7 +230,7 @@ class RouteCorridorTests(unittest.TestCase):
                                  {k: row[k] for k in identity_fields}, (catalog.data['id'], key))
                 self.assertEqual(compiled[key]['timing_geometry']['schema'], 'tk2-route-timing-v1')
             self.assertEqual(len(compiled), len(original) + len(self.navigation['land_roads'])
-                             + len(self.navigation.get('river_routes', [])) + 1)
+                             + len(self.navigation.get('river_routes', [])) + 1 + 9 + 22)
             self.assertEqual(compiled['yizhou:luzon:sea']['mode'], 'sea')
 
     def test_northwest_city_positions_follow_the_yellow_and_wei_banks(self):
@@ -308,7 +309,7 @@ class RouteCorridorTests(unittest.TestCase):
                 distance = round(geographic_distance(coordinates['zangke'], coordinates[road['to']])
                                  * curve['length_px']/curve['chord_px'] * rules['detours']['mountain'], 1)
                 self.assertEqual(route['distance_km'], distance)
-                self.assertEqual(route['days'], ceil(distance/rules['speeds']['mountain']))
+                self.assertEqual(route['days'], ceil(distance/rules['speeds']['mountain']) + route['bridge_days'])
                 self.assertEqual(route['terrain'], 'mountain')
                 self.assertEqual(sum(set(edge) == {'zangke', road['to']} for edge in catalog.data['links']), 1)
 

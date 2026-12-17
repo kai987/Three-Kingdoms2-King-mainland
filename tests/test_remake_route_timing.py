@@ -234,6 +234,10 @@ class RouteTimingTests(unittest.TestCase):
 class FullCatalogRouteTimingTests(unittest.TestCase):
     def test_all_current_catalog_routes_use_current_curves_and_keep_the_logical_graph(self):
         read = lambda name: json.loads((ROOT/name).read_text())
+        maritime = read('game/config/maritime-211.json')
+        rivers = [f'{a}:{b}:river' for a, b, *_ in maritime['rivers']]
+        seas = [f'{a}:{b}:sea' for a, ports in maritime['voyages'].items() for b in ports]
+        crossings = read('game/config/route-passages.json')['crossings']
         geometry_path = ROOT/'game/config/route-geometry.json'
         geometry = json.loads(geometry_path.read_text())
         fingerprint = sha256(geometry_path.read_bytes()+(ROOT/'game/route_timing.py').read_bytes()).hexdigest()
@@ -264,6 +268,9 @@ class FullCatalogRouteTimingTests(unittest.TestCase):
                 if field == 'travel_routes':
                     expected_ids += [f"{r['from']}:{r['to']}:land" for r in navigation['land_roads']]
                     expected_ids += [r['id'] for r in navigation.get('river_routes', [])]
+                    expected_ids += rivers
+                if field != 'exploration_routes':
+                    expected_ids += seas
                 self.assertEqual([r['id'] for r in compiled[field]], expected_ids, (scenario['id'], field))
                 old_rows = {r['id']: r for r in original[field]}
                 for route in compiled[field]:
@@ -277,6 +284,10 @@ class FullCatalogRouteTimingTests(unittest.TestCase):
                         self.assertGreaterEqual(part['length_px']+.002, part['chord_px'])
                         self.assertEqual(actual['shape_ratio'], round(max(1, part['length_px']/part['chord_px']) if part['chord_px'] else 1, 9))
                     coords, rules = compiled['city_coordinates'], compiled['travel_rules']
+                    changes = sum(p['mode'] != q['mode'] for p, q in zip(metrics, metrics[1:]))
+                    extra = changes + crossings[route['id']]
+                    self.assertEqual((route['bridge_days'], route['transfer_days']),
+                                     (crossings[route['id']], changes))
                     if route['mode'] == 'land':
                         if route.get('transit_variants'):
                             # Independently calibrate each physical city section;
@@ -299,7 +310,7 @@ class FullCatalogRouteTimingTests(unittest.TestCase):
                                     child = children[chain[start], chain[end]]
                                     distance = round(sum(distances[start:end]), 1)
                                     self.assertEqual(child['distance_km'], distance)
-                                    self.assertEqual(child['days'], ceil(distance/rules['speeds'][route['terrain']]))
+                                    self.assertEqual(child['days'], ceil(distance/rules['speeds'][route['terrain']])+crossings[child['id']])
                                     self.assertEqual(child['via'], chain[start+1:end])
                                     self.assertEqual(child['parent_route'], route['id'])
                         else:
@@ -309,7 +320,20 @@ class FullCatalogRouteTimingTests(unittest.TestCase):
                             expected_days = ceil(expected_land/rules['speeds'][route['terrain']])
                         self.assertEqual(route['land_km'], expected_land)
                         self.assertEqual(route['sea_km'], 0)
-                        self.assertEqual(route['days'], expected_days)
+                        self.assertEqual(route['days'], expected_days+extra)
+                    elif route['id'] in seas:
+                        ports, banks = route['geo'], route['banks']
+                        sea_parts = [m for m in metrics if m['mode'] == 'sea']
+                        self.assertEqual(len(sea_parts)+1, len(ports))
+                        expected_sea = sum(geographic_distance(u,v)*p['length_px']/p['chord_px']
+                                           for u,v,p in zip(ports, ports[1:], sea_parts))
+                        self.assertEqual(route['sea_km'], round(expected_sea, 1))
+                        land = sum(geographic_distance(coords[route[k]], bank)*p['length_px']/p['chord_px']
+                                   for k, bank, p in zip(('from','to'), banks, (metrics[0], metrics[-1])))
+                        self.assertEqual(route['land_km'], round(land*rules['detours']['plain'], 1))
+                        self.assertEqual(route['days'], ceil(route['land_km']/rules['speeds']['plain'])
+                                         + ceil(route['sea_km']/rules['speeds']['sea']) + rules['embark_days']
+                                         + sum(route['inland_stages'][0]) + extra)
                     elif route['mode'] == 'sea':
                         self.assertEqual([m['mode'] for m in metrics], ['land', 'sea', 'land'])
                         ratios = [max(1, p['length_px']/p['chord_px']) if p['chord_px'] else 1 for p in row['parts']]
@@ -320,7 +344,7 @@ class FullCatalogRouteTimingTests(unittest.TestCase):
                         expected_sea = round(geographic_distance(ports[0], ports[-1])*ratios[1], 1)
                         self.assertEqual((route['land_km'], route['sea_km']), (expected_land, expected_sea))
                         self.assertEqual(route['days'], ceil(route['land_km']/rules['speeds']['plain'])
-                                         + ceil(route['sea_km']/rules['speeds']['sea']) + rules['embark_days'])
+                                         + ceil(route['sea_km']/rules['speeds']['sea']) + rules['embark_days'] + extra)
                     elif route['mode'] == 'river':
                         segments, ports = route['river_segments'], route['geo']
                         self.assertEqual([m['mode'] for m in metrics],
@@ -344,7 +368,7 @@ class FullCatalogRouteTimingTests(unittest.TestCase):
                         self.assertEqual((route['land_km'], route['river_km'], route['sea_km']),
                                          (expected_land, round(sum(expected_water), 1), 0))
                         self.assertEqual(route['days'], ceil(expected_land/rules['speeds']['plain'])
-                                         + ceil(water_time) + rules['river_embark_days'])
+                                         + ceil(water_time) + rules['river_embark_days'] + extra)
                     else:
                         self.fail('Unexpected route mode: '+route['mode'])
                     self.assertEqual(route['distance_km'], round(route['land_km']+route['sea_km']

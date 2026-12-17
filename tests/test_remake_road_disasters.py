@@ -87,7 +87,7 @@ class RoadDisasters(DisasterFixture):
         self.assertEqual(sum(len(ids.split()) for _, ids in rd.REGIONS), len(rd.ZONES))
         self.assertEqual(set(rd.ZONES), set(self.session.game.catalog.map_cities))
         index = rd.road_index()
-        self.assertEqual(len(index.curves), 477)
+        self.assertEqual(len(index.curves), 511)
         state = self.session.game.state
         for road in ('fengyi:hedong:pujin:land', 'nanjun:xiangyang:dangyang:land'):
             (piece,) = index.sections[road]
@@ -131,14 +131,14 @@ class RoadDisasters(DisasterFixture):
                 self.assertEqual((row['turns'], row['reopens']), (turns, [190, 2, 1]))
                 self.assertEqual(row['paths'], [rd.road_index().curves[piece]])
                 self.assertEqual(row['alternative']['path'], ['hanzhong', 'baxi', 'jiameng'])
-                self.assertEqual((row['alternative']['days'], row['alternative']['extra']), (37, 22))
+                self.assertEqual((row['alternative']['days'], row['alternative']['extra']), (39, 24))
                 self.advance()
                 rd.settle(game, state)
                 v = s.view()
             self.assertEqual(draw.call_count, 4)
             self.assertFalse(rd.blocked(state))
             self.assertFalse(any(r.get('reason') == 'earthquake' for r in v['catalog']['map_road_status']))
-            self.assertEqual(v['catalog']['travel_quotes']['hanzhong:zitong:land']['days'], 24)
+            self.assertEqual(v['catalog']['travel_quotes']['hanzhong:zitong:land']['days'], 25)
             self.assertEqual([(r['kind'], r['turn']) for r in state.extension['events']['items']
                               if r['kind'].startswith('road_')], [('road_interrupted', 1), ('road_restored', 4)])
         self.reload(compact=True)
@@ -164,7 +164,7 @@ class RoadDisasters(DisasterFixture):
             self.assertEqual(reference, g._travel_path(state, a, b, state.player, 'land'))
             self.assertEqual(reference, v['catalog']['travel_quotes'][key])
             self.assertEqual(reference, quotes[key])
-            self.assertEqual(reference['days'], 9 if a == 'jiameng' else 39)
+            self.assertEqual(reference['days'], 10 if a == 'jiameng' else 40)
             self.assertTrue(blocked.isdisjoint(r['id'] for r in reference['routes']))
         if ai_core.enabled():
             actual = ai_core.routes(g, state, state.player, pairs)
@@ -179,7 +179,7 @@ class RoadDisasters(DisasterFixture):
         old = self.open(version=None)
         fresh = cache.pack(old, g.catalog.sha256, known)
         self.assertNotEqual(initial['quote_token'], fresh['quote_token'])
-        self.assertEqual(fresh['view']['catalog']['travel_quotes']['hanzhong:zitong:land']['days'], 24)
+        self.assertEqual(fresh['view']['catalog']['travel_quotes']['hanzhong:zitong:land']['days'], 25)
 
     def test_land_only_parallel_river_open_refusal_is_free(self):
         self.open(14880)
@@ -221,8 +221,8 @@ class RoadDisasters(DisasterFixture):
     def test_one_epicentre_different_local_intensities_and_repair_times(self):
         s = self.session
         v = self.open(44675, weather_rules_version=23)
-        for turn, days, alternatives in [(1,49,[(9,58),(7,58)]), (2,39,[(9,37)]),
-                                           (3,39,[(9,50)]), (4,24,[])]:
+        for turn, days, alternatives in [(1,49,[(9,59),(7,59)]), (2,40,[(9,39)]),
+                                           (3,40,[(9,52)]), (4,25,[])]:
             state = s.game.state
             self.assertEqual(state.turn, turn)
             info = [r for r in v['catalog']['map_road_status'] if r.get('reason') == 'earthquake']
@@ -290,7 +290,7 @@ class RoadDisasters(DisasterFixture):
                         row = (st.extension['logistics']['convoys'] if convoy else st.extension['travel']['marches'])[0]
                         journey = row['journeys'][0] if convoy else row
                         supply = journey['supply']
-                        self.assertEqual(supply['route_days'], 10 if turn == 2 else 24 if turn == arrival else 15)
+                        self.assertEqual(supply['route_days'], 10 if turn == 2 else 25 if turn == arrival else 15)
                         self.assertEqual(supply['waiting'], 2 < turn < arrival)
                         self.assertGreater(supply['consumed'], consumed)
                         consumed = supply['consumed']
@@ -302,7 +302,7 @@ class RoadDisasters(DisasterFixture):
                             self.assertFalse(any(15 < loss['day'] <= 15+wait for loss in row['cargo_ledger']))
                         if turn == 3:
                             self.reload(compact=True)
-                    self.assertEqual(supply['elapsed_days'], 24+wait)
+                    self.assertEqual(supply['elapsed_days'], 25+wait)
                     self.assertEqual(st.phase, 'arrivals')
                     gold = st.cities['zitong'].gold
                     result = s.command('arrivals', {}, s.revision)['game']

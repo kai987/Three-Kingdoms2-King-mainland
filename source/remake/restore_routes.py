@@ -123,3 +123,22 @@ def validators(data):
     if checks is not None and checks.data is data:
         return checks.allowed, checks.evaluate
     return route_hazards.route_allowed, route_hazards.evaluate_leg
+
+
+def pre_passage_leg(leg):
+    """Reconstruct the exact pre-2.11 order, including any bypass variants."""
+    if leg.get('maritime') or 'bridge_days' not in leg or 'transfer_days' not in leg:
+        return leg
+    old = dict(leg)
+    old['days'] -= old.pop('bridge_days') + old.pop('transfer_days')
+    if 'transit_variants' in old:
+        old['transit_variants'] = [pre_passage_leg(child) for child in old['transit_variants']]
+    return old
+
+
+def departure_quote(expected, stored):
+    # An army already in transit retains its original paid order. Reject
+    # partial discounts, edited legs and legacy tariffs on newly charted links.
+    if 'bridge_days' not in stored and 'transfer_days' not in stored:
+        return pre_passage_leg(expected)
+    return expected

@@ -15,7 +15,7 @@ from . import winter_climate, winter_travel, winter_weather
 from . import command_books, logistics_rules, historical_campaigns, logistics_strategy, transport_capacity
 from .officers import OFFICER_TROOP_CAP, parse_officer_ref
 from .route_hazards import allocate_survivors, _python_route_allowed
-from .restore_routes import validators as route_validators
+from .restore_routes import departure_quote, validators as route_validators
 
 # Convoys arriving together use the same authored road policy. Only cache
 # catalog geometry, never an ownership, weather, stock or path decision.
@@ -2685,7 +2685,8 @@ def validate(game, state):
                     raise ValueError('Logistics route identity')
                 if journey['mode'] == 'land' and raw['mode'] != 'land':
                     raise ValueError('Logistics land route uses water')
-                legs.append(evaluate_leg(game.catalog.data, raw, a, b, journey['departure_month']))
+                expected = evaluate_leg(game.catalog.data, raw, a, b, journey['departure_month'])
+                legs.append(departure_quote(expected, leg))
             if journey['mode'] in {'river', 'sea'} and (len(legs) != 1 or legs[0]['mode'] != journey['mode']):
                 raise ValueError('Logistics direct water route mode')
             if game._quote(quote['path'], legs) != quote:

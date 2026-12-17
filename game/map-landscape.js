@@ -60,6 +60,11 @@
   <path d="M15-23L18.3-22.5 17.6-10.8 14.3-11.5Z" fill="#351106" opacity=".2"/>
   <path d="M4-26.4H6.8M4.2-10H6.4" stroke="#f5ba54" stroke-width="1"/>
  </g>`;
+ // Founding belongs to a faction, succession only changes its captain.
+ function standard(faction,date){
+  const [mark,year,month]=faction?.standard||[];
+  return mark&&((date?.year||0)*12+(date?.month||1)>=year*12+month)?mark:faction?.captain||'';
+ }
  function insignia(name,position=''){
   const mark=/^\p{Script=Han}/u.exec(name||'')?.[0];
   if(!mark)return '';
@@ -140,7 +145,7 @@
    ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="1352" height="1024"><image width="1352" height="1024" href="${asset('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
- const api={season,pigment,project,paint,castles,banner,insignia,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
+ const api={season,pigment,project,paint,castles,banner,standard,insignia,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapLandscape=api;
 })(typeof window==='object'?window:null);

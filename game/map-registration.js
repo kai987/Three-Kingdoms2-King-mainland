@@ -155,10 +155,15 @@
  }
  // Published campaigns retain the canonical port and travel time. Move
  // each visual endpoint on both sides of the sea/land transfer.
- const harbours={'552 868':'567 921','1120 688':'1132 696','1134 925':'1132 923',
+ const harbours={'1112 208':'1113 205','1048 233':'1047 229','1283 201':'1283 203','552 868':'567 921','1120 688':'1132 696','1134 925':'1132 923',
    '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879','763 432':'710 426'};
  function project(piece,arriving){
   const pair0=endpoints(piece),rivers=root.GameMapRivers;
+  if(pair0&&root.GameMapSeaLanes){
+   const [a,b]=pair0;
+   const lane=root.GameMapSeaLanes[a+':'+b],back=root.GameMapSeaLanes[b+':'+a];
+   if(lane||back)return series(lane||back.slice().reverse());
+  }
   if(pair0&&rivers){
    const [from,to]=pair0;
    const line=rivers[from+':'+to],back=rivers[to+':'+from];

@@ -247,10 +247,11 @@ class ReturnPreview(TestCase):
     def test_historical_return_reference_through_session_and_exact_forward_quotes(self):
         game = historical_return_game()
         self.assertEqual(game.state.player, 'observer')
+        # Nanyang–Yiyang now includes one bridge: seven days at 125%.
         units, divisor = 10_100, 5_000_000
-        basic = ceil(Fraction(units * 750_000, divisor))
-        reference = ceil(Fraction(units * 850_000, divisor))
-        self.assertEqual((basic, reference), (1515, 1717))
+        basic = ceil(Fraction(units * 875_000, divisor))
+        reference = ceil(Fraction(units * 975_000, divisor))
+        self.assertEqual((basic, reference), (1768, 1970))
         with grain_units.using(game.state):
             view = march_preview.preview_logistics(game, game.state, RETURN_SOURCE, RETURN_TARGET,
                 [RETURN_ACTOR], 'land', 'transfer', 0, 0, game.revision)
@@ -273,8 +274,8 @@ class ReturnPreview(TestCase):
                 self.assertEqual(reverse_paths[0].args[3:5], ('liu_zhang', 'fastest'))
                 for lane in RETURN_LANES:
                     self.assertEqual(view[lane]['logistics']['return_grain'], reference)
-                    self.assertEqual(view[lane]['logistics']['weather']['outlook']['return_grain'], 1728)
-                self.protected_forward(view, '85021b2a228fcf3a5e819fc42a50f4f8ec3ca9549b69b7ee2ca6adb01af770f4')
+                    self.assertEqual(view[lane]['logistics']['weather']['outlook']['return_grain'], 1982)
+                self.protected_forward(view, 'cff1e4174d9dff44dfffb8db2c958d918f4b0f23ff1e05a382e6f07dd0422e8c')
         with self.assertRaises(GameError):
             self.query(session, revision=session.revision-1)
         self.assertEqual((session.export_save(), session.revision, session.game.journal), before)
@@ -293,8 +294,8 @@ class ReturnPreview(TestCase):
         self.assertTrue(all(call.args[1].id != 'xiangyang' for call in supplies.call_args_list))
         for lane in RETURN_LANES:
             self.assertIsNone(view[lane]['logistics']['return_grain'])
-            self.assertEqual(view[lane]['logistics']['weather']['outlook']['return_grain'], 1473)
-        self.protected_forward(view, '723f940e40c71cf637c2a2ab543bc4595dbde2148cbb20aef883d33338a2ff3b')
+            self.assertEqual(view[lane]['logistics']['weather']['outlook']['return_grain'], 1982)
+        self.protected_forward(view, '778fa172563409988e8432da3f41349148980b110fc1236781e01c04409263b4')
 
         # Red Cliffs moved part of the Poyang escort to the Yangtze front.
         # Check the archived quote at its original strength and the new opening
@@ -312,8 +313,8 @@ class ReturnPreview(TestCase):
             legacy = convoy_quote()
         current = convoy_quote()
         for (troops, convoy), strength, rations, reference in (
-            (legacy, 702, 511, 'b0551da60ea28b2e81a1294958baaaf5cc20bafb19a6b1a0ba142d408211f9c3'),
-            (current, 399, 345, '32fcad946b7a82509ead4a4a78b3afdf976563a6076d6c4f58e4723b369d0419'),
+            (legacy, 702, 664, 'ee7f6f51b2cd015bae9092d52e6cebd22eb4e76efd62badbe81c7d80841b931a'),
+            (current, 399, 448, '569a7bd22b624829943c96ee4d7bcef27391c8a52440764d6da477d767439b75'),
         ):
             with self.subTest(escort=strength):
                 self.assertEqual(troops, strength)
@@ -330,13 +331,13 @@ class ReturnPreview(TestCase):
         revision = session.revision
 
         with patch.object(staging_supply, 'held', wraps=staging_supply.held) as held:
-            city.grain = 1515
-            self.assertEqual(self.query(session)['primary']['logistics']['return_grain'], 1515)
+            city.grain = 1768
+            self.assertEqual(self.query(session)['primary']['logistics']['return_grain'], 1768)
             self.assertIn(RETURN_TARGET, [call.args[1] for call in held.call_args_list])
         city.grain -= 1
         self.assertIsNone(self.query(session)['primary']['logistics']['return_grain'])
         city.grain = original_stock
-        self.assertEqual(self.query(session)['primary']['logistics']['return_grain'], 1717)
+        self.assertEqual(self.query(session)['primary']['logistics']['return_grain'], 1970)
         self.assertEqual(session.revision, revision)
 
         route = session.game._travel_path
@@ -351,7 +352,7 @@ class ReturnPreview(TestCase):
         self.assertEqual(session.export_save(), direct.export_save())
         self.assertEqual(session.game.journal, direct.game.journal)
         march = session.game.state.extension['travel']['marches'][-1]
-        self.assertEqual(march['supply']['loaded'], 1717)
+        self.assertEqual(march['supply']['loaded'], 1970)
 
     def test_return_reference_across_stock_and_troop_counts(self):
         from random import Random
@@ -366,11 +367,11 @@ class ReturnPreview(TestCase):
             for _ in range(80):
                 actor.troops = rng.randrange(1, 10001)
                 city.grain = rng.randrange(2500)
-                # Fixed historical one-leg fixture has 750000 work units for
-                # basic departure and 850000 including the preferred tail meal.
+                # Fixed historical one-leg fixture has 875000 work units for
+                # basic departure and 975000 including the preferred tail meal.
                 units = actor.troops + 100
-                basic = ceil(Fraction(units * 750000, 5000000))
-                preferred = ceil(Fraction(units * 850000, 5000000))
+                basic = ceil(Fraction(units * 875000, 5000000))
+                preferred = ceil(Fraction(units * 975000, 5000000))
                 expected = min(preferred, city.grain) if city.grain >= basic else None
                 actual = march_preview._return_grain(game, state, [RETURN_ACTOR], back, city.owner, 'transfer')
                 self.assertEqual(actual, expected, (actor.troops, city.grain))

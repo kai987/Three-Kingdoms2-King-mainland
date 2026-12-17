@@ -123,10 +123,10 @@ def leg_parts(leg, rules=None, *, locations=False):
     authored = leg.get('id', '').rsplit(':', 3)[-3:-1]
     reverse = authored == [leg.get('to'), leg.get('from')]
     land = leg.get('land_access_days', ceil(leg.get('land_km', 0) / plain_speed))
-    embark = leg.get('embark_days', rules.get('embark_days', 2))
+    land += leg.get('bridge_days', 0)
+    embark = leg.get('embark_days', rules.get('embark_days', 2)) + leg.get('transfer_days', 0)
     if leg['mode'] == 'river':
         water = leg['water_days']
-        embark = leg['embark_days']
         reaches = leg['river_segments']
         if reverse:
             reaches = reversed(reaches)
@@ -139,8 +139,15 @@ def leg_parts(leg, rules=None, *, locations=False):
         # still use their original settings.
         land = min(land, days)
         embark = min(embark, days - land)
-        water = days - land - embark
-        water_parts = [((('sea', 'sea') if locations else 'sea'), water * DAY_TICKS)] if water else []
+        out, back = leg['inland_stages'][int(reverse)] if 'inland_stages' in leg else (0, 0)
+        water = days - land - embark - out - back
+        # Wind applies only at sea. Account for river approaches as river
+        # travel, in the order the army actually traverses them.
+        water_parts = [((mode, place) if locations else mode, duration * DAY_TICKS)
+                       for mode, place, duration in (('river_downstream', 'outlet', out),
+                                                     ('sea', 'sea', water),
+                                                     ('river_upstream', 'inlet', back))
+                       if duration]
     start, end = _land_access(leg, land, reverse)
     if locations:
         water_parts = [(mode, ticks, place) for (mode, place), ticks in water_parts]

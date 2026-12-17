@@ -122,7 +122,7 @@ def _river_leg(rules, route, leg, source, plain_speed):
     return leg
 
 
-def evaluate_leg(data, route, source, target, departure_month):
+def _base_leg(data, route, source, target, departure_month):
     """Return a directional, deterministic time quote from an immutable leg.
 
     Quotes contain ``base_days`` (this route's plain-road time) and a nullable
@@ -226,8 +226,19 @@ def allocate_survivors(troops, numerator, denominator):
 
 # Keep the Python reference available for fallback and differential replay.
 _python_route_allowed = route_allowed
-_python_evaluate_leg = evaluate_leg
 _python_allocate_survivors = allocate_survivors
+
+
+def _python_evaluate_leg(data, route, source, target, departure_month):
+    leg = _base_leg(data, route, source, target, departure_month)
+    # Calm sea and regular roads keep the already charged catalog days.
+    recomputed = route['mode'] == 'river' or leg['hazard'] is not None
+    if recomputed:
+        leg['days'] += route.get('bridge_days', 0) + route.get('transfer_days', 0)
+    if 'inland_days' in route:
+        days = route['inland_days']
+        leg['days'] += days[int(source != route['from'])] - (0 if recomputed else days[0])
+    return leg
 
 
 def route_allowed(data, route, source, target):

@@ -241,6 +241,34 @@ pub(crate) fn evaluate(
     target: &str,
     departure_month: &Value,
 ) -> Result<Value> {
+    let mut leg = evaluate_base(data, route, source, target, departure_month)?;
+    // Only recalculated quotes lost the fixed charges in the compiled days.
+    let recomputed = route["mode"] == "river" || !leg["hazard"].is_null();
+    let mut delta = 0.0;
+    if recomputed {
+        delta += num(route, "bridge_days", 0.0)? + num(route, "transfer_days", 0.0)?;
+    }
+    if let Some(days) = route.get("inland_days") {
+        let index = usize::from(route["from"] != source);
+        delta += number(&days[index], "Invalid river approach")?;
+        if !recomputed {
+            delta -= number(&days[0], "Invalid river approach")?;
+        }
+    }
+    if delta != 0.0 {
+        let days = number(&leg["days"], "Invalid travel days")?;
+        leg["days"] = numeric(days + delta, true)?;
+    }
+    Ok(leg)
+}
+
+fn evaluate_base(
+    data: &Value,
+    route: &Value,
+    source: &str,
+    target: &str,
+    departure_month: &Value,
+) -> Result<Value> {
     let month = integer(
         departure_month,
         "Departure month must be an integer from1 to12",

@@ -65,7 +65,40 @@ def compile_transit(route, sections, coords, rules):
         max(1, ceil(row[0]/rules['speeds'][route['terrain']])) for row in timed)
 
 
-def apply_route_timing(data, geometry, geometry_sha256):
+def coastal_days(route, parts, ratios, a, b, rules):
+    """Each shared sea segment has its own geographic endpoints.
+    Inland approaches reverse flow but never receive a monsoon multiplier.
+    """
+    banks, ports = route['banks'], route['geo']
+    modes = [p['mode'] for p in parts]
+    first = modes.index('sea')
+    past = first + len(ports)-1
+    if modes != ['land'] + ['river']*(first-1) + ['sea']*(past-first) + ['river']*(len(parts)-past-1) + ['land']:
+        raise ValueError('Disconnected port access ' + route['id'])
+    land = round((kilometers(a, banks[0])*ratios[0] + kilometers(banks[-1], b)*ratios[-1])
+                 * rules['detours']['plain'], 1)
+    sea = round(sum(kilometers(u, v)*ratios[i] for i, (u, v) in
+                    enumerate(zip(ports, ports[1:]), first)), 1)
+
+    def inland(rows, bank, outlet):
+        if not rows:
+            return 0
+        chord = hypot(*(x-y for x, y in zip(rows[0]['start'], rows[-1]['end'])))
+        return round(kilometers(bank, outlet)*sum(p['length_px'] for p in rows)/chord, 1)
+
+    start = inland(parts[1:first], banks[0], ports[0])
+    end = inland(parts[past:-1], banks[-1], ports[-1])
+    speed = rules['river_speeds']['yangtze']
+    route['river_km'] = round(start+end, 1)
+    route['inland_stages'] = [[ceil(out/speed['downstream']), ceil(back/speed['upstream'])]
+                              for out, back in ((start, end), (end, start))]
+    route['inland_days'] = [sum(pair) for pair in route['inland_stages']]
+    days = (ceil(land/rules['speeds']['plain']) + ceil(sea/rules['speeds']['sea'])
+            + rules['embark_days'] + route['inland_days'][0])
+    return land, sea, route['river_km'], days
+
+
+def apply_route_timing(data, geometry, geometry_sha256, crossings=None):
     """Recompute every known/exploration leg; never reuse stored distances."""
     if geometry.get('schema') != 'tk2-route-geometry-v1':
         raise ValueError('Unknown rendered route geometry')
@@ -97,6 +130,8 @@ def apply_route_timing(data, geometry, geometry_sha256):
                     transit = compile_transit(route, row.get('city_sections', []), coords, rules)
                     if transit:
                         land, days = transit
+            elif route['mode'] == 'sea' and route.get('maritime'):
+                land, sea, river, days = coastal_days(route, parts, ratios, a, b, rules)
             elif route['mode'] == 'sea':
                 if len(parts) != 3 or [p['mode'] for p in parts] != ['land', 'sea', 'land']:
                     raise ValueError('Sea timing requires both harbour approaches')
@@ -136,7 +171,15 @@ def apply_route_timing(data, geometry, geometry_sha256):
                          timing_geometry=dict(schema='tk2-route-timing-v1', parts=metrics))
             if route['mode'] == 'river':
                 route['river_km'] = round(river, 1)
-            values = (land, sea, river, days, metrics)
+            if crossings is not None:
+                # Every change of transport counts once, irrespective of how many
+                # adjacent reaches the chart splits a waterway into.
+                changes = sum(p['mode'] != q['mode'] for p, q in zip(parts, parts[1:]))
+                for leg in (route, *route.get('transit_variants', ())):
+                    leg['bridge_days'] = crossings[leg['id']]
+                    leg['transfer_days'] = changes
+                    leg['days'] += leg['bridge_days'] + changes
+            values = (land, sea, river, route['days'], metrics)
             if route['id'] in seen and seen[route['id']] != values:
                 raise ValueError('One displayed route has inconsistent timing copies')
             seen[route['id']] = values
