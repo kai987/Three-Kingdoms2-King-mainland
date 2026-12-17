@@ -1326,9 +1326,14 @@ function renderMap(){
  namePlan=mapNamePlan({active,offsets,world,profiles:cityProfiles,owners,focused,mode:cityLabels,
   capitals:new Set(factions.map(f=>f.city)),player:preview?.faction||game?.player,
   major:new Set([...added,...view.catalog.map_presentation.labelled_city_ids])});
- const initial=namePlan.settings(mapCamera?.zoom||1,$('#stage').clientWidth/world.width);
- nameKey=initial.key;
- const labels=`<g id="map-names" font-size="${initial.size}">${namePlan.markup(initial)}</g>`;
+ // The topic bar changes the available height. Let the camera measure the
+ // live viewport before placing campaign labels, including their metric.
+ let labels='<g id="map-names"></g>';
+ if(!showTopics){
+  const initial=namePlan.settings(mapCamera?.zoom||1,$('#stage').clientWidth/world.width);
+  nameKey=initial.key;
+  labels=`<g id="map-names" font-size="${initial.size}">${namePlan.markup(initial)}</g>`;
+ }
  const infrastructure=wharves.map(n=>{
   const [x,y]=n.position,label=escapeHtml(battlePlain(n.name_tc,n.name_ja));
   return `<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y})"><title>${label}</title><rect x="-12" y="-12" width="24" height="24" fill="transparent"/><path d="M0-8L8 0L0 8L-8 0Z"/><path d="M-4 0H4"/></g>`;
@@ -1412,7 +1417,7 @@ function renderMap(){
    $('#world-map').dataset.ink=ink;
    for(const {sign,point,offset} of roadSigns)sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
   }
-  if(scale&&namePlan&&(cityLabels==='major'||forceNames)){
+  if(scale&&namePlan&&(!nameKey||cityLabels==='major'||forceNames)){
    const settings=namePlan.settings(zoom,scale);
    if(forceNames||nameKey!==settings.key){
     const names=$('#map-names');
@@ -1445,16 +1450,14 @@ function renderMap(){
   epicentres.points.forEach(({x,y},i)=>{
    $('#epicentre-note-'+i).onclick=()=>{mapNavigation.resize();mapNavigation.focus(x,y,Math.max(3,mapCamera.zoom));};
   });
-  let initialCameraUpdate=true;
-  mapNavigation=MapNavigation.attach($('#world-map'),{world,initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
- }else navigationControls();
+ }
  if(mapTopics){
   // The same mounted navigation object owns all scale changes. Resource-only
   // commands refresh the readout against the new snapshot without reattaching it.
   mapTopics.refresh({
    stage:$('#stage'),game,catalog:view.catalog,revision:view.revision,active,language:GameI18n.locale,
    network:updateRoadNetwork,escape:escapeHtml,busy:()=>busy,
-   bindTarget:bindMapTarget,redraw:reuseMap?null:()=>navigationControls(lastScale,true),
+   bindTarget:bindMapTarget,redraw:reuseMap?null:()=>{if(lastScale)navigationControls(lastScale,true);},
    translate:value=>GameI18n.t(value),owner:id=>GameI18n.t(ownerName(owners[id],id)),
    locate:id=>{
     if(busy||!activeIds.has(id))return;
@@ -1464,6 +1467,10 @@ function renderMap(){
    }
   });
  }
+ if(!reuseMap){
+  let initialCameraUpdate=true;
+  mapNavigation=MapNavigation.attach($('#world-map'),{world,initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
+ }else navigationControls();
  $('#city-jump').disabled=busy;
  $('#region').onclick=()=>{mapNavigation.focus(center[0],center[1],3);mapMode='region';navigationControls();};
  $('#all-map').onclick=()=>mapNavigation.reset();

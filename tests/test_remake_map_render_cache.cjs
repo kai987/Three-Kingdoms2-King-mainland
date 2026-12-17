@@ -7,8 +7,9 @@ class Element{
  constructor(dataset={}){this.dataset=dataset;this.attributes={};this.classes=new Set();this.classList={toggle:(name,on)=>on?this.classes.add(name):this.classes.delete(name)};this.disabled=false;}
  setAttribute(name,value){this.attributes[name]=String(value);}
  focus(){this.focused=true;}
+ querySelectorAll(){return [];}
 }
-function environment(){
+function environment(withTopics=false){
  const counts={writes:0,attaches:0,destroys:0,paths:0,city:0,observer:0,information:[]};
  const elements=new Map([['date',new Element()],['inspector',new Element()]]);let cityElements=[],markup='';
  const stage=new Element();elements.set('stage',stage);
@@ -38,10 +39,14 @@ function environment(){
   renderCity(){counts.city++;},showCityInformation:id=>counts.information.push(id),finishMapAction(){},cancelMapAction(){},renderMapMarchPreview(){},
   MapNavigation:{attach(svg,{initial,onChange}){
    counts.attaches++;let camera={x:150,y:150,zoom:1,...initial};
-   const notify=()=>onChange({...camera});notify();
+   const notify=()=>onChange({...camera},withTopics ? .55:undefined);notify();
    return {destroy(){counts.destroys++;},shouldSuppressClick:()=>false,snapshot:()=>({...camera}),
     focus(x,y,zoom){camera={x,y,zoom};notify();},reset(){camera={x:150,y:150,zoom:1};notify();},zoomBy(factor){camera.zoom*=factor;notify();}};
   }}
+ };
+ if(withTopics)context.GameMapTopics={
+  toolbar:()=>'<div id="map-topics"></div>',
+  create:()=>({refresh:({redraw})=>redraw?.(),label:(id,name)=>name+' 123',hasValues:true})
  };
  vm.createContext(context);
  const namesStart=source.indexOf('\n',source.indexOf('const mapPosition='))+1;
@@ -51,6 +56,19 @@ function environment(){
  vm.runInContext(source.slice(source.indexOf('function layoutCityLabels('),source.indexOf('\nasync function showCityInformation(')),context);
  vm.runInContext(source.slice(source.indexOf('function mapMarchArrowMarker('),source.indexOf('function renderMapMarchRoutes(')),context);
  return {context,counts,elements,stage,cities:()=>cityElements,render:()=>context.renderMap(),markup:()=>markup};
+}
+// A new scene gets its projection before the camera's first measured paint.
+// Do not draw an estimated layout, then repaint using stale and current values.
+{
+ const topics=environment(true),layout=topics.context.layoutCityLabels;
+ let passes=0;
+ topics.context.layoutCityLabels=(...args)=>{passes++;return layout(...args);};
+ topics.render();
+ assert.equal(passes,1);
+ assert.match(topics.elements.get('map-names').innerHTML,/甲 123/);
+ topics.render();assert.equal(passes,1);
+ topics.context.selectedCity='b';topics.render();assert.equal(passes,2);
+ assert.match(topics.elements.get('map-names').innerHTML,/乙 123/);
 }
 const env=environment(),{context,counts,elements}=env;
 {
