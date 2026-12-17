@@ -1,0 +1,26 @@
+[WebServer] (node:60541) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 2 tests using 1 worker
+(node:60549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4693:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (19.2s)
+  ✘  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5010:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state (7.4s)
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:5010:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state
+    Error: expect(received).toBeLessThanOrEqual(expected)
+    Expected: <= 600.78125
+    Received:    604.9691162109375
+      5028 |  // On portrait screens the image fades into the lower caption. Its centre stays visible.
+      5029 |  const stage=await event.locator('.event-art').boundingBox();
+    > 5030 |  expect(reading.y+reading.height).toBeLessThanOrEqual(stage.y+stage.height+1);
+           |                                   ^
+      5031 |  expect(imageBounds.y+imageBounds.height-reading.y).toBeGreaterThan(40);
+      5032 |  expect(reading.y-imageBounds.y).toBeGreaterThan(imageBounds.height*.45);
+      5033 |  if(page.viewportSize().width>=1100)expect(reading.height).toBeLessThan(imageBounds.height*.5);
+        at tests/browser_ui.spec.mjs:5030:35
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/browser-results/browser_ui-dialogue-exchan-b146b-ing-or-changing-saved-state-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    Error Context: build/browser-results/browser_ui-dialogue-exchan-b146b-ing-or-changing-saved-state-desktop-chromium/error-context.md
+  1 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:5010:1 › dialogue exchanges and dated family loyalty remain bilingual without replaying or changing saved state
+  1 passed (27.9s)

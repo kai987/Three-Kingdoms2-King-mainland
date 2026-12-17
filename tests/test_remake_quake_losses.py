@@ -1,10 +1,12 @@
 """Disaster 1.2 uses the paired 1.1 calendar and records actual city debits."""
+from contextlib import nullcontext
 from copy import deepcopy
 from unittest.mock import patch
 
-from test_remake_road_disasters import DisasterFixture
-from remake import facilities, public_granary as pg, quake_losses as q, road_disasters as rd
+from test_remake_road_disasters import DisasterFixture, ROOT
+from remake import facilities, public_granary as pg, quake_losses as q, road_disasters as rd, starting_garrisons
 from remake.campaign import digest
+from remake.session import CampaignSession
 from remake.errors import GameError
 
 
@@ -122,13 +124,22 @@ class QuakeLosses(DisasterFixture):
             self.assertEqual(hazard(river), 'none')
 
     def test_natural_hazards_with_monthly_income_and_round_trips(self):
-        for seed, elapsed, key, hazard, stock, grain, people in (
-                (342, 16, 'dangqu', 'landslide', 44872, 3320, 300),
-                (724, 13, 'youbeiping', 'fire', 15775, 1751, 100),
-                (11478, 24, 'hongnong', 'flood', 25776, 1425, 200),
-                (13831, 21, 'yuexi', 'debris_flow', 32316, 2824, 400)):
-            with self.subTest(seed=seed):
-                self.open(seed, 3, faction='observer', public_granary_version=1)
+        # The 190 front redistributes garrisons. Keep the original August
+        # drought + debris flow case as well as the new undamaged opening.
+        for seed, elapsed, key, hazard, stock, grain, people, legacy in (
+                (342, 16, 'dangqu', 'landslide', 44872, 3320, 300, False),
+                (724, 13, 'youbeiping', 'fire', 15775, 1751, 100, False),
+                (11478, 24, 'hongnong', 'flood', 25776, 1425, 200, False),
+                (13831, 21, 'yuexi', 'debris_flow', 32316, 2824, 400, True),
+                (13831, 21, 'yuexi', 'debris_flow', 34378, 2925, 400, False)):
+            with self.subTest(seed=seed, legacy=legacy):
+                # Catalog caches its deployment. Give each side of the
+                # paired comparison a fresh catalog before resolving it.
+                with patch.object(starting_garrisons, 'FRONTS', {}) if legacy else nullcontext():
+                    if seed == 13831:
+                        self.session = CampaignSession([ROOT / 'game/data/campaigns/190-01.json'],
+                                                       record_journal=False)
+                    self.open(seed, 3, faction='observer', public_granary_version=1)
                 for _ in range(elapsed):
                     self.advance()
                 state = self.session.game.state
@@ -138,6 +149,8 @@ class QuakeLosses(DisasterFixture):
                 result, = losses
                 self.assertEqual((result['secondary'], result['stock'], result['grain_loss'],
                                   result['population_loss']), (hazard, stock, grain, people))
+                if seed == 13831:
+                    self.assertEqual(result['prior_damage'], 6 if legacy else 0)
                 self.assertEqual(state.cities[key].grain, stock-grain)
                 self.assertEqual(state.extension['city_development']['cities'][key]['population'],
                                  result['residents']-people)

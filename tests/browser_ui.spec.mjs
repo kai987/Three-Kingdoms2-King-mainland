@@ -3346,15 +3346,24 @@ print(json.dumps(dict(initial_officers=catalog.data['initial_officers'],
   await expect(page.locator('#map-date')).toHaveAttribute('datetime',`${String(catalog.start_year).padStart(4,'0')}-${String(catalog.start_month).padStart(2,'0')}-01`);
   expect(Object.keys(saved.state.cities).sort()).toEqual([...catalog.active_cities].sort());
   const mapOwners=await page.locator('#world-map .city-hit').evaluateAll(nodes=>Object.fromEntries(nodes.map(node=>[node.dataset.city,node.dataset.owner])));
+  // The menu shows the garrison before the first ten-day settlement.
+  // Reconcile the live opening with its actual flood/drought receipts and
+  // displaced residents. Unaffected cities must still match exactly.
+  const impacts=new Map(saved.state.extension.events.items
+   .filter(e=>e.turn===saved.state.turn&&e.kind==='city_disaster')
+   .map(e=>[e.city_ids[0],e.details]));
+  const displaced=saved.state.extension.road_disasters.recovery;
   let initialSoldiers=0;
   for(const city of previews){
+   const loss=impacts.get(city.id);
    const live=saved.state.cities[city.id],resources=openingReference.resources[city.id];
    const authored=openingReference.initial_officers.filter(officer=>officer.city===city.id);
    const officers=live.roster.officer_ids.map(id=>saved.state.officers[id]);
    expect(live.owner).toBe(catalog.initial_owners[city.id]);
    for(const key of ['gold','grain','reserves']){
-    expect(live[key],`${scenario}/${city.id} initial ${key}`).toBe(city[key]);
-    expect(live[key],`${scenario}/${city.id} opening reference ${key}`).toBe(resources[key]);
+    const before=live[key]+(loss?.[key]??0);
+    expect(before,`${scenario}/${city.id} initial ${key}`).toBe(city[key]);
+    expect(before,`${scenario}/${city.id} opening reference ${key}`).toBe(resources[key]);
    }
    const citySoldiers=live.reserves+officers.reduce((sum,officer)=>sum+officer.troops,0);
    initialSoldiers+=citySoldiers;
@@ -3365,7 +3374,14 @@ print(json.dumps(dict(initial_officers=catalog.data['initial_officers'],
    expect(Object.fromEntries(officers.map(officer=>[officer.person_id,officer.troops]))).toEqual(
     Object.fromEntries(city.officers.map(officer=>[officer.person_id,officer.troops])));
    const development=saved.state.extension.city_development.cities[city.id];
-   for(const key of ['land','industry','population','governance'])expect(development[key]).toBe(city.city_development[key]);
+   const opening=city.city_development;
+   const rate=loss?.rate??0;
+   expect(development,`${scenario}/${city.id} first settlement`).toMatchObject({
+    land:opening.land-Math.floor(opening.land*rate/100),
+    industry:opening.industry-(loss?.disaster==='flood'?Math.floor(opening.industry*rate/100):0),
+    population:opening.population-(displaced[city.id]?.displaced??0),
+    governance:opening.governance
+   });
    expect(mapOwners[city.id],`${scenario}/${city.id} visible map ownership`).toBe(live.owner);
   }
   expect(saved.state.soldiers).toEqual({initial:initialSoldiers,recruited:0,lost:0});
@@ -4267,8 +4283,23 @@ test('faction command books can all be spent in one city and survive save reload
  expect(await read()).toEqual(expandedDownload(raw),'Reload never grants the already-spent command books a second time');await expect(counter).toHaveAttribute('data-command-books-remaining','0');
  const noOverflow=await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);expect(noOverflow).toBe(true);await historyScreenshot(page,testInfo,'command-books-one-city-exhausted');
  await page.locator('#end-turn').click();await waitIdle(page);await dismiss();await page.locator('#run-ai').click();await waitIdle(page);await dismiss();
- if(await page.locator('#process-arrivals').isVisible()){await page.locator('#process-arrivals').click();await waitIdle(page);await dismiss();}
- const next=await read();expect(next.state.turn).toBe(initial.state.turn+1);expect(budget(next).used).toBe(0);expect(budget(next).orders).toEqual([]);
+ // Wu may attack Lingling on arrival. Resolve the ordinary deployment,
+ // withdrawal and settlement screens before reading the city counter.
+ let next=await read();
+ for(let i=0;i<32&&next.state.phase!=='city';i++){
+  const {phase,battle}=next.state;
+  expect(next.state.turn).toBe(initial.state.turn+1);
+  expect(budget(next).used).toBe(0);
+  if(phase==='battle')await withdrawTacticalPhase(page,battle);
+  else{
+   expect(['arrivals','result']).toContain(phase);
+   await tacticalControl(page,phase==='arrivals'?'process-arrivals':'settle');
+   await waitIdle(page);await dismiss();
+  }
+  next=await read();
+ }
+ expect(next.state.phase).toBe('city');
+ expect(next.state.turn).toBe(initial.state.turn+1);expect(budget(next).used).toBe(0);expect(budget(next).orders).toEqual([]);
  await expect(counter).toHaveAttribute('data-command-books-remaining',String(budget(next).total));await historyScreenshot(page,testInfo,'command-books-next-turn');
  const identity=await page.evaluate(async()=>{const response=await fetch(new URL('runtime/build.json',location.href));const build=await response.json();return{worker:GameBrowserEngine.version,commit:build.commit,content_sha256:build.content_sha256,url:location.href};});
  for(const [label,save]of [['initial',initial],['next-turn',next]]){const file=testInfo.outputPath('command-books-'+label+'-save.json');await writeFile(file,JSON.stringify(save));await testInfo.attach('command-books-'+label+'-save',{path:file,contentType:'application/json'});}
@@ -4723,10 +4754,21 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  expect(development.henan.population).toBe(beforeDevelopment.henan.population-effects.moved.population-effects.lost.population);
  expect(development.jingzhao.population).toBe(beforeDevelopment.jingzhao.population+effects.moved.population);
  expect(saved.state.extension.facilities.cities.henan).toMatchObject({town:effects.town_after,damage:effects.damage_after});
- expect(saved.state.extension.facilities.cities.jingzhao).toEqual(beforeRelocation.state.extension.facilities.cities.jingzhao);
+ // The relocation does not damage the destination. This seed also
+ // settles a separate water disaster in Jingzhao on the same date.
+ const prior=saved.state.extension.events.items.filter(e=>e.kind==='city_disaster'&&
+  e.turn===saved.state.turn&&e.city_ids.includes('jingzhao'));
+ expect(prior).toHaveLength(1);
+ const impact=prior[0].details,facility=beforeRelocation.state.extension.facilities.cities.jingzhao;
+ expect(impact).toMatchObject({damage_before:facility.damage,preparedness_before:facility.preparedness,
+  damage_after:2,preparedness_after:39});
+ expect(saved.state.extension.facilities.cities.jingzhao).toEqual({
+  ...facility,damage:impact.damage_after,preparedness:impact.preparedness_after
+ });
  const beforeTreasury=beforeRelocation.state.extension.treasury,treasury=saved.state.extension.treasury;
  const previousTreasure=beforeTreasury.cities.jingzhao.treasure;
- expect(effects.loot).toEqual({gold:50000,grain:1000000,treasure:99-previousTreasure});
+ // The graded granary accepts loot first, leaving no room for a second grain transfer.
+ expect(effects.loot).toEqual({gold:50000,grain:97_595,treasure:99-previousTreasure});
  expect(treasury.cities.jingzhao.treasure).toBe(99);
  expect(treasury.cities.henan.treasure).toBe(beforeTreasury.cities.henan.treasure);
  expect(treasury.ledger.found).toBeGreaterThanOrEqual(beforeTreasury.ledger.found+effects.loot.treasure);
@@ -4745,10 +4787,10 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  },0);
  for(const field of ['gold','grain','reserves']){
   const stock=saved.state.cities.henan[field]+paid('henan',field)+effects.moved[field]+effects.lost[field];
-  expect(effects.moved[field]).toBe(Math.floor(stock*72/10000)*100);
+  expect(effects.moved[field]).toBe(field==='grain'?0:Math.floor(stock*72/10000)*100);
   expect(effects.lost[field]).toBe(Math.floor(stock*25/10000)*100);
   expect(saved.state.cities.henan[field]).toBeLessThan(beforeRelocation.state.cities.henan[field]);
-  expect(saved.state.cities.jingzhao[field]+paid('jingzhao',field)).toBeGreaterThanOrEqual(beforeRelocation.state.cities.jingzhao[field]+effects.moved[field]+(effects.loot[field]??0));
+  expect(saved.state.cities.jingzhao[field]+paid('jingzhao',field)+impact[field]).toBeGreaterThanOrEqual(beforeRelocation.state.cities.jingzhao[field]+effects.moved[field]+(effects.loot[field]??0));
  }
  expect(effects.moved.reserves).toBeGreaterThan(0);
  expect(effects.moved).not.toHaveProperty('troops');
@@ -4972,10 +5014,16 @@ test('dialogue exchanges and dated family loyalty remain bilingual without repla
  await page.locator('#begin').click();await waitIdle(page);
  const read=()=>page.evaluate(async()=>await(await fetch('/api/save')).json());
  const original=await read(),event=page.locator('#event-dialog');
- await expect(event).toBeVisible();await expect(event.locator('[data-dialogue-exchange] .dialogue-turn')).toHaveCount(2);
+ // Wei receives its own weather bulletin before the ruler's opening speech.
+ await expect(event.locator('[data-event-kind="regional_disaster"]')).toBeVisible();
+ await event.locator('[data-event-next]').click();
+ await expect(event.locator('[data-event-kind="campaign_start"]')).toBeVisible();
+ await expect(event.locator('[data-dialogue-exchange] .dialogue-turn')).toHaveCount(2);
  await expect(event.locator('[data-dialogue-person="san14-candidate-0521"]')).toBeVisible();
  await expect(event.locator('.event-facts')).not.toBeEmpty();
  const art=event.locator('.event-scene'),copy=event.locator('.event-overlay'),bar=event.locator('.event-footer');
+ // The new caption slides into place after advancing from the weather report.
+ await copy.evaluate(node=>Promise.all(node.getAnimations().map(animation=>animation.finished)));
  const imageBounds=await art.boundingBox(),reading=await copy.boundingBox();
  expect(imageBounds.width).toBeGreaterThan(page.viewportSize().width*.9);
  expect(reading.y).toBeGreaterThan(imageBounds.y);

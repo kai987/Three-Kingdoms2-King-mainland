@@ -12,7 +12,7 @@ from test_remake_winter_weather import Headless, ROOT
 
 from remake import army_ration_budget as budget, army_relief, grain_units, logistics_strategy
 from remake import march_preview, march_supply, route_hazards, staging_supply, winter_climate
-from remake import winter_forecast, winter_travel, winter_weather
+from remake import starting_garrisons, winter_forecast, winter_travel, winter_weather
 from remake.campaign import Catalog, digest
 from remake.errors import GameError
 from remake.session import CampaignSession
@@ -296,14 +296,30 @@ class ReturnPreview(TestCase):
             self.assertEqual(view[lane]['logistics']['weather']['outlook']['return_grain'], 1473)
         self.protected_forward(view, '723f940e40c71cf637c2a2ab543bc4595dbde2148cbb20aef883d33338a2ff3b')
 
-        carrying = CampaignSession([RETURN_CATALOG])
-        carrying.command('new', dict(faction='wu', seed=2026, weather_rules_version=23,
-            weather_forecast_version=231, army_ration_budget_rules_version=306,
-            transport_capacity_rules_version=303), carrying.revision)
-        convoy = self.query(carrying, source='poyang', target='xindu', officers=[170],
-                            purpose='convoy', cargo=5000, reserves=250)
-        self.assertTrue(all('capacity' in convoy[lane] for lane in RETURN_LANES))
-        self.assertEqual(digest(convoy), 'b0551da60ea28b2e81a1294958baaaf5cc20bafb19a6b1a0ba142d408211f9c3')
+        # Red Cliffs moved part of the Poyang escort to the Yangtze front.
+        # Check the archived quote at its original strength and the new opening
+        # at its actual strength. No transport settings change between cases.
+        def convoy_quote():
+            carrying = CampaignSession([RETURN_CATALOG])
+            carrying.command('new', dict(faction='wu', seed=2026, weather_rules_version=23,
+                weather_forecast_version=231, army_ration_budget_rules_version=306,
+                transport_capacity_rules_version=303), carrying.revision)
+            quote = self.query(carrying, source='poyang', target='xindu', officers=[170],
+                               purpose='convoy', cargo=5000, reserves=250)
+            return carrying.game.state.officers[170].troops, quote
+
+        with patch.object(starting_garrisons, 'FRONTS', {}):
+            legacy = convoy_quote()
+        current = convoy_quote()
+        for (troops, convoy), strength, rations, reference in (
+            (legacy, 702, 511, 'b0551da60ea28b2e81a1294958baaaf5cc20bafb19a6b1a0ba142d408211f9c3'),
+            (current, 399, 345, '32fcad946b7a82509ead4a4a78b3afdf976563a6076d6c4f58e4723b369d0419'),
+        ):
+            with self.subTest(escort=strength):
+                self.assertEqual(troops, strength)
+                for lane in RETURN_LANES:
+                    self.assertEqual(convoy[lane]['capacity']['rations'], rations)
+                self.assertEqual(digest(convoy), reference)
 
     def test_same_revision_uses_available_stock_and_leaves_execution_unchanged(self):
         session = self.loaded()

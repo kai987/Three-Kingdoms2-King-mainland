@@ -1,0 +1,32 @@
+[WebServer] (node:56711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 2 tests using 1 worker
+(node:56715) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:4247:1 › faction command books can all be spent in one city and survive save reload (1.4m)
+  ✘  2 [desktop-chromium] › tests/browser_ui.spec.mjs:4693:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene (16.2s)
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:4693:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 1
+      Object {
+        "gold": 50000,
+    -   "grain": 1000000,
+    +   "grain": 97595,
+        "treasure": 95,
+      }
+      4768 |  const beforeTreasury=beforeRelocation.state.extension.treasury,treasury=saved.state.extension.treasury;
+      4769 |  const previousTreasure=beforeTreasury.cities.jingzhao.treasure;
+    > 4770 |  expect(effects.loot).toEqual({gold:50000,grain:1000000,treasure:99-previousTreasure});
+           |                       ^
+      4771 |  expect(treasury.cities.jingzhao.treasure).toBe(99);
+      4772 |  expect(treasury.cities.henan.treasure).toBe(beforeTreasury.cities.henan.treasure);
+      4773 |  expect(treasury.ledger.found).toBeGreaterThanOrEqual(beforeTreasury.ledger.found+effects.loot.treasure);
+        at tests/browser_ui.spec.mjs:4770:23
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/browser-results/browser_ui-Dong-Zhuo-reloc-37edd--bilingual-historical-scene-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    Error Context: build/browser-results/browser_ui-Dong-Zhuo-reloc-37edd--bilingual-historical-scene-desktop-chromium/error-context.md
+  1 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:4693:1 › Dong Zhuo relocation opens in February 190 with its own bilingual historical scene
+  1 passed (1.7m)

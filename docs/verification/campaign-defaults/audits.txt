@@ -1,0 +1,22 @@
+{"check": false, "scenarios": 29, "cities": 4053, "serving": 9165, "rulers": 360, "ordinary_serving": 8805, "free": 2644, "total_instantiated": 11809, "initial_health_changed": 2937, "health_cap_increased": 1237, "ordinary_loyalty_changed": 1697, "source_context_applied": 1561, "source_context_mismatch_defaults": 995, "source_ruler_marker_nonruler_defaults": 18, "no_source_loyalty_defaults": 6231, "relationship_matches": 405, "relationship_exceptions": 15, "relationship_loyalty_increased": 311, "preview_cities_checked": 4053, "preview_officers_checked": 9165}
+{"locale": "zh-Hant", "phrases": 665, "characters": 3980}
+tools/officer-placement/audit_campaign_stats.py
+{"check": true, "scenarios": 29, "cities": 4053, "serving": 9165, "rulers": 360, "ordinary_serving": 8805, "free": 2644, "total_instantiated": 11809, "initial_health_changed": 2937, "health_cap_increased": 1237, "ordinary_loyalty_changed": 1697, "source_context_applied": 1561, "source_context_mismatch_defaults": 995, "source_ruler_marker_nonruler_defaults": 18, "no_source_loyalty_defaults": 6231, "relationship_matches": 405, "relationship_exceptions": 15, "relationship_loyalty_increased": 311, "preview_cities_checked": 4053, "preview_officers_checked": 9165}
+tools/scenario-history/audit.py
+{"check": true, "historical": 23, "fictional_excluded": 6, "fictional_adaptations": 5, "cities": 3213, "factions": 285, "future_factions": 2, "scheduled_faction_foundings": 2, "scheduled_faction_coups": 1, "boundary_links": 1702, "opening_officers": 9024, "new_factions": 43, "city_changes": 109, "officer_changes": 796, "city_change_records": 111, "officer_change_records": 831}
+tools/scenario-history/ruler_audit.py
+Traceback (most recent call last):
+  File "tools/scenario-history/ruler_audit.py", line 652, in <module>
+    main()
+    ~~~~^^
+  File "tools/scenario-history/ruler_audit.py", line 640, in main
+    report = check(args.reference, args.catalog_dir,
+                   args.report_dir / REPORT_JSON.name, args.report_dir / REPORT_MD.name)
+  File "tools/scenario-history/ruler_audit.py", line 625, in check
+    require(path.is_file() and path.read_bytes() == outputs[name].encode('utf-8'),
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'Ruler affiliation report is stale: ' + str(path))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tools/scenario-history/ruler_audit.py", line 53, in require
+    raise ValueError(message)
+ValueError: Ruler affiliation report is stale: docs/ruler-affiliation-audit-20261027.json

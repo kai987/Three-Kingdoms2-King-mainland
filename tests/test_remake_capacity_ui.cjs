@@ -203,7 +203,7 @@ async function weightedTransferChecks(){
  context.campaignRoadSafety='off';
  vm.runInContext(source.slice(source.indexOf('const coordinationModes='),source.indexOf('const roadSafetyReasons=')),context);
  vm.runInContext(source.match(/^function battlePlain\(.*$/m)[0],context);
- vm.runInContext(source.slice(source.indexOf('function selectFaction('),source.indexOf('function renderMap(')),context);
+ vm.runInContext(source.slice(source.indexOf('function newCampaignRules('),source.indexOf('function renderMap(')),context);
  context.selectFaction();
  const menu=element('#inspector').innerHTML;
  assert.equal((menu.match(/<option value="mainland/g)||[]).length,29);
@@ -221,6 +221,10 @@ async function weightedTransferChecks(){
  element('#seed').value='2026';await element('#begin-observation').onclick();
  assert.equal(lastCommand.kind,'new');
  assert.equal(lastCommand.payload.faction,'observer');
+ assert.doesNotMatch(element('#inspector').innerHTML,/setup-experiments|實驗規則|実験ルール/);
+ assert.equal(lastCommand.payload.disaster_rules_version,15);
+ assert.equal(lastCommand.payload.field_ambush_rules_version,310);
+ assert.equal(lastCommand.payload.monsoon_followup_rules_version,30810);
  assert.equal(lastCommand.payload.scenario,'mainland187-01');
  delete context.view.catalog.observer_mode;
  const previous=JSON.stringify(context.view.game);

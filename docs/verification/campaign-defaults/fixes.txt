@@ -1,0 +1,19 @@
+test_no_change_to_legacy_saves_or_rng (test_remake_road_disasters.RoadDisasters.test_no_change_to_legacy_saves_or_rng) ... ok
+test_natural_hazards_with_monthly_income_and_round_trips (test_remake_quake_losses.QuakeLosses.test_natural_hazards_with_monthly_income_and_round_trips) ... ok
+test_bundled_opencc_sources_match_pinned_revision_and_license (test_remake_locales.TraditionalLocaleTests.test_bundled_opencc_sources_match_pinned_revision_and_license) ... ok
+test_conversion_keeps_numbers_identifiers_and_urls (test_remake_locales.TraditionalLocaleTests.test_conversion_keeps_numbers_identifiers_and_urls) ... ok
+test_offline_rebuild_is_deterministic_without_touching_catalogs (test_remake_locales.TraditionalLocaleTests.test_offline_rebuild_is_deterministic_without_touching_catalogs) ... ok
+test_ui_place_and_officer_names_use_traditional_with_context (test_remake_locales.TraditionalLocaleTests.test_ui_place_and_officer_names_use_traditional_with_context) ... ok
+test_ai_actually_selects_and_pays_the_same_forest_price (test_remake_field_ambush.FieldAmbushTests.test_ai_actually_selects_and_pays_the_same_forest_price) ... ok
+test_conversion_clears_only_converted_record (test_remake_field_ambush.FieldAmbushTests.test_conversion_clears_only_converted_record) ... ok
+test_expiry_once_per_complete_day_and_readback (test_remake_field_ambush.FieldAmbushTests.test_expiry_once_per_complete_day_and_readback) ... ok
+test_intermediate_cell_fires_once_when_command_finishes_outside_radius (test_remake_field_ambush.FieldAmbushTests.test_intermediate_cell_fires_once_when_command_finishes_outside_radius) ... ok
+test_interrupted_placement_cannot_overdraw_or_claim_an_existing_payment (test_remake_field_ambush.FieldAmbushTests.test_interrupted_placement_cannot_overdraw_or_claim_an_existing_payment) ... ok
+test_invalid_slots_and_disabled_legacy (test_remake_field_ambush.FieldAmbushTests.test_invalid_slots_and_disabled_legacy) ... ok
+test_paid_command_and_denials (test_remake_field_ambush.FieldAmbushTests.test_paid_command_and_denials) ... ok
+test_settlement_never_refunds_or_repeats_the_expense (test_remake_field_ambush.FieldAmbushTests.test_settlement_never_refunds_or_repeats_the_expense) ... ok
+test_two_sides_fixed_forest_and_single_hit_even_after_reload (test_remake_field_ambush.FieldAmbushTests.test_two_sides_fixed_forest_and_single_hit_even_after_reload) ... ok
+test_zero_soldier_setter_and_move_across_forest (test_remake_field_ambush.FieldAmbushTests.test_zero_soldier_setter_and_move_across_forest) ... ok
+----------------------------------------------------------------------
+Ran 16 tests in 28.745s
+OK

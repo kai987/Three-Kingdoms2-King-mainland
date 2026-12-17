@@ -23,9 +23,14 @@ def prepared(*, enabled=True, strength=700):
     origin, target = s.cities["hanzhong"], s.cities["fufeng"]
     # Bring a second qualified real strategist to the controlled opposing roster.
     transfer_officers(s.cities["yiyang"].roster, target.roster, [DEFENDER])
+    # Fufeng now has ten stronger defenders. Exchange two existing
+    # detachments so that the strategist takes a real deployment slot.
+    strategist = s.officers[DEFENDER]
+    strongest = max((s.officers[i] for i in target.roster.officer_ids), key=lambda o: o.troops)
+    strategist.troops, strongest.troops = strongest.troops, strategist.troops
     for officer, city, amount in (
         (ATTACKER, origin, strength),
-        (DEFENDER, target, s.officers[DEFENDER].troops),
+        (DEFENDER, target, strategist.troops),
     ):
         o = s.officers[officer]
         city.reserves += o.troops - amount
@@ -38,6 +43,7 @@ def prepared(*, enabled=True, strength=700):
     ][:6]
     game._start_expanded_battle(s, origin, target, ids)
     battle = s.battle
+    assert DEFENDER in {u["id"] for u in battle["defenders"]}
     grid = battle_grid._field(battle)["classes"]
     woods = [(x, y) for y, row in enumerate(grid) for x, t in enumerate(row) if t == 0]
     first = next(
