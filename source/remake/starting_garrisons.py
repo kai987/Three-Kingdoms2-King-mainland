@@ -2,6 +2,7 @@
 from collections import defaultdict
 
 from . import capital_openings
+from .historical_fronts import FRONTS
 from .officers import OFFICER_TROOP_CAP
 from .route_hazards import allocate_survivors
 from .route_network import available, effective
@@ -124,6 +125,42 @@ def _distribute_troops(garrison, target):
     return revised
 
 
+def _deploy_fronts(troops, roster, posts, targets, sources):
+    """Move only existing troops, or leave the whole faction as it was."""
+    by_city = defaultdict(list)
+    donors = []
+    source_set = set(sources)
+    for person in roster:
+        city = posts[person]
+        by_city[city].append(person)
+        if city in source_set:
+            donors.append(person)
+
+    # A variant catalog may have different owners, posts or officer counts.
+    # Never try to fill a missing garrison or draw on an unrelated city.
+    if source_set.intersection(targets) or not source_set.issubset(by_city):
+        return
+    needed = 0
+    for city, target in targets.items():
+        group = by_city.get(city, ())
+        current = sum(troops[p] for p in group)
+        if not current <= target <= len(group) * OFFICER_TROOP_CAP:
+            return
+        needed += target - current
+
+    # Reserve at least a third of every donor's strength. The stable runtime
+    # id order of the faction roster also breaks ties for indivisible troops.
+    spare = [troops[p] * 2 // 3 for p in donors]
+    available = sum(spare)
+    if not 0 < needed <= available:
+        return
+    for person, sent in zip(donors, allocate_survivors(spare, needed, available)):
+        troops[person] -= sent
+    for city, target in targets.items():
+        group = by_city[city]
+        troops.update(zip(group, _distribute_troops([troops[p] for p in group], target)))
+
+
 def _apply_reference_totals(catalog, troops):
     data = catalog.data
     if (not (data.get('main_scenario') or {}).get('roster_complete')
@@ -133,15 +170,22 @@ def _apply_reference_totals(catalog, troops):
     if targets is None:
         return
 
+    scenario = data['main_scenario']
+    fronts = {} if scenario.get('fictional') or scenario.get('group') == 'if' else FRONTS.get(data['id'], {})
     rosters = defaultdict(list)
+    posts = {}
     for row in data['initial_officers']:
-        rosters[data['initial_owners'][row['city']]].append(row['person_id'])
+        person, city = row['person_id'], row['city']
+        rosters[data['initial_owners'][city]].append(person)
+        posts[person] = city
     for faction, target in targets.items():
         roster = sorted(rosters[faction], key=catalog.ids.__getitem__)
         # Keep reserves and per-officer limits independent of the reference game.
         target = min(target, len(roster) * OFFICER_TROOP_CAP)
         garrison = [troops[person] for person in roster]
         troops.update(zip(roster, _distribute_troops(garrison, target)))
+        if faction in fronts:
+            _deploy_fronts(troops, roster, posts, *fronts[faction])
 
 
 def resolve(catalog):

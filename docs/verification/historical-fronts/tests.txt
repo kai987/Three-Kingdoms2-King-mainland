@@ -1,0 +1,193 @@
+=== reg1 ===
+test_active_troops_follow_allocation_and_live_battle_losses (test_remake_faction_counts.FactionOfficerCountTests.test_active_troops_follow_allocation_and_live_battle_losses) ... ok
+test_actual_defection_moves_one_member_between_factions (test_remake_faction_counts.FactionOfficerCountTests.test_actual_defection_moves_one_member_between_factions) ... ok
+test_actual_recruitment_increases_only_the_recruiting_faction (test_remake_faction_counts.FactionOfficerCountTests.test_actual_recruitment_increases_only_the_recruiting_faction) ... ok
+test_annual_retirements_remove_dead_members_without_adding_free_births (test_remake_faction_counts.FactionOfficerCountTests.test_annual_retirements_remove_dead_members_without_adding_free_births) ... ok
+test_each_preview_counts_actual_starting_members_without_mutation (test_remake_faction_counts.FactionOfficerCountTests.test_each_preview_counts_actual_starting_members_without_mutation) ... ok
+test_existing_save_keeps_previous_opening_troops_on_load (test_remake_faction_counts.FactionOfficerCountTests.test_existing_save_keeps_previous_opening_troops_on_load) ... ok
+test_in_transit_officers_are_counted_once (test_remake_faction_counts.FactionOfficerCountTests.test_in_transit_officers_are_counted_once) ... ok
+test_live_counts_and_resource_schema_are_read_only_and_roundtrip (test_remake_faction_counts.FactionOfficerCountTests.test_live_counts_and_resource_schema_are_read_only_and_roundtrip) ... ok
+test_directed_parallel_allied_and_neutral_edges (test_remake_map_military.MilitaryMapTests.test_directed_parallel_allied_and_neutral_edges) ... ok
+test_earthquake_and_reopening_change_exposure (test_remake_map_military.MilitaryMapTests.test_earthquake_and_reopening_change_exposure) ... ok
+test_player_and_observer_projection_tracks_same_turn_order (test_remake_map_military.MilitaryMapTests.test_player_and_observer_projection_tracks_same_turn_order) ... ok
+test_worker_rejects_stale_and_ambiguous_reads (test_remake_map_military.MilitaryMapTests.test_worker_rejects_stale_and_ambiguous_reads) ... ok
+test_all_reference_garrisons_match_openings_up_to_officer_capacity (test_remake_scenario_economy.DatedScenarioEconomyTests.test_all_reference_garrisons_match_openings_up_to_officer_capacity) ... ok
+test_all_openings_keep_stable_abilities_and_consistent_bounded_garrisons (test_remake_historical_scenarios.HistoricalScenarioTests.test_all_openings_keep_stable_abilities_and_consistent_bounded_garrisons) ... ok
+test_lu_yusheng_serves_wu_in_wujun_at_the_opening (test_remake_nanzhong_225_setup.Nanzhong225SetupTests.test_lu_yusheng_serves_wu_in_wujun_at_the_opening) ... ok
+test_other_garrisons_and_total_membership_are_preserved_without_duplicates (test_remake_nanzhong_225_setup.Nanzhong225SetupTests.test_other_garrisons_and_total_membership_are_preserved_without_duplicates) ... ok
+test_three_requested_officers_serve_meng_huo_at_their_opening_cities (test_remake_nanzhong_225_setup.Nanzhong225SetupTests.test_three_requested_officers_serve_meng_huo_at_their_opening_cities) ... ok
+test_user_july_exception_retains_shared_dates_and_reviewed_historical_exit (test_remake_nanzhong_225_setup.Nanzhong225SetupTests.test_user_july_exception_retains_shared_dates_and_reviewed_historical_exit) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 49.102s
+
+OK
+
+=== reg2 ===
+test_changed_cities_and_if_opening_do_not_trigger (test_remake_historical_campaigns.HistoricalCampaignTests.test_changed_cities_and_if_opening_do_not_trigger) ... ok
+test_chibi_alliance_blocks_player_departure_atomically (test_remake_historical_campaigns.HistoricalCampaignTests.test_chibi_alliance_blocks_player_departure_atomically) ... ok
+test_chibi_cao_south_uses_actual_armies_and_arrival_battle (test_remake_historical_campaigns.HistoricalCampaignTests.test_chibi_cao_south_uses_actual_armies_and_arrival_battle) ... ok
+test_dong_zhuo_relocation_caps_transfers_and_validates_saved_amounts (test_remake_historical_campaigns.HistoricalCampaignTests.test_dong_zhuo_relocation_caps_transfers_and_validates_saved_amounts) ... ok
+test_dong_zhuo_relocation_fires_once_when_january_campaign_reaches_february (test_remake_historical_campaigns.HistoricalCampaignTests.test_dong_zhuo_relocation_fires_once_when_january_campaign_reaches_february) ... ok
+test_goguryeo_named_officers_march_and_capture_guonei_on_settlement (test_remake_historical_campaigns.HistoricalCampaignTests.test_goguryeo_named_officers_march_and_capture_guonei_on_settlement) ... ok
+test_guandu_calendar_once_and_real_yuan_expedition (test_remake_historical_campaigns.HistoricalCampaignTests.test_guandu_calendar_once_and_real_yuan_expedition) ... ok
+test_hanzhong_preparation_and_dingjun_battle_are_separate_stages (test_remake_historical_campaigns.HistoricalCampaignTests.test_hanzhong_preparation_and_dingjun_battle_are_separate_stages) ... ok
+test_hefei_defense_follows_an_actual_march_to_hefei (test_remake_historical_campaigns.HistoricalCampaignTests.test_hefei_defense_follows_an_actual_march_to_hefei) ... ok
+test_historical_milestones_survive_recent_history_eviction_and_reload (test_remake_historical_campaigns.HistoricalCampaignTests.test_historical_milestones_survive_recent_history_eviction_and_reload) ... ok
+test_jingzhou_break_ends_an_inherited_alliance_once (test_remake_historical_campaigns.HistoricalCampaignTests.test_jingzhou_break_ends_an_inherited_alliance_once) ... ok
+test_liaodong_wei_ai_reaches_xiangping_with_ordinary_supply (test_remake_historical_campaigns.HistoricalCampaignTests.test_liaodong_wei_ai_reaches_xiangping_with_ordinary_supply) ... ok
+test_longyou_response_changes_three_holdings_once_and_restores (test_remake_historical_campaigns.HistoricalCampaignTests.test_longyou_response_changes_three_holdings_once_and_restores) ... ok
+test_longyou_response_respects_a_changed_front (test_remake_historical_campaigns.HistoricalCampaignTests.test_longyou_response_respects_a_changed_front) ... ok
+test_nanzhong_july_opening_allows_a_real_player_campaign (test_remake_historical_campaigns.HistoricalCampaignTests.test_nanzhong_july_opening_allows_a_real_player_campaign) ... ok
+test_new_campaigns_require_their_dates_people_and_live_fronts (test_remake_historical_campaigns.HistoricalCampaignTests.test_new_campaigns_require_their_dates_people_and_live_fronts) ... ok
+test_outbound_attack_returns_when_its_target_becomes_ally (test_remake_historical_campaigns.HistoricalCampaignTests.test_outbound_attack_returns_when_its_target_becomes_ally) ... ok
+test_remaining_historical_chapters_emit_once_without_scripted_outcomes (test_remake_historical_campaigns.HistoricalCampaignTests.test_remaining_historical_chapters_emit_once_without_scripted_outcomes) ... ok
+test_runan_counterattacks_and_refuge_commit_once (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_counterattacks_and_refuge_commit_once) ... ok
+test_runan_guandu_save_from_before_the_roster_correction_loads (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_guandu_save_from_before_the_roster_correction_loads) ... ok
+test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore) ... ok
+test_runan_rendezvous_respects_battle_slots_and_friendly_return (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_rendezvous_respects_battle_slots_and_friendly_return) ... ok
+test_runan_uprising_waits_for_july_and_the_coalition (test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_uprising_waits_for_july_and_the_coalition) ... ok
+test_sun_liu_marriage_moves_sun_shangxiang_to_liu_bei_and_survives_reload (test_remake_historical_campaigns.HistoricalCampaignTests.test_sun_liu_marriage_moves_sun_shangxiang_to_liu_bei_and_survives_reload) ... ok
+test_sun_liu_marriage_requires_historical_alliance_and_available_rosters (test_remake_historical_campaigns.HistoricalCampaignTests.test_sun_liu_marriage_requires_historical_alliance_and_available_rosters) ... ok
+test_surviving_chibi_pact_dissolves_before_yiling_can_depart (test_remake_historical_campaigns.HistoricalCampaignTests.test_surviving_chibi_pact_dissolves_before_yiling_can_depart) ... ok
+test_third_visit_cannot_recruit_zhuge_liang_from_another_faction (test_remake_historical_campaigns.HistoricalCampaignTests.test_third_visit_cannot_recruit_zhuge_liang_from_another_faction) ... ok
+test_three_visits_rejects_another_faction_and_rehashed_invalid_progress (test_remake_historical_campaigns.HistoricalCampaignTests.test_three_visits_rejects_another_faction_and_rehashed_invalid_progress) ... ok
+test_three_visits_resolves_in_order_and_resumes_each_saved_stage (test_remake_historical_campaigns.HistoricalCampaignTests.test_three_visits_resolves_in_order_and_resumes_each_saved_stage) ... ok
+test_tongguan_coalition_and_real_cao_expedition (test_remake_historical_campaigns.HistoricalCampaignTests.test_tongguan_coalition_and_real_cao_expedition) ... ok
+test_tongguan_requires_present_front_and_historical_opening (test_remake_historical_campaigns.HistoricalCampaignTests.test_tongguan_requires_present_front_and_historical_opening) ... ok
+test_trigger_itself_preserves_people_troops_resources_and_rng (test_remake_historical_campaigns.HistoricalCampaignTests.test_trigger_itself_preserves_people_troops_resources_and_rng) ... ok
+test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender (test_remake_historical_campaigns.HistoricalCampaignTests.test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender) ... ok
+test_wuhuan_september_opening_records_the_victory_without_replaying_the_sortie (test_remake_historical_campaigns.HistoricalCampaignTests.test_wuhuan_september_opening_records_the_victory_without_replaying_the_sortie) ... ok
+test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact) ... ok
+test_xiapi_remains_a_goal_until_a_legal_route_exists (test_remake_historical_campaigns.HistoricalCampaignTests.test_xiapi_remains_a_goal_until_a_legal_route_exists) ... ok
+test_yiling_ai_orders_a_real_eastern_attack_without_forcing_a_result (test_remake_historical_campaigns.HistoricalCampaignTests.test_yiling_ai_orders_a_real_eastern_attack_without_forcing_a_result) ... ok
+test_yiling_player_can_take_the_existing_river_route_to_battle (test_remake_historical_campaigns.HistoricalCampaignTests.test_yiling_player_can_take_the_existing_river_route_to_battle) ... ok
+test_calendar_once_player_and_observer (test_remake_historical_disasters.HistoricalDisasters.test_calendar_once_player_and_observer) ... ok
+test_changed_receipts_rejected_atomically (test_remake_historical_disasters.HistoricalDisasters.test_changed_receipts_rejected_atomically) ... ok
+test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant) ... FAIL
+test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians) ... FAIL
+test_compound_famine_zero_income_once_then_recovery (test_remake_historical_disasters.HistoricalDisasters.test_compound_famine_zero_income_once_then_recovery) ... FAIL
+test_famine_production_and_actual_trade (test_remake_historical_disasters.HistoricalDisasters.test_famine_production_and_actual_trade) ... ok
+test_illustrated_harvest_preserves_historical_floor_and_report (test_remake_historical_disasters.HistoricalDisasters.test_illustrated_harvest_preserves_historical_floor_and_report) ... ok
+test_one_thousand_actual_load_boundaries_and_conserved_pending_loads (test_remake_transport_capacity.CapacityArithmeticTests.test_one_thousand_actual_load_boundaries_and_conserved_pending_loads) ... ok
+test_one_thousand_competing_origin_and_captured_city_slot_states (test_remake_transport_capacity.CapacityArithmeticTests.test_one_thousand_competing_origin_and_captured_city_slot_states) ... ok
+test_one_thousand_directional_routes_use_one_denominated_bottleneck (test_remake_transport_capacity.CapacityArithmeticTests.test_one_thousand_directional_routes_use_one_denominated_bottleneck) ... ok
+test_one_thousand_versioned_and_legacy_dispatch_record_roundtrips (test_remake_transport_capacity.CapacityArithmeticTests.test_one_thousand_versioned_and_legacy_dispatch_record_roundtrips) ... ok
+test_route_capacity_is_physical_and_embark_has_no_load_ceiling (test_remake_transport_capacity.CapacityArithmeticTests.test_route_capacity_is_physical_and_embark_has_no_load_ceiling) ... ok
+test_standard_loads_and_ice (test_remake_transport_capacity.CapacityArithmeticTests.test_standard_loads_and_ice) ... ok
+test_capture_preserves_dispatches_but_frees_new_owners_origin_slot (test_remake_transport_capacity.CapacityGameTests.test_capture_preserves_dispatches_but_frees_new_owners_origin_slot) ... ok
+test_illegal_load_or_reroute_changes_neither_resources_nor_rng (test_remake_transport_capacity.CapacityGameTests.test_illegal_load_or_reroute_changes_neither_resources_nor_rng) ... ok
+test_legacy_capacity_and_opt_in_two_per_turn_are_distinct (test_remake_transport_capacity.CapacityGameTests.test_legacy_capacity_and_opt_in_two_per_turn_are_distinct) ... ok
+test_observation_does_not_change_rng_or_state_or_repeat_receipts (test_remake_transport_capacity.CapacityGameTests.test_observation_does_not_change_rng_or_state_or_repeat_receipts) ... ok
+test_real_chibi_river_quote_and_departure_share_a_land_bottleneck (test_remake_transport_capacity.CapacityGameTests.test_real_chibi_river_quote_and_departure_share_a_land_bottleneck) ... ok
+test_regional_purchase_can_complete_its_own_single_compound_order (test_remake_transport_capacity.CapacityGameTests.test_regional_purchase_can_complete_its_own_single_compound_order) ... ok
+test_returning_first_escort_allows_an_independent_second_convoy_and_saves (test_remake_transport_capacity.CapacityGameTests.test_returning_first_escort_allows_an_independent_second_convoy_and_saves) ... ok
+test_strategic_direct_river_dispatch_has_a_valid_persisted_order (test_remake_transport_capacity.CapacityGameTests.test_strategic_direct_river_dispatch_has_a_valid_persisted_order) ... ok
+test_attack_can_stage_from_a_reachable_owned_city (test_remake_march_preview.MarchPreviewTests.test_attack_can_stage_from_a_reachable_owned_city) ... ok
+test_browser_route_quotes_are_read_only_and_bound_to_the_revision (test_remake_march_preview.MarchPreviewTests.test_browser_route_quotes_are_read_only_and_bound_to_the_revision) ... ok
+test_diplomacy_blocks_an_otherwise_adjacent_target (test_remake_march_preview.MarchPreviewTests.test_diplomacy_blocks_an_otherwise_adjacent_target) ... ok
+test_no_supplied_detour_does_not_replace_the_normal_transfer (test_remake_march_preview.MarchPreviewTests.test_no_supplied_detour_does_not_replace_the_normal_transfer) ... ok
+test_one_way_yellow_river_uses_only_the_downstream_leg (test_remake_march_preview.MarchPreviewTests.test_one_way_yellow_river_uses_only_the_downstream_leg) ... ok
+test_road_signs_track_the_exact_closed_curve_without_advancing_the_campaign (test_remake_march_preview.MarchPreviewTests.test_road_signs_track_the_exact_closed_curve_without_advancing_the_campaign) ... ok
+test_settled_city_requires_stopping_on_the_road (test_remake_march_preview.MarchPreviewTests.test_settled_city_requires_stopping_on_the_road) ... ok
+test_temporarily_closed_and_not_yet_open_corridors (test_remake_march_preview.MarchPreviewTests.test_temporarily_closed_and_not_yet_open_corridors) ... ok
+test_transfer_preview_quotes_and_commits_the_same_supplied_detour (test_remake_march_preview.MarchPreviewTests.test_transfer_preview_quotes_and_commits_the_same_supplied_detour) ... ok
+test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions (test_remake_march_preview.MarchPreviewTests.test_xiaopei_and_xiapi_offer_land_and_river_in_both_directions) ... ok
+test_yinping_legacy_direction_applies_without_a_one_way_flag (test_remake_march_preview.MarchPreviewTests.test_yinping_legacy_direction_applies_without_a_one_way_flag) ... ok
+
+======================================================================
+FAIL: test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_disasters.py", line 119, in test_chibi_arrival_and_side_specific_grant
+    self.assertEqual(state.officers[100].troops,1135)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5828 != 1135
+
+======================================================================
+FAIL: test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_disasters.py", line 154, in test_chibi_garrisons_and_jianan_civilians
+    self.assertEqual(hist.details(receipt)['troops'],troops)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 9603 != 2025
+
+======================================================================
+FAIL: test_compound_famine_zero_income_once_then_recovery (test_remake_historical_disasters.HistoricalDisasters.test_compound_famine_zero_income_once_then_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_disasters.py", line 48, in test_compound_famine_zero_income_once_then_recovery
+    self.assertEqual(state.cities['jiyin'].grain,29754)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 28908 != 29754
+
+----------------------------------------------------------------------
+Ran 70 tests in 330.031s
+
+FAILED (failures=3)
+
+=== reg3 ===
+test_chibi_preview_new_game_and_map_share_one_resolution (test_remake_historical_fronts.HistoricalFrontTests.test_chibi_preview_new_game_and_map_share_one_resolution) ... ok
+test_existing_save_keeps_old_strength_even_with_new_preview_cached (test_remake_historical_fronts.HistoricalFrontTests.test_existing_save_keeps_old_strength_even_with_new_preview_cached) ... ok
+test_indexed_openings_only_transfer_between_named_posts_of_the_same_owner (test_remake_historical_fronts.HistoricalFrontTests.test_indexed_openings_only_transfer_between_named_posts_of_the_same_owner) ... ok
+test_infeasible_or_overlapping_posts_skip_the_whole_transfer (test_remake_historical_fronts.HistoricalFrontTests.test_infeasible_or_overlapping_posts_skip_the_whole_transfer) ... ok
+test_input_order_and_renaming_as_fictional (test_remake_historical_fronts.HistoricalFrontTests.test_input_order_and_renaming_as_fictional) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 37.177s
+
+OK
+
+=== reg4 ===
+test_calendar_once_player_and_observer (test_remake_historical_disasters.HistoricalDisasters.test_calendar_once_player_and_observer) ... ok
+test_changed_receipts_rejected_atomically (test_remake_historical_disasters.HistoricalDisasters.test_changed_receipts_rejected_atomically) ... ok
+test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant) ... FAIL
+test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians) ... ok
+test_compound_famine_zero_income_once_then_recovery (test_remake_historical_disasters.HistoricalDisasters.test_compound_famine_zero_income_once_then_recovery) ... ok
+test_famine_production_and_actual_trade (test_remake_historical_disasters.HistoricalDisasters.test_famine_production_and_actual_trade) ... ok
+test_illustrated_harvest_preserves_historical_floor_and_report (test_remake_historical_disasters.HistoricalDisasters.test_illustrated_harvest_preserves_historical_floor_and_report) ... ok
+test_prior_fronts_keep_the_same_disaster_receipts (test_remake_historical_disasters.HistoricalDisasters.test_prior_fronts_keep_the_same_disaster_receipts) ... ok
+
+======================================================================
+FAIL: test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_historical_disasters.py", line 129, in test_chibi_arrival_and_side_specific_grant
+    self.check_chibi_arrival(5_828)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "tests/test_remake_historical_disasters.py", line 149, in check_chibi_arrival
+    self.assertEqual(points,dict(attackers=13 if day<=3 else 16,defenders=20))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'attackers': 29, 'defenders': 20} != {'attackers': 13, 'defenders': 20}
+- {'attackers': 29, 'defenders': 20}
+?               ^^
+
++ {'attackers': 13, 'defenders': 20}
+?               ^^
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 152.548s
+
+FAILED (failures=1)
+
+=== reg5 ===
+test_calendar_once_player_and_observer (test_remake_historical_disasters.HistoricalDisasters.test_calendar_once_player_and_observer) ... ok
+test_changed_receipts_rejected_atomically (test_remake_historical_disasters.HistoricalDisasters.test_changed_receipts_rejected_atomically) ... ok
+test_chibi_arrival_and_side_specific_grant (test_remake_historical_disasters.HistoricalDisasters.test_chibi_arrival_and_side_specific_grant) ... ok
+test_chibi_garrisons_and_jianan_civilians (test_remake_historical_disasters.HistoricalDisasters.test_chibi_garrisons_and_jianan_civilians) ... ok
+test_compound_famine_zero_income_once_then_recovery (test_remake_historical_disasters.HistoricalDisasters.test_compound_famine_zero_income_once_then_recovery) ... ok
+test_famine_production_and_actual_trade (test_remake_historical_disasters.HistoricalDisasters.test_famine_production_and_actual_trade) ... ok
+test_illustrated_harvest_preserves_historical_floor_and_report (test_remake_historical_disasters.HistoricalDisasters.test_illustrated_harvest_preserves_historical_floor_and_report) ... ok
+test_prior_fronts_keep_the_same_disaster_receipts (test_remake_historical_disasters.HistoricalDisasters.test_prior_fronts_keep_the_same_disaster_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 56.551s
+
+OK
+coalition fixture ['actor', 'camp', 'capture', 'first', 'opening', 'placement', 'second', 'source', 'target']
+
+=== smoke ===
+Pyodide 314.0.7
+{"compact_checksum": "a6a49e65e069e6f63acf227a4dd9ddbaee0015d19cbf0becdaeb7fd2c80637d3", "preview_new_map_and_reload": {"chaisang": 9000, "jiangxia": 14000, "nanjun": 90000, "qichun": 12000, "wuchang": 8000, "xiangyang": 10000, "yiling": 6000, "yiyang": 20000}}

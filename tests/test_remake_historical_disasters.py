@@ -8,6 +8,7 @@ import test_remake_regional_hazards as fixtures
 from remake import city_economy, facilities, historical_disasters as hist, road_disasters, treasures
 from remake import grain_market, public_granary, regional_hazards as weather
 from remake.campaign import digest
+from remake.historical_fronts import FRONTS
 from remake.errors import GameError
 from remake.session import CampaignSession
 
@@ -23,6 +24,17 @@ def campaign(name, seat='wei', version=9, **options):
 
 class HistoricalDisasters(TestCase):
     def test_compound_famine_zero_income_once_then_recovery(self):
+        # The extra 2,819 active troops cost 507 more in June and 508
+        # more in July after the famine reduces reserves. Crops are unchanged.
+        self.check_famine_grain(28_908, 27_570)
+
+    def test_prior_fronts_keep_the_same_disaster_receipts(self):
+        with patch.dict(FRONTS, clear=True):
+            self.check_famine_grain(29_754, 28_585)
+            self.check_chibi_arrival(1_135, daily_points=16)
+            self.check_epidemics(2_025)
+
+    def check_famine_grain(self, before_harvest, after_harvest):
         # Real July sequence. No replacement of the generator or crop ledger.
         for seat in ('wei','observer'):
             case = campaign('194-06',seat,version=11)
@@ -45,7 +57,7 @@ class HistoricalDisasters(TestCase):
                     case.reload(True)
                 self.assertEqual(advance.call_count,5)
             state = s.game.state
-            self.assertEqual(state.cities['jiyin'].grain,29754)
+            self.assertEqual(state.cities['jiyin'].grain,before_harvest)
             self.assertEqual(weather.crop_percent(state,'jiyin',(194,8)),100)
             self.assertEqual(weather.crop_percent(state,'jiyin',(194,9)),0)
             self.assertEqual(weather.crop_percent(state,'jiangxia',(194,7)),0)
@@ -54,7 +66,7 @@ class HistoricalDisasters(TestCase):
                 deposits = [c.args[3] for c in store.call_args_list if c.args[2].id=='jiyin']
                 self.assertEqual(deposits,[0])
             self.assertEqual(grain_market.row(state,'jiyin')['monthly_supply'],1000)
-            self.assertEqual(state.cities['jiyin'].grain,28585)
+            self.assertEqual(state.cities['jiyin'].grain,after_harvest)
             self.assertEqual(weather.crop_percent(state,'jiyin',(194,8)),0)
             self.assertEqual(city_economy.monthly_income(s.game,'jiyin',state)['grain'],1486)
             case.reload()
@@ -114,15 +126,19 @@ class HistoricalDisasters(TestCase):
             self.assertEqual(regular[2]-affected[2],65)
 
     def test_chibi_arrival_and_side_specific_grant(self):
+        self.check_chibi_arrival(5_828, daily_points=32)
+
+    def check_chibi_arrival(self, strength, *, daily_points):
         case = campaign('208-10')
+        sick = (strength + 9) // 10
         state = case.at(6)
-        self.assertEqual(state.officers[100].troops,1135)
+        self.assertEqual(state.officers[100].troops,strength)
         case.order('depart',source='nanjun',target='jiangxia',officers=[100],route_mode='land')
         case.advance()
         state = case.session.game.state
         self.assertEqual(state.phase,'arrivals')
-        self.assertEqual(state.officers[100].troops,1021)
-        self.assertEqual(hist.view(state)[0]['cities']['jiangxia']['troops'],114)
+        self.assertEqual(state.officers[100].troops,strength - sick)
+        self.assertEqual(hist.view(state)[0]['cities']['jiangxia']['troops'],sick)
         case.reload(True)
         case.order('arrivals')
         state = case.session.game.state
@@ -130,7 +146,9 @@ class HistoricalDisasters(TestCase):
         self.assertEqual(battle['target'],'jiangxia')
         for day in range(1,5):
             points = battle['extended']['tactical']['points']
-            self.assertEqual(points,dict(attackers=13 if day<=3 else 16,defenders=20))
+            # The two deployments arrive with 1,021 and 5,245 troops.
+            # Both lose three points on days 1-3 and recover on day 4.
+            self.assertEqual(points, dict(attackers=daily_points - (3 if day <= 3 else 0), defenders=20))
             if day<4:
                 points.update(attackers=0,defenders=0)
                 for _ in range(2):
@@ -143,8 +161,12 @@ class HistoricalDisasters(TestCase):
         case.reload()
 
     def test_chibi_garrisons_and_jianan_civilians(self):
+        # One ceiling per officer, including the separate Yiling garrison.
+        self.check_epidemics(9_003 + 600)
+
+    def check_epidemics(self, chibi_losses):
         for scenario,turn,kind,people,troops in (
-                ('208-10',7,'chibi',0,2025), ('217-07',13,'jianan',10100,0)):
+                ('208-10',7,'chibi',0,chibi_losses), ('217-07',13,'jianan',10100,0)):
             case = campaign(scenario)
             self.assertEqual(hist.ledger(case.at(turn-1)),[])
             state = case.at(turn)
