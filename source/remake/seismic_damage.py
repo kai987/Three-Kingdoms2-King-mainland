@@ -5,7 +5,7 @@ moves and the army's conserved soldier count are three distinct accounts.
 """
 from collections import Counter, defaultdict
 
-from . import city_development, seismic_cascades as cascades, seismic_recovery as recovery
+from . import seismic_belts, city_development, seismic_cascades as cascades, seismic_recovery as recovery
 from .officers import OFFICER_TROOP_CAP
 
 DETAILS = {'degree', 'wave', 'causes', 'before', 'offset', 'loss', 'roster', 'staff', 'timers', 'relief'}
@@ -38,7 +38,7 @@ def _staff(roster, rate, wound):
         yield lost, min(max(0, health-1), wound)
 
 
-def estimate(degree, wave, causes, before, offset, roster):
+def estimate(degree, wave, causes, before, offset, roster, *, revised=False):
     """All coefficients are scenario tuning, not historical casualty estimates."""
     grade = max(0, degree-6)
     hazard = max(wave, 3 if 'outburst' in causes else 0,
@@ -46,6 +46,7 @@ def estimate(degree, wave, causes, before, offset, roster):
     ground = int('liquefaction' in causes)
     fire = int(bool(causes & {'fire', 'spread'}))
     illness = int('illness' in causes)
+    extra = illness if revised else 0
     force = max(grade, hazard, int('shaking' in causes))
     residual = 100-before['preparedness']*2//3
     monthly = offset['monthly']
@@ -62,20 +63,20 @@ def estimate(degree, wave, causes, before, offset, roster):
     def people(per_10000):
         return before['population']*per_10000*residual//(1000000*UNIT)*UNIT
 
-    dead = people((0, 8, 50, 160)[force] + 30*illness)
+    dead = people((0, 8, 50, 160)[force] + 30*illness + 60*extra)
     displaced = min(before['population']-dead, max(0, people(120*hazard)-offset['people']))
     grain = (before['grain']+offset['grain'])*water*4*residual*(100-10*offset['level'])//1000000
     wall = min(100-before['wall'], ((force*6+ground*5)*residual+99)//100)
     housing = min(50-before['damage'], max(0, (3*water*residual+99)//100-offset['damage']))
     loss = dict(dead=dead, displaced=displaced, wall=wall, damage=housing,
-                governance=min(before['governance'], ((2*risk+2*illness)*residual+99)//100),
+                governance=min(before['governance'], ((2*risk+2*illness+4*extra)*residual+99)//100),
                 land=0 if monthly else percent('land', 2*farm+3*ground),
                 industry=0 if monthly == 'flood' else percent('industry', 2*physical+2*fire+2*ground),
                 gold=0 if monthly == 'flood' else percent('gold', physical+fire),
                 grain=0 if monthly else max(0, grain-offset['grain']),
-                reserves=0 if monthly == 'drought' else percent('reserves', risk))
-    rate = (0, 50, 150, 350)[risk]*residual//100
-    wound = ((2*force+3*illness)*residual+99)//100
+                reserves=0 if monthly == 'drought' else percent('reserves', risk+extra))
+    rate = ((0, 50, 150, 350)[risk]+50*extra)*residual//100
+    wound = ((2*force+3*illness+3*extra)*residual+99)//100
     units = list(_staff(roster, rate, wound))
     staff = dict(troops=sum(n for n, _ in units), injured=sum(h > 0 for _, h in units),
                  health=sum(h for _, h in units))
@@ -95,7 +96,8 @@ def _settle(game, state, key, hit, site, timers, relief, monthly, absent):
     residents = [state.officers[i] for i in city.roster.officer_ids
                  if facilities._resident(game, state, city, i, absent=absent)]
     roster = [[o.troops, o.health] for o in residents]
-    loss, staff, units = estimate(hit.degree, hit.wave, hit.causes, before, offset, roster)
+    loss, staff, units = estimate(hit.degree, hit.wave, hit.causes, before, offset, roster,
+                                  revised=seismic_belts.refugees(state))
     city.gold -= loss['gold']
     city.grain -= loss['grain']
     city.reserves -= loss['reserves']
@@ -144,7 +146,7 @@ def advance(game, state, pool, reports, monthly_losses):
                       or state.cities[key].grain < waiting)
         preparedness = state.extension['facilities']['cities'][key]['preparedness']
         cascades.local(game.catalog, state.seed, state.turn, state.month, key, hit, old,
-                       timers, relief, preparedness, water=weather.get(key))
+                       timers, relief, preparedness, water=weather.get(key), revised=seismic_belts.refugees(state))
         if not hit.causes and key not in ledger:
             continue
         site = ledger.setdefault(key, dict(dead=0, wall=0, timers={}))
@@ -252,7 +254,7 @@ def validate_loaded(catalog, state, items):
             # Recalculate only on load. Ordinary orders validate the bounds
             # without recalculating a hundred historical city settlements.
             loss, staff, _ = estimate(d['degree'], d['wave'], set(d['causes']),
-                                      d['before'], d['offset'], d['roster'])
+                                      d['before'], d['offset'], d['roster'], revised=seismic_belts.refugees(state))
             if (loss, staff) != (d['loss'], d['staff']):
                 raise ValueError('Seismic loss mismatch')
             key = item['city_ids'][0]
@@ -285,7 +287,7 @@ def validate_loaded(catalog, state, items):
                 continue
             timers = following.setdefault(key, {})
             cascades.local(catalog, state.seed, turn, month, key, hit, previous.get(key, {}),
-                           timers, d['relief'], d['before']['preparedness'], water=weather.get(key))
+                           timers, d['relief'], d['before']['preparedness'], water=weather.get(key), revised=seismic_belts.refugees(state))
             offset = d['offset']
             if strict and (sorted(hit.causes) != d['causes'] or hit.degree != d['degree']
                            or hit.wave != d['wave'] or timers != d['timers']

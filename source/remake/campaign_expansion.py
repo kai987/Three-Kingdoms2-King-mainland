@@ -1203,6 +1203,10 @@ class ExpandedCampaign:
         self._note(state,f'战果已结算，合计损兵{lost}，劝降兵员{sum(x["surrenders"].values())}入城。')
         if experience_log:
             self._note(state,('戰後經驗（經）　'+'、'.join(experience_log))[:460])
+        from . import seismic_belts
+        if seismic_belts.refugees(state):
+            from . import refugees
+            refugees.after_battle(state, b)
         observing = state.player == observer.SEAT
         if observing or state.player in participants:
             details=dict(battle_id=b['id'],outcome=b['outcome'],lost=lost,surrendered=sum(x['surrenders'].values()))

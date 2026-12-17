@@ -716,6 +716,7 @@ function selectFaction(){
   <fieldset id="disaster-options">
    <legend>${battleText('災害規則','災害ルール')}</legend>
    <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
+   <label class="setup-winter"><input id="refugee-disaster-option" type="radio" name="quakes" value="14" ${campaignQuakes===14?'checked':''}> ${battleText('Disaster 1.13 · 含 1.12，戰亂與饑荒流民、跨境遷徙、震災與疫病加重','Disaster 1.13 · 1.12 に加え、戦乱と飢饉の避難民、越境移住、震災と疫病の深刻化')}</label>
    <label class="setup-winter"><input id="linked-disaster-option" type="radio" name="quakes" value="13" ${campaignQuakes===13?'checked':''}> ${battleText('Disaster 1.12 · 含 1.11，全年水旱、天災連動、跨月減產與赤壁軍疫調整','Disaster 1.12 · 1.11 に加え、通年の水害・干ばつ、災害の連鎖、翌月の減収と赤壁の軍疫調整')}</label>
    <label class="setup-winter"><input id="response-disaster-option" type="radio" name="quakes" value="12" ${campaignQuakes===12?'checked':''}> ${battleText('Disaster 1.11 · 包含 1.10，電腦救災與民政官提案，採納才消耗命令書','Disaster 1.11 · 1.10 に加え、各勢力の災害対応と民政官の提案。採用時のみ命令書を消費')}</label>
    <label class="setup-winter"><input id="compound-disaster-option" type="radio" name="quakes" value="11" ${campaignQuakes===11?'checked':''}> ${battleText('Disaster 1.10 · 包含 1.9，同城多災累加，減產達 100% 即絕收','Disaster 1.10 · 1.9 に加え、同じ都市の災害が重なり減収が 100% に達すると収穫なし')}</label>

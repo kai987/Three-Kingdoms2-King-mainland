@@ -1,4 +1,4 @@
-"""Disaster 1.0 through 1.12. Only the campaign clock creates road interruptions.
+"""Disaster 1.0 through 1.13. Only the campaign clock creates road interruptions.
 
 Legacy rates below are per thousand per region-year. Version 2 has its own
 off-road sources and calendar in seismic_belts. Neither stream consumes the
@@ -283,7 +283,7 @@ def settle(game, state, monthly_losses=()):
         return
     if pool['settled_turn'] != state.turn-1:
         raise ValueError('Road disaster clock')
-    linked = pool['version'] == belts.LINKED_VERSION
+    linked = pool['version'] in belts.LINKED_VERSIONS
     if linked:
         # Apply water once before seismic losses so their offsets see it.
         monthly_losses = regional_hazards.advance(game, state, ())
@@ -311,7 +311,10 @@ def settle(game, state, monthly_losses=()):
                  city_ids=[city for city, _ in report['towns']])
     if pool['version'] in cascades.VERSIONS:
         seismic_damage.advance(game, state, pool, reports, monthly_losses)
-    if pool['version'] in RECOVERY_VERSIONS:
+    if pool['version'] == belts.REFUGEE_VERSION:
+        from . import refugees
+        refugees.advance(game, state, regional_hazards.current(state))
+    elif pool['version'] in RECOVERY_VERSIONS:
         recovery.advance(game, state)
     if pool['version'] in belts.FIELD_VERSIONS:
         seismic_field.settle(game, state, reports, fresh)
@@ -439,6 +442,9 @@ def validate_loaded(game, state):
             raise ValueError('Road event replay mismatch')
     if version in RECOVERY_VERSIONS:
         recovery.validate_loaded(state, items)
+    if version == belts.REFUGEE_VERSION:
+        from . import refugees
+        refugees.validate_loaded(game, state)
     if version in cascades.VERSIONS:
         seismic_damage.validate_loaded(game.catalog, state, items)
     if version in belts.REGIONAL_VERSIONS:

@@ -63,16 +63,23 @@ def military_cost(state, battle, side, day):
 
 def chibi_percent(state):
     # Effective losses, not a historical case-fatality estimate.
-    return 25 if state.extension['road_disasters']['version'] == seismic_belts.LINKED_VERSION else 10
+    return 25 if state.extension['road_disasters']['version'] in seismic_belts.LINKED_VERSIONS else 10
 
 
 def sick(n, percent=10):
     return max(0, min(n-1, (n*percent+99)//100))
 
 
-def losses(name, basis, percent=10):
+def mortality(state, name):
+    if seismic_belts.refugees(state):
+        return {'jianan': 6, 'luoyang': 15}.get(name, EPISODES[name].mortality)
+    return EPISODES[name].mortality
+
+
+def losses(name, basis, percent=10, *, rate=None):
     population, recruits, troops = basis
-    people = population * EPISODES[name].mortality // 10000 * 100
+    rate = EPISODES[name].mortality if rate is None else rate
+    people = population * rate // 10000 * 100
     return people, recruits // 10, sum(sick(n, percent) for n in troops)
 
 
@@ -154,7 +161,8 @@ def details(row):
     percent = row.get('attrition', 10)
     name = row['episode']
     e = EPISODES[name]
-    people, recruits, soldiers = map(sum, zip(*(losses(name, v, percent) for v in row['basis'].values())))
+    impacts = (losses(name, v, percent, rate=row.get('mortality')) for v in row['basis'].values())
+    people, recruits, soldiers = map(sum, zip(*impacts))
     return dict(episode=name, crop=e.crop, premium=e.premium, people=people,
                 recruits=recruits, troops=soldiers)
 
@@ -170,6 +178,7 @@ def advance(game, state):
         return
     groups = exposed(game, state, keys) if name == 'chibi' else {}
     basis = {}
+    rate = mortality(state, name)
     for key in keys:
         city = state.cities[key]
         district = state.extension['city_development']['cities'][key]
@@ -177,8 +186,12 @@ def advance(game, state):
         basis[key] = [district['population'] if e.mortality else 0,
                       city.reserves if name == 'famine' and city.owner == 'wei' else 0,
                       [o.troops for o in officers]]
-        people, recruits, troops = losses(name, basis[key], chibi_percent(state))
+        people, recruits, troops = losses(
+            name, basis[key], chibi_percent(state), rate=rate)
         district['population'] -= people
+        if name == 'famine' and seismic_belts.refugees(state):
+            from . import refugees
+            refugees.displace(state, key, 'hunger', refugees.share(district['population'], 400))
         city.reserves -= recruits
         for officer in officers:
             officer.troops -= sick(officer.troops, chibi_percent(state))
@@ -186,6 +199,8 @@ def advance(game, state):
     row = dict(episode=name, turn=state.turn, basis=basis)
     if name == 'chibi' and chibi_percent(state) != 10:
         row['attrition'] = chibi_percent(state)
+    if rate != e.mortality:
+        row['mortality'] = rate
     ledger(state).append(row)
     game._emit_event(state, EVENT, city_ids=keys, audience='world', details=details(row))
     game._note(state, e.title + '。可於路網・災情查看各城影響。')
@@ -212,7 +227,11 @@ def validate(game, state):
         fields = {'turn','episode','basis'}
         if name == 'chibi' and chibi_percent(state) != 10:
             fields.add('attrition')
+        if mortality(state, name) != EPISODES[name].mortality:
+            fields.add('mortality')
         if (type(row) is not dict or set(row) != fields
+                or 'mortality' in fields and (type(row['mortality']) is not int
+                                             or row['mortality'] != mortality(state, name))
                 or 'attrition' in fields and (type(row['attrition']) is not int
                                               or row['attrition'] != chibi_percent(state))
                 or row['episode'] != name or type(row['turn']) is not int or row['turn'] != turn
@@ -253,8 +272,11 @@ def view(state):
         e = EPISODES[name]
         cells = {}
         for key, basis in row['basis'].items():
-            people, recruits, troops = losses(name, basis, chibi_percent(state))
+            people, recruits, troops = losses(
+                name, basis, chibi_percent(state), rate=row.get('mortality'))
             cells[key] = dict(people=people, recruits=recruits, troops=troops)
+            if 'mortality' in row:
+                cells[key]['mortality'] = row['mortality']
             if name == 'chibi' and chibi_percent(state) != 10:
                 cells[key]['attrition'] = chibi_percent(state)
         records.append(dict(episode=name, year=e.year, month=e.month, title=e.title,

@@ -91,5 +91,15 @@ console.log('Map 2.3: days, bills, neutral and missing cities, crop carry, convo
  }
  assert.deepEqual(grain.visibleTeams(local,{scope:'wu'}),[]);
  assert.equal(local.teams.at(-1).source,'c3');
+ assert.equal(local.destinations.get('c1'),4);
+ const units=[{kind:'convoy',unit:1,owner:'wei',block:{current:false},delay:2},
+  {kind:'march',unit:2,owner:'wei',block:{current:true}},
+  {kind:'convoy',unit:4,owner:'wei',block:{current:true}}];
+ const blocked=grain.prepare({...context,game:{...game,player:'wei'},catalog:{logistics:{convoys},map_field:{units}}});
+ assert.deepEqual(grain.visibleTeams(blocked,{traffic:'held'}).map(t=>t.id),[1,2,4]);
+ assert.equal(blocked.teams[0].held,false);
+ assert.equal(blocked.teams[0].delay,2);
+ assert.equal(blocked.teams[1].block,undefined);
+ assert.equal(blocked.teams[3].held,true);
  console.log('Unified grain and transport: inbound 186, route, visibility, cargo and filters passed');
 }

@@ -21,7 +21,9 @@ HARVEST_VERSION = 10
 COMPOUND_VERSION = 11
 RESPONSE_VERSION = 12
 LINKED_VERSION = 13
-RESPONSE_VERSIONS = (RESPONSE_VERSION, LINKED_VERSION)
+REFUGEE_VERSION = 14
+LINKED_VERSIONS = (LINKED_VERSION, REFUGEE_VERSION)
+RESPONSE_VERSIONS = (RESPONSE_VERSION, *LINKED_VERSIONS)
 COMPOUND_VERSIONS = (COMPOUND_VERSION, *RESPONSE_VERSIONS)
 HARVEST_VERSIONS = (HARVEST_VERSION, *COMPOUND_VERSIONS)
 HISTORY_VERSIONS = (HISTORY_VERSION, *HARVEST_VERSIONS)
@@ -33,6 +35,10 @@ MIN_MAIN = 60
 WINDOW = 9  # subsequent ten-day slots, with the first interval starting at rupture
 KM = 111.195
 STRETCH = sqrt(1.7)  # reciprocal axis factors give a 1.7:1 ellipse of equal area
+
+
+def refugees(state):
+    return state.extension.get('road_disasters', {}).get('version') == REFUGEE_VERSION
 
 
 class Belt(NamedTuple):

@@ -5,12 +5,13 @@ The secondary effect modifies the one debit, never another pass over a city.
 """
 from hashlib import sha256
 
-from . import city_development, public_granary, seismic_recovery
+from . import city_development, public_granary, seismic_recovery, seismic_belts
 
 VERSION = 3
 # Intensity VI, VII, VIII, IX+. Losses per 10,000 before mitigation.
 GRAIN = (50, 300, 900, 2000)
 RESIDENTS = (0, 60, 200, 500)
+EVACUATIONS = (20, 120, 400, 900)
 DAMAGE = (1, 4, 10, 20)
 # Additional grain, displaced population and facility damage for one hazard.
 EXTRA = {'none': (0, 0, 0), 'landslide': (100, 40, 2), 'debris_flow': (250, 80, 4),
@@ -52,7 +53,7 @@ def secondary(catalog, seed, event, month, day, city, degree, residents, prepare
 
 
 def estimate(catalog, seed, event, month, day, city, degree, *, stock, residents,
-             preparedness, prior_damage, level, unrepaired=None):
+             preparedness, prior_damage, level, unrepaired=None, revised=False):
     """Integer settlement from pre-shock facts. Also used for read-only save checks."""
     hazard = secondary(catalog, seed, event, month, day, city, degree, residents, preparedness)
     extra_grain, extra_population, extra_damage = EXTRA[hazard]
@@ -60,7 +61,8 @@ def estimate(catalog, seed, event, month, day, city, degree, *, stock, residents
     residual = 100 - preparedness*2//3
     grain = stock * (GRAIN[i]+extra_grain) * residual * (100-10*level) // 100_000_000
     unit = city_development.POPULATION_UNIT
-    displaced = residents * (RESIDENTS[i]+extra_population) * residual // (1_000_000*unit) * unit
+    rates = EVACUATIONS if revised else RESIDENTS
+    displaced = residents * (rates[i]+extra_population) * residual // (1_000_000*unit) * unit
     damage = min(50-prior_damage, ((DAMAGE[i]+extra_damage)*residual+99)//100)
     loss = dict(city=city, stock=stock, residents=residents, preparedness=preparedness,
                 prior_damage=prior_damage, level=level, secondary=hazard,
@@ -83,7 +85,7 @@ def apply(game, state, report):
     for key, degree in report['towns']:
         city, site, district = state.cities[key], buildings['cities'][key], development[key]
         result = estimate(game.catalog, state.seed, report['event'], state.month, state.day, key, degree,
-                          stock=city.grain, residents=district['population'], preparedness=site['preparedness'],
+                          revised=seismic_belts.refugees(state), stock=city.grain, residents=district['population'], preparedness=site['preparedness'],
                           prior_damage=site['damage'], level=levels.get(key, 0),
                           unrepaired=sites.get(key, {}).get('damage', 0) if sites is not None else None)
         city.grain -= result['grain_loss']
@@ -120,7 +122,7 @@ def validate(catalog, state, row, *, replay=False):
             raise ValueError('Earthquake city receipt')
         if replay:
             expected = estimate(catalog, state.seed, report['event'], row['month'], row['day'], key, degree,
-                                unrepaired=loss.get('unrepaired'),
+                                unrepaired=loss.get('unrepaired'), revised=seismic_belts.refugees(state),
                                 **{k: loss[k] for k in ('stock', 'residents', 'preparedness', 'prior_damage', 'level')})
             if loss != expected:
                 raise ValueError('Earthquake city loss mismatch')

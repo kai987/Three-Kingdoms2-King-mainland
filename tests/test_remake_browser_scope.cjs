@@ -12,7 +12,7 @@ function load(value,options={}){
 }
 try{
  const full=scopes.loadBrowserScope({planPath:''});
- assert.equal(full.full,true);assert.equal(full.selectedCases.length,81);
+ assert.equal(full.full,true);assert.equal(full.selectedCases.length,82);
  assert.deepEqual(new Set(scopes.readCaseTitles(source)),new Set(scopes.CASE_REGISTRY.cases.map(row=>row.title)));
  const union=new Set();
  for(const group of scopes.CANONICAL_GROUPS){
@@ -31,7 +31,8 @@ try{
   assert(load(plan(['map'],[id])).selectedCases.some(row=>row.id==='map-disaster-chronicle'));
  for(const group of ['map','economy','save'])assert(load(plan([group],['mainland194-06'])).selectedCases.some(row=>row.id==='map-crop-failure'));
  for(const group of ['map','economy','logistics','save'])
-  assert(load(plan([group],['mainland208-10'])).selectedCases.some(row=>row.id==='map-grain'));
+  for(const id of ['map-grain','disaster-refugees'])
+   assert(load(plan([group],['mainland208-10'])).selectedCases.some(row=>row.id===id));
  const portraits=load(plan(['portraits']));
  assert.deepEqual(portraits.selectedCases.map(row=>row.id),[...scopes.OPENING_CASES,'person-encyclopedia']);
  const portraitOpenings=scopes.OPENING_CASES.flatMap(id=>scopes.selectOpeningScenarioIds(known,portraits,id));

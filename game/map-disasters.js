@@ -101,6 +101,7 @@
    const row=city(id);
    row.state={facilities:site.damage,damage:r?.damage,wall:r?.wall,waiting:r?.waiting,
     dead:r?.dead,moved:r?.moved,received:r?.received};
+   if(r?.flight)Object.assign(row.state,{flight:r.flight,displaced:r.displaced,assisted:r.assisted,returned:r.returned});
    for(const [key,turns] of Object.entries(r?.timers||{})){
     if(!risks[key]||!turns)continue;
     if(key==='embers'&&!r.damage)continue;
@@ -143,9 +144,10 @@
    if(row.regional?.carry)add('carry','now');
    for(const warning of row.warnings)add(risks[warning.key][0],'risk',warning.key);
    if(s.damage||s.facilities||s.wall<100)add('wall','damage');
+   if(s.flight?.transit)add('people','now');
    if(s.waiting)add('people','damage');
    if(row.roads.length)add('closed','road');
-   if(row.chroniclePast||row.weatherPast||row.past.length||s.received||Object.keys(s.moved||{}).length)add('history','past');
+   if(row.chroniclePast||row.weatherPast||row.past.length||s.displaced||s.received||Object.keys(s.moved||{}).length)add('history','past');
    if(!types.length)continue;
    // Local impact first, then warnings, unrepaired damage, and past records.
    if(types[0].key==='quake'&&types[1]?.phase==='now')types.unshift(types.splice(1,1)[0]);
@@ -306,6 +308,7 @@
    if(d.crop)stats.push([tc('本事件減產','この災害による減収'),d.crop+'%'],[tc('每批買糧','購入単価'),'+'+d.premium+tc(' 金',' 金')]);
    if(d.people)stats.push([tc('人口減少','人口減少'),d.people]);
    if(d.recruits)stats.push([tc('遣散預備兵','予備兵解散'),d.recruits]);
+   if(d.mortality)stats.push([tc('人口減少率（遊戲設定）','人口減少率（ゲーム設定）'),d.mortality+'%']);
    if(d.attrition)stats.push([tc('每將減員率（遊戲設定）','各部隊の減員率（ゲーム設定）'),d.attrition+'%']);
    if(d.episode==='chibi')stats.push([tc('曹軍減員','曹操軍の減員'),d.troops],[tc('曹軍前三日機動力','曹操軍の初日から三日間'),'−3 / −3 / −3']);
    return `<section data-chronicle="${d.episode}"><h3>${locale()==='ja'?episodeTitle(d.episode):esc(d.title)}</h3>
@@ -346,6 +349,15 @@
    if(s.damage!=null)stats.push([tc('民居震損','家屋被害'),s.damage]);
    if(s.facilities)stats.push([tc(...extra.facilities),s.facilities]);
    if(s.waiting!=null)stats.push([tc('待安置','未救済'),s.waiting]);
+   const flight=s.flight,party=flight?.transit;
+   if(flight){
+    const quake=s.displaced-flight.war-flight.hunger-flight.weather;
+    for(const [value,a,b] of [[quake,'震災失所','震災避難'],[flight.weather,'天災撤離','気象災害避難'],
+        [flight.hunger,'饑荒逃難','飢饉避難'],[flight.war,'戰亂逃難','戦乱避難'],[s.assisted,'已賑濟','救済済'],
+        [s.returned,'已返鄉','帰郷済'],[flight.lost,'途中死亡','移動中死亡']]){
+     if(value)stats.push([tc(a,b),value]);
+    }
+   }
    if(s.dead)stats.push([tc('累計死亡','死亡累計'),s.dead]);
    const history=(row.chroniclePast||[]).map(chronicleReport).join('')+(row.weatherPast||[]).map(({date,kinds})=>`<p data-weather-past>${date[0]}年${date[1]}月${date[2]}日 · ${titles(kinds)}</p>`).join('')+
     Object.entries(s.moved||{}).map(([to,n])=>`<p>${tc('累計遷往','移住累計')} ${esc(name(to))} · ${n}</p>`).join('')+
@@ -355,6 +367,7 @@
     ${cropReport(row.regional,row.chronicle)}
     ${chronicleReport(row.chronicle)}
     ${weatherReport(row.regional,row.chronicle)}
+    ${party?`<p data-refugee-target="${esc(party.target)}">${tc('遷徙途中','移住中')} · ${party.people} ${tc('人前往','人 → ')}${esc(name(party.target))} · ${tc('下旬查驗道路與接收容量','次の旬に道路と受入枠を確認')}</p>`:''}
     ${stats.length?`<h3>${tc('現況','現況')}</h3>${metrics(stats)}`:''}
     ${warnings.length?`<h3>${tc('警戒與限制','警戒と制限')}</h3>`:''}
     ${warnings.map(({key,turns,target})=>{
@@ -560,6 +573,8 @@
        transform="translate(${mx+dx} ${my+dy}) rotate(${angle})"/></g>`);
     }
     if(!hidden.has('lake'))for(const w of warnings)if(w.key==='lake')arrow(w.target,'lake',phase('risk'));
+    const party=state.flight?.transit;
+    if(party&&!hidden.has('people'))arrow(party.target,'people',tc('在途','移動中')+' '+party.people);
     if(hidden.has('history')&&!hidden.has('people'))
      for(const m of moves.get(id)||[])arrow(m.target,'people',phase('now')+' '+m.people);
     if(!hidden.has('history')&&!hidden.has('people'))

@@ -8,6 +8,10 @@
  };
  function prepare({active,game,catalog}){
   const inbound=new Map(),dated=new Map(),rows=[],owners=new Set(),teams=[],sites=new Map();
+  const disruptions=new Map(),destinations=new Map();
+  for(const unit of catalog.map_field?.units||[]){
+   if(unit.kind==='convoy'&&(game.player==='observer'||unit.owner===game.player))disruptions.set(unit.unit,unit);
+  }
   // Use the active journey, including diversions and the escort's return.
   for(const team of catalog.logistics?.convoys??game.extension?.logistics?.convoys??[]){
    if(game.player!=='observer'&&team.owner!==game.player)continue;
@@ -15,15 +19,18 @@
    const supply=journey?.supply??team.supply;
    const safety=catalog.weather?.convoys?.[team.id]?.safety;
    const returning=team.status==='returning',delivered=!!team.delivery_done;
-   const held=!!(team.status==='waiting'||supply?.waiting||supply?.winter?.blocked||safety?.blocked);
+   const incident=disruptions.get(team.id);
+   const held=!!(incident?.block?.current||team.status==='waiting'||supply?.waiting||supply?.winter?.blocked||safety?.blocked);
    const cargo=team.cargo||{},source=journey?.source??team.source,target=team.target;
    const days=supply?.winter?supply.winter.work/catalog.weather?.work_per_day:supply?.route_days??supply?.elapsed_days;
    const position=quote&&root?.GameMarchSupply?.position(quote,days);
    const path=quote?.path?.length?quote.path:[source,target];
    const grain=!returning&&!delivered&&!team.target_march&&cargo.grain>0?cargo.grain:0;
+   destinations.set(target,(destinations.get(target)||0)+1);
    if(grain)inbound.set(target,(inbound.get(target)||0)+grain);
    teams.push({id:team.id,owner:team.owner,source,target,path,cargo,grain,returning,delivered,held,
-    march:team.target_march,position,eta:safety?.expected,shortfall:safety?.shortfall||0});
+    march:team.target_march,position,eta:safety?.expected,shortfall:safety?.shortfall||0,
+    block:incident?.block,delay:incident?.delay||0});
    if(team.owner)owners.add(team.owner);
   }
   for(const event of catalog.map_chronicle||[]){
@@ -49,7 +56,7 @@
    rows.push({id,site,owner,stock,production,net,days,fixed,risk,capacity,
     crop,carry:local?.carry||0,inbound:inbound.get(id)||0});
   }
-  return {rows,owners,teams,sites};
+  return {rows,owners,teams,sites,destinations};
  }
  function values(report,metric){
   const results=new Map();
@@ -61,7 +68,7 @@
  }
  function visibleTeams(report,{scope='',traffic='all'}={}){
   return report.teams.filter(r=>(!scope||r.owner===scope)&&
-   (traffic==='all'||(traffic==='grain'?r.grain>0:r[traffic])));
+   (traffic==='all'||(traffic==='grain'?r.grain>0:traffic==='held'?r.held||r.block:r[traffic])));
  }
  function drawRoutes({stage,position,escape,language},report,settings){
   const layer=stage.querySelector('#grain-routes');
@@ -71,7 +78,7 @@
   layer.innerHTML=teams.map(r=>{
    const points=r.path.map(point);
    if(!points.every(Boolean))return '';
-   const kind=r.held?'held':r.returning?'back':'out';
+   const kind=r.held||r.block?'held':r.returning?'back':'out';
    const pos=r.position;
    let dot=point(pos?.city);
    if(!dot&&pos?.leg_days){
@@ -87,7 +94,7 @@
    return `<g data-haul="${escape(r.id)}" data-leg="${kind}">${legs}${dot?`<circle cx="${dot[0]}" cy="${dot[1]}" r="6"/>`:''}</g>`;
   }).join('');
   if(report.teams.length)stage.querySelector('#grain-key').insertAdjacentHTML('beforeend',
-   `<span class="haul-key">${language==='ja'?'輸送':'運輸'} ${teams.length}　<span data-leg="out">→</span> ${language==='ja'?'往路':'去程'}　<span data-leg="back">⇠</span> ${language==='ja'?'帰路':'返程'}　<span data-leg="held">Ⅱ</span> ${language==='ja'?'待機':'等待'}</span>`);
+   `<span class="haul-key">${language==='ja'?'輸送':'運輸'} ${teams.length}　<span data-leg="out">→</span> ${language==='ja'?'往路':'去程'}　<span data-leg="back">⇠</span> ${language==='ja'?'帰路':'返程'}　<span data-leg="held">Ⅱ</span> ${language==='ja'?'待機・通行止':'等待／斷路'}</span>`);
  }
  function paint(context,report,metric,settings){
   const {stage,position,escape,language}=context;
@@ -150,6 +157,8 @@
     if(r.stock>=r.capacity)notes.push(r.stock>r.capacity?t('超額','超過'):t('滿倉','満庫'));
    }
    if(r.crop)notes.push(t('減產','減収')+' '+r.crop+'%'+(r.carry?t('（含上月 ','（前月分 ')+r.carry+'%）':''));
+   const count=report.destinations.get(r.id);
+   if(count)notes.push(t('前往此城 ','この都市へ ')+count+t(' 隊（含返程）',' 隊（帰路含む）'));
    if(r.inbound)notes.push(t('在途','輸送中')+' '+fmt(r.inbound));
    return notes.length?`<small class="grain-notes">${notes.join(' · ')}</small>`:'';
   };
@@ -169,17 +178,18 @@
    const goods=[['grain','糧','糧'],['gold','金','金'],['reserves','預備兵','予備兵'],['treasure','寶','宝']]
     .filter(([k])=>r.cargo[k]>0).map(([k,a,b])=>t(a,b)+' '+fmt(r.cargo[k]));
    const pos=r.position,at=pos?.city?city(pos.city):pos?.from&&pos.to?city(pos.from)+' → '+city(pos.to):'';
-   const notes=[at&&t('目前 ','現在 ')+at,r.march&&t('補給部隊 #','部隊補給 #')+r.march,
+   const notes=[r.block&&(r.block.current?t('受困','足止め'):t('前路中斷','前方通行止め')),
+    r.delay&&t('旬初天候停行 ','旬初の天候で停止 ')+fmt(r.delay)+t(' 日',' 日'),at&&t('目前 ','現在 ')+at,r.march&&t('補給部隊 #','部隊補給 #')+r.march,
     r.delivered&&t('已卸貨','荷下ろし済み'),r.shortfall&&t('缺口糧 ','携行糧不足 ')+fmt(r.shortfall)].filter(Boolean);
    const status=r.returning?t('返程','帰路'):t('去程','往路');
    return `<button type="button" data-locate="${escape(r.target)}" data-haul-row="${escape(r.id)}">
     <span><strong>${escape(r.path.map(city).join(' → '))}</strong><em>#${escape(r.id)} · ${escape(faction(r.owner))}</em>
     <small>${escape(goods.join(' · ')||t('無貨物','積荷なし'))}</small><small class="grain-notes">${escape(notes.join(' · '))}</small></span>
     <span class="grain-amount" data-leg="${r.held?'held':r.returning?'back':'out'}"><b>${status}${r.held?' · '+t('等待','待機'):''}</b>
-    <small>${!r.held&&r.eta?t('預抵 ','到着 ')+escape(r.eta.join('/')):''}</small></span></button>`;
+    <small>${!r.held&&!r.block&&r.eta?t('預抵 ','到着 ')+escape(r.eta.join('/')):''}</small></span></button>`;
   };
   const mode=`<div class="grain-tabs grain-panels">${choice('panel','cities',t('城池糧情','都市の食糧'))}${choice('panel','teams',t('運輸隊','輸送隊')+' '+visibleTeams(report,{scope}).length)}</div>`;
-  const trafficTabs=[['all','全部','全て'],['grain','運糧入城','都市へ輸送'],['held','等待','待機'],['returning','返程','帰路']];
+  const trafficTabs=[['all','全部','全て'],['grain','運糧入城','都市へ輸送'],['held','等待斷路','待機・通行止'],['returning','返程','帰路']];
   const controls=`<div class="grain-faction"><label for="grain-owner">${t('勢力篩選','勢力で絞込')}</label><select id="grain-owner">
      ${option('',t('全勢力','全勢力'))}${owners.map(id=>option(id,id==='neutral'?'空城':faction(id))).join('')}
     </select><span>${traffic?teams.length+t(' 隊',' 隊'):rows.length+t(' 城',' 都市')}</span></div>${mode}`;

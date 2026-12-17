@@ -5324,6 +5324,49 @@ test('wharf facilities default to current routing and dispatch a real river rela
  expect(errors.get(page)).toEqual([]);
 });
 
+test('Disaster 1.13 shows displaced households in transit and after reception',async({page},testInfo)=>{
+ const script=`import json,sys
+sys.path.insert(0,'tests')
+from test_remake_historical_disasters import campaign
+case=campaign('208-10','wei',version=14)
+case.open(2,14,'wei')
+for turn in (2,3):
+    case.at(turn)
+    print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separators=(',',':')))`;
+ const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
+  cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
+ }).trim().split('\n');
+ await opening(page);
+ await page.locator('#scenario').selectOption('mainland208-10');
+ await page.locator('input[name=faction][value=wei]').check();
+ await page.locator('#setup-experiments > summary').click();
+ await page.locator('#refugee-disaster-option').check();
+ await page.locator('#begin').click();await waitIdle(page);
+ if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(14);
+ const modal=page.locator('#map-disasters');
+ for(const [i,data] of saves.entries()){
+  await page.locator('#load').click();
+  await page.locator('#save-file').setInputFiles({name:'migration.json',mimeType:'application/json',buffer:Buffer.from(data)});
+  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  const snapshot=await tacticalSave(page);
+  if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
+  await page.locator('#map-layers').click();
+  if(i===0){
+   await modal.locator('[data-report=hepu]').click();
+   await expect(modal.locator('[data-refugee-target=cangwu]')).toContainText('200');
+   await expect(modal).toContainText('天災撤離');
+   await historyScreenshot(page,testInfo,'refugees-in-transit',{fullPage:false});
+  }else{
+   await expect(modal.locator('[data-migration]').filter({hasText:'200'}).first()).toBeVisible();
+   expect(snapshot.state.extension.road_disasters.recovery.hepu.moved.cangwu).toBe(200);
+  }
+  await page.keyboard.press('Escape');await expect(modal).toBeHidden();
+  expect(await tacticalSave(page)).toEqual(snapshot);
+ }
+ expect(errors.get(page)).toEqual([]);
+});
+
 test('Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition',async({page})=>{
  const script=`import json,sys
 sys.path.insert(0,'tests')

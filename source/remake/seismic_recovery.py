@@ -4,8 +4,9 @@ The road-disaster clock is the only automatic writer. Damage here is a subset
 of the facility damage already charged in 1.2. Do not debit it a second time.
 """
 from collections import Counter, defaultdict
+from copy import deepcopy
 
-from . import city_development, economy_rules
+from . import city_development, economy_rules, seismic_belts
 
 VERSION = 4
 FIELD = 'recovery'
@@ -48,10 +49,18 @@ def record(state, report):
         add(state, key, damage, people)
 
 
-def add(state, key, damage, people):
+def add(state, key, damage, people, *, cause=None):
     site = sites(state).setdefault(key, dict(turn=state.turn, damage=0, displaced=0, waiting=0,
                                             assisted=0, returned=0, moved={}))
-    site['turn'] = state.turn
+    if seismic_belts.refugees(state):
+        from . import refugees
+        flight = site.setdefault('flight', refugees.empty())
+        if cause:
+            flight[cause] += people
+            flight['last'] = state.turn
+    # Hunger and war must not restart the structural repair clock.
+    if not cause:
+        site['turn'] = state.turn
     site['damage'] += damage
     site['waiting'] += people
     site['displaced'] += people
@@ -137,6 +146,8 @@ def overview(state, cities):
             offer.update(received=received[key], moved=dict(site.get('moved', {})),
                          displaced=site.get('displaced', 0), assisted=site.get('assisted', 0),
                          returned=site.get('returned', 0))
+            if 'flight' in site:
+                offer['flight'] = deepcopy(site['flight'])
             offer['can_rebuild'] = bool(row['can_act'] and offer['repair'] and city.gold >= offer['gold']
                                         and command_books.can_spend(state, city.owner, 'rebuild_city'))
             offer['can_relieve'] = bool(row['can_act'] and offer['grain']
@@ -144,7 +155,7 @@ def overview(state, cities):
             row[FIELD] = offer
 
 
-def _neighbors(game, state, origins):
+def _neighbors(game, state, origins, *, cross_border=False):
     from .route_hazards import route_allowed
     edges = defaultdict(set)
     for road in game._known_routes(state):
@@ -153,7 +164,7 @@ def _neighbors(game, state, origins):
         a, b = road['from'], road['to']
         for source, target in ((a, b), (b, a)):
             if (source in origins and target in state.cities and target != source
-                    and state.cities[source].owner == state.cities[target].owner
+                    and (cross_border or state.cities[source].owner == state.cities[target].owner)
                     and route_allowed(game.catalog.data, road, source, target)):
                 edges[source].add(target)
     return edges
@@ -226,8 +237,13 @@ def validate(state, pool):
     ledger = pool.get(FIELD)
     if type(ledger) is not dict or not ledger.keys() <= state.cities.keys():
         raise ValueError('Disaster recovery cities')
+    revised = seismic_belts.refugees(state)
+    if revised:
+        from . import refugees
+        reserved = Counter()
+    fields = FIELDS | {'flight'} if revised else FIELDS
     for key, site in ledger.items():
-        if (type(site) is not dict or set(site) != FIELDS
+        if (type(site) is not dict or set(site) != fields
                 or type(site['turn']) is not int or not 1 <= site['turn'] <= state.turn
                 or type(site['damage']) is not int or not 0 <= site['damage'] <= 50
                 or site['damage'] > state.extension['facilities']['cities'][key]['damage']
@@ -238,7 +254,8 @@ def validate(state, pool):
                                  site['assisted'], *site['moved'].values()))
                 or any(not n for n in site['moved'].values())
                 or site['waiting'] + site['returned'] + site['assisted']
-                + sum(site['moved'].values()) != site['displaced']):
+                + sum(site['moved'].values())
+                + (refugees.validate(state, key, site, reserved) if revised else 0) != site['displaced']):
             raise ValueError('Disaster recovery balance')
 
 
@@ -282,9 +299,14 @@ def validate_loaded(state, items):
                 people[key] += displaced
                 damage[key] += points
                 last[key] = event['turn']
-    if not last.keys() <= ledger.keys() or complete and last.keys() != ledger.keys():
+    if seismic_belts.refugees(state):
+        from .refugees import CAUSES
+        for key, site in ledger.items():
+            people[key] += sum(site['flight'][k] for k in CAUSES)
+    if not last.keys() <= ledger.keys():
         raise ValueError('Missing recovery site')
     for key, site in ledger.items():
-        if (site['displaced'] < people[key] or key in last and site['turn'] != last[key]
+        if (complete and key not in last and not people[key]
+                or site['displaced'] < people[key] or key in last and site['turn'] != last[key]
                 or complete and (site['displaced'] != people[key] or site['damage'] > damage[key])):
             raise ValueError('Recovery history mismatch')

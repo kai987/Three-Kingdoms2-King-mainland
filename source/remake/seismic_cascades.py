@@ -155,7 +155,14 @@ def rainy(catalog, key, month):
     return (4 if catalog.data['city_coordinates'][key][1] < 30 else 6) <= month <= 9
 
 
-def local(catalog, seed, turn, month, key, hit, timers, remaining, relief, preparedness, *, water=None):
+def illness_risk(wet, preparedness, revised):
+    # Basis points. Full protection cannot remove exposure in a crowded camp.
+    base = 55 if wet else 30
+    floor = (5 if wet else 3) if revised else 0
+    return floor*100 + (base-floor)*(100-preparedness)
+
+
+def local(catalog, seed, turn, month, key, hit, timers, remaining, relief, preparedness, *, water=None, revised=False):
     """Player relief, new safety works and actual shelter damage affect the next roll."""
     causes = hit.causes
     wet = water == 'flood' if water else rainy(catalog, key, month)
@@ -164,7 +171,7 @@ def local(catalog, seed, turn, month, key, hit, timers, remaining, relief, prepa
         causes.add('spread')
     if ('water' in timers and relief['waiting'] >= 100 and relief['damage']
             and (relief['cutoff'] or relief['waiting'] >= 500)):
-        risk = (55 if wet else 30)*(100-preparedness)
+        risk = illness_risk(wet, preparedness, revised)
         if chance(seed, turn, key, 'illness', risk):
             causes.add('illness')
             remaining.pop('water', None)

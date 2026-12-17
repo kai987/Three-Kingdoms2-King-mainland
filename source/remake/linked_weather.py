@@ -18,7 +18,7 @@ RAIN = (2, 2, 3, 4, 7, 11, 14, 12, 8, 4, 3, 2)
 
 
 def enabled(state):
-    return state.extension.get('road_disasters', {}).get('version') == seismic_belts.LINKED_VERSION
+    return state.extension.get('road_disasters', {}).get('version') in seismic_belts.LINKED_VERSIONS
 
 
 def rates(kind, month):

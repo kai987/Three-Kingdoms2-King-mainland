@@ -719,6 +719,15 @@
         "save"
       ]
     },
+    "tests/test_remake_historical_fronts.py": {
+      "tier": "related",
+      "groups": [
+        "scenarios",
+        "map",
+        "battle",
+        "save"
+      ]
+    },
     "tests/test_remake_historical_governors.py": {
       "tier": "related",
       "groups": [
@@ -771,6 +780,16 @@
       "groups": [
         "save",
         "cloud"
+      ]
+    },
+    "tests/test_remake_linked_weather.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
+        "economy",
+        "logistics",
+        "map",
+        "save"
       ]
     },
     "tests/test_remake_locales.py": {
@@ -834,6 +853,14 @@
         "battle",
         "map",
         "people",
+        "save"
+      ]
+    },
+    "tests/test_remake_map_military.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "battle",
         "save"
       ]
     },
@@ -1038,6 +1065,16 @@
     "tests/test_remake_quake_losses.py": {
       "tier": "related",
       "groups": [
+        "map",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
+    "tests/test_remake_refugees.py": {
+      "tier": "related",
+      "groups": [
+        "battle",
         "map",
         "economy",
         "logistics",

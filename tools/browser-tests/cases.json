@@ -225,6 +225,13 @@
       "scenario_scope": "fixed"
     },
     {
+      "id": "disaster-refugees",
+      "title": "Disaster 1.13 shows displaced households in transit and after reception",
+      "groups": ["map", "economy", "logistics", "save"],
+      "scenario_ids": ["mainland208-10"],
+      "scenario_scope": "fixed"
+    },
+    {
       "id": "disaster-linked-weather",
       "title": "Disaster 1.12 links a typhoon to next-month flooding and shows Chibi attrition",
       "groups": ["map", "economy", "save", "event-scenes"],
