@@ -58,31 +58,20 @@ try{
   await page.locator('#game-loading-cover').waitFor({state:'hidden'});
   assert.equal(page.url(),url);
   assert.match(await page.title(),/三國·大陸戰役|三国志・大陸戦役/);
-  await page.locator('#setup-experiments > summary').click();
-  const experiment=page.locator('#strategic-granary-option');
-  assert.equal(await experiment.isChecked(),true);
-  await experiment.uncheck();
-  for(const id of ['strategic-granary-candidate','strategic-dispatch','strategic-winter','strategic-relay']){
-   assert.equal(await page.locator(`#${id}-option`).isDisabled(),true);
-  }
-  await experiment.check();
-  await page.locator('#strategic-granary-candidate-option').setChecked(candidate);
-  await page.locator('#strategic-relay-option').uncheck();
-  await page.locator('#strategic-winter-option').uncheck();
-  await page.locator('#regional-market-option').uncheck();
-  await page.locator('#strategic-dispatch-option').check();
+  assert.equal(await page.locator('#setup-experiments').count(),0);
   await page.locator('#begin').click();
-  await experiment.waitFor({state:'hidden',timeout:120000});
+  await page.locator('#begin').waitFor({state:'hidden',timeout:120000});
   await idle(page);
-  assert.equal(await page.evaluate(()=>view.game.extension.strategic_granary_rules_version),version);
+  assert.equal(await page.evaluate(()=>view.game.extension.strategic_granary_rules_version),3021);
   assert.deepEqual(await page.evaluate(()=>view.game.extension.strategic_granary.features),
-    {proactive:true,relay:false,winter:false,...(candidate?{coordination:true,return_safety:true}:{})});
-  assert.equal(await page.evaluate(()=>view.game.extension.regional_market_rules_version),undefined);
+    {proactive:true,relay:true,winter:true,coordination:true,return_safety:true});
+  assert.equal(await page.evaluate(()=>view.game.extension.regional_market_rules_version),301);
 
   await page.locator('#load').click();
   await page.locator('#save-file').setInputFiles({name:'granary-controlled-fixture.json',mimeType:'application/json',buffer:file});
   await page.locator('#dialog').waitFor({state:'hidden',timeout:120000});
   await idle(page);
+  assert.equal(await page.evaluate(()=>view.game.extension.strategic_granary_rules_version),version);
   const target='kuaiji';
   const panel=await inspect(page,target);
   const dialog=page.locator('#dialog');

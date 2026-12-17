@@ -28,15 +28,7 @@ try {
       });
       await page.locator('#game-loading-start').click({timeout:180000});
       await page.waitForFunction(()=>typeof view!=='undefined'&&view&&!busy);
-      await page.locator('#setup-experiments > summary').click();
-      assert.equal(await page.locator('#monsoon-cargo-option').isChecked(),false);
-      const followup=page.locator('#monsoon-followup-option');
-      if(followupMode==='followup'){
-        assert.equal(await followup.isChecked(),false);
-        assert.equal(await followup.isDisabled(),true);
-      }
-      await page.locator('#monsoon-cargo-option').check();
-      if(followupMode==='followup')await followup.check();
+      assert.equal(await page.locator('#setup-experiments').count(),0);
       await page.locator('#begin').click();
       await page.waitForFunction(()=>!busy&&view.game?.extension?.monsoon_cargo_rules_version===3089,null,{timeout:90000});
       if(followupMode==='followup'){

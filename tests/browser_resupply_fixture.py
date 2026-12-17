@@ -72,6 +72,12 @@ def main():
         with patch.object(sessions, 'Catalog', return_value=catalog):
             return RealSession([ROOT / 'controlled-resupply.json'], **options)
 
+    if sys.argv[1:]==['--opening']:
+        session = fixture_session([], record_journal=False)
+        session.command('new', dict(faction='shu',seed=2026),session.revision)
+        print(json.dumps(session.export_save(compact=True),ensure_ascii=False))
+        return
+
     sessions.CampaignSession = fixture_session
     serve.main()
 

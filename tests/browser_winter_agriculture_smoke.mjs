@@ -1,4 +1,5 @@
 /* Exercise new-campaign defaults, the city climate display and file roundtrip using the real Worker. */
+import {loadLegacyCampaign} from './browser_legacy_campaign.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -67,23 +68,9 @@ try{
   const response=await page.goto(address);
   assert.equal(response.status(),200);
   await page.locator('#game-loading-start').click({timeout:180_000});
-  await page.locator('#setup-experiments > summary').click();
-  const option=page.locator('#winter-climate-option'),wave=page.locator('#winter-cold-wave-option');
-  const forecast=page.locator('#winter-forecast-option');
-  assert.equal(await option.isChecked(),true);
-  assert.equal(await wave.isChecked(),true);
-  assert.equal(await forecast.isChecked(),true);
-  await page.locator('#winter-weather-option').check();
-  assert.equal(await wave.isEnabled(),false);
-  assert.equal(await forecast.isEnabled(),false);
-  assert.equal(await forecast.isChecked(),false);
-  await option.check();
-  assert.equal(await page.locator('#winter-weather-option').isChecked(),false);
-  assert.equal(await wave.isEnabled(),true);
-  assert.equal(await wave.isChecked(),false);
-  assert.equal(await forecast.isEnabled(),true);
-  if(useForecast)await forecast.check();
-  await page.locator('#begin').click();
+  assert.equal(await page.locator('#setup-experiments').count(),0);
+  if(useForecast)await page.locator('#begin').click();
+  else await loadLegacyCampaign(page,{weather_forecast_version:undefined,weather_options:{exceptional_cold_wave:false}});
   await page.waitForFunction(()=>view.game?.extension?.weather_rules_version===23,null,{timeout:120_000});
   await idle(page);
   assert.equal(await page.evaluate(()=>view.game.extension.weather_forecast_version),useForecast?231:undefined);
@@ -99,6 +86,7 @@ try{
   assert.equal(await page.locator('#dialog').evaluate(el=>el.scrollWidth<=el.clientWidth+3),true);
   await panel.screenshot({path:path.join(output,locale+'-winter-agriculture.png')});
   const weather=await page.evaluate(()=>view.game.extension.winter_weather);
+  assert.equal(weather.options.exceptional_cold_wave,useForecast);
   const forecastText=useForecast?await transferForecast(page,touch):null;
   if(!useForecast)await page.keyboard.press('Escape');
   const saving=page.waitForEvent('download',{timeout:120_000});
@@ -113,7 +101,7 @@ try{
   assert.equal(await page.evaluate(()=>view.game.extension.weather_forecast_version),useForecast?231:undefined);
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({locale,url:page.url(),title:await page.title(),viewport:page.viewportSize(),
-   climateEnabled:true,forecastEnabled:useForecast,forecastText,coldWaveDefault:true,coldWaveSelected:false,dailyLedgerRoundtrip:true,consoleErrors:errors}));
+   climateEnabled:true,forecastEnabled:useForecast,forecastText,coldWaveSelected:weather.options.exceptional_cold_wave,dailyLedgerRoundtrip:true,consoleErrors:errors}));
   await page.close();
  }
 }finally{await browser.close();}

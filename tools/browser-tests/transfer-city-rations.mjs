@@ -32,20 +32,15 @@ try {
       await page.waitForFunction(()=>typeof view!=='undefined' && view && !busy);
       let defaults=null;
       if(index<2){
-        await page.locator('#setup-experiments > summary').click();
-        assert.equal(await page.locator('#monsoon-cargo-option').isChecked(),false);
-        assert.equal(await page.locator('#monsoon-followup-option').isChecked(),false);
-        assert.equal(await page.locator('#ai-logistics-212-option').isChecked(),true);
-        assert.equal(await page.locator('#transport-double-dispatch-option').isChecked(),true);
-        assert.equal(await page.locator('#transport-coordination-option').inputValue(),'30412');
+        assert.equal(await page.locator('#setup-experiments').count(),0);
         await page.locator('#begin').click();
         await page.waitForFunction(()=>!busy && view.game?.extension?.transport_coordination_rules_version===30412,null,{timeout:120000});
         defaults=await page.evaluate(async()=>{
           const ext=(await request('/api/save')).state.extension;
-          return {ai:ext.ai_logistics_strategy_version,scheduler:ext.transport_coordination_rules_version,
+          return {doubleDispatch:ext.transport_capacity.features.double_dispatch,ai:ext.ai_logistics_strategy_version,scheduler:ext.transport_coordination_rules_version,
             monsoon:ext.monsoon_cargo_rules_version||0,followup:ext.monsoon_followup_rules_version||0};
         });
-        assert.deepEqual(defaults,{ai:212,scheduler:30412,monsoon:0,followup:0});
+        assert.deepEqual(defaults,{doubleDispatch:true,ai:212,scheduler:30412,monsoon:3089,followup:30810});
       }
       async function load(bytes,turn) {
         const previous=await page.evaluate(()=>view.revision);

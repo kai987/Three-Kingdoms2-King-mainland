@@ -9,6 +9,7 @@ import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import browserScopes from '../tools/browser-tests/scope.cjs';
+import {loadLegacyCampaign} from './browser_legacy_campaign.mjs';
 import {approveVisibleOrders} from './browser_order_confirm.mjs';
 import {waitForSoldierStep} from './browser_soldier_step_wait.mjs';
 
@@ -649,46 +650,27 @@ test('faction resources show current allies and large factions receive 40 comman
  expect(errors.get(page)).toEqual([]);
 });
 
+function assertCurrentRules(saved){
+ expect(saved.state.extension).toMatchObject({
+  public_granary:{version:1},road_disasters:{version:15,epidemics:{}},
+  weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
+  transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
+  strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
+  transport_capacity_rules_version:303,transport_capacity:{features:{concurrency:true,double_dispatch:true}},
+  transshipment_rules_version:304,transport_infrastructure_rules_version:308,transport_coordination_rules_version:30412,
+  route_safety_rules_version:3053,route_safety_mode:'full',army_ration_budget_rules_version:306,
+  node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:212,
+  ai_logistics_policy:{occupation:true,after_six:60,no_source:55},grain_timing_rules_version:3083,
+  monsoon_cargo_rules_version:3089,monsoon_followup_rules_version:30810,field_ambush_rules_version:310
+ });
+}
+
 test('new campaigns select the latest experiments and localize the observer transport ledger',async({page})=>{
  await opening(page);
- const option=page.locator('#transport-coordination-option');
- await expect(option).toBeHidden();
- await page.locator('#setup-experiments > summary').click();
- await expect(option).toHaveValue('30412');
- await expect(option).toHaveAccessibleName(/AI 輸送統籌/);
- for(const version of ['3041','30411','30412']){
-  await option.selectOption(version);
-  await expect(option).toHaveValue(version);
- }
- const experiments=page.locator('#setup-experiments');
- const defaultOff=experiments.locator('input[type=checkbox]:not(:checked)');
- await expect(defaultOff).toHaveCount(6);
- expect(await defaultOff.evaluateAll(nodes=>nodes.map(node=>node.id).sort())).toEqual([
-  'field-ambush-option','grain-timing-option','monsoon-cargo-option','monsoon-followup-option','public-granary-option','winter-weather-option']);
- const monsoon=experiments.locator('#monsoon-cargo-option');
- await expect(monsoon).toHaveAccessibleName(/季風海運/);
- const followup=experiments.locator('#monsoon-followup-option');
- await expect(followup).toBeDisabled();
- await monsoon.check();
- await followup.check();
- await monsoon.uncheck();
- await expect(followup).toBeDisabled();
- await expect(followup).not.toBeChecked();
- const timing=experiments.locator('#grain-timing-option');
- await expect(timing).not.toBeChecked();
- await expect(timing).toHaveAccessibleName(/遠期追加調糧/);
- await option.selectOption('30411');
- await expect(timing).toBeDisabled();
- await expect(monsoon).toBeDisabled();
- await option.selectOption('30412');
- await expect(monsoon).toBeEnabled();
- await timing.check();
- await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
- await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
- await expect(page.locator('#winter-weather-option')).not.toBeChecked();
- await expect(page.locator('#infrastructure-option')).toHaveValue('3043');
- await expect(page.locator('#road-safety-option')).toHaveValue('full');
- await page.locator('#infrastructure-option').selectOption('308');
+ await expect(page.locator('#setup-experiments,#disaster-options,.setup-winter')).toHaveCount(0);
+ await expect(page.locator('#inspector')).not.toContainText(/実験ルール|實驗規則/);
+ await expect(page.locator('#lifespan')).toBeVisible();
+ await expect(page.locator('#difficulty')).toBeVisible();
  await page.locator('#begin-observation').click();
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
  await page.locator('#observer-toggle').click();
@@ -701,19 +683,7 @@ test('new campaigns select the latest experiments and localize the observer tran
  }
  await expect(ledger.locator('tbody tr')).not.toHaveCount(0,{timeout:120_000});
  const saved=await tacticalSave(page);
- expect(saved.state.extension).toMatchObject({
-  weather_rules_version:23,weather_forecast_version:231,winter_weather:{options:{exceptional_cold_wave:true}},
-  transport_emergency_rules_version:222,regional_market_rules_version:301,regional_trade_automation:true,
-  strategic_granary_rules_version:3021,strategic_granary:{features:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true}},
-  transport_capacity_rules_version:303,transport_capacity:{features:{concurrency:true,double_dispatch:true}},
-  transshipment_rules_version:304,transport_infrastructure_rules_version:308,transport_coordination_rules_version:30412,
-  route_safety_rules_version:3053,route_safety_mode:'full',army_ration_budget_rules_version:306,
-  node_refill_rules_version:3062,node_wait_rules_version:307,ai_logistics_strategy_version:212,
-  ai_logistics_policy:{occupation:true,after_six:60,no_source:55}
- });
- expect(saved.state.extension.grain_timing_rules_version).toBe(3083);
- expect(saved.state.extension.monsoon_cargo_rules_version).toBeUndefined();
- expect(saved.state.extension.monsoon_followup_rules_version).toBeUndefined();
+ assertCurrentRules(saved);
  expect(saved.state.extension.transport_coordination.features.pagination).toBe(true);
  expect(saved.state.extension.transport_coordination.features.meal_priority).toBe(true);
  expect(saved.state.extension.transport_coordination.features.route_reuse).toBe(true);
@@ -762,11 +732,11 @@ test('city intelligence shows the development figures and uses the map name for 
  await closeDialog(page);
  await expect(page.locator(`#setup-summary [data-setup-faction-base="${city}"]`)).toHaveText(await mapLabel());
 
- // The personnel decision report below belongs to ordinary domestic dispatch.
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#ai-logistics-212-option').uncheck();
- await page.locator('#transport-coordination-option').selectOption('0');
- await page.locator('#begin-observation').click();await waitIdle(page);await tacticalDismiss(page);
+ // The personnel report uses an earlier dispatch policy. Load that real campaign.
+ await loadLegacyCampaign(page,{ai_logistics_strategy_version:undefined,transport_coordination_rules_version:undefined},'observer');
+ await waitIdle(page);
+ await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','paused');
+ await tacticalControl(page,'observer-toggle');
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','playing');
  await tacticalControl(page,'observer-toggle');
  await expect(page.locator('#observer-status')).toHaveAttribute('data-observer-state','paused');
@@ -1268,13 +1238,11 @@ test('map mouse/touch pan and zoom stay bounded without accidental city inspecti
  await expect(page.locator('#city-jump')).toHaveValue('hanzhong');
  // A real seeded earthquake exercises the Pyodide bundle and the second
  // route-quote Worker, with the weather layer left off.
- const quake=page.locator('#road-disaster-option');
- await page.locator('#setup-experiments > summary').click();
- await expect(quake).not.toBeChecked();await quake.check();
- await page.locator('.setup-options:not(#setup-experiments) > summary').click();
+ await page.locator('.setup-options > summary').click();
  await page.locator('.seed-settings > summary').click();
  await page.locator('#seed').fill('212740');
- await page.locator('#begin').click();await waitIdle(page);
+ await loadLegacyCampaign(page,{disaster_rules_version:1});
+ await openSavedEvent(page,'road_interrupted');
  const report=page.locator('#event-dialog [data-event-kind="road_interrupted"]');
  await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
  await expect(report.locator('.event-facts')).toContainText('M6.2');
@@ -1301,8 +1269,6 @@ test('graded city granary expands once and survives a browser save',async({page}
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
  await page.locator('input[name=faction][value=liu_yan]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#public-granary-option').check();
  await page.locator('#begin').click();await waitIdle(page);await dismissHistoryOpening(page);
  await page.locator('#city-jump').selectOption('shujun');
  const before=await tacticalSave(page);
@@ -1332,35 +1298,39 @@ test('graded city granary expands once and survives a browser save',async({page}
  expect(errors.get(page)).toEqual([]);
 });
 
-async function openBeltEarthquake(page,seed,losses=false,recovery=false,aftershocks=false,cascades=false,field=false){
+async function openSavedEvent(page,kind){
+ const events=page.locator('#event-dialog');
+ const receipt=(await tacticalSave(page)).state.extension.events.items.find(row=>row.kind===kind);
+ expect(receipt).toBeTruthy();
+ if(await events.locator('[data-event-history-back]').isVisible()){
+  await events.locator('[data-event-history-back]').click();
+ }else{
+  await page.locator('#utility-menu summary').click();
+  await page.locator('#event-history').click();
+ }
+ await events.locator('[data-event-history-entry="'+receipt.id+'"]').click();
+}
+
+async function openBeltEarthquake(page,seed,version){
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
- const faction=aftershocks?'ma_teng':recovery?'shi_xie':'liu_yan';
+ const faction=version>=5?'ma_teng':version===4?'shi_xie':'liu_yan';
  await page.locator(`input[name=faction][value=${faction}]`).check();
- await page.locator('#setup-experiments > summary').click();
- await expect(page.locator('#disaster-options input[value="0"]')).toBeChecked();
- await page.locator('#road-disaster-option').check();
- await page.locator('#seismic-belt-option').check();
- if(losses){
-  await page.locator('#public-granary-option').check();
-  await page.locator(field?'#quake-field-option':cascades?'#quake-cascade-option':aftershocks?'#quake-aftershock-option':recovery?'#quake-recovery-option':'#quake-loss-option').check();
-  await expect(page.locator('#seismic-belt-option')).not.toBeChecked();
- }
- await expect(page.locator('#road-disaster-option')).not.toBeChecked();
- await page.locator('.setup-options:not(#setup-experiments) > summary').click();
+ await page.locator('.setup-options > summary').click();
  await page.locator('.seed-settings > summary').click();
  await page.locator('#seed').fill(seed);
- await page.locator('#begin').click();await waitIdle(page);
+ await loadLegacyCampaign(page,{disaster_rules_version:version,...(version>=3?{public_granary_version:1}:{})});
+ await openSavedEvent(page,'earthquake');
  const report=page.locator('#event-dialog [data-event-kind="earthquake"]');
  await expect(report.locator('.event-overlay .dialogue-turn')).toHaveCount(2);
  return report;
 }
 
 test('Disaster 1.5 reports losses and repairs the city wall once',async({page},testInfo)=>{
- const report=await openBeltEarthquake(page,'63996',true,true,true,true);
+ const report=await openBeltEarthquake(page,'63996',6);
  await expect(report.locator('.event-facts')).toContainText(/姑臧 Ⅶ.*9 旬內可能有餘震/);
  const modal=page.locator('#event-dialog');
- await modal.locator('[data-event-next]').click();
+ await openSavedEvent(page,'quake_damage');
  const damage=modal.locator('[data-event-kind="quake_damage"]');
  await expect(damage.locator('.event-facts')).toContainText(/姑臧.*城牆耐久 −5.*駐軍 −23.*武將受傷 4/);
  await expect(damage.locator('.dialogue-turn')).toHaveCount(2);
@@ -1413,7 +1383,7 @@ test('Disaster 1.5 reports losses and repairs the city wall once',async({page},t
 });
 
 test('Map 2.2 garrisons, reserves, pressure and columns stay on the current campaign',async({page},testInfo)=>{
- await openBeltEarthquake(page,'63996',true,true,true,true);
+ await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),map=page.locator('#world-map'),stage=page.locator('#stage');
  const tab=id=>page.locator('#map-topics [data-topic='+id+']');
@@ -1462,7 +1432,7 @@ test('Map 2.2 garrisons, reserves, pressure and columns stay on the current camp
 });
 
 test('Map 2.1 realm boundaries, capitals and visibility share the campaign camera',async({page},testInfo)=>{
- await openBeltEarthquake(page,'63996',true,true,true,true);
+ await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),stage=page.locator('#stage'),map=page.locator('#world-map');
  const zones=map.locator('[data-territory]'),marks=map.locator('#realm-marks');
@@ -1512,7 +1482,7 @@ test('Map 2.1 realm boundaries, capitals and visibility share the campaign camer
 });
 
 test('Map 2.0 switches live topics without resetting the camera or changing saves',async({page},testInfo)=>{
- await openBeltEarthquake(page,'63996',true,true,true,true);
+ await openBeltEarthquake(page,'63996',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page),city=original.state.cities.wuwei;
  const bar=page.locator('#map-topics'),tab=id=>bar.locator('[data-topic='+id+']');
@@ -1576,7 +1546,7 @@ test('Map 2.0 switches live topics without resetting the camera or changing save
 });
 
 test('Map 1.2 combines filtered routes and neutral city losses without changing saves',async({page},testInfo)=>{
- await openBeltEarthquake(page,'94730',true,true,true,true);
+ await openBeltEarthquake(page,'94730',6);
  await dismissHistoryOpening(page);
  const original=await tacticalSave(page);
  const modal=page.locator('#map-disasters'),button=page.locator('#map-layers');
@@ -1625,7 +1595,7 @@ test('Map 1.2 combines filtered routes and neutral city losses without changing 
 });
 
 test('Map 1.3 distinguishes intensity, active fire, warnings and history across turns',async({page},testInfo)=>{
- await openBeltEarthquake(page,'24670',true,true,true,true);
+ await openBeltEarthquake(page,'24670',6);
  await dismissHistoryOpening(page);
  const modal=page.locator('#map-disasters'),map=page.locator('#world-map');
  await page.locator('#map-roads').click();
@@ -1679,15 +1649,14 @@ print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separ
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
  await page.locator('input[name=faction][value=ma_teng]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#response-disaster-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(12);
+ assertCurrentRules(await tacticalSave(page));
  await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'relief.json',mimeType:'application/json',buffer});
  const modal=page.locator('#dialog'),enter=page.locator('#disaster-advice'),confirm=page.locator('#order-confirm-dialog');
  await expect(modal).toBeHidden();await waitIdle(page);
+ expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(12);
  const before=await tacticalSave(page),books=save=>save.state.extension.command_books.factions.ma_teng;
  const offer=kind=>modal.locator(`[data-advice-city=wuwei][data-advice-kind=${kind}]`);
  await enter.click();
@@ -1744,16 +1713,15 @@ for turn in (5,6,7):
  await opening(page);
  await page.locator('#scenario').selectOption('mainland194-06');
  await page.locator('input[name=faction][value=wei]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#compound-disaster-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  const modal=page.locator('#map-disasters'),events=page.locator('#event-dialog');
  if(await events.isVisible())await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(11);
+ assertCurrentRules(await tacticalSave(page));
  for(const [i,rate] of [92,100,0].entries()){
   await page.locator('#load').click();
   await page.locator('#save-file').setInputFiles({name:'harvest.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
   await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(11);
   const before=await tacticalSave(page);
   if(rate===100){
    const report=before.state.extension.events.items.find(r=>r.turn===6&&r.kind==='regional_disaster'&&r.details.hazard==='hail');
@@ -1813,17 +1781,16 @@ for turn in (5,29):
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
  await page.locator('input[name=faction][value=dong_zhuo]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#harvest-disaster-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  const modal=page.locator('#map-disasters'),events=page.locator('#event-dialog');
  if(await events.isVisible())await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(10);
+ assertCurrentRules(await tacticalSave(page));
  const labels={dust:'沙塵暴',cold:'寒潮',snow:'雪災',hail:'雹災',locust:'蝗災',typhoon:'颱風',frost:'霜災'};
  for(const [i,keys] of [['dust','cold','snow'],['hail','locust','typhoon','frost']].entries()){
   await page.locator('#load').click();
   await page.locator('#save-file').setInputFiles({name:'weather.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
   await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(10);
   const before=await tacticalSave(page);
   await page.locator('#utility-menu summary').click();
   await page.locator('#event-history').click();
@@ -1880,16 +1847,15 @@ for name,turn in [('194-06',4),('208-10',7),('217-07',13)]:
  await opening(page);
  await page.locator('#scenario').selectOption('mainland194-06');
  await page.locator('input[name=faction][value=wei]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#chronicle-disaster-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  const modal=page.locator('#map-disasters'),events=page.locator('#event-dialog');
  await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(9);
+ assertCurrentRules(await tacticalSave(page));
  for(const [i,key,city,label] of [[0,'famine','jiyin','關中與兗州'],[1,'chibi','nanjun','赤壁軍疫'],[2,'jianan','wei','北方大疫']]){
   await page.locator('#load').click();
   await page.locator('#save-file').setInputFiles({name:'dated.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
   await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(9);
   const before=await tacticalSave(page);
   const receipt=before.state.extension.events.items.find(r=>r.kind==='disaster_chronicle'&&r.details.episode===key);
   await page.locator('#utility-menu summary').click();
@@ -1935,20 +1901,18 @@ for seed,turns in [(1,(5,12,14)),(2,(20,))]:
  await opening(page);
  await page.locator('#scenario').selectOption('mainland190-01');
  await page.locator('input[name=faction][value=liu_yan]').check();
- await page.locator('#setup-experiments > summary').click();
- await expect(page.locator('#disaster-options input[value="0"]')).toBeChecked();
- await page.locator('#regional-disaster-option').check();
- await page.locator('.setup-options:not(#setup-experiments) > summary').click();
+ await page.locator('.setup-options > summary').click();
  await page.locator('.seed-settings > summary').click();
  await page.locator('#seed').fill('1');
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(8);
+ assertCurrentRules(await tacticalSave(page));
  const modal=page.locator('#map-disasters'),map=page.locator('#world-map');
  for(const [i,city] of ['jingzhao','liang','fufeng','jiaozhi'].entries()){
   await page.locator('#load').click();
   await page.locator('#save-file').setInputFiles({name:'climate.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
   await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(8);
   const before=await tacticalSave(page);
   if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
   await page.locator('#map-layers').click();
@@ -2006,7 +1970,7 @@ for turn in (16,19):
  const saves=execFileSync(process.env.PYTHON||'python3',['-B','-c',script],{
   cwd:new URL('../',import.meta.url),encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024
  }).trim().split('\n');
- await openBeltEarthquake(page,'63996',true,true,true,true,true);
+ await openBeltEarthquake(page,'63996',7);
  await dismissHistoryOpening(page);
  expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(7);
  const modal=page.locator('#map-disasters'),mark=page.locator('[data-field-unit]'),path=page.locator('[data-flow=rescue]');
@@ -2128,10 +2092,10 @@ for turn in range(16,20):
 });
 
 test('Disaster 1.5 tsunami closes ports and shows reopening dates',async({page},testInfo)=>{
- const report=await openBeltEarthquake(page,'94730',true,true,true,true);
+ const report=await openBeltEarthquake(page,'94730',6);
  await expect(report.locator('.event-facts')).toContainText('臺灣東北');
  const modal=page.locator('#event-dialog');
- await modal.locator('[data-event-next]').click();
+ await openSavedEvent(page,'quake_damage');
  await expect(modal.locator('.event-facts')).toContainText(/夷洲.*海嘯.*封港 2 旬/);
  await page.screenshot({path:testInfo.outputPath('wave.png'),scale:'css',animations:'disabled'});
  await dismissHistoryOpening(page);
@@ -2148,7 +2112,7 @@ test('Disaster 1.5 tsunami closes ports and shows reopening dates',async({page},
 test('Disaster 1.4 aftershocks damage unrepaired homes and close restored roads',async({page},testInfo)=>{
  const warnings=[];
  page.on('console',m=>{if(m.type()==='warning')warnings.push(m.text());});
- const report=await openBeltEarthquake(page,'63996',true,true,true);
+ const report=await openBeltEarthquake(page,'63996',5);
  await expect(page).toHaveTitle('三國·大陸戰役');
  await expect(page).toHaveURL(/\/Three-Kingdoms2-King-mainland\/$/);
  await expect(page.locator('vite-error-overlay,nextjs-portal')).toHaveCount(0);
@@ -2218,7 +2182,7 @@ test('Disaster 1.4 aftershocks damage unrepaired homes and close restored roads'
 });
 
 test('Disaster 1.3 shelters displaced residents and rebuilds the city warehouse',async({page},testInfo)=>{
- const report=await openBeltEarthquake(page,'28106',true,true);
+ const report=await openBeltEarthquake(page,'28106',4);
  await expect(report.locator('.event-facts')).toContainText(/九真 Ⅶ.*待安置 100.*民居受損.*2 段陸路/);
  await dismissHistoryOpening(page);
  await page.locator('#city-jump').selectOption('jiuzhen');
@@ -2270,7 +2234,7 @@ test('Disaster 1.3 shelters displaced residents and rebuilds the city warehouse'
 });
 
 test('Disaster 1.2 posts one city loss with closed roads and restores it without another debit',async({page})=>{
- const report=await openBeltEarthquake(page,'28106',true);
+ const report=await openBeltEarthquake(page,'28106',3);
  await expect(report.locator('.event-facts')).toContainText(/九真 Ⅶ.*設施災損 \+3.*倉糧 −882.*人口流失 100.*2 段陸路/);
  await dismissHistoryOpening(page);
  const signs=page.locator('#world-map [data-road-sign^="quake-"]');
@@ -2298,7 +2262,7 @@ test('Disaster 1.2 posts one city loss with closed roads and restores it without
 });
 
 test('Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads',async({page})=>{
- const report=await openBeltEarthquake(page,'28106');
+ const report=await openBeltEarthquake(page,'28106',2);
  await expect(report.locator('.event-facts')).toContainText(/越北馬江.*M6\.4.*九真 Ⅶ.*2 段陸路/);
  await dismissHistoryOpening(page);
  const map=page.locator('#world-map');
@@ -2318,7 +2282,7 @@ test('Disaster 1.1 Vietnam earthquake links one bulletin to two closed roads',as
 });
 
 test('Disaster 1.1 island epicentre survives an actual save and map language change',async({page},testInfo)=>{
- const report=await openBeltEarthquake(page,'4848');
+ const report=await openBeltEarthquake(page,'4848',2);
  await expect(report.locator('.event-facts')).toContainText(/臺灣西部.*M7\.7.*13.*夷洲 Ⅶ.*陸路未/);
  await assertEventScene(page,report,'earthquake');
  await dismissHistoryOpening(page);
@@ -2566,6 +2530,12 @@ async function historyScreenshot(page,testInfo,name,{fullPage=true}={}){
 
 async function dismissHistoryOpening(page){
  const events=page.locator('#event-dialog');
+ if(await events.locator('[data-event-history-back]').isVisible()){
+  await events.locator('[data-event-history-back]').click();
+  await events.locator('[data-event-history-close]').click();
+  await expect(events).toBeHidden();
+  return;
+ }
  await expect(events).toBeVisible();
  const skip=events.locator('[data-event-skip]');
  await (await skip.count()?skip:events.locator('[data-event-next]')).click();
@@ -3525,7 +3495,7 @@ test('successful recruitment preserves source initial body and applies dynamic p
  await opening(page);
  await page.locator('#scenario').selectOption('mainland184-02');
  await page.locator('input[name=faction][value=han]').check();
- await page.locator('.setup-options:not(#setup-experiments) > summary').click();
+ await page.locator('.setup-options > summary').click();
  await page.locator('.seed-settings > summary').click();
  await page.locator('#seed').fill('2026');await page.locator('#begin').click();
  await expect(page.locator('#allocate')).toBeEnabled({timeout:90_000});
@@ -3906,8 +3876,11 @@ test('facility visits, trade, study, equipment, prevention and town development 
 
 test('a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger',async({page},testInfo)=>{
  await opening(page);await page.locator('#scenario').selectOption('mainland217-07');
- await page.locator('input[name=faction][value=wei]').check();await page.locator('#begin').click();
- await expect(page.locator('#city-facilities')).toBeEnabled({timeout:90_000});await waitIdle(page);await dismissHistoryOpening(page);
+ await page.locator('input[name=faction][value=wei]').check();
+ // This save exercises the monthly August drought before Disaster 1.12 moved it to the ten-day clock.
+ await loadLegacyCampaign(page);
+ await expect(page.locator('#city-facilities')).toBeEnabled({timeout:90_000});await waitIdle(page);
+ await expect(page.locator('#event-dialog')).toBeHidden();
  const read=()=>page.evaluate(async()=>{const a=await fetch('/api/save'),b=await fetch('/api/state');if(!a.ok||!b.ok)throw new Error('Read-only disaster state failed');const result=await b.json(),view=result.view||result;return {save:await a.json(),income:view.catalog.city_income};});
  const original=await read();expect(original.save.state.month).toBe(7);expect(original.save.state.player).toBe('wei');
  const catalog=JSON.parse(await readFile(new URL('../game/data/campaigns/217-07.json',import.meta.url),'utf8'));
@@ -5183,19 +5156,7 @@ test('original development commands keep pure quotes, real costs and portable sa
 test('road relief starts in full mode and settles a real aid delivery and return',async({page},testInfo)=>{
  const touch=testInfo.project.name==='touch-chromium';
  await opening(page);
- await page.locator('#setup-experiments > summary').click();
- await expect(page.locator('#road-safety-option')).toHaveValue('full');
- await expect(page.locator('#army-ration-budget-option')).toBeChecked();
- const nodeRefill=page.locator('#node-refill-option'),nodeWait=page.locator('#node-wait-option');
- await expect(nodeWait).toBeChecked();
- await page.locator('#winter-climate-option').uncheck();
- await expect(nodeWait).toBeDisabled();
- await expect(nodeWait).not.toBeChecked();
- await page.locator('#winter-climate-option').check();
- await nodeRefill.check();await expect(nodeWait).toBeEnabled();
- await nodeWait.check();await expect(nodeWait).toBeChecked();
- await nodeRefill.uncheck();await expect(nodeWait).toBeDisabled();await expect(nodeWait).not.toBeChecked();
- await page.locator('#winter-climate-option').uncheck();
+ await expect(page.locator('#setup-experiments')).toHaveCount(0);
  const fixture=execFileSync(process.env.PYTHON||'python3',['-B','-c',`
 import json, sys
 sys.path[:0]=['source','tests']
@@ -5262,26 +5223,13 @@ test('wharf facilities default to current routing and dispatch a real river rela
  await opening(page);
  await expect(page.locator('[data-map-wharf]')).toHaveCount(0);
  await page.locator('#scenario').selectOption('mainland227-02');
- await page.locator('#setup-experiments > summary').click();
- const option=page.locator('#infrastructure-option');
- await expect(option).toHaveValue('3043');
- await expect(option.locator('option')).toHaveCount(4);
- await expect(option.locator('option[value="308"]')).toContainText('V3.0.8');
- const doubleDispatch=page.locator('#transport-double-dispatch-option');
- await page.locator('#transport-capacity-option').uncheck();
- await expect(doubleDispatch).toBeDisabled();
- await expect(doubleDispatch).not.toBeChecked();
- await page.locator('#ai-logistics-212-option').uncheck();
  await page.locator('input[name=faction][value=shu]').check();
  await expect(page.locator('#seed')).toHaveValue('2026');
  await page.locator('#begin').click();
  await waitIdle(page);await dismissHistoryOpening(page);
  await expect(page.locator('[data-map-wharf]')).toHaveCount(6,{timeout:90_000});
  const original=await tacticalSave(page);
- expect(original.state.extension.transport_infrastructure_rules_version).toBe(3043);
- expect(original.state.extension.transport_capacity_rules_version).toBeUndefined();
- expect(original.state.extension).toMatchObject({weather_rules_version:23,transport_coordination_rules_version:30412,
-  route_safety_mode:'full',ai_logistics_strategy_version:211});
+ assertCurrentRules(original);
  // Keyboard interaction uses the same map marker on desktop and touch layouts.
  await page.locator('[data-map-wharf="wharf-fuling"]').press('Enter');
  const panel=page.locator('#dialog [data-infrastructure]');
@@ -5315,12 +5263,10 @@ test('wharf facilities default to current routing and dispatch a real river rela
  expect(sent.state.rng).toEqual(before.state.rng);
  await closeDialog(page);
  await page.locator('#main-menu').click();
- await page.locator('#setup-experiments > summary').click();
- await expect(page.locator('#transport-capacity-option')).toBeChecked();
- await expect(page.locator('#transport-double-dispatch-option')).toBeChecked();
- await expect(page.locator('#ai-logistics-212-option')).toBeChecked();
+ await expect(page.locator('#setup-experiments')).toHaveCount(0);
+ await expect(page.locator('#inspector')).not.toContainText(/実験ルール|實驗規則/);
  await page.locator('#cancel-setup').click();
- expect((await tacticalSave(page)).state.extension.transport_capacity_rules_version).toBeUndefined();
+ expect(await tacticalSave(page)).toEqual(sent);
  expect(errors.get(page)).toEqual([]);
 });
 
@@ -5337,11 +5283,9 @@ print(json.dumps(case.session.export_save(compact=True),ensure_ascii=False,separ
  await opening(page);
  await page.locator('#scenario').selectOption('mainland217-07');
  await page.locator('input[name=faction][value=wei]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#epidemic-disaster-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(15);
+ assertCurrentRules(await tacticalSave(page));
  await page.locator('#load').click();
  await page.locator('#save-file').setInputFiles({name:'epidemic.json',mimeType:'application/json',buffer});
  await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
@@ -5397,16 +5341,15 @@ for turn in (2,3):
  await opening(page);
  await page.locator('#scenario').selectOption('mainland208-10');
  await page.locator('input[name=faction][value=wei]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#refugee-disaster-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(14);
+ assertCurrentRules(await tacticalSave(page));
  const modal=page.locator('#map-disasters');
  for(const [i,data] of saves.entries()){
   await page.locator('#load').click();
   await page.locator('#save-file').setInputFiles({name:'migration.json',mimeType:'application/json',buffer:Buffer.from(data)});
   await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(14);
   const snapshot=await tacticalSave(page);
   if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
   await page.locator('#map-layers').click();
@@ -5448,16 +5391,15 @@ for turn in (4,7):
  await opening(page);
  await page.locator('#scenario').selectOption('mainland208-10');
  await page.locator('input[name=faction][value=wei]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#linked-disaster-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
- expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(13);
+ assertCurrentRules(await tacticalSave(page));
  const modal=page.locator('#map-disasters');
  async function loadTurn(i){
   await page.locator('#load').click();
   await page.locator('#save-file').setInputFiles({name:'weather.json',mimeType:'application/json',buffer:Buffer.from(saves[i])});
   await expect(page.locator('#dialog')).toBeHidden();await waitIdle(page);
+  expect((await tacticalSave(page)).state.extension.road_disasters.version).toBe(13);
   if(await page.locator('#map-road-key').isHidden())await page.locator('#map-roads').click();
  }
  await loadTurn(0);
@@ -5499,9 +5441,6 @@ test('Map 2.3 grain stocks, monthly bills, reserve days and disaster losses foll
  expect(new URL(page.url()).pathname).toBe('/Three-Kingdoms2-King-mainland/');
  await page.locator('#scenario').selectOption('mainland208-10');
  await page.locator('input[name=faction][value=wei]').check();
- await page.locator('#setup-experiments > summary').click();
- await page.locator('#linked-disaster-option').check();
- await page.locator('#public-granary-option').check();
  await page.locator('#begin').click();await waitIdle(page);
  if(await page.locator('#event-dialog').isVisible())await dismissHistoryOpening(page);
  const original=await tacticalSave(page),catalog=await read();

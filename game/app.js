@@ -543,20 +543,12 @@ function openDialog(title,body,actions,{allocation=null}={}){
  return generation;
 }
 function refreshLifespanLabels(){
- for(const [id,labels] of [['lifespan',lifespanLabels],['road-safety-option',roadSafetyModes],
-                           ['transport-coordination-option',coordinationModes]]){
-  for(const option of $('#'+id)?.options||[]){
-   option.dataset.l10nNative=GameI18n.locale;
-   option.textContent=battlePlain(...labels[option.value]);
-  }
+ for(const option of $('#lifespan')?.options||[]){
+  option.dataset.l10nNative=GameI18n.locale;
+  option.textContent=battlePlain(...lifespanLabels[option.value]);
  }
 }
 
-const coordinationModes={
- 0:['關閉','無効'],3041:['V3.0.4.1 任務統籌','V3.0.4.1 任務調整'],
- 30411:['V3.0.4.1.1 需求覆蓋','V3.0.4.1.1 需要の充足'],
- 30412:['V3.0.4.1.2 城內口糧優先','V3.0.4.1.2 都市の食糧を優先']
-};
 const roadSafetyModes={
  off:['關閉','無効'],safety:['安全撤離','安全な撤収'],full:['安全撤離與道路接濟','安全な撤収と道路上の救援']
 };
@@ -652,6 +644,26 @@ function openRoadSafety(){
  }
 }
 
+// Shared by new player and observer campaigns only. Imported campaigns
+// keep their recorded versions, including rules that were originally off.
+function newCampaignRules(){
+ return {
+  public_granary_version:1,disaster_rules_version:15,
+  weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true},
+  ai_logistics_strategy_version:212,army_ration_budget_rules_version:306,
+  node_refill_rules_version:3062,node_wait_rules_version:307,
+  route_safety_rules_version:3053,route_safety_mode:'full',transport_emergency_rules_version:222,
+  regional_market_rules_version:301,regional_trade_automation:true,
+  strategic_granary_rules_version:3021,
+  strategic_granary_options:{proactive:true,winter:true,relay:true,coordination:true,return_safety:true},
+  transport_capacity_rules_version:303,transport_capacity_options:{double_dispatch:true},
+  transshipment_rules_version:304,transport_infrastructure_rules_version:308,
+  transport_coordination_rules_version:30412,grain_timing_rules_version:3083,
+  monsoon_cargo_rules_version:3089,monsoon_followup_rules_version:30810,
+  field_ambush_rules_version:310
+ };
+}
+
 function selectFaction(){
  clearDialogueFeedback();
  setObserverPlaying(false);
@@ -665,20 +677,6 @@ function selectFaction(){
  $('#main-menu').disabled=true;$('#main-menu').setAttribute('aria-expanded','true');
  if($('#faction-diplomacy'))$('#faction-diplomacy').disabled=true;
  if(dialog.open)dialog.close();
- // A new setup starts with the current rules. Scenario changes keep this form's choices.
- let campaignQuakes=0;
- let campaignStorage=false;
- let campaignWinter=false, campaignClimate=true, campaignForecast=true, campaignColdWave=true, campaignEmergency=true;
- let campaignRegional=true, campaignRegionalTrade=true;
- let campaignGranary=true, campaignGranaryCandidate=true, campaignGranaryDispatch=true, campaignGranaryWinter=true, campaignGranaryRelay=true;
- let campaignTransportCapacity=true, campaignDoubleDispatch=true, campaignTransshipment=true;
- let campaignLogistics212=true;
- let campaignTransportCoordination=30412, campaignInfrastructure=3043, campaignRoadSafety='full';
- let campaignGrainTiming=false;
- let campaignMonsoonCargo=false;
- let campaignMonsoonFollowup=false;
- let campaignFieldAmbush=false;
- let campaignArmyRations=true, campaignNodeRefill=true, campaignNodeWait=true;
  const draw=(scenario)=>{
   const option=scenarios.find(x=>x.id===scenario);
   const preferred=option.factions.some(f=>f.id===view.game?.player)?view.game.player:option.factions.some(f=>f.id==='shu')?'shu':option.factions[0].id;
@@ -712,63 +710,8 @@ function selectFaction(){
       <span>${escapeHtml(f.captain)} · ${escapeHtml(mapCityName(f.city))}</span>
     </span><span class="faction-choice-resources" data-faction-resources="${f.id}">${setupResourceSummary(f.id,option,true)}</span></span>
   </label>`).join('')}</div>
-  <p id="setup-summary" class="small" aria-live="polite"></p><details class="setup-options" id="setup-experiments"><summary>${battleText('實驗規則','実験ルール')}</summary>
-  <fieldset id="disaster-options">
-   <legend>${battleText('災害規則','災害ルール')}</legend>
-   <label class="setup-winter"><input type="radio" name="quakes" value="0" ${campaignQuakes===0?'checked':''}> ${battleText('關閉','オフ')}</label>
-   <label class="setup-winter"><input id="epidemic-disaster-option" type="radio" name="quakes" value="15" ${campaignQuakes===15?'checked':''}> ${battleText('Disaster 1.14 · 含 1.13，持續疫病、跨城傳播、救治與隔離','Disaster 1.14 · 1.13 に加え、疫病の推移・都市間の伝播・救護と隔離')}</label>
-   <label class="setup-winter"><input id="refugee-disaster-option" type="radio" name="quakes" value="14" ${campaignQuakes===14?'checked':''}> ${battleText('Disaster 1.13 · 含 1.12，戰亂與饑荒流民、跨境遷徙、震災與疫病加重','Disaster 1.13 · 1.12 に加え、戦乱と飢饉の避難民、越境移住、震災と疫病の深刻化')}</label>
-   <label class="setup-winter"><input id="linked-disaster-option" type="radio" name="quakes" value="13" ${campaignQuakes===13?'checked':''}> ${battleText('Disaster 1.12 · 含 1.11，全年水旱、天災連動、跨月減產與赤壁軍疫調整','Disaster 1.12 · 1.11 に加え、通年の水害・干ばつ、災害の連鎖、翌月の減収と赤壁の軍疫調整')}</label>
-   <label class="setup-winter"><input id="response-disaster-option" type="radio" name="quakes" value="12" ${campaignQuakes===12?'checked':''}> ${battleText('Disaster 1.11 · 包含 1.10，電腦救災與民政官提案，採納才消耗命令書','Disaster 1.11 · 1.10 に加え、各勢力の災害対応と民政官の提案。採用時のみ命令書を消費')}</label>
-   <label class="setup-winter"><input id="compound-disaster-option" type="radio" name="quakes" value="11" ${campaignQuakes===11?'checked':''}> ${battleText('Disaster 1.10 · 包含 1.9，同城多災累加，減產達 100% 即絕收','Disaster 1.10 · 1.9 に加え、同じ都市の災害が重なり減収が 100% に達すると収穫なし')}</label>
-   <label class="setup-winter"><input id="harvest-disaster-option" type="radio" name="quakes" value="10" ${campaignQuakes===10?'checked':''}> ${battleText('Disaster 1.9 · 包含 1.8，七類天災分級減產與圖文災報','Disaster 1.9 · 1.8 に加えて七種の災害による段階別の減収と絵入りの報告')}</label>
-   <label class="setup-winter"><input id="chronicle-disaster-option" type="radio" name="quakes" value="9" ${campaignQuakes===9?'checked':''}> ${battleText('Disaster 1.8 · 包含 1.7 及興平饑荒、赤壁軍疫、建安與洛陽大疫','Disaster 1.8 · 1.7 に加えて興平の飢饉、赤壁の軍疫、建安と洛陽の大疫')}</label>
-   <label class="setup-winter"><input id="regional-disaster-option" type="radio" name="quakes" value="8" ${campaignQuakes===8?'checked':''}> ${battleText('Disaster 1.7 · 地震、沙塵暴、颱風、蝗災、寒潮、雹災、雪災與霜災','Disaster 1.7 · 地震・砂塵嵐・台風・蝗害・寒波・雹害・雪害・霜害')}</label>
-   <label class="setup-winter"><input id="quake-field-option" type="radio" name="quakes" value="7" ${campaignQuakes===7?'checked':''}> ${battleText('Disaster 1.6 · 在途受災、斷路救援、戰場震災與流民遷徙','Disaster 1.6 · 行軍被害、救援、戦場の震災と避難民の移住')}</label>
-   <label class="setup-winter"><input id="quake-cascade-option" type="radio" name="quakes" value="6" ${campaignQuakes===6?'checked':''}> ${battleText('Disaster 1.5 · 餘震、軍民傷亡、城牆受損、堰塞湖、疫病與海嘯','Disaster 1.5 · 余震、軍民の死傷、城壁被害、土砂ダム、疫病と津波')}</label>
-   <label class="setup-winter"><input id="quake-aftershock-option" type="radio" name="quakes" value="5" ${campaignQuakes===5?'checked':''}> ${battleText('Disaster 1.4 · 強震後 9 旬內可能發生餘震，民居和道路可再次受損','Disaster 1.4 · 強震後 9 旬は余震の可能性があり、家屋や道路が再び被災します')}</label>
-   <label class="setup-winter"><input id="quake-recovery-option" type="radio" name="quakes" value="4" ${campaignQuakes===4?'checked':''}> ${battleText('Disaster 1.3 · 房舍受損、流民安置與重建（建議搭配分級官倉）','Disaster 1.3 · 家屋被害、避難民の受け入れと復興（官倉の等級制を推奨）')}</label>
-   <label class="setup-winter"><input id="quake-loss-option" type="radio" name="quakes" value="3" ${campaignQuakes===3?'checked':''}> ${battleText('Disaster 1.2 · 斷路、城池受損、人口流失與糧損','Disaster 1.2 · 通行止め、都市被害、人口流出と兵糧損失')}</label>
-   <label class="setup-winter"><input id="seismic-belt-option" type="radio" name="quakes" value="2" ${campaignQuakes===2?'checked':''}> ${battleText('Disaster 1.1 · 地震帶、城池烈度與斷路','Disaster 1.1 · 地震帯・都市の震度と通行止め')}</label>
-   <label class="setup-winter"><input id="road-disaster-option" type="radio" name="quakes" value="1" ${campaignQuakes===1?'checked':''}> ${battleText('Disaster 1.0 · 僅在陸路發震','Disaster 1.0 · 陸路のみで発生')}</label>
-  </fieldset>
-  <label class="setup-winter"><input id="public-granary-option" type="checkbox" ${campaignStorage?'checked':''}> ${battleText('分級官倉 · 九級容量、糧倉擴建與本拠加成','官倉の等級制 · 九段階の容量、増築と本拠補正')}</label>
-  <label class="setup-winter"><input id="winter-weather-option" type="checkbox" ${campaignWinter?'checked':''}> ${battleText('改用舊版冬季天氣 V2.2.1','旧版の冬季天候 V2.2.1 を使用する')}</label>
-  <label class="setup-winter"><input id="winter-climate-option" type="checkbox" ${campaignClimate?'checked':''}> ${battleText('啟用冬季氣候與農業 V2.3（實驗）','冬季気候・農業 V2.3 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="winter-forecast-option" type="checkbox" ${campaignForecast?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('季節預報 V2.3.1（需啟用冬季氣候與農業）','季節予報 V2.3.1（冬季気候・農業が必要）')}</label>
-  <label class="setup-winter"><input id="winter-cold-wave-option" type="checkbox" ${campaignColdWave?'checked':''} ${campaignClimate?'':'disabled'}> ${battleText('啟用江南異常寒潮（實驗）','江南の異常寒波を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="transport-emergency-option" type="checkbox" ${campaignEmergency?'checked':''}> ${battleText('啟用運輸應急 V2.2.2（實驗）','輸送の緊急対応 V2.2.2 を有効にする（実験）')}</label>
-  <label class="field" for="road-safety-option">${battleText('糧道安全 V3.0.5（實驗）','補給路の安全 V3.0.5（実験）')}
-  <select id="road-safety-option">${Object.entries(roadSafetyModes).map(([key,labels])=>`<option value="${key}" data-l10n-native="${GameI18n.locale}" ${campaignRoadSafety===key?'selected':''}>${escapeHtml(labels[GameI18n.locale==='ja'?1:0])}</option>`).join('')}</select></label>
-  <label><input id="army-ration-budget-option" type="checkbox" ${campaignArmyRations?'checked':''}> ${battleText('實驗：行軍備糧預測','試験機能：行軍の携行糧予測')}</label>
-  <label><input id="node-refill-option" type="checkbox" ${campaignNodeRefill?'checked':''}> ${battleText('實驗：途中補糧保留城糧（需啟用冬季天候）','試験機能：中継補給と都市の食糧確保（冬季天候が必要）')}</label>
-  <label><input id="node-wait-option" type="checkbox" ${campaignNodeWait?'checked':''} ${campaignNodeRefill&&(campaignWinter||campaignClimate)?'':'disabled'}> ${battleText('實驗：缺糧滯留時評估救援與撤回','試験機能：兵糧不足で足止めされた部隊の補給・撤退判断')}</label>
-  <label class="setup-winter"><input id="regional-market-option" type="checkbox" ${campaignRegional?'checked':''}> ${battleText('啟用區域市場 V3.0.1（實驗）','地域市場 V3.0.1 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="regional-auto-trade-option" type="checkbox" ${campaignRegionalTrade?'checked':''} ${campaignRegional?'':'disabled'}> ${battleText('啟用 AI 自動商業貿易（實驗）','AIの自動商業取引を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="strategic-granary-option" type="checkbox" ${campaignGranary?'checked':''}> ${battleText('啟用戰略糧倉 V3.0.2（實驗）','戦略備蓄 V3.0.2 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="strategic-granary-candidate-option" type="checkbox" ${campaignGranaryCandidate?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('使用 V3.0.2.1 候選調糧規則','V3.0.2.1 の候補ルールを使用する')}</label>
-  <label class="setup-winter"><input id="ai-logistics-212-option" type="checkbox" ${campaignLogistics212?'checked':''}> ${battleText('使用 AI 後勤策略 V2.1.2','AI 兵站方針 V2.1.2 を使用する')}</label>
-  <label class="setup-winter"><input id="transport-capacity-option" type="checkbox" ${campaignTransportCapacity?'checked':''}> ${battleText('啟用水陸運輸容量 V3.0.3（實驗）','水陸輸送容量 V3.0.3 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="transport-double-dispatch-option" type="checkbox" ${campaignTransportCapacity&&campaignDoubleDispatch?'checked':''} ${campaignTransportCapacity?'':'disabled'}> ${battleText('每城每旬最多派出兩支運輸隊','各都市で1旬に輸送隊を2隊まで派遣する')}</label>
-  <label class="field setup-winter">${battleText('河埠接駁（實驗）','河港での積み替え（実験）')}
-   <select id="infrastructure-option">${[
-    [0,'關閉','無効'],[3042,'V3.0.4.2 舊選路','V3.0.4.2 従来の経路選択'],
-    [3043,'V3.0.4.3 比較往返成本','V3.0.4.3 往復費用で比較'],
-    [308,'V3.0.8 河埠與調糧協同','V3.0.8 河港と糧輸送の連携'],
-   ].map(([value,zh,ja])=>'<option value="'+value+'" '+(campaignInfrastructure===value?'selected':'')+'>'+battleText(zh,ja)+'</option>').join('')}</select>
-  </label>
-  <label class="setup-winter"><input id="transshipment-option" type="checkbox" ${campaignTransshipment?'checked':''}> ${battleText('啟用城池中轉 V3.0.4（實驗）','都市間の積み替え V3.0.4 を有効にする（実験）')}</label>
-  <label class="setup-winter"><input id="monsoon-cargo-option" type="checkbox" ${campaignMonsoonCargo&&campaignTransportCoordination===30412?'checked':''} ${campaignTransportCoordination===30412?'':'disabled'}> ${battleText('季風海運按到貨下限估算缺糧（實驗）','季節風航路は到着量の下限で食糧不足を予測する（実験）')}</label>
-  <label class="setup-winter"><input id="field-ambush-option" type="checkbox" ${campaignFieldAmbush?'checked':''}> ${battleText('戰場伏兵：雙方各設一處，五日到期（實驗）','戦場の伏兵：両軍各一か所、五日で失効（実験）')}</label>
-  <label class="setup-winter"><input id="monsoon-followup-option" type="checkbox" ${campaignMonsoonFollowup&&campaignMonsoonCargo&&campaignTransportCoordination===30412?'checked':''} ${campaignMonsoonCargo&&campaignTransportCoordination===30412?'':'disabled'}> ${battleText('季風海運追加補給時比較陸路（實驗）','季節風下の追加補給で陸路と比較する（実験）')}</label>
-  <label class="setup-winter"><input id="grain-timing-option" type="checkbox" ${campaignGrainTiming&&campaignTransportCoordination===30412?'checked':''} ${campaignTransportCoordination===30412?'':'disabled'}> ${battleText('遠期追加調糧可延一旬複核（實驗）','先の追加調達を1旬後に再評価する（実験）')}</label>
-  <label class="field" for="transport-coordination-option">${battleText('AI 輸送統籌','AIの輸送調整')}
-   <select id="transport-coordination-option">${Object.entries(coordinationModes).map(([value,labels])=>
-    `<option value="${value}" data-l10n-native="${GameI18n.locale}" ${campaignTransportCoordination===Number(value)?'selected':''}>${battlePlain(...labels)}</option>`).join('')}</select></label>
-  <label class="setup-winter"><input id="strategic-dispatch-option" type="checkbox" ${campaignGranaryDispatch?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('啟用 AI 主動調糧','AIの事前輸送を有効にする')}</label>
-  <label class="setup-winter"><input id="strategic-winter-option" type="checkbox" ${campaignGranaryWinter?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('啟用冬季戰略儲備','冬季備蓄を有効にする')}</label>
-  <label class="setup-winter"><input id="strategic-relay-option" type="checkbox" ${campaignGranaryRelay?'checked':''} ${campaignGranary?'':'disabled'}> ${battleText('啟用單站中轉（實驗）','1都市での積み替えを有効にする（実験）')}</label>
-  </details><details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
+  <p id="setup-summary" class="small" aria-live="polite"></p>
+  <details class="setup-options"><summary><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">進階設定與劇本資料</span><span data-locale-only="ja" data-l10n-native="ja">詳細設定・シナリオ資料</span></summary><details class="difficulty-notes"><summary>游戏难度</summary><p class="small" id="difficulty-help">简单：较少进攻，使用普通攻击；普通：长期目标、双路协同；困难：更积极进攻、三路协同与完整计略评估。各档沿用相同的资源与战斗规则。</p></details>
   ${option.main_scenario?`<details class="scenario-notes"><summary>剧本资料与配置范围</summary>${scenarioKind}<p>${escapeHtml(option.main_scenario.summary)}</p>${scenarioExtra}<p>本作${option.cities}城改编，现有${option.configured}份完整属性。${option.main_scenario.virtue_default_policy?'部分德值按用户指定暂设60，人物库可查评分来源。':''}新年代的部分归属为前后快照推定，未确认者不自动入场。</p>${option.main_scenario.city_chronology_note?`<p class="small">${escapeHtml(option.main_scenario.city_chronology_note)}</p>`:''}${scenarioSource}</details>`:scenarioKind}
   <details class="seed-settings"><summary>随机种子</summary><label class="seed-label" for="seed">随机种子<input id="seed" type="number" min="1" max="4294967295" step="1" value="2026" aria-describedby="seed-help"></label><p id="seed-help" class="small">控制招募、战斗等随机判定；相同种子与操作可重现战局。</p></details></details></div>`;
   $('#inspector').classList.add('setup-menu');
@@ -785,85 +728,6 @@ function selectFaction(){
   $('#scenario').onchange=()=>draw($('#scenario').value);
   $('#difficulty').onchange=()=>{campaignDifficulty=$('#difficulty').value;};
   $('#lifespan').onchange=()=>{campaignLifespan=$('#lifespan').value;};
-  $('#public-granary-option').onchange=event=>{campaignStorage=event.target.checked;};
-  $('#disaster-options').onchange=event=>{campaignQuakes=Number(event.target.value);};
-  const winterOption=$('#winter-weather-option'),climateOption=$('#winter-climate-option');
-  const forecastOption=$('#winter-forecast-option'),waveOption=$('#winter-cold-wave-option');
-  const waitOption=$('#node-wait-option');
-  const refreshNodeWait=()=>{
-   waitOption.disabled=!(campaignNodeRefill&&(campaignWinter||campaignClimate));
-   if(waitOption.disabled)waitOption.checked=campaignNodeWait=false;
-  };
-  const refreshWeatherOptions=()=>{
-   refreshNodeWait();
-   winterOption.checked=campaignWinter;climateOption.checked=campaignClimate;
-   waveOption.disabled=!campaignClimate;
-   forecastOption.disabled=!campaignClimate;
-   if(!campaignClimate){
-    waveOption.checked=campaignColdWave=false;
-    forecastOption.checked=campaignForecast=false;
-   }
-  };
-  winterOption.onchange=event=>{
-   campaignWinter=event.target.checked;
-   if(campaignWinter)campaignClimate=false;
-   refreshWeatherOptions();
-  };
-  climateOption.onchange=event=>{
-   campaignClimate=event.target.checked;
-   if(campaignClimate)campaignWinter=false;
-   refreshWeatherOptions();
-  };
-  waveOption.onchange=event=>{campaignColdWave=event.target.checked;};
-  forecastOption.onchange=event=>{campaignForecast=event.target.checked;};
-  $('#road-safety-option').onchange=event=>{campaignRoadSafety=event.target.value;};
-  $('#army-ration-budget-option').onchange=event=>{campaignArmyRations=event.target.checked;};
-  $('#node-refill-option').onchange=event=>{campaignNodeRefill=event.target.checked;refreshNodeWait();};
-  waitOption.onchange=event=>{campaignNodeWait=event.target.checked;};
-  $('#transport-emergency-option').onchange=event=>{campaignEmergency=event.target.checked;};
-  $('#regional-market-option').onchange=event=>{
-   campaignRegional=event.target.checked;
-   const trade=$('#regional-auto-trade-option');trade.disabled=!campaignRegional;
-   if(!campaignRegional)trade.checked=campaignRegionalTrade=false;
-  };
-  $('#regional-auto-trade-option').onchange=event=>{campaignRegionalTrade=event.target.checked;};
-  $('#strategic-granary-option').onchange=event=>{
-   campaignGranary=event.target.checked;
-   for(const id of ['#strategic-granary-candidate-option','#strategic-dispatch-option','#strategic-winter-option','#strategic-relay-option'])$(id).disabled=!campaignGranary;
-  };
-  $('#strategic-granary-candidate-option').onchange=event=>{campaignGranaryCandidate=event.target.checked;};
-  $('#ai-logistics-212-option').onchange=event=>{campaignLogistics212=event.target.checked;};
-  const doubleDispatchOption=$('#transport-double-dispatch-option');
-  $('#transport-capacity-option').onchange=event=>{
-   campaignTransportCapacity=event.target.checked;
-   doubleDispatchOption.disabled=!campaignTransportCapacity;
-   doubleDispatchOption.checked=campaignTransportCapacity&&campaignDoubleDispatch;
-  };
-  doubleDispatchOption.onchange=event=>{campaignDoubleDispatch=event.target.checked;};
-  $('#transshipment-option').onchange=event=>{campaignTransshipment=event.target.checked;};
-  $('#infrastructure-option').onchange=event=>{campaignInfrastructure=Number(event.target.value);};
-  const monsoonCargoOption=$('#monsoon-cargo-option');
-  $('#field-ambush-option').onchange=event=>{campaignFieldAmbush=event.target.checked;};
-  const followupOption=$('#monsoon-followup-option');
-  const refreshFollowup=()=>{
-   followupOption.disabled=!monsoonCargoOption.checked;
-   followupOption.checked=!followupOption.disabled&&campaignMonsoonFollowup;
-  };
-  followupOption.onchange=event=>{campaignMonsoonFollowup=event.target.checked;};
-  monsoonCargoOption.onchange=event=>{campaignMonsoonCargo=event.target.checked;refreshFollowup();};
-  const grainTimingOption=$('#grain-timing-option');
-  grainTimingOption.onchange=event=>{campaignGrainTiming=event.target.checked;};
-  $('#transport-coordination-option').onchange=event=>{
-   campaignTransportCoordination=Number(event.target.value);
-   monsoonCargoOption.disabled=campaignTransportCoordination!==30412;
-   monsoonCargoOption.checked=!monsoonCargoOption.disabled&&campaignMonsoonCargo;
-   refreshFollowup();
-   grainTimingOption.disabled=campaignTransportCoordination!==30412;
-   grainTimingOption.checked=!grainTimingOption.disabled&&campaignGrainTiming;
-  };
-  $('#strategic-dispatch-option').onchange=event=>{campaignGranaryDispatch=event.target.checked;};
-  $('#strategic-winter-option').onchange=event=>{campaignGranaryWinter=event.target.checked;};
-  $('#strategic-relay-option').onchange=event=>{campaignGranaryRelay=event.target.checked;};
   bindNumberInput($('#seed'));
   const start=async f=>{
    const seed=clampNumberInput($('#seed'),true);
@@ -872,31 +736,7 @@ function selectFaction(){
    weatherLayerVisible=false;
    hiddenMapLayers.clear();hiddenMapLayers.add('history');
    if(await command('new',{faction:f,seed,scenario,difficulty:campaignDifficulty,lifespan:campaignLifespan,
-       ...(campaignStorage?{public_granary_version:1}:{}),
-       ...(campaignQuakes?{disaster_rules_version:campaignQuakes}:{}),
-       ...(campaignLogistics212?{ai_logistics_strategy_version:212}:{}),
-       ...(campaignClimate?{weather_rules_version:23,weather_options:{exceptional_cold_wave:campaignColdWave},
-          ...(campaignForecast?{weather_forecast_version:231}:{})}:
-          campaignWinter?{weather_rules_version:221}:{}),
-       ...(campaignArmyRations?{army_ration_budget_rules_version:306}:{}),
-       ...(campaignNodeRefill?{node_refill_rules_version:3062}:{}),
-       ...(campaignNodeWait?{node_wait_rules_version:307}:{}),
-       ...(campaignRoadSafety!=='off'?{route_safety_rules_version:3053,route_safety_mode:campaignRoadSafety}:{}),
-       ...(campaignEmergency?{transport_emergency_rules_version:222}:{}),
-       ...(campaignRegional?{regional_market_rules_version:301}:{}),
-       ...(campaignTransportCapacity?{transport_capacity_rules_version:303,
-         transport_capacity_options:{double_dispatch:campaignDoubleDispatch}}:{}),
-       ...(campaignTransshipment?{transshipment_rules_version:304}:{}),
-       ...(campaignInfrastructure?{transport_infrastructure_rules_version:campaignInfrastructure}:{}),
-       ...(campaignFieldAmbush?{field_ambush_rules_version:310}:{}),
-       ...(campaignMonsoonFollowup&&campaignMonsoonCargo&&campaignTransportCoordination===30412?{monsoon_followup_rules_version:30810}:{}),
-       ...(campaignMonsoonCargo&&campaignTransportCoordination===30412?{monsoon_cargo_rules_version:3089}:{}),
-       ...(campaignGrainTiming&&campaignTransportCoordination===30412?{grain_timing_rules_version:3083}:{}),
-       ...(campaignTransportCoordination?{transport_coordination_rules_version:campaignTransportCoordination}:{}),
-       ...(campaignRegionalTrade?{regional_trade_automation:true}:{}),
-       ...(campaignGranary?{strategic_granary_rules_version:campaignGranaryCandidate?3021:302,
-         strategic_granary_options:{proactive:campaignGranaryDispatch,winter:campaignGranaryWinter,relay:campaignGranaryRelay,
-          ...(campaignGranaryCandidate?{coordination:true,return_safety:true}:{})}}:{})})){
+       ...newCampaignRules()})){
     cityCommandGroups.clear();
     selectedCity=view.catalog.factions.find(x=>x.id===f)?.city||pending.focus;actor=target=null;mapMode='all';dialog.close();render();
     if(isObserver())setObserverPlaying(true);

@@ -1,0 +1,6 @@
+test_registry_is_explicit_complete_and_unknown_modules_fail_closed (test_remake_ci_scoped_runner.ScopedRunnerTests.test_registry_is_explicit_complete_and_unknown_modules_fail_closed) ... ok
+test_global_ui_has_all_browser_groups_without_full_rule_matrix (test_remake_ci_scope.ScopePlanTests.test_global_ui_has_all_browser_groups_without_full_rule_matrix) ... ok
+----------------------------------------------------------------------
+Ran 2 tests in 0.213s
+OK
+browser scopes: all 83 cases registered, both opening batches cover 29 exactly once, scenario-local intersections, full/group union, scoped media and fail-closed invalid plans passed

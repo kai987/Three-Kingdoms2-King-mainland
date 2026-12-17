@@ -107,15 +107,12 @@ try{
   await start.waitFor({timeout:180000});
   await start.click();
   await page.locator('#game-loading-cover').waitFor({state:'hidden'});
-  await page.locator('#setup-experiments > summary').click();
-  const option=page.locator('#transport-capacity-option');
-  assert.equal(await option.isChecked(),true);
-  await page.locator('#strategic-granary-option').uncheck();
+  assert.equal(await page.locator('#setup-experiments').count(),0);
   await page.locator('#begin').click();
-  await option.waitFor({state:'hidden',timeout:120000});
+  await page.locator('#begin').waitFor({state:'hidden',timeout:120000});
   await idle(page);
   assert.equal(await page.evaluate(()=>view.game.extension.transport_capacity_rules_version),303);
-  assert.equal(await page.evaluate(()=>view.game.extension.strategic_granary_rules_version),undefined);
+  assert.equal(await page.evaluate(()=>view.game.extension.strategic_granary_rules_version),3021);
   await load(page,file,'303-capacity-opening.json');
   await openLogistics(page);
   await page.locator('#dialog-language').selectOption(locale);

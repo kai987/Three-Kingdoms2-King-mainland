@@ -1,0 +1,45 @@
+[WebServer] (node:34106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 4 tests using 1 worker
+(node:34107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1548:1 › Map 1.2 combines filtered routes and neutral city losses without changing saves (8.3s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:2284:1 › Disaster 1.1 island epicentre survives an actual save and map language change (11.7s)
+  ✘  3 [desktop-chromium] › tests/browser_ui.spec.mjs:3877:1 › a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger (42.6s)
+(node:34308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Map 2.3 desktop-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:5428:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (28.2s)
+  1) [desktop-chromium] › tests/browser_ui.spec.mjs:3877:1 › a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger
+    Error: expect(locator).toBeVisible() failed
+    Locator:  locator('#event-dialog')
+    Expected: visible
+    Received: hidden
+    Timeout:  30000ms
+    Call log:
+      - Expect "toBeVisible" locator('#event-dialog') with timeout 30000ms
+      - waiting for locator('#event-dialog')
+        59 × locator resolved to <dialog id="event-dialog" aria-labelledby="event-title" aria-describedby="event-description"></dialog>
+           - unexpected value "hidden"
+      2537 |   return;
+      2538 |  }
+    > 2539 |  await expect(events).toBeVisible();
+           |                       ^
+      2540 |  const skip=events.locator('[data-event-skip]');
+      2541 |  await (await skip.count()?skip:events.locator('[data-event-next]')).click();
+      2542 |  await expect(events).not.toBeVisible();
+        at dismissHistoryOpening (tests/browser_ui.spec.mjs:2539:23)
+        at tests/browser_ui.spec.mjs:3882:100
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    build/browser-results/browser_ui-a-natural-Augus-5b69a-s-the-actual-soldier-ledger-desktop-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    Error Context: build/browser-results/browser_ui-a-natural-Augus-5b69a-s-the-actual-soldier-ledger-desktop-chromium/error-context.md
+  1 failed
+    [desktop-chromium] › tests/browser_ui.spec.mjs:3877:1 › a natural August drought shows bilingual illustrated losses and preserves the actual soldier ledger
+  3 passed (1.5m)

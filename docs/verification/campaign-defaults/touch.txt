@@ -1,0 +1,10 @@
+[WebServer] (node:33985) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+Running 4 tests using 1 worker
+(node:33986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [touch-chromium] › tests/browser_ui.spec.mjs:668:1 › new campaigns select the latest experiments and localize the observer transport ledger (6.0s)
+  ✓  2 [touch-chromium] › tests/browser_ui.spec.mjs:1268:1 › graded city granary expands once and survives a browser save (12.7s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1329:1 › Disaster 1.5 reports losses and repairs the city wall once (13.3s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5270:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (13.7s)
+  4 passed (46.7s)

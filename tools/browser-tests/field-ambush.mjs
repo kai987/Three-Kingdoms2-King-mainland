@@ -47,13 +47,10 @@ try {
         const skip=popup.locator('[data-event-skip]');
         await (await skip.count()?skip:popup.locator('[data-event-next]')).click();
       });
-      await page.locator('#setup-experiments > summary').click();
-      const toggle=page.locator('#field-ambush-option');
-      assert.equal(await toggle.isChecked(),false);
-      if(touch) await toggle.check();
+      assert.equal(await page.locator('#setup-experiments').count(),0);
       await page.locator('#begin').click();
       await page.waitForFunction(()=>!busy && !!view.game?.extension);
-      assert.equal((await state()).extension.field_ambush_rules_version,touch?310:undefined);
+      assert.equal((await state()).extension.field_ambush_rules_version,310);
       for(const sample of cases) {
         const legacy=sample.name.startsWith('legacy');
         const input=sample.name==='legacy'?'original-legacy':sample.name==='legacy-wait'?'original-legacy-active':sample.name;

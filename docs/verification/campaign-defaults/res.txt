@@ -1,0 +1,13 @@
+Running 6 tests using 1 worker
+(node:33659) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-resupply] › tests/browser_resupply.spec.mjs:85:1 › a real courier feeds a waiting column at a city and its escorts return home (11.6s)
+  ✓  2 [desktop-resupply] › tests/browser_resupply.spec.mjs:142:1 › a column without rescue loses troops and begins a real return after ten shortage days (6.7s)
+  -  3 [desktop-resupply] › tests/browser_resupply.spec.mjs:157:1 › a V2.1.1 courier shows a funded return and delivers at the real meeting node
+(node:33732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [touch-resupply] › tests/browser_resupply.spec.mjs:85:1 › a real courier feeds a waiting column at a city and its escorts return home (11.5s)
+  ✓  5 [touch-resupply] › tests/browser_resupply.spec.mjs:142:1 › a column without rescue loses troops and begins a real return after ten shortage days (6.7s)
+  -  6 [touch-resupply] › tests/browser_resupply.spec.mjs:157:1 › a V2.1.1 courier shows a funded return and delivers at the real meeting node
+  2 skipped
+  4 passed (45.2s)

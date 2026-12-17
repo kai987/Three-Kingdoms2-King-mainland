@@ -1,5 +1,6 @@
 /* Actual controls and HTTP domain services, with a controlled scenario input. */
 import {test,expect} from '../tools/browser-tests/node_modules/@playwright/test/index.mjs';
+import {execFileSync} from 'node:child_process';
 import {readFile} from 'node:fs/promises';
 import {inflateSync} from 'node:zlib';
 import {approveVisibleOrders} from './browser_order_confirm.mjs';
@@ -17,16 +18,14 @@ test.beforeEach(async({page})=>{
  await page.locator('#game-loading-start').click();
  await expect(page.locator('#game-loading-cover')).not.toBeVisible();
  // This controlled V2.1/V2.1.1 itinerary has fixed meal and return dates.
- const setup=page.locator('#setup-experiments');
- await setup.locator('summary').click();
- for(const checkbox of (await setup.locator('input[type=checkbox]').all()).reverse()){
-  if(await checkbox.isChecked())await checkbox.uncheck();
- }
- await page.locator('#road-safety-option').selectOption('off');
- await page.locator('#infrastructure-option').selectOption('0');
- await page.locator('#transport-coordination-option').selectOption('0');
- await page.locator('input[name=faction][value=shu]').check();await page.locator('#begin').click();
- await expect(page.locator('#end-turn')).toBeEnabled();await expect(page.locator('#event-dialog')).toBeVisible();await dismissEvents(page);
+ const buffer=execFileSync(process.env.PYTHON||'python3',['-B','tests/browser_resupply_fixture.py','--opening'],{
+  cwd:new URL('../',import.meta.url),timeout:30000,maxBuffer:4*1024*1024
+ });
+ await page.locator('#load').click();
+ await page.locator('#save-file').setInputFiles({name:'legacy-resupply.json',mimeType:'application/json',buffer});
+ await expect(page.locator('#dialog')).toBeHidden();
+ await expect(page.locator('#end-turn')).toBeEnabled();
+ await dismissEvents(page);
  // Keep the warehouse stock available for manual rescue and the no-rescue control.
  await page.locator('#city-command-tab-city').click();
  await page.locator('#city-domestic').click();

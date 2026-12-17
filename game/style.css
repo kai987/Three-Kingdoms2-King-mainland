@@ -1302,9 +1302,6 @@ dialog:has([data-domestic-dialog]) .dialog-actions{position:sticky;bottom:-24px;
 .faction-logistics-overview{margin-top:.5rem}
 .faction-logistics-overview th,.faction-logistics-overview td{text-align:center;padding:.35rem .5rem;white-space:nowrap}
 
-#disaster-options{min-width:0;margin:.5rem 0;padding:0 .75rem;border:1px solid currentColor}
-#disaster-options legend{font-size:.9rem}
-.setup-winter{display:flex;align-items:center;gap:.5rem;margin:.6rem 0;font-size:.9rem}
 .map-weather-control button[aria-pressed="true"]{background:#16394f;color:#f4fbff}
 #map-weather-key{border:2px solid #16394f;background:#f4fbff;color:#102a3c;font:12px/1.4 var(--ui);padding:4px 6px}
 .map-weather-snow{stroke:#173b58;stroke-width:2;fill:#f1f8fd}
