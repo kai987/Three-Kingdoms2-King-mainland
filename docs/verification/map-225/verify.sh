@@ -8,6 +8,11 @@ out=build/governance
 mkdir -p "$out"
 dir=docs/verification/map-225
 python3 -B game/build_world_chart.py --check
+python3 -B game/build_campaigns.py --check
+for shard in 1 2 3 4 5 6;do
+    python3 -B tools/ci/run_campaign_tests.py --shard "$shard" --shards 6 --list-only
+done >"$out/shards.jsonl"
+python3 -B -m unittest test_remake_ci_shards
 python3 -B "$dir/check.py" >"$out/scenarios.jsonl"
 python3 -B "$dir/observe.py" >"$out/observer.txt"
 wc -l "$out/scenarios.jsonl" "$out/observer.txt"

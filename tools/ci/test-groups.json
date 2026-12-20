@@ -1098,6 +1098,16 @@
         "save"
       ]
     },
+    "tests/test_remake_world_campaign.py": {
+      "tier": "related",
+      "groups": [
+        "map",
+        "scenarios",
+        "economy",
+        "logistics",
+        "save"
+      ]
+    },
     "tests/test_remake_strategy_lab.py": {
       "tier": "related",
       "groups": [

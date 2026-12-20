@@ -45,3 +45,7 @@ node tools/browser-tests/node_modules/@playwright/test/cli.js test \
 - [observer.txt](observer.txt) 每次實際推進一旬且緊湊存讀，逐行列出劇本、旬次、正前往新據點的行軍和已佔領點。190 年正月士燮從日南自動出兵，第 4 旬佔領林邑。225 年七月六旬、235 年正月三旬都沒有對新增據點發兵，保留零結果。未推演全圖統一。
 - 早期測試把盤盤至狼牙脩的最快路當作必經海路。實測選到了陸路，改為分別指定兩種方式檢查路線 ID。舊道路測試另發現區域相機初始化依賴項被移出，已恢復區域快取鍵和自足的初始化流程。
 - [本機回歸輸出](verify.txt) 記錄 9 組 Node 檢查與 91 項 Python 測試。[瀏覽器結果](browser.txt) 為同一測試在桌面及觸控 Chromium 的逐項輸出。兩者都走過切換開關、區域與人口圖、全域存讀、放大東萊至 586% 及從日南選將向林邑出兵。測試使用靜態 Web 產物中的 Pyodide，沒有操作雲端帳號或線上存檔。
+
+## 首次遠端驗證與修正
+
+[首次 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50637752286) 顯示兩個遺漏。來源檢查要求重算行政圖的通行資料，另有 12 個 Python／Rust 分片在匯入測試前即因新模組未登記而停止。保留全部檢查，以 `NODE_PATH="$PWD/tools/browser-tests/node_modules" node game/build_map_bridges.cjs --passages` 重新生成。與原提交逐項比較，653 條過橋記錄與 283 條通行控制完全相同，只有 `map-realms.js` 來源雜湊更新。29 個劇本重新編譯比對通過。已登記新模組，6 個分片共 214 個測試檔，新檔出現一次。分片測試 7 項與全域戰役測試 4 項重跑通過。
