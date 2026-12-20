@@ -74,6 +74,17 @@ class MessageLocaleTests(unittest.TestCase):
         self.assertIn(INVALID_TRANSPORT_COORDINATION, self.data['exact'])
         self.assertRegex(translate(INVALID_TRANSPORT_COORDINATION, self.data), '[ぁ-ゖァ-ヶ]')
 
+    def test_port_and_canal_log_keeps_amounts_and_places(self):
+        stamp = '208年10月中旬　'
+        for message, fragments in (
+                ('新都 → 合浦 · 沿岸靠泊 會稽，補給 30 糧，休整一日。', ('寄港', '兵糧を30', '1日休養')),
+                ('新都 → 合浦 · 途經 高涼 沿岸遭襲，損兵 8。', ('高涼', '沿岸で襲撃', '兵8名')),
+                ('睢陽渠 · 陳留 本旬支出 6 金，公帑補足 1 金。', ('陳留', '資金6', '公費で1'))):
+            result = translate(stamp+message, self.data)
+            self.assertTrue(result.startswith(stamp))
+            for fragment in fragments:
+                self.assertIn(fragment, result)
+
     def test_diplomacy_log_preserves_date_envoy_target_and_outcome(self):
         for command, japanese in [('親善', '親善'), ('同盟', '同盟'), ('歸還俘虜', '捕虜返還'),
                                   ('請求攻擊', '攻撃要請'), ('請求糧援', '食糧援助要請'), ('勸告投降', '降伏勧告')]:

@@ -41,3 +41,12 @@ TK2_STATIC_TEST_PORT=8899 node tests/browser_static_server.mjs build/web
 ```sh
 NODE_PATH="$PWD/tools/browser-tests/node_modules" node docs/verification/relief-coasts/browser.cjs
 ```
+
+### 日語檢查補正
+
+首輪 CI 50686902558 的前置檢查發現新版安置缺糧提示缺少日文翻譯，未產生測試計畫，後續矩陣未執行。已更新詞典原始碼和產物，保留舊版百人提示，另驗證靠岸、遇襲、運河支出日誌的日期及數字。詞典與四項前置檢查共 16 項通過。
+
+```sh
+python3 -B game/build_message_locales.py
+PYTHONPATH=source:tests:tools/economy-balance python3 -B -m unittest test_remake_message_locales test_remake_save_transfer.SaveTransferTests.test_compact_header_round_trip_and_corrupt_body_are_atomic test_remake_army_ration_budget.ArmyRationBudget.test_opt_in_validation_and_old_format test_v3072_attribution.DomesticTransferEvidenceTests.test_shared_history_budget_keeps_failed_output_and_rejects_a_second_retry
+```
