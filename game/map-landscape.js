@@ -6,11 +6,30 @@
  const version=root?.document?.currentScript?.getAttribute('data-seasons');
  const suffix=/^[a-f0-9]{64}$/i.test(version||'')?'?v='+version:'';
  const asset=(file,query=suffix)=>(root?.GamePaths?.asset('/assets/map-'+file)||'/assets/map-'+file)+query;
- const palette={wei:'#2467ac',shu:'#318345',wu:'#c44632',neutral:'#c3b9a0'};
+ // Final flag and territory pigments. The legacy castle-mask swatches still
+ // live in the catalog. Subduing them a second time collapsed distinct hues.
+ // Values are fixed per faction across all openings, projections and saves.
+ const palette=Object.freeze({
+  wei:'#2467ac',shu:'#318345',wu:'#c44632',neutral:'#c3b9a0',
+  bao_xin:'#441d5f',bian_zhang:'#9c6a9d',cao_zhang:'#0d5734',ding_yuan:'#238a41',
+  dong_zhuo:'#0b95e8',gao_gan:'#0ba7a3',goguryeo:'#1211a0',gongsun:'#9eace2',
+  gongsun_zan:'#770b0b',han:'#9c0b84',han_fu:'#cf180b',han_sui:'#9114f8',
+  han_xuan:'#9a73f7',hua_xin:'#2198ab',jin_xuan:'#14a7a2',kong_rong:'#b9c30b',
+  kong_zhou:'#946553',li_jue:'#f80b76',liu_biao:'#d7f70e',liu_dai:'#59510b',
+  liu_du:'#e68910',liu_yan:'#0bf0cc',liu_you:'#2c2dee',liu_yu:'#a08e0c',
+  liu_zhang:'#0bf0cc',lu_xing:'#f0a42e',lubu:'#bbe0f8',ma_teng:'#f30bf6',
+  nanman:'#1cc6b5',qiao_mao:'#0bae0b',shi_xie:'#620bb0',song_jian:'#f8d28d',
+  sun_jian:'#d65e86',tao_qian:'#0bbcb4',wang_kuang:'#f28126',wang_lang:'#915baf',
+  wu_ju:'#0b96f3',wuhuan:'#0b3533',xu_gong:'#a77519',yellow_turban:'#f1fb18',
+  yuan_shang:'#f890cc',yuan_shao:'#f890cc',yuan_shu:'#bf76f8',yuan_tan:'#a48d6a',
+  yuan_xi:'#9c699e',yuan_yi:'#0b0bfe',zang_ba:'#a47d0b',zhang_chao:'#c30ba3',
+  zhang_chun:'#876ba4',zhang_ji:'#0b580b',zhang_lu:'#0bc00b',zhang_miao:'#0bf40b',
+  zhang_xiu:'#0b580b',zhang_yang:'#86246d',zhao_fan:'#f85bb1'
+ });
  function pigment(owner,accent){
-  if(palette[owner])return palette[owner];
+  if(Object.hasOwn(palette,owner))return palette[owner];
   if(!/^#[0-9a-f]{6}$/i.test(accent))return '#927452';
-  // Reserve extremes of the original RGB palette for flags and small marks.
+  // Custom factions outside the published scenarios retain their catalog tint.
   return '#'+accent.slice(1).match(/../g).map((c,i)=>
    Math.round(parseInt(c,16)*.72+[35,31,25][i]).toString(16).padStart(2,'0')).join('');
  }

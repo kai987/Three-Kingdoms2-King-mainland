@@ -4,7 +4,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const root=__dirname+'/../game/';
 const html=fs.readFileSync(root+'index.html','utf8');
 let last=-1;
-for(const file of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','project-map','map-geo-bridges','map-extent']){
+for(const file of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','project-map','map-geo-bridges','map-extent','map-administration']){
  const index=html.indexOf('/'+file+'.js');
  assert(index>last,file+' load order');last=index;
  require(root+file+'.js');
@@ -40,6 +40,30 @@ for(const id of names){
  assert.deepEqual(p,extent.fromBase(base.position(site)));
  assert(p[0]>0&&p[0]<extent.width&&p[1]>0&&p[1]<extent.height);
 }
+// Check the paint actually applied to banners and lands, independently of
+// the native mask palette. Use the existing mesh so all openings cost one pass.
+const {pigment}=require(root+'map-landscape.js');
+const pigments=new Map(Object.entries({wei:'#2467ac',shu:'#318345',wu:'#c44632',neutral:'#c3b9a0'}));
+const lab=new Map();
+function oklab(hex){
+ if(lab.has(hex))return lab.get(hex);
+ const [r,g,b]=hex.slice(1).match(/../g).map(value=>{
+  const channel=parseInt(value,16)/255;
+  return channel<=.04045?channel/12.92:((channel+.055)/1.055)**2.4;
+ });
+ const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b);
+ const m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b);
+ const s=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);
+ const point=[.2104542553*l+.793617785*m-.0040720468*s,
+  1.9779984951*l-2.428592205*m+.4505937099*s,.0259040371*l+.7827717662*m-.808675766*s];
+ lab.set(hex,point);
+ return point;
+}
+function separation(a,b){
+ const first=oklab(pigments.get(a)),other=oklab(pigments.get(b));
+ return Math.hypot(...first.map((x,i)=>x-other[i]));
+}
+let pairs=0,borders=0;
 const cases={};
 let visits=0;
 for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/.test(f)).sort()){
@@ -52,6 +76,21 @@ for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/
  assert.equal(m,realms.districts(original));
  assert.equal(m.zones,w.zones,'projection change must not recompute the partition');
  assert.equal(m.areas,w.areas);
+ const factions=c.factions.map(f=>f.id);
+ for(const id of [...factions,'neutral']){
+  const paint=pigment(id);
+  assert.equal(paint,pigment(id,'#654321'),id+' should have an assigned display pigment');
+  if(pigments.has(id))assert.equal(paint,pigments.get(id),id);
+  pigments.set(id,paint);
+ }
+ const owners=active.map(r=>c.initial_owners[r.id]||'neutral');
+ const adjacent=new Set(m.edges.map(({a,b})=>[owners[a],owners[b]].sort().join(',')));
+ for(const [i,a] of factions.entries())for(const b of factions.slice(i+1)){
+  const shared=adjacent.has([a,b].sort().join(','));
+  assert(separation(a,b)>=(shared ? .19 : .14),name+' '+a+' vs '+b);
+  pairs++;
+  if(shared)borders++;
+ }
  const {byId}=people.prepare({...wide,game:{cities:{}},catalog:{}});
  let total=0;
  for(const [i,site] of active.entries()){
@@ -63,6 +102,10 @@ for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/
  }
  cases[name]={n:active.length,area:total};
 }
+assert.equal(pairs,2855);assert.equal(borders,551);
+assert.equal(pigments.size,59);
+assert.notEqual(pigment('custom','#123456'),pigment('custom','#654321'));
+console.log('Faction colors:',pairs,'pairs including',borders,'opening borders passed');
 assert.equal(visits,4111);assert.equal(Object.keys(cases).length,29);
 const routeTable=require(root+'config/route-geometry.json').routes;
 let river=0,sea=0;

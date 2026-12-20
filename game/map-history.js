@@ -85,6 +85,17 @@
   return '<g class="embassy-lines" pointer-events="none">'+approach+(stops===originalStops?legs:gulfLegs).map(p=>line(...p)).join('')+'</g>';
  }
  const colors=['#269f99','#dc8160','#b8ad46','#53a6df','#b687c1','#62b580','#e2a54e','#d27192'];
+ // Historical polities keep their own colors when the Wa hypothesis changes.
+ // Commandery colors below remain administrative, independent of ownership.
+ const polities=Object.freeze({
+  yueban:'#59510b',wusun:'#f8d28d',cheshi:'#d65e86',shule:'#bf76f8',qiuci:'#9114f8',
+  yanqi:'#0bf40b',xiyu:'#1211a0',yutian:'#a08e0c',wucha:'#86246d',shanshan:'#0b95e8',
+  gaya:'#9eace2',tsushima:'#0bae0b',iki:'#f30bf6',matsura:'#0b3533',ito:'#d7f70e',
+  na:'#0b0bfe',fumi:'#cf180b',yamatai:'#f28126',kuna:'#0bf0cc',toma:'#620bb0',
+  funan:'#f890cc',linyi:'#2467ac',shan:'#8a78ae',pyu:'#770b0b',jinlin:'#318345',
+  dunxun:'#441d5f',panpan:'#b9c30b',langyaxiu:'#c30ba3',yediao:'#0bbcb4',sidiao:'#946553'
+ });
+ const placeColor=(r,i)=>polities[r.id]||colors[(i*5+Math.floor(i/7))%colors.length];
  const highlights=new Set(['jingzhao','henan','danyang','shujun','jiaozhi','liaodong','wei','changsha','dunhuang','jianan','jiuzhen','luzon','guonei','zhuya','yizhou']);
  const names={W:'魏',U:'吳',S:'蜀',H:'漢末・三國'};
  const frames={core:[111.7,33.5,26,18],west:[85,41.6,26,12],wa:[133.4,33.7,11,5.5],
@@ -170,7 +181,7 @@
   const area=find('#history-region'),list=find('#history-site');
   const records=root.GameHistoricalPlaces.map((r,i)=>{
    const [x,y]=project(...r.ll);
-   return {...r,x,y,color:colors[(i*5+Math.floor(i/7))%colors.length]};
+   return {...r,x,y,color:placeColor(r,i)};
   });
   const groups=[['X',t('西域','西域')],['WKQ',t('倭地及渡海口','倭と海峡')],['FLBIT',t('南海諸國','南海諸国')],['C',t('戰役地名','戦役地名')],['A',t('補錄郡縣','補録郡県')]];
   const home=t('選取地區或城點查看古治與定位依據。州屬與郡界為跨時期概繪。','地名を選んで治所と位置の根拠を確認。州・郡界は異なる時期を含む概略図です。');
@@ -339,5 +350,5 @@
  function openEmbassy(t,record,site){
   open(t,site,null,'embassy','K',false,itinerary(record));
  }
- root.GameMapHistory=Object.freeze({open,openEmbassy,embassy,itinerary,voyageLines});
+ root.GameMapHistory=Object.freeze({open,openEmbassy,embassy,itinerary,voyageLines,placeColor});
 })(globalThis);

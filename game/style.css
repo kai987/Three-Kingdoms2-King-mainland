@@ -1869,4 +1869,11 @@ body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc
  .projection-tools select{border-left:0;border-top:1px solid #a28b5a}
  .projection-tools :is(button,select){min-height:33px;font-size:13px;padding:4px 6px}
  .projection-tools select{max-width:6.5em}
+ /* Let the controls take their own row above the faction list on small maps. */
+ body:not([data-map-screen]) .map-frame:has(#map-topics) #world-map~.projection-tools{
+  position:static;flex:none;flex-direction:row;max-width:none;justify-content:space-between
+ }
+ body:not([data-map-screen]) .map-frame:has(#map-topics) .projection-tools select{
+  border-top:0;border-left:1px solid #a28b5a;min-width:0
+ }
 }
