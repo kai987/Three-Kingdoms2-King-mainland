@@ -3503,12 +3503,19 @@ print(json.dumps(dict(initial_officers=catalog.data['initial_officers'],
   expect(Object.keys(saved.state.cities).sort()).toEqual([...catalog.active_cities].sort());
   const mapOwners=await page.locator('#world-map .city-hit').evaluateAll(nodes=>Object.fromEntries(nodes.map(node=>[node.dataset.city,node.dataset.owner])));
   // The menu shows the garrison before the first ten-day settlement.
-  // Reconcile the live opening with its actual flood/drought receipts and
-  // displaced residents. Unaffected cities must still match exactly.
+  // Weather evacuation precedes camp exposure. Check both debits against
+  // the fixed opening seed, leaving unrelated populations unchanged.
   const impacts=new Map(saved.state.extension.events.items
    .filter(e=>e.turn===saved.state.turn&&e.kind==='city_disaster')
    .map(e=>[e.city_ids[0],e.details]));
-  const displaced=saved.state.extension.road_disasters.recovery;
+  const {recovery:displaced,epidemics,regional}=saved.state.extension.road_disasters;
+  expect(Object.keys(epidemics)).toEqual(scenario==='mainland225-07'?['wujun']:[]);
+  if(scenario==='mainland225-07'){
+   expect(regional.history.at(-1).hits.wujun).toEqual({typhoon:2});
+   expect(displaced.wujun).toMatchObject({displaced:1200,waiting:1200,flight:{weather:1200}});
+   expect(epidemics.wujun).toMatchObject({cause:'camp',start:1,basis:91100,level:2,duration:8,
+    rate:320,last:91,lost:91,ticks:[[100,91100,125]]});
+  }
   let initialSoldiers=0;
   for(const city of previews){
    const loss=impacts.get(city.id);
@@ -3535,7 +3542,7 @@ print(json.dumps(dict(initial_officers=catalog.data['initial_officers'],
    expect(development,`${scenario}/${city.id} first settlement`).toMatchObject({
     land:opening.land-Math.floor(opening.land*rate/100),
     industry:opening.industry-(loss?.disaster==='flood'?Math.floor(opening.industry*rate/100):0),
-    population:opening.population-(displaced[city.id]?.displaced??0),
+    population:opening.population-(displaced[city.id]?.displaced??0)-(epidemics[city.id]?.last??0),
     governance:opening.governance
    });
    expect(mapOwners[city.id],`${scenario}/${city.id} visible map ownership`).toBe(live.owner);
@@ -4909,7 +4916,15 @@ test('Dong Zhuo relocation opens in February 190 with its own bilingual historic
  expect(effects.moved.population).toBe(Math.floor(beforeDevelopment.henan.population*72/10000)*100);
  expect(effects.lost.population).toBe(Math.floor(beforeDevelopment.henan.population*25/10000)*100);
  expect(development.henan.population).toBe(beforeDevelopment.henan.population-effects.moved.population-effects.lost.population);
- expect(development.jingzhao.population).toBe(beforeDevelopment.jingzhao.population+effects.moved.population);
+ // The ten-day flood settlement precedes the dated relocation. Only
+ // the original 98,100 residents are exposed before the 146,200 arrivals.
+ const {regional,recovery,epidemics}=saved.state.extension.road_disasters;
+ expect(beforeRelocation.state.extension.road_disasters.recovery.jingzhao).toBeUndefined();
+ expect(regional.history.at(-1).hits.jingzhao).toEqual({flood:1});
+ expect(recovery.jingzhao).toMatchObject({turn:saved.state.turn,displaced:300,waiting:300,
+  flight:{last:saved.state.turn,weather:300}});
+ expect(epidemics.jingzhao).toBeUndefined();
+ expect(development.jingzhao.population).toBe(beforeDevelopment.jingzhao.population-recovery.jingzhao.displaced+effects.moved.population);
  expect(saved.state.extension.facilities.cities.henan).toMatchObject({town:effects.town_after,damage:effects.damage_after});
  // The relocation does not damage the destination. This seed also
  // settles a separate water disaster in Jingzhao on the same date.

@@ -51,3 +51,9 @@ node tools/browser-tests/node_modules/@playwright/test/cli.js test \
 [首次 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50637752286) 顯示兩個遺漏。來源檢查要求重算行政圖的通行資料，另有 12 個 Python／Rust 分片在匯入測試前即因新模組未登記而停止。保留全部檢查，以 `NODE_PATH="$PWD/tools/browser-tests/node_modules" node game/build_map_bridges.cjs --passages` 重新生成。與原提交逐項比較，653 條過橋記錄與 283 條通行控制完全相同，只有 `map-realms.js` 來源雜湊更新。29 個劇本重新編譯比對通過。已登記新模組，6 個分片共 214 個測試檔，新檔出現一次。分片測試 7 項與全域戰役測試 4 項重跑通過。
 
 [第二次 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50638326201) 已通過來源重建。瀏覽器範圍測試仍預期 83 例，新增全域後實際為 84 例。修正總數，逐一檢查地圖、存檔和劇本的篩選只在對應劇本收錄一次。依工作流順序在本機補跑後續腳本，另發現地圖快取測試的模擬元素缺少 `toggleAttribute`。補上該方法與縮放控制，驗證普通與全域切換會重建地圖，重複渲染時則保留節點。未調整遊戲程式。以 Node 24 依次執行 `tests/test_remake_*.cjs`，78 個檔案逐一通過。
+
+[第三次 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50639422950) 的兩組瀏覽器預期值漏計災後人口變動。以一般戰役、預設規則、種子 2026 重放，保留逐筆人口驗算。
+
+- 225 年七月吳郡的二級颱風使 92,300 人中的 1,200 人撤離。流民營引發二級疫病，首旬按 91,100 人結算，死亡 91 人，餘 91,009 人。檢查首旬僅有一次疫病扣款，其他劇本開局不應出現這筆損失。
+- 190 年二月京兆先受一級水災，98,100 人中撤離 300 人，隨後遷入 146,200 人，餘 244,000 人。檢查撤離帳、災級、結算旬次與遷都帳，確保新到人口不被追扣。
+- [本機重放結果](population.txt) 為桌面、觸控各兩例。沿用上方 Playwright 指令，將篩選改為 `--grep 'Dong Zhuo relocation|first batch of real Worker openings'`。本次僅更新測試及驗收記錄。
