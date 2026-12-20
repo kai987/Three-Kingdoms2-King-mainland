@@ -68,6 +68,7 @@
   const article=dialog.querySelector('article');
   function select(id){
    const w=data[id],sum=account(w,date);
+   const paid=Object.values(date.canalPaid?.[id.slice('historical_canal_'.length)]||{}).reduce((a,b)=>a+b,0);
    for(const item of dialog.querySelectorAll('[data-work]'))item.setAttribute('aria-current',String(item.dataset.work===id));
    const src='/assets/event-scenes/'+w.scene+'.webp';
    const reach=w.course.length?t('兩端城池設立後，竣工開放。','両端の都市が成立し、工事が完了すると開通。'):
@@ -79,7 +80,9 @@
     <div class="canal-figures"><span>${sum.elapsed} / ${w.months*3} ${t('旬','旬')}</span>
     <span>${t('已支','支出')} ${number(sum.spent)} ${t('金','金')}</span>
     <span>${number(sum.labor)} ${t('人日','人日')}</span></div>
-    <p class="canal-note">${t('按每百人每月一金逐旬列支，工役按每日在役估算。公帑獨立核算，不扣城庫。年月與渠線含推定。','百人につき月一金で旬ごとに計上。全員が毎日働く想定。公費は都市の資金と別会計。年月と経路には推定を含む。')}</p>
+    <p class="canal-note">${date.canalPaid?t(
+     `本局沿線城庫累計支出 ${number(paid)} 金。每百人每月一金，按旬分攤，缺額由公帑補足。上方列全期累計預算。`,
+     `今戦役で沿線都市が支払った資金は計 ${number(paid)}。百人につき月一金を旬ごとに分担し、不足は公費で補填。上は着工からの累計予算です。`):t('按每百人每月一金逐旬列支，工役按每日在役估算。公帑獨立核算，不扣城庫。年月與渠線含推定。','百人につき月一金で旬ごとに計上。全員が毎日働く想定。公費は都市の資金と別会計。年月と経路には推定を含む。')}</p>
     ${sources[w.source].map(([name,url])=>`<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ↗</a>`).join(' ')}</section>`;
    article.scrollTop=0;
   }

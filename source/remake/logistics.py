@@ -2728,8 +2728,10 @@ def validate(game, state):
                         or index>0 and load['policy_grain'] is not None):
                     raise ValueError('Logistics physical load')
             from .march_supply import validate as validate_supply,validate_departures
+            from . import seismic_belts
             validate_supply(journey['supply'],quote,journey['departure_turn'],state.turn,game=game,
-                            version=logistics_rules.version(state),allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state))
+                            version=logistics_rules.version(state),allow_road=state.extension.get('route_safety_mode')=='full',allow_quakes=seismic_field.enabled(state),
+                            coastal=seismic_belts.coastal(state))
             supply = journey['supply']
             validate_departures(supply,quote,returning=index>0,game=game)
             if 'road_start' in supply:

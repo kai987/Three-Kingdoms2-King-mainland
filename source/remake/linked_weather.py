@@ -40,7 +40,26 @@ def carry(history, month):
     return {key: min(100, loss)//3 for key, loss in totals.items() if loss >= 3}
 
 
-def water(catalog, data, date, turn, active, hits, draw):
+# Wet months, local flood threshold per thousand and dry-season deficit
+# threshold. In Bengal and the peninsular rain shadow the seasons differ.
+_PROFILES = (
+    ('taxila mathura', (6,7,8,9), 25, 340),
+    ('tamralipti', (6,7,8,9,10), 45, 260),
+    ('madurai anuradhapura', (10,11,12), 31, 295),
+    ('pyu halin shan', (5,6,7,8,9), 18, 300),
+    ('ksetra funan oceo jinlin dunxun', (5,6,7,8,9,10), 32, 235),
+    ('linyi panpan langyaxiu', (9,10,11,12), 34, 205),
+    ('sidiao yediao', (11,12,1,2,3), 30, 185),
+    ('gaya tsushima iki matsura ito na fumi yamatai kuna toma', (6,7,8,9), 24, 175),
+    ('danhan east_xianbei buyeo yilou', (6,7,8), 17, 210),
+    ('wusun yueban cheshi shule qiuci yanqi xiyu yutian wucha shanshan', (4,5,6,7), 6, 345),
+)
+CLIMATE = {key: (keys.split()[0], months, flood, dry) for keys, months, flood, dry in _PROFILES for key in keys.split()}
+TROPICS = frozenset(
+    'tamralipti madurai anuradhapura pyu halin shan ksetra funan oceo jinlin dunxun linyi panpan langyaxiu sidiao yediao'.split())
+
+
+def water(catalog, data, date, turn, active, hits, draw, *, regional=False):
     """Classify precipitation, then apply runoff or persistent soil deficit."""
     if not catalog.data.get('facility_rules', {}).get('disasters_enabled', True):
         return {}
@@ -63,6 +82,9 @@ def water(catalog, data, date, turn, active, hits, draw):
     for city in sorted(active):
         site = catalog.climate.cities[city]
         region = site['climate_region_id']
+        profile = CLIMATE.get(city) if regional else None
+        if profile:
+            region = 'monsoon-' + profile[0]
         if region not in zones:
             # Neighbours share a wet/dry tendency but not the same rainfall.
             zones[region] = draw('rain-band', region, limit=5)
@@ -80,6 +102,11 @@ def water(catalog, data, date, turn, active, hits, draw):
         wet = rain < 100 + 35*band or 'typhoon' in now or 'snow' in now or storm or melt
         dry_limit = (195 + 55*(region in DRY) - 45*(region in SOUTH)
                      + 40*(4 <= month <= 9) + 35*(2-band))
+        if profile:
+            _, months, flood, deficit = profile
+            rainy = month in months
+            wet = wet or (rainy and rain < 260 + 40*band)
+            dry_limit = (125 if rainy else deficit) + 35*(2-band)
         dry = not wet and rain >= 1000-dry_limit
         if wet or dry:
             record.setdefault('wet' if wet else 'deficit', []).append(city)
@@ -87,7 +114,9 @@ def water(catalog, data, date, turn, active, hits, draw):
         base = RAIN[month-1] + band + (4 if region in SOUTH else 0)
         if region in DRY and month not in (6, 7, 8):
             base = max(1, base//2)
-        if river and low:
+        if profile:
+            base = (flood if rainy else 2) + band
+        elif river and low:
             base *= 2
         saturated = base if city in soaked else 0
         thaw = melt * (48 if river else 20)

@@ -81,7 +81,7 @@ def waves(catalog, cities, report, seed, turn):
         return
     lon, lat = origin['lon']/100, origin['lat']/100
     belt = report['event'].split('-', 2)[2].split('-after-')[0]
-    offshore = (belt in ('manila', 'luzon-east') or belt == 'taiwan-ne' and lon >= 122
+    offshore = (belt in ('manila', 'luzon-east', 'nankai', 'sunda') or belt == 'taiwan-ne' and lon >= 122
                 or belt == 'taiwan-east' and lon >= 121.9
                 or belt == 'bohai' and 119.2 <= lon <= 120.4 and 38 < lat < 39.5
                 or belt == 'qiongzhou' and 20.1 <= lat <= 20.3)

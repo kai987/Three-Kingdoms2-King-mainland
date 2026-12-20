@@ -38,7 +38,7 @@ def _staff(roster, rate, wound):
         yield lost, min(max(0, health-1), wound)
 
 
-def estimate(degree, wave, causes, before, offset, roster, *, revised=False, gradual=False):
+def estimate(degree, wave, causes, before, offset, roster, *, revised=False, gradual=False, step=UNIT):
     """All coefficients are scenario tuning, not historical casualty estimates."""
     grade = max(0, degree-6)
     hazard = max(wave, 3 if 'outburst' in causes else 0,
@@ -60,11 +60,11 @@ def estimate(degree, wave, causes, before, offset, roster, *, revised=False, gra
     def percent(k, rate):
         return before[k]*rate*residual//10000
 
-    def people(per_10000):
-        return before['population']*per_10000*residual//(1000000*UNIT)*UNIT
+    def people(per_10000, unit=UNIT):
+        return before['population']*per_10000*residual//(1000000*unit)*unit
 
     dead = people((0, 8, 50, 160)[force] + (0 if gradual else 30*illness + 60*extra))
-    displaced = min(before['population']-dead, max(0, people(120*hazard)-offset['people']))
+    displaced = min(before['population']-dead, max(0, people(120*hazard, step)-offset['people']))
     grain = (before['grain']+offset['grain'])*water*4*residual*(100-10*offset['level'])//1000000
     wall = min(100-before['wall'], ((force*6+ground*5)*residual+99)//100)
     housing = min(50-before['damage'], max(0, (3*water*residual+99)//100-offset['damage']))
@@ -97,7 +97,7 @@ def _settle(game, state, key, hit, site, timers, relief, monthly, absent):
                  if facilities._resident(game, state, city, i, absent=absent)]
     roster = [[o.troops, o.health] for o in residents]
     loss, staff, units = estimate(hit.degree, hit.wave, hit.causes, before, offset, roster,
-                                  revised=seismic_belts.refugees(state), gradual=epidemics.enabled(state))
+                                  revised=seismic_belts.refugees(state), gradual=epidemics.enabled(state), step=seismic_belts.population_step(state))
     city.gold -= loss['gold']
     city.grain -= loss['grain']
     city.reserves -= loss['reserves']
@@ -218,11 +218,11 @@ def validate_event(state, row):
             or not _int(offset['damage'], before['damage']) or not _int(offset['grain'], 10**8-before['grain'])
             or not _int(offset['people'], MAXIMUM['population']-before['population'])
             or type(relief) is not dict or set(relief) != {'waiting', 'damage', 'cutoff'}
-            or type(relief['cutoff']) is not bool or not _int(relief['waiting']) or relief['waiting'] % UNIT
+            or type(relief['cutoff']) is not bool or not _int(relief['waiting']) or relief['waiting'] % seismic_belts.population_step(state)
             or not _int(relief['damage'], before['damage'])):
         raise ValueError('Invalid seismic exposure')
     loss = d['loss']
-    if (loss['dead'] % UNIT or loss['displaced'] % UNIT
+    if (loss['dead'] % UNIT or loss['displaced'] % seismic_belts.population_step(state)
             or loss['dead']+loss['displaced'] > before['population']
             or loss['damage']+before['damage'] > 50 or loss['wall']+before['wall'] > 100
             or d['staff']['injured'] > len(d['roster'])
@@ -258,7 +258,7 @@ def validate_loaded(catalog, state, items):
             # without recalculating a hundred historical city settlements.
             loss, staff, _ = estimate(d['degree'], d['wave'], set(d['causes']),
                                       d['before'], d['offset'], d['roster'], revised=seismic_belts.refugees(state),
-                                      gradual=epidemics.enabled(state))
+                                      gradual=epidemics.enabled(state), step=seismic_belts.population_step(state))
             if (loss, staff) != (d['loss'], d['staff']):
                 raise ValueError('Seismic loss mismatch')
             key = item['city_ids'][0]

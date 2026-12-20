@@ -45,15 +45,16 @@ def empty(state=None):
     return dict.fromkeys(causes(state), 0) | dict(last=0, transit=None, lost=0)
 
 
-def share(population, rate):
-    return population * rate // (10000*UNIT) * UNIT
+def share(population, rate, state=None):
+    step = seismic_belts.population_step(state)
+    return population * rate // (10000*step) * step
 
 
 def displace(state, key, cause, people):
     if not people:
         return
     district = recovery._population(state, key)
-    if cause not in causes(state) or people % UNIT or not 0 < people <= district['population']:
+    if cause not in causes(state) or people % seismic_belts.population_step(state) or not 0 < people <= district['population']:
         raise ValueError('Invalid evacuation')
     district['population'] -= people
     recovery.add(state, key, 0, people, cause=cause)
@@ -63,7 +64,7 @@ def after_battle(state, battle):
     """Called once by battle-result acceptance, including AI versus AI."""
     key = battle['target']
     rate = 300 if battle['outcome'] == 'victory' else 100
-    displace(state, key, 'war', share(recovery._population(state, key)['population'], rate))
+    displace(state, key, 'war', share(recovery._population(state, key)['population'], rate, state))
 
 
 def _weather(state, hits):
@@ -73,7 +74,7 @@ def _weather(state, hits):
         if rate:
             protection = state.extension['facilities']['cities'][key]['preparedness']
             rate = rate * (100-protection*2//3) // 100
-            displace(state, key, 'weather', share(recovery._population(state, key)['population'], rate))
+            displace(state, key, 'weather', share(recovery._population(state, key)['population'], rate, state))
 
 
 def _advance_home(state, key, site):
@@ -85,7 +86,7 @@ def _advance_home(state, key, site):
     if quiet >= recovery.INTERVAL and site['waiting'] and not site['damage']:
         # Local recovery is gradual. A grainless town cannot repatriate a camp.
         room = min(site['waiting'], recovery.batch(state,key), recovery._home_room(state, key),
-                   recovery._hundreds(recovery._free_grain(state, state.cities[key])))
+                   recovery.capacity(state, recovery._free_grain(state, state.cities[key])))
         if room:
             recovery.house(state, key, room, assisted=False)
     return quiet > 0 and site['waiting'] > 0
@@ -102,7 +103,7 @@ def _arrive(state, source, site, edges, slots):
     # Only an interrupted journey without food at origin incurs exposure losses.
     arrived = min(people, slots[target]) if target in edges[source] else 0
     stranded = people-arrived
-    lost = share(stranded, 2000) if not recovery._free_grain(state, state.cities[source]) else 0
+    lost = share(stranded, 2000, state) if not recovery._free_grain(state, state.cities[source]) else 0
     flight['lost'] += lost
     site['waiting'] += stranded-lost
     if arrived:
@@ -176,7 +177,7 @@ def validate(state, key, site, reserved):
     sources = causes(state)
     flight = site['flight']
     if (type(flight) is not dict or flight.keys() != empty(state).keys()
-            or any(type(n) is not int or not 0 <= n <= 2**53-1 or n % UNIT
+            or any(type(n) is not int or not 0 <= n <= 2**53-1 or n % seismic_belts.population_step(state)
                    for n in (flight[k] for k in (*sources, 'lost')))
             or type(flight['last']) is not int or not 0 <= flight['last'] <= state.turn
             or bool(flight['last']) != any(flight[k] for k in sources)
@@ -187,11 +188,11 @@ def validate(state, key, site, reserved):
         return flight['lost']
     # Populations can change after dispatch (epidemic, recruitment, battle).
     # Check the hard ceiling here, not a newly recomputed departure allowance.
-    ceiling = (recovery._hundreds(recovery.MAX_POPULATION//100)
+    ceiling = (recovery.capacity(state, recovery.MAX_POPULATION//100)
                if seismic_belts.seasonal(state) else recovery.BATCH)
     if (type(party) is not dict or set(party) != {'target','people'}
             or type(party['target']) is not str or party['target'] not in state.cities or party['target'] == key
-            or type(party['people']) is not int or party['people'] % UNIT
+            or type(party['people']) is not int or party['people'] % seismic_belts.population_step(state)
             or not 0 < party['people'] <= ceiling):
         raise ValueError('Migration party')
     reserved[party['target']] += party['people']

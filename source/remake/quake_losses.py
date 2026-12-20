@@ -53,14 +53,13 @@ def secondary(catalog, seed, event, month, day, city, degree, residents, prepare
 
 
 def estimate(catalog, seed, event, month, day, city, degree, *, stock, residents,
-             preparedness, prior_damage, level, unrepaired=None, revised=False):
+             preparedness, prior_damage, level, unrepaired=None, revised=False, unit=city_development.POPULATION_UNIT):
     """Integer settlement from pre-shock facts. Also used for read-only save checks."""
     hazard = secondary(catalog, seed, event, month, day, city, degree, residents, preparedness)
     extra_grain, extra_population, extra_damage = EXTRA[hazard]
     i = degree-6
     residual = 100 - preparedness*2//3
     grain = stock * (GRAIN[i]+extra_grain) * residual * (100-10*level) // 100_000_000
-    unit = city_development.POPULATION_UNIT
     rates = EVACUATIONS if revised else RESIDENTS
     displaced = residents * (rates[i]+extra_population) * residual // (1_000_000*unit) * unit
     damage = min(50-prior_damage, ((DAMAGE[i]+extra_damage)*residual+99)//100)
@@ -85,7 +84,7 @@ def apply(game, state, report):
     for key, degree in report['towns']:
         city, site, district = state.cities[key], buildings['cities'][key], development[key]
         result = estimate(game.catalog, state.seed, report['event'], state.month, state.day, key, degree,
-                          revised=seismic_belts.refugees(state), stock=city.grain, residents=district['population'], preparedness=site['preparedness'],
+                          revised=seismic_belts.refugees(state), unit=seismic_belts.population_step(state), stock=city.grain, residents=district['population'], preparedness=site['preparedness'],
                           prior_damage=site['damage'], level=levels.get(key, 0),
                           unrepaired=sites.get(key, {}).get('damage', 0) if sites is not None else None)
         city.grain -= result['grain_loss']
@@ -114,7 +113,7 @@ def validate(catalog, state, row, *, replay=False):
                 or loss['grain_loss'] > loss['stock'] or loss['stock'] > public_granary.LIMIT
                 or not city_development.valid_population(loss['residents'],state)
                 or loss['population_loss'] > loss['residents']
-                or loss['population_loss'] % city_development.POPULATION_UNIT
+                or loss['population_loss'] % seismic_belts.population_step(state)
                 or loss['preparedness'] > 99 or loss['prior_damage'] + loss['damage_added'] > 50
                 or after and (loss['unrepaired'] > loss['prior_damage']
                               or loss['extra_damage'] > loss['damage_added'])
@@ -122,7 +121,7 @@ def validate(catalog, state, row, *, replay=False):
             raise ValueError('Earthquake city receipt')
         if replay:
             expected = estimate(catalog, state.seed, report['event'], row['month'], row['day'], key, degree,
-                                unrepaired=loss.get('unrepaired'), revised=seismic_belts.refugees(state),
+                                unrepaired=loss.get('unrepaired'), revised=seismic_belts.refugees(state), unit=seismic_belts.population_step(state),
                                 **{k: loss[k] for k in ('stock', 'residents', 'preparedness', 'prior_damage', 'level')})
             if loss != expected:
                 raise ValueError('Earthquake city loss mismatch')

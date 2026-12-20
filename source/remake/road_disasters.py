@@ -14,7 +14,7 @@ from typing import NamedTuple
 from . import quake_losses, seismic, seismic_belts as belts, seismic_recovery as recovery
 from . import seismic_cascades as cascades, seismic_damage
 from .errors import GameError
-from . import seismic_field, regional_hazards, historical_disasters, epidemics
+from . import canals, seismic_field, regional_hazards, historical_disasters, epidemics
 
 FIELD = 'disaster_rules_version'
 POOL = 'road_disasters'
@@ -217,7 +217,8 @@ def _impacts(game, state, version):
     if version == VERSION:
         return _draw(game, state), []
     slot = (state.month-1)*3+(state.day-1)//10
-    hits = belts.shocks_at(state.seed, state.year, slot, state.turn, version)
+    hits = belts.shocks_at(state.seed, state.year, slot, state.turn, version,
+                           version == belts.COASTAL_VERSION and 'yamatai' in state.cities)
     if not hits:
         return [], []
     lines = _lines(game, state) if any(belts.radii(q.magnitude, q.depth)[0] for q in hits) else {}
@@ -236,7 +237,7 @@ def _source(state, turn, event):
     year, month, day = date_at(state, turn)
     slot = (month-1)*3+(day-1)//10
     version = state.extension[POOL]['version']
-    return next((q for q in belts.shocks_at(state.seed, year, slot, turn, version)
+    return next((q for q in belts.shocks_at(state.seed, year, slot, turn, version, belts.world_enabled(state))
                  if q.event_id(year) == event), None)
 
 
@@ -273,6 +274,8 @@ def configure(game, state, version):
         raise GameError('道路災害規則版本無效。')
     if version:
         state.extension[POOL] = dict(version=version, settled_turn=0, closures=[])
+        if version == belts.COASTAL_VERSION:
+            state.extension[POOL]['canal_paid'] = {}
         if version in RECOVERY_VERSIONS:
             state.extension[POOL][recovery.FIELD] = {}
         if version in cascades.VERSIONS:
@@ -295,6 +298,8 @@ def settle(game, state, monthly_losses=()):
         return
     if pool['settled_turn'] != state.turn-1:
         raise ValueError('Road disaster clock')
+    if pool['version'] == belts.COASTAL_VERSION:
+        canals.settle(game, state, pool['canal_paid'])
     linked = pool['version'] in belts.LINKED_VERSIONS
     if linked:
         # Apply water once before seismic losses so their offsets see it.
@@ -350,6 +355,9 @@ def validate(game, state):
         return
     pool = state.extension[POOL]
     fields = {'version', 'settled_turn', 'closures'}
+    if type(pool) is dict and pool.get('version') == belts.COASTAL_VERSION:
+        fields.add('canal_paid')
+        canals.validate(state, pool.get('canal_paid'))
     if type(pool) is dict and pool.get('version') in RECOVERY_VERSIONS:
         fields.add(recovery.FIELD)
     if type(pool) is dict and pool.get('version') in cascades.VERSIONS:
@@ -381,6 +389,8 @@ def validate(game, state):
         return
     index = catalog_index(game.catalog)
     sources = REGIONS if pool['version'] == VERSION else belts.BELTS
+    if belts.world_enabled(state):
+        sources += belts.WORLD_BELTS
     # Two possible parent years. Per parent an active three-turn window
     # contains at most three starts, including the mainshock itself.
     starts = 3 if pool['version'] in belts.AFTERSHOCK_VERSIONS else 1
@@ -483,7 +493,7 @@ def validate_loaded(game, state):
                 raise ValueError('Missing mainshock report')
             year, month, day = date_at(state, start)
             slot = (month-1)*3 + (day-1)//10
-            for child in belts.children(state.seed, year, slot, parent):
+            for child in belts.children(state.seed, year, slot, parent, belts.world_enabled(state)):
                 turn = start + child.parent.delay
                 if cutoff < turn <= state.turn and child.event_id(year) not in seen:
                     raise ValueError('Missing aftershock report')

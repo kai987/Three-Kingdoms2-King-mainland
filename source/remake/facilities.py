@@ -268,11 +268,14 @@ def relieve_city(game, state, payload, owner):
     if not plan['places']:
         raise GameError('本城無待安置災民，或人口已達上限。')
     if not plan['grain']:
+        if 'relief_gold' in plan:
+            raise GameError('本城可用糧不足。')
         raise GameError('本城可用糧不足以安置一百人。')
-    _charge(state, city, actor, 0, kind='relieve_city')
+    fee = plan.get('relief_gold', 0)
+    _charge(state, city, actor, fee, kind='relieve_city')
     city.grain -= plan['grain']
     seismic_recovery.house(state, city.id, plan['grain'], assisted=True)
-    return dict(kind='relieve_city', grain=plan['grain'], people=plan['grain'])
+    return dict(kind='relieve_city', grain=plan['grain'], people=plan['grain'], **({'gold': fee} if fee else {}))
 
 
 def expand_granary(game, state, payload, owner):

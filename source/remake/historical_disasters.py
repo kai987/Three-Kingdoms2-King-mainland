@@ -290,7 +290,7 @@ def advance(game, state):
             epidemics.start(state, key, name)
         if name == 'famine' and seismic_belts.refugees(state):
             from . import refugees
-            refugees.displace(state, key, 'hunger', refugees.share(district['population'], 400))
+            refugees.displace(state, key, 'hunger', refugees.share(district['population'], 400, state))
         city.reserves -= recruits
         if name == 'chibi' and officers:
             from . import epidemic_effects

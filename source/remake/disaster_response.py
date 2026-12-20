@@ -95,8 +95,9 @@ def _city_orders(game, state, city, monthly, absent, seats, catalog):
             yield offer('trade_grain', 110 if free < monthly else 80, payload=buy,
                         grain=count*batch, gold=count*trade['rate'], free=free, target=target, crop=crop)
     grain = recovery.get('grain', 0)
-    if grain and free-grain >= monthly + extra_rations(grain):
-        yield offer('relieve_city', 100 if 'water' in timers else 90, grain=grain, waiting=waiting)
+    fee = recovery.get('relief_gold', 0)
+    if grain and city.gold >= fee and free-grain >= monthly + extra_rations(grain):
+        yield offer('relieve_city', 100 if 'water' in timers else 90, grain=grain, waiting=waiting, **({'gold': fee} if fee else {}))
     # Weather alone can reduce the harvest without injuring anyone.
     # Don't turn a small crop loss into routine spending on pre-existing wounds.
     if patient is not None:

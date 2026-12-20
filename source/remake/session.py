@@ -170,6 +170,10 @@ class CampaignSession:
             from . import epidemics
             if epidemics.enabled(state):
                 result['catalog']['map_epidemics'] = epidemics.view(state)
+            if seismic_belts.coastal(state):
+                result['catalog']['coastal_rules'] = True
+                result['catalog']['canal_paid'] = {canal: dict(row) for canal, row in
+                    state.extension[road_disasters.POOL]['canal_paid'].items()}
             if historical_disasters.ledger(state) is not None:
                 result['catalog']['map_chronicle'] = historical_disasters.view(state)
             if regional_hazards.pool(state):

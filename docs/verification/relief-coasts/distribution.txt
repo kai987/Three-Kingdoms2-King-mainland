@@ -1,0 +1,11 @@
+world_belts False kinki=0 kyushu=0 nankai=0
+world_belts True kinki=55 kyushu=101 nankai=62
+city kind rainy_hits rainy_months dry_hits dry_months
+mathura flood 419 4000 111 8000
+mathura drought 42 4000 653 8000
+tamralipti flood 829 5000 107 7000
+tamralipti drought 33 5000 264 7000
+madurai flood 379 3000 108 9000
+madurai drought 24 3000 510 9000
+anuradhapura flood 371 3000 137 9000
+anuradhapura drought 29 3000 509 9000

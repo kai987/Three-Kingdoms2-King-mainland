@@ -109,7 +109,7 @@ def barrier_at(state, spot, index):
 def sources(state, turn):
     from .road_disasters import date_at
     year, month, day = date_at(state, turn)
-    shocks = belts.shocks_at(state.seed, year, (month-1)*3+(day-1)//10, turn, belts.FIELD_VERSION)
+    shocks = belts.shocks_at(state.seed, year, (month-1)*3+(day-1)//10, turn, belts.FIELD_VERSION, belts.world_enabled(state))
     return [(shock.event_id(year), *belts.projection(shock), bool(shock.parent)) for shock in shocks]
 
 
@@ -204,10 +204,10 @@ def settle(game, state, reports, fresh):
 
 
 def losses(book):
-    if not book.get('quakes') and 'chibi' not in book:
+    if not book.get('quakes') and not book.get('coastal_raids') and 'chibi' not in book:
         return book['starvation']
-    # Same tick order is meal, earthquake, then historical illness.
-    entries = [*book['starvation'], *book.get('quakes',())]
+    # Same tick order is meal, coast, earthquake, then historical illness.
+    entries = [*book['starvation'], *book.get('coastal_raids',()), *book.get('quakes',())]
     if 'chibi' in book:
         entries.append(book['chibi'])
     return sorted(entries, key=lambda r: r['tick'])

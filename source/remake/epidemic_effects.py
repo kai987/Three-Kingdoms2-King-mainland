@@ -121,7 +121,7 @@ def settle_peak(game, state, keys):
         factor = row['ticks'][-1][0]
         city = state.cities[key]
         residents = epi._district(state, key)['population']
-        leaving = refugees.share(residents, (level-2)*100*factor//100)
+        leaving = refugees.share(residents, (level-2)*100*factor//100, state)
         refugees.displace(state, key, 'epidemic', leaving)
         sick = deaths = 0
         for ident in list(city.roster.officer_ids):

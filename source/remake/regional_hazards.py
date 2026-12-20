@@ -142,11 +142,33 @@ def events(catalog, state, data, date, turn, active):
             for city in inland.split():
                 strike(city, 'typhoon', strength-1)
 
+    regional = seismic_belts.world_enabled(state)
+    if regional:
+        # Independent tracks. An entire basin shares the draw, not its neighbours.
+        tracks = (
+            ('kyushu', 'matsura ito na fumi iki tsushima', {6:1,7:3,8:6,9:6,10:2}),
+            ('kinki', 'toma yamatai kuna', {7:2,8:4,9:5,10:2}),
+            ('bengal', 'tamralipti ksetra', {4:1,5:3,10:4,11:4}),
+            ('lanka', 'madurai anuradhapura', {5:1,10:2,11:3,12:2}),
+            ('champa', 'linyi', {8:2,9:4,10:6,11:4}),
+        )
+        for basin, coast, months in tracks:
+            if month in months and draw('cyclone', basin) < months[month]:
+                strength = 1+draw('cyclone-level', basin, limit=3)
+                for city in coast.split():
+                    strike(city, 'typhoon', strength)
+        if month in (3,4,5) and draw('steppe-dust') < 12:
+            for city in ('danhan','east_xianbei','cheshi','shule','yutian','qiuci','shanshan','xiyu'):
+                if draw('dust-cell', city) < 45:
+                    strike(city, 'dust', 1+draw('dust-level',city,limit=3))
+
     # Draw once per climate region. Local masks refine exposure within it.
     regions = {}
     for city in sorted(active):
         site = catalog.climate.cities[city]
         region = site['climate_region_id']
+        if regional and city in linked_weather.TROPICS:
+            continue
         north = region in NORTH
         high = region in UPLAND or site['elevation_class'] != 'lowland'
         if region not in regions:
@@ -173,7 +195,7 @@ def events(catalog, state, data, date, turn, active):
         if month in season and draw('hail',city,limit=1000) < (24 if high else 10 if north else 5):
             strike(city,'hail',1+draw('hail-level',city,limit=3))
     if linked:
-        causes = linked_weather.water(catalog, data, date, turn, active, hits, draw)
+        causes = linked_weather.water(catalog, data, date, turn, active, hits, draw, regional=regional)
         for city, cause in causes.items():
             data['links'].setdefault(city, []).append(cause)
         _land_events(data, month, turn, active, draw, strike, linked)

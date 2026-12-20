@@ -1,7 +1,7 @@
 """Public works chronology. Dates of service and cost model are game data.
 
 One shared calendar, independent of ownership, turn order and event replay.
-The treasury is a public works ledger, not the player's city stock.
+Before disaster rules 19 the works budget is informational only.
 """
 from typing import NamedTuple
 
@@ -103,6 +103,72 @@ def _work_calendar():
 
 
 _WORKERS = _work_calendar()
+
+
+def _instalments():
+    # Apportion cumulative gold before taking the difference. Neither the
+    # three ten-day periods nor a third city can introduce a rounding loss.
+    calendar = {}
+    for key, work in WORKS.items():
+        a, b = work.route.split(':')
+        seats = (a, *work.via, b)
+        start = work.start[0]*36 + (work.start[1]-1)*3
+        periods = 3*work.months
+        for i in range(periods):
+            before = work.gold*i//periods
+            after = work.gold*(i+1)//periods
+            for j, city in enumerate(seats):
+                cost = (after+j)//len(seats) - (before+j)//len(seats)
+                if cost:
+                    calendar.setdefault(start+i, []).append((key, city, cost))
+    return calendar
+
+
+_BILLS = _instalments()
+
+
+def _period(state):
+    return state.year*36 + (state.month-1)*3 + (state.day-1)//10
+
+
+def settle(game, state, ledger):
+    """Charge only the previous completed period, under the disaster clock."""
+    if state.turn == 1:
+        return
+    for key, city_id, cost in _BILLS.get(_period(state)-1, ()):
+        city = state.cities.get(city_id)
+        if city is None or city.owner == 'neutral':
+            continue
+        paid = min(cost, city.gold)
+        city.gold -= paid
+        row = ledger.setdefault(key, {})
+        row[city_id] = row.get(city_id, 0) + paid
+        if state.player in (city.owner, 'observer'):
+            name = game.catalog.map_cities[city_id]['name']
+            game._note(state, f'{WORKS[key].name} · {name} 本旬支出 {paid} 金，公帑補足 {cost-paid} 金。')
+
+
+def validate(state, ledger):
+    if type(ledger) is not dict or not ledger.keys() <= WORKS.keys():
+        raise ValueError('Canal treasury')
+    end = _period(state)
+    # Never infer historical ownership from the current flag.
+    for key, row in ledger.items():
+        work = WORKS[key]
+        start = work.start[0]*36 + (work.start[1]-1)*3
+        a, b = work.route.split(':')
+        seats = (a, *work.via, b)
+        def billed(t, j):
+            elapsed = max(0, min(t-start, work.months*3))
+            return (work.gold*elapsed//(work.months*3)+j)//len(seats)
+        if type(row) is not dict or not row or not row.keys() <= set(seats):
+            raise ValueError('Invalid canal treasury districts')
+        for j, seat in enumerate(seats):
+            if seat in row:
+                amount = row[seat]
+                maximum = billed(end,j) - billed(end-state.turn+1,j)
+                if type(amount) is not int or not 0 <= amount <= maximum or maximum == 0:
+                    raise ValueError('Canal payment outside construction period')
 
 
 def workers(key, date):

@@ -363,12 +363,13 @@ def settle_turn_grain(game, state):
             if had_garrison:
                 spirit = development.get('garrison_spirit', 100)
                 development['garrison_spirit'] = spirit - loss(spirit)
-            affected = 100 * loss(population // 100)
             from . import seismic_belts
+            step = seismic_belts.population_step(state)
+            affected = step * loss(population // step)
             if affected and seismic_belts.refugees(state):
                 from . import refugees
                 # Split the original shortage debit. Do not debit evacuees twice.
-                fleeing = refugees.share(affected, 8000)
+                fleeing = refugees.share(affected, 8000, state)
                 refugees.displace(state, key, 'hunger', fleeing)
                 affected -= fleeing
             development['population'] -= affected

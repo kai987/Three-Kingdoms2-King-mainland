@@ -98,11 +98,13 @@ const get=id=>elements.get('#'+id),refresh=()=>listeners.get('game-language-chan
  // march whose nominal arrival turn has passed but has not reached its city.
  const app=fs.readFileSync(require.resolve('../game/app.js'),'utf8'),start=app.indexOf('function marchStatusHtml('),end=app.indexOf('function departureBudget(',start),
   escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
- const context={view,GameMarchSupply:supply,cityName,escapeHtml};vm.createContext(context);vm.runInContext(app.slice(start,end),context);
+ const context={view,GameMarchSupply:supply,cityName,escapeHtml,battleText:(tc,ja)=>tc+ja};vm.createContext(context);vm.runInContext(app.slice(start,end),context);
  assert.equal(context.marchGrain([1],route),200,'The actual game UI loads only through the friendly depot, not the whole20-day journey');
  assert(context.marchPositionHtml(column).includes('江州'));assert(context.marchSupplyHtml(ration).includes('data-supply-shortage="4"'));
  view.game.turn=99;assert(context.marchStatusHtml(column).includes('等待補給／接收'));
  column.supply.retreat_requested=true;assert(context.marchStatusHtml(column).includes('撤退返程中'));
  assert(context.marchSupplyHtml(column.supply).includes('撤退が発動'));
+ const log=context.marchSupplyHtml({...ration,refills:[{kind:'coast',tick:15,source:'depot',grain:30}],coastal_raids:[{coast:'front',tick:8,lost:9}]});
+ assert.match(log,/前線.*沿岸遇襲，損兵 9.*沿岸で襲撃.*江州.*靠泊補給 30 糧.*寄港して兵糧 30/);
  console.log('resupply UI: actual first-stage budget, authoritative rescue choices, numeric clamps, bilingual drafts, rendezvous payload, escort return, shortage status and stale/phase guards passed');
 })().catch(error=>{console.error(error);process.exitCode=1;});

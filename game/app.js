@@ -253,6 +253,10 @@ function routeRisk(quote){
  if(view.catalog.travel_hazards&&(quote.routes||[]).some(r=>r.mode==='sea'&&!r.hazard))lines.push('季风过渡期：本次海段不叠加季风暴风雨减员。');
  if((quote.routes||[]).some(r=>r.exploration))lines.push('未知海路：成功完成航行后才会显示在地图上。');
  if((quote.routes||[]).some(r=>r.hazard?.kind==='monsoon_storm'))lines.push('暴风雨减员按整次航行结算一次，不按海路分段重复扣减。');
+ if(view.catalog.coastal_rules&&(quote.routes||[]).some(r=>r.mode==='sea')){
+  lines.push(battleText('沿岸航行時，每經一處交戰方海岸，帶兵及護衛約損失 2%。己方或同盟港可自動補給最多三日口糧並休整一日，預估航期未計靠泊。',
+   '交戦中の勢力の沿岸を通るたび、兵・護衛が約 2% 減少。自国・同盟港で最大 3 日分を自動補給し、1 日休養します。予定日数に寄港は含みません。'));
+ }
  const inland=(quote.routes||[]).filter(r=>r.mode==='river');
  const riverInfo=inland.length?`<div class="river-flow-info" role="note"><p>内河不适用海路季风、暴风雨减员。</p>${inland.flatMap(r=>(r.river_segments||[]).map(segment=>{const riverName=segment.name_tc&&segment.name_ja?[escapeHtml(segment.name_tc),escapeHtml(segment.name_ja)]:segment.speed_key==='yangtze'?['長江','長江']:['湘水（含洞庭出口）','湘水（洞庭出口を含む）'],flow=segment.flow==='downstream'?['順流','下り']:['逆流','上り'];return `<p data-locale-only="zh-Hant" data-l10n-native="zh-Hant">${riverName[0]}：${flow[0]} · 航速${segment.speed_km_per_day}公里/日。</p><p data-locale-only="ja" data-l10n-native="ja">${riverName[1]}：${flow[1]} · 航速${segment.speed_km_per_day}km/日。</p>`;})).join('')}</div>`:'';
  return riverInfo+(lines.length?`<div class="route-risks" role="note">${[...new Set(lines)].map(line=>`<p>${line}</p>`).join('')}<p>损耗从行军武将的带兵中结算；确认前不抽取事件结果、不扣兵。</p></div>`:'');
@@ -679,7 +683,7 @@ function openRoadSafety(){
 // keep their recorded versions, including rules that were originally off.
 function newCampaignRules(){
  return {
-  public_granary_version:1,disaster_rules_version:18,
+  public_granary_version:1,disaster_rules_version:19,
   weather_rules_version:23,weather_forecast_version:231,weather_options:{exceptional_cold_wave:true},
   ai_logistics_strategy_version:212,army_ration_budget_rules_version:306,
   node_refill_rules_version:3062,node_wait_rules_version:307,
@@ -1267,6 +1271,7 @@ function renderMap(){
  const backgroundHref=extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
  const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':')+(fullWorld?':full':'');
  const date={day:1,...(preview||game||view.catalog.scenarios.find(s=>s.id===view.catalog.scenario_id))};
+ if(!preview&&view.catalog.canal_paid)date.canalPaid=view.catalog.canal_paid;
  const board=preview?.map_cities||view.catalog.cities;
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
  const aliases=(preview||view.catalog).map_names;
@@ -2550,7 +2555,7 @@ function showDisasterAdvice(){
  const t=battleText;
  const rows=advice.items.map((item,index)=>{
   const [title,reason]=disasterAdviceDetails(item);
-  const expense=item.kind==='relieve_city'?t(`${item.grain} 糧`,`兵糧 ${item.grain}`):
+  const expense=item.kind==='relieve_city'?t(`${item.grain} 糧`,`兵糧 ${item.grain}`)+(item.gold?t(` · ${item.gold} 金`,` · 資金 ${item.gold}`):''):
     `${item.gold_min&&item.gold_min!==item.gold?item.gold_min+'–':''}${item.gold} 金`;
   const actor=item.payload.actor;
   return `<li data-advice-kind="${item.kind}" data-advice-city="${escapeHtml(item.city)}">
@@ -3092,7 +3097,11 @@ function marchSupplyHtml(s,history=[]){
  if(!s)return '';
  const route=s.route_days??s.elapsed_days??0,waiting=Math.max(0,(s.elapsed_days??0)-route),received=s.received??0,lost=s.lost??0,shortage=s.shortage_days??0,streak=s.shortage_streak??0,
   total=history.reduce((sum,row)=>({consumed:sum.consumed+(row.supply?.consumed??0),lost:sum.lost+(row.supply?.lost??0)}),{consumed:s.consumed,lost});
- return `<span data-supply-loaded="${s.loaded}" data-supply-consumed="${s.consumed}" data-supply-remaining="${s.remaining}" data-supply-route-days="${route}" data-supply-waiting-days="${waiting}" data-supply-shortage="${streak}"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">本程隨軍糧：初裝${s.loaded} · 途中補給${received} · 已耗${s.consumed} · 剩餘${s.remaining}<br>前進${route}日 · 等待${waiting}日 · 缺糧${shortage}日（連續${streak}日） · 斷糧減員${lost}${s.retreat_requested?' · 已觸發撤退':''}${history.length?`<br>往返累計耗糧${total.consumed} · 斷糧減員${total.lost}`:''}</span><span data-locale-only="ja" data-l10n-native="ja" hidden>現在の行程の兵糧：初期積載${s.loaded}・途中補給${received}・消費${s.consumed}・残り${s.remaining}<br>前進${route}日・待機${waiting}日・食糧不足${shortage}日（連続${streak}日）・飢餓損耗${lost}${s.retreat_requested?'・撤退が発動':''}${history.length?`<br>往復の累計消費${total.consumed}・飢餓損耗${total.lost}`:''}</span></span>`;
+ const coast=[...(s.refills||[]).filter(r=>r.kind==='coast'),...(s.coastal_raids||[])].sort((a,b)=>a.tick-b.tick).map(r=>{
+  const name=escapeHtml(cityName(r.coast||r.source));
+  return '<br>'+name+' · '+(r.coast?battleText(`沿岸遇襲，損兵 ${r.lost}`,`沿岸で襲撃、兵 ${r.lost} 名を喪失`):battleText(`靠泊補給 ${r.grain} 糧，休整一日`,`寄港して兵糧 ${r.grain} を補給、1 日休養`));
+ }).join('');
+ return `<span data-supply-loaded="${s.loaded}" data-supply-consumed="${s.consumed}" data-supply-remaining="${s.remaining}" data-supply-route-days="${route}" data-supply-waiting-days="${waiting}" data-supply-shortage="${streak}"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">本程隨軍糧：初裝${s.loaded} · 途中補給${received} · 已耗${s.consumed} · 剩餘${s.remaining}<br>前進${route}日 · 等待${waiting}日 · 缺糧${shortage}日（連續${streak}日） · 斷糧減員${lost}${s.retreat_requested?' · 已觸發撤退':''}${history.length?`<br>往返累計耗糧${total.consumed} · 斷糧減員${total.lost}`:''}</span><span data-locale-only="ja" data-l10n-native="ja" hidden>現在の行程の兵糧：初期積載${s.loaded}・途中補給${received}・消費${s.consumed}・残り${s.remaining}<br>前進${route}日・待機${waiting}日・食糧不足${shortage}日（連続${streak}日）・飢餓損耗${lost}${s.retreat_requested?'・撤退が発動':''}${history.length?`<br>往復の累計消費${total.consumed}・飢餓損耗${total.lost}`:''}</span>${coast}</span>`;
 }
 function marchSupplyRuleHtml(){
  return '<p class="small"><span data-locale-only="zh-Hant" data-l10n-native="zh-Hant">出發只預裝至下一座本方城的口糧，途中由本方城池補給；沿途沒有本方城池時預裝全程。等待也每日耗糧，缺糧會暫停前進並每日損兵1%，連續10日於旬末撤退。可從本方城派運輸隊向在途部隊送糧。兵糧按兵數、隨行人數與實際日數累計取整。</span><span data-locale-only="ja" data-l10n-native="ja" hidden>次の自勢力都市までの兵糧を積み、途中は自勢力の都市から補給します。経由地に自勢力の都市がなければ全行程分を積みます。待機中も毎日消費し、不足時は前進を止め、1日1%の兵を失います。10日連続で不足すると旬末に撤退します。自勢力の都市から行軍部隊へ兵糧を届けられます。兵数・同行人数・実際の日数に基づき累計で切り上げます。</span></p>';

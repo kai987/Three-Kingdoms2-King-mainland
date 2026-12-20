@@ -207,9 +207,11 @@
       if(!r?.repair)reason=text('震損已修復。','震災による被害は復旧済みです。');
       else if(!affordable(gold))reason=text('重建金不足。','復興資金が不足しています。');
      }else{
-      id='facility-relieve';caption=text('開倉賑濟','救済を確定');grain=r?.grain;gold=0;
+      id='facility-relieve';caption=text('開倉賑濟','救済を確定');grain=r?.grain;gold=r?.relief_gold??0;
       if(!r?.waiting)reason=text('本城已無待安置災民。','受け入れ待ちの住民はいません。');
       else if(!r.places)reason=text('本城人口已達上限。','人口に空きがありません。');
+      else if(!affordable(gold))reason=text('安置金不足。','救済資金が不足しています。');
+      else if(!grain&&r.batch)reason=text('沒有可用糧。','使用できる兵糧がありません。');
       else if(!grain)reason=text('可用糧不足 100，請先補糧或釋放預留。','使用可能な兵糧が 100 未満です。補給か予約の解除が必要です。');
      }
     }
@@ -309,7 +311,7 @@
     </div>
     ${g&&r.penalty?`<p>${text('官倉容量','官倉容量')} −${amount(r.penalty)}% · ${text('重建後','復興後')} ${r.after_penalty?`−${amount(r.after_penalty)}%`:text('恢復全額','全容量に回復')}</p>`:''}
     ${r.next_repair?`<p class="small">${text('距自行修復 1 點還有','自然復旧 1 点まであと')} ${amount(r.next_repair)} ${text('旬','旬')}</p>`:''}
-    <p class="small">${rebuild&&r.wall!==undefined?text('每點 40 金，民居修復 1 點、城牆恢復 5 點耐久，每次最多 3 點。','資金 40 ごとに家屋 1 点、城壁耐久 5 点を回復します。1 回につき最大 3 点です。'):rebuild?text('每點花費 40 金，每次最多修復 3 點，同時恢復生產。','被害 1 点につき資金 40。1 回で最大 3 点まで修復し、生産も回復します。'):text('每人耗糧 1，以百人為單位，每次最多 500 人，不動用預留糧。','1 人につき兵糧 1。100 人単位で最大 500 人まで。予約済みの兵糧は使いません。')}</p>
+    <p class="small">${rebuild&&r.wall!==undefined?text('每點 40 金，民居修復 1 點、城牆恢復 5 點耐久，每次最多 3 點。','資金 40 ごとに家屋 1 点、城壁耐久 5 点を回復します。1 回につき最大 3 点です。'):rebuild?text('每點花費 40 金，每次最多修復 3 點，同時恢復生產。','被害 1 点につき資金 40。1 回で最大 3 点まで修復し、生産も回復します。'):r.batch?text(`每人 1 糧，每滿或不足百人收 1 金。本次上限 ${r.batch} 人，不動用預留糧。`,`1 人につき兵糧 1、100 人ごとに資金 1（端数切り上げ）。上限 ${r.batch} 人。予約済みの兵糧は使いません。`):text('每人耗糧 1，以百人為單位，每次最多 500 人，不動用預留糧。','1 人につき兵糧 1。100 人単位で最大 500 人まで。予約済みの兵糧は使いません。')}</p>
     ${message?`<p class="small">${message}</p>`:''}
    </section>`;
   }

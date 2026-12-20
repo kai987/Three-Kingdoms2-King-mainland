@@ -90,16 +90,20 @@ def _hundreds(n):
     return max(0, n)//UNIT*UNIT
 
 
+def capacity(state, people):
+    return max(0, people) if seismic_belts.coastal(state) else _hundreds(people)
+
+
 def batch(state, key):
     # In v18 each origin and receiving city can handle 1% of residents.
     # One household group remains possible even after a complete evacuation.
     if not seismic_belts.seasonal(state):
         return BATCH
-    return max(UNIT, _hundreds(_population(state,key)['population']//100))
+    return max(seismic_belts.population_step(state), capacity(state, _population(state,key)['population']//100))
 
 
 def _home_room(state, key):
-    return _hundreds(MAX_POPULATION-_population(state, key)['population'])
+    return capacity(state, MAX_POPULATION-_population(state, key)['population'])
 
 
 def house(state, key, people, *, assisted):
@@ -124,11 +128,13 @@ def quote(state, city):
     rate = seismic_damage.WALL_WORK
     points = min(WORK, max(damage, (wall+rate-1)//rate))
     places = min(batch(state,city.id), waiting, _home_room(state, city.id)) if waiting else 0
-    grain = min(places, _hundreds(_free_grain(state, city))) if places else 0
+    grain = min(places, capacity(state, _free_grain(state, city))) if places else 0
     next_repair = INTERVAL-(state.turn-site['turn'])%INTERVAL if damage or wall else None
     offer = dict(damage=damage, waiting=waiting, repair=points, gold=points*GOLD_PER_POINT,
                  places=places, grain=grain, penalty=_penalty(damage),
                  after_penalty=_penalty(max(0, damage-points)), next_repair=next_repair)
+    if seismic_belts.coastal(state):
+        offer.update(relief_gold=(grain+99)//100, batch=batch(state, city.id))
     if impact := seismic_damage.sites(state).get(city.id):
         offer.update(wall=100-wall, wall_after=100-max(0, wall-rate*points),
                      spirit=seismic_damage.spirit_penalty(wall), dead=impact['dead'],
@@ -159,6 +165,7 @@ def overview(state, cities):
             offer['can_rebuild'] = bool(row['can_act'] and offer['repair'] and city.gold >= offer['gold']
                                         and command_books.can_spend(state, city.owner, 'rebuild_city'))
             offer['can_relieve'] = bool(row['can_act'] and offer['grain']
+                                        and city.gold >= offer.get('relief_gold', 0)
                                         and command_books.can_spend(state, city.owner, 'relieve_city'))
             row[FIELD] = offer
 
@@ -184,10 +191,10 @@ def _host_room(state, key):
         return 0
     town = state.extension['facilities']['cities'][key]['town']
     ceiling = economy_rules.TOWN_AGRICULTURE[town].population_cap
-    room = _hundreds(ceiling - _population(state, key)['population'])
+    room = capacity(state, ceiling - _population(state, key)['population'])
     if not room:
         return 0
-    return min(batch(state,key), room, _hundreds(_free_grain(state, state.cities[key])))
+    return min(batch(state,key), room, capacity(state, _free_grain(state, state.cities[key])))
 
 
 def advance(game, state):
@@ -257,7 +264,7 @@ def validate(state, pool):
                 or site['damage'] > state.extension['facilities']['cities'][key]['damage']
                 or type(site['moved']) is not dict or key in site['moved']
                 or not site['moved'].keys() <= state.cities.keys()
-                or any(type(v) is not int or not 0 <= v <= 2**53-1 or v % UNIT
+                or any(type(v) is not int or not 0 <= v <= 2**53-1 or v % seismic_belts.population_step(state)
                        for v in (site['displaced'], site['waiting'], site['returned'],
                                  site['assisted'], *site['moved'].values()))
                 or any(not n for n in site['moved'].values())

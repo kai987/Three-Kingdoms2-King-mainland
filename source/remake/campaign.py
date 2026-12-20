@@ -248,6 +248,11 @@ class Catalog:
                          for edge in ('from', 'to'))
 
     @cached_property
+    def coastal_survey(self):
+        from .coastal_passage import survey
+        return survey(self)
+
+    @cached_property
     def seismic_waterways(self):
         from .seismic_cascades import geography
         return geography(self.data)

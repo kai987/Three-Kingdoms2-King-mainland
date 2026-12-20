@@ -26,12 +26,21 @@ EPIDEMIC_VERSION = 15
 DYNAMIC_EPIDEMIC_VERSION = 16
 EPIDEMIC_IMPACT_VERSION = 17
 SEASONAL_VERSION = 18
-IMPACT_VERSIONS = (EPIDEMIC_IMPACT_VERSION, SEASONAL_VERSION)
+COASTAL_VERSION = 19
+IMPACT_VERSIONS = (EPIDEMIC_IMPACT_VERSION, SEASONAL_VERSION, COASTAL_VERSION)
 DYNAMIC_EPIDEMIC_VERSIONS = (DYNAMIC_EPIDEMIC_VERSION, *IMPACT_VERSIONS)
 
 
 def seasonal(state):
-    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') == SEASONAL_VERSION
+    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') in (SEASONAL_VERSION, COASTAL_VERSION)
+
+
+def coastal(state):
+    return getattr(state, 'extension', {}).get('road_disasters', {}).get('version') == COASTAL_VERSION
+
+
+def population_step(state):
+    return 1 if coastal(state) else 100
 
 
 EPIDEMIC_VERSIONS = (EPIDEMIC_VERSION, *DYNAMIC_EPIDEMIC_VERSIONS)
@@ -132,6 +141,32 @@ BELTS = (
 )
 
 
+# Additional corridors apply only to expanded scenarios in rules 19.
+# The annual draw is a gameplay weight, not a forecast or a recorded frequency.
+WORLD_BELTS = (
+    Belt('kyushu', '九州北部與中部', '九州北部・中部', 960, 73, (6, 20), 48,
+         ((129.8, 33.7), (130.5, 33.5), (130.8, 32.8), (131.6, 33.3))),
+    Belt('nankai', '南海海槽', '南海トラフ', 620, 80, (10, 35), 33,
+         ((132.0, 31.7), (133.5, 32.3), (135.5, 32.9), (137.2, 33.8))),
+    Belt('kinki', '近畿與瀨戶內', '近畿・瀬戸内', 640, 74, (6, 22), 45,
+         ((133.7, 34.4), (135.0, 34.6), (135.8, 34.8), (136.8, 35.4))),
+    Belt('tianshan', '天山南北麓', '天山山麓', 440, 78, (6, 30), 60,
+         ((75.8, 39.6), (79.2, 41.0), (83.0, 42.1), (87.0, 43.1), (89.8, 43.7))),
+    Belt('himalaya', '喜馬拉雅山前', 'ヒマラヤ山麓', 430, 80, (8, 32), 50,
+         ((72.8, 34.2), (76.7, 32.2), (80.0, 29.6), (84.8, 27.8), (88.3, 27.1))),
+    Belt('sagaing', '實皆斷層', 'ザガイン断層', 510, 78, (6, 22), 38,
+         ((96.8, 24.1), (96.0, 21.9), (96.3, 19.1), (96.5, 17.1))),
+    Belt('sunda', '巽他海溝', 'スンダ海溝', 540, 80, (9, 38), 47,
+         ((98.1, -2.2), (101.9, -5.7), (105.2, -7.7), (109.3, -9.2))),
+    Belt('java', '爪哇北部', 'ジャワ北部', 350, 72, (6, 30), 45,
+         ((106.0, -6.3), (107.2, -6.7), (110.4, -7.1))),
+)
+
+
+def world_enabled(state):
+    return coastal(state) and 'yamatai' in state.cities
+
+
 class Parent(NamedTuple):
     event: str
     magnitude: int
@@ -228,9 +263,9 @@ def draw(belt, seed, year):
 
 
 @lru_cache(maxsize=32)
-def calendar(seed, year):
+def calendar(seed, year, world=False):
     schedule = defaultdict(list)
-    for belt in BELTS:
+    for belt in (BELTS + WORLD_BELTS if world else BELTS):
         hit = draw(belt, seed, year)
         if hit:
             slot, shock = hit
@@ -277,10 +312,10 @@ def _aftershock(seed, year, main, delay):
 
 
 @lru_cache(maxsize=32)
-def _sequences(seed, year):
+def _sequences(seed, year, world=False):
     """Keyed by the parent's year. Slots 36+ belong to the next calendar year."""
     by_slot = defaultdict(list)
-    for slot, group in sorted(calendar(seed, year).items()):
+    for slot, group in sorted(calendar(seed, year, world).items()):
         for main in group:
             if main.magnitude >= MIN_MAIN:
                 for delay in range(1, WINDOW+1):
@@ -290,26 +325,26 @@ def _sequences(seed, year):
     return {slot: tuple(hits) for slot, hits in by_slot.items()}
 
 
-def children(seed, year, slot, parent):
+def children(seed, year, slot, parent, world=False):
     # The cached calendar uses offsets from the parent's January, including
     # cross-year tails. No geometry or settlement is evaluated for this lookup.
-    schedule = _sequences(seed, year)
+    schedule = _sequences(seed, year, world)
     return (q for delay in range(1, WINDOW+1) for q in schedule.get(slot+delay, ())
             if q.parent.event == parent)
 
 
-def shocks_at(seed, year, slot, turn, version):
+def shocks_at(seed, year, slot, turn, version, world=False):
     """Pure calendar selection for settlement, save replay and the map.
 
     A game starts without prehistory, even at a mid-year scenario opening.
     Keep simultaneous mainshocks in legacy order before any aftershocks.
     """
-    main = calendar(seed, year).get(slot, ())
+    main = calendar(seed, year, world).get(slot, ())
     if version not in AFTERSHOCK_VERSIONS or turn <= 1:
         return main
-    past = (_sequences(seed, year-1).get(36+slot, ())
+    past = (_sequences(seed, year-1, world).get(36+slot, ())
             if slot < WINDOW and turn > slot+1 else ())
-    recent = _sequences(seed, year).get(slot, ())
+    recent = _sequences(seed, year, world).get(slot, ())
     return main + tuple(q for q in past + recent if q.parent.delay < turn)
 
 
@@ -366,7 +401,7 @@ def markers(catalog, state):
     result = []
     slot = (state.month-1)*3+(state.day-1)//10
     version = state.extension['road_disasters']['version']
-    for shock in shocks_at(state.seed, state.year, slot, state.turn, version):
+    for shock in shocks_at(state.seed, state.year, slot, state.turn, version, world_enabled(state)):
         d = shock.receipt(state.year)
         o = d['origin']
         x, y = _display_point(_anchors(catalog), o['lon']/100, o['lat']/100)
