@@ -12,7 +12,8 @@
  const display=(n,metric)=>number(n)+(metric==='density'&&Number.isFinite(n)?' 人/km²':'');
  function prepare(context){
   const {active,game,catalog}=context;
-  const areas=context.realms?.areas?.(context);
+  const mesh=context.realms?.districts?.(context);
+  const areas=mesh?.areas??context.realms?.areas?.(context);
   const rows=[],byId=new Map(),owners=new Set(),flows=[];
   for(const site of active){
    const {id}=site,owner=game.cities[id]?.owner;
@@ -33,7 +34,7 @@
    byId.get(move.origin).flows.push(move);
    byId.get(move.target).flows.push(move);
   }
-  return {rows,owners,byId,flows:visible};
+  return {rows,owners,byId,flows:visible,mesh};
  }
  function values(report,metric,settings={}){
   const result=new Map();
@@ -59,6 +60,8 @@
    <path d="M0 0 Q${length/2} ${-offset*2} ${length} 0"/>
    <polygon points="-7,-6 8,0 -7,6 -4,0" transform="translate(${length/2} ${-offset})"/></g>`;
  }
+ // Fixed scale across filters. Counts and densities have different maxima.
+ const ramp=['#163d70','#128ba1','#50c4ad','#ffe080','#fc8f3e','#d03728'];
  function paint({stage,position,escape,language},report,settings){
   if(!position)return;
   const {metric}=settings,ja=language==='ja';
@@ -66,7 +69,18 @@
   const selected=new Set(visible.map(r=>r.id));
   const flows=report.flows.filter(m=>selected.has(m.origin)||selected.has(m.target));
   const scale=Math.max(0,...report.rows.map(row=>row[metric]||0))||1;
+  const areas=stage.querySelector('#people-areas');
+  if(areas&&report.mesh){
+   const {paths,provincePath}=report.mesh;
+   areas.innerHTML=report.rows.map((row,i)=>{
+    const value=row[metric];
+    if(!selected.has(row.id)||!Number.isFinite(value))return '';
+    const level=Math.round((ramp.length-1)*Math.sqrt(value/scale));
+    return `<path data-people-district="${escape(row.id)}" data-area="${row.area}" fill="${ramp[level]}" d="${paths[i]}"/>`;
+   }).join('')+(visible.length===report.rows.length?`<path class="province-borders" d="${provincePath}"/>`:'');
+  }
   stage.querySelector('#people-key').innerHTML=`<strong>${metrics[metric][+ja]} · ${visible.length}${ja?'都市':'城'}</strong>
+   ${report.mesh?`<span>低 <svg class="people-ramp" aria-hidden="true" viewBox="0 0 60 9">${ramp.map((c,i)=>`<rect x="${10*i}" width="10" height="9" fill="${c}"/>`).join('')}</svg> 高</span>`:''}
    ${metric==='density'?'<span>▂▅█ '+(ja?'推定':'估算')+' · 人/km²</span>':''}
    <span class="people-pending">◆ ${ja?'未定住':'待安置'}</span><span class="people-alert">✚ ${ja?'疫病':'疫情'}</span>
    <span data-flow="transit">⇢ ${ja?'移動中':'在途'}</span><span data-flow="arrived">➜ ${ja?'今旬到着':'本旬抵達'}</span>`;
@@ -143,7 +157,7 @@
    ${option('',t('全勢力','全勢力'))}${owners.map(k=>option(k,k==='neutral'?'空城':faction(k))).join('')}</select>
    <span>${rows.length} / ${report.rows.length}</span></div>
    <div class="grain-tabs">${tabs('filter',filters)}</div><div class="grain-metrics">${tabs('metric',metrics)}</div></div>
-   <p class="grain-hint">${t('密度＝常住人口 ÷ 估算陸地面積，扣除河湖與海域。柱高以全部城池最高密度為準，箭頭表示遷移方向。','密度＝居住者数 ÷ 河川・湖・海を除く推定陸地面積。棒の高さは全都市の最大密度を基準とし、矢印は移動方向を示します。')}
+   <p class="grain-hint">${t('郡色由藍至紅表示數值由低至高，金線為州界。密度＝常住人口 ÷ 估算陸地面積，扣除河湖與海域。柱高以全部城池最高密度為準，箭頭表示遷移方向。','郡の色は青から赤の順に高くなり、金線は州界です。密度＝居住者数 ÷ 河川・湖・海を除く推定陸地面積。棒の高さは全都市の最大密度を基準とし、矢印は移動方向を示します。')}
    ${catalog.map_epidemics?.court_closed?t('洛陽停朝，本月河南持有勢力每旬少一枚命令書。','洛陽の朝会中止により今月は河南の領主の命令書が毎旬一枚減ります。'):''}
    ${catalog.map_epidemics?t('疫損留存至退疫後三旬。每城每旬限一令，耗命令書一枚。救治減損一半，隔離減損兩成並暫停流民往來，均自下旬起三旬。','損失は終息後三旬まで表示。都市ごとに今旬一回、命令書一枚。次の三旬は救護で損失半減、隔離で二割減と避難民の移動停止。'):''}</p>
    <div class="topic-rows grain-rows">${body||`<p>${t('無符合條件的城池。','該当する都市はありません。')}</p>`}</div></div>`;

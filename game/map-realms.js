@@ -1,7 +1,7 @@
 /* Map 2.1. The route compiler also samples these catchments for transit checks. */
 'use strict';
 (function(root){
- function unpack({width,height,step,runs}){
+ function decode(width,height,runs){
   const costs=new Uint8Array(width*height);
   let end=0;
   for(const byte of atob(runs)){
@@ -10,8 +10,13 @@
    costs.fill(code>>6,start,end);
   }
   if(end!==costs.length)throw Error('Map relief length mismatch');
-  const grid={costs,width,height,step};
+  return costs;
+ }
+ function unpack({width,height,step,runs}){
+  const grid={costs:decode(width,height,runs),width,height,step};
   globalThis.GameMapRegistration?.applyDivides(grid);
+  // Separate the edge of the playable marches from a real coastline.
+  if(grid.cellKm2)grid.physical=decode(width,height,globalThis.GameMapGeography.land);
   return grid;
  }
 
@@ -32,7 +37,7 @@
 
  // Multi-source shortest paths. Small integer costs permit distance buckets.
  // Only the active sites seed the map, including neutral and vacant sites.
- function partition(grid,sites){
+ function partition(grid,sites,hints){
   const {width,height,costs}=grid;
   const zones=new Uint16Array(costs.length),dist=new Uint32Array(costs.length).fill(0xffffffff);
   const buckets=[[]];
@@ -43,7 +48,10 @@
   });
   function relax(p,q,step){
    if(!costs[q])return;
-   const distance=dist[p]+step*(costs[p]+costs[q]);
+   // Only the display mesh supplies a reference. Inactive districts,
+   // uncovered land and all route calculations keep their terrain costs.
+   const mismatch=hints?.[q]&&hints[q]!==zones[p];
+   const distance=dist[p]+step*(costs[p]+costs[q]+(mismatch?10:0));
    if(distance>=dist[q])return;
    dist[q]=distance;zones[q]=zones[p];
    (buckets[distance]??=[]).push(q);
@@ -71,12 +79,17 @@
  // without extending their outlines onto the sea or into holes.
  function trace(grid,zones,count){
   const {width:w,height:h,step}=grid,stride=w+1;
+  const terrain=grid.physical||grid.costs;
+  // Sentinel for open land beyond the playable frontier. It has no owner,
+  // area, outline of its own or effect on the underlying distance field.
+  const exterior=count+1;
+  const zone=p=>zones[p]||(!grid.costs[p]&&terrain[p]?exterior:0);
   const sides=Array.from({length:count+1},()=>new Map()),edges=new Map();
   const x=v=>(v%stride)*step,y=v=>Math.floor(v/stride)*step;
   const move=v=>'M'+x(v)+' '+y(v);
-  const line=(a,b)=>a%stride===b%stride?'V'+y(b):'H'+x(b);
+  const line=(a,b)=>grid.atlas?'L'+x(b)+' '+y(b):a%stride===b%stride?'V'+y(b):'H'+x(b);
   function add(id,a,b,d){
-   if(!id)return;
+   if(!id||id===exterior)return;
    const links=sides[id];
    if(!links.has(a))links.set(a,[]);
    links.get(a).push({to:b,d});
@@ -97,8 +110,8 @@
     let a=0,b=0,start=0;
     for(let j=0;j<=length;j++){
      const cell=vertical?j*w+i:i*w+j;
-     const left=j<length&&i?zones[cell-(vertical?1:w)]:0;
-     const right=j<length&&i<limit?zones[cell]:0;
+     const left=j<length&&i?zone(cell-(vertical?1:w)):0;
+     const right=j<length&&i<limit?zone(cell):0;
      if(left===a&&right===b)continue;
      const v=vertical?j*stride+i:i*stride+j;
      if(a!==b)segment(a,b,vertical?start:v,vertical?v:start);
@@ -118,7 +131,7 @@
     const col=v%stride,row=Math.floor(v/stride);
     let shore=false,river=false;
     for(let j=row-2;j<row+2&&!shore;j++)for(let k=col-2;k<col+2;k++){
-     const cost=k>=0&&k<w&&j>=0&&j<h?grid.costs[j*w+k]:0;
+     const cost=k>=0&&k<w&&j>=0&&j<h?terrain[j*w+k]:0;
      if(!cost){shore=true;break;}
      if(cost===3)river=true;
     }
@@ -126,8 +139,9 @@
      // Double controls interpolate the original vertex at a narrow shore.
      result.push([cx,cy],[cx,cy]);continue;
     }
-    if(i%2===0&&i<last-1)continue;
-    const radius=Math.min(4,i,last-i);
+    const spacing=grid.atlas?5:2;
+    if((i-1)%spacing&&i<last-1)continue;
+    const radius=Math.min(grid.atlas?10:4,i,last-i);
     let a=0,b=0;
     for(let j=-radius;j<=radius;j++){
      const weight=radius+1-Math.abs(j);
@@ -136,10 +150,11 @@
     a/=(radius+1)**2;b/=(radius+1)**2;
     // Continuous displacement in world coordinates. The same bend crosses
     // tile boundaries and persists through save/load and changes of owner.
-    const strength=Math.min(1,i/4,(last-i)/4)*(river ? .28 : 1);
-    const dx=strength*(1.95*Math.sin(cy*.124+cx*.043)+.82*Math.sin(cy*.245-cx*.097));
-    const dy=strength*(1.83*Math.cos(cx*.129-cy*.027)+.87*Math.sin(cx*.267+cy*.092));
-    const limit=n=>Math.min(3.125,Math.max(-3.125,n));
+    const span=grid.atlas?16:5,cap=grid.atlas?2.5:3;
+    const strength=Math.min(1,i/span,(last-i)/span)*(river ? .22 : grid.atlas ? .85 : 1);
+    const dx=strength*(1.74*Math.sin(cy*.124+cx*.043)+.93*Math.sin(cy*.245-cx*.097)+.52*Math.cos(cy*.44+cx*.22)+.33*Math.sin(cy*.77-cx*.38));
+    const dy=strength*(1.72*Math.cos(cx*.129-cy*.027)+.91*Math.sin(cx*.267+cy*.092)+.54*Math.sin(cx*.43-cy*.21)+.31*Math.cos(cx*.74+cy*.24));
+    const limit=n=>Math.min(cap,Math.max(-cap,n));
     result.push([round(cx+limit(a-cx+dx)),round(cy+limit(b-cy+dy))]);
    }
    result.push(point(nodes[last]));
@@ -182,7 +197,7 @@
    for(const e of segments)follow(e);
    return {a,b,d};
   }
-  const shared=[...edges.values()].map(link);
+  const shared=[...edges.values()].map(link).filter(e=>e.b<count);
   const paths=sides.slice(1).map(links=>{
    let d='';
    while(links.size){
@@ -234,6 +249,32 @@
   return new Map(sites.map(([id],i)=>[id,Math.round(totals[i])]));
  }
 
+ // The historical sheet is registered on the native equal-area lattice.
+ // Resolve stable seat identifiers before applying a scenario's active mask.
+ function surveyHints(grid,sites,source=globalThis.GameMapAdministration){
+  if(!grid.cellKm2||!source)return null;
+  if(grid.width!==source.width||grid.height!==source.height||grid.step!==source.step)
+   throw Error('District reference grid mismatch');
+  const active=new Map(sites.map(([id],i)=>[id,i+1]));
+  const codes=[0,...source.ids.map(id=>active.get(id)||0)];
+  const hints=new Uint16Array(grid.costs.length);
+  const runs=atob(source.runs);
+  let p=0;
+  for(let i=0;i<runs.length;i+=2){
+   const end=p+runs.charCodeAt(i),code=runs.charCodeAt(i+1);
+   if(codes[code]===undefined||end===p)throw Error('Invalid district reference');
+   hints.fill(codes[code],p,end);p=end;
+  }
+  if(p!==hints.length)throw Error('District reference length mismatch');
+  return hints;
+ }
+
+ function provinceLines(edges,names){
+  let path='';
+  for(const {a,b,d} of edges)if(names[a]&&names[b]&&names[a]!==names[b])path+=d;
+  return path;
+ }
+
  function geography(relief){
   let grid,key,result,wide;
   return (sites,world)=>{
@@ -245,13 +286,16 @@
    const survey=extent?sites.map(([id])=>[id,...globalThis.GameMapGeography.cities[id]]):sites;
    const signature=JSON.stringify(survey);
    if(signature!==key){
-    const zones=partition(grid,survey);
-    result={...trace(grid,zones,survey.length),zones,grid,areas:landAreas(grid,zones,survey)};
+    const zones=partition(grid,survey,surveyHints(grid,survey));
+    const mesh=trace(grid,zones,survey.length);
+    const provinces=survey.map(([id])=>globalThis.GameMapAdministration?.provinces[id]);
+    result={...mesh,zones,grid,areas:landAreas(grid,zones,survey),provinces,
+     provincePath:provinceLines(mesh.edges,provinces)};
     key=signature;
     wide=null;
    }
    if(!extent)return result;
-   wide??={...result,survey,paths:result.paths.map(extent.convert),
+   wide??={...result,survey,provincePath:extent.convert(result.provincePath),paths:result.paths.map(extent.convert),
     edges:result.edges.map(edge=>({...edge,d:extent.convert(edge.d)}))};
    return wide;
   };
@@ -356,7 +400,8 @@
   group.innerHTML=`<defs><pattern id="realm-stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
     <rect width="5" height="12" fill="#ff4321" fill-opacity=".74"/><path d="M5 0V12" stroke="#ffdf9f" stroke-width="2"/>
    </pattern><path id="realm-border" d="${internal}"/></defs>
-   <g class="realm-tints" shape-rendering="crispEdges">${patches.join('')}</g>${hatching.join('')}
+   <g class="realm-tints">${patches.join('')}</g>${hatching.join('')}
+   <path class="province-borders" d="${mesh.provincePath}"/>
    <path class="realm-frontier" d="${frontier}"/>
    <use class="realm-halo" href="#realm-border"/><use class="realm-case" href="#realm-border"/><use class="realm-rim" href="#realm-border"/>`;
  }
@@ -458,7 +503,7 @@
      <button type="button" data-only="seat" aria-pressed="false">${icon(crown)}${base} ${seats.size}</button>
      <button type="button" data-only="conflict" aria-pressed="false" ${targets.size?'':'disabled'}>${icon(conflict)}${battle} ${targets.size}</button></div>
     ${root?.GameMapLandscape?.legend(context.language==='ja')||''}
-    <p>${t('郡界按參考圖與地形推估。青白雙線分隔勢力，點線接中立地，斜紋標示可見的進攻目標。','郡界は参考図と地形から推定。青白の二重線は勢力境界、点線は中立地との境、斜線は確認済みの攻撃目標です。')}</p>
+    <p>${t('郡界按參考圖與地形推估，金線為概略州界。青白雙線分隔勢力，點線接中立地，斜紋標示可見的進攻目標。','郡界は参考図と地形から推定。金線は大まかな州界です。青白の二重線は勢力境界、点線は中立地との境、斜線は確認済みの攻撃目標です。')}</p>
    </div><div class="topic-rows realm-rows">${sections.join('')}</div>`;
   }
   function control(button,modal,context){
@@ -482,7 +527,7 @@
   function areas(context){return districts(context)?.areas;}
   return {status,paint,reset,list,control,areas,districts};
  }
- const api={unpack,seed,partition,trace,geography,titleSites,headquarters,contested,borders,districtColours,create};
+ const api={unpack,seed,partition,trace,surveyHints,provinceLines,geography,titleSites,headquarters,contested,borders,districtColours,create};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapRealms=api;
 })(typeof window==='object'?window:null);

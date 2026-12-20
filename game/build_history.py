@@ -1,5 +1,8 @@
 """Compile the hand-read historical atlas. No runtime GIS/network dependencies."""
+import base64
 import json
+import re
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -50,10 +53,6 @@ def pairs(tokens):
 
 def projected(coords):
     return (coords - [72, 50]) * [26, -30]
-
-
-def path(coords):
-    return 'M' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in projected(coords)) + 'Z'
 
 
 def district_paths(ref, params):
@@ -115,23 +114,61 @@ def district_paths(ref, params):
     hainan = np.zeros_like(frame)
     cv2.fillPoly(hainan, [outlines[1]], 1)
     result[hainan > 0] = 96
-    paths, missing = [], []
-    for i, xy in enumerate(anchors, 1):
-        contours, _ = cv2.findContours((result == i).astype(np.uint8), cv2.RETR_EXTERNAL,
-                                        cv2.CHAIN_APPROX_SIMPLE)
-        found = False
-        pieces = []
-        for contour in contours:
-            poly = cv2.approxPolyDP(contour, 1.5, True).reshape((-1,2))
-            inside = cv2.pointPolygonTest(poly, tuple(map(float, xy)), False) >= 0
-            found |= inside
-            if len(poly) >= 3 and (inside or cv2.contourArea(poly) >= 90):
-                pieces.append(path(inverse(poly*.5+shift, params)))
-        if not found:
-            missing.append(i-1)
-        paths.append(''.join(pieces))
-    return paths, missing
+    return result, shift
 
+
+def guides(result, shift, params, cities, provinces):
+    """Register the hand-read colour bands at the centre of each land cell."""
+    from geographic_grid import W, H, STEP, inverse as native_inverse
+    y, x = np.indices((H//STEP, W//STEP))
+    ll = native_inverse((x+.5)*STEP, (y+.5)*STEP)
+    u, v = np.floor((laea(np.column_stack([a.ravel() for a in ll]), params)-shift)*2).astype(int).T
+    valid = (u>=0) & (v>=0) & (u<result.shape[1]) & (v<result.shape[0])
+    marks = np.zeros(u.shape, np.uint8)
+    marks[valid] = result[v[valid], u[valid]]
+    ends = np.r_[0, np.flatnonzero(np.diff(marks))+1, len(marks)]
+    runs = bytearray()
+    for start, end in zip(ends, ends[1:]):
+        for p in range(start, end, 255):
+            runs.extend([min(255, end-p), marks[start]])
+    return dict(width=W//STEP, height=H//STEP, step=STEP, ids=[r['id'] for r in cities],
+                provinces=provinces, runs=base64.b64encode(runs).decode('ascii'))
+
+
+def shared_paths(result, shift, params, places, provinces):
+    """Give adjacent polygons the exact same projected curve in reverse order."""
+    import cv2
+    field = np.zeros((2400, 3300), np.uint8)
+    x, y = shift*2
+    field[y:y+result.shape[0], x:x+result.shape[1]] = result
+    for row in lines('west.txt'):
+        head, vertices = row.split('|')
+        code = places.index(head.split()[0])+1
+        cv2.fillPoly(field, [(pairs(vertices.split())*2).astype(np.int32)], code)
+    field[field == 0] = len(places)+1
+    names = [provinces.get(key) for key in places]
+    data = json.loads(subprocess.check_output(
+        ['node', HERE/'build_history_curves.cjs', str(field.shape[1]), str(field.shape[0]), json.dumps(names)],
+        input=field.tobytes()))
+    pair = re.compile(r'([0-9.]+) ([0-9.]+)')
+    def convert(d):
+        pixels = np.array(pair.findall(d), float)
+        xy = iter(projected(inverse(pixels, params)))
+        return pair.sub(lambda _: '%.1f,%.1f' % tuple(next(xy)), d)
+    return [convert(d) for d in data['paths']], convert(data['border'])
+
+
+def maritime_path(vertices):
+    # Adjacent sites share the same bowed chord, even for the two alternative
+    # Kyushu groupings. Keep uncertainty visible in the dashed stroke.
+    pts = projected(vertices)
+    d = 'M%.2f,%.2f' % tuple(pts[0])
+    for a, b in zip(pts, np.roll(pts, -1, axis=0)):
+        u, v = sorted((a, b), key=tuple)
+        dx, dy = v-u
+        ctrl = (u+v)*.5 + np.array([-dy, dx])*.13*np.sin(u.sum()+v.sum())
+        d += 'Q%.2f,%.2f %.2f,%.2f' % (*ctrl, *b)
+    return d+'Z'
 
 def compile_atlas():
     import cv2
@@ -150,13 +187,24 @@ def compile_atlas():
         cities.append(dict(id=key, name=name, seat=seat, locality=locality, source=source,
                            region='A', ll=[float(x), float(y)]))
     ref = laea(np.array([r['ll'] for r in cities]), params)
-    paths, missing = district_paths(ref, params)
+    provinces = {}
+    for row in lines('provinces.txt'):
+        name, *ids = row.split()
+        for key in ids:
+            assert key not in provinces, key
+            provinces[key] = name
+    assert provinces.keys() == {c['id'] for c in cities} - {'guonei', 'yizhou', 'luzon'}
+    result, shift = district_paths(ref, params)
+    admin = guides(result, shift, params, cities, provinces)
+    western = [row.split()[0] for row in lines('west.txt')]
+    places = admin['ids'] + western
+    paths, admin['border'] = shared_paths(result, shift, params, places, provinces)
     for city, shape in zip(cities, paths):
         city['d'] = shape
     report = dict(laea=params.round(6).tolist(), residual_px=residuals.round(2).tolist(),
                   rms_px=round(np.mean(residuals**2)**.5, 2), seats=count, supplemental=len(cities)-count,
                   corrected=[r['id'] for r in cities[:count] if catalog[r['id']] != r['ll']],
-                  unmatched=[cities[i]['id'] for i in missing], offshore=[])
+                  unmatched=[], offshore=[])
     mask = cv2.imread(str(HERE/'assets/map-wide-land.png'), cv2.IMREAD_UNCHANGED)[:,:,3]
     seats = cities.copy()
     for filename in ['west.txt', 'maritime.txt']:
@@ -175,7 +223,7 @@ def compile_atlas():
                     points = inverse(points, params)
                 if cv2.pointPolygonTest(points.astype(np.float32), tuple(ll), False) < 0:
                     report['unmatched'].append(key)
-                shape = path(points)
+                shape = paths[places.index(key)] if region=='X' else maritime_path(points)
             seats.append(dict(id=key, name=name, seat=seat, locality=locality.replace('_',' '),
                               source=region, region=region, ll=ll, d=shape))
     for site in seats:
@@ -187,17 +235,19 @@ def compile_atlas():
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if report['unmatched'] or report['offshore']:
         raise ValueError('Check registration and land proximity')
-    return 'globalThis.GameHistoricalPlaces=' + json.dumps(seats, ensure_ascii=False, separators=(',',':')) + ';\n'
+    return {'map-history-data.js': ('GameHistoricalPlaces', seats),
+            'map-administration.js': ('GameMapAdministration', admin)}
 
 
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
-    target = HERE/'map-history-data.js'
     check = parser.parse_args().check
-    content = compile_atlas()
-    if check and target.read_text() != content:
-        raise SystemExit('Stale historical atlas')
-    if not check:
-        target.write_text(content)
+    for filename, (key, data) in compile_atlas().items():
+        target = HERE/filename
+        content = 'globalThis.' + key + '=' + json.dumps(data, ensure_ascii=False, separators=(',',':')) + ';\n'
+        if check and target.read_text() != content:
+            raise SystemExit('Stale historical atlas: '+filename)
+        if not check:
+            target.write_text(content)

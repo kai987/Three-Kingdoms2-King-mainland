@@ -13,17 +13,28 @@ assert.equal(changed.length,30);
 assert.equal(sites.filter(r=>r.region==='X').length,10);
 assert.equal(sites.filter(r=>r.region==='A').length,23);
 function contains(d,x,y){
- return d.split('M').slice(1).some(section=>{
-  const points=section.slice(0,-1).split(' ').map(pair=>pair.split(',').map(Number));
+ let inside=false;
+ for(const section of d.split('M').slice(1)){
+  const [start,...commands]=section.slice(0,-1).split(/(?=[QL])/);
+  const points=[start.split(',').map(Number)];
+  for(const cmd of commands){
+   const [cx,cy,x1,y1]=cmd.slice(1).split(/[ ,]/).map(Number);
+   if(cmd[0]==='L'){points.push([cx,cy]);continue;}
+   assert.equal(cmd[0],'Q');
+   const [x0,y0]=points.at(-1);
+   for(let j=1;j<=12;j++){
+    const t=j/12,a=1-t;
+    points.push([a*a*x0+2*a*t*cx+t*t*x1,a*a*y0+2*a*t*cy+t*t*y1]);
+   }
+  }
   assert(points.length>=3&&points.flat().every(Number.isFinite));
-  let inside=false;
   let [u,v]=points.at(-1);
   for(const [a,b] of points){
    if((b>y)!==(v>y)&&x<(u-a)*(y-b)/(v-b)+a)inside=!inside;
    u=a;v=b;
   }
-  return inside;
- });
+ }
+ return inside;
 }
 for(const row of sites){
  assert(row.name&&row.seat&&row.locality&&row.source&&row.ll.length===2);
@@ -31,7 +42,7 @@ for(const row of sites){
  assert(x>0&&x<width&&y>0&&y<height);
  assert(inverse([x,y]).every((v,i)=>Math.abs(v-row.ll[i])<1e-9));
  if(!row.d)assert(['oceo','halin','ksetra'].includes(row.id));
- else assert(contains(row.d,x,y),row.id+' outside its displayed region');
+ else {assert(row.d.includes('Q'));assert(contains(row.d,x,y),row.id+' outside its displayed region');}
 }
 for(const theory of ['K','Q']){
  const places=sites.filter(p=>'KQ'.includes(p.region)?p.region===theory:true);

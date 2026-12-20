@@ -35,12 +35,13 @@
      <image href="${asset('land.png')}" width="${width}" height="${height}"/></mask></defs>
     <image href="${asset()}" width="${width}" height="${height}"/>
     <g mask="url(#history-coast)" class="history-polygons"></g>
+    <path class="province-borders" mask="url(#history-coast)" d="${root.GameMapAdministration.border}"/>
     <g class="history-points"></g>
    </svg>
    <button id="history-labels" type="button" aria-pressed="false">${t('顯示古治','治所を表示')}</button>
    <div class="history-zoom"><button type="button" aria-label="${t('放大','拡大')}">＋</button><button type="button" aria-label="${t('縮小','縮小')}">−</button></div>
   </div>
-  <footer><div aria-live="polite" id="history-info"></div><small>${t('等距圓柱投影　·　郡界概繪　┄ 推定範圍','正距円筒図法　·　郡界は概略　┄ 推定範囲')}</small></footer>`;
+  <footer><div aria-live="polite" id="history-info"></div><small>${t('等距圓柱投影 · 金線州界　細線郡界　┄ 推定範圍','正距円筒図法 · 金線は州界　細線は郡界　┄ 推定範囲')}</small></footer>`;
   document.body.append(dialog);
   const find=q=>dialog.querySelector(q);
   const svg=find('svg'),info=find('#history-info'),theory=find('#history-theory');
@@ -50,7 +51,7 @@
    return {...r,x,y,color:colors[(i*5+Math.floor(i/7))%colors.length]};
   });
   const groups=[['X',t('西域','西域')],['WKQ',t('倭地及渡海口','倭と海峡')],['FLBIT',t('南海諸國','南海諸国')],['C',t('戰役地名','戦役地名')],['A',t('補錄郡縣','補録郡県')]];
-  const home=t('選取地區或城點查看古治與定位依據。各時期地名並列，不表示同時建置。','地名を選んで治所と位置の根拠を確認。年代の異なる地名を併記しています。');
+  const home=t('選取地區或城點查看古治與定位依據。州屬與郡界為跨時期概繪。','地名を選んで治所と位置の根拠を確認。州・郡界は異なる時期を含む概略図です。');
   let nav,selected,sites,lastScale,seatNames=false;
   const caption=r=>seatNames||!r.d?r.seat:r.name;
   function describe(r){
@@ -60,7 +61,8 @@
    const source='CA'.includes(r.region)?(code==='P'?t('遊戲代用點','ゲーム上の位置'):
     names[code]+t(' · 治所約址',' · 治所の概位')):t('區域推定','推定範囲');
    const qualifier=r.source.endsWith('?')?t(' · 存疑',' · 異説あり'):'';
-   info.innerHTML=`<strong>${r.name}　${r.seat}</strong> <span>${r.locality}</span>
+   const province=root.GameMapAdministration.provinces[r.id];
+   info.innerHTML=`<strong>${province?province+' · ':''}${r.name}　${r.seat}</strong> <span>${r.locality}</span>
     <span>${source}${qualifier}</span><span>${lon.toFixed(2)}°E　${Math.abs(lat).toFixed(2)}°${lat<0?'S':'N'}</span>`;
   }
   function build(){

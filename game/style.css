@@ -1564,15 +1564,26 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 /* Map 2.1. Land below the road network, small insignia above the castles. */
 #stage:not([data-topic=realm][data-realms=on]) :is(#realm-areas,#realm-marks){display:none}
 #stage[data-topic=realm][data-realms=on] #world-map>image{filter:saturate(1.23)}
-.realm-tints{opacity:.18;mix-blend-mode:color}
+.realm-tints{opacity:.46}
+.realm-tints [data-territory],#people-areas [data-people-district]{
+ stroke:#15211f;stroke-width:.85;vector-effect:non-scaling-stroke;stroke-linejoin:round
+}
+.province-borders{
+ fill:none;stroke:#ffdc7a;stroke-width:1.7;vector-effect:non-scaling-stroke;
+ stroke-linejoin:round;stroke-linecap:round;pointer-events:none
+}
+#history-svg .province-borders,#district-layer .province-borders{stroke-width:2.2}
+#people-areas [data-people-district]{fill-opacity:.48;stroke-opacity:.68}
+.people-ramp{display:inline-block;width:60px;height:9px;vertical-align:middle;border-radius:2px}
+
 .realm-tints [data-faction=neutral]{fill-opacity:.07}
 .realm-case,.realm-frontier,.realm-rim,.realm-halo{
  fill:none;stroke:#473525;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round
 }
-.realm-frontier{stroke:#c9ffff;stroke-width:1.9;stroke-dasharray:1 4;filter:drop-shadow(0 1px 1px #082038)}
-.realm-halo{stroke:#68eaff;stroke-width:7;opacity:.46}
-.realm-case{stroke:#102643;stroke-width:4.2}
-.realm-rim{stroke:#c8ffff;stroke-width:1.95}
+.realm-frontier{stroke:#c9ffff;stroke-width:2;stroke-dasharray:1 4;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #082038)}
+.realm-halo{stroke:#68eaff;stroke-width:6;opacity:.46;vector-effect:non-scaling-stroke}
+.realm-case{stroke:#102643;stroke-width:3.7;vector-effect:non-scaling-stroke}
+.realm-rim{stroke:#c8ffff;stroke-width:1.7;vector-effect:non-scaling-stroke}
 .realm-title{
  font-family:"Kaiti TC","STKaiti","KaiTi","YuMincho","Songti TC",serif;
  fill:color-mix(in srgb,currentColor 20%,#fff8df);font-weight:700;letter-spacing:.055em;
@@ -1637,7 +1648,7 @@ body[data-map-screen]:not([data-map-panel=""]) #map-topics{display:none}
 
 /* Map 2.3. Coverage marks stay in map coordinates. Keep the key out of
    layout so the same camera survives changes between topics. */
-#stage:not([data-topic=people]) :is(#people-key,#people-flows,#people-marks){display:none}
+#stage:not([data-topic=people]) :is(#people-key,#people-areas,#people-flows,#people-marks){display:none}
 #people-key{width:max-content;max-width:97%;flex-wrap:wrap;justify-content:center;row-gap:2px}
 #people-marks .people-column rect{fill:#63f8e1;stroke:#092436;stroke-width:1.6;paint-order:stroke fill}
 #people-marks .people-column path{stroke:#ffedbd;stroke-width:.9;stroke-linecap:round}
@@ -1739,7 +1750,8 @@ body[data-map-screen] #stage:is([data-topic=grain],[data-topic=people]) #map-top
 #stage:is([data-topic=army],[data-topic=grain],[data-topic=people]) #map-landscape{opacity:.47}
 #stage:not([data-topic=disaster]) .land-impacts{opacity:.82}
 #stage[data-topic=realm]:not([data-network=true]) .road-line{stroke:#805735}
-#stage[data-topic=realm]:not([data-network=true]) :is(.road-underlay,.road-line){opacity:.78}
+#stage[data-topic=realm][data-realms=on]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.36}
+#stage[data-topic=people]:not([data-network=true]) :is(.road-underlay,.road-line,.river-lane,.coastal-lane,[data-river-bridge]){opacity:.22}
 .city-tablet path{fill:#111e1c;fill-opacity:.94;stroke:#e2bf78;stroke-width:.9;stroke-linejoin:round;pointer-events:none}
 .city-tablet .map-city-name{
  font-family:"Songti TC","Hiragino Mincho ProN","Noto Serif CJK TC",serif;

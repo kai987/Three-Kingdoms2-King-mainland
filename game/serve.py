@@ -797,6 +797,7 @@ def main():
               '/project-map.js': ('project-map.js', 'text/javascript; charset=utf-8'),
               '/map-geo-bridges.js': ('map-geo-bridges.js', 'text/javascript; charset=utf-8'),
               '/assets/map-geographic-preview.webp': ('assets/map-geographic-preview.webp', 'image/webp'),
+              '/map-administration.js': ('map-administration.js', 'text/javascript; charset=utf-8'),
               '/map-history-data.js': ('map-history-data.js', 'text/javascript; charset=utf-8'),
               '/map-history.js': ('map-history.js', 'text/javascript; charset=utf-8'),
               '/map-history.css': ('map-history.css', 'text/css; charset=utf-8'),

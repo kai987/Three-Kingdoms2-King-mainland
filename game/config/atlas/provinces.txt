@@ -1,0 +1,17 @@
+# Display groups, combining late Han and Three Kingdoms administrative names.
+# These are neither contemporary jurisdictions nor campaign allegiances.
+司州 henan henei hedong hongnong pingyang yewang yuanwu
+冀州 wei zhao julu changshan zhongshan anping pingyuan bohai hejian qinghe leling guangping yangping zhangwu
+幽州 liaodong fanyang yan yuyang shanggu dai liaoxi changli liucheng xuantu lelang daifang youbeiping
+并州 taiyuan xihe shangdang yanmen xinxing leping shuofang wuyuan yunzhong
+涼州 xiping xihai jincheng zhangye jiuquan dunhuang xijun wuwei
+雍州 jingzhao fengyi fufeng beidi anding xinping longxi tianshui guangwei nanan
+兗州 dongjun chenliu jiyin shanyang dongping taishan jibei rencheng
+青州 qi jinan lean beihai donglai chengyang
+豫州 yingchuan runan liang chen pei lu qiao yiyang_runan anfeng xiangcheng ruyin
+徐州 xiapi pengcheng donghai langya guangling dongguan
+荊州 nanyang nanxiang xiangyang xicheng shangyong xincheng jiangxia nanjun wuling changsha lingling guiyang yidu yiling linhe hengyang xiangdong jianping tianmen shaoling shiyang wuchang yiyang shixing shian
+揚州 jiujiang lujiang hefei wan qichun danyang kuaiji wujun yuzhang luling xindu poyang linhai linchuan jianan dongyang wuxing ancheng piling chaisang
+益州 hanzhong shujun bajun yunnan yongchang wudu badong zitong guanghan wenshan baxi qianwei jiangyang hanjia zhuti yuexi zangke jianning xinggu yinping fuling jiameng fuxian dangqu nanguang dongguanghan
+交州 jiaozhi hepu jiuzhen rinan zhuya xinchang wuping jiude lurong
+廣州 nanhai cangwu yulin gaoliang guilin gaoxing

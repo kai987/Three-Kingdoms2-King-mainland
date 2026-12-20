@@ -109,7 +109,13 @@
    const mounted=installed!==bar;
    const newSnapshot=!context||context.game!==game||context.catalog!==catalog||context.revision!==revision;
    if(newSnapshot){population=null;grainReport=null;report=null;reports?.reset();}
-   const changed=mounted||newSnapshot||context.language!==language||context.topic!==topic;
+   // Reproject outlines on view changes without changing the area ledger.
+   const previous=context?.active;
+   const newMap=!newSnapshot&&(context.world?.projection!==next.world?.projection||
+    (previous!==active&&(!Array.isArray(active)||previous?.length!==active.length||
+     active.some((site,i)=>site.id!==previous[i].id))));
+   if(newMap)population=null;
+   const changed=mounted||newSnapshot||newMap||context.language!==language||context.topic!==topic;
    const redraw=next.redraw||context?.redraw;
    context={...next,redraw,topic};
    if(!changed)return;

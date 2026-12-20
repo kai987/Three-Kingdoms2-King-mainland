@@ -1,0 +1,32 @@
+--- initial ---
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  1 [desktop-chromium] › docs/verification/map-219/chart.spec.mjs:3:1 › Map 2.19 shared district outlines and population (9.0s)
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  2 [touch-chromium] › docs/verification/map-219/chart.spec.mjs:3:1 › Map 2.19 shared district outlines and population (8.6s)
+  2 passed (22.6s)
+--- refined ---
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  1 [desktop-chromium] › docs/verification/map-219/chart.spec.mjs:3:1 › Map 2.19 shared district outlines and population (9.1s)
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  2 [touch-chromium] › docs/verification/map-219/chart.spec.mjs:3:1 › Map 2.19 shared district outlines and population (9.0s)
+  2 passed (23.2s)
+--- local ---
+2 x 4053 city positions in curved fills
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  1 [desktop-chromium] › docs/verification/map-219/chart.spec.mjs:4:1 › Map 2.19 shared district outlines and population (10.6s)
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  2 [touch-chromium] › docs/verification/map-219/chart.spec.mjs:4:1 › Map 2.19 shared district outlines and population (8.6s)
+  2 passed (24.1s)
+--- static ---
+2 x 4053 city positions in curved fills
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  1 [desktop-chromium] › docs/verification/map-219/chart.spec.mjs:4:1 › Map 2.19 shared district outlines and population (13.0s)
+Map 2.19 209 paths x 2, 140 active, 2 projections, population and realms aligned.
+  ✓  2 [touch-chromium] › docs/verification/map-219/chart.spec.mjs:4:1 › Map 2.19 shared district outlines and population (11.3s)
+  2 passed (25.9s)
+--- regression ---
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1543:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.5s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:5479:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.6s)
+  ✓  3 [touch-chromium] › tests/browser_ui.spec.mjs:1543:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (9.1s)
+  ✓  4 [touch-chromium] › tests/browser_ui.spec.mjs:5479:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.9s)
+  4 passed (1.1m)
