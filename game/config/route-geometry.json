@@ -3,7 +3,7 @@
   "policy": "Existing logical legs only. Actual rendered SVG curves; no straight-line fallback. Land city_sections identify exact intermediate city stops; runtime must enforce active-city transit. Geographic conversion belongs to the campaign compiler.",
   "sources": {
     "game/build_route_geometry.cjs": "9fe9c8ffc205893a70410f11f63d84c9c85aa7a446b38645383673350207b53e",
-    "game/build_campaigns.py": "12cf76b69da2957726cb843396c3bc67e2839266bdaa9cbf7cfd435e85166a0b",
+    "game/build_campaigns.py": "a80e41ce344fbb30b8ef3037530bc3dcce4943a64acbdd73c502bad7c34d6e62",
     "game/config/road-centers.json": "d1797224ab37bf826847bff9edcf55d577eca85750d084fff3c51e7d432808a5",
     "game/road_centers.py": "16e16ab039fe15605f27d9e46df18ad945014b2aec9f5dd9eb4e9df32f74cdea",
     "game/config/navigation-geometry.json": "918dbf4b5f553c9e76f0f7f344e6a7559a0995623e586031438fff6c4b4f139e",

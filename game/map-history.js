@@ -2,12 +2,72 @@
  * Keep the campaign SVG mounted, including its camera and outstanding orders. */
 'use strict';
 (function(root){
+ // The mission visits foreign places on the historical atlas. None of these
+ // points is a military city, an ownership claim or a new transport shortcut.
+ const embassy=Object.freeze({
+  southern_linyi:{site:'linyi',title:['林邑通使','林邑との交渉'],
+   story:['使團渡海西行，沿林邑海岸收帆候風。吳人與當地使者互通音訊，打聽南下扶南的航期。','使節団は西へ渡り、林邑の海岸で風を待った。現地の使者と消息を交わし、扶南へ向かう船の時期を聞いた。'],
+   note:['《三國志》載林邑遣使奉貢。朱應、康泰在此停泊為推演。','『三国志』に林邑の遣使が見える。朱応・康泰の寄港は推定。']},
+  southern_funan:{site:'funan',title:['舟入扶南','扶南の王廷へ'],
+   story:['船隊沿湄公河下游的水道進入扶南。朱應、康泰通使王廷，向旅人探問海西諸國的物產和風俗。','一行はメコン下流の水路から扶南へ。朱応と康泰は王廷を訪れ、旅人に西方諸国の産物と風俗を尋ねた。'],
+   note:['《梁書》明載二人出使扶南。俄厄港與吳哥波雷是本圖採用的港址與王都候選。','『梁書』は二人の扶南派遣を記す。オケオとアンコール・ボレイは港と王都の候補地。']},
+  southern_dunxun:{site:'dunxun',title:['頓遜的東西市舶','頓遜に集う商船'],
+   story:['在頓遜，東來的船卸下貨物，商旅換道西行。使團記下地峽兩岸轉運的見聞。','頓遜に東から来た船が荷を降ろし、商人は陸路で西へ渡った。一行は地峡を越える交易の様子を書き留めた。'],
+   note:['《梁書》載頓遜隸屬扶南，商路通往交州與天竺。使者到訪為推演。','『梁書』に扶南に属し交州・天竺に通じる市場とある。訪問は推定。']},
+  southern_panpan:{site:'panpan',title:['盤盤灣泊舟','盤盤の湾で停泊'],
+   story:['沿半島東岸南下，船隊入灣汲水。嚮導指明往南洋群島的航道。','半島東岸を南下した船団は湾で水を補給した。水先案内人が南の島々への航路を示した。'],
+   note:['盤盤見於較晚的記載。此處借用後世地名，三國時的政權和停泊均未確證。','盤盤は後世の記録に見える地名。三国時代の政権と寄港は未確認。']},
+  southern_sidiao:{site:'sidiao',title:['斯調潮汐','斯調の潮待ち'],
+   story:['船隊繞過半島南端，乘潮探入島嶼東岸的河口。譯者將沿途聽到的島名逐一記下。','半島南端を回り、潮に乗って島の東岸の河口へ進む。通訳は耳にした島の名を一つずつ記録した。'],
+   note:['斯調的名稱及位置有異說。此處採蘇門答臘東部說，航程為遊戲推演。','斯調の名称と場所には異説がある。スマトラ東部説を採用した架空の航程。']},
+  southern_yediao:{site:'yediao',title:['葉調遠帆','葉調の遠帆'],
+   story:['南行至葉調，已是此行最南的一站。使團整理諸島見聞，候風循原航道折返地峽。','南端の寄港地、葉調に着いた。使節は島々の記録をまとめ、風を待って同じ航路で地峡へ戻る。'],
+   note:['葉調古址未定。此處採西爪哇說，沒有二人到訪此島的確證。','葉調の所在地は未確定。西ジャワ説に基づく寄港で、二人が訪れた確証はない。']},
+  southern_pyu:{site:'pyu',title:['驃城商道','驃の交易路'],
+   story:['從頓遜越過地峽，在西岸換船。沿海北上後，循伊洛瓦底江流域的水陸商道，訪問驃人城邑。','頓遜から地峡を越え西岸で船を換えた。海岸を北上した後、イラワジ流域の水陸の交易路をたどり驃の町を訪れた。'],
+   note:['室利差呾羅、毗濕奴城、哈林為不同遺址。串聯各城的行程為推演。','シュリークシェートラ、ベイタノー、ハリンは別々の遺跡。これらを結ぶ旅程は推定。']},
+  southern_shan:{site:'shan',title:['撣國問道','撣国への道'],
+   story:['使團在上游向商旅問路，經哈林走訪撣地。書吏把親見與傳聞分記兩冊，循來路返回江東。','上流で商人に道を尋ね、ハリンを経て撣の地を訪れた。見聞と伝聞を分けて記し、来た道を江東へ戻る。'],
+   note:['《後漢書》記撣國遣使，未記朱應、康泰到此。採上緬甸說，內陸行程為推演。','『後漢書』には撣国の遣使が見える。二人の訪問は記されず、上ビルマ説による架空の陸路。']}
+ });
+ const legs=[
+  ['linyi','link',['luzon','quay',[121.59,18.46]]],
+  ['linyi','sea',[[121.59,18.46],[121.34,18.81],[120.68,18.87],[119.99,18.67],[116.1,17.43],[111.6,16.62],[109.1,16.14],[108.55,15.98]]],
+  ['linyi','link',[[108.55,15.98],'linyi']],
+  ['funan','sea',[[108.55,15.98],[109.05,15.24],[109.5,14.17],[109.72,12.62],[109.4,11.59],[108.52,10.75],[107.1,10.01],[106.49,9.12],[105.3,8.27],[104.55,8.38],[104.43,9.36],[104.9,10.06]]],
+  ['funan','link',[[104.9,10.06],'oceo','funan']],
+  ['dunxun','sea',[[104.9,10.06],[104.53,9.89],[103.24,10.06],[101.3,10.28],[99.55,10.5]]],
+  ['dunxun','link',[[99.55,10.5],'dunxun']],
+  ['panpan','sea',[[99.55,10.5],[99.58,10.12],[99.79,9.66],[99.55,9.45]]],
+  ['panpan','link',[[99.55,9.45],'panpan']],
+  ['sidiao','sea',[[99.55,9.45],[99.79,9.61],[100.19,9.61],[100.63,9.45],[100.86,8.41],[100.96,7.49],[101.85,7.05],[102.71,6.47],[103.19,5.91],[103.81,4.42],[103.98,3.03],[104.55,1.49],[105.14,.35],[105.16,-.52],[105,-1.03],[104.67,-1.24]]],
+  ['sidiao','link',[[104.67,-1.24],'sidiao']],
+  ['yediao','sea',[[104.67,-1.24],[105.19,-1.18],[105.97,-1.24],[106.47,-1.66],[106.94,-2.32],[107.07,-2.96],[106.98,-3.48],[106.79,-4.37],[107.12,-5.72]]],
+  ['yediao','link',[[107.12,-5.72],'yediao']],
+  ['pyu','link',['dunxun',[98.29,10.35]]],
+  ['pyu','sea',[[98.29,10.35],[97.95,10.39],[97.54,11.01],[97.18,12.59],[97.21,14.1],[96.99,15.48],[96.32,16.11]]],
+  ['pyu','link',[[96.32,16.11],[95.54,16.89],[95.26,17.89],'ksetra','pyu']],
+  ['shan','link',['pyu',[95.72,21.35],'halin','shan']]
+ ];
+ function voyageLines(project,focus,includeApproach=true){
+  const positions=new Map(root.GameHistoricalPlaces.map(r=>[r.id,r.ll]));
+  const coordinates=p=>extent().inverse(extent().fromBase(p));
+  positions.set('quay',coordinates(root.GameMapGeography.paths['1141 697:1127 923'].at(-1)));
+  const line=(key,type,coords)=>{
+   const d=coords.map(p=>project(...(typeof p==='string'?positions.get(p):p)).map(v=>v.toFixed(2)).join(',')).join(' L');
+   return '<path data-embassy-leg="'+key+'" class="'+type+(key===focus?' current':'')+'" d="M'+d+'"/>';
+  };
+  const approach=includeApproach?['1142 512:1183 537','1183 537:1203 533','1203 533:1155 587',
+   '1155 587:1117 635','1117 635:1141 697','1141 697:1127 923'].map((key,i)=>
+    line('luzon',i?'sea':'link',root.GameMapGeography.paths[key].map(coordinates))).join(''):'';
+  return '<g class="embassy-lines" pointer-events="none">'+approach+legs.map(p=>line(...p)).join('')+'</g>';
+ }
  const colors=['#269f99','#dc8160','#b8ad46','#53a6df','#b687c1','#62b580','#e2a54e','#d27192'];
  const highlights=new Set(['jingzhao','henan','danyang','shujun','jiaozhi','liaodong','wei','changsha','dunhuang','jianan','jiuzhen','luzon','guonei','zhuya','yizhou']);
  const names={W:'魏',U:'吳',S:'蜀',H:'漢末・三國'};
  const frames={core:[111.7,33.5,26,18],west:[85,41.6,26,12],wa:[133.4,33.7,11,5.5],
   northKyushu:[130.3,33.46,2.8,1.85],south:[102.5,12.8,19,26],islands:[109,-2.8,22,14],
-  jiao:[107,20.3,10,7]};
+  embassy:[108.9,12.2,31,40],jiao:[107,20.3,10,7]};
  // Keep the whole atlas (including Java and the West) in the same LAEA
  // used on the campaign board. Reproject the two rasters only on request.
  const extent=()=>root.GameMapExtent;
@@ -55,7 +115,7 @@
   dialog.dataset.l10nNative=t('zh-Hant','ja');
   dialog.setAttribute('aria-labelledby','history-title');
   const title=t('三國史圖','三国史図');
-  const regions={core:t('中原與諸郡','中原と諸郡'),west:t('西域','西域'),jiao:t('交州','交州'),wa:t('倭地','倭の諸国'),
+  const regions={embassy:t('使團航線','使節航路'),core:t('中原與諸郡','中原と諸郡'),west:t('西域','西域'),jiao:t('交州','交州'),wa:t('倭地','倭の諸国'),
    northKyushu:t('北九州','北部九州'),south:t('南海諸國','南海諸国'),islands:t('南洋諸島','南洋諸島'),all:t('全圖','全図')};
   dialog.innerHTML=`<header>
    <h2 id="history-title">${title}</h2>
@@ -75,6 +135,7 @@
     <image href="${asset()}" width="${width}" height="${height}"/>
     <g mask="url(#history-coast)" class="history-polygons"></g>
     <path class="province-borders" mask="url(#history-coast)" d="${path(root.GameMapAdministration.border)}"/>
+    <g id="embassy-overlay"></g>
     <g class="history-points"></g>
    </svg>
    <button id="history-labels" type="button" aria-pressed="false">${t('顯示古治','治所を表示')}</button>
@@ -92,10 +153,29 @@
   const groups=[['X',t('西域','西域')],['WKQ',t('倭地及渡海口','倭と海峡')],['FLBIT',t('南海諸國','南海諸国')],['C',t('戰役地名','戦役地名')],['A',t('補錄郡縣','補録郡県')]];
   const home=t('選取地區或城點查看古治與定位依據。州屬與郡界為跨時期概繪。','地名を選んで治所と位置の根拠を確認。州・郡界は異なる時期を含む概略図です。');
   let nav,selected,sites,lastScale,seatNames=false;
+  const route=find('#embassy-overlay'),legend=find('footer small'),normal=legend.textContent;
+  let sailing=false;
+  function showRoute(enabled,focus){
+   sailing=enabled;
+   route.innerHTML=enabled?voyageLines(project,focus):'';
+   legend.textContent=enabled?t('金線　推演航道　┄　水陸接駁','金線　推定航路　┄　水陸の連絡路'):normal;
+  }
   const caption=r=>seatNames||!r.d?r.seat:r.name;
   function describe(r){
    list.value=r?.id||'';
-   if(!r){info.textContent=home;return;}
+   if(!r){
+    info.textContent=sailing?t('227–230 · 朱應、康泰出使南海　選取站點查看史料與推演。','227–230年 · 朱応と康泰の南海行　地点を選ぶと史料と推定が表示されます。'):home;
+    return;
+   }
+   const site=({oceo:'funan',halin:'pyu',ksetra:'pyu'})[r.id]||r.id;
+   const stop=embassy['southern_'+site];
+   if(sailing){
+    showRoute(true,site);
+    if(stop){
+     info.innerHTML='<strong>'+r.name+'　'+r.seat+'</strong><span>'+t(...stop.note)+'</span>';
+     return;
+    }
+   }
    const [lon,lat]=r.ll,code=r.source[0];
    const source='CA'.includes(r.region)?(code==='P'?t('遊戲代用點','ゲーム上の位置'):
     names[code]+t(' · 治所約址',' · 治所の概位')):t('區域推定','推定範囲');
@@ -141,6 +221,8 @@
    }
    lastScale=scale;
    if(selected)visible.sort((a,b)=>(b.r===selected)-(a.r===selected));
+   if(sailing)visible.sort((a,b)=>Number(b.r===selected)-Number(a.r===selected)||
+    Number('FLBIT'.includes(b.r.region))-Number('FLBIT'.includes(a.r.region)));
    const budget=scale<.7?20:scale<1.5?55:Infinity;
    for(const {r,x,y} of visible){
     const dx=caption(r).length*8+6;
@@ -170,7 +252,7 @@
    const r=sites.find(row=>row.id===id);
    select(r);
    if(!r){frame(area.value||'core');return;}
-   area.value='';
+   area.value=sailing?'embassy':'';
    const span='WKQ'.includes(r.region)?2.8:'CA'.includes(r.region)?6:10;
    nav.focus(r.x,r.y,Math.max(nav.snapshot().zoom,fit(span,span*.85)));
   }
@@ -179,6 +261,7 @@
     Math.min(svg.clientWidth/(lon*26),svg.clientHeight/(lat*30));
   }
   function frame(key){
+   showRoute(key==='embassy');
    select(null);
    area.value=key;
    if(key==='all'){nav.reset();return;}
@@ -229,5 +312,5 @@
   find('#history-close').onclick=()=>dialog.close();
   dialog.onclose=()=>{nav.destroy();dialog.remove();};
  }
- root.GameMapHistory=Object.freeze({open});
+ root.GameMapHistory=Object.freeze({open,embassy,voyageLines});
 })(globalThis);

@@ -213,6 +213,13 @@ def _in_service(game, state, kind):
     return True
 
 
+def southern_mission_ready(game, state):
+    # Use the same office, territorial and ruler requirements as Lü Dai's chronicle.
+    _, _, factions, holdings = RULES[WU_FUNAN]
+    return (_historical(game.catalog) and _holds(state, holdings)
+            and _has_leaders(state, factions, WU_FUNAN) and _in_service(game, state, WU_FUNAN))
+
+
 def _front_open(game, state, kind):
     if kind not in FRONTS:
         return True
@@ -514,7 +521,9 @@ def process(game, state):
         if front := _jingzhou_front(game, state):
             _record(game, state, receipts, ALLIANCE_ENDED, front)
     for kind, (start, end, factions, holdings) in RULES.items():
-        if kind in receipts or not start <= now <= end:
+        # Keep the original date/subjects for validating old chronicles only.
+        # New campaigns announce the envoys once when the fleet sails.
+        if kind == WU_FUNAN or kind in receipts or not start <= now <= end:
             continue
         if kind == SOUTH and ALLIANCE not in receipts:
             continue

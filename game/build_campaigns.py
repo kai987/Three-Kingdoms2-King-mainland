@@ -542,6 +542,11 @@ def apply_navigation_sources(data, navigation):
         data['travel_routes'].append(river)
 
 
+# The SVG stroke keeps its saved identifier. Both charts and new travel quotes
+# use the same surveyed landing instead of independent port coordinates.
+LUZON_LANDING = read('game/config/geographic-216.json')['harbours']['1127 923']
+
+
 def add_luzon_settlement(data, location):
     """Reachable island site in every opening, established by arriving troops."""
     city, origin = 'luzon', 'yizhou'
@@ -569,7 +574,7 @@ def add_luzon_settlement(data, location):
     data['links'].append([origin, city])
     data['travel_hazards']['coastal_cities'].append(city)
     route = dict(id=f'{origin}:{city}:sea', **{'from': origin, 'to': city}, mode='sea',
-                 terrain='sea', geo=[[120.29, 24.1], [120.77, 18.56]], discovery_candidate=False)
+                 terrain='sea', geo=[[120.29, 24.1], list(LUZON_LANDING)], discovery_candidate=False)
     for field in ('travel_routes', 'sea_routes'):
         data[field].append(deepcopy(route))
 

@@ -269,14 +269,20 @@ class Catalog:
 
     @cached_property
     def previous_catalog_hashes(self):
+        return tuple(self._prior_seat_upgrades)
+
+    @cached_property
+    def _prior_seat_upgrades(self):
+        """Map each exact predecessor digest to whether it predates the northern seats."""
+        from .restore_routes import restore_map_221
         # Reconstruct only known predecessors. Hash the full catalog for each
         # one, so unrelated changes still fail the edition check.
         try:
             raw = self.path.read_bytes()
         except OSError:
-            return ()
+            return {}
         if hashlib.sha256(raw).hexdigest() != self.sha256:
-            return ()
+            return {}
         data = json.loads(raw)
         rules = data.get('facility_rules', {})
         historical = (dict(drought_months=[8, 9, 10]),
@@ -284,14 +290,16 @@ class Catalog:
                            flood_plain_chance=12, flood_mountain_chance=6, drought_chance=12))
         keys = set().union(*historical)
         if any(rules.get(key) != facilities.RULES[key] for key in keys):
-            return ()
-        hashes = []
+            return {}
+        hashes = {}
 
         def remember(schedule):
             data['facility_rules'] = schedule
             encoded = (json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
-            hashes.append(hashlib.sha256(encoded).hexdigest())
+            hashes[hashlib.sha256(encoded).hexdigest()] = 'shangjun' not in data.get('active_cities', ())
 
+        if restore_map_221(data):
+            remember(rules)
         if _before_map_221(data):
             remember(rules)
         for previous in historical:
@@ -328,13 +336,13 @@ class Catalog:
             for field in ('travel_routes', 'regional_roads'):
                 rows = data.get(field, [])
                 if sorted(r.get('id') for r in rows if r.get('id') in additions) != sorted(additions):
-                    return tuple(hashes)
+                    return hashes
                 data[field] = [r for r in rows if r.get('id') not in additions]
             travel['geometry_sha256'] = '3c431d728f77f02e42e7f3ad5197e484c3d5e246c8608021192c3c3ab49bc70a'
             remember(rules)
             for previous in historical:
                 remember(dict(rules, **previous))
-        return tuple(hashes)
+        return hashes
 
     @cached_property
     def opening_garrisons(self):
@@ -1244,7 +1252,8 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     cities[key] = City(**row)
                 raw['cities'] = cities
                 candidate = CampaignState(**raw)
-                if content['catalog_sha256'] != self.catalog.sha256 and 'shangjun' in self.catalog.map_cities:
+                if (content['catalog_sha256'] != self.catalog.sha256 and 'shangjun' in self.catalog.map_cities
+                        and self.catalog._prior_seat_upgrades[content['catalog_sha256']]):
                     with grain_units.using(candidate):
                         self._add_northern_seats(candidate)
                 from .succession import migrate_appearance_receipts

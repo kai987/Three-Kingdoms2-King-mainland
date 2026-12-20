@@ -98,6 +98,15 @@ class ExpandedCampaign:
             person = self.catalog.definitions[row['person_id']]
             city = self.catalog.data['appearance_locations'].get(person.person_id)
             windows = self.catalog.data.get('appearance_windows', {}).get(person.person_id)
+            # A pre-2.22 later opening may still lack the two returned envoys.
+            # Their original paid voyages must land first. Never revive an officer.
+            if person.person_id in southern_mission.ENVOYS:
+                if state.extension.get(southern_mission.COMMAND, {}).get('stage') == 'survey':
+                    continue
+                era = self.catalog.data.get('era_assignments', {}).get(person.person_id, {})
+                if not windows and era.get('status') == 'serving':
+                    plan = era['appearance_plan']
+                    windows = [dict(plan, faction=era['faction'], resolve_death_year=True)]
             resolve_death_year = False
             faction = None
             if windows is not None:

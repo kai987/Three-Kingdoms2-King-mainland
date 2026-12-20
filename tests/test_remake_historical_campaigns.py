@@ -1194,9 +1194,9 @@ class HistoricalCampaignTests(unittest.TestCase):
             '227-02': 'memorial', '234-02': 'wuzhang',
             '249-01': 'gaopingling', '263-05': 'wei_invades_shu',
         }
-        cases = [*scenarios.items(), ('190-01', 'dong_zhuo_relocation'), ('227-02', 'wu_funan'),
+        cases = [*scenarios.items(), ('190-01', 'dong_zhuo_relocation'),
                  ('249-01', 'jiuzhen_revolt')]
-        self.assertEqual(set(CHAPTERS) - {*history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE,
+        self.assertEqual(set(CHAPTERS) - {*history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE, history.WU_FUNAN,
                                            *(canals.kind(k) for k in canals.WORKS)},
                          {f'historical_{name}' for _, name in cases})
         for scenario, name in cases:
@@ -1251,24 +1251,31 @@ class HistoricalCampaignTests(unittest.TestCase):
                         self.assertNotIn(kind, state.extension[history.RECEIPTS])
 
     def test_jiaozhou_chronicles_end_with_their_windows_and_preserve_strategy(self):
-        for scenario, kind, year in (('227-02', history.WU_FUNAN, None),
-                                     ('249-01', history.JIUZHEN_REVOLT, 248)):
-            with self.subTest(kind=kind):
-                game = self.opening(scenario, 'wu', start_year=year)
-                row = CHAPTERS[kind]
-                for expired in (True, False):
-                    state = deepcopy(game.state)
-                    state.year, state.month = (row.end[0]+1, 1) if expired else row.end
-                    state.extension[history.RECEIPTS].pop(kind)
-                    state.extension['ai_strategy']['wu'] = {'active': True}
-                    before = deepcopy(state.cities)
-                    with patch.object(game, '_emit_event') as emit:
-                        history.process(game, state)
-                        history.process(game, state)
-                    self.assertEqual(sum(call.args[1] == kind for call in emit.call_args_list),
-                                     0 if expired else 1)
-                    self.assertEqual(state.extension['ai_strategy']['wu'], {'active': True})
-                    self.assertEqual(state.cities, before)
+        # Old chronicles must remain readable, but must no longer issue
+        # a separate announcement ahead of the playable voyage.
+        for player in ('wu', 'wei', 'observer'):
+            game = self.opening('227-02', player)
+            self.assertFalse(self.events(game, history.WU_FUNAN))
+            for year, month in ((227, 2), (230, 12)):
+                game.state.year, game.state.month = year, month
+                history.process(game, game.state)
+                self.assertNotIn(history.WU_FUNAN, game.state.extension.get(history.RECEIPTS, {}))
+        kind = history.JIUZHEN_REVOLT
+        game = self.opening('249-01', 'wu', start_year=248)
+        row = CHAPTERS[kind]
+        for expired in (True, False):
+            state = deepcopy(game.state)
+            state.year, state.month = (row.end[0]+1, 1) if expired else row.end
+            state.extension[history.RECEIPTS].pop(kind)
+            state.extension['ai_strategy']['wu'] = {'active': True}
+            before = deepcopy(state.cities)
+            with patch.object(game, '_emit_event') as emit:
+                history.process(game, state)
+                history.process(game, state)
+            self.assertEqual(sum(call.args[1] == kind for call in emit.call_args_list),
+                             0 if expired else 1)
+            self.assertEqual(state.extension['ai_strategy']['wu'], {'active': True})
+            self.assertEqual(state.cities, before)
 
     def test_wuhuan_september_opening_records_the_victory_without_replaying_the_sortie(self):
         game = self.opening('207-09', 'wei')

@@ -84,7 +84,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  }
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
- const sceneIds=Object.keys(KINDS).filter(k=>!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
+ const sceneIds=Object.keys(KINDS).filter(k=>!Object.hasOwn(GameMapHistory.embassy,k)&&!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
  assert.equal(sceneIds.length,128);
  const workEntries=Object.entries(globalThis.GameCanalData);
  assert.equal(workEntries.length,14);
@@ -462,6 +462,50 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  campaignPlayback.modal.querySelector('[data-event-next]').onclick();campaignPlayback.drain();
  assert(!campaignPlayback.modal.open);assert.equal(JSON.stringify(campaignView),campaignBefore);
  campaignPlayback.events.dispose();
+ {
+  const old=row(1,'historical_wu_funan',{year:227,month:2,audience:'world',factions:['wu'],
+   city_ids:['nanhai','jiaozhi'],person_ids:['san14-candidate-0553','san14-candidate-0985']});
+  const departure=row(2,'historical_wu_southern_mission',{year:227,month:2,factions:['wu'],city_ids:['kuaiji','luzon'],
+   person_ids:['historical-zhu-ying-wu','historical-kang-tai-wu'],details:{days:38,storm_days:0}});
+  assert.deepEqual(historyRows(view([old])).map(r=>r.id),[1]);
+  assert(validEvent({...departure,year:244}));
+  assert(!validEvent({...departure,year:227,month:1}));
+  assert(!validEvent({...departure,year:230,month:12}));
+  assert(!validEvent({...departure,year:244,audience:'world'}));
+  assert.equal(Object.keys(GameMapHistory.embassy).length,8);
+  for(const [kind,stop] of Object.entries(GameMapHistory.embassy)){
+   const entry={...departure,kind,year:228,audience:'world',city_ids:[],details:{}};
+   assert(validEvent(entry));
+   assert(!validEvent({...entry,city_ids:['luzon']}));
+   assert(!validEvent({...entry,person_ids:[]}));
+   assert.equal(sceneForEvent(entry),'wu-southern-mission');
+   const playback=fixture(),current=view([entry]);current.game.player='observer';
+   playback.events.observe(current,{newGame:true});playback.drain();
+   for(const [i,locale] of ['zh-Hant','ja'].entries()){
+    playback.i18n.locale=locale;playback.doc.emit('game-language-change');
+    for(const word of [stop.title[i],stop.story[i],stop.note[i],'data-embassy-map'])
+     assert(playback.modal.innerHTML.includes(word),word);
+   }
+   playback.events.dispose();
+  }
+  assert.deepEqual(historyRows(view([old,departure])).map(r=>r.id),[2]);
+  assert(!validEvent({...departure,audience:'world',details:{days:38,storm_days:10}}));
+  assert(!validEvent({...departure,audience:'world',person_ids:[]}));
+  for(const player of ['wu','wei','observer']){
+   const event={...departure,audience:player==='wu'?'player':'world'};
+   assert(validEvent(event));
+   const playback=fixture([],{dialogue:require('../game/dialogue.js')});
+   const current=view([event]);current.game.player=player;current.game.year=227;
+   playback.events.observe(current,{newGame:true});playback.drain();
+   assert(playback.modal.open,player+' sees the voyage');
+   for(const [i,locale] of ['zh-Hant','ja'].entries()){
+    playback.i18n.locale=locale;playback.doc.emit('game-language-change');
+    for(const word of ['呂岱','康泰','扶南','卷54','卷60','227','230','data-embassy-map',i?'朱応':'朱應',i?'ルソン北岸':'呂宋北岸'])
+     assert(playback.modal.innerHTML.includes(word),locale+' '+word);
+   }
+   playback.events.dispose();
+  }
+ }
  const newCampaigns=[
   {kind:"historical_wu_funan",date:[227,2],sides:["wu"],people:["san14-candidate-0553","san14-candidate-0985"],cities:["nanhai","jiaozhi"],snippets:["中郎康泰","中郎の康泰"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷60"},
   {kind:"historical_jiuzhen_revolt",date:[248,1],sides:["wu"],people:["san14-candidate-0553","san14-candidate-0897"],cities:["jiuzhen","jiaozhi"],snippets:["趙貞娘","趙貞娘"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷61"},

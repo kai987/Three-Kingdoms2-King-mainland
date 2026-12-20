@@ -11,7 +11,7 @@
    title:["呂岱遣使南海","呂岱、南海へ使者を送る"],
    counts:[1,2,2],front:false,
    text:["交州平定，呂岱遣從事南行宣化。林邑、扶南等國遣使入貢。吳使往來南海，歷時數年。另據《梁書》，中郎康泰與宣化從事朱應曾出使扶南，記下沿途見聞。兩次記載是否指同一行程，尚無定論。","交州を平定した呂岱は従事を南方に派遣し、林邑や扶南などが使節を送りました。南海との往来は数年に及びます。『梁書』には中郎の康泰と宣化従事の朱応が扶南を訪れたとあります。呂岱の派遣と同じ旅かは不明です。"],
-   sources:[["《三國志》呂岱傳","https://zh.wikisource.org/zh-hant/三國志/卷60"],["《梁書》扶南","https://zh.wikisource.org/zh/梁書/卷54"]]
+   sources:[["《三國志》呂岱傳","https://zh.wikisource.org/zh-hant/三國志/卷60"],["《梁書》扶南","https://zh.wikisource.org/wiki/梁書/卷54"]]
   },
   historical_jiuzhen_revolt:{
    title:["趙嫗起兵，陸胤入交州","趙嫗の挙兵と陸胤の交州赴任"],
@@ -206,8 +206,11 @@
   historical_three_visits_second:['再訪隆中','隆中への再訪'],
   historical_longzhong:['隆中對','隆中対']
  });
+ if(typeof module==='object'&&module.exports)require('./map-history.js');
+ const embassy=root.GameMapHistory.embassy;
  const SOUTHERN_MISSION=Object.freeze({
-  historical_wu_southern_mission:['東吳宣化南行','東呉の南海使節'],
+  ...Object.fromEntries(Object.entries(embassy).map(([key,r])=>[key,r.title])),
+  historical_wu_southern_mission:['東吳遣使宣撫南海','東呉の南海使節'],
   luzon_landing:['朱應、康泰抵達呂宋','朱応・康泰、ルソンに到着'],
   luzon_settlement_completed:['呂宋築城完成','ルソンの築城完了']
  });
@@ -338,6 +341,7 @@
  });
  function sceneForEvent(row){
   if(!Object.hasOwn(KINDS,row?.kind))return undefined;
+  if(Object.hasOwn(embassy,row.kind))return 'wu-southern-mission';
   if(row.kind==='regional_disaster')return Object.hasOwn(HAZARDS,row.details?.hazard)?'weather-'+row.details.hazard:undefined;
   if(row.kind==='disaster_chronicle')return CHRONICLE[row.details?.episode]?.scene||'drought';
   if(row.kind==='quake_damage')return row.details?.causes?.some?.(c=>['outburst','backwater','tsunami'].includes(c))?'flood':'earthquake';
@@ -479,12 +483,16 @@
  }
  function validSouthernMission(row){
   const {details:d,kind,year,person_ids:people}=row;
-  const validPeople=Array.isArray(people)&&(people.length===0||(kind==='historical_wu_southern_mission'&&
-   people.length===2&&people[0]==='historical-zhu-ying-wu'&&people[1]==='historical-kang-tai-wu'));
-  if(row.audience!=='player'||row.factions?.length!==1||row.factions[0]!=='wu'||!validPeople||
+  const pair=Array.isArray(people)&&people.length===2&&people[0]==='historical-zhu-ying-wu'&&people[1]==='historical-kang-tai-wu';
+  const window=year*12+row.month>=227*12+2&&year*12+row.month<230*12+12;
+  if(Object.hasOwn(embassy,kind))return window&&pair&&row.audience==='world'&&row.city_ids?.length===0&&
+   row.factions?.length===1&&row.factions[0]==='wu'&&d&&Object.keys(d).length===0;
+  const validPeople=Array.isArray(people)&&(people.length===0||(kind==='historical_wu_southern_mission'&&pair));
+  const report=row.audience==='world'&&kind==='historical_wu_southern_mission'&&people?.length===2&&d?.storm_days===0;
+  if((!report&&row.audience!=='player')||row.factions?.length!==1||row.factions[0]!=='wu'||!validPeople||
      row.city_ids?.length!==2||!['kuaiji','yizhou'].includes(row.city_ids[0])||row.city_ids[1]!=='luzon'||!d)return false;
   const keys=Object.keys(d).sort().join(',');
-  if(kind==='historical_wu_southern_mission')return keys==='days,storm_days'&&year===244&&
+  if(kind==='historical_wu_southern_mission')return keys==='days,storm_days'&&((window&&pair)||(year===244&&!report))&&
    [0,10,20].includes(d.storm_days)&&Number.isSafeInteger(d.days)&&d.days>d.storm_days&&d.days<=10020;
   if(kind==='luzon_landing')return keys==='can_build'&&typeof d.can_build==='boolean';
   return keys==='troops,work_days'&&Number.isSafeInteger(d.troops)&&d.troops>=10000&&d.troops<=100000000&&
@@ -759,10 +767,14 @@
   if(Array.isArray(milestones))for(const row of milestones){
    if(MILESTONES.has(row?.kind)&&!rows.has(row.id)&&validEvent(row,view?.catalog?.cities?.length,view?.catalog?.grain_people_per_day,view?.catalog?.grain_scale))rows.set(row.id,row);
   }
-  return [...rows.values()].sort((a,b)=>b.id-a.id);
+  // Old archives may have both the chronicle and the later departure.
+  // Show the merged voyage once without changing saved event IDs or cursors.
+  const entries=[...rows.values()];
+  const merged=entries.some(row=>row.kind==='historical_wu_southern_mission');
+  return entries.filter(row=>!merged||row.kind!=='historical_wu_funan').sort((a,b)=>b.id-a.id);
  }
  function automatic(row,player,inlineBattle=false){
-  if(row.kind==='disaster_chronicle')return true;
+  if(row.kind==='disaster_chronicle'||row.kind==='historical_wu_southern_mission'||Object.hasOwn(embassy,row.kind))return true;
   if(player==='observer')return Object.hasOwn(HISTORICAL_CAMPAIGNS,row.kind)||['campaign_victory','campaign_defeat'].includes(row.kind);
   if(row.kind==='city_harvest')return row.factions.includes(player);
   if(row.kind==='tactic'&&inlineBattle)return false;
@@ -802,6 +814,7 @@
     factions:row.factions.map(id=>{const faction=catalog.factions?.find(f=>f.id===id)||catalog.scheduled_factions?.find(f=>f.id===id);return label(faction?.display_name||faction?.name||(id==='neutral'?text('無主','空白都市'):text('未具名勢力','名前未設定の勢力')));})};
   }
   function description(row){
+   if(Object.hasOwn(embassy,row.kind))return text(...embassy[row.kind].story);
    const observing=view?.game?.player==='observer';
    const chapter=CHAPTER_TEXT[row.kind];
    if(chapter){
@@ -830,8 +843,8 @@
    const n=names(row,true,true),p=n.people.join(text('、','・'))||text('武將','武将'),c=n.cities.join(' → ')||text('戰役地圖','戦役地図'),f=n.factions.at(-1)||text('本方','自軍'),d=row.details;
    switch(row.kind){
     case 'historical_three_visits_first':return text('劉備第一次到隆中，諸葛亮外出未歸。下旬可再訪。','劉備が初めて隆中を訪ねたが、諸葛亮は外出していた。次の旬にまた訪ねられる。');
-    case 'historical_wu_southern_mission':return text(`孫權派宣化從事朱應、中郎康泰從${n.cities[0]}出海。船隊預計${d.days}日抵達呂宋外海，已計入${d.storm_days}日風暴延誤。`,`孫権は宣化従事の朱応と中郎の康泰を${n.cities[0]}から派遣しました。ルソン沖まで${d.days}日（暴風による遅延${d.storm_days}日を含む）の見込みです。`);
-    case 'luzon_landing':return d.can_build?text('使節已登陸呂宋。可派至少一萬名士兵築城，由鄰近吳城按旬調撥金與兵糧。','使節がルソンに上陸しました。兵1万人以上を送り、近隣の呉領から旬ごとに金と兵糧を送って築城できます。'):text('使節路經呂宋，島上已有城池，船隊繼續南行。','使節はルソンに立ち寄りました。島にはすでに都市があり、船団は南へ進みます。');
+    case 'historical_wu_southern_mission':return text(`呂岱平定交州後，奉孫權之命遣宣化從事朱應、中郎康泰從${n.cities[0]}出海，前往扶南。船隊先赴呂宋北岸，預計${d.days}日抵達，含風暴延誤${d.storm_days}日。`,`交州を平定した呂岱は孫権の命を受け、宣化従事の朱応と中郎の康泰を${n.cities[0]}から扶南へ派遣しました。最初の寄港地、ルソン北岸まで${d.days}日（暴風による遅延${d.storm_days}日を含む）の見込みです。`);
+    case 'luzon_landing':return d.can_build?text('使節已登陸呂宋北岸。可派至少一萬名士兵築城，由鄰近吳城按旬調撥金與兵糧。','使節がルソン北岸に上陸しました。兵1万人以上を送り、近隣の呉領から旬ごとに金と兵糧を送って築城できます。'):text('使節路經呂宋，島上已有城池，船隊繼續南行。','使節はルソンに立ち寄りました。島にはすでに都市があり、船団は南へ進みます。');
     case 'luzon_settlement_completed':return text(`呂宋經${d.work_days}日施工完成，${d.troops}人入城，編入預備兵。`,`ルソンは延べ${d.work_days}日の工事で完成しました。兵${d.troops}人が入城し、予備兵に編入されました。`);
     case 'historical_three_visits_second':return text('劉備第二次到隆中，仍未見到諸葛亮，便留下書信。下旬可再訪。','劉備は再び隆中を訪ねたが、諸葛亮に会えず、書状を残した。次の旬にまた訪ねられる。');
     case 'historical_longzhong':return text(`劉備第三次到隆中，終於見到諸葛亮。兩人議定方略，諸葛亮應邀出仕，已列入${n.cities[0]}的武將名冊。`,`三度目の訪問で、劉備はついに諸葛亮と会った。方略を語り合った後、諸葛亮は招きに応じて仕官し、${n.cities[0]}の武将名簿に加わった。`);
@@ -1170,9 +1183,16 @@
     </section>`;
   }
   function historicalIntroduction(row){
-   if(row.kind==='historical_wu_southern_mission'){
-    const body=text('《梁書》記孫權遣朱應、康泰通海南諸國，並記兩人出使扶南。本作設定兩人於244年出發、251年歸隊。途經呂宋及築城也是遊戲情節。','『梁書』は孫権が朱応と康泰を南海諸国に遣わし、二人が扶南へ赴いたと記しています。本作では244年に出発し、251年に復帰します。ルソンへの寄港と築城もゲーム上の設定です。');
-    return `<aside class="event-history"><h3>${text('史實背景','史実の背景')}</h3><p>${escape(body)}</p><p><a href="https://zh.wikisource.org/zh-hant/梁書/卷54#海南諸國" target="_blank" rel="noopener noreferrer">${text('《梁書》卷54','『梁書』巻54')}</a></p></aside>`;
+   if(row.kind==='historical_wu_southern_mission'||Object.hasOwn(embassy,row.kind)){
+    const stop=embassy[row.kind];
+    const body=stop?text(...stop.note):text(
+     '《三國志》載呂岱平交州後遣使，扶南、林邑、堂明奉貢。《梁書》另載朱應、康泰出使扶南，未明兩者是否同一行程。本作合為一事，推定227年起出航、230年十二月歸隊。呂宋築城和逐站行程為推演。',
+     '『三国志』は呂岱の交州平定後の遣使と扶南・林邑・堂明の朝貢を記す。『梁書』の朱応・康泰の派遣と同一かは不明。本作では227～230年の一つの旅とし、最終年の12月に帰還する。ルソン築城と各寄港地は推定。');
+    const links=[...CHAPTER_TEXT.historical_wu_funan.sources];
+    if(stop?.site==='shan')links.push(['《後漢書》西南夷列傳','https://zh.wikisource.org/wiki/後漢書/卷86']);
+    const sources=links.map(([label,url])=>`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`).join(' · ');
+    const note=row.year===244?text('本紀錄保留舊版出航年。','旧版の出航年を保存しています。'):'';
+    return `<aside class="event-history"><h3>${text('史實與推演','史実と推定')}</h3><p>${escape(body+note)}</p><p class="event-history-sources">${sources}</p></aside>`;
    }
    if(row.kind==='disaster_chronicle'){
     const entry=CHRONICLE[row.details.episode];
@@ -1325,6 +1345,8 @@
    const settlement=options.onSettlement&&!historyMode&&row.kind==='luzon_landing'&&view?.catalog?.southern_mission?.stage==='offer'
     ? `<button class="primary" data-event-settlement>${text('查看呂宋築城計畫','ルソンの築城計画を確認')}</button>`:'';
    const kicker=historyMode?text('事件回顧','出来事の記録'):`${text('戰役事件','戦役の出来事')} · ${shown}/${total}`;
+   const voyage=row.kind==='historical_wu_southern_mission'||Object.hasOwn(embassy,row.kind)
+    ?`<button type="button" data-embassy-map>${text('使團航線','使節の航路')}</button>`:'';
    const actions=historyMode?`<button type="button" class="primary" data-event-history-back>${text('返回事件列表','一覧へ戻る')}</button>`:
     `${visit}${settlement}${queue.length?`<button data-event-skip>${text('略過本批','この一括表示を終了')}</button>`:''}<button data-event-next${visit||settlement?'':' class="primary" autofocus'}>${queue.length?text('下一則','次へ'):text('返回戰役','戦役に戻る')}</button>`;
    // Keep non-speaking participants visible, without duplicating dialogue portraits.
@@ -1355,7 +1377,7 @@
       <button type="button" data-scene-open aria-controls="event-panorama"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>${text('看全圖','全体表示')}</button>
       ${languagePicker()}
      </div>
-     <div class="dialog-actions event-actions">${actions}</div>
+     <div class="dialog-actions event-actions">${voyage}${actions}</div>
     </footer>
     <div class="event-view-tools">
      <button type="button" data-scene-size aria-controls="event-panorama" aria-pressed="false">${text('原始尺寸','原寸表示')}</button>
@@ -1364,6 +1386,8 @@
    </div>`;
    modal.scrollTop=0;
    bindPanorama();
+   const chart=voyage&&modal.querySelector('[data-embassy-map]');
+   if(chart)chart.onclick=()=>root.GameMapHistory.open(text,embassy[row.kind]?.site,null,'embassy');
    if(historyMode){
     const back=modal.querySelector('[data-event-history-back]');
     if(back)back.onclick=backToHistory;

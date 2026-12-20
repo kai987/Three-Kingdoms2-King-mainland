@@ -14,7 +14,7 @@
     "map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
     "map-source/geographic-metres.zlib": "dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac",
     "map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
-    "map-geography.js": "6031db0966383594db784433c5dd3906c631e12a6ab9ba9b1b904ea38668dca0"
+    "map-geography.js": "d15474d48a077d3bd6009fe958453a50c63825425326d550433202c86dfef2b8"
   },
   "outputs": {
     "assets/map-spring.webp": "1f23598f7d42d48b0079b2d70a0abe8dbf5eb961acd74ea971f1eb34399114f2",

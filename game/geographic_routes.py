@@ -80,7 +80,10 @@ class Registration:
             pt = tuple(ports.get(name,node['position']))
             ties[pt] = node['geo']
             self.ports[pt] = forward(node['geo'])
-        for name,lonlat in {**config['harbours'],**config['mouths']}.items():
+        # The historic raster control must not move with a relocated quay.
+        # sea_nodes() still registers the actual sailing and road endpoints.
+        for name,lonlat in {**config['harbours'], **config['mouths'],
+                            **config.get('registrationHarbours', {})}.items():
             ties[tuple(map(int,name.split()))] = lonlat
         self.fit = RBFInterpolator(np.asarray(list(ties)),forward(list(ties.values())),smoothing=380)
         self.fixed = {}

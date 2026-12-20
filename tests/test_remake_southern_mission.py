@@ -27,25 +27,18 @@ class SouthernMissionTests(unittest.TestCase):
         game.command(kind, payload, game.revision)
 
     def next_turn(self, game):
+        def skip_orders(state, _):
+            game._complete_turn(state)
+            game._reconcile_factions(state)
+
         self.command(game, 'end_turn')
-        with patch.object(game, '_expanded_ai', lambda state, _: game._complete_turn(state)):
+        with patch.object(game, '_expanded_ai', skip_orders):
             self.command(game, 'ai', turn=game.state.turn)
         if game.state.phase == 'arrivals':
             self.command(game, 'arrivals')
 
-    def advance_to_january(self, game, year):
-        state = game.state
-        while (state.year, state.month) < (year - 1, 12):
-            advance_month(game)
-            game._reconcile_factions(state)
-        for _ in range(3):
-            self.next_turn(game)
-        self.assertEqual((game.state.year, game.state.month), (year, 1))
-
     def begin_mission(self):
-        game = self.start('238-01')
-        self.advance_to_january(game, mission.DEPARTURE_YEAR)
-        return game
+        return self.start('227-02')
 
     def realm_events(self, game):
         stream = game.state.extension['events']
@@ -66,52 +59,137 @@ class SouthernMissionTests(unittest.TestCase):
         self.assertEqual(restored.export_save(), save)
         return restored
 
-    def test_the_249_opening_keeps_envoys_abroad_without_replaying_departure(self):
-        game = self.start()
-        ids = [game.catalog.ids[pid] for pid in mission.ENVOYS]
-        self.assertEqual([game.catalog.name(ident) for ident in ids], ['朱應', '康泰'])
-        self.assertTrue(all(ident not in game.state.officers for ident in ids))
-        self.assertEqual(self.realm_events(game), [])
-        for pid in mission.ENVOYS:
-            plan = game.catalog.data['era_assignments'][pid]['appearance_plan']
-            self.assertEqual((plan['mission_departure_year'], plan['start']),
-                             (244, [251, 1]))
-        self.round_trip(game)
-        late = self.start('263-05')
-        self.assertTrue(all(ident not in late.state.officers for ident in ids))
+    def test_single_dispatch_and_world_report_do_not_repeat(self):
+        for faction in ('wu', 'wei', 'shu', 'observer'):
+            with self.subTest(faction=faction):
+                game = self.start('227-02', faction)
+                state = game.state
+                self.assertEqual(self.realm_events(game), [mission.DEPARTED])
+                row, = [r for r in state.extension['events']['items'] if r['kind'] == mission.DEPARTED]
+                self.assertEqual(row['person_ids'], list(mission.ENVOYS))
+                self.assertEqual(row['audience'], 'player' if faction == 'wu' else 'world')
+                before = game.export_save()
+                with patch.object(game, '_known_routes', wraps=game._known_routes) as routes:
+                    mission.process(game, state)
+                    mission.process(game, state)
+                    routes.assert_not_called()
+                self.assertEqual(before, game.export_save())
+                restored = self.round_trip(game)
+                if faction != 'wu':
+                    self.assertIsNone(mission.view(restored, restored.state))
+                    self.assertEqual(mission.in_transit_troops(restored.state), 0)
+                    with self.assertRaises(GameError):
+                        mission.execute(restored, restored.state, {'action': 'decline'})
 
-    def test_envoys_return_to_wu_in_251_even_if_kuaiji_has_fallen(self):
-        for captured in (False, True):
-            with self.subTest(captured=captured):
-                game = self.start()
-                if captured:
+    def test_shared_sea_leg_quoted_once_and_ownership_is_live(self):
+        game = self.start('238-01')
+        state = game.state
+        state.cities['yizhou'].owner = 'wu'
+        with patch.object(mission, 'evaluate_leg', wraps=mission.evaluate_leg) as evaluate:
+            routes = game._known_routes(state)
+            quotes = mission._voyages(game, state, routes)
+            self.assertEqual([q['port'] for q in quotes], ['yizhou', 'kuaiji'])
+            self.assertEqual(evaluate.call_count, 2)
+            state.cities['yizhou'].owner = 'neutral'
+            self.assertEqual([q['port'] for q in mission._voyages(game, state, routes)], ['kuaiji'])
+            self.assertEqual(evaluate.call_count, 4)
+            state.cities['kuaiji'].owner = 'neutral'
+            self.assertFalse(mission._voyages(game, state, routes))
+            self.assertEqual(evaluate.call_count, 4)
+
+    def test_later_openings_have_the_returned_envoys_without_replaying_departure(self):
+        for scenario in ('234-02','235-01','238-01','249-01','263-05'):
+            with self.subTest(scenario=scenario):
+                game = self.start(scenario)
+                ids = [game.catalog.ids[pid] for pid in mission.ENVOYS]
+                self.assertEqual([game.catalog.name(ident) for ident in ids], ['朱應', '康泰'])
+                self.assertEqual(self.realm_events(game), [])
+                for pid, ident in zip(mission.ENVOYS, ids):
+                    plan = game.catalog.data['era_assignments'][pid]['appearance_plan']
+                    self.assertEqual((plan['mission_departure_year'], plan['start']), (227, [230, 12]))
+                    if scenario == '263-05':
+                        self.assertNotIn(ident, game.state.officers)
+                    else:
+                        self.assertIn(ident, game.state.cities['kuaiji'].roster.officer_ids)
+                        self.assertEqual(game.state.officers[ident].faction_id, 'wu')
+                self.round_trip(game)
+
+    def test_delayed_dispatch_checks_the_actual_front_and_has_a_deadline(self):
+        game = self.start('225-07')
+        state = game.state
+        while (state.year, state.month) < (227, 2):
+            advance_month(game)
+            game._reconcile_factions(state)
+        dai = state.officers[game.catalog.ids['san14-candidate-0985']]
+        for key in ('jiaozhi', 'nanhai'):
+            state.cities[key].owner = 'wei'
+            mission.process(game, state)
+            self.assertNotIn(mission.COMMAND, state.extension)
+            state.cities[key].owner = 'wu'
+        dai.faction_id = 'wei'
+        mission.process(game, state)
+        self.assertNotIn(mission.COMMAND, state.extension)
+        dai.faction_id = 'wu'
+        with patch.dict(game.catalog.data['main_scenario'], group='if'):
+            mission.process(game, state)
+            self.assertNotIn(mission.COMMAND, state.extension)
+        mission.process(game, state)
+        self.assertEqual(self.realm_events(game), [mission.DEPARTED])
+        late = self.start('238-01')
+        late.state.year = 244
+        mission.process(late, late.state)
+        self.assertNotIn(mission.COMMAND, late.state.extension)
+
+    def test_itinerary_survives_decline_and_returns_once_in_230(self):
+        for player in ('wu', 'observer'):
+            with self.subTest(player=player):
+                game = self.start('227-02', player)
+                if player == 'wu':
+                    self.reach_offer(game)
+                    self.command(game, mission.COMMAND, action='decline')
                     game.state.cities['kuaiji'].owner = 'wei'
                 ids = [game.catalog.ids[pid] for pid in mission.ENVOYS]
-                self.assertTrue(all(ident not in game.state.officers for ident in ids))
-                self.advance_to_january(game, mission.RETURN_YEAR)
+                while (game.state.year, game.state.month) < (230, 11):
+                    self.assertTrue(all(n not in game.state.officers for n in ids))
+                    advance_month(game)
+                    game._reconcile_factions(game.state)
+                    before = game.state.rng.draws
+                    mission.process(game, game.state)
+                    snap = game.state.extension[mission.COMMAND]['visited']
+                    mission.process(game, game.state)
+                    self.assertEqual(game.state.rng.draws, before)
+                    self.assertEqual(game.state.extension[mission.COMMAND]['visited'], snap)
+                    if (game.state.year, game.state.month) == (229, 1):
+                        game = self.round_trip(game)
+                self.assertEqual([k for k in self.realm_events(game) if k in mission.STOPS], list(mission.STOPS))
+                self.assertTrue(all(n not in game.state.officers for n in ids))
+                for _ in range(3):
+                    if player == 'observer':
+                        with patch.object(game, '_expanded_ai', lambda state, _: game._complete_turn(state)):
+                            self.command(game, 'observe_turn')
+                    else:
+                        self.next_turn(game)
                 state = game.state
+                self.assertEqual((state.year, state.month), mission.RETURN_DATE)
                 for ident in ids:
-                    home = next(city for city in state.cities.values() if ident in city.roster.officer_ids)
+                    home, = [c for c in state.cities.values() if ident in c.roster.officer_ids]
                     self.assertEqual(home.owner, 'wu')
-                    self.assertEqual(home.id == 'kuaiji', not captured)
-                    officer = state.officers[ident]
-                    self.assertEqual((officer.faction_id, officer.troops), ('wu', 0))
+                    self.assertEqual(home.id == 'kuaiji', player == 'observer')
+                    self.assertEqual(state.officers[ident].troops, 0)
                     self.assertNotIn(str(ident), state.extension['free_locations'])
-                    appearance = next(row for row in state.extension['events']['items']
-                                      if row['kind'] == 'officer_appeared'
-                                      and row['person_ids'] == [state.officers[ident].person_id])
+                    appearance, = [row for row in state.extension['events']['items']
+                                   if row['kind'] == 'officer_appeared'
+                                   and row['person_ids'] == [state.officers[ident].person_id]]
                     self.assertEqual((appearance['factions'], appearance['city_ids']), (['wu'], [home.id]))
-                game.validate(state)
-                self.assertEqual(self.realm_events(game), [])
                 self.round_trip(game)
 
     def test_offers_once_in_window_and_decline_leaves_the_island_empty(self):
-        self.assertIsNone(mission.view(earlier := self.start('238-01'), earlier.state))
+        self.assertIsNone(mission.view(earlier := self.start('225-07'), earlier.state))
         self.assertIsNone(mission.view(other := self.start(faction='wei'), other.state))
         game = self.begin_mission()
         departure = next(row for row in game.state.extension['events']['items']
                          if row['kind'] == mission.DEPARTED)
-        self.assertEqual((departure['year'], departure['person_ids']), (244, list(mission.ENVOYS)))
+        self.assertEqual((departure['year'], departure['person_ids']), (227, list(mission.ENVOYS)))
         self.assertTrue(all(game.catalog.ids[pid] not in game.state.officers for pid in mission.ENVOYS))
         self.reach_offer(game)
         before = game.export_save()
@@ -174,7 +252,8 @@ class SouthernMissionTests(unittest.TestCase):
         self.assertEqual(mission.view(game, game.state)['stage'], 'built')
         self.assertEqual(game.state.cities['luzon'].owner, 'wu')
         self.assertEqual(game.state.cities['luzon'].reserves, 40_000)
-        self.assertEqual(self.realm_events(game), list(mission.EVENTS))
+        self.assertEqual([k for k in self.realm_events(game) if k not in mission.STOPS],
+                         [mission.DEPARTED, mission.LANDED, mission.FOUNDED])
         self.assertEqual(mission.in_transit_troops(game.state), 0)
         self.round_trip(game)
 

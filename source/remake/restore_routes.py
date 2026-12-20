@@ -125,6 +125,71 @@ def validators(data):
     return route_hazards.route_allowed, route_hazards.evaluate_leg
 
 
+def before_luzon_landing(leg):
+    # Recreate only the old west-coast tariff, with the already selected wind.
+    if leg.get('id') != 'yizhou:luzon:sea' or leg.get('geo') != [[120.29, 24.1], [121.59, 18.38]]:
+        return leg
+    from math import ceil
+    old = dict(leg, geo=[[120.29, 24.1], [120.77, 18.56]], distance_km=838.6,
+               land_km=149.2, sea_km=689.4, days=19)
+    if 'base_days' in leg:
+        old['base_days'] = ceil(old['distance_km'] / 30)
+    if leg.get('hazard'):
+        speed = leg['hazard']['speed_km_per_day']
+        old['days'] = (ceil(old['land_km'] / 30) + ceil(old['sea_km'] / speed)
+                       + 2 + leg['transfer_days'] + leg['bridge_days'])
+    return old
+
+
+def _restore_envoys(data):
+    # Reverse the two compiled chronology rows in the private digest candidate.
+    # Never mutate the running roster or restore old ages into a player's save.
+    from .southern_mission import ENVOYS
+    before = dict(zip(ENVOYS, (212, 208)))
+    start = [251, 1]
+    added = 0
+    for row in data.get('people', ()):
+        pid = row['person_id']
+        if pid not in before:
+            continue
+        for item in (row, row['chronology_design']):
+            item.update(birth_year=before[pid], service_year=start[0])
+        design = row['chronology_design']
+        note = design['basis'].replace('本作依呂岱平交州後遣使的記載，推定227年起出使、230年十二月歸隊',
+                                       '本作設定244年出使、251年歸隊')
+        design.update(basis=note, mission_departure_year=244)
+        era = data['era_assignments'][pid]
+        era['reason'] = era['placement_review']['note'] = note
+        plan = era['appearance_plan']
+        if era['status'] == 'serving':
+            added += 1
+        if era['status'] != 'dead':
+            era.update(status='future', faction=None,
+                       year_state='not_born' if data['start_year'] < before[pid] else 'not_appeared')
+            plan.update(status='future', faction='wu')
+            data['appearance_windows'][pid] = [dict(start=start, end=plan['end'], city=plan['city'],
+                                                      resolve_death_year=True, faction='wu')]
+        plan.pop('mission_departure_year')  # The original writer appended this after faction.
+        plan.update(start=start, mission_departure_year=244)
+    if added:
+        data['initial_officers'] = [r for r in data['initial_officers'] if r['person_id'] not in before]
+        next(f for f in data['factions'] if f['id'] == 'wu')['initial_officers'] -= added
+        for key in ('initial_serving', 'planned_serving'):
+            data['coverage'][key] -= added
+        for key in ('coverage', 'placement_completion'):
+            data[key]['future_plans'] += added
+
+
+def restore_map_221(data):
+    if data['travel_rules'].get('geometry_sha256') != '740af3d7b8ec000b458dd30f630249372ca810a6a82419d4d9553b0a17da9888':
+        return False
+    _restore_envoys(data)
+    for field in ('travel_routes', 'sea_routes'):
+        data[field] = [before_luzon_landing(row) for row in data[field]]
+    data['travel_rules']['geometry_sha256'] = '1fa4bae8fc10ae4ae7540795fed614eacb6c1f2391a145eb43f14f861ba0111c'
+    return True
+
+
 def pre_passage_leg(leg):
     """Reconstruct the exact pre-2.11 order, including any bypass variants."""
     if leg.get('maritime') or 'bridge_days' not in leg or 'transfer_days' not in leg:
@@ -241,7 +306,10 @@ def departure_quote(expected, stored):
     if expected == stored:
         return expected
     from .map_211_legacy import EXTRA
-    coast = before_coast(expected)
+    west = before_luzon_landing(expected)
+    if west == stored:
+        return stored
+    coast = before_coast(west)
     if coast == stored:
         return stored
     if expected.get('id') in EXTRA:

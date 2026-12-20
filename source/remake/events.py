@@ -81,6 +81,7 @@ DETAILS = {
     **dict.fromkeys((runan_campaign.FIRST_JOIN, runan_campaign.SECOND_JOIN), runan_campaign.JOIN_DETAILS),
     runan_campaign.REFUGE: runan_campaign.REFUGE_DETAILS,
     **{kind: set() for kind in three_visits.STAGES},
+    **{kind: set() for kind in southern_mission.STOPS},
     southern_mission.DEPARTED: {'days', 'storm_days'},
     southern_mission.LANDED: {'can_build'},
     southern_mission.FOUNDED: {'troops', 'work_days'},

@@ -139749,13 +139749,13 @@
       "person_id": "historical-zhu-ying-wu",
       "name": "朱應",
       "runtime_id": 1081,
-      "birth_year": 212,
-      "service_year": 251,
+      "birth_year": 202,
+      "service_year": 230,
       "death_year": 260,
       "chronology_basis": "reviewed_wu_southern_envoy_with_estimated_game_dates",
       "chronology_design": {
-        "birth_year": 212,
-        "service_year": 251,
+        "birth_year": 202,
+        "service_year": 230,
         "death_year": 260,
         "historical_birth_year": null,
         "historical_death_year": null,
@@ -139765,8 +139765,8 @@
           "service_year": "authorial_southern_mission_return",
           "death_year": "authorial_game_retirement_boundary_not_historical_death"
         },
-        "basis": "東吳宣化從事。據《梁書》，孫權派他與中郎康泰浮海出使南海諸國。其生卒與出使年月不詳。本作設定244年出使、251年歸隊，出使期間不可調動。山陰為遊戲駐地，生年及260年退場界線為遊戲推定。",
-        "mission_departure_year": 244
+        "basis": "東吳宣化從事。據《梁書》，孫權派他與中郎康泰浮海出使南海諸國。其生卒與出使年月不詳。本作依呂岱平交州後遣使的記載，推定227年起出使、230年十二月歸隊，出使期間不可調動。山陰為遊戲駐地，生年及260年退場界線為遊戲推定。",
+        "mission_departure_year": 227
       },
       "profile": {
         "health_max": 80,
@@ -139863,13 +139863,13 @@
       "person_id": "historical-kang-tai-wu",
       "name": "康泰",
       "runtime_id": 1082,
-      "birth_year": 208,
-      "service_year": 251,
+      "birth_year": 198,
+      "service_year": 230,
       "death_year": 260,
       "chronology_basis": "reviewed_wu_southern_envoy_with_estimated_game_dates",
       "chronology_design": {
-        "birth_year": 208,
-        "service_year": 251,
+        "birth_year": 198,
+        "service_year": 230,
         "death_year": 260,
         "historical_birth_year": null,
         "historical_death_year": null,
@@ -139879,8 +139879,8 @@
           "service_year": "authorial_southern_mission_return",
           "death_year": "authorial_game_retirement_boundary_not_historical_death"
         },
-        "basis": "東吳中郎。據《梁書》，孫權派他與宣化從事朱應浮海通使南海諸國。使團的見聞成為史籍記述南海諸國的早期資料。其生卒與出使年月不詳。本作設定244年出使、251年歸隊，出使期間不可調動。山陰為遊戲駐地，生年及260年退場界線為遊戲推定。",
-        "mission_departure_year": 244
+        "basis": "東吳中郎。據《梁書》，孫權派他與宣化從事朱應浮海通使南海諸國。使團的見聞成為史籍記述南海諸國的早期資料。其生卒與出使年月不詳。本作依呂岱平交州後遣使的記載，推定227年起出使、230年十二月歸隊，出使期間不可調動。山陰為遊戲駐地，生年及260年退場界線為遊戲推定。",
+        "mission_departure_year": 227
       },
       "profile": {
         "health_max": 80,

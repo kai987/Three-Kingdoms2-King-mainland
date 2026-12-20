@@ -3,41 +3,62 @@ from math import ceil
 
 from . import city_development, command_books, domestic, grain_units
 from .errors import GameError
+from .historical_chapters import CHAPTERS, WU_FUNAN
 from .route_hazards import evaluate_leg, route_allowed
 
 COMMAND = 'southern_mission'
 DEPARTED = 'historical_wu_southern_mission'
 LANDED = 'luzon_landing'
 FOUNDED = 'luzon_settlement_completed'
-EVENTS = (DEPARTED, LANDED, FOUNDED)
-OWNER, RULER, SITE = 'wu', 'san14-candidate-0553', 'luzon'
+# Calendar shares of the time between the first landfall and the return.
+# These reports describe the embassy, independent of any construction fleet.
+STOPS = {f'southern_{site}': share for site, share in (
+    ('linyi', 1), ('funan', 3), ('dunxun', 5), ('panpan', 7),
+    ('sidiao', 9), ('yediao', 11), ('pyu', 15), ('shan', 17))}
+EVENTS = (DEPARTED, LANDED, FOUNDED, *STOPS)
+OWNER, SITE = 'wu', 'luzon'
 ENVOYS = ('historical-zhu-ying-wu', 'historical-kang-tai-wu')
-DEPARTURE_YEAR, RETURN_YEAR = 244, 251
+DEPARTURE_DATE, RETURN_DATE = CHAPTERS[WU_FUNAN].start, CHAPTERS[WU_FUNAN].end
+DEPARTURE_YEAR = DEPARTURE_DATE[0]
+LEGACY_DEPARTURE_YEAR = 244
 PORTS = {'yizhou': ('yizhou', SITE), 'kuaiji': ('kuaiji', 'yizhou', SITE)}
 MIN_TROOPS = 10_000
 LIMIT = 100_000_000
 TURN_DAYS = 10
 
 
-def _voyage(game, state, routes, port):
-    path = PORTS[port]
-    legs = []
-    for source, target in zip(path, path[1:]):
-        leg = next((row for row in routes if row['mode'] == 'sea'
-                    and route_allowed(game.catalog.data, row, source, target)), None)
-        if leg is None:
-            return None
-        legs.append(evaluate_leg(game.catalog.data, leg, source, target, state.month))
-    return dict(port=port, path=list(path), wind_days=sum(leg['days'] for leg in legs),
-                storm_max=20 if 6 <= state.month <= 10 else 0,
-                winds=[leg['hazard']['wind'] if leg['hazard'] else 'calm' for leg in legs])
+def _voyages(game, state, routes):
+    # Both sailings use the same last leg. Keep this index local to one quote:
+    # ports, known passages and wind can change between commands.
+    ports = [key for key in PORTS if key in state.cities and state.cities[key].owner == OWNER]
+    required = {(a, b) for port in ports for a, b in zip(PORTS[port], PORTS[port][1:])}
+    legs = {}
+    for row in routes:
+        if not required:
+            break
+        if row['mode'] != 'sea':
+            continue
+        a, b = row['from'], row['to']
+        if (b, a) in required:
+            a, b = b, a
+        if (a, b) in required and route_allowed(game.catalog.data, row, a, b):
+            legs[a, b] = evaluate_leg(game.catalog.data, row, a, b, state.month)
+            required.remove((a, b))
+    voyages = []
+    for port in ports:
+        path = PORTS[port]
+        if any(pair in required for pair in zip(path, path[1:])):
+            continue
+        steps = [legs[pair] for pair in zip(path, path[1:])]
+        voyages.append(dict(port=port, path=list(path), wind_days=sum(leg['days'] for leg in steps),
+                            storm_max=20 if 6 <= state.month <= 10 else 0,
+                            winds=[leg['hazard']['wind'] if leg['hazard'] else 'calm' for leg in steps]))
+    return sorted(voyages, key=lambda quote: (quote['wind_days'], quote['port']))
 
 
 def _connections(game, state):
     routes = game._known_routes(state)
-    voyages = [_voyage(game, state, routes, port) for port in PORTS
-               if port in state.cities and state.cities[port].owner == OWNER]
-    voyages = sorted((quote for quote in voyages if quote), key=lambda quote: (quote['wind_days'], quote['port']))
+    voyages = _voyages(game, state, routes)
     ports = [quote['port'] for quote in voyages]
     # Draw supplies from the embarkation ports and the Wu towns that can send
     # stock to those ports over one open road or inland waterway.
@@ -51,7 +72,7 @@ def _connections(game, state):
 
 def _embark(state, quote):
     storm = 0
-    if quote['storm_max'] and state.rng.next() % 3 == 0:
+    if state.player == OWNER and quote['storm_max'] and state.rng.next() % 3 == 0:
         storm = 10 * (1 + state.rng.next() % 2)
     days = quote['wind_days'] + storm
     return dict(port=quote['port'], turn=state.turn, wind_days=quote['wind_days'],
@@ -180,6 +201,7 @@ def in_transit_troops(state):
 
 def _emit(game, state, kind, port, details):
     game._emit_event(state, kind, city_ids=[port, SITE], factions=[OWNER], details=details,
+                     audience='player' if state.player == OWNER else 'world',
                      person_ids=ENVOYS if kind == DEPARTED else ())
 
 
@@ -199,25 +221,66 @@ def _return_troops(game, state, record, sources):
     game._note(state, f'呂宋已被佔領，築城中止，{record["troops"] - remaining}人轉回本方預備兵。')
 
 
+def _previous_announcement(state):
+    from .historical_campaigns import RECEIPTS
+    return WU_FUNAN in state.extension.get(RECEIPTS, {})
+
+
+def _return_turn(catalog):
+    year, month = RETURN_DATE
+    return 1 + 3 * ((year - catalog.data['start_year']) * 12 + month - catalog.data['start_month'])
+
+
+def _stop_turn(catalog, survey, kind):
+    arrival = survey['arrival']
+    return arrival + (_return_turn(catalog) - arrival) * STOPS[kind] // 20
+
+
+def _advance_embassy(game, state, record):
+    index = record.get('visited', len(STOPS))  # An original 244 voyage has no itinerary.
+    if index == len(STOPS):
+        return
+    for kind in tuple(STOPS)[index:]:
+        if state.turn < _stop_turn(game.catalog, record['survey'], kind):
+            break
+        game._emit_event(state, kind, person_ids=ENVOYS, factions=[OWNER], audience='world')
+        record['visited'] += 1
+
+
 def process(game, state):
-    if state.player != OWNER or state.phase != 'city' or SITE not in state.cities:
+    if state.phase != 'city' or SITE not in state.cities:
         return
     island = state.cities[SITE]
     record = state.extension.get(COMMAND)
     if record is None:
-        leader = state.officers.get(state.extension['leaders'].get(OWNER))
-        if (state.year != DEPARTURE_YEAR or not leader or not leader.alive
-                or leader.person_id != RULER
-                or (game.catalog.data.get('main_scenario') or {}).get('group') == 'if'):
+        if not DEPARTURE_DATE <= (state.year, state.month) < RETURN_DATE:
+            return
+        from .historical_campaigns import southern_mission_ready
+        if not southern_mission_ready(game, state):
             return
         if not all(pid in game.catalog.ids for pid in ENVOYS):
             return
-        voyages, _ = _connections(game, state)
-        if voyages:
-            survey = _embark(state, voyages[0])
-            state.extension[COMMAND] = dict(stage='survey', survey=survey)
+        announced = _previous_announcement(state)
+        if announced and state.player != OWNER:
+            return
+        voyages = _voyages(game, state, game._known_routes(state))
+        if not voyages:
+            return
+        # Check before drawing weather, including the worst allowed seasonal delay.
+        latest = state.turn + ceil((voyages[0]['wind_days'] + voyages[0]['storm_max']) / TURN_DAYS)
+        # Leave at least 20 ten-day turns for the overseas circuit and return.
+        if latest + 20 > _return_turn(game.catalog):
+            return
+        survey = _embark(state, voyages[0])
+        # Other factions only receive news. They cannot order construction,
+        # reserve a site, or spend a weather draw on the player's behalf.
+        state.extension[COMMAND] = dict(stage='survey' if state.player == OWNER else 'reported', survey=survey, visited=0)
+        if not announced:
             _emit(game, state, DEPARTED, survey['port'],
                   dict(days=survey['wind_days'] + survey['storm_days'], storm_days=survey['storm_days']))
+        return
+    _advance_embassy(game, state, record)
+    if state.player != OWNER:
         return
     stage = record['stage']
     survey = record['survey']
@@ -270,20 +333,34 @@ def _valid_voyage(voyage, turn):
             and voyage['arrival'] == voyage['turn'] + ceil((voyage['wind_days'] + voyage['storm_days']) / TURN_DAYS))
 
 
+def _valid_date(date, player):
+    # Read a previously issued 244 order without re-dating or replaying it.
+    return DEPARTURE_DATE <= date < RETURN_DATE or (player == OWNER and date[0] == LEGACY_DEPARTURE_YEAR)
+
+
 def validate_state(catalog, state):
     if COMMAND not in state.extension:
         return
     from .historical_campaigns import _turn_date
 
     record = state.extension[COMMAND]
-    if (state.player != OWNER or SITE not in state.cities or not isinstance(record, dict)
-            or record.get('stage') not in ('survey', 'offer', 'declined', 'closed', 'sailing', 'building', 'built')
+    stages = ('survey', 'offer', 'declined', 'closed', 'sailing', 'building', 'built') if state.player == OWNER else ('reported',)
+    if (SITE not in state.cities or not isinstance(record, dict)
+            or record.get('stage') not in stages
             or not _valid_voyage(record.get('survey'), state.turn)
-            or _turn_date(catalog, record['survey']['turn'])[0] != DEPARTURE_YEAR):
+            or not _valid_date(_turn_date(catalog, record['survey']['turn']), state.player)):
         raise ValueError('Southern mission receipt')
     stage = record['stage']
     fields = {'stage', 'survey'}
-    if stage != 'survey':
+    if _turn_date(catalog, record['survey']['turn'])[0] != LEGACY_DEPARTURE_YEAR:
+        fields.add('visited')
+        count = record.get('visited')
+        if (type(count) is not int or not 0 <= count <= len(STOPS)
+                or record['survey']['arrival'] + 20 > _return_turn(catalog)):
+            raise ValueError('Southern itinerary')
+    if stage == 'reported' and (record['survey']['storm_days'] or _previous_announcement(state)):
+        raise ValueError('Unexpected world mission report')
+    if stage not in ('survey', 'reported'):
         fields.update(('landed', 'offered'))
         if (type(record.get('landed')) is not int or not record['survey']['arrival'] <= record['landed'] <= state.turn
                 or type(record.get('offered')) is not bool or (stage != 'closed' and not record['offered'])):
@@ -307,8 +384,24 @@ def validate_state(catalog, state):
     if set(record) != fields:
         raise ValueError('Southern mission fields')
     events = state.extension['events']
-    kinds = [row['kind'] for row in events['items'] + events.get('milestones', []) if row['kind'] in EVENTS]
-    expected = [DEPARTED] + ([LANDED] if stage != 'survey' else []) + ([FOUNDED] if stage == 'built' else [])
+    rows = events['items'] + events.get('milestones', [])
+    kinds = [row['kind'] for row in rows if row['kind'] in EVENTS]
+    # A Map 2.18–2.21 save can already contain one or both announcements.
+    # A real prior chronicle replaces only the announcement, never the landing.
+    previous = _previous_announcement(state) and any(row['kind'] == WU_FUNAN for row in rows)
+    expected = [] if previous and DEPARTED not in kinds else [DEPARTED]
+    if stage not in ('survey', 'reported'):
+        expected.append(LANDED)
+    if stage == 'built':
+        expected.append(FOUNDED)
+    stops = [r for r in events.get('milestones', []) + events['items'] if r['kind'] in STOPS]
+    expected.extend(tuple(STOPS)[:record.get('visited', 0)])
+    if [r['kind'] for r in stops] != list(STOPS)[:record.get('visited', 0)]:
+        raise ValueError('Southern itinerary order')
+    for row in stops:
+        if (row['turn'] < _stop_turn(catalog, record['survey'], row['kind'])
+                or _turn_date(catalog, row['turn']) != (row['year'], row['month'])):
+            raise ValueError('Southern itinerary date')
     if sorted(kinds) != sorted(expected):
         raise ValueError('Southern mission event history')
 
@@ -318,6 +411,11 @@ def validate_event(state, row):
     if not isinstance(record, dict):
         raise ValueError('Southern mission event without receipt')
     kind = row['kind']
+    if kind in STOPS:
+        if (row['audience'] != 'world' or row['person_ids'] != list(ENVOYS)
+                or row['city_ids'] or row['factions'] != [OWNER] or row['details']):
+            raise ValueError('Southern embassy stop')
+        return
     voyage = record.get('fleet' if kind == FOUNDED else 'survey')
     if not _valid_voyage(voyage, state.turn):
         raise ValueError('Southern mission event voyage')
@@ -332,7 +430,10 @@ def validate_event(state, row):
         turn = voyage['turn']
         details = dict(days=voyage['wind_days'] + voyage['storm_days'], storm_days=voyage['storm_days'])
     people = row['person_ids']
-    if (row['turn'] != turn or row['audience'] != 'player'
+    audience = 'player' if state.player == OWNER else 'world'
+    if (row['turn'] != turn or row['audience'] != audience
+            or (kind == DEPARTED and not _valid_date((row['year'], row['month']), state.player))
+            or (audience == 'world' and (kind != DEPARTED or tuple(people) != ENVOYS))
             or (people and (kind != DEPARTED or tuple(people) != ENVOYS))
             or row['city_ids'] != [voyage['port'], SITE] or row['factions'] != [OWNER]
             or row['details'] != details):

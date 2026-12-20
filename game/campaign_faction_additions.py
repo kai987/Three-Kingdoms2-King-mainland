@@ -1,7 +1,7 @@
 """Apply separately sourced historical faction openings to the shared scenario board."""
 
 import json
-from remake.southern_mission import DEPARTURE_YEAR, RETURN_YEAR
+from remake.southern_mission import DEPARTURE_YEAR, RETURN_DATE
 
 
 SCHEMA = 'tk2-historical-faction-openings-v1'
@@ -144,7 +144,7 @@ def place_southern_envoys(data, opening, people):
     for entry in opening['people']:
         pid = entry['person_id']
         era = data['era_assignments'][pid]
-        if entry['start'] != [RETURN_YEAR, 1]:
+        if tuple(entry['start']) != RETURN_DATE:
             raise ValueError(f'{data["id"]}: invalid envoy return date: {pid}')
         era['appearance_plan']['mission_departure_year'] = DEPARTURE_YEAR
         if era['status'] == 'serving':

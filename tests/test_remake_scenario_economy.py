@@ -160,6 +160,10 @@ class DatedScenarioEconomyTests(unittest.TestCase):
                     expected = change['after']['troops'] if change else 300
                     if row['person_id'] == 'historical-ma-yong-longxi':
                         expected = 0
+                    if row['person_id'] in ('historical-zhu-ying-wu', 'historical-kang-tai-wu'):
+                        # Returning diplomats add no troops to the frozen garrisons.
+                        self.assertGreaterEqual(date, (230, 12))
+                        expected = 0
                     self.assertIs(type(row['troops']), int)
                     self.assertGreaterEqual(row['troops'], 0)
                     if row['city'] not in ('liucheng', 'guonei'):

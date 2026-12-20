@@ -101,3 +101,13 @@
  .canal-pages{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-width:0}
  #canal-book nav{flex-direction:row}
 }
+
+.embassy-lines path{
+ fill:none;stroke:#ffe19b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+ vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #13261f)
+}
+.embassy-lines .link{stroke:#fff2cd;stroke-dasharray:4 5}
+.embassy-lines .current{stroke:#ffab48;stroke-width:3.4}
+[data-embassy-map]{background:#213833;color:#ffe1a4;border:1px solid #c49850;padding:5px 11px;border-radius:4px;cursor:pointer;font:inherit}
+[data-embassy-map]:hover{background:#325845}
+#history-info span:last-child{white-space:normal}
