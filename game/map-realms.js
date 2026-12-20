@@ -235,16 +235,25 @@
  }
 
  function geography(relief){
-  let grid,key,result;
+  let grid,key,result,wide;
   return (sites,world)=>{
-   const signature=JSON.stringify([world.x,world.y,world.width,world.height,sites]);
-   if(signature===key)return result;
+   const extent=world.projection==='eqc'&&globalThis.GameMapExtent;
    grid??=unpack(relief);
-   if(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step)return null;
-   const zones=partition(grid,sites);
-   result={...trace(grid,zones,sites.length),zones,grid,areas:landAreas(grid,zones,sites)};
-   key=signature;
-   return result;
+   if(!extent&&(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step))return null;
+   // Only changes to the ordered campaign sites invalidate the partition.
+   // The view can reshape its outlines but cannot add land to a district.
+   const survey=extent?sites.map(([id])=>[id,...globalThis.GameMapGeography.cities[id]]):sites;
+   const signature=JSON.stringify(survey);
+   if(signature!==key){
+    const zones=partition(grid,survey);
+    result={...trace(grid,zones,survey.length),zones,grid,areas:landAreas(grid,zones,survey)};
+    key=signature;
+    wide=null;
+   }
+   if(!extent)return result;
+   wide??={...result,survey,paths:result.paths.map(extent.convert),
+    edges:result.edges.map(edge=>({...edge,d:extent.convert(edge.d)}))};
+   return wide;
   };
  }
 
@@ -391,7 +400,12 @@
    const colours=owners.map(owner=>colour(owner,catalog));
    const ownership=JSON.stringify(owners);
    if(mesh!==shape||domain!==ownership){
-    anchors=titleSites(shape,sites,owners);domain=ownership;
+    anchors=titleSites(shape,shape.survey??sites,owners);
+    if(shape.survey)anchors=anchors.map(a=>{
+     const [x,y]=globalThis.GameMapExtent.fromBase([a.x,a.y]);
+     return {...a,x,y};
+    });
+    domain=ownership;
    }
    const names=anchors.map(({i})=>context.owner(sites[i][0]));
    const key=JSON.stringify([ownership,colours,names,[...seats],[...targets]]);

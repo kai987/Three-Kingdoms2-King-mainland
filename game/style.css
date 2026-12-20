@@ -207,6 +207,7 @@ cursor:grab
 }
 /* Smooth the continuous painting at fractional zoom. Keep castle sprites crisp. */
 :is(#world-map,.loading-cover-world-map,.event-map,[data-transfer-supply-svg]) > image[href*="map-regions.webp"]{image-rendering:auto}
+:is(#world-map,[data-transfer-supply-svg]) > image[href*="map-wide.webp"]{image-rendering:auto}
 #world-map.dragging,#world-map.dragging .city-hit,#world-map.dragging .map-city-name{cursor:grabbing}
 .map-zoom-controls{grid-column:1;grid-row:1;display:flex;align-items:center;border:2px solid #000;background:var(--paper);font:14px/1.25 var(--ui)}
 .map-zoom-controls button{min-width:32px;min-height:32px;padding:0 6px;border:0;font-size:20px;line-height:1}
@@ -1825,3 +1826,35 @@ body[data-map-screen]:not([data-map-panel=""]) #district-bar{display:none}
  #map-districts svg{display:none}
 }
 @container (max-width:345px){#district-shape{display:none}}
+
+/* Map 2.17. Keep the projection switch reachable with the map dock folded. */
+.map-frame{position:relative}
+.projection-tools{
+ position:absolute;top:max(9px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));
+ display:flex;gap:3px;align-items:stretch;background:#102323ee;border:1px solid #e6c284;border-radius:4px;
+ box-shadow:0 2px 4px #17100377,inset 0 0 0 2px #594832;padding:2px
+}
+.projection-tools :is(button,select){
+ border:0;border-radius:2px;background:transparent;color:#ffdfa2;padding:4px 8px;min-height:32px;
+ font:600 15px/1.2 "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.04em;cursor:pointer
+}
+.projection-tools button{display:flex;align-items:center;gap:5px}
+.projection-tools select{border-left:1px solid #a28b5a;color:#fff4da;max-width:7.5em}
+.projection-tools option{background:#132824}
+.projection-tools :is(button,select):hover{background:#304940;color:white}
+.projection-tools :focus-visible{outline:2px solid #ffee9a}
+.projection-tools button[aria-busy=true]{opacity:.65;cursor:progress}
+.extent-marks text{fill:#fff0bc;stroke:#251f12;stroke-width:6px;stroke-linejoin:round;paint-order:stroke;
+ font:700 var(--landmark-size,31px)/1.2 "Songti TC","Hiragino Mincho ProN",serif;letter-spacing:.09em}
+body[data-map-screen]:not([data-map-panel=""]) .projection-tools{display:none}
+/* Leave Java above the floating topic and command bars in the full view. */
+body[data-map-screen]:not(:has(#map-tray.folded)) #world-map[data-projection=eqc]{
+ margin-bottom:calc(var(--panel-edge) + 62px)
+}
+@container(max-width:540px){
+ .projection-tools{right:5px;top:6px}
+ #world-map[data-projection=eqc]~.projection-tools{top:44%;flex-direction:column;max-width:78px}
+ .projection-tools select{border-left:0;border-top:1px solid #a28b5a}
+ .projection-tools :is(button,select){min-height:33px;font-size:13px;padding:4px 6px}
+ .projection-tools select{max-width:6.5em}
+}

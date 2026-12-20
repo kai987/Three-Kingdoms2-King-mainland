@@ -1,0 +1,83 @@
+{
+  "baseline": "b1c9beae50ef16c4c4a93d133b8bbfc86dc47eca",
+  "tiles": 182,
+  "samples": {
+    "shule": {
+      "east": 75.99,
+      "north": 39.47,
+      "code": 1,
+      "m": 1280
+    },
+    "yueban-approx": {
+      "east": 76.8,
+      "north": 45.5,
+      "code": 1,
+      "m": 373
+    },
+    "java-west": {
+      "east": 106.8,
+      "north": -6.8,
+      "code": 1,
+      "m": 562
+    },
+    "java": {
+      "east": 110.4,
+      "north": -7.45,
+      "code": 1,
+      "m": 1336
+    },
+    "java-east": {
+      "east": 113.4,
+      "north": -8.1,
+      "code": 1,
+      "m": 43
+    },
+    "java-sea": {
+      "east": 110.4,
+      "north": -5,
+      "code": 0,
+      "m": 0
+    },
+    "indian-ocean": {
+      "east": 110.4,
+      "north": -9.6,
+      "code": 0,
+      "m": 0
+    },
+    "south-china-sea": {
+      "east": 115,
+      "north": 15,
+      "code": 0,
+      "m": 0
+    },
+    "tibet": {
+      "east": 86,
+      "north": 32,
+      "code": 1,
+      "m": 4940
+    }
+  },
+  "grid": "d31dd5577931c4065602134921cef45144133cf8186e7fbfda993dc2563b5ed6",
+  "unchanged": [
+    "assets/map-regions.webp",
+    "assets/map-geographic-preview.webp",
+    "map-geography.js",
+    "config/route-geometry.json",
+    "map-geo-bridges.js",
+    "assets/map-land.png",
+    "assets/map-spring.webp",
+    "assets/map-summer.webp",
+    "assets/map-autumn.webp",
+    "assets/map-winter.webp"
+  ],
+  "equivalent_scenarios": 29,
+  "passages": 281,
+  "crossings": 648,
+  "true_scale_degrees": 29.926434866614244,
+  "horizontal_scale": {
+    "0": 0.8666666666666667,
+    "30": 1.0007404665953512,
+    "40": 1.1313529840879748,
+    "50": 1.348293983279024
+  }
+}

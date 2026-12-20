@@ -125,6 +125,8 @@
   return sites;
  }
  function paint(month,sites,escape){
+  const wide=globalThis.GameMapExtent?.active?globalThis.GameMapExtent:null;
+  const layer=wide?.asset??asset,width=wide?.width??1352,height=wide?.height??1024;
   const key=seasons[season(month)],used=new Set(),marks=[];
   for(const {id,xy:[x,y],depth,severity,effects} of sites){
    const parts=effects.map(([kind,level],i)=>{
@@ -141,8 +143,8 @@
      <path d="${d}" stroke="${['quake','slide','locust','drought','blight'].includes(type)?'#542e18':fire?'#ffdc74':'#ecfaff'}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.7" fill="${fire?'#c3320d':'none'}" opacity=".84"/></g>`;
   }).join('');
   return `<g id="map-landscape" data-season="${key}" aria-hidden="true" pointer-events="none">
-   <image href="${asset(key+'.webp')}" width="1352" height="1024"/>
-   ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="1352" height="1024"><image width="1352" height="1024" href="${asset('land.png')}"/></mask></defs>
+   <image href="${layer(key+'.webp')}" width="${width}" height="${height}"/>
+   ${marks.length?`<defs>${defs}<mask id="land-stencil" maskUnits="userSpaceOnUse" x="0" y="0" width="${width}" height="${height}"><image width="${width}" height="${height}" href="${layer('land.png')}"/></mask></defs>
     <g mask="url(#land-stencil)" class="land-impacts">${marks.join('')}</g>`:''}</g>`;
  }
  const api={season,pigment,project,paint,castles,banner,standard,insignia,frame,tier,tierName,legend,seasonName:month=>'春夏秋冬'[season(month)]};

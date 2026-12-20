@@ -2,7 +2,7 @@
   "schema": "map-seasons-v1",
   "chromium": "156.0.8078.4",
   "inputs": {
-    "render_seasons.cjs": "be7689a7599c21609407f4999d1f5ddecb9585c8ba9898f2d6492fd9f4089ca9",
+    "render_seasons.cjs": "925d3c457c49b54d203568afbaa0c746186806ad525db04ead7d9f8daf009f98",
     "map-relief.js": "28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3",
     "map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
     "map-source/geographic-metres.zlib": "dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac",

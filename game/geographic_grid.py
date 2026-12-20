@@ -51,27 +51,33 @@ def read(cache,name,url,digest,fetch):
 
 def elevations(cache,fetch):
     # Tile columns 46..56, rows 23..29 in zoom-6 Web Mercator.
-    dem = np.full((7*256,11*256),np.nan,dtype=np.float32)
-    for row in (SOURCE/'geographic-tiles.sha256').read_text().splitlines():
+    y,x = np.ogrid[:H,:W]
+    lon,lat = inverse(x+.5,y+.5)
+    return resample_elevations(cache,fetch,lon,lat,'geographic-tiles.sha256',(46,23,56,29))
+
+
+def resample_elevations(cache,fetch,lon,lat,manifest,tiles):
+    x0,y0,x1,y1 = tiles
+    dem = np.full(((y1-y0+1)*256,(x1-x0+1)*256),np.nan,dtype=np.float32)
+    for row in (SOURCE/manifest).read_text().splitlines():
         digest,filename = row.split()
         x,y = map(int,Path(filename).stem.split('-'))
         url = f'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/6/{x}/{y}.png'
         path = read(cache,'tiles/'+filename,url,digest,fetch)
         _,raw = png_pixels(path.read_bytes(),(256,256))
         rgb = np.frombuffer(raw,dtype=np.uint8).reshape(256,256,4).astype(np.float32)
-        i,j = (x-46)*256,(y-23)*256
+        i,j = (x-x0)*256,(y-y0)*256
         dem[j:j+256,i:i+256] = rgb[:,:,0]*256+rgb[:,:,1]+rgb[:,:,2]/256-32768
-    y,x = np.ogrid[:H,:W]
-    lon,lat = inverse(x+.5,y+.5)
-    tx = (lon+180)*16384/360-46*256-.5
-    ty = (1-np.arcsinh(np.tan(np.radians(lat)))/np.pi)*8192-23*256-.5
+    tx = (lon+180)*16384/360-x0*256-.5
+    ty = (1-np.arcsinh(np.tan(np.radians(lat)))/np.pi)*8192-y0*256-.5
     z = map_coordinates(dem,[ty,tx],order=1,cval=np.nan)
     if not np.isfinite(z).all():
         raise ValueError('Incomplete terrain')
     return np.maximum(0,z).round().astype('<u2')
 
 
-def vectors(cache,key,fetch):
+def vectors(cache,key,fetch,bounds=(82,11,140,45)):
+    west,south,east,north = bounds
     # Use the fixed archive members directly, including multipart shapes.
     digest = json.loads((SOURCE/'geographic-vectors.json').read_text())[key]
     stem = 'ne_10m_'+key
@@ -90,7 +96,7 @@ def vectors(cache,key,fetch):
         start = pos+8
         pos = start+2*words
         kind,left,bottom,right,top,parts,count = unpack_from('<i4d2i',shp,start)
-        if left>140 or right<82 or bottom>45 or top<11:
+        if left>east or right<west or bottom>north or top<south:
             continue
         assert kind in (3,5)
         row = dbf[head+size*i:head+size*(i+1)]
@@ -99,7 +105,7 @@ def vectors(cache,key,fetch):
         points = np.frombuffer(shp,dtype='<f8',offset=start+44+parts*4,count=count*2).reshape(-1,2)
         for line in np.split(points,cut[1:]):
             x,y = line.T
-            if min(x)<140 and max(x)>82 and min(y)<45 and max(y)>11:
+            if min(x)<east and max(x)>west and min(y)<north and max(y)>south:
                 yield label,line
 
 
@@ -107,11 +113,11 @@ def polygon(grid,points,value):
     # Even/odd fill of a projected polygon, at cell centres.
     x,y = np.asarray(points).T
     u,v = np.roll(points,1,axis=0).T
-    for j in range(max(0,int(min(y)/2)),min(H//2,int(max(y)/2)+1)):
+    for j in range(max(0,int(min(y)/2)),min(grid.shape[0],int(max(y)/2)+1)):
         row = j*2+1
         w = (y>row)!=(v>row)
         hits = x[w]+(u[w]-x[w])*(row-y[w])/(v[w]-y[w])
-        cols = np.ceil((np.sort(hits)-1)/2).astype(int).clip(0,W//2)
+        cols = np.ceil((np.sort(hits)-1)/2).astype(int).clip(0,grid.shape[1])
         for a,b in cols.reshape(-1,2):
             if value is None:
                 grid[j,a:b] ^= True

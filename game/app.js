@@ -23,7 +23,10 @@ const viewCache=typeof GameViewCache==='undefined'?null:GameViewCache.create();
 const localAutosave=typeof GameAutosave==='undefined'?null:GameAutosave.create({getRawSave:()=>request('/api/save?compact=1',undefined,{text:true}),getView:()=>view,isBusy:()=>busy,loadRawSave:loadSave,locale:()=>GameI18n.locale,onStatus:state=>{if(state.state==='error')notice(localAutosave.statusText(),true);}});
 document.addEventListener('game-language-change',()=>{localAutosave?.refresh();refreshDialogueFeedback();refreshPersonnelDialogue();if(setupPreview)setPreviewFaction(setupPreview.faction,setupPreview.focus);else if(view?.game?.battle&&!busy&&!dialog.open)renderBattle();});
 document.addEventListener('game-language-change',()=>{
- if(!setupPreview&&view?.game&&$('#world-map'))refreshRoadMapLanguage(view.catalog.map_road_status||[]);
+ if(!setupPreview&&view?.game&&$('#world-map')){
+  refreshRoadMapLanguage(view.catalog.map_road_status||[]);
+  globalThis.GameMapExtent?.language($('#stage'),GameI18n.locale);
+ }
  disasterMap?.refresh();
  mapTopics?.language(GameI18n.locale);
 });
@@ -959,9 +962,11 @@ function earthquakeLayers(quakes,world){
   const y=Math.min((world.y||0)+world.height-14,Math.max((world.y||0)+14,row.y));
   const edge=row.x<world.x||row.x>world.x+world.width||row.y<(world.y||0)||row.y>(world.y||0)+world.height;
   const label=escapeHtml(earthquakeLabel(row,edge));
-  if(row.major)contours.push(`<ellipse data-quake-contour="${escapeHtml(row.event)}" pointer-events="none" cx="${row.x}" cy="${row.y}" rx="${row.major*radiusToMap}" ry="${row.minor*radiusToMap}" transform="rotate(${row.strike-90} ${row.x} ${row.y})" fill="#ff9f32" fill-opacity=".25" stroke="#702106" stroke-dasharray="4 2" vector-effect="non-scaling-stroke"/>`);
+  const stretch=world.projection==='eqc'&&Number.isFinite(row.lat)?26/(30*Math.cos(row.lat*Math.PI/180)):1;
+  const adjust=stretch===1?'':`translate(${row.x} 0) scale(${stretch} 1) translate(${-row.x} 0) `;
+  if(row.major)contours.push(`<ellipse data-quake-contour="${escapeHtml(row.event)}" pointer-events="none" cx="${row.x}" cy="${row.y}" rx="${row.major*radiusToMap}" ry="${row.minor*radiusToMap}" transform="${adjust}rotate(${row.strike-90} ${row.x} ${row.y})" fill="#ff9f32" fill-opacity=".25" stroke="#702106" stroke-dasharray="4 2" vector-effect="non-scaling-stroke"/>`);
   for(const [degree,major,minor] of row.bands||[]){
-   contours.push(`<ellipse data-intensity-band="${degree}" data-band="${degree}" pointer-events="none" cx="${row.x}" cy="${row.y}" rx="${major*radiusToMap}" ry="${minor*radiusToMap}" transform="rotate(${row.strike-90} ${row.x} ${row.y})" vector-effect="non-scaling-stroke"/>`);
+   contours.push(`<ellipse data-intensity-band="${degree}" data-band="${degree}" pointer-events="none" cx="${row.x}" cy="${row.y}" rx="${major*radiusToMap}" ry="${minor*radiusToMap}" transform="${adjust}rotate(${row.strike-90} ${row.x} ${row.y})" vector-effect="non-scaling-stroke"/>`);
   }
   const arrow=edge?`<path d="M1 -5L9 0L1 5Z" transform="rotate(${Math.atan2(row.y-y,row.x-x)*180/Math.PI})" fill="#fff3be"/>`:'<circle r="3" fill="#fff3be"/>';
   marks.push(`<g id="epicentre-${i}" data-l10n-native="${GameI18n.locale}" data-epicentre="${escapeHtml(row.event)}" role="img" aria-label="${label}" pointer-events="none"><title>${label}</title><g transform="translate(${x} ${y})" stroke="#571609" stroke-width="2"><circle r="12" fill="none" stroke-width="4"/><circle r="12" fill="none" stroke="#ffdc7c"/><circle r="7" fill="#b63811"/>${arrow}</g></g>`);
@@ -1200,9 +1205,12 @@ function renderMap(){
  const environment=landscape?.project(active,cityPoint,preview?null:view.catalog.weather,reports)||[];
  const cityProfiles=preview?.city_profiles||view.catalog.city_profiles||{};
  const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused),center=selected?cityPoint(selected):[760,440];
- const world=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
+ const campaignWorld=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
+ const extent=globalThis.GameMapExtent;
+ const world=extent?.world(campaignWorld)??campaignWorld;
+ const locationText=(zh,ja)=>GameI18n.locale==='ja'?ja:zh;
  const baseBackgroundHref=mapBackgroundHref(world.background);
- const backgroundHref=globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
+ const backgroundHref=extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
  const cameraKey=[world.x,world.y||0,world.width,world.height,world.background].join(':');
  const date={day:1,...(preview||game||view.catalog.scenarios.find(s=>s.id===view.catalog.scenario_id))};
  // Only presentation inputs belong in this key. Troops, funds, RNG and command
@@ -1372,8 +1380,9 @@ function renderMap(){
  <defs>${mapMarchArrowMarker('map-march-arrow')}</defs>
  <g id="map-march-routes" aria-hidden="true" pointer-events="none"></g>`:'')+roadLayers.lines;
  const actionPrompt=mapAction?`<div class="map-action-prompt"><span role="status">${escapeHtml(cityName(mapAction.source))} · ${mapAction.kind==='depart'?cityCommandText('選擇目的地以查看行軍路線','行き先を選んで経路を確認'):'请选择高亮城池招募或劝降'}</span><button id="cancel-map-action">取消选城</button></div>`:'';
- $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
+ $('#stage').innerHTML=`<div class="map-frame${marchMap?' march-map-board':''}"><svg id="world-map" data-projection="${world.projection==='eqc'?'eqc':'laea'}" viewBox="${box}" aria-label="${active.length}城地图，${active.length}城开放" aria-describedby="map-gesture-help"><defs>${spriteDefs}${mountainDefs}<marker id="oneway-road-arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#704518" stroke="#e4b45e" stroke-width="1"/></marker><marker id="oneway-river-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#d4e9ff" stroke="#224888" stroke-width="1"/></marker></defs><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/>${inactiveCastles}${mountainColors}${landscape?.paint(date.month,environment,escapeHtml)||''}${extent?.marks(locationText)||''}${cityRoadBed}${topicLayer('realm-areas')}${permanentRoads}${!preview&&view.catalog.weather?'<g id="map-weather-layer" aria-hidden="true" pointer-events="none"></g>':''}${roads}${expansionRoads}${regionalRoads}${navigableSeas}${navigableRivers}${bridges}${epicentres.contours}<g id="disaster-flows" pointer-events="none" aria-hidden="true"></g>${marchRoutes}${topicLayer('army-routes')}${topicLayer('grain-routes')}${topicLayer('people-flows')}${canInspect?'<g id="district-layer" aria-hidden="true"></g>':''}${castles}${topicLayer('realm-marks')}${topicLayer('army-marks')}${topicLayer('grain-marks')}${topicLayer('people-marks')}${epicentres.marks}${labels}${infrastructure}<g id="disaster-marks"></g>${roadLayers.signs}</svg>
  ${landscape&&!mapAction?`<div class="season-tablet" data-season-month="${date.month}">${date.year}年 ${date.month}月 <b>${landscape.seasonName(date.month)}</b></div>`:''}
+ ${!mapAction&&extent?extent.controls(locationText):''}
  ${showTopics?GameMapTopics.toolbar(GameI18n.locale):''}
  ${canInspect?districtToolbar(active.length):''}
  <div id="map-dock" class="map-dock">
@@ -1435,6 +1444,7 @@ function renderMap(){
    lastScale=scale;
    const ink=scale<.38?'small':scale<.9?'normal':scale<1.65?'near':'close';
    $('#world-map').dataset.ink=ink;
+   if(extent?.active)$('#world-map').style.setProperty('--landmark-size',Math.min(76,Math.max(17,13/scale))+'px');
    for(const {sign,point,offset} of roadSigns)sign.setAttribute('transform',`translate(${point.x} ${point.y}) scale(${1/scale}) translate(${offset} 0)`);
   }
   if(scale&&namePlan&&(!nameKey||cityLabels==='major'||forceNames)){
@@ -1500,6 +1510,8 @@ function renderMap(){
  $('#city-jump').disabled=busy;
  $('#region').onclick=()=>{mapNavigation.focus(center[0],center[1],3);mapMode='region';navigationControls();};
  $('#all-map').onclick=()=>mapNavigation.reset();
+ extent?.bind($('#stage'),locationText,()=>{mapMode='all';renderMap();},
+  (x,y)=>mapNavigation.focus(x,y,3),()=>mapNavigation.reset(),()=>busy||!!mapAction);
  $('#map-fill').onclick=()=>mapCamera.zoom<=1?mapNavigation.fill(...center):mapNavigation.fill();
  $('#map-zoom-out').onclick=()=>mapNavigation.zoomBy(1/1.25);$('#map-zoom-in').onclick=()=>mapNavigation.zoomBy(1.25);
  $('#city-jump').onchange=()=>choose($('#city-jump').value);
@@ -2786,8 +2798,9 @@ function renderMapMarchRoutes(result,layer=$('#map-march-routes'),arrowId='map-m
 function renderTransferSupplyMap(host,result){
  if(!host)return;
  const {catalog}=view;
- const world=catalog.world||{x:0,y:0,width:1352,height:1024,background:catalog.map_presentation.background};
- const base=mapBackgroundHref(world.background),background=globalThis.GameMapTerrain?.controller?.resolve(base)??base;
+ const campaignWorld=catalog.world||{x:0,y:0,width:1352,height:1024,background:catalog.map_presentation.background};
+ const extent=globalThis.GameMapExtent,world=extent?.world(campaignWorld)??campaignWorld;
+ const base=mapBackgroundHref(world.background),background=extent?.active?extent.asset():globalThis.GameMapTerrain?.controller?.resolve(base)??base;
  const arrowId='transfer-supply-map-arrow';
  const primary=result.options[0]?.path||[],endpoints=new Set([primary[0],primary.at(-1)]);
  const routeCities=new Set([...primary,...(result.supplyDetour.path||[])]);

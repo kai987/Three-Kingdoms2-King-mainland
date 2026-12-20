@@ -120,7 +120,8 @@
   if(inMap()||!stage.querySelector('#world-map'))return;
   previousScroll=window.scrollY;folded=false;tray.hidden=false;
   body.dataset.mapScreen='window';lastPreview=null;
-  if(Number(stage.querySelector('#world-map').dataset.zoom)<=1)stage.querySelector('#map-fill').click();
+  const map=stage.querySelector('#world-map');
+  if(map.dataset.projection!=='eqc'&&Number(map.dataset.zoom)<=1)stage.querySelector('#map-fill').click();
   update();showPanel();buttons.get('tools').focus({preventScroll:true});
   // Browser policies and mobile WebKit may only support filling this window.
   if(document.fullscreenEnabled&&!document.fullscreenElement){

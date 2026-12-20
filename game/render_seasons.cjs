@@ -11,7 +11,7 @@ const extra='map-source/atlas-water.json';
 require('./map-geography.js');
 
 async function draw({heights,relief,additions}){
- const w=1352,h=1024,canvas=document.createElement('canvas');
+ const w=relief.width*2,h=relief.height*2,canvas=document.createElement('canvas');
  canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d',{willReadFrequently:true});
  if(relief.step!==2)throw Error('Unexpected hydrology');
@@ -52,9 +52,10 @@ async function draw({heights,relief,additions}){
    // Broad moisture and latitude bands break into groves on sheltered slopes.
    const broad=field(x,y,49),patch=field(x,y,11),grain=units(x,y),leaf=field(x,y,2.3);
    const rough=field(x,y,4)*.54+leaf*.28+grain*.18;
-   const north=clamp((425-y+80*(broad-.5))/300);
-   const arid=clamp((580-x+.55*(200-y))/250)*clamp((304-y+80*(broad-.5))/148);
-   const evergreen=clamp((y-490+60*(patch-.5)-z*.061)/270);
+   const cy=relief.extent?(y-639)*1.115+512:y,cx=relief.extent?(x-1020)*1.13+676:x;
+   const north=clamp((425-cy+80*(broad-.5))/300);
+   const arid=clamp((580-cx+.55*(200-cy))/250)*clamp((304-cy+80*(broad-.5))/148);
+   const evergreen=clamp((cy-490+60*(patch-.5)-z*.061)/270);
    const canopy=clamp((broad*.36+patch*.34+rough*.3-.36)*3.9+Math.min(.28,z/1400));
    const growth=clamp((3730-z)/960)*(1-arid*.94);
    const nw=levels[Math.max(0,y-3)*w+Math.max(x-3,0)];
@@ -113,4 +114,5 @@ async function main(){
   console.log(JSON.stringify({bytes:total,sha256:digest(body),...receipt}));
  }finally{await browser.close();}
 }
-main().catch(e=>{console.error(e);process.exitCode=1;});
+module.exports={draw};
+if(require.main===module)main().catch(e=>{console.error(e);process.exitCode=1;});

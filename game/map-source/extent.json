@@ -1,0 +1,64 @@
+{
+  "schema": "map-extent-v1",
+  "bounds": [
+    72,
+    -10,
+    144,
+    50
+  ],
+  "dry": [
+    "anding",
+    "jingzhao",
+    "nanjun",
+    "bajun",
+    "lelang",
+    "fufeng",
+    "zhangye",
+    "julu",
+    "jiameng",
+    "fuxian"
+  ],
+  "stats": {
+    "ridges": [
+      57,
+      8,
+      24,
+      7,
+      78,
+      41,
+      251,
+      88,
+      36
+    ],
+    "pixels": [
+      5616,
+      5400
+    ],
+    "sea": 446474,
+    "water": 23952
+  },
+  "grid": "d31dd5577931c4065602134921cef45144133cf8186e7fbfda993dc2563b5ed6",
+  "inputs": {
+    "build_extent.py": "e02aa66e8e0464704490e0e57740ba330f3397d006d18b41005af77bd7158295",
+    "render_extent.cjs": "a704d88733c07d0e871e6294cb7355faebcceb1246a5ced384dfdee61c95ef4e",
+    "geographic_grid.py": "c1f7daff5704096bbbdb2d68a1de9c8f52b7a9015b7585df09656ab523f26aad",
+    "geographic_routes.py": "0b5c51b8568d14fc6ecd8faad640ae349df1fdbe5f115bf5396aae6b69d922a2",
+    "build_geography.py": "0bdd2cfc0cabdc474f1583aadaef342ac52f7d17b76d76ecca1020058216f7a2",
+    "render_regional_map.cjs": "b391565a925c43312b0b01e2b8b564c7cb33d22e290d69e4e925ec153ca95c23",
+    "render_seasons.cjs": "925d3c457c49b54d203568afbaa0c746186806ad525db04ead7d9f8daf009f98",
+    "map-geography.js": "71e530460d0c0f09b24f258a49553c22aa7d0d799950287288985747144f3adc",
+    "config/geographic-216.json": "4fe17f86a179f4206ad134f1239ab0bd57eeae990d192fed58b038b0ec0f3412",
+    "map-source/extent-tiles.sha256": "2e092c13b858fbba4bc4c7bf789f488044b508c973aa73d274fc259a4bca421e",
+    "map-source/geographic-vectors.json": "2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d",
+    "map-source/regional-land.png": "e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7",
+    "map-source/ridges.png": "cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8"
+  },
+  "outputs": {
+    "assets/map-wide.webp": "7b9ec2f59c3c8c7e5cadb0d2962d9b5a0ae2be96ccd080ce6573bd3aa05fefef",
+    "assets/map-wide-spring.webp": "b3d2d28496b126d677a7d33005f09105f297126076d27dedbaec745ff2d9da80",
+    "assets/map-wide-summer.webp": "fef04b5b86b847e77fb27b4fcb0c648415752e0e8d0bb1cf67ff5f8a59179c28",
+    "assets/map-wide-autumn.webp": "85a5c80c0dc19e5f4c101f2e25cc8e834d66afa2a339d1d4028218ebb385c359",
+    "assets/map-wide-winter.webp": "0a07b316f21e560cf3fdfcd007ec233f696026fa6a5416696330f3fc42b5733e",
+    "assets/map-wide-land.png": "b9b3905f5fdb39b38c2462e08e868bc7befdedaed046a7cee8ef752684bb4ad0"
+  }
+}

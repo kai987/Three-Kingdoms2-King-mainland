@@ -37,6 +37,8 @@ PYODIDE_HASHES = {
 }
 LICENSE_HASH = '1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5'
 REGIONAL_MAP = 'assets/map-regions.webp'
+EXTENT_MAPS = ('assets/map-wide.webp', 'assets/map-wide-land.png') + tuple(
+    f'assets/map-wide-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter'))
 FORT_MAPS = tuple(f'assets/map-fort-{s}.webp' for s in ('normal', 'large', 'giant', 'outpost'))
 SEASON_MAPS = tuple(f'assets/map-{s}.webp' for s in ('spring', 'summer', 'autumn', 'winter')) + ('assets/map-land.png',)
 EXTRA_ASSETS = ('paths.js', 'browser-engine.js', 'browser-engine-worker.js')
@@ -95,6 +97,19 @@ def verify_regional_map(raw, assets=None):
             or raw[8:12] != b'WEBP' or record.get('sha256') != sha256(raw)
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}):
         raise ValueError('Stale regional map. Run node game/render_regional_map.cjs')
+
+
+def verify_extent(assets):
+    record = json.loads(safe_read(HERE, 'map-source/extent.json'))
+    sources = ('build_extent.py', 'render_extent.cjs', 'geographic_grid.py', 'geographic_routes.py',
+               'build_geography.py', 'render_regional_map.cjs', 'render_seasons.cjs', 'map-geography.js',
+               'config/geographic-216.json', 'map-source/extent-tiles.sha256', 'map-source/geographic-vectors.json',
+               'map-source/regional-land.png', 'map-source/ridges.png')
+    if (record.get('schema') != 'map-extent-v1' or record.get('bounds') != [72, -10, 144, 50]
+            or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}
+            or record.get('outputs') != {name: sha256(assets.get(name, b'')) for name in EXTENT_MAPS}
+            or max(len(assets[name]) for name in EXTENT_MAPS) > 16*1024*1024):
+        raise ValueError('Stale cylindrical map. Rebuild the elevation grid and run game/render_extent.cjs')
 
 
 def verify_seasons(assets):
@@ -182,6 +197,10 @@ def rewrite_html(raw, assets=None):
             if all(key in assets for key in FORT_MAPS):
                 forts = sha256(json_bytes([sha256(assets[key]) for key in FORT_MAPS]))
                 tag = tag[:-1] + ' data-forts="' + forts + '">'
+        if (assets and 'map-extent.js' in assets and match[1].lower() == 'script'
+                and re.search(r'\bsrc\s*=\s*([\"\'])map-extent\.js(?:[?#][^\"\']*)?\1', tag, re.I)):
+            stamp = sha256(json_bytes([sha256(assets[key]) for key in EXTENT_MAPS]))
+            tag = tag[:-1] + ' data-extent="' + stamp + '">'
         terrain = (assets or {}).get(REGIONAL_MAP)
         if (terrain is not None and match[1].lower() == 'script'
                 and re.search(r'\bsrc\s*=\s*([\"\'])map-terrain\.js(?:[?#][^\"\']*)?\1',
@@ -336,6 +355,7 @@ def build(output):
             assets[name] = raw
         verify_regional_map(assets[REGIONAL_MAP], assets)
         verify_seasons(assets)
+        verify_extent(assets)
         assets['index.html'] = rewrite_html(assets['index.html'], assets)
         for name, raw in assets.items():
             put(staging, name, raw)

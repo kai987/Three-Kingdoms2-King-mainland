@@ -31,6 +31,7 @@
  const position=city=>cities[city.id]??point(base.position(city));
  // Fixed sites. Index once per atlas, considering each nearby pair once.
  // The icon keeps its size across scenarios. Only open sites share hit areas.
+ function layout(cities){
  const sizes=new Map(),neighbors=new Map(),buckets=new Map();
  for(const [id,[x,y]] of Object.entries(cities)){
   const col=Math.floor(x/42),row=Math.floor(y/42);
@@ -71,6 +72,8 @@
   }
   return poly.map(([a,b])=>(x+a).toFixed(3)+','+(y+b).toFixed(3)).join(' ');
  }
+ return {iconScale,hitPolygon};
+ }
  const drawn=new Map();
  const write=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
  for(const [key,pts] of Object.entries(paths)){
@@ -101,5 +104,5 @@
  root.GameMapLabelCosts={width:338,height:256,step:4,runs:atlas.labels};
  root.GameMapRelief={width:676,height:512,step:2,runs:atlas.districts};
  root.GameMapRegistration=Object.freeze({position,path,bed,seaPath,applyDivides,labelCost:base.labelCost,
-  sourcePosition:base.position,point,wharf,project,iconScale,hitPolygon,units:projection.units});
+  sourcePosition:base.position,point,wharf,project,layout,...layout(cities),units:projection.units});
 })(globalThis);

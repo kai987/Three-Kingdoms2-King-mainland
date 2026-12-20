@@ -1,0 +1,18 @@
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 529,
+  "baked_strokes": 218,
+  "dynamic_strokes": 320,
+  "water_crossings": 409,
+  "unique_bridges": 369,
+  "baked_bridges": 203,
+  "dynamic_bridge_paths": 122,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-269"
+  ],
+  "zangke_fuling": [
+    "bridge-269"
+  ]
+}

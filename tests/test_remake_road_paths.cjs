@@ -79,11 +79,19 @@ assert.equal(context.mapBackgroundHref(world.background),'/assets/map-road-cente
 assert.equal(context.mapBackgroundHref('/assets/map-basin.png'),'/assets/map-basin.png');
 const cameraContext={preview:null,view:{catalog:{world}},mapBackgroundHref:context.mapBackgroundHref};
 vm.createContext(cameraContext);
-const worldStart=source.indexOf(' const world='),worldEnd=source.indexOf(' const date=',worldStart);
+const worldStart=source.indexOf(' const campaignWorld='),worldEnd=source.indexOf(' const date=',worldStart);
 vm.runInContext(source.slice(worldStart,worldEnd)+'\nglobalThis.renderedWorld={world,backgroundHref,cameraKey};',cameraContext);
 assert.equal(cameraContext.renderedWorld.backgroundHref,'/assets/map-road-centers.png');
 assert.equal(cameraContext.renderedWorld.cameraKey,'0:0:1352:1024:/assets/map-navigation.png');
 assert.equal(cameraContext.renderedWorld.world,world);assert.equal(JSON.stringify(world),worldBefore);
+const wideContext={...cameraContext,GameMapExtent:{
+ active:true,world:source=>({...source,width:1872,height:1800}),asset:()=>'/assets/map-wide.webp'
+}};
+vm.createContext(wideContext);
+vm.runInContext(source.slice(worldStart,worldEnd)+'\nglobalThis.display={backgroundHref,cameraKey};',wideContext);
+assert.equal(wideContext.display.backgroundHref,'/assets/map-wide.webp');
+assert.equal(wideContext.display.cameraKey,'0:0:1872:1800:/assets/map-navigation.png');
+assert.equal(JSON.stringify(world),worldBefore);
 assert.equal((source.match(/<image href="\$\{backgroundHref\}"/g)||[]).length,2,'Base map and mountain recolor layer use the same corrected image');
 assert(!source.includes('<image href="${world.background}"'));
 
