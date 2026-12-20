@@ -94,3 +94,23 @@ console.log('Map 2.1: land, water, seams, annexation, active domain, headquarter
  assert(mesh.edges.some(e=>e.d.includes('Q')));
  console.log('Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed');
 }
+
+// Setup inspection reuses the population geometry. Ownership and language
+// have no effect on districts. Moving or retiring a site changes the mesh.
+{
+ const preview=R.create(packed);
+ const inputs={active:sites.map(([id,x,y])=>({id,x,y})),position:c=>[c.x,c.y],world:land};
+ const first=preview.districts(inputs);
+ assert.equal(first.areas,preview.areas({...inputs,language:'ja',game:{}}));
+ assert.equal(first,preview.districts({...inputs,active:structuredClone(inputs.active)}));
+ const tints=R.districtColours(first);
+ assert.notEqual(tints[0],tints[1]);
+ assert.deepEqual(R.districtColours(first),tints);
+ inputs.active[1].x=2;
+ const moved=preview.districts(inputs);
+ assert.notEqual(moved,first);
+ inputs.active.pop();
+ assert.equal(preview.districts(inputs).areas.has('c'),false);
+ assert.equal(preview.districts({...inputs,world:{...land,width:8}}),null);
+ console.log('Map 2.14: preview shared area, adjacent colours and site invalidation passed');
+}

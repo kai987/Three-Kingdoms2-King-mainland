@@ -347,6 +347,22 @@
    <use class="realm-halo" href="#realm-border"/><use class="realm-case" href="#realm-border"/><use class="realm-rim" href="#realm-border"/>`;
  }
 
+ // Use shared edges rather than ownership. Even two districts of one
+ // faction need distinct tints. Start with the most constrained districts.
+ function districtColours({paths,edges}){
+  const palette=['#ffae72','#59c6cc','#ed879b','#a1d184','#bba0ed','#f6d267','#80afea','#e093c4'];
+  const neighbours=paths.map(()=>[]),colours=[];
+  for(const {a,b} of edges){neighbours[a].push(b);neighbours[b].push(a);}
+  const order=paths.map((_,i)=>i).sort((i,j)=>neighbours[j].length-neighbours[i].length);
+  for(const i of order){
+   const taken=new Set(neighbours[i].map(j=>colours[j]));
+   let k=0;
+   while(taken.has(palette[(i+k)%palette.length])&&k<palette.length)k++;
+   colours[i]=k<palette.length?palette[(i+k)%palette.length]:'hsl('+i*137.5+' 62% 68%)';
+  }
+  return colours;
+ }
+
  function create(relief){
   const geometry=geography(relief);
   let last,layer,marks,mesh,signature,domain,anchors,enabled=true;
@@ -440,12 +456,14 @@
    modal.scrollTop=0;
    return true;
   }
-  function areas({active,position,world}){
-   return geometry(active.map(c=>[c.id,...position(c)]),world)?.areas;
+  // Scenario inspection and the campaign population layer share one mesh.
+  function districts({active,position,world}){
+   return geometry(active.map(c=>[c.id,...position(c)]),world);
   }
-  return {status,paint,reset,list,control,areas};
+  function areas(context){return districts(context)?.areas;}
+  return {status,paint,reset,list,control,areas,districts};
  }
- const api={unpack,seed,partition,trace,geography,titleSites,headquarters,contested,borders,create};
+ const api={unpack,seed,partition,trace,geography,titleSites,headquarters,contested,borders,districtColours,create};
  if(typeof module==='object'&&module.exports)module.exports=api;
  if(root)root.GameMapRealms=api;
 })(typeof window==='object'?window:null);

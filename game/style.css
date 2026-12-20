@@ -1773,3 +1773,55 @@ body[data-map-screen] #map-topics button[aria-pressed=true]{
 #map-topic-list .fort-key{justify-content:space-around;padding-top:9px}
 .fort-key span{display:grid;justify-items:center;color:#f6d99d;font-size:13px;white-space:nowrap}
 .fort-key svg{display:block}
+
+/* Opening atlas. Keep transport lines opt-in so shared county edges are clear. */
+#world-map:not([data-districts]) :is(#district-layer,.district-seat),
+#world-map[data-districts] .city-hit>:not(.district-seat,title),
+#stage:not([data-network=true]) #world-map[data-districts] :is(.road-line,.road-underlay,.coastal-lane,.river-lane,[data-river-bridge]){display:none}
+#district-layer path{stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#district-layer [data-district]{cursor:pointer;fill-opacity:.68;stroke:#24241ee0;stroke-width:1.1}
+#district-layer .inspected{fill:#ffdb77;fill-opacity:.85}
+#district-layer .district-outline{
+ fill:none;stroke:#fff5b6;stroke-width:2.3;pointer-events:none;
+ filter:drop-shadow(0 0 2px #361603) drop-shadow(0 0 1px #361603)
+}
+#world-map.dragging [data-district]{cursor:grabbing}
+.district-seat{fill:#1d2a27;stroke:#fff2c4;stroke-width:1.6}
+.city-hit:is(:hover,:focus-visible) .district-seat{fill:#fff6ad;stroke:#1a221c;stroke-width:3;r:7px}
+#district-bar{
+ display:flex;flex:none;align-items:center;gap:14px;padding:4px 16px 4px 5px;
+ color:#f8edce;background:linear-gradient(#203935,#102421);
+ border-block:1px solid #d7b879;box-shadow:inset 0 0 0 2px #433c29;
+ font:15px/1.25 "PingFang TC","Hiragino Sans",sans-serif;white-space:nowrap
+}
+#map-districts{
+ display:flex;align-items:center;gap:7px;color:#ffde97;font:600 16px/1.25 "Songti TC","Hiragino Mincho ProN",serif;
+ padding:4px 14px;min-height:36px;background:#203531;border:1px solid #bfa371;border-radius:3px
+}
+#map-districts:hover{border-color:#ffeead;background:#34524b}
+#map-districts:focus-visible{outline:2px solid white}
+#map-districts[aria-pressed=true]{background:linear-gradient(#ffedb7,#e4b963);color:#261e11;box-shadow:inset 0 0 0 1px #ac7e3b}
+#district-intro:not([hidden]),#district-detail:not([hidden]){display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.district-count,.district-area{margin-left:auto}
+.district-count,.district-hint{color:#c0cec1;font-size:13px}
+#district-name{font:600 19px/1.2 "Songti TC","Hiragino Mincho ProN",serif;overflow:hidden;text-overflow:ellipsis}
+#district-shape{fill:#f4ce83;filter:drop-shadow(0 1px 1px #080e0b)}
+#district-value{color:#ffda87;font:600 20px/1.2 Georgia,serif;font-variant-numeric:tabular-nums}
+body[data-map-screen] #district-bar{
+ position:fixed;z-index:7;bottom:var(--panel-edge);left:50%;transform:translateX(-50%);
+ width:min(660px,calc(100vw - 18px));border:1px solid #e2c488;border-radius:5px
+}
+body[data-map-screen]:has(#map-tray.folded) #district-bar,
+body[data-map-screen]:not([data-map-panel=""]) #district-bar{display:none}
+@container (max-width:590px){
+ #district-bar{gap:8px;padding-right:8px;font-size:13px}
+ #district-detail:not([hidden]){gap:6px}
+ #map-districts{padding:4px 7px;gap:4px;font-size:14px;min-height:40px}
+ #district-name,#district-value{font-size:16px}
+ .district-hint,.district-count{display:none}
+ #district-shape{width:30px}
+}
+@container (max-width:390px){
+ #map-districts svg{display:none}
+}
+@container (max-width:345px){#district-shape{display:none}}
