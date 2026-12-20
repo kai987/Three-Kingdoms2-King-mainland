@@ -222,8 +222,8 @@
     if(!id||costs[p]===3)continue;
     const x=(col+.5)*step;
     totals[id-1]+=x>=526&&x<670&&y>=835?unit/(42*44):
-     x>=1074&&x<1200&&y>=908?unit/(29*25):
-     x>1100&&x<1216&&y>650&&y<800?unit/(32*33):scales[x<520?0:x<950?1:2];
+     x>=1074&&x<1200&&y>=884?unit/(25*26):
+     x>=1124&&x<1196&&y>=642&&y<790?unit/(32*35):scales[x<520?0:x<950?1:2];
    }
   }
   return new Map(sites.map(([id],i)=>[id,Math.round(totals[i])]));

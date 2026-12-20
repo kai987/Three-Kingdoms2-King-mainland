@@ -98,11 +98,18 @@ def project(dem):
     # The game draws islands at different scales from the mainland. Map
     # their spines separately. Only the historical land grid defines coast.
     south = json.loads((GAME/'config/southern-29.json').read_bytes())
-    dx,dy = south["taiwan"]["move"]
+    # The same latitude bands register the East China Sea capes and ridges.
+    bands,rows,origin,scale = np.array(south['projection']['east']).T
+    phi = np.interp(y,rows[::-1],bands[::-1])
+    coastal_lon = np.interp(phi,bands,origin)+(x-1104)/np.interp(phi,bands,scale)
+    blend = np.clip(np.minimum.reduce(np.broadcast_arrays(
+        (y-434)/26,(736-y)/35,(x-932)/70,(coastal_lon-116.9)/.6)),0,1)
+    lat += blend*(phi-lat)
+    lon += blend*(coastal_lon-lon)
     for region,cx,cy,e,n,sx,sy,tilt in [
-            ((abs(x-1143-dx)<48)&(abs(y-711-dy)<65),1143+dx,711+dy,120.97,23.75,32,33,.33),
+            ((x>=1124)&(x<1196)&(y>=642)&(y<790),*south['projection']['taiwan']),
             ((x>=526)&(x<670)&(y>=835)&(y<1010),*south['projection']['hainan']),
-            ((x>=1074)&(x<1200)&(y>=908),*south['projection']['luzon'])]:
+            ((x>=1074)&(x<1200)&(y>=884),*south['projection']['luzon'])]:
         lon[region]=(e+(x-cx+tilt*(y-cy))/sx)[region]
         lat[region]=np.broadcast_to(n-(y-cy)/sy,lat.shape)[region]
     cx,cy,e,n,sx,sy = south['projection']['ryukyu']
@@ -111,9 +118,10 @@ def project(dem):
     lat[area] = np.broadcast_to(n-(y-cy)/sy,lat.shape)[area]
     # Match the existing Viet Tri–Hanoi–Gulf alignment. Blend the margins
     # into the campaign warp so that the uplands join Laos continuously.
-    weight=np.clip(np.minimum(1-abs(x-382)/126,1-abs(y-872)/115)*3,0,1)
-    lon += weight*(105.85+(x-387)/47-lon)
-    lat += weight*(21.03-(y-853)/42-lat)
+    weight=np.clip(np.minimum((y-796)/50, (122-abs(x-402))/46),0,1)
+    coastal_lon=105.85+(x-387)/45
+    lon += weight*(coastal_lon-lon)
+    lat += weight*(21.03-(y-853-np.interp(coastal_lon,[106.65,108.3],[0,20]))/42-lat)
     # Compress latitude only near the southern margin, fitting the two
     # Khorat Plateau basins into the existing map without moving cities.
     cx,cy,e,n,sx,sy = south['projection']['isan']

@@ -1,0 +1,106 @@
+== build_regional_relief.py ==
+1352 x 1024 elevation grid (metres), raw SHA-256 c76e1b960c65025b03135a7146baeab575424c25df0759c9e20132e0f2c703b9
+
+== build_map_relief.py ==
+28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3 map-relief.js 39284
+
+== build_road_atlas.py ==
+{"strokes": 448, "guided": 32, "traced": 312}
+
+== build_campaigns.py ==
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+
+== units ==
+.....................................................................
+----------------------------------------------------------------------
+Ran 69 tests in 79.512s
+
+OK
+== map_people
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+== map_realms
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+== map_topics
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+== map_terrain
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+== map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+== map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+== map_bridges
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+== road_paths
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 564 connected routes, 69 strait passages, registered rivers and matching military curves
+== route_geometry
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+
+== local-final ==
+Running 1 test using 1 worker
+
+(node:18028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Screen pixels per map unit { horizontal: 0.548828125, vertical: 0.548828125, dot: 0 }
+  ✓  1 [desktop-chromium] › docs/verification/map-215/chart.spec.mjs:3:1 › Map 2.15 registered shores, piers, campaign and opening atlas (3.9s)
+
+  1 passed (7.8s)
+
+== static-final ==
+[WebServer] (node:18333) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:18352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Screen pixels per map unit { horizontal: 0.548828125, vertical: 0.548828125, dot: 0 }
+  ✓  1 [desktop-chromium] › docs/verification/map-215/chart.spec.mjs:3:1 › Map 2.15 registered shores, piers, campaign and opening atlas (6.6s)
+
+  1 passed (7.5s)
+
+== districts ==
+[WebServer] (node:15150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:15151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › docs/verification/map-214/chart.spec.mjs:15:1 › Opening atlas preserves chosen ruler and shares campaign geography (7.1s)
+(node:15461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [touch-chromium] › docs/verification/map-214/chart.spec.mjs:15:1 › Opening atlas preserves chosen ruler and shares campaign geography (7.8s)
+
+  2 passed (16.6s)
+
+== regression ==
+[WebServer] (node:15626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:15628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (10.7s)
+
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (9.5s)
+
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.4s)
+
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:5445:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.5s)
+(node:16719) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [touch-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (11.8s)
+
+  ✓  6 [touch-chromium] › tests/browser_ui.spec.mjs:1212:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (11.1s)
+
+  ✓  7 [touch-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.7s)
+
+  ✓  8 [touch-chromium] › tests/browser_ui.spec.mjs:5445:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.5s)
+
+  8 passed (1.8m)

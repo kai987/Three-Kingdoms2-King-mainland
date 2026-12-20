@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 2.15](../../docs/verification/map-215/) 以固定版本的 Natural Earth 海岸線重建浙閩、臺灣、呂宋及北部灣的海陸格。沿岸形狀和地形投影共用 `southern-29.json`，海陸通道由航線繪製層對齊。資料包及地形圖磚僅在離線重建時使用。
+
 [Map 2.10](../../docs/map-210.md) 沿用 [河道控制點](../config/river-bends-29.json) 的檔名。新增的 `tributaries` 依上游至下游排列，終點必須接入指定水道或海格。先用 `build_map_relief.py` 從海岸與河網重建疆域地貌，再用 `build_atlas_water.py` 匯出同一份水面。陸路編譯同時產生名牌選位用的四單位格，更新河岸、城址、道路或橋梁後依[建置次序與驗收](../../docs/verification/map-210/)重建。
 
 [Map 2.9](../../docs/map-29.md) 依 [南部地形](../config/southern-29.json) 重新取樣水陸與數值高程。以 [河道控制點](../config/river-bends-29.json) 及既有水道重建 `atlas-water.json`。其中 `spans` 包含完整內陸水面，`added`、`removed` 用於核對原始網格的增減。以 `python3 -B game/build_road_atlas.py` 編譯陸路及同一樣條曲線的船路，之後才產生橋梁。[重建次序與驗收](../../docs/verification/map-29/) 包含四季及前版存檔。

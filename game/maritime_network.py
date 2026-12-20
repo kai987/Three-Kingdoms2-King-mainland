@@ -88,7 +88,7 @@ def sea_graph():
     for line in NETWORK['coasts']:
         names = line.split()
         for a, b in zip(names, names[1:]):
-            # Keep the six existing Jiangsu measurements for in-flight orders.
+            # Keep the charted measurements for in-flight orders.
             # The display fairways are resampled against the historical coast.
             path = NETWORK['surveyed'].get(f'{a}:{b}') or sail(pins[a], pins[b])
             if path[0] != [2*v+1 for v in pins[a]] or path[-1] != [2*v+1 for v in pins[b]]:

@@ -1,0 +1,132 @@
+{
+  "east": {
+    "before": {
+      "different_cells": 852,
+      "mean_boundary_distance": 5.137,
+      "p95": 14.0
+    },
+    "after": {
+      "different_cells": 126,
+      "mean_boundary_distance": 0.484,
+      "p95": 2.0
+    }
+  },
+  "vietnam": {
+    "before": {
+      "different_cells": 855,
+      "mean_boundary_distance": 11.607,
+      "p95": 23.458
+    },
+    "after": {
+      "different_cells": 37,
+      "mean_boundary_distance": 0.374,
+      "p95": 1.414
+    }
+  },
+  "taiwan": {
+    "before": {
+      "different_cells": 268,
+      "mean_boundary_distance": 3.568,
+      "p95": 8.485,
+      "width": 76,
+      "height": 122,
+      "aspect_error_percent": 17.75
+    },
+    "after": {
+      "different_cells": 17,
+      "mean_boundary_distance": 0.258,
+      "p95": 1.414,
+      "width": 62,
+      "height": 116,
+      "aspect_error_percent": 1.03
+    },
+    "geographic_aspect": 0.529
+  },
+  "luzon": {
+    "before": {
+      "different_cells": 426,
+      "mean_boundary_distance": 5.609,
+      "p95": 14.153,
+      "width": 72,
+      "height": 104,
+      "aspect_error_percent": 13.17
+    },
+    "after": {
+      "different_cells": 39,
+      "mean_boundary_distance": 0.457,
+      "p95": 1.414,
+      "width": 68,
+      "height": 112,
+      "aspect_error_percent": -0.76
+    },
+    "all_fragments_aspect": 0.6677,
+    "geographic_aspect": 0.6118
+  },
+  "sheet": {
+    "world": [
+      1352,
+      1024
+    ],
+    "render": [
+      5408,
+      4096
+    ],
+    "all_sites": {
+      "n": 158,
+      "lat_reference": 29.565,
+      "extent": [
+        1269,
+        980
+      ],
+      "east_west_km": 3048.2,
+      "north_south_km": 2756.5,
+      "horizontal_units_per_km": 0.4163,
+      "vertical_units_per_km": 0.3555,
+      "aspect_error_percent": 17.1
+    },
+    "active_208": {
+      "n": 140,
+      "lat_reference": 29.565,
+      "extent": [
+        1269,
+        980
+      ],
+      "east_west_km": 3048.2,
+      "north_south_km": 2756.5,
+      "horizontal_units_per_km": 0.4163,
+      "vertical_units_per_km": 0.3555,
+      "aspect_error_percent": 17.1
+    },
+    "active_208_axis_pairs": [
+      {
+        "minimum_km": 500,
+        "half_angle_degrees": 5,
+        "horizontal_pairs": 375,
+        "vertical_pairs": 374,
+        "horizontal_median": 0.5624,
+        "vertical_median": 0.3664,
+        "horizontal_excess_percent": 53.46
+      },
+      {
+        "minimum_km": 1000,
+        "half_angle_degrees": 5,
+        "horizontal_pairs": 212,
+        "vertical_pairs": 192,
+        "horizontal_median": 0.5568,
+        "vertical_median": 0.3598,
+        "horizontal_excess_percent": 54.75
+      },
+      {
+        "minimum_km": 1500,
+        "half_angle_degrees": 5,
+        "horizontal_pairs": 58,
+        "vertical_pairs": 63,
+        "horizontal_median": 0.518,
+        "vertical_median": 0.3596,
+        "horizontal_excess_percent": 44.03
+      }
+    ]
+  },
+  "crossings": 648,
+  "control": 281
+}

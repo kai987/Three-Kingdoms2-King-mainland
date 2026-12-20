@@ -1,0 +1,213 @@
+{
+  "seen": 4053,
+  "results": {
+    "184-02.json": {
+      "cities": 128,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 329
+    },
+    "188-06.json": {
+      "cities": 129,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 332
+    },
+    "190-01.json": {
+      "cities": 129,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 332
+    },
+    "191-10.json": {
+      "cities": 129,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 332
+    },
+    "194-06.json": {
+      "cities": 131,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 338
+    },
+    "196-06.json": {
+      "cities": 134,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244253,
+      "sharedBorders": 347
+    },
+    "197-07.json": {
+      "cities": 135,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 350
+    },
+    "198-03.json": {
+      "cities": 134,
+      "min": 4100,
+      "max": 226964,
+      "total": 5244253,
+      "sharedBorders": 347
+    },
+    "200-01.json": {
+      "cities": 136,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 351
+    },
+    "201-05.json": {
+      "cities": 137,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244255,
+      "sharedBorders": 354
+    },
+    "202-06.json": {
+      "cities": 136,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 351
+    },
+    "207-09.json": {
+      "cities": 137,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 352
+    },
+    "208-10.json": {
+      "cities": 140,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244256,
+      "sharedBorders": 361
+    },
+    "209-06.json": {
+      "cities": 140,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244256,
+      "sharedBorders": 361
+    },
+    "210-11.json": {
+      "cities": 140,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244256,
+      "sharedBorders": 361
+    },
+    "211-07-tongguan.json": {
+      "cities": 140,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244256,
+      "sharedBorders": 361
+    },
+    "212-06.json": {
+      "cities": 140,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244256,
+      "sharedBorders": 361
+    },
+    "212-12.json": {
+      "cities": 140,
+      "min": 3861,
+      "max": 226964,
+      "total": 5244256,
+      "sharedBorders": 361
+    },
+    "215-08.json": {
+      "cities": 143,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244253,
+      "sharedBorders": 370
+    },
+    "217-07.json": {
+      "cities": 143,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244253,
+      "sharedBorders": 370
+    },
+    "219-07.json": {
+      "cities": 144,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244253,
+      "sharedBorders": 373
+    },
+    "221-07.json": {
+      "cities": 147,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244255,
+      "sharedBorders": 382
+    },
+    "225-07.json": {
+      "cities": 148,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 385
+    },
+    "227-02.json": {
+      "cities": 148,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 385
+    },
+    "234-02.json": {
+      "cities": 148,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 385
+    },
+    "235-01.json": {
+      "cities": 148,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 385
+    },
+    "238-01.json": {
+      "cities": 148,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244254,
+      "sharedBorders": 385
+    },
+    "249-01.json": {
+      "cities": 149,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244255,
+      "sharedBorders": 387
+    },
+    "263-05.json": {
+      "cities": 152,
+      "min": 2782,
+      "max": 226964,
+      "total": 5244260,
+      "sharedBorders": 394
+    }
+  },
+  "approach": {
+    "samples": 19944,
+    "pierSamples": 492,
+    "furthest": 1.25
+  }
+}
