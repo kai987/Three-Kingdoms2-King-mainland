@@ -54,16 +54,17 @@ class RoadIndex(NamedTuple):
     weights: dict
 
 
-@lru_cache(maxsize=1)
-def road_index():
+@lru_cache(maxsize=2)
+def road_index(full_world=False):
     """Compile canonical authored strokes once, including access and reversed pieces.
 
     A physical identity comes from the first stable route/part/piece slot, not
     raw SVG bytes. Editing the curve without changing membership keeps the ID.
     Never infer junctions from line crossings.
     """
-    from .march_preview import _route_geometry
-    geometry = _route_geometry()
+    from .march_preview import _route_geometry, _world_geometry
+    base = _route_geometry()
+    geometry = _world_geometry() if full_world else base
     ids, forward = {}, {}
 
     def pieces(parts):
@@ -73,7 +74,7 @@ def road_index():
     # New shared docks must not steal the physical identity stored in old
     # closures and repair orders (e.g. Qiao and Hefei at Jiujiang).
     from .map_211_legacy import EXTRA
-    for key in sorted(geometry, key=lambda k: (k in EXTRA, k)):
+    for key in sorted(geometry, key=lambda k: (k not in base, k in EXTRA, k)):
         raw = geometry[key]
         for i, part in enumerate(raw['parts']):
             if part['mode'] == 'land':
@@ -101,6 +102,10 @@ def road_index():
                      {key: frozenset(values) for key, values in reverse.items()}, weights)
 
 
+def catalog_index(catalog):
+    return road_index(True) if catalog.data.get('full_world') else road_index()
+
+
 def active(state):
     pool = getattr(state, 'extension', {}).get(POOL, {})
     rows = pool.get('closures', ())
@@ -112,7 +117,8 @@ def active(state):
 
 @lru_cache(maxsize=128)
 def _expanded(pieces):
-    index = road_index()
+    # Closures only carry piece IDs. The superset resolves both save formats.
+    index = road_index(True)
     return frozenset(route for p in pieces for route in index.routes[p])
 
 
@@ -178,7 +184,7 @@ def _draw(game, state):
 def _lines(game, state, wanted=None):
     # All simultaneous shocks share one pre-interruption network.
     from . import route_network
-    index = road_index()
+    index = catalog_index(game.catalog)
     coords = game.catalog.data['city_coordinates']
     lines = {}
     for route in route_network.effective(game.catalog.data['travel_routes'], state.cities,
@@ -235,9 +241,9 @@ def _source(state, turn, event):
 
 
 def endpoints(route):
-    from .march_preview import _route_geometry
+    from .march_preview import _shape
     key, sep, span = route.partition('@')
-    raw = _route_geometry()[key]
+    raw = _shape(key)
     if not sep:
         return raw['from'], raw['to']
     first, last = map(int, span.split('-'))
@@ -373,7 +379,7 @@ def validate(game, state):
         regional_hazards.validate(state,pool['regional'])
     if not pool['closures']:
         return
-    index = road_index()
+    index = catalog_index(game.catalog)
     sources = REGIONS if pool['version'] == VERSION else belts.BELTS
     # Two possible parent years. Per parent an active three-turn window
     # contains at most three starts, including the mainshock itself.
@@ -500,7 +506,7 @@ def _valid_impact(catalog, row, version, *, report=False):
         maximum = 9 if mag >= 66 else 8 if mag >= 60 else 7
     minimum = 0 if report else 1
     return ((report or type(degree) is int and 7 <= degree <= maximum)
-            and type(roads) is int and minimum <= roads and (not roads or roads <= len(road_index().curves))
+            and type(roads) is int and minimum <= roads and (not roads or roads <= len(catalog_index(catalog).curves))
             and type(towns) is list and len(towns) <= len(catalog.map_cities)
             and all(type(item) is list and len(item) == 2 and type(item[0]) is str
                     and item[0] in catalog.map_cities and type(item[1]) is int
@@ -546,7 +552,7 @@ def validate_event(catalog, state, row):
         raise ValueError('Road event payload')
     start = row['turn'] - (d['duration'] if row['kind'] == 'road_restored' else 0)
     if (start < 1 or not any(r in catalog.disaster_land_routes and list(endpoints(r)) == row['city_ids']
-                             for r in road_index().routes.get(d['piece'], ()))):
+                             for r in catalog_index(catalog).routes.get(d['piece'], ()))):
         raise ValueError('Road event location or date')
     if version in BELT_VERSIONS:
         shock = _source(state, start, d['event'])

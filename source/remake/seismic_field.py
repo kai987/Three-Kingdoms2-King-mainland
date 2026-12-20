@@ -49,7 +49,7 @@ def position(journey, work=None):
 def breaks(route, origin):
     """A collapsed stroke is represented by the middle of its weighted span."""
     from . import road_disasters as rd
-    index = rd.road_index()
+    index = rd.road_index(True)
     pieces = index.sections.get(route, ())
     if not pieces:
         return {}
@@ -69,7 +69,7 @@ def _barriers(closures):
     from . import road_disasters as rd
     by_route = {}
     for piece, end in closures:
-        for route in rd.road_index().routes[piece]:
+        for route in rd.road_index(True).routes[piece]:
             by_route.setdefault(route, []).append((piece,end))
     return by_route
 
