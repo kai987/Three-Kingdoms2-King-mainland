@@ -13,8 +13,18 @@ FOUNDED = 'luzon_settlement_completed'
 # Calendar shares of the time between the first landfall and the return.
 # These reports describe the embassy, independent of any construction fleet.
 STOPS = {f'southern_{site}': share for site, share in (
-    ('linyi', 1), ('funan', 3), ('dunxun', 5), ('panpan', 7),
+    ('linyi', 1), ('funan', 3), ('jinlin', 4), ('dunxun', 5), ('panpan', 7), ('langyaxiu', 8),
     ('sidiao', 9), ('yediao', 11), ('pyu', 15), ('shan', 17))}
+# A saved ordinal is meaningful only against the itinerary that issued it.
+GULF = 'gulf'
+_GULF_STOPS = tuple(STOPS)
+_ORIGINAL_STOPS = tuple(k for k in STOPS if k not in ('southern_jinlin', 'southern_langyaxiu'))
+
+
+def _itinerary(record):
+    return _GULF_STOPS if record.get('itinerary') == GULF else _ORIGINAL_STOPS
+
+
 EVENTS = (DEPARTED, LANDED, FOUNDED, *STOPS)
 OWNER, SITE = 'wu', 'luzon'
 ENVOYS = ('historical-zhu-ying-wu', 'historical-kang-tai-wu')
@@ -237,10 +247,9 @@ def _stop_turn(catalog, survey, kind):
 
 
 def _advance_embassy(game, state, record):
-    index = record.get('visited', len(STOPS))  # An original 244 voyage has no itinerary.
-    if index == len(STOPS):
+    if 'visited' not in record:  # An original 244 voyage has no itinerary.
         return
-    for kind in tuple(STOPS)[index:]:
+    for kind in _itinerary(record)[record['visited']:]:
         if state.turn < _stop_turn(game.catalog, record['survey'], kind):
             break
         game._emit_event(state, kind, person_ids=ENVOYS, factions=[OWNER], audience='world')
@@ -274,7 +283,7 @@ def process(game, state):
         survey = _embark(state, voyages[0])
         # Other factions only receive news. They cannot order construction,
         # reserve a site, or spend a weather draw on the player's behalf.
-        state.extension[COMMAND] = dict(stage='survey' if state.player == OWNER else 'reported', survey=survey, visited=0)
+        state.extension[COMMAND] = dict(stage='survey' if state.player == OWNER else 'reported', survey=survey, visited=0, itinerary=GULF)
         if not announced:
             _emit(game, state, DEPARTED, survey['port'],
                   dict(days=survey['wind_days'] + survey['storm_days'], storm_days=survey['storm_days']))
@@ -354,8 +363,12 @@ def validate_state(catalog, state):
     fields = {'stage', 'survey'}
     if _turn_date(catalog, record['survey']['turn'])[0] != LEGACY_DEPARTURE_YEAR:
         fields.add('visited')
+        if 'itinerary' in record:
+            fields.add('itinerary')
+            if record['itinerary'] != GULF:
+                raise ValueError('Unknown southern itinerary')
         count = record.get('visited')
-        if (type(count) is not int or not 0 <= count <= len(STOPS)
+        if (type(count) is not int or not 0 <= count <= len(_itinerary(record))
                 or record['survey']['arrival'] + 20 > _return_turn(catalog)):
             raise ValueError('Southern itinerary')
     if stage == 'reported' and (record['survey']['storm_days'] or _previous_announcement(state)):
@@ -395,8 +408,9 @@ def validate_state(catalog, state):
     if stage == 'built':
         expected.append(FOUNDED)
     stops = [r for r in events.get('milestones', []) + events['items'] if r['kind'] in STOPS]
-    expected.extend(tuple(STOPS)[:record.get('visited', 0)])
-    if [r['kind'] for r in stops] != list(STOPS)[:record.get('visited', 0)]:
+    reached = _itinerary(record)[:record.get('visited', 0)]
+    expected.extend(reached)
+    if tuple(r['kind'] for r in stops) != reached:
         raise ValueError('Southern itinerary order')
     for row in stops:
         if (row['turn'] < _stop_turn(catalog, record['survey'], row['kind'])

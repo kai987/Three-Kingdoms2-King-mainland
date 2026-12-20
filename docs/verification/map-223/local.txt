@@ -1,0 +1,16 @@
+
+Running 2 tests using 1 worker
+
+(node:95602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+land crossings 0 []
+previous-3-1 3/8 dunxun OK
+jinlin 3/10 jinlin OK
+langyaxiu 6/10 langyaxiu OK
+  ✓  1 [desktop-chromium] › docs/verification/map-223/chart.spec.mjs:3:1 › Gulf ports, two projections and old and new campaign itineraries (20.9s)
+(node:96201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+land crossings 0 []
+  ✓  2 [touch-chromium] › docs/verification/map-223/chart.spec.mjs:3:1 › Gulf ports, two projections and old and new campaign itineraries (9.7s)
+
+  2 passed (35.4s)

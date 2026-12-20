@@ -140,6 +140,44 @@ class SouthernMissionTests(unittest.TestCase):
         mission.process(late, late.state)
         self.assertNotIn(mission.COMMAND, late.state.extension)
 
+    def test_gulf_itinerary_and_legacy_ordinals(self):
+        previous = ['linyi', 'funan', 'dunxun', 'panpan', 'sidiao', 'yediao', 'pyu', 'shan']
+        gulf = ['linyi', 'funan', 'jinlin', 'dunxun', 'panpan', 'langyaxiu', 'sidiao', 'yediao', 'pyu', 'shan']
+        for stops in (previous, gulf):
+            with self.subTest(stops=stops):
+                game = self.start('227-02', 'observer')
+                record = game.state.extension[mission.COMMAND]
+                self.assertEqual(record['itinerary'], 'gulf')
+                record['itinerary'] = 'unknown'
+                with self.assertRaises(ValueError):
+                    mission.validate_state(game.catalog, game.state)
+                if stops is previous:
+                    del record['itinerary']
+                else:
+                    record['itinerary'] = 'gulf'
+                for _ in range(42):
+                    advance_month(game)
+                    game._reconcile_factions(game.state)
+                    count = game.state.extension[mission.COMMAND]['visited']
+                    mission.process(game, game.state)
+                    mission.process(game, game.state)
+                    reached = game.state.extension[mission.COMMAND]['visited']
+                    self.assertEqual(self.realm_events(game)[1:], ['southern_' + k for k in stops[:reached]])
+                    if reached != count and reached in (3, 6):
+                        game = self.round_trip(game)
+                        record = game.state.extension[mission.COMMAND]
+                        if stops is previous:
+                            record['itinerary'] = 'gulf'
+                        else:
+                            del record['itinerary']
+                        with self.assertRaises(ValueError):
+                            mission.validate_state(game.catalog, game.state)
+                        if stops is previous:
+                            del record['itinerary']
+                        else:
+                            record['itinerary'] = 'gulf'
+                self.assertEqual(reached, len(stops))
+
     def test_itinerary_survives_decline_and_returns_once_in_230(self):
         for player in ('wu', 'observer'):
             with self.subTest(player=player):

@@ -1189,6 +1189,9 @@
      '《三國志》載呂岱平交州後遣使，扶南、林邑、堂明奉貢。《梁書》另載朱應、康泰出使扶南，未明兩者是否同一行程。本作合為一事，推定227年起出航、230年十二月歸隊。呂宋築城和逐站行程為推演。',
      '『三国志』は呂岱の交州平定後の遣使と扶南・林邑・堂明の朝貢を記す。『梁書』の朱応・康泰の派遣と同一かは不明。本作では227～230年の一つの旅とし、最終年の12月に帰還する。ルソン築城と各寄港地は推定。');
     const links=[...CHAPTER_TEXT.historical_wu_funan.sources];
+    if(['funan','jinlin'].includes(stop?.site))links.push(['《水經注》卷一','https://zh.wikisource.org/wiki/水經注/01']);
+    if(stop?.site==='jinlin')links.push(['《太平御覽》卷七九〇','https://zh.wikisource.org/wiki/太平御覽/0790']);
+    if(['panpan','langyaxiu'].includes(stop?.site))links.push(['《舊唐書》卷一九七','https://zh.wikisource.org/wiki/舊唐書/卷197']);
     if(stop?.site==='shan')links.push(['《後漢書》西南夷列傳','https://zh.wikisource.org/wiki/後漢書/卷86']);
     const sources=links.map(([label,url])=>`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`).join(' · ');
     const note=row.year===244?text('本紀錄保留舊版出航年。','旧版の出航年を保存しています。'):'';
@@ -1387,7 +1390,7 @@
    modal.scrollTop=0;
    bindPanorama();
    const chart=voyage&&modal.querySelector('[data-embassy-map]');
-   if(chart)chart.onclick=()=>root.GameMapHistory.open(text,embassy[row.kind]?.site,null,'embassy');
+   if(chart)chart.onclick=()=>root.GameMapHistory.openEmbassy(text,view?.game?.extension?.southern_mission,embassy[row.kind]?.site);
    if(historyMode){
     const back=modal.querySelector('[data-event-history-back]');
     if(back)back.onclick=backToHistory;

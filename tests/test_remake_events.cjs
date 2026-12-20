@@ -472,7 +472,11 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!validEvent({...departure,year:227,month:1}));
   assert(!validEvent({...departure,year:230,month:12}));
   assert(!validEvent({...departure,year:244,audience:'world'}));
-  assert.equal(Object.keys(GameMapHistory.embassy).length,8);
+  const oldStops=['linyi','funan','dunxun','panpan','sidiao','yediao','pyu','shan'];
+  const current=['linyi','funan','jinlin','dunxun','panpan','langyaxiu','sidiao','yediao','pyu','shan'];
+  assert.deepEqual([...GameMapHistory.itinerary({visited:3})],oldStops);
+  assert.deepEqual([...GameMapHistory.itinerary({visited:3,itinerary:'gulf'})],current);
+  assert.deepEqual(Object.keys(GameMapHistory.embassy),current.map(k=>'southern_'+k));
   for(const [kind,stop] of Object.entries(GameMapHistory.embassy)){
    const entry={...departure,kind,year:228,audience:'world',city_ids:[],details:{}};
    assert(validEvent(entry));
@@ -483,6 +487,9 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
    playback.events.observe(current,{newGame:true});playback.drain();
    for(const [i,locale] of ['zh-Hant','ja'].entries()){
     playback.i18n.locale=locale;playback.doc.emit('game-language-change');
+    if(stop.site==='jinlin'||stop.site==='funan')assert(playback.modal.innerHTML.includes('水經注/01'));
+    if(stop.site==='jinlin')assert(playback.modal.innerHTML.includes('太平御覽/0790'));
+    if(stop.site==='panpan'||stop.site==='langyaxiu')assert(playback.modal.innerHTML.includes('舊唐書/卷197'));
     for(const word of [stop.title[i],stop.story[i],stop.note[i],'data-embassy-map'])
      assert(playback.modal.innerHTML.includes(word),word);
    }

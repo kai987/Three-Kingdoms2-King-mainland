@@ -46,15 +46,19 @@ for(const row of sites){
 }
 for(const theory of ['K','Q']){
  const places=sites.filter(p=>'KQ'.includes(p.region)?p.region===theory:true);
- assert.equal(places.length,214);
+ assert.equal(places.length,216);
  const ids=new Map(places.map(p=>[p.id,p]));
  assert.equal(ids.size,places.length);
+ assert.match(ids.get('jinlin').locality,/金陳/);
+ assert.match(ids.get('langyaxiu').locality,/狼牙修/);
+ const gulf=['jinlin','dunxun','panpan','langyaxiu'].map(key=>ids.get(key).ll[1]);
+ assert.deepEqual(gulf,[...gulf].sort((a,b)=>b-a));
  assert.equal(ids.get('yamatai').seat,theory==='K'?'纏向':'吉野里');
  assert.equal(ids.get('kuna').region,theory);
  assert.equal(ids.get('toma').region,theory);
  assert.equal(ids.get('zhuya').seat,'徐聞');
  assert(contains(ids.get('zhuya').d,...project(109.7,19.2)),'Hainan remains with Zhuya');
- for(const key of ['funan','linyi','shan','pyu','dunxun','panpan','yediao','sidiao','shule','yueban']){
+ for(const key of ['funan','linyi','shan','pyu','jinlin','dunxun','panpan','langyaxiu','yediao','sidiao','shule','yueban']){
   assert(ids.get(key).d);
  }
 }
@@ -66,4 +70,4 @@ for(const maxZoom of [undefined,64]){
  camera.zoomAt(100);
  assert.equal(camera.zoom,maxZoom??4);
 }
-console.log('atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 214 sites per theory, all 214 polygon tests passed');
+console.log('atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 216 sites per theory, all mapped seats inside their polygons');

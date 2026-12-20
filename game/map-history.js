@@ -7,16 +7,22 @@
  const embassy=Object.freeze({
   southern_linyi:{site:'linyi',title:['林邑通使','林邑との交渉'],
    story:['使團渡海西行，沿林邑海岸收帆候風。吳人與當地使者互通音訊，打聽南下扶南的航期。','使節団は西へ渡り、林邑の海岸で風を待った。現地の使者と消息を交わし、扶南へ向かう船の時期を聞いた。'],
-   note:['《三國志》載林邑遣使奉貢。朱應、康泰在此停泊為推演。','『三国志』に林邑の遣使が見える。朱応・康泰の寄港は推定。']},
+   note:['《三國志·呂岱傳》並記林邑、扶南、堂明奉貢。堂明地望未定，吳使在林邑停泊為推演。','『三国志』呂岱伝は林邑・扶南・堂明の朝貢を記す。堂明の位置は未詳。林邑への寄港は推定。']},
   southern_funan:{site:'funan',title:['舟入扶南','扶南の王廷へ'],
    story:['船隊沿湄公河下游的水道進入扶南。朱應、康泰通使王廷，向旅人探問海西諸國的物產和風俗。','一行はメコン下流の水路から扶南へ。朱応と康泰は王廷を訪れ、旅人に西方諸国の産物と風俗を尋ねた。'],
-   note:['《梁書》明載二人出使扶南。俄厄港與吳哥波雷是本圖採用的港址與王都候選。','『梁書』は二人の扶南派遣を記す。オケオとアンコール・ボレイは港と王都の候補地。']},
+   note:['《梁書》明載二人出使扶南。俄厄港、吳哥波雷為候選地。《水經注》引康泰記嘾楊商人輾轉抵扶南，未言吳使到嘾楊。','『梁書』に二人の扶南派遣。港と王都の位置は推定。『水経注』所引の康泰が記すのは嘾楊の商人の来訪で、呉使の嘾楊訪問は不明。']},
+  southern_jinlin:{site:'jinlin',title:['金鄰問銀','金隣の銀と陸路'],
+   story:['船隊沿海灣北上，朱應隨嚮導登岸。商人把銀塊放在秤上，又在沙地畫出通往林楊的車馬道。康泰問起水程，商人搖頭，指了指岸上的車轍。','湾を北上し、朱応は案内人と岸に上がった。商人は銀を量り、砂に林楊への陸路を描いた。康泰が水路を尋ねると、商人は首を振り、車の跡を指した。'],
+   note:['金鄰又名金陳，出銀。《水經注》記往林楊走陸路。《梁書》記范蔓病遣太子代征，未載戰果。佛統一帶及吳使到訪為推演。','金隣は金陳とも呼ばれ、銀を産した。『水経注』は林楊への陸路を記す。『梁書』に范蔓の病と太子の代征が見えるが、戦果は不明。ナコーンパトム説と訪問は推定。']},
   southern_dunxun:{site:'dunxun',title:['頓遜的東西市舶','頓遜に集う商船'],
-   story:['在頓遜，東來的船卸下貨物，商旅換道西行。使團記下地峽兩岸轉運的見聞。','頓遜に東から来た船が荷を降ろし、商人は陸路で西へ渡った。一行は地峡を越える交易の様子を書き留めた。'],
-   note:['《梁書》載頓遜隸屬扶南，商路通往交州與天竺。使者到訪為推演。','『梁書』に扶南に属し交州・天竺に通じる市場とある。訪問は推定。']},
+   story:['交州來船卸貨時，天竺商人已在市上等候。腳夫將貨捆分裝，翻過地峽轉往西岸。朱應嚐了以樹花汁釀成的酒，記下兩海交市的盛況。','交州からの船を天竺の商人が待っていた。荷は小分けにされて地峡の西へ。朱応は花の汁から造る酒を味わい、東西の市の様子を書き留めた。'],
+   note:['《梁書》載頓遜五王羈屬扶南，東通交州、西接天竺，並記酒樹。克拉地峽春蓬一帶及使團到訪為推演。','『梁書』は扶南に属す五王、交州・天竺との交易や酒樹を記す。クラ地峡のチュムポーン付近という比定と寄港は推定。']},
   southern_panpan:{site:'panpan',title:['盤盤灣泊舟','盤盤の湾で停泊'],
-   story:['沿半島東岸南下，船隊入灣汲水。嚮導指明往南洋群島的航道。','半島東岸を南下した船団は湾で水を補給した。水先案内人が南の島々への航路を示した。'],
-   note:['盤盤見於較晚的記載。此處借用後世地名，三國時的政權和停泊均未確證。','盤盤は後世の記録に見える地名。三国時代の政権と寄港は未確認。']},
+   story:['半島東岸的風歇了。使團在灣內補水，船工趁退潮搬運香木。譯者向舵手問清南下的礁灘，把泊舟處畫進海圖。','半島東岸で風がやんだ。使節が湾で水を補い、船乗りは干潮のうちに香木を運んだ。通訳は南の岩礁の位置を尋ね、泊地を海図に記した。'],
+   note:['《梁書》記盤盤於劉宋、梁遣使獻香等。《舊唐書》記其鄰狼牙修、習婆羅門書。萬倫灣停泊為推演，三國時國名未確證。','『梁書』は劉宋・梁への遣使と香の献上を伝え、『旧唐書』は狼牙修と隣り、婆羅門の書を学んだと記す。バンドン湾への寄港は推定。三国時代の国名は未確認。']},
+  southern_langyaxiu:{site:'langyaxiu',title:['狼牙脩的香舟','狼牙脩の香木船'],
+   story:['船入河口，沉香的氣味隨風飄來。朱應隨商隊進城，穿過兩重磚門。樓上鼓聲響起，象隊從旗下走過，康泰停筆望了許久。','河口に入ると沈香の香りが漂った。朱応は商隊とともに、れんが造りの二重の門をくぐった。楼上で太鼓が鳴り、旗の下を象が進む。康泰は筆を止めて見入った。'],
+   note:['狼牙脩亦作狼牙修。《梁書》記磚城、香料及梁天監十四年遣使。立國四百餘年為當地傳說。北大年亞郎一帶、三國時城貌與吳使到訪均為推演。','狼牙脩は狼牙修とも書く。『梁書』には城壁と香料、梁の天監十四年の遣使が見える。建国四百余年は伝承。パッターニーのヤランへの比定、三国時代の城と訪問は推定。']},
   southern_sidiao:{site:'sidiao',title:['斯調潮汐','斯調の潮待ち'],
    story:['船隊繞過半島南端，乘潮探入島嶼東岸的河口。譯者將沿途聽到的島名逐一記下。','半島南端を回り、潮に乗って島の東岸の河口へ進む。通訳は耳にした島の名を一つずつ記録した。'],
    note:['斯調的名稱及位置有異說。此處採蘇門答臘東部說，航程為遊戲推演。','斯調の名称と場所には異説がある。スマトラ東部説を採用した架空の航程。']},
@@ -30,17 +36,32 @@
    story:['使團在上游向商旅問路，經哈林走訪撣地。書吏把親見與傳聞分記兩冊，循來路返回江東。','上流で商人に道を尋ね、ハリンを経て撣の地を訪れた。見聞と伝聞を分けて記し、来た道を江東へ戻る。'],
    note:['《後漢書》記撣國遣使，未記朱應、康泰到此。採上緬甸說，內陸行程為推演。','『後漢書』には撣国の遣使が見える。二人の訪問は記されず、上ビルマ説による架空の陸路。']}
  });
- const legs=[
+ // An ordinal in a Map 2.22 save still points to its original port.
+ const gulfStops=Object.freeze(Object.values(embassy).map(row=>row.site));
+ const originalStops=Object.freeze(gulfStops.filter(site=>site!=='jinlin'&&site!=='langyaxiu'));
+ const itinerary=record=>record?.visited!=null&&!record.itinerary?originalStops:gulfStops;
+ const downCoast=[[99.55,9.45],[99.79,9.61],[100.19,9.61],[100.63,9.45],[100.86,8.41],[100.96,7.49]];
+ const toSumatra=[[101.85,7.05],[102.71,6.47],[103.19,5.91],[103.81,4.42],[103.98,3.03],[104.55,1.49],[105.14,.35],[105.16,-.52],[105,-1.03],[104.67,-1.24]];
+ const pattani=[101.29,7.05];
+ const makeLegs=gulf=>[
   ['linyi','link',['luzon','quay',[121.59,18.46]]],
   ['linyi','sea',[[121.59,18.46],[121.34,18.81],[120.68,18.87],[119.99,18.67],[116.1,17.43],[111.6,16.62],[109.1,16.14],[108.55,15.98]]],
   ['linyi','link',[[108.55,15.98],'linyi']],
   ['funan','sea',[[108.55,15.98],[109.05,15.24],[109.5,14.17],[109.72,12.62],[109.4,11.59],[108.52,10.75],[107.1,10.01],[106.49,9.12],[105.3,8.27],[104.55,8.38],[104.43,9.36],[104.9,10.06]]],
   ['funan','link',[[104.9,10.06],'oceo','funan']],
-  ['dunxun','sea',[[104.9,10.06],[104.53,9.89],[103.24,10.06],[101.3,10.28],[99.55,10.5]]],
+  ...gulf?[
+   ['jinlin','sea',[[104.9,10.06],[104.53,9.89],[103.87,10.19],[103.16,10.63],[102.8,11.23],[102.38,11.68],[101.89,12.12],[101.13,12.33],[100.64,12.62],[100.53,13.11],[100.31,13.41]]],
+   ['jinlin','link',[[100.31,13.41],[100.17,13.58],'jinlin']],
+   ['dunxun','sea',[[100.31,13.41],[100.29,12.88],[100.22,12.36],[100.09,11.87],[99.82,11.36],[99.59,10.92],[99.55,10.5]]]
+  ]:[['dunxun','sea',[[104.9,10.06],[104.53,9.89],[103.24,10.06],[101.3,10.28],[99.55,10.5]]]],
   ['dunxun','link',[[99.55,10.5],'dunxun']],
   ['panpan','sea',[[99.55,10.5],[99.58,10.12],[99.79,9.66],[99.55,9.45]]],
   ['panpan','link',[[99.55,9.45],'panpan']],
-  ['sidiao','sea',[[99.55,9.45],[99.79,9.61],[100.19,9.61],[100.63,9.45],[100.86,8.41],[100.96,7.49],[101.85,7.05],[102.71,6.47],[103.19,5.91],[103.81,4.42],[103.98,3.03],[104.55,1.49],[105.14,.35],[105.16,-.52],[105,-1.03],[104.67,-1.24]]],
+  ...gulf?[
+   ['langyaxiu','sea',[...downCoast,pattani]],
+   ['langyaxiu','link',[pattani,'langyaxiu']],
+   ['sidiao','sea',[pattani,...toSumatra]]
+  ]:[['sidiao','sea',[...downCoast,...toSumatra]]],
   ['sidiao','link',[[104.67,-1.24],'sidiao']],
   ['yediao','sea',[[104.67,-1.24],[105.19,-1.18],[105.97,-1.24],[106.47,-1.66],[106.94,-2.32],[107.07,-2.96],[106.98,-3.48],[106.79,-4.37],[107.12,-5.72]]],
   ['yediao','link',[[107.12,-5.72],'yediao']],
@@ -49,7 +70,8 @@
   ['pyu','link',[[96.32,16.11],[95.54,16.89],[95.26,17.89],'ksetra','pyu']],
   ['shan','link',['pyu',[95.72,21.35],'halin','shan']]
  ];
- function voyageLines(project,focus,includeApproach=true){
+ const legs=makeLegs(false),gulfLegs=makeLegs(true);
+ function voyageLines(project,focus,includeApproach=true,stops=gulfStops){
   const positions=new Map(root.GameHistoricalPlaces.map(r=>[r.id,r.ll]));
   const coordinates=p=>extent().inverse(extent().fromBase(p));
   positions.set('quay',coordinates(root.GameMapGeography.paths['1141 697:1127 923'].at(-1)));
@@ -60,7 +82,7 @@
   const approach=includeApproach?['1142 512:1183 537','1183 537:1203 533','1203 533:1155 587',
    '1155 587:1117 635','1117 635:1141 697','1141 697:1127 923'].map((key,i)=>
     line('luzon',i?'sea':'link',root.GameMapGeography.paths[key].map(coordinates))).join(''):'';
-  return '<g class="embassy-lines" pointer-events="none">'+approach+legs.map(p=>line(...p)).join('')+'</g>';
+  return '<g class="embassy-lines" pointer-events="none">'+approach+(stops===originalStops?legs:gulfLegs).map(p=>line(...p)).join('')+'</g>';
  }
  const colors=['#269f99','#dc8160','#b8ad46','#53a6df','#b687c1','#62b580','#e2a54e','#d27192'];
  const highlights=new Set(['jingzhao','henan','danyang','shujun','jiaozhi','liaodong','wei','changsha','dunhuang','jianan','jiuzhen','luzon','guonei','zhuya','yizhou']);
@@ -106,7 +128,7 @@
   const map=await image(),land=await image('land.png');
   return {width,height,project,path,asset:file=>file?land:map};
  }
- function open(t,initialSite,view=null,region='core',theoryId='K',showSeats=false){
+ function open(t,initialSite,view=null,region='core',theoryId='K',showSeats=false,stops=gulfStops){
   if(document.getElementById('history-map'))return;
   const {project,asset,width,height,path=d=>d}=view||extent();
   const dialog=document.createElement('dialog');
@@ -157,9 +179,10 @@
   let sailing=false;
   function showRoute(enabled,focus){
    sailing=enabled;
-   route.innerHTML=enabled?voyageLines(project,focus):'';
+   route.innerHTML=enabled?voyageLines(project,focus,true,stops):'';
    legend.textContent=enabled?t('金線　推演航道　┄　水陸接駁','金線　推定航路　┄　水陸の連絡路'):normal;
   }
+  const aliases={jinlin:'金陳',langyaxiu:'狼牙修'};
   const caption=r=>seatNames||!r.d?r.seat:r.name;
   function describe(r){
    list.value=r?.id||'';
@@ -172,7 +195,8 @@
    if(sailing){
     showRoute(true,site);
     if(stop){
-     info.innerHTML='<strong>'+r.name+'　'+r.seat+'</strong><span>'+t(...stop.note)+'</span>';
+     const extra=!stops.includes(site)?t('舊檔航線未經此地。','旧航路には含まれません。'):'';
+     info.innerHTML='<strong>'+r.name+'　'+r.seat+'</strong><span>'+extra+t(...stop.note)+'</span>';
      return;
     }
    }
@@ -187,7 +211,7 @@
   function build(){
    sites=records.filter(r=>r.region!==(theory.value==='K'?'Q':'K'));
    list.innerHTML=`<option value="">${t('查找郡國 · 古治','郡国・地名検索')}</option>`+groups.map(([keys,name])=>
-    `<optgroup label="${name}">${sites.filter(r=>keys.includes(r.region)).map(r=>`<option value="${r.id}">${r.name} · ${r.seat}</option>`).join('')}</optgroup>`).join('');
+    `<optgroup label="${name}">${sites.filter(r=>keys.includes(r.region)).map(r=>`<option value="${r.id}">${r.name}${aliases[r.id]?'（'+aliases[r.id]+'）':''} · ${r.seat}</option>`).join('')}</optgroup>`).join('');
    find('.history-polygons').innerHTML=sites.filter(r=>r.d).map(r=>
     `<path data-place="${r.id}" fill="${r.color}" class="${'CA'.includes(r.region)?'district':'inferred'}" d="${path(r.d)}"/>`).join('');
    find('.history-points').innerHTML=sites.map(r=>`<g data-place="${r.id}" transform="translate(${r.x} ${r.y})">
@@ -199,7 +223,7 @@
     r.visible=null;
     r.label=r.mark.querySelector('text');
     r.poly=regionsById.get(r.id);
-    r.priority=highlights.has(r.id)||'KQX'.includes(r.region)||['funan','linyi'].includes(r.id);
+    r.priority=highlights.has(r.id)||'KQX'.includes(r.region)||gulfStops.includes(r.id);
    }
    sites.sort((a,b)=>Number(b.priority)-Number(a.priority));
    lastScale=null;
@@ -297,7 +321,7 @@
     const id=selected?.id,zone=area.value||'core',variant=theory.value;
     dialog.onclose=null;
     dialog.close();nav.destroy();dialog.remove();
-    open(t,id,view?null:equalAtlas,zone,variant,seatNames);
+    open(t,id,view?null:equalAtlas,zone,variant,seatNames,stops);
    }catch{
     switcher.textContent=t('重試投影','再試行');
     switcher.disabled=false;
@@ -312,5 +336,8 @@
   find('#history-close').onclick=()=>dialog.close();
   dialog.onclose=()=>{nav.destroy();dialog.remove();};
  }
- root.GameMapHistory=Object.freeze({open,embassy,voyageLines});
+ function openEmbassy(t,record,site){
+  open(t,site,null,'embassy','K',false,itinerary(record));
+ }
+ root.GameMapHistory=Object.freeze({open,openEmbassy,embassy,itinerary,voyageLines});
 })(globalThis);

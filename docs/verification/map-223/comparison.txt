@@ -1,0 +1,16 @@
+previous-2-0.json f787cd9cd3dff14d075916a8394046440d5da1bb3f4a34f4bab8dac7cf754539
+previous-2-1.json d54bf6a85477f143c77fc0a887259d58c63907fc9b4b73b59cd3db33b3394f38
+previous-3-0.json d502b024d9b1b9a3ffcaddc0b4d0e8315a11f2243ea3eb610590dfb4b90c513b
+previous-3-1.json f3bb6d4884aa5cad93baee1a8937f844e47e550299d72851b5c61cc887d32feb
+previous-8-0.json 7e4da1896b522b9f7b5251aa3a0edd841e8a962abc35eb404aef9365ead45d12
+previous-8-1.json 9691b4fafd92ee7df060db5fc5a76b81bbc04aeab0d1afaf530adb8d4fff4e72
+stops {'linyi': 10, 'funan': 24, 'dunxun': 37, 'panpan': 51, 'sidiao': 64, 'yediao': 78, 'pyu': 105, 'shan': 118} return 139 city ledger / draws / original dates babd82095a35bf55c8bc289ca334ac1cb6c15af44d4f4914104f267986131824
+jinlin.json 43580bd9a533435c0723e2181017ec5755920c4d9e6207e96f5ab2d1992c7796
+langyaxiu.json 3fe50219c4d9f8d3226b164de6a4eecb3548d1a0ff3ab63872b6db7fadc8dc65
+stops {'linyi': 10, 'funan': 24, 'jinlin': 31, 'dunxun': 37, 'panpan': 51, 'langyaxiu': 58, 'sidiao': 64, 'yediao': 78, 'pyu': 105, 'shan': 118} return 139 city ledger / draws / original dates babd82095a35bf55c8bc289ca334ac1cb6c15af44d4f4914104f267986131824
+previous-2-0.json resumed dunxun OK
+previous-2-1.json resumed dunxun OK
+previous-3-0.json resumed panpan OK
+previous-3-1.json resumed panpan OK
+previous-8-0.json resumed shan OK
+previous-8-1.json resumed shan OK
