@@ -49,3 +49,5 @@ node tools/browser-tests/node_modules/@playwright/test/cli.js test \
 ## 首次遠端驗證與修正
 
 [首次 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50637752286) 顯示兩個遺漏。來源檢查要求重算行政圖的通行資料，另有 12 個 Python／Rust 分片在匯入測試前即因新模組未登記而停止。保留全部檢查，以 `NODE_PATH="$PWD/tools/browser-tests/node_modules" node game/build_map_bridges.cjs --passages` 重新生成。與原提交逐項比較，653 條過橋記錄與 283 條通行控制完全相同，只有 `map-realms.js` 來源雜湊更新。29 個劇本重新編譯比對通過。已登記新模組，6 個分片共 214 個測試檔，新檔出現一次。分片測試 7 項與全域戰役測試 4 項重跑通過。
+
+[第二次 CI](https://github.com/kai987/Three-Kingdoms2-King-mainland/actions/runs/50638326201) 已通過來源重建。瀏覽器範圍測試仍預期 83 例，新增全域後實際為 84 例。修正總數，逐一檢查地圖、存檔和劇本的篩選只在對應劇本收錄一次。依工作流順序在本機補跑後續腳本，另發現地圖快取測試的模擬元素缺少 `toggleAttribute`。補上該方法與縮放控制，驗證普通與全域切換會重建地圖，重複渲染時則保留節點。未調整遊戲程式。以 Node 24 依次執行 `tests/test_remake_*.cjs`，78 個檔案逐一通過。

@@ -16,7 +16,7 @@ python3 -B -m unittest test_remake_ci_shards
 python3 -B "$dir/check.py" >"$out/scenarios.jsonl"
 python3 -B "$dir/observe.py" >"$out/observer.txt"
 wc -l "$out/scenarios.jsonl" "$out/observer.txt"
-for t in world_chart map_history map_geography map_extent map_boundaries map_bridges road_paths map_navigation preview_factions;do
+for t in browser_scope map_render_cache world_chart map_history map_geography map_extent map_boundaries map_bridges road_paths map_navigation preview_factions;do
     node "tests/test_remake_$t.cjs"
 done
 python3 -B -m unittest -v test_remake_world_campaign test_remake_strategy_lab test_remake_refugees \

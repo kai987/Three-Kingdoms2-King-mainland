@@ -6,6 +6,11 @@ const source=fs.readFileSync(require.resolve('../game/app.js'),'utf8');
 class Element{
  constructor(dataset={}){this.dataset=dataset;this.attributes={};this.classes=new Set();this.classList={toggle:(name,on)=>on?this.classes.add(name):this.classes.delete(name)};this.disabled=false;}
  setAttribute(name,value){this.attributes[name]=String(value);}
+ toggleAttribute(name,on){
+  if(on)this.setAttribute(name,'');
+  else delete this.attributes[name];
+  return on;
+ }
  focus(){this.focused=true;}
  querySelectorAll(){return [];}
 }
@@ -30,7 +35,9 @@ function environment(withTopics=false){
   mapCamera:null,mapCameraKey:'',mapNavigation:null,GameMapRenderCache,GameI18n:{locale:'zh-Hant',t:String},
   GameCalendar:{text:d=>`${d.year}-${d.month}-${d.day}`,iso:d=>`${d.year}-${d.month}-${d.day}`,period:day=>String(day)},
   $:selector=>selector.startsWith('#')?elements.get(selector.slice(1)):cityElements.find(el=>selector===`[data-city="${el.dataset.city}"]`),
-  document:{querySelectorAll:selector=>{assert.equal(selector,'[data-city],[data-city-label]');return cityElements;}},
+  document:{querySelectorAll:selector=>{
+   if(selector==='.map-zoom-controls,#map-zoom')return [elements.get('map-zoom')];
+   assert.equal(selector,'[data-city],[data-city-label]');return cityElements;}},
   escapeHtml:String,cityCommandText:text=>text,battleText:text=>text,cityPoint:city=>city.position,mapBackgroundHref:value=>value,
   mapColor:id=>context.view.catalog.map_presentation.colors[id]||'#fff',
   landMapPath:points=>{counts.paths++;return 'M'+points.map(p=>p.join(' ')).join('L');},smoothMapPath:points=>'M'+points.map(p=>p.join(' ')).join('L'),
@@ -115,6 +122,13 @@ function invalidates(label,change){
  assert.notEqual(elements.get('world-map'),before,label);assert.equal(counts.attaches,attached+1,label);assert.equal(counts.destroys,destroyed+1,label);
  const current=elements.get('world-map');env.render();assert.equal(elements.get('world-map'),current,`${label}: next unchanged scene reuses DOM`);
 }
+context.GameMapExtent={active:true,world:base=>({...base}),asset:()=>'/map.png',controls:()=>'',marks:()=>'',bind(){}};
+invalidates('full world enabled',()=>context.view.catalog.full_world=true);
+assert.equal(elements.get('world-map').attributes['data-full-world'],'');
+assert.match(elements.get('map-zoom').attributes['aria-label'],/24/);
+invalidates('regular world restored',()=>context.view.catalog.full_world=false);
+assert(!Object.hasOwn(elements.get('world-map').attributes,'data-full-world'));
+delete context.GameMapExtent;
 invalidates('year',()=>context.view.game.year++);
 invalidates('month',()=>context.view.game.month++);
 invalidates('period/day',()=>context.view.game.day=11);

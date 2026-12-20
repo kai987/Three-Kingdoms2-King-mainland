@@ -12,7 +12,12 @@ function load(value,options={}){
 }
 try{
  const full=scopes.loadBrowserScope({planPath:''});
- assert.equal(full.full,true);assert.equal(full.selectedCases.length,83);
+ assert.equal(full.full,true);assert.equal(full.selectedCases.length,84);
+ for(const group of ['map','save','scenarios']){
+  for(const scenario of ['mainland190-01','mainland208-10'])
+   assert.equal(load(plan([group],[scenario])).selectedCases.filter(row=>row.id==='world-campaign').length,1);
+  assert(!load(plan([group],['mainland184-02'])).selectedCases.some(row=>row.id==='world-campaign'));
+ }
  assert.deepEqual(new Set(scopes.readCaseTitles(source)),new Set(scopes.CASE_REGISTRY.cases.map(row=>row.title)));
  const union=new Set();
  for(const group of scopes.CANONICAL_GROUPS){
