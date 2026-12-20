@@ -46,7 +46,7 @@ for(const row of sites){
 }
 for(const theory of ['K','Q']){
  const places=sites.filter(p=>'KQ'.includes(p.region)?p.region===theory:true);
- assert.equal(places.length,212);
+ assert.equal(places.length,214);
  const ids=new Map(places.map(p=>[p.id,p]));
  assert.equal(ids.size,places.length);
  assert.equal(ids.get('yamatai').seat,theory==='K'?'纏向':'吉野里');
@@ -66,4 +66,4 @@ for(const maxZoom of [undefined,64]){
  camera.zoomAt(100);
  assert.equal(camera.zoom,maxZoom??4);
 }
-console.log('atlas: 158 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 212 sites per theory, all 212 polygon tests passed');
+console.log('atlas: 160 campaign seats, 30 relocations, 23 supplementary sites, 10 western areas, 214 sites per theory, all 214 polygon tests passed');

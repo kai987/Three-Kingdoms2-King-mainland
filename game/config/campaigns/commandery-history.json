@@ -690,6 +690,65 @@
           "owner": "wei"
         }
       ]
+    },
+    "shangjun": {
+      "name": "上郡",
+      "parent": "fengyi",
+      "administrative_names": [
+        {
+          "from_date": [
+            1,
+            1
+          ],
+          "zh": "上郡",
+          "ja": "上郡"
+        }
+      ],
+      "detail": "上郡以膚施舊址為定位。漢末人口內遷，後期保留舊郡地名。各劇本設為可佔領的中立邊城，人口、庫存及道路為遊戲推定。",
+      "detail_ja": "上郡は膚施の旧地。後漢末に住民が移転した後も旧郡名を用います。各シナリオでは占領可能な中立の辺境都市です。人口・備蓄・道はゲーム上の推定です。",
+      "sources": [
+        "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti2h2pugja",
+        "https://www.nopss.gov.cn/n/2015/0623/c360196-27195595.html"
+      ],
+      "owner_since": [
+        {
+          "from_date": [
+            1,
+            1
+          ],
+          "owner": "neutral"
+        }
+      ]
+    },
+    "dingxiang": {
+      "name": "定襄",
+      "parent": "yanmen",
+      "administrative_names": [
+        {
+          "from_date": [
+            1,
+            1
+          ],
+          "zh": "定襄郡",
+          "ja": "定襄郡"
+        }
+      ],
+      "detail": "定襄郡以善無舊址為定位。建安二十年（215）併入新興郡，後期保留舊郡地名。各劇本設為可佔領的中立邊城，人口、庫存及道路為遊戲推定。",
+      "detail_ja": "定襄郡は善無の旧地。215年に新興郡へ統合された後も旧郡名を用います。各シナリオでは占領可能な中立の辺境都市です。人口・備蓄・道はゲーム上の推定です。",
+      "sources": [
+        "https://www.shidianguji.com/zh/book/CADAL01026176/chapter/1lfti2h2pugja",
+        "https://www.nopss.gov.cn/n/2015/0623/c360196-27195595.html",
+        "https://ctext.org/text.pl?if=gb&node=601875"
+      ],
+      "owner_since": [
+        {
+          "from_date": [
+            1,
+            1
+          ],
+          "owner": "neutral"
+        }
+      ]
     }
   },
   "existing_sites": {

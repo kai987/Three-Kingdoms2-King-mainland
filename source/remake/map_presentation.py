@@ -27,6 +27,47 @@ def city_names(catalog,year,month=1):
     return names
 
 
+# Keep independent forts and overseas sites distinct from neighbouring districts.
+# These timeline changes refer to districts or to standalone sites, not just seats.
+_DATED_DISTRICTS = frozenset((
+    'yiyang', 'xincheng', 'tianshui', 'yidu', 'hepu', 'qinghe', 'badong',
+    'zhao', 'langya', 'xicheng', 'guangwei', 'nanxiang', 'youbeiping',
+    'jiameng', 'yiling', 'wuchang',
+))
+
+
+def map_names(data, year, month, names, profiles):
+    """Sparse aliases. Dated seats remain available to events and city details."""
+    aliases = {}
+    histories = data.get('city_history', {})
+    for site in data['cities']:
+        key = site['id']
+        profile = profiles.get(key, {})
+        if profile.get('kind') != 'frontier_outpost' and profile.get('tier') in ('large', 'giant'):
+            continue
+        name = names[key]
+        label = site['name']
+        if key in _DATED_DISTRICTS and name not in ('鱼复', '魚復'):
+            label = name
+        # The Xiao Pei proxy changes sites in 219. Wei County in the south
+        # belongs to Yizhou until the game's autumn 225 administration change.
+        if key == 'qiao' and name == '小沛':
+            label = '沛國'
+        if key == 'jianning' and name == '味县':
+            label = '益州郡'
+        for row in histories.get(key, {}).get('administrative_names', ()):
+            if tuple(row['from_date']) <= (year, month):
+                title = row['zh']
+                # Compound annotations describe the parent or a retirement.
+                if title.endswith(('郡', '國')) and '郡' not in title[:-1]:
+                    label = title
+        if len(label) > 2 and label.endswith(('郡', '國', '国')):
+            label = label[:-1]
+        if label != name:
+            aliases[key] = label
+    return aliases
+
+
 # Flat, saturated colors keep the native castle pixels legible. White belongs
 # exclusively to neutral cities. Oklab spacing separates factions that share
 # a map, including when a custom scenario needs additional swatches.

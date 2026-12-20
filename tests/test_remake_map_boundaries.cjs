@@ -9,7 +9,7 @@ const R=require(root+'map-realms.js'),P=require(root+'map-people.js');
 const registry=GameMapAdministration;
 const baseline=process.env.MAP219_ORIGINAL?require(process.env.MAP219_ORIGINAL):R;
 assert.deepEqual(registry.ids,GameHistoricalPlaces.filter(p=>['A','C'].includes(p.region)).map(p=>p.id));
-assert.equal(Object.keys(registry.provinces).length,178);
+assert.equal(Object.keys(registry.provinces).length,180);
 assert.equal(new Set(Object.values(registry.provinces)).size,15);
 assert.match(registry.border,/Q/);
 const grid=R.unpack(GameMapRelief),realms=R.create(GameMapRelief);
@@ -75,6 +75,6 @@ for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/
  cases[name]=result;
  for(const key of Object.keys(totals))totals[key]+=result[key];
 }
-assert.equal(totals.visits,4053);
+assert.equal(totals.visits,4111);
 assert.equal(Object.keys(cases).length,29);
 console.log(JSON.stringify(process.argv.includes('--json')?{totals,cases,sample}:totals,null,2));

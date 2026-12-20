@@ -2,18 +2,25 @@
   "schema": "map-seasons-v1",
   "chromium": "156.0.8078.4",
   "inputs": {
-    "render_seasons.cjs": "925d3c457c49b54d203568afbaa0c746186806ad525db04ead7d9f8daf009f98",
+    "campaign_crop.cjs": "30335f91c124ed89cbc9295cebbbf02f34954dcd155877b47436e5f3b4913c21",
+    "map-extent.js": "ff71b085004e51746e00ab9506195f44b6eb7bfcfe22e6f9d77b65bf02335801",
+    "assets/map-wide-spring.webp": "48bc31290849687f19fe6b849f5692a0a1b3b351ab8d9c3f8475526dd8d49ea9",
+    "assets/map-wide-summer.webp": "ffb7aa617ab23ad669ec70fd0951070d1332412d3871791e1421babfd29914f5",
+    "assets/map-wide-autumn.webp": "5dc75a8e9aed9a5273931a2d7ada232bec0529062a71a0bbed3790b583dd9947",
+    "assets/map-wide-winter.webp": "3491f8bd9b8ed0b096a89eaaf34379e434792197cc7816794eaac957f128bb68",
+    "assets/map-wide-land.png": "9d0cb0f1089bbf5c9a72dae7097e7c390681875140d8a287638eda090709ccba",
+    "render_seasons.cjs": "5dc9836bfa926d4b7e6c7424dd349947d24dc344748a827601db58c4958160af",
     "map-relief.js": "28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3",
     "map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
     "map-source/geographic-metres.zlib": "dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac",
     "map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
-    "map-geography.js": "ca223f791dbf6ade9be2a551c6550536eef9fae1d9c7f44ad049b2c021cf73c0"
+    "map-geography.js": "6031db0966383594db784433c5dd3906c631e12a6ab9ba9b1b904ea38668dca0"
   },
   "outputs": {
-    "assets/map-spring.webp": "11bb0db8ea64d79f70ffd30fe24d5e63c3748962f8c881618f6275e5f5dfa313",
-    "assets/map-summer.webp": "e2c5d29363ff9ca282d24952ec4b6899ce871b28a3c27d6a0c474c8219d3f559",
-    "assets/map-autumn.webp": "a67e521941b62f2148191831ea7c8ed3fef3d113524bdcdabf1dff76eb44b824",
-    "assets/map-winter.webp": "7987205a30c21764695866a0ae48fe5843ecec19a8f60160b96f197612f4cb86",
-    "assets/map-land.png": "9c8de24e74c5e145791b7fe22b2c73590014e33c69a9bdc4c60f2f9ccdfd292f"
+    "assets/map-spring.webp": "1f23598f7d42d48b0079b2d70a0abe8dbf5eb961acd74ea971f1eb34399114f2",
+    "assets/map-summer.webp": "56caa35c45315e3981336abcc230d013c7f6763f899c00c75a4c765ccb01843b",
+    "assets/map-autumn.webp": "435e1768efb5a004e6baee6c3ad97f545d477504c25713928c53a3ac79352541",
+    "assets/map-winter.webp": "c786ed111fe88c473457f1ec48b5055c0bcb1d53f12a109a53a9ca98f948897e",
+    "assets/map-land.png": "6d6382aa5e70e4fb63faa2c6da58507886876b0969f9ce73bf3b6002dae2dbbd"
   }
 }

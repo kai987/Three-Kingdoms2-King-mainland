@@ -314,10 +314,26 @@ function renderMarches(){
 const mapPosition=c=>globalThis.GameMapRegistration?.sourcePosition?.(c)??cityPoint(c);
 const cityPoint=c=>(setupPreview?setupPreview.world:view.catalog.world)?(globalThis.GameMapRegistration?.position(c)??c.position):mapPositions?.positions[c.id]||c.position;
 // Both views already supply city names resolved for their respective dates.
-const cityName=id=>setupPreview?.city_names?.[id]||view.catalog.cities.find(c=>c.id===id)?.name||id;
+// Index positions only. A same-array update can replace a dated city or its name.
+const seatIndexes=new WeakMap();
+function seatName(id){
+ const opening=setupPreview?.city_names?.[id];
+ if(opening)return opening;
+ const sites=view.catalog.cities;
+ let slots=seatIndexes.get(sites);
+ if(!slots||slots.size!==sites.length||(slots.has(id)&&sites[slots.get(id)]?.id!==id)){
+  slots=new Map(sites.map((city,index)=>[city.id,index]));
+  seatIndexes.set(sites,slots);
+ }
+ return sites[slots.get(id)]?.name||id;
+}
+const cityName=id=>(setupPreview||view.catalog).map_names?.[id]||seatName(id);
 function mapCityName(id){return shortMapName(cityName(id));}
 function shortMapName(name){
- return name.replace(/[郡县縣国國道亭]+$/u,'')||name;
+ // Single-character districts need their suffix (上郡, 齊郡). Keep the
+ // established abbreviated city labels such as 許 for 許縣.
+ if(name.length===2&&/[郡国國]$/u.test(name))return name;
+ return name.replace(/[郡县縣国國道亭]$/u,'')||name;
 }
 const mapColor=id=>(setupPreview?setupPreview.faction_colors:view.catalog.faction_colors)?.[id]||view.catalog.map_presentation.colors[id]||(setupPreview?.factions||view.catalog.factions).find(f=>f.id===id)?.color||view.catalog.map_presentation.colors.neutral;
 const unbuiltSettlement=city=>view.game?.cities?.[city]?.owner==='neutral'&&
@@ -1180,7 +1196,8 @@ function renderMap(){
  const game=view.game,preview=setupPreview,owners=preview?.initial_owners||Object.fromEntries(Object.values(game?.cities||{}).map(c=>[c.id,c.owner]));
  const board=preview?.map_cities||view.catalog.cities;
  const playable=new Set(preview?.active_cities||view.catalog.active_cities);
- const active=board.filter(c=>playable.has(c.id));
+ const aliases=(preview||view.catalog).map_names;
+ const active=board.filter(c=>playable.has(c.id)).map(c=>aliases?.[c.id]?{...c,name:aliases[c.id]}:c);
  const factions=preview?.factions||view.catalog.factions;
  const factionsById=new Map(factions.map(f=>[f.id,f]));
  const chart=globalThis.GameMapRegistration;
@@ -1535,7 +1552,11 @@ function renderMap(){
     if(city)mapNavigation.focus(...cityPoint(city),Math.max(3,mapCamera.zoom));
    }
    choose(id,inspect);
-  },value=>GameI18n.t(value.trim().normalize('NFKC')).replace(/\s+/g,'').toLowerCase());
+  },value=>GameI18n.t(value.trim().normalize('NFKC')).replace(/\s+/g,'').toLowerCase(),()=>{
+   const historic=new Map((globalThis.GameHistoricalPlaces||[]).filter(p=>p.region==='C')
+    .map(p=>[p.id,[p.name,p.seat].join('|')]));
+   return new Map(active.map(c=>[c.id,[seatName(c.id),historic.get(c.id)].join('|')]));
+  });
  }
  document.querySelectorAll('[data-city],[data-city-label]').forEach(bindMapTarget);
  function bindMapTarget(el){
@@ -1682,6 +1703,7 @@ async function showCityInformation(id){
    <p class="small">${preview?'剧本开局预览':'当前战役'} · ${GameCalendar.text({...data,day:data.day??1})}</p>
    <p class="city-information-owner">归属：${escapeHtml(c.owner==='neutral'&&history?.neutral_label?history.neutral_label:c.owner_name)}</p>
    ${developmentStats}
+   ${GameI18n.t(cityName(id))!==GameI18n.t(seatName(id))?`<p class="small" data-city-alias>${cityCommandText('城址別稱','別称')} ${escapeHtml(seatName(id))}</p>`:''}
    ${administration?`<p class="small" data-city-administration>${cityCommandText(`建置 ${administration.zh}`,`行政区分 ${administration.ja}`)}</p>`:''}
    ${governor?`<p data-city-governor="${escapeHtml(String(governor.id))}">${battleText('太守','太守')} <span>${escapeHtml(governor.name)}</span></p>`:''}
    ${history?.summary_i18n?`<div class="city-island-status" data-island-status="${id}"><p data-locale-only="zh-Hant" data-l10n-native="zh-Hant">${escapeHtml(history.summary_i18n['zh-Hant'])}</p><p data-locale-only="ja" data-l10n-native="ja">${escapeHtml(history.summary_i18n.ja)}</p></div>`:''}

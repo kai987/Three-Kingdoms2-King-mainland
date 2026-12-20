@@ -20,8 +20,8 @@ assert.equal(physical.length,676*512);
 const cell=([x,y])=>Math.floor(y/2)*676+Math.floor(x/2);
 const cases={},errors=[];
 const reference=require(root+'data/campaigns/208-10.json').city_coordinates;
-assert.equal(Object.keys(atlas.cities).length,158);
-assert.equal(Object.keys(reference).length,158);
+assert.equal(Object.keys(atlas.cities).length,160);
+assert.equal(Object.keys(reference).length,160);
 for(const [anchor,position] of Object.entries({
  fuling:[491,578],badong:[568,507],cangwu:[611,793],nanhai:[737,796],wei:[811,278],dongjun:[825,273]
 })){
@@ -65,7 +65,7 @@ for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/
  }
 }
 assert.deepEqual(errors.slice(0,6),[]);
-assert.equal(visits,4053);assert.equal(Object.keys(cases).length,29);
+assert.equal(visits,4111);assert.equal(Object.keys(cases).length,29);
 const points=d=>d.slice(1).split('L').map(p=>p.split(' ').map(Number));
 const meters={land:0,sea:0,river:0};
 const sample=(p,q,kind,tag)=>{
@@ -110,9 +110,9 @@ assert.deepEqual(errors,[]);
 const {city_road_bed}=require(root+'assets/map-presentation.json');
 for(const line of reg.bed(city_road_bed.path).split(/(?=M)/).map(points))
  assert(connected.has([line[0],line.at(-1)].sort().join(':')),'unconnected trunk');
-assert.equal(Object.keys(routes).length,564);assert.equal(sea,328);
+assert.equal(Object.keys(routes).length,569);assert.equal(sea,328);
 const bridges=Object.keys(GameMapGeoBridges.bridges).length;
-assert.equal(bridges,356);
+assert.equal(bridges,369);
 for(const [id,b] of Object.entries(GameMapGeoBridges.bridges)){
  assert.equal(physical[cell(b.center)],3,id+' center off water');
  assert(b.water_length>0&&b.water_length<=16,id+' span');

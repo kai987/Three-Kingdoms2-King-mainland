@@ -133,14 +133,14 @@
   return points.map(([id,cx,cy])=>({id,distance:Math.hypot(cx-x,cy-y)*scale}))
    .filter(p=>p.distance<=radius).sort((a,b)=>a.distance-b.distance).map(p=>p.id);
  }
- function bindPicker(nav,svg,points,choose,normalize){
+ function bindPicker(nav,svg,points,choose,normalize,aliases=()=>new Map()){
   const doc=svg.ownerDocument,byId=id=>doc.getElementById(id);
   const picker=byId('map-picker'),query=byId('map-query'),list=byId('map-matches');
   const open=ids=>{
    const options=Array.from(byId('city-jump').options);
-   const byValue=new Map(options.map(o=>[o.value,o]));
+   const byValue=new Map(options.map(o=>[o.value,o])),extra=aliases();
    const rows=(ids?ids.map(id=>byValue.get(id)):options).filter(Boolean)
-    .map(o=>({id:o.value,name:o.textContent,key:normalize(o.textContent),disabled:o.disabled}));
+    .map(o=>({id:o.value,name:o.textContent,key:normalize(o.textContent+'|'+(extra.get(o.value)||'')),disabled:o.disabled}));
    const show=()=>{
     const key=normalize(query.value);
     const matches=rows.filter(row=>row.key.includes(key));

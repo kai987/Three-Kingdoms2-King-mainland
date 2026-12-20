@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Offline vegetation, mountain snow and land stencil. The game never loads a DEM.
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
+const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
 const {chromium}=require('../tools/browser-tests/node_modules/playwright');
 const read=name=>fs.readFileSync(path.join(__dirname,name));
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const grid='map-source/geographic-metres.zlib', water='map-source/hydrology-ground.png';
+const {crop,common,seasonal}=require('./campaign_crop.cjs');
 const extra='map-source/atlas-water.json';
 require('./map-geography.js');
 
@@ -93,7 +94,7 @@ async function draw({heights,relief,additions}){
 async function main(){
  const browser=await chromium.launch({channel:'chromium'});
  const receipt={schema:'map-seasons-v1',chromium:browser.version(),inputs:{},outputs:{}};
- for(const file of ['render_seasons.cjs','map-relief.js',water,grid,extra,'map-geography.js'])receipt.inputs[file]=digest(read(file));
+ for(const file of [...common,...seasonal,'render_seasons.cjs','map-relief.js',water,grid,extra,'map-geography.js'])receipt.inputs[file]=digest(read(file));
  const check=process.argv.includes('--check');
  const save=(file,data)=>{
   if(!check)fs.writeFileSync(path.join(__dirname,file),data);
@@ -101,9 +102,10 @@ async function main(){
  };
  try{
   const page=await browser.newPage();
-  const result=await page.evaluate(draw,{additions:global.GameMapGeography.water,relief:{width:676,height:512,step:2,runs:global.GameMapGeography.land},heights:zlib.inflateSync(read(grid)).toString('base64')});
   let total=0;
-  for(const [file,encoded] of Object.entries(result)){
+  for(const source of seasonal){
+   const file=source.replace('map-wide-','map-');
+   const {webp:encoded}=await crop(page,source);
    const bytes=Buffer.from(encoded,'base64');total+=bytes.length;
    if(bytes.length>=2*1024*1024||total>=6*1024*1024)throw Error('Seasonal layers exceed budget');
    receipt.outputs[file]=digest(bytes);

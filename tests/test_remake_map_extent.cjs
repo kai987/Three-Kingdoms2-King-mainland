@@ -34,7 +34,7 @@ extent.select(true);
 const reg=GameMapRegistration;
 assert.equal(reg.sourcePosition,base.sourcePosition);
 const names=Object.keys(GameMapGeography.cities);
-assert.equal(names.length,158);
+assert.equal(names.length,160);
 for(const id of names){
  const site={id},p=reg.position(site);
  assert.deepEqual(p,extent.fromBase(base.position(site)));
@@ -63,7 +63,7 @@ for(const name of fs.readdirSync(root+'data/campaigns').filter(f=>/^\d.*\.json$/
  }
  cases[name]={n:active.length,area:total};
 }
-assert.equal(visits,4053);assert.equal(Object.keys(cases).length,29);
+assert.equal(visits,4111);assert.equal(Object.keys(cases).length,29);
 const routeTable=require(root+'config/route-geometry.json').routes;
 let river=0,sea=0;
 for(const [tag,row] of Object.entries(routeTable)){
@@ -85,8 +85,8 @@ for(const [tag,row] of Object.entries(routeTable)){
  assert.deepEqual(last,reg.position({id:row.to}),tag+' wrong destination');
  assert.equal(reg.path(row.parts.map(p=>p.d).join('')),result.join(''));
 }
-assert.equal(Object.keys(routeTable).length,564);assert.equal(river,193);assert.equal(sea,328);
-assert.equal(Object.keys(GameMapGeoBridges.bridges).length,356);
+assert.equal(Object.keys(routeTable).length,569);assert.equal(river,193);assert.equal(sea,328);
+assert.equal(Object.keys(GameMapGeoBridges.bridges).length,369);
 for(const [key,bridge] of Object.entries(bridges.bridges)){
  const wide=GameMapGeoBridges.bridges[key];
  assert.deepEqual(wide.center,extent.fromBase(bridge.center));
@@ -122,5 +122,5 @@ for(const chart of [reg,base]){
 extent.select(false);
 assert.equal(base,GameMapRegistration);
 assert.equal(bridges,GameMapGeoBridges);
-const summary={cases,visits,cities:names.length,maxError,routes:Object.keys(routeTable).length,river,sea,bridges:356};
+const summary={cases,visits,cities:names.length,maxError,routes:Object.keys(routeTable).length,river,sea,bridges:Object.keys(bridges.bridges).length};
 console.log(JSON.stringify(summary,null,2));

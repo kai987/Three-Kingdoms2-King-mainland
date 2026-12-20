@@ -13,12 +13,12 @@ const bitmap = 'assets/map-regions.webp', receipt = 'map-source/regional-render.
 const heights = 'map-source/geographic-metres.zlib';
 const peaks='map-source/ridges.png', forts='map-source/forts.png';
 const atlas='config/atlas-28.json', extra='map-source/atlas-water.json';
-const inputs = ['render_regional_map.cjs','config/southern-29.json','build_map_relief.py',atlas,extra,'build_atlas_water.py', ground, peaks, forts, water, 'map-relief.js', heights,
+const {crop,common,background}=require('./campaign_crop.cjs');
+const inputs = [...common,background,'render_regional_map.cjs','config/southern-29.json','build_map_relief.py',atlas,extra,'build_atlas_water.py', ground, peaks, forts, water, 'map-relief.js', heights,
                 'build_regional_relief.py','map-source/elevation-tiles.sha256','config/water-corrections.json',
                 'map-geography.js','build_geography.py','geographic_routes.py','geographic_grid.py',
                 'config/geographic-216.json','map-source/geographic-vectors.json','map-source/geographic-tiles.sha256'];
 require('./map-geography.js');
-const chart=global.GameMapGeography;
 
 // Keep the same two-pixel world grid as the realm layer. Use the compiled
 // hydrography, including replacements for the retired river corridors.
@@ -532,10 +532,9 @@ async function main() {
   try {
     const page=await browser.newPage();
     const data=name=>'data:image/png;base64,'+read(name).toString('base64');
-    const levels=require('node:zlib').inflateSync(read(heights)).toString('base64');
     const layer=JSON.parse(read(extra));
     if(layer.sha256!==sha(read(atlas))||Object.entries(layer.inputs).some(([name,sum])=>sha(read(name))!==sum))throw Error('Rebuild atlas water');
-    const {webp,preview,...stats}=await page.evaluate(paint,{geography:chart.art,additions:chart.water,grid:{width:676,height:512,step:2,runs:chart.land},land:data(ground),ridges:data(peaks),levels});
+    const {webp,preview,...stats}=await crop(page,background);
     const output=Buffer.from(webp,'base64');
     const fallback=Buffer.from(preview,'base64'),low='assets/map-geographic-preview.webp';
     if(process.argv.includes('--check')){

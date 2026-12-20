@@ -1,10 +1,20 @@
-"""Dated population estimates for the 18 new commandery seats.
+"""Dated population estimates for the additional commandery seats.
 
 Each estimate covers the seat and nearby settlements. The historical household
 and population references are in docs/han-wei-commanderies.md.
 """
 
 OPENINGS = {
+    # Game estimates for the two northern old seats, not whole Han census totals.
+    # Settlement remained sparse after the frontier administrations moved inland.
+    'shangjun': (
+        ((184, 2), 12_600), ((194, 6), 8_200), ((207, 9), 5_400),
+        ((215, 1), 3_600), ((235, 1), 3_900), ((263, 5), 4_600),
+    ),
+    'dingxiang': (
+        ((184, 2), 7_200), ((194, 6), 5_300), ((207, 9), 4_000),
+        ((215, 1), 1_800), ((235, 1), 2_000), ((263, 5), 2_800),
+    ),
     # Central Plain and Xu–Qing. Cao Cao's campaigns in Xu and the unrest and
     # famine of the 190s broke up the earlier Han settlement pattern.
     'liang': (

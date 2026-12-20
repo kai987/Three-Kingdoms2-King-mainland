@@ -123,6 +123,13 @@ invalidates('owner name',()=>context.view.catalog.factions[1].name='孫堅');ass
 invalidates('successor display with stable owner ID',()=>context.view.catalog.factions[1].display_name='孫策');assert(env.markup().includes('孫策'));assert(env.markup().includes('data-owner="wu"'));
 invalidates('faction color',()=>context.view.catalog.map_presentation.colors.wu='#f0f');assert(env.markup().includes('fill="#f0f"'));
 invalidates('historical name',()=>context.view.catalog.cities[1].name='新乙');assert(env.markup().includes('新乙'));
+invalidates('same-array city replacement',()=>context.view.catalog.cities[1]={...context.view.catalog.cities[1],name:'新城'});
+assert(env.markup().includes('新城'));
+invalidates('ordinary district label',()=>context.view.catalog.map_names={b:'朔方'});
+assert.match(env.markup(),/aria-label="朔方，孫策"/);
+assert.equal(context.seatName('b'),'新城');
+invalidates('district label removed',()=>delete context.view.catalog.map_names.b);
+assert.match(env.markup(),/aria-label="新城，孫策"/);
 invalidates('city positions',()=>context.view.catalog.cities[1].position=[210,220]);
 invalidates('label layout',()=>context.view.catalog.city_label_offsets={b:[20,-20,'start']});
 invalidates('selected city and its major label',()=>context.selectedCity='b');

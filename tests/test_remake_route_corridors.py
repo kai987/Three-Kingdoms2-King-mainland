@@ -15,6 +15,7 @@ from remake.campaign import Campaign, Catalog
 from remake.march_core import using_backend
 from remake.march_supply import estimate
 from remake import treasures
+from remake.estuary_data import PASSAGES, CANALS
 from game.build_portrait_manifest import png_pixels
 
 
@@ -229,7 +230,10 @@ class RouteCorridorTests(unittest.TestCase):
                 self.assertEqual({k: compiled[key][k] for k in identity_fields},
                                  {k: row[k] for k in identity_fields}, (catalog.data['id'], key))
                 self.assertEqual(compiled[key]['timing_geometry']['schema'], 'tk2-route-timing-v1')
-            self.assertEqual(len(compiled), len(original) + len(self.navigation['land_roads'])
+            chart = {row['id'] for row, *_ in (*PASSAGES, *CANALS)}
+            self.assertEqual(len(chart), 43)
+            self.assertTrue(chart <= compiled.keys())
+            self.assertEqual(len(compiled), len(original) + len(chart) + len(self.navigation['land_roads'])
                              + len(self.navigation.get('river_routes', [])) + 1 + 23 + 26)
             self.assertEqual(compiled['yizhou:luzon:sea']['mode'], 'sea')
 

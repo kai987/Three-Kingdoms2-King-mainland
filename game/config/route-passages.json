@@ -2,7 +2,7 @@
   "sources": {
     "game/config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
     "game/map-realms.js": "57745dc82a42d2f0450f97c22221ee733c053fd161aff3e93d9a5f70ab0e6447",
-    "game/config/route-geometry.json": "9e8f50c726094b6efee3bdb06a49372155d040909897530de3cf65f44e070e0c",
+    "game/config/route-geometry.json": "651b84c79203c2901e50dd584d6dee4d576e94d7b4484716a800779cf53fbf33",
     "game/config/maritime-211.json": "3069bf7a5860c2a781d139773fa2e9f6201a04278f6d2a7959eac794d82619d9",
     "game/config/river-bends-29.json": "cb3ee93d263c5c557f98ec2359450b92be72f5554303bc446ea7f24a9a2ffa90",
     "game/maritime_network.py": "41b89738e8189a96c28f82212855a326603ab5d5184622e749048af748f3c353",
@@ -409,6 +409,11 @@
     "linhe:shian:land": 0,
     "langya:dongguan:land": 1,
     "dongguan:chengyang:land": 0,
+    "fengyi:shangjun:land": 3,
+    "shangjun:shuofang:land": 5,
+    "shangjun:xihe:land": 2,
+    "yunzhong:dingxiang:land": 2,
+    "dingxiang:yanmen:land": 0,
     "jiangyang:bajun:river": 1,
     "bajun:fuling:river": 0,
     "fuling:badong:river": 0,
@@ -1731,6 +1736,16 @@
       "langya",
       "chengyang",
       "dongguan"
+    ],
+    "fengyi:shangjun:land": [
+      "fengyi",
+      "shangjun",
+      "beidi"
+    ],
+    "yunzhong:dingxiang:land": [
+      "yunzhong",
+      "dingxiang",
+      "yanmen"
     ],
     "jiangyang:bajun:river": [
       "jiangyang",

@@ -2,7 +2,7 @@
 from threading import RLock
 from . import city_development, domestic, economy_rules, grain_units, military_budget, payroll
 from .campaign import Campaign, Catalog, GameError, verified_save_content
-from .map_presentation import city_names,presentation,faction_colors
+from .map_presentation import city_names,map_names,presentation,faction_colors
 from .city_economy import (frontier_outposts_view, garrison_grain, garrison_grain_cost, grain_balance,
                            monthly_income, opening_monthly_income, profile_at, profiles_at, stationed_troops, town_level)
 from .officer_relations import opening_values
@@ -132,16 +132,16 @@ class CampaignSession:
 
     def _campaign_view(self, result):
         """Add session metadata to one fresh campaign response under our lock."""
-        names=city_names(self.game.catalog,
-            self.game.state.year if self.game.state else self.game.catalog.data['start_year'],
-            self.game.state.month if self.game.state else self.game.catalog.data['start_month'])
-        result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=c['name'])
-                                     for c in result['catalog']['cities']]
-        result['catalog']['map_presentation']=presentation()
         date=self.game.state or self.game.catalog.data
         year=date.year if self.game.state else date['start_year']
         month=date.month if self.game.state else date['start_month']
-        result['catalog']['city_profiles']=profiles_at(self.game.catalog.data,year,month)
+        names=city_names(self.game.catalog,year,month)
+        result['catalog']['cities']=[dict(c,name=names[c['id']],administrative_name=c['name'])
+                                     for c in result['catalog']['cities']]
+        result['catalog']['map_presentation']=presentation()
+        profiles=profiles_at(self.game.catalog.data,year,month)
+        result['catalog']['city_profiles']=profiles
+        result['catalog']['map_names']=map_names(self.game.catalog.data,year,month,names,profiles)
         result['catalog']['frontier_outposts']=frontier_outposts_view(self.game.catalog.data,self.game.state)
         if self.game.state:
             from .march_preview import map_road_status
@@ -288,7 +288,11 @@ class CampaignSession:
                                            'sea_routes':c.data.get('sea_routes',[]),
                                            'factions':[dict(f, ruler_person_id=c.by_id[c.data['faction_rulers'][f['id']]]['person_id'])
                                                        for f in visible_factions(c)]} for c in self.catalogs.values()]
+            for row in self._opening_previews:
+                data=self.catalogs[row['id']].data
+                row['map_names']=map_names(data,row['year'],row['month'],row['city_names'],row['city_profiles'])
         return [dict(row,
+            map_names=dict(row['map_names']),
             initial_owners=dict(row['initial_owners']),
             active_cities=list(row['active_cities']),
             city_names=dict(row['city_names']),

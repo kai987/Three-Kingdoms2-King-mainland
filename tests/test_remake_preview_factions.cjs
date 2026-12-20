@@ -44,6 +44,7 @@ const checked=()=>radios.filter(row=>row.checked).map(row=>row.value);
 cityElements[1].onclick({detail:1});
 assert.equal(context.setupPreview.faction,'wei');assert.equal(context.setupPreview.focus,'occupied');
 assert.deepEqual(checked(),['wei']);assert(summary.textContent.includes('曹操 · 2座都市 · 根據地'));
+for(const name of ['齊郡','上郡','代郡','東郡','梁國'])assert.equal(context.shortMapName(name),name);
 assert(summary.innerHTML.includes('data-setup-faction-base="capital">許</span>'));
 assert(summary.innerHTML.includes('class="setup-ruler-portrait"'));assert(summary.innerHTML.includes('data-portrait-person="san14-candidate-0002"'));
 assert(summary.innerHTML.indexOf('setup-ruler-portrait')<summary.innerHTML.indexOf('setup-summary-copy'),'The dated ruler portrait precedes the introduction');

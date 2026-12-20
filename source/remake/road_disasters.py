@@ -25,7 +25,7 @@ BELT_VERSIONS = (belts.VERSION, *LOSS_VERSIONS)
 VERSIONS = (VERSION, *BELT_VERSIONS)
 REGIONS = (
     (4, 'liaodong changli guonei lelang liaoxi liucheng xuantu daifang'),  # 辽东与海东
-    (4, 'dai shanggu shuofang wuyuan xinxing yanmen youbeiping yunzhong yuyang'),  # 北部边塞
+    (4, 'dai shanggu shuofang shangjun dingxiang wuyuan xinxing yanmen youbeiping yunzhong yuyang'),  # 北部边塞
     (4, 'bohai fanyang hejian yan zhangwu zhongshan anping changshan guangping julu qinghe wei zhao'),  # 幽冀平原
     (8, 'dunhuang jincheng jiuquan wuwei xihai xijun xiping zhangye'),  # 河西与湟水
     (12, 'longxi nanan anding guangwei tianshui'),  # 陇右与陇山

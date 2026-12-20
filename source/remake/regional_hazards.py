@@ -53,7 +53,7 @@ def crop_rates(kind, month, linked=False):
 DUST = (
     'dunhuang jiuquan zhangye wuwei jincheng xihai xijun'.split(),
     'beidi anding fengyi fufeng jingzhao hongnong xinping hedong'.split(),
-    'shuofang wuyuan yunzhong yan yuyang hejian zhongshan julu wei zhao qinghe pingyuan bohai anping dongjun henei chenliu leling guangping fanyang'.split(),
+    'shuofang shangjun dingxiang wuyuan yunzhong yan yuyang hejian zhongshan julu wei zhao qinghe pingyuan bohai anping dongjun henei chenliu leling guangping fanyang'.split(),
 )
 # One selected passage per storm. The inland fringe always weakens.
 TRACKS = (

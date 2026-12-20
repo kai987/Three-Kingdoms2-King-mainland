@@ -147,7 +147,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const catalog=require('../game/data/campaigns/200-01.json');
  const sites=Object.fromEntries(catalog.cities.map(c=>[c.id,position(c).join(' ')]));
  const routes=Object.values(require('../game/config/route-geometry.json').routes);
- assert.equal(routes.length,564);
+ assert.equal(routes.length,569);
  let straits=0;
  const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];

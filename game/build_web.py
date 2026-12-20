@@ -76,7 +76,8 @@ def verify_regional_map(raw, assets=None):
                  'map-source/historic-water.svg', 'config/southern-29.json'):
         if water.get('inputs',{}).get(name) != sha256(safe_read(HERE, name)):
             raise ValueError('Stale atlas water. Run game/build_atlas_water.py')
-    sources = ('render_regional_map.cjs', 'config/southern-29.json', 'build_map_relief.py', 'config/atlas-28.json', 'map-source/atlas-water.json',
+    sources = ('campaign_crop.cjs', 'map-extent.js', 'assets/map-wide.webp',
+               'render_regional_map.cjs', 'config/southern-29.json', 'build_map_relief.py', 'config/atlas-28.json', 'map-source/atlas-water.json',
                'build_atlas_water.py', 'map-source/regional-land.png',
                'map-source/ridges.png', 'map-source/forts.png',
                'map-source/hydrology-ground.png', 'map-relief.js', 'map-source/geographic-metres.zlib',
@@ -114,7 +115,8 @@ def verify_extent(assets):
 
 def verify_seasons(assets):
     record = json.loads(safe_read(HERE, 'map-source/seasons.json'))
-    sources = ('render_seasons.cjs', 'map-relief.js', 'map-source/hydrology-ground.png',
+    sources = ('campaign_crop.cjs', 'map-extent.js', *(name.replace('map-', 'map-wide-') for name in SEASON_MAPS),
+               'render_seasons.cjs', 'map-relief.js', 'map-source/hydrology-ground.png',
                'map-source/geographic-metres.zlib', 'map-source/atlas-water.json', 'map-geography.js')
     if (record.get('schema') != 'map-seasons-v1'
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}

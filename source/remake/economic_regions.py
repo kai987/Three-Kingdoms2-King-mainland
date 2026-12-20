@@ -25,7 +25,7 @@ _GROUPS = {
     'zhongyuan': ('donghai shanyang henan yingchuan dongjun chenliu runan qiao xiapi jiyin dongping henei '
                   'langya liang pengcheng ruyin yiyang_runan lu chengyang dongguan'),
     'guanzhong': 'jingzhao hongnong hedong fengyi fufeng xinping beidi',
-    'northwest': 'wuwei anding jincheng tianshui longxi xiping zhangye jiuquan dunhuang shuofang wuyuan yunzhong nanan guangwei xihai xijun',
+    'northwest': 'wuwei anding jincheng tianshui longxi xiping zhangye jiuquan dunhuang shuofang shangjun dingxiang wuyuan yunzhong nanan guangwei xihai xijun',
     'hanzhong': 'hanzhong xincheng wudu yinping xicheng shangyong jiameng',
     'bashu': ('shujun bajun yunnan yongchang badong zitong guanghan wenshan baxi qianwei jiangyang '
               'hanjia zhuti yuexi zangke jianning xinggu fuling fuxian dangqu nanguang'),

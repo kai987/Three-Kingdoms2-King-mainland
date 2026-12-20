@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'source'), str(ROOT / 'game')]
@@ -280,6 +281,19 @@ class CityExpansionTests(unittest.TestCase):
             with self.subTest(city=city, date=date):
                 self.assertEqual(city_names(catalog, *date)[city], expected)
 
+    def _border_quote(self, game, source, target, mode):
+        state = game.state
+        owner = state.cities[source].owner
+        quote = game._travel_path(state, source, target, owner, mode, adjacent=True)
+        if mode == 'land' and {source, target} in ({'liaodong', 'xuantu'}, {'liaodong', 'lelang'}):
+            # The physical road remains, but unallied Goguryeo blocks transit.
+            self.assertEqual(state.cities['guonei'].owner, 'goguryeo')
+            self.assertIsNone(quote)
+            with patch.object(state.cities['guonei'], 'owner', owner):
+                quote = game._travel_path(state, source, target, owner, mode, adjacent=True)
+        self.assertIsNotNone(quote)
+        return quote
+
     def test_active_expansion_routes_have_contiguous_geometry_and_real_quotes(self):
         with using_backend('python'):
             game = self.start('mainland263-05')
@@ -313,8 +327,7 @@ class CityExpansionTests(unittest.TestCase):
                     self.assertEqual(points[-1]['points'][-1], positions[route['to']]['position'])
                     for first, second in zip(points, points[1:]):
                         self.assertEqual(first['points'][-1], second['points'][0])
-                    quote = game._travel_path(game.state, source, target, game.state.cities[source].owner,
-                                              mode, adjacent=True)
+                    quote = self._border_quote(game, source, target, mode)
                     self.assertGreater(quote['days'], 0)
                     self.assertGreater(quote['distance_km'], 0)
                     if mode == 'river':
@@ -332,11 +345,11 @@ class CityExpansionTests(unittest.TestCase):
             self.assertEqual(mountain['terrain'], 'mountain')
             self.assertEqual(mountain['draw'][0], routes['yuyang:liaoxi:lulong:land']['draw'][0])
             self.assertEqual(mountain['draw'][0]['points'][-1], mountain['draw'][1]['points'][0])
-            for a, b, days in (('yuyang', 'liucheng', 36), ('liaodong', 'lelang', 15)):
+            # Base journey plus one day at each surveyed crossing.
+            for a, b, days in (('yuyang', 'liucheng', 36+1), ('liaodong', 'lelang', 15+3)):
                 for origin, target in ((a, b), (b, a)):
                     with self.subTest(origin=origin, target=target):
-                        quote = game._travel_path(state, origin, target, state.cities[origin].owner,
-                                                  'land', adjacent=True)
+                        quote = self._border_quote(game, origin, target, 'land')
                         self.assertEqual((quote['path'], quote['days']), ([origin, target], days))
             self.assertEqual(sum(r['mode'] == 'land' and {r['from'], r['to']} == {'lelang', 'liaodong'}
                                  for r in known), 1)

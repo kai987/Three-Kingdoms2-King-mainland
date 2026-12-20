@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Reuse the campaign's paper, relief and seasonal brushes in a separate projection.
+// Build the master chart first, then derive the campaign layers from its pixels.
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const sha=data=>require('node:crypto').createHash('sha256').update(data).digest('hex');
@@ -38,5 +38,8 @@ async function main(){
   fs.writeFileSync(path.join(__dirname,'map-source/extent.json'),JSON.stringify(receipt,null,2)+'\n');
   fs.writeFileSync(path.join(process.argv[2],'overview.webp'),Buffer.from(preview,'base64'));
  }finally{await browser.close();}
+ for(const script of ['render_regional_map.cjs','render_seasons.cjs']){
+  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,script)],{stdio:'inherit'});
+ }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

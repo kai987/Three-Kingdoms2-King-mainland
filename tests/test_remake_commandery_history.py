@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / 'source'))
 from remake import capital_openings, city_development, commandery_population, facilities, treasures
 from remake.campaign import Campaign, Catalog
 from remake.map_presentation import city_names
+from remake.estuary_data import PASSAGES, CANALS
 
 
 class CommanderyHistoryTests(unittest.TestCase):
@@ -22,6 +23,7 @@ class CommanderyHistoryTests(unittest.TestCase):
 
     def test_all_openings_have_exact_city_domains_resources_and_roads(self):
         self.assertEqual(len(self.catalogs), 29)
+        chart = {row['id'] for row, *_ in (*PASSAGES, *CANALS)}
         for scenario, catalog in self.catalogs.items():
             game = Campaign(catalog)
             state = game._new(next(iter(catalog.factions)), 2026)
@@ -42,8 +44,15 @@ class CommanderyHistoryTests(unittest.TestCase):
                     self.assertEqual(state.cities[city].owner, catalog.data['city_history'][city]['opening']['owner'])
                     for road in roads:
                         self.assertGreater(road['days'], 0)
-                        for segment in self.geometry[road['id']]['parts']:
-                            self.assertGreater(segment['length_px'], 0)
+                        if road['id'] in chart:
+                            # Compiled at load from dated canals and shared sea legs.
+                            self.assertTrue(road['draw'])
+                            for part in road['draw']:
+                                self.assertGreaterEqual(len(part['points']), 2)
+                                self.assertGreater(len(set(map(tuple, part['points']))), 1)
+                        else:
+                            for segment in self.geometry[road['id']]['parts']:
+                                self.assertGreater(segment['length_px'], 0)
         self.assertEqual(self.geometry['langya:dongguan:land']['parts'][0]['end'], [1038, 275])
         self.assertTrue({'yiyang', 'yiyang_runan'} <= self.catalogs['225-07'].map_cities.keys())
 

@@ -157,6 +157,32 @@ def _wire_state(state):
     return result
 
 
+_NORTH_SEATS = ('shangjun', 'dingxiang')
+
+
+def _before_map_221(data):
+    """Remove only the two appended seats and their spurs from a private copy."""
+    if not set(_NORTH_SEATS).issubset(data.get('active_cities', ())):
+        return False
+    for field in ('active_cities', 'added_city_ids'):
+        for key in _NORTH_SEATS:
+            data[field].remove(key)
+    for field in ('initial_owners', 'city_profiles', 'initial_city_resources', 'city_income',
+                  'city_coordinates', 'city_history'):
+        for key in _NORTH_SEATS:
+            del data[field][key]
+    data['cities'] = [row for row in data['cities'] if row['id'] not in _NORTH_SEATS]
+    data['city_count'] = len(data['cities'])
+    data['links'] = [pair for pair in data['links'] if not set(pair).intersection(_NORTH_SEATS)]
+    for field in ('travel_routes', 'regional_roads'):
+        data[field] = [r for r in data[field] if r['from'] not in _NORTH_SEATS and r['to'] not in _NORTH_SEATS]
+    for key, pair in list(data['transit_control'].items()):
+        if pair[0] in _NORTH_SEATS or pair[1] in _NORTH_SEATS:
+            del data['transit_control'][key]
+    data['travel_rules']['geometry_sha256'] = '824b1cabdb995c49ff65127732102538e4eae6cf870c693aa079f13872eb8fd2'
+    return True
+
+
 class Catalog:
     def __init__(self, path: Path):
         self.path = Path(path)
@@ -266,6 +292,8 @@ class Catalog:
             encoded = (json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n').encode()
             hashes.append(hashlib.sha256(encoded).hexdigest())
 
+        if _before_map_221(data):
+            remember(rules)
         for previous in historical:
             remember(dict(rules, **previous))
 
@@ -1156,6 +1184,27 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     raise GameError('存档超过容量上限。')
             return {**value, 'checksum': digest(value)}
 
+    def _add_northern_seats(self, state):
+        """Only for verified pre-2.21 campaigns. Never resettle existing ledgers."""
+        ext = state.extension
+        pools = ('civil_staff', 'domestic', 'logistics', 'treasury', 'facilities', 'city_development')
+        markets = ext.get(grain_market.FIELD)
+        development = ext['city_development']
+        for key in _NORTH_SEATS:
+            if (key in state.cities or any(key in ext[pool]['cities'] for pool in pools)
+                    or markets is not None and key in markets):
+                raise ValueError('Unexpected frontier record in predecessor')
+            city = City(key, 'neutral', CityRoster(key, rules=self.catalog.rules), 0, 0, 0)
+            state.cities[key] = city
+            ext['civil_staff']['cities'][key] = civil_staff._ledger(state, city)
+            ext['domestic']['cities'][key] = domestic._new_city(state, city)
+            ext['logistics']['cities'][key] = logistics._new_city(city)
+            ext['treasury']['cities'][key] = dict(owner=city.owner, treasure=0, governor=None, governor_mode='auto')
+            ext['facilities']['cities'][key] = dict(owner=city.owner, **facilities.opening_view(self.catalog.data, key))
+            development['cities'][key] = city_development._new_city(self, state, city, development['schema'])
+            if markets is not None:
+                markets[key] = grain_market._restock(0, grain_market.supply(1, 0), grain_market._month(state))
+
     def load_save(self, payload, revision):
         with self.lock:
             if type(revision) is not int or revision != self.revision:
@@ -1195,6 +1244,9 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                     cities[key] = City(**row)
                 raw['cities'] = cities
                 candidate = CampaignState(**raw)
+                if content['catalog_sha256'] != self.catalog.sha256 and 'shangjun' in self.catalog.map_cities:
+                    with grain_units.using(candidate):
+                        self._add_northern_seats(candidate)
                 from .succession import migrate_appearance_receipts
                 migrate_appearance_receipts(self.catalog, candidate)
                 runan_campaign.migrate_calendar(self.catalog, candidate)

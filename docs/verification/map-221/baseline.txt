@@ -1,0 +1,92 @@
+EEFFEEF
+======================================================================
+ERROR: test_active_expansion_routes_have_contiguous_geometry_and_real_quotes (test_remake_city_expansion.CityExpansionTests.test_active_expansion_routes_have_contiguous_geometry_and_real_quotes) (source='liaodong', target='xuantu', mode='land')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_city_expansion.py", line 318, in test_active_expansion_routes_have_contiguous_geometry_and_real_quotes
+    self.assertGreater(quote['days'], 0)
+                       ~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_active_expansion_routes_have_contiguous_geometry_and_real_quotes (test_remake_city_expansion.CityExpansionTests.test_active_expansion_routes_have_contiguous_geometry_and_real_quotes) (source='xuantu', target='liaodong', mode='land')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_city_expansion.py", line 318, in test_active_expansion_routes_have_contiguous_geometry_and_real_quotes
+    self.assertGreater(quote['days'], 0)
+                       ~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road (test_remake_city_expansion.CityExpansionTests.test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road) (origin='liaodong', target='lelang')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_city_expansion.py", line 340, in test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road
+    self.assertEqual((quote['path'], quote['days']), ([origin, target], days))
+                      ~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+ERROR: test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road (test_remake_city_expansion.CityExpansionTests.test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road) (origin='lelang', target='liaodong')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_city_expansion.py", line 340, in test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road
+    self.assertEqual((quote['path'], quote['days']), ([origin, target], days))
+                      ~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+======================================================================
+FAIL: test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road (test_remake_city_expansion.CityExpansionTests.test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road) (origin='yuyang', target='liucheng')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_city_expansion.py", line 340, in test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road
+    self.assertEqual((quote['path'], quote['days']), ([origin, target], days))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['yuyang', 'liucheng'], 37) != (['yuyang', 'liucheng'], 36)
+
+First differing element 1:
+37
+36
+
+- (['yuyang', 'liucheng'], 37)
+?                           ^
+
++ (['yuyang', 'liucheng'], 36)
+?                           ^
+
+
+======================================================================
+FAIL: test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road (test_remake_city_expansion.CityExpansionTests.test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road) (origin='liucheng', target='yuyang')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_city_expansion.py", line 340, in test_lulong_branches_to_liucheng_and_lelang_keeps_its_direct_road
+    self.assertEqual((quote['path'], quote['days']), ([origin, target], days))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (['liucheng', 'yuyang'], 37) != (['liucheng', 'yuyang'], 36)
+
+First differing element 1:
+37
+36
+
+- (['liucheng', 'yuyang'], 37)
+?                           ^
+
++ (['liucheng', 'yuyang'], 36)
+?                           ^
+
+
+======================================================================
+FAIL: test_existing_logical_routes_and_all_city_positions_are_preserved (test_remake_route_corridors.RouteCorridorTests.test_existing_logical_routes_and_all_city_positions_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_route_corridors.py", line 232, in test_existing_logical_routes_and_all_city_positions_are_preserved
+    self.assertEqual(len(compiled), len(original) + len(self.navigation['land_roads'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     + len(self.navigation.get('river_routes', [])) + 1 + 23 + 26)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 465 != 422
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.169s
+
+FAILED (failures=3, errors=4)

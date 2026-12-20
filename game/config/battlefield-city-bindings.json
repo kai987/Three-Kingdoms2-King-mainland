@@ -17,7 +17,7 @@
       "role": "Literal source labels only; not a positional join."
     }
   ],
-  "city_count": 158,
+  "city_count": 160,
   "original_map_count": 30,
   "templates": {
     "original-00": {
@@ -1179,6 +1179,18 @@
       "kind": "regional_reuse",
       "reason_tc": "東莞沿用相鄰城池的區域戰場模板。",
       "reason_ja": "東莞は隣接都市と同じ地域の戦場テンプレートを共用します。"
+    },
+    "shangjun": {
+      "map_id": "original-02",
+      "kind": "regional_reuse",
+      "reason_tc": "上郡的膚施舊址按東漢并州區域共用「并州」戰場。",
+      "reason_ja": "上郡は後漢の并州に属し、「并州」の戦場を共用します。"
+    },
+    "dingxiang": {
+      "map_id": "original-02",
+      "kind": "regional_reuse",
+      "reason_tc": "定襄的善無舊址按東漢并州區域共用「并州」戰場。",
+      "reason_ja": "定襄は後漢の并州に属し、「并州」の戦場を共用します。"
     }
   }
 }

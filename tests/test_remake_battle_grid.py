@@ -50,10 +50,11 @@ class BattleGridTests(unittest.TestCase):
     def test_all_thirty_original_grids_and_all_city_bindings_are_reused(self):
         maps, cities = grid._library()
         self.assertEqual(len(maps), 30)
-        self.assertEqual(len(cities), 158)
+        self.assertEqual(len(cities), 160)
         self.assertEqual(grid.field_id('test-target'), 'original-09')
         self.assertEqual(grid.field_id('shujun'), cities['shujun'])
-        self.assertEqual(grid.field_id('shuofang'), 'original-02')
+        for city in ('shuofang', 'shangjun', 'dingxiang'):
+            self.assertEqual(grid.field_id(city), 'original-02')
         self.assertEqual(grid.field_id('wuyuan'), 'original-05')
         self.assertEqual(grid.field_id('yunzhong'), 'original-02')
         self.assertEqual(grid.field_id('xuantu'), grid.field_id('liaodong'))

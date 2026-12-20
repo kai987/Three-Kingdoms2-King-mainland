@@ -1,5 +1,7 @@
 {
   "cities": {
+    "shangjun": {"position": [567, 171], "coordinates": [109.75, 38.05], "terrain": "mountain"},
+    "dingxiang": {"position": [746, 68], "coordinates": [112.32, 40.08], "terrain": "mountain"},
     "hefei": {"position": [990, 416], "coordinates": [117.25, 31.88], "terrain": "plain"},
     "guangling": {"position": [1097, 387], "coordinates": [119.42, 32.41], "terrain": "plain"},
     "chaisang": {"position": [892, 552], "coordinates": [115.82, 29.65], "terrain": "plain"},
