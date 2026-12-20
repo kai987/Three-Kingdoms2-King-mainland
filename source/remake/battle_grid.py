@@ -444,12 +444,28 @@ def affected_units(battle, target, tid, foe):
     return result
 
 
-def movement_cost(state, unit, terrain):
+def movement_costs(state, unit):
     officer=state.officers[unit['id']]
     affinity = troop_types.effective_affinity(officer.person_id,officer.profile.terrain_affinity)
-    if not _int(affinity, 0, 2) or not _int(terrain, 0, 5):
+    if not _int(affinity, 0, 2):
         raise ValueError('Invalid movement affinity or terrain')
-    return MOVEMENT_COSTS[affinity][int(unit['troops'] >= 600)][terrain]
+    return MOVEMENT_COSTS[affinity][int(unit['troops'] >= 600)]
+
+
+def movement_cost(state, unit, terrain):
+    if not _int(terrain, 0, 5):
+        raise ValueError('Invalid movement affinity or terrain')
+    return movement_costs(state, unit)[terrain]
+
+
+# A row-major heap index breaks ties by y then x, exactly as the move quote.
+# Only the board shape is shared. No prices, positions or blockers survive a query.
+_CELLS = tuple((x, y) for y in range(ROWS) for x in range(COLUMNS))
+_NEIGHBORS = tuple(
+    tuple(ny*COLUMNS + nx for nx, ny in ((x, y-1), (x-1, y), (x+1, y), (x, y+1))
+          if 0 <= nx < COLUMNS and 0 <= ny < ROWS)
+    for x, y in _CELLS
+)
 
 
 def _paths(state, battle, actor, budget=None):
@@ -460,30 +476,36 @@ def _paths(state, battle, actor, budget=None):
     start = row['positions'][str(unit['id'])]
     source = (start['x'], start['y'])
     live = {str(other['id']) for side in SIDES for other in battle[side] if _live(battle, other)}
-    occupied = {(point['x'], point['y']) for key, point in row['positions'].items()
-                if key != str(unit['id']) and key in live}
-    classes = _field(battle)['classes']
-    enemy_camp = _field(battle)['camp'] if side=='attackers' else None
+    seen = bytearray(len(_CELLS))
+    for key, point in row['positions'].items():
+        if key in live:
+            seen[point['y']*COLUMNS + point['x']] = 1
+    field = _field(battle)
+    classes = field['classes']  # _library validates all terrain codes on load.
+    costs = movement_costs(state, unit)
+    enemy_camp = field['camp'] if side == 'attackers' else None
     distances, previous = {source: 0}, {}
-    queue = [(0, source[1], source[0])]
+    queue = [(0, source[1]*COLUMNS + source[0])]
     while queue:
-        cost, y, x = heappop(queue)
-        if distances.get((x, y)) != cost:
+        cost, index = heappop(queue)
+        here = _CELLS[index]
+        # The castle is a legal destination, never a corridor.
+        if here == enemy_camp and here != source:
             continue
-        # Entering the undefended enemy castle ends the battle immediately;
-        # it is a legal destination, never a corridor to a later destination.
-        if (x, y) == enemy_camp and (x, y) != source:
-            continue
-        for nx, ny in ((x, y-1), (x-1, y), (x+1, y), (x, y+1)):
-            if not (0 <= nx < COLUMNS and 0 <= ny < ROWS) or (nx, ny) in occupied:
+        for neighbor in _NEIGHBORS[index]:
+            if seen[neighbor]:
                 continue
-            proposed = cost + movement_cost(state, unit, classes[ny][nx])
+            # Every arrival pays the same destination cost. The first popped
+            # predecessor is cheapest, even when this step exceeds the budget.
+            seen[neighbor] = 1
+            point = _CELLS[neighbor]
+            nx, ny = point
+            proposed = cost + costs[classes[ny][nx]]
             if budget is not None and proposed > budget:
                 continue
-            if proposed < distances.get((nx, ny), float('inf')):
-                distances[(nx, ny)] = proposed
-                previous[(nx, ny)] = (x, y)
-                heappush(queue, (proposed, ny, nx))
+            distances[point] = proposed
+            previous[point] = here
+            heappush(queue, (proposed, neighbor))
     return source, distances, previous
 
 

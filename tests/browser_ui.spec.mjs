@@ -1017,6 +1017,22 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  await expect(map.locator('#city-road-bed-mask,[data-terrain-repair],image[href*="map-city-ground"]')).toHaveCount(0);
  const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)679 455/);expect(paths).toMatch(/(?:M|L)712\.909 310\.053/);expect(paths).toMatch(/(?:M|L)669 313/);
  await expect(map.locator('use.road-line[href="#map-land-geometry"]')).toHaveCount(1);
+ const ink=await map.locator('#map-land-geometry,path.road-underlay').evaluateAll(nodes=>{
+  const edges=new Set(),duplicates=[];
+  for(const node of nodes){
+   for(const part of node.getAttribute('d').split(/(?=M)/)){
+    const points=part.slice(1).split('L');
+    for(let i=1;i<points.length;i++){
+     const key=[points[i-1],points[i]].sort().join(':');
+     if(edges.has(key))duplicates.push(key);
+     edges.add(key);
+    }
+   }
+  }
+  return {count:edges.size,duplicates};
+ });
+ expect(ink.count).toBeGreaterThan(500);
+ expect(ink.duplicates).toEqual([]);
  const reachKeys=await map.locator('path.river-lane').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-river-reach')));expect(reachKeys.length).toBeGreaterThan(15);expect(reachKeys.every(Boolean)).toBe(true);expect(new Set(reachKeys).size).toBe(reachKeys.length);
  const layers=await map.evaluate(svg=>{const nodes=[...svg.children];return {bed:nodes.findIndex(n=>n.hasAttribute('data-city-road-bed')),firstCastle:nodes.findIndex(n=>n.classList.contains('city-hit'))};});expect(layers.bed).toBeLessThan(layers.firstCastle);
  // Diagnostic camera changes affect only SVG presentation in this isolated
@@ -3041,12 +3057,16 @@ test('Han Sui and the December 212 Shu opening remain playable with reviewed fro
 test('dated Xiaopei Qiao names and city scales appear in real scenario information',async({page},testInfo)=>{
  await opening(page);
  for(const[scenario,mapName,scale]of[
-  ['mainland217-07','沛國','普通城'],
-  ['mainland219-07','譙郡','普通城'],
-  ['mainland221-07','譙郡','大城'],
+  ['mainland217-07','沛','普通城'],
+  ['mainland219-07','譙','普通城'],
+  ['mainland221-07','譙','大城'],
  ]){
   await page.locator('#scenario').selectOption(scenario);
   await expect(page.locator('#city-jump option[value=qiao]')).toContainText(mapName+' ·');
+  for(const [id,label] of [['yan','燕'],['lu','魯']]){
+   await expect(page.locator('#city-jump option[value='+id+']')).toContainText(label+' ·');
+   await expect(page.locator('.city-hit[data-city='+id+']')).toHaveAttribute('aria-label',new RegExp('^'+label+'，'));
+  }
   await page.locator('#city-jump').selectOption('qiao');
   const info=page.locator('.city-information[data-inspected-city=qiao]');
   await expect(info).toBeVisible();
@@ -3058,7 +3078,7 @@ test('dated Xiaopei Qiao names and city scales appear in real scenario informati
  await page.locator('#city-jump').selectOption('dongjun');
  const puyang=page.locator('.city-information[data-inspected-city=dongjun]');
  await expect(puyang).toBeVisible();
- await expect(page.locator('#dialog-title')).toContainText('東郡');
+ await expect(page.locator('#dialog-title')).toContainText('東 ·');
  await expect(puyang.locator('[data-city-alias]')).toContainText('濮陽');
  await expect(puyang.locator('p.small').filter({hasText:/地形/})).toContainText('普通城');
  await page.locator('#dialog-language').selectOption('ja');

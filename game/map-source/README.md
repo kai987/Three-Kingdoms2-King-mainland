@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 2.26 陸路](../../docs/verification/map-226/) 以 geographic-metres.zlib 和 road-relief.zlib 離線調整主圖與全域地圖的道路。更新底層地理後，依序執行 `python3 -B game/build_land_chart.py` 與 `node game/build_map_bridges.cjs --geographic`，再以相同指令加上 `--check` 驗證。全域高程異動時，先用通過 extent.json 摘要檢查的原始格重製 road-relief.zlib。遊戲只載入產生的 land-chart.js 與橋位圖層。
+
 [Map 2.17 廣域圖](../../docs/verification/map-217/) 沿用下方 2.16 的戰役地理資料。先執行 `python3 -B game/build_extent.py build/m217 --fetch`，再執行 `node game/render_extent.cjs build/m217`。離線取樣使用 [182 張高程圖磚](extent-tiles.sha256) 及 [Natural Earth 向量資料](geographic-vectors.json)，背景、四季與遮罩的來源及輸出雜湊見 [extent.json](extent.json)。共用畫筆或地形讀取器有改動時，須一併重建兩種投影的繪製紀錄。遊戲只在切換時請求廣域圖資。
 
 [Map 2.16](../../docs/verification/map-216/) 的顯示地圖由 `python3 -B game/build_geography.py build/m216 --fetch` 重建，原料為固定雜湊的 77 張高程圖磚、Natural Earth 陸地、河川及湖泊、劇本城址、航道節點與 [海岸及邊界設定](../config/geographic-216.json)。之後依序執行 `node game/build_map_bridges.cjs --geographic`、`node game/render_regional_map.cjs`、`node game/render_seasons.cjs`。未加 `--geographic` 的舊橋梁與通行成本編譯仍使用原座標，服務既有行軍及存檔。

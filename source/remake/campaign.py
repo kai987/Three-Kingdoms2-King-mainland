@@ -1187,10 +1187,13 @@ class Campaign(TravelCampaign, ExpandedCampaign):
                 raise GameError('请先开始演练。')
             value = {'format': 'three-kingdoms-remake-save', 'version': 2,
                      'catalog_sha256': self.catalog.sha256, 'scenario': self.catalog.data['id'],
-                     'state': self.to_dict()}
+                     # The compact encoder consumes the entire state under lock.
+                     # Only its small recovery header can retain live references.
+                     'state': _wire_state(self.state) if compact else self.to_dict()}
             if compact:
                 from . import compact_save
                 value = compact_save.pack(value)
+                value['state'] = deepcopy(value['state'])
                 if len(canonical(value).encode()) + 100 > compact_save.MAX_FILE_BYTES:
                     raise GameError('存档超过容量上限。')
             return {**value, 'checksum': digest(value)}

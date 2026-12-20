@@ -93,8 +93,7 @@ def _remaining(game, battle, side):
 def _sources(game, state, battle):
     """Resolve each adjacent directional route once for this quote or AI phase."""
     target = battle['target']
-    from .route_network import denied
-    blocked = {}
+    from .route_network import attack_denied
     routes = {}
     for raw in game._known_routes(state):
         if target not in (raw['from'], raw['to']):
@@ -102,9 +101,7 @@ def _sources(game, state, battle):
         source = raw['to'] if raw['from'] == target else raw['from']
         if source in state.cities and route_allowed(game.catalog.data, raw, source, target):
             owner = state.cities[source].owner
-            if owner not in blocked:
-                blocked[owner] = denied(game, state, owner, attacks=True)
-            if raw['id'] in blocked[owner]:
+            if attack_denied(game, state, owner, raw['id']):
                 continue
             leg = evaluate_leg(game.catalog.data, raw, source, target, state.month)
             if leg['days'] > 0 and (winter_weather.stage(state)<2

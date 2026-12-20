@@ -11,6 +11,9 @@
   return [projection.origin[0]+k*Math.cos(n)*Math.sin(axis),
           projection.origin[1]-k*(c*Math.sin(n)-s*Math.cos(n)*Math.cos(axis))];
  }
+ // Node's geographic bridge survey uses the same overlays as the browser.
+ if(typeof module==='object'&&module.exports)require('./land-chart.js');
+ const roads=root.GameLandChart;
  const frontier=root.GameWorldChart;
  for(const [id,ll] of Object.entries(frontier?.sites||{})){
   cities[id]=project(...ll).map(n=>+n.toFixed(3));
@@ -81,7 +84,7 @@
  }
  const drawn=new Map();
  const write=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
- for(const [key,pts] of Object.entries({...paths,...frontier?.coast})){
+ for(const [key,pts] of Object.entries({...paths,...roads.paths,...frontier?.coast})){
   const [a,b]=key.split(':');
   drawn.set(key,write(pts));
   drawn.set(b+':'+a,write(pts.slice().reverse()));
@@ -103,7 +106,7 @@
   if(registered||!pack)return;
   for(const row of [...pack.regional_roads,...pack.sea_routes]){
    for(const [i,{points}] of row.draw.entries()){
-    const line=points.map(point);
+    const line=roads.frontier[row.id+'/'+i]?.slice()??points.map(point);
     if(i===0)line[0]=cities[row.from];
     if(i===row.draw.length-1)line[line.length-1]=cities[row.to];
     const a=points[0].join(' '),b=points.at(-1).join(' ');
@@ -128,16 +131,19 @@
   const s=base.seaPath(d,seen);
   if(s===null)return null;
   const projected=convert(s);
-  if(!seen)return projected;
-  // Different named sea legs may follow the same stretch after shoreline
-  // registration. Break the pen on a duplicate, never bridge over a gap.
+  return seen?uniqueSegments(projected,seen,'coast:'):projected;
+ }
+ // The underlying route, bridge lookup and march preview use complete paths.
+ // Only the static paint pass drops duplicates. Lift the pen across every gap.
+ function uniqueSegments(projected,seen,prefix='road:'){
+  if(!projected||projected.includes('Q'))return projected;
   let result='';
   for(const part of projected.split(/(?=M)/)){
    const points=part.slice(1).split('L');
    let pen=false;
    for(let i=1;i<points.length;i++){
     const a=points[i-1],b=points[i];
-    const key='coast:'+(a<b?a+':'+b:b+':'+a);
+    const key=prefix+(a<b?a+':'+b:b+':'+a);
     if(seen.has(key)){pen=false;continue;}
     seen.add(key);
     result+=(pen?'':'M'+a)+'L'+b;
@@ -151,8 +157,8 @@
   for(const [p,n] of atlas.divides)for(let i=p;i<p+n;i++)if(grid.costs[i])grid.costs[i]=10;
   grid.cellKm2=(grid.step/projection.units)**2;
  }
- root.GameMapLabelCosts={width:338,height:256,step:4,runs:atlas.labels};
+ root.GameMapLabelCosts={width:338,height:256,step:4,runs:roads.labels};
  root.GameMapRelief={width:676,height:512,step:2,runs:atlas.districts};
- root.GameMapRegistration=Object.freeze({registerWorld,position,path,bed,seaPath,applyDivides,labelCost:base.labelCost,
+ root.GameMapRegistration=Object.freeze({registerWorld,uniqueSegments,position,path,bed,seaPath,applyDivides,labelCost:base.labelCost,
   sourcePosition:base.position,point,wharf,project,layout,...layout(cities),units:projection.units});
 })(globalThis);

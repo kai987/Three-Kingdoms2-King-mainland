@@ -28,6 +28,23 @@ class BrowserRuntimeTests(unittest.TestCase):
             self.assertEqual(binary, dict(status=original['status'], body=original['body'].encode('utf-8')))
         self.assertEqual(_wire_state(game.state), game.to_dict())
 
+    def test_compact_save_packs_once_and_leaves_no_live_header_references(self):
+        from remake import compact_save
+        self.start()
+        game = self.runtime.session.game
+        original = game.export_save()
+        expected = compact_save.pack({k: v for k, v in original.items() if k != 'checksum'})
+        with patch.object(game, 'to_dict', wraps=game.to_dict) as full_copy, patch.object(
+                compact_save, 'pack', wraps=compact_save.pack) as pack:
+            saved = game.export_save(compact=True)
+            pack.assert_called_once()
+            full_copy.assert_not_called()
+        self.assertEqual(saved, dict(expected, checksum=digest(expected)))
+        saved['state']['extension'].clear()
+        self.assertEqual(game.export_save(), original)
+        game.state.cities[next(iter(game.state.cities))].grain += 1
+        self.assertNotEqual(game.export_save(compact=True)['deflate'], expected['deflate'])
+
     def test_compact_previews_preserve_existing_state_view(self):
         runtime = BrowserRuntime(self.paths, pack_previews(self.previews), self.identities[0])
         self.assertEqual(self.request('/api/state', runtime=runtime)[1]['catalog']['scenarios'], self.previews)

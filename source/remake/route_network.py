@@ -15,8 +15,10 @@ def available(route, year=None, month=None):
     if window and (('from' in window and date < tuple(window['from']))
                    or ('to' in window and date >= tuple(window['to']))):
         return False
+    if not route.get('closures'):
+        return True
     return not any(tuple(period['from']) <= date < tuple(period['to'])
-                   for period in route.get('closures', []))
+                   for period in route['closures'])
 
 
 def variants(routes):
@@ -53,6 +55,28 @@ def effective(routes, cities=None, year=None, month=None, *, blocked=()):
     return result
 
 
+def _attack_exempt(owner, a, b, enemy):
+    if a == owner:
+        return b
+    if b == owner:
+        return a
+    return enemy
+
+
+def attack_denied(game, state, owner, ident):
+    """One direct leg. Re-read control and treaties even in the same AI phase."""
+    entry = game.catalog.data.get('transit_control', {}).get(ident)
+    if not entry:
+        return False
+    from .historical_campaigns import transit_allowed
+    cities = state.cities
+    a, b, *via = entry
+    exempt = _attack_exempt(owner, getattr(cities.get(a), 'owner', None),
+                            getattr(cities.get(b), 'owner', None), getattr(game, '_relief_enemy', None))
+    return any(k in cities and cities[k].owner != exempt and
+               not transit_allowed(state, owner, cities[k].owner) for k in via)
+
+
 def denied(game, state, owner, *, attacks=False):
     """Filter physical legs before path search, without changing geography.
 
@@ -78,12 +102,7 @@ def denied(game, state, owner, *, attacks=False):
     for ident, (a, b, *via) in control.items():
         # A direct attack may enter only the target's own territory. For
         # ordinary movement even a friendly destination grants no exemption.
-        exempt = enemy
-        if attacks:
-            if owners.get(a) == owner:
-                exempt = owners.get(b)
-            elif owners.get(b) == owner:
-                exempt = owners.get(a)
+        exempt = _attack_exempt(owner, owners.get(a), owners.get(b), enemy) if attacks else enemy
         if any(k in owners and owners[k] not in permitted and owners[k] != exempt for k in via):
             closed.add(ident)
     result = frozenset(closed)

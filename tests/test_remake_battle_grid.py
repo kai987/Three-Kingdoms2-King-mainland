@@ -47,6 +47,20 @@ def position(battle, ident, x, y):
 
 
 class BattleGridTests(unittest.TestCase):
+    def test_native_candidates_read_one_cost_row_per_eligible_actor(self):
+        _, state, battle = fixture(2, 1)
+        result = [dict(out=[0], incoming=[0], attacks=[None], moves=[]) for _ in range(2)]
+        with patch.object(tactical_ai.ai_core, 'invoke', return_value=result) as invoke, patch.object(
+                grid.troop_types, 'effective_affinity', return_value=1) as affinity:
+            for troops in (599, 600):
+                battle['attackers'][0]['troops'] = troops
+                tactical_ai._rust_candidates(state, battle, battle['attackers'], battle['defenders'],
+                                             'attackers', 32, None, {1})
+                first, other = invoke.call_args.kwargs['friends']
+                self.assertEqual(first['costs'], list(grid.MOVEMENT_COSTS[1][int(troops >= 600)]))
+                self.assertNotIn('costs', other)
+            self.assertEqual(affinity.call_count, 2)
+
     def test_all_thirty_original_grids_and_all_city_bindings_are_reused(self):
         maps, cities = grid._library()
         self.assertEqual(len(maps), 30)
@@ -92,6 +106,34 @@ class BattleGridTests(unittest.TestCase):
                 actor['troops'] = troops
                 self.assertEqual(tuple(grid.movement_cost(state, actor, c) for c in range(6)), row)
                 self.assertTrue(all(cost > 0 for cost in row), 'Water and mountains are costly, not impassable')
+
+    def test_path_prices_once_per_query_and_reads_same_turn_changes(self):
+        _, state, battle = fixture()
+        actor = battle['attackers'][0]
+        state.officers[1].person_id = 'controlled'
+        position(battle, 1, 0, 0)
+        position(battle, 101, 2, 0)
+        field = plain()
+        with patch.object(grid, '_field', return_value=field), patch.object(
+                grid.troop_types, 'effective_affinity', wraps=grid.troop_types.effective_affinity) as cost:
+            actor['troops'] = 599
+            _, distances, previous = grid._paths(state, battle, 1, 2)
+            self.assertEqual(distances[1, 1], 2)
+            self.assertEqual(previous[1, 1], (1, 0))  # upper predecessor wins ties
+            self.assertNotIn((2, 0), distances)
+            self.assertEqual(cost.call_count, 1)
+            actor['troops'] = 600
+            position(battle, 101, 1, 0)
+            _, distances, previous = grid._paths(state, battle, 1, 4)
+            self.assertEqual(distances[1, 1], 4)
+            self.assertEqual(previous[1, 1], (0, 1))
+            self.assertNotIn((1, 0), distances)
+            self.assertEqual(cost.call_count, 2)
+            field['classes'][1][0] = 3
+            self.assertEqual(grid._paths(state, battle, 1, 4)[1], {(0, 0): 0})
+            state.officers[1].profile.terrain_affinity = 2
+            self.assertEqual(grid._paths(state, battle, 1, 4)[1][0, 1], 3)
+            self.assertEqual(cost.call_count, 4)
 
     def test_deployment_is_distinct_camp_first_and_rng_free(self):
         game, state, battle = fixture(10, 10)

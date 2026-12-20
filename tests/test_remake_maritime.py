@@ -4,6 +4,7 @@ from math import ceil
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'source'))
@@ -124,6 +125,28 @@ class MaritimeTests(unittest.TestCase):
                 restored = Campaign(self.catalog)
                 restored.load_save(saved,0)
                 self.assertEqual(restored.export_save(),saved)
+
+    def test_adjacent_checks_only_requested_legs_and_reads_live_territory(self):
+        from remake import battle_reinforcements
+        game = Campaign(self.catalog)
+        game.command('new', dict(faction='wu', seed=2026), 0)
+        state = game.state
+        game._ai_routes = self.data, {}
+        with using_backend('python'):
+            for owner in ('wu', 'shu', 'neutral'):
+                state.cities['hefei'].owner = owner
+                state.extension['diplomacy']['treaties'].pop('shu|wu', None)
+                for faction in ('wu', 'shu', 'wei', 'neutral'):
+                    closed = route_network.denied(game, state, faction, attacks=True)
+                    self.assertEqual(closed, {key for key in self.data['transit_control']
+                                     if route_network.attack_denied(game, state, faction, key)})
+                with patch.object(route_network, 'denied', wraps=route_network.denied) as scan:
+                    quote = game._travel_path(state, 'danyang', 'jiujiang', 'wu', 'land', adjacent=True)
+                    legs = battle_reinforcements._sources(game, state, {'target': 'jiujiang'})
+                    self.assertEqual(quote is not None, owner != 'shu')
+                    self.assertEqual('danyang:jiujiang:land' in [r['id'] for r in legs.get('danyang', ())],
+                                     owner != 'shu')
+                    scan.assert_not_called()
 
     def test_qiantang_and_hostile_territory(self):
         from remake import logistics, march_preview

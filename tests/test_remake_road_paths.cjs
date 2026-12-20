@@ -50,6 +50,7 @@ function renderCalls(start,end,extra){
   landMapPath:(points,options)=>{calls.push({points,options});return 'LAND';},...extra};
  const at=source.indexOf(start),until=source.indexOf(end,at);assert(at>=0&&until>at);
  vm.createContext(ctx);
+ vm.runInContext(source.slice(source.indexOf(' const ink=new Set(),bridgePaths='),source.indexOf(' const cityRoadBed=')),ctx);
  vm.runInContext(source.slice(source.indexOf(' const registeredPath='),source.indexOf(' const extras=preview?.road_additions')),ctx);
  if([' const regionalRoads=',' const navigableSeas='].includes(start)){
   ctx.drawnRiverReaches=new Set();

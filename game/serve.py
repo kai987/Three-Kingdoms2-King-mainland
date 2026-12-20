@@ -875,6 +875,7 @@ def main():
               '/map-corridors.js': ('map-corridors.js', 'text/javascript; charset=utf-8'),
               '/map-registration.js': ('map-registration.js', 'text/javascript; charset=utf-8'),
               '/map-geography.js': ('map-geography.js', 'text/javascript; charset=utf-8'),
+              '/land-chart.js': ('land-chart.js', 'text/javascript; charset=utf-8'),
               '/world-chart.js': ('world-chart.js', 'text/javascript; charset=utf-8'),
               '/project-map.js': ('project-map.js', 'text/javascript; charset=utf-8'),
               '/map-geo-bridges.js': ('map-geo-bridges.js', 'text/javascript; charset=utf-8'),

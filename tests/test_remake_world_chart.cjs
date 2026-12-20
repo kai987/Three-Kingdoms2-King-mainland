@@ -5,7 +5,7 @@ const {execFileSync}=require('node:child_process');
 const root=__dirname+'/../game/';
 const html=fs.readFileSync(root+'index.html','utf8');
 let last=-1;
-for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart',
+for(const name of ['map-relief','map-corridors','map-registration','map-geography','map-canal-data','world-chart','land-chart',
                     'project-map','map-geo-bridges','map-extent','map-administration']){
  const index=html.indexOf('/'+name+'.js');
  assert(index>last,name+' load order');last=index;
@@ -48,6 +48,47 @@ with open('game/data/campaigns/208-10.json',encoding='utf-8') as f:
     print(json.dumps(additions(json.load(f))))
 `],{cwd:root+'..'}));
 reg.registerWorld(pack);
+const pathOf=ps=>'M'+ps.map(p=>p.join(' ')).join('L');
+const forks=require('../docs/verification/map-226/forks.json');
+assert.equal(forks.length,13);
+function edges(d){
+ const result=[];
+ for(const part of d.split(/(?=M)/)){
+  const pts=part.slice(1).split('L');
+  for(let i=1;i<pts.length;i++)result.push([pts[i-1],pts[i]].sort().join(':'));
+ }
+ return result;
+}
+for(const wide of [false,true]){
+ GameMapExtent.select(wide);
+ const map=GameMapRegistration;
+ for(const [a,b,parts] of GameCanalLines){
+  let point=map.position({id:a});
+  for(const ps of parts){
+   const line=map.path(pathOf(ps)).slice(1).split('L');
+   assert.deepEqual(line[0].split(' ').map(Number),point);
+   assert.deepEqual(map.path(pathOf([...ps].reverse())).slice(1).split('L').reverse(),line);
+   point=line.at(-1).split(' ').map(Number);
+  }
+  assert.deepEqual(point,map.position({id:b}));
+ }
+ for(const [a,b] of forks){
+  const path=k=>{
+   const p=GameLandChart.paths[k]||GameLandChart.frontier[k]||GameMapGeography.paths[k];
+   return wide?GameMapExtent.convert(pathOf(p)):pathOf(p);
+  };
+  const ink=new Set(),both=path(a)+path(b),painted=map.uniqueSegments(both,ink);
+  assert(edges(painted).length<edges(both).length,a);
+  assert.deepEqual(edges(painted).sort(),[...new Set(edges(both))].sort(),a);
+  for(const k of [a,b])assert.equal(map.uniqueSegments('M'+path(k).slice(1).split('L').reverse().join('L'),ink),'');
+ }
+ const ink=new Set();
+ map.uniqueSegments('M3 1L2 1',ink);
+ assert.equal(map.uniqueSegments('M1 1L2 1L3 1L4 1',ink),'M1 1L2 1M3 1L4 1');
+}
+const relief=require('node:zlib').inflateSync(fs.readFileSync(root+'map-source/road-relief.zlib'));
+assert.equal(relief.length,936*900);
+
 GameMapExtent.select(true);
 const chart=GameMapRegistration;
 const rows=[...data.cities,...pack.cities],byId=new Map(rows.map(c=>[c.id,chart.position(c)]));
@@ -59,6 +100,10 @@ for(const r of [...pack.regional_roads,...pack.sea_routes]){
    const d=chart.path('M'+pts.map(p=>p.join(' ')).join('L'));
    const path=d.slice(1).split('L').map(s=>s.split(' ').map(Number));
    assert.deepEqual(p,path[0],r.id);
+   if(r.id.includes(':land'))for(let i=1;i<path.length;i++){
+    const [x,y]=path[i-1],dx=path[i][0]-x,dy=path[i][1]-y,n=Math.ceil(Math.hypot(dx,dy)*5);
+    for(let j=0;j<=n;j++)assert(relief[Math.floor((y+j*dy/n)/2)*936+Math.floor((x+j*dx/n)/2)],r.id);
+   }
    p=path.at(-1);
   }
   assert.deepEqual(p,byId.get(reverse?r.from:r.to),r.id);

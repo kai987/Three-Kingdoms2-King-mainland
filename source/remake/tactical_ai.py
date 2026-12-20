@@ -391,7 +391,7 @@ def _rust_candidates(state, battle, friends, enemies, own, damage_percent, game,
             value['cell'] = position['y'] * grid.COLUMNS + position['x']
             if (friend and points and (allowed is None or ident in allowed)
                     and not battle_conditions.movement_blocked(battle, ident)):
-                value['costs'] = [grid.movement_cost(state, person, tile) for tile in range(6)]
+                value['costs'] = list(grid.movement_costs(state, person))
                 sites = battle_services.seek(game, state, battle, person, own) if game is not None else []
                 goals[ident] = sites
                 value['sites'] = [dict(cell=site['y'] * grid.COLUMNS + site['x'], score=site['score']) for site in sites]

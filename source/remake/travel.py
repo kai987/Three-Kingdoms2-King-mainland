@@ -249,15 +249,22 @@ class TravelCampaign:
             return None
         if not adjacent and state.cities[target].owner != owner:
             return None
-        denied = route_network.denied(self, state, owner, attacks=adjacent)
+        # Direct attacks only test the physical legs joining this pair. Keep
+        # permissions out of the shared adjacency and current on every quote.
+        direct = adjacent and mode in ('fastest', 'land')
+        denied = frozenset() if direct else route_network.denied(self, state, owner, attacks=adjacent)
         graph = self._python_route_graph(state, denied=denied)
-        if mode in ('river','sea','special','explore'):
+        if direct or mode in ('river','sea','special','explore'):
             routes, adjoining, prepared = graph
             # A phase's dated adjacency is already shared with fastest-path
             # searches. A one-off player query can simply scan its own graph.
             if getattr(self, '_ai_routes', None) is not None:
                 routes = self._neighbors_by_origin(routes, adjoining, 'fastest').get(source, ())
-            if mode == 'explore':
+            if direct:
+                candidates = [row for row in routes if (mode != 'land' or row['mode'] == 'land')
+                              and (row['from'], row['to']) in ((source, target), (target, source))
+                              and not route_network.attack_denied(self, state, owner, row['id'])]
+            elif mode == 'explore':
                 raw = self._exploration_route(source,target)
                 if raw is None or raw['id'] in denied or raw['id'] in road_disasters.blocked(state) or any(row['mode']=='sea' and {row['from'],row['to']}=={source,target}
                                       for row in routes):
@@ -278,7 +285,9 @@ class TravelCampaign:
                     legs.append((leg,days))
             if not legs:
                 return None
-            leg,_=min(legs,key=lambda item:(item[1],item[0]['distance_km'],item[0]['id']))
+            # Fastest and land use catalog order for an exact tie, as in _walk_paths.
+            leg, _ = min(legs, key=lambda item: (item[1], item[0]['distance_km'],
+                                                  '' if direct else item[0]['id']))
             return self._quote([source,target],[leg])
         allowed = None if adjacent else {}
         return self._python_path_search(state, graph, source, {target}, owner, mode, allowed).get(target)
