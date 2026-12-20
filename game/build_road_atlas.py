@@ -22,7 +22,7 @@ const data=require('./data/campaigns/200-01.json');
 console.log(JSON.stringify({
  sites:data.cities.map(c=>r.position(c)),
  voyages:Object.values(routes).filter(row=>row.mode==='sea'&&row.parts.length===3)
-   .map(row=>[row.parts[1].start,row.parts[1].end,r.path(row.parts[1].d)]),
+   .map(row=>[row.parts[1].start,row.parts[1].end]),
  roads:Object.entries(routes).flatMap(([id,row])=>row.parts.filter(p=>p.mode==='land')
    .flatMap(p=>r.path(p.d,row.to).split(/(?=M)/).filter(Boolean).map(d=>[id,d])))
 }));
@@ -148,45 +148,107 @@ def trace(points, sample, cities):
     return previous[0][2]
 
 
-def shoals(voyages):
-    """Preserve previously discovered journeys. Detour only their painted
-    curves that would otherwise cut across the new coastline or islands.
+def shared_lanes(voyages):
+    """Join legacy and exploration ports to the same named fairways as fleets.
+    The map reuses a stroke in either direction. No extra embarking or stops.
     """
-    from maritime_network import navigator
-    sea, _ = surface()
+    from maritime_network import navigator, passage, sea_graph
     pin, sail = navigator()
-    lanes = {}
-    for start, end, d in voyages:
-        coords = [list(map(float, pt.split())) for pt in re.findall(r'[\d.]+ [\d.]+', d)]
-        # The registration layer supplies a smoothed series (M L Q ... L).
-        points = [coords[0], *coords[2:-1:2], coords[-1]]
-        if len(coords) == 2:
-            points = coords
-        # Test the same quadratic arcs as the SVG (not a spline through
-        # the control points, which can miss a shoal inside a bend).
-        def offshore():
-            for a, b, c in zip(coords[1::2], coords[2::2], coords[3::2]):
-                n = int(4*(dist(a,b)+dist(b,c)))+1
-                for i in range(n+1):
-                    t = i/n
-                    x, y = (u*(1-t)**2+2*v*t*(1-t)+w*t*t for u,v,w in zip(a,b,c))
-                    if int(y//2)*W+int(x//2) not in sea:
-                        return False
-            return True
-        if offshore():
+    graph = sea_graph()
+    # Canonical port -> displayed pier and nearest trunk junction.
+    ports = {
+        (1188,144): ([1188,144], 'east'), (1112,208): ([1113,205], 'donglai'),
+        (1048,233): ([1047,229], 'beihai'), (1283,201): ([1283,203], 'daifang'),
+        (552,868): ([567,921], 'west_gate'), (1120,688): ([1132,696], 'fujian'),
+        (796,824): ([743,779], 'pearl'), (716,852): ([709,835], 'maoming'),
+        (532,844): ([532,842], 'hepu'), (452,876): ([455,879], 'jiaozhi'),
+        (1056,140): ([1056,140], 'liaoxi'), (992,184): ([992,184], 'west'),
+        (1056,308): ([1056,308], 'shoal'), (1248,156): ([1248,156], 'lelang'),
+        (1176,428): ([1176,428], 'wujun'), (1148,568): ([1148,568], 'wenzhou'),
+        (1188,536): ([1188,536], 'kuaiji'), (400,908): ([400,908], 'jiaozhi'),
+        (436,996): ([436,996], 'jiaozhi'),
+    }
+    # Round promontories inshore. Keep strait and open-island crossings.
+    guides = {
+        ('shandong','islands'): [(1177,254),(1151,264)],
+        ('islands','shoal'): [(1129,282),(1105,302)],
+        ('jiangsu','banks'): [(1137,376)],
+        ('delta','zhoushan'): [(1191,445)],
+        ('zhoushan','zhejiang'): [(1208,500)],
+        ('quanzhou','shan'): [(1039,715),(1011,727)],
+        ('shan','south'): [(952,765),(914,776)],
+        ('south','pearl'): [(841,798),(810,811)],
+        ('pearl','maoming'): [(753,835),(728,850)],
+    }
+
+    def join(points):
+        path = []
+        for a, b in zip(points, points[1:]):
+            path.extend(sail(pin(*a), pin(*b))[int(bool(path)):])
+        if len(path)<2:
+            return points
+        path[0],path[-1] = points[0],points[-1]
+        return path
+
+    paths, refs = [], {}
+
+    def key(a,b):
+        return ':'.join(' '.join(map(str, p)) for p in (a,b))
+
+    def register(path):
+        if path[0]==path[-1]:
+            return []
+        forward,reverse = key(path[0],path[-1]),key(path[-1],path[0])
+        if reverse in refs:
+            return [-i for i in reversed(refs[reverse])]
+        if forward not in refs:
+            paths.append(path)
+            refs[forward] = [len(paths)]
+        return refs[forward]
+
+    for (a,b), via in guides.items():
+        original = graph[a][b]
+        lane = join([original[0], *via, original[-1]])
+        graph[a][b],graph[b][a] = lane,lane[::-1]
+    # The old Nanhai quay joins halfway along the westward trunk.
+    # Split that stroke once and cancel retracing across the junction.
+    pearl = graph['pearl']['maoming']
+    fork = min(range(len(pearl)), key=lambda i: dist(pearl[i], (747,835)))
+    left,right = register(pearl[:fork+1]), register(pearl[fork:])
+    refs[key(pearl[0],pearl[-1])] = left+right
+    for row in graph.values():
+        for lane in row.values():
+            register(lane)
+    access = {}
+    for port,(pier,name) in ports.items():
+        junction = next(iter(graph[name].values()))[0]
+        via = {(796,824): [[743,801],[747,822]], (436,996): [[418,927],[415,954]]}.get(port,[])
+        if port==(796,824):
+            access[port] = register(join([pier,*via,pearl[fork]])) + [-left[0]]
+        else:
+            access[port] = register(join([pier,*via,junction]))
+    for start,end in voyages:
+        a,b = tuple(start),tuple(end)
+        if key(a,b) in refs or key(b,a) in refs:
             continue
-        via = [points[0]]
-        for pt in points[1:-1]:
-            if dist(pt, via[-1]) >= 25 and dist(pt, points[-1]) > 14:
-                via.append(pt)
-        via.append(points[-1])
-        path = [list(map(int, via[0]))]
-        for a, b in zip(via, via[1:]):
-            path.extend(sail(pin(*a), pin(*b))[1:])
-        path[-1] = list(map(int, via[-1]))
-        key = ':'.join(' '.join(map(str, p)) for p in (start, end))
-        lanes[key] = path
-    return lanes
+        if a not in ports or b not in ports:
+            # Direct Taiwan–Luzon crossing via the Batanes channel.
+            assert (a,b)==((1120,688),(1134,925)), (a,b)
+            refs[key(a,b)] = register(join([[1132,696],[1109,758],[1143,820],[1132,923]]))
+            continue
+        names = passage(graph,ports[a][1],ports[b][1])
+        route = list(access[a])
+        for u,v in zip(names,names[1:]):
+            route.extend(register(graph[u][v]))
+        route.extend(-i for i in reversed(access[b]))
+        links = []
+        for signed in route:
+            if links and links[-1]==-signed:
+                links.pop()
+            else:
+                links.append(signed)
+        refs[key(a,b)] = links
+    return dict(paths=paths,refs=refs)
 
 
 def navigable_streams():
@@ -270,7 +332,7 @@ def build():
     costs = label_costs(water, (atlas.get(k,pts) for k,pts in strokes.items()))
     return ('// Generated by build_road_atlas.py\n'
             'globalThis.GameMapCorridors='+json.dumps(atlas,separators=(',',':'))+';\n'
-            'globalThis.GameMapSeaLanes='+json.dumps(shoals(data['voyages']),separators=(',',':'))+';\n'
+            'globalThis.GameMapSeaLanes='+json.dumps(shared_lanes(data['voyages']),separators=(',',':'))+';\n'
             'globalThis.GameMapRivers='+rivers+';\n'
             'globalThis.GameMapLabelCosts='+json.dumps(costs,separators=(',',':'))+';\n')
 

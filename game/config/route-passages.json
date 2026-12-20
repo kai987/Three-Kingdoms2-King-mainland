@@ -1,15 +1,15 @@
 {
   "sources": {
-    "game/config/atlas-28.json": "1c54342dc51868140060b7db966b85bed8e163d3708c717b5e7d601479074ded",
-    "game/map-realms.js": "352365a46bfb6d0a14804d20b9d626571d2d433b09742c9257c90f8168aa776b",
-    "game/config/route-geometry.json": "797f8bfc901d1d9b0d8c7edca723248fc30ba4dd6500ec3334585f83bfb56272",
-    "game/config/maritime-211.json": "306fcf1dfde4724d5ec52bba53dc07d38552561e2a4131a81da426491075ff54",
-    "game/config/river-bends-29.json": "da072fa5fb1e025c79dc3b0168e645419437f4dcc6f1f7ee3ee2c17dff72338b",
-    "game/maritime_network.py": "5552614964a1802b51726d409c1cb3230a64cb72ef1301f94e3d737ff78db3c8",
-    "game/map-relief.js": "4f5eaa770a32491c736b47c344056fd8e404c4c707e12ac43e413f25951b2047",
-    "game/map-corridors.js": "bc4f990e243b28c668edb18256ebad3932df4e6b190fc8d1916ae91472a02294",
-    "game/map-registration.js": "8f5b26344fc26968314a3d188fb03d4f5157afec1e2bd04b7d52117b049d54af",
-    "game/map-source/atlas-water.json": "58e6c88fd155301185e8cbb7b20ec303597eb93df499e383d4927c2f5849524b",
+    "game/config/atlas-28.json": "269dba92f5aa1e086a0b23e8288d548932c9e17a4b6d79a9c4519b7b9c645a3f",
+    "game/map-realms.js": "7baf38415119cb86300c60c2b1e5d86caab159af88dd8ff97a1a2c70f243f73a",
+    "game/config/route-geometry.json": "9e8f50c726094b6efee3bdb06a49372155d040909897530de3cf65f44e070e0c",
+    "game/config/maritime-211.json": "a8965d5dd38a0f2bce82bebc17d2b9b88c730e1e3e5b73d9daec42f1cc83ee90",
+    "game/config/river-bends-29.json": "cba2734337c91239bba1b7f57b8f161b1b60fae5e38e25f7800a6ab3bd2d4ed3",
+    "game/maritime_network.py": "4b981b8c10b45e5407e497e2ff558b67ccb766870ebdd842c9e6dbeb781b0e6d",
+    "game/map-relief.js": "a9d5e380f9818ef9bd3488e717fa3feedff1cce6d681aaec0c3b8e53da9c31ca",
+    "game/map-corridors.js": "edaa45ff2bdebb037ffbc98c9869025ced235e1a7299bd18407b384a6860d50e",
+    "game/map-registration.js": "54958eb5cd9c7919d70c26161529350e304fd49c97e2d419a4e6aa507ea4497f",
+    "game/map-source/atlas-water.json": "103f6df2e906d1b34821401b1efdd1f39ae86aef61dcc87aa48e78c7d58a4560",
     "game/map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
     "game/build_map_bridges.cjs": "c1f2b799d8a40f7b6f2a39af194dda90c8ae34016dd8bc93e786d40746ba0817"
   },
@@ -59,10 +59,10 @@
     "changshan:taiyuan:land": 0,
     "changshan:wei:land": 1,
     "changshan:zhongshan:land": 1,
-    "chenliu:henei:land": 1,
-    "chenliu:jiyin:land": 0,
-    "chenliu:qiao:land": 0,
-    "chenliu:yingchuan:land": 0,
+    "chenliu:henei:land": 2,
+    "chenliu:jiyin:land": 3,
+    "chenliu:qiao:land": 5,
+    "chenliu:yingchuan:land": 1,
     "dai:fanyang:land": 3,
     "dai:fanyang:land@0-1": 2,
     "dai:fanyang:land@0-2": 3,
@@ -85,8 +85,8 @@
     "danyang:wujun:land@0-2": 0,
     "danyang:wujun:land@1-2": 0,
     "danyang:xindu:land": 0,
-    "donghai:shanyang:land": 2,
-    "donghai:xiapi:land": 1,
+    "donghai:shanyang:land": 4,
+    "donghai:xiapi:land": 3,
     "dongjun:dongping:land": 0,
     "dongjun:jiyin:land": 0,
     "dongjun:shanyang:land": 0,
@@ -175,8 +175,8 @@
     "jincheng:wuwei:land": 2,
     "jiujiang:lujiang:land": 0,
     "jiujiang:qiao:land": 1,
-    "jiujiang:runan:land": 1,
-    "jiujiang:xiapi:land": 2,
+    "jiujiang:runan:land": 4,
+    "jiujiang:xiapi:land": 3,
     "jiujiang:yuzhang:land": 2,
     "jiujiang:yuzhang:land@0-1": 0,
     "jiujiang:yuzhang:land@0-2": 2,
@@ -205,7 +205,7 @@
     "longxi:wudu:land@1-2": 0,
     "lujiang:poyang:land": 3,
     "lujiang:qichun:land": 0,
-    "lujiang:runan:land": 1,
+    "lujiang:runan:land": 2,
     "luling:yuzhang:land": 0,
     "nanjun:wuling:land": 2,
     "nanjun:xiangyang:land": 2,
@@ -224,13 +224,13 @@
     "qi:shanyang:land@0-2": 0,
     "qi:shanyang:land@1-2": 0,
     "qianwei:shujun:land": 1,
-    "qiao:runan:land": 1,
-    "qiao:shanyang:land": 0,
+    "qiao:runan:land": 3,
+    "qiao:shanyang:land": 2,
     "qichun:yuzhang:land": 2,
-    "runan:yingchuan:land": 1,
-    "runan:yingchuan:land@0-1": 1,
-    "runan:yingchuan:land@0-2": 1,
-    "runan:yingchuan:land@1-2": 0,
+    "runan:yingchuan:land": 4,
+    "runan:yingchuan:land@0-1": 3,
+    "runan:yingchuan:land@0-2": 4,
+    "runan:yingchuan:land@1-2": 1,
     "runan:yiyang:land": 2,
     "runan:yiyang:land@0-1": 1,
     "runan:yiyang:land@0-2": 2,
@@ -317,14 +317,14 @@
     "hepu:zhuya:sea": 0,
     "jiaozhi:rinan:sea": 0,
     "hanzhong:jingzhao:ziwu": 0,
-    "yingchuan:nanyang:land": 2,
+    "yingchuan:nanyang:land": 3,
     "yuyang:liaoxi:lulong:land": 3,
     "yan:bohai:land": 3,
     "fanyang:hejian:land": 1,
-    "dongjun:chenliu:land": 0,
+    "dongjun:chenliu:land": 1,
     "xinggu:jiaozhi:land": 0,
     "fuxian:bajun:land": 1,
-    "xiapi:danyang:land": 3,
+    "xiapi:danyang:land": 4,
     "fengyi:hedong:pujin:land": 2,
     "nanjun:xiangyang:dangyang:land": 0,
     "yizhou:luzon:sea": 0,
@@ -337,11 +337,11 @@
     "zangke:bajun:land": 2,
     "zangke:fuling:land": 2,
     "jiangxia:changsha:land": 2,
-    "hefei:jiujiang:land": 0,
+    "hefei:jiujiang:land": 1,
     "hefei:lujiang:land": 0,
     "hefei:danyang:land": 1,
-    "guangling:xiapi:land": 2,
-    "guangling:danyang:land": 1,
+    "guangling:xiapi:land": 3,
+    "guangling:danyang:land": 2,
     "chaisang:qichun:land": 1,
     "chaisang:yuzhang:land": 1,
     "xicheng:hanzhong:land": 0,
@@ -356,17 +356,17 @@
     "hengyang:changsha:land": 0,
     "hengyang:xiangdong:land": 0,
     "xiangdong:guiyang:land": 0,
-    "yingchuan:xiangyang:land": 2,
+    "yingchuan:xiangyang:land": 3,
     "taiyuan:pingyang:land": 6,
     "poyang:jianan:land": 1,
     "anding:shuofang:land": 1,
     "shuofang:wuyuan:land": 0,
     "wuyuan:yunzhong:land": 0,
     "yunzhong:yanmen:land": 1,
-    "qiao:xiapi:land": 1,
+    "qiao:xiapi:land": 2,
     "beihai:donglai:land": 0,
-    "beihai:langya:land": 0,
-    "langya:donghai:land": 0,
+    "beihai:langya:land": 1,
+    "langya:donghai:land": 1,
     "jinan:taishan:land": 0,
     "taishan:shanyang:land": 0,
     "taishan:langya:land": 2,
@@ -374,12 +374,12 @@
     "yuyang:liucheng:land": 1,
     "liaodong:xuantu:land": 2,
     "xuantu:guonei:land": 0,
-    "chenliu:liang:land": 0,
+    "chenliu:liang:land": 3,
     "jiyin:liang:land": 0,
     "shanyang:pengcheng:land": 1,
-    "pengcheng:xiapi:land": 0,
-    "runan:ruyin:land": 1,
-    "qiao:ruyin:land": 2,
+    "pengcheng:xiapi:land": 1,
+    "runan:ruyin:land": 2,
+    "qiao:ruyin:land": 3,
     "zhangye:xihai:land": 0,
     "nanyang:nanxiang:land": 1,
     "xincheng:nanxiang:land": 0,
@@ -402,12 +402,12 @@
     "wuwei:xijun:land": 0,
     "zhangye:xijun:land": 0,
     "beihai:dongguan:land": 0,
-    "langya:chengyang:land": 0,
+    "langya:chengyang:land": 1,
     "guiyang:shixing:land": 0,
     "nanhai:shixing:land": 0,
     "lingling:shian:land": 0,
     "linhe:shian:land": 0,
-    "langya:dongguan:land": 0,
+    "langya:dongguan:land": 1,
     "dongguan:chengyang:land": 0,
     "jiangyang:bajun:river": 0,
     "bajun:fuling:river": 0,
@@ -454,8 +454,8 @@
     "luling:yuzhang:river": 0,
     "qiao:jiujiang:river": 0,
     "fuxian:bajun:river": 0,
-    "guangling:danyang:river": 0,
-    "guangling:wujun:river": 0,
+    "guangling:danyang:river": 1,
+    "guangling:wujun:river": 1,
     "chaisang:qichun:river": 0,
     "chaisang:lujiang:river": 0,
     "chaisang:poyang:river": 0,
@@ -471,6 +471,18 @@
     "xiangdong:lingling:river": 0,
     "jincheng:shuofang:river": 0,
     "qiao:xiapi:river": 1,
+    "lu:pengcheng:river": 0,
+    "pengcheng:xiapi:river": 0,
+    "chenliu:pengcheng:river": 0,
+    "chenliu:liang:river": 0,
+    "liang:xiapi:river": 0,
+    "chenliu:qiao:river": 0,
+    "yingchuan:ruyin:river": 0,
+    "ruyin:jiujiang:river": 0,
+    "runan:ruyin:river": 1,
+    "hefei:jiujiang:river": 0,
+    "xiapi:jiujiang:river": 0,
+    "xiapi:guangling:river": 0,
     "xindu:wujun:river": 0,
     "xindu:kuaiji:river": 0,
     "xuantu:liaodong:river": 0,
@@ -772,7 +784,8 @@
       "yinping",
       "jiameng",
       "zitong",
-      "fuxian"
+      "fuxian",
+      "guanghan"
     ],
     "baxi:yinping:land@0-1": [
       "baxi",
@@ -784,12 +797,14 @@
       "yinping",
       "jiameng",
       "zitong",
-      "fuxian"
+      "fuxian",
+      "guanghan"
     ],
     "baxi:yinping:land@1-2": [
       "zitong",
       "yinping",
-      "fuxian"
+      "fuxian",
+      "guanghan"
     ],
     "baxi:zitong:land": [
       "baxi",
@@ -937,8 +952,8 @@
       "shanyang",
       "xiapi",
       "langya",
-      "pengcheng",
-      "lu"
+      "lu",
+      "pengcheng"
     ],
     "dongjun:dongping:land": [
       "dongjun",
@@ -1154,6 +1169,11 @@
       "xihe",
       "pingyang"
     ],
+    "henan:hongnong:land": [
+      "henan",
+      "hongnong",
+      "hedong"
+    ],
     "henei:yingchuan:land": [
       "henei",
       "yingchuan",
@@ -1211,6 +1231,11 @@
       "jiujiang",
       "runan",
       "ruyin"
+    ],
+    "jiujiang:xiapi:land": [
+      "jiujiang",
+      "xiapi",
+      "pengcheng"
     ],
     "jiujiang:yuzhang:land": [
       "jiujiang",
@@ -1487,6 +1512,7 @@
     "wenshan:zitong:land@1-2": [
       "yinping",
       "zitong",
+      "guanghan",
       "fuxian"
     ],
     "wudu:yinping:land": [
@@ -1683,11 +1709,6 @@
       "xuantu",
       "guonei"
     ],
-    "shanyang:pengcheng:land": [
-      "shanyang",
-      "pengcheng",
-      "lu"
-    ],
     "pingyuan:leling:land": [
       "pingyuan",
       "leling",
@@ -1797,10 +1818,15 @@
     "henei:wei:river": [
       "henei",
       "wei",
-      "henan",
       "yingchuan",
-      "chenliu",
       "dongjun"
+    ],
+    "qinghe:pingyuan:river": [
+      "qinghe",
+      "pingyuan",
+      "dongping",
+      "jinan",
+      "bohai"
     ],
     "pingyuan:jinan:river": [
       "pingyuan",
@@ -1930,6 +1956,55 @@
       "jiujiang",
       "pengcheng",
       "hefei"
+    ],
+    "lu:pengcheng:river": [
+      "lu",
+      "pengcheng",
+      "shanyang"
+    ],
+    "chenliu:pengcheng:river": [
+      "chenliu",
+      "pengcheng",
+      "liang",
+      "jiyin",
+      "shanyang"
+    ],
+    "liang:xiapi:river": [
+      "liang",
+      "xiapi",
+      "qiao",
+      "pengcheng"
+    ],
+    "chenliu:qiao:river": [
+      "chenliu",
+      "qiao",
+      "liang",
+      "ruyin"
+    ],
+    "yingchuan:ruyin:river": [
+      "yingchuan",
+      "ruyin",
+      "chenliu",
+      "runan"
+    ],
+    "ruyin:jiujiang:river": [
+      "ruyin",
+      "jiujiang",
+      "qiao"
+    ],
+    "xiapi:jiujiang:river": [
+      "xiapi",
+      "jiujiang",
+      "donghai",
+      "hefei",
+      "pengcheng"
+    ],
+    "xiapi:guangling:river": [
+      "xiapi",
+      "guangling",
+      "donghai",
+      "hefei",
+      "danyang"
     ],
     "xindu:wujun:river": [
       "xindu",

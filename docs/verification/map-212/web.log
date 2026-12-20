@@ -1,0 +1,28 @@
+
+Running 1 test using 1 worker
+
+(node:84185) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Wuling 武陵 金旋
+常住 29,800 · 陸地約 42,870 km² · 待安置 0
+0.695 人/km²
+  ✓  1 [desktop-chromium] › docs/verification/map-212/chart.spec.mjs:3:1 › 208 Jin Xuan, Huai traffic, realm contrast and resident density (4.2s)
+
+  1 passed (8.3s)
+
+[WebServer] (node:84328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:84329) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  ✓  1 [desktop-chromium] › tests/browser_ui.spec.mjs:1518:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (7.9s)
+  ✓  2 [desktop-chromium] › tests/browser_ui.spec.mjs:3106:1 › map march preview shows the downstream route and a usable detour against a one-way restriction (13.1s)
+
+  ✓  3 [desktop-chromium] › tests/browser_ui.spec.mjs:4687:1 › march preview discloses a downstream depot shortage before moving officers (9.0s)
+
+  ✓  4 [desktop-chromium] › tests/browser_ui.spec.mjs:5445:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (21.5s)
+
+  4 passed (52.5s)

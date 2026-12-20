@@ -9,17 +9,19 @@
   convoy:['運輸','輸送'],chibi:['赤壁','赤壁'],jianan:['建安大疫','建安の大疫'],luoyang:['洛陽大疫','洛陽の大疫']};
  const formatter=new Intl.NumberFormat('en-US');
  const number=n=>Number.isFinite(n)?formatter.format(n):'—';
- const display=(n,metric)=>number(n)+(metric==='density'&&Number.isFinite(n)?'%':'');
- function prepare({active,game,catalog}){
+ const display=(n,metric)=>number(n)+(metric==='density'&&Number.isFinite(n)?' 人/km²':'');
+ function prepare(context){
+  const {active,game,catalog}=context;
+  const areas=context.realms?.areas?.(context);
   const rows=[],byId=new Map(),owners=new Set(),flows=[];
   for(const site of active){
    const {id}=site,owner=game.cities[id]?.owner;
    const population=catalog.city_development?.cities?.[id]?.population??game.extension?.city_development?.cities?.[id]?.population;
-   const cap=catalog.city_agriculture?.[id]?.population_cap;
+   const area=areas?.get(id);
    const recovery=catalog.facilities?.cities?.[id]?.recovery;
    const disease=catalog.map_epidemics?.cities?.[id];
-   const row={id,owner,site,population,cap,disease,waiting:recovery?.waiting??0,flows:[],
-    density:cap>0&&Number.isFinite(population)?Math.round(100*population/cap):null,lost:disease?.lost??0};
+   const row={id,owner,site,population,area,disease,waiting:recovery?.waiting??0,flows:[],
+    density:area>0&&Number.isFinite(population)?population/area:null,lost:disease?.lost??0};
    byId.set(id,row);rows.push(row);
    if(owner)owners.add(owner);
    const party=recovery?.flight?.transit;
@@ -63,8 +65,9 @@
   const visible=report.rows.filter(row=>matches(row,settings));
   const selected=new Set(visible.map(r=>r.id));
   const flows=report.flows.filter(m=>selected.has(m.origin)||selected.has(m.target));
-  const scale=Math.max(1,...report.rows.map(row=>row[metric]||0));
+  const scale=Math.max(0,...report.rows.map(row=>row[metric]||0))||1;
   stage.querySelector('#people-key').innerHTML=`<strong>${metrics[metric][+ja]} · ${visible.length}${ja?'都市':'城'}</strong>
+   ${metric==='density'?'<span>▂▅█ '+(ja?'推定':'估算')+' · 人/km²</span>':''}
    <span class="people-pending">◆ ${ja?'未定住':'待安置'}</span><span class="people-alert">✚ ${ja?'疫病':'疫情'}</span>
    <span data-flow="transit">⇢ ${ja?'移動中':'在途'}</span><span data-flow="arrived">➜ ${ja?'今旬到着':'本旬抵達'}</span>`;
   stage.querySelector('#people-flows').innerHTML=flows.map(f=>arrow(f,report,position,escape)).join('');
@@ -73,7 +76,11 @@
   for(const r of visible){
    const [x,y]=position(r.site),radius=14+11*Math.sqrt((r[metric]||0)/scale);
    const level=r.disease?.phases.length?r.disease.level:0;
-   if(r[metric]>0)rings.push(`<circle class="people-ring" cx="${x}" cy="${y}" r="${radius.toFixed(1)}"/>`);
+   if(metric==='density'&&r.density!=null){
+    const height=32*r.density/scale;
+    rings.push(`<g class="people-column" data-site="${escape(r.id)}" data-density="${r.density}" transform="translate(${x-20} ${y+8})">
+     <rect y="${-height}" width="6" height="${height}" rx=".85"/><path d="M-1 0H7"/></g>`);
+   }else if(r[metric]>0)rings.push(`<circle class="people-ring" cx="${x}" cy="${y}" r="${radius.toFixed(1)}"/>`);
    badges.push(`<g data-people-city="${escape(r.id)}" transform="translate(${x} ${y})">
    ${r.waiting?'<path class="people-pending" d="M-17 4l6 6-6 6-6-6Z"/>':''}
    ${level?`<g data-epidemic="${level}" transform="translate(17 11)"><rect x="-10" y="-7" width="21" height="14" rx="4"/>
@@ -95,9 +102,10 @@
    `<button type="button" data-people-${field}="${id}" aria-pressed="${settings[field]===id}">${t(...label)}</button>`).join('');
   const option=(key,name)=>`<option value="${escape(key)}"${key===scope?' selected':''}>${escape(name)}</option>`;
   const owners=[...report.owners].sort((a,b)=>Number(b===game.player)-Number(a===game.player));
+  const peak=Math.max(0,...report.rows.map(r=>r[metric]||0))||1;
   const body=rows.map(r=>{
    const d=r.disease;
-   const lines=[`${t('常住','居住者')} ${number(r.population)} · ${t('密度','密度')} ${display(r.density,'density')} · ${t('待安置','未定住')} ${number(r.waiting)}`];
+   const lines=[`${t('常住','居住者')} ${number(r.population)} · ${t('陸地約','陸地約')} ${number(r.area)} km² · ${t('待安置','未定住')} ${number(r.waiting)}`];
    for(const m of r.flows){
     const label=m.status==='transit'?t('在途','移動中'):t('本旬抵達','今旬到着');
     lines.push(`<span data-flow="${m.status}">${label} · ${escape(city(m.origin))} → ${escape(city(m.target))} · ${number(m.people)}</span>`);
@@ -124,7 +132,9 @@
    const actor=actions?catalog.facilities.cities[r.id].eligible_actors[0]:null;
    if(actor!=null&&context.officerName)lines.push(t('執行武將','担当武将')+' · '+escape(context.officerName(actor)));
    return `<div><button type="button" data-locate="${escape(r.id)}">
-    <span><strong>${escape(city(r.id))}</strong> <em>${escape(owner(r.id))}</em>${lines.map(line=>'<small>'+line+'</small>').join('')}</span>
+    <span><strong>${escape(city(r.id))}</strong> <em>${escape(owner(r.id))}</em>
+    ${r[metric]==null?'':`<i class="people-meter" aria-hidden="true"><i style="width:${100*r[metric]/peak}%"></i></i>`}
+    ${metric==='density'?'':`<small>${t('密度','密度')} ${display(r.density,'density')}</small>`}${lines.map(line=>'<small>'+line+'</small>').join('')}</span>
     <b>${display(r[metric],metric)}</b></button>
     ${actions?`<div class="people-orders">${actions}</div>`:''}</div>`;
   }).join('');
@@ -133,7 +143,7 @@
    ${option('',t('全勢力','全勢力'))}${owners.map(k=>option(k,k==='neutral'?'空城':faction(k))).join('')}</select>
    <span>${rows.length} / ${report.rows.length}</span></div>
    <div class="grain-tabs">${tabs('filter',filters)}</div><div class="grain-metrics">${tabs('metric',metrics)}</div></div>
-   <p class="grain-hint">${t('密度按常住人口 ÷ 城鎮產糧人口上限計算。圓環隨所選數值變大，箭頭表示遷移方向。','密度は居住者数 ÷ 食糧生産の人口上限。円の大きさは選択値、矢印は移動方向です。')}
+   <p class="grain-hint">${t('密度＝常住人口 ÷ 估算陸地面積，扣除河湖與海域。柱高以全部城池最高密度為準，箭頭表示遷移方向。','密度＝居住者数 ÷ 河川・湖・海を除く推定陸地面積。棒の高さは全都市の最大密度を基準とし、矢印は移動方向を示します。')}
    ${catalog.map_epidemics?.court_closed?t('洛陽停朝，本月河南持有勢力每旬少一枚命令書。','洛陽の朝会中止により今月は河南の領主の命令書が毎旬一枚減ります。'):''}
    ${catalog.map_epidemics?t('疫損留存至退疫後三旬。每城每旬限一令，耗命令書一枚。救治減損一半，隔離減損兩成並暫停流民往來，均自下旬起三旬。','損失は終息後三旬まで表示。都市ごとに今旬一回、命令書一枚。次の三旬は救護で損失半減、隔離で二割減と避難民の移動停止。'):''}</p>
    <div class="topic-rows grain-rows">${body||`<p>${t('無符合條件的城池。','該当する都市はありません。')}</p>`}</div></div>`;

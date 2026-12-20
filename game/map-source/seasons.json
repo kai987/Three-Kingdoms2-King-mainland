@@ -3,16 +3,16 @@
   "chromium": "156.0.8078.4",
   "inputs": {
     "render_seasons.cjs": "b3659829104aa444ba1da2c5deea5a847644f71ec7d2ee1b3e1a0d081759a45a",
-    "map-relief.js": "4f5eaa770a32491c736b47c344056fd8e404c4c707e12ac43e413f25951b2047",
+    "map-relief.js": "a9d5e380f9818ef9bd3488e717fa3feedff1cce6d681aaec0c3b8e53da9c31ca",
     "map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
     "map-source/regional-metres.zlib": "e8df75c4e71d42809996d574955779464e340344a751909d5cfa8eb76717ff09",
-    "map-source/atlas-water.json": "58e6c88fd155301185e8cbb7b20ec303597eb93df499e383d4927c2f5849524b"
+    "map-source/atlas-water.json": "103f6df2e906d1b34821401b1efdd1f39ae86aef61dcc87aa48e78c7d58a4560"
   },
   "outputs": {
-    "assets/map-spring.webp": "d6cf9921c547f2c00528bd611493ed7613518e2ba39da3f677bce36926db01f4",
-    "assets/map-summer.webp": "9ae4a5d90782a378d5131a8caa3125d1204046b2da989905263b7c62a6fc2e74",
-    "assets/map-autumn.webp": "f7ef43afadf0a671333cd2d4df610d28b08393f09de5181ca3842fa10b293124",
-    "assets/map-winter.webp": "ccb5777f889d144a5dc45ffbe33323b3fad3f95fd35e4cddab49f48dc7cf04d9",
-    "assets/map-land.png": "ead1321643241bae2a5e4123d9257e75a8d1573ae55ec67a5a1268ec21e1c4c9"
+    "assets/map-spring.webp": "6a4bbf5f4d91c0bc58c2935a2afeae8ce3956ae6d3e8c977dfaa26c46b95634a",
+    "assets/map-summer.webp": "9e746f9e1555d48520d653520025e23a94f8b7e354646188f5ae00bcb08b3f61",
+    "assets/map-autumn.webp": "428f0791e4299c421f31a27a6fde91fc7e8a4b2d009a9cd3fa6170a4cc2acd4d",
+    "assets/map-winter.webp": "58f62cdc5d31a4dc7124ddf2b4cc6185e5bef07c653794f087500f930f793ee2",
+    "assets/map-land.png": "cdea3f02cb1929d547919e91d9644e50112efadf454bc29b922951de3df32233"
   }
 }

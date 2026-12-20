@@ -70,7 +70,11 @@ def road_index():
         return tuple(dict.fromkeys(ids[piece['d']] for part in parts if part['mode'] == 'land'
                                    for piece in part['pieces']))
 
-    for key, raw in sorted(geometry.items()):
+    # New shared docks must not steal the physical identity stored in old
+    # closures and repair orders (e.g. Qiao and Hefei at Jiujiang).
+    from .map_211_legacy import EXTRA
+    for key in sorted(geometry, key=lambda k: (k in EXTRA, k)):
+        raw = geometry[key]
         for i, part in enumerate(raw['parts']):
             if part['mode'] == 'land':
                 for j, piece in enumerate(part['pieces']):

@@ -1219,7 +1219,10 @@ function renderMap(){
  }).flatMap(r=>(r.draw||[]).map((part,index)=>{
   if(!firstAccess(part))return '';
   if(part.mode!=='land'&&!firstLane(part))return '';
-  const d=part.mode!=='land'?(globalThis.GameMapRegistration?.path(smoothMapPath(part.points))??smoothMapPath(part.points)):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});if(!d)return '';
+  const stream=part.mode==='land'?null:smoothMapPath(part.points);
+  const shared=part.mode==='sea'?globalThis.GameMapRegistration?.seaPath?.(stream,drawnRiverReaches):null;
+  const d=stream?(shared??globalThis.GameMapRegistration?.path(stream)??stream):registeredPath(part.points,{smooth:false,from:index===0?r.from:null,to:index===r.draw.length-1?r.to:null});
+  if(!d)return '';
   if(part.mode==='river')return `<path class="river-lane" d="${d}" data-river-reach="${escapeHtml(part.reach_id)}" data-river-route="${escapeHtml(r.id)}"/>`;
   const discovered=discoveredIds.has(r.id||[r.from,r.to].sort().join(':'));
   return part.mode==='sea'?`<path class="coastal-lane${discovered?' discovered-lane':''}" d="${d}" data-coastal-route="${r.from}-${r.to}" data-sea-route="${escapeHtml(r.id||r.from+'-'+r.to)}"${discovered?' data-discovered-route="'+escapeHtml(r.id||r.from+'-'+r.to)+'"':''}/>`:`<g data-access-road="${r.from}-${r.to}-${index}"><path class="road-underlay" d="${d}"/><path class="road-line" d="${d}"/></g>`;

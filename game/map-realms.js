@@ -201,6 +201,34 @@
   return {paths,edges:shared};
  }
 
+ // Scale the artistic sheet by the same regional control bands as
+ // build_regional_relief.py. Never count open sea or inland water.
+ function landAreas(grid,zones,sites){
+  const {width,height,step,costs}=grid;
+  const totals=new Float64Array(sites.length);
+  // Approximate degrees of longitude per band. The south is stretched
+  // horizontally, and Taiwan, Hainan and Luzon have their own scales.
+  const bands=[[0,42.6,93.8,109,116.8,128.4],[320,34.85,98.7,109.4,117.2,128.2],
+   [660,25.6,99,108.8,116.2,125.8],[1024,17.1,98.2,108.6,117.9,127]];
+  const xs=[0,520,950,1352],rad=Math.PI/180;
+  for(let row=0;row<height;row++){
+   const y=(row+.5)*step,k=bands.findIndex(b=>b[0]>y),a=bands[k-1],b=bands[k];
+   const t=(y-a[0])/(b[0]-a[0]),lat=a[1]+t*(b[1]-a[1]);
+   const unit=(6371.009*rad*step)**2*Math.cos(lat*rad);
+   const scales=xs.slice(1).map((x,i)=>unit*(a[1]-b[1])/(b[0]-a[0])*
+    ((a[i+3]-a[i+2])*(1-t)+(b[i+3]-b[i+2])*t)/(x-xs[i]));
+   for(let col=0;col<width;col++){
+    const p=row*width+col,id=zones[p];
+    if(!id||costs[p]===3)continue;
+    const x=(col+.5)*step;
+    totals[id-1]+=x>=526&&x<670&&y>=835?unit/(42*44):
+     x>=1074&&x<1200&&y>=908?unit/(29*25):
+     x>1100&&x<1216&&y>650&&y<800?unit/(32*33):scales[x<520?0:x<950?1:2];
+   }
+  }
+  return new Map(sites.map(([id],i)=>[id,Math.round(totals[i])]));
+ }
+
  function geography(relief){
   let grid,key,result;
   return (sites,world)=>{
@@ -209,7 +237,7 @@
    grid??=unpack(relief);
    if(world.x||world.y||world.width!==grid.width*grid.step||world.height!==grid.height*grid.step)return null;
    const zones=partition(grid,sites);
-   result={...trace(grid,zones,sites.length),zones,grid};
+   result={...trace(grid,zones,sites.length),zones,grid,areas:landAreas(grid,zones,sites)};
    key=signature;
    return result;
   };
@@ -395,7 +423,7 @@
      <button type="button" data-only="seat" aria-pressed="false">${icon(crown)}${base} ${seats.size}</button>
      <button type="button" data-only="conflict" aria-pressed="false" ${targets.size?'':'disabled'}>${icon(conflict)}${battle} ${targets.size}</button></div>
     ${root?.GameMapLandscape?.legend(context.language==='ja')||''}
-    <p>${t('疆域依地形與城主推算。實線分隔勢力，虛線接中立地，斜紋標示可見的進攻目標。','地形と所属都市から推定。実線は勢力境界、破線は中立地との境、斜線は確認済みの攻撃目標です。')}</p>
+    <p>${t('郡界按參考圖與地形推估。青白雙線分隔勢力，點線接中立地，斜紋標示可見的進攻目標。','郡界は参考図と地形から推定。青白の二重線は勢力境界、点線は中立地との境、斜線は確認済みの攻撃目標です。')}</p>
    </div><div class="topic-rows realm-rows">${sections.join('')}</div>`;
   }
   function control(button,modal,context){
@@ -412,7 +440,10 @@
    modal.scrollTop=0;
    return true;
   }
-  return {status,paint,reset,list,control};
+  function areas({active,position,world}){
+   return geometry(active.map(c=>[c.id,...position(c)]),world)?.areas;
+  }
+  return {status,paint,reset,list,control,areas};
  }
  const api={unpack,seed,partition,trace,geography,titleSites,headquarters,contested,borders,create};
  if(typeof module==='object'&&module.exports)module.exports=api;

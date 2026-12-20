@@ -139,7 +139,7 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
  const catalog=require('../game/data/campaigns/200-01.json');
  const sites=Object.fromEntries(catalog.cities.map(c=>[c.id,position(c).join(' ')]));
  const routes=Object.values(require('../game/config/route-geometry.json').routes);
- assert.equal(routes.length,552);
+ assert.equal(routes.length,564);
  let straits=0;
  const connections=new Set();
  const first=d=>d.match(/^M([\d.]+ [\d.]+)/)[1],last=d=>d.match(/([\d.]+ [\d.]+)$/)[1];
@@ -163,12 +163,12 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
    if(part.mode==='sea'){
     const ports={'1112 208':'1113 205','1048 233':'1047 229','1283 201':'1283 203','1120 688':'1132 696','1134 925':'1132 923','552 868':'567 921',
                  '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879'};
-    if(/Q(?:622 908|623 909) /.test(d))straits++;
-    const rerouted=GameMapSeaLanes[first(part.d)+':'+last(part.d)];
-    if(rerouted)assert.equal(d,context.smoothMapPath(rerouted),label+' new shoal detour');
-    else if(!ports[first(part.d)]&&!ports[last(part.d)]&&!d.includes('Q622 908 ')&&!d.includes('Q615 998 ')){
-     assert.equal(d,part.d,label+' outside new coasts');
-    }
+    const links=GameMapSeaLanes.refs[first(part.d)+':'+last(part.d)]||
+                GameMapSeaLanes.refs[last(part.d)+':'+first(part.d)];
+    assert(links?.length,label+' belongs to the shared fairway graph');
+    assert.equal(GameMapRegistration.seaPath(part.d),d);
+    assert.equal(new Set(links.map(Math.abs)).size,links.length,label+' no retracing');
+    if(links.some(i=>Math.abs(i)===Math.abs(GameMapSeaLanes.refs['619 865:565 871'][0])))straits++;
     assert.equal(first(d),ports[first(part.d)]||first(part.d));
     assert.equal(last(d),ports[last(part.d)]||last(part.d));
    }else if(part.mode==='river'){
@@ -188,11 +188,11 @@ console.log('road paths: semantic endpoints, preview board, native-grid junction
   assert.equal(last(military),sites[row.to],label);
   assert.equal(military,row.parts.map(part=>path(part.d,row.to)).join(''),label+' columns match preview');
  }
- assert.equal(straits,52+2+2,'Old strait transits plus Jianan and Xindu to Hepu and Jiaozhi');
+ assert.equal(straits,69,'Crossings through the shared Qiongzhou Strait');
  for(const key of Object.keys(GameMapCorridors))assert(connections.has(key),key);
  const {city_road_bed}=require('../game/assets/map-presentation.json');
  const trunks=GameMapRegistration.bed(city_road_bed.path).split(/(?=M)/);
  const unmatched=trunks.map(d=>[first(d),last(d)].sort().join(':')).filter(k=>!connections.has(k));
  assert.deepEqual(unmatched,[],'every visible trunk belongs to a usable route');
- console.log('Map 2.11:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
+ console.log('Map 2.12:',changes.length,'moved sites,',routes.length,'connected routes,',straits,'strait passages, registered rivers and matching military curves');
 }

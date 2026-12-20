@@ -1,0 +1,33 @@
+............................................................................................................................................
+----------------------------------------------------------------------
+Ran 140 tests in 109.602s
+
+OK
+
+map_people
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+map_realms
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+map_topics
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+map_terrain
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+map_bridges
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+road_paths
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.12: 38 moved sites, 564 connected routes, 69 strait passages, registered rivers and matching military curves
+route_geometry
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+route_options
+route choices: physical-path aliases, independent alternatives, directed identity, route kinds, stable sorting, explicit exploration, fallback and immutable browser/Node interface passed
+march_worker
+march Worker: road-input quote caching, in-flight batch reuse, read-only snapshots, month/ownership/active-city/discovery/player/geometry invalidation, bounded LRU/context disposal, pending eviction, stale batches/previews, empty routes, unsupported/error/timeout fallbacks passed
+Rust/WASM parity: 26933Python reference vectors passed; raw ABI buffers reused; no RNG/state access.

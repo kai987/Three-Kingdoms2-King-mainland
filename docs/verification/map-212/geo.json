@@ -1,0 +1,232 @@
+{
+  "catalogs": 29,
+  "input_routes": 564,
+  "compiled_routes": 564,
+  "graph_nodes": 198,
+  "graph_strokes": 274,
+  "unmatched": [],
+  "shared_city_pass_through": [
+    {
+      "id": "anding:tianshui:land",
+      "via": [
+        "fufeng"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "anping:wei:land",
+      "via": [
+        "julu",
+        "zhao"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "baxi:yinping:land",
+      "via": [
+        "zitong"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "dai:fanyang:land",
+      "via": [
+        "shanggu"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "dai:yan:land",
+      "via": [
+        "shanggu"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "danyang:lujiang:land",
+      "via": [
+        "jiujiang"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "danyang:wujun:land",
+      "via": [
+        "wuxing"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "fengyi:hedong:land",
+      "via": [
+        "hongnong"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "gaoliang:hepu:land",
+      "via": [
+        "cangwu"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "gaoliang:yulin:land",
+      "via": [
+        "cangwu"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "guanghan:wenshan:land",
+      "via": [
+        "shujun"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "guanghan:zitong:land",
+      "via": [
+        "fuxian"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "hanzhong:zitong:land",
+      "via": [
+        "jiameng"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "hedong:xihe:land",
+      "via": [
+        "shangdang"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "henei:yingchuan:land",
+      "via": [
+        "henan"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "jiujiang:yuzhang:land",
+      "via": [
+        "lujiang"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "liaodong:liaoxi:land",
+      "via": [
+        "changli"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "longxi:tianshui:land",
+      "via": [
+        "nanan"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "longxi:wudu:land",
+      "via": [
+        "nanan"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "nanjun:xiangyang:land",
+      "via": [
+        "yiyang"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "qi:shanyang:land",
+      "via": [
+        "dongping"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "runan:yingchuan:land",
+      "via": [
+        "chenliu"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "runan:yiyang:land",
+      "via": [
+        "xiangyang"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "shanggu:yuyang:land",
+      "via": [
+        "yan"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "tianshui:wudu:land",
+      "via": [
+        "nanan"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "wenshan:zitong:land",
+      "via": [
+        "yinping"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    },
+    {
+      "id": "xiangyang:xincheng:land",
+      "via": [
+        "nanyang"
+      ],
+      "policy": "Logical transit required at each active city; inactive city sites remain continuous road junctions"
+    }
+  ],
+  "curvature": {
+    "land": {
+      "min": {
+        "id": "hefei:jiujiang:river",
+        "ratio": 0.9999999071523343
+      },
+      "max": {
+        "id": "chenliu:liang:land",
+        "ratio": 2.410958484848485
+      }
+    },
+    "sea": {
+      "min": {
+        "id": "xindu:liaodong:sea",
+        "ratio": 1
+      },
+      "max": {
+        "id": "explore:donghai:beihai:sea",
+        "ratio": 4.305827395683102
+      }
+    },
+    "river": {
+      "min": {
+        "id": "qichun:lujiang:river",
+        "ratio": 1
+      },
+      "max": {
+        "id": "jiangxia:qichun:river",
+        "ratio": 1.2607358020012294
+      }
+    }
+  }
+}

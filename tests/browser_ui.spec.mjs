@@ -5472,7 +5472,9 @@ for version, turn in ((15,13),(16,19),(17,22)):
  await list.locator('#people-owner').selectOption('wei');
  await expect(row.locator('b')).toHaveText(before.state.extension.city_development.cities.wei.population.toLocaleString('en-US'));
  await list.locator('[data-people-metric=density]').click();
- await expect(row.locator('b')).toHaveText(/^[0-9,]+%$/);
+ await expect(row.locator('b')).toHaveText(/^[0-9,.]+ 人\/km²$/);
+ await expect(row.locator('.people-meter')).toBeVisible();
+ await expect(page.locator('#people-marks .people-column')).toHaveCount(7);
  await expect(row).toContainText('潛伏');
  await expect(row).toContainText('11 / 12');
  expect(await list.evaluate(el=>el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().bottom<=innerHeight)).toBe(true);

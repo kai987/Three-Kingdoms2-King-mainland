@@ -112,46 +112,22 @@
   }
   return d+'L'+points[n-1].join(' ');
  }
- // Join the Pearl estuary approach to the strait or to Rinan's offshore
- // passage before smoothing. A single voyage can use both channels.
- function voyages(d,a,b){
-  const points=[a.split(' ').map(Number),...Array.from(d.matchAll(/Q([\d.]+) ([\d.]+)/g),m=>[+m[1],+m[2]]),b.split(' ').map(Number)];
-  if(a==='743 779'||b==='743 779'){
-   // From the estuary, fork outside the islands. Westbound traffic
-   // skips the old eastern approach instead of doubling back to it.
-   const arriving=b==='743 779';
-   if(arriving)points.reverse();
-   const channel=[[743,788],[743,799],[745,805],[746,811],[747,815],[745,822],[745,826]];
-   if(points.at(-1)[0]<745){
-    const join=points.findIndex(([x],index)=>index>0&&x<=740);
-    points.splice(1,join-1,...channel,[748,837]);
-   }else points.splice(1,0,...channel,[768,832]);
-   if(arriving)points.reverse();
-  }
-  const eastbound=points[0][0]<points.at(-1)[0];
-  if(eastbound)points.reverse();
-  // Round the Red River delta outside the coastal islands. Preserve
-  // both port endpoints even on the short Hepu–Jiaozhi crossing.
-  if(points.at(-1)[0]<=455){
-   const west=points.at(-1)[0];
-   const first=points.findIndex(([x,y],i)=>i>0&&x<532&&x>=444&&y<899);
-   if(first>0){
-    let end=first;
-    while(end<points.length-1&&points[end][0]>=444&&points[end][1]<899)end++;
-    const via=points[0][0]===455?[[462,886],[459,900]]:
-      [[510,875],[486,887],...(west===455?[[470,889]]:[[463,898],[441,904]])];
-    points.splice(first,end-first,...via);
-   }else if(points[0][0]===455)points.splice(1,0,[462,886],[459,900]);
-  }
-  const southern=points.some(([x,y])=>x===564&&y===980);
-  const i=points.findIndex(([x,y])=>x>=572&&x<670&&y>=868&&y<=908);
-  if(i<1)return series(eastbound?points.reverse():points);
-  let j=i;
-  while(j<points.length-1&&points[j][0]>=(southern?540:566))j++;
-  const channel=southern?[[675,938],[648,970],[615,998],[580,1012],[539,1002]]
-                         :[[671,899],[646,908],[622,908],[601,911],[581,911],[565,904]];
-  points.splice(i,j-i,...channel);
-  return series(eastbound?points.reverse():points);
+ // Signed reach IDs give the same chart to fleet previews and the
+ // background. Only the background suppresses already painted reaches.
+ function seaPath(d,seen){
+  const atlas=root.GameMapSeaLanes,pair=endpoints(d);
+  if(!atlas||!pair)return null;
+  const [a,b]=pair;
+  let links=atlas.refs[a+':'+b];
+  if(!links)links=atlas.refs[b+':'+a]?.slice().reverse().map(i=>-i);
+  if(!links)return null;
+  return links.map(index=>{
+   const id=Math.abs(index);
+   if(seen?.has(id))return '';
+   seen?.add(id);
+   const points=atlas.paths[id-1];
+   return series(index>0?points:points.slice().reverse());
+  }).join('');
  }
  // Published campaigns retain the canonical port and travel time. Move
  // each visual endpoint on both sides of the sea/land transfer.
@@ -159,11 +135,8 @@
    '796 824':'743 779','716 852':'709 835','532 844':'532 842','452 876':'455 879','763 432':'710 426'};
  function project(piece,arriving){
   const pair0=endpoints(piece),rivers=root.GameMapRivers;
-  if(pair0&&root.GameMapSeaLanes){
-   const [a,b]=pair0;
-   const lane=root.GameMapSeaLanes[a+':'+b],back=root.GameMapSeaLanes[b+':'+a];
-   if(lane||back)return series(lane||back.slice().reverse());
-  }
+  const sea=seaPath(piece);
+  if(sea!==null)return sea;
   if(pair0&&rivers){
    const [from,to]=pair0;
    const line=rivers[from+':'+to],back=rivers[to+':'+from];
@@ -174,8 +147,6 @@
   const base=stroke(pier,arriving),pair=endpoints(base);
   if(!pair)return base;
   const [a,b]=pair;
-  if(base.includes('Q580 872 ')||base.includes('Q596 876 ')||base.includes('Q564 980 ')||
-     (([a,b].some(p=>['743 779','455 879','532 842'].includes(p)))&&base.includes('Q')))return voyages(base,a,b);
   const south='638 363',north='642 321';
   const start=a===south&&b===north?'650 308':forks[a]||a;
   const end=b===south&&a===north?'650 308':forks[b]||b;
@@ -213,6 +184,38 @@
  // Broad administrative divides, compared with CCTS ad0262. These raise
  // crossing costs only for the territory renderer, never for the pathfinder.
  const divides=[
+  // Reference-map divisions registered to local valleys and watershed saddles.
+  [[72,44],[66,65],[76,85],[62,106],[79,132],[73,154]], // 敦煌、酒泉
+  [[167,48],[157,70],[163,98],[151,118],[162,145]],
+  [[210,138],[225,158],[251,164],[273,153],[300,158],[343,146]],
+  [[306,177],[292,205],[278,223],[288,251],[310,264]],
+  [[317,378],[356,372],[393,385],[429,373],[466,381],[503,375],[544,387]], // 秦嶺
+  [[126,437],[159,425],[208,452],[240,439],[282,447]],
+  [[253,500],[283,508],[319,496],[359,514],[393,508]],
+  [[285,609],[325,600],[371,614],[405,604],[439,620]],
+  [[763,133],[770,161],[757,186],[770,212],[755,246],[766,270]], // 太行
+  [[845,112],[865,126],[895,119],[916,124],[957,113]],
+  [[921,175],[928,198],[906,217],[892,244],[908,258]],
+  [[1090,44],[1081,65],[1088,92],[1076,113],[1094,129]],
+  [[1236,81],[1245,99],[1267,112],[1280,100],[1312,115]],
+  [[960,247],[983,255],[1002,247],[1025,270],[1050,263]],
+  [[931,285],[933,303],[949,321],[973,320],[992,332],[1014,320]],
+  [[864,320],[850,333],[854,348],[873,357],[863,377]],
+  [[920,327],[933,344],[920,367],[926,381]],
+  [[973,339],[981,365],[995,377],[972,401],[965,423]],
+  [[1031,334],[1026,356],[1036,368],[1058,382]],
+  [[756,422],[794,433],[821,426],[852,437],[878,450],[904,437],[927,442]],
+  [[1010,415],[1037,431],[1075,424],[1096,441],[1120,434]],
+  [[1034,486],[1068,481],[1089,493],[1115,482],[1140,490]],
+  [[589,524],[617,536],[651,521],[677,527],[694,519]],
+  [[729,468],[751,478],[744,502],[763,522],[752,548]],
+  [[776,569],[789,595],[773,618],[790,650],[779,681]],
+  [[969,511],[998,528],[989,556],[1004,572],[992,603],[1000,630],[978,675]], // 武夷
+  [[1042,574],[1077,580],[1103,566],[1126,591],[1154,586]],
+  [[604,679],[639,689],[670,678],[714,707],[753,697],[793,717],[835,705],[860,721]],
+  [[825,729],[868,713],[912,722],[944,713],[962,739]], // 南海、建安
+  [[691,752],[682,775],[690,793],[672,808],[679,834]],
+  [[473,787],[482,807],[463,836],[474,860]],
   [[620,288],[643,286],[662,291],[679,290],[688,285]], // 平陽、河東
   [[621,327],[654,325],[675,322],[693,318],[713,317],[741,320],[760,316]], // 河南、河內
   [[683,286],[690,298],[686,317]], // 河東、河內
@@ -230,7 +233,7 @@
    const [x,y]=line[i-1],[u,v]=line[i],length=Math.ceil(Math.hypot(u-x,v-y));
    for(let j=0;j<=length;j++){
     const p=Math.floor((y+(v-y)*j/length)/step)*width+Math.floor((x+(u-x)*j/length)/step);
-    if(costs[p])costs[p]=10;
+    if(costs[p]&&costs[p]!==3)costs[p]=10;
    }
   }
  }
@@ -259,5 +262,5 @@
   const y=Math.max(0,Math.floor(t/step)),v=Math.min(height,Math.ceil(b/step));
   return u>x&&v>y?(totals[v*stride+u]-totals[v*stride+x]-totals[y*stride+u]+totals[y*stride+x])/((u-x)*(v-y)):0;
  }
- root.GameMapRegistration=Object.freeze({position,path,bed,applyDivides,labelCost});
+ root.GameMapRegistration=Object.freeze({position,path,seaPath,bed,applyDivides,labelCost});
 })(globalThis);

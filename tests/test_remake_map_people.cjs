@@ -20,14 +20,15 @@ const layers={},trigger={querySelector:()=>({}),setAttribute(){}};
 const bar={dataset:{},setAttribute(){},querySelector:()=>trigger,querySelectorAll:()=>[]};
 const stage={dataset:{},querySelector:key=>key==='#map-topics'?bar:(layers[key]??={})};
 const text=x=>x;
-const context={active,game,catalog,stage,escape:text,owner:text,faction:text,position:s=>[s.x,s.y],
+let reads=0;
+const context={realms:{paint(){},reset(){},areas(){reads++;return new Map([['a',2500],['b',500],['c',0]]);}},active,game,catalog,stage,escape:text,owner:text,faction:text,position:s=>[s.x,s.y],
  language:'zh-Hant',busy:()=>false,network(){},revision:1};
 const before=JSON.stringify({game,catalog});
 const report=people.prepare(context);
 assert.deepEqual([...people.values(report,'population')],[['a',52000],['b',0],['c',300]]);
-assert.deepEqual([...people.values(report,'density')],[['a',104],['b',0]]);
+assert.deepEqual([...people.values(report,'density')],[['a',20.8],['b',0]]);
 assert.deepEqual([...people.values(report,'lost')],[['a',600],['b',0],['c',0]]);
-assert.deepEqual([...people.values(report,'density',{filter:'epidemic'})],[['a',104]]);
+assert.deepEqual([...people.values(report,'density',{filter:'epidemic'})],[['a',20.8]]);
 assert.deepEqual([...people.values(report,'population',{scope:'wu'})],[['b',0]]);
 assert.equal(report.flows.length,2);
 const row=report.byId.get('a');
@@ -52,9 +53,13 @@ assert.notEqual(arrows[0][1],arrows[1][1]);
 for(const [filter,count] of [['waiting',1],['epidemic',1],['flow',3],['all',3]]){
  const body=people.list(context,report,{...settings,filter,metric:'density'},text,(tc,ja)=>ja);
  assert.equal((body.match(/data-locate=/g)||[]).length,count);
- assert.match(body,/最盛/);assert.match(body,/104%/);
+ assert.match(body,/最盛/);assert.match(body,/20[.]8 人\/km²/);assert.match(body,/2,500 km²/);
+ assert.match(body,/people-meter/);
  assert.doesNotMatch(body,/4,000|NaN|undefined/);
 }
+people.paint(context,report,{...settings,metric:'density'});
+assert.match(layers['#people-marks'].innerHTML,/data-density="20.8"/);
+assert.equal(reads,1);
 assert.equal(JSON.stringify({game,catalog}),before);
 assert.deepEqual([cityScans,moveScans],[1,1]);
 const topics=create();

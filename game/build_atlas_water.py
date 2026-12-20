@@ -127,7 +127,7 @@ def redraw(old,sea):
             x,y,w,h = (int(rect.get(k)) for k in ('x','y','width','height'))
             for j in range(y,y+h,2):
                 for i in range(x-136,x+w-136,2):
-                    replace = (name=='yellow' and i>=292 or name=='yangtze' and i>=335
+                    replace = (name=='yellow' or name=='yangtze' and i>=335
                                or name in ('han','huai') or name=='pearl' and i>=611)
                     (retired if replace else protected).add(j//2*W+i//2)
     water = old - (retired-protected)

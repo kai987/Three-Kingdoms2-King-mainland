@@ -27,6 +27,12 @@ assert.deepEqual(R.unpack(packed),land);
 const build=R.geography(packed);
 const geometry=build(sites,land);
 assert.equal(build(structuredClone(sites),land),geometry,'Same coordinates share the traced geometry');
+assert.equal(build(structuredClone(sites),land).areas,geometry.areas);
+// All four test cells have the same scale. Sea and river cells must add nothing.
+const sample=(...values)=>R.geography({width:4,height:1,step:2,
+ runs:btoa(String.fromCharCode(...values.map(v=>v*64)))})([['port',0,0]],{x:0,y:0,width:8,height:2}).areas.get('port');
+assert.equal(sample(1,3,3,1),sample(1,2,0,0));
+assert.ok(sample(1,1,1,1)>sample(1,3,3,1));
 assert.equal(build(sites,{...land,width:8}),null);
 assert.notEqual(build(sites.slice(1),land),geometry,'Founding or retiring a city invalidates geometry');
 const city=(id,owner,...officers)=>({id,owner,roster:{officer_ids:officers}});

@@ -51,7 +51,8 @@ class MarchPreviewTests(unittest.TestCase):
                     route_id = f'qiao:xiapi:{mode}'
                     self.assertEqual(option['path'], [source, target])
                     self.assertEqual(option['route_ids'], [route_id])
-                    self.assertEqual(option['days'], {'land': 9, 'river': river_days}[mode])
+                    # Eight days on the road plus the two distinct crossings.
+                    self.assertEqual(option['days'], {'land': 8+2, 'river': river_days}[mode])
 
                     geometry = GEOMETRY[route_id]
                     parts = geometry['parts'] if source == geometry['from'] else reversed(geometry['parts'])

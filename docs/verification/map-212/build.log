@@ -1,0 +1,44 @@
+a9d5e380f9818ef9bd3488e717fa3feedff1cce6d681aaec0c3b8e53da9c31ca map-relief.js 36124
+{"sha256": "269dba92f5aa1e086a0b23e8288d548932c9e17a4b6d79a9c4519b7b9c645a3f", "inputs": {"config/river-bends-29.json": "cba2734337c91239bba1b7f57b8f161b1b60fae5e38e25f7800a6ab3bd2d4ed3", "config/river-network.json": "1d013d7c41c2c08b4de52f36f257a6ea37e45394faffcf8a48f4dfaaec0fce90", "map-source/historic-water.svg": "24cf80474725fbcf3b841c9af8bdcdd4fe2c673d5ff212ba9a218a8af358b723", "config/southern-29.json": "aa4d855bdf977f321d7b9d0d8837bb2a662544a3a037ae9cae2186671a447201"}, "lakes": 8, "rivers": 68, "additional": 8350}
+{"check": false, "output": {"path": "game/assets/map-western-range.png", "sha256": "a81b045168ed0c3a6229d80fb9a296fe3f6a3d15dd4846747d4f62869ea1fe23", "rgba_sha256": "0963f1cfa8341685859f0acea52209d782dd973a2ac14dffdf5ec706a5260244"}, "art_pixels": 63868, "applied_pixels": 62250, "protected_art_pixels": 1618, "protected_pixels": 558485, "island_pixels_changed": 32644, "surface_pixels_changed": 360272, "outside_art_pixels_unchanged": 952508}
+{"schema":"regional-map-v2","chromium":"156.0.8078.4","ridges":[27,13,6,5,47,42,120,63,30],"pixels":[5408,4096],"sea":87016,"water":17022,"anchors":"f3fbbf28aa6397528dbfdf2e0e010ceea25e44aae3ccbf15ceee0325d006f97c","forts":{"assets/map-fort-normal.webp":"ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c","assets/map-fort-large.webp":"c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8","assets/map-fort-giant.webp":"379fb84ce9522b57300fe468c54ad7e968ab98c84b3b3deea7813b62ab45b6e9","assets/map-fort-outpost.webp":"eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"},"inputs":{"render_regional_map.cjs":"563482ebfb97da569f123e413d214ab15a3a1bd051ae0d8c06967c1815db5537","config/southern-29.json":"aa4d855bdf977f321d7b9d0d8837bb2a662544a3a037ae9cae2186671a447201","build_map_relief.py":"4d5cbb1d046748cfde3ed42877d46710feabe9bff85c8b8852fb2bf5ffb89f1e","config/atlas-28.json":"269dba92f5aa1e086a0b23e8288d548932c9e17a4b6d79a9c4519b7b9c645a3f","map-source/atlas-water.json":"103f6df2e906d1b34821401b1efdd1f39ae86aef61dcc87aa48e78c7d58a4560","build_atlas_water.py":"7978283a26be4d49c613937eba02971560b09822673495c6ac7ddf0e9ea2b17b","map-source/regional-land.png":"e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7","map-source/ridges.png":"cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8","map-source/forts.png":"046b5f4ab4aa85848843e306525f6f6dbd2164254071717b1a3680728585af4f","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-relief.js":"a9d5e380f9818ef9bd3488e717fa3feedff1cce6d681aaec0c3b8e53da9c31ca","map-source/regional-metres.zlib":"e8df75c4e71d42809996d574955779464e340344a751909d5cfa8eb76717ff09","build_regional_relief.py":"e02353a1b5fe4353b8e23fa8070101060178558713e64a975f8f9f3d8a2938c7","map-source/elevation-tiles.sha256":"28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768","config/water-corrections.json":"26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2"},"output":"assets/map-regions.webp","sha256":"7e912a8d6cd15b33595446bb600c7b97321041527388a01fe8306da1c69619dc","bytes":8626284}
+{"bytes":3390549,"sha256":"60426d9e6a3dfeeab63e1c11aeb7c83bfb2f50545f366caa9baa12e025f01336","schema":"map-seasons-v1","chromium":"156.0.8078.4","inputs":{"render_seasons.cjs":"b3659829104aa444ba1da2c5deea5a847644f71ec7d2ee1b3e1a0d081759a45a","map-relief.js":"a9d5e380f9818ef9bd3488e717fa3feedff1cce6d681aaec0c3b8e53da9c31ca","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-source/regional-metres.zlib":"e8df75c4e71d42809996d574955779464e340344a751909d5cfa8eb76717ff09","map-source/atlas-water.json":"103f6df2e906d1b34821401b1efdd1f39ae86aef61dcc87aa48e78c7d58a4560"},"outputs":{"assets/map-spring.webp":"6a4bbf5f4d91c0bc58c2935a2afeae8ce3956ae6d3e8c977dfaa26c46b95634a","assets/map-summer.webp":"9e746f9e1555d48520d653520025e23a94f8b7e354646188f5ae00bcb08b3f61","assets/map-autumn.webp":"428f0791e4299c421f31a27a6fde91fc7e8a4b2d009a9cd3fa6170a4cc2acd4d","assets/map-winter.webp":"58f62cdc5d31a4dc7124ddf2b4cc6185e5bef07c653794f087500f930f793ee2","assets/map-land.png":"cdea3f02cb1929d547919e91d9644e50112efadf454bc29b922951de3df32233"}}
+{"strokes": 451, "guided": 24, "traced": 321}
+{
+  "output": "game/assets/map-bridges.json",
+  "legs": 648,
+  "bridges": 234
+}
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": false}
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 533,
+  "baked_strokes": 218,
+  "dynamic_strokes": 323,
+  "water_crossings": 252,
+  "unique_bridges": 235,
+  "baked_bridges": 130,
+  "dynamic_bridge_paths": 90,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-172",
+    "bridge-173"
+  ],
+  "zangke_fuling": [
+    "bridge-172",
+    "bridge-174"
+  ]
+}
+
++ for tool in build_campaigns build_atlas_water build_road_atlas
++ nice -n 15 python3 -B game/build_campaigns.py --check
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
++ for tool in build_campaigns build_atlas_water build_road_atlas
++ nice -n 15 python3 -B game/build_atlas_water.py --check
+{"sha256": "269dba92f5aa1e086a0b23e8288d548932c9e17a4b6d79a9c4519b7b9c645a3f", "inputs": {"config/river-bends-29.json": "cba2734337c91239bba1b7f57b8f161b1b60fae5e38e25f7800a6ab3bd2d4ed3", "config/river-network.json": "1d013d7c41c2c08b4de52f36f257a6ea37e45394faffcf8a48f4dfaaec0fce90", "map-source/historic-water.svg": "24cf80474725fbcf3b841c9af8bdcdd4fe2c673d5ff212ba9a218a8af358b723", "config/southern-29.json": "aa4d855bdf977f321d7b9d0d8837bb2a662544a3a037ae9cae2186671a447201"}, "lakes": 8, "rivers": 68, "additional": 8350}
++ for tool in build_campaigns build_atlas_water build_road_atlas
++ nice -n 15 python3 -B game/build_road_atlas.py --check
+{"strokes": 451, "guided": 24, "traced": 321}
+
+{"output": "./build/web", "files": 5172, "bytes": 703833708, "commit": "cf82a2fad10762567bce98e7e8cb9187ac4ed2af", "content_sha256": "c0d64edf9de4add2ae2a6498f84bed36dcd7a902dae249036f2c3ea80dd50332"}

@@ -87,7 +87,13 @@ class RoadDisasters(DisasterFixture):
         self.assertEqual(sum(len(ids.split()) for _, ids in rd.REGIONS), len(rd.ZONES))
         self.assertEqual(set(rd.ZONES), set(self.session.game.catalog.map_cities))
         index = rd.road_index()
-        self.assertEqual(len(index.curves), 514)
+        self.assertEqual(len(index.curves), 530)
+        # Retain the pre-2.12 id even though Hefei sorts ahead of Qiao.
+        pier = '736a2ff7f108cf67'
+        self.assertIn(pier, index.sections['qiao:jiujiang:river'])
+        self.assertIn(pier, index.sections['hefei:jiujiang:river'])
+        with patch.dict(self.session.game.state.extension, {rd.POOL: {'closures':[{'piece':pier}]}}):
+            self.assertTrue({'qiao:jiujiang:river','hefei:jiujiang:river'} <= rd.blocked(self.session.game.state))
         state = self.session.game.state
         for road in ('fengyi:hedong:pujin:land', 'nanjun:xiangyang:dangyang:land'):
             (piece,) = index.sections[road]

@@ -16,6 +16,13 @@ HISTORY = dict(basis='史載通航與水系的遊戲概化，港位、航段、�
                sources=['https://zh.wikisource.org/wiki/三國志/卷' + n for n in ('01', '08', '47')])
 
 
+HUAI_HISTORY = dict(
+    basis='依淮泗、鴻溝及邗溝水運記載取主要平原航段。接駁港、方向分段與速度屬遊戲估算。',
+    sources=['https://zx.huaian.gov.cn/col/14069_277241/art/m/17460288/1747637401495hPy2hIzP.html',
+             'https://chiculture.org.hk/tc/china-five-thousand-years/2558',
+             'https://zh.wikisource.org/zh-hant/三國志/卷28'])
+
+
 def navigator():
     """Use the painted ocean mask. Prefer a little clearance off headlands."""
     mask, _ = surface()
@@ -109,6 +116,17 @@ def channels():
     bends = json.loads((CONFIG/'river-bends-29.json').read_text())
     bends['tributaries'] = {**json.loads((CONFIG/'atlas-28.json').read_text())['rivers'],
                             **bends['tributaries']}
+    # Reuse the chartered Huai trunk. Index sections downstream, so
+    # upstream connections reverse both the geometry and the speed choice.
+    west = [[816,432], *bends['reaches']['huai:runan:wo'], [904,386]]
+    arms = {
+        'huai_west': west[5:10],
+        'huai_east': [*west[9:], *bends['reaches']['huai:wo:jiujiang'], [945,381]],
+        'huai_mid': [[945,381], *bends['reaches']['huai:jiujiang:xiapi'], [996,379]],
+        'huai_lower': bends['unserved']['huai:old-mouth'],
+    }
+    for key, knots in arms.items():
+        bends['tributaries'][key] = ['淮水', None, 4.8, knots]
     return bends
 
 
@@ -128,7 +146,7 @@ def build_routes(data):
             line = bends['tributaries'][water][3]
             i, j = int(i), int(j)
             points = line[i:j+1] if i < j else line[j:i+1][::-1]
-        return dict(mode='river', river_id=water, reach_id=key, points=points)
+        return dict(mode='river', river_id='huai' if water.startswith('huai_') else water, reach_id=key, points=points)
 
     def route(a, b, mode, parts, geo, **kwargs):
         draw = [dict(mode='land', points=[positions[a], parts[0]['points'][0]]), *parts,
@@ -142,11 +160,13 @@ def build_routes(data):
         parts, segments = list(map(reach, keys)), []
         for part in parts:
             key, water = part['reach_id'], part['river_id']
-            name = bends['tributaries'][water][0]
+            name = bends['tributaries'][key.split(':')[0]][0]
             _, start, end = key.split(':')
             segments.append(dict(reach_id=key, river_id=water, name_tc=name, name_ja=name,
-                                 speed_key='xiang', downstream_from=a if int(start) < int(end) else b))
+                                 speed_key='yangtze' if water=='huai' else 'xiang', downstream_from=a if int(start) < int(end) else b))
         entry = route(a, b, 'river', parts, geo, river_segments=segments)
+        if parts[0]['river_id'] in {'si', 'bian', 'sui', 'wo_upper', 'ying', 'ru', 'fei'}:
+            entry['history'] = HUAI_HISTORY
         if year:
             entry['availability'] = {'from': [year, 1]}
         yield entry

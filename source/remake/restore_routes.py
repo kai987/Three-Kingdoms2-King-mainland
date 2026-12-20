@@ -166,11 +166,59 @@ def before_qiantang(leg):
     return result
 
 
+def before_huai(leg):
+    """Restore the old paid geometry, including child legs and seasonal sailing."""
+    from math import ceil
+    from . import map_211_legacy as prior
+    key = leg.get('id')
+    if key in prior.BRIDGES and 'bridge_days' in leg:
+        count = prior.BRIDGES[key]
+        leg = dict(leg, bridge_days=count, days=leg['days']+count-leg['bridge_days'])
+    if 'transit_variants' in leg:
+        leg = dict(leg, transit_variants=[before_huai(v) for v in leg['transit_variants']])
+    if key not in prior.SEA or not leg.get('maritime'):
+        return leg
+    distance, sea = prior.SEA[key]
+    start = 9 if key.startswith('xindu:') else 4
+    parts = list(leg['timing_geometry']['parts'])
+    parts[start:start+3] = prior.SURVEY
+    speed = (leg.get('hazard') or {}).get('speed_km_per_day', 70)
+    old = dict(leg, distance_km=distance, sea_km=sea,
+               days=leg['days'] + ceil(sea/speed)-ceil(leg['sea_km']/speed),
+               timing_geometry=dict(leg['timing_geometry'], parts=parts))
+    if 'draw' in leg:
+        old['draw'] = list(leg['draw'])
+        old['draw'][start:start+3] = [dict(mode='sea',points=p) for p in prior.CHANNEL]
+    if 'base_days' in leg:
+        old['base_days'] = ceil(distance/30)
+    return old
+
+
+def restore_map_211(data):
+    """Only used to reproduce exact predecessor hashes for imported saves."""
+    from . import map_211_legacy as prior
+    for field in ('travel_routes','sea_routes','river_routes'):
+        data[field] = [before_huai(r) for r in data[field] if r['id'] not in prior.EXTRA]
+    controls = [(k,prior.REPLACE.get(k,v)) for k,v in data['transit_control'].items() if k not in prior.REMOVE]
+    for i,k,v in prior.INSERT:
+        controls.insert(i,(k,v))
+    data['transit_control'] = dict(controls)
+    data['travel_rules']['geometry_sha256'] = prior.PREVIOUS
+
+
 def departure_quote(expected, stored):
     # An army already in transit retains its original paid order. Reject
     # partial discounts, edited legs and legacy tariffs on newly charted links.
+    if expected == stored:
+        return expected
+    from .map_211_legacy import EXTRA
+    if expected.get('id') in EXTRA:
+        return expected
+    previous = before_huai(expected)
+    if previous == stored:
+        return stored
     if 'bridge_days' not in stored and 'transfer_days' not in stored:
-        return pre_passage_leg(expected)
-    if stored != expected and before_qiantang(expected) == stored:
+        return pre_passage_leg(previous)
+    if before_qiantang(previous) == stored:
         return stored
     return expected

@@ -23,7 +23,7 @@ class MaritimeTests(unittest.TestCase):
 
     def test_new_connections_and_calendar(self):
         routes = [r for r in self.routes.values() if r.get('maritime')]
-        self.assertEqual(len(routes), 37)
+        self.assertEqual(len(routes), 49)
         self.assertEqual(sum(r['mode'] == 'sea' for r in routes), 26)
         for a, targets in {
             'xindu': ['liaodong','nanhai','hepu','jiaozhi'],
@@ -43,6 +43,37 @@ class MaritimeTests(unittest.TestCase):
         second = self.routes['xiapi:liaodong:sea']['draw']
         sea = lambda parts: [p['points'] for p in parts if p['mode']=='sea']
         self.assertEqual(sea(first)[-4:],sea(second)[-4:])
+
+    def test_yi_si_huai_connection_and_departure(self):
+        from remake.map_211_legacy import EXTRA
+        self.assertEqual(len(EXTRA),12)
+        for key in EXTRA:
+            self.assertTrue(route_network.available(self.routes[key], 184, 2))
+        yi = self.routes['langya:xiapi:river']
+        west = self.routes['xiapi:jiujiang:river']
+        south = self.routes['xiapi:guangling:river']
+        self.assertEqual(yi['draw'][-2]['points'][-1], west['draw'][1]['points'][0])
+        self.assertEqual(west['draw'][1], south['draw'][1])
+        self.assertEqual([(s['river_id'],s['downstream_from']) for s in west['river_segments']],
+                         [('si','xiapi'),('huai','jiujiang'),('huai','jiujiang')])
+        for backend in ('python','rust'):
+            with self.subTest(backend=backend), using_backend(backend):
+                game = Campaign(self.catalog)
+                game.command('new', dict(faction='wei', seed=2026), 0)
+                a, b = 'jiujiang', 'xiapi'
+                for origin, target, days in ((b,a,21),(a,b,15)):
+                    quote = game._travel_path(game.state,origin,target,'wei','river')
+                    self.assertEqual([r['id'] for r in quote['routes']], [west['id']])
+                    self.assertEqual(quote['days'], days)
+                officer = next(i for i in game.state.cities[a].roster.officer_ids
+                               if game.state.officers[i].troops > 0)
+                game.command('transfer', dict(source=a, target=b, officers=[officer],
+                                              route_mode='river'),game.revision)
+                march, = game.state.extension['travel']['marches']
+                self.assertEqual(march['quote'], quote)
+                reloaded = Campaign(self.catalog)
+                reloaded.load_save(game.export_save(),0)
+                self.assertEqual(reloaded.state.extension['travel']['marches'], [march])
 
     def test_each_transition_once_and_native_parity(self):
         # Keep the original per-trip embark charge separate from each transfer.
