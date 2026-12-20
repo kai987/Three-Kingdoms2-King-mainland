@@ -19,7 +19,7 @@ const collect=suites=>suites.flatMap(suite=>[
  })),...collect(suite.suites||[])
 ]);
 const shards=[];
-for(const bin of weighted.partition(selection.selectedCases,project)){
+for(const bin of weighted.partition(selection.selectedCases,project,{count:weighted.countFor(selection)})){
  const index=bin.index;
  if(!bin.cases.length){shards.push({index,titles:[],estimated_ms:0,unmeasured:[]});continue;}
  const result=spawnSync(process.execPath,[cli,'test','--config','tools/browser-tests/playwright.config.mjs',

@@ -102,9 +102,45 @@ class CampaignCiShardTests(unittest.TestCase):
         self.assertCountEqual(entries, expected)
         self.assertCountEqual(entries[:10], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 6)])
         self.assertCountEqual(entries[:8], [(b, str(s)) for b in runner.BACKENDS for s in range(1, 5)])
-        self.assertIn('      max-parallel: 10\n', rules)
+        self.assertIn('      max-parallel: 8\n', rules)
+        self.assertIn('--workers 2', rules)
+        self.assertIn("fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4]' || '[1,2,3]')", workflow)
         self.assertIn('--shards 6', rules)
         self.assertIn('timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}', rules)
+
+    def test_two_worker_cli_preserves_module_hooks_and_surfaces_failure(self):
+        # Isolate this inexpensive fixture from the outer CI worker and inventory.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            cli = root / 'tools/ci/run_campaign_tests.py'
+            cli.parent.mkdir(parents=True)
+            cli.write_bytes(RUNNER.read_bytes())
+            tests = root / 'tests'
+            tests.mkdir()
+            modules = {}
+            for i in range(12):
+                path = tests / f'test_remake_stub_{i:02}.py'
+                modules[path.relative_to(root).as_posix()] = dict(tier='full')
+                path.write_text("import unittest\n"
+                                "def load_tests(loader, tests, pattern):\n"
+                                "    return unittest.TestSuite([unittest.FunctionTestCase(lambda: None)])\n")
+            (cli.parent / 'test-groups.json').write_text(json.dumps(dict(
+                schema='tk2-ci-python-groups-v1', modules=modules)))
+            receipt = root / 'report.json'
+            command = [sys.executable, '-B', str(cli), '--shard', '1', '--shards', '6',
+                       '--workers', '2', '--timings', str(receipt)]
+            for fail in (False, True):
+                if fail:
+                    (tests / 'test_remake_stub_00.py').write_text("raise ImportError('worker failure')\n")
+                result = subprocess.run(command, cwd=root, text=True, capture_output=True,
+                                        env={**os.environ, 'MARCH_CORE_BACKEND': 'auto'})
+                self.assertEqual(result.returncode, int(fail), result.stderr)
+                report = json.loads(receipt.read_text())
+                self.assertEqual(report['passed'], not fail)
+                self.assertEqual([w['cases'] for w in report['workers']], [1, 1])
+                self.assertEqual([w['passed'] for w in report['workers']], [not fail, True])
+                self.assertEqual(sorted(report['module_ms']), report['files'])
+                self.assertEqual(sorted(f for w in report['workers'] for f in w['files']), report['files'])
 
     def test_loader_retains_standard_module_hooks_and_source_imports(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(sys, 'path', sys.path[:]):

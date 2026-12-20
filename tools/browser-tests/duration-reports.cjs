@@ -3,11 +3,11 @@
 const assert=require('node:assert/strict'),weighted=require('./case-shards.cjs');
 function aggregate(reports,selection,head,{baseline=weighted.BASELINE}={}){
  assert(/^[a-f0-9]{40}$/.test(head),'Timing reports require an exact source commit');
- assert.equal(reports.length,weighted.PROJECTS.length*weighted.COUNT,'Every device/shard timing report is required');
+ assert.equal(reports.length,weighted.PROJECTS.length*weighted.countFor(selection),'Every device/shard timing report is required');
  const seen=new Set(),totals=[],cases=[];
  for(const report of reports){
   assert.equal(report.schema,'tk2-browser-case-timings-v1');assert.equal(report.commit,head,'Timing report belongs to another commit');
-  assert(weighted.PROJECTS.includes(report.project));assert(Number.isInteger(report.shard)&&report.shard>=1&&report.shard<=weighted.COUNT);
+  assert(weighted.PROJECTS.includes(report.project));assert(Number.isInteger(report.shard)&&report.shard>=1&&report.shard<=weighted.countFor(selection));
   const identity=report.project+':'+report.shard;assert(!seen.has(identity),'Duplicate device/shard timing report');seen.add(identity);
   assert.equal(report.status,'passed','A failed or interrupted run cannot supply a successful timing baseline');
   const bin=weighted.selectedShard(selection,report.project,report.shard,{baseline});

@@ -7,7 +7,7 @@ import weighted from './case-shards.cjs';
 import reports from './duration-reports.cjs';
 const [folder,...args]=process.argv.slice(2);assert(folder&&args.length===2&&args[0]==='--head','usage: aggregate-timings.mjs folder --head COMMIT');
 const root=path.resolve(folder),selection=scopes.loadBrowserScope(),values=[];
-for(const project of weighted.PROJECTS)for(let index=1;index<=weighted.COUNT;index++){
+for(const project of weighted.PROJECTS)for(let index=1;index<=weighted.countFor(selection);index++){
  const file=path.join(root,`${project}-shard-${index}.json`),info=lstatSync(file);assert(info.isFile()&&!info.isSymbolicLink()&&info.size<=1024*1024,'Only bounded regular timing data files are accepted');
  values.push(JSON.parse(readFileSync(file,'utf8')));
 }

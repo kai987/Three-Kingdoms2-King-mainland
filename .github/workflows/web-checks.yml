@@ -213,7 +213,7 @@ jobs:
     timeout-minutes: ${{ matrix.shard <= 4 && 30 || 20 }}
     strategy:
       # Leave runner capacity for browser shards while the build finishes.
-      max-parallel: 10
+      max-parallel: 8
       fail-fast: false
       matrix:
         # Start the four long shards per backend before their two smaller jobs.
@@ -257,7 +257,7 @@ jobs:
       - name: Campaign behavior with ${{ matrix.backend }} marching, shard ${{ matrix.shard }}/6
         env:
           TEST_SHARD: ${{ matrix.shard }}
-        run: python -B tools/ci/run_campaign_tests.py --shard "$TEST_SHARD" --shards 6 --timings build/ci/campaign-timings.json
+        run: python -B tools/ci/run_campaign_tests.py --shard "$TEST_SHARD" --shards 6 --workers 2 --timings build/ci/campaign-timings.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -546,7 +546,7 @@ jobs:
       fail-fast: false
       matrix:
         project: [desktop-chromium, touch-chromium]
-        shard: [1, 2, 3]
+        shard: ${{ fromJSON(needs.scope.outputs.mode == 'full' && '[1,2,3,4]' || '[1,2,3]') }}
     env:
       TK2_TEST_PLAN: build/ci/test-plan.json
     steps:

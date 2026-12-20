@@ -15,7 +15,7 @@ workflow_time = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(workflow_time)
 
 
-def collect(directory, output):
+def collect(directory, output, browser_shards=4):
     run = json.loads((directory / "run.json").read_bytes())
     jobs = [j for p in json.loads((directory / "jobs.json").read_bytes()) for j in p["jobs"]]
     summary = workflow_time.summarize(run, jobs, (ROOT / ".github/workflows/web-checks.yml").read_text(), run["head_sha"])
@@ -36,7 +36,10 @@ def collect(directory, output):
             raise ValueError(f"Incomplete {backend} run")
         shards[backend] = rows
     browser = json.loads(next(directory.glob(f"browser-timing-summary-{run['head_sha']}/summary.json")).read_bytes())
-    if browser["commit"] != run["head_sha"] or len(browser["shards"]) != 6:
+    expected = sorted((p, i) for p in ('desktop-chromium', 'touch-chromium')
+                      for i in range(1, browser_shards+1))
+    if browser["commit"] != run["head_sha"] or sorted(
+            (r['project'], r['shard']) for r in browser['shards']) != expected:
         raise ValueError("Incomplete browser timing receipt")
     data = dict(run_id=run["id"], campaign=shards, browser=browser, workflow=summary)
     output.write_bytes(gzip.compress(json.dumps(data, separators=(",", ":")).encode(), mtime=0))
@@ -84,8 +87,12 @@ def model(data, estimates, weights, runner_reference=None):
         for i, (group, original) in enumerate(zip(groups, originals, strict=True), 1):
             name = f"verify / campaign-rules ({backend}, {i})"
             job = next(j for j in data["workflow"]["jobs"] if j["job"] == name)
-            overhead = job["elapsed"] - sum(original["module_ms"].values()) / 1000
-            work = sum(normalized[p] for p in group) * factors[i-1] / 1000
+            # Concurrent workers overlap. A shard waits for its longest group.
+            workers = original.get('workers', [original])
+            actual = max(sum(original['module_ms'][p] for p in w['files']) for w in workers)
+            overhead = job['elapsed'] - actual / 1000
+            parts = runner.partition_modules(group, len(workers), durations=estimates['backends'][backend])
+            work = max(sum(normalized[p] for p in part) for part in parts) * factors[i-1] / 1000
             ends[name] = round(job["start_after_workflow"] + overhead + work, 2)
     return max(ends.values())
 
@@ -125,6 +132,8 @@ if __name__ == "__main__":
     collect_cmd = sub.add_parser("collect")
     collect_cmd.add_argument("directory", type=Path)
     collect_cmd.add_argument("output", type=Path)
+    collect_cmd.add_argument("--browser-shards", choices=(3, 4), type=int, default=4,
+                             help="Use 3 only for archived three-shard full runs.")
     fit = sub.add_parser("fit")
     fit.add_argument("receipts", type=Path, nargs="+")
     compare = sub.add_parser("assess")
@@ -132,7 +141,7 @@ if __name__ == "__main__":
     compare.add_argument("--baseline", default="ca284472108708311d43eb6d80fb2b2bb9bcdfa4")
     args = parser.parse_args()
     if args.mode == "collect":
-        collect(args.directory, args.output)
+        collect(args.directory, args.output, args.browser_shards)
     elif args.mode == "assess":
         old = json.loads(subprocess.check_output(["git","show",args.baseline+":tools/ci/campaign-durations.json"], cwd=ROOT))
         print(json.dumps(assess([read(p) for p in args.receipts], old), indent=2))

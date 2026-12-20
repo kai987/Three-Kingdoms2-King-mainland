@@ -3,7 +3,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
 const {OPENING_CASES}=require('./scope.cjs');
-const PROJECTS=Object.freeze(['desktop-chromium','touch-chromium']),COUNT=3;
+const PROJECTS=Object.freeze(['desktop-chromium','touch-chromium']),COUNT=4;
+const countFor=selection=>selection.full?COUNT:3;
 const BASELINE=JSON.parse(fs.readFileSync(path.join(__dirname,'case-durations.json'),'utf8'));
 function validateBaseline(value){
  if(value?.schema!=='tk2-browser-duration-baseline-v1'||!value.projects||typeof value.projects!=='object'||Array.isArray(value.projects))throw Error('Unknown browser duration baseline');
@@ -45,8 +46,9 @@ function partition(cases,project,{baseline=BASELINE,count=COUNT}={}){
  return bins;
 }
 function grep(cases){const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return cases.length?'(?:'+cases.map(row=>'\\b'+escape(row.title)+'$').join('|')+')':'(?!)';}
-function selectedShard(selection,project,index,options){
- if(!Number.isInteger(index)||index<1||index>(options?.count??COUNT))throw Error('Invalid browser shard index');
- return partition(selection.selectedCases,project,options)[index-1];
+function selectedShard(selection,project,index,options={}){
+ const count=options.count??countFor(selection);
+ if(!Number.isInteger(index)||index<1||index>count)throw Error('Invalid browser shard index');
+ return partition(selection.selectedCases,project,{...options,count})[index-1];
 }
-module.exports={PROJECTS,COUNT,BASELINE,validateBaseline,costMultiplier,partition,grep,selectedShard};
+module.exports={PROJECTS,COUNT,countFor,BASELINE,validateBaseline,costMultiplier,partition,grep,selectedShard};

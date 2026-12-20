@@ -6,6 +6,8 @@ only; every selected module is loaded by the standard unittest loader.
 --list-only reads filenames without importing campaign modules or running tests.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+import multiprocessing
 import hashlib
 import json
 import os
@@ -154,6 +156,32 @@ def load_suite(files, tests=TESTS, source=SOURCE, *, timings=None):
     return suite
 
 
+def run_group(files):
+    # Each process owns its loader, module globals, backend and class fixtures.
+    timings = {}
+    suite = load_suite(files, timings=timings)
+    count = suite.countTestCases()
+    result = unittest.TextTestRunner(verbosity=2, stream=sys.stdout).run(suite)
+    return dict(cases=count, passed=result.wasSuccessful(), module_ms=timings)
+
+
+def run_groups(groups):
+    if len(groups) == 1:
+        results = [run_group(groups[0])]
+    else:
+        with ProcessPoolExecutor(max_workers=len(groups), mp_context=multiprocessing.get_context('spawn')) as pool:
+            results = list(pool.map(run_group, groups))
+    timings = {}
+    workers = []
+    for files, result in zip(groups, results, strict=True):
+        keys = [path.relative_to(ROOT).as_posix() for path in files]
+        if set(keys) != result['module_ms'].keys() or timings.keys() & set(keys):
+            raise ValueError('Incomplete or overlapping campaign worker results')
+        timings.update(result['module_ms'])
+        workers.append(dict(files=keys, cases=result['cases'], passed=result['passed']))
+    return dict(passed=all(w['passed'] for w in workers), module_ms=timings, workers=workers)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--shard', required=True, type=int)
@@ -161,6 +189,8 @@ def main(argv=None):
     parser.add_argument('--list-only', action='store_true')
     parser.add_argument('--registry', type=Path, default=REGISTRY)
     parser.add_argument('--timings', type=Path)
+    parser.add_argument('--workers', type=int, choices=(1, 2), default=1,
+                        help='Independent module groups within this shard. Default is serial.')
     args = parser.parse_args(argv)
     files = discover_files()
     backend = os.environ.get('MARCH_CORE_BACKEND', 'auto')
@@ -183,16 +213,15 @@ def main(argv=None):
     print(json.dumps(summary, ensure_ascii=False, sort_keys=True), flush=True)
     if args.list_only:
         return 0
-    timings = {} if args.timings else None
-    suite = load_suite(selected, timings=timings)
+    workers = partition_modules(selected, min(args.workers, len(selected)), durations=durations)
+    result = run_groups(workers)
+    cases = sum(w['cases'] for w in result['workers'])
     print(f'Campaign shard {args.shard}/{args.shards}: '
-          f'{len(selected)} files, {suite.countTestCases()} cases', flush=True)
-    result = unittest.TextTestRunner(verbosity=2, stream=sys.stdout).run(suite)
+          f'{len(selected)} files, {cases} cases, {len(workers)} workers', flush=True)
     if args.timings:
         args.timings.parent.mkdir(parents=True, exist_ok=True)
-        args.timings.write_text(json.dumps(dict(summary, passed=result.wasSuccessful(),
-                                                module_ms=timings), sort_keys=True) + '\n')
-    return 0 if result.wasSuccessful() else 1
+        args.timings.write_text(json.dumps(dict(summary, **result), sort_keys=True) + '\n')
+    return 0 if result['passed'] else 1
 
 
 if __name__ == '__main__':
