@@ -6,9 +6,9 @@ const {createHash}=require('node:crypto');
 const {chromium}=require('../tools/browser-tests/node_modules/playwright');
 const read=name=>fs.readFileSync(path.join(__dirname,name));
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
-const grid='map-source/regional-metres.zlib', water='map-source/hydrology-ground.png';
+const grid='map-source/geographic-metres.zlib', water='map-source/hydrology-ground.png';
 const extra='map-source/atlas-water.json';
-require('./map-relief.js');
+require('./map-geography.js');
 
 async function draw({heights,relief,additions}){
  const w=1352,h=1024,canvas=document.createElement('canvas');
@@ -92,7 +92,7 @@ async function draw({heights,relief,additions}){
 async function main(){
  const browser=await chromium.launch({channel:'chromium'});
  const receipt={schema:'map-seasons-v1',chromium:browser.version(),inputs:{},outputs:{}};
- for(const file of ['render_seasons.cjs','map-relief.js',water,grid,extra])receipt.inputs[file]=digest(read(file));
+ for(const file of ['render_seasons.cjs','map-relief.js',water,grid,extra,'map-geography.js'])receipt.inputs[file]=digest(read(file));
  const check=process.argv.includes('--check');
  const save=(file,data)=>{
   if(!check)fs.writeFileSync(path.join(__dirname,file),data);
@@ -100,7 +100,7 @@ async function main(){
  };
  try{
   const page=await browser.newPage();
-  const result=await page.evaluate(draw,{additions:JSON.parse(read(extra)).spans,relief:global.GameMapRelief,heights:zlib.inflateSync(read(grid)).toString('base64')});
+  const result=await page.evaluate(draw,{additions:global.GameMapGeography.water,relief:{width:676,height:512,step:2,runs:global.GameMapGeography.land},heights:zlib.inflateSync(read(grid)).toString('base64')});
   let total=0;
   for(const [file,encoded] of Object.entries(result)){
    const bytes=Buffer.from(encoded,'base64');total+=bytes.length;

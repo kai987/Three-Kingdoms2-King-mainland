@@ -77,8 +77,10 @@ def verify_regional_map(raw, assets=None):
     sources = ('render_regional_map.cjs', 'config/southern-29.json', 'build_map_relief.py', 'config/atlas-28.json', 'map-source/atlas-water.json',
                'build_atlas_water.py', 'map-source/regional-land.png',
                'map-source/ridges.png', 'map-source/forts.png',
-               'map-source/hydrology-ground.png', 'map-relief.js', 'map-source/regional-metres.zlib',
-               'build_regional_relief.py', 'map-source/elevation-tiles.sha256', 'config/water-corrections.json')
+               'map-source/hydrology-ground.png', 'map-relief.js', 'map-source/geographic-metres.zlib',
+               'build_regional_relief.py', 'map-source/elevation-tiles.sha256', 'config/water-corrections.json',
+               'map-geography.js','build_geography.py','geographic_routes.py','geographic_grid.py',
+               'config/geographic-216.json','map-source/geographic-vectors.json','map-source/geographic-tiles.sha256')
     campaign = json.loads(safe_read(HERE, 'data/campaigns/200-01.json'))
     anchors = [[c['id'], c['position'], [round(v*1e6) for v in campaign['city_coordinates'][c['id']]]]
                for c in campaign['cities']]
@@ -87,6 +89,7 @@ def verify_regional_map(raw, assets=None):
             or record.get('forts') != {name: sha256(body) for name, body in forts.items()}
             or any(body[8:12] != b'WEBP' or len(body) > 512*1024 for body in forts.values())
             or record.get('output') != REGIONAL_MAP
+            or record.get('preview') != sha256(safe_read(HERE, 'assets/map-geographic-preview.webp'))
             or record.get('anchors') != sha256(json_bytes(anchors))
             or record.get('pixels') != [5408, 4096] or len(raw) > 16*1024*1024
             or raw[8:12] != b'WEBP' or record.get('sha256') != sha256(raw)
@@ -97,7 +100,7 @@ def verify_regional_map(raw, assets=None):
 def verify_seasons(assets):
     record = json.loads(safe_read(HERE, 'map-source/seasons.json'))
     sources = ('render_seasons.cjs', 'map-relief.js', 'map-source/hydrology-ground.png',
-               'map-source/regional-metres.zlib', 'map-source/atlas-water.json')
+               'map-source/geographic-metres.zlib', 'map-source/atlas-water.json', 'map-geography.js')
     if (record.get('schema') != 'map-seasons-v1'
             or record.get('inputs') != {name: sha256(safe_read(HERE, name)) for name in sources}
             or record.get('outputs') != {name: sha256(assets.get(name, b'')) for name in SEASON_MAPS}

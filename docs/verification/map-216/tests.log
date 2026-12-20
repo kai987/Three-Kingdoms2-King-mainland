@@ -1,0 +1,349 @@
+Original regression group, prior to river and wharf refinements
+...........................................................................................................................
+----------------------------------------------------------------------
+Ran 123 tests in 114.559s
+
+OK
+
+Offline reconstruction checks, including seasonal and regional images
+map-geography.js 327113 71e530460d0c0f09b24f258a49553c22aa7d0d799950287288985747144f3adc
+geographic-metres.zlib 1302430 dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac
+{
+  "output": "game/assets/map-bridges.json",
+  "land_strokes": 529,
+  "baked_strokes": 218,
+  "dynamic_strokes": 320,
+  "water_crossings": 409,
+  "unique_bridges": 369,
+  "baked_bridges": 203,
+  "dynamic_bridge_paths": 122,
+  "existing_bridge_marks": 47,
+  "long_crossings": [],
+  "zangke_jiangzhou": [
+    "bridge-269"
+  ],
+  "zangke_fuling": [
+    "bridge-269"
+  ]
+}
+{"catalogs": 29, "people_per_catalog": 1083, "capacity": 99, "check": true}
+{"schema":"regional-map-v2","chromium":"156.0.8078.4","ridges":[44,9,4,8,44,41,111,36,25],"pixels":[5408,4096],"sea":134714,"water":17392,"anchors":"f3fbbf28aa6397528dbfdf2e0e010ceea25e44aae3ccbf15ceee0325d006f97c","preview":"c54d3997bc6b2234e44fc9666345de746080360ecbcc2431daf10311dd443eec","forts":{"assets/map-fort-normal.webp":"ce0ae672e1c7c940c667a307e87d59ab0bcfa4eeeb49dfb3f033970e6bc0cb3c","assets/map-fort-large.webp":"c2524904ccc6272ff8af3da357615ffcb9bab1ab765428e284279598665a23e8","assets/map-fort-giant.webp":"379fb84ce9522b57300fe468c54ad7e968ab98c84b3b3deea7813b62ab45b6e9","assets/map-fort-outpost.webp":"eebb75bb448e1f1587abcc1bb8dd488424f1f3b2bd5b2ad115d4133bcfbe140d"},"inputs":{"render_regional_map.cjs":"b11ffce4d98f5765103e4a4a2a847c5f7a3394ed9b391ad81d9d969acdebc8fc","config/southern-29.json":"7f750cbb38cfac6cbdc9ba8653145a4ef175843d2fcb53686ff1c0dfb0fc7b25","build_map_relief.py":"1ee509674b94a16437f3f2f42709e3d330e282d33e81005bb12936828c1c2172","config/atlas-28.json":"8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","build_atlas_water.py":"31b24d6a181e4f0eef59b54343c82c7bbe5d3a271a545957bd69423473dc7b87","map-source/regional-land.png":"e97f0a44996efdf5279ff9c81d131f14d8406f24a27aec872af61a7455d536d7","map-source/ridges.png":"cfa3a45e5d8b37742594806ef6b163c1142c539e6bdf0334704a84810f948af8","map-source/forts.png":"046b5f4ab4aa85848843e306525f6f6dbd2164254071717b1a3680728585af4f","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","build_regional_relief.py":"ef4397f7772b6fd289b801b59c0a3aecebd5ddc4c76276dba307d0a77705d4ab","map-source/elevation-tiles.sha256":"28406083cba6a9fe1d2784596bd906bd61eb2be50099c1ccea54bb0c3ef4a768","config/water-corrections.json":"26ae46a51010a6f746a91d37b987f1c15ab870faa35519890300255ba516a3a2","map-geography.js":"71e530460d0c0f09b24f258a49553c22aa7d0d799950287288985747144f3adc","build_geography.py":"0bdd2cfc0cabdc474f1583aadaef342ac52f7d17b76d76ecca1020058216f7a2","geographic_routes.py":"0b5c51b8568d14fc6ecd8faad640ae349df1fdbe5f115bf5396aae6b69d922a2","geographic_grid.py":"609817c07dc9f06011fc261947ae954bf23700340a58f5e8e7df7d0533ec1c7d","config/geographic-216.json":"4fe17f86a179f4206ad134f1239ab0bd57eeae990d192fed58b038b0ec0f3412","map-source/geographic-vectors.json":"2734af42ed1fa4027621248efe3066c2e8280255462786666a972e0447ceb91d","map-source/geographic-tiles.sha256":"c617d45b134fd1081554f20a39fe54cb5a15f1948f456d78d9d0de26da089f8c"},"output":"assets/map-regions.webp","sha256":"4d5d46a34307e03ce4004b71e9eee553890c98cbcda192c2373d238780066d0a","bytes":7991416}
+{"bytes":2708773,"sha256":"deec8b45ecb7284de818bb0dd489f54ecb3444cdcacca698930388217149a8ce","schema":"map-seasons-v1","chromium":"156.0.8078.4","inputs":{"render_seasons.cjs":"be7689a7599c21609407f4999d1f5ddecb9585c8ba9898f2d6492fd9f4089ca9","map-relief.js":"28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3","map-source/hydrology-ground.png":"488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee","map-source/geographic-metres.zlib":"dad519122de8c2670d26d30f4512ec4d03b82060bdac84e7d8865fa7b94c6cac","map-source/atlas-water.json":"ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac","map-geography.js":"71e530460d0c0f09b24f258a49553c22aa7d0d799950287288985747144f3adc"},"outputs":{"assets/map-spring.webp":"4496bc188621dc2ee29a458cd0832068ea17704196d754c2db81b11d4e7d5fb2","assets/map-summer.webp":"319dbb26d454142e412f73fb5585b705e798ad05b3e4a4891cd4c98df14581fd","assets/map-autumn.webp":"796f55141b8b0209a69e5e7e3c3da45cc7c656dfadbf99c3983bfcbfd7a35662","assets/map-winter.webp":"bb11ed16c0a9c8e1e7c687b684226901e2472addf2a655c119b1fcfc2a03f81f","assets/map-land.png":"bef0a7e76f22d9122ff7bead87b5a745061add4a44e8b13ab27b2637921f07a8"}}
+
+Final targeted checks including the application slice and city input changes
+........................................................
+----------------------------------------------------------------------
+Ran 56 tests in 38.982s
+
+OK
+== map_people
+Map 2.4 passed. Four measures, both directions, filters, orders, revision reuse and reset.
+== map_realms
+Map 2.1: land, water, seams, annexation, active domain, headquarters, retreat, fog of war, one scan per revision, reset passed
+Map 2.6: 219 territory titles, land anchors, neutral reset and rounded seams passed
+Map 2.14: preview shared area, adjacent colours and site invalidation passed
+== map_topics
+Map 2.0: columns, single scans, convoy ownership, duplicate suppression, read-only state, cached labels, locale and reset passed
+== map_terrain
+Map 2.6: 12 months, active/past/retired, warnings, combined damage and regional hazards passed
+map terrain: render-time resolution, atomic recovery, offline/online and delayed retries, scoped layers and cleanup passed
+== map_navigation
+map navigation: fit/anchor/zoom/pan/resize bounds, drag-versus-click, pinch transition, cancel and listener cleanup passed
+== map_render_cache
+map render cache: same-scene SVG/control/focus/navigation reuse, current-snapshot handlers, full visual invalidation, new routes and battle/stage recovery passed
+Map 2.6: camera reuse, same-turn snow change, thaw and season invalidation passed
+== map_bridges
+map bridges: exact water runs/banks, curved paths, harbour exclusions, shared crossings, native bridge style, active land roads and castles above bridges passed
+== road_paths
+road paths: semantic endpoints, preview board, native-grid junctions, untouched ports/bypasses/inputs, original draw indices, westward Yinping road and presentation-only background alias and complete castles above every road layer passed
+Map 2.13: 39 moved sites, 564 connected routes, 69 strait passages, registered rivers and matching military curves
+== route_geometry
+route geometry: painted-network search, blocked-city failure, reversible SVG direction, complete declared leg geometry and explicit shared-city review passed
+== preview_factions
+preview faction choices: dated owners and ruler identities, radio/map/scenario/language portrait updates, missing-identity fallback, non-capital focus, mouse/touch/keyboard, drag guard, scoped list scroll, camera and immutable campaign passed
+== map_geography
+Map 2.16 4053 sites, 564 routes, 328 sea legs, 193 river legs, 369 bridges
+
+Local server, desktop and touch emulation
+Running 4 tests using 1 worker
+
+Screen pixels per map unit { horizontal: 0.548828125, vertical: 0.548828125, dot: 0 }
+Projected cities and bridges { units: 0.301, count: 140, all: true, bridges: 335 }
+City centers and clipped targets { count: 140, clipped: 118, missed: [] }
+  ✓  1 [desktop-chromium] › docs/verification/map-216/chart.spec.mjs:3:1 › Map 2.16 equal-area terrain, piers, campaign and opening atlas (4.7s)
+  ✓  2 [desktop-chromium] › docs/verification/map-216/districts.spec.mjs:15:1 › Opening atlas preserves chosen ruler and shares campaign geography (4.8s)
+Screen pixels per map unit {
+  horizontal: 0.2707061729402714,
+  vertical: 0.2707061729402714,
+  dot: 0
+}
+Projected cities and bridges { units: 0.301, count: 140, all: true, bridges: 335 }
+City centers and clipped targets { count: 140, clipped: 118, missed: [] }
+  ✓  3 [touch-chromium] › docs/verification/map-216/chart.spec.mjs:3:1 › Map 2.16 equal-area terrain, piers, campaign and opening atlas (5.1s)
+  ✓  4 [touch-chromium] › docs/verification/map-216/districts.spec.mjs:15:1 › Opening atlas preserves chosen ruler and shares campaign geography (4.0s)
+
+  4 passed (23.7s)
+
+Static web, desktop and touch emulation
+
+Running 4 tests using 1 worker
+
+Screen pixels per map unit { horizontal: 0.548828125, vertical: 0.548828125, dot: 0 }
+Projected cities and bridges { units: 0.301, count: 140, all: true, bridges: 335 }
+City centers and clipped targets { count: 140, clipped: 118, missed: [] }
+  ✓  1 [desktop-chromium] › docs/verification/map-216/chart.spec.mjs:3:1 › Map 2.16 equal-area terrain, piers, campaign and opening atlas (7.3s)
+  ✓  2 [desktop-chromium] › docs/verification/map-216/districts.spec.mjs:15:1 › Opening atlas preserves chosen ruler and shares campaign geography (6.9s)
+Screen pixels per map unit {
+  horizontal: 0.2707061729402714,
+  vertical: 0.2707061729402714,
+  dot: 0
+}
+Projected cities and bridges { units: 0.301, count: 140, all: true, bridges: 335 }
+City centers and clipped targets { count: 140, clipped: 118, missed: [] }
+  ✓  3 [touch-chromium] › docs/verification/map-216/chart.spec.mjs:3:1 › Map 2.16 equal-area terrain, piers, campaign and opening atlas (7.3s)
+  ✓  4 [touch-chromium] › docs/verification/map-216/districts.spec.mjs:15:1 › Opening atlas preserves chosen ruler and shares campaign geography (6.9s)
+
+  4 passed (30.2s)
+
+Static web regression, desktop and touch emulation
+
+Running 12 tests using 1 worker
+
+  ✓   1 [desktop-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (10.5s)
+
+  ✓   2 [desktop-chromium] › tests/browser_ui.spec.mjs:1237:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (9.8s)
+
+  ✓   3 [desktop-chromium] › tests/browser_ui.spec.mjs:1543:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.7s)
+  ✓   4 [desktop-chromium] › tests/browser_ui.spec.mjs:5419:1 › wharf facilities default to current routing and dispatch a real river relay in both languages (8.7s)
+
+  ✓   5 [desktop-chromium] › tests/browser_ui.spec.mjs:5479:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.4s)
+Map 2.3 desktop-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓   6 [desktop-chromium] › tests/browser_ui.spec.mjs:5680:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (35.2s)
+  ✓   7 [touch-chromium] › tests/browser_ui.spec.mjs:973:1 › city road beds survive hidden castles, shared inland reaches draw once and ruler portraits stay centered (12.2s)
+
+  ✓   8 [touch-chromium] › tests/browser_ui.spec.mjs:1237:1 › map mouse/touch pan and zoom stay bounded without accidental city inspection (10.9s)
+
+  ✓   9 [touch-chromium] › tests/browser_ui.spec.mjs:1543:1 › Map 2.1 realm boundaries, capitals and visibility share the campaign camera (8.6s)
+  ✓  10 [touch-chromium] › tests/browser_ui.spec.mjs:5419:1 › wharf facilities default to current routing and dispatch a real river relay in both languages (8.5s)
+
+  ✓  11 [touch-chromium] › tests/browser_ui.spec.mjs:5479:1 › Disaster 1.14 and Map 2.4 track residents and confirm epidemic orders (23.8s)
+Map 2.3 touch-chromium {
+  net: -12962,
+  days: 102,
+  market: 'fanyang',
+  stock: 40250,
+  warnings: []
+}
+  ✓  12 [touch-chromium] › tests/browser_ui.spec.mjs:5680:1 › Map 2.3 grain stocks, monthly bills, reserve days and disaster losses follow the current city (34.5s)
+
+  12 passed (3.3m)
+
+extra-baseline (extended diagnostics, local checkout prefix removed)
+.....................................FE.F.EE..E.
+======================================================================
+ERROR: test_arrival_before_closure_is_not_a_new_departure (test_remake_seismic_damage.FieldDamage.test_arrival_before_closure_is_not_a_new_departure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 397, in test_arrival_before_closure_is_not_a_new_departure
+    self.order('depart',source='fufeng',target='hanzhong',officers=[41],route_mode='land')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_remake_seismic_damage.py", line 371, in order
+    return self.session.command(name, payload, self.session.revision)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/session.py", line 312, in command
+    else:result=self.game.command(kind,payload,revision)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 759, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 928, in _depart
+    self._queue_march(state,source,target,ids,'attack',payload.get('route_mode','fastest'),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      battle_grain=payload.get('battle_grain'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/travel.py", line 570, in _queue_march
+    raise GameError('没有满足海陆选择及本方连通条件的路线。')
+remake.errors.GameError: 没有满足海陆选择及本方连通条件的路线。
+
+======================================================================
+ERROR: test_repair_wait_detour_return_and_delivery (test_remake_seismic_damage.FieldDamage.test_repair_wait_detour_return_and_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 484, in test_repair_wait_detour_return_and_delivery
+    self.assertEqual(unit['plans']['detour'],['qianwei','shujun','yuexi','zhuti'])
+                     ~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'detour'
+
+======================================================================
+ERROR: test_slide_before_and_after_the_same_break (test_remake_seismic_damage.FieldDamage.test_slide_before_and_after_the_same_break)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 466, in test_slide_before_and_after_the_same_break
+    hit, = report['impacts']
+    ^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_player_and_observer_projection_tracks_same_turn_order (test_remake_map_military.MilitaryMapTests.test_player_and_observer_projection_tracks_same_turn_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_map_military.py", line 33, in test_player_and_observer_projection_tracks_same_turn_order
+    game.command('depart', dict(source=own.id, target=target.id, officers=first,
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 route_mode='fastest', battle_grain=200), rev)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 759, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 928, in _depart
+    self._queue_march(state,source,target,ids,'attack',payload.get('route_mode','fastest'),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      battle_grain=payload.get('battle_grain'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/travel.py", line 570, in _queue_march
+    raise GameError('没有满足海陆选择及本方连通条件的路线。')
+remake.errors.GameError: 没有满足海陆选择及本方连通条件的路线。
+
+======================================================================
+FAIL: test_ai_once_and_no_repeated_migration_projection (test_remake_seismic_damage.FieldDamage.test_ai_once_and_no_repeated_migration_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 525, in test_ai_once_and_no_repeated_migration_projection
+    self.assertEqual(t.cities['qianwei'].gold,prior-120)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1500 != 1380
+
+======================================================================
+FAIL: test_exposure_and_cargo_replay_with_no_second_impact (test_remake_seismic_damage.FieldDamage.test_exposure_and_cargo_replay_with_no_second_impact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 421, in test_exposure_and_cargo_replay_with_no_second_impact
+    self.assertEqual((row['degree'],row['progress'],row['lost'],t.officers[937].troops),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (6,6666,22,700))
+                     ^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (6, 6250, 22, 700) != (6, 6666, 22, 700)
+
+First differing element 1:
+6250
+6666
+
+- (6, 6250, 22, 700)
+?      ^^^
+
++ (6, 6666, 22, 700)
+?      ^^^
+
+
+----------------------------------------------------------------------
+Ran 48 tests in 24.628s
+
+FAILED (failures=2, errors=4)
+
+extra-final (extended diagnostics, local checkout prefix removed)
+.....................................FE.F.EE..E.
+======================================================================
+ERROR: test_arrival_before_closure_is_not_a_new_departure (test_remake_seismic_damage.FieldDamage.test_arrival_before_closure_is_not_a_new_departure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 397, in test_arrival_before_closure_is_not_a_new_departure
+    self.order('depart',source='fufeng',target='hanzhong',officers=[41],route_mode='land')
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tests/test_remake_seismic_damage.py", line 371, in order
+    return self.session.command(name, payload, self.session.revision)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/session.py", line 312, in command
+    else:result=self.game.command(kind,payload,revision)
+                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 759, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 928, in _depart
+    self._queue_march(state,source,target,ids,'attack',payload.get('route_mode','fastest'),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      battle_grain=payload.get('battle_grain'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/travel.py", line 570, in _queue_march
+    raise GameError('没有满足海陆选择及本方连通条件的路线。')
+remake.errors.GameError: 没有满足海陆选择及本方连通条件的路线。
+
+======================================================================
+ERROR: test_repair_wait_detour_return_and_delivery (test_remake_seismic_damage.FieldDamage.test_repair_wait_detour_return_and_delivery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 484, in test_repair_wait_detour_return_and_delivery
+    self.assertEqual(unit['plans']['detour'],['qianwei','shujun','yuexi','zhuti'])
+                     ~~~~~~~~~~~~~^^^^^^^^^^
+KeyError: 'detour'
+
+======================================================================
+ERROR: test_slide_before_and_after_the_same_break (test_remake_seismic_damage.FieldDamage.test_slide_before_and_after_the_same_break)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 466, in test_slide_before_and_after_the_same_break
+    hit, = report['impacts']
+    ^^^^
+ValueError: not enough values to unpack (expected 1, got 0)
+
+======================================================================
+ERROR: test_player_and_observer_projection_tracks_same_turn_order (test_remake_map_military.MilitaryMapTests.test_player_and_observer_projection_tracks_same_turn_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_map_military.py", line 33, in test_player_and_observer_projection_tracks_same_turn_order
+    game.command('depart', dict(source=own.id, target=target.id, officers=first,
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 route_mode='fastest', battle_grain=200), rev)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 759, in command
+    methods[kind](candidate, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/campaign.py", line 928, in _depart
+    self._queue_march(state,source,target,ids,'attack',payload.get('route_mode','fastest'),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      battle_grain=payload.get('battle_grain'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "source/remake/travel.py", line 570, in _queue_march
+    raise GameError('没有满足海陆选择及本方连通条件的路线。')
+remake.errors.GameError: 没有满足海陆选择及本方连通条件的路线。
+
+======================================================================
+FAIL: test_ai_once_and_no_repeated_migration_projection (test_remake_seismic_damage.FieldDamage.test_ai_once_and_no_repeated_migration_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 525, in test_ai_once_and_no_repeated_migration_projection
+    self.assertEqual(t.cities['qianwei'].gold,prior-120)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1500 != 1380
+
+======================================================================
+FAIL: test_exposure_and_cargo_replay_with_no_second_impact (test_remake_seismic_damage.FieldDamage.test_exposure_and_cargo_replay_with_no_second_impact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_remake_seismic_damage.py", line 421, in test_exposure_and_cargo_replay_with_no_second_impact
+    self.assertEqual((row['degree'],row['progress'],row['lost'],t.officers[937].troops),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (6,6666,22,700))
+                     ^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (6, 6250, 22, 700) != (6, 6666, 22, 700)
+
+First differing element 1:
+6250
+6666
+
+- (6, 6250, 22, 700)
+?      ^^^
+
++ (6, 6666, 22, 700)
+?      ^^^
+
+
+----------------------------------------------------------------------
+Ran 48 tests in 25.430s
+
+FAILED (failures=2, errors=4)

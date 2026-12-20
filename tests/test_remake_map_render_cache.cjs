@@ -31,7 +31,7 @@ function environment(withTopics=false){
   GameCalendar:{text:d=>`${d.year}-${d.month}-${d.day}`,iso:d=>`${d.year}-${d.month}-${d.day}`,period:day=>String(day)},
   $:selector=>selector.startsWith('#')?elements.get(selector.slice(1)):cityElements.find(el=>selector===`[data-city="${el.dataset.city}"]`),
   document:{querySelectorAll:selector=>{assert.equal(selector,'[data-city],[data-city-label]');return cityElements;}},
-  escapeHtml:String,cityCommandText:text=>text,battleText:text=>text,mapPosition:city=>city.position,mapBackgroundHref:value=>value,
+  escapeHtml:String,cityCommandText:text=>text,battleText:text=>text,cityPoint:city=>city.position,mapBackgroundHref:value=>value,
   mapColor:id=>context.view.catalog.map_presentation.colors[id]||'#fff',
   landMapPath:points=>{counts.paths++;return 'M'+points.map(p=>p.join(' ')).join('L');},smoothMapPath:points=>'M'+points.map(p=>p.join(' ')).join('L'),
   mapAccessKey:points=>JSON.stringify(points),mapBridgeLayer:()=>'',setPreviewFaction(){},
@@ -49,7 +49,7 @@ function environment(withTopics=false){
   create:()=>({refresh:({redraw})=>redraw?.(),label:(id,name)=>name+' 123',hasValues:true})
  };
  vm.createContext(context);
- const namesStart=source.indexOf('\n',source.indexOf('const mapPosition='))+1;
+ const namesStart=source.indexOf('\n',source.indexOf('const cityPoint='))+1;
  vm.runInContext(source.slice(namesStart,source.indexOf('const mapColor=')),context);
  vm.runInContext(source.slice(source.indexOf('const factionCastleStyles='),source.indexOf('function smoothMapPath(')),context);
  vm.runInContext(source.slice(source.indexOf('function factionDisplayName('),source.indexOf('function setPreviewFaction(')),context);
@@ -252,7 +252,7 @@ console.log('map render cache: same-scene SVG/control/focus/navigation reuse, cu
 {
  const layoutSource=source.slice(source.indexOf('function layoutCityLabels('),source.indexOf('// The permanent network'));
  const layout=vm.runInNewContext(layoutSource+';layoutCityLabels',{
-  GameI18n:{t:name=>name},mapPosition:city=>[city.x,city.y]
+  GameI18n:{t:name=>name},cityPoint:city=>[city.x,city.y]
  });
  const cities=Array.from({length:60},(_,id)=>({id,x:-128+64*(id%10),y:40+Math.floor(id/10)*92}));
  const world={x:-230,y:-65,width:860,height:680};
@@ -286,8 +286,8 @@ console.log('map render cache: same-scene SVG/control/focus/navigation reuse, cu
  context.weatherLayerVisible=true;
  context.cityTypeLabel=()=>land.tierName('outpost',false);
  context.view.catalog.weather=weather;
- const position=context.mapPosition;
- context.mapPosition=c=>{reads++;return position(c);};
+ const position=context.cityPoint;
+ context.cityPoint=c=>{reads++;return position(c);};
  const saved=JSON.stringify(context.view.game);
  check.render();
  assert.match(check.markup(),/data-season="winter"/);

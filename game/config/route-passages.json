@@ -1,17 +1,17 @@
 {
   "sources": {
     "game/config/atlas-28.json": "8704310e15e510c66da87ab4b5b4b96b1104cc4c11a752f52c94fb693f9e32bb",
-    "game/map-realms.js": "e6ec3f0220b208474a959b87a8ddadb6fc8f01251832e79631931d205551a868",
+    "game/map-realms.js": "576d68066117c859a5ce7309e6f62241d94a7e7e6d47e3e7405eeaa4a7b6c1f1",
     "game/config/route-geometry.json": "9e8f50c726094b6efee3bdb06a49372155d040909897530de3cf65f44e070e0c",
     "game/config/maritime-211.json": "3069bf7a5860c2a781d139773fa2e9f6201a04278f6d2a7959eac794d82619d9",
     "game/config/river-bends-29.json": "cb3ee93d263c5c557f98ec2359450b92be72f5554303bc446ea7f24a9a2ffa90",
     "game/maritime_network.py": "41b89738e8189a96c28f82212855a326603ab5d5184622e749048af748f3c353",
     "game/map-relief.js": "28deed8eb0f40bda92febad386169fff8f72be5b16f1828f4d6d58ca824aeaa3",
     "game/map-corridors.js": "61029f9f2601019545133be3b3bafd609dbabe2b6989046c6b7413e31836a57c",
-    "game/map-registration.js": "e302237fd2335491a74767a2c842d25874a69d8e4e7acfd5acf4aef13ce581f8",
+    "game/map-registration.js": "c1960030a34373e96b107a37c7483f6c46e65c9bd805376e28b011f8355a7d91",
     "game/map-source/atlas-water.json": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
     "game/map-source/hydrology-ground.png": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee",
-    "game/build_map_bridges.cjs": "c1f2b799d8a40f7b6f2a39af194dda90c8ae34016dd8bc93e786d40746ba0817"
+    "game/build_map_bridges.cjs": "1c5cea482dfe78cbd9b7ff05775d5cc3995cf2c465dcd788e148cc1ffa1a7a24"
   },
   "crossings": {
     "anding:fufeng:land": 2,

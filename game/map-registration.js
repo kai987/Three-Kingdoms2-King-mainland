@@ -267,5 +267,5 @@
   const y=Math.max(0,Math.floor(t/step)),v=Math.min(height,Math.ceil(b/step));
   return u>x&&v>y?(totals[v*stride+u]-totals[v*stride+x]-totals[y*stride+u]+totals[y*stride+x])/((u-x)*(v-y)):0;
  }
- root.GameMapRegistration=Object.freeze({position,path,seaPath,bed,applyDivides,labelCost});
+ root.GameMapRegistration=Object.freeze({position,path,seaPath,bed,divides,applyDivides,labelCost});
 })(globalThis);

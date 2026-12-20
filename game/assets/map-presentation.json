@@ -4277,9 +4277,9 @@
     "policy": "Presentation-only bridges over blue inland water along actual rendered land paths; sea lanes and terminal harbour water are excluded. Shared bridge IDs are drawn once, before castle sprites.",
     "sources": {
       "corridors_sha256": "61029f9f2601019545133be3b3bafd609dbabe2b6989046c6b7413e31836a57c",
-      "registration_sha256": "e302237fd2335491a74767a2c842d25874a69d8e4e7acfd5acf4aef13ce581f8",
+      "registration_sha256": "c1960030a34373e96b107a37c7483f6c46e65c9bd805376e28b011f8355a7d91",
       "atlas_sha256": "ba38994a258b8c8a362badfa85eb21ab5490d6858e77059a6f1ac47bf39adfac",
-      "compiler_sha256": "c1f2b799d8a40f7b6f2a39af194dda90c8ae34016dd8bc93e786d40746ba0817",
+      "compiler_sha256": "1c5cea482dfe78cbd9b7ff05775d5cc3995cf2c465dcd788e148cc1ffa1a7a24",
       "ground": {
         "path": "game/map-source/hydrology-ground.png",
         "sha256": "488e75e26eabc331fbb3276dc5cf5a4bc32883424b782525d9f4d1c1421c96ee"

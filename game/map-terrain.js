@@ -15,16 +15,17 @@
   const artHash=document.currentScript?.getAttribute?.('data-art-sha256');
   // build_web injects content hashes. Local serve.py revalidates bare paths by ETag.
   const suffix=/^[a-f0-9]{64}$/i.test(artHash||'')?'?v='+artHash:'';
+  const fallback=root?.GameMapGeography?(root.GamePaths?.asset('/assets/map-geographic-preview.webp')||'/assets/map-geographic-preview.webp')+suffix:source;
   const asset=(root?.GamePaths?.asset(ASSET)||ASSET)+suffix;
   const href=node=>node.getAttribute('href')||node.getAttributeNS(XLINK,'href');
   function replace(svg){
    if(destroyed||!active||!svg?.matches?.(MAPS)||!svg.isConnected)return false;
    // A map's direct image is its background. Never touch images in filters,
    // definitions, portraits, sprite layers or an unrelated SVG illustration.
-   const background=Array.from(svg.children).find(node=>node.localName==='image'&&[source,asset].includes(href(node)));
+   const background=Array.from(svg.children).find(node=>node.localName==='image'&&[source,asset,fallback].includes(href(node)));
    if(!background)return false;
    let changed=false;
-   if(href(background)===source){
+   if(href(background)!==asset){
     background.setAttribute('href',asset);
     if(background.hasAttributeNS(XLINK,'href'))background.setAttributeNS(XLINK,'xlink:href',asset);
     background.setAttribute('data-terrain-art',VERSION);changed=true;
@@ -85,7 +86,7 @@
   }
   // The renderers resolve before inserting SVG markup. Setting the fallback
   // href first would initiate a request even if it were replaced before paint.
-  const controller={ready,refresh,resolve:background=>active&&background===source?asset:background,
+  const controller={ready,refresh,resolve:background=>background===source?(active?asset:fallback):background,
    get active(){return active;},destroy(){
    if(destroyed)return;
    destroyed=true;active=false;

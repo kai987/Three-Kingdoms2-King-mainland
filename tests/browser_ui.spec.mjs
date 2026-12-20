@@ -977,7 +977,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
  expect(aligned.height).toBe(40);expect(Math.abs(aligned.portrait-aligned.copy)).toBeLessThan(.6);
  await historyScreenshot(page,testInfo,'ruler-portrait-centered',{fullPage:false});
  const map=page.locator('#world-map');await expect(map.locator('[data-city-road-bed]')).toHaveCount(1);await expect(map.locator('.city-hit[data-city=yidu]')).toHaveCount(0);await expect(map.locator('[data-inactive-city=yidu]')).toHaveCount(1);
- // Sample the same world cells on the final 4x painting, including under bridges.
+ // Sample fixed projected channel cells on the final 4x painting, including under bridges.
  // A correct hydrology source alone does not prove that players can see it.
  await expect.poll(()=>page.evaluate(async()=>await GameMapTerrain.controller.ready)).toBe(true);
  await expect(map.locator('#map-landscape')).toHaveAttribute('data-season','autumn');
@@ -1001,7 +1001,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
   return {href,size:[image.naturalWidth,image.naturalHeight],filter:getComputedStyle(background).imageRendering,
-   points:[[316,462],[320,486],[332,490],[338,504],[344,508],[342,520],[356,522],[370,536],[956,134],[796,166],[866,130],[900,108],[894,392],[160,480],[156,496],[184,636],[170,648],[228,656],[718,172],[486,308],[1062,360],[1104,408],[1064,396]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
+   points:[[490,414],[498,434],[506,438],[510,448],[514,450],[516,456],[522,458],[530,466],[828,158],[758,192],[796,166],[806,146],[816,370],[458,424],[460,442],[400,546],[396,566],[436,546],[704,206],[608,312],[900,330],[944,392],[902,382]].map(([x,y])=>({x,y,rgba:[...ctx.getImageData(x*4+4,y*4+4,1,1).data]}))};
  });
  expect(visibleWater.href).toMatch(/\/assets\/map-regions\.webp\?v=[a-f0-9]{64}$/);
  expect(visibleWater.size).toEqual([5408,4096]);
@@ -1012,13 +1012,13 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   expect(b-g,`River at ${x},${y}`).toBeGreaterThan(8);
  }
  await expect(map.locator('#city-road-bed-mask,[data-terrain-repair],image[href*="map-city-ground"]')).toHaveCount(0);
- const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)647 472/);expect(paths).toMatch(/(?:M|L)695 346/);expect(paths).toMatch(/(?:M|L)620 346/);
+ const paths=await map.locator('[data-city-road-bed] #map-land-geometry').getAttribute('d');expect(paths).toMatch(/(?:M|L)679 455/);expect(paths).toMatch(/(?:M|L)712\.909 310\.053/);expect(paths).toMatch(/(?:M|L)669 313/);
  await expect(map.locator('use.road-line[href="#map-land-geometry"]')).toHaveCount(1);
  const reachKeys=await map.locator('path.river-lane').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-river-reach')));expect(reachKeys.length).toBeGreaterThan(15);expect(reachKeys.every(Boolean)).toBe(true);expect(new Set(reachKeys).size).toBe(reachKeys.length);
  const layers=await map.evaluate(svg=>{const nodes=[...svg.children];return {bed:nodes.findIndex(n=>n.hasAttribute('data-city-road-bed')),firstCastle:nodes.findIndex(n=>n.classList.contains('city-hit'))};});expect(layers.bed).toBeLessThan(layers.firstCastle);
  // Diagnostic camera changes affect only SVG presentation in this isolated
  // browser. They never inject campaign state, move cities or execute orders.
- for(const [id,x,y] of [['hedong',650,308],['henei',732,306],['xiangyang',707,437]]){
+ for(const [id,x,y] of [['hedong',673.537,295.221],['henei',731.14,299.706],['xiangyang',699,401]]){
   const hit=map.locator('.city-hit[data-city="'+id+'"] .city-hit-area');
   await expect(hit).toHaveAttribute('x',String(x-21));
   await expect(hit).toHaveAttribute('y',String(y-21));
@@ -1031,7 +1031,7 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   const image=hit.querySelector('.fort-walls');
   if(!image)return null;
   const outline=hit.querySelector('.city-outline').getBoundingClientRect(),castle=image.getBoundingClientRect();
-  const scale=svg.getScreenCTM().a;
+  const scale=hit.querySelector('.city-outline').getScreenCTM().a;
   return [hit.dataset.city,hit.querySelector('.map-fort').dataset.tier,
    hit.querySelector('.city-hit-area').getBBox().width,hit.querySelector('.city-outline').getBBox().width,
    [castle.left-outline.left,castle.top-outline.top,outline.right-castle.right,outline.bottom-castle.bottom].map(n=>n/scale)];
@@ -1041,7 +1041,32 @@ test('city road beds survive hidden castles, shared inland reaches draw once and
   expect(width,id).toBe({giant:44,large:38,normal:31,outpost:26}[tier]);
   for(const gap of gaps)expect(Math.abs(gap-1),id).toBeLessThan(.1);
  }
- for(const[name,box]of [['haihe','697 7 407 287'],['huai-basin','727 273 413 291'],['standards','723 200 181 127'],['taiwan-strait','952 598 299 195'],['isan','85 806 310 218'],['luzon-plains','1075 901 155 123'],['southern','270 758 466 266'],['leizhou','434 735 422 280'],['leizhou-matched','478 774 255 179'],['pearl-estuary','682 724 164 115'],['ryukyu','1095 560 257 181'],['han-yangtze','418 345 560 370'],['yellow-course','207 0 868 610'],['pujin','530 245 245 145'],['qinshu','180 307 372 228'],['regional-overview','0 0 1352 1024'],['regional-north','304 0 776 388'],['hexi','0 8 430 265'],['sichuan-rivers','0 411 510 320'],['plains','600 238 320 238'],['painted-qinling','380 288 320 200'],['painted-city','110 423 227 141'],['luoyang-hongnong-roads','550 300 220 120'],['linjiang-absent-road-junction','590 420 180 150']]){
+ for(const[name,box]of [
+  ['haihe','684 44 300 221'],
+  ['huai-basin','708 261 292 204'],
+  ['standards','679 213 160 108'],
+  ['taiwan-strait','837 552 277 208'],
+  ['isan','284 826 283 198'],
+  ['luzon-plains','904 801 208 223'],
+  ['southern','408 628 421 316'],
+  ['leizhou','472 645 354 237'],
+  ['leizhou-matched','526 692 215 164'],
+  ['pearl-estuary','669 655 160 114'],
+  ['ryukyu','1005 460 301 213'],
+  ['han-yangtze','457 292 448 306'],
+  ['yellow-course','155 68 772 489'],
+  ['pujin','547 250 198 144'],
+  ['qinshu','410 262 270 178'],
+  ['regional-overview','0 0 1352 1024'],
+  ['regional-north','377 9 742 416'],
+  ['hexi','119 2 405 265'],
+  ['sichuan-rivers','293 332 373 262'],
+  ['plains','648 187 300 228'],
+  ['painted-qinling','447 237 306 205'],
+  ['painted-city','350 375 230 144'],
+  ['luoyang-hongnong-roads','593 261 196 126'],
+  ['linjiang-absent-road-junction','602 395 176 128'],
+ ]){
   await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),box);const path=join(testInfo.outputDir,name+'.png');await map.screenshot({path});await testInfo.attach(name,{path,contentType:'image/png'});
  }
  const hidden=await page.addStyleTag({content:'#world-map .city-hit,#world-map .map-city-name{visibility:hidden}'});const emptyPath=join(testInfo.outputDir,'road-junction-without-city-icons.png');await map.screenshot({path:emptyPath});await testInfo.attach('road-junction-without-city-icons',{path:emptyPath,contentType:'image/png'});await hidden.evaluate(node=>node.remove());await map.evaluate((svg,viewBox)=>svg.setAttribute('viewBox',viewBox),originalBox);
@@ -5414,6 +5439,15 @@ test('wharf facilities default to current routing and dispatch a real river rela
  await expect(panel.locator('[data-wharf-dispatch]')).toBeEnabled();
  await expect(panel.locator('[data-wharf-preview-mode="river"]')).not.toHaveCount(0);
  await expect(panel.locator('[data-wharf-preview-mode="land"]')).toHaveCount(2);
+ const wharfInk=await panel.locator('.wharf-route-preview').evaluate(svg=>{
+  const lane=svg.querySelector('[data-wharf-preview-mode="river"]');
+  const ends=[lane.getPointAtLength(0),lane.getPointAtLength(lane.getTotalLength())];
+  const bounds=svg.getBBox(),box=svg.viewBox.baseVal;
+  return {onMap:[...document.querySelectorAll('#world-map .river-lane')].some(n=>n.getAttribute('d')===lane.getAttribute('d')),
+   inside:bounds.x>box.x&&bounds.y>box.y&&bounds.x+bounds.width<box.x+box.width&&bounds.y+bounds.height<box.y+box.height,
+   ports:[...svg.querySelectorAll('circle')].filter(p=>ends.some(q=>Math.hypot(q.x-p.cx.baseVal.value,q.y-p.cy.baseVal.value)<.01)).length};
+ });
+ expect(wharfInk).toEqual({onMap:true,inside:true,ports:2});
  await page.locator('#dialog').screenshot({path:testInfo.outputPath('wharf-zh-Hant.png')});
  await page.locator('#dialog-language').selectOption('ja');
  await expect(panel).toContainText('最終受取見込み');

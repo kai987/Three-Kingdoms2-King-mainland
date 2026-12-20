@@ -206,6 +206,11 @@
  function landAreas(grid,zones,sites){
   const {width,height,step,costs}=grid;
   const totals=new Float64Array(sites.length);
+  if(grid.cellKm2){
+   // Lambert azimuthal equal area. Divides raise movement costs only.
+   for(let i=0;i<zones.length;i++)if(zones[i]&&costs[i]!==3)totals[zones[i]-1]++;
+   return new Map(sites.map(([id],i)=>[id,Math.round(totals[i]*grid.cellKm2)]));
+  }
   // Approximate degrees of longitude per band. The south is stretched
   // horizontally, and Taiwan, Hainan and Luzon have their own scales.
   const bands=[[0,42.6,93.8,109,116.8,128.4],[320,34.85,98.7,109.4,117.2,128.2],

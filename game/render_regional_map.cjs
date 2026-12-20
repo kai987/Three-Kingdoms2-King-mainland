@@ -10,12 +10,15 @@ const read = name => fs.readFileSync(path.join(root, name));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const ground = 'map-source/regional-land.png', water = 'map-source/hydrology-ground.png';
 const bitmap = 'assets/map-regions.webp', receipt = 'map-source/regional-render.json';
-const heights = 'map-source/regional-metres.zlib';
+const heights = 'map-source/geographic-metres.zlib';
 const peaks='map-source/ridges.png', forts='map-source/forts.png';
 const atlas='config/atlas-28.json', extra='map-source/atlas-water.json';
 const inputs = ['render_regional_map.cjs','config/southern-29.json','build_map_relief.py',atlas,extra,'build_atlas_water.py', ground, peaks, forts, water, 'map-relief.js', heights,
-                'build_regional_relief.py','map-source/elevation-tiles.sha256','config/water-corrections.json'];
-require('./map-relief.js');
+                'build_regional_relief.py','map-source/elevation-tiles.sha256','config/water-corrections.json',
+                'map-geography.js','build_geography.py','geographic_routes.py','geographic_grid.py',
+                'config/geographic-216.json','map-source/geographic-vectors.json','map-source/geographic-tiles.sha256'];
+require('./map-geography.js');
+const chart=global.GameMapGeography;
 
 // Keep the same two-pixel world grid as the realm layer. Use the compiled
 // hydrography, including replacements for the retired river corridors.
@@ -116,7 +119,7 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
     return Math.max(z,a,b,c,d)-Math.min(z,a,b,c,d);
   };
   const loess=(x,y,z)=>clamp((z-410)/360)*clamp((2220-z)/520)*
-    clamp((1-((x-512)/185)**2-((y-229)/108)**2)*3);
+    clamp((1-((x-601)/122)**2-((y-227)/99)**2)*3);
   // Each tile is a rect of the art atlas in native pixels. The hinterland
   // has a different mix of vegetation from the valley floors.
   const pieces=[
@@ -157,7 +160,7 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
       if(north<136+.12*x&&z<2650){base=2;k=clamp(.2+k*.52+wet*.5+(north-65-.08*x)/118);}
     }else if(plateau>.18){
       base=1;extra=7;k=clamp(plateau*.37+broken*.35+slope*.15);
-    }else if(z>3030&&west<371){
+    }else if(z>3030&&west<464){
       base=5;extra=6;k=clamp((z-3030)/1160);
     }else if(north<176){
       base=1;k=clamp(k+(z-380)/1150);
@@ -168,7 +171,7 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
     }else if(z<330&&rise<135){
       extra=4;k=clamp(wet*1.8+broken*.43);
     }
-    if(x<425 && y<300){
+    if(x<564 && y<318){
       const q=x+broken*7, r=y+wet*9+broken*5;
       const axis=crest(q,r);
       const margin=basin.slice(0,-1).map((pt,i)=>{
@@ -188,7 +191,7 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
     // hillside immediately outside the valley raises the relief sample.
     // Follow lowland contours across the Gulf rather than tinting rectangular
     // source windows. Feather inland limits before sampling at display scale.
-    const monsoon=(x>1080&&y>913)?1:clamp(Math.min((x-245)/76,(768-x)/90,(y-773)/70+wet*.28));
+    const monsoon=(x>928&&x<1100&&y>830)?1:clamp(Math.min((x-130)/76,(800-x)/90,(y-714)/70+wet*.28));
     if(monsoon>0){
       paddy[p]=monsoon*clamp((235-z)/180);
       if(z<160){base=0;extra=4;k=mix(k,clamp(.14+z/240+wet*.35),monsoon);}
@@ -196,7 +199,7 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
     }
     // The two Isan basins are slightly higher than the coastal deltas.
     // Keep their alluvial floors clear and the Phu Phan divide forested.
-    const isan=clamp(Math.min((x-126)/36,(310-x)/34,(y-916)/25));
+    const isan=clamp(Math.min((x-320)/36,(530-x)/34,(y-826)/25));
     const floodplain=isan*clamp((270-z)/95);
     if(floodplain>0){
       paddy[p]=Math.max(paddy[p],floodplain);
@@ -292,7 +295,7 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
       }
       // Pale salt pans and alternating gravel fans at the eastern limit of
       // Qaidam. No extra snow on the low basin floor.
-      if(x<95&&y<260){
+      if(x<340&&y<320){
         const dry=interpolate(basinMask);
         const fan=clamp(.43+noise(i/64,j/17)+.7*noise(i/19,j/8));
         const sheen=fan*43+noise(i/23,j/3)*16;
@@ -323,10 +326,10 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
         if(value>score){score=value;x=i;y=j;}
       }
       if(x===undefined)continue;
-      if((x>1074&&y>908)||(x>=155&&x<=278&&y>=936&&y<=1015))continue;
+      if((x>955&&x<1035&&y>825)||(x>=377&&x<=482&&y>=845&&y<=923))continue;
       const z=elevation(x,y),rise=rolling(x,y),t=grain(x,y)+.5,u=grain(y,x)+.5;
-      if(x<420 && y<300 && (basinMask[y*W+x]>.1 || crest(x,y)<18))continue;
-      const south=y>485+noise(x/41,y/51)*70,high=z>3490&&x<345;
+      if(x<564 && y<318 && (basinMask[y*W+x]>.1 || crest(x,y)<18))continue;
+      const south=y>485+noise(x/41,y/51)*70,high=z>3490&&x<467;
       const shelf=loess(x,y,z)>.28;
       const dry=x<477&&y<236;
       const size=clamp(.22+rise/1390+z/5800);
@@ -361,15 +364,13 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
   }
   // Island spines are narrow in this projection. Leave an open strip
   // between the Cordillera and the Sierra Madre for the Cagayan Valley.
-  for(const [x,y,width,height,lean] of [[1140,939,14,24,-.16],[1137,956,18,25,-.12],
-       [1130,969,16,21,-.24],[1169,942,9,19,-.06],[1164,957,10,18,-.35],
-       [1149,978,10,24,-.46],[1111,995,9,18,.22],[570,962,25,16,-.31]]){
+  for(const [x,y,width,height,lean] of [[993,857,16,22,-.12],[988,875,18,25,-.12],
+       [982,893,19,21,-.24],[1024,857,11,20,-.06],[1022,879,10,18,-.35],
+       [1013,905,13,25,-.39],[978,935,11,18,.22],[638,837,25,16,-.31]]){
     sites.push({kind:6,x,y,width,height,lean,flip:false});counts[6]++;
   }
-  // Follow the low Phu Phan watershed between Songkhram and Chi.
-  for(const [x,y,width,height,lean] of [[185,959,19,9,.15],[202,962,23,11,.08],
-       [222,965,25,12,.22],[240,969,21,10,.19],[253,973,15,8,.31]]){
-    sites.push({kind:7,x,y,width,height,lean,flip:grain(x,y)>0});counts[7]++;
+  for(const [x,y] of [[403,892],[425,898],[447,902],[465,907]]){
+    sites.push({kind:7,x,y,width:22,height:10,lean:.2,flip:grain(x,y)>0});counts[7]++;
   }
   // Orient the ridge silhouettes by the line of each range. A shear
   // keeps vertical cliffs upright in the oblique view.
@@ -449,7 +450,12 @@ async function paint({grid, land, levels, ridges, geography, additions}) {
     }
   }
   ctx.putImageData(final,0,0);
-  return {ridges:counts,webp:canvas.toDataURL('image/webp',.91).split(',')[1],
+  const small=document.createElement('canvas');
+  small.width=W;small.height=H;
+  const thumb=small.getContext('2d');
+  thumb.imageSmoothingQuality='high';
+  thumb.drawImage(canvas,0,0,W,H);
+  return {ridges:counts,preview:small.toDataURL('image/webp',.86).split(',')[1],webp:canvas.toDataURL('image/webp',.91).split(',')[1],
           pixels:[canvas.width,canvas.height],sea:ocean.reduce((a,b)=>a+b),water:river.reduce((a,b)=>a+b)};
 }
 
@@ -476,10 +482,14 @@ async function main() {
     const page=await browser.newPage();
     const data=name=>'data:image/png;base64,'+read(name).toString('base64');
     const levels=require('node:zlib').inflateSync(read(heights)).toString('base64');
-    const spec=JSON.parse(read(atlas)),layer=JSON.parse(read(extra));
+    const layer=JSON.parse(read(extra));
     if(layer.sha256!==sha(read(atlas))||Object.entries(layer.inputs).some(([name,sum])=>sha(read(name))!==sum))throw Error('Rebuild atlas water');
-    const {webp,...stats}=await page.evaluate(paint,{geography:spec,additions:layer.spans,grid:global.GameMapRelief,land:data(ground),ridges:data(peaks),levels});
+    const {webp,preview,...stats}=await page.evaluate(paint,{geography:chart.art,additions:chart.water,grid:{width:676,height:512,step:2,runs:chart.land},land:data(ground),ridges:data(peaks),levels});
     const output=Buffer.from(webp,'base64');
+    const fallback=Buffer.from(preview,'base64'),low='assets/map-geographic-preview.webp';
+    if(process.argv.includes('--check')){
+      if(!fallback.equals(read(low)))throw Error('Stale map preview');
+    }else fs.writeFileSync(path.join(root,low),fallback);
     const sprites=await page.evaluate(towns,data(forts));
     const townsByName={};
     for(const [name,encoded] of Object.entries(sprites)){
@@ -494,7 +504,7 @@ async function main() {
     const campaign=JSON.parse(read('data/campaigns/200-01.json'));
     const positions=campaign.cities.map(c=>[c.id,c.position,campaign.city_coordinates[c.id].map(v=>Math.round(v*1e6))]);
     const anchors=sha(JSON.stringify(positions)+'\n');
-    const record={schema:'regional-map-v2',chromium:browser.version(),...stats,anchors,forts:townsByName,
+    const record={schema:'regional-map-v2',chromium:browser.version(),...stats,anchors,preview:sha(fallback),forts:townsByName,
       inputs:Object.fromEntries(inputs.map(key=>[key,sha(read(key))])),output:bitmap,sha256:sha(output),bytes:output.length};
     if(process.argv.includes('--check')) {
       if(sha(read(bitmap))!==record.sha256 || read(receipt).toString()!==JSON.stringify(record,null,2)+'\n')

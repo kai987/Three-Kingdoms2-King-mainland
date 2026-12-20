@@ -51,7 +51,7 @@
  function attach(svg,{world,initial,onChange=()=>{}}){
   const win=svg.ownerDocument.defaultView,rect=()=>svg.getBoundingClientRect();let size=rect();
   const camera=new Camera(world,size.width,size.height,initial),pointers=new Map(),listeners=[];
-  let destroyed=false,pinch=null,gestured=false,suppressUntil=0;
+  let destroyed=false,pinch=null,gestured=false,suppressUntil=0,touchedDistrict;
   const now=()=>win.performance.now();
   function paint(){if(destroyed)return;const b=camera.box();svg.setAttribute('viewBox',`${b.x} ${b.y} ${b.width} ${b.height}`);svg.dataset.zoom=String(camera.zoom);onChange(camera.snapshot(),camera.viewportWidth/b.width);}
   function local(point){const r=rect();return {x:(point.x-r.left)/Math.max(1,r.width),y:(point.y-r.top)/Math.max(1,r.height)};}
@@ -64,6 +64,10 @@
   }
   function down(e){
    if(e.pointerType!=='touch'&&e.button!==0)return;
+   // Mobile browsers can retarget a tap to a nearby nameplate. Preserve
+   // the district below the fingertip, but commit only after gesture checks.
+   touchedDistrict=e.pointerType==='touch'&&svg.hasAttribute?.('data-districts')?
+    svg.ownerDocument.elementFromPoint(e.clientX,e.clientY)?.dataset.district:null;
    if(!pointers.size){gestured=false;suppressUntil=0;}
    const current={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,{origin:current,current,last:current,dragging:false});
    if(pointers.size>=2){startPinch();e.preventDefault();}
@@ -91,7 +95,13 @@
   const actions={};
   function click(e){
    if(shouldSuppressClick(e)){e.preventDefault();e.stopImmediatePropagation();return;}
-   if(e.detail&&e.pointerType==='touch')actions.tap?.(e);
+   if(e.detail&&e.pointerType==='touch'){
+    const id=touchedDistrict;
+    touchedDistrict=null;
+    if(id&&actions.district&&svg.hasAttribute('data-districts')){
+     e.preventDefault();e.stopImmediatePropagation();actions.district(id);
+    }else actions.tap?.(e);
+   }
   }
   function zoomBy(factor,clientX,clientY){
    if(!(factor>0)||!Number.isFinite(factor))return;

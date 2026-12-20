@@ -306,7 +306,10 @@ function renderMarches(){
  const allies=joint?`<h3>${battleText('盟軍出征','同盟軍の出陣')}</h3>${joint}`:'';
  return rows.length||returns.length?`<div class="marches"><h3>在途部队</h3>${entries||(!returning?'<p>本方暂无在途部队。</p>':'')}${returning}${allies}<p class="small">在途者保留出发城编制与容量，不参加守城，不能再次行动。每旬固定10日，每月3旬。</p></div>`:'';
 }
-const mapPosition=c=>(setupPreview?setupPreview.world:view.catalog.world)?(globalThis.GameMapRegistration?.position(c)??c.position):mapPositions?.positions[c.id]||c.position;
+// The frozen journey renderer connects roads to survey anchors. The map,
+// labels, districts and camera use the projected city marker instead.
+const mapPosition=c=>globalThis.GameMapRegistration?.sourcePosition?.(c)??cityPoint(c);
+const cityPoint=c=>(setupPreview?setupPreview.world:view.catalog.world)?(globalThis.GameMapRegistration?.position(c)??c.position):mapPositions?.positions[c.id]||c.position;
 // Both views already supply city names resolved for their respective dates.
 const cityName=id=>setupPreview?.city_names?.[id]||view.catalog.cities.find(c=>c.id===id)?.name||id;
 function mapCityName(id){return shortMapName(cityName(id));}
@@ -371,7 +374,7 @@ function mapBackgroundHref(original){
  return typeof GamePaths==='undefined'?value:GamePaths.asset(value);
 }
 function mapBridgeLayer(layers){
- const meta=view.catalog.map_presentation?.road_bridges;if(!meta)return '';
+ const meta=globalThis.GameMapGeoBridges||view.catalog.map_presentation?.road_bridges;if(!meta)return '';
  const ids=new Set(meta.baked);
  for(const layer of layers)for(const match of layer.matchAll(/<path class="road-underlay" d="([^"]+)"/g))
   for(const id of meta.by_path[match[1]]||[])ids.add(id);
@@ -791,7 +794,7 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   [-8,-17,'middle'],[8,-17,'middle'],[-23,22,'end'],[23,22,'start'],
   [-23,5,'end'],[23,5,'start'],[-24,-27,'end'],[24,-27,'start'],
   [-42,43,'end'],[42,43,'start'],[0,-50,'middle']];
- const positions=cities.map(c=>mapPosition(c));
+ const positions=cities.map(c=>cityPoint(c));
  // Within this layout pass only, compare a label against nearby icons
  // and placed text. Wide labels occupy every strip they cross.
  const icons=new Map(),placed=new Map();
@@ -814,10 +817,12 @@ function layoutCityLabels(cities,offsets,world,labelFor=cityName,visible=()=>tru
   if(!tablet){indexBox(icons,[x-17,y-9,x+17,y+17]);continue;}
   const city=cities[i],site=city.settlement_site&&(owners[city.id]||'neutral')==='neutral';
   const tier=site?'site':art.tier(profiles[city.id]);
-  const [l,t,w,h]=art.frame(tier,x,y);
+  const scale=globalThis.GameMapRegistration?.iconScale?.(city.id)??1;
+  const [left,topEdge,width,height]=art.frame(tier,x,y);
+  const [l,t,w,h]=[x+(left-x)*scale,y+(topEdge-y)*scale,width*scale,height*scale];
   indexBox(icons,[l-1,t-1,l+w+1,t+h+1]);
   if(!site){
-   const k=tier==='outpost'?.75:1;
+   const k=scale*(tier==='outpost'?.75:1);
    indexBox(icons,[x,y-33*k,x+26*k,y-4*k]);
   }
  }
@@ -944,9 +949,8 @@ function earthquakeLabel(row,edge){
 }
 
 function earthquakeLayers(quakes,world){
- // Radius is stored in tenths of km. Match the display projection's
- // nominal scale of 0.4 map units per km.
- const radiusToMap=.04;
+ // Radius is stored in tenths of km. Legacy views use the old nominal scale.
+ const radiusToMap=(globalThis.GameMapRegistration?.units??.4)/10;
  const marks=[],contours=[],notes=[],points=[];
  for(const [i,row] of quakes.entries()){
   // The displayed world is hand drawn. Keep an off-map marker on the edge
@@ -1116,7 +1120,7 @@ function bindDistrictPreview(preview,active,world){
  let current;
  function prepare(){
   if(layer.firstElementChild)return true;
-  const mesh=mapRealms.districts({active,world,position:mapPosition});
+  const mesh=mapRealms.districts({active,world,position:cityPoint});
   if(!mesh)return false;
   const colours=GameMapRealms.districtColours(mesh);
   layer.innerHTML=active.map(({id},i)=>
@@ -1173,9 +1177,15 @@ function renderMap(){
  const active=board.filter(c=>playable.has(c.id));
  const factions=preview?.factions||view.catalog.factions;
  const factionsById=new Map(factions.map(f=>[f.id,f]));
- const wharves=preview?[]:view.catalog.transport_infrastructure?.nodes||[];
+ const chart=globalThis.GameMapRegistration;
+ const wharves=preview?[]:(view.catalog.transport_infrastructure?.nodes||[]).map(row=>
+  chart?.wharf?.(row)??row);
  const conditions=preview?[]:view.catalog.map_road_status||[];
- const quakes=preview?[]:view.catalog.map_earthquakes||[];
+ const quakes=preview?[]:(view.catalog.map_earthquakes||[]).map(row=>{
+  if(!chart?.project||!Number.isFinite(row.lon)||!Number.isFinite(row.lat))return row;
+  const [x,y]=chart.project(row.lon,row.lat);
+  return {...row,x,y};
+ });
  const ownerName=(id,city)=>{
   if(id==='neutral'){
    const history=(preview?.city_history||view.catalog.city_history)?.[city];
@@ -1187,9 +1197,9 @@ function renderMap(){
  const added=preview?.added_city_ids||view.catalog.added_city_ids||[],activeIds=new Set(active.map(c=>c.id));
  const reports=!preview&&game&&globalThis.GameMapDisasters?GameMapDisasters.project(game,view.catalog,activeIds):null;
  const landscape=globalThis.GameMapLandscape;
- const environment=landscape?.project(active,mapPosition,preview?null:view.catalog.weather,reports)||[];
+ const environment=landscape?.project(active,cityPoint,preview?null:view.catalog.weather,reports)||[];
  const cityProfiles=preview?.city_profiles||view.catalog.city_profiles||{};
- const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused),center=selected?mapPosition(selected):[760,440];
+ const focused=preview?.focus||selectedCity,selected=board.find(c=>c.id===focused),center=selected?cityPoint(selected):[760,440];
  const world=(preview?preview.world:view.catalog.world)||{x:0,y:0,width:1352,height:1024,background:view.catalog.map_presentation.background};
  const baseBackgroundHref=mapBackgroundHref(world.background);
  const backgroundHref=globalThis.GameMapTerrain?.controller?.resolve(baseBackgroundHref)??baseBackgroundHref;
@@ -1201,7 +1211,7 @@ function renderMap(){
  const sceneKey=mapRenderCache?.key({
   scenario:preview?.id||view.catalog.scenario_id,preview:!!preview,focused,previewFaction:preview?.faction,
   mode:mapMode,labels:cityLabels,locale:GameI18n.locale,date:[date.year,date.month,date.day],world,backgroundHref,
-  positions:board.map(c=>[c.id,mapPosition(c)]),
+  positions:board.map(c=>[c.id,cityPoint(c)]),
   cities:active.map(c=>[c.id,owners[c.id]||'neutral',factionCastleColors(owners[c.id]||'neutral'),preview?cityName(c.id):c.name||c.id,ownerName(owners[c.id],c.id),mapColor(owners[c.id]||'neutral'),!!c.settlement_site,cityProfiles[c.id]?.tier,cityProfiles[c.id]?.kind]),
   added,capitals:factions.map(f=>[f.city,f.captain,f.standard]),player:game?.player,presentation:view.catalog.map_presentation,
   offsets:preview?.city_label_offsets||view.catalog.city_label_offsets||{},
@@ -1236,12 +1246,12 @@ function renderMap(){
  const regional=backgroundHref!==baseBackgroundHref;
  const bakedRoads=baseBackgroundHref===mapBackgroundHref('/assets/map-road-centers.png');
  const bedCities=regional?[]:bakedRoads?board.filter(c=>!activeIds.has(c.id)||cityProfiles[c.id]?.kind==='frontier_outpost'):board;
- const repair=hasRoadBed&&!regional?`<g data-terrain-repair><defs><mask id="city-road-bed-mask" maskUnits="userSpaceOnUse" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}">${bakedRoads?'':`<path d="${escapeHtml(roadBed.repair_path||'')}" fill="none" stroke="white" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>`}<g shape-rendering="crispEdges">${bedCities.map(c=>{const[x,y]=mapPosition(c);return [...view.catalog.map_presentation.castle_fill_pixels,...view.catalog.map_presentation.castle_outline_pixels].map(([dx,dy])=>`<rect x="${x+dx}" y="${y+dy}" width="4" height="4" fill="white"/>`).join('');}).join('')}</g></mask></defs><g mask="url(#city-road-bed-mask)"><image href="${mapBackgroundHref(roadBed.ground)}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/></g></g>`:'';
+ const repair=hasRoadBed&&!regional?`<g data-terrain-repair><defs><mask id="city-road-bed-mask" maskUnits="userSpaceOnUse" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}">${bakedRoads?'':`<path d="${escapeHtml(roadBed.repair_path||'')}" fill="none" stroke="white" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>`}<g shape-rendering="crispEdges">${bedCities.map(c=>{const[x,y]=cityPoint(c);return [...view.catalog.map_presentation.castle_fill_pixels,...view.catalog.map_presentation.castle_outline_pixels].map(([dx,dy])=>`<rect x="${x+dx}" y="${y+dy}" width="4" height="4" fill="white"/>`).join('');}).join('')}</g></mask></defs><g mask="url(#city-road-bed-mask)"><image href="${mapBackgroundHref(roadBed.ground)}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}"/></g></g>`:'';
  const cityRoadBed=hasRoadBed?`<g data-city-road-bed pointer-events="none">${repair}<defs><path id="map-land-geometry" d="${escapeHtml(globalThis.GameMapRegistration?.bed(roadBed.path)??roadBed.path)}" fill="none"/></defs></g>`:'';
  const permanentRoads=cityRoadBed?`<g data-road-tier="trunk" pointer-events="none"><use class="road-underlay" href="#map-land-geometry"/><use class="road-line" href="#map-land-geometry"/></g>`:'';
  const inactiveCastles=inactiveGround?board.filter(c=>inactiveIds.includes(c.id)&&!activeIds.has(c.id)).map(c=>{
   if(cityRoadBed||regional)return `<g data-inactive-city="${c.id}" pointer-events="none"/>`;
-  const [x,y]=mapPosition(c),clip=`inactive-castle-${c.id}`;
+  const [x,y]=cityPoint(c),clip=`inactive-castle-${c.id}`;
   const mask=[...view.catalog.map_presentation.castle_fill_pixels,...view.catalog.map_presentation.castle_outline_pixels].map(([dx,dy])=>`<rect x="${x+dx}" y="${y+dy}" width="4" height="4"/>`).join('');
   return `<g data-inactive-city="${c.id}" pointer-events="none"><defs><clipPath id="${clip}" clipPathUnits="userSpaceOnUse">${mask}</clipPath></defs><image href="${mapBackgroundHref(inactiveGround)}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}" clip-path="url(#${clip})"/></g>`;
  }).join(''):'';
@@ -1250,7 +1260,7 @@ function renderMap(){
  const mountainDefs=mountainMask?`<clipPath id="western-mountain-faces"><path d="${mountainMask}"/></clipPath><filter id="western-mountain-color" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${recolor.color_matrix.join(' ')}"/></filter>`:'';
  const mountainColors=mountainMask?`<g clip-path="url(#western-mountain-faces)" data-terrain-recolor="chengdu-west"><image href="${backgroundHref}" x="${world.x}" y="${world.y||0}" width="${world.width}" height="${world.height}" filter="url(#western-mountain-color)"/></g>`:'';
  const castles=active.map(c=>{
-  const [x,y]=mapPosition(c),owner=owners[c.id]||'neutral';
+  const [x,y]=cityPoint(c),owner=owners[c.id]||'neutral';
   const outpost=cityProfiles[c.id]?.kind==='frontier_outpost';
   const type=outpost?cityTypeLabel(cityProfiles[c.id]):'';
   const site=c.settlement_site&&owner==='neutral';
@@ -1264,8 +1274,13 @@ function renderMap(){
   const seal=outpost&&!site?`<g transform="translate(${x} ${y}) scale(0.75)">${layers}</g>`:layers;
   const sprite=pigment?`<g class="map-fort" data-tier="${tier}" color="${pigment}">${seal}</g>`:seal;
   const [left,top,w,h]=globalThis.GameMapLandscape?.frame(tier,x,y)??[x-20,y-11,40,30];
+  const iconScale=globalThis.GameMapRegistration?.iconScale?.(c.id)??1;
+  const poly=globalThis.GameMapRegistration?.hitPolygon?.(c.id,activeIds);
+  const clip=poly?`<defs><clipPath id="hit-${c.id}"><polygon points="${poly}"/></clipPath></defs>`:'';
+  const limit=poly?` clip-path="url(#hit-${c.id})"`:'';
+  const fit=iconScale===1?'':` transform="translate(${x} ${y}) scale(${iconScale}) translate(${-x} ${-y})"`;
   const actionable=mapAction?.targets.includes(c.id);
-  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}${preview?`<circle class="district-seat" cx="${x}" cy="${y}" r="4"/>`:''}<rect class="city-hit-area" x="${x-21}" y="${y-21}" width="42" height="42" fill="transparent"/></g>`;
+  return `<g role="button" tabindex="0" class="city-hit ${owner==='neutral'?'unowned':''} ${focused===c.id?'selected':''} ${preview&&owner===preview.faction?'preview-owned':''} ${mapAction?(actionable?'action-target':mapAction.kind==='depart'?'action-inspectable':'action-unavailable'):''}" data-city="${c.id}" data-owner="${owner}"${outpost?' data-city-kind="frontier_outpost"':''}${mapAction?` data-action-eligible="${!!actionable}"`:''} aria-label="${escapeHtml(mapCityName(c.id))}，${type?escapeHtml(type)+'，':''}${escapeHtml(ownerName(owner,c.id))}${actionable?'，可选择目标':''}"${grade?` aria-description="${escapeHtml(grade)}"`:''}><title>${escapeHtml(mapCityName(c.id))} · ${grade?escapeHtml(grade)+' · ':''}${escapeHtml(ownerName(owner,c.id))}</title><g${fit}><rect class="city-outline" x="${left}" y="${top}" width="${w}" height="${h}"/>${sprite}</g>${preview?`<circle class="district-seat" cx="${x}" cy="${y}" r="4"/>`:''}${clip}<rect class="city-hit-area" x="${x-21}" y="${y-21}" width="42" height="42" fill="transparent"${limit}/></g>`;
  }).join('');
  const registeredPath=(points,options)=>{
   const d=landMapPath(points,options);
@@ -1331,7 +1346,9 @@ function renderMap(){
  }
  const infrastructure=wharves.map(n=>{
   const [x,y]=n.position,label=escapeHtml(battlePlain(n.name_tc,n.name_ja));
-  return `<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y})"><title>${label}</title><rect x="-12" y="-12" width="24" height="24" fill="transparent"/><path d="M0-8L8 0L0 8L-8 0Z"/><path d="M-4 0H4"/></g>`;
+  const [a,b]=n.berth??n.position;
+  const stem=x===a&&y===b?'':`<g pointer-events="none" stroke="#2d2114" stroke-width="1.1"><path d="M${a} ${b}L${x} ${y}"/><circle cx="${a}" cy="${b}" r="1.7" fill="#ffe890"/></g>`;
+  return stem+`<g data-map-wharf="${escapeHtml(n.id)}" data-wharf-status="${escapeHtml(n.status)}" role="button" tabindex="0" aria-label="${label}" transform="translate(${x} ${y}) scale(.75)"><title>${label}</title><rect x="-12" y="-12" width="24" height="24" fill="transparent"/><path d="M0-8L8 0L0 8L-8 0Z"/><path d="M-4 0H4"/></g>`;
  }).join('');
  const bridges=mapBridgeLayer([roads,expansionRoads,regionalRoads,navigableSeas,navigableRivers]);
  const labelName={major:'主城',giant:'巨大都市',large:'大都市',all:'全部',none:'关闭'}[cityLabels];
@@ -1387,13 +1404,13 @@ function renderMap(){
   if(busy)return;
   if(districts&&preview.district){
    districts.select(id);
-   if(!inspect)mapNavigation.focus(...mapPosition(board.find(c=>c.id===id)),mapCamera.zoom);
+   if(!inspect)mapNavigation.focus(...cityPoint(board.find(c=>c.id===id)),mapCamera.zoom);
    return;
   }
   if(mapAction&&!preview&&game.phase==='city'){
    if(mapAction.kind==='depart'&&!inspect){
     const destination=board.find(c=>c.id===id);
-    if(destination)mapNavigation.focus(...mapPosition(destination),mapCamera?.zoom||1);
+    if(destination)mapNavigation.focus(...cityPoint(destination),mapCamera?.zoom||1);
    }
    return finishMapAction(id,inspect);
   }
@@ -1406,7 +1423,7 @@ function renderMap(){
     if(game.extension?.pending_succession?.[game.player])renderSuccession();else renderCity();
    }
   }
-  if(!inspect){const city=board.find(c=>c.id===id);if(city)mapNavigation.focus(...mapPosition(city),mapCamera?.zoom||1);}
+  if(!inspect){const city=board.find(c=>c.id===id);if(city)mapNavigation.focus(...cityPoint(city),mapCamera?.zoom||1);}
   renderMap();
   if(inspect)$(`[data-city="${id}"]`).focus({preventScroll:true});
   if(inspect||preview||game.phase!=='city')showCityInformation(id);
@@ -1445,7 +1462,7 @@ function renderMap(){
   topicNames=names;
   disasterMap=reports?GameMapDisasters.mount({
    chronicles:view.catalog.map_chronicle,regional:view.catalog.map_regional,field:view.catalog.map_field,onOrder:payload=>command('field_response',payload),
-   rows:reports,hidden:hiddenMapLayers,points:new Map(active.map(c=>[c.id,mapPosition(c)])),
+   rows:reports,hidden:hiddenMapLayers,points:new Map(active.map(c=>[c.id,cityPoint(c)])),
    owners,world,signs:roadSigns,locale:()=>GameI18n.locale,name:id=>GameI18n.t(names?.get(id)||id),
    roadLabel:i=>roadMapMessage(conditions[i]),escape:escapeHtml,
    focus:(x,y)=>{mapNavigation.resize();mapNavigation.focus(x,y,Math.max(3,mapCamera.zoom));},
@@ -1461,7 +1478,7 @@ function renderMap(){
   mapTopics.refresh({
    stage:$('#stage'),game,catalog:view.catalog,revision:view.revision,active,language:GameI18n.locale,
    officerName:id=>GameI18n.t(name(id)),respond:payload=>command('epidemic_response',payload),
-   network:updateRoadNetwork,escape:escapeHtml,busy:()=>busy,realms:mapRealms,world,position:mapPosition,
+   network:updateRoadNetwork,escape:escapeHtml,busy:()=>busy,realms:mapRealms,world,position:cityPoint,
    // A late military read must never replace the view of a newer command.
    request:path=>request(path,undefined,{refreshOnConflict:false}),faction:id=>GameI18n.t(faction(id)),
    bindTarget:bindMapTarget,redraw:reuseMap?null:()=>{if(lastScale)navigationControls(lastScale,true);},
@@ -1470,7 +1487,7 @@ function renderMap(){
    locate:id=>{
     if(busy||!activeIds.has(id))return;
     const destination=board.find(c=>c.id===id);
-    mapNavigation.focus(...mapPosition(destination),Math.max(3,mapCamera.zoom));
+    mapNavigation.focus(...cityPoint(destination),Math.max(3,mapCamera.zoom));
     choose(id);$(`[data-city="${id}"]`)?.focus({preventScroll:true});
    }
   });
@@ -1479,6 +1496,7 @@ function renderMap(){
   let initialCameraUpdate=true;
   mapNavigation=MapNavigation.attach($('#world-map'),{world,initial:mapCamera||(mapMode==='region'?{x:center[0],y:center[1],zoom:3}:null),onChange:(camera,scale)=>{mapCamera=camera;if(!initialCameraUpdate)mapMode=camera.zoom<=1+1e-6?'all':'custom';initialCameraUpdate=false;navigationControls(scale);}});
  }else navigationControls();
+ if(mapNavigation.actions)mapNavigation.actions.district=districts?id=>{if(!busy)districts.select(id);}:null;
  $('#city-jump').disabled=busy;
  $('#region').onclick=()=>{mapNavigation.focus(center[0],center[1],3);mapMode='region';navigationControls();};
  $('#all-map').onclick=()=>mapNavigation.reset();
@@ -1494,12 +1512,12 @@ function renderMap(){
   el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};
  }
  if(MapNavigation.bindPicker){
-  const points=active.map(c=>[c.id,...mapPosition(c)]);
+  const points=active.map(c=>[c.id,...cityPoint(c)]);
   MapNavigation.bindPicker(mapNavigation,$('#world-map'),points,(id,inspect)=>{
    if(busy)return;
    if(!inspect&&!mapAction){
     const city=board.find(c=>c.id===id);
-    if(city)mapNavigation.focus(...mapPosition(city),Math.max(3,mapCamera.zoom));
+    if(city)mapNavigation.focus(...cityPoint(city),Math.max(3,mapCamera.zoom));
    }
    choose(id,inspect);
   },value=>GameI18n.t(value.trim().normalize('NFKC')).replace(/\s+/g,'').toLowerCase());
@@ -1798,17 +1816,23 @@ function wharfStatus(status){return WHARF_STATUS[status]?battleText(...WHARF_STA
 function wharfRoutePreview(host,route,source){
  const row=view.catalog.river_routes?.find(r=>r.id===route);
  if(!row?.draw?.length)return;
- const points=row.draw.flatMap(part=>part.points);
- const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
- const left=Math.min(...xs)-16,top=Math.min(...ys)-16,width=Math.max(...xs)-left+16,height=Math.max(...ys)-top+16;
- // The highlighted line uses the same river reaches and bank approaches as
- // the campaign map. On the return the same parts are visited in reverse.
- const rows=source===row.from?row.draw:[...row.draw].reverse();
- const paths=rows.map(({mode,points:span})=>'<path data-wharf-preview-mode="'+escapeHtml(mode)+'" d="'+
-  escapeHtml(mode==='river'?smoothMapPath(span):landMapPath(span,{smooth:false}))+'"/>').join('');
+ const chart=globalThis.GameMapRegistration;
+ const parts=row.draw.map(({mode,points},i)=>{
+  const d=mode==='river'?smoothMapPath(points):landMapPath(points,{
+   smooth:false,from:i===0?row.from:null,to:i===row.draw.length-1?row.to:null
+  });
+  return '<path data-wharf-preview-mode="'+escapeHtml(mode)+'" d="'+escapeHtml(chart?.path(d)??d)+'"/>';
+ });
+ if(source!==row.from)parts.reverse();
  const banks=(view.catalog.transport_infrastructure?.nodes||[]).filter(n=>n.anchor===row.from||n.anchor===row.to);
- host.innerHTML='<svg class="wharf-route-preview" aria-hidden="true" viewBox="'+[left,top,width,height].join(' ')+'">'+
-  paths+banks.map(({position:[x,y]})=>'<circle cx="'+x+'" cy="'+y+'" r="4"/>').join('')+'</svg>';
+ const circles=banks.map(n=>{
+  const [x,y]=chart?.point?.(n.position)??n.position;
+  return '<circle cx="'+x+'" cy="'+y+'" r="4"/>';
+ });
+ host.innerHTML='<svg class="wharf-route-preview" aria-hidden="true">'+parts.join('')+circles.join('')+'</svg>';
+ const svg=host.firstElementChild;
+ const {x,y,width,height}=svg.getBBox();
+ svg.setAttribute('viewBox',[x-12,y-12,width+24,height+24].join(' '));
 }
 
 const WHARF_CHOICE={
@@ -2767,7 +2791,7 @@ function renderTransferSupplyMap(host,result){
  const arrowId='transfer-supply-map-arrow';
  const primary=result.options[0]?.path||[],endpoints=new Set([primary[0],primary.at(-1)]);
  const routeCities=new Set([...primary,...(result.supplyDetour.path||[])]);
- const cities=catalog.cities.filter(city=>routeCities.has(city.id)).map(city=>({id:city.id,position:mapPosition(city)}));
+ const cities=catalog.cities.filter(city=>routeCities.has(city.id)).map(city=>({id:city.id,position:cityPoint(city)}));
  const pins=cities.map(({id,position:[x,y]})=>`<circle data-transfer-supply-city="${escapeHtml(id)}" cx="${x}" cy="${y}" r="${endpoints.has(id)?6:4}"><title>${escapeHtml(cityName(id))}</title></circle>`).join('');
  const worldX=world.x??0,worldY=world.y??0;
  host.innerHTML=`<svg data-transfer-supply-svg aria-hidden="true" focusable="false" viewBox="${worldX} ${worldY} ${world.width} ${world.height}">

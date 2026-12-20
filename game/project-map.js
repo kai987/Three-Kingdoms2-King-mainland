@@ -1,0 +1,105 @@
+/* Apply the offline display survey once. Canonical route IDs and save coordinates
+ * remain the inputs to the journey compiler, including orders already in transit. */
+'use strict';
+(function(root){
+ const atlas=root.GameMapGeography,base=root.GameMapRegistration;
+ const {projection,paths,anchors,table,cities}=atlas;
+ const rad=Math.PI/180,phi=projection.lat*rad,s=Math.sin(phi),c=Math.cos(phi);
+ function project(lon,lat){
+  const axis=(lon-projection.lon)*rad,n=lat*rad;
+  const k=projection.units*projection.radius*Math.sqrt(2/(1+s*Math.sin(n)+c*Math.cos(n)*Math.cos(axis)));
+  return [projection.origin[0]+k*Math.cos(n)*Math.sin(axis),
+          projection.origin[1]-k*(c*Math.sin(n)-s*Math.cos(n)*Math.cos(axis))];
+ }
+ function point(pair){
+  const known=anchors[pair.join(' ')];
+  if(known)return known;
+  const [x,y]=pair;
+  const i=Math.max(0,Math.min(table[0].length-2,Math.floor(x/16)));
+  const j=Math.max(0,Math.min(table.length-2,Math.floor(y/16)));
+  const u=x/16-i,v=y/16-j;
+  return [0,1].map(k=>Math.round(100*((1-v)*((1-u)*table[j][i][k]+u*table[j][i+1][k])+
+                v*((1-u)*table[j+1][i][k]+u*table[j+1][i+1][k])))/100);
+ }
+ // Short leader lines keep the six clickable wharf signs clear of castle
+ // centres. The berth itself remains at the surveyed river junction.
+ const wharfOffsets={badong:[-14,0],cangwu:[22,0],nanhai:[0,22],dongjun:[13,-13]};
+ function wharf(node){
+  const berth=point(node.position),[dx,dy]=wharfOffsets[node.anchor]??[0,0];
+  return {...node,berth,position:[berth[0]+dx,berth[1]+dy]};
+ }
+ const position=city=>cities[city.id]??point(base.position(city));
+ // Fixed sites. Index once per atlas, considering each nearby pair once.
+ // The icon keeps its size across scenarios. Only open sites share hit areas.
+ const sizes=new Map(),neighbors=new Map(),buckets=new Map();
+ for(const [id,[x,y]] of Object.entries(cities)){
+  const col=Math.floor(x/42),row=Math.floor(y/42);
+  sizes.set(id,.87);
+  neighbors.set(id,[]);
+  for(let i=col-1;i<=col+1;i++)for(let j=row-1;j<=row+1;j++){
+   for(const other of buckets.get(i+':'+j)??[]){
+    const [u,v]=cities[other],dx=Math.abs(x-u),dy=Math.abs(y-v);
+    if(dx>=42||dy>=42)continue;
+    neighbors.get(id).push(other);
+    neighbors.get(other).push(id);
+    const scale=Math.max(.24,Math.round(Math.max(dx/38,dy/35)*100)/100);
+    for(const k of [id,other])sizes.set(k,Math.min(sizes.get(k),scale));
+   }
+  }
+  const key=col+':'+row;
+  if(!buckets.has(key))buckets.set(key,[]);
+  buckets.get(key).push(id);
+ }
+ const iconScale=id=>sizes.get(id)??1;
+ // Clip each overlapping square at the perpendicular bisectors. SVG draw
+ // order must never decide which castle owns a point at its own centre.
+ function hitPolygon(id,active){
+  const others=neighbors.get(id)?.filter(k=>active.has(k));
+  if(!others?.length)return '';
+  const [x,y]=cities[id];
+  let poly=[[-21,-21],[21,-21],[21,21],[-21,21]];
+  for(const other of others){
+   const [u,v]=cities[other],dx=u-x,dy=v-y;
+   const side=([a,b])=>dx*(a-dx/2)+dy*(b-dy/2);
+   const clipped=[];
+   for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length],da=side(a),db=side(b);
+    if(da<=0)clipped.push(a);
+    if(da*db<0)clipped.push(a.map((p,k)=>p+(b[k]-p)*da/(da-db)));
+   }
+   poly=clipped;
+  }
+  return poly.map(([a,b])=>(x+a).toFixed(3)+','+(y+b).toFixed(3)).join(' ');
+ }
+ const drawn=new Map();
+ const write=pts=>'M'+pts.map(p=>p.join(' ')).join('L');
+ for(const [key,pts] of Object.entries(paths)){
+  const [a,b]=key.split(':');
+  drawn.set(key,write(pts));
+  drawn.set(b+':'+a,write(pts.slice().reverse()));
+ }
+ function stroke(piece){
+  if(!piece)return '';
+  const ends=/^M([\d.]+ [\d.]+).*?[LQ ]([\d.]+ [\d.]+)$/.exec(piece);
+  const known=ends&&drawn.get(ends[1]+':'+ends[2]);
+  if(known)return known;
+  // A non-catalogue line (such as a temporary map annotation).
+  return piece.replace(/([\d.]+) ([\d.]+)/g,(_,x,y)=>point([+x,+y]).join(' '));
+ }
+ const convert=d=>d.split(/(?=M)/).map(stroke).join('');
+ const path=(d,to)=>convert(base.path(d,to));
+ const bed=d=>convert(base.bed(d));
+ function seaPath(d,seen){
+  const s=base.seaPath(d,seen);
+  return s===null?null:convert(s);
+ }
+ function applyDivides(grid){
+  if(grid.width!==676||grid.height!==512||grid.step!==2)return;
+  for(const [p,n] of atlas.divides)for(let i=p;i<p+n;i++)if(grid.costs[i])grid.costs[i]=10;
+  grid.cellKm2=(grid.step/projection.units)**2;
+ }
+ root.GameMapLabelCosts={width:338,height:256,step:4,runs:atlas.labels};
+ root.GameMapRelief={width:676,height:512,step:2,runs:atlas.districts};
+ root.GameMapRegistration=Object.freeze({position,path,bed,seaPath,applyDivides,labelCost:base.labelCost,
+  sourcePosition:base.position,point,wharf,project,iconScale,hitPolygon,units:projection.units});
+})(globalThis);

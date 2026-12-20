@@ -13,7 +13,7 @@ const scenario=(year,owners)=>({id:'scenario'+year,year,month:7,factions,initial
 const game={player:'han',phase:'city',turn:3,year:184,month:2,day:21,rng:{state:2026,draws:7},cities:{occupied:{owner:'han'},empty:{owner:'wu'}}};
 let renders=0,cityRenders=0,suppressed=false;const information=[],cameraCalls=[],sounds=[];
 const i18n={locale:'zh-Hant'},languageHandlers=[];
-const context={refreshDialogueFeedback(){},refreshPersonnelDialogue(){},setupPreview:scenario(200,{livehome:'han',capital:'wei',occupied:'wei',empty:'neutral',unplayable:'other'}),
+const context={districts:null,refreshDialogueFeedback(){},refreshPersonnelDialogue(){},setupPreview:scenario(200,{livehome:'han',capital:'wei',occupied:'wei',empty:'neutral',unplayable:'other'}),
  game,view:{revision:11,game,catalog:{library:[{id:7,person_id:'san14-candidate-0004'}]}},busy:false,mapAction:null,selectedCity:'livehome',mapMode:'custom',
  GamePortraits:require('../game/portraits.js').create({document:null,i18n}),GameI18n:i18n,
  escapeHtml:value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
@@ -22,7 +22,7 @@ const context={refreshDialogueFeedback(){},refreshPersonnelDialogue(){},setupPre
  $:selector=>selector==='#setup-summary'?summary:cityElements.find(row=>selector===`[data-city="${row.dataset.city}"]`),
  document:{querySelectorAll:selector=>selector==='input[name=faction]'?radios:cityElements,addEventListener:(type,handler)=>{if(type==='game-language-change')languageHandlers.push(handler);}},localAutosave:null,
  renderMap(){renders++;},renderCity(){cityRenders++;},showCityInformation:id=>information.push(id),finishMapAction(){throw Error('Preview cannot execute a map command');},
- mapPosition:city=>city.position,mapNavigation:{focus:(...args)=>cameraCalls.push(args),shouldSuppressClick:()=>suppressed},gameAudio:{play:id=>sounds.push(id)}
+ cityPoint:city=>city.position,mapNavigation:{focus:(...args)=>cameraCalls.push(args),shouldSuppressClick:()=>suppressed},gameAudio:{play:id=>sounds.push(id)}
 };
 context.preview=context.setupPreview;context.owners=context.preview.initial_owners;
 vm.createContext(context);

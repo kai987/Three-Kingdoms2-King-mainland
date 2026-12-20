@@ -1,5 +1,7 @@
 # 地形與道路渲染來源
 
+[Map 2.16](../../docs/verification/map-216/) 的顯示地圖由 `python3 -B game/build_geography.py build/m216 --fetch` 重建，原料為固定雜湊的 77 張高程圖磚、Natural Earth 陸地、河川及湖泊、劇本城址、航道節點與 [海岸及邊界設定](../config/geographic-216.json)。之後依序執行 `node game/build_map_bridges.cjs --geographic`、`node game/render_regional_map.cjs`、`node game/render_seasons.cjs`。未加 `--geographic` 的舊橋梁與通行成本編譯仍使用原座標，服務既有行軍及存檔。
+
 [Map 2.15](../../docs/verification/map-215/) 以固定版本的 Natural Earth 海岸線重建浙閩、臺灣、呂宋及北部灣的海陸格。沿岸形狀和地形投影共用 `southern-29.json`，海陸通道由航線繪製層對齊。資料包及地形圖磚僅在離線重建時使用。
 
 [Map 2.10](../../docs/map-210.md) 沿用 [河道控制點](../config/river-bends-29.json) 的檔名。新增的 `tributaries` 依上游至下游排列，終點必須接入指定水道或海格。先用 `build_map_relief.py` 從海岸與河網重建疆域地貌，再用 `build_atlas_water.py` 匯出同一份水面。陸路編譯同時產生名牌選位用的四單位格，更新河岸、城址、道路或橋梁後依[建置次序與驗收](../../docs/verification/map-210/)重建。

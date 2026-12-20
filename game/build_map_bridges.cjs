@@ -35,6 +35,13 @@ function appPathSource(){const source=read('game/app.js').toString('utf8');retur
 async function build({ground='game/map-source/hydrology-ground.png',output='game/assets/map-bridges.json'}={}){
  require('./map-corridors.js');
  require('./map-registration.js');
+ const base=globalThis.GameMapRegistration;
+ const geographic=process.argv.includes('--geographic');
+ if(geographic){
+  if(process.argv.includes('--passages'))throw Error('Journey costs use canonical geometry');
+  require('./map-geography.js');
+  require('./project-map.js');
+ }
  const registration=globalThis.GameMapRegistration;
  const atlas='game/map-source/atlas-water.json';
  const {chromium}=require('playwright'),appSource=appPathSource(),source=json('game/config/road-centers.json'),presentation=json('game/config/map-source.json').presentation;
@@ -44,7 +51,7 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
  const baked=source.original_paths.map((d,i)=>removed.has(i)?'':changed.has(i)?changed.get(i):d).filter(Boolean).flatMap(d=>registration.bed(d).split(/(?=M)/)).filter(Boolean);
  const dynamic=new Map(),routePaths={};
  for(const {data:catalog}of catalogs){
-  const context={view:{catalog},setupPreview:null,mapPosition:registration.position};vm.createContext(context);vm.runInContext(appSource,context);
+  const context={view:{catalog},setupPreview:null,mapPosition:base.position};vm.createContext(context);vm.runInContext(appSource,context);
   const add=(route,part,index,{smooth=false}={})=>{
    if(part.mode!=='land')return;
    const d=registration.path(context.landMapPath(part.points,{smooth,from:index===0&&!route.shared_junction?route.from:null,to:index===route.draw.length-1?route.to:null}));
@@ -57,6 +64,16 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
    const d=registration.path(context.landMapPath(route.new_branch,{to:route.to}));dynamic.set(d,true);const key=[route.from,route.to].sort().join(':');
    (routePaths[key]??=[]);if(!routePaths[key].includes(d))routePaths[key].push(d);
   }
+ }
+ if(process.argv.includes('--atlas-paths')){
+  const cities=catalogs[0].data.cities.map(c=>[c.id,base.position(c)]);
+  const roads=[...new Set([...baked,...dynamic.keys()])],modes={};
+  for(const row of Object.values(json('game/config/route-geometry.json').routes)){
+   for(const p of row.parts){
+    for(const d of base.path(p.d,row.to).split(/(?=M)/))if(d)modes[d]=p.mode;
+   }
+  }
+  return {audit:{cities,roads,modes,rivers:globalThis.GameMapRivers,divides:base.divides}};
  }
  // Compile costs per actual leg, including subranges which bypass inactive cities.
  // This pass consumes geometry only, so it runs before building the catalogs.
@@ -114,7 +131,7 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
     records.push({d,length,sites:[...sites],crossings:find(samples)});
    }
    return {width:image.width,height:image.height,records};
-  },{ground:'data:image/png;base64,'+read(ground).toString('base64'),spans:json(atlas).spans,paths:all,terrain,algorithm:findWaterRuns.toString()});
+  },{ground:'data:image/png;base64,'+read(ground).toString('base64'),spans:geographic?globalThis.GameMapGeography.water:json(atlas).spans,paths:all,terrain,algorithm:findWaterRuns.toString()});
  }finally{await browser.close();}
  const bridges={},bakedIds=new Set(),byPath={},assignments={},longCrossings=[];
  function register(crossing){
@@ -151,8 +168,17 @@ async function build({ground='game/map-source/hydrology-ground.png',output='game
   sources:{corridors_sha256:sha(read('game/map-corridors.js')),registration_sha256:sha(read('game/map-registration.js')),atlas_sha256:sha(read(atlas)),compiler_sha256:sha(read('game/build_map_bridges.cjs')),ground:{path:ground,sha256:sha(read(ground))},road_geometry_sha256:sha(read('game/config/road-centers.json')),land_path_sha256:sha(Buffer.from(appSource)),catalogs:Object.fromEntries(catalogs.map(c=>[c.path,sha(read(c.path))]))},
   style:[{stroke:'#51371e',width:5.4},{stroke:'#e9bf7a',width:2.8}],bridges,baked:[...bakedIds],by_path:byPath,
   audit:{land_strokes:all.length,baked_strokes:baked.length,dynamic_strokes:dynamic.size,water_crossings:analyzed.records.reduce((n,r)=>n+r.crossings.length,0),unique_bridges:Object.keys(bridges).length,baked_bridges:bakedIds.size,dynamic_bridge_paths:Object.keys(byPath).length,existing_bridge_marks:source.crossings.length/2,route_bridges:routeBridges,long_crossings:longCrossings.map(r=>({center:r.center,water_length:r.water_length}))}};
- fs.writeFileSync(path.resolve(ROOT,output),JSON.stringify(result,null,2)+'\n');return result;
+ if(geographic){
+  const {style,bridges,baked,by_path}=result;
+  const data='globalThis.GameMapGeoBridges='+JSON.stringify({style,bridges,baked,by_path})+';\n';
+  if(process.argv.includes('--check')){
+   if(read('game/map-geo-bridges.js').toString()!==data)throw Error('Stale geographic bridges');
+  }else fs.writeFileSync(path.resolve(ROOT,'game/map-geo-bridges.js'),data);
+ }else fs.writeFileSync(path.resolve(ROOT,output),JSON.stringify(result,null,2)+'\n');
+ return result;
 }
 module.exports={findWaterRuns,compactPoints,bridgePath,build};
 if(require.main===module){const args=process.argv.slice(2),option=(flag,fallback)=>args.includes(flag)?args[args.indexOf(flag)+1]:fallback;
- build({ground:option('--ground','game/map-source/hydrology-ground.png'),output:option('--output','game/assets/map-bridges.json')}).then(result=>{const {route_bridges,...summary}=result.audit;console.log(JSON.stringify({output:option('--output','game/assets/map-bridges.json'),...summary,zangke_jiangzhou:route_bridges['bajun:zangke'],zangke_fuling:route_bridges['fuling:zangke']},null,2));}).catch(error=>{console.error(error);process.exitCode=1;});}
+ build({ground:option('--ground','game/map-source/hydrology-ground.png'),output:option('--output','game/assets/map-bridges.json')}).then(result=>{
+  if(args.includes('--atlas-paths'))return console.log(JSON.stringify(result.audit));
+  const {route_bridges,...summary}=result.audit;console.log(JSON.stringify({output:option('--output','game/assets/map-bridges.json'),...summary,zangke_jiangzhou:route_bridges['bajun:zangke'],zangke_fuling:route_bridges['fuling:zangke']},null,2));}).catch(error=>{console.error(error);process.exitCode=1;});}

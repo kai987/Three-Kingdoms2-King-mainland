@@ -30,6 +30,9 @@ class QuakeLosses(DisasterFixture):
                 self.assertEqual(state.rng, prior.rng)
                 self.assertEqual(state.soldiers, prior.soldiers)
                 report, = self.reports(state)
+                marker, = new['catalog']['map_earthquakes']
+                self.assertEqual((marker['lon'], marker['lat']),
+                                 (report['origin']['lon']/100, report['origin']['lat']/100))
                 base, = self.reports(prior)
                 self.assertEqual({k:v for k,v in report.items() if k != 'losses'}, base)
                 receipt, = report['losses']

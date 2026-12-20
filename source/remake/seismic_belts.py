@@ -362,7 +362,8 @@ def markers(catalog, state):
         o = d['origin']
         x, y = _display_point(_anchors(catalog), o['lon']/100, o['lat']/100)
         marker = dict(event=d['event'], belt=d['belt'], magnitude=d['magnitude'],
-                      x=x, y=y, strike=o['strike'], major=o['major'], minor=o['minor'])
+                      x=x, y=y, lon=o['lon']/100, lat=o['lat']/100,
+                      strike=o['strike'], major=o['major'], minor=o['minor'])
         # Same equivalent areas, axis factors and units as the VI contour.
         # Only the view gets the inner bands, never the signed event receipt.
         marker['bands'] = [
