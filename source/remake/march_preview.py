@@ -14,6 +14,41 @@ def _route_geometry():
     return json.loads(path.read_text(encoding='utf-8'))['routes']
 
 
+@lru_cache(maxsize=1)
+def _world_geometry():
+    """Compile the optional map once. A save still chooses its own active legs."""
+    from . import world_campaign as world
+    base = _route_geometry()
+    positions = {key: world.position(row[3:5]) for key, row in world.SITES.items()}
+    # Mainland gateways use the original registration grid, not the EQC grid.
+    for row in base.values():
+        if row['mode'] != 'land':
+            continue
+        for key, point in ((row['from'], row['parts'][0]['start']),
+                           (row['to'], row['parts'][-1]['end'])):
+            if key in world.GATEWAYS:
+                if positions.setdefault(key, point) != point:
+                    raise ValueError('Conflicting world gateway positions')
+
+    result = dict(base)
+    for a, b, kind, via in world.ROUTES:
+        mode = 'sea' if kind == 'sea' else 'land'
+        key = f'{a}:{b}:{mode}'
+        if key in result:
+            raise ValueError('Duplicate world route')
+        parts = []
+        for row in world.route_draw(a, b, kind, via, positions):
+            # Match the browser's coordinate keys (no trailing .0).
+            path = 'M' + 'L'.join(f'{x:.12g} {y:.12g}' for x, y in row['points'])
+            parts.append(dict(mode=row['mode'], d=path, pieces=[dict(d=path)]))
+        result[key] = {'from': a, 'to': b, 'mode': mode, 'parts': parts}
+    return result
+
+
+def _shape(key):
+    return _route_geometry().get(key) or _world_geometry().get(key)
+
+
 def _closure_at(route, date):
     return next((p for p in route.get('closures', ())
                  if tuple(p['from']) <= date < tuple(p['to'])), None)
@@ -24,7 +59,7 @@ def _disaster_status(catalog, state, game, quotes):
 
     if not road_disasters.active(state):
         return
-    index = road_disasters.road_index()
+    index = road_disasters.catalog_index(catalog)
     # One marker per physical interruption. A second incident can extend it.
     by_piece = {}
     for row in road_disasters.active(state):
@@ -75,10 +110,10 @@ def _interruption(state, route):
         return dict(reason=reason, turns=turns, date=road_disasters.date_at(state, state.turn+turns),
                     segments=[dict(mode=route['mode'], d=part['d'], route_id=route['id'], one_way=False,
                                    **{'from': route['from'], 'to': route['to']})
-                              for part in _route_geometry()[route['id']]['parts'] if part['mode'] == route['mode']])
+                              for part in _shape(route['id'])['parts'] if part['mode'] == route['mode']])
     if not road_disasters.active(state):
         return None
-    index = road_disasters.road_index()
+    index = road_disasters.road_index(True)
     rows = [r for r in road_disasters.active(state) if route['id'] in index.routes[r['piece']]]
     if not rows:
         return None
@@ -100,7 +135,7 @@ def map_road_status(catalog, state, *, game=None, quotes=None):
         for key, turns in sorted(locks.items()):
             if key.startswith('explore:') and key not in discovered:
                 continue
-            shape = _route_geometry()[key]
+            shape = _shape(key)
             a, b = shape['from'], shape['to']
             if a not in state.cities or b not in state.cities:
                 continue
@@ -125,7 +160,7 @@ def map_road_status(catalog, state, *, game=None, quotes=None):
         else:
             continue
         # Pair lookup would also flag an open, parallel road such as Lulong.
-        shapes = _route_geometry().get(route['id'], {}).get('parts', ())
+        shapes = (_shape(route['id']) or {}).get('parts', ())
         paths = [part['d'] for part in shapes if part['mode'] == 'land']
         if not paths:
             continue
@@ -143,7 +178,7 @@ def map_road_status(catalog, state, *, game=None, quotes=None):
 def route_parts(route, source, target):
     """Return original SVG curves and the direction along the compiled road."""
     parent = route.get('parent_route')
-    geometry = _route_geometry().get(parent or route['id'])
+    geometry = _shape(parent or route['id'])
     if geometry is None:
         return [], True
     if parent:

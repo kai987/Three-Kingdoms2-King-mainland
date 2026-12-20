@@ -41,22 +41,28 @@ def km(a,b):
     return 12742.018*asin(sqrt(sin((y-v)/2)**2+cos(v)*cos(y)*sin((x-u)/2)**2))
 
 
+def route_draw(a, b, kind, via, positions):
+    """The same survey drives campaign legs, quake damage and map previews."""
+    points = [position(p) for p in via]
+    if kind == 'sea':
+        return [dict(mode='land', points=[positions[a], points[0]]),
+                dict(mode='sea', points=points),
+                dict(mode='land', points=[points[-1], positions[b]])]
+    return [dict(mode='land', points=[positions[a], *points, positions[b]])]
+
+
 def leg(a,b,kind,via,coordinates,positions,rules):
     origin,target=coordinates[a],coordinates[b]
     speed=rules['speeds']
     sea=kind=='sea'
     mode='sea' if sea else 'land'
-    points=[position(p) for p in via]
+    draw=route_draw(a,b,kind,via,positions)
     if sea:
-        draw=[dict(mode='land',points=[positions[a],points[0]]),
-              dict(mode='sea',points=points),
-              dict(mode='land',points=[points[-1],positions[b]])]
         land=km(origin,via[0])+km(via[-1],target)
         water=sum(km(u,v) for u,v in zip(via,via[1:]))
         days=ceil(land/speed['plain'])+ceil(water/speed['sea'])+rules['embark_days']+2
     else:
         path=[origin,*via,target]
-        draw=[dict(mode='land',points=[positions[a],*points,positions[b]])]
         land=sum(km(u,v) for u,v in zip(path,path[1:]))*rules['detours'][kind]
         water=0
         days=ceil(land/speed[kind])

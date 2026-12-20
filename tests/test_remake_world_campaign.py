@@ -13,6 +13,89 @@ from test_remake_refugees import people
 ROOT = Path(__file__).resolve().parents[1]
 
 
+class WorldRoadDisasters(TestCase):
+    def setUp(self):
+        self.session = CampaignSession([ROOT/'game/data/campaigns/190-01.json'], record_journal=False)
+
+    def test_world_geometry_preserves_mainland_ids_and_matches_every_drawn_leg(self):
+        import re
+        from remake import march_preview
+
+        base = road_disasters.catalog_index(self.session.game.catalog)
+        pack = self.session.view()['catalog']['world_pack']
+        self.session.command('new', dict(faction='shi_xie', full_world=True, seed=2026,
+                                         disaster_rules_version=18), 0)
+        index = road_disasters.catalog_index(self.session.game.catalog)
+        self.assertIsNot(base, index)
+        for mapping, expanded in zip(base, index):
+            for key, value in mapping.items():
+                self.assertEqual(expanded[key], value, key)
+        routes = pack['regional_roads'] + pack['sea_routes']
+        self.assertEqual(len(routes), len(world_campaign.ROUTES))
+        for leg in routes:
+            with self.subTest(route=leg['id']):
+                a, b = leg['from'], leg['to']
+                self.assertNotIn(leg['id'], base.sections)
+                self.assertEqual(road_disasters.endpoints(leg['id']), (a, b))
+                parts, forward = march_preview.route_parts(leg, a, b)
+                self.assertTrue(forward)
+                self.assertEqual(march_preview.route_parts(leg, b, a), (parts, False))
+                self.assertEqual([part['mode'] for part in parts], [row['mode'] for row in leg['draw']])
+                for part, draw in zip(parts, leg['draw']):
+                    self.assertEqual([float(x) for x in re.split('[ML ]', part['d'])[1:]],
+                                     [x for point in draw['points'] for x in point])
+                self.assertEqual([index.curves[p] for p in index.sections[leg['id']]],
+                                 [part['d'] for part in parts if part['mode'] == 'land'])
+        self.assertIs(road_disasters.road_index(), base)
+
+    def test_world_earthquake_settles_once_reloads_and_reopens(self):
+        from remake import march_preview, seismic_field
+
+        s = self.session
+        s.command('new', dict(faction='observer', full_world=True, seed=2278, disaster_rules_version=18), 0)
+        key = 'lelang:gaya:land'
+        with patch.object(road_disasters, '_lines', wraps=road_disasters._lines) as lines:
+            view = s.command('observe_turn', {}, s.revision)
+            self.assertEqual(lines.call_count, 1)
+            save = s.export_save(compact=True)
+            road_disasters.settle(s.game, s.game.state)
+            s.view()
+            self.assertEqual(s.export_save(compact=True), save)
+            self.assertEqual(lines.call_count, 1)
+        s.load_save(save, s.revision)
+        state, catalog = s.game.state, s.game.catalog
+        self.assertEqual(state.turn, 2)
+        self.assertEqual(road_disasters.blocked(state), {key})
+        piece, = road_disasters.catalog_index(catalog).sections[key]
+        self.assertEqual(seismic_field.breaks(key, 'lelang'), {piece: (5000, 1000)})
+        marker, = [row for row in view['catalog']['map_road_status'] if row.get('reason') == 'earthquake']
+        self.assertEqual((marker['id'], marker['reopens']), ('quake-' + piece, [190, 1, 21]))
+        interruption = march_preview._interruption(state, catalog.disaster_land_routes[key])
+        self.assertEqual([p['d'] for p in interruption['segments']], marker['paths'])
+        result = s.command('observe_turn', {}, s.revision)
+        self.assertFalse(road_disasters.blocked(s.game.state))
+        self.assertNotIn(marker['id'], [r['id'] for r in result['catalog']['map_road_status']])
+        s.load_save(s.export_save(compact=True), s.revision)
+        self.assertEqual(s.game.state.turn, 3)
+
+    def test_world_tsunami_marks_only_the_sea_part(self):
+        from remake import march_preview
+
+        s = self.session
+        s.command('new', dict(faction='observer', full_world=True, seed=2278, disaster_rules_version=18), 0)
+        state, catalog = s.game.state, s.game.catalog
+        key = 'gaya:tsushima:sea'
+        self.assertIn(key, catalog.seismic_waterways[0]['tsushima'])
+        route = next(r for r in catalog.data['sea_routes'] if r['id'] == key)
+        with patch.dict(road_disasters.waterways(state), {key: 2}):
+            marker, = [r for r in march_preview.map_road_status(catalog, state) if r['id'] == 'water-' + key]
+            self.assertEqual((marker['reason'], marker['turns']), ('tsunami', 2))
+            segments = march_preview._interruption(state, route)['segments']
+            self.assertEqual([p['mode'] for p in segments], ['sea'])
+            self.assertEqual(marker['paths'], [segments[0]['d']])
+        self.assertIsNone(march_preview._interruption(state, route))
+
+
 class WorldCampaign(TestCase):
     def session(self):
         return CampaignSession([ROOT/'game/data/campaigns/190-01.json'], record_journal=False)
