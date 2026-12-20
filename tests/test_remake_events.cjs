@@ -85,7 +85,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(!validEvent({...chronicled,year:209}));
  assert(!validEvent({...chronicled,details:{...chronicled.details,troops:-1}}));
  const sceneIds=Object.keys(KINDS).filter(k=>!['quake_damage','disaster_chronicle','regional_disaster'].includes(k)).map(kind=>sceneForEvent(row(1,kind)));
- assert.equal(sceneIds.length,112);
+ assert.equal(sceneIds.length,114);
  for(const scene of sceneIds)assert.match(scene,/^[a-z-]+$/);
  sceneIds.push(sceneForEvent(row(1,'city_disaster',{details:{disaster:'flood'}})));
  for(const episode of ['sanfu','swarm','famine','chibi','jianan','luoyang']){
@@ -114,7 +114,7 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
   assert(!remote.modal.innerHTML.includes('event-scene'));
   remote.events.dispose();
  }
- assert.equal(new Set(sceneIds).size,126,'Each event kind and disaster variant owns a different scene');
+ assert.equal(new Set(sceneIds).size,128,'Each event kind and disaster variant owns a different scene');
  const scenesDir=require('node:path').join(__dirname,'../game/assets/event-scenes');
  assert.deepEqual(fs.readdirSync(scenesDir).filter(name=>name.endsWith('.webp')).sort(),
   sceneIds.map(scene=>scene+'.webp').sort(),'The renderer references every available event art asset exactly once');
@@ -444,6 +444,8 @@ function fixture(items=[],{originalUI,portraits:providedPortraits,onVisit,dialog
  assert(!campaignPlayback.modal.open);assert.equal(JSON.stringify(campaignView),campaignBefore);
  campaignPlayback.events.dispose();
  const newCampaigns=[
+  {kind:"historical_wu_funan",date:[227,2],sides:["wu"],people:["san14-candidate-0553","san14-candidate-0985"],cities:["nanhai","jiaozhi"],snippets:["中郎康泰","中郎の康泰"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷60"},
+  {kind:"historical_jiuzhen_revolt",date:[248,1],sides:["wu"],people:["san14-candidate-0553","san14-candidate-0897"],cities:["jiuzhen","jiaozhi"],snippets:["趙貞娘","趙貞娘"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷61"},
   {kind:"historical_youzhou_pacification",date:[188,6],sides:["liu_yu","zhang_chun"],people:["san14-candidate-0932","san14-candidate-0266","san14-candidate-0628","san14-candidate-0612"],cities:["liaoxi","yuyang","yan"],snippets:["張純與張舉聯合烏桓起事","張純と張挙が烏桓と結ん"],primarySource:"https://zh.wikisource.org/zh-hant/資治通鑑/卷059"},
   {kind:"historical_dong_zhuo_coalition",date:[190,1],sides:["wang_kuang","dong_zhuo","yuan_shao","wei"],people:["san14-candidate-0035","san14-candidate-0047","san14-candidate-0521","san14-candidate-0736"],cities:["bohai","henei","henan"],snippets:["關東諸軍推袁紹為盟主，","関東の諸軍は袁紹を盟主"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷01"},
   {kind:"historical_dong_zhuo_relocation",date:[190,2],sides:["dong_zhuo"],people:["san14-candidate-0736"],cities:["henan","jingzhao"],snippets:["把獻帝抵達長安與洛陽宮廟焚毀列於三月","献帝の長安到着と洛陽の宮殿・宗廟の焼失を三月"],primarySource:"https://zh.wikisource.org/zh-hant/三國志/卷06#董卓"},

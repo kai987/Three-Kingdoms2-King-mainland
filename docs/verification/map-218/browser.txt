@@ -1,0 +1,12 @@
+local
+✓  1 [desktop-chromium] › docs/verification/map-218/chart.spec.mjs:3:1 › historical layers in setup and active campaign (7.8s)
+✓  2 [desktop-chromium] › docs/verification/map-218/chart.spec.mjs:93:1 › 227 opening and both published chronicles (4.3s)
+✓  3 [touch-chromium] › docs/verification/map-218/chart.spec.mjs:3:1 › historical layers in setup and active campaign (7.4s)
+✓  4 [touch-chromium] › docs/verification/map-218/chart.spec.mjs:93:1 › 227 opening and both published chronicles (4.0s)
+4 passed (28.5s)
+static
+✓  1 [desktop-chromium] › docs/verification/map-218/chart.spec.mjs:3:1 › historical layers in setup and active campaign (9.7s)
+✓  2 [desktop-chromium] › docs/verification/map-218/chart.spec.mjs:93:1 › 227 opening and both published chronicles (6.0s)
+✓  3 [touch-chromium] › docs/verification/map-218/chart.spec.mjs:3:1 › historical layers in setup and active campaign (9.8s)
+✓  4 [touch-chromium] › docs/verification/map-218/chart.spec.mjs:93:1 › 227 opening and both published chronicles (6.2s)
+4 passed (33.2s)

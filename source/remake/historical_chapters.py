@@ -40,7 +40,32 @@ class Chapter(NamedTuple):
     targets: tuple[str, ...] = ()
 
 
+# Chronicles have no scripted conquest, expedition order or change of AI plans.
+WU_FUNAN = 'historical_wu_funan'
+JIUZHEN_REVOLT = 'historical_jiuzhen_revolt'
+SUN_QUAN = 'san14-candidate-0553'
+LU_DAI = 'san14-candidate-0985'
+LU_YIN = 'san14-candidate-0897'
+
 CHAPTERS = {
+    WU_FUNAN: Chapter(
+        # Scenario window after Shi Hui. Lü Dai's biography does not name the
+        # emissary. Liang shu 54 separately names the two envoys to Funan.
+        start=(227, 2), end=(230, 12),
+        leaders=(('wu', SUN_QUAN),),
+        holdings=(('nanhai', 'wu'), ('jiaozhi', 'wu')),
+        officers=((LU_DAI, 'wu'),),
+        cities=('nanhai', 'jiaozhi'), people=(SUN_QUAN, LU_DAI),
+        note='呂岱平交州後，遣使南行宣化。',
+    ),
+    JIUZHEN_REVOLT: Chapter(
+        start=(248, 1), end=(248, 12),
+        leaders=(('wu', SUN_QUAN),),
+        holdings=(('jiuzhen', 'wu'), ('jiaozhi', 'wu')),
+        officers=((LU_YIN, 'wu'),),
+        cities=('jiuzhen', 'jiaozhi'), people=(SUN_QUAN, LU_YIN),
+        note='九真趙嫗起事，吳遣陸胤赴交州。',
+    ),
     'historical_youzhou_pacification': Chapter(
         start=(188, 6), end=(188, 12),
         leaders=(('liu_yu', 'san14-candidate-0932'), ('zhang_chun', 'san14-candidate-0628')),

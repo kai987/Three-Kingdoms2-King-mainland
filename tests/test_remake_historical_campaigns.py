@@ -37,9 +37,10 @@ class HistoricalCampaignTests(unittest.TestCase):
             data = json.loads(path.read_bytes())
             if start_year is not None:
                 data['start_year'] = start_year
+                eligible = {r['person_id'] for r in data['people'] if (r['service_year'] or 0) <= start_year}
                 deaths = {row['person_id']: row['death_year'] for row in data['people']}
                 for field in ('initial_officers', 'initial_free_officers'):
-                    data[field] = [row for row in data[field] if deaths[row['person_id']] >= start_year]
+                    data[field] = [row for row in data[field] if row['person_id'] in eligible and deaths[row['person_id']] >= start_year]
                     for row in data[field]:
                         if deaths[row['person_id']] == start_year:
                             row['resolve_death_year'] = True
@@ -1166,7 +1167,8 @@ class HistoricalCampaignTests(unittest.TestCase):
             '227-02': 'memorial', '234-02': 'wuzhang',
             '249-01': 'gaopingling', '263-05': 'wei_invades_shu',
         }
-        cases = [*scenarios.items(), ('190-01', 'dong_zhuo_relocation')]
+        cases = [*scenarios.items(), ('190-01', 'dong_zhuo_relocation'), ('227-02', 'wu_funan'),
+                 ('249-01', 'jiuzhen_revolt')]
         self.assertEqual(set(CHAPTERS) - {*history.FRONTIER_SORTIES, history.LONGYOU_RESPONSE},
                          {f'historical_{name}' for _, name in cases})
         for scenario, name in cases:
@@ -1176,7 +1178,8 @@ class HistoricalCampaignTests(unittest.TestCase):
                 player = chapter.leaders[0][0]
                 opening_month = int(scenario[-2:])
                 late = opening_month != chapter.start[1]
-                game = self.opening(scenario, player)
+                year = chapter.start[0] if name == 'jiuzhen_revolt' else None
+                game = self.opening(scenario, player, start_year=year)
                 if late:
                     self.assertFalse(self.events(game, kind))
                     game = self.opening(scenario, player, start_month=chapter.start[1])
@@ -1218,6 +1221,26 @@ class HistoricalCampaignTests(unittest.TestCase):
                         with patch.dict(game.catalog.data['main_scenario'], group=group):
                             history.process(game, state)
                         self.assertNotIn(kind, state.extension[history.RECEIPTS])
+
+    def test_jiaozhou_chronicles_end_with_their_windows_and_preserve_strategy(self):
+        for scenario, kind, year in (('227-02', history.WU_FUNAN, None),
+                                     ('249-01', history.JIUZHEN_REVOLT, 248)):
+            with self.subTest(kind=kind):
+                game = self.opening(scenario, 'wu', start_year=year)
+                row = CHAPTERS[kind]
+                for expired in (True, False):
+                    state = deepcopy(game.state)
+                    state.year, state.month = (row.end[0]+1, 1) if expired else row.end
+                    state.extension[history.RECEIPTS].pop(kind)
+                    state.extension['ai_strategy']['wu'] = {'active': True}
+                    before = deepcopy(state.cities)
+                    with patch.object(game, '_emit_event') as emit:
+                        history.process(game, state)
+                        history.process(game, state)
+                    self.assertEqual(sum(call.args[1] == kind for call in emit.call_args_list),
+                                     0 if expired else 1)
+                    self.assertEqual(state.extension['ai_strategy']['wu'], {'active': True})
+                    self.assertEqual(state.cities, before)
 
     def test_wuhuan_september_opening_records_the_victory_without_replaying_the_sortie(self):
         game = self.opening('207-09', 'wei')

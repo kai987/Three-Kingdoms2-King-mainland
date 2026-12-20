@@ -7,7 +7,7 @@ from .errors import GameError
 from .officers import recruitment_loyalty, transfer_officers
 from . import grain_units, capital_openings, city_development, command_books, facilities, officer_relations, treasures, runan_campaign
 from .historical_chapters import (
-    CHAPTERS, DONG_ZHUO_RELOCATION, FRONTIER_SORTIES, LONGYOU_CITIES, LONGYOU_GOVERNOR, LONGYOU_JOINERS, LONGYOU_RESPONSE, WUHUAN_EXPEDITION,
+    CHAPTERS, DONG_ZHUO_RELOCATION, FRONTIER_SORTIES, JIUZHEN_REVOLT, WU_FUNAN, LONGYOU_CITIES, LONGYOU_GOVERNOR, LONGYOU_JOINERS, LONGYOU_RESPONSE, WUHUAN_EXPEDITION,
 )
 
 GUANDU = 'historical_guandu'
@@ -394,7 +394,7 @@ def _record(game, state, receipts, kind, cities, *, details=None):
     factions = EVENT_FACTIONS[kind]
     # Battle stages, preparations and the court relocation leave existing plans in place.
     if (kind not in BATTLE_STAGES and kind not in runan_campaign.PEOPLE
-            and kind not in (HANZHONG_PREPARATION, DONG_ZHUO_RELOCATION)):
+            and kind not in (HANZHONG_PREPARATION, DONG_ZHUO_RELOCATION, WU_FUNAN, JIUZHEN_REVOLT)):
         for owner in factions:
             state.extension['ai_strategy'].pop(owner, None)
     game._emit_event(state, kind, city_ids=cities, factions=factions, audience='world',

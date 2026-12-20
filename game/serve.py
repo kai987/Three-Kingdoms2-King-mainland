@@ -61,7 +61,8 @@ EVENT_SCENE_IDS = ('weather-dust', 'weather-typhoon', 'weather-locust', 'weather
                    'staff-allegiance', 'staff-candidate', 'staff-declined', 'staff-expired',
                    'staff-hired', 'staff-salary', 'succession', 'tactic', 'town-developed',
                    'transport-arrived', 'transport-departed', 'transport-returned', 'transport-weather',
-                   'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',)
+                   'treasure-found', 'treasure-search-failed', 'treasure-sold', 'wedding', 'wu-southern-mission',
+                   'historical-wu-funan', 'historical-jiuzhen-revolt',)
 MAX_BODY_BYTES = 2 * 1024 * 1024
 AUDIT_LIMITS = {'file_opens': 5000, 'imports': 1024, 'requests': 4096, 'denied_access': 1024}
 
@@ -796,6 +797,9 @@ def main():
               '/project-map.js': ('project-map.js', 'text/javascript; charset=utf-8'),
               '/map-geo-bridges.js': ('map-geo-bridges.js', 'text/javascript; charset=utf-8'),
               '/assets/map-geographic-preview.webp': ('assets/map-geographic-preview.webp', 'image/webp'),
+              '/map-history-data.js': ('map-history-data.js', 'text/javascript; charset=utf-8'),
+              '/map-history.js': ('map-history.js', 'text/javascript; charset=utf-8'),
+              '/map-history.css': ('map-history.css', 'text/css; charset=utf-8'),
               '/map-extent.js': ('map-extent.js', 'text/javascript; charset=utf-8'),
               '/assets/map-wide.webp': ('assets/map-wide.webp', 'image/webp'),
               '/assets/map-wide-land.png': ('assets/map-wide-land.png', 'image/png'),

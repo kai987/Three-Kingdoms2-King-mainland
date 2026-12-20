@@ -1,0 +1,25 @@
+# Cross-period localities identifiable separately from the campaign catalog.
+# Historical layer only. ID, label, seat or area, location, evidence, lon, lat.
+chen 陳國 陳 淮陽 W 114.88 33.74
+pei 沛國 沛 沛縣 W 116.93 34.73
+anfeng 安豐 安風 霍邱南 W? 116.28 32.12
+xiangcheng 襄城 襄城 襄城 W 113.49 33.85
+yangping 陽平 館陶 館陶 W 115.29 36.54
+rencheng 任城 任城 濟寧東南 W 116.65 35.36
+jibei 濟北 盧 長清南 W 116.76 36.44
+yewang 野王 野王 沁陽 W 112.94 35.09
+yuanwu 原武 原武 原陽西 W 113.78 35.01
+dongguanghan 東廣漢 郪 三台郪江 S 105.02 30.93
+dongyang 東陽 長山 金華 U 119.64 29.08
+ancheng 安成 平都 安福 U 114.62 27.39
+tianmen 天門 零陽 慈利 U 111.13 29.43
+shaoling 昭陵 昭陵 邵陽 U 111.47 27.24
+gaoxing 高興 廣化 粵西一帶 U? 110.93 21.84
+guilin 桂林 武安 柳州一帶 U? 109.4 24.31
+xinchang 新昌 麊泠 紅河中游 U? 105.41 21.34
+wuping 武平 武寧 紅河西岸 U? 105.62 20.85
+jiude 九德 咸驩 越南乂安一帶 U? 105.65 18.66
+lurong 日南屬國 盧容 越南中部 U? 107.52 16.58
+piling 毗陵 毗陵 常州·典農校尉 H 119.97 31.77
+wan 吳廬江 皖 潛山 H 116.57 30.63
+shiyang 魏江夏 石陽 漢水下游 W? 114.14 30.91

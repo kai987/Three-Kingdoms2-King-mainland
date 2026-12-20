@@ -1,0 +1,160 @@
+# id  caption  seat  locality  evidence [east north]
+# W/S/U = late Wei/Shu/Wu crosswalk, H = earlier or alternate seat, P = game proxy. ? = uncertain.
+liaodong 遼東 襄平 遼陽 W
+fanyang 范陽 涿 涿州 W
+taiyuan 太原 晉陽 太原西南 W
+qi 齊郡 臨淄 淄博臨淄 W
+wei 魏郡 鄴 臨漳西南 W
+xihe 西河 茲氏 汾陽 W
+wuwei 武威 姑臧 武威 W
+anding 安定 臨涇 鎮原南 W? 107.21 35.54
+jingzhao 京兆 長安 漢長安城 W
+jincheng 金城 榆中 蘭州東 W
+donghai 東海 郯 郯城北 W
+shanyang 山陽 昌邑 金鄉西北 W
+henan 河南 洛陽 漢魏洛陽 W
+yiyang 義陽 義陽 桐柏南 H? 113.38 32.33
+yingchuan 潁川 許昌 許昌東 W 113.96 34.02
+danyang 丹陽 建業 南京 U
+jiujiang 九江 壽春 壽縣·魏淮南 W
+yuzhang 豫章 南昌 南昌 U
+jiaozhi 交趾 龍編 北寧一帶 U?
+yulin 鬱林 布山 桂平西南 U?
+jiangxia 江夏 夏口 武漢·吳江夏 H
+nanjun 南郡 江陵 荊州 U
+cangwu 蒼梧 廣信 梧州·封開一帶 U?
+changsha 長沙 臨湘 長沙 U
+lingling 零陵 泉陵 永州 U
+hanzhong 漢中 南鄭 漢中 S
+shujun 蜀郡 成都 成都 S
+bajun 巴郡 江州 重慶 S
+yunnan 雲南 梇棟 姚安北 S 101.24 25.58
+yongchang 永昌 不韋 保山東北 S
+xincheng 新城 房陵 房縣 W
+nanyang 南陽 宛 南陽 W
+bohai 勃海 南皮 南皮北 W 116.71 38.1
+tianshui 天水 冀 甘谷 W 105.33 34.75
+lujiang 廬江 六安 六安北·魏廬江 W
+guiyang 桂陽 郴 郴州 U
+beihai 北海 平壽 濰坊南 W 119.07 36.62
+dongjun 東郡 濮陽 濮陽南 W
+chenliu 陳留 陳留 開封東南 W
+runan 汝南 新息 息縣 W 114.74 32.34
+qiao 譙郡 譙 亳州 W
+xiapi 下邳 下邳 睢寧古邳 W
+wudu 武都 下辨 成縣西北 S
+badong 巴東 永安 奉節 S
+wujun 吳郡 吳 蘇州 U
+wuling 武陵 臨沅 常德 U
+kuaiji 會稽 山陰 紹興 U
+yizhou 夷洲 西岸 臺灣說·古址未明 P?
+lelang 樂浪 朝鮮 平壤南 W 125.74 38.97
+daifang 帶方 帶方 沙里院一帶 W? 125.75 38.49
+zitong 梓潼 梓潼 梓潼 S
+guanghan 廣漢 雒 廣漢北 S
+wenshan 汶山 綿虒 汶川西南 S 103.54 31.35
+baxi 巴西 閬中 閬中 S
+qianwei 犍為 武陽 彭山東 S
+jiangyang 江陽 漢安 內江 S
+hanjia 漢嘉 漢嘉 蘆山 S
+zhuti 朱提 朱提 昭通 S
+yuexi 越巂 邛都 西昌東 S
+zangke 牂牁 且蘭 都勻北一帶 S?
+jianning 建寧 味 曲靖 S
+xinggu 興古 宛溫 硯山維摩 S? 104.17 23.75
+yinping 陰平 陰平 文縣西北 S
+fuling 涪陵 涪陵 彭水 S
+xindu 新都 始新 淳安西北 U
+poyang 鄱陽 鄱陽 鄱陽 U
+luling 廬陵 西昌 泰和西北 U 114.87 26.84
+yidu 宜都 夷道 宜都 U
+qichun 蘄春 蘄春 蘄春 U
+linhe 臨賀 臨賀 賀州東南 U 111.65 24.37
+nanhai 南海 番禺 廣州 U
+gaoliang 高涼 恩平 恩平·陽江一帶 U?
+hepu 合浦 合浦 合浦東北·曾改珠官 U 109.32 21.71
+jiuzhen 九真 胥浦 清化西北 U?
+rinan 日南 朱吾 廣平一帶 U?
+yan 燕郡 薊 北京西南 W
+yuyang 漁陽 漁陽 密雲西南 W
+shanggu 上谷 居庸 懷來東 W
+dai 代郡 代 蔚縣東北 W
+liaoxi 遼西 陽樂 盧龍東 W
+changshan 常山 真定 正定南 W 114.5 38.12
+zhongshan 中山 盧奴 定州 W
+anping 安平 信都 冀州 W
+pingyuan 平原 平原 平原南 W 116.43 37.12
+jinan 濟南 東平陵 章丘西北 W
+jiyin 濟陰 定陶 定陶西北 W
+dongping 東平 無鹽 東平東 W 116.5 35.94
+henei 河內 懷 武陟西南 W
+hedong 河東 安邑 夏縣西北 W
+hongnong 弘農 弘農 靈寶北 W
+fengyi 馮翊 臨晉 大荔 W
+fufeng 扶風 槐里 興平東南 W
+longxi 隴西 襄武 隴西南 W
+shangdang 上黨 壺關 長治北 W 113.14 36.28
+xiangyang 襄陽 襄陽 襄陽 W
+zhuya 朱崖 徐聞 雷州半島南·島郡治在海峽北岸 U? 110.15 20.32
+xiping 西平 西都 西寧 W
+zhangye 張掖 觻得 張掖西北 W 100.36 38.99
+jiuquan 酒泉 祿福 酒泉 W
+dunhuang 敦煌 敦煌 敦煌西 W 94.55 40.14
+zhao 趙郡 邯鄲 邯鄲·後徙房子 W
+julu 鉅鹿 廮陶 寧晉西南 W 114.85 37.56
+hejian 河間 樂成 獻縣東南 W
+qinghe 清河 甘陵 臨清北 W 115.77 36.89
+yanmen 雁門 廣武 代縣西南 W
+xinxing 新興 九原 忻州 W
+wuchang 武昌 武昌 鄂州 U
+linhai 臨海 章安 臺州北 U
+linchuan 臨川 南城 南城東南 U 116.67 27.56
+jianan 建安 建安 建甌南 U
+wuxing 吳興 烏程 湖州 U
+jiameng 葭萌 葭萌 廣元昭化 H
+fuxian 涪縣 涪 綿陽 H
+dangqu 宕渠 宕渠 渠縣土溪 H 106.98 30.99
+nanguang 南廣 南廣 鹽津一帶 H?
+hefei 合肥 合肥 合肥西北 H
+guangling 廣陵 廣陵 揚州·曾徙淮陰 W
+chaisang 柴桑 柴桑 九江柴桑 H
+xicheng 魏興 西城 安康西 W
+shangyong 上庸 上庸 竹山西南 W
+yiling 夷陵 夷陵 宜昌 H
+changli 昌黎 昌黎 義縣一帶 W? 121.23 41.51
+liucheng 柳城 柳城 朝陽一帶 H?
+pingyang 平陽 平陽 臨汾西 W
+hengyang 衡陽 湘鄉 湘鄉 U 112.53 27.74
+xiangdong 湘東 酃 衡陽東 U 112.68 26.88
+jianping 建平 巫 巫山北 U
+shuofang 朔方 臨戎 磴口一帶 H?
+wuyuan 五原 九原 包頭西南 H
+yunzhong 雲中 雲中 托克托東北 H
+donglai 東萊 黃 龍口東 W
+langya 琅邪 開陽 臨沂北 W
+taishan 泰山 奉高 泰安東 W
+xuantu 玄菟 高句驪 瀋陽東 W?
+guonei 國內城 國內城 集安 H
+nanan 南安 豲道 隴西東北 W?
+xinping 新平 漆 彬州 W
+beidi 北地 泥陽 耀州東南 W
+guangwei 廣魏 臨渭 清水西南 W?
+luzon 呂宋 北岸 卡加延河口·航海設定 P?
+liang 梁國 睢陽 商丘南 W
+pengcheng 彭城 彭城 徐州 W
+ruyin 汝陰 汝陰 阜陽 H
+xihai 西海 居延 額濟納東南 W
+nanxiang 南鄉 南鄉 淅川西南 W
+yiyang_runan 弋陽 弋陽 潢川西·另有西陽說 H?
+lu 魯郡 魯 曲阜 W
+leling 樂陵 厭次 惠民東北 W 117.6 37.56
+zhangwu 章武 章武 黃驊西南 H?
+youbeiping 右北平 土垠 豐潤東 W
+guangping 廣平 曲梁 雞澤東南 W
+lean 樂安 高苑 高青一帶 W?
+leping 樂平 樂平 昔陽西南 W
+xijun 西郡 日勒 山丹西 W
+chengyang 城陽 東武 諸城 W
+shixing 始興 曲江 韶關 U
+shian 始安 始安 桂林 U
+dongguan 東莞 東莞 沂水東北 W?

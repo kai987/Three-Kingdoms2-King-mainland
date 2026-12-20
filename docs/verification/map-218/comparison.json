@@ -1,0 +1,26 @@
+{
+  "control": "3b98c13427dd4d9831d02bcc799f07149e5e7b84",
+  "cases": [
+    "test_remake_historical_campaigns.HistoricalCampaignTests.test_goguryeo_named_officers_march_and_capture_guonei_on_settlement",
+    "test_remake_historical_campaigns.HistoricalCampaignTests.test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore",
+    "test_remake_historical_campaigns.HistoricalCampaignTests.test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender",
+    "test_remake_historical_campaigns.HistoricalCampaignTests.test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact",
+    "test_remake_historical_campaigns.HistoricalCampaignTests.test_xiapi_remains_a_goal_until_a_legal_route_exists",
+    "test_remake_message_locales.MessageLocaleTests.test_all_runtime_game_errors_have_a_japanese_translation"
+  ],
+  "baseline_and_initial_replay": {
+    "test_goguryeo_named_officers_march_and_capture_guonei_on_settlement": "Tuples differ: ('attack', 'guonei', [151]) != ('transfer', 'xuantu', [45])",
+    "test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore": "Tuples differ: ('qiao', 'runan', 10) != ('qiao', 'runan', 7)",
+    "test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender": "[] is not true",
+    "test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact": "'xiangyang' unexpectedly found in ['badong', 'jiangxia', 'wuling', 'xiangyang', 'yidu', 'yiling', 'yiyang']",
+    "test_xiapi_remains_a_goal_until_a_legal_route_exists": "'xiapi' unexpectedly found in {'donglai', 'henan', 'jingzhao', 'xiapi', 'henei', 'langya', 'bohai', 'shanyang', 'jinan', 'fengyi', 'hedong",
+    "test_all_runtime_game_errors_have_a_japanese_translation": "'途中經過未結盟勢力的轄區，無法借道運輸。' not found in {'本城目前無法執行此項防疫措施。': 'この都市では現在、この防疫対策を実施できません。', '調糧複核需要 V3.0.4.1.2 輸送統籌。': '追加調達の再評価には V3.0.4.1.2 の輸送調"
+  },
+  "remaining": [
+    "test_goguryeo_named_officers_march_and_capture_guonei_on_settlement",
+    "test_runan_july_dispatch_and_two_real_arrivals_survive_save_restore",
+    "test_wei_invasion_launches_supplied_ai_armies_without_a_forced_surrender",
+    "test_xiangfan_uses_real_xincheng_route_and_keeps_wei_wu_pact",
+    "test_xiapi_remains_a_goal_until_a_legal_route_exists"
+  ]
+}

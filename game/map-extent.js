@@ -94,6 +94,7 @@
   return `<div class="projection-tools">
    <button type="button" id="map-projection" aria-controls="world-map" title="${active?home:heading}">
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="4" ry="8"/><path d="M2 10H18M4 5H16M4 15H16"/></svg>${name}</button>
+   <button type="button" id="map-history" aria-haspopup="dialog">${t('史圖','史図')}</button>
    ${active?`<select id="map-landmark" aria-label="${heading}" title="${heading}">
     <option value="">${t('定位','移動')}</option><option value="all">${t('全圖','全図')}</option>${options}</select>`:''}</div>`;
  }
@@ -107,6 +108,7 @@
   const next=template.content.querySelector('button');
   button.innerHTML=next.innerHTML;
   button.title=next.title;
+  stage.querySelector('#map-history').textContent=t('史圖','史図');
   if(!menu)return;
   const options=template.content.querySelector('select');
   menu.innerHTML=options.innerHTML;
@@ -117,6 +119,12 @@
  function bind(stage,t,redraw,focus,reset,locked){
   const button=stage.querySelector('#map-projection'),menu=stage.querySelector('#map-landmark');
   if(!button)return;
+  const history=stage.querySelector('#map-history');
+  history.onclick=()=>{
+   if(locked())return;
+   const district=stage.querySelector('#world-map[data-districts]')&&stage.querySelector('#city-jump')?.value;
+   root.GameMapHistory.open(t,district);
+  };
   button.onclick=async()=>{
    if(locked())return;
    if(!active){

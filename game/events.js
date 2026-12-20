@@ -5,6 +5,18 @@
  const RELOCATION_LOOT_LIMITS={gold:50000,grain:100000,treasure:99};
  const civilEntry=(typeof module==='object'&&module.exports?require('./portraits.js'):root.GamePortraits)?.civilEntry;
  const CHAPTER_TEXT=Object.freeze({
+  historical_wu_funan:{
+   title:["呂岱遣使南海","呂岱、南海へ使者を送る"],
+   counts:[1,2,2],front:false,
+   text:["交州平定，呂岱遣從事南行宣化。林邑、扶南等國遣使入貢。吳使往來南海，歷時數年。另據《梁書》，中郎康泰與宣化從事朱應曾出使扶南，記下沿途見聞。兩次記載是否指同一行程，尚無定論。","交州を平定した呂岱は従事を南方に派遣し、林邑や扶南などが使節を送りました。南海との往来は数年に及びます。『梁書』には中郎の康泰と宣化従事の朱応が扶南を訪れたとあります。呂岱の派遣と同じ旅かは不明です。"],
+   sources:[["《三國志》呂岱傳","https://zh.wikisource.org/zh-hant/三國志/卷60"],["《梁書》扶南","https://zh.wikisource.org/zh/梁書/卷54"]]
+  },
+  historical_jiuzhen_revolt:{
+   title:["趙嫗起兵，陸胤入交州","趙嫗の挙兵と陸胤の交州赴任"],
+   counts:[1,2,2],front:false,
+   text:["赤烏十一年（248），交趾、九真多處城邑失守。越南史傳載，趙嫗（趙貞娘）在九真一帶舉兵反吳。孫權派陸胤出任交州刺史，史載其招撫與用兵並行，平定動亂。","赤烏十一年（248年）、交趾・九真で城邑が陥落しました。ベトナムの伝承では趙嫗（趙貞娘）が九真で呉に対し挙兵します。孫権は陸胤を交州刺史に任じ、史書によれば、陸胤は懐柔と武力で乱を鎮めました。"],
+   sources:[["《三國志》陸胤傳","https://zh.wikisource.org/zh-hant/三國志/卷61"],["Bảo tàng Lịch sử Quốc gia","https://baotanglichsu.vn/vi/Articles/3098/14281/cuoc-khoi-nghia-cua-trieu-thi-trinh.html"]]
+  },
   historical_youzhou_pacification:{
    title:["劉虞出鎮幽州","劉虞、幽州に赴任"],
    counts:[2,4,3],

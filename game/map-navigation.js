@@ -11,7 +11,8 @@
    this.world={x:world.x??0,y:world.y??0,width:world.width,height:world.height};
    this.x=finite(initial.x,this.world.x+world.width/2);this.y=finite(initial.y,this.world.y+world.height/2);
    this.filling=!!initial.filling;
-   this.zoom=clamp(finite(initial.zoom,1),MIN_ZOOM,MAX_ZOOM);this.resize(width,height);
+   this.maxZoom=Math.max(MIN_ZOOM,finite(world.maxZoom,MAX_ZOOM));
+   this.zoom=clamp(finite(initial.zoom,1),MIN_ZOOM,this.maxZoom);this.resize(width,height);
   }
   resize(width,height){
    this.viewportWidth=Math.max(1,finite(width,1));this.viewportHeight=Math.max(1,finite(height,1));
@@ -29,7 +30,7 @@
   box(){return {x:this.x-this.fitWidth/this.zoom/2,y:this.y-this.fitHeight/this.zoom/2,width:this.fitWidth/this.zoom,height:this.fitHeight/this.zoom};}
   point(u=.5,v=.5){const b=this.box();return {x:b.x+u*b.width,y:b.y+v*b.height};}
   zoomAt(zoom,u=.5,v=.5,anchor=this.point(u,v)){
-   this.filling=false;this.zoom=clamp(finite(zoom,this.zoom),MIN_ZOOM,MAX_ZOOM);
+   this.filling=false;this.zoom=clamp(finite(zoom,this.zoom),MIN_ZOOM,this.maxZoom);
    this.x=anchor.x-(u-.5)*this.fitWidth/this.zoom;this.y=anchor.y-(v-.5)*this.fitHeight/this.zoom;
    return this.constrain();
   }
@@ -38,7 +39,7 @@
    this.y-=finite(dy,0)*this.fitHeight/this.zoom/this.viewportHeight;
    return this.constrain();
   }
-  focus(x,y,zoom=3){this.filling=false;this.x=finite(x,this.x);this.y=finite(y,this.y);this.zoom=clamp(finite(zoom,this.zoom),MIN_ZOOM,MAX_ZOOM);return this.constrain();}
+  focus(x,y,zoom=3){this.filling=false;this.x=finite(x,this.x);this.y=finite(y,this.y);this.zoom=clamp(finite(zoom,this.zoom),MIN_ZOOM,this.maxZoom);return this.constrain();}
   fill(x=this.x,y=this.y){
    // Track rotation and the delayed native fullscreen resize until the
    // user requests a different zoom or a specific destination.
